@@ -1,1 +1,56 @@
-/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/display_dashboard.html
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MuJoCo · 仿真监视</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,"Microsoft YaHei",sans-serif;background:#10151e;color:#e6edf7}*{box-sizing:border-box}body{margin:0;padding:24px;max-width:1640px;margin:auto}header{display:flex;justify-content:space-between;align-items:center;gap:20px}h1{font-size:25px;margin:0 0 8px}p{color:#a8b6ca;margin:6px 0;line-height:1.5}.pill{background:#344153;border-radius:20px;padding:8px 18px;white-space:nowrap}.live{background:#135a44}.stale{background:#803c31}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}.card{background:#192332;border:1px solid #2e3c50;border-radius:12px;padding:18px;min-width:0}h2{font-size:17px;margin:0 0 14px}.camera{width:100%;aspect-ratio:653/489;object-fit:contain;background:#080d14;border-radius:8px}.stats{display:flex;gap:24px;flex-wrap:wrap;margin-top:16px}.stats b{display:block;font:23px ui-monospace,monospace;color:#f4f8ff}.stats span{font-size:12px;color:#a8b6ca}.scale{display:flex;align-items:center;gap:12px;margin-top:10px}.gradient{height:12px;flex:1;background:linear-gradient(90deg,#30123b,#466be3,#1ccecc,#64fd69,#edd039,#f66b19,#7a0403);border-radius:4px}table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:right;padding:9px 4px;border-bottom:1px solid #2b394c;font-variant-numeric:tabular-nums}th:first-child,td:first-child{text-align:left}th{color:#a8b6ca;font-weight:500}.stages{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.stage{padding:10px 12px;border-radius:6px;background:#273345}.stage small{display:block;margin-top:4px;color:#adbbcf}.stage.running{border-left:3px solid #49ceb3}.stage.blocked{border-left:3px solid #efac55}.stage.completed{border-left:3px solid #6088e6}.notice{background:#3c3022;color:#f2c88c;padding:12px;border-radius:6px;margin-top:12px;font-size:13px;line-height:1.6}.mono{font:12px ui-monospace,monospace;overflow-wrap:anywhere}.footer{margin:18px 0;font-size:12px;color:#92a5bf}button{background:#324258;color:#e6edf7;border:1px solid #54657d;border-radius:6px;padding:6px 10px;cursor:pointer}@media(max-width:950px){.grid{grid-template-columns:1fr}body{padding:14px}header{align-items:flex-start}.stats{gap:14px}}
+</style>
+<header><div><h1>MuJoCo 仿真监视</h1><p>Ubuntu 物理计算 · Windows 只读显示</p></div><div class="pill" id="status">正在连接</div></header>
+<div class="stats"><div><span>本轮仿真时间</span><b id="sim">—</b></div><div><span>轮次 / sequence</span><b id="sequence">—</b></div><div><span>累计物理步</span><b id="steps">—</b></div><div><span>接触数</span><b id="contacts">—</b></div><div><span>当前阶段</span><b id="phase" style="font-size:18px">—</b></div></div>
+<section class="card" style="margin-top:18px"><h2 id="decision">尚未判定是否需要补充观察</h2><p id="decisionreason">等待原算法的实际决策记录，物体可见不等于可抓取。</p><p id="decisionscope"></p></section>
+<main class="grid">
+<section class="card"><h2>虚拟 RGB · 腕部相机</h2><img class="camera" id="rgb" alt="等待真实虚拟相机图像"><p id="rgbstamp">尚无图像；不会用旧会话图片补齐。</p></section>
+<section class="card"><h2>虚拟深度 · 固定色标</h2><img class="camera" id="depth" alt="等待真实虚拟深度图"><div class="scale"><span>0.10 m</span><div class="gradient"></div><span>1.50 m</span></div><p id="depthinfo">固定量程；黑色为无效深度，超出色标范围的有效值饱和显示。</p></section>
+<section class="card"><h2>实际关节反馈</h2><table><thead><tr><th>关节</th><th>位置</th><th>速度</th><th>指令</th><th>仿真驱动力</th></tr></thead><tbody id="joints"></tbody></table><p>转动关节：°、°/s、N·m；夹指：mm、mm/s、N。来自当前物理状态。</p></section>
+<section class="card"><h2>任务阶段与阻塞原因</h2><p id="scope">等待状态</p><div class="stages" id="stages"></div><div class="notice" id="blockers">尚未取得任务状态</div></section>
+</main>
+<section class="card" style="margin-top:18px"><h2>物理模型与标定范围</h2><p id="fidelity">等待模型依据</p><p id="assumptions"></p></section>
+<div class="footer"><p class="mono" id="identity"></p><p id="clock">仿真时间遵循模型时间步；墙钟速度可能更快或更慢。此面板不执行物理步进，也没有控制接口。</p><p id="error"></p></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);let run=null,lastImage=null,lastProgress=performance.now(),lastSequence=null,busy=false;
+const labels={initialized:'初始化',gravity_hold:'重力／持位检查',between_rounds:'轮次间歇',finished:'已结束',settle_before_pregrasp:'预抓取前稳定',pregrasp_motion:'移动至预抓取位',pregrasp_hold:'预抓取终点稳定',gripper_open_motion:'开夹',gripper_open_hold:'开夹反馈确认',contact_descent_motion:'补偿下降',contact_descent_hold:'下降终点确认',close_support_preparation:'闭合前支撑检查',finger_closing:'闭合夹爪',contact_hold:'双侧接触保持',production_sensor_and_planning_integration:'感知与规划'};
+const statuses={completed:'已完成',running:'正在执行',blocked:'阻塞',not_started:'未开始',stopped:'已停止'};
+const fmt=(x,n=3)=>Number.isFinite(x)?x.toFixed(n):'—';
+function clearImages(){for(const id of ['rgb','depth'])$(id).removeAttribute('src');lastImage=null;}
+function render(s,h){
+ if(s.run_id!==h.run_id)throw Error('会话切换中，等待匹配状态');
+ if(run!==s.run_id){run=s.run_id;lastSequence=null;clearImages();}
+ if(lastSequence!==s.sequence){lastProgress=performance.now();lastSequence=s.sequence;}
+ const moving=h.physics_active===true&&performance.now()-lastProgress<2500;
+ $('status').textContent=moving?'物理状态正在推进':s.mode==='finished_mj_step'?'本次实验已结束':'当前没有持续推进';
+ $('status').className='pill '+(moving?'live':'');
+ $('sim').textContent=fmt(s.simulation_time_sec)+' s';$('sequence').textContent=String(s.cycle)+' / '+String(s.sequence);
+ $('steps').textContent=s.real_mj_step_calls??'—';$('contacts').textContent=s.contact_count??'—';$('phase').textContent=labels[s.phase]||s.phase;
+ $('identity').textContent='run_id: '+s.run_id+' | model: '+s.model_sha256;
+ const t=s.telemetry||{};const camera=t.rgbd;
+ if(camera){if(camera.run_id!==s.run_id||camera.model_sha256!==s.model_sha256||camera.cycle!==s.cycle||camera.simulation_time_sec>s.simulation_time_sec+1e-9){clearImages();throw Error('图像与关节状态的会话、轮次或时戳不一致');}const key=run+':'+camera.cycle+':'+camera.frame_index;if(key!==lastImage){
+  if(!camera.rgb_data_url?.startsWith('data:image/jpeg;base64,')||!camera.depth_data_url?.startsWith('data:image/png;base64,'))throw Error('无效图像类型');
+  $('rgb').src=camera.rgb_data_url;$('depth').src=camera.depth_data_url;lastImage=key;
+ }
+ const age=s.cycle===camera.cycle?s.simulation_time_sec-camera.simulation_time_sec:null;
+ $('rgbstamp').textContent='图像 '+camera.frame_index+' · cycle '+camera.cycle+' · 仿真 '+fmt(camera.simulation_time_sec)+' s · '+(moving&&age<=0.5?'真实虚拟相机采集':'末帧／旧帧')+(age!==null?' · 与关节状态相差 '+fmt(age)+' s':'');
+ $('depthinfo').textContent='中心深度 '+fmt(camera.depth_center_m)+' m · 有效像素 '+fmt(100*camera.depth_valid_fraction,1)+'% · 固定色标，不逐帧自动归一化';
+ }else{clearImages();$('rgbstamp').textContent='本次会话未发布 RGB-D。';}
+ $('joints').replaceChildren();for(const j of t.joints||[]){const f=j.kind==='slide'?1000:180/Math.PI;const tr=document.createElement('tr');for(const x of [j.name,fmt(j.position*f),fmt(j.velocity*f),fmt(j.command*f),fmt(j.effort)]){const td=document.createElement('td');td.textContent=x;tr.append(td);}$('joints').append(tr);}
+ const task=t.task;$('scope').textContent=task?.summary||'本会话未发布任务阶段。';$('stages').replaceChildren();
+ const decision=t.observation_decision;$('decision').textContent=decision?.label||'尚未判定是否需要补充观察';
+ $('decisionreason').textContent=decision?.reason||'不能仅根据物体可见或三维运动判断是否需要补视。';
+ $('decisionscope').textContent=decision?.reevaluated_in_current_run?'本轮原算法决策；不等于完整抓取成功':'历史计划依据；本轮物理组件未重新执行补视决策。';
+ const fidelity=t.physical_fidelity;$('fidelity').textContent=fidelity?.fidelity_level||'本会话未提供实机一致性证据';
+ $('assumptions').textContent=(fidelity?.uncalibrated||[]).join('；');
+ for(const stage of task?.stages||[]){const status=stage.status==='running'&&!moving?'stopped':stage.status;const e=document.createElement('div');e.className='stage '+status;e.textContent=stage.label;const small=document.createElement('small');small.textContent=statuses[status]||status;e.append(small);$('stages').append(e);}
+ $('blockers').textContent=(task?.blockers||['未提供任务验收信息']).join('；');$('error').textContent='';
+}
+async function poll(){if(busy)return;busy=true;try{const [a,b]=await Promise.all([fetch('/state.json',{cache:'no-store'}),fetch('/health.json',{cache:'no-store'})]);if(!a.ok||!b.ok)throw Error('显示服务暂不可用');render(await a.json(),await b.json());}catch(e){$('status').textContent='连接中断／状态不可用';$('status').className='pill stale';$('error').textContent=e.message;}finally{busy=false;}}
+poll();setInterval(poll,200);
+</script></html>

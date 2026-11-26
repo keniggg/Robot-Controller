@@ -1,1 +1,269 @@
-/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877/evidence/geometry_envelope.json
+{
+  "schema": 1,
+  "scope": "characterization stop bounds only; no execution, no hardware or motion authorization",
+  "frozen_model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+  "source_files": {
+    "xml": {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-SETTLE-01_20261119T104528Z_adc61f/settling/preparation/scene/model.xml",
+      "sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57"
+    },
+    "reset": {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-SETTLE-01_20261119T104528Z_adc61f/settling/preparation/research_carton_initial.json",
+      "sha256": "12ee1ca6dc9880d5d4d0eef9b1c344ff73c187ca1dd2aaa70775614ce9b8f301"
+    },
+    "pair": {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-SETTLE-01_20261119T104528Z_adc61f/settling/preparation/support_pair_before_integration.json",
+      "sha256": "19d70d1de1b790e0fbbab7e5f83c9a8f53edd76789a184ffc7998551a7bd994d"
+    },
+    "policy": {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-SETTLE-01_20261119T104528Z_adc61f/configs/settling_policy.json",
+      "sha256": "565863c5b7c2a6d087a7e75c59f9ed442cc4382813805840e9b18b3e3872bf2a"
+    }
+  },
+  "geometry": {
+    "world_frame": "meters, z upward",
+    "worktop_world_center_m": [
+      -0.07,
+      -0.32,
+      -0.02
+    ],
+    "worktop_collision_half_axes_m": [
+      0.16,
+      0.13,
+      0.02
+    ],
+    "worktop_axis_bounds_m": [
+      [
+        -0.23,
+        0.09
+      ],
+      [
+        -0.45,
+        -0.19
+      ],
+      [
+        -0.04,
+        0.0
+      ]
+    ],
+    "worktop_top_z_m": 0.0,
+    "target_nominal_reset_pos_m": [
+      -0.10774454,
+      -0.35981311,
+      0.00625
+    ],
+    "target_nominal_reset_quat_wxyz": [
+      0.39502887597476455,
+      0.0,
+      0.0,
+      0.9186687036936189
+    ],
+    "target_center_of_mass_world_m": [
+      -0.10774454,
+      -0.35981311,
+      0.00625
+    ],
+    "target_center_of_mass_projection_xy_m": [
+      -0.10774454,
+      -0.35981311
+    ],
+    "target_collision_half_axes_m": [
+      0.0392,
+      0.012855,
+      0.00625
+    ],
+    "target_projection_hull_xy_m": [
+      [
+        -0.1440405675800309,
+        -0.3402047085631251
+      ],
+      [
+        -0.0901088646355202,
+        -0.39710753289992806
+      ],
+      [
+        -0.0714485124199691,
+        -0.37942151143687486
+      ],
+      [
+        -0.1253802153644798,
+        -0.3225186871000719
+      ]
+    ],
+    "target_world_corners_m": [
+      [
+        -0.0714485124199691,
+        -0.37942151143687486,
+        0.0
+      ],
+      [
+        -0.0714485124199691,
+        -0.37942151143687486,
+        0.0125
+      ],
+      [
+        -0.0901088646355202,
+        -0.39710753289992806,
+        0.0
+      ],
+      [
+        -0.0901088646355202,
+        -0.39710753289992806,
+        0.0125
+      ],
+      [
+        -0.1253802153644798,
+        -0.3225186871000719,
+        0.0
+      ],
+      [
+        -0.1253802153644798,
+        -0.3225186871000719,
+        0.0125
+      ],
+      [
+        -0.1440405675800309,
+        -0.3402047085631251,
+        0.0
+      ],
+      [
+        -0.1440405675800309,
+        -0.3402047085631251,
+        0.0125
+      ]
+    ],
+    "target_bottom_face_corners_m": [
+      [
+        -0.0714485124199691,
+        -0.37942151143687486,
+        0.0
+      ],
+      [
+        -0.0901088646355202,
+        -0.39710753289992806,
+        0.0
+      ],
+      [
+        -0.1253802153644798,
+        -0.3225186871000719,
+        0.0
+      ],
+      [
+        -0.1440405675800309,
+        -0.3402047085631251,
+        0.0
+      ]
+    ],
+    "target_nominal_min_edge_clearance_m": 0.05289246710007195,
+    "target_nominal_projection_hull_area_m2": 0.0020156640000000003,
+    "target_corner_max_radius_m": 0.04172473516992049,
+    "target_mass_kg": 0.005249125,
+    "target_body_inertia_kg_m2": [
+      3.5748907730520836e-07,
+      2.7570197951041668e-06,
+      2.9778129088677085e-06
+    ]
+  },
+  "contact": {
+    "pair_names": [
+      "target_obb",
+      "carton_work_support_geom"
+    ],
+    "compiled_role_evidence": {
+      "carton_work_support_geom": {
+        "body": "detected_support",
+        "body_id": 10,
+        "conaffinity": 1,
+        "contype": 1,
+        "friction": [
+          1.2,
+          0.08,
+          0.02
+        ],
+        "gap": 0.0,
+        "geom_id": 23,
+        "margin": 0.0,
+        "solimp": [
+          0.9,
+          0.95,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "solref": [
+          0.02,
+          1.0
+        ],
+        "weld_id": 0
+      },
+      "target_obb": {
+        "body": "diagnostic_target",
+        "body_id": 9,
+        "conaffinity": 1,
+        "contype": 1,
+        "friction": [
+          0.1,
+          0.005,
+          0.0001
+        ],
+        "gap": 0.0,
+        "geom_id": 21,
+        "margin": 0.0,
+        "solimp": [
+          0.9,
+          0.95,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "solref": [
+          0.02,
+          1.0
+        ],
+        "weld_id": 9
+      }
+    },
+    "integrator": "implicitfast",
+    "step_s": 0.002,
+    "gravity_world_m_s2": [
+      0,
+      0,
+      -9.81
+    ],
+    "gravity_and_dt_confirmation": "3.2.3 defaults plus inherited policy; require equality at runtime",
+    "reference_load_n": 0.05149391625000001,
+    "nominal_without_support_records": 0,
+    "width_is_not_physical_tolerance": true
+  },
+  "limits": {
+    "width_m": 0.001,
+    "vertical_m": 0.001,
+    "horizontal_m": 0.05189246710007195,
+    "orientation_rad": 0.023967172726653514,
+    "footprint_clearance_m": 0.0,
+    "solver_depth_m": 0.001,
+    "geometric_overlap_m": 0.001,
+    "target_kinetic_j": 5.149391625000001e-05,
+    "target_linear_speed_m_s": 0.14007141035914503,
+    "first_support_step": 8,
+    "force_up_min_n": 1e-06
+  },
+  "limits_basis": {
+    "width_m": "matched compiled solimp[2] (geom pair, margin=gap=0), stop at boundary of initial position-dependent impedance ramp",
+    "vertical_m": "both signs, restrict COM motion to one contact-model length around nominal flush position",
+    "horizontal_m": "initial support edge clearance minus guaranteed max rotation contribution to any corner (Euclidean norm bound)",
+    "orientation_rad": "quaternion geodesic; 2*R*sin(theta/2)<=solimp[2] caps every corner's rotation shift over validated near-face configuration",
+    "footprint_clearance_m": "all projected collision-box corners inside continuous worktop rectangle; absolute coverage condition, including tilted upper corners",
+    "solver_depth_m": "measured max(0,-contact.dist) on exact pair; bound solver residual independently; not Euclidean box penetration",
+    "geometric_overlap_m": "max(0,worktop_z-min_corner_z), using minimum world corner z; bound separately regardless of reported contacts",
+    "target_kinetic_j": "maximum model-space free-fall gravitational energy m*g*width over permitted excursion; positive artificial divergence cutoff, not energy conservation assumption",
+    "target_linear_speed_m_s": "finite positive free-fall scale sqrt(2*g*width), guard supplements total rigid-body kinetic limit",
+    "first_support_step": "ceil(sqrt(2*width/g)/dt); elapsed free fall from nominal rest over allowed length, while geometry and velocity checks apply from step 0",
+    "force_up_min_n": "prior E02-B and SETTLE-01 solved-contact positivity floor; exact pair and active solver constraint required; independent hard stop on loss after first qualified support"
+  },
+  "references": [
+    "https://mujoco.readthedocs.io/en/3.2.3/modeling.html#impedance",
+    "https://mujoco.readthedocs.io/en/3.2.3/XMLreference.html#option",
+    "https://github.com/google-deepmind/mujoco/blob/3.2.3/src/engine/engine_collision_box.c"
+  ]
+}

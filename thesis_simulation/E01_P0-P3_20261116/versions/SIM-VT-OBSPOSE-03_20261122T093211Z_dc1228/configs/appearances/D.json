@@ -1,1 +1,14 @@
-/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877/configs/appearances/D.json
+{
+  "schema": 1,
+  "condition_id": "D",
+  "rgba": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+  ],
+  "model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+  "renderer_sha256": "4ddd520cb54c097c882c2cacd463cafde7e2213b6068a9e098e28550172566f3",
+  "geom_name": "carton_work_support_geom",
+  "scope": "renderer_only"
+}

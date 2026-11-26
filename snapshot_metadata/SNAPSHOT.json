@@ -1,9 +1,9 @@
 {
   "created_utc": "2026-11-26T05:35:00.782609+00:00",
   "files": 39453,
-  "bytes": 1962698444,
-  "unique_blobs": 14880,
-  "unique_blob_bytes": 476856309,
+  "bytes": 2060450275,
+  "unique_blobs": 14384,
+  "unique_blob_bytes": 476764019,
   "groups": {
     ".catkin_workspace": 1,
     ".gitignore": 1,
@@ -29,7 +29,11 @@
     "generated_build_metadata": 15
   },
   "credential_findings": 0,
-  "verified_utc": "2026-11-26T05:37:37.195469+00:00",
+  "credential_candidates_reviewed": 39,
+  "credential_review": "Candidates are synthetic test values, protocol constants, goal identifiers or local file paths; no source redaction required.",
+  "materialized_source_symlinks": 11276,
+  "linked_target_secret_pattern_check": "passed",
+  "verified_utc": "2026-11-26T05:42:54.663912+00:00",
   "source_identity_check": "passed",
   "snapshot_sha256_check": "passed",
   "source_branch": "fix/unknown-motion-timing-20260923",
@@ -48,7 +52,5 @@
     "third-party installed dependencies",
     "credentials",
     "large recorded JSON trajectories and runtime results"
-  ],
-  "credential_candidates_reviewed": 39,
-  "credential_review": "Candidates are synthetic test values, protocol constants, goal identifiers or local file paths; no source redaction required."
+  ]
 }

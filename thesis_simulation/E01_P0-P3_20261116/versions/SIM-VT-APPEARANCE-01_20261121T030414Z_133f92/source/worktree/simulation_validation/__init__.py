@@ -1,1 +1,5 @@
-/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/__init__.py
+"""Independent, hardware-isolated validation of the current production code.
+
+Importing this package performs no I/O and creates no ROS connections.
+"""
+

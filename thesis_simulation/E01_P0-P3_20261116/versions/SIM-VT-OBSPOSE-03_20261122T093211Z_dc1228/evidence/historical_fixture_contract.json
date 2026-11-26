@@ -1,1 +1,147 @@
-/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877/evidence/historical_fixture_contract.json
+{
+  "schema": 1,
+  "kind": "fixed_fixture_contact_contract",
+  "scope": "synthetic_simulation_only",
+  "source_group_id": "SIM-VT-FIXTURE-02_carton_fixed_scene_development_01",
+  "model": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-FIXTURE-02_20261119T095348Z_f41a80/models/fixture_scene/model.xml",
+    "sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57"
+  },
+  "scene": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-FIXTURE-02_20261119T095348Z_f41a80/configs/scene.json",
+    "sha256": "71ba37dce03b4dc57d86ef98e5728574159c7225a005e98a7ec3efabecd7636d"
+  },
+  "parent_model": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-CARTON-BIND-01_20261119T083830Z_b870d6/models/worker_preflight_03/scene/model.xml",
+    "sha256": "e2821dfa90f275170b9acef6eb8cd2cf41e436f9d12b4a1df5171b83af205dc0"
+  },
+  "source_geometry": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-SUPPORT-01_20261119T092033Z_bc82ee/results/support_geometry.json",
+    "sha256": "02e7b26afd53642bf964862d9d10aa9c7130fd8bc4c18b571e7860e4a211cb5a"
+  },
+  "native_robot_urdf": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/candidate_models/expanded_metric_20260929/alicia_expanded_metric_candidate.urdf",
+    "sha256": "7812d6b69e854ed9f37b4e3cbd813ecd53dab3504065b2d04d287abc6fd852e0"
+  },
+  "base_link": {
+    "id": "base_link",
+    "fixed_world": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "stl_sha256": "32310d1b2a556da303235b6bb322cac9854ab942554993df50bc81dfc6e3751f",
+    "raw_bounds_m": [
+      [
+        -0.07750000059604645,
+        -0.07750000059604645,
+        -1.490116086078075e-10
+      ],
+      [
+        0.07750000059604645,
+        0.07750000059604645,
+        0.11749999970197678
+      ]
+    ]
+  },
+  "observed_support": {
+    "role": "permanent base pedestal",
+    "fcl_id": "observed_support",
+    "mj_body": "fixed_base_mount",
+    "geometry": {
+      "id": "observed_support",
+      "type": "box",
+      "size": [
+        0.1550000011920929,
+        0.1550000011920929,
+        0.04
+      ],
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        -0.02,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "simulation_world_fixed": true
+  },
+  "carton_work_support": {
+    "role": "independent finite target worktop",
+    "fcl_id": "carton_work_support",
+    "mj_body": "detected_support",
+    "geometry": {
+      "id": "carton_work_support",
+      "type": "box",
+      "size": [
+        0.32,
+        0.26,
+        0.04
+      ],
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        -0.07,
+        0.0,
+        1.0,
+        0.0,
+        -0.32,
+        0.0,
+        0.0,
+        1.0,
+        -0.02,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "top_z_m": 0.0
+  },
+  "allowed_pair": [
+    "base_link",
+    "observed_support"
+  ],
+  "relationship_source": "new declared simulation mounting interface with pedestal upper face at z=0 and original fixed root",
+  "independent_worktop_basis": "regular_box_scenarios frozen XY center range (-.18,.04)x(-.40,-.24) m with 50 mm horizontal buffer",
+  "both_thicknesses_m": 0.04,
+  "thickness_scope": "declared synthetic scene design",
+  "base_to_worktop_min_xy_gap_m": 0.11249999940395355,
+  "encoded_mount_overlap_m": 1.490116086078075e-10,
+  "invariant_policy": "all fixed and target shapes and transforms pinned; base root fixed; frozen source/model identities; no generic ACM override; one exact stationary observation stage",
+  "diagnostic_extra_obstacles": "only during check, with nonreserved diagnostic_obstacle_ IDs, never exempt",
+  "invalid_if": [
+    "model or scene digest differs",
+    "fixed base or any required scene geometry/pose differs",
+    "fixed object missing, replaced or duplicated",
+    "contract absent for admission or expired"
+  ],
+  "real_installation_calibrated": false,
+  "expires_utc": "2026-11-20T00:00:00Z",
+  "unaffected_pairs": "every other original allowed or protected pair; full robot-to-worktop and robot-to-carton collision"
+}

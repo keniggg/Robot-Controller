@@ -21,3 +21,5 @@
 历史说明、清单或源码可能包含原机器的绝对路径以及被排除的本地依赖引用。它们按原字节保存；本分支并非包含全部依赖和原始实验数据的独立运行包，已有历史 SHA256SUMS 也不是本次源码上传的完整文件清单。以 `snapshot_metadata/SOURCE_FILES.csv` 和 `snapshot_metadata/SHA256SUMS` 为本次保存的源码核验依据。
 
 本次只做文件完整性与上传读回核验，不运行机器人、物理步进或功能回归。
+
+为便于在其他机器和 GitHub 直接读取，原源码中的符号链接已在此上传副本内转换为其目标文件的实际源码字节。本机原链接和目标文件均未修改。`SOURCE_FILES.csv` 的 `source_link_target` 与 `source_link_sha256` 保留原链接目标和链接字符串的哈希；`sha256`、`git_blob` 与 `mode` 对应此分支上传后的实际文件。可在仓库根目录运行 `sha256sum -c snapshot_metadata/SHA256SUMS` 核对全部源码和配套文件。

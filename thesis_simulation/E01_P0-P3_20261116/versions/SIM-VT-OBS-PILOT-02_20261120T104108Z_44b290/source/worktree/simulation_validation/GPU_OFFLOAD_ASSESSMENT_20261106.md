@@ -1,1 +1,30 @@
-/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/GPU_OFFLOAD_ASSESSMENT_20261106.md
+# GPU 分工：按补视实验的实测成本排序
+
+本报告针对独立仿真。保留 Ubuntu 的 MuJoCo 3.2.3、真实物理时钟、任务状态机和全部门控；Windows 原生查看器继续只接收状态并渲染。用户已确认连续 RGB-D 可见；实际持续渲染 Hz 尚未收到数值测量。
+
+证据根：`/home/zhuyupei/ssd_data/实验记录/Robot-Controller/maintenance/simulation_supplement_history_20261106T090923Z`。下列时间来自实际负载，各计时范围有异步重叠，不能相加当总墙钟。
+
+|部分|本轮证据|处理顺序|
+|---|---|---|
+|Windows 本地 RGB/深度显示|用户确认连续显示；前次单帧 114.47 ms 不能当稳态吞吐|继续使用 GPU；Ubuntu 物理状态仍为唯一来源|
+|Ubuntu 算法用 RGB-D 渲染|原图运行 r55：175 次渲染 49.516 s；r55b：60 次 19.414 s，原采样均为 15 Hz 仿真时间|优先评估独立 GPU 传感渲染工作进程；须先测完整传输与排队成本|
+|Ubuntu 无算法消费的诊断图|同轨迹 5 Hz 时 323 次渲染 68.514 s；1 Hz 时完整 75 次 13.849 s|已在显式组件对照中减少重复工作；Windows 实时显示独立；没有声称 GPU 加速比|
+|原感知处理|r55b 23 次感知回调累计 wall 10.258 s、该线程 CPU 5.458 s|再分割阶段剖析，识别可批量张量化的点云/图像步骤；未测 GPU 收益，不先整体迁移|
+|标准 MuJoCo 单场景步进|37,069 步、74.138 s 仿真只消耗 3.064 s mj_step，纯物理 RTF 24.20|当前 CPU 足够快，继续留 Ubuntu|
+|MoveIt/FCL/FK、状态与反馈契约|原 CPU 实现、时间/几何契约严格；没有测得 GPU 等价替代|保持原实现，独立场景受控 CPU 并行；不为了 CUDA 改写安全判断|
+|GraspNet 等网络推理|项目已有 WSL CUDA 启动和协议资料，本轮网络调用被隔离拒绝|以后只为独立仿真建立对应副本；不接入现有生产端点，不把旧健康结果当当前可用|
+|大量独立物理环境|尚未验收完整任务基线|先修复基线，再单独评估 GPU 物理后端一致性；不能自动替换 mj_step 结果|
+
+WSL 2 可运行使用 NVIDIA GPU 的 Linux CUDA 工作负载，适合复用项目 Linux 依赖，但不意味着当前 NumPy/SciPy/MoveIt 会自动转为 GPU。依据：[NVIDIA CUDA on WSL](https://docs.nvidia.com/cuda/wsl-user-guide/index.html)。项目现有 `tools/start_wsl_grasp_stack.py` 与 `docs/verification/2026-09-23-wsl-grasp-stack.md` 是历史链路证据，本轮未运行其中启动/健康命令，未触碰其他正在使用 GPU 的任务。YOLO 继续暂缓。
+
+GPU 物理的候选 MJX 是单独包和实现，支持功能及模型兼容性需要单独验证；当前版本不保证与 CPU 求解逐位相同。依据：[MuJoCo 3.2.3 MJX](https://mujoco.readthedocs.io/en/3.2.3/mjx.html)。本轮没有安装 MJX、改 VMware 或迁移物理计算。
+
+## 算法用远端渲染的准入条件
+
+显示帧可以丢旧帧；算法传感帧不能据显示缓存推断。当前 Windows 仍无传感数据回传端点，所以**远端算法渲染尚未接入**。
+
+将来独立渲染工作进程必须绑定 run_id、模型及全部资产 SHA256、state_spec、实际状态字节摘要、物理步号、采样时间、相机标定与深度单位。只生成颜色/米制深度，不执行 mj_step，不产生控制或抓取结果，不返回目标位姿/尺寸/ID 分割等真值。客户端必须拒绝错帧、跨会话、过期或不完整响应，使用 Ubuntu 原采样时钟，绝不采用 Windows 接收时间续签输入。
+
+653×489 的 RGB8 + uint16 深度不含压缩约 1.60 MB/帧；15 Hz 约 23.95 MB/s。它是容量计算，不是实测带宽。原始深度需无损；编码/复制、传输、排队、GPU 渲染、读回、解码/校验和端到端 p50/p95 均需测量。远端计算耗时使用其自身单调时钟，跨机单向延迟不能直接用两台墙钟相减。
+
+先对冻结物理状态做 CPU/GPU 像素/深度与原感知结果对照，并在显示同时运行时测尾延迟；明确非确定像素差的容差与来源后，再独立接线。不能用迁移放宽输入时效、修改阈值，或把渲染更快写成抓取更稳。
