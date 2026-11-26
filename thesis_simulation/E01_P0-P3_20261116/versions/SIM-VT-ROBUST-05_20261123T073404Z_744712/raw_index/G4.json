@@ -1,0 +1,166 @@
+{
+  "id": "G4",
+  "version": "SIM-E04-B-GRIP-01_20261119T015908Z_784150",
+  "kind": "shared_checkpoint_G4",
+  "group": "r27_shared_close_stage:5ec7cd2b38e0fbbe0b4d4980488113282ff5d3af228b5031afef6d1527a109e2",
+  "init": "r27:5ec7cd2b38e0fbbe0b4d4980488113282ff5d3af228b5031afef6d1527a109e2",
+  "trial": "mujoco-98553fa395164b579977ce7b967f58f1",
+  "continuation": null,
+  "source_model": "8bde742a3ac455140d1aa447b3d757b80fe2740b010fa316bb5083207275f940",
+  "raw_records": 4000,
+  "integrated_rows": 4000,
+  "reset_rows": 0,
+  "wall_nonmonotonic_count": 0,
+  "source_start": 1,
+  "source_end": 4000,
+  "sim_from_s": 0.002,
+  "sim_to_s": 7.999999999999341,
+  "phases": {
+    "close_support_preparation": 400,
+    "finger_closing": 45,
+    "research_gripper_hold": 3555
+  },
+  "last_guard": "",
+  "is_independent_source_group": null,
+  "raw_sha256": "676c7b8e5d741f57bb27daed767e6b5e3b3a3a7ca3e72dcbe55e4482ff20c756",
+  "raw_npz": "raw_index/G4.npz",
+  "source_files": {
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E04-B-GRIP-01_20261119T015908Z_784150/runs/G4/physics/round_00/trajectory.jsonl": {
+      "actual_sha256": "33bf5c5a1cea5a7eb0b95c5b193d5c4566018a7969a852a52cdb15ae97a519f9",
+      "expected_sha256": "33bf5c5a1cea5a7eb0b95c5b193d5c4566018a7969a852a52cdb15ae97a519f9",
+      "bytes": 21709898
+    },
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E04-B-GRIP-01_20261119T015908Z_784150/runs/G4/physics/research/grip_receipts.jsonl": {
+      "actual_sha256": "b7cfdd823c575f00b6f353759385ca41833cf9972510d0fded2a2389f30cc2ce",
+      "expected_sha256": "b7cfdd823c575f00b6f353759385ca41833cf9972510d0fded2a2389f30cc2ce",
+      "bytes": 5573
+    },
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E04-B-GRIP-01_20261119T015908Z_784150/configs/protocol.json": {
+      "actual_sha256": "006f692ed02bdc9d811ad935b1a2965aa3123d26a4a20a8b3145d6b7c1182e31",
+      "expected_sha256": "006f692ed02bdc9d811ad935b1a2965aa3123d26a4a20a8b3145d6b7c1182e31",
+      "bytes": 1953
+    }
+  },
+  "events": [
+    {
+      "event": "observation_fault",
+      "source_step": 445,
+      "sim_time_s": 0.8900000000000007,
+      "event_wall_ns": 4497491126878,
+      "scope": null,
+      "source_path": "runs/G4/physics/research/grip_receipts.jsonl"
+    },
+    {
+      "event": "request_origin",
+      "source_step": 445,
+      "sim_time_s": 0.8900000000000007,
+      "event_wall_ns": 4497491161663,
+      "scope": null,
+      "source_path": "runs/G4/physics/research/grip_receipts.jsonl"
+    },
+    {
+      "event": "stop_sent",
+      "source_step": 445,
+      "sim_time_s": 0.8900000000000007,
+      "event_wall_ns": 4497491194099,
+      "scope": null,
+      "source_path": "runs/G4/physics/research/grip_receipts.jsonl"
+    },
+    {
+      "event": "stop_received",
+      "source_step": 445,
+      "sim_time_s": 0.8900000000000007,
+      "event_wall_ns": 4497491215131,
+      "scope": null,
+      "source_path": "runs/G4/physics/research/grip_receipts.jsonl"
+    },
+    {
+      "event": "stop_adjudicated",
+      "source_step": 445,
+      "sim_time_s": 0.8900000000000007,
+      "event_wall_ns": 4497491242624,
+      "scope": null,
+      "source_path": "runs/G4/physics/research/grip_receipts.jsonl"
+    },
+    {
+      "event": "hold_reference_selected",
+      "source_step": 445,
+      "sim_time_s": 0.8900000000000007,
+      "event_wall_ns": 4497491367926,
+      "scope": null,
+      "source_path": "runs/G4/physics/research/grip_receipts.jsonl"
+    },
+    {
+      "event": "hold_reference_written",
+      "source_step": 445,
+      "sim_time_s": 0.8900000000000007,
+      "event_wall_ns": 4497491488064,
+      "scope": null,
+      "source_path": "runs/G4/physics/research/grip_receipts.jsonl"
+    },
+    {
+      "event": "hold_feedback_confirmed",
+      "source_step": 446,
+      "sim_time_s": 0.8920000000000007,
+      "event_wall_ns": 4497492201991,
+      "scope": null,
+      "source_path": "runs/G4/physics/research/grip_receipts.jsonl"
+    },
+    {
+      "event": "physical_stop_confirmed",
+      "source_step": 520,
+      "sim_time_s": 1.0400000000000007,
+      "event_wall_ns": 4497755903980,
+      "scope": null,
+      "source_path": "runs/G4/physics/research/grip_receipts.jsonl"
+    },
+    {
+      "event": "observation_recovered_while_latched",
+      "source_step": 540,
+      "sim_time_s": 1.0800000000000007,
+      "event_wall_ns": 4497780364861,
+      "scope": null,
+      "source_path": "runs/G4/physics/research/grip_receipts.jsonl"
+    },
+    {
+      "event": "hold_window_ended",
+      "source_step": 1020,
+      "sim_time_s": 2.039999999999997,
+      "event_wall_ns": 4499095349629,
+      "scope": null,
+      "source_path": "runs/G4/physics/research/grip_receipts.jsonl"
+    }
+  ],
+  "field_map": {
+    "source_group_id": "r27_shared_close_stage:5ec7cd2b38e0fbbe0b4d4980488113282ff5d3af228b5031afef6d1527a109e2",
+    "trial_id": "mujoco-98553fa395164b579977ce7b967f58f1",
+    "source_step": "source_step; Gx round_step",
+    "simulation_time": "sim_time_s",
+    "monotonic_time": "monotonic_ns in source producer process; no cross-process arithmetic",
+    "reference_index": "reference_index (-1 missing)",
+    "q_reference": "ctrl[:,:6]",
+    "q_actual": "q_actual[:,:6]",
+    "q_error": "e8[:,:6]",
+    "dq_reference": "v_ref[:,:6] one-sided finite difference",
+    "dq_actual": "v_actual[:,:6]",
+    "dq_error": "v_error[:,:6]",
+    "left_finger_reference": "ctrl[:,6]",
+    "right_finger_reference": "ctrl[:,7]",
+    "left_finger_actual": "q_actual[:,6]",
+    "right_finger_actual": "q_actual[:,7]",
+    "left_finger_error": "e8[:,6]",
+    "right_finger_error": "e8[:,7]",
+    "controller_output": "controller_output=8 actually written position references, no separate torque request recorded",
+    "actuator_force": "actuator_force[:,0:8], N m or N",
+    "collision_pair": "collision_pair observed contact bodies only; separated by |",
+    "clearance": "clearance_m=NaN: native all-pair positive dynamic distance unobserved; signed distance only on recorded contact pairs in min_reported_robot_contact_dist_m",
+    "stop_request": "tri-state event pulse -1 unavailable / 0 no event this step / 1 recorded",
+    "stop_received": "same",
+    "reference_frozen": "actual hold_reference_written event; scope may be fingers only",
+    "motion_stopped": "recorded physical_stop_confirmed event; not universally verified eight-axis stop",
+    "validity": "finite q actual, ctrl, velocities; per-field presence inspected independently"
+  },
+  "recorded_ref_index_rows": 0,
+  "recorded_full_clearance_rows": 0,
+  "written_reference_vs_offline_ref": "direct from step measurement; no future interpolation"
+}

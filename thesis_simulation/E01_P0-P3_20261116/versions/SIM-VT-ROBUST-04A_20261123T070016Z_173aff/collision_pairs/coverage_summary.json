@@ -1,0 +1,222 @@
+{
+  "direct_input_states": 7,
+  "source_actual": 1,
+  "pose_N": 3,
+  "pose_S": 3,
+  "actual_contacts": 0,
+  "signed_pair_distance_unit": "m",
+  "difference_unit": "um",
+  "submitted_state_rows": 7,
+  "native_processes": 2,
+  "internal_shared_source_validity_checks": 2,
+  "original_whole_state_contact_checks_per_stored_group": 1,
+  "original_MoveIt_contact_checks_for_7_rows": 7,
+  "original_MoveIt_global_distance_calls_for_7_rows": 14,
+  "explicit_extra_FCL_shape_pair_distance_calls": 315,
+  "explicit_world_shape_pair_calls": 203,
+  "explicit_self_shape_pair_calls": 112,
+  "missing_geometry": "tool0 contains no URDF collision element",
+  "core_broad_phase_nodes_or_internal_triangle_visits": "NOT_INSTRUMENTED",
+  "distinct_robot_links_with_shapes": 10,
+  "distinct_world_shapes": 3,
+  "active_pairs_per_state": 45,
+  "ACM_excluded_per_state": 30,
+  "candidate_robot_pairs_per_state": 75,
+  "universe_with_missing_links_and_world_pairs": 91,
+  "positivity_verified": true,
+  "max_abs_disagreement_with_MoveIt_global_m": 1.3877787807814457e-16,
+  "geometry": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-04A_20261123T070016Z_173aff/collision_pairs/geometry_inventory.csv",
+    "sha256": "1c6c17f8875829cd510128b7c4bc8d254e381343119c56bfb478656324da83a1"
+  },
+  "world_objects": [
+    {
+      "id": "diagnostic_target",
+      "type": "box",
+      "size": [
+        "0.0784",
+        "0.02571",
+        "0.0125"
+      ],
+      "transform": [
+        "-0.6879043742922282",
+        "-0.7258013308265686",
+        "6.535500246250986e-17",
+        "-0.10774454",
+        "0.7258013308265686",
+        "-0.6879043742922282",
+        "6.104856138643928e-17",
+        "-0.35981311",
+        "6.488649765147879e-19",
+        "8.943032018544251e-17",
+        "1.0",
+        "0.00588577111949851",
+        "0.0",
+        "0.0",
+        "0.0",
+        "1.0"
+      ]
+    },
+    {
+      "id": "observed_support",
+      "type": "box",
+      "size": [
+        "0.1550000011920929",
+        "0.1550000011920929",
+        "0.04"
+      ],
+      "transform": [
+        "1.0",
+        "0.0",
+        "0.0",
+        "0.0",
+        "0.0",
+        "1.0",
+        "0.0",
+        "0.0",
+        "0.0",
+        "0.0",
+        "1.0",
+        "-0.02",
+        "0.0",
+        "0.0",
+        "0.0",
+        "1.0"
+      ]
+    },
+    {
+      "id": "carton_work_support",
+      "type": "box",
+      "size": [
+        "0.32",
+        "0.26",
+        "0.04"
+      ],
+      "transform": [
+        "1.0",
+        "0.0",
+        "0.0",
+        "-0.07",
+        "0.0",
+        "1.0",
+        "0.0",
+        "-0.32",
+        "0.0",
+        "0.0",
+        "1.0",
+        "-0.02",
+        "0.0",
+        "0.0",
+        "0.0",
+        "1.0"
+      ]
+    }
+  ],
+  "acm_changes": [
+    [
+      "base_link",
+      "observed_support"
+    ]
+  ],
+  "scene_sha256": "e7793bc1944ade79ccf794d042c3d4a45ca386ce7d719cebb5747a10f98898cf",
+  "original_cpp_sha256": "2ec93a2fc102c984ca9c766c152143e78da8483f91403766df05084f0d820ab7",
+  "new_binary": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-04A_20261123T070016Z_173aff/source_snapshot/fcl_native/native_measured",
+    "sha256": "8d9a5db991c18c440a493246f9a69066ff76fd50fad9813e6f7b01a8ff4825ed"
+  },
+  "build": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-04A_20261123T070016Z_173aff/source_snapshot/fcl_native/build.json",
+    "sha256": "df4aa8f69eb9444c1b71e73a7d0a931afa0086dd6c3f1e51d71c4be0384d0774"
+  },
+  "source_restore": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-04A_20261123T070016Z_173aff/restored_state/restore_receipt.json",
+    "sha256": "4c67dd7d64cb125851ec59d0c3990b445711f3d886c48d34895499f184dc110d"
+  },
+  "setup": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-04A_20261123T070016Z_173aff/source_fcl/frozen_inputs.json",
+    "sha256": "824298d5ae29d57b3fa2fea95e25681109516a14d6a8dbefaa4075b3a566ede6"
+  },
+  "native_isolation": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-04A_20261123T070016Z_173aff/source_fcl/isolated/isolation_result.json",
+    "sha256": "93939f54d16f67936166a6e0ce83668eed1781138a696db895c5770efeac22fd"
+  },
+  "rows": {
+    "source_actual": {
+      "result": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-04A_20261123T070016Z_173aff/source_fcl/fcl_actual.json",
+        "sha256": "d6e095d3d1eb6bc36a5fdd55e0b79d7e0fbac5e9c44a5e8d0930805b83e5c847"
+      },
+      "all_75": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-04A_20261123T070016Z_173aff/source_fcl/fcl_actual_pairs.csv",
+        "sha256": "a6905094ae3cb1941700fd009c772bd751d93e9afd4c34fedc70f9e058c839c7"
+      }
+    },
+    "A_N": {
+      "result": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-04A_20261123T070016Z_173aff/pose_A/fcl_N.json",
+        "sha256": "222f2e0ab7a95cda795ae9f3b15fbcde82c9cf28b890b784af79bc008dbb7dc1"
+      },
+      "all_75": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-04A_20261123T070016Z_173aff/pose_A/fcl_N_pairs.csv",
+        "sha256": "f57d01530bbf0c51d5489e6d54587ed317926200fb13c6b93d323b537d25fca4"
+      }
+    },
+    "A_S": {
+      "result": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-04A_20261123T070016Z_173aff/pose_A/fcl_S.json",
+        "sha256": "6057b0552605a66ab2be533e4ac2f8004df3af55e4795425a7d0fe5ae7326d0b"
+      },
+      "all_75": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-04A_20261123T070016Z_173aff/pose_A/fcl_S_pairs.csv",
+        "sha256": "f69c52a1fa07c78e2257654191c6d6096a3e2d41ff93ecc95a0a8de3f39f6d42"
+      }
+    },
+    "W_N": {
+      "result": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-04A_20261123T070016Z_173aff/pose_W/fcl_N.json",
+        "sha256": "36b755c38648fbe94b2eee17402b0169b96bb0e45ae94e23f410d7edf099acf7"
+      },
+      "all_75": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-04A_20261123T070016Z_173aff/pose_W/fcl_N_pairs.csv",
+        "sha256": "3366c752f670747f276db1dbb81085bafebf35138f0af55d1f616d5c8bb2b436"
+      }
+    },
+    "W_S": {
+      "result": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-04A_20261123T070016Z_173aff/pose_W/fcl_S.json",
+        "sha256": "c912223258d61f59a685f39471df6b48ce38f0e1ab1042a9db4444cbfa4170e6"
+      },
+      "all_75": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-04A_20261123T070016Z_173aff/pose_W/fcl_S_pairs.csv",
+        "sha256": "3835fe8d9b0cf43688890ada527747087f75709fc264d5bbceac44cd87f63799"
+      }
+    },
+    "B_N": {
+      "result": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-04A_20261123T070016Z_173aff/pose_B/fcl_N.json",
+        "sha256": "6e2345de0e4933ab3da34807ded09effcee245ad76b4771eb1470a02639653eb"
+      },
+      "all_75": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-04A_20261123T070016Z_173aff/pose_B/fcl_N_pairs.csv",
+        "sha256": "6d21e60d4008a23d8d277d589f5f8955719945f22cd4420728b8f98c7604aa52"
+      }
+    },
+    "B_S": {
+      "result": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-04A_20261123T070016Z_173aff/pose_B/fcl_S.json",
+        "sha256": "4ae6e6b9213a53c279b9612b783b84a7e04b40256457fb08e1c6c6ef42753bd8"
+      },
+      "all_75": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-04A_20261123T070016Z_173aff/pose_B/fcl_S_pairs.csv",
+        "sha256": "188d3885b10e4476efff21c91fc5932d7f8d071a5e533227971208327f6f46d1"
+      }
+    }
+  },
+  "numbering_in_04A": {
+    "P3": "source static FCL PASS",
+    "P4": "three poses at N and S PASS",
+    "P5": "explicit pair coverage PASS"
+  },
+  "lower_vs_upper": "These are static point distances. No full trajectory or tracking error envelope is certified by this test.",
+  "source_and_six_labels": "Copied 04 intake summary uses P4=source/P5=six. Refer to numbering_in_04A for the current report."
+}

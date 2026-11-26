@@ -1,0 +1,22 @@
+{
+  "reference": 0,
+  "frozenBeforeQuery": true,
+  "radiusFraction": 0.999999,
+  "signedDirections": [
+    "arm q2",
+    "arm q3",
+    "v1",
+    "equal v2,v3",
+    "v6",
+    "slider v common",
+    "slider v difference",
+    "slider q common",
+    "warm slider common",
+    "warm arm3",
+    "P lowest principal axis",
+    "P highest principal axis",
+    "largest P-metric linear gain"
+  ],
+  "centeredNonlinearRemainder": "F(x)-xc-A24*(x-xc) in P norm after exact SI normalization; includes binary centre drift",
+  "stoppingRule": "13 directions times 2 signs, compare exact squared dyadic/rational quantities without simulation or rollout; no candidate fitting"
+}

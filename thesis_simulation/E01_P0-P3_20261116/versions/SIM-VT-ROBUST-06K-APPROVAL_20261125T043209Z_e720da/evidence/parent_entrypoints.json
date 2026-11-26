@@ -1,0 +1,90 @@
+{
+  "audit_utc": "2026-11-25T04:33:34.259234+00:00",
+  "kind": "static inspection, no parent ELF executed",
+  "parent": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K_20261125T033326Z_ba3d6e",
+  "evidence": [
+    {
+      "path": "admission/BUILD_STEP_BUDGET_REQUEST.md",
+      "sha256": "01084ac229bfe1cbabe3c98589a989f0fc647b73886d54bdd2ba74c263f908a0"
+    },
+    {
+      "path": "build_isolation/prospective_worker.o",
+      "sha256": "7156efed72eff08ba804f0ac673cec5c007984b15416549341ab89502eda0318"
+    },
+    {
+      "path": "build_isolation/no_model_smoke",
+      "sha256": "eb09f548d02ac678e3947d703d75959e005c63e7320265b1b33555151b9cf037"
+    },
+    {
+      "path": "build_isolation/build_only_worker.c",
+      "sha256": "6f76d2793104372bda7c193b30adec26ed5461416bf42191c6a525a65e89ae29"
+    },
+    {
+      "path": "build_isolation/isolation_status.json",
+      "sha256": "ae273f7b82945b1dc3bffe2e765f78498bf6429a0ff6acf31c1ba3fe2464011f"
+    },
+    {
+      "path": "compiler_step_accounting/observe.py",
+      "sha256": "45080d79392e14921b3536b79480ab326d18b0defae603572d419ffc49eaadd7"
+    },
+    {
+      "path": "one_shot_rebinding/release_draft.json",
+      "sha256": "956413fa8b1ecfe3ef309b4d64b6f281a614e4689339fce4fe3981485bb61bcd"
+    },
+    {
+      "path": "source_freeze/model_input_identity.json",
+      "sha256": "97ac6b4ae9786015b71b7d99cabffea918559800161cc27b11a993e90078e272"
+    }
+  ],
+  "parent_positive_build_object": {
+    "elf_type": "ET_REL",
+    "unresolved_grant_symbol": "k06_verified_parent_build_grant_and_live_counter",
+    "guard_before_xml_load": true,
+    "native_undefined_symbols": [
+      "                 U _GLOBAL_OFFSET_TABLE_",
+      "                 U __errno_location",
+      "                 U __fprintf_chk",
+      "                 U __stack_chk_fail",
+      "                 U calloc",
+      "                 U close",
+      "                 U dlerror",
+      "                 U dlopen",
+      "                 U dlsym",
+      "                 U free",
+      "                 U fsync",
+      "                 U k06_verified_parent_build_grant_and_live_counter",
+      "                 U open",
+      "                 U prctl",
+      "                 U stderr",
+      "                 U write"
+    ]
+  },
+  "parent_smoke": {
+    "sha256": "eb09f548d02ac678e3947d703d75959e005c63e7320265b1b33555151b9cf037",
+    "contains_mj_version_name": true,
+    "checked_exact_forbidden_names": [
+      "mj_compile",
+      "mj_loadModel",
+      "mj_loadXML",
+      "mj_parseXML",
+      "mj_step"
+    ],
+    "matches": [],
+    "source_scope": "smoke variant, no model branch"
+  },
+  "parent_counter": {
+    "real_probe_budget": 0,
+    "positive_fixture": "software-only fixture, no plant or model"
+  },
+  "parent_motion_release": {
+    "schema": "06K/release-inputs/v1",
+    "build_id": null,
+    "bindings": {},
+    "release_id": null,
+    "zero_elf_sha256": null,
+    "one_elf_sha256": null,
+    "official_budget": 0,
+    "issued": false
+  },
+  "parent_request_sha256_after_copy": "01084ac229bfe1cbabe3c98589a989f0fc647b73886d54bdd2ba74c263f908a0"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "fig03_trust",
+  "title": "Ed25519 roles and evidence",
+  "subtitle": "Role-specific fingerprints from the verified files",
+  "kind": "diagram",
+  "plot": {
+    "labels": [
+      "Candidate release signer",
+      "Software witness",
+      "06G historical test key",
+      "Production issuer"
+    ],
+    "details": [
+      "Ed25519  2f9edc7d660b270e...  |  release manifest",
+      "Ed25519  d437ed6381ae11ee...  |  fixture events",
+      "06G NORMAL only  |  Windows upload verified",
+      "No issuer key or approved trial supplied in the Windows package"
+    ]
+  },
+  "footnote": "Independent processes on the Ubuntu guest. Production authorization and off-guest custody are pending.",
+  "sources": {
+    "trust_anchor/release_candidate.pub": "2f9edc7d660b270efa74136efb52cbd4b54c15313e6b90059f8013ab33b77a08",
+    "trust_anchor/test_witness.pub": "d437ed6381ae11eecc553919ef8627899cd1ef49bd8e2b7c10f2d81fe3dc7dc6",
+    "audit/windows_input_receipt.json": "82f1d0a88d86c9c5797b95bbe28a31b70d0127c0a85bdad9b0fed7917f7e9de8",
+    "trust_anchor/RELEASE_CANDIDATE_SIGNATURE.json": "13274914c2468d7c7af2527beae9cba89d47db089451cac9875865e7739cc98f"
+  }
+}

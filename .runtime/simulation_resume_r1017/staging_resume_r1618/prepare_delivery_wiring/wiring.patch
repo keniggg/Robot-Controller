@@ -1,0 +1,152 @@
+--- before/a_physics_run.py
++++ simulation_validation/a_physics_run.py
+@@ -87,6 +87,8 @@
+         help='qualified isolated completion polling follows actual source-clock window; finite real watchdog retained')
+     parser.add_argument('--quiesce-idle-drain-candidate',action='store_true',
+         help='qualified isolated wait for original terminal idle SDK readiness')
++    parser.add_argument('--prepare-delivery-candidate',action='store_true',
++        help='qualified isolated delivery handoff before the original first driver PREPARE')
+     parser.add_argument('--contact-linear-tolerance-candidate',action='store_true')
+     parser.add_argument('--post-commit-stationary-candidate',action='store_true',
+         help='qualified isolated wait for original post-COMMIT stationary evidence')
+@@ -237,6 +239,10 @@
+         virtual_execution=args.virtual_execution,task_clock=args.task_clock)
+     from .quiesce_idle_drain_candidate import validate_scope as validate_quiesce_idle_drain
+     validate_quiesce_idle_drain(getattr(args,'quiesce_idle_drain_candidate',False),
++        qualified_phase=bool(args.closure_phase_qualification),
++        virtual_execution=args.virtual_execution,task_clock=args.task_clock)
++    from .prepare_delivery_candidate import validate_scope as validate_prepare_delivery
++    validate_prepare_delivery(getattr(args,'prepare_delivery_candidate',False),
+         qualified_phase=bool(args.closure_phase_qualification),
+         virtual_execution=args.virtual_execution,task_clock=args.task_clock)
+     from .contact_linear_tolerance_candidate import validate_scope as validate_contact_linear_tolerance
+@@ -357,6 +363,8 @@
+             raise ValueError('batch must retain arm_write_barrier_candidate')
+         if prior.get('quiesce_idle_drain_candidate',False)!=getattr(args,'quiesce_idle_drain_candidate',False):
+             raise ValueError('batch must retain quiesce_idle_drain_candidate')
++        if prior.get('prepare_delivery_candidate',False)!=getattr(args,'prepare_delivery_candidate',False):
++            raise ValueError('batch must retain prepare_delivery_candidate')
+         for key in ('twin_scene_manifest','twin_qualification','closure_phase_qualification'):
+             value=getattr(args,key)
+             if prior.get(key)!=(reference(value) if value else None):
+@@ -417,6 +425,7 @@
+         reference_write_barrier_candidate=args.reference_write_barrier_candidate,
+         arm_write_barrier_candidate=getattr(args,'arm_write_barrier_candidate',False),
+         quiesce_idle_drain_candidate=getattr(args,'quiesce_idle_drain_candidate',False),
++        prepare_delivery_candidate=getattr(args,'prepare_delivery_candidate',False),
+         closure_endpoint_handshake_candidate=getattr(args,'closure_endpoint_handshake_candidate',False),
+         completion_source_poll_candidate=args.completion_source_poll_candidate,
+         contact_geometry_baseline_candidate=args.contact_geometry_baseline_candidate,
+@@ -463,6 +472,7 @@
+     if args.reference_write_barrier_candidate:command+=['--reference-write-barrier-candidate']
+     if getattr(args,'arm_write_barrier_candidate',False):command+=['--arm-write-barrier-candidate']
+     if getattr(args,'quiesce_idle_drain_candidate',False):command+=['--quiesce-idle-drain-candidate']
++    if getattr(args,'prepare_delivery_candidate',False):command+=['--prepare-delivery-candidate']
+     if getattr(args,'closure_endpoint_handshake_candidate',False):command+=['--closure-endpoint-handshake-candidate']
+     if args.completion_source_poll_candidate:command+=['--completion-source-poll-candidate']
+     if args.contact_geometry_baseline_candidate:command+=['--contact-geometry-baseline-candidate']
+--- before/a_physics_worker.py
++++ simulation_validation/a_physics_worker.py
+@@ -162,6 +162,7 @@
+     parser.add_argument('--completion-source-poll-candidate',action='store_true',
+         help='qualified isolated completion polling follows actual source-clock window; finite real watchdog retained')
+     parser.add_argument('--quiesce-idle-drain-candidate',action='store_true')
++    parser.add_argument('--prepare-delivery-candidate',action='store_true')
+     parser.add_argument('--contact-linear-tolerance-candidate',action='store_true')
+     parser.add_argument('--post-commit-stationary-candidate',action='store_true')
+     parser.add_argument('--contact-geometry-baseline-candidate',action='store_true')
+@@ -236,6 +237,10 @@
+         virtual_execution=args.virtual_execution,task_clock=args.task_clock)
+     from .quiesce_idle_drain_candidate import validate_scope as validate_quiesce_idle_drain
+     validate_quiesce_idle_drain(getattr(args,'quiesce_idle_drain_candidate',False),
++        qualified_phase=bool(args.closure_phase_qualification),
++        virtual_execution=args.virtual_execution,task_clock=args.task_clock)
++    from .prepare_delivery_candidate import validate_scope as validate_prepare_delivery
++    validate_prepare_delivery(getattr(args,'prepare_delivery_candidate',False),
+         qualified_phase=bool(args.closure_phase_qualification),
+         virtual_execution=args.virtual_execution,task_clock=args.task_clock)
+     from .contact_linear_tolerance_candidate import validate_scope as validate_contact_linear_tolerance
+@@ -576,6 +581,7 @@
+         reference_write_barrier_candidate=args.reference_write_barrier_candidate,
+         arm_write_barrier_candidate=getattr(args,'arm_write_barrier_candidate',False),
+         quiesce_idle_drain_candidate=getattr(args,'quiesce_idle_drain_candidate',False),
++        prepare_delivery_candidate=getattr(args,'prepare_delivery_candidate',False),
+         closure_endpoint_handshake_candidate=getattr(args,'closure_endpoint_handshake_candidate',False),
+         completion_source_poll_candidate=args.completion_source_poll_candidate,
+         contact_geometry_baseline_candidate=args.contact_geometry_baseline_candidate,
+@@ -650,6 +656,7 @@
+             reference_write_barrier_candidate=args.reference_write_barrier_candidate,
+             arm_write_barrier_candidate=getattr(args,'arm_write_barrier_candidate',False),
+             quiesce_idle_drain_candidate=getattr(args,'quiesce_idle_drain_candidate',False),
++            prepare_delivery_candidate=getattr(args,'prepare_delivery_candidate',False),
+         closure_endpoint_handshake_candidate=getattr(args,'closure_endpoint_handshake_candidate',False),
+         completion_source_poll_candidate=args.completion_source_poll_candidate,
+             contact_geometry_baseline_candidate=args.contact_geometry_baseline_candidate,
+--- before/production_sensor_graph.py
++++ simulation_validation/production_sensor_graph.py
+@@ -34,7 +34,7 @@
+                  contact_geometry_baseline_candidate=False,post_commit_stationary_candidate=False,
+                  contact_linear_tolerance_candidate=False,arm_write_barrier_candidate=False,
+                  quiesce_idle_drain_candidate=False,closure_endpoint_handshake_candidate=False,
+-                 completion_source_poll_candidate=False):
++                 completion_source_poll_candidate=False,prepare_delivery_candidate=False):
+         from . import production_candidate_loader as production_candidate
+         self.production_candidate_binding = None
+         self.production_candidate_import = None
+@@ -56,6 +56,10 @@
+             virtual_execution=virtual_execution,task_clock=task_clock_mode)
+         from .quiesce_idle_drain_candidate import validate_scope as validate_quiesce_idle_drain
+         validate_quiesce_idle_drain(quiesce_idle_drain_candidate,
++            qualified_phase=bool(closure_phase_qualification),
++            virtual_execution=virtual_execution,task_clock=task_clock_mode)
++        from .prepare_delivery_candidate import validate_scope as validate_prepare_delivery
++        validate_prepare_delivery(prepare_delivery_candidate,
+             qualified_phase=bool(closure_phase_qualification),
+             virtual_execution=virtual_execution,task_clock=task_clock_mode)
+         from .contact_linear_tolerance_candidate import validate_scope as validate_contact_linear_tolerance
+@@ -197,6 +201,8 @@
+         self.arm_write_barrier_candidate=arm_write_barrier_candidate
+         self.quiesce_idle_drain_restore=None
+         self.quiesce_idle_drain_candidate=quiesce_idle_drain_candidate
++        self.prepare_delivery_restore=None
++        self.prepare_delivery_candidate=prepare_delivery_candidate
+         if type(closure_endpoint_handshake_candidate) is not bool or (closure_endpoint_handshake_candidate and not (closure_phase_qualification and virtual_execution and task_clock_mode=='physics' and graph_connection_delivery)):
+             raise ValueError('explicit qualified source-clock endpoint handoff scope required')
+         self.closure_endpoint_handshake_candidate=closure_endpoint_handshake_candidate
+@@ -328,6 +334,12 @@
+                         self.output/'quiesce_idle_drain_candidate',enabled=True,
+                         qualified_phase=bool(closure_phase_qualification),
+                         virtual_execution=virtual_execution,task_clock=task_clock_mode)
++                if prepare_delivery_candidate:
++                    from .prepare_delivery_candidate import install
++                    self.prepare_delivery_restore=install(self.nodes['gateway'],self.execution,
++                        self.output/'prepare_delivery_candidate',enabled=True,
++                        qualified_phase=bool(closure_phase_qualification),
++                        virtual_execution=virtual_execution,task_clock=task_clock_mode)
+                 from .closure_phase_adapter import install
+                 self.closure_phase_restore=install(self,params,self.output/'closure_phase')
+                 if closure_endpoint_handshake_candidate:
+@@ -423,6 +435,7 @@
+                 contact_linear_tolerance_candidate=contact_linear_tolerance_candidate,
+                 arm_write_barrier_candidate=arm_write_barrier_candidate,
+                 quiesce_idle_drain_candidate=quiesce_idle_drain_candidate,
++                prepare_delivery_candidate=prepare_delivery_candidate,
+                 closure_endpoint_handshake_candidate=closure_endpoint_handshake_candidate,
+                 completion_source_poll_candidate=completion_source_poll_candidate,
+                 real_time_performance_accepted=False,
+@@ -603,6 +616,7 @@
+             contact_linear_tolerance_candidate=self.contact_linear_tolerance_candidate,
+             arm_write_barrier_candidate=getattr(self,'arm_write_barrier_candidate',False),
+             quiesce_idle_drain_candidate=getattr(self,'quiesce_idle_drain_candidate',False),
++            prepare_delivery_candidate=getattr(self,'prepare_delivery_candidate',False),
+             closure_endpoint_handshake_candidate=getattr(self,'closure_endpoint_handshake_candidate',False),
+             completion_source_poll_candidate=getattr(self,'completion_source_poll_candidate',False),
+             rgb_search_policy=self.rgb_search_policy,
+@@ -642,6 +656,7 @@
+             if getattr(self,'endpoint_handoff',None):
+                 self.endpoint_handoff.restore_capture()
+                 if self.closure_phase_restore:self.closure_phase_restore()
++            if getattr(self,'prepare_delivery_restore',None):self.prepare_delivery_restore()
+             if getattr(self,'quiesce_idle_drain_restore',None):self.quiesce_idle_drain_restore()
+             if getattr(self,'arm_write_barrier_restore',None):self.arm_write_barrier_restore()
+             if getattr(self,'completion_source_poll_restore',None):self.completion_source_poll_restore()

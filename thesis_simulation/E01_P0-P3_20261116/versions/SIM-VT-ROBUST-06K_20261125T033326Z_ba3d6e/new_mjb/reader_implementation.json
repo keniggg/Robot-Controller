@@ -1,0 +1,30 @@
+{
+  "scope": "compile only, extracted no model fields",
+  "object_sha256": "a802c3fbb3f12c02ff1fcd28644a7dd9fa6ef5f28f293e203adce59cfbab0be5",
+  "source_sha256": "484ea4fab976cb721e511a8b73e4d7e960f4c6928a215d54093d2a2337992174",
+  "compiler_sha256": "6cb2d84ccd9fd3485d4e47ba032e626be65692601c38fad46866a6b565f3100f",
+  "commands": [
+    [
+      "/usr/bin/gcc-9",
+      "-std=c11",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-fPIC",
+      "-O2",
+      "-I",
+      "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/include",
+      "-c",
+      "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K_20261125T033326Z_ba3d6e/new_mjb/model_fields.c",
+      "-o",
+      "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K_20261125T033326Z_ba3d6e/new_mjb/model_fields.o"
+    ]
+  ],
+  "mj_symbols": [
+    "mj_id2name",
+    "mj_version"
+  ],
+  "object_executions": 0,
+  "model_loads": 0,
+  "step_calls": 0
+}

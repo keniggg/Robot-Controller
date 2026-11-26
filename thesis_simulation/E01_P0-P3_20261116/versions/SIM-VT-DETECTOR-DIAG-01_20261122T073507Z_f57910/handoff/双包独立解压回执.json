@@ -1,0 +1,47 @@
+{
+  "verified_on": "Ubuntu SSD",
+  "full": {
+    "file": "Windows_手动交接_SIM-VT-DETECTOR-DIAG-01_20261122T073507Z_f57910.zip",
+    "bytes": 32362994,
+    "sha256": "9c16d699a7d1b81f874d866b68224e63f2ce1b077b2f5e9397e5999bcba2cfb2",
+    "verified_member_count_including_manifest": 198,
+    "verified_payload_files": 197,
+    "manifest_file": "文件清单.csv",
+    "manifest_sha256": "ad50733791728b2602f04401b05fc28acd44265480acf913e8579295dd2b7d31",
+    "payload_bytes": 46083216,
+    "source_readback_verified": true,
+    "scientific_recount": {
+      "frames": 24,
+      "exposure_forwards": 24,
+      "finite_candidates": 151200,
+      "low_confidence_frames": 20,
+      "target_vote_median_contact": 0.48490327246429216,
+      "target_match_max_f1391": 7.891835025475302e-07,
+      "contact_exposures": 13,
+      "physical_sources": 1
+    },
+    "independent_extraction": "PASS"
+  },
+  "chat_review": {
+    "file": "CHAT_REVIEW_SIM-VT-DETECTOR-DIAG-01_20261122T073507Z_f57910.zip",
+    "bytes": 917402,
+    "sha256": "287cbe29a36b3024c396f9e9b9c19db29cfdfedb30e0e0254a83e51567be8760",
+    "verified_member_count_including_manifest": 63,
+    "verified_payload_files": 62,
+    "manifest_file": "文件清单.csv",
+    "manifest_sha256": "f130cfb95b9b441cb5608352d164c774a8f3de531166f6c90ed2d84dbb6bcf18",
+    "payload_bytes": 2261336,
+    "source_readback_verified": true,
+    "scientific_recount": {
+      "frames": 24,
+      "exposure_forwards": 24,
+      "finite_candidates": 151200,
+      "low_confidence_frames": 20,
+      "target_vote_median_contact": 0.48490327246429216,
+      "target_match_max_f1391": 7.891835025475302e-07,
+      "contact_exposures": 13,
+      "physical_sources": 1
+    },
+    "independent_extraction": "PASS"
+  }
+}

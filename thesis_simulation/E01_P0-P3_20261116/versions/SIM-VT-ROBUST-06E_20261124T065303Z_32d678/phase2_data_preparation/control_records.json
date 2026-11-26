@@ -1,0 +1,75 @@
+{
+  "rows": [
+    {
+      "version": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508",
+      "counts": {
+        "raw/contact_attempt_001/tactile/r0_decisions.jsonl": 6747,
+        "raw/contact_attempt_001/decisions/stop_receipts.jsonl": 11
+      }
+    },
+    {
+      "version": "SIM-VT-M3-ONLINE-01_20261122T030453Z_7399a9",
+      "counts": {
+        "raw/contact_attempt_001/tactile/r0_decisions.jsonl": 6747,
+        "raw/contact_attempt_001/decisions/stop_receipts.jsonl": 11
+      }
+    },
+    {
+      "version": "SIM-VT-M3-INDEP-01_20261122T042025Z_e2d526",
+      "counts": {
+        "raw/contact_attempt_001/tactile/r0_decisions.jsonl": 6741,
+        "raw/contact_attempt_001/decisions/stop_receipts.jsonl": 11
+      }
+    },
+    {
+      "version": "SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877",
+      "counts": {
+        "raw/contact_attempt_001/tactile/r0_decisions.jsonl": 9490,
+        "raw/contact_attempt_001/decisions/stop_receipts.jsonl": 11
+      }
+    }
+  ],
+  "sources": [
+    {
+      "version": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508",
+      "file": "raw/contact_attempt_001/tactile/r0_decisions.jsonl",
+      "sha256": "4a6add3b0c845d1b586b4c1a3042b500e0212f808bbfcf3ee09bd6cc874a88d7"
+    },
+    {
+      "version": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508",
+      "file": "raw/contact_attempt_001/decisions/stop_receipts.jsonl",
+      "sha256": "679e266a688d7ab5db5ad1d42bcabc754f1525a8a9843f75428381704c797d2a"
+    },
+    {
+      "version": "SIM-VT-M3-ONLINE-01_20261122T030453Z_7399a9",
+      "file": "raw/contact_attempt_001/tactile/r0_decisions.jsonl",
+      "sha256": "396ec2b9cd6c6161ea3db27681d73e0318e888997e84a8aeb50cb590cf638a8b"
+    },
+    {
+      "version": "SIM-VT-M3-ONLINE-01_20261122T030453Z_7399a9",
+      "file": "raw/contact_attempt_001/decisions/stop_receipts.jsonl",
+      "sha256": "19132fd5d6c0ca977dad9412ce2195d19db0f9499333238612019423f93afa34"
+    },
+    {
+      "version": "SIM-VT-M3-INDEP-01_20261122T042025Z_e2d526",
+      "file": "raw/contact_attempt_001/tactile/r0_decisions.jsonl",
+      "sha256": "dbbc655efd377f18f9331feed3d6274013f08d9bbb67730f582a757b6cd2e051"
+    },
+    {
+      "version": "SIM-VT-M3-INDEP-01_20261122T042025Z_e2d526",
+      "file": "raw/contact_attempt_001/decisions/stop_receipts.jsonl",
+      "sha256": "1d7d262f7368e48be33f934ad63d28492306a408b1caf65fe6d19286be5973e5"
+    },
+    {
+      "version": "SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877",
+      "file": "raw/contact_attempt_001/tactile/r0_decisions.jsonl",
+      "sha256": "fff95d9062fe1c2162f6014ded4d760407f6e33c465a29be5148b4d15c821312"
+    },
+    {
+      "version": "SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877",
+      "file": "raw/contact_attempt_001/decisions/stop_receipts.jsonl",
+      "sha256": "a6d0984f6fccd73a6f7de07157c785a5297518d90ffc3b0e520946a79c57fea4"
+    }
+  ],
+  "historical_intervention": "CARTON_FIRST_CONTACT_INSPECTION_V1 only; neither original component guards nor shadow E04 represent assigned C0\u2013C4 trials"
+}

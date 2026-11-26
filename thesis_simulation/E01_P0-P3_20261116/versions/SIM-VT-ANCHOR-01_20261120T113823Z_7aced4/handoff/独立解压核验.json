@@ -1,0 +1,39 @@
+{
+  "status": "INDEPENDENT_EXTRACTION_AND_READBACK_PASS",
+  "zip_name": "Windows_手动交接_SIM-VT-ANCHOR-01_20261120T113823Z_7aced4.zip",
+  "zip_bytes": 18154803,
+  "zip_sha256": "583d205c8abc6d817a904d7560f2164538a6e457177135c742ba36563de37b2f",
+  "embedded_file_listing_sha256": "f8d2ba55e33d0d8a016016e1fe552e250a8350c18487ed4aa5eadcb5e0a3c7c6",
+  "payload_files_verified": 376,
+  "zip_members_including_listing": 377,
+  "utf8_bom": true,
+  "readback_matches_archived_evidence": true,
+  "archive_readback": {
+    "status": "ANCHOR_ARCHIVE_READBACK_PASS",
+    "p1_cases": 5,
+    "historical_positives_reproduced": 2,
+    "pilot02_negatives_reproduced": 3,
+    "p1_actual_status": {
+      "qualified_anchor": 2,
+      "no_detection": 3
+    },
+    "p2_candidates": [
+      {
+        "candidate_id": "candidate_01",
+        "status": "CANDIDATE_NOT_QUALIFIED"
+      },
+      {
+        "candidate_id": "candidate_02",
+        "status": "CANDIDATE_NOT_QUALIFIED"
+      },
+      {
+        "candidate_id": "candidate_03",
+        "status": "CANDIDATE_NOT_QUALIFIED"
+      }
+    ],
+    "physical_attempts": [],
+    "new_physical_steps": 0,
+    "new_integrations_during_audit": 0,
+    "new_inference_calls_during_audit": 0
+  }
+}

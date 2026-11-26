@@ -1,0 +1,502 @@
+{
+  "inputs": [
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/libmujoco.so.3.2.3",
+      "sha256": "78f5455cbcbc2b4c1452f09a096aaa1d79893d63bbeb0bad93f610ddde19d264"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-PREBUILD-03_20261125T052512Z_20c997/counter_integration/sdk_zero_only/receipt.json",
+      "sha256": "c0b07bd8673bcafd8d436320ed35c17649e4791a8aa81eb728eb47f1c1772f3a"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-PREBUILD-03_20261125T052512Z_20c997/counter_integration/consumed_inputs.json",
+      "sha256": "57ff51a8a500a87a9167c388f513aa3e1b4a164cbde73b0c7be6711640162b64"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06B_20261124T045009Z_1f3921/native_discrete_model/upstream_3.2.3/src/engine/engine_forward.c",
+      "sha256": "3fd61739f1101588cdc8ffdd5a03e9776c31abe346c7298f81a9232cc01398a6"
+    }
+  ],
+  "frozen_disassembly": [
+    {
+      "name": "mj_step",
+      "assembled_sha256": "a472d3b1e215263d28ac59aa52a338d9c2ebb20a44488dc56bbeb7520df6c570",
+      "indirect_count": 3,
+      "indirect_records": [
+        "184d57:\tff d0                \tcallq  *%rax",
+        "1850f8:\tff d0                \tcallq  *%rax",
+        "185160:\tff d0                \tcallq  *%rax"
+      ],
+      "direct_count": 23,
+      "selected_direct": [
+        "184f69:\te8 72 6b 27 00       \tcallq  3fbae0 <mj_forwardSkip@plt>",
+        "185077:\te8 64 6a 27 00       \tcallq  3fbae0 <mj_forwardSkip@plt>",
+        "1850b1:\te8 5a 6a 27 00       \tcallq  3fbb10 <mj_EulerSkip@plt>",
+        "1850cc:\te8 5f 6a 27 00       \tcallq  3fbb30 <mj_implicitSkip@plt>",
+        "1850ea:\te8 31 6a 27 00       \tcallq  3fbb20 <mj_RungeKutta@plt>"
+      ]
+    },
+    {
+      "name": "mj_step1",
+      "assembled_sha256": "dc381fd97a6265fccda7f313d1523648e3d93b22dcbc91848764fe6a51c30981",
+      "indirect_count": 3,
+      "indirect_records": [
+        "185213:\tff d0                \tcallq  *%rax",
+        "1853b2:\tff d0                \tcallq  *%rax",
+        "1853bd:\tff d0                \tcallq  *%rax"
+      ],
+      "direct_count": 12,
+      "selected_direct": []
+    },
+    {
+      "name": "mj_step2",
+      "assembled_sha256": "b5e15caa80296c6455d0a867bf84a9a6328cd864d5538f456b33285313f4bedc",
+      "indirect_count": 2,
+      "indirect_records": [
+        "1854f4:\tff d0                \tcallq  *%rax",
+        "185a0c:\tff d1                \tcallq  *%rcx"
+      ],
+      "direct_count": 13,
+      "selected_direct": [
+        "1859b7:\te8 24 61 27 00       \tcallq  3fbae0 <mj_forwardSkip@plt>",
+        "1859e8:\te8 43 61 27 00       \tcallq  3fbb30 <mj_implicitSkip@plt>",
+        "1859ef:\te8 1c 61 27 00       \tcallq  3fbb10 <mj_EulerSkip@plt>"
+      ]
+    },
+    {
+      "name": "mj_stepSkip",
+      "assembled_sha256": "5b12b181c62530755b0b8cb9ff2da4fd1800dac6f2305ee8310b30a7434e41b8",
+      "indirect_count": 3,
+      "indirect_records": [
+        "174b4b:\tff d0                \tcallq  *%rax",
+        "174c11:\tff d0                \tcallq  *%rax",
+        "174c79:\tff d0                \tcallq  *%rax"
+      ],
+      "direct_count": 16,
+      "selected_direct": [
+        "174b7a:\te8 61 6f 28 00       \tcallq  3fbae0 <mj_forwardSkip@plt>",
+        "174bc4:\te8 47 6f 28 00       \tcallq  3fbb10 <mj_EulerSkip@plt>",
+        "174be5:\te8 46 6f 28 00       \tcallq  3fbb30 <mj_implicitSkip@plt>",
+        "174c03:\te8 18 6f 28 00       \tcallq  3fbb20 <mj_RungeKutta@plt>"
+      ]
+    },
+    {
+      "name": "mj_Euler",
+      "assembled_sha256": "dc7f2d1c1fef7f18632e33439e886825bcc0e8d46d5e74cf2a330b08ad84aae8",
+      "indirect_count": 0,
+      "indirect_records": [],
+      "direct_count": 1,
+      "selected_direct": [
+        "182c32:\te9 d9 8e 27 00       \tjmpq   3fbb10 <mj_EulerSkip@plt>"
+      ]
+    },
+    {
+      "name": "mj_EulerSkip",
+      "assembled_sha256": "574b53c7b69e0af88d69423c2a9e0e253ed2f532e90d31c08f633712a8a6b211",
+      "indirect_count": 2,
+      "indirect_records": [
+        "18205b:\tff d0                \tcallq  *%rax",
+        "1823a0:\tff d0                \tcallq  *%rax"
+      ],
+      "direct_count": 18,
+      "selected_direct": [
+        "18238a:\te8 61 01 00 00       \tcallq  1824f0 <mj_advance>"
+      ]
+    },
+    {
+      "name": "mj_RungeKutta",
+      "assembled_sha256": "4a82f58d73d693eac9674bb454e2ef75cae23801ad694e66ff4f7b5e0f52fcdf",
+      "indirect_count": 4,
+      "indirect_records": [
+        "182d39:\tff d0                \tcallq  *%rax",
+        "182e92:\tff d0                \tcallq  *%rax",
+        "182ef8:\tff d0                \tcallq  *%rax",
+        "183d5f:\tff d0                \tcallq  *%rax"
+      ],
+      "direct_count": 38,
+      "selected_direct": [
+        "183929:\te8 b2 81 27 00       \tcallq  3fbae0 <mj_forwardSkip@plt>",
+        "183cbc:\te8 2f e8 ff ff       \tcallq  1824f0 <mj_advance>"
+      ]
+    },
+    {
+      "name": "mj_implicit",
+      "assembled_sha256": "f7e8de30cc2116f60aaaa3ce0edeefeaf20b7728c886855f23b73f57dfa485b3",
+      "indirect_count": 0,
+      "indirect_records": [],
+      "direct_count": 1,
+      "selected_direct": [
+        "184d12:\te9 19 6e 27 00       \tjmpq   3fbb30 <mj_implicitSkip@plt>"
+      ]
+    },
+    {
+      "name": "mj_implicitSkip",
+      "assembled_sha256": "24ce05c51a84d241d3ebf095f67c7ea4d063354d004b2e6e1b700528d3ad8a24",
+      "indirect_count": 3,
+      "indirect_records": [
+        "18442b:\tff d0                \tcallq  *%rax",
+        "1846fa:\tff d0                \tcallq  *%rax",
+        "184c35:\tff d0                \tcallq  *%rax"
+      ],
+      "direct_count": 28,
+      "selected_direct": [
+        "184c20:\te8 cb d8 ff ff       \tcallq  1824f0 <mj_advance>"
+      ]
+    },
+    {
+      "name": "mj_advance",
+      "assembled_sha256": "a9e02805a780f5dd1619a1532cdb59d19938cc5172bd83383bcff3b764e5ef7c",
+      "indirect_count": 2,
+      "indirect_records": [
+        "182a7f:\tff d0                \tcallq  *%rax",
+        "182c2a:\tff d0                \tcallq  *%rax"
+      ],
+      "direct_count": 12,
+      "selected_direct": []
+    },
+    {
+      "name": "mj_makeRawData",
+      "assembled_sha256": "943577cceec549d9ccf034b7d62e5da19fc35f29fd653d3f673e6dba7d9a7abb",
+      "indirect_count": 106,
+      "indirect_records": [
+        "1aeaf3:\tff d0                \tcallq  *%rax",
+        "1aeb5b:\tff d0                \tcallq  *%rax",
+        "1aeb7f:\tff d0                \tcallq  *%rax",
+        "1aeb9d:\tff d0                \tcallq  *%rax",
+        "1aec60:\tff d0                \tcallq  *%rax",
+        "1afb71:\tff d0                \tcallq  *%rax",
+        "1afb8f:\tff d0                \tcallq  *%rax",
+        "1afbef:\tff d0                \tcallq  *%rax",
+        "1afc21:\tff d0                \tcallq  *%rax",
+        "1afc56:\tff d0                \tcallq  *%rax",
+        "1afc8e:\tff d0                \tcallq  *%rax",
+        "1afcc6:\tff d0                \tcallq  *%rax",
+        "1afcfe:\tff d0                \tcallq  *%rax",
+        "1afd36:\tff d0                \tcallq  *%rax",
+        "1afd6e:\tff d0                \tcallq  *%rax",
+        "1afdcc:\tff d0                \tcallq  *%rax",
+        "1afe05:\tff d0                \tcallq  *%rax",
+        "1afe3e:\tff d0                \tcallq  *%rax",
+        "1afe81:\tff d0                \tcallq  *%rax",
+        "1afec9:\tff d0                \tcallq  *%rax",
+        "1aff0c:\tff d0                \tcallq  *%rax",
+        "1aff4f:\tff d0                \tcallq  *%rax",
+        "1aff92:\tff d0                \tcallq  *%rax",
+        "1affd5:\tff d0                \tcallq  *%rax",
+        "1b0018:\tff d0                \tcallq  *%rax",
+        "1b0094:\tff d0                \tcallq  *%rax",
+        "1b00d7:\tff d0                \tcallq  *%rax",
+        "1b011a:\tff d0                \tcallq  *%rax",
+        "1b015d:\tff d0                \tcallq  *%rax",
+        "1b01a0:\tff d0                \tcallq  *%rax",
+        "1b01e3:\tff d0                \tcallq  *%rax",
+        "1b0226:\tff d0                \tcallq  *%rax",
+        "1b0269:\tff d0                \tcallq  *%rax",
+        "1b02ac:\tff d0                \tcallq  *%rax",
+        "1b02ef:\tff d0                \tcallq  *%rax",
+        "1b0332:\tff d0                \tcallq  *%rax",
+        "1b0375:\tff d0                \tcallq  *%rax",
+        "1b03b8:\tff d0                \tcallq  *%rax",
+        "1b03fb:\tff d0                \tcallq  *%rax",
+        "1b043e:\tff d0                \tcallq  *%rax",
+        "1b0481:\tff d0                \tcallq  *%rax",
+        "1b04c4:\tff d0                \tcallq  *%rax",
+        "1b0507:\tff d0                \tcallq  *%rax",
+        "1b054a:\tff d0                \tcallq  *%rax",
+        "1b058d:\tff d0                \tcallq  *%rax",
+        "1b05d0:\tff d0                \tcallq  *%rax",
+        "1b0613:\tff d0                \tcallq  *%rax",
+        "1b0656:\tff d0                \tcallq  *%rax",
+        "1b0699:\tff d0                \tcallq  *%rax",
+        "1b06dc:\tff d0                \tcallq  *%rax",
+        "1b071f:\tff d0                \tcallq  *%rax",
+        "1b0762:\tff d0                \tcallq  *%rax",
+        "1b07a5:\tff d0                \tcallq  *%rax",
+        "1b07e8:\tff d0                \tcallq  *%rax",
+        "1b082b:\tff d0                \tcallq  *%rax",
+        "1b086e:\tff d0                \tcallq  *%rax",
+        "1b08b1:\tff d0                \tcallq  *%rax",
+        "1b08f4:\tff d0                \tcallq  *%rax",
+        "1b0937:\tff d0                \tcallq  *%rax",
+        "1b097a:\tff d0                \tcallq  *%rax",
+        "1b09bd:\tff d0                \tcallq  *%rax",
+        "1b0a00:\tff d0                \tcallq  *%rax",
+        "1b0a43:\tff d0                \tcallq  *%rax",
+        "1b0a86:\tff d0                \tcallq  *%rax",
+        "1b0ac9:\tff d0                \tcallq  *%rax",
+        "1b0b00:\tff d0                \tcallq  *%rax",
+        "1b0b24:\tff d0                \tcallq  *%rax",
+        "1b0b5b:\tff d0                \tcallq  *%rax",
+        "1b0b7b:\tff d0                \tcallq  *%rax",
+        "1b0bd1:\tff d0                \tcallq  *%rax",
+        "1b0c08:\tff d0                \tcallq  *%rax",
+        "1b0c3d:\tff d0                \tcallq  *%rax",
+        "1b0c6a:\tff d0                \tcallq  *%rax",
+        "1b0ca8:\tff d0                \tcallq  *%rax",
+        "1b0cd5:\tff d0                \tcallq  *%rax",
+        "1b0d02:\tff d0                \tcallq  *%rax",
+        "1b0d2f:\tff d0                \tcallq  *%rax",
+        "1b0d5c:\tff d0                \tcallq  *%rax",
+        "1b0d89:\tff d0                \tcallq  *%rax",
+        "1b0db6:\tff d0                \tcallq  *%rax",
+        "1b0de3:\tff d0                \tcallq  *%rax",
+        "1b0e10:\tff d0                \tcallq  *%rax",
+        "1b0e3d:\tff d0                \tcallq  *%rax",
+        "1b0e6a:\tff d0                \tcallq  *%rax",
+        "1b0e97:\tff d0                \tcallq  *%rax",
+        "1b0ec4:\tff d0                \tcallq  *%rax",
+        "1b0ef1:\tff d0                \tcallq  *%rax",
+        "1b0f1e:\tff d0                \tcallq  *%rax",
+        "1b0f4b:\tff d0                \tcallq  *%rax",
+        "1b0f78:\tff d0                \tcallq  *%rax",
+        "1b0fa5:\tff d0                \tcallq  *%rax",
+        "1b0fd2:\tff d0                \tcallq  *%rax",
+        "1b0fff:\tff d0                \tcallq  *%rax",
+        "1b102c:\tff d0                \tcallq  *%rax",
+        "1b1059:\tff d0                \tcallq  *%rax",
+        "1b1086:\tff d0                \tcallq  *%rax",
+        "1b10b3:\tff d0                \tcallq  *%rax",
+        "1b10e0:\tff d0                \tcallq  *%rax",
+        "1b110d:\tff d0                \tcallq  *%rax",
+        "1b113a:\tff d0                \tcallq  *%rax",
+        "1b1167:\tff d0                \tcallq  *%rax",
+        "1b1194:\tff d0                \tcallq  *%rax",
+        "1b11c1:\tff d0                \tcallq  *%rax",
+        "1b11ee:\tff d0                \tcallq  *%rax",
+        "1b1282:\tff d0                \tcallq  *%rax",
+        "1b14f1:\tff d0                \tcallq  *%rax"
+      ],
+      "direct_count": 123,
+      "selected_direct": []
+    },
+    {
+      "name": "mj_deleteData",
+      "assembled_sha256": "08546b383bf123fb07fec6f60f9fea3d2744f7970be50c5ac612d44a4c44ba7c",
+      "indirect_count": 4,
+      "indirect_records": [
+        "1b68d4:\tff d0                \tcallq  *%rax",
+        "1b693c:\tff d0                \tcallq  *%rax",
+        "1b6959:\tff d0                \tcallq  *%rax",
+        "1b699a:\tff e0                \tjmpq   *%rax"
+      ],
+      "direct_count": 4,
+      "selected_direct": []
+    },
+    {
+      "name": "mj_loadXML",
+      "assembled_sha256": "2a0a538b8019f5a5bea41cbceb27e80a4496bcc01ea5a4694c579808414d054c",
+      "indirect_count": 2,
+      "indirect_records": [
+        "313bb8:\tff 50 30             \tcallq  *0x30(%rax)",
+        "313be2:\tff 11                \tcallq  *(%rcx)"
+      ],
+      "direct_count": 3,
+      "selected_direct": []
+    },
+    {
+      "name": "mj_compile",
+      "assembled_sha256": "96e1002a20eab60d08e3ef3abe556e2fdd4e2f1f5ed4ac5004bb6d9c42ec0f08",
+      "indirect_count": 0,
+      "indirect_records": [],
+      "direct_count": 0,
+      "selected_direct": []
+    },
+    {
+      "name": "mj_loadModel",
+      "assembled_sha256": "3f4689c4b270187d8c121a844018da2b8cd9ef6f1a8d1abf8afc69fed6dcb2c5",
+      "indirect_count": 4,
+      "indirect_records": [
+        "31473f:\tff 50 10             \tcallq  *0x10(%rax)",
+        "314779:\tff d0                \tcallq  *%rax",
+        "314858:\tff d0                \tcallq  *%rax",
+        "314873:\tff d0                \tcallq  *%rax"
+      ],
+      "direct_count": 5,
+      "selected_direct": []
+    },
+    {
+      "name": "mj_parseXML",
+      "assembled_sha256": "bab13f5bb6cb63aa83bcd0d7bd3ed2c0b4b96a27f9476ddff286688a1c2b2829",
+      "indirect_count": 0,
+      "indirect_records": [],
+      "direct_count": 0,
+      "selected_direct": []
+    },
+    {
+      "name": "TryCompile_entry",
+      "assembled_sha256": "047722dd3efbe9982486d0f65ae7a3c69bc67d172f9a04a092f312358e62230e",
+      "indirect_count": 18,
+      "indirect_records": [
+        "2bcc8d:\tff 10                \tcallq  *(%rax)",
+        "2bd08d:\tff 10                \tcallq  *(%rax)",
+        "2bd46d:\tff 10                \tcallq  *(%rax)",
+        "2bd84d:\tff 10                \tcallq  *(%rax)",
+        "2bdfb4:\tff 50 20             \tcallq  *0x20(%rax)",
+        "2be074:\tff 50 20             \tcallq  *0x20(%rax)",
+        "2bf016:\tff 10                \tcallq  *(%rax)",
+        "2bf079:\tff 10                \tcallq  *(%rax)",
+        "2bf088:\tff 50 08             \tcallq  *0x8(%rax)",
+        "2bf0c2:\tff 10                \tcallq  *(%rax)",
+        "2bf0d1:\tff 50 08             \tcallq  *0x8(%rax)",
+        "2bf209:\tff 10                \tcallq  *(%rax)",
+        "2bf259:\tff 10                \tcallq  *(%rax)",
+        "2bf268:\tff 50 08             \tcallq  *0x8(%rax)",
+        "2c21c9:\tff 50 20             \tcallq  *0x20(%rax)",
+        "2c8388:\tff e0                \tjmpq   *%rax",
+        "2c9f5a:\tff d0                \tcallq  *%rax",
+        "2c9ff2:\tff d0                \tcallq  *%rax"
+      ],
+      "direct_count": 126,
+      "selected_direct": [
+        "2ceb6c:\te8 9f d1 12 00       \tcallq  3fbd10 <mj_makeRawData@plt>",
+        "2cf0b5:\te8 56 cc 12 00       \tcallq  3fbd10 <mj_makeRawData@plt>",
+        "2cf0cd:\te8 2e cc 12 00       \tcallq  3fbd00 <mj_initPlugin@plt>",
+        "2cf298:\te8 83 ca 12 00       \tcallq  3fbd20 <mj_deleteData@plt>",
+        "2cf4f9:\te8 22 c8 12 00       \tcallq  3fbd20 <mj_deleteData@plt>",
+        "2cf526:\te8 e5 c7 12 00       \tcallq  3fbd10 <mj_makeRawData@plt>",
+        "2cf542:\te8 b9 c7 12 00       \tcallq  3fbd00 <mj_initPlugin@plt>",
+        "2cf55f:\te8 6c c6 12 00       \tcallq  3fbbd0 <mj_step@plt>",
+        "2cf568:\te8 b3 c7 12 00       \tcallq  3fbd20 <mj_deleteData@plt>"
+      ]
+    },
+    {
+      "name": "mj_integratePos",
+      "assembled_sha256": "c25734976b7906131794d114b769358b4c2dcf00cf9921f12e34dc79fe7501d8",
+      "indirect_count": 0,
+      "indirect_records": [],
+      "direct_count": 1,
+      "selected_direct": []
+    },
+    {
+      "name": "mj_parseXMLString",
+      "assembled_sha256": "74c4afa9ebfe269a8436c8cbe0c8d9c1d9e0648b5b01475bb47d489f75de182b",
+      "indirect_count": 0,
+      "indirect_records": [],
+      "direct_count": 1,
+      "selected_direct": []
+    },
+    {
+      "name": "mj_forwardSkip",
+      "assembled_sha256": "f290f907935fcd2992c04715f160f35c9002c58dad0ef3dd989a29b712a60132",
+      "indirect_count": 3,
+      "indirect_records": [
+        "183dd9:\tff d0                \tcallq  *%rax",
+        "183e73:\tff d0                \tcallq  *%rax",
+        "184245:\tff d0                \tcallq  *%rax"
+      ],
+      "direct_count": 12,
+      "selected_direct": []
+    },
+    {
+      "name": "mj_loadPluginLibrary",
+      "assembled_sha256": "44c14773e30a617bf80a4622b08d2fc87d46a630c5e21db77af0b52b4e860a15",
+      "indirect_count": 0,
+      "indirect_records": [],
+      "direct_count": 1,
+      "selected_direct": [
+        "1bbd25:\te9 c6 02 24 00       \tjmpq   3fbff0 <dlopen@plt>"
+      ]
+    },
+    {
+      "name": "mj_loadAllPluginLibraries",
+      "assembled_sha256": "71351d204bd5b7373b1e4a6ad5ef2c3aed9ae75a55698f9a2d6d20acfa22b1e8",
+      "indirect_count": 1,
+      "indirect_records": [
+        "1bc21a:\tff 94 24 88 00 00 00 \tcallq  *0x88(%rsp)"
+      ],
+      "direct_count": 17,
+      "selected_direct": [
+        "1bc1b5:\te8 36 fe 23 00       \tcallq  3fbff0 <dlopen@plt>"
+      ]
+    },
+    {
+      "name": "mj_initPlugin",
+      "assembled_sha256": "beffd4a2d3accc46be6af840fe2316762d2253b60ed1d98da7233f624d20cb34",
+      "indirect_count": 5,
+      "indirect_records": [
+        "1ae773:\tff d0                \tcallq  *%rax",
+        "1ae846:\tff d0                \tcallq  *%rax",
+        "1ae86b:\tff d0                \tcallq  *%rax",
+        "1ae888:\tff d0                \tcallq  *%rax",
+        "1ae8b6:\tff d0                \tcallq  *%rax"
+      ],
+      "direct_count": 12,
+      "selected_direct": []
+    }
+  ],
+  "selected_relocations": [
+    "0000000000405a10  000000b800000006 R_X86_64_GLOB_DAT      000000000041b6b0 mjcb_passive + 0",
+    "0000000000405a18  0000010000000006 R_X86_64_GLOB_DAT      000000000041b6b8 mjcb_control + 0",
+    "0000000000405da0  0000016500000007 R_X86_64_JUMP_SLOT     0000000000174b10 mj_stepSkip + 0",
+    "0000000000405dd0  0000022500000007 R_X86_64_JUMP_SLOT     0000000000182020 mj_EulerSkip + 0",
+    "0000000000405dd8  000000e500000007 R_X86_64_JUMP_SLOT     0000000000182c40 mj_RungeKutta + 0",
+    "0000000000405de0  0000019600000007 R_X86_64_JUMP_SLOT     00000000001843f0 mj_implicitSkip + 0",
+    "0000000000405e30  000002bd00000007 R_X86_64_JUMP_SLOT     0000000000184d20 mj_step + 0",
+    "0000000000405e38  0000009f00000007 R_X86_64_JUMP_SLOT     00000000001851f0 mj_step1 + 0",
+    "0000000000405e40  000000a500000007 R_X86_64_JUMP_SLOT     00000000001854d0 mj_step2 + 0",
+    "0000000000406040  0000003700000007 R_X86_64_JUMP_SLOT     0000000000000000 dlopen@GLIBC_2.2.5 + 0",
+    "0000000000406518  0000008c00000007 R_X86_64_JUMP_SLOT     0000000000000000 dlsym@GLIBC_2.2.5 + 0"
+  ],
+  "engine_lines": [
+    {
+      "line": 745,
+      "text": "mj_integratePos(m, d->qpos, qvel ? qvel : d->qvel, m->opt.timestep);"
+    },
+    {
+      "line": 748,
+      "text": "d->time += m->opt.timestep;"
+    },
+    {
+      "line": 760,
+      "text": "plugin->advance(m, d, i);"
+    },
+    {
+      "line": 812,
+      "text": "mj_advance(m, d, d->act_dot, qacc, NULL);"
+    },
+    {
+      "line": 894,
+      "text": "mj_integratePos(m, X[i], dX, h);"
+    },
+    {
+      "line": 927,
+      "text": "mj_advance(m, d, dX+2*nv, dX+nv, dX);"
+    },
+    {
+      "line": 996,
+      "text": "mj_advance(m, d, d->act_dot, qacc, NULL);"
+    },
+    {
+      "line": 1042,
+      "text": "mjcb_control(m, d);"
+    },
+    {
+      "line": 1082,
+      "text": "mj_Euler(m, d);"
+    },
+    {
+      "line": 1086,
+      "text": "mj_RungeKutta(m, d, 4);"
+    },
+    {
+      "line": 1091,
+      "text": "mj_implicit(m, d);"
+    },
+    {
+      "line": 1115,
+      "text": "mjcb_control(m, d);"
+    },
+    {
+      "line": 1140,
+      "text": "mj_implicit(m, d);"
+    },
+    {
+      "line": 1142,
+      "text": "mj_Euler(m, d);"
+    }
+  ],
+  "historical_hits": [],
+  "current_dso_load": 0,
+  "current_registration": 0,
+  "current_model_calls": 0
+}

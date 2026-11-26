@@ -290,6 +290,7 @@ _DIRECT_NEAR_FIELD_TERMINAL_CODES = frozenset(
         'NEAR_FIELD_NO_HARD_SAFE_CANDIDATE',
         'NEAR_FIELD_SURFACE_VIEW_REQUIRED',
         'NEAR_FIELD_NO_REACHABLE_CANDIDATE',
+        'NEAR_FIELD_MOVEIT_CHECK_INCOMPLETE',
         'NEAR_FIELD_STABLE_RECHECK_REJECTED',
         'NEAR_FIELD_STABLE_RECHECK_INCOMPLETE',
         'NEAR_FIELD_NO_PATH_CANDIDATE',
@@ -3981,6 +3982,11 @@ class GraspTaskNode:
         if (getattr(plan, 'model_choice', '') != 'unknown_tabletop'
                 or _plan_phase(plan) != _CONTACT_EXECUTION_PLAN):
             return True
+        from alicia_flexible_grasp.vision.regular_box_inference import box_model_validation_scope
+        with box_model_validation_scope():
+            return self._validate_contact_aperture_sample(plan, gcfg, pose_index, label)
+
+    def _validate_contact_aperture_sample(self, plan, gcfg, pose_index, label):
         report = dict(ok=False, code='MEASURED_APERTURE_EVIDENCE_INVALID',
             reason='', plan_id=str(plan.plan_id), stage_label=str(label),
             stage_reference_pose_index=pose_index, physical_grip_verified=False,

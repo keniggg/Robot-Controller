@@ -1,0 +1,107 @@
+[
+  {
+    "state": "source_actual",
+    "world": {
+      "m": 0.0779029593709689,
+      "a": "Link8",
+      "b": "carton_work_support"
+    },
+    "self": {
+      "m": 0.11130532058133553,
+      "a": "Link1",
+      "b": "Link4"
+    },
+    "unit": "m",
+    "q8_f64le_sha256": "73aeb14710df3e1a7a8dfedd2ef71871558fbc7c47435710b1e10eee87d54d83"
+  },
+  {
+    "state": "A_N",
+    "world": {
+      "m": 0.01106039151203653,
+      "a": "Link8",
+      "b": "diagnostic_target"
+    },
+    "self": {
+      "m": 0.19537681216636169,
+      "a": "Link5",
+      "b": "Link2"
+    },
+    "unit": "m",
+    "q8_f64le_sha256": "056e54a39425cb5bb8f229f4a9ca1e4cf2a14d596109be505cc4caae4f6e8be0"
+  },
+  {
+    "state": "A_S",
+    "world": {
+      "m": 0.011060834631249775,
+      "a": "Link8",
+      "b": "diagnostic_target"
+    },
+    "self": {
+      "m": 0.19537681216636169,
+      "a": "Link5",
+      "b": "Link2"
+    },
+    "unit": "m",
+    "q8_f64le_sha256": "d5e62e209324bf124a35387cbafbd7e35d3eb47ae2ba3e154494d8f11ef40022"
+  },
+  {
+    "state": "W_N",
+    "world": {
+      "m": 0.05663025916557235,
+      "a": "Link7",
+      "b": "diagnostic_target"
+    },
+    "self": {
+      "m": 0.19536058538400386,
+      "a": "Link5",
+      "b": "Link2"
+    },
+    "unit": "m",
+    "q8_f64le_sha256": "1d77ff3c0f04491555f9e49fc78a15eb863a29d157143fe9c00fdb6cdf37cc21"
+  },
+  {
+    "state": "W_S",
+    "world": {
+      "m": 0.056630313942747826,
+      "a": "Link7",
+      "b": "diagnostic_target"
+    },
+    "self": {
+      "m": 0.19536058538400386,
+      "a": "Link5",
+      "b": "Link2"
+    },
+    "unit": "m",
+    "q8_f64le_sha256": "0b27d9283c567da677236daaf7c22eadae4eebd4a3458f6cd56ca77668790578"
+  },
+  {
+    "state": "B_N",
+    "world": {
+      "m": 0.011522530617187008,
+      "a": "Link8",
+      "b": "diagnostic_target"
+    },
+    "self": {
+      "m": 0.195394755490817,
+      "a": "Link5",
+      "b": "Link2"
+    },
+    "unit": "m",
+    "q8_f64le_sha256": "2051213bfaad5876133d1a089b9bf6d959ae55abd7af5336ecbb4ce16f829ef1"
+  },
+  {
+    "state": "B_S",
+    "world": {
+      "m": 0.011522581404699708,
+      "a": "Link8",
+      "b": "diagnostic_target"
+    },
+    "self": {
+      "m": 0.195394755490817,
+      "a": "Link5",
+      "b": "Link2"
+    },
+    "unit": "m",
+    "q8_f64le_sha256": "c01d86fa64d53ca05877480c84b631f066e9d6e18281a71d4d8eabdfb4587c2e"
+  }
+]

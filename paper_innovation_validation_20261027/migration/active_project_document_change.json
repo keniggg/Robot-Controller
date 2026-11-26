@@ -1,0 +1,7 @@
+{
+  "path": "/home/zhuyupei/alicia_wa_full/AGENTS.md",
+  "before_sha256": "ba11b3f058a1347ea14ed15dd1e1b0cb8b72651d17b01a5f24a8dc8b2cda1f9d",
+  "after_sha256": "8b942a51ed33d93c82e67212dbe82b534b49ec58c831dded65bfefc1ca316839",
+  "only_policy_document_changed": true,
+  "no_executable_logic_changed": true
+}

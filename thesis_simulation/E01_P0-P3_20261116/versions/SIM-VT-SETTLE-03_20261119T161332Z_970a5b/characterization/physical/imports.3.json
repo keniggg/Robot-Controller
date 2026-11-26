@@ -1,0 +1,1096 @@
+{
+  "schema": 1,
+  "pid": 3,
+  "complete": true,
+  "sources": [
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-SETTLE-03_20261119T161332Z_970a5b/characterization/physical/bootstrap/handoff_import_audit.py",
+      "sha256": "e4d52d386730625fe803c4329eee03778fbd265d5b8c49ae2380383b20df658f",
+      "category": "runner_bootstrap",
+      "label": "audit_plugin",
+      "pid": 3,
+      "expected_sha256": "e4d52d386730625fe803c4329eee03778fbd265d5b8c49ae2380383b20df658f"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-SETTLE-03_20261119T161332Z_970a5b/characterization/physical/bootstrap/sitecustomize.py",
+      "sha256": "5d59685f14402994e28892f29733a22f98ac2598ef583bcfb3d7765b9592bbf9",
+      "category": "runner_bootstrap",
+      "label": "offline_guard",
+      "pid": 3,
+      "expected_sha256": "5d59685f14402994e28892f29733a22f98ac2598ef583bcfb3d7765b9592bbf9"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/child_bootstrap.py",
+      "sha256": "bdc98c4467dcd76af6c54ecf89c0fca839aabe7b1ca97def0b62f3b3c8be8a6c",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "bdc98c4467dcd76af6c54ecf89c0fca839aabe7b1ca97def0b62f3b3c8be8a6c"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/__init__.py",
+      "sha256": "0cfad071e6e1f134ea4b6e270006de1d6ce6568ea4f14f93f558798fcfbdc074",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "0cfad071e6e1f134ea4b6e270006de1d6ce6568ea4f14f93f558798fcfbdc074"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-SETTLE-03_20261119T161332Z_970a5b/source/worktree/simulation_validation/a_physics_worker.py",
+      "sha256": "826a8a732373a64829680e6add78fa60f004f52e6d741c6c976e40f53083579a",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "826a8a732373a64829680e6add78fa60f004f52e6d741c6c976e40f53083579a"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/a_dynamic_model.py",
+      "sha256": "39f98b3754a9b0caf0c4735b852f99c3235e1fe3de1684aacb78015089b9848c",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "39f98b3754a9b0caf0c4735b852f99c3235e1fe3de1684aacb78015089b9848c"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/evidence.py",
+      "sha256": "ed1fc2dadc7e7051f6fd46395406141ab01a692a3c8c64dec884a5731a297171",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "ed1fc2dadc7e7051f6fd46395406141ab01a692a3c8c64dec884a5731a297171"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/a_model_semantics.py",
+      "sha256": "7708fb633f5923af9e673ca09624b3abc786fa2cde8b2031feaf08c1c5dcbfd9",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "7708fb633f5923af9e673ca09624b3abc786fa2cde8b2031feaf08c1c5dcbfd9"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/experiment_capture.py",
+      "sha256": "8bd828526326e20b7661a7a5e4fc1a603823cf5fe7ab40b2938561b3009d3814",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "8bd828526326e20b7661a7a5e4fc1a603823cf5fe7ab40b2938561b3009d3814"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/visual_capture.py",
+      "sha256": "5bbffe3ecc86142f509b4e5776b9fc9e91ee361f8d6289d84203aaea9a5ff5c3",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "5bbffe3ecc86142f509b4e5776b9fc9e91ee361f8d6289d84203aaea9a5ff5c3"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/experiment_runner.py",
+      "sha256": "3bd8ab30793e3218b2f02159711909200824279481c86f64b84be007727a9b4c",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "3bd8ab30793e3218b2f02159711909200824279481c86f64b84be007727a9b4c"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-SETTLE-03_20261119T161332Z_970a5b/source/worktree/simulation_validation/isolation.py",
+      "sha256": "e786176e61774f07a04a848fa0a2c3989df887088b84ba029588f98b9c85af87",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "e786176e61774f07a04a848fa0a2c3989df887088b84ba029588f98b9c85af87"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/publication.py",
+      "sha256": "bcf4cf2868bfe9a191efe972b0fe631bf2647c6adab69553a8f0e7daba12bff2",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "bcf4cf2868bfe9a191efe972b0fe631bf2647c6adab69553a8f0e7daba12bff2"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/source_motion_budget.py",
+      "sha256": "e6689609bfd0c725e76e03ec3ad0b8cccf3efac02cc1648047b68bcff47380e0",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "e6689609bfd0c725e76e03ec3ad0b8cccf3efac02cc1648047b68bcff47380e0"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/finalization_watchdog.py",
+      "sha256": "06fa573ecbf8c490f4825a3d0037ade4a6a6baff5353c23f6c0b9bfbbb27576d",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "06fa573ecbf8c490f4825a3d0037ade4a6a6baff5353c23f6c0b9bfbbb27576d"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-FIXTURE-02_20261119T095348Z_f41a80/source/worktree/simulation_validation/research_carton_scene.py",
+      "sha256": "82a54a6a7853a7be36e6adc28aa8958d1bc3459b5d315f1c33f72a62f95db193",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "82a54a6a7853a7be36e6adc28aa8958d1bc3459b5d315f1c33f72a62f95db193"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-FIXTURE-02_20261119T095348Z_f41a80/source/worktree/simulation_validation/research_fixed_fixture.py",
+      "sha256": "184c6e96d1cb14ad1ed35110d466bdac180239a33d5e515cd1ec2c1a043a736f",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "184c6e96d1cb14ad1ed35110d466bdac180239a33d5e515cd1ec2c1a043a736f"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-SETTLE-03_20261119T161332Z_970a5b/source/worktree/simulation_validation/research_carton_settling.py",
+      "sha256": "24ebcb6d742466ab3dcced29d080d3604fbd1d256b5000ef1ef4c645684b3175",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "24ebcb6d742466ab3dcced29d080d3604fbd1d256b5000ef1ef4c645684b3175"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/closure_finger_tracking.py",
+      "sha256": "384c2fb81a9ef2e51e29c4e60072a292947128c9c19a54542aa693a673ad37f1",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "384c2fb81a9ef2e51e29c4e60072a292947128c9c19a54542aa693a673ad37f1"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/closure_endpoint_handoff.py",
+      "sha256": "cfdd5be98b41888935a9ff0578759dd6b607ff2fa3672719411fe03638dc9055",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "cfdd5be98b41888935a9ff0578759dd6b607ff2fa3672719411fe03638dc9055"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/transport.py",
+      "sha256": "34e247a1aed41ecb6ee6e2d005b61d74ca1aad4509ec83e5aaa70020406f1853",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "34e247a1aed41ecb6ee6e2d005b61d74ca1aad4509ec83e5aaa70020406f1853"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/completion_source_poll.py",
+      "sha256": "56cdcac976d223724fedcc938cc9a59a91ecde931724d415117a72569a5d5232",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "56cdcac976d223724fedcc938cc9a59a91ecde931724d415117a72569a5d5232"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/frozen_collision_replay.py",
+      "sha256": "5e127d48be44c2a997c3e32254b7011803849b1cccf96e17a46a3f6824abfeb5",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "5e127d48be44c2a997c3e32254b7011803849b1cccf96e17a46a3f6824abfeb5"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/observation_replay.py",
+      "sha256": "9687950b08e14458406a4d4c1e6872ecfa3df56cdb8ee9c1556bd7e607ce112f",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "9687950b08e14458406a4d4c1e6872ecfa3df56cdb8ee9c1556bd7e607ce112f"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/catalog.py",
+      "sha256": "ed421fc79c5d01e52164b1e3c99ff0f1e6bdadde7893d53d461481d60c40a1ea",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "ed421fc79c5d01e52164b1e3c99ff0f1e6bdadde7893d53d461481d60c40a1ea"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/graph_process.py",
+      "sha256": "ad672f578ce70f784bc25eda369415e6a7802bf52327c05f3693caa92c544f4b",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "ad672f578ce70f784bc25eda369415e6a7802bf52327c05f3693caa92c544f4b"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/node_pipe.py",
+      "sha256": "6a57e87cbe6f2d3fd905e753a08b261894bc7ad5387f2c729e06930ad9b38a1e",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "6a57e87cbe6f2d3fd905e753a08b261894bc7ad5387f2c729e06930ad9b38a1e"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/unknown_packet.py",
+      "sha256": "cb8bada8866e67cfd0910d41067531bdb38298f99a5ffc571e8bf4e7f1e5f6ac",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "cb8bada8866e67cfd0910d41067531bdb38298f99a5ffc571e8bf4e7f1e5f6ac"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/graph_thread_schedule.py",
+      "sha256": "311b068e480cb011fd8bcea0664f4d2d263825294af11c2de0a55b27d87eb834",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "311b068e480cb011fd8bcea0664f4d2d263825294af11c2de0a55b27d87eb834"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/actuation_response_candidate.py",
+      "sha256": "f288acbaf50aa00498fe1f0bb3ad0b5479de2fdeab1fd765caa70c889c81d155",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "f288acbaf50aa00498fe1f0bb3ad0b5479de2fdeab1fd765caa70c889c81d155"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/reference_write_barrier.py",
+      "sha256": "f188201108e43dba0388a183ec90ef3a14b0ce41945deed385a5ae2324c54cf5",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "f188201108e43dba0388a183ec90ef3a14b0ce41945deed385a5ae2324c54cf5"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/arm_write_barrier_candidate.py",
+      "sha256": "85dad96fb9bc48b00f5fa7b7c63a586c86070a2499ff9648e6f41864bfe13812",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "85dad96fb9bc48b00f5fa7b7c63a586c86070a2499ff9648e6f41864bfe13812"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/quiesce_idle_drain_candidate.py",
+      "sha256": "c5cb709eb22da87e1ef6f7b1e23f91e5ae71da01d1e002b2a64780e21fb47375",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "c5cb709eb22da87e1ef6f7b1e23f91e5ae71da01d1e002b2a64780e21fb47375"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/contact_linear_tolerance_candidate.py",
+      "sha256": "0cb255ff97e0bb7068dbf477116952648fc035873c275997dc3fee9e1196e3c7",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "0cb255ff97e0bb7068dbf477116952648fc035873c275997dc3fee9e1196e3c7"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/post_commit_stationary_candidate.py",
+      "sha256": "e903f6dbddab1a3a11eab0978e371cb21c7ec39309c05fb09641edce77f90fae",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "e903f6dbddab1a3a11eab0978e371cb21c7ec39309c05fb09641edce77f90fae"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/contact_geometry_baseline_candidate.py",
+      "sha256": "0a82c4098f086152675cddd232ee5a2a77015bbefd05929e93022018f3b95d79",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "0a82c4098f086152675cddd232ee5a2a77015bbefd05929e93022018f3b95d79"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/idle_planning_schedule.py",
+      "sha256": "c3c327e86d113afa3eca1fc7a39e87c4a09b79348c748944ba4c8155fdd4111b",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "c3c327e86d113afa3eca1fc7a39e87c4a09b79348c748944ba4c8155fdd4111b"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/virtual_rgbd.py",
+      "sha256": "a9175943744f3e9294cef65c779681c4ef7e4dc3b0077c7a08177941b4f7e6e0",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "a9175943744f3e9294cef65c779681c4ef7e4dc3b0077c7a08177941b4f7e6e0"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/regular_box_scenarios.py",
+      "sha256": "9b1b9556e3be4a7e7c11ff84789f1cffa3132fee514858d49f97e180bbb7661b",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "9b1b9556e3be4a7e7c11ff84789f1cffa3132fee514858d49f97e180bbb7661b"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/__init__.py",
+      "sha256": "2e7b930b5a75907bfe5fee8a38f51d6ade236bad1ae8898f47f889be1dcfab32",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "2e7b930b5a75907bfe5fee8a38f51d6ade236bad1ae8898f47f889be1dcfab32"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/_callbacks.cpython-38-x86_64-linux-gnu.so",
+      "sha256": "e15418293887c3776d74ec360c128ca31b40f7f86d8b3a52dd7acd75b6bcd392",
+      "category": "project",
+      "label": "import:mujoco._callbacks",
+      "pid": 3,
+      "expected_sha256": "e15418293887c3776d74ec360c128ca31b40f7f86d8b3a52dd7acd75b6bcd392"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/_constants.cpython-38-x86_64-linux-gnu.so",
+      "sha256": "07442c844314a98745352d394c9c7f7f7b056bf27cde38e19e362ef4495d5d7a",
+      "category": "project",
+      "label": "import:mujoco._constants",
+      "pid": 3,
+      "expected_sha256": "07442c844314a98745352d394c9c7f7f7b056bf27cde38e19e362ef4495d5d7a"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/_enums.cpython-38-x86_64-linux-gnu.so",
+      "sha256": "752ff92f65f0d6f47bcce81137e2e596ebcda36a5214450da0461cfbadeba80e",
+      "category": "project",
+      "label": "import:mujoco._enums",
+      "pid": 3,
+      "expected_sha256": "752ff92f65f0d6f47bcce81137e2e596ebcda36a5214450da0461cfbadeba80e"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/_errors.cpython-38-x86_64-linux-gnu.so",
+      "sha256": "2b6627b4db1b8ade8469568bda0c51e4d9a74a04652a5aa30a74637531b26b12",
+      "category": "project",
+      "label": "import:mujoco._errors",
+      "pid": 3,
+      "expected_sha256": "2b6627b4db1b8ade8469568bda0c51e4d9a74a04652a5aa30a74637531b26b12"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/_functions.cpython-38-x86_64-linux-gnu.so",
+      "sha256": "e0a7b9697c255fec3c35796b5fe50d8522a5c9e9f34a57e1425a24b3ab7ab24f",
+      "category": "project",
+      "label": "import:mujoco._functions",
+      "pid": 3,
+      "expected_sha256": "e0a7b9697c255fec3c35796b5fe50d8522a5c9e9f34a57e1425a24b3ab7ab24f"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/_structs.cpython-38-x86_64-linux-gnu.so",
+      "sha256": "d5bd9ab526406ddd3b3b5f9c2c403ef95af5f7804df98986b94886d1dd25a3de",
+      "category": "project",
+      "label": "import:mujoco._structs",
+      "pid": 3,
+      "expected_sha256": "d5bd9ab526406ddd3b3b5f9c2c403ef95af5f7804df98986b94886d1dd25a3de"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/_render.cpython-38-x86_64-linux-gnu.so",
+      "sha256": "e56d98d5d7775d97569baadc17848a32147202757a00fc4d465cf187c9908da2",
+      "category": "project",
+      "label": "import:mujoco._render",
+      "pid": 3,
+      "expected_sha256": "e56d98d5d7775d97569baadc17848a32147202757a00fc4d465cf187c9908da2"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/_specs.cpython-38-x86_64-linux-gnu.so",
+      "sha256": "d30f43983d0c1e837f2d71f556793b1bea44c01b6c6a3e5e4530e0933b7bbbb5",
+      "category": "project",
+      "label": "import:mujoco._specs",
+      "pid": 3,
+      "expected_sha256": "d30f43983d0c1e837f2d71f556793b1bea44c01b6c6a3e5e4530e0933b7bbbb5"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/gl_context.py",
+      "sha256": "a3cac3b6d582c149a93e95e4742c7fd4ad2083d31a329ee5b675e59e5377ff75",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "a3cac3b6d582c149a93e95e4742c7fd4ad2083d31a329ee5b675e59e5377ff75"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/egl/__init__.py",
+      "sha256": "4af9efea8293a2b1eb7e5a18d67a5b3d55c705ba0962c1a3cef631c415951500",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "4af9efea8293a2b1eb7e5a18d67a5b3d55c705ba0962c1a3cef631c415951500"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/egl/egl_ext.py",
+      "sha256": "d3d261c51070482ca749efe14ccb5deb56c6abaf180092f20c8b954a6fa7ed05",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "d3d261c51070482ca749efe14ccb5deb56c6abaf180092f20c8b954a6fa7ed05"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/vendor/pyopengl_3_1_7/OpenGL/__init__.py",
+      "sha256": "4dfac2baa7507f5c7495c00a04a3c8af06572a4128c1dff4402e9a2e717c8155",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "4dfac2baa7507f5c7495c00a04a3c8af06572a4128c1dff4402e9a2e717c8155"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/vendor/pyopengl_3_1_7/OpenGL/version.py",
+      "sha256": "7049ca540a381e36edb8fb8737bc0c1e4ea08d7e3d5a2dcecc02e7539d138b52",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "7049ca540a381e36edb8fb8737bc0c1e4ea08d7e3d5a2dcecc02e7539d138b52"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/vendor/pyopengl_3_1_7/OpenGL/plugins.py",
+      "sha256": "a027253cfc0656512354026617f4ca595376186b45a93eaa95b4734d9dd75e2a",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "a027253cfc0656512354026617f4ca595376186b45a93eaa95b4734d9dd75e2a"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/vendor/pyopengl_3_1_7/OpenGL/platform/__init__.py",
+      "sha256": "bd6aa9b5970c1d4160edaa415ebb2c6d8b279b48919d0f60f98ea73a73259535",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "bd6aa9b5970c1d4160edaa415ebb2c6d8b279b48919d0f60f98ea73a73259535"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/vendor/pyopengl_3_1_7/OpenGL/_configflags.py",
+      "sha256": "f841b8f607a583ef8970e71399db41a54f4193f5f6fe8aafead0d653f4a3f927",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "f841b8f607a583ef8970e71399db41a54f4193f5f6fe8aafead0d653f4a3f927"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/vendor/pyopengl_3_1_7/OpenGL/platform/egl.py",
+      "sha256": "30fe865509eabc025944f75dc5ba275c936a8c153ed28ca89e6ccce2195f2638",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "30fe865509eabc025944f75dc5ba275c936a8c153ed28ca89e6ccce2195f2638"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/vendor/pyopengl_3_1_7/OpenGL/platform/baseplatform.py",
+      "sha256": "81f494859adcc199507f5d7d3497ee4ced2dc4639b06506cb7148ef1333dd0ef",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "81f494859adcc199507f5d7d3497ee4ced2dc4639b06506cb7148ef1333dd0ef"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/vendor/pyopengl_3_1_7/OpenGL/platform/ctypesloader.py",
+      "sha256": "e01b523a054b7222ec062ec7eced097b659d6fcfb32ed340292d9e139b8b74b3",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "e01b523a054b7222ec062ec7eced097b659d6fcfb32ed340292d9e139b8b74b3"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/vendor/pyopengl_3_1_7/OpenGL/_bytes.py",
+      "sha256": "fbb127f36627d09c5906bf1177eb60461212ce4d34fef3605c9fd0afb4504864",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "fbb127f36627d09c5906bf1177eb60461212ce4d34fef3605c9fd0afb4504864"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/vendor/pyopengl_3_1_7/OpenGL/logs.py",
+      "sha256": "e37a4e66674e15e122b7a2dbd1a4629d1372d1664c89ed3f58c7b95efe317673",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "e37a4e66674e15e122b7a2dbd1a4629d1372d1664c89ed3f58c7b95efe317673"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/vendor/pyopengl_3_1_7/OpenGL/EGL/__init__.py",
+      "sha256": "13979115c0873667997e8ba58b985dca3f4f3bb3f5b68c89ce58f4e5505ad7fd",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "13979115c0873667997e8ba58b985dca3f4f3bb3f5b68c89ce58f4e5505ad7fd"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/vendor/pyopengl_3_1_7/OpenGL/raw/__init__.py",
+      "sha256": "5fb4cebcb258521da4c6e4a57af659b150e3fca86d520bd880eac905f894e872",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "5fb4cebcb258521da4c6e4a57af659b150e3fca86d520bd880eac905f894e872"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/vendor/pyopengl_3_1_7/OpenGL/raw/EGL/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/vendor/pyopengl_3_1_7/OpenGL/raw/EGL/_types.py",
+      "sha256": "1d34ad822ab938a2e40f57869990f53186d83f20b1643894a88230dde442cb02",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "1d34ad822ab938a2e40f57869990f53186d83f20b1643894a88230dde442cb02"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/vendor/pyopengl_3_1_7/OpenGL/_opaque.py",
+      "sha256": "8faf9a2ee62d118a0151090ed54be4c8a6c114211afe11608d1ec5e65dc65d6b",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "8faf9a2ee62d118a0151090ed54be4c8a6c114211afe11608d1ec5e65dc65d6b"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/vendor/pyopengl_3_1_7/OpenGL/extensions.py",
+      "sha256": "a388e5db344839ec0e6efa0302c8c2194164be2575e9dace976f760c65147525",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "a388e5db344839ec0e6efa0302c8c2194164be2575e9dace976f760c65147525"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/vendor/pyopengl_3_1_7/OpenGL/latebind.py",
+      "sha256": "9109a7f579d5f31d0d58eba7dc2266a4bb764c96123c3b1717da2547ebc23805",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "9109a7f579d5f31d0d58eba7dc2266a4bb764c96123c3b1717da2547ebc23805"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/vendor/pyopengl_3_1_7/OpenGL/acceleratesupport.py",
+      "sha256": "5e080f8434eb07fec1d17f6a6d48633fd3db1efd0171933272018da468613a87",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "5e080f8434eb07fec1d17f6a6d48633fd3db1efd0171933272018da468613a87"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/vendor/pyopengl_3_1_7/OpenGL/raw/EGL/_errors.py",
+      "sha256": "b01663508203260fbeb77712a68188c54afb74d1bb30a35712b655402f1c7e8f",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "b01663508203260fbeb77712a68188c54afb74d1bb30a35712b655402f1c7e8f"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/vendor/pyopengl_3_1_7/OpenGL/error.py",
+      "sha256": "409e1416a583409dbe99fcb78fce96e6ed0fcdfd82fa3492345692efd8e81e86",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "409e1416a583409dbe99fcb78fce96e6ed0fcdfd82fa3492345692efd8e81e86"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/vendor/pyopengl_3_1_7/OpenGL/EGL/VERSION/__init__.py",
+      "sha256": "ad757f7855bf10383bc24653d0d445aac58e02f278331a8ad32ef27cefb1204b",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "ad757f7855bf10383bc24653d0d445aac58e02f278331a8ad32ef27cefb1204b"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/vendor/pyopengl_3_1_7/OpenGL/EGL/VERSION/EGL_1_0.py",
+      "sha256": "a801383ddae9925a4b8ef93c70fb493d9472a154f6b4fb1e49620ae681be9a6a",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "a801383ddae9925a4b8ef93c70fb493d9472a154f6b4fb1e49620ae681be9a6a"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/vendor/pyopengl_3_1_7/OpenGL/constant.py",
+      "sha256": "2f68d680cbba423345db272fcb7ee4f60711797ba94d8efd8128a938daf3cd2d",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "2f68d680cbba423345db272fcb7ee4f60711797ba94d8efd8128a938daf3cd2d"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/vendor/pyopengl_3_1_7/OpenGL/arrays/__init__.py",
+      "sha256": "67f3f068a5c280f6c88b4d96043484e563bb5075c63dd5b3dc712863eef92cdd",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "67f3f068a5c280f6c88b4d96043484e563bb5075c63dd5b3dc712863eef92cdd"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/vendor/pyopengl_3_1_7/OpenGL/arrays/arraydatatype.py",
+      "sha256": "b101de94b04b53854f359a381004315af7dca033d27deb152ac6ca96fa47c77f",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "b101de94b04b53854f359a381004315af7dca033d27deb152ac6ca96fa47c77f"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/vendor/pyopengl_3_1_7/OpenGL/raw/GL/__init__.py",
+      "sha256": "941f78cafd4c6589a069a57c7ef0e43a4efda7031a77057818a86cebc2ef253e",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "941f78cafd4c6589a069a57c7ef0e43a4efda7031a77057818a86cebc2ef253e"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/vendor/pyopengl_3_1_7/OpenGL/raw/GL/_types.py",
+      "sha256": "6bd3610ec1a90da1907512644018cdd88708adbbb526dba945c82be208e2af97",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "6bd3610ec1a90da1907512644018cdd88708adbbb526dba945c82be208e2af97"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/vendor/pyopengl_3_1_7/OpenGL/arrays/formathandler.py",
+      "sha256": "b7d15412465406b24f0a75b49c8fe36ad76547803eb92a7a5ab0943ae6848b91",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "b7d15412465406b24f0a75b49c8fe36ad76547803eb92a7a5ab0943ae6848b91"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/vendor/pyopengl_3_1_7/OpenGL/arrays/_arrayconstants.py",
+      "sha256": "e6c3bedd5f09e69314764db2ebac96042beed23a27c89de9f2e4ecff04f8c2f0",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "e6c3bedd5f09e69314764db2ebac96042beed23a27c89de9f2e4ecff04f8c2f0"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/vendor/pyopengl_3_1_7/OpenGL/arrays/arrayhelpers.py",
+      "sha256": "dccb7da09ceaa1f66dbea0539eda69edb67fd500f6783695a67fdcc91a809d88",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "dccb7da09ceaa1f66dbea0539eda69edb67fd500f6783695a67fdcc91a809d88"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/vendor/pyopengl_3_1_7/OpenGL/contextdata.py",
+      "sha256": "123b3f765403723cce9daadaba54e1b033e1bd75f8a6b94c798e0a65a375b358",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "123b3f765403723cce9daadaba54e1b033e1bd75f8a6b94c798e0a65a375b358"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/vendor/pyopengl_3_1_7/OpenGL/converters.py",
+      "sha256": "1f7851a07bcf3dd6f094fccfdf85451db7835138fe1313f5e4f7f6a9ac5d48d8",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "1f7851a07bcf3dd6f094fccfdf85451db7835138fe1313f5e4f7f6a9ac5d48d8"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/vendor/pyopengl_3_1_7/OpenGL/_null.py",
+      "sha256": "528781890d78039fdb5ea40fcd316aae37a1514314f95045652477c70fb4d8c2",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "528781890d78039fdb5ea40fcd316aae37a1514314f95045652477c70fb4d8c2"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/vendor/pyopengl_3_1_7/OpenGL/wrapper.py",
+      "sha256": "7c79533a37f150e5558f0cedf747f347c93040b56fb7d0632118cfa508ee5d44",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "7c79533a37f150e5558f0cedf747f347c93040b56fb7d0632118cfa508ee5d44"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/vendor/pyopengl_3_1_7/OpenGL/raw/EGL/_glgets.py",
+      "sha256": "a5d6c3a65188eb54654b06f13e014f0ee2cf8166d0cccbbc5daa1faad3f0d81f",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "a5d6c3a65188eb54654b06f13e014f0ee2cf8166d0cccbbc5daa1faad3f0d81f"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/vendor/pyopengl_3_1_7/OpenGL/raw/GL/_lookupint.py",
+      "sha256": "2b8cf6f7984531a94415e6c93198a7256bdeabfbd8e4d1f08038fc2657331030",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "2b8cf6f7984531a94415e6c93198a7256bdeabfbd8e4d1f08038fc2657331030"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/vendor/pyopengl_3_1_7/OpenGL/raw/EGL/VERSION/__init__.py",
+      "sha256": "ad757f7855bf10383bc24653d0d445aac58e02f278331a8ad32ef27cefb1204b",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "ad757f7855bf10383bc24653d0d445aac58e02f278331a8ad32ef27cefb1204b"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/vendor/pyopengl_3_1_7/OpenGL/raw/EGL/VERSION/EGL_1_0.py",
+      "sha256": "dee059657eca30862561f24a65d32e349f52a49dfca979e4d876a2fce44868f5",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "dee059657eca30862561f24a65d32e349f52a49dfca979e4d876a2fce44868f5"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/vendor/pyopengl_3_1_7/OpenGL/EGL/VERSION/EGL_1_1.py",
+      "sha256": "4e6df72a79d296b52ef732a83cfc201d8bbba68873be48cb0691b35db875e886",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "4e6df72a79d296b52ef732a83cfc201d8bbba68873be48cb0691b35db875e886"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/vendor/pyopengl_3_1_7/OpenGL/raw/EGL/VERSION/EGL_1_1.py",
+      "sha256": "d175873eee49fb48c271be3bb44d421416779a49d26f390ce02ee6841bc9fc78",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "d175873eee49fb48c271be3bb44d421416779a49d26f390ce02ee6841bc9fc78"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/vendor/pyopengl_3_1_7/OpenGL/EGL/VERSION/EGL_1_2.py",
+      "sha256": "a81d2687a404d4ff9b780633190cda716de53eadb0699dd1faeb4f36141a6c2d",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "a81d2687a404d4ff9b780633190cda716de53eadb0699dd1faeb4f36141a6c2d"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/vendor/pyopengl_3_1_7/OpenGL/raw/EGL/VERSION/EGL_1_2.py",
+      "sha256": "071c149a7009a4aff81fdaf8269124e8bb19be758912c92c9433fa2cd3688d45",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "071c149a7009a4aff81fdaf8269124e8bb19be758912c92c9433fa2cd3688d45"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/vendor/pyopengl_3_1_7/OpenGL/EGL/VERSION/EGL_1_3.py",
+      "sha256": "d6eee8e2836e8c9abbbabe505830422471ee685f51b554fb5fc751c3c44ffc0c",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "d6eee8e2836e8c9abbbabe505830422471ee685f51b554fb5fc751c3c44ffc0c"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/vendor/pyopengl_3_1_7/OpenGL/raw/EGL/VERSION/EGL_1_3.py",
+      "sha256": "a4d872d41b09bc7808ff7e1b4283324a52bcc67ebc34f0df7ec1664edf257b06",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "a4d872d41b09bc7808ff7e1b4283324a52bcc67ebc34f0df7ec1664edf257b06"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/vendor/pyopengl_3_1_7/OpenGL/EGL/VERSION/EGL_1_4.py",
+      "sha256": "698b2adcd2363eb0c2f0286097762fd6234f63b1eb9554acf5a1d980ada08c69",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "698b2adcd2363eb0c2f0286097762fd6234f63b1eb9554acf5a1d980ada08c69"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/vendor/pyopengl_3_1_7/OpenGL/raw/EGL/VERSION/EGL_1_4.py",
+      "sha256": "4730f2c9a688d4e742a1828ac2cbb4240500bca3b4290ca625e6ea97e0a2947e",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "4730f2c9a688d4e742a1828ac2cbb4240500bca3b4290ca625e6ea97e0a2947e"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/vendor/pyopengl_3_1_7/OpenGL/EGL/VERSION/EGL_1_5.py",
+      "sha256": "6a291d29d30e2b8a5932e740b399c17d19fa865e679d1eacec8c1ed1daaf55e6",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "6a291d29d30e2b8a5932e740b399c17d19fa865e679d1eacec8c1ed1daaf55e6"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/vendor/pyopengl_3_1_7/OpenGL/raw/EGL/VERSION/EGL_1_5.py",
+      "sha256": "5dbf5ac09dd11dab6c9cac82d09f4f5220135fada6d8695960314a4dc3aee6f8",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "5dbf5ac09dd11dab6c9cac82d09f4f5220135fada6d8695960314a4dc3aee6f8"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/vendor/pyopengl_3_1_7/OpenGL/EGL/EXT/__init__.py",
+      "sha256": "ad757f7855bf10383bc24653d0d445aac58e02f278331a8ad32ef27cefb1204b",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "ad757f7855bf10383bc24653d0d445aac58e02f278331a8ad32ef27cefb1204b"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/vendor/pyopengl_3_1_7/OpenGL/EGL/EXT/platform_base.py",
+      "sha256": "e8db48e2b8b0ff3c7afd54f497489e2e8d835537969faa863291c4aa629b4243",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "e8db48e2b8b0ff3c7afd54f497489e2e8d835537969faa863291c4aa629b4243"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/vendor/pyopengl_3_1_7/OpenGL/raw/EGL/EXT/__init__.py",
+      "sha256": "ad757f7855bf10383bc24653d0d445aac58e02f278331a8ad32ef27cefb1204b",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "ad757f7855bf10383bc24653d0d445aac58e02f278331a8ad32ef27cefb1204b"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/vendor/pyopengl_3_1_7/OpenGL/raw/EGL/EXT/platform_base.py",
+      "sha256": "78febf0fb324002bb6f0d5508df06969bcfd9d137e305e66f07733bb91372883",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "78febf0fb324002bb6f0d5508df06969bcfd9d137e305e66f07733bb91372883"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/vendor/pyopengl_3_1_7/OpenGL/arrays/strings.py",
+      "sha256": "c1d5aff016314f2c62a1d3be3ffbc82cd1f1aea971f74853a186a931d253d024",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "c1d5aff016314f2c62a1d3be3ffbc82cd1f1aea971f74853a186a931d253d024"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/vendor/pyopengl_3_1_7/OpenGL/raw/GL/VERSION/__init__.py",
+      "sha256": "ad757f7855bf10383bc24653d0d445aac58e02f278331a8ad32ef27cefb1204b",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "ad757f7855bf10383bc24653d0d445aac58e02f278331a8ad32ef27cefb1204b"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/vendor/pyopengl_3_1_7/OpenGL/raw/GL/VERSION/GL_1_1.py",
+      "sha256": "e1270c0b659444213af67b91931eea807bbb15b0745064165b4eee1abfeffccb",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "e1270c0b659444213af67b91931eea807bbb15b0745064165b4eee1abfeffccb"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/vendor/pyopengl_3_1_7/OpenGL/raw/GL/_errors.py",
+      "sha256": "3f7a82bc72ef3df3f5809d84214a70e9a8aeaacdf4fb358dad9ef9c0a0baf1d1",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "3f7a82bc72ef3df3f5809d84214a70e9a8aeaacdf4fb358dad9ef9c0a0baf1d1"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/vendor/pyopengl_3_1_7/OpenGL/raw/GL/VERSION/GL_1_0.py",
+      "sha256": "7a5572ab18e9a0aa2265ef6fc6d11019c61b2acffcd38d49a912fb38116d38ef",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "7a5572ab18e9a0aa2265ef6fc6d11019c61b2acffcd38d49a912fb38116d38ef"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/vendor/pyopengl_3_1_7/OpenGL/arrays/ctypespointers.py",
+      "sha256": "6c95aad6877cc2b9638dd49e6705eb7098500430570099e7c195fb8f7a44ab6e",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "6c95aad6877cc2b9638dd49e6705eb7098500430570099e7c195fb8f7a44ab6e"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/vendor/pyopengl_3_1_7/OpenGL/arrays/nones.py",
+      "sha256": "a44a9a2a244f54f5a1eab324b24c449f038fcdd7bc06d16b7eaabb9e0d12f96d",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "a44a9a2a244f54f5a1eab324b24c449f038fcdd7bc06d16b7eaabb9e0d12f96d"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/renderer.py",
+      "sha256": "e64e4c3af907b0e7db76a0d29291603ebb66621d303cb189c93e1078d485bedd",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "e64e4c3af907b0e7db76a0d29291603ebb66621d303cb189c93e1078d485bedd"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/tools/mujoco_digital_twin_server.py",
+      "sha256": "47b5cccd1ee6620f2bee1aad6137e49d601998eb3b1742bab7c3ac67cc8dc24d",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "47b5cccd1ee6620f2bee1aad6137e49d601998eb3b1742bab7c3ac67cc8dc24d"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/tools/graspnet_baseline_server.py",
+      "sha256": "c5e440e623083604187b45918b4908e8c81b0238e6587fcb29a550a1b68a809e",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "c5e440e623083604187b45918b4908e8c81b0238e6587fcb29a550a1b68a809e"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/nominal_camera.py",
+      "sha256": "d9e44df7466ee62b57e4ce1c10df787857b494ffbec6fe2b0b8850b0d44ad228",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "d9e44df7466ee62b57e4ce1c10df787857b494ffbec6fe2b0b8850b0d44ad228"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/measured_camera.py",
+      "sha256": "304aebadc77d75e9e35b5232a0651180b93a94f78bbe569b923aac965c61f483",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "304aebadc77d75e9e35b5232a0651180b93a94f78bbe569b923aac965c61f483"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/robot/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/robot/observation_path_guard.py",
+      "sha256": "ae1b1d540663aa6404742e78afbc5889b8713c757335eda49fd9034fdd08c3a9",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "ae1b1d540663aa6404742e78afbc5889b8713c757335eda49fd9034fdd08c3a9"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/grasp/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/grasp/gripper_geometry.py",
+      "sha256": "db32861eed9abf727777a769f1c95bbcc661458abaafce2d8b44dd6dc9c5c4fb",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "db32861eed9abf727777a769f1c95bbcc661458abaafce2d8b44dd6dc9c5c4fb"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/robot/finger_cad_separation.py",
+      "sha256": "dff8acd3ab4cca5396b9b6129574357ef5cc074f7f91d7dca59e6c634c090428",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "dff8acd3ab4cca5396b9b6129574357ef5cc074f7f91d7dca59e6c634c090428"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/multiview_surface.py",
+      "sha256": "824f2be3afa648f11554dd845ee8393cdf0e51499cb75af64e509bfb5f777a15",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "824f2be3afa648f11554dd845ee8393cdf0e51499cb75af64e509bfb5f777a15"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/target_observation.py",
+      "sha256": "c4854280d10846fc5dcd8ce7c1f94aa304b47941c9858d955c652d84d829f41f",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "c4854280d10846fc5dcd8ce7c1f94aa304b47941c9858d955c652d84d829f41f"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/regular_box_inference.py",
+      "sha256": "f8b3aca70da486dcd9912712b6eecc75880bd29d17c0bb47adb53d520732026b",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "f8b3aca70da486dcd9912712b6eecc75880bd29d17c0bb47adb53d520732026b"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/object_geometry.py",
+      "sha256": "93737586eccf9268409c2722e4ce2abdc534db12836cf84cbe09f14bfdfaac28",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "93737586eccf9268409c2722e4ce2abdc534db12836cf84cbe09f14bfdfaac28"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/rgbd_snapshot.py",
+      "sha256": "120bc17ecd31f1b3fcb1e8287324695cabdd0d5950095714d8b7fe157e77beda",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "120bc17ecd31f1b3fcb1e8287324695cabdd0d5950095714d8b7fe157e77beda"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/outer_rgb_rectangle.py",
+      "sha256": "19693a71aa3283592b0f42413b9ec254b414eb92b89b84c8777f67d32f0162c8",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "19693a71aa3283592b0f42413b9ec254b414eb92b89b84c8777f67d32f0162c8"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/cuboid_rgb_interval.py",
+      "sha256": "1199f6ad9d0f55a573e16749000a18d5c54240d81e8b92148c46877d1b45e0bb",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "1199f6ad9d0f55a573e16749000a18d5c54240d81e8b92148c46877d1b45e0bb"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/cuboid_silhouette.py",
+      "sha256": "181a9c7a2b52a01c7abe53d2ae911b2a73a918261e16e07b0d9f8213a907b3f5",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "181a9c7a2b52a01c7abe53d2ae911b2a73a918261e16e07b0d9f8213a907b3f5"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/grasp/rich_plan_integrity.py",
+      "sha256": "6b463b6c61118da48e7318cd1da46e7a2eb9bfcfa9bab09d0607bb59e58dabcd",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "6b463b6c61118da48e7318cd1da46e7a2eb9bfcfa9bab09d0607bb59e58dabcd"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/world_object.py",
+      "sha256": "3dbbf41a70ba5962f316c71d9cd4936395d8ce10e29124832cc340d1c174c87f",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "3dbbf41a70ba5962f316c71d9cd4936395d8ce10e29124832cc340d1c174c87f"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/mimic_solver_contrast.py",
+      "sha256": "95cd12fe6f879eb7b7bef088093ee1b17eded749a90c67bd44dffb6a9ff750d3",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "95cd12fe6f879eb7b7bef088093ee1b17eded749a90c67bd44dffb6a9ff750d3"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/cad_aperture.py",
+      "sha256": "725851ca61c6e88b78ffb6911c7eaea92fe0583e371f6ba4e9a9e7f3acc47b6e",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "725851ca61c6e88b78ffb6911c7eaea92fe0583e371f6ba4e9a9e7f3acc47b6e"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/trajectory_component.py",
+      "sha256": "9f594f2330623aace3af35e71de86597b02544a6d05b75410f5b25e9f5231e16",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "9f594f2330623aace3af35e71de86597b02544a6d05b75410f5b25e9f5231e16"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-SETTLE-03_20261119T161332Z_970a5b/source/worktree/simulation_validation/research_carton_characterization.py",
+      "sha256": "0858b25fb78f55c7a0d8119ca0b2ff9f59abd3f20fde65c088a8aa2324522311",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "0858b25fb78f55c7a0d8119ca0b2ff9f59abd3f20fde65c088a8aa2324522311"
+    }
+  ],
+  "violations": []
+}

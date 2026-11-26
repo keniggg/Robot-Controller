@@ -1,0 +1,29 @@
+{
+  "kind": "static_FCL_counterexample_only",
+  "physical_or_dynamic_permission": false,
+  "source": "geometry team's fixed sensor-plane translation bounded solution of the preregistered f1391-near construction; LOS and working-distance mismatch already established",
+  "ordered_pose_vectors": [
+    {
+      "id": "A_f1391",
+      "q": [
+        -1.8620476160152943,
+        -0.7316968510956436,
+        1.149646004213198,
+        0.0052395520586876335,
+        -1.0814582570640632,
+        1.0112842983012489
+      ]
+    },
+    {
+      "id": "B_local_sensor_plane_unmatched",
+      "q": [
+        -2.000530962439355,
+        -0.6245808549043956,
+        0.9332463434968205,
+        0.010951042151294456,
+        -0.9729434616013398,
+        1.1473537963024947
+      ]
+    }
+  ]
+}

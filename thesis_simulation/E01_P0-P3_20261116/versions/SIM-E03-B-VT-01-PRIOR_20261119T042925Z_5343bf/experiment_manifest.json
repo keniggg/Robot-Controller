@@ -1,0 +1,88 @@
+{
+  "task": "SIM-E03-B-VT-01 archived precontact vision prior audit",
+  "scope": "no inference, render, training or integration",
+  "sealed_utc": "2026-11-19T04:34:13.185992+00:00",
+  "archived_input_manifests_verified": {
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-B-VT-01_20261119T024013Z_06829a/SHA256SUMS": "ece3b5237d2fedcf2931cdba30a3dad4dbe4856c0583598dcd509a19f015bc8c",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-B-VT-01_20261119T024013Z_06829a/experiment_manifest.json": "de8272209b7a08cce505bbcdfe71c30dbd4c597aaeafd9864307cd75c1dd40d2",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-B-VT-01-ROI_20261119T040556Z_12de62/SHA256SUMS": "6287694c88b834253841ba2049f7da22e3043cd8a60cd1469912d84bbd4fdb96",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-B-VT-01-ROI_20261119T040556Z_12de62/experiment_manifest.json": "5bd4f69a785a8f37192dc24e3cb7c499317e86557bafc9c40a0d894304694c63",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-B-VT-01-ROI_20261119T040556Z_12de62/evidence_ledger.csv": "2c34fe73d977e009c591ce81ab9a0a0943b50c10d0f2beddd3c66aa8742d05c0",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-B-VT-01-COOBS_20261119T034834Z_13c301/SHA256SUMS": "5c079039bfccbb871998a5b07f3359b05c6f06e373097180408df4d6247c4ad7",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-B-VT-01-COOBS_20261119T034834Z_13c301/experiment_manifest.json": "b89fd7b61003adb90bd0d26620d8aaafee872236f9c141982bb5bffd90c44c7f",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-B-VT-01-COOBS_20261119T034834Z_13c301/evidence_ledger.csv": "5903b8c0e9abf2bc47960f297f3228df3ba80853ce87bb35a99a3d09aa628b9b"
+  },
+  "summary": {
+    "native_exposures": 1169,
+    "native_contact_exposures": 295,
+    "quality_passing_delivered_exposures": 72,
+    "contact_quality_passing_exposures": 0,
+    "archived_decisions": 7000,
+    "archived_contact_decisions": 1624,
+    "archived_decisions_with_current_valid_vision": 470,
+    "tactile_valid_zero_deliveries": 5376,
+    "tactile_valid_nonzero_deliveries": 1624,
+    "tactile_invalid_deliveries": 0,
+    "tactile_attempts_not_delivered": 0,
+    "tactile_missing_or_invalid_decisions": 0,
+    "delayed_or_unverified_precontact_quality_predictions": 0,
+    "contact_decisions_with_diagnostic_eligible_prior": 0,
+    "physical_source_groups": 11,
+    "physical_source_groups_with_contact": 8,
+    "physical_source_groups_with_any_quality_visual": 4,
+    "physical_source_groups_with_first_valid_nonzero_touch_reference": 8,
+    "physical_source_groups_with_prior_at_first_touch_decision": 1,
+    "physical_source_groups_with_eligible_prior_at_contact_decisions": 0,
+    "source_group_outcomes": {
+      "按现有规则拒用": 8,
+      "证据不足，不能判为可用": 3
+    },
+    "source_group_reasons": {
+      "no_delivered_legal_history": 7,
+      "no_physical_contact_no_touch_anchor": 3,
+      "expired_precontact_prediction": 1
+    },
+    "contact_decision_reasons": {
+      "no_delivered_legal_history": 1444,
+      "expired_precontact_prediction": 180
+    },
+    "archive_source_clock_group_status": {
+      "PASS_ARCHIVED_ONLY": 11
+    },
+    "events_exported_including_missing_anchors": 55,
+    "eligible_prior_accuracy_checks": 0,
+    "control_accuracy_evidence_established": false,
+    "online_visual_delivery_observed": false,
+    "new_inference_calls": 0,
+    "new_rendered_frames": 0,
+    "new_training_calls": 0,
+    "new_mj_steps": 0,
+    "new_dynamic_trials": 0,
+    "original_gate_status": "BLOCKED_AT_GATE_1",
+    "carton_dynamic_admission": "NOT_ENTERED",
+    "formal_M0_M6": "HOLD"
+  },
+  "decisions": "audit/decision_log.jsonl",
+  "evidence": "evidence_ledger.csv",
+  "files_sha256": {
+    "audit/archive_manifests_start.json": "aa4af7ea29f3a37d0bca43f74f388f51dc6c93437fdb4ed9f659ba49ea82d381",
+    "audit/decision_log.jsonl": "36816984df2b98b6cbf21df83dd332b112cf22627a8606dc768281e328c7c7ec",
+    "audit/independent_audit.json": "cfc04b45daa84a0605e3e0321cc2d6157064e2a67e4658999f6c434413a51ead",
+    "audit/independent_comparison_receipt.json": "9cdf50d10b4dbb3afe1b8ddd2a9e198b282f102fa13d9c499372a3cee5ea6fd4",
+    "audit/independent_error_reference_audit.json": "844be295452f614bdc6491d5ebe793c9bcb428d77dc9db319ca5207ca6dff659",
+    "audit/source_lineage.json": "10d3b2cbb2b295031033a8f5840a0be67d6fb5a29193c6ad5c621fb11cc45591",
+    "audit/storage.json": "8fe21e28f2d625b9a58268390a68c284939a4879de2e8011d2c6153d8c13baec",
+    "configs/archived_prior_audit_scope.json": "9ff7f9efc4419f0aa5237c61ba8167010b13257b0b2165bffbac14524447c0c2",
+    "datasets/anchor_event_timeline.jsonl": "0516659f012350e5cac72422c23fa89708af0ff6ccaed2c82f049b20fe5046c8",
+    "evidence_ledger.csv": "4e883e757d521ac5baeece5bbc7dae3da20201b75d19de92a2e4cae65b8686c7",
+    "reports/SIM-E03-B-VT-01_接触前视觉先验封存审计.md": "6d3e0ed1d024e0d61d976bee30232357601e2b02c18227bc30940ebafb750211",
+    "reports/SIM-E03-B-VT-01_视觉先验误差参考核查.md": "5426e9ba076d200740100c8397eb998e48f24f7f7d8179714302d23e97a6b0ac",
+    "results/contact_decision_prior_coverage.csv": "48aa97e4e8cf681f7651f10b0da96aa1706f84fbaabdef9a492485e4eb1f2137",
+    "results/prior_coverage_summary.json": "dfb4ee5c81724e455ba19e758190b32dfbbcf7a2a7f0620fca196ade253c8b47",
+    "results/source_group_reconciliation.csv": "ef14c64d88932d77b4515cf8148956fd080448d0fb4e0314500574eabbfba715",
+    "scripts/audit_prior.py": "cbcac5ab0af188fc7ad39f906080b279503479da4b522bc9b3055f431088343b",
+    "scripts/audit_prior_error_references.py": "e5d0add1825bb70a654a016aa81560c1bfe7f99dc985d06f9e165be04f1b2054",
+    "scripts/independent_audit.py": "4618b26641d6b3ce1d1e98fc018b2e5f909ba66604187a3d74ebf8841f75ec9e",
+    "scripts/seal_prior.py": "56a82ebc38395b1ed0d0d3479f5e6ed99ebf3e4d3cd3cd42c64b1e7b2b58dcc1"
+  }
+}

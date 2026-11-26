@@ -1,0 +1,95 @@
+--- source_snapshot/freeze_contact_protocol_parent.py	2026-11-20 23:01:35.383997757 -0800
++++ source/freeze_contact_protocol.py	2026-11-21 19:12:28.349005512 -0800
+@@ -7,6 +7,7 @@
+ 
+ APPEARANCE='SIM-VT-APPEARANCE-01_20261121T030414Z_133f92'
+ QUALITY='SIM-VT-QUALITY-TRAJ-01_20261121T044849Z_8ea49b'
++CONTACT='SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508'
+ 
+ 
+ def sha(p):
+@@ -40,12 +41,11 @@
+         'source_snapshot/research_observation_pilot.py':(quality,'source/worktree/simulation_validation/research_observation_pilot.py'),
+         'source_snapshot/a_physics_worker_before_contact.py':(quality,'source/worktree/simulation_validation/a_physics_worker.py'),
+         'source/worktree/simulation_validation/research_observation_pilot.py':(quality,'source/worktree/simulation_validation/research_observation_pilot.py'),
+-        'source/worktree/simulation_validation/observation_pilot_vision.py':(quality,'source/worktree/simulation_validation/observation_pilot_vision.py'),
+         'source/worktree/simulation_validation/appearance_support.py':(quality,'source/worktree/simulation_validation/appearance_support.py'),
+     }
+     for key,x in policy.items():
+         records=x if key=='model_assets' else [x] if isinstance(x,dict) and set(x)=={'path','sha256'} else []
+-        if key not in ('reference_trajectory','native_admission'):
++        if key not in ('reference_trajectory','native_admission','vision_config'):
+             for item in records:
+                 ancestors[item['path']]=(appearance,item['path'])
+                 assert sha(root/item['path'])==item['sha256'],item['path']
+@@ -59,7 +59,25 @@
+     protocol=read(root/'evidence/quality_trajectory_protocol.json')
+     assert protocol['formal_m0_m6']=='HOLD'
+     assert not tuple((root/'raw').glob('contact_attempt_*'))
+-    cfg=read(root/'configs/observation_vision.json')
++    current_cfg=root/'configs/observation_vision.json'
++    parent_cfg=root.parent/CONTACT/'configs/observation_vision.json'
++    assert sha(parent_cfg)==policy['vision_config']['sha256']
++    cfg=read(current_cfg)
++    legacy=read(parent_cfg)
++    added_keys=set(cfg)-set(legacy)
++    assert len(added_keys)==1 and {k:cfg[k] for k in legacy}==legacy, added_keys
++    binding=cfg[next(iter(added_keys))]
++    assert isinstance(binding,dict) and set(binding)=={'path','sha256'}
++    candidate_path=Path(binding['path'])
++    if not candidate_path.is_absolute():
++        candidate_path=(current_cfg.parent/candidate_path).resolve() if candidate_path.parts[0]!='configs' else (root/candidate_path).resolve()
++    assert candidate_path==root/'configs/m3_online_dependencies.json' and sha(candidate_path)==binding['sha256']
++    ancestor['configs/observation_vision.json']=dict(original=str(parent_cfg),sha256=sha(parent_cfg),
++        local_sha256=sha(current_cfg),change='only hash-bound M3 dependency pointer')
++    ancestor['source/worktree/simulation_validation/observation_pilot_vision.py']=dict(
++        original=str(root.parent/CONTACT/'source/worktree/simulation_validation/observation_pilot_vision.py'),
++        local_sha256=sha(root/'source/worktree/simulation_validation/observation_pilot_vision.py'),
++        change='local research vision adapter, original control guards retained')
+     for name,dep in cfg['dependencies'].items():
+         if 'path' in dep and 'sha256' in dep:
+             assert sha(Path(dep['path']))==dep['sha256'],name
+@@ -85,6 +103,10 @@
+     approach=trajectory['steps']
+     assert approach==len(trajectory['samples'])-1 and native['checked_reference_count']==approach+1
+     assert trajectory['dt_s']==.002 and tuple(trajectory['fixed_finger_ctrl_m'])==(-.025,.025)
++    previous=read(root.parent/CONTACT/'configs/contact_policy.json')
++    assert sha(paths['reference_trajectory'])==previous['reference_trajectory']['sha256']
++    assert isolate['source_manifest_sha256']==sha(root/'audit/m3_native_source_manifest.json')
++    assert paths['native_admission'].resolve().parent==paths['native_isolation'].resolve().parent==root/'plans/approach'
+     # Scope closed by the audited numerical reference range, not a legacy cap.
+     assert 0.<trajectory['duration_s']<=180. and abs(trajectory['duration_s']-.002*approach)<1e-10
+     assert regions['status'] in ('PASS','CONTACT_REGION_REGRESSION_PASS')
+@@ -125,6 +147,8 @@
+     refs={key:ref(path) for key,path in paths.items()}
+     refs.update(contact_regions=ref(root/'configs/contact_regions.json'),contact_limits=ref(root/'configs/contact_limits.json'),
+               tactile_protocol=ref(root/'configs/tactile_contact_protocol.json'))
++    refs.update(vision_config=ref(root/'configs/observation_vision.json'),
++                m3_online_dependencies=ref(root/'configs/m3_online_dependencies.json'))
+     policy={**policy,**refs,'protocol':'CONTACT_COOBS_01_SAME_PROCESS','run_id':run,
+             'kind':'source1562_carton_contact_coobservation_pilot',
+             'vision_diagnostic_max_age_s':.20,
+@@ -134,10 +158,12 @@
+                                'exposures_upper_bound':frames,'detector_dispatch_upper_bound':dispatch,'scope':'CPU lockstep',
+                                'latency_multiplier':1.7,'other_s_per_sim_second':2.,'margin_s':30},
+             'plan_artifacts':[ref(p) for p in sorted((root/'plans/approach').glob('*.json')) if p.is_file()]}
++    inherited_budget=read(root.parent/CONTACT/'configs/contact_policy.json')['budget']
++    assert policy['budget']==inherited_budget
+     target=root/'configs/contact_policy.json'
+     write(target,policy)
+     write(root/'audit/frozen_input_sources.json',inputs)
+-    write(root/'configs/protocol.json',dict(status='CONTACT_PROTOCOL_FROZEN',task='SIM-VT-CONTACT-COOBS-01',
++    write(root/'configs/protocol.json',dict(status='CONTACT_PROTOCOL_FROZEN',task='SIM-VT-M3-ONLINE-01',
+         version=root.name,run_id=run,policy_sha256=sha(target),sources=refs,isolator_wall_limit_s=wall+30,
+         source_snapshot_id=policy['source_snapshot']['sha256'],independent_initializations_new=0,
+         stage_scope='observation / original no-contact approach / guarded arrival / bounded closure / original hold reference',
+@@ -145,7 +171,8 @@
+         minimum_exposure_span_s=.25,post_stop_target_s=.50,post_stop_cap_s=1.0,
+         applies_only_to='this simulation-derived single carton proxy',hardware_connected=False,
+         echo_original_quality_trajectory_acceptance=ref(root/'evidence/quality_trajectory_acceptance.json'),
+-        online_modalities='lockstep RGB-D and nominal 100 Hz abstract tactile, frozen Q1 and R0',
++        online_modalities='lockstep RGB-D with frozen M3/Q1/Q2 and nominal 100 Hz abstract tactile with frozen R0',
++        parent_contact_trajectory_unchanged=True,native_requalified_in_this_version=True,
+         historical_weights_frozen=True,stimulus_truth_sensors_separated=True,formal_m0_m6='HOLD'))
+ 
+ 

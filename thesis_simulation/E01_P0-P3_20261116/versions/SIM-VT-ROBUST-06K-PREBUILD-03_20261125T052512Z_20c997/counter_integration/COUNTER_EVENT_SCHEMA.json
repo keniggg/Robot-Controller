@@ -1,0 +1,80 @@
+{
+  "schema": "PREBUILD03/NativeCounterEvidence/1",
+  "scope": [
+    "SDK_REGISTRATION_ONLY",
+    "NATIVE_NO_MODEL",
+    "FROZEN_ABI_REPLAY"
+  ],
+  "native_stops": {
+    "raw": "<case>/counter/native_events.jsonl",
+    "required": [
+      "kind",
+      "pid",
+      "tid",
+      "process_identity",
+      "model",
+      "data",
+      "generation",
+      "stack",
+      "phase",
+      "entry",
+      "normal_return",
+      "mono_ns",
+      "sim_time",
+      "reservation_id",
+      "counter_state",
+      "pc",
+      "regs"
+    ],
+    "properties": {
+      "pid": "PID within private PID namespace",
+      "tid": "Linux LWP",
+      "process_identity": "boot_id/PID namespace inode/PID/process start ticks",
+      "model": "uintptr_t or null prior to allocation",
+      "data": "uintptr_t or null; allocation provenance is checked before using time",
+      "generation": "integer allocation epoch beginning at 1",
+      "stack": "array of code addresses",
+      "phase": "state before processing the stop",
+      "entry": "true at first instruction bound to the body (a stop request, not permission to execute)",
+      "normal_return": "true at the matching return address; acceptance recorded independently",
+      "mono_ns": "CLOCK_MONOTONIC",
+      "sim_time": "double from pinned data layout, null if unavailable",
+      "reservation_id": "nullable UUID from witnessed parent; at first stop originally null",
+      "counter_state": "state at stop",
+      "regs": "rdi,rsi,rsp read via GNU GDB"
+    },
+    "allocation_detail": "For the allocation-return stop itself the generic raw view can have null pointers because it precedes classification. Subsequent records carry the registered object. STEP_ENTRY in protocol.jsonl and signed transaction binds exact pointers and generation.",
+    "durable": "<case>/counter/edge_journal.jsonl, <case>/counter/protocol.jsonl, parent ledger/witness"
+  },
+  "signed_budget_messages": {
+    "kinds": [
+      "READY",
+      "FINAL_CHECK",
+      "STEP_ENTRY",
+      "STEP_RETURN",
+      "FINAL",
+      "FAULT"
+    ],
+    "observer_source": "GDB process via parent-owned stream; inferior terminal /dev/null",
+    "reservation": "parent supplies id on successful STEP_ENTRY; STEP_RETURN must reference identical id",
+    "status": "normalize body stops, admitted reservations and matched returns separately"
+  },
+  "actual_counts": [
+    "actual_mj_step",
+    "actual_normal_mj_step_returns",
+    "actual_temporary_integrations",
+    "actual_main_integrations",
+    "actual_compiler_integrations",
+    "actual_trial_integrations"
+  ],
+  "fixture_counts": [
+    "body_stops",
+    "admitted_entries",
+    "normal_returns"
+  ],
+  "units": {
+    "wall_clock": "CLOCK_MONOTONIC ns",
+    "sim_time": "seconds"
+  },
+  "unknown": "Missing event after admission yields OUTCOME_UNKNOWN; the actual completed count in a future interrupted real run may be unknown. This study's actual SDK calls were all zero."
+}

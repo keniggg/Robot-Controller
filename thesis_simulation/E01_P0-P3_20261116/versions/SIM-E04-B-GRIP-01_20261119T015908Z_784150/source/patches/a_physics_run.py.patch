@@ -1,0 +1,30 @@
+--- source1562_reuse/simulation_validation/a_physics_run.py
++++ GRIP-01/simulation_validation/a_physics_run.py
+@@ -171,7 +171,11 @@
+         help='one bounded original observation search/motion; contact twin remains unavailable; no lift')
+     parser.add_argument('--observation-sensor-stress',action='store_true',
+         help='explicit derived sensor contrast within observation task study; requires --sensor-fault')
++    parser.add_argument('--grip01-case',type=Path,help='isolated fixed-close late-latch research case')
+     args=parser.parse_args()
++    if args.grip01_case:
++        from .grip01_runtime import validate_scope
++        validate_scope(args)
+     from .closure_finger_tracking import validate_scope as validate_closure_finger_tracking
+     finger_tracking_policy=validate_closure_finger_tracking(args)
+     from .closure_endpoint_handoff import validate_scope as validate_closure_endpoint_handoff
+@@ -435,6 +439,7 @@
+         closure_sensor_stress=args.closure_sensor_stress,
+         trajectory_component=reference(args.trajectory_component) if args.trajectory_component else None,
+         motion_stage=reference(args.motion_stage) if args.motion_stage else None,
++        grip01_case=reference(args.grip01_case) if args.grip01_case else None,
+         static_manifest=reference(args.static_scene/'manifest.json'),static_zip=reference(args.static_zip),
+         baseline_result=reference(args.baseline_result) if args.baseline_result else None,
+         publication_root=str(pubroot),publication_pointer=str(args.publication_pointer),storage_binding=binding,
+@@ -507,6 +512,7 @@
+     if args.closure_phase_study:command+=['--closure-phase-study']
+     if args.trajectory_component:command+=['--trajectory-component',str(args.trajectory_component)]
+     if args.motion_stage:command+=['--motion-stage',str(args.motion_stage)]
++    if args.grip01_case:command+=['--grip01-case',str(args.grip01_case)]
+     if args.observation_sensor_continuity:command+=['--observation-sensor-continuity']
+     if args.complete_task_study:command+=['--complete-task-study']
+     if args.observation_task_study:command+=['--observation-task-study']

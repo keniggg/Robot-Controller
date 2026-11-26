@@ -1,0 +1,16 @@
+{
+  "caption": "三条已见源组的历史数据，各项分母不同。独立盲测源组为零。",
+  "series": {
+    "paired_references": 297272,
+    "unique_decisions": 148636,
+    "unique_exposures": 4462,
+    "tactile_samples": 29725,
+    "physical_groups": 3,
+    "independent_blind_groups": 0,
+    "none": 146906,
+    "right_only": 1730
+  },
+  "inputs": {
+    "phase2_data/interface.json": "1e5aab5dc6e1f9b1fa29473d473e943fd15acdd50120426d5d0dd27c61a6932f"
+  }
+}

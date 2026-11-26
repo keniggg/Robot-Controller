@@ -1,0 +1,21 @@
+{
+  "scope": "read-only frozen deployed component availability audit; no ROS/devices",
+  "files": [
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/source_snapshot/active_worktree/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/yolov8_detector.py",
+      "sha256": "4323749c24eeb044df4ecbd14c379c156fc0c4382c2a392f76ea723ee00df619"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/source_snapshot/active_worktree/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/pose_estimator.py",
+      "sha256": "58ff3645ee102149be045280294bfe06dd709912bb15f8bd3a0d5d36f7a777f0"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/source_snapshot/active_worktree/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/target_observation.py",
+      "sha256": "c4854280d10846fc5dcd8ce7c1f94aa304b47941c9858d955c652d84d829f41f"
+    }
+  ],
+  "existing_YOLO_independent_inference_available": true,
+  "existing_pose_estimator": "ROS TF transform and configured orientation, not independent object 6D inference",
+  "new_tracker": "isolated causal association; not declared accepted production implementation",
+  "full_object_pose_available": false
+}

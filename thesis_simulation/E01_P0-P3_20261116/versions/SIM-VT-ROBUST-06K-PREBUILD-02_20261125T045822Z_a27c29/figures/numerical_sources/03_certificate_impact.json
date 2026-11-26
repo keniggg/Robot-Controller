@@ -1,0 +1,13 @@
+{
+  "scope": "requalification obligations, no new-model certificate granted",
+  "values": {
+    "RECOMPUTE_REQUIRED": 5,
+    "REBOUND_REQUIRED": 5,
+    "REUSABLE": 2,
+    "INVALID_UNDER_NEW_IDENTITY": 2
+  },
+  "source_sha256": {
+    "certificates/binding_contracts.json": "6700cf7f809b85515266dc144efea8c56351b3a1baf1e458d92f948ad16b35bc"
+  },
+  "plot_script_sha256": "31b491a88a1b5b2c2ef161a2fa17f97fe81f06ac18496abd9a2e678887a6746f"
+}

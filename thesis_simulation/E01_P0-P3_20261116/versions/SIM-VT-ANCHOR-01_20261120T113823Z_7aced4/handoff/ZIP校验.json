@@ -1,0 +1,11 @@
+{
+  "file": "Windows_手动交接_SIM-VT-ANCHOR-01_20261120T113823Z_7aced4.zip",
+  "bytes": 18154803,
+  "sha256": "583d205c8abc6d817a904d7560f2164538a6e457177135c742ba36563de37b2f",
+  "verified_member_count_including_manifest": 377,
+  "verified_payload_files": 376,
+  "manifest_file": "文件清单.csv",
+  "manifest_sha256": "f8d2ba55e33d0d8a016016e1fe552e250a8350c18487ed4aa5eadcb5e0a3c7c6",
+  "payload_bytes": 55675118,
+  "source_readback_verified": true
+}

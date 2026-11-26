@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "purpose": "pure simulation matched two-condition experiment; pre-FK freeze; no geometric pass substitutes for motion admission",
+  "primary_reproduction": "A from late f1391 archived six joint values only as candidate; nominal target pose fresh. Additional preregistered paired geometry search from original initial, nominal approach and deterministic broad joint seeds if late morphology itself precludes a pair. No detector or rendering in selection.",
+  "A_bottom_fov_range": [
+    0.2,
+    0.24
+  ],
+  "B_min_fov": 0.9,
+  "bottom_only_A": true,
+  "range_delta_max_m": 0.003,
+  "axial_z_delta_max_m": 0.003,
+  "world_camera_rotation_max_deg": 1,
+  "target_fixed_frame_view_direction_max_deg": 1,
+  "camera_frame_center_ray": "measure/report intended variation; bounded by target-frame ray change plus rotation",
+  "equivalent_full_scale": "abs(log(sqrt(full_area_B/full_area_A))) <= log(z_min/(z_min-0.003)) + log(1+1/sqrt(min(full_area_A,full_area_B))); full unclipped convex projection; one sampling pixel quantization; additionally report width/height",
+  "horizontal_center_drift": "abs(delta_u)<=1+fx*0.003/min(zA,zB); planning residuals checked against actual camera geometry in static holds if admitted",
+  "scale_and_xyz_budgets_are_design": true,
+  "geometry_admission": "joint limits, both same model scene target pose, geometrical matching, no unexpected contacts; subsequent real original FCL and dynamic guards separately required",
+  "solver": "local FK from f1391 using desired plane, constant range and matched orientation; bounded broad search over joint configurations using seed 20261122, focus on A with thin projected target and non-contact. For new candidate holds all geometry quantities must pass unchanged. Archive finite searched domain and unknown generality.",
+  "sources": {
+    "model": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877/models/frozen_scene/model.xml",
+    "projection": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877/source_snapshot/native/reappear_geometry.py",
+    "handeye": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-COLLISION-ALIGN-01_20261120T033747Z_3443d1/evidence/geometry_source/measured_camera_audit.json",
+    "paired_candidate_report": "/home/zhuyupei/alicia_wa_full/补充资料/已有标定资料_20261026T132723Z/evidence/recovered_trace/ros_log/grasp_repair_resume_20260928T120606Z/expanded_metric_training_once/REPORT.md",
+    "original_acceptance": "/home/zhuyupei/alicia_wa_full/补充资料/已有标定资料_20261026T132723Z/evidence/originals/media/zhuyupei/SanStand/实验记录/Robot-Controller/ros_log/handeye_auto_20260927T102700Z/final_validation_20260927T110130Z/result.json",
+    "native_planner": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877/source_snapshot/native/native_anchor.cpp",
+    "native_goal_joint_space_tolerance_rad": 1e-9,
+    "physical_history_N1_max_tracking_rad": 0.01145006269695048,
+    "archive_N1": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877/evidence/quality_trajectory_runtime_reference_readback.json"
+  },
+  "design_reason": "3 mm and 1 degree use existing RMS limits as per-pair caps (protocol choice, not absolute or pairwise confidence bounds); compare same expanded candidate actual 8 held-out RMS 0.592mm,0.140deg, max 0.823mm,0.257deg and 72 same-session J2/J3 extrema 2.168mm/0.233deg. Planner endpoint numeric target 1e-9 joint units, no substitution for realized servo geometry or physical metrology."
+}

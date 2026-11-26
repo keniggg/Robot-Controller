@@ -1,0 +1,83 @@
+{
+  "kind": "original_simulation_RGB_D_frame_copies",
+  "entries": [
+    {
+      "path": "figures/original_A_000000_simulated_rgb.jpg",
+      "sha256": "cd5d483fb10aedf364146068a50ff5bfce2382a74262b8ba1fe9de0f9d18ccc8",
+      "type": "simulated_rgb",
+      "source": "native_runs/fixed_close/physics/rgbd/000000.jpg",
+      "source_sha256": "cd5d483fb10aedf364146068a50ff5bfce2382a74262b8ba1fe9de0f9d18ccc8",
+      "frames_manifest": "native_runs/fixed_close/physics/rgbd/frames.jsonl",
+      "frames_manifest_sha256": "e9ee1ec337d0752afaa7c8733be3f32be22196370b3d60f26b10182e68cf0ab8",
+      "frame_index": 0,
+      "time_s": 0.0,
+      "run_id": "mujoco-20048bf7215540a58cb8e56d976cdb15",
+      "model_sha256": "8bde742a3ac455140d1aa447b3d757b80fe2740b010fa316bb5083207275f940"
+    },
+    {
+      "path": "figures/original_A_000000_visualization_of_simulated_depth.png",
+      "sha256": "fb2227bf9d719c0fb50d6c0e9e056d7cfa92335b3158b3786dde321c7557cc9d",
+      "type": "visualization_of_simulated_depth",
+      "source": "native_runs/fixed_close/physics/rgbd/000000.png",
+      "source_sha256": "fb2227bf9d719c0fb50d6c0e9e056d7cfa92335b3158b3786dde321c7557cc9d",
+      "frames_manifest": "native_runs/fixed_close/physics/rgbd/frames.jsonl",
+      "frames_manifest_sha256": "e9ee1ec337d0752afaa7c8733be3f32be22196370b3d60f26b10182e68cf0ab8",
+      "frame_index": 0,
+      "time_s": 0.0,
+      "run_id": "mujoco-20048bf7215540a58cb8e56d976cdb15",
+      "model_sha256": "8bde742a3ac455140d1aa447b3d757b80fe2740b010fa316bb5083207275f940"
+    },
+    {
+      "path": "figures/original_A_000007_simulated_rgb.jpg",
+      "sha256": "cd5d483fb10aedf364146068a50ff5bfce2382a74262b8ba1fe9de0f9d18ccc8",
+      "type": "simulated_rgb",
+      "source": "native_runs/fixed_close/physics/rgbd/000007.jpg",
+      "source_sha256": "cd5d483fb10aedf364146068a50ff5bfce2382a74262b8ba1fe9de0f9d18ccc8",
+      "frames_manifest": "native_runs/fixed_close/physics/rgbd/frames.jsonl",
+      "frames_manifest_sha256": "e9ee1ec337d0752afaa7c8733be3f32be22196370b3d60f26b10182e68cf0ab8",
+      "frame_index": 7,
+      "time_s": 1.402000000000001,
+      "run_id": "mujoco-20048bf7215540a58cb8e56d976cdb15",
+      "model_sha256": "8bde742a3ac455140d1aa447b3d757b80fe2740b010fa316bb5083207275f940"
+    },
+    {
+      "path": "figures/original_A_000007_visualization_of_simulated_depth.png",
+      "sha256": "ba849838516eba8b796839929bb4e300b5b839a5513674b90a5d406b596fa315",
+      "type": "visualization_of_simulated_depth",
+      "source": "native_runs/fixed_close/physics/rgbd/000007.png",
+      "source_sha256": "ba849838516eba8b796839929bb4e300b5b839a5513674b90a5d406b596fa315",
+      "frames_manifest": "native_runs/fixed_close/physics/rgbd/frames.jsonl",
+      "frames_manifest_sha256": "e9ee1ec337d0752afaa7c8733be3f32be22196370b3d60f26b10182e68cf0ab8",
+      "frame_index": 7,
+      "time_s": 1.402000000000001,
+      "run_id": "mujoco-20048bf7215540a58cb8e56d976cdb15",
+      "model_sha256": "8bde742a3ac455140d1aa447b3d757b80fe2740b010fa316bb5083207275f940"
+    },
+    {
+      "path": "figures/original_A_000040_simulated_rgb.jpg",
+      "sha256": "cd5d483fb10aedf364146068a50ff5bfce2382a74262b8ba1fe9de0f9d18ccc8",
+      "type": "simulated_rgb",
+      "source": "native_runs/fixed_close/physics/rgbd/000040.jpg",
+      "source_sha256": "cd5d483fb10aedf364146068a50ff5bfce2382a74262b8ba1fe9de0f9d18ccc8",
+      "frames_manifest": "native_runs/fixed_close/physics/rgbd/frames.jsonl",
+      "frames_manifest_sha256": "e9ee1ec337d0752afaa7c8733be3f32be22196370b3d60f26b10182e68cf0ab8",
+      "frame_index": 40,
+      "time_s": 7.999999999999341,
+      "run_id": "mujoco-20048bf7215540a58cb8e56d976cdb15",
+      "model_sha256": "8bde742a3ac455140d1aa447b3d757b80fe2740b010fa316bb5083207275f940"
+    },
+    {
+      "path": "figures/original_A_000040_visualization_of_simulated_depth.png",
+      "sha256": "39dba248be3e502a4e7955e4987f26b34e2707e89c4edc4a878afcf4266a82f6",
+      "type": "visualization_of_simulated_depth",
+      "source": "native_runs/fixed_close/physics/rgbd/000040.png",
+      "source_sha256": "39dba248be3e502a4e7955e4987f26b34e2707e89c4edc4a878afcf4266a82f6",
+      "frames_manifest": "native_runs/fixed_close/physics/rgbd/frames.jsonl",
+      "frames_manifest_sha256": "e9ee1ec337d0752afaa7c8733be3f32be22196370b3d60f26b10182e68cf0ab8",
+      "frame_index": 40,
+      "time_s": 7.999999999999341,
+      "run_id": "mujoco-20048bf7215540a58cb8e56d976cdb15",
+      "model_sha256": "8bde742a3ac455140d1aa447b3d757b80fe2740b010fa316bb5083207275f940"
+    }
+  ]
+}

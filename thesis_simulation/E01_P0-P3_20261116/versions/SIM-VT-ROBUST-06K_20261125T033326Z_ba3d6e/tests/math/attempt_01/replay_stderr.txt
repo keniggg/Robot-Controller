@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "first_attempt.py", line 355, in <module>
+    main()
+  File "first_attempt.py", line 339, in main
+    local(a,required_pairs)
+  File "first_attempt.py", line 176, in local
+    conservative=math.nextafter(float(lower),-math.inf)
+AttributeError: module 'math' has no attribute 'nextafter'

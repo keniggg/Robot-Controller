@@ -1,0 +1,23 @@
+{
+  "operation": "probe_original_state",
+  "state_kind": "measured_bilateral_joint_state",
+  "model_hash": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+  "scene_hash": "71ba37dce03b4dc57d86ef98e5728574159c7225a005e98a7ec3efabecd7636d",
+  "source_run_id": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_physical",
+  "source_step": 128,
+  "simulation_time": 0.25600000000000017,
+  "units": {
+    "prismatic": "m",
+    "revolute": "rad"
+  },
+  "joint_positions": {
+    "Joint1": -1.8607186805391034,
+    "Joint2": 0.3349661807422812,
+    "Joint3": -0.11920352649293574,
+    "Joint4": -0.010730818460017506,
+    "Joint5": -0.37276890309543714,
+    "Joint6": -0.006152439222218723,
+    "left_finger": -0.02499954624715729,
+    "right_finger": 0.02500044422391421
+  }
+}

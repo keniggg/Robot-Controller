@@ -1,0 +1,72 @@
+[
+  {
+    "filename": "SIM-VT-ROBUST-06E_20261124T065303Z_32d678_CHAT_REVIEW.zip",
+    "bytes": 3699436,
+    "sha256": "6e51b768ba581dce80470a0ac2a12fbb6e32662c2294bd1442ba7126bc7901e6",
+    "files_with_manifest": 411,
+    "independent_extraction": true,
+    "crc": "PASS",
+    "verification": [
+      {
+        "status": "PASS",
+        "verified_regular_files": 410,
+        "manifest_sha256": "b9629f0e6e94360f4396f3f274657ea7076a3a1d3603e35054d4eb39aae11b9b"
+      },
+      {
+        "status": "PASS",
+        "admission": "BLOCKED",
+        "matrix": {
+          "PASS": 9,
+          "PARTIAL": 5,
+          "BLOCKED": 1
+        },
+        "prefix_indexes": 247,
+        "branches": 493,
+        "subcases": 986,
+        "coverage_complete": 0,
+        "numerical_cells": 790,
+        "finite_solver_children_open": 128,
+        "checked_figures": 10,
+        "verified_portable_inputs": 0,
+        "compared_original_sources": 0,
+        "software_fault_categories": 25
+      }
+    ],
+    "file_list": "CHAT_REVIEW_文件清单.csv"
+  },
+  {
+    "filename": "SIM-VT-ROBUST-06E_20261124T065303Z_32d678_WINDOWS_HANDOFF.zip",
+    "bytes": 115833371,
+    "sha256": "1a67ef81577fa74bf7509455ccc930177e8d82feec2ffae43682b0fa783b5148",
+    "files_with_manifest": 720,
+    "independent_extraction": true,
+    "crc": "PASS",
+    "verification": [
+      {
+        "status": "PASS",
+        "verified_regular_files": 719,
+        "manifest_sha256": "b0ddacd607f71715711a2b8be0713a659fd4ee8e6ce508b2979f9aacea4e2eb1"
+      },
+      {
+        "status": "PASS",
+        "admission": "BLOCKED",
+        "matrix": {
+          "PASS": 9,
+          "PARTIAL": 5,
+          "BLOCKED": 1
+        },
+        "prefix_indexes": 247,
+        "branches": 493,
+        "subcases": 986,
+        "coverage_complete": 0,
+        "numerical_cells": 790,
+        "finite_solver_children_open": 128,
+        "checked_figures": 10,
+        "verified_portable_inputs": 152,
+        "compared_original_sources": 0,
+        "software_fault_categories": 25
+      }
+    ],
+    "file_list": "WINDOWS_HANDOFF_文件清单.csv"
+  }
+]

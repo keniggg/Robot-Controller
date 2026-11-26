@@ -1,0 +1,32 @@
+{
+  "status": "APPLICATION_READY_ONLY",
+  "native_execution": "BLOCKED_UNTIL_SEPARATE_APPROVAL",
+  "scope": "first source edge only",
+  "formal_M0_M6": "HOLD",
+  "real_authorizations_created": 0,
+  "real_authorizations_consumed": 0,
+  "actual": {
+    "mujoco_integration_steps": 0,
+    "real_mj_step_calls": 0,
+    "simulation_time_advanced_s": 0,
+    "formal_trials": 0,
+    "actuator_target_dispatches": 0,
+    "hardware_connections": 0,
+    "RGBD_exposures": 0,
+    "YOLO_forwards": 0,
+    "renderer_calls": 0,
+    "method_B_moves": 0,
+    "training_runs": 0,
+    "native_authorizations_issued": 0,
+    "native_authorizations_consumed": 0
+  },
+  "proposed_steps": 1,
+  "proposed_seconds": 0.002,
+  "currently_allowed_steps": 0,
+  "synthetic_tests": 153,
+  "historical_readback": 45,
+  "matrix_sha256": "d6b2143af807d2c7c3544bbbcd20ed5dac852f3803a835343e3ba8cff0c78145",
+  "runtime_test_bundle_sha256": "9148192f25283912f16e059c981979321ab436935d2ba4f708fe16fa90d6378a",
+  "compiled_zero_library_sha256": "dcafb453f7725c1b70426867b0ef701f9f3ad2d0cc2e60d15ddef4027efc4591",
+  "actual_dynamic_braking": null
+}

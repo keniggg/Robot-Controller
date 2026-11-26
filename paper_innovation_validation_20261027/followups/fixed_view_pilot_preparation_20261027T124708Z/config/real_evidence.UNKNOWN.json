@@ -1,0 +1,30 @@
+{
+  "source_kind": "live_observer",
+  "identity": {
+    "camera_owner_id": null,
+    "process_instance_id": null,
+    "device_serial": null,
+    "history_epoch": null,
+    "history_owner_token": null,
+    "loaded_sources": null,
+    "actual_profile": null,
+    "configuration": null,
+    "advanced_readback": null,
+    "preset_baseline": null,
+    "hook_capabilities": null
+  },
+  "context": {
+    "source_kind": "live_observer",
+    "owner_id": null,
+    "control_owner_id": null,
+    "clock_epoch": null,
+    "window": null,
+    "required_times": [],
+    "clock_maps": [],
+    "transforms": [],
+    "accepted_feedback": [],
+    "sdk_command": [],
+    "stationary_gate": []
+  },
+  "note": "No ROS/device connection or device-parameter query performed. Null is unknown, not a live readback."
+}

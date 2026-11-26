@@ -1,0 +1,79 @@
+{
+  "A": {
+    "geometry": {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-02_20261123T031125Z_069836/candidate_paths/spatial_legs.json",
+      "sha256": "e97ae2e85afba525b66d79fae81b85a19346b7d21ce3998d8b95c3da5ad127e6"
+    },
+    "named_legs": [
+      "A_to_A_waypoint",
+      "A_waypoint_to_B"
+    ],
+    "station_count": 34,
+    "actual_native_rows": 3502,
+    "nonfinger_whole_box_other_lower_m": 0.03482727170837608,
+    "min_field_sample_readout_m": [
+      0.003345505444020733,
+      0.1953536380096142,
+      0.00559852103569263,
+      0.011619457863073692,
+      0.003345505444020733,
+      0.005807202475807009
+    ],
+    "contacts": 0,
+    "native_results": {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-02_20261123T031125Z_069836/continuous_certificates/station_fcl/A/station_queries.csv.gz",
+      "sha256": "d2845c22ec32394204280b898c562ee0e1fad524699a3516ff0ebfab06d45889"
+    }
+  },
+  "B": {
+    "geometry": {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-02_20261123T031125Z_069836/candidate_paths/spatial_legs.json",
+      "sha256": "e97ae2e85afba525b66d79fae81b85a19346b7d21ce3998d8b95c3da5ad127e6"
+    },
+    "named_legs": [
+      "A_to_B_waypoint",
+      "B_waypoint_to_B"
+    ],
+    "station_count": 34,
+    "actual_native_rows": 3502,
+    "nonfinger_whole_box_other_lower_m": 0.03513262978510424,
+    "min_field_sample_readout_m": [
+      0.003345505444020733,
+      0.19535058172152772,
+      0.00559852103569263,
+      0.011494634713405196,
+      0.003345505444020733,
+      0.005807202475807009
+    ],
+    "contacts": 0,
+    "native_results": {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-02_20261123T031125Z_069836/continuous_certificates/station_fcl/B/station_queries.csv.gz",
+      "sha256": "139b6577afe3bfeec21979845a3fbd6b006e50c2a2778a0ab7e630950bcb17ae"
+    }
+  },
+  "C": {
+    "geometry": {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-02_20261123T031125Z_069836/candidate_paths/spatial_legs.json",
+      "sha256": "e97ae2e85afba525b66d79fae81b85a19346b7d21ce3998d8b95c3da5ad127e6"
+    },
+    "named_legs": [
+      "A_to_B_same_geometry"
+    ],
+    "station_count": 17,
+    "actual_native_rows": 1751,
+    "nonfinger_whole_box_other_lower_m": 0.033804372788260505,
+    "min_field_sample_readout_m": [
+      -0.001260258013466626,
+      0.19535269960878554,
+      0.00559852103569263,
+      0.012361910253545647,
+      0.003345505444020733,
+      -0.001260258013466626
+    ],
+    "contacts": 52,
+    "native_results": {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-02_20261123T031125Z_069836/continuous_certificates/station_fcl/C/station_queries.csv.gz",
+      "sha256": "1d890376fb9e050a14f06f1eb20b1aa3b2e12c15bc9cc33ad4ed1193f260ef93"
+    }
+  }
+}

@@ -1,0 +1,11 @@
+--- /home/zhuyupei/alicia_wa_full/.runtime/handeye_pair_grasp_20261124_a01/run_once.py
++++ /home/zhuyupei/alicia_wa_full/.runtime/handeye_pair_grasp_20261124_a02/run_once.py
+@@ -97,7 +97,7 @@
+         self.was_released=False
+         self.node_ids=None
+         self.report={'kind':'current_assembly_pair_single_grasp_attempt','instruction_source':'actual_user_message',
+-          'instruction_text':'现在已经对准了目标物，可以执行抓取任务','deployed_pair_receipt':str(deployment / 'DEPLOYMENT_COMPLETED.json'),
++          'instruction_text':'重新进行抓取任务，已经对准了目标物','deployed_pair_receipt':str(deployment / 'DEPLOYMENT_COMPLETED.json'),
+           'pair_sha256':receipt['pair_sha256'],
+           'started_ns':time.time_ns(),'automatic_retry':False,'disable_command_sent':False}
+         self.save()

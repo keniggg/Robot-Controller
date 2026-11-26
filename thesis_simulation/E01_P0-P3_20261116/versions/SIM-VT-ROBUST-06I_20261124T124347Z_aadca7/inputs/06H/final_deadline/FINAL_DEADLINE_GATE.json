@@ -1,0 +1,27 @@
+{
+  "clock": "single host boot CLOCK_MONOTONIC; ticket expiration CLOCK_REALTIME",
+  "deadline_mono_ns": 5091395893370,
+  "entry_before_deadline_ms": 337.106,
+  "exclusive_deadline": true,
+  "exit_budget_ns": 1000000000,
+  "expiry_ns_utc": 1795521189361910854,
+  "linux_scheduler_wcet_verified": false,
+  "mode": "SOFTWARE_SUBSTITUTE",
+  "native_actual_deadline_bound_measured": false,
+  "parent_ack_after_prepared_ms": 4.697014,
+  "provenance": "fault_injection/handshake/qualification_v2/normal/observer/witness/events.jsonl",
+  "real_mj_step_calls_in_this_fixture": 0,
+  "response_budget_ns": 350000000,
+  "source_sha256": "74197392ca3011a608718ba39b51039ee264f917d9fa808a429ad38f44d8d3dc",
+  "startup_budget_ns": 3000000000,
+  "termination_grace_ns": 100000000,
+  "times_ns": {
+    "final_gate_ns": 5091058782785,
+    "parent_ack_ns": 5091050590384,
+    "prepared_ns": 5091045893370,
+    "step_enter_ns": 5091058787370,
+    "step_return_ns": 5091059760883,
+    "stop_latched_ns": 5091060515724,
+    "ticket_verified_ns": 5091053293313
+  }
+}

@@ -1,0 +1,1 @@
+{"case":"parent_death_after_ack","expected":"KERNEL_PDEATHSIG","observed":"KERNEL_PDEATHSIG","parent_pid":39551,"passed":true,"worker_gone":true,"worker_pid":39553}

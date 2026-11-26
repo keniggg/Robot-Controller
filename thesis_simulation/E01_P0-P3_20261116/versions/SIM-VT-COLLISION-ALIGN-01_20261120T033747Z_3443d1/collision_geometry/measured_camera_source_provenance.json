@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "status": "SOURCE_GEOMETRY_IDENTITY_PASS",
+  "source_step_binding": "frozen asset carried by SETTLE-03 and STATE-BRIDGE-02",
+  "report_scope": "archived measured calibration; no fresh metrology or hardware authorization",
+  "source_data": {
+    "source_configuration": {
+      "original_path": "/home/zhuyupei/ssd_data/实验记录/Robot-Controller/ros_log/full_latest_r29_contact_wire_manual_20261104_r1/startup_configuration.json",
+      "supplied_path": "/home/zhuyupei/ssd_data/实验记录/Robot-Controller/ros_log/full_latest_r29_contact_wire_manual_20261104_r1/startup_configuration.json",
+      "sha256": "f68c99307b9bc289e49f1ffa67e43172fd619537321adaf7762a88ac2835ea23"
+    },
+    "calibration": {
+      "original_path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/.runtime/candidate_models/expanded_metric_20260929/d405_expanded_metric_candidate_eye_on_hand.yaml",
+      "supplied_path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/.runtime/candidate_models/expanded_metric_20260929/d405_expanded_metric_candidate_eye_on_hand.yaml",
+      "sha256": "637701accca5eb5042075c213c5e00e9b189d3cd7788d916c8c06bf89f7b1a0c"
+    },
+    "source_registration": {
+      "original_path": "/home/zhuyupei/ssd_data/实验记录/Robot-Controller/maintenance/simulation_task_loop_20261105T094923Z/official_cad_registration_r1/results.json",
+      "supplied_path": "/home/zhuyupei/ssd_data/实验记录/Robot-Controller/maintenance/simulation_task_loop_20261105T094923Z/official_cad_registration_r1/results.json",
+      "sha256": "7f49d9467241b1ec9cd1cf682cc017ee83640648271d74c2d1195124858ae0bd"
+    },
+    "paired_urdf": {
+      "original_path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/.runtime/candidate_models/expanded_metric_20260929/alicia_expanded_metric_candidate.urdf",
+      "supplied_path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/.runtime/candidate_models/expanded_metric_20260929/alicia_expanded_metric_candidate.urdf",
+      "sha256": "7812d6b69e854ed9f37b4e3cbd813ecd53dab3504065b2d04d287abc6fd852e0"
+    },
+    "original_asset": {
+      "original_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-SETTLE-03_20261119T161332Z_970a5b/characterization/physical/scene/assets/Grasp_base.STL",
+      "supplied_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-SETTLE-03_20261119T161332Z_970a5b/characterization/physical/scene/assets/Grasp_base.STL",
+      "sha256": "ac32d9d5aada7ef2d49a76fefa06fc0c5262567488192020260bbce6475cff48"
+    },
+    "derived_asset": {
+      "original_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-SETTLE-03_20261119T161332Z_970a5b/characterization/physical/scene/assets/Grasp_base_measured_camera.STL",
+      "supplied_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-SETTLE-03_20261119T161332Z_970a5b/characterization/physical/scene/assets/Grasp_base_measured_camera.STL",
+      "sha256": "07e4d4e1438f859511e38f6978e03347dda50ef204312dd1e5cfb4220f8036e7"
+    }
+  },
+  "source_camera_audit": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-STATE-BRIDGE-02_20261120T021941Z_afe7f6/evidence/geometry_source/measured_camera_audit.json",
+    "sha256": "c6b12f43ba1d80a3eb4007423470d79c09eefa7a3ac91a22d55c56ea45cda972"
+  },
+  "source_camera_modifier": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-STATE-BRIDGE-02_20261120T021941Z_afe7f6/evidence/geometry_source/measured_camera.py",
+    "sha256": "304aebadc77d75e9e35b5232a0651180b93a94f78bbe569b923aac965c61f483"
+  },
+  "measured_hand_eye_translation_xyz_m": [
+    -0.08124712569175627,
+    0.008418611687707862,
+    -0.10832724917416199
+  ],
+  "measured_hand_eye_rotation_xyzw": [
+    0.005930378367648055,
+    -0.7209825458838591,
+    0.008460310130839265,
+    0.692876195503739
+  ],
+  "native_frames": [
+    "tool0",
+    "camera_link"
+  ],
+  "registered_camera_components": [
+    0,
+    1
+  ],
+  "registered_mesh_component_count": 7,
+  "registered_camera_vertices": 1907,
+  "frozen_rigid_correction": [
+    [
+      0.8665222300089133,
+      -0.021425201099481657,
+      0.49867843913510806,
+      -0.02079936188013245
+    ],
+    [
+      0.016547204410664755,
+      0.9997622367047538,
+      0.014200707211257867,
+      0.0001585710600800136
+    ],
+    [
+      -0.4988641247139077,
+      -0.004053494412843619,
+      0.8666707300102351,
+      -0.04038958324637772
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "source_face_count": 17564,
+  "source_camera_faces_changed": 3804,
+  "source_other_faces_byte_identical": 13760,
+  "exact_rebuilt_stl_sha256": "07e4d4e1438f859511e38f6978e03347dda50ef204312dd1e5cfb4220f8036e7",
+  "archived_forward_change_deg": 29.921228488836125,
+  "archived_vertex_float32_rounding_max_m": 3.7227365495828835e-09
+}

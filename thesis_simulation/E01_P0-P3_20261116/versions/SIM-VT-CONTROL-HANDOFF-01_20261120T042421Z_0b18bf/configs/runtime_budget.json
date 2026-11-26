@@ -1,0 +1,11 @@
+{
+  "cpus": [
+    0,
+    1
+  ],
+  "isolation_timeout_sec": 120,
+  "run_count_max": 1,
+  "max_step_count": 1000,
+  "physics_dt_s": 0.002,
+  "current_scope": "isolated research restoration and fixed-reference hold only"
+}

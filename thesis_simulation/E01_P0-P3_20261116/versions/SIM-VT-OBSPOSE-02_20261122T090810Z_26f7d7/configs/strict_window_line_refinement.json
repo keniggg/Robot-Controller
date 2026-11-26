@@ -1,0 +1,7 @@
+{
+  "frozen_parent": "geometry/finalists.json",
+  "reference": "only straight joint segment linking frozen A and earlier frozen strict_final_step_best; this is a kinematics-only scalar sensitivity check, no other endpoints allowed",
+  "alpha": "compare 33 equispaced samples 0..1 at the original 101 timestamped stable carton poses, choose highest passing grid member and bracket the next failed member; at most 20 bisections; subtract 1e-5 in alpha for numerical interior, verify complete window again",
+  "gate": "all original similarity terms, original A bottom crop, absolute near range and static MuJoCo noncontact; maximize achieved B fraction among the tested line, no global optimum and no new physical run",
+  "outputs": "supplemental records, keep original finalists and preserve 90% guard-budget fallback"
+}

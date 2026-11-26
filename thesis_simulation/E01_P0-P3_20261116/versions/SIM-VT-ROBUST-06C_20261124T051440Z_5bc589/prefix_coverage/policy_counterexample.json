@@ -1,0 +1,40 @@
+{
+  "identities": {
+    "model_sha256": "c2e4f6d7c16eb34306a412a0b2a035a842cf6f5157fb15730e1181d07724007c",
+    "scene_sha256": "bc73d823248d5f0edf23d71af8d9b2578e05cd4ecdd0ca6d7b9e5f85ef35bf0a",
+    "path_sha256": "99fe4dd38fa36777366bf976fa217bf81d9b5b6076796a985817a89e7544a3e2",
+    "state_vector_sha256": "7a811f8a113bdc2e48ffb45d4c5c3efb1f4433ec09d5525347c81436190971ed"
+  },
+  "owner_sha256": "6c75fed297597d0ba307e76c5c40b5d9d16a617165af1af5aea14c467b3f9542",
+  "adapter_sha256": "6719cf3390407d3678fffed3fe536593e9e9908e934ae8c35445e48feb8ec56a",
+  "binding_probe_sha256": "e8c3bbbe57da63a240dd3065d1df038f3b88b47331d1534e059465656ba5e3ac",
+  "owner_methods": [
+    "EightAxisOwner.request_stop",
+    "EightAxisOwner.accept_stop",
+    "EightAxisOwner.observe",
+    "EightAxisOwner.end_hold"
+  ],
+  "unique_prefixes": 247,
+  "unique_finite_timing_choices": 493,
+  "passed_software_expected_refusals": 493,
+  "physically_covered_stop_prefixes": 0,
+  "physically_covered_timing_branches": 0,
+  "symbolic_argument": "If policy is None, the first valid current post-freeze feedback is unconditionally FAULT, before any velocity/dwell comparison. If no feedback arrives, ALL_SETTLED likewise cannot be emitted. All 493 lawful accepted-reference histories satisfy this case split.",
+  "wall_counterexample": "For every proposed finite T, the host process may be descheduled T+1 ns immediately after STOP publication; the clock/state protocol has no bounded scheduling/dispatch guarantee. This example changes no simulation step. A sampled watchdog timeout only applies when the watchdog gets CPU time.",
+  "unbound_items": [
+    "arm_speed",
+    "finger_speed",
+    "gap_speed",
+    "dwell_ns",
+    "ack_timeout_ns",
+    "feedback_timeout_ns",
+    "hold_drift_arm",
+    "hold_drift_finger",
+    "qualified_hold_end_horizon"
+  ],
+  "real_policy": null,
+  "software_test_thresholds_are_physical_thresholds": false,
+  "new_physical_trials": 0,
+  "state_integrations": 0,
+  "native_forwards": 0
+}

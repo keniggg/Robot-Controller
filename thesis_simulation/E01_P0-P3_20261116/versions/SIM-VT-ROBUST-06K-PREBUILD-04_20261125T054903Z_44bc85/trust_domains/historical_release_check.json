@@ -1,0 +1,20 @@
+{
+  "result": {
+    "ok": true,
+    "domain": "SIM-VT-ROBUST-06H/RELEASE_CANDIDATE/v1",
+    "manifest_sha256": "564b5b76f98c0f69cb62e6c6862a69ecc10c5e13869f3592d4d5aea2c2f2ff7a",
+    "public_sha256": "2f9edc7d660b270efa74136efb52cbd4b54c15313e6b90059f8013ab33b77a08",
+    "scope": "release evidence only",
+    "verified_execution_tickets": 0
+  },
+  "source_files": {
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06H_20261124T113958Z_95ce06/release_candidate/RELEASE_CANDIDATE_MANIFEST.json": "564b5b76f98c0f69cb62e6c6862a69ecc10c5e13869f3592d4d5aea2c2f2ff7a",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06H_20261124T113958Z_95ce06/trust_anchor/RELEASE_CANDIDATE_SIGNATURE.json": "13274914c2468d7c7af2527beae9cba89d47db089451cac9875865e7739cc98f",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06H_20261124T113958Z_95ce06/trust_anchor/verify_release.py": "eff9012446e4f10841f1d3d3620f569505633e162b90d850fe5f885d511ed3f7",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06H_20261124T113958Z_95ce06/trust_anchor/codec.py": "a8e8cda80ed278d4071e3af126b81bbc69aaafd0f12b2f04021d108c3ec2cfdb",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06H_20261124T113958Z_95ce06/trust_anchor/release_candidate.pub": "2f9edc7d660b270efa74136efb52cbd4b54c15313e6b90059f8013ab33b77a08",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06H_20261124T113958Z_95ce06/trust_anchor/release_candidate.identity.json": "f6aea17e42d92d33bf71d292830a2aa13f569718cd58a71e7e3fb3f5165e1c6c",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06H_20261124T113958Z_95ce06/trust_anchor/test_witness.identity.json": "8afd00b93df354081e0597e8f445b4f7b91d5224d0b124b2c4b38f60f362312a",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06H_20261124T113958Z_95ce06/trust_anchor/test_witness.pub": "d437ed6381ae11eecc553919ef8627899cd1ef49bd8e2b7c10f2d81fe3dc7dc6"
+  }
+}

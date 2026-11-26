@@ -1,0 +1,1658 @@
+{
+  "empirical": {
+    "bounds": {
+      "world": {
+        "bound_m": -0.0029660628735460265,
+        "ref_index": 34368,
+        "time_s": 68.736,
+        "stage": "move_B",
+        "nominal_q8": [
+          -1.8727306271713955,
+          -0.6834237796950485,
+          1.1315271757952852,
+          0.12683983519747113,
+          -1.185330182450009,
+          0.9544084514962015,
+          -0.025,
+          0.025
+        ],
+        "pair_at_bound_anchoring_query": "Link8/diagnostic_target",
+        "formula": "FCL time/error centre minus weighted error and time movement",
+        "centre_query_reference_index": 34336,
+        "centre_error_id": 22835,
+        "actual_cluster_farthest_observed_local_step": 22379,
+        "centre_shift": [
+          8.315693944682678e-05,
+          -0.01295869586213183,
+          -0.009146385202721818,
+          0.00034418303810716117,
+          0.0012597258276136891,
+          -0.0027445308745249752
+        ],
+        "centre_query_q8": [
+          -1.8725606913806074,
+          -0.6970058491027467,
+          1.1229397112441675,
+          0.1248595828135646,
+          -1.1822550068952626,
+          0.9528520279146976,
+          -0.025,
+          0.025
+        ],
+        "half_step_robot_motion_m": 4.3215195318072926e-05,
+        "temporal_centre_motion_m": 0.0025241464785025177
+      },
+      "self": {
+        "bound_m": 0.08074674980119095,
+        "ref_index": 350,
+        "time_s": 0.7000000000000001,
+        "stage": "move_via",
+        "nominal_q8": [
+          -1.825812095499217,
+          0.3349661807422812,
+          -0.11920352649293574,
+          -0.010730818460017506,
+          -0.37276890309543714,
+          -0.006152439222218725,
+          -0.025,
+          0.025
+        ],
+        "pair_at_bound_anchoring_query": "Link1/Link4",
+        "formula": "same-time nominal FCL minus whole-set radius and halfstep",
+        "centre_query_reference_index": 350,
+        "centre_error_id": 22835,
+        "actual_cluster_farthest_observed_local_step": null,
+        "centre_shift": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "centre_query_q8": [
+          -1.825812095499217,
+          0.3349661807422812,
+          -0.11920352649293574,
+          -0.010730818460017506,
+          -0.37276890309543714,
+          -0.006152439222218725,
+          -0.025,
+          0.025
+        ],
+        "half_step_robot_motion_m": 5.439739110567583e-05,
+        "temporal_centre_motion_m": 0.0
+      },
+      "Link7_table": {
+        "bound_m": 0.004934234331601405,
+        "ref_index": 32640,
+        "time_s": 65.28,
+        "stage": "move_B",
+        "nominal_q8": [
+          -1.8683536168481214,
+          -0.714865915676691,
+          1.159718393173177,
+          0.009598391220071039,
+          -1.0937613027721136,
+          1.0143350097110182,
+          -0.025,
+          0.025
+        ],
+        "pair_at_bound_anchoring_query": "Link7_table",
+        "formula": "FCL time/error centre minus weighted error and time movement",
+        "centre_query_reference_index": 32608,
+        "centre_error_id": 22835,
+        "actual_cluster_farthest_observed_local_step": 22379,
+        "centre_shift": [
+          8.315693944682678e-05,
+          -0.01295869586213183,
+          -0.009146385202721818,
+          0.00034418303810716117,
+          0.0012597258276136891,
+          -0.0027445308745249752
+        ],
+        "centre_query_q8": [
+          -1.8682274655070918,
+          -0.7281334606666909,
+          1.1508489240459336,
+          0.008790937558191964,
+          -1.0916021161494416,
+          1.0121791241261007,
+          -0.025,
+          0.025
+        ],
+        "half_step_robot_motion_m": 4.3215195318072926e-05,
+        "temporal_centre_motion_m": 0.0012505831279520658
+      },
+      "Link7_carton": {
+        "bound_m": 0.006782896428649687,
+        "ref_index": 29747,
+        "time_s": 59.494,
+        "stage": "move_A",
+        "nominal_q8": [
+          -1.8646430344038885,
+          -0.6418000122276857,
+          1.1259882847719096,
+          -0.001494537758784057,
+          -1.0568264280666753,
+          0.9813217516971767,
+          -0.025,
+          0.025
+        ],
+        "pair_at_bound_anchoring_query": "Link7_carton",
+        "formula": "same-time nominal FCL minus whole-set radius and halfstep",
+        "centre_query_reference_index": 29747,
+        "centre_error_id": 22835,
+        "actual_cluster_farthest_observed_local_step": null,
+        "centre_shift": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "centre_query_q8": [
+          -1.8646430344038885,
+          -0.6418000122276857,
+          1.1259882847719096,
+          -0.001494537758784057,
+          -1.0568264280666753,
+          0.9813217516971767,
+          -0.025,
+          0.025
+        ],
+        "half_step_robot_motion_m": 8.652531494228654e-05,
+        "temporal_centre_motion_m": 0.0
+      },
+      "Link8_table": {
+        "bound_m": 0.0027226812829031395,
+        "ref_index": 32768,
+        "time_s": 65.536,
+        "stage": "move_B",
+        "nominal_q8": [
+          -1.868546750051241,
+          -0.7134785485044535,
+          1.1584744710185773,
+          0.014771606255300569,
+          -1.0978017298518083,
+          1.0116907828791974,
+          -0.025,
+          0.025
+        ],
+        "pair_at_bound_anchoring_query": "Link8_table",
+        "formula": "FCL time/error centre minus weighted error and time movement",
+        "centre_query_reference_index": 32736,
+        "centre_error_id": 22835,
+        "actual_cluster_farthest_observed_local_step": 22379,
+        "centre_shift": [
+          8.315693944682678e-05,
+          -0.01295869586213183,
+          -0.009146385202721818,
+          0.00034418303810716117,
+          0.0012597258276136891,
+          -0.0027445308745249752
+        ],
+        "centre_query_q8": [
+          -1.8684121547199353,
+          -0.7268067506715858,
+          1.1496593874988217,
+          0.01373797409719123,
+          -1.0954658914343067,
+          1.0096505057204594,
+          -0.025,
+          0.025
+        ],
+        "half_step_robot_motion_m": 4.3215195318072926e-05,
+        "temporal_centre_motion_m": 0.0014961944490349721
+      },
+      "Link8_carton": {
+        "bound_m": -0.0029660628735460265,
+        "ref_index": 34368,
+        "time_s": 68.736,
+        "stage": "move_B",
+        "nominal_q8": [
+          -1.8727306271713955,
+          -0.6834237796950485,
+          1.1315271757952852,
+          0.12683983519747113,
+          -1.185330182450009,
+          0.9544084514962015,
+          -0.025,
+          0.025
+        ],
+        "pair_at_bound_anchoring_query": "Link8_carton",
+        "formula": "FCL time/error centre minus weighted error and time movement",
+        "centre_query_reference_index": 34336,
+        "centre_error_id": 22835,
+        "actual_cluster_farthest_observed_local_step": 22379,
+        "centre_shift": [
+          8.315693944682678e-05,
+          -0.01295869586213183,
+          -0.009146385202721818,
+          0.00034418303810716117,
+          0.0012597258276136891,
+          -0.0027445308745249752
+        ],
+        "centre_query_q8": [
+          -1.8725606913806074,
+          -0.6970058491027467,
+          1.1229397112441675,
+          0.1248595828135646,
+          -1.1822550068952626,
+          0.9528520279146976,
+          -0.025,
+          0.025
+        ],
+        "half_step_robot_motion_m": 4.3215195318072926e-05,
+        "temporal_centre_motion_m": 0.0025241464785025177
+      }
+    },
+    "lowest_direct_probes": {
+      "world": {
+        "reported_m": 6.876087139676986e-05,
+        "ref_index": 34336,
+        "time_s": 68.672,
+        "stage": "move_B",
+        "error_id": 22835,
+        "error_rad": [
+          8.315693944682678e-05,
+          -0.01295869586213183,
+          -0.009146385202721818,
+          0.00034418303810716117,
+          0.0012597258276136891,
+          -0.0027445308745249752
+        ],
+        "q8": [
+          -1.8725606913806074,
+          -0.6970058491027467,
+          1.1229397112441675,
+          0.1248595828135646,
+          -1.1822550068952626,
+          0.9528520279146976,
+          -0.025,
+          0.025
+        ],
+        "pair": "Link8/diagnostic_target",
+        "scope": "lowest directly queried centre; full-set lower bound recorded separately"
+      },
+      "self": {
+        "reported_m": 0.19535401570144342,
+        "ref_index": 33696,
+        "time_s": 67.392,
+        "stage": "move_B",
+        "error_id": 270,
+        "error_rad": [
+          -1.749562716923947e-08,
+          -0.003188084299889593,
+          -0.004460832355113797,
+          5.614319098321691e-06,
+          -0.001220669352376691,
+          -1.3325808463624834e-05
+        ],
+        "q8": [
+          -1.870781601132127,
+          -0.7006127658279702,
+          1.1396196403056251,
+          0.07463888349799866,
+          -1.145776048968397,
+          0.9810798858849138,
+          -0.025,
+          0.025
+        ],
+        "pair": "Link5/Link2",
+        "scope": "lowest directly queried centre; full-set lower bound recorded separately"
+      },
+      "Link7_table": {
+        "reported_m": 0.0060506367185128845,
+        "ref_index": 31347,
+        "time_s": 62.694,
+        "stage": "hold_A",
+        "error_id": 22835,
+        "error_rad": [
+          8.315693944682678e-05,
+          -0.01295869586213183,
+          -0.009146385202721818,
+          0.00034418303810716117,
+          0.0012597258276136891,
+          -0.0027445308745249752
+        ],
+        "q8": [
+          -1.867765806222607,
+          -0.7314497777251115,
+          1.1538223548313782,
+          -0.0035749462622688454,
+          -1.0819440115641306,
+          1.018499797358233,
+          -0.025,
+          0.025
+        ],
+        "pair": "Link7_table",
+        "scope": "lowest directly queried centre; full-set lower bound recorded separately"
+      },
+      "Link7_carton": {
+        "reported_m": 0.013683710346705085,
+        "ref_index": 30291,
+        "time_s": 60.582,
+        "stage": "move_A",
+        "error_id": 270,
+        "error_rad": [
+          -1.749562716923947e-08,
+          -0.003188084299889593,
+          -0.004460832355113797,
+          5.614319098321691e-06,
+          -0.001220669352376691,
+          -1.3325808463624834e-05
+        ],
+        "q8": [
+          -1.8670165581144291,
+          -0.7017662547895531,
+          1.148905896236418,
+          -0.0032839674118695086,
+          -1.0775755125331719,
+          1.0108650663103769,
+          -0.025,
+          0.025
+        ],
+        "pair": "Link7_carton",
+        "scope": "lowest directly queried centre; full-set lower bound recorded separately"
+      },
+      "Link8_table": {
+        "reported_m": 0.003981395012962315,
+        "ref_index": 31347,
+        "time_s": 62.694,
+        "stage": "hold_A",
+        "error_id": 22835,
+        "error_rad": [
+          8.315693944682678e-05,
+          -0.01295869586213183,
+          -0.009146385202721818,
+          0.00034418303810716117,
+          0.0012597258276136891,
+          -0.0027445308745249752
+        ],
+        "q8": [
+          -1.867765806222607,
+          -0.7314497777251115,
+          1.1538223548313782,
+          -0.0035749462622688454,
+          -1.0819440115641306,
+          1.018499797358233,
+          -0.025,
+          0.025
+        ],
+        "pair": "Link8_table",
+        "scope": "lowest directly queried centre; full-set lower bound recorded separately"
+      },
+      "Link8_carton": {
+        "reported_m": 6.876087139676986e-05,
+        "ref_index": 34336,
+        "time_s": 68.672,
+        "stage": "move_B",
+        "error_id": 22835,
+        "error_rad": [
+          8.315693944682678e-05,
+          -0.01295869586213183,
+          -0.009146385202721818,
+          0.00034418303810716117,
+          0.0012597258276136891,
+          -0.0027445308745249752
+        ],
+        "q8": [
+          -1.8725606913806074,
+          -0.6970058491027467,
+          1.1229397112441675,
+          0.1248595828135646,
+          -1.1822550068952626,
+          0.9528520279146976,
+          -0.025,
+          0.025
+        ],
+        "pair": "Link8_carton",
+        "scope": "lowest directly queried centre; full-set lower bound recorded separately"
+      }
+    }
+  },
+  "single": {
+    "bounds": {
+      "world": {
+        "bound_m": 0.00020033078173591285,
+        "ref_index": 34304,
+        "time_s": 68.608,
+        "stage": "move_B",
+        "nominal_q8": [
+          -1.8725559900304014,
+          -0.6846782809022725,
+          1.132651969487874,
+          0.12216205080355476,
+          -1.181676700696507,
+          0.9567994448965593,
+          -0.025,
+          0.025
+        ],
+        "pair_at_bound_anchoring_query": "Link8/diagnostic_target",
+        "formula": "FCL time/error centre minus weighted error and time movement",
+        "centre_query_reference_index": 34272,
+        "centre_error_id": 2,
+        "actual_cluster_farthest_observed_local_step": null,
+        "centre_shift": [
+          0.0,
+          -0.01295869586213183,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "centre_query_q8": [
+          -1.8724671230847498,
+          -0.6982753500793122,
+          1.1332243390272503,
+          0.11978168423812381,
+          -1.179817567166377,
+          0.9580161407228526,
+          -0.025,
+          0.025
+        ],
+        "half_step_robot_motion_m": 4.3215195318072926e-05,
+        "temporal_centre_motion_m": 0.002584883119046753
+      },
+      "self": {
+        "bound_m": 0.0923146303405682,
+        "ref_index": 350,
+        "time_s": 0.7000000000000001,
+        "stage": "move_via",
+        "nominal_q8": [
+          -1.825812095499217,
+          0.3349661807422812,
+          -0.11920352649293574,
+          -0.010730818460017506,
+          -0.37276890309543714,
+          -0.006152439222218725,
+          -0.025,
+          0.025
+        ],
+        "pair_at_bound_anchoring_query": "Link1/Link4",
+        "formula": "same-time nominal FCL minus whole-set radius and halfstep",
+        "centre_query_reference_index": 350,
+        "centre_error_id": null,
+        "actual_cluster_farthest_observed_local_step": null,
+        "centre_shift": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "centre_query_q8": [
+          -1.825812095499217,
+          0.3349661807422812,
+          -0.11920352649293574,
+          -0.010730818460017506,
+          -0.37276890309543714,
+          -0.006152439222218725,
+          -0.025,
+          0.025
+        ],
+        "half_step_robot_motion_m": 5.439739110567583e-05,
+        "temporal_centre_motion_m": 0.0
+      },
+      "Link7_table": {
+        "bound_m": 0.006991162971975277,
+        "ref_index": 32640,
+        "time_s": 65.28,
+        "stage": "move_B",
+        "nominal_q8": [
+          -1.8683536168481214,
+          -0.714865915676691,
+          1.159718393173177,
+          0.009598391220071039,
+          -1.0937613027721136,
+          1.0143350097110182,
+          -0.025,
+          0.025
+        ],
+        "pair_at_bound_anchoring_query": "Link7_table",
+        "formula": "FCL time/error centre minus weighted error and time movement",
+        "centre_query_reference_index": 32608,
+        "centre_error_id": 2,
+        "actual_cluster_farthest_observed_local_step": null,
+        "centre_shift": [
+          0.0,
+          -0.01295869586213183,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "centre_query_q8": [
+          -1.8683106224465387,
+          -0.7281334606666909,
+          1.1599953092486555,
+          0.008446754520084802,
+          -1.0928618419770553,
+          1.0149236550006255,
+          -0.025,
+          0.025
+        ],
+        "half_step_robot_motion_m": 4.3215195318072926e-05,
+        "temporal_centre_motion_m": 0.0012505831279520658
+      },
+      "Link7_carton": {
+        "bound_m": 0.009353640275685516,
+        "ref_index": 30068,
+        "time_s": 60.136,
+        "stage": "move_A",
+        "nominal_q8": [
+          -1.8662136481956613,
+          -0.6793716679821103,
+          1.1441053477019263,
+          -0.0026823673089388655,
+          -1.069748912919245,
+          1.0008801867217187,
+          -0.025,
+          0.025
+        ],
+        "pair_at_bound_anchoring_query": "Link7_carton",
+        "formula": "FCL time/error centre minus weighted error and time movement",
+        "centre_query_reference_index": 30099,
+        "centre_error_id": 2,
+        "actual_cluster_farthest_observed_local_step": null,
+        "centre_shift": [
+          0.0,
+          -0.01295869586213183,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "centre_query_q8": [
+          -1.8663412551155816,
+          -0.6953829304855399,
+          1.1455772961914987,
+          -0.0027788743376428978,
+          -1.070798819967299,
+          1.0024692416918308,
+          -0.025,
+          0.025
+        ],
+        "half_step_robot_motion_m": 8.652531494228654e-05,
+        "temporal_centre_motion_m": 0.0037568007329902755
+      },
+      "Link8_table": {
+        "bound_m": 0.005135769799439522,
+        "ref_index": 32768,
+        "time_s": 65.536,
+        "stage": "move_B",
+        "nominal_q8": [
+          -1.868546750051241,
+          -0.7134785485044535,
+          1.1584744710185773,
+          0.014771606255300569,
+          -1.0978017298518083,
+          1.0116907828791974,
+          -0.025,
+          0.025
+        ],
+        "pair_at_bound_anchoring_query": "Link8_table",
+        "formula": "FCL time/error centre minus weighted error and time movement",
+        "centre_query_reference_index": 32736,
+        "centre_error_id": 2,
+        "actual_cluster_farthest_observed_local_step": null,
+        "centre_shift": [
+          0.0,
+          -0.01295869586213183,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "centre_query_q8": [
+          -1.868495311659382,
+          -0.7268067506715858,
+          1.1588057727015435,
+          0.01339379105908407,
+          -1.0967256172619204,
+          1.0123950365949845,
+          -0.025,
+          0.025
+        ],
+        "half_step_robot_motion_m": 4.3215195318072926e-05,
+        "temporal_centre_motion_m": 0.0014961944490349721
+      },
+      "Link8_carton": {
+        "bound_m": 0.00020033078173591285,
+        "ref_index": 34304,
+        "time_s": 68.608,
+        "stage": "move_B",
+        "nominal_q8": [
+          -1.8725559900304014,
+          -0.6846782809022725,
+          1.132651969487874,
+          0.12216205080355476,
+          -1.181676700696507,
+          0.9567994448965593,
+          -0.025,
+          0.025
+        ],
+        "pair_at_bound_anchoring_query": "Link8_carton",
+        "formula": "FCL time/error centre minus weighted error and time movement",
+        "centre_query_reference_index": 34272,
+        "centre_error_id": 2,
+        "actual_cluster_farthest_observed_local_step": null,
+        "centre_shift": [
+          0.0,
+          -0.01295869586213183,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "centre_query_q8": [
+          -1.8724671230847498,
+          -0.6982753500793122,
+          1.1332243390272503,
+          0.11978168423812381,
+          -1.179817567166377,
+          0.9580161407228526,
+          -0.025,
+          0.025
+        ],
+        "half_step_robot_motion_m": 4.3215195318072926e-05,
+        "temporal_centre_motion_m": 0.002584883119046753
+      }
+    },
+    "lowest_direct_probes": {
+      "world": {
+        "reported_m": 0.0028064689141319796,
+        "ref_index": 34336,
+        "time_s": 68.672,
+        "stage": "move_B",
+        "error_id": 2,
+        "error_rad": [
+          0.0,
+          -0.01295869586213183,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "q8": [
+          -1.8726438483200543,
+          -0.6970058491027467,
+          1.1320860964468893,
+          0.12451539977545743,
+          -1.1835147327228763,
+          0.9555965587892226,
+          -0.025,
+          0.025
+        ],
+        "pair": "Link8/diagnostic_target",
+        "scope": "lowest directly queried centre; full-set lower bound recorded separately"
+      },
+      "self": {
+        "reported_m": 0.19535271869705512,
+        "ref_index": 33760,
+        "time_s": 67.52,
+        "stage": "move_B",
+        "error_id": 9,
+        "error_rad": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.00206482876964309,
+          0.0
+        ],
+        "q8": [
+          -1.8709697811520594,
+          -0.6960727697347354,
+          1.1428683400224164,
+          0.0796742781890513,
+          -1.1464277212858227,
+          0.9785165603859569,
+          -0.025,
+          0.025
+        ],
+        "pair": "Link5/Link2",
+        "scope": "lowest directly queried centre; full-set lower bound recorded separately"
+      },
+      "Link7_table": {
+        "reported_m": 0.00764979948279506,
+        "ref_index": 31347,
+        "time_s": 62.694,
+        "stage": "hold_A",
+        "error_id": 2,
+        "error_rad": [
+          0.0,
+          -0.01295869586213183,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "q8": [
+          -1.8678489631620538,
+          -0.7314497777251115,
+          1.1629687400341,
+          -0.0039191293003760065,
+          -1.0832037373917442,
+          1.021244328232758,
+          -0.025,
+          0.025
+        ],
+        "pair": "Link7_table",
+        "scope": "lowest directly queried centre; full-set lower bound recorded separately"
+      },
+      "Link7_carton": {
+        "reported_m": 0.012096126053914524,
+        "ref_index": 30483,
+        "time_s": 60.966,
+        "stage": "move_A",
+        "error_id": 9,
+        "error_rad": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.00206482876964309,
+          0.0
+        ],
+        "q8": [
+          -1.8674819066246202,
+          -0.7097104879708911,
+          1.1587347351995605,
+          -0.003641530438055347,
+          -1.0781188902255545,
+          1.0166734709823402,
+          -0.025,
+          0.025
+        ],
+        "pair": "Link7_carton",
+        "scope": "lowest directly queried centre; full-set lower bound recorded separately"
+      },
+      "Link8_table": {
+        "reported_m": 0.005945032805714073,
+        "ref_index": 31347,
+        "time_s": 62.694,
+        "stage": "hold_A",
+        "error_id": 2,
+        "error_rad": [
+          0.0,
+          -0.01295869586213183,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "q8": [
+          -1.8678489631620538,
+          -0.7314497777251115,
+          1.1629687400341,
+          -0.0039191293003760065,
+          -1.0832037373917442,
+          1.021244328232758,
+          -0.025,
+          0.025
+        ],
+        "pair": "Link8_table",
+        "scope": "lowest directly queried centre; full-set lower bound recorded separately"
+      },
+      "Link8_carton": {
+        "reported_m": 0.0028064689141319796,
+        "ref_index": 34336,
+        "time_s": 68.672,
+        "stage": "move_B",
+        "error_id": 2,
+        "error_rad": [
+          0.0,
+          -0.01295869586213183,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "q8": [
+          -1.8726438483200543,
+          -0.6970058491027467,
+          1.1320860964468893,
+          0.12451539977545743,
+          -1.1835147327228763,
+          0.9555965587892226,
+          -0.025,
+          0.025
+        ],
+        "pair": "Link8_carton",
+        "scope": "lowest directly queried centre; full-set lower bound recorded separately"
+      }
+    }
+  },
+  "corners": {
+    "bounds": {
+      "world": {
+        "bound_m": -0.010123711143902306,
+        "ref_index": 33993,
+        "time_s": 67.986,
+        "stage": "move_B",
+        "nominal_q8": [
+          -1.8716608118504219,
+          -0.6911087692913566,
+          1.1384175859246366,
+          0.0981840441994137,
+          -1.1629492001884647,
+          0.9690555154454286,
+          -0.025,
+          0.025
+        ],
+        "pair_at_bound_anchoring_query": "Link8/diagnostic_target",
+        "formula": "same-time nominal FCL minus whole-set radius and halfstep",
+        "centre_query_reference_index": 33993,
+        "centre_error_id": null,
+        "actual_cluster_farthest_observed_local_step": null,
+        "centre_shift": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "centre_query_q8": [
+          -1.8716608118504219,
+          -0.6911087692913566,
+          1.1384175859246366,
+          0.0981840441994137,
+          -1.1629492001884647,
+          0.9690555154454286,
+          -0.025,
+          0.025
+        ],
+        "half_step_robot_motion_m": 4.3215195318072926e-05,
+        "temporal_centre_motion_m": 0.0
+      },
+      "self": {
+        "bound_m": 0.07667224412724799,
+        "ref_index": 350,
+        "time_s": 0.7000000000000001,
+        "stage": "move_via",
+        "nominal_q8": [
+          -1.825812095499217,
+          0.3349661807422812,
+          -0.11920352649293574,
+          -0.010730818460017506,
+          -0.37276890309543714,
+          -0.006152439222218725,
+          -0.025,
+          0.025
+        ],
+        "pair_at_bound_anchoring_query": "Link1/Link4",
+        "formula": "same-time nominal FCL minus whole-set radius and halfstep",
+        "centre_query_reference_index": 350,
+        "centre_error_id": null,
+        "actual_cluster_farthest_observed_local_step": null,
+        "centre_shift": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "centre_query_q8": [
+          -1.825812095499217,
+          0.3349661807422812,
+          -0.11920352649293574,
+          -0.010730818460017506,
+          -0.37276890309543714,
+          -0.006152439222218725,
+          -0.025,
+          0.025
+        ],
+        "half_step_robot_motion_m": 5.439739110567583e-05,
+        "temporal_centre_motion_m": 0.0
+      },
+      "Link7_table": {
+        "bound_m": 0.00495187083941495,
+        "ref_index": 32640,
+        "time_s": 65.28,
+        "stage": "move_B",
+        "nominal_q8": [
+          -1.8683536168481214,
+          -0.714865915676691,
+          1.159718393173177,
+          0.009598391220071039,
+          -1.0937613027721136,
+          1.0143350097110182,
+          -0.025,
+          0.025
+        ],
+        "pair_at_bound_anchoring_query": "Link7_table",
+        "formula": "FCL time/error centre minus weighted error and time movement",
+        "centre_query_reference_index": 32608,
+        "centre_error_id": 6,
+        "actual_cluster_farthest_observed_local_step": null,
+        "centre_shift": [
+          -1.9435319131844153e-08,
+          -0.01295869586213183,
+          -0.011698929114996759,
+          0.00034418303810716117,
+          0.00206482876964309,
+          -0.0048463585891169725
+        ],
+        "centre_query_q8": [
+          -1.8683106418818578,
+          -0.7281334606666909,
+          1.1482963801336588,
+          0.008790937558191964,
+          -1.0907970132074123,
+          1.0100772964115086,
+          -0.025,
+          0.025
+        ],
+        "half_step_robot_motion_m": 4.3215195318072926e-05,
+        "temporal_centre_motion_m": 0.0012505831279520658
+      },
+      "Link7_carton": {
+        "bound_m": 0.004745643591678204,
+        "ref_index": 29747,
+        "time_s": 59.494,
+        "stage": "move_A",
+        "nominal_q8": [
+          -1.8646430344038885,
+          -0.6418000122276857,
+          1.1259882847719096,
+          -0.001494537758784057,
+          -1.0568264280666753,
+          0.9813217516971767,
+          -0.025,
+          0.025
+        ],
+        "pair_at_bound_anchoring_query": "Link7_carton",
+        "formula": "same-time nominal FCL minus whole-set radius and halfstep",
+        "centre_query_reference_index": 29747,
+        "centre_error_id": null,
+        "actual_cluster_farthest_observed_local_step": null,
+        "centre_shift": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "centre_query_q8": [
+          -1.8646430344038885,
+          -0.6418000122276857,
+          1.1259882847719096,
+          -0.001494537758784057,
+          -1.0568264280666753,
+          0.9813217516971767,
+          -0.025,
+          0.025
+        ],
+        "half_step_robot_motion_m": 8.652531494228654e-05,
+        "temporal_centre_motion_m": 0.0
+      },
+      "Link8_table": {
+        "bound_m": 0.002565964252936639,
+        "ref_index": 32768,
+        "time_s": 65.536,
+        "stage": "move_B",
+        "nominal_q8": [
+          -1.868546750051241,
+          -0.7134785485044535,
+          1.1584744710185773,
+          0.014771606255300569,
+          -1.0978017298518083,
+          1.0116907828791974,
+          -0.025,
+          0.025
+        ],
+        "pair_at_bound_anchoring_query": "Link8_table",
+        "formula": "FCL time/error centre minus weighted error and time movement",
+        "centre_query_reference_index": 32736,
+        "centre_error_id": 33,
+        "actual_cluster_farthest_observed_local_step": null,
+        "centre_shift": [
+          0.00014973514796179366,
+          -0.01295869586213183,
+          -0.011698929114996759,
+          1.2222916973211873e-06,
+          -0.0018034637687665,
+          -1.3316357714614202e-05
+        ],
+        "centre_query_q8": [
+          -1.8683455765114203,
+          -0.7268067506715858,
+          1.1471068435865468,
+          0.01339501335078139,
+          -1.098529081030687,
+          1.01238172023727,
+          -0.025,
+          0.025
+        ],
+        "half_step_robot_motion_m": 4.3215195318072926e-05,
+        "temporal_centre_motion_m": 0.0014961944490349721
+      },
+      "Link8_carton": {
+        "bound_m": -0.010123711143902306,
+        "ref_index": 33993,
+        "time_s": 67.986,
+        "stage": "move_B",
+        "nominal_q8": [
+          -1.8716608118504219,
+          -0.6911087692913566,
+          1.1384175859246366,
+          0.0981840441994137,
+          -1.1629492001884647,
+          0.9690555154454286,
+          -0.025,
+          0.025
+        ],
+        "pair_at_bound_anchoring_query": "Link8_carton",
+        "formula": "same-time nominal FCL minus whole-set radius and halfstep",
+        "centre_query_reference_index": 33993,
+        "centre_error_id": null,
+        "actual_cluster_farthest_observed_local_step": null,
+        "centre_shift": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "centre_query_q8": [
+          -1.8716608118504219,
+          -0.6911087692913566,
+          1.1384175859246366,
+          0.0981840441994137,
+          -1.1629492001884647,
+          0.9690555154454286,
+          -0.025,
+          0.025
+        ],
+        "half_step_robot_motion_m": 4.3215195318072926e-05,
+        "temporal_centre_motion_m": 0.0
+      }
+    },
+    "lowest_direct_probes": {
+      "world": {
+        "reported_m": -0.0012422532917858453,
+        "ref_index": 34336,
+        "time_s": 68.672,
+        "stage": "move_B",
+        "error_id": 33,
+        "error_rad": [
+          0.00014973514796179366,
+          -0.01295869586213183,
+          -0.011698929114996759,
+          1.2222916973211873e-06,
+          -0.0018034637687665,
+          -1.3316357714614202e-05
+        ],
+        "q8": [
+          -1.8724941131720925,
+          -0.6970058491027467,
+          1.1203871673318926,
+          0.12451662206715475,
+          -1.1853181964916428,
+          0.9555832424315079,
+          -0.025,
+          0.025
+        ],
+        "pair": "Link8/diagnostic_target",
+        "scope": "lowest directly queried centre; full-set lower bound recorded separately"
+      },
+      "self": {
+        "reported_m": 0.19535388615966892,
+        "ref_index": 33696,
+        "time_s": 67.392,
+        "stage": "move_B",
+        "error_id": 62,
+        "error_rad": [
+          0.00014973514796179366,
+          -0.003188084299889593,
+          -0.004460832355113797,
+          0.00034418303810716117,
+          0.00206482876964309,
+          -0.0048463585891169725
+        ],
+        "q8": [
+          -1.870631848488538,
+          -0.7006127658279702,
+          1.1396196403056251,
+          0.0749774522170075,
+          -1.1424905508463774,
+          0.9762468531042604,
+          -0.025,
+          0.025
+        ],
+        "pair": "Link5/Link2",
+        "scope": "lowest directly queried centre; full-set lower bound recorded separately"
+      },
+      "Link7_table": {
+        "reported_m": 0.00559852103569263,
+        "ref_index": 31347,
+        "time_s": 62.694,
+        "stage": "hold_A",
+        "error_id": 6,
+        "error_rad": [
+          -1.9435319131844153e-08,
+          -0.01295869586213183,
+          -0.011698929114996759,
+          0.00034418303810716117,
+          0.00206482876964309,
+          -0.0048463585891169725
+        ],
+        "q8": [
+          -1.867848982597373,
+          -0.7314497777251115,
+          1.1512698109191033,
+          -0.0035749462622688454,
+          -1.0811389086221013,
+          1.016397969643641,
+          -0.025,
+          0.025
+        ],
+        "pair": "Link7_table",
+        "scope": "lowest directly queried centre; full-set lower bound recorded separately"
+      },
+      "Link7_carton": {
+        "reported_m": 0.01309337965330066,
+        "ref_index": 30291,
+        "time_s": 60.582,
+        "stage": "move_A",
+        "error_id": 30,
+        "error_rad": [
+          -1.9435319131844153e-08,
+          -0.003188084299889593,
+          -0.004460832355113797,
+          0.00034418303810716117,
+          0.00206482876964309,
+          -0.0048463585891169725
+        ],
+        "q8": [
+          -1.867016560054121,
+          -0.7017662547895531,
+          1.148905896236418,
+          -0.002945398692860669,
+          -1.0742900144111522,
+          1.0060320335297235,
+          -0.025,
+          0.025
+        ],
+        "pair": "Link7_carton",
+        "scope": "lowest directly queried centre; full-set lower bound recorded separately"
+      },
+      "Link8_table": {
+        "reported_m": 0.003345505444020733,
+        "ref_index": 31347,
+        "time_s": 62.694,
+        "stage": "hold_A",
+        "error_id": 0,
+        "error_rad": [
+          -1.9435319131844153e-08,
+          -0.01295869586213183,
+          -0.011698929114996759,
+          1.2222916973211873e-06,
+          -0.0018034637687665,
+          -0.0048463585891169725
+        ],
+        "q8": [
+          -1.867848982597373,
+          -0.7314497777251115,
+          1.1512698109191033,
+          -0.003917907008678685,
+          -1.0850072011605107,
+          1.016397969643641,
+          -0.025,
+          0.025
+        ],
+        "pair": "Link8_table",
+        "scope": "lowest directly queried centre; full-set lower bound recorded separately"
+      },
+      "Link8_carton": {
+        "reported_m": -0.0012422532917858453,
+        "ref_index": 34336,
+        "time_s": 68.672,
+        "stage": "move_B",
+        "error_id": 33,
+        "error_rad": [
+          0.00014973514796179366,
+          -0.01295869586213183,
+          -0.011698929114996759,
+          1.2222916973211873e-06,
+          -0.0018034637687665,
+          -1.3316357714614202e-05
+        ],
+        "q8": [
+          -1.8724941131720925,
+          -0.6970058491027467,
+          1.1203871673318926,
+          0.12451662206715475,
+          -1.1853181964916428,
+          0.9555832424315079,
+          -0.025,
+          0.025
+        ],
+        "pair": "Link8_carton",
+        "scope": "lowest directly queried centre; full-set lower bound recorded separately"
+      }
+    }
+  },
+  "joint_box": {
+    "bounds": {
+      "world": {
+        "bound_m": -0.009989541324406158,
+        "ref_index": 34177,
+        "time_s": 68.354,
+        "stage": "move_B",
+        "nominal_q8": [
+          -1.872198066538423,
+          -0.6872494146841531,
+          1.1349572642488583,
+          0.11257480655835614,
+          -1.1741887921127436,
+          0.9616998498292239,
+          -0.025,
+          0.025
+        ],
+        "pair_at_bound_anchoring_query": "Link8/diagnostic_target",
+        "formula": "same-time nominal FCL minus whole-set radius and halfstep",
+        "centre_query_reference_index": 34177,
+        "centre_error_id": null,
+        "actual_cluster_farthest_observed_local_step": null,
+        "centre_shift": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "centre_query_q8": [
+          -1.872198066538423,
+          -0.6872494146841531,
+          1.1349572642488583,
+          0.11257480655835614,
+          -1.1741887921127436,
+          0.9616998498292239,
+          -0.025,
+          0.025
+        ],
+        "half_step_robot_motion_m": 4.3215195318072926e-05,
+        "temporal_centre_motion_m": 0.0
+      },
+      "self": {
+        "bound_m": 0.07667224412724799,
+        "ref_index": 350,
+        "time_s": 0.7000000000000001,
+        "stage": "move_via",
+        "nominal_q8": [
+          -1.825812095499217,
+          0.3349661807422812,
+          -0.11920352649293574,
+          -0.010730818460017506,
+          -0.37276890309543714,
+          -0.006152439222218725,
+          -0.025,
+          0.025
+        ],
+        "pair_at_bound_anchoring_query": "Link1/Link4",
+        "formula": "same-time nominal FCL minus whole-set radius and halfstep",
+        "centre_query_reference_index": 350,
+        "centre_error_id": null,
+        "actual_cluster_farthest_observed_local_step": null,
+        "centre_shift": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "centre_query_q8": [
+          -1.825812095499217,
+          0.3349661807422812,
+          -0.11920352649293574,
+          -0.010730818460017506,
+          -0.37276890309543714,
+          -0.006152439222218725,
+          -0.025,
+          0.025
+        ],
+        "half_step_robot_motion_m": 5.439739110567583e-05,
+        "temporal_centre_motion_m": 0.0
+      },
+      "Link7_table": {
+        "bound_m": 0.003017752114062004,
+        "ref_index": 32640,
+        "time_s": 65.28,
+        "stage": "move_B",
+        "nominal_q8": [
+          -1.8683536168481214,
+          -0.714865915676691,
+          1.159718393173177,
+          0.009598391220071039,
+          -1.0937613027721136,
+          1.0143350097110182,
+          -0.025,
+          0.025
+        ],
+        "pair_at_bound_anchoring_query": "Link7_table",
+        "formula": "FCL time/error centre minus weighted error and time movement",
+        "centre_query_reference_index": 32608,
+        "centre_error_id": 0,
+        "actual_cluster_farthest_observed_local_step": null,
+        "centre_shift": [
+          7.48578563213309e-05,
+          -0.01173736941685155,
+          -0.010794167020011389,
+          0.00017270266490224118,
+          0.000130682500438295,
+          -0.0024298374734157933
+        ],
+        "centre_query_q8": [
+          -1.8682357645902172,
+          -0.7269121342214107,
+          1.1492011422286441,
+          0.008619457184987044,
+          -1.092731159476617,
+          1.0124938175272098,
+          -0.025,
+          0.025
+        ],
+        "half_step_robot_motion_m": 4.3215195318072926e-05,
+        "temporal_centre_motion_m": 0.0012505831279520658
+      },
+      "Link7_carton": {
+        "bound_m": 0.004745643591678204,
+        "ref_index": 29747,
+        "time_s": 59.494,
+        "stage": "move_A",
+        "nominal_q8": [
+          -1.8646430344038885,
+          -0.6418000122276857,
+          1.1259882847719096,
+          -0.001494537758784057,
+          -1.0568264280666753,
+          0.9813217516971767,
+          -0.025,
+          0.025
+        ],
+        "pair_at_bound_anchoring_query": "Link7_carton",
+        "formula": "same-time nominal FCL minus whole-set radius and halfstep",
+        "centre_query_reference_index": 29747,
+        "centre_error_id": null,
+        "actual_cluster_farthest_observed_local_step": null,
+        "centre_shift": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "centre_query_q8": [
+          -1.8646430344038885,
+          -0.6418000122276857,
+          1.1259882847719096,
+          -0.001494537758784057,
+          -1.0568264280666753,
+          0.9813217516971767,
+          -0.025,
+          0.025
+        ],
+        "half_step_robot_motion_m": 8.652531494228654e-05,
+        "temporal_centre_motion_m": 0.0
+      },
+      "Link8_table": {
+        "bound_m": 0.0007283979876014481,
+        "ref_index": 32768,
+        "time_s": 65.536,
+        "stage": "move_B",
+        "nominal_q8": [
+          -1.868546750051241,
+          -0.7134785485044535,
+          1.1584744710185773,
+          0.014771606255300569,
+          -1.0978017298518083,
+          1.0116907828791974,
+          -0.025,
+          0.025
+        ],
+        "pair_at_bound_anchoring_query": "Link8_table",
+        "formula": "FCL time/error centre minus weighted error and time movement",
+        "centre_query_reference_index": 32736,
+        "centre_error_id": 0,
+        "actual_cluster_farthest_observed_local_step": null,
+        "centre_shift": [
+          7.48578563213309e-05,
+          -0.01173736941685155,
+          -0.010794167020011389,
+          0.00017270266490224118,
+          0.000130682500438295,
+          -0.0024298374734157933
+        ],
+        "centre_query_q8": [
+          -1.8684204538030609,
+          -0.7255854242263056,
+          1.1480116056815322,
+          0.01356649372398631,
+          -1.096594934761482,
+          1.0099651991215688,
+          -0.025,
+          0.025
+        ],
+        "half_step_robot_motion_m": 4.3215195318072926e-05,
+        "temporal_centre_motion_m": 0.0014961944490349721
+      },
+      "Link8_carton": {
+        "bound_m": -0.009989541324406158,
+        "ref_index": 34177,
+        "time_s": 68.354,
+        "stage": "move_B",
+        "nominal_q8": [
+          -1.872198066538423,
+          -0.6872494146841531,
+          1.1349572642488583,
+          0.11257480655835614,
+          -1.1741887921127436,
+          0.9616998498292239,
+          -0.025,
+          0.025
+        ],
+        "pair_at_bound_anchoring_query": "Link8_carton",
+        "formula": "same-time nominal FCL minus whole-set radius and halfstep",
+        "centre_query_reference_index": 34177,
+        "centre_error_id": null,
+        "actual_cluster_farthest_observed_local_step": null,
+        "centre_shift": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "centre_query_q8": [
+          -1.872198066538423,
+          -0.6872494146841531,
+          1.1349572642488583,
+          0.11257480655835614,
+          -1.1741887921127436,
+          0.9616998498292239,
+          -0.025,
+          0.025
+        ],
+        "half_step_robot_motion_m": 4.3215195318072926e-05,
+        "temporal_centre_motion_m": 0.0
+      }
+    },
+    "lowest_direct_probes": {
+      "world": {
+        "reported_m": -0.0002512269555380102,
+        "ref_index": 34336,
+        "time_s": 68.672,
+        "stage": "move_B",
+        "error_id": 0,
+        "error_rad": [
+          7.48578563213309e-05,
+          -0.01173736941685155,
+          -0.010794167020011389,
+          0.00017270266490224118,
+          0.000130682500438295,
+          -0.0024298374734157933
+        ],
+        "q8": [
+          -1.872568990463733,
+          -0.6957845226574664,
+          1.121291929426878,
+          0.12468810244035967,
+          -1.183384050222438,
+          0.9531667213158068,
+          -0.025,
+          0.025
+        ],
+        "pair": "Link8/diagnostic_target",
+        "scope": "lowest directly queried centre; full-set lower bound recorded separately"
+      },
+      "self": {
+        "reported_m": 0.19535422392985247,
+        "ref_index": 33696,
+        "time_s": 67.392,
+        "stage": "move_B",
+        "error_id": 7,
+        "error_rad": [
+          7.48578563213309e-05,
+          -0.009294716526290991,
+          -0.005365594450099168,
+          0.00017270266490224118,
+          0.000130682500438295,
+          -0.0024298374734157933
+        ],
+        "q8": [
+          -1.8707067257801784,
+          -0.7067193980543716,
+          1.1387148782106398,
+          0.07480597184380258,
+          -1.144424697115582,
+          0.9786633742199616,
+          -0.025,
+          0.025
+        ],
+        "pair": "Link5/Link2",
+        "scope": "lowest directly queried centre; full-set lower bound recorded separately"
+      },
+      "Link7_table": {
+        "reported_m": 0.006227304209625169,
+        "ref_index": 31347,
+        "time_s": 62.694,
+        "stage": "hold_A",
+        "error_id": 0,
+        "error_rad": [
+          7.48578563213309e-05,
+          -0.01173736941685155,
+          -0.010794167020011389,
+          0.00017270266490224118,
+          0.000130682500438295,
+          -0.0024298374734157933
+        ],
+        "q8": [
+          -1.8677741053057324,
+          -0.7302284512798313,
+          1.1521745730140887,
+          -0.0037464266354737654,
+          -1.083073054891306,
+          1.0188144907593422,
+          -0.025,
+          0.025
+        ],
+        "pair": "Link7_table",
+        "scope": "lowest directly queried centre; full-set lower bound recorded separately"
+      },
+      "Link7_carton": {
+        "reported_m": 0.013681941566752714,
+        "ref_index": 30291,
+        "time_s": 60.582,
+        "stage": "move_A",
+        "error_id": 15,
+        "error_rad": [
+          7.48578563213309e-05,
+          -0.004409410745169873,
+          -0.005365594450099168,
+          0.00017270266490224118,
+          0.000130682500438295,
+          -0.0024298374734157933
+        ],
+        "q8": [
+          -1.8669416827624805,
+          -0.7029875812348334,
+          1.1480011341414327,
+          -0.003116879066065589,
+          -1.0762241606803569,
+          1.0084485546454247,
+          -0.025,
+          0.025
+        ],
+        "pair": "Link7_carton",
+        "scope": "lowest directly queried centre; full-set lower bound recorded separately"
+      },
+      "Link8_table": {
+        "reported_m": 0.004079551389050931,
+        "ref_index": 31347,
+        "time_s": 62.694,
+        "stage": "hold_A",
+        "error_id": 0,
+        "error_rad": [
+          7.48578563213309e-05,
+          -0.01173736941685155,
+          -0.010794167020011389,
+          0.00017270266490224118,
+          0.000130682500438295,
+          -0.0024298374734157933
+        ],
+        "q8": [
+          -1.8677741053057324,
+          -0.7302284512798313,
+          1.1521745730140887,
+          -0.0037464266354737654,
+          -1.083073054891306,
+          1.0188144907593422,
+          -0.025,
+          0.025
+        ],
+        "pair": "Link8_table",
+        "scope": "lowest directly queried centre; full-set lower bound recorded separately"
+      },
+      "Link8_carton": {
+        "reported_m": -0.0002512269555380102,
+        "ref_index": 34336,
+        "time_s": 68.672,
+        "stage": "move_B",
+        "error_id": 0,
+        "error_rad": [
+          7.48578563213309e-05,
+          -0.01173736941685155,
+          -0.010794167020011389,
+          0.00017270266490224118,
+          0.000130682500438295,
+          -0.0024298374734157933
+        ],
+        "q8": [
+          -1.872568990463733,
+          -0.6957845226574664,
+          1.121291929426878,
+          0.12468810244035967,
+          -1.183384050222438,
+          0.9531667213158068,
+          -0.025,
+          0.025
+        ],
+        "pair": "Link8_carton",
+        "scope": "lowest directly queried centre; full-set lower bound recorded separately"
+      }
+    }
+  }
+}

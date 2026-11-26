@@ -1,0 +1,64 @@
+{
+  "label": "MAX_MARGIN",
+  "A": [
+    -1.8904871873609657,
+    -0.5393583306387711,
+    1.3153525322951716,
+    -0.20928813189971077,
+    -1.3582393397931858,
+    1.201098526788508
+  ],
+  "B": [
+    -1.8748377716001374,
+    -0.6682871643416028,
+    1.1179555910262458,
+    0.18328125005569168,
+    -1.2294125218572143,
+    0.9255590990958695
+  ],
+  "goal_id": "MAX_MARGIN",
+  "goal_source": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-01_20261122T120214Z_b6197c/candidate_poses/shortlist.json",
+    "sha256": "a8bb7a4a6467785b156c28bdf56a8d5a2cab24f439b7a9700403cf0b217109bd"
+  },
+  "source": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/audit/init/independent_camera_settled/observed_start.json",
+    "sha256": "e7793bc1944ade79ccf794d042c3d4a45ca386ce7d719cebb5747a10f98898cf"
+  },
+  "via": [
+    -1.8580617087585258,
+    -0.48436391759347186,
+    1.0500725558355233,
+    0.003482811301630067,
+    -1.002677482343973,
+    0.8993662571736675
+  ],
+  "start_measurement": [
+    -1.825812095499217,
+    0.3349661807422812,
+    -0.11920352649293574,
+    -0.010730818460017506,
+    -0.37276890309543714,
+    -0.006152439222218725
+  ],
+  "first_command": [
+    -1.8258121106653962,
+    0.3390097541227267,
+    -0.11351457830353745,
+    -0.010737865515199488,
+    -0.3712233506683252,
+    -0.006135923151542565,
+    -0.025,
+    0.025
+  ],
+  "fingers_direct": [
+    -0.025,
+    0.025
+  ],
+  "native_planner_fingers": [
+    -0.02499954624715729,
+    0.02500044422391421
+  ],
+  "kinematic_chain": "fixed measured initial arm -> archived VIA_PITCH waypoint -> A -> unchanged B; enforce endpoint zero dq/ddq",
+  "scope": "offline trajectory reference only"
+}

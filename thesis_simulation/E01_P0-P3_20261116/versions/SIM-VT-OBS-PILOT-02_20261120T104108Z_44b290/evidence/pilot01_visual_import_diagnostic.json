@@ -1,0 +1,240 @@
+{
+  "status": "YOLO_CLASS_IMPORT_REPRODUCED",
+  "new_mj_steps": 0,
+  "inference_calls": 0,
+  "renders": 0,
+  "when": {
+    "python_bootstrap": {
+      "mpl_toolkits": {
+        "file": "/usr/lib/python3/dist-packages/mpl_toolkits/__init__.py",
+        "version": null,
+        "search_path": [
+          "/usr/lib/python3/dist-packages/mpl_toolkits"
+        ]
+      }
+    },
+    "original worker module imports": {
+      "numpy": {
+        "file": "/usr/lib/python3/dist-packages/numpy/__init__.py",
+        "version": "1.17.4",
+        "search_path": [
+          "/usr/lib/python3/dist-packages/numpy"
+        ]
+      },
+      "mpl_toolkits": {
+        "file": "/usr/lib/python3/dist-packages/mpl_toolkits/__init__.py",
+        "version": null,
+        "search_path": [
+          "/usr/lib/python3/dist-packages/mpl_toolkits"
+        ]
+      }
+    },
+    "pinned visual imports setup": {
+      "numpy": {
+        "file": "/usr/lib/python3/dist-packages/numpy/__init__.py",
+        "version": "1.17.4",
+        "search_path": [
+          "/usr/lib/python3/dist-packages/numpy"
+        ]
+      },
+      "mpl_toolkits": {
+        "file": "/usr/lib/python3/dist-packages/mpl_toolkits/__init__.py",
+        "version": null,
+        "search_path": [
+          "/home/zhuyupei/.local/lib/python3.8/site-packages/mpl_toolkits",
+          "/usr/lib/python3/dist-packages/mpl_toolkits"
+        ]
+      }
+    },
+    "original MuJoCo engine import": {
+      "numpy": {
+        "file": "/usr/lib/python3/dist-packages/numpy/__init__.py",
+        "version": "1.17.4",
+        "search_path": [
+          "/usr/lib/python3/dist-packages/numpy"
+        ]
+      },
+      "mpl_toolkits": {
+        "file": "/usr/lib/python3/dist-packages/mpl_toolkits/__init__.py",
+        "version": null,
+        "search_path": [
+          "/home/zhuyupei/.local/lib/python3.8/site-packages/mpl_toolkits",
+          "/usr/lib/python3/dist-packages/mpl_toolkits"
+        ]
+      },
+      "mujoco": {
+        "file": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/__init__.py",
+        "version": "3.2.3",
+        "search_path": [
+          "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco"
+        ]
+      },
+      "mujoco_digital_twin_server": {
+        "file": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBS-PILOT-01_20261120T050147Z_7a7d2f/source/worktree/tools/mujoco_digital_twin_server.py",
+        "version": null,
+        "search_path": []
+      }
+    },
+    "detector startup local caches and global imports": {
+      "numpy": {
+        "file": "/usr/lib/python3/dist-packages/numpy/__init__.py",
+        "version": "1.17.4",
+        "search_path": [
+          "/usr/lib/python3/dist-packages/numpy"
+        ]
+      },
+      "cv2": {
+        "file": "/home/zhuyupei/.local/lib/python3.8/site-packages/cv2/__init__.py",
+        "version": "4.13.0",
+        "search_path": [
+          "/home/zhuyupei/.local/lib/python3.8/site-packages/cv2"
+        ]
+      },
+      "torch": {
+        "file": "/home/zhuyupei/.local/lib/python3.8/site-packages/torch/__init__.py",
+        "version": "2.4.1+cpu",
+        "search_path": [
+          "/home/zhuyupei/.local/lib/python3.8/site-packages/torch"
+        ]
+      },
+      "ultralytics": {
+        "file": "/home/zhuyupei/.local/lib/python3.8/site-packages/ultralytics/__init__.py",
+        "version": "8.4.80",
+        "search_path": [
+          "/home/zhuyupei/.local/lib/python3.8/site-packages/ultralytics"
+        ]
+      },
+      "mpl_toolkits": {
+        "file": "/usr/lib/python3/dist-packages/mpl_toolkits/__init__.py",
+        "version": null,
+        "search_path": [
+          "/home/zhuyupei/.local/lib/python3.8/site-packages/mpl_toolkits",
+          "/usr/lib/python3/dist-packages/mpl_toolkits"
+        ]
+      },
+      "PIL": {
+        "file": "/home/zhuyupei/.local/lib/python3.8/site-packages/PIL/__init__.py",
+        "version": "10.4.0",
+        "search_path": [
+          "/home/zhuyupei/.local/lib/python3.8/site-packages/PIL"
+        ]
+      },
+      "mujoco": {
+        "file": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/__init__.py",
+        "version": "3.2.3",
+        "search_path": [
+          "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco"
+        ]
+      },
+      "mujoco_digital_twin_server": {
+        "file": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBS-PILOT-01_20261120T050147Z_7a7d2f/source/worktree/tools/mujoco_digital_twin_server.py",
+        "version": null,
+        "search_path": []
+      }
+    },
+    "after_exception": {
+      "numpy": {
+        "file": "/usr/lib/python3/dist-packages/numpy/__init__.py",
+        "version": "1.17.4",
+        "search_path": [
+          "/usr/lib/python3/dist-packages/numpy"
+        ]
+      },
+      "cv2": {
+        "file": "/home/zhuyupei/.local/lib/python3.8/site-packages/cv2/__init__.py",
+        "version": "4.13.0",
+        "search_path": [
+          "/home/zhuyupei/.local/lib/python3.8/site-packages/cv2"
+        ]
+      },
+      "torch": {
+        "file": "/home/zhuyupei/.local/lib/python3.8/site-packages/torch/__init__.py",
+        "version": "2.4.1+cpu",
+        "search_path": [
+          "/home/zhuyupei/.local/lib/python3.8/site-packages/torch"
+        ]
+      },
+      "ultralytics": {
+        "file": "/home/zhuyupei/.local/lib/python3.8/site-packages/ultralytics/__init__.py",
+        "version": "8.4.80",
+        "search_path": [
+          "/home/zhuyupei/.local/lib/python3.8/site-packages/ultralytics"
+        ]
+      },
+      "mpl_toolkits": {
+        "file": "/usr/lib/python3/dist-packages/mpl_toolkits/__init__.py",
+        "version": null,
+        "search_path": [
+          "/home/zhuyupei/.local/lib/python3.8/site-packages/mpl_toolkits",
+          "/usr/lib/python3/dist-packages/mpl_toolkits"
+        ]
+      },
+      "packaging": {
+        "file": "/usr/local/lib/python3.8/dist-packages/packaging/__init__.py",
+        "version": "25.0",
+        "search_path": [
+          "/usr/local/lib/python3.8/dist-packages/packaging"
+        ]
+      },
+      "PIL": {
+        "file": "/home/zhuyupei/.local/lib/python3.8/site-packages/PIL/__init__.py",
+        "version": "10.4.0",
+        "search_path": [
+          "/home/zhuyupei/.local/lib/python3.8/site-packages/PIL"
+        ]
+      },
+      "mujoco": {
+        "file": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/__init__.py",
+        "version": "3.2.3",
+        "search_path": [
+          "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco"
+        ]
+      },
+      "mujoco_digital_twin_server": {
+        "file": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBS-PILOT-01_20261120T050147Z_7a7d2f/source/worktree/tools/mujoco_digital_twin_server.py",
+        "version": null,
+        "search_path": []
+      }
+    }
+  },
+  "errors": [
+    "Traceback (most recent call last):\n",
+    "  File \"/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBS-PILOT-01_20261120T050147Z_7a7d2f/source/diagnose_worker_visual_import.py\", line 57, in diagnose\n    from ultralytics import YOLO\n",
+    "  File \"/home/zhuyupei/.local/lib/python3.8/site-packages/ultralytics/__init__.py\", line 38, in __getattr__\n    return getattr(importlib.import_module(\"ultralytics.models\"), name)\n",
+    "  File \"/usr/lib/python3.8/importlib/__init__.py\", line 127, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n",
+    "  File \"/home/zhuyupei/.local/lib/python3.8/site-packages/ultralytics/models/__init__.py\", line 3, in <module>\n    from .fastsam import FastSAM\n",
+    "  File \"/home/zhuyupei/.local/lib/python3.8/site-packages/ultralytics/models/fastsam/__init__.py\", line 3, in <module>\n    from .model import FastSAM\n",
+    "  File \"/home/zhuyupei/.local/lib/python3.8/site-packages/ultralytics/models/fastsam/model.py\", line 10, in <module>\n    from .predict import FastSAMPredictor\n",
+    "  File \"/home/zhuyupei/.local/lib/python3.8/site-packages/ultralytics/models/fastsam/predict.py\", line 8, in <module>\n    from ultralytics.models.yolo.segment import SegmentationPredictor\n",
+    "  File \"/home/zhuyupei/.local/lib/python3.8/site-packages/ultralytics/models/yolo/__init__.py\", line 3, in <module>\n    from ultralytics.models.yolo import classify, detect, obb, pose, segment, semantic, world, yoloe\n",
+    "  File \"/home/zhuyupei/.local/lib/python3.8/site-packages/ultralytics/models/yolo/semantic/__init__.py\", line 4, in <module>\n    from .train import SemanticSegmentationTrainer\n",
+    "  File \"/home/zhuyupei/.local/lib/python3.8/site-packages/ultralytics/models/yolo/semantic/train.py\", line 8, in <module>\n    import matplotlib.pyplot as plt\n",
+    "  File \"/home/zhuyupei/.local/lib/python3.8/site-packages/matplotlib/__init__.py\", line 227, in <module>\n    _check_versions()\n",
+    "  File \"/home/zhuyupei/.local/lib/python3.8/site-packages/matplotlib/__init__.py\", line 223, in _check_versions\n    raise ImportError(f\"Matplotlib requires {modname}>={minver}; \"\n",
+    "ImportError: Matplotlib requires numpy>=1.20; you have 1.17.4\n"
+  ],
+  "failure_step": "delegated YOLO class import wrapped by original message",
+  "underlying_type": "ImportError",
+  "underlying_message": "Matplotlib requires numpy>=1.20; you have 1.17.4",
+  "sys_path": [
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/tools",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/vendor/pyopengl_3_1_7",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3",
+    "/home/zhuyupei/.local/lib/python3.8/site-packages",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBS-PILOT-01_20261120T050147Z_7a7d2f/raw/visual_import_diagnostic/bootstrap",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBS-PILOT-01_20261120T050147Z_7a7d2f/source/worktree",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBS-PILOT-01_20261120T050147Z_7a7d2f/source/worktree/src/alicia_grasp_modes/src",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBS-PILOT-01_20261120T050147Z_7a7d2f/source/worktree/src/alicia_flexible_grasp_supervisor/src",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBS-PILOT-01_20261120T050147Z_7a7d2f/source/worktree/tools",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBS-PILOT-01_20261120T050147Z_7a7d2f/source/worktree/devel/lib/python3/dist-packages",
+    "/opt/ros/noetic/lib/python3/dist-packages",
+    "/usr/lib/python38.zip",
+    "/usr/lib/python3.8",
+    "/usr/lib/python3.8/lib-dynload",
+    "/usr/local/lib/python3.8/dist-packages",
+    "/usr/lib/python3/dist-packages"
+  ],
+  "config": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBS-PILOT-01_20261120T050147Z_7a7d2f/configs/observation_vision.json"
+}

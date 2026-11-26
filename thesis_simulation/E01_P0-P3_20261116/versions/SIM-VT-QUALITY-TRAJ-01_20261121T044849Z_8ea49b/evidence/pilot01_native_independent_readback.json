@@ -1,0 +1,28 @@
+{
+  "status": "NATIVE_OBSERVATION_ARCHIVE_READBACK_PASS",
+  "planned_reference_checks": 860,
+  "native_validity_checks": 405,
+  "native_geometric_dense_checks": 6,
+  "native_trajectory_duration_s": 0.666666667,
+  "trials_run": 0,
+  "physics_steps": 0,
+  "same_source_exact_modalities": [
+    "measured_8_state",
+    "carton_pose",
+    "fixed_mount",
+    "worktop"
+  ],
+  "authority": "historical directory checks only; no original static token reused",
+  "acm_only_addition": [
+    [
+      "base_link",
+      "observed_support"
+    ],
+    [
+      "observed_support",
+      "base_link"
+    ]
+  ],
+  "motion_controller": "original Noetic polynomial with C2 boundary adaptation; checked final reference rows",
+  "continuous_fcl": false
+}

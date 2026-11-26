@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "run_id": "E01_pilot_20261117T115246Z_8668fee6",
+  "trial_id": "E01_pilot_20261117T115246Z_8668fee6_A_long_box",
+  "object": {
+    "object_id": "A_long_box",
+    "primitive": "box",
+    "dimensions_m": [
+      0.04,
+      0.03,
+      0.0125
+    ],
+    "reference": true
+  },
+  "seed": 17,
+  "scope": "recorded-state rendering replay; no new physical task",
+  "max_frames": 21,
+  "valid_depth_evaluation": {
+    "min_m": 0.0,
+    "max_m": 2.0,
+    "endpoints": "strict",
+    "source": "software evaluation window; historical virtual_rgbd uses 2m, not hardware range"
+  },
+  "depth_preview_color_range_m": [
+    0.0,
+    0.6
+  ],
+  "degradation": {
+    "kind": "independent_pixel_dropout_sensitivity",
+    "dropout_probability": 0.1,
+    "empirical_D405_calibration": false,
+    "parameter_source": "explicit sensitivity assumption"
+  },
+  "visibility_thresholds": {
+    "severe_below": 0.25,
+    "partial_below": 0.95,
+    "source": "engineering bin assumption"
+  }
+}

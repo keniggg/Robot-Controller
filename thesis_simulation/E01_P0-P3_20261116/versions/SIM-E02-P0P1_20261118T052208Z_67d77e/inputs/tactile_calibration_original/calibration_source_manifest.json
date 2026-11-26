@@ -1,0 +1,44 @@
+{
+  "files": [
+    {
+      "original_path": "/home/zhuyupei/电子皮肤标定数据.png",
+      "file_name": "电子皮肤标定数据.png",
+      "original_file_bytes": 19769,
+      "original_modified_at_utc": "2026-11-17T09:58:41.968094+00:00",
+      "original_mtime_ns": 1794909521968094000,
+      "original_sha256": "f77a1f8832194ccd0be0a381ee17193dde7ab29c2f27205c098c59cb790c2f1d",
+      "snapshot_path": "inputs/tactile_calibration_original/电子皮肤标定数据.png",
+      "snapshot_sha256": "f77a1f8832194ccd0be0a381ee17193dde7ab29c2f27205c098c59cb790c2f1d",
+      "file_type": "image/png",
+      "parser_and_version": {
+        "image_decoder": "Pillow 10.4.0",
+        "cell_data": "independent visual transcription checked at integer magnification"
+      },
+      "parsed": true,
+      "parsed_scope": "visible test table only",
+      "format": "PNG",
+      "image_size": [
+        1345,
+        225
+      ],
+      "mode": "RGB",
+      "container_metadata": {
+        "dpi": [
+          96.012,
+          96.012
+        ]
+      }
+    }
+  ],
+  "multiple_calibration_files_found": false,
+  "source_search": {
+    "requested_directory": "/home/zhuyupei/Desktop",
+    "actual_desktop_entries": [],
+    "matching_desktop_paths": [],
+    "matching_home_level_paths": [
+      "/home/zhuyupei/电子皮肤标定数据.png"
+    ],
+    "selected_exact_named_candidate": "/home/zhuyupei/电子皮肤标定数据.png",
+    "selected_file_not_in_Desktop": true
+  }
+}

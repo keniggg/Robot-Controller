@@ -1,0 +1,127 @@
+{
+  "task": "SIM-VT-CONTACT-COOBS-01",
+  "version": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508",
+  "run_id": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508_formal",
+  "attempts": [
+    {
+      "path": "raw/contact_attempt_001",
+      "worker_result": {
+        "path": "raw/contact_attempt_001/observation_result.json",
+        "sha256": "e6a9b6221698492d946d214db37f918fe39d9c10d4a1affb4bb60614e29abffe"
+      },
+      "failed_before_summary": false,
+      "physical_steps": 33736,
+      "control_writes": 33736,
+      "status": "POST_STOP_OBSERVATION_TARGET_REACHED",
+      "isolated": true,
+      "complete_formal_exposures": 1013,
+      "termination_reason": "POST_STOP_OBSERVATION_TARGET_REACHED"
+    }
+  ],
+  "acceptance": {
+    "research_entry_and_contact_semantics": "PASS",
+    "native_approach_and_scene_checks": "PASS",
+    "physical_execution_and_protection": "PASS",
+    "abstract_tactile_online_delivery": "PASS",
+    "visual_online_delivery": "PASS",
+    "first_contact_stop_and_feedback": "PASS",
+    "contact_coobservation": "NO_QUALIFIED_COOBSERVATION"
+  },
+  "actual_physical_trials": 1,
+  "total_integrations": 33736,
+  "control_writes": 33736,
+  "all_counts_verified": true,
+  "raw_exposure_count": 1013,
+  "complete_formal_exposure_count": 1013,
+  "detector_accounting": {
+    "qualified_anchor": 164,
+    "not_scheduled": 675,
+    "no_detection": 174
+  },
+  "first_formal_anchor": {
+    "path": "raw/contact_attempt_001/formal_first_anchor_gate.json",
+    "sha256": "7a4f6612b76831d5d81a5bcf6ad07442f3c9b2961a16b4761e53db2f8f3f0d45"
+  },
+  "raw_stage_boundary_counts": {
+    "initial_observe": 100,
+    "transition": 250,
+    "motion": 32300,
+    "terminal_hold": 336,
+    "finite_closure": 325,
+    "post_stop_observe": 426
+  },
+  "guard_failures": {},
+  "worker_status": "POST_STOP_OBSERVATION_TARGET_REACHED",
+  "worker_terminal_reason": "POST_STOP_OBSERVATION_TARGET_REACHED",
+  "worker_isolation": {
+    "path": "raw/contact_attempt_001/isolation_result.json",
+    "sha256": "fb8c76a8e790c6b533947442ad2b25abcf2e61b18a21ea80cfc3cedc8214aa83"
+  },
+  "actual_trial": "raw/contact_attempt_001",
+  "native_admission": {
+    "path": "plans/approach/native_admission.json",
+    "sha256": "9945a38145ebda442de13596d7a905cac6f9bfce623ee3b64f18d3778a3e96ec"
+  },
+  "closure_admission": {
+    "path": "plans/approach/closure_admission.json",
+    "sha256": "3fc22d8f0fa068f5b8495bb528ab6b329ad9350b2e6399f773de7b1e48e85b52"
+  },
+  "protocol": {
+    "path": "configs/protocol.json",
+    "sha256": "415a0d5e85eaec2cd68373e4091dfedece68153d8a141b2105a8641d28266047"
+  },
+  "policy": {
+    "path": "configs/contact_policy.json",
+    "sha256": "5e4739441293b3716b85632a2fec131c87d3a867bc7aa4029b7184bb73dd79e5"
+  },
+  "approach_arrival": {
+    "path": "raw/contact_attempt_001/arrived_guard.json",
+    "sha256": "50084dca6d8d5bdf86f959b3f214a0530c2664c8cb352c13f00fe45794ca41d3"
+  },
+  "closure_preview": {
+    "path": "raw/contact_attempt_001/arrived_closure_geometry.json",
+    "sha256": "db47e40bd2049496c617635232745de26a4ce7719ff0fc53577756d8fefb7f57"
+  },
+  "visibility": {
+    "path": "supervision/visibility_summary.json",
+    "sha256": "1607c66fd30f23ae58284548bfaca696bc5fc7fe4ea5071223611ca6ad366148"
+  },
+  "coobservation": {
+    "path": "results/coobs/coobservation_summary.json",
+    "sha256": "a312639b20ace6274b5c47703d6f350623d48c29cdae807962f76488a452062a"
+  },
+  "events": {
+    "path": "results/coobs/events_timeline.json",
+    "sha256": "366316e3da45f1ba20f4d5f9afa3c6613351c1f070b7528e9f2688addc006900"
+  },
+  "clock_accounting": {
+    "path": "results/clock_accounting.json",
+    "sha256": "388793e375664e55d2900087016d7e6648fa284dd3d9f127db327cc5eaa74d87"
+  },
+  "reference_readback": {
+    "path": "audit/contact_runtime_reference_readback.json",
+    "sha256": "01d53525fc12eef0e597c110526956fe1325add71f48c8301fba950baa02fb47"
+  },
+  "tactile_stop_readback": {
+    "path": "audit/tactile_stop_runtime_readback.json",
+    "sha256": "0c74a37e2df519979ed71a9b5ee2c8d3f6290bcd4bdbb2d09a747bec1377889c"
+  },
+  "exposure_table": {
+    "path": "results/coobs/exposure_evaluation.csv",
+    "sha256": "da801cddae20b4d599db3f062234e8e4a19dff128420705662b596a5b562631d"
+  },
+  "segment_table": {
+    "path": "results/coobs/coobservation_segments.csv",
+    "sha256": "c036d122ecc1fb150a98f849c062c914a77afe2be3c1ceb03a9420ec5168ee5a"
+  },
+  "initialization_new": 0,
+  "source_snapshot_id": "ebfd21f0bb9df641f6f8080820014ed422e071406f9585381ac15d101138290f",
+  "source_step": 228,
+  "physical_source_group_id": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+  "object_instance_id": "CARTON_REAL_001_FROZEN_PROXY",
+  "hardware_connected": false,
+  "formal_m0_m6": "HOLD",
+  "formal_t1_t6": "NOT_STARTED",
+  "formal_c0_c4": "NOT_STARTED",
+  "additional_attempt_after_physical_start": false
+}

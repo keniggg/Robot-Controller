@@ -1,0 +1,18 @@
+{
+  "status": "INDEPENDENT_EXTRACTION_PASS",
+  "zip": "Windows_手动交接_SIM-VT-OBS-PILOT-01_20261120T050147Z_7a7d2f.zip",
+  "bytes": 14073856,
+  "sha256": "0441bf743978dd20dc361e220c98d65ded4b3944f0e10d7ae236c0132cc56ec7",
+  "payload_members": 416,
+  "all_archive_members": 417,
+  "windows_csv_utf8_bom": true,
+  "physical_trials_reexecuted": 0,
+  "inference_reexecuted": 0,
+  "archive_recompute": {
+    "status": "ARCHIVE_CLOCK_AND_STATE_READBACK_PASS",
+    "trace_rows": 1,
+    "archive_original_frames": 0,
+    "frames_with_detector_anchor": 0,
+    "tracking_rows": 0
+  }
+}

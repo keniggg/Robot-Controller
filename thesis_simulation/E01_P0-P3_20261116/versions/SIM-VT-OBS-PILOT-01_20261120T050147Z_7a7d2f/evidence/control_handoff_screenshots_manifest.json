@@ -1,0 +1,226 @@
+{
+  "schema": 1,
+  "status": "ACTUAL_SNAPSHOT_RENDER_PASS",
+  "images": [
+    {
+      "figure_id": "CONTROL-HANDOFF-01-screenshot-start-external_display",
+      "output": {
+        "path": "screenshots/start_step_0000_external_display.png",
+        "sha256": "dc7ecd57434e79dea25e1251e3d6127f7dd11d971fe8b3b0117d4f93a0bf0ad2",
+        "bytes": 40306
+      },
+      "snapshot": {
+        "path": "raw/hold/start_snapshot.json",
+        "sha256": "c2f79f22d32e737fb8a5ed02f8c0349dcd12b8ed0ebd9644de1b9c4bf602ab0f",
+        "bytes": 6207
+      },
+      "generator": {
+        "path": "source/render_hold_snapshots_v3.py",
+        "sha256": "9edd15efce4dcd2cdffee7f3d6f52a5f9bb3900830bfc0b454ef524fc0140271",
+        "bytes": 10687
+      },
+      "source_model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+      "run_id": "SIM-VT-CONTROL-HANDOFF-01_20261120T042421Z_0b18bf_hold",
+      "step": 0,
+      "simulation_time": 0.25600000000000017,
+      "source_step": 128,
+      "camera": "external_display",
+      "camera_description": "External display camera",
+      "camera_config": {
+        "lookat_world_m": [
+          -0.06,
+          -0.16,
+          0.15
+        ],
+        "distance_m": 0.98,
+        "azimuth_deg": 130.0,
+        "elevation_deg": -30.0
+      },
+      "raw_rgb_width": 653,
+      "raw_rgb_height": 489,
+      "motion": false,
+      "integrations": 0,
+      "ctrl_writes": 0
+    },
+    {
+      "figure_id": "CONTROL-HANDOFF-01-screenshot-start-wrist_unknown_rgbd",
+      "output": {
+        "path": "screenshots/start_step_0000_wrist_unknown_rgbd.png",
+        "sha256": "02c90cc325c92536c84a211b3a5af7984fee9908adbc058b39457a511fba3c3e",
+        "bytes": 26755
+      },
+      "snapshot": {
+        "path": "raw/hold/start_snapshot.json",
+        "sha256": "c2f79f22d32e737fb8a5ed02f8c0349dcd12b8ed0ebd9644de1b9c4bf602ab0f",
+        "bytes": 6207
+      },
+      "generator": {
+        "path": "source/render_hold_snapshots_v3.py",
+        "sha256": "9edd15efce4dcd2cdffee7f3d6f52a5f9bb3900830bfc0b454ef524fc0140271",
+        "bytes": 10687
+      },
+      "source_model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+      "run_id": "SIM-VT-CONTROL-HANDOFF-01_20261120T042421Z_0b18bf_hold",
+      "step": 0,
+      "simulation_time": 0.25600000000000017,
+      "source_step": 128,
+      "camera": "wrist_unknown_rgbd",
+      "camera_description": "Wrist camera: unknown_rgbd",
+      "camera_config": {
+        "camera_id": 0,
+        "world_pos_m": [
+          -0.06481832363220165,
+          -0.24038775945210414,
+          0.21454168787641467
+        ],
+        "world_rotation_3x3": [
+          [
+            -0.9459747931078601,
+            -0.2977292284919181,
+            0.12840949071680421
+          ],
+          [
+            0.3224031027164843,
+            -0.8216095645635464,
+            0.4701212213636866
+          ],
+          [
+            -0.03446636278062839,
+            0.48612244334046906,
+            0.873210764888619
+          ]
+        ]
+      },
+      "raw_rgb_width": 653,
+      "raw_rgb_height": 489,
+      "motion": false,
+      "integrations": 0,
+      "ctrl_writes": 0
+    },
+    {
+      "figure_id": "CONTROL-HANDOFF-01-screenshot-end-external_display",
+      "output": {
+        "path": "screenshots/end_step_0100_external_display.png",
+        "sha256": "ae84996f17448cb711b26248a4b6ad6b8f910a090de20c8ccaefd81702a32d61",
+        "bytes": 40440
+      },
+      "snapshot": {
+        "path": "raw/hold/end_snapshot.json",
+        "sha256": "ebfd21f0bb9df641f6f8080820014ed422e071406f9585381ac15d101138290f",
+        "bytes": 6293
+      },
+      "generator": {
+        "path": "source/render_hold_snapshots_v3.py",
+        "sha256": "9edd15efce4dcd2cdffee7f3d6f52a5f9bb3900830bfc0b454ef524fc0140271",
+        "bytes": 10687
+      },
+      "source_model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+      "run_id": "SIM-VT-CONTROL-HANDOFF-01_20261120T042421Z_0b18bf_hold",
+      "step": 100,
+      "simulation_time": 0.45600000000000035,
+      "source_step": 228,
+      "camera": "external_display",
+      "camera_description": "External display camera",
+      "camera_config": {
+        "lookat_world_m": [
+          -0.06,
+          -0.16,
+          0.15
+        ],
+        "distance_m": 0.98,
+        "azimuth_deg": 130.0,
+        "elevation_deg": -30.0
+      },
+      "raw_rgb_width": 653,
+      "raw_rgb_height": 489,
+      "motion": false,
+      "integrations": 0,
+      "ctrl_writes": 0
+    },
+    {
+      "figure_id": "CONTROL-HANDOFF-01-screenshot-end-wrist_unknown_rgbd",
+      "output": {
+        "path": "screenshots/end_step_0100_wrist_unknown_rgbd.png",
+        "sha256": "de8174f340ae866c8f83bb1ba9131e62b947a371ae5dbe812bbc2973372ca5cb",
+        "bytes": 26803
+      },
+      "snapshot": {
+        "path": "raw/hold/end_snapshot.json",
+        "sha256": "ebfd21f0bb9df641f6f8080820014ed422e071406f9585381ac15d101138290f",
+        "bytes": 6293
+      },
+      "generator": {
+        "path": "source/render_hold_snapshots_v3.py",
+        "sha256": "9edd15efce4dcd2cdffee7f3d6f52a5f9bb3900830bfc0b454ef524fc0140271",
+        "bytes": 10687
+      },
+      "source_model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+      "run_id": "SIM-VT-CONTROL-HANDOFF-01_20261120T042421Z_0b18bf_hold",
+      "step": 100,
+      "simulation_time": 0.45600000000000035,
+      "source_step": 228,
+      "camera": "wrist_unknown_rgbd",
+      "camera_description": "Wrist camera: unknown_rgbd",
+      "camera_config": {
+        "camera_id": 0,
+        "world_pos_m": [
+          -0.06478467920185524,
+          -0.2402764472606117,
+          0.21418689379857006
+        ],
+        "world_rotation_3x3": [
+          [
+            -0.9459610070223592,
+            -0.29793257508941506,
+            0.12803887649395362
+          ],
+          [
+            0.32244913806835485,
+            -0.8222914973918086,
+            0.46889577378785563
+          ],
+          [
+            -0.03441404585658174,
+            0.4848431437256042,
+            0.8739237949787464
+          ]
+        ]
+      },
+      "raw_rgb_width": 653,
+      "raw_rgb_height": 489,
+      "motion": false,
+      "integrations": 0,
+      "ctrl_writes": 0
+    }
+  ],
+  "model": {
+    "path": "models/frozen_scene/model.xml",
+    "sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+    "bytes": 9815
+  },
+  "mujoco_version": "3.2.3",
+  "renderer": "EGL software",
+  "actual_gl_context": {
+    "vendor": "Mesa/X.org",
+    "renderer": "llvmpipe (LLVM 12.0.0, 256 bits)",
+    "version": "3.1 Mesa 21.2.6"
+  },
+  "no_physics": true,
+  "controls_written": 0,
+  "sensor_capture_scope": "offline depiction only; not a new RGB-D exposure",
+  "external_camera": {
+    "lookat_world_m": [
+      -0.06,
+      -0.16,
+      0.15
+    ],
+    "distance_m": 0.98,
+    "azimuth_deg": 130.0,
+    "elevation_deg": -30.0
+  },
+  "display_groups": {
+    "carton_side_geom_4": true,
+    "carton_top_skin_3": true,
+    "transparent_collision_geom_5": false
+  }
+}

@@ -1,0 +1,11 @@
+--- a/simulation_validation/test_graph_ipc_wall_budget.py
++++ b/simulation_validation/test_graph_ipc_wall_budget.py
+@@ -320,7 +320,7 @@
+     def command(model, actual, joints, actuators, targets):
+         writes.append(targets.copy()); actual.ctrl[:] = targets
+     def step(model, actual): steps.append(True); actual.time += .002
+-    env = dict(output=tmp_path, args=SimpleNamespace(run_id='fixture', closure_phase_qualification=True),
++    env = dict(output=tmp_path, args=SimpleNamespace(run_id='fixture', closure_phase_qualification=True, main_motion_speed_component=False),
+         deadline=20., component=None, graph=Graph(), data=data, np=np, time=clock, total_steps=617,
+         c=dict(targets=np.zeros(1), joints=[0], actuators=[0]),
+         model=SimpleNamespace(actuator_ctrlrange=np.array([[-1., 1.]])),

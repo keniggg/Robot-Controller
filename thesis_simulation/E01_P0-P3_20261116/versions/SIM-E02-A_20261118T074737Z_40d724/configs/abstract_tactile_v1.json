@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "model": "r = F / (F + F_ref)",
+  "physics_dt_s": 0.002,
+  "sample_every_steps": 5,
+  "max_sample_age_s": 0.04,
+  "baseline_relative_response": 0.0,
+  "measurement_unit": "dimensionless relative response",
+  "scope": "abstract_simulation, relative bounded scalar per finger, no device calibration",
+  "parameter_choice": "0.3 N yields intermediate response for both low and typical frozen positive forces; 0.1/0.6 N bracket this assumed scale",
+  "source_force_unit": "N",
+  "source_force_scope": "positive target-side normal force on each finger; internally generated observation only",
+  "timing": "use saved monotonically increasing step/time; as-of delivered sample, causal latest-past only",
+  "quality": "observation expires after 0.040 s; no default zero after expiry",
+  "random_seed": null,
+  "conditions": {
+    "nominal": {
+      "reference_force_N": 0.3,
+      "delay_steps": 0,
+      "dropping": null
+    },
+    "ref_low": {
+      "reference_force_N": 0.1,
+      "delay_steps": 0,
+      "dropping": null
+    },
+    "ref_high": {
+      "reference_force_N": 0.6,
+      "delay_steps": 0,
+      "dropping": null
+    },
+    "delay30": {
+      "reference_force_N": 0.3,
+      "delay_steps": 15,
+      "dropping": null
+    },
+    "drop_burst": {
+      "reference_force_N": 0.3,
+      "delay_steps": 0,
+      "dropping": {
+        "period_ticks": 50,
+        "start_tick_mod": 20,
+        "end_tick_mod_inclusive": 25
+      }
+    }
+  },
+  "assumed_fault_scope": "zero noise; deterministic nominal delivery, constant delay branch and event-independent burst losses; no physical sensor timing or noise claim"
+}

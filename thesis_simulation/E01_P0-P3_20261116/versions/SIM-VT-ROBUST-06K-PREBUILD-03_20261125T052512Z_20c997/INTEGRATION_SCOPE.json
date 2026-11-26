@@ -1,0 +1,26 @@
+{
+  "request_id": "06K-ba3d6e-build-01",
+  "production_budget": 0,
+  "trust_status": "NOT_FOUND",
+  "allowed": [
+    "unloaded ET_REL inspection",
+    "no-model fixture",
+    "debugger observations",
+    "zero-step interface",
+    "file hash checking"
+  ],
+  "real_xml_loads": 0,
+  "real_xml_compiles": 0,
+  "real_trycompile_calls": 0,
+  "real_mj_step_calls": 0,
+  "new_mjb": 0,
+  "main_steps": 0,
+  "formal_trials": 0,
+  "motion": 0,
+  "dispatch": 0,
+  "hardware": 0,
+  "rgbd": 0,
+  "yolo": 0,
+  "formal_grants": 0,
+  "M0_M6": "HOLD"
+}

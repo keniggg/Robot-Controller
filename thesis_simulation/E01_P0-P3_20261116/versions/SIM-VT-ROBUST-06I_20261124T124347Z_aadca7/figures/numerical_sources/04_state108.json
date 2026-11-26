@@ -1,0 +1,109 @@
+{
+  "kind": "matrix",
+  "title": "108-slot input and final readback coverage",
+  "subtitle": "Signed source bytes are available for every slot. Neither final ELF restored a primary MjData.",
+  "columns": [
+    "Input slots",
+    "Zero readbacks",
+    "One readbacks"
+  ],
+  "labels": [
+    "time",
+    "qpos",
+    "qvel",
+    "qacc_warmstart",
+    "ctrl",
+    "qfrc_applied",
+    "xfrc_applied",
+    "eq_active"
+  ],
+  "cell_text": [
+    [
+      "1",
+      "—",
+      "—"
+    ],
+    [
+      "8",
+      "—",
+      "—"
+    ],
+    [
+      "8",
+      "—",
+      "—"
+    ],
+    [
+      "8",
+      "—",
+      "—"
+    ],
+    [
+      "8",
+      "—",
+      "—"
+    ],
+    [
+      "8",
+      "—",
+      "—"
+    ],
+    [
+      "66",
+      "—",
+      "—"
+    ],
+    [
+      "1",
+      "—",
+      "—"
+    ]
+  ],
+  "values": [
+    [
+      3,
+      0,
+      0
+    ],
+    [
+      3,
+      0,
+      0
+    ],
+    [
+      3,
+      0,
+      0
+    ],
+    [
+      3,
+      0,
+      0
+    ],
+    [
+      3,
+      0,
+      0
+    ],
+    [
+      3,
+      0,
+      0
+    ],
+    [
+      3,
+      0,
+      0
+    ],
+    [
+      3,
+      0,
+      0
+    ]
+  ],
+  "footnote": "Reference row 0 contains six arm commands in rad and two finger commands in m. No final-worker observation is imputed.",
+  "input_file_sha256": {
+    "final_elf_preflight/frozen_slots.csv": "472bfbf854a75be52aa3915c80d6bbef67a9b61f09b8694dd8e9ab4e3ca190de",
+    "final_elf_preflight/receipt.json": "a93f107a2c71e64bce9187fa0b6dabbb1ab115f80ddba05c1dcb7d21a0108195"
+  }
+}

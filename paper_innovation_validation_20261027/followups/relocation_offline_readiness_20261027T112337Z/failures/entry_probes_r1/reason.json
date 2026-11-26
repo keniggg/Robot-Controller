@@ -1,0 +1,12 @@
+{
+  "status": "failed_entry_bootstrap_probe",
+  "worker_output_escape_was_rejected": true,
+  "actual_kernel_network_calls": [
+    "socket(AF_INET6, SOCK_STREAM, ...)",
+    "bind(::1, port=0)"
+  ],
+  "actual_connect_calls": 0,
+  "evidence": "logs/worker_output_escape_rejected.syscalls.log: apport/report imports followed by local IPv6 availability probe",
+  "root_cause": "unhandled output MappingError before offline guard installation invoked Ubuntu apport exception hook",
+  "fix": "plain interpreter exception hook, controlled bootstrap refusal, guard before test imports; preserve original trace"
+}

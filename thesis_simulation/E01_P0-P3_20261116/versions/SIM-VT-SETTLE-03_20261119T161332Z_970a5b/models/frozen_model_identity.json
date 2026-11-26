@@ -1,0 +1,64 @@
+{
+  "model": {
+    "path": "characterization/physical/scene/model.xml",
+    "sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57"
+  },
+  "measured_camera": {
+    "path": "characterization/physical/measured_camera_audit.json",
+    "sha256": "c6b12f43ba1d80a3eb4007423470d79c09eefa7a3ac91a22d55c56ea45cda972"
+  },
+  "assets": [
+    {
+      "path": "characterization/physical/scene/assets/Grasp_base.STL",
+      "sha256": "ac32d9d5aada7ef2d49a76fefa06fc0c5262567488192020260bbce6475cff48"
+    },
+    {
+      "path": "characterization/physical/scene/assets/Grasp_base_measured_camera.STL",
+      "sha256": "07e4d4e1438f859511e38f6978e03347dda50ef204312dd1e5cfb4220f8036e7"
+    },
+    {
+      "path": "characterization/physical/scene/assets/Link1.STL",
+      "sha256": "00ebc589d18069853db01988083deddad2f8f4544df2c4cd10d5fc56da403cc8"
+    },
+    {
+      "path": "characterization/physical/scene/assets/Link2.STL",
+      "sha256": "52720425532822c71f0c71c4372f3a198e21095b4238f2dac3cc75a4013ec740"
+    },
+    {
+      "path": "characterization/physical/scene/assets/Link3.STL",
+      "sha256": "ac7a05ab3b75e8f244a28d0ca886338e45acd30e992f5489ae033573f590b62f"
+    },
+    {
+      "path": "characterization/physical/scene/assets/Link4.STL",
+      "sha256": "d71631f2276387d6f096388edaabf2cf6b6ad081f78768ab72ad02cd31b33d07"
+    },
+    {
+      "path": "characterization/physical/scene/assets/Link5.STL",
+      "sha256": "d96dc8d494f05feac03b1f22f749f951542dd521b1c8a3234646a2c1035f9f2c"
+    },
+    {
+      "path": "characterization/physical/scene/assets/Link6.STL",
+      "sha256": "4a27d9c31bce70799bda15268007741ef18b0f929aa3d5e810f90edc51e940ac"
+    },
+    {
+      "path": "characterization/physical/scene/assets/Link7.STL",
+      "sha256": "ff006151147d25c431d868fc6a0f46b96275690d30526d13c741ffe51ac6fcea"
+    },
+    {
+      "path": "characterization/physical/scene/assets/Link8.STL",
+      "sha256": "fd49b1a4c9ecf39854d0de1ee3645239aae2427cca6ce7a24b195bf041c6098e"
+    },
+    {
+      "path": "characterization/physical/scene/assets/base_link.STL",
+      "sha256": "32310d1b2a556da303235b6bb322cac9854ab942554993df50bc81dfc6e3751f"
+    }
+  ],
+  "fixture": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-FIXTURE-02_20261119T095348Z_f41a80/configs/fixed_fixture_contract.json",
+    "sha256": "fdbcce44300b443f5b23293dc5218bf2914850c80388d558842f826b4752c9eb"
+  },
+  "same_as_settle01": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-FIXTURE-02_20261119T095348Z_f41a80/models/fixture_scene/model.xml",
+    "sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57"
+  }
+}

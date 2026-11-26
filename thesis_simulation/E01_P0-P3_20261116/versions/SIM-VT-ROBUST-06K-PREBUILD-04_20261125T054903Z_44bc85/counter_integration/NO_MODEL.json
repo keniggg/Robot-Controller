@@ -1,0 +1,40 @@
+{
+  "fixture": {
+    "status": "CLOSED",
+    "reason": "",
+    "child_proofs_verified": 2,
+    "child_exit": 0,
+    "body_stops": 1,
+    "admitted_entries": 1,
+    "normal_returns": 1,
+    "reservation_id": "7c89072164284bb3aeed82784fa40272",
+    "actual_mj_step": 0,
+    "actual_normal_mj_step_returns": 0,
+    "actual_temporary_integrations": 0,
+    "actual_main_integrations": 0,
+    "actual_compiler_integrations": 0,
+    "actual_trial_integrations": 0,
+    "fixture_simulated_compiler_entries": 1,
+    "positive_sdk_mode": false,
+    "subset": "native_no_model",
+    "observer_exit": 0,
+    "transport_error": null,
+    "host_pid": 70435,
+    "challenge": "6c420f4132880b4ad89060e00e292b0309946db53d7dbe06"
+  },
+  "SDK_calls_verified_live_here": false,
+  "raw": [
+    {
+      "path": "integration/qualification/normal/counter/callback_receipt.json",
+      "sha256": "a97d196dfdbf2485f28687bac8017eb6c30055112bdf237557a4e9e377cb2ae4"
+    },
+    {
+      "path": "integration/qualification/normal/counter/edge_journal.jsonl",
+      "sha256": "3032133af5adab056de7f4ffc63207b8b7e6012068f51f1cee95b4862b4fddf0"
+    },
+    {
+      "path": "sdk_coverage/static_evidence.json",
+      "sha256": "cc332bbe97acb3be761a40639bfea3f62533d371e0bffc4b7157c0bf55b33b87"
+    }
+  ]
+}

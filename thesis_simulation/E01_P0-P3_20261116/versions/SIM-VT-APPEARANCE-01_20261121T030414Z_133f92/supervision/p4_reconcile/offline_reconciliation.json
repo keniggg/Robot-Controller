@@ -1,0 +1,252 @@
+{
+  "status": "PASS",
+  "run_id": "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical",
+  "visual_frames": 26,
+  "raw_run_frame_rows": 26,
+  "terminal_failed_frames_excluded": [],
+  "original_termination_reason": "OBSERVATION_PLANNED_SCHEDULE_COMPLETED",
+  "online_worker_receipt_sha256": "95b02fd4bee4dec91e1e6214fffec42c544d6ef57b42234147268459b6071a3c",
+  "comparison_identity": "Frozen Torch/Ultralytics/YOLO, V1/V2 and Q1; independent fresh process",
+  "detector_dispatches": 9,
+  "tracking_comparisons": 52,
+  "differences": [],
+  "ordered_frames": [
+    {
+      "frame_id": 0,
+      "source_step": 228,
+      "delivery_step": 228,
+      "online_received_ns": 56709775111031,
+      "online_used_ns": 56709775115831,
+      "yolo_scheduled": true,
+      "offline_status": "qualified_anchor"
+    },
+    {
+      "frame_id": 1,
+      "source_step": 262,
+      "delivery_step": 262,
+      "online_received_ns": 56710061412152,
+      "online_used_ns": 56710061417553,
+      "yolo_scheduled": false,
+      "offline_status": "not_scheduled"
+    },
+    {
+      "frame_id": 2,
+      "source_step": 295,
+      "delivery_step": 295,
+      "online_received_ns": 56710493049117,
+      "online_used_ns": 56710493053917,
+      "yolo_scheduled": false,
+      "offline_status": "not_scheduled"
+    },
+    {
+      "frame_id": 3,
+      "source_step": 328,
+      "delivery_step": 328,
+      "online_received_ns": 56711303084469,
+      "online_used_ns": 56711303089169,
+      "yolo_scheduled": true,
+      "offline_status": "qualified_anchor"
+    },
+    {
+      "frame_id": 4,
+      "source_step": 362,
+      "delivery_step": 362,
+      "online_received_ns": 56711523970911,
+      "online_used_ns": 56711523975811,
+      "yolo_scheduled": false,
+      "offline_status": "not_scheduled"
+    },
+    {
+      "frame_id": 5,
+      "source_step": 395,
+      "delivery_step": 395,
+      "online_received_ns": 56711765387589,
+      "online_used_ns": 56711765391989,
+      "yolo_scheduled": false,
+      "offline_status": "not_scheduled"
+    },
+    {
+      "frame_id": 6,
+      "source_step": 428,
+      "delivery_step": 428,
+      "online_received_ns": 56712592147209,
+      "online_used_ns": 56712592151909,
+      "yolo_scheduled": true,
+      "offline_status": "qualified_anchor"
+    },
+    {
+      "frame_id": 7,
+      "source_step": 462,
+      "delivery_step": 462,
+      "online_received_ns": 56712816401424,
+      "online_used_ns": 56712816405923,
+      "yolo_scheduled": false,
+      "offline_status": "not_scheduled"
+    },
+    {
+      "frame_id": 8,
+      "source_step": 495,
+      "delivery_step": 495,
+      "online_received_ns": 56713086235776,
+      "online_used_ns": 56713086240376,
+      "yolo_scheduled": false,
+      "offline_status": "not_scheduled"
+    },
+    {
+      "frame_id": 9,
+      "source_step": 528,
+      "delivery_step": 528,
+      "online_received_ns": 56714111050519,
+      "online_used_ns": 56714111055118,
+      "yolo_scheduled": true,
+      "offline_status": "qualified_anchor"
+    },
+    {
+      "frame_id": 10,
+      "source_step": 562,
+      "delivery_step": 562,
+      "online_received_ns": 56714342830773,
+      "online_used_ns": 56714342835373,
+      "yolo_scheduled": false,
+      "offline_status": "not_scheduled"
+    },
+    {
+      "frame_id": 11,
+      "source_step": 595,
+      "delivery_step": 595,
+      "online_received_ns": 56714673170844,
+      "online_used_ns": 56714673175944,
+      "yolo_scheduled": false,
+      "offline_status": "not_scheduled"
+    },
+    {
+      "frame_id": 12,
+      "source_step": 628,
+      "delivery_step": 628,
+      "online_received_ns": 56715740083050,
+      "online_used_ns": 56715740087650,
+      "yolo_scheduled": true,
+      "offline_status": "qualified_anchor"
+    },
+    {
+      "frame_id": 13,
+      "source_step": 662,
+      "delivery_step": 662,
+      "online_received_ns": 56716016261651,
+      "online_used_ns": 56716016266651,
+      "yolo_scheduled": false,
+      "offline_status": "not_scheduled"
+    },
+    {
+      "frame_id": 14,
+      "source_step": 695,
+      "delivery_step": 695,
+      "online_received_ns": 56716372058618,
+      "online_used_ns": 56716372063818,
+      "yolo_scheduled": false,
+      "offline_status": "not_scheduled"
+    },
+    {
+      "frame_id": 15,
+      "source_step": 728,
+      "delivery_step": 728,
+      "online_received_ns": 56717341032104,
+      "online_used_ns": 56717341036803,
+      "yolo_scheduled": true,
+      "offline_status": "qualified_anchor"
+    },
+    {
+      "frame_id": 16,
+      "source_step": 762,
+      "delivery_step": 762,
+      "online_received_ns": 56717566945504,
+      "online_used_ns": 56717566950104,
+      "yolo_scheduled": false,
+      "offline_status": "not_scheduled"
+    },
+    {
+      "frame_id": 17,
+      "source_step": 795,
+      "delivery_step": 795,
+      "online_received_ns": 56717870271889,
+      "online_used_ns": 56717870276489,
+      "yolo_scheduled": false,
+      "offline_status": "not_scheduled"
+    },
+    {
+      "frame_id": 18,
+      "source_step": 828,
+      "delivery_step": 828,
+      "online_received_ns": 56718805005546,
+      "online_used_ns": 56718805010046,
+      "yolo_scheduled": true,
+      "offline_status": "qualified_anchor"
+    },
+    {
+      "frame_id": 19,
+      "source_step": 862,
+      "delivery_step": 862,
+      "online_received_ns": 56719007203336,
+      "online_used_ns": 56719007207936,
+      "yolo_scheduled": false,
+      "offline_status": "not_scheduled"
+    },
+    {
+      "frame_id": 20,
+      "source_step": 895,
+      "delivery_step": 895,
+      "online_received_ns": 56719298348918,
+      "online_used_ns": 56719298353418,
+      "yolo_scheduled": false,
+      "offline_status": "not_scheduled"
+    },
+    {
+      "frame_id": 21,
+      "source_step": 928,
+      "delivery_step": 928,
+      "online_received_ns": 56720135757150,
+      "online_used_ns": 56720135762049,
+      "yolo_scheduled": true,
+      "offline_status": "qualified_anchor"
+    },
+    {
+      "frame_id": 22,
+      "source_step": 962,
+      "delivery_step": 962,
+      "online_received_ns": 56720368860993,
+      "online_used_ns": 56720368865293,
+      "yolo_scheduled": false,
+      "offline_status": "not_scheduled"
+    },
+    {
+      "frame_id": 23,
+      "source_step": 995,
+      "delivery_step": 995,
+      "online_received_ns": 56720603748122,
+      "online_used_ns": 56720603752523,
+      "yolo_scheduled": false,
+      "offline_status": "not_scheduled"
+    },
+    {
+      "frame_id": 24,
+      "source_step": 1028,
+      "delivery_step": 1028,
+      "online_received_ns": 56721112267073,
+      "online_used_ns": 56721112271473,
+      "yolo_scheduled": true,
+      "offline_status": "qualified_anchor"
+    },
+    {
+      "frame_id": 25,
+      "source_step": 1062,
+      "delivery_step": 1062,
+      "online_received_ns": 56721338316673,
+      "online_used_ns": 56721338321273,
+      "yolo_scheduled": false,
+      "offline_status": "not_scheduled"
+    }
+  ],
+  "delivery_scope": "recorded MONOTONIC consumer order; no new online timing claimed",
+  "supervision_loaded": false,
+  "new_mj_steps": 0
+}

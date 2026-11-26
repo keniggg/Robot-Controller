@@ -1,0 +1,30 @@
+{
+  "planned": [
+    {
+      "pose": "source",
+      "finger_config": "S",
+      "meaning": "actual at archived step 128",
+      "frozen_path_row0": null,
+      "planned_q8_archive_only": [
+        -1.825812095499217,
+        0.3349661807422812,
+        -0.11920352649293574,
+        -0.010730818460017506,
+        -0.37276890309543714,
+        -0.006152439222218725,
+        -0.02499954624715729,
+        0.02500044422391421
+      ],
+      "actual_query_q8_sha256": null,
+      "native_fcl": "NOT_RUN",
+      "independent_fk": "NOT_RUN",
+      "min_distance_mm": null,
+      "colliding_pairs": null,
+      "current_finger_limit_outcome": null,
+      "camera_optical_center": null,
+      "projected_fraction": null
+    }
+  ],
+  "actual_queries": 0,
+  "reason": "P2 binding error; P3 prerequisite unmet"
+}

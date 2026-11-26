@@ -1,0 +1,25 @@
+{
+  "command": [
+    "/usr/bin/gcc",
+    "-std=c11",
+    "-O1",
+    "-g",
+    "-fno-omit-frame-pointer",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-I/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/include",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K_20261125T033326Z_ba3d6e/build_isolation/build_only_worker.c",
+    "-Wl,-z,relro,-z,now",
+    "-rdynamic",
+    "-ldl",
+    "-lm",
+    "-o",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K_20261125T033326Z_ba3d6e/build_isolation/no_model_smoke"
+  ],
+  "exit": 0,
+  "out": "",
+  "err": ""
+}

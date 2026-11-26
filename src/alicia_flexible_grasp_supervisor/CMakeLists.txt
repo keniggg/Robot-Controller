@@ -76,6 +76,7 @@ catkin_package(
 
 catkin_install_python(PROGRAMS
   scripts/tactile_skin_node.py
+  scripts/tactile_calibration_node.py
   scripts/camera_node.py
   scripts/perception_node.py
   scripts/handeye_transform_node.py

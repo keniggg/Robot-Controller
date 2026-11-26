@@ -1,0 +1,67 @@
+--- before/src/alicia_grasp_modes/src/alicia_grasp_modes/reachable_observation_views.py
++++ after/src/alicia_grasp_modes/src/alicia_grasp_modes/reachable_observation_views.py
+@@ -60,6 +60,28 @@
+ def _backend():
+     from scipy.optimize import minimize
+     return minimize
++
++
++def _arrival_center_preference(prism, camera_pose, intrinsics, image_size):
++    """Angular-scale soft preference; never a visibility/uncertainty proof.
++
++    Use the same immutable measured prism as arrival, not just the smaller
++    current OBB. Its bounding-box centre is steered toward the image centre.
++    Both terms in the solver objective are dimensionless squared angular
++    displacements: joint motion and pinhole-normalized image displacement.
++    No new clearance threshold or contact/arrival authority is introduced.
++    """
++    points = (prism-camera_pose[:3, 3]) @ camera_pose[:3, :3]
++    # Intermediate solver proposals may be outside the camera half-space;
++    # their original depth constraints still reject them independently.
++    depth = np.maximum(points[:, 0], 1e-6)
++    uv = intrinsics[2:] - intrinsics[:2]*points[:, 1:]/depth[:, None]
++    centre = .5*(uv.min(axis=0)+uv.max(axis=0))
++    desired = .5*(np.asarray(image_size, dtype=float)-1.)
++    residual = (centre-desired)/intrinsics[:2]
++    return dict(cost=float(residual @ residual), centre_px=centre.tolist(),
++        desired_centre_px=desired.tolist(), normalized_residual=residual.tolist(),
++        proposal_preference_only=True, certifies_arrival_or_following=False)
+ 
+ 
+ def _optical_side_evidence(camera, support, rotation, size, uncertainty):
+@@ -175,6 +197,8 @@
+         if prism is not None and (prism.ndim != 2 or prism.shape[1:] != (3,)
+                 or not 6 <= len(prism) <= 2048 or not np.all(np.isfinite(prism))):
+             raise ValueError('invalid frozen measured arrival prism')
++        report['objective'] = ('joint_motion_plus_frozen_prism_image_centre'
++            if prism is not None else 'joint_motion_only')
+         center = _array(source['center_base'], (3,), 'target center')
+         points = np.array(source['points_base'], dtype=float, copy=True)
+         if points.ndim != 2 or points.shape[1] != 3 or not np.all(np.isfinite(points)):
+@@ -304,7 +328,16 @@
+                 return values
+ 
+             try:
+-                result = minimize(lambda q: float(np.sum((q-q0)**2)), q0.copy(), method='SLSQP',
++                def objective(q):
++                    remaining()
++                    motion = float(np.sum((q-q0)**2))
++                    if prism is None:
++                        return motion
++                    cam = fk(np.clip(q, fk.limits[:, 0], fk.limits[:, 1])) @ mount
++                    return motion + _arrival_center_preference(
++                        prism, cam, k, (width, height))['cost']
++
++                result = minimize(objective, q0.copy(), method='SLSQP',
+                     bounds=fk.limits.tolist(), constraints=[dict(type='ineq', fun=inequalities)],
+                     options=dict(maxiter=max_iterations, ftol=1e-10))
+                 remaining()
+@@ -335,6 +368,8 @@
+                     optical_side_evidence=side, within_original_joint_limits=True)
+                 if arrival_view is not None:
+                     checks['arrival_projection_endpoint'] = arrival_view
++                    checks['arrival_centre_preference'] = _arrival_center_preference(
++                        prism, cam, k, (width, height))
+                 if not (gain['ok'] and view['ok'] and envelope.ok and robust['ok']
+                         and projection['ok'] and side['ok'] and baseline >= minimum_view_baseline_m):
+                     row_audit.update(reason='original endpoint gate rejected', endpoint_checks=checks)

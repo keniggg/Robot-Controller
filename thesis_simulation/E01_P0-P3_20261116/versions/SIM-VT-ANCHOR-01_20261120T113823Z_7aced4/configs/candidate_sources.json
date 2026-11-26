@@ -1,0 +1,184 @@
+{
+  "schema": 1,
+  "kind": "finite_archived_pose_transfer_sources",
+  "candidate_max": 3,
+  "candidates": [
+    {
+      "candidate_id": "candidate_01",
+      "order": 1,
+      "trial_id": "view_a_01",
+      "frame_id": 0,
+      "source_step": 0,
+      "source_time_s": 0.0,
+      "source_run_id": "SIM_E02_B",
+      "appearance_condition": "assumed_matte_black_support",
+      "historical_display_support_rgba": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "historical_detection_confidence": 0.8208868503570557,
+      "historical_prediction_visible_iou": 0.8412167808791576,
+      "historical_fov_truncated": false,
+      "source_state_condition": "none",
+      "references": {
+        "state_table": {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/datasets/SIM_E02_B/physics_truth/view_a_01/sampled_steps.jsonl",
+          "sha256": "664ae99a4099874ddabb9402b788e51b4e19b007735eaf924894a12b87acc664"
+        },
+        "state_array": {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/datasets/SIM_E02_B/physics_truth/view_a_01/sample_states.npz",
+          "sha256": "c89f868f7d7afa7a59551652ccde8196a755d0d78920da34dda10b663111694d"
+        },
+        "annotation": {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/datasets/SIM_E02_B/annotations/view_a_01/frames.jsonl",
+          "sha256": "68b7ef3195ff0710068a995bd69524cee67956184ab8c1b09d6b3bdaed8416ca"
+        },
+        "inference_history": {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/results/SIM_E02_B/vision/view_a_01_frames.jsonl",
+          "sha256": "f734b96fe92ff9f95af4ae75baee4ebdf5c1de32f4f558c849549b550d360d3a"
+        },
+        "rgb": {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/datasets/SIM_E02_B/raw_rgb/view_a_01/000000.png",
+          "sha256": "d216f482caff8ca14f956bbdd710ca6fb7e411d783e294241a7943fd2faa65f4"
+        },
+        "depth": {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/datasets/SIM_E02_B/raw_depth/view_a_01/000000.npy",
+          "sha256": "58889f64c7943d4724ebd854f103c7999cd7176c684402f99291eb07908477b1"
+        },
+        "support": {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/datasets/SIM_E02_B/depth_support/view_a_01/support.npy",
+          "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+        }
+      }
+    },
+    {
+      "candidate_id": "candidate_02",
+      "order": 2,
+      "trial_id": "view_contact_01",
+      "frame_id": 95,
+      "source_step": 3000,
+      "source_time_s": 5.999999999999561,
+      "source_run_id": "SIM_E02_B",
+      "appearance_condition": "assumed_matte_black_support",
+      "historical_display_support_rgba": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "historical_detection_confidence": 0.8416394591331482,
+      "historical_prediction_visible_iou": 0.9052369077306733,
+      "historical_fov_truncated": true,
+      "source_state_condition": "none",
+      "references": {
+        "state_table": {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/datasets/SIM_E02_B/physics_truth/view_contact_01/sampled_steps.jsonl",
+          "sha256": "c5d61e1c32fdf6d4c10d3f8eab411c90262a1c8183bd825f4733a06e0283f1fa"
+        },
+        "state_array": {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/datasets/SIM_E02_B/physics_truth/view_contact_01/sample_states.npz",
+          "sha256": "c4b3039a053f54948560d18a627a38e507943da5d8ff168f0095b9e2ea724c00"
+        },
+        "annotation": {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/datasets/SIM_E02_B/annotations/view_contact_01/frames.jsonl",
+          "sha256": "705fa98afee8f24975c8a957c7e645696cf37dd898d5572b3dda0a0d9a9da145"
+        },
+        "inference_history": {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/results/SIM_E02_B/vision/view_contact_01_frames.jsonl",
+          "sha256": "e7b1e7aebcd511422af70bd8014ee04c42b47a0bbf65a5e95fea1508b7f45b7f"
+        },
+        "rgb": {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/datasets/SIM_E02_B/raw_rgb/view_contact_01/000095.png",
+          "sha256": "5191a2e7b56933f1a4b600ea2f7e561d7312217810478ddd9160929c49d0ae76"
+        },
+        "depth": {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/datasets/SIM_E02_B/raw_depth/view_contact_01/000095.npy",
+          "sha256": "244bca026ad0723e31bc1f771b2120988c4866c3aca655e2d40ad6daeaaa8ec2"
+        },
+        "support": {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/datasets/SIM_E02_B/depth_support/view_contact_01/support.npy",
+          "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+        }
+      }
+    },
+    {
+      "candidate_id": "candidate_03",
+      "order": 3,
+      "trial_id": "view_a_01",
+      "frame_id": 47,
+      "source_step": 1400,
+      "source_time_s": 2.7999999999999132,
+      "source_run_id": "SIM_E02_B",
+      "appearance_condition": "assumed_matte_black_support",
+      "historical_display_support_rgba": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "historical_detection_confidence": 0.8059571981430054,
+      "historical_prediction_visible_iou": 0.8244400527009222,
+      "historical_fov_truncated": false,
+      "source_state_condition": "none",
+      "references": {
+        "state_table": {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/datasets/SIM_E02_B/physics_truth/view_a_01/sampled_steps.jsonl",
+          "sha256": "664ae99a4099874ddabb9402b788e51b4e19b007735eaf924894a12b87acc664"
+        },
+        "state_array": {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/datasets/SIM_E02_B/physics_truth/view_a_01/sample_states.npz",
+          "sha256": "c89f868f7d7afa7a59551652ccde8196a755d0d78920da34dda10b663111694d"
+        },
+        "annotation": {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/datasets/SIM_E02_B/annotations/view_a_01/frames.jsonl",
+          "sha256": "68b7ef3195ff0710068a995bd69524cee67956184ab8c1b09d6b3bdaed8416ca"
+        },
+        "inference_history": {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/results/SIM_E02_B/vision/view_a_01_frames.jsonl",
+          "sha256": "f734b96fe92ff9f95af4ae75baee4ebdf5c1de32f4f558c849549b550d360d3a"
+        },
+        "rgb": {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/datasets/SIM_E02_B/raw_rgb/view_a_01/000047.png",
+          "sha256": "fa05ecfe2f9fefc541d6295d2a1d8277e8e1fc081cc78d855d0e5615fe58c716"
+        },
+        "depth": {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/datasets/SIM_E02_B/raw_depth/view_a_01/000047.npy",
+          "sha256": "475cbb59f1c14312f8928d3c2fc496b651fb2bc3cfbfa8cfe0299fd71dc03652"
+        },
+        "support": {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/datasets/SIM_E02_B/depth_support/view_a_01/support.npy",
+          "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+        }
+      }
+    }
+  ],
+  "rule": "prespecified order, stop on first native and offline preview qualified result, never retry detection parameter changes",
+  "nominal_frozen_target_obb_mjcf": "0.039199999999999999 0.012855 0.0062500000000000003",
+  "historical_measured_camera_model": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/models/SIM_E02_B/carton_proxy/model.xml",
+    "sha256": "e2821dfa90f275170b9acef6eb8cd2cf41e436f9d12b4a1df5171b83af205dc0"
+  },
+  "exact_measured_camera_parent_and_parameters": [
+    "Link6",
+    {
+      "name": "unknown_rgbd",
+      "mode": "fixed",
+      "pos": "-0.08144712569175624 0.00811861168770786 0.022852750825838028",
+      "quat": "-0.01278820930846443 0.7141247149430427 -0.6997340264445554 0.015318141071655642",
+      "resolution": "653 489",
+      "sensorsize": "1 1",
+      "focal": "0.6060769985134715 0.8090035842240222",
+      "principal": "0.001537328839849732 0.013975428169734152",
+      "ipd": "0"
+    }
+  ],
+  "historical_texture": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/models/SIM_E02_B/carton_proxy/source_rgb_texture.png",
+    "sha256": "ee26edc2818d59c889f1acd0efae2e7f7f16925573f973209c2a345a84cca1fd"
+  },
+  "nominal_current_texture_sha256": "ee26edc2818d59c889f1acd0efae2e7f7f16925573f973209c2a345a84cca1fd",
+  "history": "carton scenes used black-support appearance variant; current support retains frozen current rendering",
+  "camera_target_transform_convention": "column vectors, W_T_C maps +x right +y down +z forward optical camera into world"
+}

@@ -1,0 +1,13 @@
+# 完整caller候选的独立静态审阅
+
+未发现阻断有限1497检查的问题。没有运行测试、导入候选或执行算法；actual SV和生产未改。
+
+完整候选脚本只在原 `rectification_rgb_valid_mask` 返回后插入 `if valid is None` 及全幅bool ones两行。移除这段后与1471原script逐字节相同。原4个测试文件与4个额外helper的SHA均保持1471值。None规范化没有改真实有效区数组，也没有改变owner、check_current、clock、source绑定和截止逻辑。
+
+runner仅在同时匹配 `unknown_stream_test` 名称和原script规范路径时路由一次到完整候选。其他spec仍调用原factory；helper导入包在try/finally中，异常路径也恢复factory，pytest前再检查恢复。四个原文件的导入链都从不变的test_unknown_stream取同一module对象；collection/session hook核验实际加载helper的module身份、候选路径及callback co_filename，并限制所收集item确属该次selected文件。实际执行的这些断言与inventory仍须由1497证明，静态审阅不替代它。
+
+新增positive走完整原callback，明确spy freeze并抛可选Unavailable，只证明None参数交给两个callee时是同一个bool有效区；FrozenObservationAppearance仅spy其原__init__且仍执行原方法，类identity保留。没有把它写成真实几何建立成功。
+
+四个新增negative分别为物体区域内False、错误shape、uint8和float64。它们真正调用原freeze并保留原appearance构造器，通过原逻辑拒绝；还检查两个callee收到同一原数组及输入bytes/dtype/shape/strides/writeable不变。False仅在物体mask外并非此处反例目标，不应误称一切含False有效区都必须拒绝。
+
+1497需保留实际收集/执行用例清单、无漏无重复、每文件route_count=1、factory恢复、helper绑定，以及实际来源/导入/隔离审计；原4文件的用例总数以实际collect结果为准。详细SHA及审阅项见REVIEW.json。

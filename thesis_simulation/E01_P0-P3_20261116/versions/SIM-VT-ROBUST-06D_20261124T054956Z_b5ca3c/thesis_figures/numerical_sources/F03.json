@@ -1,0 +1,54 @@
+{
+  "values": {
+    "q2_counts": {
+      "VALID": 876,
+      "REJECTED": 166,
+      "UNKNOWN": 382
+    },
+    "transition_counts": [
+      [
+        "REJECTED",
+        "REJECTED",
+        165
+      ],
+      [
+        "REJECTED",
+        "VALID",
+        1
+      ],
+      [
+        "UNKNOWN",
+        "UNKNOWN",
+        380
+      ],
+      [
+        "UNKNOWN",
+        "VALID",
+        1
+      ],
+      [
+        "VALID",
+        "REJECTED",
+        1
+      ],
+      [
+        "VALID",
+        "UNKNOWN",
+        2
+      ],
+      [
+        "VALID",
+        "VALID",
+        873
+      ]
+    ],
+    "q1": {
+      "VALID": 1259,
+      "REJECTED": 165
+    },
+    "exposures": 1424
+  },
+  "sources": {
+    "SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877/results/coobs/exposure_evaluation.csv": "1f80f6d3bba37a9d2c8674a264660d2bd67bdb7e1eac5cca9426dd2f5a4645a9"
+  }
+}

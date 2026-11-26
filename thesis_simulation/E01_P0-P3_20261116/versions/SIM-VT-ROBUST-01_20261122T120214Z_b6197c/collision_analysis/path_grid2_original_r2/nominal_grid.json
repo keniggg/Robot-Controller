@@ -1,0 +1,44 @@
+{
+  "rows": 36718,
+  "unique_queries": 35285,
+  "all_time_rows_resolved": true,
+  "native_collisions": 0,
+  "all_joint_limits": true,
+  "reference": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-01_20261122T120214Z_b6197c/plans/path_original_r2/offline_reference.npz",
+    "sha256": "135d685c57f288c9c413fd81ac13aeeded7c3090db0de9d864bdd46eae09931d"
+  },
+  "direct_npz": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-01_20261122T120214Z_b6197c/collision_analysis/path_grid2_original_r2/nominal_unique.npz",
+    "sha256": "e7fefeb0afe956e50b48b387dcf26bb6e17e57be76ad9407a67d163e77591220"
+  },
+  "nominal_per_field_min_m": [
+    0.0030791854022033985,
+    0.11130532058133553,
+    0.005058774259233881,
+    0.01510823876106766,
+    0.0030791854022033985,
+    0.0031804209748563473
+  ],
+  "nominal_per_field_argmin_index": [
+    31190,
+    350,
+    31190,
+    30205,
+    31190,
+    33865
+  ],
+  "global_halfstep_motion_bound_m": 0.00010615192660990685,
+  "nominal_continuous_lower_m": [
+    0.0029730234755934917,
+    0.11109300672811573,
+    0.004952612332623975,
+    0.015002076834457753,
+    0.0029730234755934917,
+    0.0030742590482464405
+  ],
+  "q_bounds_after_finger_fix": [
+    -0.025,
+    0.025
+  ]
+}

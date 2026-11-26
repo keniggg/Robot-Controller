@@ -1,0 +1,11 @@
+{
+  "conditions": "per-entry |M_native-M_ideal|<=1e-7, per-entry |free_native-free_ideal|<=1e-5 at same q,v,r; equality R/aref from validated native scalar transfer. Need credit for these errors separately in full Schur budget.",
+  "incremental_scalar_constraint_force_roundoff_upper": 1.4520645845456568e-14,
+  "perturbed_implicit_mass_lower": 0.014227762286007216,
+  "incremental_force_schur_norm_upper": 2.6937985892790915e-09,
+  "combined_shared_coefficient_solver_plus_incremental_force_schur_norm_upper": 2.1946900848064828e-05,
+  "shared_coefficient_kkt_residual_l2_upper": 1.9607277042674916e-10,
+  "source": "45a9acabf6ea0c7bc6b3967ad142eef9975677a1f43a0e6cf185980ed6e2d753",
+  "coefficient_generation_and_final_implicit_solver_rounding_proved": false,
+  "whole_native_set": false
+}

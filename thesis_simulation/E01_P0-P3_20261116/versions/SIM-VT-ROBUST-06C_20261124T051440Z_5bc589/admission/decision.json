@@ -1,0 +1,37 @@
+{
+  "task": "SIM-VT-ROBUST-06C",
+  "result": "FIRST_INTEGRATION_BLOCKED",
+  "matrix_counts": {
+    "PASS": 6,
+    "PARTIAL": 5,
+    "BLOCKED": 3
+  },
+  "source_binding": {
+    "model": "c2e4f6d7c16eb34306a412a0b2a035a842cf6f5157fb15730e1181d07724007c",
+    "scene": "bc73d823248d5f0edf23d71af8d9b2578e05cd4ecdd0ca6d7b9e5f85ef35bf0a",
+    "local_domain": "04c984e3deec27e963547a3921a17380fe9fefc9557d1322c1a38371e65203f7",
+    "equilibrium": "337cba22bc0a9f22287dcd752f44dbcb6f41219e8326d75390481955d90e03cd",
+    "path": "99fe4dd38fa36777366bf976fa217bf81d9b5b6076796a985817a89e7544a3e2",
+    "controller": "3274d86c669ab32026f3fce32d5a16709213cbfbca90203a115c27080f0bbae2",
+    "initial_state": "7a811f8a113bdc2e48ffb45d4c5c3efb1f4433ec09d5525347c81436190971ed"
+  },
+  "reference_scope": "06C only: time and J1 preserved from 06A; other seven channel references changed",
+  "finite_case_count": 493,
+  "completed_hold_prefixes": 0,
+  "completed_hold_branches": 0,
+  "physical_criterion": null,
+  "formal_method_B": "not executed",
+  "M0_M6": "HOLD",
+  "actual_counts": {
+    "native_integrations": 0,
+    "physical_trials": 0,
+    "external_actuator_dispatches": 0,
+    "hardware_connections": 0,
+    "ROS_motion": 0,
+    "RGBD_exposures": 0,
+    "YOLO_forwards": 0,
+    "scene_rendering": 0,
+    "method_B_motion": 0,
+    "training": 0
+  }
+}

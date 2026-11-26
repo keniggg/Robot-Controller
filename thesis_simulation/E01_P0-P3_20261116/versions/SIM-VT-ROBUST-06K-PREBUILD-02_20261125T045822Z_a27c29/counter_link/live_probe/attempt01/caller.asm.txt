@@ -1,0 +1,59 @@
+
+/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29/counter_link/live_probe/attempt01/register_fixture:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .plt.sec:
+
+Disassembly of section .text:
+
+0000000000401231 <test_caller>:
+  401231:	f3 0f 1e fa          	endbr64 
+  401235:	55                   	push   %rbp
+  401236:	48 89 e5             	mov    %rsp,%rbp
+  401239:	48 83 ec 20          	sub    $0x20,%rsp
+  40123d:	64 48 8b 04 25 28 00 00 00 	mov    %fs:0x28,%rax
+  401246:	48 89 45 f8          	mov    %rax,-0x8(%rbp)
+  40124a:	31 c0                	xor    %eax,%eax
+  40124c:	48 c7 45 f0 00 00 00 00 	movq   $0x0,-0x10(%rbp)
+  401254:	e8 c2 ff ff ff       	callq  40121b <phase_begin>
+  401259:	48 8d 45 f0          	lea    -0x10(%rbp),%rax
+  40125d:	48 8d 35 dc 2d 00 00 	lea    0x2ddc(%rip),%rsi        # 404040 <model>
+  401264:	48 89 c7             	mov    %rax,%rdi
+  401267:	e8 ea fe ff ff       	callq  401156 <register_tmp>
+  40126c:	c7 45 ec 00 00 00 00 	movl   $0x0,-0x14(%rbp)
+  401273:	eb 2b                	jmp    4012a0 <test_caller+0x6f>
+  401275:	0f b6 05 c8 2d 00 00 	movzbl 0x2dc8(%rip),%eax        # 404044 <mode>
+  40127c:	3c 75                	cmp    $0x75,%al
+  40127e:	74 06                	je     401286 <test_caller+0x55>
+  401280:	48 8b 45 f0          	mov    -0x10(%rbp),%rax
+  401284:	eb 07                	jmp    40128d <test_caller+0x5c>
+  401286:	48 8d 05 c3 2d 00 00 	lea    0x2dc3(%rip),%rax        # 404050 <unrelated>
+  40128d:	48 89 c6             	mov    %rax,%rsi
+  401290:	48 8d 3d a9 2d 00 00 	lea    0x2da9(%rip),%rdi        # 404040 <model>
+  401297:	e8 20 ff ff ff       	callq  4011bc <test_edge>
+  40129c:	83 45 ec 01          	addl   $0x1,-0x14(%rbp)
+  4012a0:	0f b6 05 9d 2d 00 00 	movzbl 0x2d9d(%rip),%eax        # 404044 <mode>
+  4012a7:	3c 73                	cmp    $0x73,%al
+  4012a9:	75 07                	jne    4012b2 <test_caller+0x81>
+  4012ab:	b8 02 00 00 00       	mov    $0x2,%eax
+  4012b0:	eb 05                	jmp    4012b7 <test_caller+0x86>
+  4012b2:	b8 01 00 00 00       	mov    $0x1,%eax
+  4012b7:	3b 45 ec             	cmp    -0x14(%rbp),%eax
+  4012ba:	7f b9                	jg     401275 <test_caller+0x44>
+  4012bc:	48 8b 45 f0          	mov    -0x10(%rbp),%rax
+  4012c0:	48 89 c7             	mov    %rax,%rdi
+  4012c3:	e8 ca fe ff ff       	callq  401192 <release_tmp>
+  4012c8:	e8 59 ff ff ff       	callq  401226 <phase_end>
+  4012cd:	90                   	nop
+  4012ce:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+  4012d2:	64 48 33 04 25 28 00 00 00 	xor    %fs:0x28,%rax
+  4012db:	74 05                	je     4012e2 <test_caller+0xb1>
+  4012dd:	e8 7e fd ff ff       	callq  401060 <__stack_chk_fail@plt>
+  4012e2:	c9                   	leaveq 
+  4012e3:	c3                   	retq   
+
+Disassembly of section .fini:

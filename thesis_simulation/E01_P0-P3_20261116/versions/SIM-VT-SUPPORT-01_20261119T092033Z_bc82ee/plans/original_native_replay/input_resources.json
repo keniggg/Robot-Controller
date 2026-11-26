@@ -1,0 +1,45 @@
+{
+  "archived_copies": {
+    "base_link.STL": {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-SUPPORT-01_20261119T092033Z_bc82ee/plans/original_native_replay/inputs/base_link.STL",
+      "sha256": "32310d1b2a556da303235b6bb322cac9854ab942554993df50bc81dfc6e3751f"
+    },
+    "baseline_urdf.urdf": {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-SUPPORT-01_20261119T092033Z_bc82ee/plans/original_native_replay/inputs/baseline_urdf.urdf",
+      "sha256": "bd759f3b3c9ef38d1464558944cf4500cc226f067b5b9482edb36a06566b7bdb"
+    },
+    "replayed_urdf.urdf": {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-SUPPORT-01_20261119T092033Z_bc82ee/plans/original_native_replay/inputs/replayed_urdf.urdf",
+      "sha256": "9fbd65b3ad31b8b091dd0a269ac661577fbd91339028e2caf8887a256ec0dfd9"
+    },
+    "srdf.srdf": {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-SUPPORT-01_20261119T092033Z_bc82ee/plans/original_native_replay/inputs/srdf.srdf",
+      "sha256": "ac14d9a4de083d30444b3c8e762bc166a61382ec334ac455a93ac792ae6a42c2"
+    }
+  },
+  "collision_mesh_attrs": {
+    "filename": "file:///home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-CARTON-BIND-01_20261119T083830Z_b870d6/source/worktree/src/real-arm/alicia_d_descriptions/meshes/base_link.STL"
+  },
+  "origin": {
+    "rpy": "0 0 0",
+    "xyz": "0 0 0"
+  },
+  "original_base_mesh": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/src/real-arm/alicia_d_descriptions/meshes/base_link.STL",
+    "sha256": "32310d1b2a556da303235b6bb322cac9854ab942554993df50bc81dfc6e3751f"
+  },
+  "original_inputs": {
+    "baseline_urdf": {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-CARTON-BIND-01_20261119T083830Z_b870d6/plans/native_fcl_01/native/robot_only.urdf",
+      "sha256": "bd759f3b3c9ef38d1464558944cf4500cc226f067b5b9482edb36a06566b7bdb"
+    },
+    "replayed_urdf": {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-SUPPORT-01_20261119T092033Z_bc82ee/plans/original_native_replay/native/robot_only.urdf",
+      "sha256": "9fbd65b3ad31b8b091dd0a269ac661577fbd91339028e2caf8887a256ec0dfd9"
+    },
+    "srdf": {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/src/real-arm/alicia_d_moveit/config/alicia_d_descriptions.srdf",
+      "sha256": "ac14d9a4de083d30444b3c8e762bc166a61382ec334ac455a93ac792ae6a42c2"
+    }
+  }
+}

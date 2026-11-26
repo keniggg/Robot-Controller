@@ -1,0 +1,12 @@
+{
+  "source_file_count": 241,
+  "scope": [
+    "src",
+    "tools",
+    "tests"
+  ],
+  "manifest_sha256": "0d547964a741b7e799785aee7df44b58ad9d66ec2f155d9536f39141df538ce7",
+  "source_metadata_and_active_helpers_included": true,
+  "historical_failure_sources_and_all_outputs_in_outer_manifest": true,
+  "sha_catalog_is_not_claim_of_execution_of_every_file": true
+}

@@ -1,0 +1,722 @@
+{
+  "mode": "ELF_LOADER_PREINIT_ONLY",
+  "phdr": [
+    {
+      "base": "5646b619b000",
+      "segments": 13,
+      "path": ""
+    },
+    {
+      "base": "7ffde093c000",
+      "segments": 4,
+      "path": "linux-vdso.so.1"
+    },
+    {
+      "base": "7fc524be1000",
+      "segments": 11,
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06H_20261124T113958Z_95ce06/zero_budget_build/native_zero.so"
+    },
+    {
+      "base": "7fc524bdb000",
+      "segments": 11,
+      "path": "/usr/lib/x86_64-linux-gnu/libdl-2.31.so"
+    },
+    {
+      "base": "7fc5249e7000",
+      "segments": 14,
+      "path": "/usr/lib/x86_64-linux-gnu/libc-2.31.so"
+    },
+    {
+      "base": "7fc5245c9000",
+      "segments": 10,
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/libmujoco.so.3.2.3"
+    },
+    {
+      "base": "7fc523df5000",
+      "segments": 11,
+      "path": "/opt/ros/noetic/lib/x86_64-linux-gnu/libfcl.so.0.6.1"
+    },
+    {
+      "base": "7fc523b1e000",
+      "segments": 9,
+      "path": "/usr/lib/x86_64-linux-gnu/libcrypto.so.1.1"
+    },
+    {
+      "base": "7fc523b0c000",
+      "segments": 12,
+      "path": "/usr/lib/x86_64-linux-gnu/libjson-c.so.4.0.0"
+    },
+    {
+      "base": "7fc523928000",
+      "segments": 12,
+      "path": "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.28"
+    },
+    {
+      "base": "7fc5237d9000",
+      "segments": 11,
+      "path": "/usr/lib/x86_64-linux-gnu/libm-2.31.so"
+    },
+    {
+      "base": "7fc5237be000",
+      "segments": 11,
+      "path": "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1"
+    },
+    {
+      "base": "7fc524e02000",
+      "segments": 11,
+      "path": "/usr/lib/x86_64-linux-gnu/ld-2.31.so"
+    },
+    {
+      "base": "7fc52379b000",
+      "segments": 13,
+      "path": "/usr/lib/x86_64-linux-gnu/libpthread-2.31.so"
+    },
+    {
+      "base": "7fc52378f000",
+      "segments": 9,
+      "path": "/usr/lib/x86_64-linux-gnu/libccd.so.2.0"
+    },
+    {
+      "base": "7fc523746000",
+      "segments": 11,
+      "path": "/opt/ros/noetic/lib/liboctomap.so.1.9.8"
+    },
+    {
+      "base": "7fc52373c000",
+      "segments": 11,
+      "path": "/opt/ros/noetic/lib/liboctomath.so.1.9.8"
+    }
+  ],
+  "maps": [
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06I_20261124T124347Z_aadca7/runtime_dependencies/probes/list_zero_budget_build",
+      "perms": "r--p",
+      "device": "08:11",
+      "inode": 23866542,
+      "range": "5646b619b000-5646b619c000"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06I_20261124T124347Z_aadca7/runtime_dependencies/probes/list_zero_budget_build",
+      "perms": "r-xp",
+      "device": "08:11",
+      "inode": 23866542,
+      "range": "5646b619c000-5646b619d000"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06I_20261124T124347Z_aadca7/runtime_dependencies/probes/list_zero_budget_build",
+      "perms": "r--p",
+      "device": "08:11",
+      "inode": 23866542,
+      "range": "5646b619d000-5646b619e000"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06I_20261124T124347Z_aadca7/runtime_dependencies/probes/list_zero_budget_build",
+      "perms": "r--p",
+      "device": "08:11",
+      "inode": 23866542,
+      "range": "5646b619e000-5646b619f000"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06I_20261124T124347Z_aadca7/runtime_dependencies/probes/list_zero_budget_build",
+      "perms": "rw-p",
+      "device": "08:11",
+      "inode": 23866542,
+      "range": "5646b619f000-5646b61a0000"
+    },
+    {
+      "path": "/opt/ros/noetic/lib/liboctomath.so.1.9.8",
+      "perms": "r--p",
+      "device": "08:05",
+      "inode": 1061124,
+      "range": "7fc52373c000-7fc52373e000"
+    },
+    {
+      "path": "/opt/ros/noetic/lib/liboctomath.so.1.9.8",
+      "perms": "r-xp",
+      "device": "08:05",
+      "inode": 1061124,
+      "range": "7fc52373e000-7fc523741000"
+    },
+    {
+      "path": "/opt/ros/noetic/lib/liboctomath.so.1.9.8",
+      "perms": "r--p",
+      "device": "08:05",
+      "inode": 1061124,
+      "range": "7fc523741000-7fc523742000"
+    },
+    {
+      "path": "/opt/ros/noetic/lib/liboctomath.so.1.9.8",
+      "perms": "r--p",
+      "device": "08:05",
+      "inode": 1061124,
+      "range": "7fc523742000-7fc523743000"
+    },
+    {
+      "path": "/opt/ros/noetic/lib/liboctomath.so.1.9.8",
+      "perms": "rw-p",
+      "device": "08:05",
+      "inode": 1061124,
+      "range": "7fc523743000-7fc523744000"
+    },
+    {
+      "path": "/opt/ros/noetic/lib/liboctomap.so.1.9.8",
+      "perms": "r--p",
+      "device": "08:05",
+      "inode": 1061122,
+      "range": "7fc523746000-7fc52375a000"
+    },
+    {
+      "path": "/opt/ros/noetic/lib/liboctomap.so.1.9.8",
+      "perms": "r-xp",
+      "device": "08:05",
+      "inode": 1061122,
+      "range": "7fc52375a000-7fc523782000"
+    },
+    {
+      "path": "/opt/ros/noetic/lib/liboctomap.so.1.9.8",
+      "perms": "r--p",
+      "device": "08:05",
+      "inode": 1061122,
+      "range": "7fc523782000-7fc52378b000"
+    },
+    {
+      "path": "/opt/ros/noetic/lib/liboctomap.so.1.9.8",
+      "perms": "---p",
+      "device": "08:05",
+      "inode": 1061122,
+      "range": "7fc52378b000-7fc52378c000"
+    },
+    {
+      "path": "/opt/ros/noetic/lib/liboctomap.so.1.9.8",
+      "perms": "r--p",
+      "device": "08:05",
+      "inode": 1061122,
+      "range": "7fc52378c000-7fc52378e000"
+    },
+    {
+      "path": "/opt/ros/noetic/lib/liboctomap.so.1.9.8",
+      "perms": "rw-p",
+      "device": "08:05",
+      "inode": 1061122,
+      "range": "7fc52378e000-7fc52378f000"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libccd.so.2.0",
+      "perms": "r--p",
+      "device": "08:05",
+      "inode": 1210339,
+      "range": "7fc52378f000-7fc523790000"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libccd.so.2.0",
+      "perms": "r-xp",
+      "device": "08:05",
+      "inode": 1210339,
+      "range": "7fc523790000-7fc523798000"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libccd.so.2.0",
+      "perms": "r--p",
+      "device": "08:05",
+      "inode": 1210339,
+      "range": "7fc523798000-7fc523799000"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libccd.so.2.0",
+      "perms": "r--p",
+      "device": "08:05",
+      "inode": 1210339,
+      "range": "7fc523799000-7fc52379a000"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libccd.so.2.0",
+      "perms": "rw-p",
+      "device": "08:05",
+      "inode": 1210339,
+      "range": "7fc52379a000-7fc52379b000"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libpthread-2.31.so",
+      "perms": "r--p",
+      "device": "08:05",
+      "inode": 1181924,
+      "range": "7fc52379b000-7fc5237a1000"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libpthread-2.31.so",
+      "perms": "r-xp",
+      "device": "08:05",
+      "inode": 1181924,
+      "range": "7fc5237a1000-7fc5237b2000"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libpthread-2.31.so",
+      "perms": "r--p",
+      "device": "08:05",
+      "inode": 1181924,
+      "range": "7fc5237b2000-7fc5237b8000"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libpthread-2.31.so",
+      "perms": "r--p",
+      "device": "08:05",
+      "inode": 1181924,
+      "range": "7fc5237b8000-7fc5237b9000"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libpthread-2.31.so",
+      "perms": "rw-p",
+      "device": "08:05",
+      "inode": 1181924,
+      "range": "7fc5237b9000-7fc5237ba000"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+      "perms": "r--p",
+      "device": "08:05",
+      "inode": 1181835,
+      "range": "7fc5237be000-7fc5237c1000"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+      "perms": "r-xp",
+      "device": "08:05",
+      "inode": 1181835,
+      "range": "7fc5237c1000-7fc5237d3000"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+      "perms": "r--p",
+      "device": "08:05",
+      "inode": 1181835,
+      "range": "7fc5237d3000-7fc5237d7000"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+      "perms": "r--p",
+      "device": "08:05",
+      "inode": 1181835,
+      "range": "7fc5237d7000-7fc5237d8000"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+      "perms": "rw-p",
+      "device": "08:05",
+      "inode": 1181835,
+      "range": "7fc5237d8000-7fc5237d9000"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libm-2.31.so",
+      "perms": "r--p",
+      "device": "08:05",
+      "inode": 1181882,
+      "range": "7fc5237d9000-7fc5237e6000"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libm-2.31.so",
+      "perms": "r-xp",
+      "device": "08:05",
+      "inode": 1181882,
+      "range": "7fc5237e6000-7fc52388d000"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libm-2.31.so",
+      "perms": "r--p",
+      "device": "08:05",
+      "inode": 1181882,
+      "range": "7fc52388d000-7fc523926000"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libm-2.31.so",
+      "perms": "r--p",
+      "device": "08:05",
+      "inode": 1181882,
+      "range": "7fc523926000-7fc523927000"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libm-2.31.so",
+      "perms": "rw-p",
+      "device": "08:05",
+      "inode": 1181882,
+      "range": "7fc523927000-7fc523928000"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.28",
+      "perms": "r--p",
+      "device": "08:05",
+      "inode": 1181852,
+      "range": "7fc523928000-7fc5239be000"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.28",
+      "perms": "r-xp",
+      "device": "08:05",
+      "inode": 1181852,
+      "range": "7fc5239be000-7fc523aaf000"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.28",
+      "perms": "r--p",
+      "device": "08:05",
+      "inode": 1181852,
+      "range": "7fc523aaf000-7fc523af8000"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.28",
+      "perms": "---p",
+      "device": "08:05",
+      "inode": 1181852,
+      "range": "7fc523af8000-7fc523af9000"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.28",
+      "perms": "r--p",
+      "device": "08:05",
+      "inode": 1181852,
+      "range": "7fc523af9000-7fc523b04000"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.28",
+      "perms": "rw-p",
+      "device": "08:05",
+      "inode": 1181852,
+      "range": "7fc523b04000-7fc523b07000"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libjson-c.so.4.0.0",
+      "perms": "r--p",
+      "device": "08:05",
+      "inode": 1187509,
+      "range": "7fc523b0c000-7fc523b10000"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libjson-c.so.4.0.0",
+      "perms": "r-xp",
+      "device": "08:05",
+      "inode": 1187509,
+      "range": "7fc523b10000-7fc523b18000"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libjson-c.so.4.0.0",
+      "perms": "r--p",
+      "device": "08:05",
+      "inode": 1187509,
+      "range": "7fc523b18000-7fc523b1b000"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libjson-c.so.4.0.0",
+      "perms": "---p",
+      "device": "08:05",
+      "inode": 1187509,
+      "range": "7fc523b1b000-7fc523b1c000"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libjson-c.so.4.0.0",
+      "perms": "r--p",
+      "device": "08:05",
+      "inode": 1187509,
+      "range": "7fc523b1c000-7fc523b1d000"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libjson-c.so.4.0.0",
+      "perms": "rw-p",
+      "device": "08:05",
+      "inode": 1187509,
+      "range": "7fc523b1d000-7fc523b1e000"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libcrypto.so.1.1",
+      "perms": "r--p",
+      "device": "08:05",
+      "inode": 1180175,
+      "range": "7fc523b1e000-7fc523b96000"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libcrypto.so.1.1",
+      "perms": "r-xp",
+      "device": "08:05",
+      "inode": 1180175,
+      "range": "7fc523b96000-7fc523d32000"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libcrypto.so.1.1",
+      "perms": "r--p",
+      "device": "08:05",
+      "inode": 1180175,
+      "range": "7fc523d32000-7fc523dc3000"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libcrypto.so.1.1",
+      "perms": "r--p",
+      "device": "08:05",
+      "inode": 1180175,
+      "range": "7fc523dc3000-7fc523def000"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libcrypto.so.1.1",
+      "perms": "rw-p",
+      "device": "08:05",
+      "inode": 1180175,
+      "range": "7fc523def000-7fc523df1000"
+    },
+    {
+      "path": "/opt/ros/noetic/lib/x86_64-linux-gnu/libfcl.so.0.6.1",
+      "perms": "r--p",
+      "device": "08:05",
+      "inode": 1061487,
+      "range": "7fc523df5000-7fc524586000"
+    },
+    {
+      "path": "/opt/ros/noetic/lib/x86_64-linux-gnu/libfcl.so.0.6.1",
+      "perms": "r--p",
+      "device": "08:05",
+      "inode": 1061487,
+      "range": "7fc524586000-7fc5245c0000"
+    },
+    {
+      "path": "/opt/ros/noetic/lib/x86_64-linux-gnu/libfcl.so.0.6.1",
+      "perms": "rw-p",
+      "device": "08:05",
+      "inode": 1061487,
+      "range": "7fc5245c0000-7fc5245c4000"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/libmujoco.so.3.2.3",
+      "perms": "r--p",
+      "device": "08:11",
+      "inode": 14288636,
+      "range": "7fc5245c9000-7fc5246b2000"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/libmujoco.so.3.2.3",
+      "perms": "r--p",
+      "device": "08:11",
+      "inode": 14288636,
+      "range": "7fc5246b2000-7fc5249c6000"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/libmujoco.so.3.2.3",
+      "perms": "r--p",
+      "device": "08:11",
+      "inode": 14288636,
+      "range": "7fc5249c6000-7fc5249d0000"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/libmujoco.so.3.2.3",
+      "perms": "rw-p",
+      "device": "08:11",
+      "inode": 14288636,
+      "range": "7fc5249d0000-7fc5249e3000"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libc-2.31.so",
+      "perms": "r--p",
+      "device": "08:05",
+      "inode": 1181871,
+      "range": "7fc5249e7000-7fc524a09000"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libc-2.31.so",
+      "perms": "r-xp",
+      "device": "08:05",
+      "inode": 1181871,
+      "range": "7fc524a09000-7fc524b81000"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libc-2.31.so",
+      "perms": "r--p",
+      "device": "08:05",
+      "inode": 1181871,
+      "range": "7fc524b81000-7fc524bcf000"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libc-2.31.so",
+      "perms": "r--p",
+      "device": "08:05",
+      "inode": 1181871,
+      "range": "7fc524bcf000-7fc524bd3000"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libc-2.31.so",
+      "perms": "rw-p",
+      "device": "08:05",
+      "inode": 1181871,
+      "range": "7fc524bd3000-7fc524bd5000"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libdl-2.31.so",
+      "perms": "r--p",
+      "device": "08:05",
+      "inode": 1181873,
+      "range": "7fc524bdb000-7fc524bdc000"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libdl-2.31.so",
+      "perms": "r-xp",
+      "device": "08:05",
+      "inode": 1181873,
+      "range": "7fc524bdc000-7fc524bde000"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libdl-2.31.so",
+      "perms": "r--p",
+      "device": "08:05",
+      "inode": 1181873,
+      "range": "7fc524bde000-7fc524bdf000"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libdl-2.31.so",
+      "perms": "r--p",
+      "device": "08:05",
+      "inode": 1181873,
+      "range": "7fc524bdf000-7fc524be0000"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libdl-2.31.so",
+      "perms": "rw-p",
+      "device": "08:05",
+      "inode": 1181873,
+      "range": "7fc524be0000-7fc524be1000"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06H_20261124T113958Z_95ce06/zero_budget_build/native_zero.so",
+      "perms": "r--p",
+      "device": "08:11",
+      "inode": 23861702,
+      "range": "7fc524be1000-7fc524c04000"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06H_20261124T113958Z_95ce06/zero_budget_build/native_zero.so",
+      "perms": "---p",
+      "device": "08:11",
+      "inode": 23861702,
+      "range": "7fc524c04000-7fc524c05000"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06H_20261124T113958Z_95ce06/zero_budget_build/native_zero.so",
+      "perms": "r--p",
+      "device": "08:11",
+      "inode": 23861702,
+      "range": "7fc524c05000-7fc524c06000"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06H_20261124T113958Z_95ce06/zero_budget_build/native_zero.so",
+      "perms": "rw-p",
+      "device": "08:11",
+      "inode": 23861702,
+      "range": "7fc524c06000-7fc524c07000"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libc-2.31.so",
+      "perms": "r--p",
+      "device": "08:05",
+      "inode": 1181871,
+      "range": "7fc524c07000-7fc524c29000"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libc-2.31.so",
+      "perms": "r-xp",
+      "device": "08:05",
+      "inode": 1181871,
+      "range": "7fc524c29000-7fc524da1000"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libc-2.31.so",
+      "perms": "r--p",
+      "device": "08:05",
+      "inode": 1181871,
+      "range": "7fc524da1000-7fc524def000"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libc-2.31.so",
+      "perms": "r--p",
+      "device": "08:05",
+      "inode": 1181871,
+      "range": "7fc524def000-7fc524df3000"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libc-2.31.so",
+      "perms": "rw-p",
+      "device": "08:05",
+      "inode": 1181871,
+      "range": "7fc524df3000-7fc524df5000"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06I_20261124T124347Z_aadca7/runtime_dependencies/probes/audit_nonexec.so",
+      "perms": "r--p",
+      "device": "08:11",
+      "inode": 23866523,
+      "range": "7fc524dfb000-7fc524dfc000"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06I_20261124T124347Z_aadca7/runtime_dependencies/probes/audit_nonexec.so",
+      "perms": "r-xp",
+      "device": "08:11",
+      "inode": 23866523,
+      "range": "7fc524dfc000-7fc524dfd000"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06I_20261124T124347Z_aadca7/runtime_dependencies/probes/audit_nonexec.so",
+      "perms": "r--p",
+      "device": "08:11",
+      "inode": 23866523,
+      "range": "7fc524dfd000-7fc524dfe000"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06I_20261124T124347Z_aadca7/runtime_dependencies/probes/audit_nonexec.so",
+      "perms": "r--p",
+      "device": "08:11",
+      "inode": 23866523,
+      "range": "7fc524dfe000-7fc524dff000"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06I_20261124T124347Z_aadca7/runtime_dependencies/probes/audit_nonexec.so",
+      "perms": "rw-p",
+      "device": "08:11",
+      "inode": 23866523,
+      "range": "7fc524dff000-7fc524e00000"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/ld-2.31.so",
+      "perms": "r--p",
+      "device": "08:05",
+      "inode": 1181857,
+      "range": "7fc524e02000-7fc524e03000"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/ld-2.31.so",
+      "perms": "r-xp",
+      "device": "08:05",
+      "inode": 1181857,
+      "range": "7fc524e03000-7fc524e26000"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/ld-2.31.so",
+      "perms": "r--p",
+      "device": "08:05",
+      "inode": 1181857,
+      "range": "7fc524e26000-7fc524e2e000"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/ld-2.31.so",
+      "perms": "r--p",
+      "device": "08:05",
+      "inode": 1181857,
+      "range": "7fc524e2f000-7fc524e30000"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/ld-2.31.so",
+      "perms": "rw-p",
+      "device": "08:05",
+      "inode": 1181857,
+      "range": "7fc524e30000-7fc524e31000"
+    }
+  ],
+  "nonexecutable_paths": [
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/libmujoco.so.3.2.3",
+    "/opt/ros/noetic/lib/x86_64-linux-gnu/libfcl.so.0.6.1",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06H_20261124T113958Z_95ce06/zero_budget_build/native_zero.so"
+  ],
+  "final_worker_launched": false,
+  "source_or_model_loaded": false
+}

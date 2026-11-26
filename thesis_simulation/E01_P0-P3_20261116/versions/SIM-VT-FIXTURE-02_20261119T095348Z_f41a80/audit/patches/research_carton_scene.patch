@@ -1,0 +1,11 @@
+--- CARTON-BIND/research_carton_scene.py
++++ FIXTURE-02/research_carton_scene.py
+@@ -13,7 +13,7 @@
+     'material': 'carton_surface_material',
+     'skin': 'carton_top_skin',
+ }
+-SOURCE_GROUP = 'SIM-VT-CARTON-BIND-01_pilot_stationary_01'
++SOURCE_GROUP = 'SIM-VT-FIXTURE-02_carton_fixed_scene_development_01'
+ 
+ 
+ def add_arguments(parser):

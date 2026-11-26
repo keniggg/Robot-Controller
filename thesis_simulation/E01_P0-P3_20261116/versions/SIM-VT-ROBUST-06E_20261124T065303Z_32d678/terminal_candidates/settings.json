@@ -1,0 +1,12 @@
+{
+  "coordinate": "z=D^-1*(x-x_c), q8 v8 warmstart8, eq_flag=1 STOP latched and ctrl fixed; use inherited A24 only as numerical central linear model",
+  "discount": 0.9925,
+  "rho": 0.99625,
+  "margin_fraction": 0.03,
+  "A": "q,v diagonal quadratic normalized by policy, warmstart by allowed velocity/2 ms. Append three common-mode Gram rank-one terms with factor 3.",
+  "B": "Coupled intersection. Global A plus full transported arm/common/difference/warm/equality Lyapunov forms. Local metrics include 1/256 A cost; each block is propagated by full 24x24 A incl all off-block Jacobian components. Level 0.9 per block.",
+  "C": "Same complete A matrix, a chain of three 50-edge shrinking tubes with norm ratio 0.9975 per edge; then fixed final level. Every intermediate bound is checked.",
+  "D": "Split original 06D unit ellipsoid by normalized common position; 20% positive/negative displacements and 5% overlap. Evaluate separate shifted forms subject to global envelope and hysteretic sign guards. Union exactly covers complete 06D shape including wide warmstart. Admission may differ because regional envelope residuals differ.",
+  "selection_order": "global native inclusion, current stop threshold contract plus finite covered fibers, valid residual/guard localization, largest set within the same reduced warmstart budget and criterion. Untested native remainder cannot qualify. Main reduced-warmstart family A is the numerical bootstrap for exact proof; selection can be superseded if any alternative is proved.",
+  "closed_assumptions": "Input observed sources frozen; no extra physical data. Formal global certificate independent of all finite witness scores."
+}

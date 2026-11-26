@@ -1,0 +1,18 @@
+{
+  "workers": 2,
+  "reason": "2 independent new frozen test files; max8; old43 not rerun",
+  "results": [
+    {
+      "file": "project/simulation/test_dynamic_contracts.py",
+      "returncode": 0,
+      "wall_s": 0.22774337900045794,
+      "output": "..........                                                               [100%]\n10 passed in 0.08 seconds\n"
+    },
+    {
+      "file": "project/tests/test_visual_observer.py",
+      "returncode": 0,
+      "wall_s": 0.2083287119967281,
+      "output": "............                                                             [100%]\n12 passed in 0.07 seconds\n"
+    }
+  ]
+}

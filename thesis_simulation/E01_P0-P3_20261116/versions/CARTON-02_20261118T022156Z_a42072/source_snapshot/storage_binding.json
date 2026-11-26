@@ -1,0 +1,25 @@
+{
+  "selected_backend": "ssd",
+  "mount": {
+    "target": "/home/zhuyupei/ssd_data",
+    "source": "/dev/sdb1",
+    "fstype": "ext4",
+    "uuid": "32eb02e3-31f1-42c4-9b1a-6af81f5751e3",
+    "options": "rw,relatime"
+  },
+  "root": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-02_20261118T022156Z_a42072",
+  "free_bytes": 19850190848,
+  "created_utc": "2026-11-18T02:21:56.354829+00:00",
+  "host_platform": "Linux-5.15.0-139-generic-x86_64-with-glibc2.29",
+  "CPU_affinity_count": 12,
+  "load_average": [
+    1.18,
+    1.85,
+    1.11
+  ],
+  "disk_usage": {
+    "total": 263085813760,
+    "used": 230871019520,
+    "free": 19850190848
+  }
+}

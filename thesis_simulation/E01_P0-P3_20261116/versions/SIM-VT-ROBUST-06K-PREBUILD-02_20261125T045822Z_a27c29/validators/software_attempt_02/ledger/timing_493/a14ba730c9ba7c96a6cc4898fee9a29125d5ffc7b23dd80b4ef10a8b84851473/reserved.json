@@ -1,0 +1,8 @@
+{
+  "stage": "timing_493",
+  "manifest_pin": "a14ba730c9ba7c96a6cc4898fee9a29125d5ffc7b23dd80b4ef10a8b84851473",
+  "start_utc": "2026-11-25T05:09:46.317404+00:00",
+  "fixture": true,
+  "motion_permission": false,
+  "real_model_calls": 0
+}

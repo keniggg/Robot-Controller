@@ -1,0 +1,18 @@
+"""No-fit SE3 conjugacy invariants from frozen cached pairs; no bag/PnP."""
+import argparse,hashlib,importlib.util,json,os
+from pathlib import Path
+os.environ['OPENBLAS_NUM_THREADS']='1';os.environ['OMP_NUM_THREADS']='1'
+P=Path(__file__).resolve().parent;read=lambda p:json.loads(Path(p).read_text());sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+a=argparse.ArgumentParser();a.add_argument('--snapshot',required=True);a=a.parse_args();plan=read(P/'FROZEN_PLAN.json');meta=read(P/(a.snapshot+'.json'));baseline=read(P/'batch_initial_baseline.json')
+spec=importlib.util.spec_from_file_location('bound',plan['evaluator']);ev=importlib.util.module_from_spec(spec);spec.loader.exec_module(ev);b,metric,fk,_,_,_=ev.setup();np=b.np
+Ai=fk(np.asarray(baseline['q_rad']));Ci=np.asarray(baseline['T_camera_board']);rows=[];degenerate=1e-6
+for f in meta['station_files']:
+ r=read(f);Aj=fk(np.asarray(r['q_rad']));Cj=np.asarray(r['T_camera_board']);A=np.linalg.inv(Aj)@Ai;B=Cj@np.linalg.inv(Ci);thetaA=float(np.linalg.norm(metric.from_matrix(A[:3,:3]).as_rotvec()));thetaB=float(np.linalg.norm(metric.from_matrix(B[:3,:3]).as_rotvec()));tA=float(np.linalg.norm(A[:3,3]));tB=float(np.linalg.norm(B[:3,3]));den=2*np.sin(thetaA/2)
+ # For exact A = X B X^-1: ||tA-Rx tB|| <= ||I-RA|| ||tx||.
+ # Reverse triangle yields this necessary lower bound, but angle mismatch
+ # means an exact common X already cannot hold without measurement error.
+ row={'station':r['station'],'baseline_stamp_ns':baseline['stamp_ns'],'stamp_ns':r['stamp_ns'],'q_deg':r['q_deg'],'A_inv_Aj_Ai':A.tolist(),'B_Cj_inv_Ci':B.tolist(),'theta_A_deg':float(np.degrees(thetaA)),'theta_B_deg':float(np.degrees(thetaB)),'absolute_angle_difference_deg':float(np.degrees(abs(thetaA-thetaB))),'translation_A_mm':tA*1000,'translation_B_mm':tB*1000,'absolute_translation_norm_difference_mm':abs(tA-tB)*1000,'conditional_required_lever_arm_lower_bound_mm':None if thetaA<=degenerate else float(abs(tA-tB)/den*1000),'theta_A_near_zero':thetaA<=degenerate,'angle_equality_not_assumed':True,'interpretation':'Conditional no-fit diagnostic; measurement/model errors and non-equal rotation angles prevent treating this as a proven physical lever arm or fault.'}
+ rows.append(row)
+result={'baseline_source':str(P/'batch_initial_baseline.json'),'baseline_sha256':sha(P/'batch_initial_baseline.json'),'snapshot_source':str(P/(a.snapshot+'.json')),'snapshot_sha256':sha(P/(a.snapshot+'.json')),'formula':'A=inv(Aj)Ai, B=Cj inv(Ci); necessary ||tx|| >= abs(||tA||-||tB||)/(2sin(thetaA/2)) under exact A=X B inv(X).','X_definition':'T_tool0_camera_link; offset is camera_link origin in tool0 coordinates.','offset_norm_mm':{n:float(np.linalg.norm(np.asarray(v['X_tool_camera_link'])[:3,3])*1000) for n,v in plan['references'].items()},'near_zero_threshold_rad':degenerate,'rows':rows,'fit_calls':0,'bag_reads':0,'pnp_calls':0,'limitations':['Every baseline/completed-station pair reported, no result-based selection.','Different theta values are reported, not corrected. Lower bound is conditional and sensitive near pure translation.','For theta≈0, denominator is not used. Under exact pure translation a fixed X preserves translation norm.','K/PnP, board size/rigidity, actual q feedback and FK are all possible sources; no mechanical-fault attribution.'],'script_sha256':sha(__file__)}
+with (P/(a.snapshot+'_conjugacy.json')).open('x') as f:json.dump(result,f,ensure_ascii=False,indent=2,allow_nan=False);f.write('\n')
+print('OFFSETS',result['offset_norm_mm']);print('LAST',json.dumps(rows[-1]));print('MAX_LEVER',max((r['conditional_required_lever_arm_lower_bound_mm'] or 0) for r in rows))

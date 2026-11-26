@@ -1,0 +1,526 @@
+"""Read-only custody checks for one lossless sensor codec trial."""
+import json
+import math
+from pathlib import Path
+import statistics
+import sys
+import xml.etree.ElementTree as ET
+import zipfile
+
+W=Path('/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade')
+sys.path.insert(0,str(W))
+from simulation_validation.evidence import checked_path,reference
+C=Path('/home/zhuyupei/ssd_data/实验记录/Robot-Controller/maintenance/simulation_supplement_completion_20261109T041430Z')
+SOURCE=C/'source_manifest_r1444.json'
+BASE_SOURCE=C/'source_manifest_r1403.json'
+PREVIOUS_SOURCE=C/'source_manifest_r1424.json'
+FAILED_STORAGE_PLAN=C/'sensor_storage_plan_r1423/criteria.json'
+PLAN=C/'sensor_codec_plan_r1443/criteria.json'
+CHECKS=C/'sensor_codec_checks_r1445/results.json'
+BENCHMARK=C/'sensor_codec_benchmark_r1446/results.json'
+QROOT=C/'production_candidate_requalification_r1400'
+POLICY='npz_deflate_level1_v1'
+
+def need(ok,message):
+    if not ok:raise ValueError(message)
+
+def read(ref):
+    return json.loads(checked_path(ref).read_bytes())
+
+def declared_delta(before,after,plan_path,*,live=False):
+    old=read(reference(before));new=read(reference(after));plan=read(reference(plan_path))
+    a=old['canonical_source_sha256'];b=new['canonical_source_sha256']
+    changed={p for p in a if p in b and a[p]!=b[p]};added=set(b)-set(a)
+    need(plan.get('previous_manifest')==reference(before) and plan.get('source_manifest')==reference(after)
+         and not(set(a)-set(b)) and changed==set(plan['changed_sources']) and added==set(plan['added_sources']),
+        'exact no-removal sensor codec/storage source transition differs')
+    need(old.get('production_unchanged') is True and new.get('production_unchanged') is True,
+        'storage trial cannot change production source')
+    proposed=plan.get('proposed_files',[]);extra=plan.get('additional_declared_sources',{})
+    need(isinstance(proposed,list) and isinstance(extra,dict),'explicit source inventories required')
+    targets=[item['target'] for item in proposed]
+    need(len(targets)==len(set(targets)) and not(set(targets)&set(extra))
+         and set(targets)|set(extra)==changed|added,'proposal/additional-source inventory differs')
+    verified={}
+    for item in proposed:
+        p=item['target'];proposal=item['proposal']
+        need(item.get('previous_sha256')==a.get(p) and reference(checked_path(proposal))['sha256']==b[p],
+            'exact source proposal differs: '+p)
+        if p in changed:need(reference(plan_path.parent/'before'/Path(p).name)['sha256']==a[p],
+            'predecessor bytes not retained exactly: '+p)
+        verified[p]=reference(p) if live else proposal
+        if live:need(verified[p]['sha256']==b[p],'active source differs from frozen proposal: '+p)
+    need(all(b.get(p)==h for p,h in extra.items()),'additional bound source differs')
+    for p,h in extra.items():
+        need(reference(p)['sha256']==h,'additional source bytes changed: '+p);verified[p]=reference(p)
+    return dict(before=reference(before),after=reference(after),source_plan=reference(plan_path),
+        changed=sorted(changed),added=sorted(added),removed=[],production_unchanged=True,
+        verified_sources=verified)
+
+def failed_storage_transition():
+    transition=declared_delta(BASE_SOURCE,PREVIOUS_SOURCE,FAILED_STORAGE_PLAN)
+    summary=read(reference(C/'sensor_storage_benchmark_r1426/results.json'))
+    need(summary.get('all_passed') is False and summary.get('integrity_passed') is True
+         and summary.get('performance_improvement_passed') is False,
+        'failed hardlink benchmark outcome was omitted or relabelled')
+    transition['failed_component_benchmark']=reference(C/'sensor_storage_benchmark_r1426/results.json')
+    transition['world_trial_started']=False
+    return transition
+
+def source_transition():
+    transition=declared_delta(PREVIOUS_SOURCE,SOURCE,PLAN,live=True)
+    old=read(reference(PREVIOUS_SOURCE));new=read(reference(SOURCE));plan=read(reference(PLAN))
+    need(plan.get('default_enabled') is False and plan.get('automatic_retry') is False
+         and plan.get('automatic_tuning') is False and plan.get('maximum_complete_task_entries')==1
+         and plan.get('full_task_requires_checks_and_benchmark_passed') is True
+         and plan.get('hardware_connected') is False and plan.get('lift_tested') is False,
+        'codec plan changed its finite isolated trial scope')
+    changed=set(transition['changed']);added=set(transition['added'])
+    allowed={str(W/'simulation_validation/sensor_stream.py')}
+    need(changed==allowed,'only the stream codec implementation may change')
+    telemetry=str(W/'simulation_validation/live_telemetry.py')
+    need(new['canonical_source_sha256'][telemetry]==old['canonical_source_sha256'][telemetry],
+        'CameraTelemetry changed from the retained legacy-compatible predecessor')
+    ignored={'canonical_source_sha256','retained_runtime_source_bindings','sensor_stream_storage_record','sensor_stream_codec_record'}
+    need({k:v for k,v in old.items() if k not in ignored}=={k:v for k,v in new.items() if k not in ignored}
+         and 'sensor_stream_storage_record' not in new,'codec revision changed unrelated selection/metadata or left alias policy active')
+    retained=dict(old.get('retained_runtime_source_bindings',{}));canonical=new['canonical_source_sha256']
+    for p in changed:
+        if p in retained:retained[p]=canonical[p]
+    actual=new.get('retained_runtime_source_bindings',{})
+    need(all(actual.get(p)==h for p,h in retained.items())
+         and all(p in added and canonical[p]==h for p,h in actual.items() if p not in retained),
+        'retained bindings changed beyond declared codec sources')
+    record_ref=new.get('sensor_stream_codec_record')
+    need(record_ref==plan.get('stream_codec_record') and record_ref==reference(PLAN.parent/'stream_codec_record.json')
+         and canonical.get(record_ref['path'])==record_ref['sha256'],'codec record was not exactly frozen')
+    record=read(record_ref)
+    need(record.get('schema')==1 and record.get('kind')=='isolated_sensor_stream_codec_record'
+         and record.get('policy')==POLICY and record.get('compression_level')==1
+         and record.get('hardware_connected') is False and record.get('production_files_modified') is False,
+        'codec record scope/level differs')
+    names={str(W/'simulation_validation'/n) for n in ('sensor_stream_codec_policy.py','sensor_stream.py','live_telemetry.py')}
+    need(set(record.get('source_files',{}))==names and all(canonical[p]==h==reference(p)['sha256']
+        for p,h in record['source_files'].items()),'codec implementation role hashes differ')
+    need(record.get('storage_binding')==plan.get('storage_binding'),'codec record/plan target identity differs')
+    stack=record['numerical_stack']
+    need(set(stack)=={'numpy_version','numpy_module','numpy_savez_source','numpy_format_source',
+         'zipfile_source','zlib_runtime_version'}
+         and all(isinstance(stack[k],str) and stack[k] for k in ['numpy_version','zlib_runtime_version']),
+        'codec numerical-stack binding is incomplete')
+    for value in stack.values():
+        if isinstance(value,dict) and set(value)=={'path','sha256'}:checked_path(value)
+    transition['policy_record']=record_ref
+    return transition
+
+def qualification_dependencies_current():
+    """Keep qualification1400 under its own executed1403 source, never relabel it."""
+    source=read(reference(BASE_SOURCE));active=read(reference(SOURCE))
+    report_ref=reference(QROOT/'results.json');report=read(report_ref)
+    qref=report['qualification'];q=read(qref);seal=read(report['accepted_qualification'])
+    need(report.get('accepted') is True and report.get('source_manifest')==reference(BASE_SOURCE)
+         and report.get('fresh_case_count')==7 and q.get('qualified') is True,
+        'retained qualification is incomplete or relabelled')
+    sources=q['binding']['sources'];need(len(sources)==47,'actual retained qualification inventory differs')
+    need(all(reference(p)['sha256']==h for p,h in sources.items()),'qualification dependency bytes changed')
+    for p,h in sources.items():
+        if p in source['canonical_source_sha256']:
+            need(active['canonical_source_sha256'].get(p)==source['canonical_source_sha256'][p]==h,
+                'new source changed an actual qualified dependency: '+p)
+    iso_ref=seal['isolation_result'];iso=read(iso_ref);command=read(seal['command'])
+    need(iso.get('passed') is True and iso.get('returncode')==0
+         and iso.get('source_manifest_sha256')==reference(BASE_SOURCE)['sha256']
+         and not iso.get('source_changed') and not iso.get('import_violations') and not iso.get('boundary_attempts')
+         and command.get('manifest')==str(BASE_SOURCE),'retained qualification isolation provenance differs')
+    audits=sorted(checked_path(iso_ref).parent.glob('imports.*.json'))
+    need(audits and len(audits)==iso.get('imported_source_audits'),'qualification imported dependency audit absent')
+    dependencies={}
+    for path in audits:
+        audit=read(reference(path));need(audit.get('complete') is True and not audit.get('violations'),
+            'qualification import audit incomplete')
+        for item in audit.get('sources',[]):
+            p=item['path'];h=item['sha256']
+            need(h==item['expected_sha256']==reference(p)['sha256'],'qualified actual import bytes changed: '+p)
+            if item.get('category')=='project':need(active['canonical_source_sha256'].get(p)==h,
+                'qualified project dependency is not frozen in current source: '+p)
+            dependencies[p]=h
+    changed=set(source_transition()['changed'])
+    need(not(changed&set(dependencies)),'storage revision touched an actual qualification import')
+    return dict(review=report_ref,qualification=qref,accepted_qualification=report['accepted_qualification'],
+        qualification_execution_manifest=reference(BASE_SOURCE),qualification_reexecuted=False,
+        fresh_qualification_case_count=0,retained_qualification_case_count=7,
+        bound_source_count=len(sources),actual_import_dependency_count=len(dependencies),
+        import_audits=[reference(p) for p in audits],all_actual_dependencies_current=True)
+
+def checks_evidence():
+    failed_predecessor=failed_storage_transition()
+    transition=source_transition();record=read(reference(SOURCE))['sensor_stream_codec_record']
+    q=qualification_dependencies_current()
+    checks=read(reference(CHECKS))
+    need(checks.get('all_passed') is True and checks.get('source_manifest')==reference(SOURCE)
+         and checks.get('exact_collected_test_coverage') is True
+         and type(checks.get('total_cases')) is int and checks['total_cases']>0
+         and checks['total_cases']==checks.get('expected_total_cases'),'new storage checks incomplete')
+    criterion=read(checks['criteria'])
+    need(checks['criteria']==reference(CHECKS.parent/'criteria.json')
+         and checks.get('plan')==reference(PLAN) and criterion.get('plan')==reference(PLAN)
+         and checks.get('stream_codec_record')==record==criterion.get('stream_codec_record'),
+        'storage checks did not bind this exact plan and policy record')
+    off_ref=criterion['defaultoff_manifest'];off=read(off_ref);active=read(reference(SOURCE))
+    expected_off=dict(active);need(expected_off.pop('sensor_stream_codec_record')==record and off==expected_off,
+        'storage default-off checks changed anything besides the one selector')
+    collected=read(checks['collected']);groups=checks['groups']
+    expected_files=['test_sensor_stream_codec_policy.py','test_sensor_stream_storage_policy.py','test_sensor_stream.py',
+        'test_live_telemetry.py','test_unknown_packet.py','test_depth_record.py','test_sensor_fault.py','test_sensor_process.py']
+    need(criterion.get('files')==[reference(W/'simulation_validation'/name) for name in expected_files]
+         and criterion.get('maximum_parallel_workers')==8 and criterion.get('actual_file_workers')==8
+         and criterion.get('collect_before_execution') is True,
+        'codec checks changed the finite original-consumer and legacy-compatibility inventory')
+    need(checks['collected']==reference(CHECKS.parent/'collected_cases.json')
+         and collected.get('collection_complete') is True and len(groups)==len(collected.get('groups',[]))==8,
+        'new storage checks omitted their complete eight-file collection')
+    def ids(ref,expected_path):
+        need(ref==reference(expected_path),'storage test inventory path/hash differs')
+        value=read(ref);actual=value['collected_case_ids']
+        need(value.get('exitstatus')==0 and value.get('source_manifest')==off_ref['path']
+             and actual and len(actual)==len(set(actual)),
+            'actual storage test collection/execution inventory is incomplete')
+        return actual
+    all_ids=[]
+    for number,(collection,group) in enumerate(zip(collected['groups'],groups)):
+        directory=CHECKS.parent/('run_%02d'%number);collection_dir=CHECKS.parent/('collect_%02d'%number)
+        need(collection.get('test_file')==group.get('test_file')==expected_files[number],
+            'codec collected/executed file ordering or inventory differs')
+        expected=ids(collection['inventory'],collection_dir/'test_inventory.json')
+        executed=ids(group['inventory'],directory/'test_inventory.json')
+        need(group.get('collected_inventory')==collection['inventory'] and expected==executed==group.get('nodeids')
+             and group.get('exact_group_coverage') is True and group.get('passed') is True,
+            'storage test collected/executed case IDs differ')
+        for row,output in ((collection,collection_dir),(group,directory)):
+            iso_ref=reference(output/'isolation_result.json');iso=read(iso_ref);command=read(reference(output/'command.json'))
+            need(row.get('isolation')==iso_ref and row.get('isolation_summary')==iso and row.get('passed') is True
+                 and row.get('source_manifest')==off_ref and iso.get('passed') is True and iso.get('returncode')==0
+                 and iso.get('source_manifest_sha256')==off_ref['sha256'] and not iso.get('source_changed')
+                 and not iso.get('import_violations') and not iso.get('boundary_attempts')
+                 and iso.get('sandbox',{}).get('private_namespace_verified') is True
+                 and iso.get('seccomp',{}).get('installed') is True
+                 and iso.get('seccomp',{}).get('network_syscalls_permitted') is False
+                 and command.get('manifest')==off_ref['path'] and command.get('manifest_sha256')==off_ref['sha256']
+                 and command.get('hardware_access') is False and command.get('production_writable') is False
+                 and command.get('network_permitted') is False,'actual storage test isolation provenance differs')
+            audits=sorted(output.glob('imports.*.json'))
+            need(audits and len(audits)==iso['imported_source_audits'],'storage test actual source import audit absent')
+            for path in audits:
+                audit=read(reference(path));need(audit.get('complete') is True and not audit.get('violations'),
+                    'storage test source audit incomplete')
+                for imported in audit.get('sources',[]):
+                    path=imported['path'];sha=imported['sha256']
+                    need(reference(path)['sha256']==sha==imported['expected_sha256'],
+                        'storage test actual imported bytes changed: '+path)
+                    if imported.get('category')=='project':need(off['canonical_source_sha256'].get(path)==sha,
+                        'storage test source was not frozen: '+path)
+        xml_ref=reference(directory/'junit.xml');need(group.get('junit')==xml_ref,'storage test JUnit reference differs')
+        tree=ET.parse(checked_path(xml_ref));counts={k:sum(int(x.get(k,0)) for x in tree.iter('testsuite'))
+            for k in ('tests','failures','errors','skipped')}
+        actual_junit=[x.get('classname','')+'::'+x.get('name','') for x in tree.iter('testcase')]
+        def key(node):
+            parts=node.split('::');return parts[0][:-3].replace('/','.')+''.join('.'+x for x in parts[1:-1])+'::'+parts[-1]
+        expected_junit=[key(node) for node in expected]
+        need(counts==dict(tests=len(expected),failures=0,errors=0,skipped=0)==group.get('junit_counts')
+             and sorted(actual_junit)==sorted(expected_junit)==sorted(group.get('actual_junit_ids',[])),
+            'actual storage test JUnit cases failed or coverage differs')
+        all_ids.extend(expected)
+    need(len(all_ids)==len(set(all_ids))==checks['total_cases']==collected.get('total_cases'),
+        'storage checks have omitted or duplicate case execution')
+    return dict(codec_source_plan=reference(PLAN),sensor_stream_codec_record=record,
+        codec_checks=reference(CHECKS),retained_qualification=q,source_transition=transition,
+        failed_hardlink_predecessor=failed_predecessor,
+        current_collected_case_count=len(all_ids),current_test_file_count=len(groups),
+        current_test_case_ids_verified=True,current_junit_verified=True,current_isolation_and_imports_verified=True)
+
+def prerequisite_records():
+    prerequisites=checks_evidence();benchmark=read(reference(BENCHMARK))
+    need(benchmark.get('integrity_passed') is True and benchmark.get('source_manifest')==reference(SOURCE)
+         and benchmark.get('sensor_payload_bytes_identical') is True and isinstance(benchmark.get('pairs'),list)
+         and benchmark['pairs'],'paired frozen-input codec benchmark incomplete')
+    proof=benchmark_evidence(benchmark)
+    need(benchmark.get('all_passed') is True and proof['performance_improvement_passed'] and proof['disk_budget_passed'],
+        'predeclared codec gate rejected: combined wall ratio=%s (max0.90), NPZ byte ratio=%s (max1.50)' %
+        (proof['total_median_wall_ratio'],proof['median_npz_bytes_ratio']))
+    return dict(prerequisites,codec_benchmark=reference(BENCHMARK),codec_benchmark_evidence=proof)
+
+def benchmark_evidence(summary):
+    """Recompute both predeclared codec gates from all eight actual packet pairs."""
+    root=BENCHMARK.parent;criterion_ref=reference(root/'criteria.json')
+    need(summary.get('criteria')==criterion_ref,'codec benchmark criteria path/hash differs')
+    criterion=read(criterion_ref);plan=read(reference(PLAN));inputs=criterion['inputs'];pairs=summary['pairs']
+    need(criterion.get('source_manifest')==reference(SOURCE) and criterion.get('plan')==reference(PLAN)
+         and criterion.get('checks')==reference(CHECKS) and summary.get('plan')==reference(PLAN)
+         and summary.get('checks')==reference(CHECKS)
+         and criterion.get('improvement_statistic')=='median_of_all_pair_total_record_wall_ratios'
+         and criterion.get('total_wall_median_ratio_max')==plan.get('total_wall_median_ratio_max')==.90
+         and criterion.get('disk_statistic')=='median_of_all_pair_total_npz_byte_ratios'
+         and criterion.get('npz_bytes_median_ratio_max')==plan.get('npz_bytes_median_ratio_max')==1.50
+         and criterion.get('each_variant_owns_real_isolated_output') is True
+         and criterion.get('variants_sequential_within_pair') is True
+         and criterion.get('unchanged_destination_load_packet_included') is True
+         and criterion.get('fixed_packet_benchmark_only') is True,
+        'codec benchmark changed the finite protocol or predeclared wall/disk statistics')
+    off_ref=criterion['defaultoff_manifest'];off=read(off_ref);active=read(reference(SOURCE))
+    expected_off=dict(active);expected_off.pop('sensor_stream_codec_record')
+    need(off==expected_off,'codec benchmark baseline changed anything besides its selector')
+    indices=[0,449,450,451,1000,1500,2500,3077]
+    need([x['frame_index'] for x in inputs]==[x['frame_index'] for x in pairs]==plan.get('frozen_benchmark_frames')==indices
+         and summary.get('total_pairs')==criterion.get('maximum_pairs')==8
+         and criterion.get('variants_per_pair')==2
+         and criterion.get('variant_order')==['off_on' if i%2==0 else 'on_off' for i in range(8)],
+        'codec benchmark omitted, duplicated or changed its eight frozen pairs')
+    frozen_root=C/'link_r1392/experiments/production_full_chain_r1394/physics'
+    ratios=[];byte_ratios=[];verified=[]
+    for sample,pair in zip(inputs,pairs):
+        index=sample['frame_index'];same_capture=index>=450
+        for stream,archive_key,meta_key in [('public_sensor_stream','original_archive','original_metadata'),
+                ('derived_sensor_stream','derived_archive','derived_metadata')]:
+            directory=frozen_root/stream/('frame_%06d'%index)
+            need(sample[archive_key]==reference(directory/'sensor.npz')
+                 and sample[meta_key]==reference(directory/'sensor.json')
+                 and read(sample[meta_key])['arrays_sha256']==sample[archive_key]['sha256'],
+                'codec benchmark input is not the accepted actual A packet/hash')
+        need(sample.get('expected_eligible') is same_capture and pair.get('eligible') is same_capture
+             and (sample['original_archive']['sha256']==sample['derived_archive']['sha256']) is same_capture,
+            'codec benchmark changed its prefix-control/same-capture labels')
+        sides={name:benchmark_variant(pair[name],sample,mode,manifest_ref)
+            for name,mode,manifest_ref in [('baseline','off',off_ref),('candidate','on',reference(SOURCE))]}
+        ratio=sides['candidate']['total_record_sec']/sides['baseline']['total_record_sec']
+        derived_ratio=sides['candidate']['derived_append_sec']/sides['baseline']['derived_append_sec']
+        byte_ratio=sides['candidate']['total_npz_bytes']/sides['baseline']['total_npz_bytes']
+        need(pair.get('passed') is True and pair.get('sensor_payload_bytes_identical') is True
+             and pair.get('source_metadata_unchanged_except_archive_sha') is True
+             and abs(pair.get('total_wall_ratio',math.inf)-ratio)<=1e-12
+             and abs(pair.get('wall_ratio',math.inf)-derived_ratio)<=1e-12,
+            'codec benchmark reported pair outcome or measured ratios differ')
+        for name in ['baseline','candidate']:
+            side=pair[name];proof=sides[name]
+            need(side.get('passed') is True and side.get('source_manifest')==proof['source_manifest']
+                 and side.get('derived_append_sec')==proof['derived_append_sec']
+                 and side.get('original_append_sec')==proof['original_append_sec']
+                 and side.get('total_npz_bytes')==proof['total_npz_bytes']
+                 and side.get('sensor_payload_bytes_identical') is True
+                 and side.get('source_metadata_unchanged_except_archive_sha') is True
+                 and side.get('container_bytes_identical') is proof['container_bytes_identical'],
+                'codec benchmark side summary differs from its actual isolated result')
+        # Every pair, including both changed-prefix controls, participates.
+        ratios.append(ratio);byte_ratios.append(byte_ratio)
+        verified.append(dict(frame_index=index,same_capture=same_capture,included_in_both_gates=True,
+            total_wall_ratio=ratio,npz_byte_ratio=byte_ratio,**sides))
+    median=statistics.median(ratios);bytes_median=statistics.median(byte_ratios)
+    for key,reported,actual in [('pair_total_wall_ratios',summary.get('pair_total_wall_ratios'),ratios),
+            ('pair_npz_byte_ratios',summary.get('pair_npz_byte_ratios'),byte_ratios)]:
+        need(isinstance(reported,list) and len(reported)==8
+             and all(type(x) in (int,float) and math.isfinite(x) for x in reported)
+             and all(abs(a-b)<=1e-12 for a,b in zip(reported,actual)),
+            'codec benchmark all-pair measured statistic differs: '+key)
+    performance=median<=.90;disk=bytes_median<=1.50
+    need(abs(summary.get('total_median_wall_ratio',math.inf)-median)<=1e-12
+         and abs(summary.get('median_npz_bytes_ratio',math.inf)-bytes_median)<=1e-12
+         and summary.get('improvement_statistic')==criterion['improvement_statistic']
+         and summary.get('disk_statistic')==criterion['disk_statistic']
+         and summary.get('total_wall_median_ratio_max')==.90 and summary.get('npz_bytes_median_ratio_max')==1.50
+         and summary.get('integrity_passed') is True and summary.get('sensor_payload_bytes_identical') is True
+         and summary.get('source_metadata_unchanged_except_archive_sha') is True
+         and summary.get('container_bytes_identical') is all(x['candidate']['container_bytes_identical'] for x in verified)
+         and summary.get('performance_improvement_passed') is performance
+         and summary.get('disk_budget_passed') is disk and summary.get('all_passed') is (performance and disk),
+        'codec benchmark final integrity/performance/disk outcome does not recompute')
+    return dict(criteria=criterion_ref,verified_pairs=verified,total_pairs=8,
+        improvement_statistic=criterion['improvement_statistic'],pair_total_wall_ratios=ratios,
+        total_median_wall_ratio=median,total_wall_median_ratio_max=.90,
+        disk_statistic=criterion['disk_statistic'],pair_npz_byte_ratios=byte_ratios,
+        median_npz_bytes_ratio=bytes_median,npz_bytes_median_ratio_max=1.50,
+        integrity_independently_verified=True,performance_improvement_passed=performance,disk_budget_passed=disk,
+        container_byte_identity_required=False,full_loop_speedup_inferred=False)
+
+def benchmark_variant(side,sample,mode,manifest_ref):
+    """Read actual child/isolation evidence and independently compare NPY bytes."""
+    root=BENCHMARK.parent;index=sample['frame_index'];result_ref=side['result']
+    result_path=checked_path(result_ref);output=result_path.parent
+    need(result_path==root/('pair_%06d_%s'%(index,mode))/'results.json',
+        'codec benchmark result escaped its predeclared isolated output')
+    result=read(result_ref);iso_ref=reference(output/'isolation_result.json');iso=read(iso_ref)
+    command=read(reference(output/'command.json'));active=read(reference(SOURCE))
+    need(side.get('isolation')==iso_ref and side.get('isolation_summary')==iso
+         and iso.get('passed') is True and iso.get('returncode')==0
+         and iso.get('source_manifest_sha256')==manifest_ref['sha256']
+         and not iso.get('source_changed') and not iso.get('import_violations') and not iso.get('boundary_attempts')
+         and iso.get('sandbox',{}).get('private_namespace_verified') is True
+         and iso.get('seccomp',{}).get('installed') is True
+         and iso.get('seccomp',{}).get('network_syscalls_permitted') is False
+         and command.get('manifest')==manifest_ref['path'] and command.get('manifest_sha256')==manifest_ref['sha256']
+         and command.get('hardware_access') is False and command.get('production_writable') is False
+         and command.get('network_permitted') is False,
+        'codec benchmark actual command/kernel isolation failed')
+    audits=sorted(output.glob('imports.*.json'))
+    need(audits and len(audits)==iso.get('imported_source_audits'),'codec benchmark import audits absent')
+    for path in audits:
+        audit=read(reference(path));need(audit.get('complete') is True and not audit.get('violations'),
+            'codec benchmark import audit incomplete')
+        for item in audit.get('sources',[]):
+            p=item['path'];h=item['sha256']
+            need(h==item['expected_sha256']==reference(p)['sha256'],'codec benchmark imported source bytes changed: '+p)
+            if item.get('category')=='project':need(active['canonical_source_sha256'].get(p)==h,
+                'codec benchmark imported project source was not frozen: '+p)
+    need(result.get('schema')==1 and result.get('mode')==mode and result.get('frame_index')==index
+         and result.get('source_manifest')==manifest_ref and result.get('integrity_passed') is True
+         and result.get('sensor_payload_bytes_identical') is True
+         and result.get('source_metadata_unchanged_except_archive_sha') is True
+         and result.get('required_readbacks')==2 and result.get('same_inode') is False
+         and result.get('physical_steps')==0 and result.get('hardware_connected') is False
+         and result.get('source_stamps_changed') is False,
+        'codec benchmark original packet/readback result failed')
+    actual_dirs=[output/'public_sensor_stream/frame_000000',output/'derived_sensor_stream/frame_000000']
+    need(result.get('readback_paths')==[str(p) for p in actual_dirs],
+        'codec benchmark did not retain both original destination packet reads')
+    names=['color_bgr.npy','depth_raw.npy','joint_positions.npy','T_base_camera_link.npy','T_tool_camera_link.npy']
+    total_bytes=0;container_flags=[];actual_refs=[]
+    for directory,archive_key,meta_key,input_archive,input_meta in [
+            (actual_dirs[0],'original_archive','original_metadata','original_archive','original_metadata'),
+            (actual_dirs[1],'archive','metadata','derived_archive','derived_metadata')]:
+        actual_archive=reference(directory/'sensor.npz');actual_meta=reference(directory/'sensor.json')
+        need(result.get(archive_key)==actual_archive and result.get(meta_key)==actual_meta,
+            'codec benchmark output archive/metadata reference differs')
+        metadata=read(actual_meta);expected_metadata=read(sample[input_meta])
+        omit=lambda value:{k:v for k,v in value.items() if k!='arrays_sha256'}
+        need(metadata.get('arrays_sha256')==actual_archive['sha256'] and omit(metadata)==omit(expected_metadata),
+            'codec benchmark source metadata changed outside archive container digest')
+        source_archive=checked_path(sample[input_archive]);archive_path=checked_path(actual_archive)
+        with zipfile.ZipFile(source_archive) as before,zipfile.ZipFile(archive_path) as after:
+            need(before.namelist()==after.namelist()==names,'codec benchmark NPZ sensor member/order differs')
+            for name in names:
+                need(before.read(name)==after.read(name),
+                    'codec benchmark decompressed NPY header/payload bytes differ: '+name)
+        same=actual_archive['sha256']==sample[input_archive]['sha256'];container_flags.append(same)
+        total_bytes+=archive_path.stat().st_size
+        actual_refs.append(dict(archive=actual_archive,metadata=actual_meta,
+            source_archive=sample[input_archive],source_metadata=sample[input_meta],npy_members_identical=True))
+    need(result.get('source_container_bytes_identical') is container_flags[0]
+         and result.get('derived_container_bytes_identical') is container_flags[1]
+         and result.get('container_bytes_identical') is all(container_flags)
+         and result.get('total_npz_bytes')==total_bytes,
+        'codec benchmark container-byte or disk accounting differs')
+    if mode=='off':need(all(container_flags),'unchanged default writer changed baseline NPZ bytes')
+    codec=result.get('storage_metrics')
+    if mode=='on':
+        need(isinstance(codec,dict) and codec.get('policy_record')==active['sensor_stream_codec_record']
+             and codec.get('implementation')==POLICY and codec.get('compression_level')==1
+             and codec.get('frames')==1 and codec.get('required_packet_readback_preserved') is True
+             and codec.get('container_bytes_may_differ') is True
+             and result.get('codec_events')==codec.get('events')==reference(output/'derived_sensor_stream/codec_events.jsonl'),
+            'codec benchmark did not exercise the bound level1 writer')
+    else:need(codec is None and result.get('codec_events') is None,'codec benchmark baseline selected a codec')
+    elapsed=result['derived_append_sec'];original=result['original_append_sec']
+    need(all(type(x) in (int,float) and math.isfinite(x) and x>0 for x in [elapsed,original]),
+        'codec benchmark measured append wall duration is invalid')
+    return dict(result=result_ref,isolation=iso_ref,source_manifest=manifest_ref,
+        actual_import_audits=[reference(p) for p in audits],derived_append_sec=elapsed,original_append_sec=original,
+        total_record_sec=elapsed+original,total_npz_bytes=total_bytes,actual_packets=actual_refs,
+        sensor_payload_bytes_independently_verified=True,npy_headers_and_members_identical=True,
+        source_metadata_unchanged_except_archive_sha=True,container_bytes_identical=all(container_flags),
+        required_original_readbacks=2)
+
+def actual_codec_evidence(physics,worker):
+    """Account for every source-bound codec write and mandatory packet readback.
+
+    Pixel readback/byte comparison happens in the frozen SensorStream before its
+    receipt is written. This review verifies those receipts and every archive
+    digest; it does not replay the algorithm or claim a real-time acceptance.
+    """
+    physics=Path(physics);prerequisites=prerequisite_records()
+    record=prerequisites['sensor_stream_codec_record'];final=worker['rgbd_final_metrics']
+    count=final['frames'];need(type(count) is int and count>450,
+        'codec trial lacks the frozen fault prefix and recovered suffix')
+    child=read(reference(physics/'sensor_process/child_results.json'))
+    need(child.get('frames')==count and child.get('failure') is None and child.get('finalization_failure') is None
+         and child.get('physical_steps')==0 and child.get('blocked_step_attempts')==0,
+        'codec sensor child did not seal its admitted capture count without stepping')
+    fault_ref=reference(physics/'sensor_fault/events.jsonl')
+    faults=[json.loads(x) for x in checked_path(fault_ref).read_bytes().splitlines() if x]
+    need(len(faults)==count,'fault ledger count differs from codec capture count')
+    streams={};total_bytes=0;total_write=0.
+    for stream,metric in [('public_sensor_stream','sensor_stream'),('derived_sensor_stream','derived_sensor_stream')]:
+        root=physics/stream;metrics=final[metric]
+        need(metrics==child['final_metrics'][metric] and metrics.get('frames')==count
+             and metrics.get('rejected_frames')==0 and 'storage_policy' not in metrics,
+            'codec owner/sensor metrics differ or incompatible alias policy was active')
+        need(not(root/'storage_reuse.jsonl').exists(),'legacy hardlink evidence cannot be combined with codec trial')
+        index_ref=reference(root/'frames.jsonl');need(metrics.get('index')==index_ref,
+            'actual codec stream index path/hash differs')
+        rows=[json.loads(x) for x in checked_path(index_ref).read_bytes().splitlines() if x]
+        codec=metrics.get('storage_codec')
+        need(isinstance(codec,dict) and codec.get('policy_record')==record
+             and codec.get('implementation')==POLICY and codec.get('compression_level')==1
+             and codec.get('required_packet_readback_preserved') is True
+             and codec.get('container_bytes_may_differ') is True,
+            'actual lossless codec selection/readback/level differs')
+        events_ref=reference(root/'codec_events.jsonl');need(codec.get('events')==events_ref,
+            'codec rolling digest differs from complete event file SHA256')
+        events=[json.loads(x) for x in checked_path(events_ref).read_bytes().splitlines() if x]
+        need(len(rows)==len(events)==count,'codec receipts must cover every admitted frame exactly once')
+        archive_bytes=0;write_wall=0.;packets=[];last_stamp=last_sim=None
+        for i,(row,event) in enumerate(zip(rows,events)):
+            directory=root/('frame_%06d'%i);metadata_ref=reference(directory/'sensor.json')
+            metadata=read(metadata_ref);archive_ref=reference(directory/'sensor.npz');stat=(directory/'sensor.npz').stat()
+            stamp=metadata.get('stamp_ns');sim=metadata.get('simulation_time_sec')
+            need(row.get('frame_index')==i and row.get('cycle')==0 and row.get('rejection') is None
+                 and row.get('packet')==metadata_ref and row.get('simulation_time_sec')==sim
+                 and metadata.get('run_id')==worker['run_id'] and type(stamp) is int and stamp>0
+                 and (last_stamp is None or stamp>last_stamp and sim>last_sim),
+                'actual codec source index/frame/identity/time differs')
+            need(event.get('schema')==1 and event.get('frame_index')==i
+                 and event.get('simulation_time_sec')==sim and event.get('policy_record')==record
+                 and event.get('metadata')==metadata_ref and event.get('archive')==archive_ref
+                 and metadata.get('arrays_sha256')==archive_ref['sha256']
+                 and event.get('codec')=='zip_deflate' and event.get('compression_level')==1
+                 and event.get('required_packet_readback_completed') is True
+                 and event.get('algorithm_array_bytes_unchanged') is True
+                 and event.get('source_stamps_changed') is False
+                 and event.get('archive_container_bytes_may_differ') is True and event.get('physical_steps')==0,
+                'codec receipt archive/source/readback/byte-comparison identity differs')
+            elapsed=event.get('write_wall_sec')
+            need(type(elapsed) in (int,float) and math.isfinite(elapsed) and elapsed>0,
+                'actual codec write duration is invalid')
+            archive_bytes+=stat.st_size;write_wall+=elapsed
+            packets.append(dict(metadata=metadata,archive=archive_ref,inode=(stat.st_dev,stat.st_ino)))
+            last_stamp,last_sim=stamp,sim
+        need(codec.get('frames')==count and codec.get('archive_bytes')==archive_bytes
+             and abs(codec.get('write_wall_sec',math.inf)-write_wall)<=max(1e-9,write_wall*1e-12),
+            'actual codec frame/byte/write-duration counters do not recompute')
+        streams[stream]=dict(index=index_ref,events=events_ref,frames=count,archive_bytes=archive_bytes,
+            write_wall_sec=write_wall,packets=packets)
+        total_bytes+=archive_bytes;total_write+=write_wall
+    changed_prefix=0
+    for i,(original,derived) in enumerate(zip(streams['public_sensor_stream']['packets'],streams['derived_sensor_stream']['packets'])):
+        omit=lambda value:{k:v for k,v in value.items() if k!='arrays_sha256'}
+        need(omit(original['metadata'])==omit(derived['metadata']) and original['inode']!=derived['inode'],
+            'codec changed sensor metadata/source time or reused an archive inode')
+        fault=faults[i]
+        need(fault.get('frame_index')==i and fault.get('source_stamp_ns')==original['metadata']['stamp_ns']
+             and fault.get('simulation_time_sec')==original['metadata']['simulation_time_sec'],
+            'codec sensor capture does not match original fault receipt')
+        if fault.get('changed_pixels',0)>0:
+            need(i<450 and original['archive']['sha256']!=derived['archive']['sha256'],
+                'changed prefix lost its separate original/derived sensor evidence')
+            changed_prefix+=1
+        elif i>=450:
+            need(fault.get('original_depth_sha256')==fault.get('derived_depth_sha256'),
+                'recovered codec suffix changed its sensor depth bytes')
+    need(changed_prefix>0,'actual codec trial did not exercise the changed fault prefix')
+    for value in streams.values():value.pop('packets')
+    return dict(prerequisites=prerequisites,actual_streams=streams,total_captures=count,
+        total_codec_archives=count*2,total_archive_bytes=total_bytes,total_write_wall_sec=total_write,
+        changed_prefix_frames=changed_prefix,original_destination_packet_readback_preserved=True,
+        all_actual_ledger_rows_verified=True,every_archive_sha256_recomputed=True,
+        source_metadata_unchanged_except_archive_sha=True,source_header_and_clock_unchanged=True,
+        container_byte_identity_required=False,codec_level_verified_by_bound_writer_and_record=True,
+        pixel_identity_enforced_by_bound_runtime_before_receipt=True,pixels_redecompressed_in_review=False,
+        sensor_or_algorithm_inputs_changed=False,physical_step_checks_unchanged=True,
+        full_task_pass_from_codec_only=False,real_time_performance_accepted=False)

@@ -1,0 +1,686 @@
+[
+  {
+    "scenario": "N1",
+    "branch": "native",
+    "method": "V1",
+    "gate": "Q0",
+    "counts": {
+      "good_retained": 55,
+      "false_accept": 0,
+      "good_withheld": 0,
+      "good_denominator": 55,
+      "bad_denominator": 0,
+      "unscored": 0
+    },
+    "seconds_left_held": {
+      "good_retained": 3.6339999999997716,
+      "false_accept": 0.0,
+      "good_withheld": 0.0
+    }
+  },
+  {
+    "scenario": "N1",
+    "branch": "native",
+    "method": "V1",
+    "gate": "Q-age",
+    "counts": {
+      "good_retained": 55,
+      "false_accept": 0,
+      "good_withheld": 0,
+      "good_denominator": 55,
+      "bad_denominator": 0,
+      "unscored": 0
+    },
+    "seconds_left_held": {
+      "good_retained": 3.6339999999997716,
+      "false_accept": 0.0,
+      "good_withheld": 0.0
+    }
+  },
+  {
+    "scenario": "N1",
+    "branch": "native",
+    "method": "V1",
+    "gate": "Q1",
+    "counts": {
+      "good_retained": 55,
+      "false_accept": 0,
+      "good_withheld": 0,
+      "good_denominator": 55,
+      "bad_denominator": 0,
+      "unscored": 0
+    },
+    "seconds_left_held": {
+      "good_retained": 3.6339999999997716,
+      "false_accept": 0.0,
+      "good_withheld": 0.0
+    }
+  },
+  {
+    "scenario": "N1",
+    "branch": "native",
+    "method": "V2",
+    "gate": "Q0",
+    "counts": {
+      "good_retained": 55,
+      "false_accept": 0,
+      "good_withheld": 0,
+      "good_denominator": 55,
+      "bad_denominator": 0,
+      "unscored": 0
+    },
+    "seconds_left_held": {
+      "good_retained": 3.6339999999997716,
+      "false_accept": 0.0,
+      "good_withheld": 0.0
+    }
+  },
+  {
+    "scenario": "N1",
+    "branch": "native",
+    "method": "V2",
+    "gate": "Q-age",
+    "counts": {
+      "good_retained": 55,
+      "false_accept": 0,
+      "good_withheld": 0,
+      "good_denominator": 55,
+      "bad_denominator": 0,
+      "unscored": 0
+    },
+    "seconds_left_held": {
+      "good_retained": 3.6339999999997716,
+      "false_accept": 0.0,
+      "good_withheld": 0.0
+    }
+  },
+  {
+    "scenario": "N1",
+    "branch": "native",
+    "method": "V2",
+    "gate": "Q1",
+    "counts": {
+      "good_retained": 55,
+      "false_accept": 0,
+      "good_withheld": 0,
+      "good_denominator": 55,
+      "bad_denominator": 0,
+      "unscored": 0
+    },
+    "seconds_left_held": {
+      "good_retained": 3.6339999999997716,
+      "false_accept": 0.0,
+      "good_withheld": 0.0
+    }
+  },
+  {
+    "scenario": "N1",
+    "branch": "assumed_detector_delivery_gap",
+    "method": "V1",
+    "gate": "Q0",
+    "counts": {
+      "good_retained": 55,
+      "false_accept": 0,
+      "good_withheld": 0,
+      "good_denominator": 55,
+      "bad_denominator": 0,
+      "unscored": 0
+    },
+    "seconds_left_held": {
+      "good_retained": 3.6339999999997716,
+      "false_accept": 0.0,
+      "good_withheld": 0.0
+    }
+  },
+  {
+    "scenario": "N1",
+    "branch": "assumed_detector_delivery_gap",
+    "method": "V1",
+    "gate": "Q-age",
+    "counts": {
+      "good_retained": 41,
+      "false_accept": 0,
+      "good_withheld": 14,
+      "good_denominator": 55,
+      "bad_denominator": 0,
+      "unscored": 0
+    },
+    "seconds_left_held": {
+      "good_retained": 2.701999999999866,
+      "false_accept": 0.0,
+      "good_withheld": 0.9319999999999056
+    }
+  },
+  {
+    "scenario": "N1",
+    "branch": "assumed_detector_delivery_gap",
+    "method": "V1",
+    "gate": "Q1",
+    "counts": {
+      "good_retained": 55,
+      "false_accept": 0,
+      "good_withheld": 0,
+      "good_denominator": 55,
+      "bad_denominator": 0,
+      "unscored": 0
+    },
+    "seconds_left_held": {
+      "good_retained": 3.6339999999997716,
+      "false_accept": 0.0,
+      "good_withheld": 0.0
+    }
+  },
+  {
+    "scenario": "N1",
+    "branch": "assumed_detector_delivery_gap",
+    "method": "V2",
+    "gate": "Q0",
+    "counts": {
+      "good_retained": 55,
+      "false_accept": 0,
+      "good_withheld": 0,
+      "good_denominator": 55,
+      "bad_denominator": 0,
+      "unscored": 0
+    },
+    "seconds_left_held": {
+      "good_retained": 3.6339999999997716,
+      "false_accept": 0.0,
+      "good_withheld": 0.0
+    }
+  },
+  {
+    "scenario": "N1",
+    "branch": "assumed_detector_delivery_gap",
+    "method": "V2",
+    "gate": "Q-age",
+    "counts": {
+      "good_retained": 41,
+      "false_accept": 0,
+      "good_withheld": 14,
+      "good_denominator": 55,
+      "bad_denominator": 0,
+      "unscored": 0
+    },
+    "seconds_left_held": {
+      "good_retained": 2.701999999999866,
+      "false_accept": 0.0,
+      "good_withheld": 0.9319999999999056
+    }
+  },
+  {
+    "scenario": "N1",
+    "branch": "assumed_detector_delivery_gap",
+    "method": "V2",
+    "gate": "Q1",
+    "counts": {
+      "good_retained": 55,
+      "false_accept": 0,
+      "good_withheld": 0,
+      "good_denominator": 55,
+      "bad_denominator": 0,
+      "unscored": 0
+    },
+    "seconds_left_held": {
+      "good_retained": 3.6339999999997716,
+      "false_accept": 0.0,
+      "good_withheld": 0.0
+    }
+  },
+  {
+    "scenario": "N2",
+    "branch": "native",
+    "method": "V1",
+    "gate": "Q0",
+    "counts": {
+      "good_retained": 277,
+      "false_accept": 0,
+      "good_withheld": 0,
+      "good_denominator": 277,
+      "bad_denominator": 0,
+      "unscored": 0
+    },
+    "seconds_left_held": {
+      "good_retained": 18.440000000000406,
+      "false_accept": 0.0,
+      "good_withheld": 0.0
+    }
+  },
+  {
+    "scenario": "N2",
+    "branch": "native",
+    "method": "V1",
+    "gate": "Q-age",
+    "counts": {
+      "good_retained": 277,
+      "false_accept": 0,
+      "good_withheld": 0,
+      "good_denominator": 277,
+      "bad_denominator": 0,
+      "unscored": 0
+    },
+    "seconds_left_held": {
+      "good_retained": 18.440000000000406,
+      "false_accept": 0.0,
+      "good_withheld": 0.0
+    }
+  },
+  {
+    "scenario": "N2",
+    "branch": "native",
+    "method": "V1",
+    "gate": "Q1",
+    "counts": {
+      "good_retained": 277,
+      "false_accept": 0,
+      "good_withheld": 0,
+      "good_denominator": 277,
+      "bad_denominator": 0,
+      "unscored": 0
+    },
+    "seconds_left_held": {
+      "good_retained": 18.440000000000406,
+      "false_accept": 0.0,
+      "good_withheld": 0.0
+    }
+  },
+  {
+    "scenario": "N2",
+    "branch": "native",
+    "method": "V2",
+    "gate": "Q0",
+    "counts": {
+      "good_retained": 277,
+      "false_accept": 0,
+      "good_withheld": 0,
+      "good_denominator": 277,
+      "bad_denominator": 0,
+      "unscored": 0
+    },
+    "seconds_left_held": {
+      "good_retained": 18.440000000000406,
+      "false_accept": 0.0,
+      "good_withheld": 0.0
+    }
+  },
+  {
+    "scenario": "N2",
+    "branch": "native",
+    "method": "V2",
+    "gate": "Q-age",
+    "counts": {
+      "good_retained": 277,
+      "false_accept": 0,
+      "good_withheld": 0,
+      "good_denominator": 277,
+      "bad_denominator": 0,
+      "unscored": 0
+    },
+    "seconds_left_held": {
+      "good_retained": 18.440000000000406,
+      "false_accept": 0.0,
+      "good_withheld": 0.0
+    }
+  },
+  {
+    "scenario": "N2",
+    "branch": "native",
+    "method": "V2",
+    "gate": "Q1",
+    "counts": {
+      "good_retained": 277,
+      "false_accept": 0,
+      "good_withheld": 0,
+      "good_denominator": 277,
+      "bad_denominator": 0,
+      "unscored": 0
+    },
+    "seconds_left_held": {
+      "good_retained": 18.440000000000406,
+      "false_accept": 0.0,
+      "good_withheld": 0.0
+    }
+  },
+  {
+    "scenario": "N2",
+    "branch": "assumed_detector_delivery_gap",
+    "method": "V1",
+    "gate": "Q0",
+    "counts": {
+      "good_retained": 277,
+      "false_accept": 0,
+      "good_withheld": 0,
+      "good_denominator": 277,
+      "bad_denominator": 0,
+      "unscored": 0
+    },
+    "seconds_left_held": {
+      "good_retained": 18.440000000000406,
+      "false_accept": 0.0,
+      "good_withheld": 0.0
+    }
+  },
+  {
+    "scenario": "N2",
+    "branch": "assumed_detector_delivery_gap",
+    "method": "V1",
+    "gate": "Q-age",
+    "counts": {
+      "good_retained": 263,
+      "false_accept": 0,
+      "good_withheld": 14,
+      "good_denominator": 277,
+      "bad_denominator": 0,
+      "unscored": 0
+    },
+    "seconds_left_held": {
+      "good_retained": 17.508000000000095,
+      "false_accept": 0.0,
+      "good_withheld": 0.9320000000003112
+    }
+  },
+  {
+    "scenario": "N2",
+    "branch": "assumed_detector_delivery_gap",
+    "method": "V1",
+    "gate": "Q1",
+    "counts": {
+      "good_retained": 271,
+      "false_accept": 0,
+      "good_withheld": 6,
+      "good_denominator": 277,
+      "bad_denominator": 0,
+      "unscored": 0
+    },
+    "seconds_left_held": {
+      "good_retained": 18.040000000000273,
+      "false_accept": 0.0,
+      "good_withheld": 0.4000000000001336
+    }
+  },
+  {
+    "scenario": "N2",
+    "branch": "assumed_detector_delivery_gap",
+    "method": "V2",
+    "gate": "Q0",
+    "counts": {
+      "good_retained": 277,
+      "false_accept": 0,
+      "good_withheld": 0,
+      "good_denominator": 277,
+      "bad_denominator": 0,
+      "unscored": 0
+    },
+    "seconds_left_held": {
+      "good_retained": 18.440000000000406,
+      "false_accept": 0.0,
+      "good_withheld": 0.0
+    }
+  },
+  {
+    "scenario": "N2",
+    "branch": "assumed_detector_delivery_gap",
+    "method": "V2",
+    "gate": "Q-age",
+    "counts": {
+      "good_retained": 263,
+      "false_accept": 0,
+      "good_withheld": 14,
+      "good_denominator": 277,
+      "bad_denominator": 0,
+      "unscored": 0
+    },
+    "seconds_left_held": {
+      "good_retained": 17.508000000000095,
+      "false_accept": 0.0,
+      "good_withheld": 0.9320000000003112
+    }
+  },
+  {
+    "scenario": "N2",
+    "branch": "assumed_detector_delivery_gap",
+    "method": "V2",
+    "gate": "Q1",
+    "counts": {
+      "good_retained": 271,
+      "false_accept": 0,
+      "good_withheld": 6,
+      "good_denominator": 277,
+      "bad_denominator": 0,
+      "unscored": 0
+    },
+    "seconds_left_held": {
+      "good_retained": 18.040000000000273,
+      "false_accept": 0.0,
+      "good_withheld": 0.4000000000001336
+    }
+  },
+  {
+    "scenario": "N3",
+    "branch": "native",
+    "method": "V1",
+    "gate": "Q0",
+    "counts": {
+      "good_retained": 143,
+      "false_accept": 0,
+      "good_withheld": 0,
+      "good_denominator": 143,
+      "bad_denominator": 0,
+      "unscored": 0
+    },
+    "seconds_left_held": {
+      "good_retained": 9.479999999999988,
+      "false_accept": 0.0,
+      "good_withheld": 0.0
+    }
+  },
+  {
+    "scenario": "N3",
+    "branch": "native",
+    "method": "V1",
+    "gate": "Q-age",
+    "counts": {
+      "good_retained": 143,
+      "false_accept": 0,
+      "good_withheld": 0,
+      "good_denominator": 143,
+      "bad_denominator": 0,
+      "unscored": 0
+    },
+    "seconds_left_held": {
+      "good_retained": 9.479999999999988,
+      "false_accept": 0.0,
+      "good_withheld": 0.0
+    }
+  },
+  {
+    "scenario": "N3",
+    "branch": "native",
+    "method": "V1",
+    "gate": "Q1",
+    "counts": {
+      "good_retained": 143,
+      "false_accept": 0,
+      "good_withheld": 0,
+      "good_denominator": 143,
+      "bad_denominator": 0,
+      "unscored": 0
+    },
+    "seconds_left_held": {
+      "good_retained": 9.479999999999988,
+      "false_accept": 0.0,
+      "good_withheld": 0.0
+    }
+  },
+  {
+    "scenario": "N3",
+    "branch": "native",
+    "method": "V2",
+    "gate": "Q0",
+    "counts": {
+      "good_retained": 143,
+      "false_accept": 0,
+      "good_withheld": 0,
+      "good_denominator": 143,
+      "bad_denominator": 0,
+      "unscored": 0
+    },
+    "seconds_left_held": {
+      "good_retained": 9.479999999999988,
+      "false_accept": 0.0,
+      "good_withheld": 0.0
+    }
+  },
+  {
+    "scenario": "N3",
+    "branch": "native",
+    "method": "V2",
+    "gate": "Q-age",
+    "counts": {
+      "good_retained": 143,
+      "false_accept": 0,
+      "good_withheld": 0,
+      "good_denominator": 143,
+      "bad_denominator": 0,
+      "unscored": 0
+    },
+    "seconds_left_held": {
+      "good_retained": 9.479999999999988,
+      "false_accept": 0.0,
+      "good_withheld": 0.0
+    }
+  },
+  {
+    "scenario": "N3",
+    "branch": "native",
+    "method": "V2",
+    "gate": "Q1",
+    "counts": {
+      "good_retained": 143,
+      "false_accept": 0,
+      "good_withheld": 0,
+      "good_denominator": 143,
+      "bad_denominator": 0,
+      "unscored": 0
+    },
+    "seconds_left_held": {
+      "good_retained": 9.479999999999988,
+      "false_accept": 0.0,
+      "good_withheld": 0.0
+    }
+  },
+  {
+    "scenario": "N3",
+    "branch": "assumed_detector_delivery_gap",
+    "method": "V1",
+    "gate": "Q0",
+    "counts": {
+      "good_retained": 143,
+      "false_accept": 0,
+      "good_withheld": 0,
+      "good_denominator": 143,
+      "bad_denominator": 0,
+      "unscored": 0
+    },
+    "seconds_left_held": {
+      "good_retained": 9.479999999999988,
+      "false_accept": 0.0,
+      "good_withheld": 0.0
+    }
+  },
+  {
+    "scenario": "N3",
+    "branch": "assumed_detector_delivery_gap",
+    "method": "V1",
+    "gate": "Q-age",
+    "counts": {
+      "good_retained": 129,
+      "false_accept": 0,
+      "good_withheld": 14,
+      "good_denominator": 143,
+      "bad_denominator": 0,
+      "unscored": 0
+    },
+    "seconds_left_held": {
+      "good_retained": 8.54800000000009,
+      "false_accept": 0.0,
+      "good_withheld": 0.9319999999998974
+    }
+  },
+  {
+    "scenario": "N3",
+    "branch": "assumed_detector_delivery_gap",
+    "method": "V1",
+    "gate": "Q1",
+    "counts": {
+      "good_retained": 134,
+      "false_accept": 0,
+      "good_withheld": 9,
+      "good_denominator": 143,
+      "bad_denominator": 0,
+      "unscored": 0
+    },
+    "seconds_left_held": {
+      "good_retained": 8.880000000000054,
+      "false_accept": 0.0,
+      "good_withheld": 0.5999999999999339
+    }
+  },
+  {
+    "scenario": "N3",
+    "branch": "assumed_detector_delivery_gap",
+    "method": "V2",
+    "gate": "Q0",
+    "counts": {
+      "good_retained": 143,
+      "false_accept": 0,
+      "good_withheld": 0,
+      "good_denominator": 143,
+      "bad_denominator": 0,
+      "unscored": 0
+    },
+    "seconds_left_held": {
+      "good_retained": 9.479999999999988,
+      "false_accept": 0.0,
+      "good_withheld": 0.0
+    }
+  },
+  {
+    "scenario": "N3",
+    "branch": "assumed_detector_delivery_gap",
+    "method": "V2",
+    "gate": "Q-age",
+    "counts": {
+      "good_retained": 129,
+      "false_accept": 0,
+      "good_withheld": 14,
+      "good_denominator": 143,
+      "bad_denominator": 0,
+      "unscored": 0
+    },
+    "seconds_left_held": {
+      "good_retained": 8.54800000000009,
+      "false_accept": 0.0,
+      "good_withheld": 0.9319999999998974
+    }
+  },
+  {
+    "scenario": "N3",
+    "branch": "assumed_detector_delivery_gap",
+    "method": "V2",
+    "gate": "Q1",
+    "counts": {
+      "good_retained": 134,
+      "false_accept": 0,
+      "good_withheld": 9,
+      "good_denominator": 143,
+      "bad_denominator": 0,
+      "unscored": 0
+    },
+    "seconds_left_held": {
+      "good_retained": 8.880000000000054,
+      "false_accept": 0.0,
+      "good_withheld": 0.5999999999999339
+    }
+  }
+]

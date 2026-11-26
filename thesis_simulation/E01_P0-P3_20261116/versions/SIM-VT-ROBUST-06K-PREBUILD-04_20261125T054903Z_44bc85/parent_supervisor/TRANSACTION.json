@@ -1,0 +1,69 @@
+{
+  "processes": {
+    "parent": {
+      "host_pid": 70425,
+      "start_ticks": 1536561,
+      "pid_ns_inode": 4026531836,
+      "boot_id": "79a8aad2-4d3b-43f3-a45c-4793c0695b68",
+      "exe_sha256": "298a9e830ed52f36c299427565485d717d1ce0179c0597cc16560513eb780b06"
+    },
+    "child": {
+      "host_pid": 70435,
+      "start_ticks": 1536585,
+      "pid_ns_inode": 4026532955,
+      "boot_id": "79a8aad2-4d3b-43f3-a45c-4793c0695b68",
+      "exe_sha256": "ce53b1a6326d9886cd750e8b2fee37d83b8950b6f57379b6db817f72080fbd53"
+    },
+    "observer": {
+      "boot_id": "79a8aad2-4d3b-43f3-a45c-4793c0695b68",
+      "pid": 70441,
+      "start_ticks": 1536601
+    }
+  },
+  "raw": [
+    {
+      "path": "integration/qualification/normal/integration.jsonl",
+      "sha256": "69f526038ed082e183f6d758fc2669802225f5f923e35a9b0378888acca97b38"
+    },
+    {
+      "path": "integration/qualification/normal/parent_result.json",
+      "sha256": "0039fb29a1d735b3980cfbaf681fb4e79776e1904c670539873cb28e8f085b54"
+    },
+    {
+      "path": "integration/qualification/normal/external_reservation.json",
+      "sha256": "6a6ff412616cfc8f5cb0e2af6b6365635e35ff7e7547d5ede1e7b0a35a68ec1b"
+    },
+    {
+      "path": "integration/bound_supervisor.py",
+      "sha256": "2b4ccb159d7c5ee3a319b0c5ccb84b7fc7045021b83a590f50930a31c5e0825f"
+    },
+    {
+      "path": "integration/accepted_timeline.csv",
+      "sha256": "a9e3bf79d8b1b38746ae09b98cc8ddabe5fec203d658403f77a02d2c5b7ddc8c"
+    }
+  ],
+  "external_sequence": 1,
+  "external_receipt_hash": "2cf704b46a5ee38b2e9b8d1f82525ecd9fb7fef3b1a776cc74dbc7a3d79b88bc",
+  "stage_order": [
+    "IDENTITY_VERIFIED",
+    "EXTERNAL_CHALLENGE",
+    "EXTERNAL_BUDGET_RESERVED",
+    "REQUEST",
+    "BUDGET_RESERVED",
+    "PREPARED",
+    "PARENT_ACK",
+    "FINAL_CHECK",
+    "GRANT",
+    "COUNTER_ARMED",
+    "NO_MODEL_FIXTURE_ENTRY_GATE",
+    "STEP_ENTRY",
+    "STEP_RETURN",
+    "STOP",
+    "FINAL_RECONCILIATION",
+    "COMPLETED",
+    "EXIT"
+  ],
+  "events_measured": 31,
+  "monotonic_duration_ms": 445.520279,
+  "before_reservation": "request identity and challenge head only; reserved sequence is assigned on external commit"
+}

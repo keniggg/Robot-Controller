@@ -1,0 +1,245 @@
+--- review_production_chain_r1406.py
++++ review_production_withheld_r1415.py
+@@ -29,7 +29,7 @@
+ 
+ C = Path('/home/zhuyupei/ssd_data/实验记录/Robot-Controller/maintenance/simulation_supplement_completion_20261109T041430Z')
+ P = G = TASK = None
+-MASTER_PATH = C/'production_full_chain_plan_r1406/criteria.json'
++MASTER_PATH = C/'production_withheld_plan_r1410/criteria.json'
+ MASTER_REF = CASE = LAUNCH_ROOT = RUNTIME_PLAN = REVIEW_OUTPUT = PREVIOUS_REVIEW_REF = None
+ DISPLAY = 'simulation-resident-display-r1017.service'
+ MANIFEST = C/'source_manifest_r1403.json'
+@@ -64,52 +64,50 @@
+     MASTER_REF=reference(MASTER_PATH)
+     master=json.loads(checked_path(MASTER_REF).read_bytes())
+     timed_pause=verify_timed_pause_request()
+-    if (master.get('timed_pause_request')!=timed_pause['reference']
+-            or master.get('new_user_deadline')!=USER_PAUSE_DEADLINE):
+-        raise ValueError('master must bind the new actual five-hour pause request')
+-    if (master.get('schema')!=1 or master.get('source_manifest')!=reference(MANIFEST)
++    history=verify_withheld_history()
++    deadline_owner=verify_withheld_deadline_binding()
++    if (master.get('deadline_owner_binding')!=deadline_owner
++            or master.get('timed_pause_request')!=timed_pause['reference']
++            or master.get('new_user_deadline')!=USER_PAUSE_DEADLINE
++            or master.get('schema')!=1 or master.get('source_manifest')!=reference(MANIFEST)
+             or master.get('user_resume')!=reference(C/'resume_r1384/authorization.json')
+             or master.get('maximum_complete_task_entries')!=1 or master.get('automatic_retry') is not False
+             or master.get('stop_on_infrastructure_failure') is not True
+             or master.get('manual_case_launch_only') is not True
+             or not isinstance(master.get('cases'),list)
+-            or [x.get('case_id') for x in master['cases']]!=['A'] or case_id!='A'):
+-        raise ValueError('new bounded single-case production candidate plan/source contract differs')
++            or [x.get('case_id') for x in master['cases']]!=['B'] or case_id!='B'):
++        raise ValueError('bounded withheld-B source/resume/deadline/single-entry contract differs')
++    for key in ('baseline_review','paired_control_review','retained_original_a_review'):
++        if master.get(key)!=history[key]:
++            raise ValueError('withheld comparison/reference role differs: '+key)
++    verify_retained_qualification_declaration(master,require_count=False)
+     CASE=master['cases'][0]
+-    expected=dict(launch_root=str(C/'production_full_chain_r1391'),
+-        link_root=str(C/'link_r1392'),render_root=str(C/'render_task_r1393'),
+-        task_name='production_full_chain_r1394',task_unit='simulation-production-full-chain-r1394.service',
+-        render_unit='simulation-render-data-r1393.service',review_output=str(C/'runtime_review_r1395'),
+-        runtime_plan=str(C/'production_full_chain_plan_r1406/runtime_criteria.json'),
+-        review_helper=str(W/'.runtime/simulation_resume_r1017/review_production_chain_r1406.py'))
++    expected=dict(launch_root=str(C/'production_withheld_r1411'),link_root=str(C/'link_r1412'),
++        render_root=str(C/'render_task_r1413'),task_name='production_withheld_r1414',
++        task_unit='simulation-production-withheld-r1414.service',render_unit='simulation-render-data-r1413.service',
++        review_output=str(C/'runtime_review_r1415'),runtime_plan=str(C/'production_withheld_plan_r1410/runtime_criteria.json'),
++        review_helper=str(W/'.runtime/simulation_resume_r1017/review_production_withheld_r1415.py'))
+     if any(CASE.get(k)!=v for k,v in expected.items()):
+-        raise ValueError('new single-case owner/path identities differ')
++        raise ValueError('withheld-B owner/path identities differ')
+     for key in ('launch_root','link_root','render_root','review_output'):
+         path=Path(CASE[key])
+         if path.parent!=C or path.resolve()!=path:
+             raise ValueError('canonical direct campaign child required: '+key)
+-    for key in ('initial_scene','world_object'):
+-        checked_path(CASE[key])
+-    expected_previous=C/'runtime_review_r1365/results.json'
++    old_case=history['original_b_case']
++    for key in ('initial_scene','world_object','geometry_preflight','scene_case'):
++        if CASE.get(key)!=old_case[key]:
++            raise ValueError('withheld B must retain its original predeclared input: '+key)
++    if not isinstance(CASE.get('only_new_factor'),str) or not CASE['only_new_factor']:
++        raise ValueError('withheld scene-only factor description required')
++    expected_previous=C/'runtime_review_r1395/results.json'
+     if type(CASE.get('previous_review')) is not str or CASE['previous_review']!=str(expected_previous):
+-        raise ValueError('predecessor must be the exact sealed1365 path string')
+-    PREVIOUS_REVIEW_REF=reference(expected_previous)
+-    previous=json.loads(checked_path(PREVIOUS_REVIEW_REF).read_bytes())
+-    if previous.get('cleanup_complete') is not True or previous.get('review_error') is not None:
+-        raise ValueError('previous actual case review/cleanup incomplete')
+-    baseline_ref=reference(C/'runtime_review_r1349/results.json')
+-    baseline=json.loads(checked_path(baseline_ref).read_bytes())
+-    if (master.get('baseline_review')!=baseline_ref
+-            or baseline.get('source_manifest')!=reference(COMPLETION_SOURCE)
+-            or baseline.get('simulation_phase_success') is not True or baseline.get('cleanup_complete') is not True
+-            or len(baseline.get('checks',{}))!=29 or not all(v is True for v in baseline['checks'].values())):
+-        raise ValueError('retained A baseline must remain actual29/29 under its original1341 source')
+-    if not isinstance(CASE.get('scene_case'),str) or not CASE['scene_case'] or not CASE.get('only_new_factor'):
+-        raise ValueError('predeclared scene/factor description required')
++        raise ValueError('withheld predecessor must be the actual new ordinary-candidate A1395')
++    PREVIOUS_REVIEW_REF=history['paired_control_review']
+     LAUNCH_ROOT=Path(CASE['launch_root']);LINK=Path(CASE['link_root']);RENDER=Path(CASE['render_root'])
+     TASK=CASE['task_unit'];RENDER_UNIT=CASE['render_unit'];RUNTIME_PLAN=Path(CASE['runtime_plan'])
+     REVIEW_OUTPUT=Path(CASE['review_output']);P=LINK/'experiments'/CASE['task_name']/'physics';G=P/'production_graph'
+     return master
++
+ 
+ 
+ 
+@@ -126,6 +124,9 @@
+     if launch.get('previous_task')!=PREVIOUS_REVIEW_REF or runtime.get('previous_run')!=PREVIOUS_REVIEW_REF:
+         raise ValueError('active predecessor references differ from actual predeclared review bytes')
+     for record in (launch,runtime):
++        verify_retained_qualification_declaration(record)
++        if record.get('deadline_owner_binding')!=verify_withheld_deadline_binding():
++            raise ValueError('withheld launch/runtime deadline owner binding differs')
+         if (record.get('case_id')!=CASE['case_id'] or record.get('batch_plan')!=MASTER_REF
+                 or record.get('user_resume')!=resume_ref or record.get('source_manifest')!=reference(MANIFEST)
+                 or record.get('timed_pause_request')!=verify_timed_pause_request()['reference']
+@@ -2040,7 +2041,7 @@
+         metadata_replaces_original_closed_plan_or_contacts=False)
+ 
+ 
+-def verify_fresh_production_qualification(read,actual_config,graph_config,parameter_path):
++def verify_retained_production_qualification(read,actual_config,graph_config,parameter_path):
+     manifest,record_ref,record,binding=production_candidate_binding()
+     qroot=QUALIFICATION_ROOT
+     review_ref=reference(qroot/'results.json');review=json.loads(checked_path(review_ref).read_bytes())
+@@ -2147,11 +2148,12 @@
+         and closure.get('qualification')==seal_ref and evaluator.get('phase_qualification')==seal_ref
+         and evaluator.get('phase_qualified') is True and evaluator.get('binding')==q['binding']
+         and evaluator.get('qualified_for_gate') is False and evaluator.get('hardware_connected') is False,
+-        'actual evaluator, graph and worker did not all use the newly sealed candidate qualification')
++        'actual evaluator, graph and worker did not all use the same retained candidate qualification')
+     return dict(review=review_ref,criteria=qcriterion_ref,loader_checks=loader_checks_ref,
+         loader_check_evidence=loader_check_evidence,
+         qualification=qref,accepted_qualification=seal_ref,
+-        fresh_case_count=7,retained_qualification_case_count=0,qualification_reexecuted=True,
++        fresh_case_count=0,retained_qualification_case_count=7,qualification_reexecuted=False,
++        qualification_sources_unchanged=True,qualification_source_run_fresh_case_count=7,
+         current_runtime_source_manifest=reference(MANIFEST),historical_model_reference_count=31,
+         all_38_fresh=False,current_source_input_count=len(sources),retained_original_source_count=len(retained),
+         actual_candidate_role_bindings=additions,verified_manifest_sources=sorted(executable),
+@@ -2162,9 +2164,92 @@
+         historical_model_controls_reexecuted=False,original_production_success_claimed=False)
+ 
+ 
++
++def verify_withheld_history():
++    old_ref=reference(C/'complete_batch_plan_r1344/criteria.json')
++    old=json.loads(checked_path(old_ref).read_bytes())
++    rows=[r for r in old['cases'] if r.get('case_id')=='B']
++    _require_review(len(rows)==1,'one original predeclared withheld-B input required')
++    original=rows[0]
++    refs=dict(baseline_review=reference(C/'runtime_review_r1357/results.json'),
++        paired_control_review=reference(C/'runtime_review_r1395/results.json'),
++        retained_original_a_review=reference(C/'runtime_review_r1349/results.json'))
++    documents={k:json.loads(checked_path(v).read_bytes()) for k,v in refs.items()}
++    for key,case,source in [('baseline_review','B',COMPLETION_SOURCE),
++            ('paired_control_review','A',MANIFEST),('retained_original_a_review','A',COMPLETION_SOURCE)]:
++        doc=documents[key]
++        _require_review(doc.get('case_id')==case and doc.get('source_manifest')==reference(source)
++            and doc.get('cleanup_complete') is True and doc.get('review_error') is None
++            and doc.get('simulation_phase_success') is True and len(doc.get('checks',{}))==29
++            and all(v is True for v in doc['checks'].values()),
++            'withheld history baseline/control is not its actual sealed source-bound29/29 result: '+key)
++    manifest,record_ref,record,binding=production_candidate_binding()
++    control=documents['paired_control_review']
++    actual=control.get('production_candidate_mapped_baseline',{}).get('evidence',{})
++    _require_review(actual.get('record')==record_ref and actual.get('binding')==binding
++        and actual.get('ordinary_production_modules_exercised') is True
++        and actual.get('old_ast_candidate_enabled') is False
++        and actual.get('matched_original_planning'),
++        'paired A control did not exercise this same ordinary production candidate')
++    qref=reference(QUALIFICATION_ROOT/'qualification/qualification.json')
++    q=json.loads(checked_path(qref).read_bytes())
++    prior=control.get('speed_requalification',{})
++    _require_review(prior.get('review')==reference(QUALIFICATION_ROOT/'results.json')
++        and prior.get('qualification')==qref
++        and prior.get('accepted_qualification')==reference(QUALIFICATION_ROOT/'qualification/accepted_phase_qualification.json')
++        and prior.get('actual_evaluator_binding')==q['binding']
++        and prior.get('current_source_input_count')==len(q['binding']['sources'])
++        and prior.get('qualification_reexecuted') is True and prior.get('fresh_case_count')==7,
++        'retained Q1400 was not the actual qualification used by the paired new A task')
++    for path,sha in q['binding']['sources'].items():
++        _require_review(reference(path)['sha256']==sha,
++            'retained qualification source/input changed after paired A: '+path)
++    for key in ('initial_scene','world_object','geometry_preflight'):
++        checked_path(original[key])
++    _require_review(original['initial_scene']==reference(C/'initial_pose_preflight_r1302/B/results.json')
++        and original['geometry_preflight']==reference(C/'initial_pose_preflight_r1302/B/geometric_acceptance.json')
++        and original['world_object']==reference(C/'rectangular_box_r873/box/world.json'),
++        'original withheld-B frozen scene/world/geometry refs differ')
++    return dict(**refs,original_case_plan=old_ref,original_b_case=original,
++        common_production_candidate_record=record_ref,retained_qualification=qref,
++        current_qualification_source_count=len(q['binding']['sources']),
++        original_b_result_not_relabelled_as_new_candidate_success=True,
++        paired_a_result_does_not_prove_new_b_success=True,source_or_qualification_reexecution_claimed=False)
++
++
++def verify_retained_qualification_declaration(record,require_count=True):
++    qref=reference(QUALIFICATION_ROOT/'qualification/qualification.json')
++    seal_ref=reference(QUALIFICATION_ROOT/'qualification/accepted_phase_qualification.json')
++    q=json.loads(checked_path(qref).read_bytes())
++    _require_review(record.get('qualification_reexecuted') is False
++        and record.get('qualification_sources_unchanged') is True
++        and record.get('fresh_qualification_case_count')==0
++        and record.get('retained_qualification_case_count')==7
++        and record.get('qualification')==qref and record.get('phase_qualification')==seal_ref
++        and record.get('production_candidate_requalification')==reference(QUALIFICATION_ROOT/'results.json')
++        and (not require_count or record.get('actual_qualification_source_count')==len(q['binding']['sources'])),
++        'this withheld run must declare unchanged retained Q1400 and zero fresh qualification cases')
++    return dict(qualification=qref,accepted_qualification=seal_ref,qualification_reexecuted=False,
++        fresh_case_count=0,retained_case_count=7,actual_source_input_count=len(q['binding']['sources']))
++
++
++def verify_withheld_deadline_binding():
++    ref=reference(C/'deadline_r1418/binding.json')
++    binding=json.loads(checked_path(ref).read_bytes())
++    pause=verify_timed_pause_request()
++    helper=reference(W/'.runtime/simulation_resume_r1017/deadline_pause_r1418.py')
++    _require_review(binding.get('schema')==1 and binding.get('original_request')==pause['reference']
++        and binding.get('user_deadline_utc')==USER_PAUSE_DEADLINE
++        and binding.get('deadline_extended') is False and binding.get('helper')==helper
++        and binding.get('registry',{}).get('path')==str(C/'deadline_r1418/owned_registry.json')
++        and binding.get('previous_timer')=='simulation-deadline-pause-r1405.timer',
++        'withheld timer owner must retain the original actual deadline and exact B-scoped binding')
++    return ref
++
++
+ def main():
+     parser = argparse.ArgumentParser(description=__doc__)
+-    parser.add_argument('--case',required=True,choices=('A',))
++    parser.add_argument('--case',required=True,choices=('B',))
+     parser.add_argument('--output', type=Path)
+     args = parser.parse_args()
+     configure_case(args.case)
+@@ -2179,6 +2264,8 @@
+     result = dict(schema=1, at_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),
+         task_output=str(P), task_unit=task,case_id=CASE['case_id'],batch_plan=MASTER_REF,
+         runtime_plan=reference(RUNTIME_PLAN),user_resume=reference(C/'resume_r1384/authorization.json'),
++        withheld_history=verify_withheld_history(),qualification_reexecuted=False,
++        deadline_owner_binding=verify_withheld_deadline_binding(),
+         timed_pause_request=verify_timed_pause_request()['reference'],user_pause_deadline=USER_PAUSE_DEADLINE,
+         acceptance_scope='independent supplemental-view to actual world bilateral loaded closure; no lift',
+         simulation_phase_success=False, full_task_passed=False,
+@@ -2907,13 +2994,13 @@
+ 
+         qualification_errors=[]
+         try:
+-            result['speed_requalification']=verify_fresh_production_qualification(
++            result['speed_requalification']=verify_retained_production_qualification(
+                 read,actual_config,graph_config,parameter_path)
+         except (OSError,KeyError,TypeError,ValueError,AttributeError,ImportError) as exc:
+             qualification_errors.append(type(exc).__name__+': '+str(exc))
+         result['speed_requalification_errors']=qualification_errors
+         check('retained_speed_qualification_actual_binding',not qualification_errors,
+-            'fresh candidate qualification/runtime binding incomplete: '+'; '.join(qualification_errors))
++            'retained candidate qualification/runtime binding incomplete: '+'; '.join(qualification_errors))
+ 
+         tolerance_errors = []; tolerance_rows = []
+         try:

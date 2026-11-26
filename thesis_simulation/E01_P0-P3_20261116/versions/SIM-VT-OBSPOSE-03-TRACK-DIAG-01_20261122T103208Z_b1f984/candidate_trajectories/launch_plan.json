@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/usr/lib/python3.8/runpy.py", line 194, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/usr/lib/python3.8/runpy.py", line 87, in _run_code
+    exec(code, run_globals)
+  File "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/source_snapshot/native_platform/simulation_validation/isolation.py", line 206, in <module>
+    raise SystemExit(main())
+  File "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/source_snapshot/native_platform/simulation_validation/isolation.py", line 199, in main
+    value = (describe if args.operation == 'plan' else run_isolated)(
+  File "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/source_snapshot/native_platform/simulation_validation/isolation.py", line 101, in run_isolated
+    plan = describe(output, manifest, argv, **kwargs)
+  File "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/source_snapshot/native_platform/simulation_validation/isolation.py", line 36, in describe
+    storage, binding = _storage(output, backend)
+  File "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/source_snapshot/native_platform/simulation_validation/isolation.py", line 29, in _storage
+    raise ValueError('output must be a new canonical directory on the selected experiment disk')
+ValueError: output must be a new canonical directory on the selected experiment disk

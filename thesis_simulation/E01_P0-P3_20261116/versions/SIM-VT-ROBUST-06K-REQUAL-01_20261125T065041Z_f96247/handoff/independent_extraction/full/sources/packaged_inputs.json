@@ -1,0 +1,230 @@
+[
+  {
+    "source": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06-PREP_20261124T033231Z_7b6315/models/stop_bench/scene_contract.json",
+    "destination": "sources/bench/scene_contract.json",
+    "sha256": "bc73d823248d5f0edf23d71af8d9b2578e05cd4ecdd0ca6d7b9e5f85ef35bf0a",
+    "bytes": 3386
+  },
+  {
+    "source": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06-PREP_20261124T033231Z_7b6315/models/stop_bench/model.xml",
+    "destination": "sources/bench/model.xml",
+    "sha256": "c2e4f6d7c16eb34306a412a0b2a035a842cf6f5157fb15730e1181d07724007c",
+    "bytes": 8648
+  },
+  {
+    "source": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06-PREP_20261124T033231Z_7b6315/models/stop_bench/assets/base_link.STL",
+    "destination": "sources/bench/assets/base_link.STL",
+    "sha256": "32310d1b2a556da303235b6bb322cac9854ab942554993df50bc81dfc6e3751f",
+    "bytes": 4799984
+  },
+  {
+    "source": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06-PREP_20261124T033231Z_7b6315/models/stop_bench/assets/Link1.STL",
+    "destination": "sources/bench/assets/Link1.STL",
+    "sha256": "00ebc589d18069853db01988083deddad2f8f4544df2c4cd10d5fc56da403cc8",
+    "bytes": 3776084
+  },
+  {
+    "source": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06-PREP_20261124T033231Z_7b6315/models/stop_bench/assets/Link2.STL",
+    "destination": "sources/bench/assets/Link2.STL",
+    "sha256": "52720425532822c71f0c71c4372f3a198e21095b4238f2dac3cc75a4013ec740",
+    "bytes": 3835384
+  },
+  {
+    "source": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06-PREP_20261124T033231Z_7b6315/models/stop_bench/assets/Link3.STL",
+    "destination": "sources/bench/assets/Link3.STL",
+    "sha256": "ac7a05ab3b75e8f244a28d0ca886338e45acd30e992f5489ae033573f590b62f",
+    "bytes": 2303684
+  },
+  {
+    "source": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06-PREP_20261124T033231Z_7b6315/models/stop_bench/assets/Link4.STL",
+    "destination": "sources/bench/assets/Link4.STL",
+    "sha256": "d71631f2276387d6f096388edaabf2cf6b6ad081f78768ab72ad02cd31b33d07",
+    "bytes": 2095984
+  },
+  {
+    "source": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06-PREP_20261124T033231Z_7b6315/models/stop_bench/assets/Link5.STL",
+    "destination": "sources/bench/assets/Link5.STL",
+    "sha256": "d96dc8d494f05feac03b1f22f749f951542dd521b1c8a3234646a2c1035f9f2c",
+    "bytes": 650084
+  },
+  {
+    "source": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06-PREP_20261124T033231Z_7b6315/models/stop_bench/assets/Link6.STL",
+    "destination": "sources/bench/assets/Link6.STL",
+    "sha256": "4a27d9c31bce70799bda15268007741ef18b0f929aa3d5e810f90edc51e940ac",
+    "bytes": 301784
+  },
+  {
+    "source": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06-PREP_20261124T033231Z_7b6315/models/stop_bench/assets/Grasp_base_measured_camera.STL",
+    "destination": "sources/bench/assets/Grasp_base_measured_camera.STL",
+    "sha256": "07e4d4e1438f859511e38f6978e03347dda50ef204312dd1e5cfb4220f8036e7",
+    "bytes": 878284
+  },
+  {
+    "source": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06-PREP_20261124T033231Z_7b6315/models/stop_bench/assets/Link7.STL",
+    "destination": "sources/bench/assets/Link7.STL",
+    "sha256": "ff006151147d25c431d868fc6a0f46b96275690d30526d13c741ffe51ac6fcea",
+    "bytes": 132584
+  },
+  {
+    "source": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06-PREP_20261124T033231Z_7b6315/models/stop_bench/assets/Link8.STL",
+    "destination": "sources/bench/assets/Link8.STL",
+    "sha256": "fd49b1a4c9ecf39854d0de1ee3645239aae2427cca6ce7a24b195bf041c6098e",
+    "bytes": 132584
+  },
+  {
+    "source": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-PREBUILD-03_20261125T052512Z_20c997/requalification_orchestrator/frozen_validators/basis/boundary_criteria.py",
+    "destination": "checks/base/basis/boundary_criteria.py",
+    "sha256": "ecaf7df55d9ddd4f6726b82f88ba3a881119a711dcf43818a2acf4759bd31f14",
+    "bytes": 2259
+  },
+  {
+    "source": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-PREBUILD-03_20261125T052512Z_20c997/requalification_orchestrator/frozen_validators/basis/meshes.csv",
+    "destination": "checks/base/basis/meshes.csv",
+    "sha256": "0f58315349a9b1f6ead2ce18c4b1955153ded41ca1c45874e853fc0350d9e0c7",
+    "bytes": 1103
+  },
+  {
+    "source": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-PREBUILD-03_20261125T052512Z_20c997/requalification_orchestrator/frozen_validators/basis/pairs.csv",
+    "destination": "checks/base/basis/pairs.csv",
+    "sha256": "81988fb031f0bb2dfdfbcbffec4fb67d4d66992fb590f574cbabfc1e90bf8e96",
+    "bytes": 15390
+  },
+  {
+    "source": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-PREBUILD-03_20261125T052512Z_20c997/requalification_orchestrator/frozen_validators/basis/pins.json",
+    "destination": "checks/base/basis/pins.json",
+    "sha256": "78ddb4fdcb6f1114a878534f9bdbe9a0b8c667bd742a89592cd7672f884f71fe",
+    "bytes": 2420
+  },
+  {
+    "source": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-PREBUILD-03_20261125T052512Z_20c997/requalification_orchestrator/frozen_validators/basis/policy.json",
+    "destination": "checks/base/basis/policy.json",
+    "sha256": "c4d41b65ed1392d051f2bcd85d2be57fc4e1c80fc50d85afbaba18c0d570733d",
+    "bytes": 4039
+  },
+  {
+    "source": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-PREBUILD-03_20261125T052512Z_20c997/requalification_orchestrator/frozen_validators/basis/reference.csv",
+    "destination": "checks/base/basis/reference.csv",
+    "sha256": "3253c432c779cf42c609059c00d7c77757ec2c7bc472a7e3a6f7daaf36044900",
+    "bytes": 37903
+  },
+  {
+    "source": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-PREBUILD-03_20261125T052512Z_20c997/requalification_orchestrator/frozen_validators/basis/same_state.cpp",
+    "destination": "checks/base/basis/same_state.cpp",
+    "sha256": "2f293446447f95e17a0c9ddcd5726568a16426cadbe1430891968c801377bf18",
+    "bytes": 5259
+  },
+  {
+    "source": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-PREBUILD-03_20261125T052512Z_20c997/requalification_orchestrator/frozen_validators/basis/structural_frames.json",
+    "destination": "checks/base/basis/structural_frames.json",
+    "sha256": "6f44024e6bfcd3a01fd144c3b0ff35907e11bc91e71b28776a87e4e6e007d898",
+    "bytes": 29477
+  },
+  {
+    "source": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-PREBUILD-03_20261125T052512Z_20c997/requalification_orchestrator/frozen_validators/basis/structure.json",
+    "destination": "checks/base/basis/structure.json",
+    "sha256": "b8832398361e3f2c240e35b32bd643bca4986df8628fa21bee7d9013b001d80f",
+    "bytes": 28326
+  },
+  {
+    "source": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-PREBUILD-03_20261125T052512Z_20c997/requalification_orchestrator/frozen_validators/branches.py",
+    "destination": "checks/base/branches.py",
+    "sha256": "f321072caeb3ec6f3295cf7b8f6c7d365d7b25f023c079b68cb286a379bdacac",
+    "bytes": 4668
+  },
+  {
+    "source": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-PREBUILD-03_20261125T052512Z_20c997/requalification_orchestrator/frozen_validators/evaluate.py",
+    "destination": "checks/base/evaluate.py",
+    "sha256": "9a1a879dc822dcabcba9a3a7834d0039ec292a954a27a64ed7eb8cb548d54253",
+    "bytes": 12030
+  },
+  {
+    "source": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-PREBUILD-03_20261125T052512Z_20c997/requalification_orchestrator/frozen_validators/evidence.py",
+    "destination": "checks/base/evidence.py",
+    "sha256": "a1b14b3963e3a3c78b6dd4ae7c617128f8d21909dc874a9386fbd8f67a19999c",
+    "bytes": 6438
+  },
+  {
+    "source": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-PREBUILD-03_20261125T052512Z_20c997/requalification_orchestrator/frozen_validators/fcl_85_check.py",
+    "destination": "checks/base/fcl_85_check.py",
+    "sha256": "1399ec29457f83d8b3fbd01e44a0dfd41b282df654106b822024e50f913e6240",
+    "bytes": 114
+  },
+  {
+    "source": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-PREBUILD-03_20261125T052512Z_20c997/requalification_orchestrator/frozen_validators/geometry_136_check.py",
+    "destination": "checks/base/geometry_136_check.py",
+    "sha256": "76a6169fb316056468708443f3cdd7d77a1b7f60cdbe122f815a6f62eea86ea7",
+    "bytes": 120
+  },
+  {
+    "source": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-PREBUILD-03_20261125T052512Z_20c997/requalification_orchestrator/frozen_validators/inflight_986_check.py",
+    "destination": "checks/base/inflight_986_check.py",
+    "sha256": "3357950c34458c2a4a918a2ecf65da5cc0cb6c713dddc8b98e0129d9ead451cf",
+    "bytes": 120
+  },
+  {
+    "source": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-PREBUILD-03_20261125T052512Z_20c997/requalification_orchestrator/frozen_validators/mesh_frames.py",
+    "destination": "checks/base/mesh_frames.py",
+    "sha256": "b3b686808226d604120b8f7621226d2021e802f887bdb9a147b743e3429126b4",
+    "bytes": 3273
+  },
+  {
+    "source": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-PREBUILD-03_20261125T052512Z_20c997/requalification_orchestrator/frozen_validators/model_structure_check.py",
+    "destination": "checks/base/model_structure_check.py",
+    "sha256": "ade12398c9e314e0b5afdd25313cc80b49bd34eca3d7c123557d54ca235373a1",
+    "bytes": 123
+  },
+  {
+    "source": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-PREBUILD-03_20261125T052512Z_20c997/requalification_orchestrator/frozen_validators/prefix_247_check.py",
+    "destination": "checks/base/prefix_247_check.py",
+    "sha256": "44368fe422f2b1b7b1df82bc681aeabed0a59b4737ab862c626ab95db02c1474",
+    "bytes": 118
+  },
+  {
+    "source": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-PREBUILD-03_20261125T052512Z_20c997/requalification_orchestrator/frozen_validators/r32_native_replay.py",
+    "destination": "checks/base/r32_native_replay.py",
+    "sha256": "fd331a77a12888b2daffd78c8428e6a757543dffc03322a15309aa344800718d",
+    "bytes": 6037
+  },
+  {
+    "source": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-PREBUILD-03_20261125T052512Z_20c997/requalification_orchestrator/frozen_validators/state_108_check.py",
+    "destination": "checks/base/state_108_check.py",
+    "sha256": "9c3e203296eaa748587b9ff874723b08e9b9582d80aa4b18f4993aceffdb9a6a",
+    "bytes": 117
+  },
+  {
+    "source": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-PREBUILD-03_20261125T052512Z_20c997/requalification_orchestrator/frozen_validators/terminal_set_check.py",
+    "destination": "checks/base/terminal_set_check.py",
+    "sha256": "af110c0c11cd9b09dd35b073d6c40e65eb6300031cff8d9df2c29c9b3da05a39",
+    "bytes": 120
+  },
+  {
+    "source": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-PREBUILD-03_20261125T052512Z_20c997/requalification_orchestrator/frozen_validators/timing_493_check.py",
+    "destination": "checks/base/timing_493_check.py",
+    "sha256": "1f8d7b67eec81284c78da8dc452493ca2e32f2775a7d210d3ff76b096136007d",
+    "bytes": 118
+  },
+  {
+    "source": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06-PREP_20261124T033231Z_7b6315/source/stop_owner.py",
+    "destination": "checks/ownership/stop_owner.py",
+    "sha256": "6c75fed297597d0ba307e76c5c40b5d9d16a617165af1af5aea14c467b3f9542",
+    "bytes": 14600
+  },
+  {
+    "source": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06-PREP_20261124T033231Z_7b6315/source/stop_owner_adapter.py",
+    "destination": "checks/ownership/stop_owner_adapter.py",
+    "sha256": "6719cf3390407d3678fffed3fe536593e9e9908e934ae8c35445e48feb8ec56a",
+    "bytes": 3589
+  },
+  {
+    "source": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06E_20261124T065303Z_32d678/bench_single_axis/bench_path.npz",
+    "destination": "checks/ownership/bench_path.npz",
+    "sha256": "99fe4dd38fa36777366bf976fa217bf81d9b5b6076796a985817a89e7544a3e2",
+    "bytes": 3167
+  },
+  {
+    "source": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06F_20261124T085611Z_3fe88f/native_launcher_06f/initial.bin",
+    "destination": "checks/ownership/historical_108.bin",
+    "sha256": "7a811f8a113bdc2e48ffb45d4c5c3efb1f4433ec09d5525347c81436190971ed",
+    "bytes": 864
+  }
+]

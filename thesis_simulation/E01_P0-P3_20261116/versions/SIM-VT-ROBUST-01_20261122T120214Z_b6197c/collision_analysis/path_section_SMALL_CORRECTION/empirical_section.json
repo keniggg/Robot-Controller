@@ -1,0 +1,38 @@
+{
+  "criterion": "minimum directly evaluated world distance across original 16 empirical centres in all candidate risk cells",
+  "ref_index": 34336,
+  "stage": "move_B",
+  "time_s": 68.672,
+  "nominal_q8": [
+    -1.8726438483200543,
+    -0.6840471532406148,
+    1.1320860964468893,
+    0.12451539977545743,
+    -1.1835147327228763,
+    0.9555965587892226,
+    -0.025,
+    0.025
+  ],
+  "n": 22835,
+  "within_joint_limits": true,
+  "collision_count": 0,
+  "argmin_recorded_local_step": 22835,
+  "worst_q8": [
+    -1.8725606913806074,
+    -0.6970058491027467,
+    1.1229397112441675,
+    0.1248595828135646,
+    -1.1822550068952626,
+    0.9528520279146976,
+    -0.025,
+    0.025
+  ],
+  "min_world_m": 6.876087139676986e-05,
+  "min_self_m": 0.19536697216405757,
+  "worst_contacts": null,
+  "worst_pair": "Link8/diagnostic_target",
+  "source": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-01_20261122T120214Z_b6197c/plans/path_SMALL_CORRECTION/offline_reference.npz",
+    "sha256": "cee1ff4716fd4ba6089c73cd8df77503b34db8f1fee6cb3e793aca59cc6c7497"
+  }
+}

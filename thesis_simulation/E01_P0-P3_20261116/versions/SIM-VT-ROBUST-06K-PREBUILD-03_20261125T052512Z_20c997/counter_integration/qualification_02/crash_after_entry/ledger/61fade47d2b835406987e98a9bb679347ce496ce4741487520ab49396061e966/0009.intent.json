@@ -1,0 +1,1 @@
+{"headers":{"nonce":"20ac3a922f204c78a082e5a140e316de","request_id":"06K-ba3d6e-build-01","trial_id":"e7108700-d10f-40a0-ba61-499b449d91f8"},"kind":"FAULT","payload":{"automatic_retry":false,"outcome":"OUTCOME_UNKNOWN","reason":"CHILD_EXIT_79"},"previous":"40b93f3197c6876fef014061ee8b4d9ac672a3afff2e60c433d272bccf0d608f","sequence":9}

@@ -1,0 +1,149 @@
+{
+  "status": "CANDIDATE_ONLY_NOT_ADMITTED",
+  "source": "audit/p0_zero_step_receipt.json",
+  "parent": {
+    "r1583_parent_model": {
+      "path": "/home/zhuyupei/ssd_data/实验记录/Robot-Controller/maintenance/simulation_supplement_completion_20261109T041430Z/link_r1581/experiments/clock_full_r1583/physics/scene/model.xml",
+      "sha256": "2f7b9f6f3d5226adaa7f3b6eb83c9042592a870ecafd141da13bc647f7a808ea",
+      "bytes": 8432
+    },
+    "r1583_plan": {
+      "path": "/home/zhuyupei/ssd_data/实验记录/Robot-Controller/maintenance/simulation_supplement_completion_20261109T041430Z/link_r1581/experiments/clock_full_r1583/plan.json",
+      "sha256": "667bde82ce54015015ba69a9ce0fc071132a4bcffe64f33b03be6e04faa78cd3",
+      "bytes": 7223
+    },
+    "r1583_source_manifest": {
+      "path": "/home/zhuyupei/ssd_data/实验记录/Robot-Controller/maintenance/simulation_supplement_completion_20261109T041430Z/source_manifest_r1562.json",
+      "sha256": "2c06041f60ee3929c339273933b8458f94bd08c136b1bda12d815ffa1628fbaa"
+    },
+    "r1583_scene_manifest": {
+      "path": "/home/zhuyupei/ssd_data/实验记录/Robot-Controller/maintenance/simulation_supplement_completion_20261109T041430Z/link_r1581/experiments/clock_full_r1583/physics/scene/manifest.json",
+      "sha256": "482db01a5db21947526a752496f69a79c17a3e876dda5877017b5a79db991d09"
+    },
+    "measured_camera_audit": {
+      "path": "/home/zhuyupei/ssd_data/实验记录/Robot-Controller/maintenance/simulation_supplement_completion_20261109T041430Z/link_r1581/experiments/clock_full_r1583/physics/measured_camera_audit.json",
+      "sha256": "d34812ccb25377f92ac7cf9b90f173361bbfd1ba66cc094d5af5adbc5aa14c24"
+    },
+    "robot_and_world_outside_target_xml_structurally_equal": true,
+    "matching_mesh_asset_bytes": {
+      "assets/Grasp_base.STL": true,
+      "assets/Grasp_base_measured_camera.STL": true,
+      "assets/Link1.STL": true,
+      "assets/Link2.STL": true,
+      "assets/Link3.STL": true,
+      "assets/Link4.STL": true,
+      "assets/Link5.STL": true,
+      "assets/Link6.STL": true,
+      "assets/Link7.STL": true,
+      "assets/Link8.STL": true,
+      "assets/base_link.STL": true
+    },
+    "carton_target_and_three_visual_assets_are_the_only_XML_scope": true
+  },
+  "target": {
+    "model_sha256": "e2821dfa90f275170b9acef6eb8cd2cf41e436f9d12b4a1df5171b83af205dc0",
+    "nq": 15,
+    "nv": 14,
+    "nu": 8,
+    "dt_s": 0.002,
+    "state_spec": 8191,
+    "state_size": 140,
+    "camera": {
+      "body": "Link6",
+      "pos_m": [
+        -0.08144712569175624,
+        0.00811861168770786,
+        0.022852750825838028
+      ],
+      "quat_wxyz": [
+        -0.01278820930846443,
+        0.7141247149430427,
+        -0.6997340264445554,
+        0.015318141071655642
+      ],
+      "resolution": [
+        653,
+        489
+      ],
+      "intrinsic": [
+        0.6060770153999329,
+        0.8090035915374756,
+        0.0015373288188129663,
+        0.01397542841732502
+      ]
+    },
+    "target_box_mm": [
+      78.39999999999999,
+      25.71,
+      12.5
+    ],
+    "target_mass_kg": 0.005249125,
+    "target_inertia_kg_m2": [
+      3.5748907730520836e-07,
+      2.7570197951041668e-06,
+      2.9778129088677085e-06
+    ],
+    "target_friction": [
+      0.1,
+      0.005,
+      0.0001
+    ],
+    "target_geoms": [
+      {
+        "id": 21,
+        "name": "target_obb",
+        "contype": 1,
+        "conaffinity": 1
+      },
+      {
+        "id": 22,
+        "name": "carton_side_proxy",
+        "contype": 0,
+        "conaffinity": 0
+      }
+    ],
+    "actuator_names": [
+      "Joint1_act",
+      "Joint2_act",
+      "Joint3_act",
+      "Joint4_act",
+      "Joint5_act",
+      "Joint6_act",
+      "left_finger_act",
+      "right_finger_act"
+    ],
+    "finger_actuator_ranges_m": [
+      [
+        -0.025,
+        0.0
+      ],
+      [
+        0.0,
+        0.025
+      ]
+    ]
+  },
+  "allowed_delta": {
+    "body": "diagnostic_target",
+    "contact_geometry": "target_obb",
+    "non_collision_side_geometry": "carton_side_proxy",
+    "appearance_assets": [
+      "carton_observed_texture",
+      "carton_surface_material",
+      "carton_top_skin"
+    ]
+  },
+  "historical_nominal_initialization_only": "SIM-E02-B carton_proxy/physics_config.json and static_initial.npz",
+  "pilot_initialization": null,
+  "moveit_fcl_trajectory": null,
+  "planned_stage": null,
+  "applied_camera_render_qualification": null,
+  "matching_physical_checkpoint": null,
+  "runtime_adapter": null,
+  "independent_physical_path_guard": null,
+  "blockers": [
+    "冻结 source1562 无此 carton 的独立场景装配入口及模型绑定",
+    "缺同一 carton 初态/规划场景/原生轨迹的 NativeMoveIt/FCL、仿真连续碰撞和限位守卫结果",
+    "需要闭合组件时尚无合法前序原 worker 运动写出的同模型检查点及对应接触证明"
+  ]
+}

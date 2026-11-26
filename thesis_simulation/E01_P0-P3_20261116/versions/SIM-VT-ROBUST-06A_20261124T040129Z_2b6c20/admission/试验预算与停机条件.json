@@ -1,0 +1,38 @@
+{
+  "status": "BLOCKED",
+  "gate_sha256": "ccfa63e015e22ef7673d40e73bc4965214a4e2396324fd1827d3f68559345ec9",
+  "permitted_native_steps": 0,
+  "permitted_simulation_seconds": 0.0,
+  "approved_dynamic_wall_timeout_s": null,
+  "approved_dynamic_hold_duration_s": null,
+  "approved_trial_storage_bytes": null,
+  "approved_dynamic_trials": 0,
+  "no_retry": true,
+  "sample_sizes_bytes": {
+    "boundary.jsonl": 3665,
+    "fcl_00000000.json": 20209
+  },
+  "reference_only_storage_estimate_247_boundaries_bytes": 5896878,
+  "estimate_scope": "按一次真实静态边界行与85配对文件长度外推；另有其他记录开销，实际停稳与保持长度未知。",
+  "available_bytes_at_review": 35234283520,
+  "simulation_grid_s": 0.002,
+  "geometric_candidate_reference_seconds": 0.492,
+  "geometric_reference_intervals": 246,
+  "only_acceptable_success": "未来另行审查并执行时，每一已许可阶段都有合法输出，两组实际停稳并在合格的保持窗内通过。",
+  "stop_triggers": [
+    "禁止配对发生碰撞或位置越限",
+    "局部域越界、所需动态净距不足、停止可达集界失效",
+    "任一轴反馈丢失或过期、时序不连续、FCL缺对或采样身份错步",
+    "模型、场景、起点、路径或参考所有者改变",
+    "冻结向量不一致或旧租约被重放",
+    "保持期间复动、漂移或停稳依据失效",
+    "数值异常、记录中断、存储或看门狗故障、预算耗尽"
+  ],
+  "behavior": "先锁存并封住旧指令；不具备继续积分所需条件时立即终止隔离运行，保留失败，不自动重启。",
+  "clock_domains": "仿真时刻由已执行步与模型时钟给出；墙钟使用进程单调时钟。看门狗软件测试的超时只适用于测试进程。",
+  "missing_bounds": [
+    "原生离散停止包络",
+    "八路实际停稳与有限保持",
+    "对应的正积分预算和动态墙钟时限"
+  ]
+}

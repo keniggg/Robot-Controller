@@ -41,7 +41,56 @@ def _incomplete_stable_recheck(report):
             or ledger['incomplete_count'] != 0)
 
 
+def _incomplete_moveit_check(report):
+    """Checker errors cannot become a completed-contact rejection proof."""
+    search = report.get('moveit_selection', {})
+    if not isinstance(search, dict):
+        return True
+    counts = search.get('check_accounting')
+    if 'check_accounting' not in search:
+        # Preserve old report compatibility, but never ignore an explicitly
+        # recorded checker error even when its old terminal said unreachable.
+        rejected = report.get('pipeline_funnel', {}).get('rejection_counts', {})
+        return any(rejected.get(code, 0) for code in (
+            'MOVEIT_CHECK_ERROR', 'MOVEIT_RESULT_INVALID', 'MOVEIT_TIMEOUT',
+            'OBSERVATION_REFERENCE_UNAVAILABLE', 'OBSERVATION_PLANNING_TIMEOUT',
+            'OBSERVATION_SEARCH_INCOMPLETE'))
+    names = ('attempted_count', 'completed_count', 'exception_count',
+             'invalid_result_count', 'incomplete_result_count', 'unchecked_count')
+    return (not isinstance(counts, dict)
+            or any(type(counts.get(name)) is not int or counts[name] < 0 for name in names)
+            or counts['attempted_count'] != search.get('checked_count')
+            or counts['completed_count'] != counts['attempted_count']
+            or any(counts[name] != 0 for name in names[2:])
+            or counts['attempted_count'] != search.get('shortlist_count'))
+
+
 class ObserveReturnRemoteMixin:
+    def _bind_initial_unresolved_side_exploration(self, gaps, uncertainty, ticket, snapshot):
+        """Acquire a first resolvable side within the configured observation budget.
+
+        This does not run after a physical view or turn measured top-edge
+        samples into contact evidence. Missing explicit configuration keeps
+        the original paired prediction; no implicit extra view is granted.
+        """
+        from .bilateral_unresolved_observation import bind_unresolved_first_side_exploration
+        if (self._observe_return_session is not None
+                or self._observe_return_phase not in ('initial_contact', 'observation_prefix')
+                or self._observe_return_pending_supplement is not None
+                or self._observe_return_diagnostic_observation_only):
+            return gaps
+        config = getattr(self, 'grasp_config', None)
+        names = ('unknown_observe_return_session_version', 'unknown_observe_return_max_observations')
+        if not isinstance(config, dict) or any(name not in config for name in names):
+            return gaps
+        if (type(config[names[0]]) is not int or config[names[0]] != 2
+                or type(config[names[1]]) is not int or not 1 <= config[names[1]] <= 3):
+            return gaps  # Preserve the existing version-one or invalid-config path.
+        return bind_unresolved_first_side_exploration(gaps,
+            depth_uncertainty_m=uncertainty, source_binding=request_binding(ticket, snapshot),
+            session_version=config[names[0]], max_observations=config[names[1]],
+            completed_observations=0)
+
     def _reset_observe_return(self):
         reset_measurement = getattr(self, '_reset_observation_measurement_remote', None)
         if reset_measurement is not None:
@@ -264,6 +313,8 @@ class ObserveReturnRemoteMixin:
                     and diagnostics.get('plan_phase') == 'CONTACT_EXECUTION_PLAN'
                     and diagnostics.get('contact_execution_gate_deferred') is False)
                 if zero and gaps:
+                    gaps = self._bind_initial_unresolved_side_exploration(
+                        gaps, uncertainty, ticket, snapshot)
                     old_trigger = deepcopy(self._observe_return_trigger_evidence)
                     audit = dict(kind='same_station_registered_measurement_refresh',
                         original_trigger_evidence=deepcopy((old_trigger or {}).get('source_refresh', {}).get(
@@ -593,6 +644,7 @@ class ObserveReturnRemoteMixin:
                 candidates, check, top_n=max(1,len(candidates)), exhaustive=True,
                 max_joint_delta_rad=float(getattr(self,'candidate_max_joint_delta_rad',0.) or 0.),
                 ranking_key=order, continue_checking=gate,
+                cancellation_exceptions=(self._observe_return_original.StreamResultCancelled,),
                 continuation_stop_reason='NEAR_FIELD_DIRECT_TIMEOUT')
             if selection.reachable:
                 selection = replace(selection, selected=min(selection.reachable,
@@ -822,6 +874,7 @@ class ObserveReturnRemoteMixin:
             ticket = prepared.ticket
             if (not isinstance(report, dict)
                     or _incomplete_stable_recheck(report)
+                    or _incomplete_moveit_check(report)
                     or report['request_id'] != ticket.request_id
                     or report['generation'] != ticket.generation
                     or report['target_epoch'] != ticket.target_epoch
@@ -895,6 +948,9 @@ class ObserveReturnRemoteMixin:
             try:
                 profiles = self._adaptive_stage_profiles(geometry, snapshot)
                 uncertainty = observation_information_uncertainty_m(profiles)
+                if not precision:
+                    gaps = self._bind_initial_unresolved_side_exploration(
+                        gaps, uncertainty, ticket, snapshot)
             except (AttributeError, TypeError, ValueError, OverflowError):
                 return False
             self._require_stream_ticket_current_locked(ticket)
@@ -974,6 +1030,7 @@ class ObserveReturnRemoteMixin:
                 return None
             if (not isinstance(report, dict)
                     or _incomplete_stable_recheck(report)
+                    or _incomplete_moveit_check(report)
                     or report['grasp_mode_selection'] != self._mode_selection
                     or report['request_id'] != ticket.request_id
                     or report['generation'] != ticket.generation
@@ -1119,6 +1176,7 @@ class ObserveReturnRemoteMixin:
                     return None
             if (not isinstance(report, dict)
                     or _incomplete_stable_recheck(report)
+                    or _incomplete_moveit_check(report)
                     or report['request_id'] != ticket.request_id
                     or report['generation'] != ticket.generation
                     or report['target_epoch'] != ticket.target_epoch
@@ -1195,7 +1253,18 @@ class ObserveReturnRemoteMixin:
                     include_thin=visual_opportunity is not None)
             except (AttributeError, KeyError, TypeError, ValueError):
                 gaps = ()
+            if gaps and snapshot is not None:
+                try:
+                    source_profiles = prepared.remote_diagnostics['tabletop_geometry']['adaptive_stage_profiles']
+                    source_uncertainty = observation_information_uncertainty_m(source_profiles)
+                    gaps = self._bind_initial_unresolved_side_exploration(
+                        gaps, source_uncertainty, ticket, snapshot)
+                except (AttributeError, KeyError, TypeError, ValueError, OverflowError):
+                    return False
             trigger_evidence = deepcopy(visual_opportunity)
+            if trigger_evidence is not None and any('bilateral_unresolved_first_side_evidence' in g for g in gaps):
+                trigger_evidence['measured_missing_sides'] = deepcopy(list(gaps))
+                trigger_evidence['missing_surface_direction'] = deepcopy(gaps[0])
             if gaps and snapshot is not None and trigger_evidence is None:
                 proof = self._observe_return_completed_contact_failure(
                     prepared, 'NEAR_FIELD_NO_HARD_SAFE_CANDIDATE')

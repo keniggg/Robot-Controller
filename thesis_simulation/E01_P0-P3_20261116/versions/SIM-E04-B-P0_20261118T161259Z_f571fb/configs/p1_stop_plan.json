@@ -1,0 +1,37 @@
+{
+  "artifact_type": "architecture_design",
+  "plan_status": "HOLD",
+  "start_mode": "not authorized by P0",
+  "prerequisites": [
+    "explicit future authorization and isolated no-object model/scene hash",
+    "qualified independent trajectory and scene collision checks with calibrated uncertainty and tracking tube",
+    "predeclared justified commissioning joint and gripper bounds, velocity and acceleration bounds, and abort limits",
+    "runtime certified issuer, current-state binding, expiry, independent receipt and watchdog timing verification",
+    "reviewed conservative reachable envelope for the first stopping trial, with buffers for unknown response",
+    "synchronized same-clock capture of command, actuator target and measured state plus coverage for feedback failure"
+  ],
+  "stages": [
+    {"id": "A", "title": "Static safe pose", "entry": "fixed no-object scene and gate reviewed", "action": "static FK and all required pair checks", "exit": "state, scene, clock and non-actuating watchdog dry-run verified"},
+    {"id": "B", "title": "Single arm joint", "entry": "commissioning bounds and motion permit independently approved", "action": "one tiny bounded position-reference change for one joint", "exit": "tracking, limit and clearance evidence within prescribed bounds"},
+    {"id": "C", "title": "Bounded STOP", "entry": "B reviewed and independent stop envelope still available", "action": "issue STOP at predeclared phase of a bounded trajectory", "exit": "stop latency and remaining displacement stored with uncertainty"},
+    {"id": "D", "title": "Position HOLD", "entry": "stop settled and hold scope independently covered", "action": "observe fixed hold reference", "exit": "position drift and error under frozen acceptance criteria"},
+    {"id": "E", "title": "Gripper STOP", "entry": "independent finger scope and fixture review", "action": "bounded small opening change with STOP", "exit": "signed opening response and drift with clearance and limit check"},
+    {"id": "F", "title": "Stale feedback / watchdog", "entry": "fault plan approved and previous stages reviewed", "action": "first test without motion then only authorized bounded fault scenario", "exit": "fault latch, trigger, cancel, stop and explicit recovery receipts"}
+  ],
+  "metrics": [
+    "command_send_timestamp", "controller_receive_timestamp", "actuator_target_update_timestamp",
+    "first_measured_motion_timestamp", "stop_event_timestamp", "speed_below_frozen_threshold_timestamp",
+    "remaining_joint_and_gripper_displacement", "hold_position_drift", "position_tracking_error",
+    "measured_gripper_opening_change", "collision_and_joint_limit_events", "fault_latch_receipt"
+  ],
+  "trace_identity": [
+    "stage_id", "trial_id", "sequence_id", "model_hash", "scene_hash", "path_hash",
+    "certificate_id", "event_type", "monotonic_timestamp", "clock_identity", "measurement_validity"
+  ],
+  "tuning_values": {
+    "joint_target_delta": null, "gripper_target_delta": null, "speed_threshold": null,
+    "speed_threshold_dwell": null, "predefined_abort_bound": null, "count": null
+  },
+  "measured_values": null,
+  "trials_executed": 0
+}

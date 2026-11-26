@@ -1,0 +1,75 @@
+{
+  "kind": "matrix",
+  "title": "Tracing the frozen binary model",
+  "subtitle": "Separate records of a digest from a recoverable file with that digest.",
+  "columns": [
+    "Evidence",
+    "Verified count"
+  ],
+  "labels": [
+    "06A in-memory serialization",
+    "06A result files",
+    "Loose regular files screened",
+    "Distinct ZIP / NPZ containers",
+    "ZIP central-directory entries",
+    "Exact binary matches"
+  ],
+  "cell_text": [
+    [
+      "Hash returned",
+      "1 code path"
+    ],
+    [
+      "SHA-256 recorded",
+      "4"
+    ],
+    [
+      "SSD inventory",
+      "195,550"
+    ],
+    [
+      "Container SHA-256 deduplication",
+      "8,090"
+    ],
+    [
+      "Includes nested containers",
+      "207,423"
+    ],
+    [
+      "Required historical bytes",
+      "0"
+    ]
+  ],
+  "values": [
+    [
+      2,
+      2
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      3,
+      3
+    ],
+    [
+      3,
+      3
+    ],
+    [
+      3,
+      3
+    ],
+    [
+      1,
+      1
+    ]
+  ],
+  "footnote": "Search coverage is limited to the archived locations in the final receipt. Container members and loose files are different denominators.",
+  "input_file_sha256": {
+    "mjb_recovery/resumed/scan_receipt.json": "0b46e3688cab12a450f2e4ee3468bbd2f1f980de4ce69c5e3a9bb156a4668e03",
+    "mjb_provenance/evidence.json": "1eb482b95f02c41daf802cadbe082945077353d8e3659497b939337ea4f680de",
+    "mjb_recovery/final_receipt.json": "4165bbac74b09ae49688d9e9ea1e62eb654e33cd1f7b23d4ae4fabfe1b1b428b"
+  }
+}

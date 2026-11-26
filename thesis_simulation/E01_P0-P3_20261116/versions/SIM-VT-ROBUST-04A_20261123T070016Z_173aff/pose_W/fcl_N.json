@@ -1,0 +1,79 @@
+{
+  "status": "PASS",
+  "request": {
+    "id": "W_N",
+    "pose": "W",
+    "condition": "N",
+    "q8": [
+      -1.8809623137890863,
+      -0.5623303320122925,
+      1.1685326538333014,
+      0.04805467966212107,
+      -1.108858972894792,
+      1.0087877649736696,
+      -0.025,
+      0.025
+    ],
+    "q8_sha256_le": "1d77ff3c0f04491555f9e49fc78a15eb863a29d157143fe9c00fdb6cdf37cc21",
+    "six_axis_source_sha256": "cd6873963546a6f20a8bc1ab1658e129e1de216ec6e506404a0891d24428c1fe",
+    "finger_source": "frozen_trajectory_B",
+    "finger_source_sha256": "cd6873963546a6f20a8bc1ab1658e129e1de216ec6e506404a0891d24428c1fe",
+    "elapsed_time_source": "planned offline path",
+    "native_elapsed_s": 67.528,
+    "index": 33764
+  },
+  "exact_q8_readback": true,
+  "readback": [
+    -1.8809623137890863,
+    -0.5623303320122925,
+    1.1685326538333014,
+    0.04805467966212107,
+    -1.108858972894792,
+    1.0087877649736696,
+    -0.025,
+    0.025
+  ],
+  "bounds": true,
+  "collision": false,
+  "contacts": [],
+  "named_distance_m": {
+    "Link7_table": 0.06876603028507086,
+    "Link7_carton": 0.05663025916557235,
+    "Link7_mount": 0.265419089656203,
+    "Link8_table": 0.07552594924731186,
+    "Link8_carton": 0.07137419199689587,
+    "Link8_mount": 0.3222757216695628
+  },
+  "minimum_world": {
+    "m": 0.05663025916557235,
+    "a": "Link7",
+    "b": "diagnostic_target"
+  },
+  "minimum_self": {
+    "m": 0.19536058538400386,
+    "a": "Link5",
+    "b": "Link2"
+  },
+  "zero_new_fixture_contracts": true,
+  "native_metadata_sha256": "f1537c3b6bcaf77bfb4000b4c9d33ddc5c5a2c7bef58a1720732f1b8f8b28407",
+  "native_source": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-04A_20261123T070016Z_173aff/source_snapshot/fcl_native/native_measured",
+    "sha256": "8d9a5db991c18c440a493246f9a69066ff76fd50fad9813e6f7b01a8ff4825ed"
+  },
+  "restored_source": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-04A_20261123T070016Z_173aff/restored_state/restore_receipt.json",
+    "sha256": "4c67dd7d64cb125851ec59d0c3990b445711f3d886c48d34895499f184dc110d"
+  },
+  "pair_evidence_filename": "W_N_pairs.csv",
+  "pair_evidence_sha256": "3366c752f670747f276db1dbb81085bafebf35138f0af55d1f616d5c8bb2b436",
+  "possible_pairs": 75,
+  "eligible_pairs": 45,
+  "individual_distances_returned": 45,
+  "explicit_fcl_pair_distance_calls": 45,
+  "primary_contact_depth_pairs": 0,
+  "unreported_nonpositive_pairs": [],
+  "global_consistency_error_m": {
+    "self": 1.1102230246251565e-16,
+    "world": 0.0
+  }
+}

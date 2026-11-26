@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "task": "SIM-VT-OBS-PILOT-02",
+  "primary_attempt": "physical_attempt_002",
+  "acceptance": {
+    "COMBINED_PROCESS_BOOTSTRAP": {
+      "status": "PASS",
+      "pid": 3
+    },
+    "MODEL_LOAD_AND_WARMUP": {
+      "status": "PASS",
+      "detector_status": "no_detection"
+    },
+    "SAME_PROCESS_ZERO_STEP_PREFLIGHT": {
+      "status": "PASS",
+      "actual_mj_steps": 0,
+      "actual_writes": 0,
+      "preflight_status": "no_detection"
+    },
+    "FIRST_ACTUAL_REFERENCE_HANDOFF": {
+      "status": "PASS",
+      "prior_reference_bit_exact": true
+    },
+    "PHYSICAL_OBSERVATION_EXECUTION": {
+      "status": "PASS",
+      "actual_integrations": 859,
+      "actual_ctrl_calls": 859,
+      "worker_status": "OBSERVATION_PLANNED_SCHEDULE_COMPLETED",
+      "terminal_source_step": 1087,
+      "terminal_simulation_time_s": 2.173999999999982
+    },
+    "RAW_RGBD_CAPTURE": {
+      "status": "PASS",
+      "formal_exposures": 26
+    },
+    "ONLINE_DELIVERY_AND_CAUSAL_ORDER": {
+      "status": "PASS",
+      "fully_consumed_frames": 26,
+      "sensor_clock": "same process monotonic wall; lockstep simulation"
+    },
+    "DETECTOR_ANCHOR": {
+      "status": "NOT_OBTAINED",
+      "actual_yolo_calls": 9,
+      "anchor_count": 0
+    },
+    "TRACKING_AND_Q1": {
+      "status": "NOT_EVALUABLE_NO_ANCHOR",
+      "consumer_exercised": true,
+      "v1_updates": 0,
+      "v2_updates": 0,
+      "q1_counts": {
+        "V1": {
+          "VALID": 0,
+          "UNCERTAIN": 0,
+          "REJECTED": 26
+        },
+        "V2": {
+          "VALID": 0,
+          "UNCERTAIN": 0,
+          "REJECTED": 26
+        }
+      }
+    },
+    "ONLINE_OFFLINE_RECONCILIATION": {
+      "status": "PASS",
+      "frame_count": 26,
+      "comparisons": 52,
+      "differences": []
+    }
+  },
+  "original_guards": true,
+  "native_path_replanned": false,
+  "formal_m0_m6": "HOLD",
+  "hardware_connected": false,
+  "new_independent_t1_t6_groups": 0
+}

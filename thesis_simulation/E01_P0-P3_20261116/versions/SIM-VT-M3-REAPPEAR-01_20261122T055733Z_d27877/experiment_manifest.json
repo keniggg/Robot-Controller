@@ -1,0 +1,216 @@
+{
+  "task": "SIM-VT-M3-REAPPEAR-01",
+  "version": "SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877",
+  "current_raw_attempt": "raw/contact_attempt_001",
+  "actual_trial_count": 1,
+  "source_identity": {
+    "parent_snapshot_id": "00b5668d081d51312229c7e9213335aa89ac4907482dfadd5e62a7bc14af50f2",
+    "initialization_group_id": "SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877_fresh_init_01",
+    "physical_source_group_id": "SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877_physical_source_01",
+    "object_instance_id": "CARTON_REAL_001_FROZEN_PROXY",
+    "rollout_id": "SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877_formal",
+    "camera_condition_id": "joint1_yaw_plus_2deg"
+  },
+  "artifacts": [
+    {
+      "path": "audit/formal_outer_receipt.json",
+      "sha256": "64bc65dab9a0f76ceae078f5306d392e49f9348d09e4c134d68d2844b6311d6e"
+    },
+    {
+      "path": "audit/frozen_parent_ledger.json",
+      "sha256": "2c48bfc39deda9553e7b0858d741b50bb93acc69af8aede675f9cb1bdb8a267c"
+    },
+    {
+      "path": "audit/m3_online_figure_rebuild.json",
+      "sha256": "69651cca9dba10e07d0025b4de2d8562ea2f4821b09a17057835b5d020a1b4a5"
+    },
+    {
+      "path": "audit/online_prediction_seal.json",
+      "sha256": "bbd8c3e4131283ec4d6b179572cf6ce5d6e5bc0cd36abb48ae4960b8d53c25c6"
+    },
+    {
+      "path": "audit/online_trial_prediction_seal.json",
+      "sha256": "cf833f0a8974c29d59ccd70e55783a8526f23ae63f1cf95d46ac21831cfe7a54"
+    },
+    {
+      "path": "audit/reappearance_gate_readback.json",
+      "sha256": "837aa79eb71d1746a52a3ddb2336e60cc48b5c281f852e09a959baa9c7ea83da"
+    },
+    {
+      "path": "audit/reappearance_support_contact_readback.json",
+      "sha256": "f03d28148c9bcb9e09dfd4734d3015ce3c1f4d3b70122cd559c766c02f9fb09c"
+    },
+    {
+      "path": "audit/stop_decision.json",
+      "sha256": "47218a3bcd99316a33e04b9bee5f684a1f36ebac057d10ae4298e1cfd164dd39"
+    },
+    {
+      "path": "configs/independent_source_contract.json",
+      "sha256": "c8a921687dc44fe9d5d1d91c176adc33c7225d3b5ad06cc40017090b248b5573"
+    },
+    {
+      "path": "evidence/observed_start.json",
+      "sha256": "00b5668d081d51312229c7e9213335aa89ac4907482dfadd5e62a7bc14af50f2"
+    },
+    {
+      "path": "figures/figure_manifest.json",
+      "sha256": "32f084296be0c83798ffbfffd676707e04c5f9e9ba9ccdf735844f0730612c47"
+    },
+    {
+      "path": "plans/approach/closure_admission.json",
+      "sha256": "866706754cb2469fa30ce46dbbbfd55a07714db379e5a20abaec6ae8722acca0"
+    },
+    {
+      "path": "plans/approach/native_admission.json",
+      "sha256": "0e50959b4a8132578c088a86a2623a263382273f3d6a588e0fad51f58c143659"
+    },
+    {
+      "path": "plans/approach/preregistered_excursion.json",
+      "sha256": "4db6365e20364070ffe8c6399b6a39f844acb60325891f7ce909e53fd7bd1a56"
+    },
+    {
+      "path": "plans/approach/reappearance_gate.json",
+      "sha256": "5a09fef4ae39babd1be0e1bc416d525068bd10111496da54372b29885e7c4f35"
+    },
+    {
+      "path": "raw/contact_attempt_001/formal_first_anchor_gate.json",
+      "sha256": "f732a8bb46e1ffcaf97aa7aa309d5fbe67d3a59de5bb54f9ba62977fd5161779"
+    },
+    {
+      "path": "raw/contact_attempt_001/isolation_result.json",
+      "sha256": "5583c2590dfda4d410aba9566eb5fc4aea1bd8197c2199cca8b290fa5ea2e924"
+    },
+    {
+      "path": "raw/contact_attempt_001/observation_result.json",
+      "sha256": "af9dfc962a54f5bdcc107f0395dc77d5d9d56f80aa117fc3d63faa5c82f8be7d"
+    },
+    {
+      "path": "raw/contact_attempt_001/reappearance_continuation.json",
+      "sha256": "fd09eb98ea08ecc0127ec8d6b9e57a073606ad2c432aa773032ad7822c577718"
+    },
+    {
+      "path": "raw/contact_attempt_001/same_process_preflight.json",
+      "sha256": "8f1f5db9ca662b20719f8b9762d8c463a89b829cbecfe2a821553386a3b6cff1"
+    },
+    {
+      "path": "raw/record_locations.json",
+      "sha256": "b1b757b4f08b265726c3164a4256d7785cc905e8cfd712e0b63e4f9306b054fb"
+    },
+    {
+      "path": "reports/P0-P1_独立初始化与相机条件冻结.md",
+      "sha256": "4a9969082c6ea5d3a61f80537c8b079da04bba38c5bce9ca6ffec4ebe34c14bf"
+    },
+    {
+      "path": "reports/P2_P5_同进程预检与物理回执.md",
+      "sha256": "f9a2ccf61558b0bd4f634b40e37a79a65eb66a89a61785c488ae3108bdc82ecc"
+    },
+    {
+      "path": "reports/P4_独立初始化原生规划.md",
+      "sha256": "bbffb73d74e665300285fb11219a2112d5570b41f9cff8d100dbbd1bacce2300"
+    },
+    {
+      "path": "reports/SIM-VT-M3-REAPPEAR-01_总报告.md",
+      "sha256": "fde3f099928ab2b8f6254e79ee4f92670a7968f5a4be1f9fa5ba05dba3c97218"
+    },
+    {
+      "path": "reports/墙钟时延报告.md",
+      "sha256": "3652cd1b09203faddc7b9ed030c17b540ceece26694961a16c05ca585899a7fd"
+    },
+    {
+      "path": "reports/新初始化协议.md",
+      "sha256": "70c6226977501dbb39adf141ab6bd8706272f801277d68b43d6034350a7d1d7d"
+    },
+    {
+      "path": "reports/观察轨迹及原生规划报告.md",
+      "sha256": "e9049897526d053afa7f6340e092de3f03938b2b2b1e45f6a619684fe88bda50"
+    },
+    {
+      "path": "results/acceptance.json",
+      "sha256": "7677833ae0a0e41d31cbd8ae65a4d7fa077b4647f09ffae6288edbf6df5bfdf9"
+    },
+    {
+      "path": "results/coobs/contact_exposure_evaluation.csv",
+      "sha256": "e57f6e4bbba701d9e34bdb53ffb41c6cacbf5dcf7c73a0e76ec870851e10dd09"
+    },
+    {
+      "path": "results/coobs/coobservation_segments.csv",
+      "sha256": "1f8c97616f748fb6ce7c5303071f07c46bbc8ec71de8b0a7f58b901f02c86d2e"
+    },
+    {
+      "path": "results/coobs/coobservation_summary.json",
+      "sha256": "e5fc8c704c3d213310de3245af757d639f8b21d7c8bedd269c21f758878c793f"
+    },
+    {
+      "path": "results/coobs/decision_coobservation.csv",
+      "sha256": "1f8c97616f748fb6ce7c5303071f07c46bbc8ec71de8b0a7f58b901f02c86d2e"
+    },
+    {
+      "path": "results/coobs/events_timeline.json",
+      "sha256": "ed9ad5433e3a34b6329766f7a611590c60d1740572e4f2e71955430ffbb4669f"
+    },
+    {
+      "path": "results/coobs/exposure_evaluation.csv",
+      "sha256": "1f80f6d3bba37a9d2c8674a264660d2bd67bdb7e1eac5cca9426dd2f5a4645a9"
+    },
+    {
+      "path": "results/coobs/online_latency_by_exposure.csv",
+      "sha256": "86e88e210df875c9b6c29560a0e5c635429cd080b9c8078852ad2c331f88f340"
+    },
+    {
+      "path": "results/coobs/online_latency_summary.json",
+      "sha256": "4a462cd74782ed44210efc9a5c2df947f34c4993e22260124d3502ecbf26b5f6"
+    },
+    {
+      "path": "results/coobs/recovery_and_visibility_events.json",
+      "sha256": "b6e9948fdcf8b3bfaf74e3002473eb19956d1ef31fad4f6095ac40d0e0f41b46"
+    },
+    {
+      "path": "results/coobs/tactile_sample_evaluation.csv",
+      "sha256": "302e4a6d1b65378463f4bbcb12c0d56a953e861a4ec9bacc550449a21d740ee6"
+    },
+    {
+      "path": "results/init/independent_initialization.json",
+      "sha256": "409f8f1c535bb2b8fbb3243b8ba3110439e2b3a91bbda811f60aef4042d2c562"
+    },
+    {
+      "path": "results/physical_tactile_readback.json",
+      "sha256": "cbd1978e889eaa1640933248d26b19470d68c153b19e653b001a9472edf4298d"
+    },
+    {
+      "path": "results/reappearance/current_m3_after_new_anchor.csv",
+      "sha256": "585f36f9668f6be95cba97fa92418a9bf577df33fcb96eb8c7e3804dcbd4aad9"
+    },
+    {
+      "path": "results/reappearance/fully_out_of_frame.csv",
+      "sha256": "8d57a832c2c9e46f49664221ea9aa4c933a87d613213c3f1e7c498167d4ead8d"
+    },
+    {
+      "path": "results/reappearance/return_anchor_and_recovery.csv",
+      "sha256": "3e8e7c83bd561c55e285f24d0806b82c752e0c76aad667ff0d564d74780caacd"
+    },
+    {
+      "path": "results/reappearance/stages_by_exposure.csv",
+      "sha256": "77ecd0e458e5e21aff052b32c973bcd1ff2aad409ca62d464b7a7ed6f36524bc"
+    },
+    {
+      "path": "results/reappearance/summary.json",
+      "sha256": "73d32d37aff39bfa267aea625a6584a6d83df0533327cbeb885a731a8629fd76"
+    },
+    {
+      "path": "results/reappearance_wrist_media_manifest.json",
+      "sha256": "b7b091576d78a949b6a5fb19a6ae7b5297a5771add83bbac86ba3d2004d15ece"
+    },
+    {
+      "path": "results/s0_s7_stage_matrix.csv",
+      "sha256": "9b087e6d8be3d1218ae20aaee7ab16d12456c7a34d1db9e19b00f7502ef5f006"
+    },
+    {
+      "path": "results/wrist_media_manifest.json",
+      "sha256": "811d32fd0dfef0822a4e6569f72cc8bd519737c36658f038762eb80849bae553"
+    },
+    {
+      "path": "supervision/visibility_summary.json",
+      "sha256": "8e393264d21084acb04c2ddaee1a98d5960416decf56e0d6da0229d266b9158e"
+    }
+  ]
+}

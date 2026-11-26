@@ -1,0 +1,10 @@
+Review only. Root may insert this as the LAST include before </launch> in
+/home/zhuyupei/alicia_wa_full/.ros_log/ros_live_20260922_session/resume_modes.launch,
+only after the paired candidate is accepted and deployed:
+
+  <include file="/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/.runtime/candidate_models/expanded_metric_20260929/candidate_parameters.launch"/>
+
+This file is not loaded automatically. The live reload script never edits or
+relaunches resume_modes.launch, the root ROS systemd unit, driver or controllers.
+Rollback persistence: remove exactly that include, preserving every original
+speed/lift/mass/camera override. Do not relaunch the full stack to apply rollback.

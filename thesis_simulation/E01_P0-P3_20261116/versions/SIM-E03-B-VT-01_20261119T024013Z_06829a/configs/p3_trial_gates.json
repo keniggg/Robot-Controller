@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "study": "SIM-E03-B-VT-01",
+  "scope": "archived source review and read-only native admission probes",
+  "max_new_physical_trials_requested": 4,
+  "new_physical_trials_admitted": 0,
+  "new_physical_trials_started": 0,
+  "active_trajectory": null,
+  "active_simulation_budget_s": null,
+  "active_wall_budget_s": null,
+  "active_seed": null,
+  "native_r27_plan_reference_only": {
+    "rounds": 1,
+    "simulated_time_bound_s": 8.0,
+    "wall_time_bound_s": 45.0,
+    "finalization_reserve_s": 9.0,
+    "physical_progress_watchdog_s": 5.0,
+    "evidence": "audit/p3_native_plan_r27_reference.json"
+  },
+  "cases": [
+    {
+      "id": "V1",
+      "status": "blocked_before_motion",
+      "desired_stage_coverage": ["initial observation", "guarded approach", "physical contact"],
+      "model_binding": "CARTON_REAL_001 proxy on compatible original A model",
+      "source": "results/p3_admission.json",
+      "missing": ["original route with admissible carton scene and trajectory asset bindings", "native guarded sensor handoff at contact"],
+      "admitted_runs": 0
+    },
+    {
+      "id": "V2",
+      "status": "existing_physical_archive",
+      "source_trial": "SIM-E02-B/view_contact_01",
+      "observation_scope": "actual saved MuJoCo step clock and frozen offline detector response",
+      "admitted_runs": 0
+    },
+    {
+      "id": "V3",
+      "status": "existing_physical_and_hypothesis_archives",
+      "physical_fov_truncation_source_trial": "SIM-E02-B/view_clip_01",
+      "hypothesis_source_trial": "SIM-E02-B/view_contact_01",
+      "hypothesis_variants": ["assumed_rgbd_delay", "assumed_local_depth_missing"],
+      "admitted_runs": 0
+    }
+  ],
+  "hardware_connected": false,
+  "motion_enabled": false,
+  "detector_weights_or_thresholds_changed": false,
+  "sensor_mount_changed": false
+}

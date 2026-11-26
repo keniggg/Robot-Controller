@@ -1,0 +1,96 @@
+{
+  "carton_formal": {
+    "source_groups": [
+      "SIM-VT-M3-INDEP-01_20261122T042025Z_e2d526_physical_source_01",
+      "SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877_physical_source_01",
+      "SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228_physical_source_01",
+      "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref"
+    ],
+    "series": [
+      "CONTACT_COOBS",
+      "CONTROL_HANDOFF",
+      "M3_INDEP",
+      "M3_ONLINE",
+      "M3_REAPPEAR",
+      "OBSPOSE03"
+    ],
+    "unit": "rad",
+    "signed_min": [
+      -1.6935117095551178e-05,
+      -0.01623075047065703,
+      -0.011917250991195227,
+      1.2222916973211873e-06,
+      -0.011140105686801127,
+      -0.0048463585891169725
+    ],
+    "signed_max": [
+      0.00014973514796179366,
+      -0.003001653543354521,
+      -0.004200761097434419,
+      0.0004577649187647338,
+      0.008632120462657156,
+      -1.2257980358506941e-05
+    ],
+    "description": "componentwise empirical bounding box; joint vertices not observed synchronously; not a revised certificate domain"
+  },
+  "r27_shared": {
+    "source_groups": [
+      "r27_shared_close_stage:5ec7cd2b38e0fbbe0b4d4980488113282ff5d3af228b5031afef6d1527a109e2"
+    ],
+    "series": [
+      "G0",
+      "G1",
+      "G2",
+      "G3",
+      "G4"
+    ],
+    "unit": "rad",
+    "signed_min": [
+      -1.0195961409387166e-05,
+      -0.012417393561595491,
+      -0.005488225473906816,
+      -0.0002529534752120956,
+      -0.0005770693875131183,
+      -4.793983522266565e-06
+    ],
+    "signed_max": [
+      3.5705281020703694e-07,
+      -0.01241448340259349,
+      -0.005480823094439646,
+      -0.0002498829255362031,
+      -0.0005716933436175076,
+      3.120230807063251e-07
+    ],
+    "description": "componentwise empirical bounding box; joint vertices not observed synchronously; not a revised certificate domain"
+  },
+  "preparatory": {
+    "source_groups": [
+      "SIM-VT-M3-INDEP-01_20261122T042025Z_e2d526_physical_source_01",
+      "SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877_physical_source_01",
+      "SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228_physical_source_01"
+    ],
+    "series": [
+      "M3_INDEP_SETTLE",
+      "M3_REAPPEAR_SETTLE",
+      "OBSPOSE03_SETTLE"
+    ],
+    "unit": "rad",
+    "signed_min": [
+      -1.6800176982911807e-07,
+      -0.004043573380445531,
+      -0.005688948189398288,
+      -8.45202309009141e-09,
+      -0.0015455524271119625,
+      -1.651607067616051e-05
+    ],
+    "signed_max": [
+      7.898834963881995e-08,
+      -2.9864598260986863e-05,
+      -4.3524847619672014e-05,
+      7.047055181981857e-06,
+      -6.68046945595524e-06,
+      -8.233004083514628e-08
+    ],
+    "description": "componentwise empirical bounding box; joint vertices not observed synchronously; not a revised certificate domain"
+  }
+}

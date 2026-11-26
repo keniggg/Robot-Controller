@@ -1,0 +1,164 @@
+{
+  "id": "M3_REAPPEAR",
+  "version": "SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877",
+  "kind": "formal_trajectory",
+  "group": "SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877_physical_source_01",
+  "init": "SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877_fresh_init_01",
+  "trial": "SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877_formal",
+  "continuation": "SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877_independent_settled",
+  "source_model": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+  "raw_records": 47452,
+  "integrated_rows": 47451,
+  "reset_rows": 1,
+  "wall_nonmonotonic_count": 0,
+  "source_start": 129,
+  "source_end": 47579,
+  "sim_from_s": 0.2580000000000002,
+  "sim_to_s": 95.15799999995963,
+  "phases": {
+    "initial_observe": 99,
+    "transition": 250,
+    "motion": 46015,
+    "terminal_hold": 336,
+    "finite_closure": 325,
+    "post_stop_observe": 426
+  },
+  "last_guard": "",
+  "is_independent_source_group": true,
+  "raw_sha256": "eac29bf27d46b2ea6b7449aff71d646726f84172c2a0cfd19bc7ab14c765d0f5",
+  "raw_npz": "raw_index/M3_REAPPEAR.npz",
+  "source_files": {
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877/raw/contact_attempt_001/trajectory.jsonl": {
+      "actual_sha256": "57d7b410caf4a0cc12e8dc50f239cabf207e205fbe4268f34b94e1689f2512d4",
+      "expected_sha256": "57d7b410caf4a0cc12e8dc50f239cabf207e205fbe4268f34b94e1689f2512d4",
+      "bytes": 505768047
+    },
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877/raw/contact_attempt_001/decisions/stop_receipts.jsonl": {
+      "actual_sha256": "a6d0984f6fccd73a6f7de07157c785a5297518d90ffc3b0e520946a79c57fea4",
+      "expected_sha256": "a6d0984f6fccd73a6f7de07157c785a5297518d90ffc3b0e520946a79c57fea4",
+      "bytes": 7246
+    }
+  },
+  "events": [
+    {
+      "event": "unilateral_closure_paused",
+      "source_step": 47148,
+      "sim_time_s": 94.29599999996164,
+      "event_wall_ns": 15829120540413,
+      "scope": "CARTON_FIRST_CONTACT_INSPECTION_V1",
+      "source_path": "raw/contact_attempt_001/decisions/stop_receipts.jsonl"
+    },
+    {
+      "event": "r0_contact_confirmed",
+      "source_step": 47153,
+      "sim_time_s": 94.30599999996161,
+      "event_wall_ns": 15829132435142,
+      "scope": "CARTON_FIRST_CONTACT_INSPECTION_V1",
+      "source_path": "raw/contact_attempt_001/decisions/stop_receipts.jsonl"
+    },
+    {
+      "event": "stop_request_origin",
+      "source_step": 47153,
+      "sim_time_s": 94.30599999996161,
+      "event_wall_ns": 15829132462665,
+      "scope": "CARTON_FIRST_CONTACT_INSPECTION_V1",
+      "source_path": "raw/contact_attempt_001/decisions/stop_receipts.jsonl"
+    },
+    {
+      "event": "stop_sent",
+      "source_step": 47153,
+      "sim_time_s": 94.30599999996161,
+      "event_wall_ns": 15829132493086,
+      "scope": "CARTON_FIRST_CONTACT_INSPECTION_V1",
+      "source_path": "raw/contact_attempt_001/decisions/stop_receipts.jsonl"
+    },
+    {
+      "event": "stop_received",
+      "source_step": 47153,
+      "sim_time_s": 94.30599999996161,
+      "event_wall_ns": 15829132516796,
+      "scope": "CARTON_FIRST_CONTACT_INSPECTION_V1",
+      "source_path": "raw/contact_attempt_001/decisions/stop_receipts.jsonl"
+    },
+    {
+      "event": "stop_adjudicated",
+      "source_step": 47153,
+      "sim_time_s": 94.30599999996161,
+      "event_wall_ns": 15829132543081,
+      "scope": "CARTON_FIRST_CONTACT_INSPECTION_V1",
+      "source_path": "raw/contact_attempt_001/decisions/stop_receipts.jsonl"
+    },
+    {
+      "event": "hold_reference_selected",
+      "source_step": 47153,
+      "sim_time_s": 94.30599999996161,
+      "event_wall_ns": 15829132902659,
+      "scope": "CARTON_FIRST_CONTACT_INSPECTION_V1",
+      "source_path": "raw/contact_attempt_001/decisions/stop_receipts.jsonl"
+    },
+    {
+      "event": "hold_reference_written",
+      "source_step": 47153,
+      "sim_time_s": 94.30599999996161,
+      "event_wall_ns": 15829133040506,
+      "scope": "CARTON_FIRST_CONTACT_INSPECTION_V1",
+      "source_path": "raw/contact_attempt_001/decisions/stop_receipts.jsonl"
+    },
+    {
+      "event": "hold_feedback_confirmed",
+      "source_step": 47154,
+      "sim_time_s": 94.30799999996161,
+      "event_wall_ns": 15829135021985,
+      "scope": "CARTON_FIRST_CONTACT_INSPECTION_V1",
+      "source_path": "raw/contact_attempt_001/decisions/stop_receipts.jsonl"
+    },
+    {
+      "event": "physical_stop_confirmed",
+      "source_step": 47329,
+      "sim_time_s": 94.6579999999608,
+      "event_wall_ns": 15831418495571,
+      "scope": "CARTON_FIRST_CONTACT_INSPECTION_V1",
+      "source_path": "raw/contact_attempt_001/decisions/stop_receipts.jsonl"
+    },
+    {
+      "event": "stopped_observation_terminal",
+      "source_step": 47579,
+      "sim_time_s": 95.15799999995963,
+      "event_wall_ns": 15834152547083,
+      "scope": "CARTON_FIRST_CONTACT_INSPECTION_V1",
+      "source_path": "raw/contact_attempt_001/decisions/stop_receipts.jsonl"
+    }
+  ],
+  "field_map": {
+    "source_group_id": "SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877_physical_source_01",
+    "trial_id": "SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877_formal",
+    "source_step": "source_step; Gx round_step",
+    "simulation_time": "sim_time_s",
+    "monotonic_time": "monotonic_ns in source producer process; no cross-process arithmetic",
+    "reference_index": "reference_index (-1 missing)",
+    "q_reference": "ctrl[:,:6]",
+    "q_actual": "q_actual[:,:6]",
+    "q_error": "e8[:,:6]",
+    "dq_reference": "v_ref[:,:6] one-sided finite difference",
+    "dq_actual": "v_actual[:,:6]",
+    "dq_error": "v_error[:,:6]",
+    "left_finger_reference": "ctrl[:,6]",
+    "right_finger_reference": "ctrl[:,7]",
+    "left_finger_actual": "q_actual[:,6]",
+    "right_finger_actual": "q_actual[:,7]",
+    "left_finger_error": "e8[:,6]",
+    "right_finger_error": "e8[:,7]",
+    "controller_output": "controller_output=8 actually written position references, no separate torque request recorded",
+    "actuator_force": "actuator_force[:,0:8], N m or N",
+    "collision_pair": "collision_pair observed contact bodies only; separated by |",
+    "clearance": "clearance_m=NaN: native all-pair positive dynamic distance unobserved; signed distance only on recorded contact pairs in min_reported_robot_contact_dist_m",
+    "stop_request": "tri-state event pulse -1 unavailable / 0 no event this step / 1 recorded",
+    "stop_received": "same",
+    "reference_frozen": "actual hold_reference_written event; scope may be fingers only",
+    "motion_stopped": "recorded physical_stop_confirmed event; not universally verified eight-axis stop",
+    "validity": "finite q actual, ctrl, velocities; per-field presence inspected independently"
+  },
+  "recorded_ref_index_rows": 46700,
+  "recorded_full_clearance_rows": 0,
+  "written_reference_vs_offline_ref": "direct from step measurement; no future interpolation"
+}

@@ -1,0 +1,36 @@
+{
+  "fixture_sha256": "ce53b1a6326d9886cd750e8b2fee37d83b8950b6f57379b6db817f72080fbd53",
+  "fixture_src": {
+    "fixture_gate.c": "b6b9907bf396b6b58eb251da261b038496b6646f3d8f257340596afc0a209672",
+    "register_fixture.c": "3e8c55038efc7e30bbd9849b16239fea4149bbdc8619a102525b2a5b70ef80ca"
+  },
+  "sites": {
+    "ready": 4199550,
+    "final_check": 4199561,
+    "begin": 4199215,
+    "end": 4199226,
+    "step_body": 4199123,
+    "step_end": 4199215,
+    "main_data": 4210736,
+    "alloc_call": 4199298,
+    "alloc_return": 4199303,
+    "step_call": 4199392,
+    "step_return": 4199397,
+    "free_call": 4199436,
+    "free_return": 4199441
+  },
+  "needed": "\nDynamic section at offset 0x2d90 contains 26 entries:\n  Tag        Type                         Name/Value\n 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]\n 0x000000000000000c (INIT)               0x401000\n 0x000000000000000d (FINI)               0x401738\n 0x0000000000000019 (INIT_ARRAY)         0x403d80\n 0x000000000000001b (INIT_ARRAYSZ)       8 (bytes)\n 0x000000000000001a (FINI_ARRAY)         0x403d88\n 0x000000000000001c (FINI_ARRAYSZ)       8 (bytes)\n 0x000000006ffffef5 (GNU_HASH)           0x4003a0\n 0x0000000000000005 (STRTAB)             0x400510\n 0x0000000000000006 (SYMTAB)             0x4003c0\n 0x000000000000000a (STRSZ)              175 (bytes)\n 0x000000000000000b (SYMENT)             24 (bytes)\n 0x0000000000000015 (DEBUG)              0x0\n 0x0000000000000003 (PLTGOT)             0x403f80\n 0x0000000000000002 (PLTRELSZ)           264 (bytes)\n 0x0000000000000014 (PLTREL)             RELA\n 0x0000000000000017 (JMPREL)             0x400660\n 0x0000000000000007 (RELA)               0x400630\n 0x0000000000000008 (RELASZ)             48 (bytes)\n 0x0000000000000009 (RELAENT)            24 (bytes)\n 0x000000000000001e (FLAGS)              BIND_NOW\n 0x000000006ffffffb (FLAGS_1)            Flags: NOW\n 0x000000006ffffffe (VERNEED)            0x4005e0\n 0x000000006fffffff (VERNEEDNUM)         1\n 0x000000006ffffff0 (VERSYM)             0x4005c0\n 0x0000000000000000 (NULL)               0x0\n",
+  "imports": "                 w __gmon_start__\n                 U __isoc99_fscanf\n                 U __libc_start_main\n                 U __stack_chk_fail\n                 U _exit\n                 U clock_gettime\n                 U close\n                 U fclose\n                 U fdopen\n                 U getenv\n                 U getpid\n                 U open\n                 U strcmp\n",
+  "compiler_sha256": "6cb2d84ccd9fd3485d4e47ba032e626be65692601c38fad46866a6b565f3100f",
+  "flags": [
+    "-std=c11",
+    "-fno-inline",
+    "-fno-omit-frame-pointer",
+    "-g",
+    "-O0",
+    "-fno-pie",
+    "-Wall",
+    "-Wextra",
+    "-Werror"
+  ]
+}

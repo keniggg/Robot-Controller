@@ -1,0 +1,43 @@
+{
+  "status": "OBSERVATION_ONLY_FIXED_PROPAGATIONS_SEALED",
+  "source_versions": {
+    "original_contact": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508",
+    "independent_quality03": "SIM-VT-QUALITY-03_20261121T081244Z_ccee2e"
+  },
+  "records": 2026,
+  "observed_exposures": 1013,
+  "same_output_recurrence_reconstructed": true,
+  "runtime": {
+    "opencv": "4.13.0",
+    "numpy": "1.24.4"
+  },
+  "exact_affines_same_in_overlapping_quality03_audit_windows": 206,
+  "quality03_window_flow_sha256": "cf96277187867713f285cd27a1b51bbdffe6f6cefc0abee8d13fcb8bcd45373b",
+  "original_trace_receipt_sha256": "6d95d93c87488a1333c75f2d914208a522364783e53f428accb370010f2823e0",
+  "counts": {
+    "V1_scope_FIXED_H_NO_HISTORY_CLIP_OR_ACTIVE_V2_REMOVALS": 595,
+    "V2_scope_FIXED_H_NO_HISTORY_CLIP_OR_ACTIVE_V2_REMOVALS": 494,
+    "validated_unchanged_original_recurrence_V1": 849,
+    "validated_unchanged_original_recurrence_V2": 849,
+    "V2_scope_V2_FIXED_H_WITH_ARCHIVED_SUPPORT_AND_POSTPROCESS_HISTORY_COUPLING": 506,
+    "V1_scope_FIXED_H_HISTORY_CLIP_POSSIBLE": 418,
+    "V2_scope_FIXED_H_HISTORY_CLIP_POSSIBLE": 13
+  },
+  "scoring_labels_loaded": false,
+  "new_yolo_calls": 0,
+  "new_renders": 0,
+  "new_physical_steps": 0,
+  "notes": [
+    "All transforms reconstructed with original reference masks and accepted observation sequence. Neither variant influences estimation or performs quality gates.",
+    "Mask transfer uses frozen OpenCV INTER_NEAREST, forward source-to-destination transform, BORDER_CONSTANT zero; homogeneous float64 composition is H_reference_to_current times C_anchor_to_reference.",
+    "V2 uses the original dense projected support and the original current valid-depth raster prior to intersecting the proposal. Changing the latent anchor support can change pruning history. Rows with any V2 removal since the detector anchor are flagged as mixed.",
+    "Historical clipping is a conservative flag from transformed half-pixel support footprints of both original recurrence support and the float-anchor trajectory. Reentered anchor footprints are a projection diagnostic, not new observed target pixels.",
+    "Local f789→815 comparison sets a diagnostic start at the previously archived track raster, independent of detector reseed. Margin 32 pixels is a fixed analysis aperture. No actual state is reinitialized at f789."
+  ],
+  "outputs": {
+    "predictions/fixed/fixed_transform_unscored.jsonl": "39e24f1a916351f176c4a9050d5e775aa1c3ce95be7a0ce7846ac377f3edd2a7",
+    "predictions/fixed/fixed_transform_masks.npz": "55f369a20963a7a0e3022558d9239ec1b8b8b5a3a7af9460a56332766e0fae5a",
+    "results/fixed_transform_local_790_815.csv": "dbe339ed8ee488709f1d0125c8f1c0c3aa266dd58fed18a4dbc4df295639ffd6",
+    "predictions/fixed/fixed_transform_local_masks.npz": "0fcf14eb4ab6d7f4fd9ba563080737a238eed869ba2106dbbcfd2f1493e0c59d"
+  }
+}

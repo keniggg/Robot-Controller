@@ -1,0 +1,47 @@
+{
+  "contact": {
+    "relative_to_versions_root": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508",
+    "sha256sums_sha256": "f4e859ac00b0f461024c7b25371d6012842281253e4abc1094142d7609e35e1d",
+    "dependency_scope": "external data only used at referenced paths",
+    "parent_zip_path": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508/handoff/Windows_手动交接_SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508.zip",
+    "parent_zip_sha256": "ad0483708a7840978bd86a5f0c91a1dabdb49a9a89e9ba2f377d5d987a430ff2",
+    "parent_zip_bytes": 787841772
+  },
+  "trajectory": {
+    "relative_to_versions_root": "SIM-VT-QUALITY-TRAJ-01_20261121T044849Z_8ea49b",
+    "sha256sums_sha256": "3345fa4ffad6f601bdc5d39db55a3360218b7380e9fb577c0742deba06efa930",
+    "dependency_scope": "external data only used at referenced paths",
+    "parent_zip_path": "SIM-VT-QUALITY-TRAJ-01_20261121T044849Z_8ea49b/handoff/Windows_手动交接_SIM-VT-QUALITY-TRAJ-01_20261121T044849Z_8ea49b.zip",
+    "parent_zip_sha256": "ec13dfe67bb65dd3a593a0e724a8f69204480add68b08b4931d9e74409f7e808",
+    "parent_zip_bytes": 354365153
+  },
+  "tracking": {
+    "relative_to_versions_root": "SIM-VT-TRACK-01_20261119T072254Z_4f4936",
+    "sha256sums_sha256": "351be8339fd68595b9c4cf97cfbc3b9925b918e162829f95a95abbde8acddc0b",
+    "dependency_scope": "external data only used at referenced paths"
+  },
+  "quality": {
+    "relative_to_versions_root": "SIM-VT-QUALITY-02_20261119T075330Z_005cda",
+    "sha256sums_sha256": "49acf879ec9d5edf68a7712eeafe4377f9d4d2f0323be75d43479312736abdd3",
+    "dependency_scope": "external data only used at referenced paths"
+  },
+  "rgbd_ancestor": {
+    "relative_to_versions_root": "SIM-E02-B_20261118T082354Z_1ba6ab",
+    "sha256sums_sha256": "a2d7bfa99d734f2807e22350fdb5077ec110cbde41af704d92f448f50224ed05",
+    "dependency_scope": "external data only used at referenced paths"
+  },
+  "quality03": {
+    "relative_to_versions_root": "SIM-VT-QUALITY-03_20261121T081244Z_ccee2e",
+    "sha256sums_sha256": "01f2e605d394adb4108d13391b7f7463de706b0d528ae4484e8e4a6a5ce197ef",
+    "parent_zip_path": "SIM-VT-QUALITY-03_20261121T081244Z_ccee2e/handoff/Windows_手动交接_SIM-VT-QUALITY-03_20261121T081244Z_ccee2e.zip",
+    "parent_zip_sha256": "2f0daceb07e31fe42dd74477638dc54651827f4a9f8e4a44701f2e26945be9bf",
+    "parent_zip_bytes": 7755625
+  },
+  "mask_prop": {
+    "relative_to_versions_root": "SIM-VT-MASK-PROP-01_20261121T092955Z_b150a4",
+    "sha256sums_sha256": "7e96b798252f6dc4596b6892aefced1e9c77098a40b3c6f76f5e2f2b61d3fd38",
+    "parent_zip_path": "SIM-VT-MASK-PROP-01_20261121T092955Z_b150a4/handoff/Windows_手动交接_SIM-VT-MASK-PROP-01_20261121T092955Z_b150a4.zip",
+    "parent_zip_sha256": "ec894a994a566408d4aec878ec25e4fc33386446e409dadb3f7acc8a5ff2ca79",
+    "parent_zip_bytes": 16617123
+  }
+}

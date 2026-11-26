@@ -1,0 +1,101 @@
+--- /home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/.runtime/simulation_resume_r1017/staging_resume_r1578/observer32_validation/check_observer32.py
++++ /home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/.runtime/simulation_resume_r1017/staging_resume_r1618/observer32_validation_r1631/check_observer32.py
+@@ -1,7 +1,7 @@
+ """Prepared-only observer32 launcher; default plan never executes tests.
+ 
+ Run requires a future, explicitly bound, single-factor source/record application.
+-The currently running source1562/observer8 is rejected. No source is applied here.
++The current source1621/observer8 is rejected. No source is applied here.
+ """
+ import argparse
+ from concurrent.futures import ThreadPoolExecutor
+@@ -16,7 +16,14 @@
+ W = Path('/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade')
+ D = Path(__file__).resolve().parent
+ C = Path('/home/zhuyupei/ssd_data/实验记录/Robot-Controller/maintenance/simulation_supplement_completion_20261109T041430Z')
+-BASE = C / 'source_manifest_r1562.json'
++BASE = C / 'source_manifest_r1621.json'
++BASE_SHA = '69c45caeadb28d2c6f42e08c098932fd8bb7774c88549d0ac6f1de1eb3eeca12'
++CLOSED_PRIOR = C / 'runtime_review_r1629/results.json'
++CLOSED_PRIOR_SHA = '931645b6b936fe9c025eb98e100181e5c24d159f6b737d07bfd82d34c702995c'
++CONTINUATION = C / 'continue_r1618/authorization.json'
++CONTINUATION_SHA = '7edae67752108516cd72a34f961ce541bd737a5ca09f3121ba2a6297f8f3b8a1'
++MIN_SSD_AVAILABLE_BYTES = 6 * 1024**3
++OFFLINE_FLOOR_BYTES = 11 * 1024**3 // 2
+ TARGET = W / 'simulation_validation/arrival_input_capture.py'
+ CANDIDATE = W / '.runtime/simulation_resume_r1017/staging_resume_r1539/observer/arrival_input_capture_slots32.py'
+ sys.path.insert(0, str(W))
+@@ -61,7 +68,9 @@
+     current = read(manifest_ref); previous = read(reference(BASE)); source_plan = read(source_plan_ref)
+     continuation = read(continuation_ref)
+     assert manifest_ref != reference(BASE)
+-    assert reference(BASE)['sha256'] == '2c06041f60ee3929c339273933b8458f94bd08c136b1bda12d815ffa1628fbaa'
++    assert reference(BASE)['sha256'] == BASE_SHA
++    assert continuation_ref == dict(path=str(CONTINUATION), sha256=CONTINUATION_SHA)
++    assert source_plan['continuation'] == continuation_ref
+     assert source_plan['previous_manifest'] == reference(BASE) and source_plan['source_manifest'] == manifest_ref
+     assert source_plan['changed_sources'] == [str(TARGET)]
+     new_record_ref = current['arrival_input_capture_record']; old_record_ref = previous['arrival_input_capture_record']
+@@ -77,13 +86,16 @@
+     assert reference(TARGET)['sha256'] == reference(CANDIDATE)['sha256']
+     assert all(reference(p)['sha256'] == h for p, h in current['canonical_source_sha256'].items())
+     control = read(reference(C / 'checkpoint/PAUSED.json'))
+-    assert control['user_paused'] is False and control['continuation'] == continuation_ref
++    assert control['user_paused'] is False
+     assert control['resume'] == reference(C / 'resume_r1513/authorization.json')
+-    assert continuation['existing_resume'] == control['resume']
++    assert continuation['pause_control'] == reference(C / 'checkpoint/PAUSED.json')
++    assert continuation['hardware'] is False and continuation['lift_tested'] is False
+     assert control.get('new_user_deadline') is None and control.get('timed_pause_request') is None
+     # Root selects/applies the independent future source only after the current task closes.
++    assert source_plan['closed_prior_task'] == dict(path=str(CLOSED_PRIOR), sha256=CLOSED_PRIOR_SHA)
+     prior_task = read(source_plan['closed_prior_task'])
+     assert prior_task['source_manifest'] == reference(BASE) and prior_task['cleanup_complete'] is True
++    assert prior_task['simulation_phase_success'] is False and prior_task['all32_evidence_checks_passed'] is False
+     replay = read(prep['retained_offline_replay'])
+     assert replay['all_passed'] is True and replay['executed'] == 3
+     assert read(replay['replay'])['candidate'] == reference(CANDIDATE)
+@@ -91,7 +103,11 @@
+     assert out.is_absolute() and out.resolve() == out and out.parent == C and not out.exists()
+     storage, binding = _storage(out, 'ssd')
+     assert binding == continuation['storage_binding'] == expected_record['storage_binding']
+-    assert shutil.disk_usage(C).free > 20 * 1024**3
++    assert source_plan['offline_minimum_available_bytes'] == MIN_SSD_AVAILABLE_BYTES
++    assert source_plan['offline_floor_bytes'] == OFFLINE_FLOOR_BYTES
++    launch_available = shutil.disk_usage(C).free
++    assert launch_available >= MIN_SSD_AVAILABLE_BYTES, 'offline83 admission requires at least6GiB'
++    assert source_plan['full_task_authorized'] is False
+     res = resources()
+     assert set(range(4, 12)) <= set(res['affinity']) and res['cpu_quota_us'] == '-1'
+     assert res['memory']['MemAvailable'] > 4 * 1024**3
+@@ -112,6 +128,9 @@
+         test_source_manifest=reference(off), resources=res, maximum_workers=workers, cpus=list(range(4, 12)),
+         worker_policy='four independent files share selected eight-CPU budget; CPUs0..3 reserved; BLAS1; reduce under measured pressure',
+         per_entry_timeout_sec=120., collect_before_execution=True, storage_binding=binding,
++        launch_available_bytes=launch_available, offline_minimum_available_bytes=MIN_SSD_AVAILABLE_BYTES,
++        offline_floor_bytes=OFFLINE_FLOOR_BYTES, space_limit_scope='offline83 only; not a full-task budget',
++        observed_control=continuation['pause_control'], closed_prior_task=source_plan['closed_prior_task'],
+         retained_offline_replay=prep['retained_offline_replay'], offline_replay_reexecuted=False,
+         retained_node_pipe=prep['retained_node_pipe'], node_pipe_reexecuted=False,
+         automatic_retry=False, physical_steps=0, hardware_connected=False))
+@@ -144,6 +163,9 @@
+         row = dict(name=job['name'], expected_count=job['count'], collected=0, executed=0,
+             failures=0, errors=0, skipped=0, passed=False, exact_collected_test_coverage=False)
+         try:
++            assert read(continuation['pause_control'])['user_paused'] is False
++            storage.validate(out, expected=binding)
++            assert shutil.disk_usage(C).free >= MIN_SSD_AVAILABLE_BYTES, 'offline83 phase admission below6GiB'
+             iso = run_isolated(path, off, argv, cpus=list(range(4, 12)), timeout_sec=120.)
+             row['isolation'] = reference(path / 'isolation_result.json')
+             inv = read(reference(path / 'test_inventory.json'))
+@@ -187,7 +209,9 @@
+         result['host_error'] = dict(type=type(exc).__name__, message=str(exc))
+     result['wall_sec'] = time.monotonic() - started
+     result['all_sources_unchanged'] = all(reference(p)['sha256'] == h for p, h in default['canonical_source_sha256'].items())
+-    result['all_passed'] = result['all_passed'] and result['all_sources_unchanged']
++    result['available_bytes_after_checks'] = shutil.disk_usage(C).free
++    result['offline_floor_observed_at_end'] = result['available_bytes_after_checks'] >= OFFLINE_FLOOR_BYTES
++    result['all_passed'] = result['all_passed'] and result['all_sources_unchanged'] and result['offline_floor_observed_at_end']
+     write_new(out / 'results.json', result); storage.validate(out, expected=binding)
+     print(json.dumps({k: result.get(k) for k in ('all_passed', 'collected', 'executed', 'wall_sec', 'host_error')}))
+     return 0 if result['all_passed'] else 2

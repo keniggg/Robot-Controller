@@ -1,0 +1,11 @@
+{
+  "file": "Windows_手动交接_SIM-VT-MASK-PROP-01_20261121T092955Z_b150a4.zip",
+  "bytes": 16617123,
+  "sha256": "ec894a994a566408d4aec878ec25e4fc33386446e409dadb3f7acc8a5ff2ca79",
+  "verified_member_count_including_manifest": 4658,
+  "verified_payload_files": 4657,
+  "manifest_file": "文件清单.csv",
+  "manifest_sha256": "1740e215dd9dcd56f78438b94caf403558745250f67900455994897120dd710c",
+  "payload_bytes": 1532176237,
+  "source_readback_verified": true
+}

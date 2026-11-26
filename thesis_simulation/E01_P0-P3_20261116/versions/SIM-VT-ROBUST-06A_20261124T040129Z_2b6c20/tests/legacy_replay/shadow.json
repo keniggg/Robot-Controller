@@ -1,0 +1,182 @@
+[
+  {
+    "case": "normal_single_commit",
+    "result": "PASS",
+    "receipt": {
+      "model_hash": "c2e4f6d7c16eb34306a412a0b2a035a842cf6f5157fb15730e1181d07724007c",
+      "scene_hash": "bc73d823248d5f0edf23d71af8d9b2578e05cd4ecdd0ca6d7b9e5f85ef35bf0a",
+      "path_hash": "0a81b60e43815a5367aff05cd8fd2c5883bc7f357d9e8811bd610cd4df7152fd",
+      "source_state_hash": "5fcd16c54c7c85ebc2812bce050a260fb0346af8f6eb3b790be800f1216bffad",
+      "trial_id": "shadow-normal_single_commit",
+      "event": "advance",
+      "event_index": 1,
+      "source_step": 1,
+      "sim_time_ns": 2000000,
+      "wall_time_ns": 102000020,
+      "reference_index": 1,
+      "arm_index": 1,
+      "finger_index": 1,
+      "q_reference8": [
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        -0.001,
+        0.001
+      ],
+      "dq_reference8": [
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        -0.5,
+        0.5
+      ],
+      "state": "RUNNING",
+      "stop_latched": false,
+      "stop_id": null,
+      "reference_owner": "eight_axis_software_owner",
+      "action": "SOFTWARE_ONLY"
+    },
+    "last_owner_state": "RUNNING",
+    "replayed_ticket": {
+      "action": "BLOCKED",
+      "reason": "foreign_or_consumed_ticket"
+    },
+    "actuator_target_writes": 0
+  },
+  {
+    "case": "stop_between_prepare_and_commit",
+    "result": "PASS",
+    "receipt": {
+      "model_hash": "c2e4f6d7c16eb34306a412a0b2a035a842cf6f5157fb15730e1181d07724007c",
+      "scene_hash": "bc73d823248d5f0edf23d71af8d9b2578e05cd4ecdd0ca6d7b9e5f85ef35bf0a",
+      "path_hash": "0a81b60e43815a5367aff05cd8fd2c5883bc7f357d9e8811bd610cd4df7152fd",
+      "source_state_hash": "5fcd16c54c7c85ebc2812bce050a260fb0346af8f6eb3b790be800f1216bffad",
+      "trial_id": "shadow-stop_between_prepare_and_commit",
+      "event": "stale_reference",
+      "event_index": 4,
+      "source_step": 1,
+      "sim_time_ns": 2000000,
+      "wall_time_ns": 102000020,
+      "reference_index": 0,
+      "arm_index": 0,
+      "finger_index": 0,
+      "q_reference8": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dq_reference8": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "state": "REFERENCE_FROZEN",
+      "stop_latched": true,
+      "stop_id": "stop",
+      "reference_owner": "eight_axis_software_owner",
+      "action": "STOP",
+      "reason": "writer_fenced",
+      "attempted_producer": "paired"
+    },
+    "last_owner_state": "REFERENCE_FROZEN",
+    "replayed_ticket": {
+      "action": "BLOCKED",
+      "reason": "foreign_or_consumed_ticket"
+    },
+    "actuator_target_writes": 0
+  },
+  {
+    "case": "foreign_ticket",
+    "result": "PASS",
+    "receipt": {
+      "model_hash": "c2e4f6d7c16eb34306a412a0b2a035a842cf6f5157fb15730e1181d07724007c",
+      "scene_hash": "bc73d823248d5f0edf23d71af8d9b2578e05cd4ecdd0ca6d7b9e5f85ef35bf0a",
+      "path_hash": "0a81b60e43815a5367aff05cd8fd2c5883bc7f357d9e8811bd610cd4df7152fd",
+      "source_state_hash": "5fcd16c54c7c85ebc2812bce050a260fb0346af8f6eb3b790be800f1216bffad",
+      "trial_id": "shadow-foreign_ticket",
+      "event": "advance",
+      "event_index": 1,
+      "source_step": 1,
+      "sim_time_ns": 2000000,
+      "wall_time_ns": 102000020,
+      "reference_index": 1,
+      "arm_index": 1,
+      "finger_index": 1,
+      "q_reference8": [
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        -0.001,
+        0.001
+      ],
+      "dq_reference8": [
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        -0.5,
+        0.5
+      ],
+      "state": "RUNNING",
+      "stop_latched": false,
+      "stop_id": null,
+      "reference_owner": "eight_axis_software_owner",
+      "action": "SOFTWARE_ONLY"
+    },
+    "last_owner_state": "RUNNING",
+    "replayed_ticket": {
+      "action": "BLOCKED",
+      "reason": "foreign_or_consumed_ticket"
+    },
+    "actuator_target_writes": 0
+  },
+  {
+    "case": "wrong_trial",
+    "result": "PASS",
+    "receipt": {
+      "action": "BLOCKED",
+      "reason": "superseded_stamp_or_identity"
+    },
+    "last_owner_state": "RUNNING",
+    "replayed_ticket": {
+      "action": "BLOCKED",
+      "reason": "foreign_or_consumed_ticket"
+    },
+    "actuator_target_writes": 0
+  },
+  {
+    "case": "wrong_step",
+    "result": "PASS",
+    "receipt": {
+      "action": "BLOCKED",
+      "reason": "superseded_stamp_or_identity"
+    },
+    "last_owner_state": "RUNNING",
+    "replayed_ticket": {
+      "action": "BLOCKED",
+      "reason": "foreign_or_consumed_ticket"
+    },
+    "actuator_target_writes": 0
+  }
+]

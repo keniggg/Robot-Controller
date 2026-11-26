@@ -1,0 +1,31 @@
+{
+  "kind": "scope",
+  "title": "原件恢复证据的范围",
+  "rows": [
+    [
+      "06A 历史回执",
+      "4 份",
+      "保存摘要，原件大小未知"
+    ],
+    [
+      "06I · Ubuntu SSD",
+      "195,550 个普通文件",
+      "复用封存回执，精确命中 0"
+    ],
+    [
+      "Windows · 指定交接包",
+      "18 个外层 + 3 个嵌套",
+      "9,653 条记录，精确命中 0"
+    ],
+    [
+      "Windows 其余登记位置",
+      "本机不可访问",
+      "未核验，匹配数未知"
+    ]
+  ],
+  "note": "各行分母不同。Ubuntu 与 Windows 间可能存在相同的交接包，不能相加为独立文件数。",
+  "sources": {
+    "historical_mjb_identity.json": "ba6adcc6328f2ad91fadd843ff40460a0763a2ab4cb46987c358db93d790a617",
+    "windows_external_search_receipt.json": "155ac3b2e22acad9afead6806d8fecfc47b569739a7daf13e6bb352a492965d2"
+  }
+}

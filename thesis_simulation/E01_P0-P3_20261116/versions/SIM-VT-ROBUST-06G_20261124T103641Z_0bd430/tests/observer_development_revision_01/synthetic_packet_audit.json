@@ -1,0 +1,125 @@
+{
+  "passed": true,
+  "status": "SOFTWARE_SUBSTITUTE_AUDIT_PASS",
+  "trial_id": "NORMAL",
+  "mode": "SOFTWARE_SUBSTITUTE",
+  "errors": [],
+  "native_first_step_verified": false,
+  "measured_native_calls": 0,
+  "independent_native_event_witness": false,
+  "simulated_calls": 1,
+  "dynamic_braking_verified": false,
+  "state": {
+    "errors": [],
+    "passed": true,
+    "q_actual": [
+      -1.8258121106653962,
+      0.3390097541227267,
+      -0.11351457830353745,
+      -0.010737865515199488,
+      -0.3712233506683252,
+      -0.006135923151542565,
+      -0.024989523904208225,
+      0.024990466630115338
+    ],
+    "v_actual": [
+      9.205282855130769e-18,
+      -1.720503635216966e-17,
+      -5.995880054342973e-17,
+      -5.65893198525274e-18,
+      -9.927393033259489e-18,
+      -1.6447273646932156e-18,
+      3.394795482766624e-17,
+      2.5590752487330688e-17
+    ],
+    "ctrl": [
+      -1.8258121106653962,
+      0.34373035099279525,
+      -0.10683752146212977,
+      -0.010746258104686001,
+      -0.3693631357105486,
+      -0.00611540748881013,
+      -0.02499,
+      0.02499
+    ],
+    "warmstart": [
+      8.60935147461357e-15,
+      -9.067929707534914e-15,
+      -1.279665654571946e-13,
+      -6.213755172398503e-13,
+      2.3959405484347283e-13,
+      3.089969823297372e-13,
+      5.697910471183221e-14,
+      5.0519079154763753e-14
+    ],
+    "warm_delta_vs_archived_center": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "q_minus_reference": [
+      0.0,
+      -0.0047205968700685386,
+      -0.00667705684140768,
+      8.39258948651285e-06,
+      -0.001860214957776607,
+      -2.05156627324345e-05,
+      4.760957917730735e-07,
+      4.666301153394281e-07
+    ],
+    "signed_finger_offset_vs_command_m": [
+      4.760957917730735e-07,
+      4.666301153394281e-07
+    ],
+    "signed_finger_displacement_vs_pre_m": [
+      0.0,
+      0.0
+    ],
+    "sim_time_pre_s": 0.0,
+    "sim_time_post_s": 0.002,
+    "pre_p_squared": 0.0,
+    "post_p_squared": 2.4934243155573066e-24,
+    "post_p_norm": 1.5790580469245918e-12,
+    "successor_upper": 0.03113479698499538,
+    "terminal_radius": 0.03125,
+    "pre_state_sha256": "7a811f8a113bdc2e48ffb45d4c5c3efb1f4433ec09d5525347c81436190971ed",
+    "post_state_sha256": "d1a70bcb29239f09770bb247eec606f24eb81bd29ecf3ed7daf2ba81dad50360",
+    "warm_test": "Eight components included in exact 24D quadratic form; archived warm center is descriptive."
+  },
+  "pre_fcl": {
+    "pair_count": 85,
+    "minimum_m": 0.10490000077442663,
+    "closest": [
+      "Link1",
+      "fixed_base_mount_geom"
+    ]
+  },
+  "post_fcl": {
+    "pair_count": 85,
+    "minimum_m": 0.10490000077442663,
+    "closest": [
+      "Link1",
+      "fixed_base_mount_geom"
+    ]
+  },
+  "journal_event_count": 22,
+  "freeze_sha256": "5848e7b02202d76f9d3acd95696a55d009919b4c9067abcab8f8a631e8d90833",
+  "final_receipt_sha256": "3cf106ad287e819a775b9ccde192a54e39b0c263d09b13e71b3417d272b5dd4a",
+  "frozen_reference": [
+    -1.8258121106653962,
+    0.34373035099279525,
+    -0.10683752146212977,
+    -0.010746258104686001,
+    -0.3693631357105486,
+    -0.00611540748881013,
+    -0.02499,
+    0.02499
+  ],
+  "stop_latched": true,
+  "hold_dwell_receipt_in_one_step": false
+}

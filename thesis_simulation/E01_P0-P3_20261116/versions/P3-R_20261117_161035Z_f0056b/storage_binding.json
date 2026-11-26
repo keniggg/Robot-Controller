@@ -1,0 +1,17 @@
+{
+  "backend": "ssd",
+  "root": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b",
+  "mount": {
+    "target": "/home/zhuyupei/ssd_data",
+    "source": "/dev/sdb1",
+    "fstype": "ext4",
+    "uuid": "32eb02e3-31f1-42c4-9b1a-6af81f5751e3",
+    "options": "rw,relatime"
+  },
+  "available_bytes": 26005106688,
+  "purpose": "P3-R finite real MuJoCo stepping and observation-chain acceptance; no hardware/formal E01",
+  "upload_enabled": false,
+  "delete_enabled": false,
+  "archive_policy": "local_only",
+  "created_at_utc": "2026-11-17T16:10:35.805231+00:00"
+}

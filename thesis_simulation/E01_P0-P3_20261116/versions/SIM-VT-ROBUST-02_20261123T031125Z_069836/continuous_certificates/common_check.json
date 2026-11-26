@@ -1,0 +1,87 @@
+{
+  "parent": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-01_20261122T120214Z_b6197c",
+  "numerical_reserve_m": 1e-08,
+  "radii_m": [
+    0.7714111439213568,
+    0.7285411147634474,
+    0.5037330469277934,
+    0.4051102701467678,
+    0.28236017849710754,
+    0.22492991643954768
+  ],
+  "axis_order": [
+    "world",
+    "self",
+    "Link7_table",
+    "Link7_carton",
+    "Link8_table",
+    "Link8_carton"
+  ],
+  "prefix_end_and_new_move_start_s": 63.362,
+  "source_moveB_span_indices": [
+    31681,
+    36090
+  ],
+  "B_hold_includes_final_row": true,
+  "disjoint_error_cells": 16,
+  "undecided_common_time_slices": 0,
+  "halfstep_direction": "both directions to nearest sample within unchanged trajectory; boundary hold remains constant to new A-to-B start and B final state",
+  "errors": [
+    {
+      "set": "joint_box",
+      "max_readback_difference_m": 2.7755575615628914e-17,
+      "rows": 32348,
+      "component_min_m": [
+        0.0012391232903077192,
+        0.07667224412724798,
+        0.003331666867364629,
+        0.004745643591678202,
+        0.0012391232903077192,
+        0.002413941332759456
+      ],
+      "observed_mechanical_clearance": false
+    },
+    {
+      "set": "corners",
+      "max_readback_difference_m": 2.7755575615628914e-17,
+      "rows": 32348,
+      "component_min_m": [
+        0.0030671192564639296,
+        0.07667224412724798,
+        0.0052653904342992875,
+        0.004745643591678202,
+        0.0030671192564639296,
+        0.004202737735776273
+      ],
+      "observed_mechanical_clearance": false
+    },
+    {
+      "set": "single",
+      "max_readback_difference_m": 2.7755575615628914e-17,
+      "rows": 32348,
+      "component_min_m": [
+        0.00566552171826452,
+        0.0923146303405682,
+        0.007313430747288291,
+        0.009353640275685516,
+        0.00566552171826452,
+        0.006640118301496129
+      ],
+      "observed_mechanical_clearance": false
+    },
+    {
+      "set": "empirical",
+      "max_readback_difference_m": 2.7755575615628914e-17,
+      "rows": 32348,
+      "component_min_m": [
+        0.0032362450079650986,
+        0.08074674980119095,
+        0.005250632648804102,
+        0.006782896428649687,
+        0.0032362450079650986,
+        0.0049542223501358555
+      ],
+      "observed_mechanical_clearance": false
+    }
+  ]
+}

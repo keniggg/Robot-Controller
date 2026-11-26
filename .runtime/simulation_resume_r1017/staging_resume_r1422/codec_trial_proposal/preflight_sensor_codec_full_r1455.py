@@ -1,0 +1,38 @@
+"""Pure-read structure/custody preflight; never configure a task or run main."""
+import argparse,ast,hashlib,importlib.util,json,sys
+from pathlib import Path
+
+def predicates(raw):
+    return {n.args[0].value:ast.dump(n.args[1],include_attributes=False) for n in ast.walk(ast.parse(raw))
+        if isinstance(n,ast.Call) and isinstance(n.func,ast.Name) and n.func.id=='check' and len(n.args)>1
+        and isinstance(n.args[0],ast.Constant) and isinstance(n.args[0].value,str)}
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--reviewer',type=Path,required=True)
+    p.add_argument('--expected-sha256',required=True);a=p.parse_args();path=a.reviewer.resolve(strict=True)
+    raw=path.read_bytes();assert hashlib.sha256(raw).hexdigest()==a.expected_sha256
+    sys.path.insert(0,str(path.parent));spec=importlib.util.spec_from_file_location('codec_trial_readonly_preflight',path)
+    module=importlib.util.module_from_spec(spec);sys.modules[spec.name]=module;spec.loader.exec_module(module)
+    actual_original=module.C/'runtime_review_r1395/reviewer.py'
+    old=predicates(actual_original.read_bytes());new=predicates(raw)
+    assert len(old)==29 and len(new)==30 and all(new[name]==value for name,value in old.items())
+    _,record_ref,_,binding=module.production_candidate_binding()
+    lineage=module.finger_source_lineage();loader=module.verify_loader_checks(binding)
+    from codec_trial_support_r1450 import checks_evidence,benchmark_evidence,read,BENCHMARK
+    checks=checks_evidence();benchmark=benchmark_evidence(read(module.reference(BENCHMARK)))
+    gate_error=None;prerequisites=None
+    try:prerequisites=module.codec_prerequisites()
+    except ValueError as exc:gate_error=str(exc)
+    resume=module.verify_resume_request()
+    print(json.dumps(dict(structural_preflight_success=True,reviewer=module.reference(path),
+        prior_actual_review_source=module.reference(actual_original),retained_29_predicates_exact=True,
+        total_predicates=30,source_transition_count=len(lineage['transitions']),
+        ordinary_candidate_record=record_ref,retained_loader_checks=loader['summary'],
+        retained_loader_execution_source=module.reference(module.RETAINED_COMMON_SOURCE),
+        checks=checks,benchmark=benchmark,prerequisites=prerequisites,resume=resume,
+        prerequisite_gate_passed=gate_error is None,prerequisite_gate_error=gate_error,
+        configure_or_main_executed=False,services_controlled=False,physics_started=False,
+        full_task_passed_claimed=False),ensure_ascii=False))
+    if gate_error is not None:raise SystemExit(2)
+
+if __name__=='__main__':main()

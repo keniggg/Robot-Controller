@@ -1,0 +1,17 @@
+{
+  "scope": "real archived version on the full physical stopping horizon",
+  "findings": [
+    "stability_certificate",
+    "warmstart_outside_or_unknown",
+    "defect_budget",
+    "reachable_geometry",
+    "terminal_invariance",
+    "finite_settling_and_hold",
+    "physical_policy",
+    "complete_prefixes",
+    "wall_deadline"
+  ],
+  "result": "BLOCKED",
+  "execution_authorized": false,
+  "issued_steps": 0
+}

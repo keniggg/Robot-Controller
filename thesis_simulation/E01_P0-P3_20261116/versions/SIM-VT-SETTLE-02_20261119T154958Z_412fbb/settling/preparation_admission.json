@@ -1,0 +1,9 @@
+{
+  "decision": "SETTLING_BLOCKED",
+  "source": "configs/staged_settling_protocol.json",
+  "report": "evaluation/acceptance.json",
+  "receipt": "runs/execution_receipt.json",
+  "qualified_initial_state": null,
+  "run_artifact": null,
+  "reason": "运行前没有可独立验证的有限工作台瞬态安全包络。"
+}

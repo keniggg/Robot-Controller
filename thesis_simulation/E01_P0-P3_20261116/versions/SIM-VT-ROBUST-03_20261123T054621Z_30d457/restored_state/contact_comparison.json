@@ -1,0 +1,223 @@
+{
+  "historical_source_step": 128,
+  "historical_all": [
+    {
+      "body1": "diagnostic_target",
+      "body2": "detected_support",
+      "geom1": 21,
+      "geom2": 23,
+      "distance_m": -0.00018211444025074573,
+      "position_m": [
+        -0.07144851241996912,
+        -0.3794215114368749,
+        -0.00018211444025074616
+      ],
+      "normal_contact_frame": [
+        -0.0,
+        -0.0,
+        -1.0
+      ],
+      "force_torque_contact_frame": [
+        0.012874643783311756,
+        -5.204170427930421e-19,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "normal_force_n": 0.012874643783311756,
+      "target_support": true,
+      "target_finger": false
+    },
+    {
+      "body1": "diagnostic_target",
+      "body2": "detected_support",
+      "geom1": 21,
+      "geom2": 23,
+      "distance_m": -0.0001821144402507457,
+      "position_m": [
+        -0.1253802153644798,
+        -0.3225186871000719,
+        -0.00018211444025074616
+      ],
+      "normal_contact_frame": [
+        -0.0,
+        -0.0,
+        -1.0
+      ],
+      "force_torque_contact_frame": [
+        0.012874643783311768,
+        5.204170427930421e-19,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "normal_force_n": 0.012874643783311768,
+      "target_support": true,
+      "target_finger": false
+    },
+    {
+      "body1": "diagnostic_target",
+      "body2": "detected_support",
+      "geom1": 21,
+      "geom2": 23,
+      "distance_m": -0.0001821144402507446,
+      "position_m": [
+        -0.0901088646355202,
+        -0.39710753289992806,
+        -0.00018211444025074616
+      ],
+      "normal_contact_frame": [
+        -0.0,
+        -0.0,
+        -1.0
+      ],
+      "force_torque_contact_frame": [
+        0.01287464378331174,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "normal_force_n": 0.01287464378331174,
+      "target_support": true,
+      "target_finger": false
+    },
+    {
+      "body1": "diagnostic_target",
+      "body2": "detected_support",
+      "geom1": 21,
+      "geom2": 23,
+      "distance_m": -0.00018211444025074456,
+      "position_m": [
+        -0.14404056758003086,
+        -0.3402047085631251,
+        -0.00018211444025074616
+      ],
+      "normal_contact_frame": [
+        -0.0,
+        -0.0,
+        -1.0
+      ],
+      "force_torque_contact_frame": [
+        0.012874643783311749,
+        0.0,
+        5.204170427930421e-19,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "normal_force_n": 0.012874643783311749,
+      "target_support": true,
+      "target_finger": false
+    }
+  ],
+  "current": [
+    {
+      "geom1": 21,
+      "geom2": 23,
+      "geom_names": [
+        "target_obb",
+        "carton_work_support_geom"
+      ],
+      "bodies": [
+        "diagnostic_target",
+        "detected_support"
+      ],
+      "signed_dist_m": -0.00018211444025074573,
+      "position_m": [
+        -0.07144851241996912,
+        -0.3794215114368749,
+        -0.00018211444025074616
+      ],
+      "normal_world_geom1_to_geom2": [
+        -0.0,
+        -0.0,
+        -1.0
+      ],
+      "efc_address": 1,
+      "diagnostic_only_normal_force_n": 0.012874643783312495
+    },
+    {
+      "geom1": 21,
+      "geom2": 23,
+      "geom_names": [
+        "target_obb",
+        "carton_work_support_geom"
+      ],
+      "bodies": [
+        "diagnostic_target",
+        "detected_support"
+      ],
+      "signed_dist_m": -0.0001821144402507457,
+      "position_m": [
+        -0.1253802153644798,
+        -0.3225186871000719,
+        -0.00018211444025074616
+      ],
+      "normal_world_geom1_to_geom2": [
+        -0.0,
+        -0.0,
+        -1.0
+      ],
+      "efc_address": 5,
+      "diagnostic_only_normal_force_n": 0.012874643783312444
+    },
+    {
+      "geom1": 21,
+      "geom2": 23,
+      "geom_names": [
+        "target_obb",
+        "carton_work_support_geom"
+      ],
+      "bodies": [
+        "diagnostic_target",
+        "detected_support"
+      ],
+      "signed_dist_m": -0.0001821144402507446,
+      "position_m": [
+        -0.0901088646355202,
+        -0.39710753289992806,
+        -0.00018211444025074616
+      ],
+      "normal_world_geom1_to_geom2": [
+        -0.0,
+        -0.0,
+        -1.0
+      ],
+      "efc_address": 9,
+      "diagnostic_only_normal_force_n": 0.012874643783312444
+    },
+    {
+      "geom1": 21,
+      "geom2": 23,
+      "geom_names": [
+        "target_obb",
+        "carton_work_support_geom"
+      ],
+      "bodies": [
+        "diagnostic_target",
+        "detected_support"
+      ],
+      "signed_dist_m": -0.00018211444025074456,
+      "position_m": [
+        -0.14404056758003086,
+        -0.3402047085631251,
+        -0.00018211444025074616
+      ],
+      "normal_world_geom1_to_geom2": [
+        -0.0,
+        -0.0,
+        -1.0
+      ],
+      "efc_address": 13,
+      "diagnostic_only_normal_force_n": 0.012874643783312394
+    }
+  ],
+  "contact_pair_multiset_equal": true,
+  "current_contact_count": 4,
+  "historical_count": 4,
+  "scope": "Source-only forward at zero controls. Constraint force is diagnostic and cannot certify the full historical dynamic state."
+}

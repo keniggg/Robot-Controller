@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "raw_native_states": 16384,
+  "all_probes_referenced": 16384,
+  "tree_nodes_checked": 31470,
+  "terminal_cells": 15815,
+  "each_binary_split_checked": true,
+  "max_abs_q_readback_rad": 0,
+  "max_abs_bound_reconstruction_m": 2.7755575615628914e-17,
+  "non_weaker_all_elements": true,
+  "new_integrations": 0,
+  "files_sha256": {
+    "native_rows.csv.gz": "3894a5ace2c1a785ebb278d0c84be40928a4a4acc7e8c92974333ea1624fb250",
+    "tree.jsonl.gz": "202fb374c948e36edefea8f13a8bdaf1f0dd79c6ce661ee417955e6f974651c9",
+    "terminal_cells.csv.gz": "aafa160f13b82ff876f3eb78af7703bf8ff75fd628ee539ccec72a89c1f52451",
+    "strengthened_common.npz": "a468656405e63ef6c81c9870d491564836d758256ce646b0e405f10dd1c44559",
+    "result.json": "971ef2031cf39efe808523919202e8f90dac6b3af2d95d5eb346a1904d8cbe3f",
+    "isolation_result.json": "f2a75f17b5c4079cf4ec962898f576beca2d8e3dda1c19cfbece4b6e5ec5a3c7"
+  }
+}

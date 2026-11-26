@@ -1,0 +1,1466 @@
+{
+  "rows": [
+    {
+      "aliases": [
+        "B-OP-camera_pitch-925"
+      ],
+      "solved": true,
+      "collision_free_solution": true,
+      "stop": "SOLVED",
+      "timeout_sec": 0.2,
+      "target_source": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/plans/fcl_B_branches/endpoint_B-OP-camera_pitch-925_result.json",
+        "sha256": "18257738a56a7388d962f847652bc77a4e6ec0b1200f226d987a2cbde7699326"
+      },
+      "wall_s": "1.027870944",
+      "translation_error_m": 1.1548047542271947e-08,
+      "rotation_error_deg": 0.0,
+      "native_q_rad": [
+        -1.7983314579750715,
+        -0.7662660614157959,
+        1.3302538365208305,
+        0.2695529716920682,
+        -1.4346839632110349,
+        0.8857319245327344
+      ]
+    },
+    {
+      "aliases": [
+        "B-strict_margin-10"
+      ],
+      "solved": true,
+      "collision_free_solution": true,
+      "stop": "SOLVED",
+      "timeout_sec": 0.2,
+      "target_source": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/plans/fcl_B_branches/endpoint_B-strict_margin-10_result.json",
+        "sha256": "a5cc7d195d51fadb5b83d634ade340318ad351e0eff3117327455f789ae78d9c"
+      },
+      "wall_s": "0.0026145169999999998",
+      "translation_error_m": 1.8962532295862274e-11,
+      "rotation_error_deg": 0.0,
+      "native_q_rad": [
+        -1.8667468629619832,
+        -0.726503929930091,
+        1.141574421807914,
+        0.0207673740359545,
+        -1.085441405610128,
+        1.0073618643456206
+      ]
+    },
+    {
+      "aliases": [
+        "B-OP-compromise-925-0"
+      ],
+      "solved": true,
+      "collision_free_solution": true,
+      "stop": "SOLVED",
+      "timeout_sec": 0.2,
+      "target_source": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/plans/fcl_B_branches/endpoint_B-OP-compromise-925-0_result.json",
+        "sha256": "79a145667e6b08fb67d4bb68f5081d1d952f61bdb8d7587da350fbeca935bfe5"
+      },
+      "wall_s": "0.0023607200000000002",
+      "translation_error_m": 9.632038302262392e-07,
+      "rotation_error_deg": 0.0003401106739569963,
+      "native_q_rad": [
+        -1.8748362937955085,
+        -0.668281061805712,
+        1.1179466650087289,
+        0.18328300842692682,
+        -1.2294079805074534,
+        0.9255513081462768
+      ]
+    },
+    {
+      "aliases": [
+        "B-strict_max-09"
+      ],
+      "solved": true,
+      "collision_free_solution": true,
+      "stop": "SOLVED",
+      "timeout_sec": 0.2,
+      "target_source": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/plans/fcl_B_branches/endpoint_B-strict_max-09_result.json",
+        "sha256": "71b3c08d67e9c2271e47296ee038ab63c43f3f85cc9d44fa2aca8a06bb5dbd74"
+      },
+      "wall_s": "0.0021350739999999998",
+      "translation_error_m": 2.0528048340856945e-11,
+      "rotation_error_deg": 0.0,
+      "native_q_rad": [
+        -1.8672613926526942,
+        -0.7259558728213537,
+        1.1407036527504044,
+        0.022491750053203672,
+        -1.0859835137906468,
+        1.006922517864832
+      ]
+    },
+    {
+      "aliases": [
+        "corrected_A"
+      ],
+      "solved": true,
+      "collision_free_solution": true,
+      "stop": "SOLVED",
+      "timeout_sec": 0.2,
+      "target_source": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/plans/fcl_aux_pairs/endpoint_corrected_A_result.json",
+        "sha256": "5f33e9f342ccef320befaa275a43301ebd10edf789dccb3c91523d215449915e"
+      },
+      "wall_s": "0.001978984",
+      "translation_error_m": 1.2010547131182574e-06,
+      "rotation_error_deg": 0.00013477189529664986,
+      "native_q_rad": [
+        -1.0535127773577153,
+        -1.0924440842279661,
+        1.537639183202503,
+        0.9742653681323455,
+        -1.5516075630334416,
+        1.0086699064603653
+      ]
+    },
+    {
+      "aliases": [
+        "previous_A"
+      ],
+      "solved": true,
+      "collision_free_solution": true,
+      "stop": "SOLVED",
+      "timeout_sec": 0.2,
+      "target_source": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/plans/fcl_aux_pairs/endpoint_previous_A_result.json",
+        "sha256": "742f5fb282a8f76e220879bf6306301cfc4a0878b612055208ded0fab2d049f8"
+      },
+      "wall_s": "0.0021713259999999999",
+      "translation_error_m": 1.2304602737680045e-06,
+      "rotation_error_deg": 0.00013316132146363966,
+      "native_q_rad": [
+        -1.053512761559228,
+        -1.0924439850128376,
+        1.5376390352644869,
+        0.9742652870857557,
+        -1.5536494507740692,
+        1.0086698188470742
+      ]
+    },
+    {
+      "aliases": [
+        "B-OP-camera_pitch-900"
+      ],
+      "solved": true,
+      "collision_free_solution": true,
+      "stop": "SOLVED",
+      "timeout_sec": 0.2,
+      "target_source": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/plans/fcl_batch00/endpoint_B-OP-camera_pitch-900_result.json",
+        "sha256": "89741903aafaef3393b4534b002ee60ddfdd96e73a54b72c5399827e746ad7bd"
+      },
+      "wall_s": "0.0024651719999999998",
+      "translation_error_m": 1.3517406885062488e-08,
+      "rotation_error_deg": 0.0,
+      "native_q_rad": [
+        -1.8007273233905075,
+        -0.7638153788970099,
+        1.3225964492333167,
+        0.26139732462189735,
+        -1.4215788233517221,
+        0.8877758463686836
+      ]
+    },
+    {
+      "aliases": [
+        "B-strict_margin-05"
+      ],
+      "solved": true,
+      "collision_free_solution": true,
+      "stop": "SOLVED",
+      "timeout_sec": 0.2,
+      "target_source": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/plans/fcl_batch00/endpoint_B-strict_margin-05_result.json",
+        "sha256": "6f206d6e7992cb17d5533f6192efcaf75e7ace0e4862cb1d8d7df1de57789f1b"
+      },
+      "wall_s": "0.0021463139999999999",
+      "translation_error_m": 1.8962483099477426e-11,
+      "rotation_error_deg": 0.0,
+      "native_q_rad": [
+        -1.8667468624883348,
+        -0.7265039282074469,
+        1.1415744181438428,
+        0.02076737174386731,
+        -1.0854414060698332,
+        1.0073618589100497
+      ]
+    },
+    {
+      "aliases": [
+        "B-strict_margin-11"
+      ],
+      "solved": true,
+      "collision_free_solution": true,
+      "stop": "SOLVED",
+      "timeout_sec": 0.2,
+      "target_source": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/plans/fcl_batch00/endpoint_B-strict_margin-11_result.json",
+        "sha256": "e4f942db2465b1a87bc89980ea168445d2ae5c9e9ac348ad161557a5739bb041"
+      },
+      "wall_s": "0.0018773310000000001",
+      "translation_error_m": 1.8962526470724136e-11,
+      "rotation_error_deg": 0.0,
+      "native_q_rad": [
+        -1.8667468624393988,
+        -0.7265039280937631,
+        1.141574417953441,
+        0.020767372240375264,
+        -1.085441405290411,
+        1.0073618588970596
+      ]
+    },
+    {
+      "aliases": [
+        "A-J11-J31-ROOT5"
+      ],
+      "solved": false,
+      "collision_free_solution": false,
+      "stop": "NATIVE_KDL_NO_SOLUTION_WITHIN_ORIGINAL_SINGLE_REQUEST",
+      "timeout_sec": 0.2,
+      "target_source": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/plans/fcl_batch00/endpoint_A-J11-J31-ROOT5_result.json",
+        "sha256": "45d87f288c8050ebca237f7e0acfffc4c0d878edfb1cc496fe9a91a634fc038f"
+      },
+      "wall_s": "0.20166325700000001"
+    },
+    {
+      "aliases": [
+        "B-strict_max-02"
+      ],
+      "solved": true,
+      "collision_free_solution": true,
+      "stop": "SOLVED",
+      "timeout_sec": 0.2,
+      "target_source": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/plans/fcl_batch00/endpoint_B-strict_max-02_result.json",
+        "sha256": "03c207cd74863a0d1751b84bc400dc0c4677eebec76d406922656912e0392de0"
+      },
+      "wall_s": "0.0024759560000000001",
+      "translation_error_m": 2.052807475357856e-11,
+      "rotation_error_deg": 0.0,
+      "native_q_rad": [
+        -1.867261391917041,
+        -0.725955870199314,
+        1.140703647496724,
+        0.022491750171721378,
+        -1.0859835097276607,
+        1.0069225104432251
+      ]
+    },
+    {
+      "aliases": [
+        "B-strict-fullwindow-line"
+      ],
+      "solved": true,
+      "collision_free_solution": true,
+      "stop": "SOLVED",
+      "timeout_sec": 0.2,
+      "target_source": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/plans/fcl_batch00/endpoint_B-strict-fullwindow-line_result.json",
+        "sha256": "bc31f9c64048830dd9eaf78200d1365003bbb00cee9fd2e8ca2c52e33fee0805"
+      },
+      "wall_s": "0.0021686040000000002",
+      "translation_error_m": 2.0437374466443812e-11,
+      "rotation_error_deg": 0.0,
+      "native_q_rad": [
+        -1.8672325886670125,
+        -0.7259875893839678,
+        1.1407530555938907,
+        0.022396438693357015,
+        -1.0859533928208651,
+        1.0069466149305701
+      ]
+    },
+    {
+      "aliases": [
+        "B-strict_margin-00"
+      ],
+      "solved": true,
+      "collision_free_solution": true,
+      "stop": "SOLVED",
+      "timeout_sec": 0.2,
+      "target_source": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/plans/fcl_batch00/endpoint_B-strict_margin-00_result.json",
+        "sha256": "a68982c3837d619d73cc1475ba1dd04b37b81f428b2c49be72fccc91b7ee1e81"
+      },
+      "wall_s": "0.002017334",
+      "translation_error_m": 1.8962365735778496e-11,
+      "rotation_error_deg": 0.0,
+      "native_q_rad": [
+        -1.8667468624011105,
+        -0.7265039279595821,
+        1.141574417648918,
+        0.020767371870062695,
+        -1.0854414056042416,
+        1.0073618587496795
+      ]
+    },
+    {
+      "aliases": [
+        "B-strict_max-07"
+      ],
+      "solved": true,
+      "collision_free_solution": true,
+      "stop": "SOLVED",
+      "timeout_sec": 0.2,
+      "target_source": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/plans/fcl_batch00/endpoint_B-strict_max-07_result.json",
+        "sha256": "91bd1f624b0aa96401c39c941fcb3862cb865f950637c31d5c5d490120853e6b"
+      },
+      "wall_s": "0.0022960189999999998",
+      "translation_error_m": 2.0528209149120246e-11,
+      "rotation_error_deg": 0.0,
+      "native_q_rad": [
+        -1.8672613923510089,
+        -0.7259558715742304,
+        1.14070365018246,
+        0.022491749097226926,
+        -1.0859835130307018,
+        1.0069225130247137
+      ]
+    },
+    {
+      "aliases": [
+        "A-J12-J35-ROOT5"
+      ],
+      "solved": true,
+      "collision_free_solution": true,
+      "stop": "SOLVED",
+      "timeout_sec": 0.2,
+      "target_source": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/plans/fcl_batch00/endpoint_A-J12-J35-ROOT5_result.json",
+        "sha256": "63ef6864bd0a8ed881d4a3e95671e9286adfad01396f81ae8604708a151575d1"
+      },
+      "wall_s": "0.002121019",
+      "translation_error_m": 1.7455283609124487e-06,
+      "rotation_error_deg": 0.0005310142639139507,
+      "native_q_rad": [
+        -1.8870461379373318,
+        -0.7316877150770646,
+        1.2246323598282207,
+        0.005248301658187203,
+        -1.054766561396336,
+        1.0112735438477096
+      ]
+    },
+    {
+      "aliases": [
+        "A-J11-J36-ROOT5"
+      ],
+      "solved": false,
+      "collision_free_solution": false,
+      "stop": "NATIVE_KDL_NO_SOLUTION_WITHIN_ORIGINAL_SINGLE_REQUEST",
+      "timeout_sec": 0.2,
+      "target_source": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/plans/fcl_batch00/endpoint_A-J11-J36-ROOT5_result.json",
+        "sha256": "0ec7e6c5a0adf4146cba78aba042d50e0e9b46b8b345dda84da475ef639be62d"
+      },
+      "wall_s": "0.204523555"
+    },
+    {
+      "aliases": [
+        "B-OP-compromise-925-2"
+      ],
+      "solved": true,
+      "collision_free_solution": true,
+      "stop": "SOLVED",
+      "timeout_sec": 0.2,
+      "target_source": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/plans/fcl_batch00/endpoint_B-OP-compromise-925-2_result.json",
+        "sha256": "f36f6e53797e0cdfffc3c36b3a201e23decb79b9934968063f627b77d591f61b"
+      },
+      "wall_s": "0.002186566",
+      "translation_error_m": 9.630124584334772e-07,
+      "rotation_error_deg": 0.00034003994059008085,
+      "native_q_rad": [
+        -1.8748359812944435,
+        -0.6682804765409023,
+        1.117945478296089,
+        0.18328329270108934,
+        -1.2294073466530013,
+        0.9255498566572383
+      ]
+    },
+    {
+      "aliases": [
+        "A-J14-J33-ROOT5"
+      ],
+      "solved": true,
+      "collision_free_solution": true,
+      "stop": "SOLVED",
+      "timeout_sec": 0.2,
+      "target_source": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/plans/fcl_batch01/endpoint_A-J14-J33-ROOT5_result.json",
+        "sha256": "feddc36ad63be73301d7a04c7f488c9c5545f6760b298c3e84c317f46a199343"
+      },
+      "wall_s": "0.0019110959999999999",
+      "translation_error_m": 7.779796102740055e-07,
+      "rotation_error_deg": 0.00017900764827221587,
+      "native_q_rad": [
+        -1.9120471089137934,
+        -0.7316928240269565,
+        1.1996394683826457,
+        0.005242560547630276,
+        -0.977884334836426,
+        1.011280302328993
+      ]
+    },
+    {
+      "aliases": [
+        "B-OP-constant_range-925"
+      ],
+      "solved": true,
+      "collision_free_solution": true,
+      "stop": "SOLVED",
+      "timeout_sec": 0.2,
+      "target_source": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/plans/fcl_batch01/endpoint_B-OP-constant_range-925_result.json",
+        "sha256": "59dc29da5d9e574b118ee9f62fc6b349122c43d07eb2a3bb3c3c61872c3e5c60"
+      },
+      "wall_s": "0.0017553340000000001",
+      "translation_error_m": 5.605200003180689e-09,
+      "rotation_error_deg": 0.0,
+      "native_q_rad": [
+        -1.9726397327298884,
+        -0.590522453534432,
+        1.0006308958143404,
+        0.009842893028306278,
+        -1.0733671424070785,
+        1.1196889393857832
+      ]
+    },
+    {
+      "aliases": [
+        "A-J10-J30-ROOT6"
+      ],
+      "solved": true,
+      "collision_free_solution": true,
+      "stop": "SOLVED",
+      "timeout_sec": 0.2,
+      "target_source": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/plans/fcl_batch01/endpoint_A-J10-J30-ROOT6_result.json",
+        "sha256": "407826c1fa7a660840851d305c589c910b97192572008a2df786b1eb5aa5eab1"
+      },
+      "wall_s": "0.001895561",
+      "translation_error_m": 1.0826436438580532e-11,
+      "rotation_error_deg": 0.0,
+      "native_q_rad": [
+        -1.8620476159743864,
+        -0.7316968509555958,
+        1.1496460039337864,
+        0.00523955214032631,
+        -1.081458256798967,
+        1.0283263254738246
+      ]
+    },
+    {
+      "aliases": [
+        "B-strict_margin-08"
+      ],
+      "solved": true,
+      "collision_free_solution": true,
+      "stop": "SOLVED",
+      "timeout_sec": 0.2,
+      "target_source": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/plans/fcl_batch01/endpoint_B-strict_margin-08_result.json",
+        "sha256": "4bd862022a15132ecaf0375e751db0084fc21ac7f58d74308460452cf3eab06f"
+      },
+      "wall_s": "0.0018580549999999999",
+      "translation_error_m": 1.896249476717283e-11,
+      "rotation_error_deg": 0.0,
+      "native_q_rad": [
+        -1.8667468634691817,
+        -0.7265039315185192,
+        1.141574425020671,
+        0.020767374112961298,
+        -1.0854414075677672,
+        1.0073618671986142
+      ]
+    },
+    {
+      "aliases": [
+        "A-J10-J35-ROOT5"
+      ],
+      "solved": true,
+      "collision_free_solution": true,
+      "stop": "SOLVED",
+      "timeout_sec": 0.2,
+      "target_source": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/plans/fcl_batch01/endpoint_A-J10-J35-ROOT5_result.json",
+        "sha256": "ca57df8823d1d9de57302d8def1c270128b81305f73b5eef316da1606427b259"
+      },
+      "wall_s": "0.001871848",
+      "translation_error_m": 2.373775212039206e-11,
+      "rotation_error_deg": 0.0,
+      "native_q_rad": [
+        -1.8620476160057988,
+        -0.7316968507919612,
+        1.2246460036410416,
+        0.005239552030517069,
+        -1.1183905444072837,
+        1.011284298396701
+      ]
+    },
+    {
+      "aliases": [
+        "A-J11-J32-ROOT5"
+      ],
+      "solved": false,
+      "collision_free_solution": false,
+      "stop": "NATIVE_KDL_NO_SOLUTION_WITHIN_ORIGINAL_SINGLE_REQUEST",
+      "timeout_sec": 0.2,
+      "target_source": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/plans/fcl_batch01/endpoint_A-J11-J32-ROOT5_result.json",
+        "sha256": "fabdb27da1da87824b65ac9925c42745318d35fe92540e8ab1cd036c33be2e7d"
+      },
+      "wall_s": "0.20222479600000001"
+    },
+    {
+      "aliases": [
+        "B-strict_max-11"
+      ],
+      "solved": true,
+      "collision_free_solution": true,
+      "stop": "SOLVED",
+      "timeout_sec": 0.2,
+      "target_source": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/plans/fcl_batch01/endpoint_B-strict_max-11_result.json",
+        "sha256": "cf94efb4377fce9b9b3e6e1dcaed0a7902f7080571b556c7e8a4d692855fd3ee"
+      },
+      "wall_s": "0.0022058009999999999",
+      "translation_error_m": 2.052812120114688e-11,
+      "rotation_error_deg": 0.0,
+      "native_q_rad": [
+        -1.8672613919422891,
+        -0.7259558703560377,
+        1.140703647824537,
+        0.022491750425827062,
+        -1.0859835096929717,
+        1.0069225114553912
+      ]
+    },
+    {
+      "aliases": [
+        "B-OP-compromise-900-0"
+      ],
+      "solved": true,
+      "collision_free_solution": true,
+      "stop": "SOLVED",
+      "timeout_sec": 0.2,
+      "target_source": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/plans/fcl_batch01/endpoint_B-OP-compromise-900-0_result.json",
+        "sha256": "0019863bcf7d898c804aa5ca312d34af581470472bfc6adde9e594fa464b1663"
+      },
+      "wall_s": "0.0022647520000000001",
+      "translation_error_m": 5.6477731441935e-07,
+      "rotation_error_deg": 0.0001795199943142439,
+      "native_q_rad": [
+        -1.8750613642425287,
+        -0.67075508649959,
+        1.1179277559500156,
+        0.17764269023645576,
+        -1.2225208227934186,
+        0.9286083180750505
+      ]
+    },
+    {
+      "aliases": [
+        "A-J12-J31-ROOT5"
+      ],
+      "solved": false,
+      "collision_free_solution": false,
+      "stop": "NATIVE_KDL_NO_SOLUTION_WITHIN_ORIGINAL_SINGLE_REQUEST",
+      "timeout_sec": 0.2,
+      "target_source": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/plans/fcl_batch01/endpoint_A-J12-J31-ROOT5_result.json",
+        "sha256": "aaa6c99b722dbc85203f60bc08dd7f6c082cf2c647d01cea29e0d16320321c71"
+      },
+      "wall_s": "0.201833075"
+    },
+    {
+      "aliases": [
+        "B-strict_margin-03"
+      ],
+      "solved": true,
+      "collision_free_solution": true,
+      "stop": "SOLVED",
+      "timeout_sec": 0.2,
+      "target_source": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/plans/fcl_batch01/endpoint_B-strict_margin-03_result.json",
+        "sha256": "5a8bc19454222c09f007aaa46939dabbb3e01edae75b7f58f01b9e798cc1f4f7"
+      },
+      "wall_s": "0.0024403210000000001",
+      "translation_error_m": 1.8962483099477426e-11,
+      "rotation_error_deg": 0.0,
+      "native_q_rad": [
+        -1.86674686245993,
+        -0.7265039281518598,
+        1.141574418035431,
+        0.020767371841400657,
+        -1.0854414059054673,
+        1.0073618590584776
+      ]
+    },
+    {
+      "aliases": [
+        "A-J10-J32-ROOT6"
+      ],
+      "solved": false,
+      "collision_free_solution": false,
+      "stop": "NATIVE_KDL_NO_SOLUTION_WITHIN_ORIGINAL_SINGLE_REQUEST",
+      "timeout_sec": 0.2,
+      "target_source": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/plans/fcl_batch01/endpoint_A-J10-J32-ROOT6_result.json",
+        "sha256": "4ee4d33aab06f88da6920ce318094dc8a26ebc4377e4e0d4e38b75e3bc7a29ec"
+      },
+      "wall_s": "0.20275729200000001"
+    },
+    {
+      "aliases": [
+        "B-strict_max-05"
+      ],
+      "solved": true,
+      "collision_free_solution": true,
+      "stop": "SOLVED",
+      "timeout_sec": 0.2,
+      "target_source": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/plans/fcl_batch01/endpoint_B-strict_max-05_result.json",
+        "sha256": "897a3a933498f820e5b57b4785083718591f58c04df86767a25fde4933be120c"
+      },
+      "wall_s": "0.0027304870000000002",
+      "translation_error_m": 2.05281476298136e-11,
+      "rotation_error_deg": 0.0,
+      "native_q_rad": [
+        -1.8672613919731105,
+        -0.7259558706543231,
+        1.1407036485535567,
+        0.022491752157200957,
+        -1.085983507995118,
+        1.0069225136373408
+      ]
+    },
+    {
+      "aliases": [
+        "A-J12-J32-ROOT5"
+      ],
+      "solved": false,
+      "collision_free_solution": false,
+      "stop": "NATIVE_KDL_NO_SOLUTION_WITHIN_ORIGINAL_SINGLE_REQUEST",
+      "timeout_sec": 0.2,
+      "target_source": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/plans/fcl_batch02/endpoint_A-J12-J32-ROOT5_result.json",
+        "sha256": "35c50a66fd805f7170e290310e4c0c37e172a08600e1b9acf67ecaa88914786e"
+      },
+      "wall_s": "0.203610975"
+    },
+    {
+      "aliases": [
+        "B-strict_max-12"
+      ],
+      "solved": true,
+      "collision_free_solution": true,
+      "stop": "SOLVED",
+      "timeout_sec": 0.2,
+      "target_source": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/plans/fcl_batch02/endpoint_B-strict_max-12_result.json",
+        "sha256": "5d6808d01ee4daaafa9d7a83e87419e8fbdac4127ee5887fcdca0d07675ef0ee"
+      },
+      "wall_s": "0.00207932",
+      "translation_error_m": 2.0528054686055154e-11,
+      "rotation_error_deg": 0.0,
+      "native_q_rad": [
+        -1.867261392527544,
+        -0.7259558721553927,
+        1.1407036516243898,
+        0.022491752175873507,
+        -1.0859835096683914,
+        1.006922514758521
+      ]
+    },
+    {
+      "aliases": [
+        "A-J11-J33-ROOT5"
+      ],
+      "solved": false,
+      "collision_free_solution": false,
+      "stop": "NATIVE_KDL_NO_SOLUTION_WITHIN_ORIGINAL_SINGLE_REQUEST",
+      "timeout_sec": 0.2,
+      "target_source": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/plans/fcl_batch02/endpoint_A-J11-J33-ROOT5_result.json",
+        "sha256": "762b3b581f36c040101d2988285e09bf530c9679de124261e307bffef27324bc"
+      },
+      "wall_s": "0.204594572"
+    },
+    {
+      "aliases": [
+        "A-J10-J36-ROOT5"
+      ],
+      "solved": false,
+      "collision_free_solution": false,
+      "stop": "NATIVE_KDL_NO_SOLUTION_WITHIN_ORIGINAL_SINGLE_REQUEST",
+      "timeout_sec": 0.2,
+      "target_source": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/plans/fcl_batch02/endpoint_A-J10-J36-ROOT5_result.json",
+        "sha256": "f2638474ab19132473d1962da49256c7d24627c693ba4eab55f31153fe9744eb"
+      },
+      "wall_s": "0.206291104"
+    },
+    {
+      "aliases": [
+        "B-strict_margin-04"
+      ],
+      "solved": true,
+      "collision_free_solution": true,
+      "stop": "SOLVED",
+      "timeout_sec": 0.2,
+      "target_source": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/plans/fcl_batch02/endpoint_B-strict_margin-04_result.json",
+        "sha256": "18be58147f9830152def0e89f842161cc00b1817298c0664e148275a209823c6"
+      },
+      "wall_s": "0.0028261929999999998",
+      "translation_error_m": 1.8962557347573326e-11,
+      "rotation_error_deg": 0.0,
+      "native_q_rad": [
+        -1.8667468630222306,
+        -0.7265039302713265,
+        1.1415744223253097,
+        0.02076737241958743,
+        -1.085441408401471,
+        1.0073618659636365
+      ]
+    },
+    {
+      "aliases": [
+        "A-J12-J30-ROOT5"
+      ],
+      "solved": true,
+      "collision_free_solution": true,
+      "stop": "SOLVED",
+      "timeout_sec": 0.2,
+      "target_source": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/plans/fcl_batch02/endpoint_A-J12-J30-ROOT5_result.json",
+        "sha256": "f0ea2c32fc6b41a8a7d30d77be829c2f81ba4031f8dfd57833f19e228a2df849"
+      },
+      "wall_s": "0.0023594890000000002",
+      "translation_error_m": 9.481008991218757e-07,
+      "rotation_error_deg": 0.0002658350075809617,
+      "native_q_rad": [
+        -1.8870468220536891,
+        -0.7316921578432872,
+        1.1496393355959602,
+        0.005244144896938668,
+        -1.0075968856123454,
+        1.011278664875729
+      ]
+    },
+    {
+      "aliases": [
+        "B-strict_max-06"
+      ],
+      "solved": true,
+      "collision_free_solution": true,
+      "stop": "SOLVED",
+      "timeout_sec": 0.2,
+      "target_source": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/plans/fcl_batch02/endpoint_B-strict_max-06_result.json",
+        "sha256": "a1ab942c6e6058db5441b515d5750aedbf64f137607e5dd78b9cd6fb8d2a713a"
+      },
+      "wall_s": "0.002347128",
+      "translation_error_m": 2.0528198798929528e-11,
+      "rotation_error_deg": 0.0,
+      "native_q_rad": [
+        -1.8672613919347136,
+        -0.7259558703363509,
+        1.1407036477739811,
+        0.022491750310373572,
+        -1.0859835098287478,
+        1.0069225114419316
+      ]
+    },
+    {
+      "aliases": [
+        "B-strict_margin-09"
+      ],
+      "solved": true,
+      "collision_free_solution": true,
+      "stop": "SOLVED",
+      "timeout_sec": 0.2,
+      "target_source": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/plans/fcl_batch02/endpoint_B-strict_margin-09_result.json",
+        "sha256": "8e3b9b1454a02206fd10a2430a166ca05568678431b2c9ac8e0cac279936f669"
+      },
+      "wall_s": "0.0023726799999999998",
+      "translation_error_m": 1.8962596043562053e-11,
+      "rotation_error_deg": 0.0,
+      "native_q_rad": [
+        -1.8667468629294577,
+        -0.7265039294646572,
+        1.141574420657864,
+        0.020767371190691466,
+        -1.0854414083484196,
+        1.0073618603642676
+      ]
+    },
+    {
+      "aliases": [
+        "A-J14-J35-ROOT5"
+      ],
+      "solved": true,
+      "collision_free_solution": true,
+      "stop": "SOLVED",
+      "timeout_sec": 0.2,
+      "target_source": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/plans/fcl_batch02/endpoint_A-J14-J35-ROOT5_result.json",
+        "sha256": "67cf498527c75a08debb079a501a5fdabe5a7640f0b6504f6ab826fdd83df008"
+      },
+      "wall_s": "0.002749399",
+      "translation_error_m": 9.610058127764307e-07,
+      "rotation_error_deg": 0.0002441613508359293,
+      "native_q_rad": [
+        -1.9120469727196538,
+        -0.7316918074262776,
+        1.2246377536616309,
+        0.00524360812245297,
+        -0.9956350974288466,
+        1.0112789946015095
+      ]
+    },
+    {
+      "aliases": [
+        "B-OP-compromise-900-1"
+      ],
+      "solved": true,
+      "collision_free_solution": true,
+      "stop": "SOLVED",
+      "timeout_sec": 0.2,
+      "target_source": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/plans/fcl_batch02/endpoint_B-OP-compromise-900-1_result.json",
+        "sha256": "d1ce065f99a05a24ef791668113813ef2f85a8459a20ef46e996ce99f16e0dc0"
+      },
+      "wall_s": "0.0024585689999999999",
+      "translation_error_m": 5.64802489940919e-07,
+      "rotation_error_deg": 0.00017952811500247614,
+      "native_q_rad": [
+        -1.8750613452450702,
+        -0.6707550262788186,
+        1.1179275627700467,
+        0.17764235855027438,
+        -1.222521016878759,
+        0.9286083302137187
+      ]
+    },
+    {
+      "aliases": [
+        "A-J10-J33-ROOT5"
+      ],
+      "solved": true,
+      "collision_free_solution": true,
+      "stop": "SOLVED",
+      "timeout_sec": 0.2,
+      "target_source": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/plans/fcl_batch02/endpoint_A-J10-J33-ROOT5_result.json",
+        "sha256": "a9d1ffdc2bb3a7fdabf43c54ddda8999f517d2e2a0c32ea9e8a2cde3e83f0fd6"
+      },
+      "wall_s": "0.0022931589999999999",
+      "translation_error_m": 1.7234026025647606e-11,
+      "rotation_error_deg": 0.0,
+      "native_q_rad": [
+        -1.8620476159993316,
+        -0.7316968508607654,
+        1.1996460037671794,
+        0.005239552060637228,
+        -1.1056196128527633,
+        1.011284298337108
+      ]
+    },
+    {
+      "aliases": [
+        "B-OP-compromise-925-1"
+      ],
+      "solved": true,
+      "collision_free_solution": true,
+      "stop": "SOLVED",
+      "timeout_sec": 0.2,
+      "target_source": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/plans/fcl_batch02/endpoint_B-OP-compromise-925-1_result.json",
+        "sha256": "4647859507eff90a9420942d8759b9b2d6be2e4ea532a402a22581f057fe039b"
+      },
+      "wall_s": "0.0022226400000000001",
+      "translation_error_m": 9.63221002291178e-07,
+      "rotation_error_deg": 0.00034011924669885194,
+      "native_q_rad": [
+        -1.8748365738510382,
+        -0.6682816554135602,
+        1.1179472326518614,
+        0.18328435747303612,
+        -1.2294069235209455,
+        0.925552639644146
+      ]
+    },
+    {
+      "aliases": [
+        "B-strict_margin-06"
+      ],
+      "solved": true,
+      "collision_free_solution": true,
+      "stop": "SOLVED",
+      "timeout_sec": 0.2,
+      "target_source": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/plans/fcl_batch03/endpoint_B-strict_margin-06_result.json",
+        "sha256": "acffd169d14c4cac4e79d6eaffb05378bffc1160fb7eef85458b7bad4951e0a3"
+      },
+      "wall_s": "0.0021113030000000001",
+      "translation_error_m": 1.8962455342066965e-11,
+      "rotation_error_deg": 0.0,
+      "native_q_rad": [
+        -1.866746862869131,
+        -0.7265039290972785,
+        1.1415744200159497,
+        0.02076737208605047,
+        -1.0854414064082563,
+        1.0073618583740669
+      ]
+    },
+    {
+      "aliases": [
+        "A-J10-J34-ROOT5"
+      ],
+      "solved": false,
+      "collision_free_solution": false,
+      "stop": "NATIVE_KDL_NO_SOLUTION_WITHIN_ORIGINAL_SINGLE_REQUEST",
+      "timeout_sec": 0.2,
+      "target_source": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/plans/fcl_batch03/endpoint_A-J10-J34-ROOT5_result.json",
+        "sha256": "8106351f55e222ea0440f42acf894ad698c6b08baea334cb44d27815f141b982"
+      },
+      "wall_s": "0.20418549699999999"
+    },
+    {
+      "aliases": [
+        "B-strict_max-03"
+      ],
+      "solved": true,
+      "collision_free_solution": true,
+      "stop": "SOLVED",
+      "timeout_sec": 0.2,
+      "target_source": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/plans/fcl_batch03/endpoint_B-strict_max-03_result.json",
+        "sha256": "9291b3ffd64c24ce8bea9ea9766be40665dcd3678e296bf2f66562289a6d200e"
+      },
+      "wall_s": "0.0027146819999999999",
+      "translation_error_m": 2.0528045389259194e-11,
+      "rotation_error_deg": 0.0,
+      "native_q_rad": [
+        -1.8672613919022798,
+        -0.7259558702372981,
+        1.140703647576875,
+        0.022491750340176003,
+        -1.0859835096556931,
+        1.006922511156299
+      ]
+    },
+    {
+      "aliases": [
+        "B-strict_margin-12"
+      ],
+      "solved": true,
+      "collision_free_solution": true,
+      "stop": "SOLVED",
+      "timeout_sec": 0.2,
+      "target_source": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/plans/fcl_batch03/endpoint_B-strict_margin-12_result.json",
+        "sha256": "cbf8b1528f77133aebd52a31a61bdd34d0f8ff84594516c6f479011854e04cf6"
+      },
+      "wall_s": "0.0022433430000000001",
+      "translation_error_m": 1.8962690621087093e-11,
+      "rotation_error_deg": 0.0,
+      "native_q_rad": [
+        -1.8667468633590893,
+        -0.7265039306943717,
+        1.1415744231086105,
+        0.020767370610993294,
+        -1.0854414106177177,
+        1.007361861823575
+      ]
+    },
+    {
+      "aliases": [
+        "B-OP-sensor_plane-900"
+      ],
+      "solved": true,
+      "collision_free_solution": true,
+      "stop": "SOLVED",
+      "timeout_sec": 0.2,
+      "target_source": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/plans/fcl_batch03/endpoint_B-OP-sensor_plane-900_result.json",
+        "sha256": "9d26f11ae22c019002f0e63a3109065943c65e91cca6d4d686d6302eb720b28e"
+      },
+      "wall_s": "0.0022860599999999999",
+      "translation_error_m": 8.438004750233352e-06,
+      "rotation_error_deg": 0.00032712568720153753,
+      "native_q_rad": [
+        -2.0002486527837835,
+        -0.6247928420910873,
+        0.933548697164233,
+        0.010780042353149336,
+        -0.9721146085417385,
+        1.1471671046766612
+      ]
+    },
+    {
+      "aliases": [
+        "B-strict_margin-01"
+      ],
+      "solved": true,
+      "collision_free_solution": true,
+      "stop": "SOLVED",
+      "timeout_sec": 0.2,
+      "target_source": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/plans/fcl_batch03/endpoint_B-strict_margin-01_result.json",
+        "sha256": "e3e75af2271167e70b5c8350872843fe3518517f753624e24e6eeed1c4353d56"
+      },
+      "wall_s": "0.0028599649999999999",
+      "translation_error_m": 1.8962358526638307e-11,
+      "rotation_error_deg": 0.0,
+      "native_q_rad": [
+        -1.866746862419566,
+        -0.7265039279817362,
+        1.141574417708533,
+        0.020767371993332166,
+        -1.085441405425734,
+        1.0073618586521296
+      ]
+    },
+    {
+      "aliases": [
+        "B-OP-compromise-900-2"
+      ],
+      "solved": true,
+      "collision_free_solution": true,
+      "stop": "SOLVED",
+      "timeout_sec": 0.2,
+      "target_source": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/plans/fcl_batch03/endpoint_B-OP-compromise-900-2_result.json",
+        "sha256": "2507f91eff44ddebf279cd9a20933ea601fdb16e75d89e9ef8f7ec3bd7777796"
+      },
+      "wall_s": "0.00221069",
+      "translation_error_m": 5.647806511928906e-07,
+      "rotation_error_deg": 0.00017951593383237066,
+      "native_q_rad": [
+        -1.8750612541600966,
+        -0.6707552167944689,
+        1.1179280446396802,
+        0.17764288132626155,
+        -1.2225212235106464,
+        0.9286081489810563
+      ]
+    },
+    {
+      "aliases": [
+        "B-strict_max-00"
+      ],
+      "solved": true,
+      "collision_free_solution": true,
+      "stop": "SOLVED",
+      "timeout_sec": 0.2,
+      "target_source": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/plans/fcl_batch03/endpoint_B-strict_max-00_result.json",
+        "sha256": "d0bdcf404c4491498dbdbb679e05e0ca35f032a9f488640b17dd09b8d6446535"
+      },
+      "wall_s": "0.0023599990000000002",
+      "translation_error_m": 2.052812953142484e-11,
+      "rotation_error_deg": 0.0,
+      "native_q_rad": [
+        -1.8672613919522916,
+        -0.7259558703800689,
+        1.1407036478535948,
+        0.022491750169570553,
+        -1.085983510055581,
+        1.0069225112009228
+      ]
+    },
+    {
+      "aliases": [
+        "A-J12-J33-ROOT5"
+      ],
+      "solved": true,
+      "collision_free_solution": true,
+      "stop": "SOLVED",
+      "timeout_sec": 0.2,
+      "target_source": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/plans/fcl_batch03/endpoint_A-J12-J33-ROOT5_result.json",
+        "sha256": "68b4c6416cc3aa3a84f71ecc246ab994af031a01502402bbffb2fd0a799fb21a"
+      },
+      "wall_s": "0.002583498",
+      "translation_error_m": 1.4534141449576031e-06,
+      "rotation_error_deg": 0.0004336363332673519,
+      "native_q_rad": [
+        -1.887046392620627,
+        -0.7316894156676222,
+        1.199635107315064,
+        0.005246813940320418,
+        -1.039207762214306,
+        1.0112754006353328
+      ]
+    },
+    {
+      "aliases": [
+        "B-strict_max-08"
+      ],
+      "solved": true,
+      "collision_free_solution": true,
+      "stop": "SOLVED",
+      "timeout_sec": 0.2,
+      "target_source": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/plans/fcl_batch03/endpoint_B-strict_max-08_result.json",
+        "sha256": "f68a3c60dd126a1c2ece5cd51e7081eadbfcc4ae24f2aa313a0425e064782484"
+      },
+      "wall_s": "0.0032369730000000002",
+      "translation_error_m": 2.0528178405841466e-11,
+      "rotation_error_deg": 0.0,
+      "native_q_rad": [
+        -1.8672613918866265,
+        -0.7259558702300214,
+        1.1407036475816752,
+        0.022491750614195966,
+        -1.0859835093226895,
+        1.0069225113543334
+      ]
+    },
+    {
+      "aliases": [
+        "A-J10-J36-ROOT6"
+      ],
+      "solved": false,
+      "collision_free_solution": false,
+      "stop": "NATIVE_KDL_NO_SOLUTION_WITHIN_ORIGINAL_SINGLE_REQUEST",
+      "timeout_sec": 0.2,
+      "target_source": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/plans/fcl_batch03/endpoint_A-J10-J36-ROOT6_result.json",
+        "sha256": "54309e781a4776d3db427d06070c502b8813ea78d4965f689ccc75ac7b686f2c"
+      },
+      "wall_s": "0.20281063299999999"
+    },
+    {
+      "aliases": [
+        "A-J10-J31-ROOT5"
+      ],
+      "solved": true,
+      "collision_free_solution": true,
+      "stop": "SOLVED",
+      "timeout_sec": 0.2,
+      "target_source": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/plans/fcl_batch03/endpoint_A-J10-J31-ROOT5_result.json",
+        "sha256": "7e2fe479efd0d0a72860ce381218c3fb6aac447cf3d7ef736e254b68518d39af"
+      },
+      "wall_s": "0.0022695060000000001",
+      "translation_error_m": 1.25333138733576e-11,
+      "rotation_error_deg": 0.0,
+      "native_q_rad": [
+        -1.8620476159798376,
+        -0.7316968509125782,
+        1.1746460038613018,
+        0.0052395521171850964,
+        -1.092991529208774,
+        1.0112842982435382
+      ]
+    },
+    {
+      "aliases": [
+        "A-J11-J34-ROOT5"
+      ],
+      "solved": false,
+      "collision_free_solution": false,
+      "stop": "NATIVE_KDL_NO_SOLUTION_WITHIN_ORIGINAL_SINGLE_REQUEST",
+      "timeout_sec": 0.2,
+      "target_source": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/plans/fcl_batch03/endpoint_A-J11-J34-ROOT5_result.json",
+        "sha256": "0ddf1ab5d9b3368f306f76f9c12e9f789ae466ea06e42bc176752114fd395ff1"
+      },
+      "wall_s": "0.20467642799999999"
+    },
+    {
+      "aliases": [
+        "A-J11-J35-ROOT5"
+      ],
+      "solved": true,
+      "collision_free_solution": true,
+      "stop": "SOLVED",
+      "timeout_sec": 0.2,
+      "target_source": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/plans/fcl_batch04/endpoint_A-J11-J35-ROOT5_result.json",
+        "sha256": "68f789535938836ad1c94ae4a0d9ea015f3c67e45bddf2f6d69ce85fe33198b9"
+      },
+      "wall_s": "0.0026470180000000001",
+      "translation_error_m": 1.7258904947071543e-10,
+      "rotation_error_deg": 0.0,
+      "native_q_rad": [
+        -1.8370476162038694,
+        -0.7316968495779613,
+        1.224646001143266,
+        0.005239551575854561,
+        -1.188526413045201,
+        1.0112842993321929
+      ]
+    },
+    {
+      "aliases": [
+        "A-J10-J32-ROOT5"
+      ],
+      "solved": false,
+      "collision_free_solution": false,
+      "stop": "NATIVE_KDL_NO_SOLUTION_WITHIN_ORIGINAL_SINGLE_REQUEST",
+      "timeout_sec": 0.2,
+      "target_source": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/plans/fcl_batch04/endpoint_A-J10-J32-ROOT5_result.json",
+        "sha256": "de212692907dda9f1b466f481d4ed912a3238f8e998f30a4fe7e8e20a89b5dec"
+      },
+      "wall_s": "0.202949728"
+    },
+    {
+      "aliases": [
+        "A-J11-J30-ROOT5"
+      ],
+      "solved": false,
+      "collision_free_solution": false,
+      "stop": "NATIVE_KDL_NO_SOLUTION_WITHIN_ORIGINAL_SINGLE_REQUEST",
+      "timeout_sec": 0.2,
+      "target_source": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/plans/fcl_batch04/endpoint_A-J11-J30-ROOT5_result.json",
+        "sha256": "013c0723d3396ab631c8cec3bbe85f1fed690f29bebc1552d31a15f6f858444c"
+      },
+      "wall_s": "0.202073064"
+    },
+    {
+      "aliases": [
+        "B-OP-constant_range-900"
+      ],
+      "solved": true,
+      "collision_free_solution": true,
+      "stop": "SOLVED",
+      "timeout_sec": 0.2,
+      "target_source": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/plans/fcl_batch04/endpoint_B-OP-constant_range-900_result.json",
+        "sha256": "da95bd038c269023b9e077acfc5f312162f69d9cddd6a03effe3ae20413ba638"
+      },
+      "wall_s": "0.002115292",
+      "translation_error_m": 4.706700676939917e-09,
+      "rotation_error_deg": 0.0,
+      "native_q_rad": [
+        -1.9683790049763958,
+        -0.5943064803942988,
+        1.0051521731397213,
+        0.009664625980445483,
+        -1.0740865654909033,
+        1.1155121666088725
+      ]
+    },
+    {
+      "aliases": [
+        "A-J12-J34-ROOT5"
+      ],
+      "solved": false,
+      "collision_free_solution": false,
+      "stop": "NATIVE_KDL_NO_SOLUTION_WITHIN_ORIGINAL_SINGLE_REQUEST",
+      "timeout_sec": 0.2,
+      "target_source": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/plans/fcl_batch04/endpoint_A-J12-J34-ROOT5_result.json",
+        "sha256": "2e6ba841d6b9be5c15bb57617000959bfd92ea438f30d0b4df5a84cbf34d979a"
+      },
+      "wall_s": "0.20228415899999999"
+    },
+    {
+      "aliases": [
+        "A-J10-J34-ROOT6"
+      ],
+      "solved": false,
+      "collision_free_solution": false,
+      "stop": "NATIVE_KDL_NO_SOLUTION_WITHIN_ORIGINAL_SINGLE_REQUEST",
+      "timeout_sec": 0.2,
+      "target_source": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/plans/fcl_batch04/endpoint_A-J10-J34-ROOT6_result.json",
+        "sha256": "99a7691a1985e8ff974cd505bfcef8c0c58fb5f375bc360db9efe172339490bb"
+      },
+      "wall_s": "0.203787315"
+    },
+    {
+      "aliases": [
+        "B-OP-sensor_plane-925"
+      ],
+      "solved": true,
+      "collision_free_solution": true,
+      "stop": "SOLVED",
+      "timeout_sec": 0.2,
+      "target_source": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/plans/fcl_batch04/endpoint_B-OP-sensor_plane-925_result.json",
+        "sha256": "5c7f060311e1532aac14bebb5d809f3fc96653f45977d34a977deb3db16d830f"
+      },
+      "wall_s": "0.002544344",
+      "translation_error_m": 8.500841130474118e-06,
+      "rotation_error_deg": 0.00041882623084684296,
+      "native_q_rad": [
+        -2.005293760953853,
+        -0.6218926797082507,
+        0.927641140444259,
+        0.010998381460344901,
+        -0.9691222226338252,
+        1.1520961530402758
+      ]
+    },
+    {
+      "aliases": [
+        "B-strict_margin-07"
+      ],
+      "solved": true,
+      "collision_free_solution": true,
+      "stop": "SOLVED",
+      "timeout_sec": 0.2,
+      "target_source": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/plans/fcl_batch04/endpoint_B-strict_margin-07_result.json",
+        "sha256": "a8b2992069ff33bf68777009931a9ae67f87540ef16ea4c1d07db1bbd464143a"
+      },
+      "wall_s": "0.00257961",
+      "translation_error_m": 1.896235883995571e-11,
+      "rotation_error_deg": 0.0,
+      "native_q_rad": [
+        -1.8667468625537862,
+        -0.7265039284352445,
+        1.1415744186095982,
+        0.02076737184564336,
+        -1.085441406268171,
+        1.0073618596440181
+      ]
+    },
+    {
+      "aliases": [
+        "B-strict_max-10"
+      ],
+      "solved": true,
+      "collision_free_solution": true,
+      "stop": "SOLVED",
+      "timeout_sec": 0.2,
+      "target_source": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/plans/fcl_batch04/endpoint_B-strict_max-10_result.json",
+        "sha256": "2b04d99eda96310a323021708693b0238a3b3c0b3e592a3c5ebb5a166a79b725"
+      },
+      "wall_s": "0.002087471",
+      "translation_error_m": 2.0528178955102408e-11,
+      "rotation_error_deg": 0.0,
+      "native_q_rad": [
+        -1.8672613921623564,
+        -0.7259558710147264,
+        1.1407036491316636,
+        0.022491750066092355,
+        -1.0859835110106155,
+        1.0069225122398342
+      ]
+    },
+    {
+      "aliases": [
+        "B-strict_max-04"
+      ],
+      "solved": true,
+      "collision_free_solution": true,
+      "stop": "SOLVED",
+      "timeout_sec": 0.2,
+      "target_source": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/plans/fcl_batch04/endpoint_B-strict_max-04_result.json",
+        "sha256": "70ce2822b1bfc039ddb124fa69a3a16dc18f5b45f6c53ea395f6f2357efe59e0"
+      },
+      "wall_s": "0.002025364",
+      "translation_error_m": 2.0528213738352154e-11,
+      "rotation_error_deg": 0.0,
+      "native_q_rad": [
+        -1.8672613918181409,
+        -0.7259558700083117,
+        1.1407036471445997,
+        0.022491750732878252,
+        -1.0859835088577907,
+        1.0069225108818876
+      ]
+    },
+    {
+      "aliases": [
+        "B-strict_margin-02"
+      ],
+      "solved": true,
+      "collision_free_solution": true,
+      "stop": "SOLVED",
+      "timeout_sec": 0.2,
+      "target_source": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/plans/fcl_batch04/endpoint_B-strict_margin-02_result.json",
+        "sha256": "c1e008035772ea3ff52ab5a8151a59a51db5c94d17474184cf220339cad0a915"
+      },
+      "wall_s": "0.0026798030000000001",
+      "translation_error_m": 1.8962476924610323e-11,
+      "rotation_error_deg": 0.0,
+      "native_q_rad": [
+        -1.8667468639553337,
+        -0.7265039325356302,
+        1.1415744269837247,
+        0.020767372282531865,
+        -1.0854414107775539,
+        1.0073618655008547
+      ]
+    },
+    {
+      "aliases": [
+        "B-strict_max-01"
+      ],
+      "solved": true,
+      "collision_free_solution": true,
+      "stop": "SOLVED",
+      "timeout_sec": 0.2,
+      "target_source": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/plans/fcl_batch04/endpoint_B-strict_max-01_result.json",
+        "sha256": "e387edf1f94e4d5a0735e00d93f6eeee537100d848d5755b31f79fb473d2252d"
+      },
+      "wall_s": "0.0023176080000000001",
+      "translation_error_m": 2.0528216199878905e-11,
+      "rotation_error_deg": 0.0,
+      "native_q_rad": [
+        -1.8672613917391345,
+        -0.7259558697959418,
+        1.140703646715547,
+        0.022491750792572304,
+        -1.0859835085391296,
+        1.006922510738137
+      ]
+    },
+    {
+      "aliases": [
+        "A-J10-J30-ROOT5"
+      ],
+      "solved": true,
+      "collision_free_solution": true,
+      "stop": "SOLVED",
+      "timeout_sec": 0.2,
+      "target_source": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/plans/fcl_main_A_pairs/endpoint_A_result.json",
+        "sha256": "fc9ae4b186c9e4c347e4089abd3ec0e6f3095d1f0459e20f612a3d6fcd5f4ee4"
+      },
+      "wall_s": "0.0021330260000000001",
+      "translation_error_m": 9.375223165193666e-12,
+      "rotation_error_deg": 0.0,
+      "native_q_rad": [
+        -1.8620476159724122,
+        -0.7316968509572622,
+        1.1496460039423986,
+        0.005239552143266074,
+        -1.0805313514289843,
+        1.011284298197026
+      ]
+    }
+  ],
+  "queries": 67,
+  "solved": 52,
+  "physical_motion": false,
+  "scope": "unseeded-by-candidate KDL from same measured starting state. An IK failure with finite timeout is recorded separately from a known joint-space planning witness."
+}

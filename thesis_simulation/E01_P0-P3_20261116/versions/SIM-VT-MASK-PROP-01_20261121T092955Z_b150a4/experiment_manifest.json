@@ -1,0 +1,113 @@
+{
+  "task": "SIM-VT-MASK-PROP-01",
+  "version": "SIM-VT-MASK-PROP-01_20261121T092955Z_b150a4",
+  "input_scope": "sealed offline",
+  "artifacts": [
+    {
+      "path": "audit/immutable_inputs.json",
+      "sha256": "113c5b52d07d184da04d77003fa222feed8738c5f0a390bb2eba25d91df32dc9"
+    },
+    {
+      "path": "configs/parent_data_dependencies.json",
+      "sha256": "736e27e92eb0c0bbe4039b5bd04abf8470dd86b285069f2fa4f143771b3e06d6"
+    },
+    {
+      "path": "configs/evaluation_protocol.json",
+      "sha256": "c34713b36fb65a071ab7f2f58709fd18e453cb203f32abec786cace16d27226a"
+    },
+    {
+      "path": "configs/causal_mask_prop_freeze.json",
+      "sha256": "987326279b1b20ecd52319be19568c1410c058d825da658473245356f2a0f3d5"
+    },
+    {
+      "path": "configs/legacy_observation_contract.json",
+      "sha256": "205e48a08a4f009109269a689d958c7f74c54f8c054811a41b36d7c8ad67f286"
+    },
+    {
+      "path": "logs/transform_correctness.json",
+      "sha256": "8dd5b70d9d9257dce1203ecdf85963af3254a81f39959f5e3f64201551c3f07b"
+    },
+    {
+      "path": "results/baseline_reproduction.json",
+      "sha256": "7fa60df6936d8612c2af0694e38e77e6fe8faf33a117249a5f17af025ced3f7c"
+    },
+    {
+      "path": "results/fixed_transform_receipt.json",
+      "sha256": "60a70fd8a7da3bc39d090901578d3054a7c0e3d89b676636caa10d51bfd02dbe"
+    },
+    {
+      "path": "results/fixed_transform_comparison.csv",
+      "sha256": "d6343d537f1ed01035e7d5fabf81280fdbba71c9cbc9ad45d76cc8c26000cc57"
+    },
+    {
+      "path": "results/fixed_transform_boundary_effects_receipt.json",
+      "sha256": "021454be22e41acc3c5de2cece7cbf23c4ee215eab4495ab304ca8ccb99362ff"
+    },
+    {
+      "path": "results/fixed_transform_local_790_815.csv",
+      "sha256": "dbe339ed8ee488709f1d0125c8f1c0c3aa266dd58fed18a4dbc4df295639ffd6"
+    },
+    {
+      "path": "results/causal_candidate_prefix_check.json",
+      "sha256": "d3bee71447fc61cb2332dfd9bf0950bbee505dbc95ac226f674e5ab84d4c1d6b"
+    },
+    {
+      "path": "results/causal_transform_contract_audit.json",
+      "sha256": "f4e8a11091ec13f1e7feb8e1d936f92ff11f1425f35cfa8d3c7ec80099f585b4"
+    },
+    {
+      "path": "results/scoring_receipt.json",
+      "sha256": "7dedf1f8cdabb858c66251a85b5193510e1d321e2741cdfdaecdea795b179fac"
+    },
+    {
+      "path": "results/causal_replay_per_frame.csv",
+      "sha256": "db1cfbefd786470ba571af6ad0dcf21d881d6c8fb3f0c49a7fccb3b68958d162"
+    },
+    {
+      "path": "results/contact_13_frames_comparison.csv",
+      "sha256": "d97c847321ab827ac9c83057d64333b108ae0c019836e1a133154d2111a28db4"
+    },
+    {
+      "path": "results/gate_metrics_by_sequence.csv",
+      "sha256": "9157257d3ae0583f2b8a04be35d7fb9d7085acc3260b6e688b6411defdaaca28"
+    },
+    {
+      "path": "results/original_good_bad_transition.csv",
+      "sha256": "dc955a70c7eac29729aa95367615177b8906a8d474a443233b7efd91ab79613c"
+    },
+    {
+      "path": "results/coobservation_summary.json",
+      "sha256": "b000db987b65008b2f43a0358eab39a1c413d1bddf8756ff5835471f2bc98b70"
+    },
+    {
+      "path": "results/acceptance.json",
+      "sha256": "ab35fbcc087cb4d172d615cfc49cb436a6e8ffc03bd177742e5d9226241e0597"
+    },
+    {
+      "path": "source_snapshot/propagation_variant/tracker_raster_hook.patch",
+      "sha256": "58e58714fdb1dca8cc45274b2aa12756f0037b4d1a65927292708e258959cc90"
+    },
+    {
+      "path": "reports/SIM-VT-MASK-PROP-01_总报告.md",
+      "sha256": "a271ebd0c88de72e931150c21bec611a96db25d22d13d0311692b9d82f3c6d98"
+    },
+    {
+      "path": "figures/figure_manifest.json",
+      "sha256": "939f7778e8656eefa65427f3bd0d3b820efec2c984e63400a39c2c10c575c97c"
+    },
+    {
+      "path": "audit/figure_rebuild.json",
+      "sha256": "d8f01640a1b6e0e8aa703f6cdb3dfdeca3371fa501ab6f86a01b378200b07619"
+    }
+  ],
+  "new_activities": {
+    "physical_trials": 0,
+    "mujoco_steps": 0,
+    "rgbd_renders": 0,
+    "yolo_calls": 0,
+    "network_training": 0,
+    "planning": 0,
+    "hardware_connections": 0,
+    "physical_source_groups": 0
+  }
+}

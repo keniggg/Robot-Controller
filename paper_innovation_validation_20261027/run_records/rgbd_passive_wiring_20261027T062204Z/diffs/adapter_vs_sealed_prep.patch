@@ -1,0 +1,3026 @@
+--- prep_v1/CONTRACT.md
++++ passive_v2/CONTRACT.md
+@@ -0,0 +1,44 @@
++# 被动记录证据契约
++
++本轮真实设备证据仍为未知。接线能力经模拟和冻结代码验证；模拟 owner 的 `simulate=false` 仅用于走生产 read 分支，来源始终是 `synthetic_fixture`，不能改标为实采。
++
++| 项目 | 来源与保存位置 | 证据边界 |
++|---|---|---|
++| 相机 owner | 真实 manager/pipeline/rs 的进程内私有身份哈希、runtime_profile.device | 私有身份不是硬件序列号；序列号未存时未知 |
++| SDK 帧号/时间戳 | owner `_raw_frame_diagnostics` 的 SDK frame_number、timestamp/domain/fps、可用硬件元数据 | 不从 ROS header 或观察顺序推算 SDK 帧号；SDK 内部总采集数未知 |
++| 版本 | 原文件 manifest、候选 diff/源码包 SHA；未来会话保存实际 owner read 方法和 runtime 源码身份 | 这不证明当前进程已加载候选版本；本轮未部署 |
++| 配置 | 既有 camera 配置及 owner profile 的 canonical JSON、SHA；source_begin/end owner 快照 | 配置值和既有启动读回分开；不新增实时 get_option 查询 |
++| 预设 | profile.mode_depth_preset、既有 baseline 字符串及其 SHA | 内存 baseline JSON 与原文件字节哈希不能混同；缺字段未知 |
++| 高级参数 | 开始/结束时借用已有 advanced 对象，保存 serialize_json 原字节、SHA、owner、epoch、单调时刻 | 仅边界读回引用，不冒充逐帧新查询；期间是否外部变更不能仅凭两端相同排除 |
++| 分辨率/帧率 | 各平面 shape、SDK profile、实际 SDK 行 | 配置 fps 不等于实际吞吐；有间隔才可另行计算 |
++| 深度单位 | 已存 SDK depth_scale_source 与 m_per_unit | 本轮不查询设备，缺读回即未知，不用默认 0.001 补齐 |
++| 内参/外参/对齐 | 原 profile、SDK 对齐 owner 证据、固定 injective rectification 映射/摘要 | 不重新标定，不拟合 TF，不将 align 或映射视为原生深度 |
++| 各级滤波 | 已配置顺序/参数 + enter/complete/error + 原 read diagnostic | opaque SDK 内部状态未知；进入后异常可能已经更新历史，即使未返回滤波帧 |
++| 资格 | 原编码器/模式 gate 的一次计算结果、原全局/区域视觉诊断 | 不重复调用 gate，不提高资格、不更改门限 |
++| owner/epoch/reset | read 前后 epoch、私有 token、实际 reset 原因/时序、区域 reset 观察点 | reset 后不能倒推这次 read 在 reset 前未被滤波；完整初始 SDK 历史仍未知 |
++| TF/反馈/连续命令 | 原 SDK/accepted 回调的消息，以及仅在 opt-in 时添加的 TF/TF_static 订阅；raw ROS bytes、definition、type/MD5、publisher、header/到达时刻、sequence | callbacks 与发布/设备内部事件不等价；没有发布者序号或传输证据时，源端发布总量和丢失数未知 |
++| 原始/处理后帧 | color_native、depth_native、depth_aligned_unfiltered、depth_rectified_unfiltered、rgb、depth_processed 分文件；manifest 与数据 SHA | native 是 SDK 交付的原生 Z16，不意味着禁用了设备固件/匹配器/ISP；异常未返回的中间输出保持未知 |
++| 耗时 | 原 read 各阶段 wall、wait thread CPU、源纳入截止、owner/排空区间、两个 writer 的计数与时间 | wall 含等待/调度；writer 可重叠；不声称纯计算耗时或在线性能已验证 |
++
++## 四层计数
++
++| 命名空间 | 定义 | 不能替代 |
++|---|---|---|
++| `source` | 截止前纳入的 read started/complete/rejected/error，以及进入/完成滤波和异常计数 | SDK 内部采集总数、成功发布数 |
++| `publication` | worker publish begin/complete/failure/drop；RGB/processed-depth/aux publish API 的 begin/complete/error | 订阅端已收到、文件已写完、物理曝光数 |
++| `observer` / `phase_event_transport` | 观察回调收到/入队/丢失；phase 事件传输为其中的子集 | 源 SDK read 数、writer 数 |
++| `writer` | 源事件写入/失败、六平面帧 enqueued/written/rejected/overflow/write_failed | 发布成功数或采样预算自动完成 |
++
++`context` 另列本观察器在窗口内收到的各类消息数；开始前最后一条引用用 `pre_recording_context=true` 标明，不混入窗口消息数。source_tape 保存每条已入队上下文，不只保存逐帧最近值。消息序列只是本观察器到达顺序。
++
++守恒检查为：observer_received=enqueued+dropped；enqueued=writer_events_written+writer_event_errors。封口对每个文件重新读回 SHA。frame writer 另有自己的守恒与 seal。`evidence_integrity_complete=true` 可以表示一个故障现场完整保存，不能把故障改写为采样成功。`capture_accepted=true` 还要求确认预算达到、源输入无拒绝/错误、无未结发布、所有成功输入写齐；物理精度始终不由此证明。
++
++## 历史与异常
++
++开始被动记录不创建或重置正在工作的滤波器，不重置视觉 anchor，不改生产门限。保留现有 owner 的初始历史为 `unknown`。对自然发生的全局和区域 reset 记录实际原因和 epoch；跨视角不默认连续，也不补造已经重置的状态。30+150 不决定历史处理或 warmup。
++
++在进入 process 后抛错时，将“已进入”“是否完成”“历史可能更新”“输出是否可用”分开。完全无滤波进入的完整轨迹才允许 `filter_processed=false`；进入后失败为 `null`，至少一个 SDK 阶段完成为 `true`。清理异常覆盖首次异常时分别登记两者，历史重置不能洗掉之前的阶段证据。
++
++保留的故障用例包括：wait 失败、进入但未更新、更新后异常、滤波后 clip/rectification、diagnostic 已标 complete 后异常、清理替换异常、时域 warmup 更新但未启用输出、区域 process 部分更新、区域恢复当前零像素被原门限拒绝，以及 writer/观察丢失。它们证明记录契约可表达这些情形，不证明任何旧现场发生过泄漏。
++
++缺原始序列或完整初始状态时不伪造精确回放。后续比较必须冻结同一源输入、相同前处理与明确相同的历史策略；原生和处理后深度分开保存。不得把视角 A/B 改名为预设对照，或把旧数据改标为新预设。
+--- prep_v1/FIELDS_AFTER.md
++++ passive_v2/FIELDS_AFTER.md
+@@ -1,14 +0,0 @@
+-# 离线适配后字段状态
+-
+-|字段|状态|说明|
+-|---|---|---|
+-|six_same_capture_planes|离线完成|复用upstream.validate，同源stamp/activation/SDK帧号/像素hash；逐平面capture_id；原生与实际处理后分开|
+-|K_distortion_units_frames_domains|离线完成|每平面K、畸变、米/单位、光学轴与ROS header分列；数值有效掩码与可观察画布分列；缺域明确unknown|
+-|SDK_identity_and_time|离线完成|原SDK帧号、时间戳、域、实际fps与宿主源戳含义保留，不推断曝光校准|
+-|configuration_and_advanced_readback|适配格式完成；真实生产者接入未完成|配置值与同次owner读回分列；高级JSON保留原字节/文件SHA及独立语义SHA；无证据unknown|
+-|filter_owner_epoch_reset_qualification|适配格式完成；真实生产者接入未完成|evidence.py校验capture/SDK帧号绑定；资格按已有同读regional证据保存；不由activation推断epoch，不执行reset|
+-|all_input_drop_write_counts|观察端离线完成；源端接入未完成|有限队列溢出、孤立/重复消息、坏绑定、写失败全部记账；ProducerJournal接收接受/拒绝/read_error/发布drop；源计数不由已写帧数推断|
+-|file_hash_and_seal|离线完成|复用原Writer排他写与读回SHA；逐帧manifest、会话manifest与SEALED独立核验；写失败无成功封口|
+-|budget_30_150|保持待确认|不自动使用180；原提案只保留建议，真实入口在确认前返回NOT_STARTED；模拟小预算不是实际预算|
+-|same_input_comparison|保留契约|只记录/校验冻结输入；未调用任何比较模型、Stage2或抓取评价器|
+-|live_context_and_performance|未完成|未来观察入口还需接回原采集器TF/实际反馈/连续命令等伴随证据，并验证实时吞吐/反馈/UI预算；本次不运行该入口|
+--- prep_v1/FUTURE_FIXED_VIEW.md
++++ passive_v2/FUTURE_FIXED_VIEW.md
+@@ -0,0 +1,23 @@
++# 后续一次固定视角，只采不动（未执行）
++
++当前候选未部署、默认关闭、采集预算未确认。以下仅是未来命令和协议。本轮不创建控制目录、实采场景或 confirmed 计划，不启动/连接 ROS、相机、机械臂。
++
++开始前须另行授权候选部署并核对实际加载版本；现有 camera owner 已启动且本来就在 async 模式，实际模式/预设必须是 unknown/high_accuracy，不能为录制切换。控制程序须处于已核对的静止保持状态，视角固定，TF/TF_static、原 SDK 命令与 accepted 反馈完整且资格新鲜。此脚本不设置自动模式、不发布运动或制动命令，也不能替外部控制程序保证不会运动；发现命令/资格变化仅停止记录。
++
++将用户明确给出的“纳入的 owner read 尝试数 N”和“最长秒数 T”保存为本目录新的 `fixed_view_plan.confirmed.json`：保持 pending 文件不变，复制字段后只在有明确确认时填 `confirmation="confirmed"`、`source_read_attempts=N`（1..2000）、`max_duration_sec=T`（0<T<=600）。30+150 仍只是一项未确认建议；read 尝试数不是成功帧数。warmup/analysis 分界和筛选须另列确认，不由 N 自动推断。
++
++候选部署及预算完成后，准确的一次命令为：
++
++```bash
++/usr/bin/python3 -I -B /home/zhuyupei/alicia_wa_full/tools/experiments/rgbd_passive_wiring_20261027T062204Z/request_fixed_view_once.py --plan /home/zhuyupei/alicia_wa_full/tools/experiments/rgbd_passive_wiring_20261027T062204Z/fixed_view_plan.confirmed.json --control-directory /home/zhuyupei/alicia_wa_full/picture/rgbd_recorder_control --session-name fixed_view_A_20261027_once --allow-recording-request
++```
++
++场景名必须为尚不存在的新目录；若该名字已存在，另取唯一名字，不能覆盖。数据物理根为 `/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions`。control-directory 必须已经由另行批准的启用流程建立；命令不创建它、不部署 hook、不修改 ROS 配置/运行锁。不存在 confirmed 文件、仍为 pending、无正确 producer status 或静止条件不满足时，在发票据前返回 78。新请求只写同机录制控制文件，不建立 ROS 或网络连接。
++
++停止纳入新 read 的条件：达到明确 N；到达 T；SDK read 拒绝/异常（包括滤波进入或可能更新后异常）；现有资格失效；连续 SDK 命令 name/position 变化；owner、实际模式/预设、固定配置或几何/profile 变化；边界参数读回缺失或前后不同；观察队列/快照越界、写入/校验故障、发布 drop/failure；显式 stop 票据；owner stop 或模式转换。自然 reset 被登记，不能因此推断初始状态已知。
++
++截止后已在途 read 完成其阶段记录，排空已纳入输入的发布和 writer；生产相机继续的 read 不补入这次窗口。发布终态缺失最多等到 T+2 才以超时证据封口；客户端等待到 T+5 后仅写 `stop_<request_id>.json` 并返回 2，不能声称已停止设备或已封口。SDK 阻塞 wait 可能使 owner 延迟处理票据。磁盘故障可能令 FAILED 回执也写不出；缺 master seal 继续视为未完成。
++
++正常输出为一个新场景中的 `source_tape/`、`observations/`、`result.json`、`manifest.json` 与 `SEALED.json`；代码为 0 要求 `capture_accepted=true`。故障现场可以有完整可验 seal，但仍返回 2。30+150、精确滤波回放、真实精度和机器人成功率均不由 seal 确认。
++
++需提前人工结束记录时，只创建与当前 request_id 精确匹配的 stop JSON（只影响 recorder）。不得发送停止/重启节点、失能关节、切换预设或新运动命令来替代录制停止。运行说明与结果应另写外盘新实验目录，保留源码 README。
+--- prep_v1/FUTURE_SINGLE_CAPTURE.md
++++ passive_v2/FUTURE_SINGLE_CAPTURE.md
+@@ -1,15 +0,0 @@
+-# 未来单次实际采集命令：本次不执行
+-
+-前提：用户另行授权ROS订阅/实际采集，确认预算，并补齐UNFINISHED.md中的生产侧证据与伴随流接线。当前入口是待验收原型；既有节点必须由用户既定流程准备，命令不启动相机或机械臂、不切预设。来源模式不同只记录差异，不改设置。
+-
+-将确认后的整数预算另存为capture_plan.confirmed.json，字段至少包含confirmation="confirmed"、warmup_pairs、analysis_pairs、target_mode和target_preset。不要直接将建议30/150写成已确认。准备全新场景父目录和SanStand日志目录；这些准备步骤本次也不执行。
+-
+-```bash
+-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 /usr/bin/python3 -I -B "/home/zhuyupei/alicia_wa_full/tools/experiments/rgbd_recorder_prep_20261027T030256Z/live_once.py" \
+-  --plan "/home/zhuyupei/alicia_wa_full/tools/experiments/rgbd_recorder_prep_20261027T030256Z/capture_plan.confirmed.json" \
+-  --output "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_NEW_CONFIRMED_ID/view_A" \
+-  --log-root "/media/zhuyupei/SanStand/实验记录/Robot-Controller/maintenance/NEW_CONFIRMED_CAPTURE/ros_log" \
+-  --allow-existing-ros-subscription --timeout-sec 60
+-```
+-
+-代码中的pending计划会在任何ROS导入前返回NOT_STARTED；不自动取180帧。确认后按首批收到的RGB事件固定边界，保留预热和分析全部输入，未完整匹配不挑后续容易帧替代。原生/处理后分开，实际source counters和初始状态缺失时unknown。失败停止，不自动改条件再试。不声称帧或相邻像素独立。
+--- prep_v1/README.md
++++ passive_v2/README.md
+@@ -1,15 +1,42 @@
+-# 离线RGB-D记录适配器（未部署）
++# 被动 RGB-D 记录接线源码
+ 
+-本目录独立于生产入口，仅准备/验证记录字段。实验结果见[准备报告](/media/zhuyupei/SanStand/实验记录/Robot-Controller/maintenance/rgbd_recorder_prep_20261027T030256Z/PREPARATION_REPORT.md)。
++此目录是独立候选源码，保留 `baseline/` 中的已封口准备版，以及 `production_baseline/` 中逐文件冻结的生产分支来源。`candidate_ws/` 承载生产调用点修改。没有将这些文件覆盖到实际工作树、构建目录或在用节点，也没有修改 `camera.yaml`。运行结果、日志、模拟证据与验收结论另见外盘运行 README：
+ 
+-- [实现前字段](FIELDS_BEFORE.md) / [实现后字段](FIELDS_AFTER.md)
+-- [六平面/模型/同读证据绑定](frames.py) / [冻结的原采集器工具](frozen_helpers.py)
+-- [计数、排他写入和封口](recorder.py) / [接受与拒绝事件日志边界](producer_events.py)
+-- [owner与高级参数字段输入](evidence.py) / [有界同戳组帧](transport.py)
+-- [明确标注的模拟夹具](fixtures.py) / [8文件离线回归](tests/)
+-- [待确认采集预算](capture_plan.json) / [未来单次命令，仅计划](FUTURE_SINGLE_CAPTURE.md)
+-- [未完成项](UNFINISHED.md) / [源码SHA清单](SOURCE_SHA256SUMS)
++`/media/zhuyupei/SanStand/实验记录/Robot-Controller/maintenance/rgbd_passive_wiring_20261027T062204Z/README.md`
+ 
+-复用的旧采集器未修改；原生、对齐未滤波、未滤波校正与实际处理后输入分开。缺owner/epoch/高级参数或源端总计数时保留unknown，绝不反推或填零。30预热+150分析仍待确认。未来live_once.py入口未运行，其生产侧证据及伴随流仍待接线/实际验收；当前不能据离线通过认定现场协议已完成。
++`passive_recording.defaults.json` 的 `enabled=false`。未配置或关闭时，bootstrap 返回 `None`，相机工厂返回原 `RealSenseManager`；不创建记录器、附加订阅或读回设备参数。当前在用代码未接入这些候选文件。
+ 
+-离线复查只使用run_offline_suite.py或check_existing_samples.py，输出新名称且日志直接SanStand。worker内禁止ROS/SDK/模型导入、网络及子进程，文件写入仅限独立外盘worker目录。保存的历史源码/参考入口不执行。模拟不是实物数据、滤波回放或精度验收。
++## 接线
++
++`wire_candidate.py` 只从本目录冻结来源生成候选文件，不部署。它修改相机节点、manager 的既有编码器资格结果观察点、区域滤波的准确 process/reset 点，以及原异步发布 worker。`passive_owner.py` 借用实际相机 owner 的继承路径：原 `read()` 算法、滤波实例、门限、输入、返回值和异常继续由生产代码决定。观察器异常经 notice 隔离，不能替换生产异常。
++
++`passive_runtime.py` 管理显式请求、owner/epoch、源端阶段、配置快照、读回引用与上下文。高级参数仅在未来明确启用并接受一次请求后，由原采集线程在开始/结束边界调用已有 advanced 对象的 `serialize_json()`；不创建 SDK 设备，不设置参数。生命周期切换封口不增加设备读回，结束参数保持未知。配置与版本文件记录为独立证据。
++
++`passive_phases.py` 记录 enter/complete/error、首次异常、最终异常和清理 reset。`filter_processed=true` 只表示至少一个 SDK 阶段完成；`false` 要有完整且未进入滤波的轨迹；进入后未完成或丢失轨迹为 `null`。另有 `filter_entered`、`filter_completed` 和历史可能更新标记，不能用一个布尔值代替这些阶段。可能更新不等于证明更新，更不等于泄漏证据。
++
++`passive_sink.py` 使用有限队列，在观察回调里冻结输入，在独立 writer 中落盘。源端事件先于发布选择记录，成功输入六平面独立保存；出错时仍保留已取得的原生帧、SDK 行和阶段。不合成 SDK 未返回的中间输出。整包封口只证明文件身份及完整性，`capture_accepted` 另外判断是否满足显式请求。
++
++源端计数只覆盖在截止时刻前获准纳入记录的 owner read；在途 read 仍记录结束。到达预算、故障或停止条件后，发布排空期间生产相机正常继续的 read 不属于此采样窗口，数量未知，不用这些 read 凑齐预算。该截止与排空时间分别登记。
++
++## 文件职责
++
++| 文件 | 职责 |
++|---|---|
++| `CONTRACT.md` | 字段、计数、证据等级和历史规则 |
++| `FUTURE_FIXED_VIEW.md` | 后续一次固定视角只采不动的前置条件、命令和停止条件 |
++| `fixed_view_plan.pending.json` | 未确认的预算；30+150 仅为建议，不参与选择 |
++| `request_fixed_view_once.py` | 仅向已启用的同机 owner 写录制票据；不启用/部署，不发 ROS 或运动命令 |
++| `tests/` | 冻结来源和模拟边界的离线验收 |
++| `worker_runner.py` / `offline_guard.py` | 外盘独立写域、硬件/模型导入和网络/子进程拒绝守卫 |
++| `export_passive_examples.py` | 保存带 `synthetic_fixture` 标记的阶段故障示例 |
++| `production_source_manifest.json` | 原路径、原 SHA256 和原身份 |
++
++`live_once.py`、`producer_events.py` 等是保留的准备版接口及兼容性测试对象，不是本次生产侧入口。旧 `producer_events_v1` 对 read_error 的窄 schema 不适用于本次 v2 阶段证据；生产接线不调用它来重写故障。`reference/NEXT_CODEX_zh.txt` 是历史来源，当前执行范围以本轮用户的离线限制为准。
++
++离线复验从本目录执行，结果始终写入 context.json 指定的外盘新目录：
++
++```bash
++OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 nice -n 10 /usr/bin/python3 -I -B run_offline_suite.py --name NEW_UNIQUE_OFFLINE_RUN
++```
++
++这不是整个机器人仓库回归或真实设备验收。复验前仍须检查当次资源预算。不要为重复已通过检查而无故重跑。
+--- prep_v1/UNFINISHED.md
++++ passive_v2/UNFINISHED.md
+@@ -1,13 +0,0 @@
+-# 未完成项：仅列计划，不执行
+-
+-1. 生产camera owner同读观察接口尚未接入或部署。完整高级参数真实读回、owner/epoch/reset及当前实例配置在缺证时仍unknown；evidence.py只绑定明确提供的字段。
+-
+-2. 现有ROS发布前的SDK拒绝/错误/异步发布丢弃及其原始输入不能由订阅器恢复。ProducerJournal边界已离线验证，实际生产者事件/全部输入接口尚未接入。
+-
+-3. 完整初始SDK滤波状态与连续历史未证明，既有稀疏资料没有变成精确滤波回放。本次也未实现或执行该回放。
+-
+-4. 未来live_once观察入口需要与原采集器TF、实际反馈、连续命令及标定副本的伴随流完整接线；现有旧帧的这些原文已保留。不能把当前原型当作已完成全部现场协议。
+-
+-5. 30预热+150分析仍是待确认建议；实际确认帧数、场景/视角及日志目录在后续授权时另定。本次没有预建真实采集会话。
+-
+-6. 15fps真实采集、磁盘/队列压力、相机和反馈到达时效、上位机流畅度、实际SDK高级参数查询代价均未做硬件验收。模拟结果不算物理精度或部署通过。
+--- prep_v1/context.json
++++ passive_v2/context.json
+@@ -1,10 +1,10 @@
+ {
+-  "code_dir": "/home/zhuyupei/alicia_wa_full/tools/experiments/rgbd_recorder_prep_20261027T030256Z",
+-  "run_dir": "/media/zhuyupei/SanStand/实验记录/Robot-Controller/maintenance/rgbd_recorder_prep_20261027T030256Z",
++  "code_dir": "/home/zhuyupei/alicia_wa_full/tools/experiments/rgbd_passive_wiring_20261027T062204Z",
++  "run_dir": "/media/zhuyupei/SanStand/实验记录/Robot-Controller/maintenance/rgbd_passive_wiring_20261027T062204Z",
+   "archive_path": "/media/zhuyupei/SanStand/实验记录/Robot-Controller/maintenance/ab_input_delivery_20261027T022607Z_0c3cdd/ab_input_audit.tar.gz",
+   "archive_sha256": "3d3bb637987353c487895b90e5dd1195a82c762f379089dbf9d388322f1f68e4",
+   "audit_manifest_sha256": "a1ebe79f37df75f910b668200236cc3699dc96a292fec1aa5134d7799a569709",
+-  "created_utc": "2026-10-27T03:02:59.437180+00:00",
++  "created_utc": "2026-10-27T06:22:08.190859+00:00",
+   "storage_policy": "source and adapter code in project; all offline experiment logs/results directly SanStand",
+   "target_condition": {
+     "mode": "unknown",
+@@ -19,7 +19,7 @@
+   "source_provenance": [
+     {
+       "original_path": "/home/zhuyupei/alicia_wa_full/tools/dual_view_rgbd_capture.py",
+-      "copied_path": "/home/zhuyupei/alicia_wa_full/tools/experiments/rgbd_recorder_prep_20261027T030256Z/vendor/legacy_capture.py",
++      "copied_path": "/home/zhuyupei/alicia_wa_full/tools/experiments/rgbd_passive_wiring_20261027T062204Z/vendor/legacy_capture.py",
+       "role": "reused_python_helpers",
+       "bytes": 35819,
+       "sha256": "88aa0f5b5ea1ca753362bd4f7f11ffff566bccc7c26c5a98902c7ef9508bd8a0",
+@@ -29,11 +29,12 @@
+         "size": 35819,
+         "mtime_ns": 1792810091893685229,
+         "ctime_ns": 1792810091893685229
+-      }
++      },
++      "baseline_copied_path": "/home/zhuyupei/alicia_wa_full/tools/experiments/rgbd_recorder_prep_20261027T030256Z/vendor/legacy_capture.py"
+     },
+     {
+       "original_path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_diagnostics_tool/upstream_depth.py",
+-      "copied_path": "/home/zhuyupei/alicia_wa_full/tools/experiments/rgbd_recorder_prep_20261027T030256Z/vendor/upstream_depth.py",
++      "copied_path": "/home/zhuyupei/alicia_wa_full/tools/experiments/rgbd_passive_wiring_20261027T062204Z/vendor/upstream_depth.py",
+       "role": "reused_python_helpers",
+       "bytes": 15372,
+       "sha256": "ee917a1896caf36afa80fcbe94f0a7c1a59f02028405c8e297ba50c520ebdf71",
+@@ -43,11 +44,12 @@
+         "size": 15372,
+         "mtime_ns": 1792733744332511561,
+         "ctime_ns": 1792733744332511561
+-      }
++      },
++      "baseline_copied_path": "/home/zhuyupei/alicia_wa_full/tools/experiments/rgbd_recorder_prep_20261027T030256Z/vendor/upstream_depth.py"
+     },
+     {
+       "original_path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_diagnostics_tool/analysis.py",
+-      "copied_path": "/home/zhuyupei/alicia_wa_full/tools/experiments/rgbd_recorder_prep_20261027T030256Z/vendor/geometry_helpers.py",
++      "copied_path": "/home/zhuyupei/alicia_wa_full/tools/experiments/rgbd_passive_wiring_20261027T062204Z/vendor/geometry_helpers.py",
+       "role": "validity_bitmap_helpers_only",
+       "bytes": 16787,
+       "sha256": "c6e11c4a4abf5ae99d954f9d99c0479b18d5f799444f5593e8c16a2e471cf15e",
+@@ -57,11 +59,12 @@
+         "size": 16787,
+         "mtime_ns": 1792729056696368505,
+         "ctime_ns": 1792729056696368505
+-      }
++      },
++      "baseline_copied_path": "/home/zhuyupei/alicia_wa_full/tools/experiments/rgbd_recorder_prep_20261027T030256Z/vendor/geometry_helpers.py"
+     },
+     {
+       "original_path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_diagnostics_tool/staged_capture.py",
+-      "copied_path": "/home/zhuyupei/alicia_wa_full/tools/experiments/rgbd_recorder_prep_20261027T030256Z/reference/staged_capture_source.py",
++      "copied_path": "/home/zhuyupei/alicia_wa_full/tools/experiments/rgbd_passive_wiring_20261027T062204Z/reference/staged_capture_source.py",
+       "role": "read_only_reference_not_imported",
+       "bytes": 73246,
+       "sha256": "38775a3ea0594a9324b421d571ea8e371e732565779561893a8337f1bd348fb2",
+@@ -71,11 +74,12 @@
+         "size": 73246,
+         "mtime_ns": 1792810091897685229,
+         "ctime_ns": 1792810091897685229
+-      }
++      },
++      "baseline_copied_path": "/home/zhuyupei/alicia_wa_full/tools/experiments/rgbd_recorder_prep_20261027T030256Z/reference/staged_capture_source.py"
+     },
+     {
+       "original_path": "/home/zhuyupei/alicia_wa_full/交接指令/NEXT_CODEX_zh.txt",
+-      "copied_path": "/home/zhuyupei/alicia_wa_full/tools/experiments/rgbd_recorder_prep_20261027T030256Z/reference/NEXT_CODEX_zh.txt",
++      "copied_path": "/home/zhuyupei/alicia_wa_full/tools/experiments/rgbd_passive_wiring_20261027T062204Z/reference/NEXT_CODEX_zh.txt",
+       "role": "user_invoked_request",
+       "bytes": 1319,
+       "sha256": "38e1c42e6afc422007b01695c755bd7b3c9bfcbf79f5508274c5e9f568670c0b",
+@@ -85,7 +89,8 @@
+         "size": 1319,
+         "mtime_ns": 1793069025099845000,
+         "ctime_ns": 1793069729625582043
+-      }
++      },
++      "baseline_copied_path": "/home/zhuyupei/alicia_wa_full/tools/experiments/rgbd_recorder_prep_20261027T030256Z/reference/NEXT_CODEX_zh.txt"
+     }
+   ],
+   "forbidden_actions": {
+@@ -97,5 +102,8 @@
+     "old_data_modified": 0,
+     "runtime_locks_changed": 0,
+     "deployments": 0
+-  }
++  },
++  "baseline_code_dir": "/home/zhuyupei/alicia_wa_full/tools/experiments/rgbd_recorder_prep_20261027T030256Z",
++  "baseline_run_dir": "/media/zhuyupei/SanStand/实验记录/Robot-Controller/maintenance/rgbd_recorder_prep_20261027T030256Z",
++  "task": "production passive recording wiring in shadow candidate only, default disabled; offline acceptance"
+ }
+--- prep_v1/export_passive_examples.py
++++ passive_v2/export_passive_examples.py
+@@ -0,0 +1,90 @@
++"""Persist clearly SIMULATED phase evidence under a new external directory."""
++import argparse
++import faulthandler
++import hashlib
++import json
++import os
++from pathlib import Path
++import sys
++import time
++
++HERE=Path(__file__).resolve().parent
++sys.path[:0]=[str(HERE),str(HERE/'tests')]
++sys.dont_write_bytecode=True
++
++
++def main():
++    p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);args=p.parse_args()
++    root=args.output.resolve()
++    permitted=Path(json.loads((HERE/'context.json').read_text())['run_dir'])/'results'
++    root.relative_to(permitted)
++    if not os.path.ismount('/media/zhuyupei/SanStand'):raise SystemExit('SanStand absent; no fallback')
++    root.mkdir()
++    os.environ['RGBD_WORKER_ROOT']=str(root)
++    from offline_guard import install
++    blocked=install(root)
++    from passive_common import PassiveCase, Filter, Message, regional
++    from passive_sink import PassiveSink
++    rows=[];started=time.monotonic()
++    diagnostic=(root/'seal_wait_diagnostic.log').open('x',encoding='utf-8')
++    for name in ('success','wait_error','partial_filter_error','cleanup_replaces_error','regional_partial_error'):
++        case=PassiveCase();case.root=root/('SIMULATED_'+name);case.root.mkdir()
++        rt,m,e=case.runtime_owner(sink_factory=PassiveSink,regional_mode=name.startswith('regional'))
++        for kind in ('sdk_command','accepted_feedback','tf','tf_static'):rt.context(kind,Message(kind=kind))
++        case.start(rt,m)
++        if name=='wait_error':m.pipeline.fail=True
++        if name=='partial_filter_error':m.depth_filters=[Filter(fail=True)]
++        if name=='cleanup_replaces_error':
++            m.pipeline.fail=True
++            def fail():raise RuntimeError('SIMULATED cleanup replaces original wait error')
++            m._visual_stationary.reset=fail
++        if name=='regional_partial_error':
++            r=regional.RegionalStationaryDepth(m._new_regional_temporal_filter);r._geometry((3,4))
++            class Qualified:
++                def __init__(self):self._anchor=object()
++                def observe(self,*a):return dict(qualified=True,reason='SIMULATED_qualified')
++                def reset(self):self._anchor=None
++            for region in r._regions:region['visual']=Qualified()
++            m._regional_stationary=r;m.rs.temporal_filter=lambda:Filter(fail=True)
++        error=None
++        try:
++            color,depth=m.read()
++            rt.complete_pair(m,color,depth,1792807897584093093,time.monotonic(),rt.camera_config)
++            rt.publication('publish_complete',read_id=m._passive_read_id)
++        except Exception as exc:error=type(exc).__name__+': '+str(exc)
++        print('SIMULATED '+name+': draining and sealing',flush=True)
++        rt.poll(m)
++        if rt.finalizer:
++            deadline=time.monotonic()+90
++            while rt.finalizer.is_alive() and time.monotonic()<deadline:
++                rt.finalizer.join(5)
++                if rt.finalizer.is_alive():
++                    faulthandler.dump_traceback(file=diagnostic);diagnostic.flush()
++                    print('SIMULATED '+name+': writer still draining; no seal claim',flush=True)
++            if rt.finalizer.is_alive():raise RuntimeError('SIMULATED writer unsealed after bounded offline wait')
++        result=rt.final_result
++        if result is None:raise RuntimeError('SIMULATED example did not seal: '+str(rt.errors))
++        phase=next(iter(rt.completed.values()))
++        (case.root/'phase_result.json').write_text(json.dumps(phase,ensure_ascii=False,indent=2)+'\n')
++        manifest=json.loads((rt.sink.root/'manifest.json').read_text())
++        for rel,value in manifest['files'].items():
++            raw=(rt.sink.root/rel).read_bytes()
++            if len(raw)!=value['bytes'] or hashlib.sha256(raw).hexdigest()!=value['sha256']:
++                raise RuntimeError('example readback mismatch: '+rel)
++        rows.append(dict(name=name,source_kind='synthetic_fixture',output=str(rt.sink.root),error=error,
++            phase_file=str(case.root/'phase_result.json'),phase_at_failure=phase['phase_at_failure'],
++            filter_entered=phase['filter_entered'],filter_completed=phase['filter_completed'],
++            filter_processed=phase['filter_processed'],history_may_have_updated_before_error=phase['history_may_have_updated_before_error'],
++            capture_accepted=result['capture_accepted'],source=result['source'],publication=result['publication'],
++            observer=result['observer'],writer=result['writer'],all_files_readback_verified=True))
++    result=dict(schema='SIMULATED_passive_examples_v2',source_kind='synthetic_fixture',
++        actual_capture_performed=False,physical_accuracy_verified=False,rows=rows,
++        guard_blocked_actions=blocked,prohibited_modules_loaded=[n for n in sys.modules if n.split('.')[0] in ('rospy','pyrealsense2','torch','tensorflow')],
++        wall_elapsed_sec=time.monotonic()-started)
++    diagnostic.close()
++    (root/'result.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
++    if result['prohibited_modules_loaded']:raise RuntimeError('prohibited import')
++    print(json.dumps(dict(source_kind='synthetic_fixture',examples=len(rows),all_readback_verified=True,output=str(root))))
++
++
++if __name__=='__main__':main()
+--- prep_v1/finish_delivery.py
++++ passive_v2/finish_delivery.py
+@@ -0,0 +1,285 @@
++"""Seal this isolated offline delivery. No ROS/device imports or deployment."""
++import ast
++import datetime
++import difflib
++import gzip
++import hashlib
++import json
++import os
++from pathlib import Path
++import subprocess
++import sys
++import tarfile
++
++HERE=Path(__file__).resolve().parent
++CTX=json.loads((HERE/'context.json').read_text())
++RUN=Path(CTX['run_dir'])
++OLD_CODE=Path(CTX['baseline_code_dir']);OLD_RUN=Path(CTX['baseline_run_dir'])
++
++
++def sha(raw):return hashlib.sha256(raw).hexdigest()
++
++
++def json_write(path,value):
++    with path.open('x',encoding='utf-8') as f:json.dump(value,f,ensure_ascii=False,indent=2);f.write('\n')
++
++
++def write(path,text):
++    with path.open('x',encoding='utf-8') as f:f.write(text)
++
++
++def command(label,argv,cwd):
++    result=subprocess.run(argv,cwd=str(cwd),stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,check=False)
++    (RUN/'logs'/(label+'.stdout.log')).write_bytes(result.stdout)
++    (RUN/'logs'/(label+'.stderr.log')).write_bytes(result.stderr)
++    with (RUN/'logs/commands.jsonl').open('a',encoding='utf-8') as f:
++        f.write(json.dumps(dict(label=label,argv=argv,cwd=str(cwd),returncode=result.returncode),ensure_ascii=False)+'\n')
++    if result.returncode:raise RuntimeError(label+' failed; existing results preserved')
++    return result.stdout.decode('utf-8','replace').strip()
++
++
++def location(path,name):
++    nodes=ast.walk(ast.parse(path.read_text()))
++    return next(n.lineno for n in nodes if isinstance(n,(ast.FunctionDef,ast.ClassDef)) and n.name==name)
++
++
++def manifest(root,path,exclude):
++    files=sorted(p for p in root.rglob('*') if p.is_file() and str(p.relative_to(root)) not in exclude)
++    if any(p.is_symlink() for p in files):raise RuntimeError('unexpected symlink in delivery')
++    write(path,''.join(sha(p.read_bytes())+'  '+str(p.relative_to(root))+'\n' for p in files))
++    return files
++
++
++def verify_manifest(root,path):
++    count=0
++    for line in path.read_text().splitlines():
++        value,rel=line.split('  ',1)
++        if sha((root/rel).read_bytes())!=value:raise RuntimeError('SHA mismatch: '+rel)
++        count+=1
++    return count
++
++
++def main():
++    if not os.path.ismount('/media/zhuyupei/SanStand'):raise RuntimeError('SanStand absent; no fallback')
++    if (RUN/'SEALED.json').exists() or (HERE/'SOURCE_SHA256SUMS').exists():raise RuntimeError('already sealed; never overwrite')
++    full=json.loads((RUN/'workers/full_r4/result.json').read_text())
++    if full['status']!='passed' or full['executed_cases']!=102:raise RuntimeError('final suite not accepted')
++    tested={rel:sha((HERE/rel).read_bytes())==value for rel,value in full['code_sha256'].items()}
++    changed_tested=[rel for rel,unchanged in tested.items() if not unchanged]
++    if set(changed_tested)-{'export_passive_examples.py'}:raise RuntimeError('tested runtime/test source changed after acceptance')
++    json_write(RUN/'checks/validation_binding.json',dict(final_suite='workers/full_r4',tested_files=len(tested),
++        all_tested_runtime_and_test_source_bytes_unchanged=True,files=tested,
++        changed_delivery_tooling_after_suite=changed_tested,
++        tooling_change_reason='offline exporter wait increased with bounded stack diagnostics after an unsealed 10s attempt; runtime/test modules unchanged',
++        later_added_delivery_tooling=['finish_delivery.py'],later_added_docs=['README.md','CONTRACT.md','FUTURE_FIXED_VIEW.md']))
++    for label,cwd,filename in [
++        ('final_old_source_seal',OLD_CODE,'SOURCE_SHA256SUMS.sha256'),
++        ('final_old_source_files',OLD_CODE,'SOURCE_SHA256SUMS'),
++        ('final_old_run_seal',OLD_RUN,'ARTIFACT_SHA256SUMS.sha256'),
++        ('final_old_run_files',OLD_RUN,'ARTIFACT_SHA256SUMS')]:
++        command(label,['sha256sum','--check','--strict',filename],cwd)
++    old_source_count=verify_manifest(HERE/'baseline',HERE/'baseline/SOURCE_SHA256SUMS')
++    provenance=[]
++    for rel in ['README.md','PREPARATION_REPORT.md','FINAL_RECEIPT.json','checks/validation_history.json','results/existing_r2/result.json']:
++        p=OLD_RUN/rel
++        if p.is_file():
++            raw=p.read_bytes();name='sealed_prep_'+rel.replace('/','__')
++            (RUN/'sources'/name).write_bytes(raw)
++            provenance.append(dict(original_path=str(p),copied_path=str(RUN/'sources'/name),bytes=len(raw),sha256=sha(raw)))
++    json_write(RUN/'sources/sealed_prep_runtime_manifest.json',provenance)
++    original=json.loads((HERE/'production_source_manifest.json').read_text())
++    matrix=[];production_ok=True
++    for row in original:
++        p=Path(row['original_path']);st=p.stat();raw=p.read_bytes()
++        identity=[st.st_dev,st.st_ino,st.st_size,st.st_mtime_ns,st.st_ctime_ns]
++        exact=(sha(raw)==row['sha256'] and identity==row['source_identity'])
++        production_ok &= exact
++        baseline=HERE/'production_baseline'/row['relative_path'];candidate=HERE/'candidate_ws'/row['relative_path']
++        if sha(baseline.read_bytes())!=row['sha256']:raise RuntimeError('frozen baseline mismatch')
++        matrix.append(dict(relative_path=row['relative_path'],original_path=str(p),original_sha256=row['sha256'],
++            candidate_sha256=sha(candidate.read_bytes()),changed_candidate=sha(candidate.read_bytes())!=row['sha256'],
++            original_identity_and_sha_unchanged=exact))
++    if not production_ok:raise RuntimeError('production source changed; do not replace or declare unchanged')
++    pkg='src/alicia_flexible_grasp_supervisor/'
++    vision=pkg+'src/alicia_flexible_grasp/vision/'
++    for name in ('passive_owner.py','passive_bootstrap.py'):
++        rel=vision+name;p=HERE/'candidate_ws'/rel
++        matrix.append(dict(relative_path=rel,original_path=None,original_sha256=None,candidate_sha256=sha(p.read_bytes()),changed_candidate=True,new_candidate_only=True))
++    json_write(RUN/'diffs/source_sha_matrix.json',matrix)
++    changed=[r for r in matrix if r['changed_candidate']]
++    if len(changed)!=6:raise RuntimeError('unexpected production scope')
++    patch=[]
++    for row in changed:
++        rel=row['relative_path'];a=HERE/'production_baseline'/rel;b=HERE/'candidate_ws'/rel
++        patch+=difflib.unified_diff(a.read_text().splitlines(True) if a.exists() else [],b.read_text().splitlines(True),
++            fromfile='a/'+rel if a.exists() else '/dev/null',tofile='b/'+rel)
++    write(RUN/'diffs/production_callpoints.patch',''.join(patch))
++    patch=[]
++    excluded={'baseline','candidate_ws','production_baseline'}
++    current={str(p.relative_to(HERE)):p for p in HERE.rglob('*') if p.is_file() and p.relative_to(HERE).parts[0] not in excluded}
++    prior={str(p.relative_to(HERE/'baseline')):p for p in (HERE/'baseline').rglob('*') if p.is_file()}
++    for rel in sorted(set(current)|set(prior)):
++        if rel in ('SOURCE_SHA256SUMS','SOURCE_SHA256SUMS.sha256'):continue
++        a=prior.get(rel);b=current.get(rel)
++        try:old=a.read_text() if a else '';new=b.read_text() if b else ''
++        except UnicodeError:continue
++        if old!=new:patch+=difflib.unified_diff(old.splitlines(True),new.splitlines(True),fromfile='prep_v1/'+rel,tofile='passive_v2/'+rel)
++    write(RUN/'diffs/adapter_vs_sealed_prep.patch',''.join(patch))
++    wt=Path(original[0]['original_path']).parents
++    deployment=Path('/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade')
++    head=command('production_git_head',['git','--no-optional-locks','rev-parse','HEAD'],deployment)
++    branch=command('production_git_branch',['git','--no-optional-locks','branch','--show-current'],deployment)
++    preservation=dict(old_source_manifest_verified=True,old_run_manifest_verified=True,baseline_copy_verified_files=old_source_count,
++        old_source_manifest_sha256=sha((OLD_CODE/'SOURCE_SHA256SUMS').read_bytes()),
++        old_run_manifest_sha256=sha((OLD_RUN/'ARTIFACT_SHA256SUMS').read_bytes()),
++        production_files_verified=len(original),original_production_identity_and_sha_unchanged=production_ok,
++        candidate_changed_existing_files=4,candidate_new_files=2,production_git_head=head,production_git_branch=branch,
++        camera_yaml_unchanged=True,depth_preset_unchanged=True,old_results_modified=0,deployed_files=0)
++    json_write(RUN/'checks/final_preservation.json',preservation)
++    points=[
++        (pkg+'scripts/camera_node.py','__init__','显式启用时才构造 observer；关闭不额外订阅/读回'),
++        (pkg+'scripts/camera_node.py','_make_camera','绑定真实 manager 工厂；不调用 start 来验收'),
++        (pkg+'scripts/camera_node.py','spin','read 前 poll，返回后完整源快照，发布前 source event，独立 read_id'),
++        (pkg+'scripts/camera_node.py','publish_image','RGB/处理后深度的 publish API begin/complete/error'),
++        (pkg+'scripts/camera_node.py','_observe_stationary','原 gate 回调只执行一次，finally 记录原消息'),
++        (pkg+'scripts/camera_node.py','_setup_passive_context','opt-in TF/TF_static；原回调缺失时才加 command/feedback 订阅'),
++        (vision+'passive_owner.py','read','原 read 的完整阶段与实际最终异常；借用同一 owner'),
++        (vision+'passive_owner.py','_raw_frame_diagnostics','原 SDK 帧号/时间域及 native 输入；拒绝也有证据'),
++        (vision+'passive_owner.py','_reset_stationary_history','实际 epoch 前后及原因；不主动重置'),
++        (vision+'realsense_manager.py','_filter_stationary_depth','只观察既有 encoder_active；不重算/放宽资格'),
++        (vision+'regional_stationary_depth.py','_passive_process','准确区域 SDK process 进入、完成、异常点'),
++        (vision+'latest_rgbd_publication.py','submit','read_id 不依赖 raw upstream payload，保留原 admission 阈值'),
++        (vision+'latest_rgbd_publication.py','_passive_notice','发布 worker drop/failure/terminal 与源错误分开')]
++    table=['# 生产调用点差异\n\n候选修改 4 个旧文件，新增 2 个辅助文件；实际在用分支逐文件身份与 SHA 保持。\n\n| 候选路径:行 | 点位 | 行为 |\n|---|---|---|\n']
++    callpoints=[]
++    for rel,name,reason in points:
++        line=location(HERE/'candidate_ws'/rel,name);callpoints.append(dict(relative_path=rel,line=line,name=name,behavior=reason))
++        table.append('| `%s:%d` | `%s` | %s |\n'%(rel,line,name,reason))
++    table.append('\n完整差异见 [patch](diffs/production_callpoints.patch)，原 SHA/候选 SHA 见 [矩阵](diffs/source_sha_matrix.json)，与已封口准备版的差异见 [旧版对照](diffs/adapter_vs_sealed_prep.patch)。`camera.yaml`、`depth_preset.py`、carton/saved_baseline 备选未修改。\n')
++    write(RUN/'CALLPOINT_DIFF.md',''.join(table));json_write(RUN/'checks/callpoints.json',callpoints)
++    workers=[json.loads((Path(r['output'])/'result.json').read_text()) for r in full['worker_runs']]
++    metrics=dict(final_suite='workers/full_r4',files=full['test_files'],cases=full['executed_cases'],workers=full['actual_workers'],
++        wall_sec=full['measured_wall_sec'],worker_process_cpu_sum_sec=sum(r['process_cpu_sec'] for r in workers),
++        max_single_worker_rss_kib=max(r['maximum_rss_kib'] for r in workers),
++        skipped=sum(len(r['skipped']) for r in workers),missing=full['missing_cases'],duplicates=full['duplicate_case_count'],
++        prohibited_modules_loaded=[n for r in workers for n in r['prohibited_modules_loaded']],
++        guard_blocked_actions=[a for r in workers for a in r['guard_blocked_actions']],
++        online_latency_measured=False,hardware_performance_measured=False,complete_repository_regression=False)
++    json_write(RUN/'checks/offline_acceptance_metrics.json',metrics)
++    examples=json.loads((RUN/'results/simulated_phase_examples_r3/result.json').read_text())
++    if len(examples['rows'])!=5 or examples['prohibited_modules_loaded']:raise RuntimeError('example validation missing')
++    write(RUN/'OFFLINE_ACCEPTANCE.md',f'''# 离线验收
++
++最终完整适配器套件 [full_r4](workers/full_r4/result.json)：{full['test_files']} 文件、{full['executed_cases']} 用例、{full['actual_workers']} 个隔离 worker 全通过，无 skip、遗漏、重复或硬件/模型模块导入。耗时 {full['measured_wall_sec']:.6f} 秒；worker 进程 CPU 累计 {metrics['worker_process_cpu_sum_sec']:.6f} 秒；单 worker 峰值 RSS 最大 {metrics['max_single_worker_rss_kib']} KiB（不是全任务同时驻留峰值）。源码绑定见 [清单](checks/validation_binding.json)。
++
++开始前 [资源](workers/full_r4/preflight.json) 实测 CPU affinity/配额、内存、负载、I/O 压力及既有进程，预留 4 个可用 CPU，受控选取 8 worker、nice10、BLAS/OMP=1。已有相机/机械臂进程只由 /proc 被动识别；未连接或改变。预检不能冒充在线负载或反馈时延测试。
++
++测试覆盖：原 read AST 保持；默认关闭工厂；相同模拟输入下原路径/观察路径像素与 gate 次数一致；SDK 原始行、私有 owner/epoch、开始/结束 JSON 原字节；逐帧引用不冒充新读回；read 拒绝/异常与发布失败分开；区域独立滤波器/原零像素拒绝门限；SDK process 部分更新及清理异常；真实候选 spin/publish_image 调用点的 AST 类体隔离执行；TF/连续命令原消息序列化与 gate 回调一次；有限队列/字节边界；后台写失败；四层计数、六平面 SHA/封口；pending/模拟/过时请求拒绝；预算截止后不把生产正常 read 纳入本次窗口。
++
++[5 份持久模拟现场](results/simulated_phase_examples_r3/result.json) 包含正常输入、wait 失败、滤波部分更新失败、清理替换异常、区域滤波部分更新失败。每份有 source_tape、原生数组（若 SDK 模拟输入已经取得）、phase_result、writer 结果和读回验证。source_kind 全为 synthetic_fixture；这些不是新实采，也不证明旧现场泄漏。导出 r2 在 10 秒等待后未封口，原文件和失败回执保留；仅离线 exporter 改为带栈诊断的最长 90 秒等待，运行/测试模块未变，未把该轮记为完成。
++
++旧 sealed 准备版的 53 用例及 9 帧旧资料验收是历史证据，本轮只验证其原 manifest 并保留报告，没有重新采集或把旧帧改标新预设。最终 102 项包含保留的 53 项兼容测试和新增的 49 项被动接线用例。[验证历史](checks/validation_history.json) 保留每轮来源；后续运行只因阶段语义、计数/失败收口、纳入截止发生实际代码变化而进行。
++
++隔离守卫拒绝 ROS/SDK/模型导入、socket、子进程和外盘 worker 域外写入；日志中有 Python3.8 uuid/platform 的可选 uname 探针被拒绝，及专用拒绝测试，不是已执行外部动作。完整网络、Stage2、抓取评价调用均为 0。未进行整个机器人仓库回归、真实消息传输、SDK/设备、帧率/曝光、在线额外耗时或物理精度/抓取验收。
++''')
++    history=[]
++    for p in sorted((RUN/'workers').glob('*/result.json')):
++        value=json.loads(p.read_text())
++        history.append(dict(path=str(p.relative_to(RUN)),status=value.get('status','passed' if value.get('passed') else 'failed'),
++            cases=value.get('executed_cases',value.get('tests_run')),code_sha256=value.get('code_sha256'),
++            final_acceptance=p==RUN/'workers/full_r4/result.json'))
++    json_write(RUN/'checks/validation_history.json',history)
++    write(RUN/'REMAINING.md','''# 剩余缺项与证据边界
++
++| 项目 | 状态 | 后续所需 |
++|---|---|---|
++| 生产调用点与离线故障表达 | 候选已完成，模拟验收通过 | 当前在用分支仍旧版本；不把未部署记成上线 |
++| 实际 SDK/ROS owner、真实高级 JSON 与消息连续性 | 未执行/未知 | 另行批准的候选部署与一次固定视角记录；本轮不连设备 |
++| 实际已加载版本/运行路径、TF/accepted/命令发布者及时间一致性 | 未在线核验 | 启用前核对加载身份与完整上下文；不靠节点存活或配置存在推断 |
++| 完整初始 SDK/区域滤波内部状态 | unknown | 观察器不强制 reset，不序列化 opaque SDK 状态；有事件也不承诺精确回放 |
++| 边界 JSON 与逐帧真实设备参数 | 只有边界接口，逐帧新查询保持 unknown | 不把边界相同当成期间绝无外部修改的证明 |
++| SDK 内部采集、ROS 发布者总数和订阅丢失 | unknown | 当前只对 owner 纳入窗口、publish API、观察回调、writer 分层计数；无证据不填传输丢失总数 |
++| 异常时未返回的滤波中间输出 | unknown/不可捏造 | 保留已取得的原生输入和阶段，不合成伪处理帧 |
++| 真实帧率、曝光、额外开销、反馈/TF 到达延迟 | 未实测 | 后续固定视角有限采样登记实际值；不以本轮 mock 用时替代 |
++| 模型/Stage2/抓取质量 | 未执行 | 不在本次范围，不追加评价调用 |
++| N/T 及 warmup/analysis 规则 | pending；30+150 未确认 | 用户明确确认后新建 confirmed 文件，不改 pending/旧证据 |
++| 固定视角“不动”条件 | 尚未现场核对 | 需既有控制静止保持；脚本只停止记录，不制动、不发运动、不改运行锁 |
++
++本轮从旧资料读取到的来源只证明旧时刻，不能作为本轮真实读回。没有发现能将某次读错误直接等同于未滤波的依据；本次修正的是记录语义和调用点。模拟的部分历史更新故障不证明旧 A/B 发生了跨视角泄漏。保留旧 A/B 原身份和未知项，不补造原序列或 replay。
++
++当前外盘可用空间虽低于历史清理阈值，本次明确禁止修改旧资料，因此没有运行清理、上传或维护 worker。本交付只占用独立新目录的小型离线记录。
++''')
++    (RUN/'FUTURE_FIXED_VIEW.md').write_bytes((HERE/'FUTURE_FIXED_VIEW.md').read_bytes())
++    fields=dict(schema='passive_wiring_field_status_v2',configuration='frozen camera YAML and passive defaults; not live confirmation',
++        recorded_runtime_this_round='synthetic_fixture only',real_owner_sdk_readback='unknown_not_queried',
++        source_publication_observer_writer='separate_namespaces',initial_sdk_history='unknown',
++        exact_replay=False,leakage_proven=False,per_frame_advanced_readback='unknown_boundary_reference_only',
++        source_admission_cutoff='explicit; drain reads excluded',budget_30_150='pending',deployment=False)
++    json_write(RUN/'checks/fields_after_wiring.json',fields)
++    write(RUN/'README.md',f'''# 被动 RGB-D 接线运行交付
++
++候选生产接线与离线验收完成，默认关闭，未部署。旧源码、旧运行结果和实际生产 35 个冻结文件的 SHA/身份均核对保留。
++
++- [结论与离线验收](OFFLINE_ACCEPTANCE.md) / [最终回执](FINAL_RECEIPT.json)
++- [生产调用点差异](CALLPOINT_DIFF.md) / [原 SHA 与候选 SHA](diffs/source_sha_matrix.json)
++- [源码 README]({HERE}/README.md) / [独立源码包](candidate_source.tar.gz) / [源码包 SHA](candidate_source.tar.gz.sha256)
++- [剩余缺项](REMAINING.md) / [未来一次固定视角命令及停止条件](FUTURE_FIXED_VIEW.md)
++- [102 项最终结果](workers/full_r4/result.json) / [5 份持久模拟现场](results/simulated_phase_examples_r3/result.json)
++- [旧版及生产保留核验](checks/final_preservation.json) / [命令](logs/commands.jsonl)
++- [资料 SHA](ARTIFACT_SHA256SUMS) / [封口](SEALED.json)
++
++本轮未启动或连接 ROS、设备；未查询真实设备参数、采集、修改配置/运行锁或旧结果。完整网络、Stage2、抓取评价调用均为 0；无训练、安装、下载。30+150 未确认，真实硬件与在线性能保持未知。完成后停止。
++''')
++    source_files=manifest(HERE,HERE/'SOURCE_SHA256SUMS',{'SOURCE_SHA256SUMS','SOURCE_SHA256SUMS.sha256'})
++    source_hash=sha((HERE/'SOURCE_SHA256SUMS').read_bytes())
++    write(HERE/'SOURCE_SHA256SUMS.sha256',source_hash+'  SOURCE_SHA256SUMS\n')
++    source_verified=verify_manifest(HERE,HERE/'SOURCE_SHA256SUMS')
++    (RUN/'sources/SOURCE_SHA256SUMS').write_bytes((HERE/'SOURCE_SHA256SUMS').read_bytes())
++    (RUN/'sources/SOURCE_SHA256SUMS.sha256').write_bytes((HERE/'SOURCE_SHA256SUMS.sha256').read_bytes())
++    archive=RUN/'candidate_source.tar.gz'
++    with archive.open('xb') as raw:
++        with gzip.GzipFile(fileobj=raw,mode='wb',mtime=0) as gz:
++            with tarfile.open(fileobj=gz,mode='w') as tar:
++                for p in sorted(q for q in HERE.rglob('*') if q.is_file()):tar.add(str(p),arcname=HERE.name+'/'+str(p.relative_to(HERE)),recursive=False)
++    archive_files=0
++    with tarfile.open(str(archive),'r:gz') as tar:
++        for member in tar:
++            if not member.isfile():raise RuntimeError('unexpected source archive member')
++            rel=Path(member.name).relative_to(HERE.name);raw=tar.extractfile(member).read()
++            if sha(raw)!=sha((HERE/rel).read_bytes()):raise RuntimeError('archive source mismatch')
++            archive_files+=1
++    archive_hash=sha(archive.read_bytes());write(RUN/'candidate_source.tar.gz.sha256',archive_hash+'  candidate_source.tar.gz\n')
++    with (RUN/'logs/commands.jsonl').open('a',encoding='utf-8') as f:
++        f.write(json.dumps(dict(argv=[sys.executable,'-I','-B',str(Path(__file__).resolve())],cwd=str(HERE),
++            includes='read-only SHA/git checks; diffs/reports; source tar byte-readback; new seals only'),ensure_ascii=False)+'\n')
++        for name in ('simulated_phase_examples_r1','simulated_phase_examples_r2','simulated_phase_examples_r3'):
++            f.write(json.dumps(dict(argv=['nice','-n','10','/usr/bin/python3','-I','-B',str(HERE/'export_passive_examples.py'),'--output',str(RUN/'results'/name)],
++                cwd=str(HERE),result=str(RUN/'results'/name/'result.json'),logged_after_execution=True,
++                completion='unsealed_timeout' if name.endswith('_r2') else 'complete'),ensure_ascii=False)+'\n')
++    stat=os.statvfs('/media/zhuyupei/SanStand')
++    receipt=dict(status='complete_candidate_wiring_and_offline_acceptance_only',code_dir=str(HERE),run_dir=str(RUN),
++        source_manifest_sha256=source_hash,source_files_verified=source_verified,source_archive=str(archive),
++        source_archive_sha256=archive_hash,archive_members_byte_verified=archive_files,final_suite=metrics,
++        preservation=preservation,simulated_examples=5,real_device_evidence='unknown_not_collected',
++        budget_30_150_confirmation='pending',
++        actions=dict(ROS_started_or_connected=0,camera_started_or_connected=0,arm_started_or_connected=0,
++            actual_device_parameter_queries=0,new_captures=0,new_complete_network_calls=0,Stage2_calls=0,grasp_evaluation_calls=0,
++            training=0,installs=0,downloads=0,deployments=0,runtime_lock_changes=0,old_result_changes=0,preset_changes=0),
++        disk_free_gib=stat.f_bavail*stat.f_frsize/1024**3,no_cleanup_performed=True,
++        finished_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),stop_after_delivery=True)
++    json_write(RUN/'FINAL_RECEIPT.json',receipt)
++    artifact_files=manifest(RUN,RUN/'ARTIFACT_SHA256SUMS',{'ARTIFACT_SHA256SUMS','ARTIFACT_SHA256SUMS.sha256','SEALED.json'})
++    artifact_hash=sha((RUN/'ARTIFACT_SHA256SUMS').read_bytes())
++    write(RUN/'ARTIFACT_SHA256SUMS.sha256',artifact_hash+'  ARTIFACT_SHA256SUMS\n')
++    artifact_verified=verify_manifest(RUN,RUN/'ARTIFACT_SHA256SUMS')
++    json_write(RUN/'SEALED.json',dict(status='sealed',artifact_manifest_sha256=artifact_hash,
++        files_readback_verified=artifact_verified,source_manifest_sha256=source_hash,source_archive_sha256=archive_hash,
++        source_archive_members_byte_verified=archive_files,old_source_and_run_verified=True,
++        production_35_files_unchanged=True,final_tests_passed=102,source_default_disabled=True,deployed=False,
++        manifest_scope='all regular delivery files except ARTIFACT_SHA256SUMS, its SHA sidecar and this seal',
++        stop_after_delivery=True))
++    print(json.dumps(dict(status=receipt['status'],source_files=source_verified,artifact_files=artifact_verified,
++        archive_sha256=archive_hash,artifact_manifest_sha256=artifact_hash,tests=102,run_dir=str(RUN)),ensure_ascii=False))
++
++
++if __name__=='__main__':main()
+--- prep_v1/finish_preparation.py
++++ passive_v2/finish_preparation.py
+@@ -1,203 +0,0 @@
+-"""Write the offline preparation report, exact source diff and hash receipts."""
+-from pathlib import Path
+-import ast
+-import datetime
+-import difflib
+-import hashlib
+-import json
+-import os
+-import sys
+-import tarfile
+-import time
+-
+-HERE=Path(__file__).resolve().parent
+-CONTEXT=json.loads((HERE/'context.json').read_text());RUN=Path(CONTEXT['run_dir'])
+-
+-
+-def sha(b):return hashlib.sha256(b).hexdigest()
+-
+-
+-def write(path,value):
+-    with path.open('x',encoding='utf-8') as f:
+-        f.write(value if isinstance(value,str) else json.dumps(value,ensure_ascii=False,indent=2)+'\n')
+-
+-
+-def main():
+-    assert os.path.ismount('/media/zhuyupei/SanStand'),'SanStand unavailable; no fallback'
+-    start=time.monotonic()
+-    full=json.loads((RUN/'workers/full_r5/result.json').read_text())
+-    existing=json.loads((RUN/'results/existing_r2/result.json').read_text())
+-    synthetic=json.loads((RUN/'results/synthetic_contract_r1/result.json').read_text())
+-    assert full['status']=='passed' and full['test_files']==8 and full['executed_cases']==53
+-    assert not full['missing_cases'] and not full['duplicate_case_count']
+-    assert existing['status']==synthetic['status']=='passed' and existing['checked_frames']==9
+-    assert not existing['source_identity_changes']
+-    assert len(existing['files'])==324
+-    changed=[]
+-    for r in CONTEXT['source_provenance']:
+-        if sha(Path(r['original_path']).read_bytes())!=r['sha256'] or sha(Path(r['copied_path']).read_bytes())!=r['sha256']:
+-            changed.append(r['original_path'])
+-    assert not changed,'original collector/request source changed; no replacement'
+-    assert sha(Path(CONTEXT['archive_path']).read_bytes())==CONTEXT['archive_sha256']
+-    for name,value in full['code_sha256'].items():
+-        assert sha((HERE/name).read_bytes())==value,'tested code changed: '+name
+-    workers=[json.loads((Path(r['output'])/'result.json').read_text()) for r in full['worker_runs']]
+-    assert not any(r['prohibited_modules_loaded'] for r in workers)
+-    worker_cpu=sum(r['process_cpu_sec'] for r in workers)
+-    memory=[r['process_status_memory']['VmHWM'] for r in workers]
+-    histories=[]
+-    for p in sorted((RUN/'workers').glob('full_r*/result.json')):
+-        d=json.loads(p.read_text());histories.append({k:d[k] for k in ('status','expected_cases','executed_cases','failed_test_files','measured_wall_sec')})
+-        histories[-1]['run']=p.parent.name
+-    write(RUN/'checks/validation_history.json',histories)
+-    write(RUN/'checks/guard_diagnostic_note.json',dict(
+-        issue='Python3.8 uuid/platform optionally attempts local uname -p; initial devnull refusal masked it. After devnull was allowed, RuntimeError denied process creation and caused full_r3 import errors.',
+-        correction='Guard denies process creation with OS-style PermissionError; platform treats optional processor-name probe as unavailable. No subprocess is allowed by this correction.',
+-        failed_run='full_r3',failed_run_did_not_execute_requested_test_cases=True,
+-        final_run='full_r5',old_files_modified=False,hardware_or_network_action_executed=False))
+-    fields=[
+-      ('six_same_capture_planes','离线完成','复用upstream.validate，同源stamp/activation/SDK帧号/像素hash；逐平面capture_id；原生与实际处理后分开'),
+-      ('K_distortion_units_frames_domains','离线完成','每平面K、畸变、米/单位、光学轴与ROS header分列；数值有效掩码与可观察画布分列；缺域明确unknown'),
+-      ('SDK_identity_and_time','离线完成','原SDK帧号、时间戳、域、实际fps与宿主源戳含义保留，不推断曝光校准'),
+-      ('configuration_and_advanced_readback','适配格式完成；真实生产者接入未完成','配置值与同次owner读回分列；高级JSON保留原字节/文件SHA及独立语义SHA；无证据unknown'),
+-      ('filter_owner_epoch_reset_qualification','适配格式完成；真实生产者接入未完成','evidence.py校验capture/SDK帧号绑定；资格按已有同读regional证据保存；不由activation推断epoch，不执行reset'),
+-      ('all_input_drop_write_counts','观察端离线完成；源端接入未完成','有限队列溢出、孤立/重复消息、坏绑定、写失败全部记账；ProducerJournal接收接受/拒绝/read_error/发布drop；源计数不由已写帧数推断'),
+-      ('file_hash_and_seal','离线完成','复用原Writer排他写与读回SHA；逐帧manifest、会话manifest与SEALED独立核验；写失败无成功封口'),
+-      ('budget_30_150','保持待确认','不自动使用180；原提案只保留建议，真实入口在确认前返回NOT_STARTED；模拟小预算不是实际预算'),
+-      ('same_input_comparison','保留契约','只记录/校验冻结输入；未调用任何比较模型、Stage2或抓取评价器'),
+-      ('live_context_and_performance','未完成','未来观察入口还需接回原采集器TF/实际反馈/连续命令等伴随证据，并验证实时吞吐/反馈/UI预算；本次不运行该入口')]
+-    after=[dict(field=a,status=b,detail=c) for a,b,c in fields]
+-    write(RUN/'checks/fields_after_implementation.json',after)
+-    write(HERE/'FIELDS_AFTER.md','# 离线适配后字段状态\n\n|字段|状态|说明|\n|---|---|---|\n'+
+-        '\n'.join('|%s|%s|%s|'%x for x in fields)+'\n')
+-    unfinished=[
+-      '生产camera owner同读观察接口尚未接入或部署。完整高级参数真实读回、owner/epoch/reset及当前实例配置在缺证时仍unknown；evidence.py只绑定明确提供的字段。',
+-      '现有ROS发布前的SDK拒绝/错误/异步发布丢弃及其原始输入不能由订阅器恢复。ProducerJournal边界已离线验证，实际生产者事件/全部输入接口尚未接入。',
+-      '完整初始SDK滤波状态与连续历史未证明，既有稀疏资料没有变成精确滤波回放。本次也未实现或执行该回放。',
+-      '未来live_once观察入口需要与原采集器TF、实际反馈、连续命令及标定副本的伴随流完整接线；现有旧帧的这些原文已保留。不能把当前原型当作已完成全部现场协议。',
+-      '30预热+150分析仍是待确认建议；实际确认帧数、场景/视角及日志目录在后续授权时另定。本次没有预建真实采集会话。',
+-      '15fps真实采集、磁盘/队列压力、相机和反馈到达时效、上位机流畅度、实际SDK高级参数查询代价均未做硬件验收。模拟结果不算物理精度或部署通过。']
+-    write(HERE/'UNFINISHED.md','# 未完成项：仅列计划，不执行\n\n'+'\n\n'.join(str(i+1)+'. '+x for i,x in enumerate(unfinished))+'\n')
+-    command='''# 未来单次实际采集命令：本次不执行
+-
+-前提：用户另行授权ROS订阅/实际采集，确认预算，并补齐UNFINISHED.md中的生产侧证据与伴随流接线。当前入口是待验收原型；既有节点必须由用户既定流程准备，命令不启动相机或机械臂、不切预设。来源模式不同只记录差异，不改设置。
+-
+-将确认后的整数预算另存为capture_plan.confirmed.json，字段至少包含confirmation="confirmed"、warmup_pairs、analysis_pairs、target_mode和target_preset。不要直接将建议30/150写成已确认。准备全新场景父目录和SanStand日志目录；这些准备步骤本次也不执行。
+-
+-```bash
+-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 /usr/bin/python3 -I -B "CODE/live_once.py" \\
+-  --plan "CODE/capture_plan.confirmed.json" \\
+-  --output "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_NEW_CONFIRMED_ID/view_A" \\
+-  --log-root "/media/zhuyupei/SanStand/实验记录/Robot-Controller/maintenance/NEW_CONFIRMED_CAPTURE/ros_log" \\
+-  --allow-existing-ros-subscription --timeout-sec 60
+-```
+-
+-代码中的pending计划会在任何ROS导入前返回NOT_STARTED；不自动取180帧。确认后按首批收到的RGB事件固定边界，保留预热和分析全部输入，未完整匹配不挑后续容易帧替代。原生/处理后分开，实际source counters和初始状态缺失时unknown。失败停止，不自动改条件再试。不声称帧或相邻像素独立。
+-'''.replace('CODE',str(HERE))
+-    write(HERE/'FUTURE_SINGLE_CAPTURE.md',command)
+-    write(RUN/'future_single_capture_command.md',command)
+-    report='''# unknown + high_accuracy 统一采集：离线记录器准备
+-
+-2026-10-26（America/Los_Angeles）。任务来自用户明确要求执行的NEXT_CODEX_zh.txt；采用项目新独立目录，不改旧分支或生产入口。原完整审查包SHA为{archive_sha}，564个成员均按原562项SHA及两个原校验文件读回；既有审查和协议未改写。
+-
+-源码目录：{code}
+-
+-实验、命令、日志及验收目录：{run}
+-
+-已先输出实现前字段清单，再实现记录适配器。复用现有dual_view_rgbd_capture.py的Writer/精度保留解析和upstream_depth.validate/save_array；仅调用既有geometry_helpers的有效性/画布位图函数。原staged采集器以文本留档，其2..30等原约束没有被修改。没有导入执行ROS/SDK节点入口、生产控制、拟合/感知或评价服务。
+-
+-新增字段和流程：同一capture_id的四个上游平面及实际processed RGB/深度、逐平面模型/畸变/单位/坐标与有效域、原SDK帧号/时钟、配置与实际读回分列、可选且严格绑定的原字节高级JSON、owner/epoch/资格/reset记录，以及观察端和生产者端分离的计数。缺完整证据保留unknown。私有owner标记不被写成硬件精度依据。
+-
+-当前完整离线适配器回归：8文件、8个独立worker、{cases}/{cases}项通过；用例无遗漏、无重复、无跳过。实测总耗时{wall:.6f}s，worker进程CPU总计{cpu:.6f}s，逐worker VmHWM为{memory}。每进程BLAS/OMP1线程，nice10；启动前核验CPU配额、内存、IO压力及既有在线节点负载并预留4个可用CPU。这不是8核占满、提速倍数或整仓库回归/现场反馈时效结论。
+-
+-有限真实旧资料验收：按原索引预声明first/middle/last，共三段9帧；324个原文件身份保持不变，原帧manifest锚定于审查清单并逐文件核验。六个平面逐字节/原ROS消息/NPY一致，零值和dtype原样保留。实测离线耗时{saved_wall:.6f}s、进程CPU{saved_cpu:.6f}s。原模式carton + saved_baseline保留，没有改成unknown/high_accuracy；owner/高级参数缺失保持unknown。更早processed-only旧帧被拒绝，没有替代成native。
+-
+-模拟验收全部明确标记synthetic_fixture。可检查示例含4个源端事件（2接受、1拒绝、1read_error；1发布、1发布drop）和两个直接记录的接受输入，另含队列溢出和缺状态样例；源计数不由写入数反推。模拟输入不得重新标为真实/旧实采，精确滤波回放与物理精度字段始终false。零值保留验收是记录前后数据一致性，不是SDK滤波性能试验。
+-
+-验证历史均保留。full_r3因加严守卫时Python3.8可选uname探测被RuntimeError阻断而导入失败，没有执行其52个目标用例；未记为通过。现守卫以OS式PermissionError拒绝同一个可选探测，外部进程仍未创建；/dev/null仅是进程内输出汇，不是存储回退。最终full_r5通过。较早full_r1/r2/r4仅按各自冻结版本保留，不覆盖最终结论。
+-
+-生产侧真实同读owner/高级参数/全源事件，以及未来入口的完整TF/反馈/命令伴随流尚未接入或部署；实际连续采集与时效仍未验收。见UNFINISHED.md及字段前后表。30+150保持待确认；只提供未来单次命令，当前pending计划在ROS导入前停止。没有使用该建议选帧，也没有独立样本声明。
+-
+-新增完整网络推理、网络访问、Stage2、抓取评价器、训练/安装/下载、节点/设备启动、运行锁修改、配置修改及部署均0。已有运行节点保持运行，未被本任务重启、失能或改温度策略。所有离线实验资料直接SanStand，不回退系统盘。完成后停止。
+-'''.format(archive_sha=CONTEXT['archive_sha256'],code=HERE,run=RUN,cases=full['executed_cases'],
+-        wall=full['measured_wall_sec'],cpu=worker_cpu,memory=', '.join(memory),
+-        saved_wall=existing['wall_elapsed_sec'],saved_cpu=existing['process_cpu_sec'])
+-    write(RUN/'PREPARATION_REPORT.md',report)
+-    write(HERE/'README.md','''# 离线RGB-D记录适配器（未部署）
+-
+-本目录独立于生产入口，仅准备/验证记录字段。实验结果见[准备报告](REPORT)。
+-
+-- [实现前字段](FIELDS_BEFORE.md) / [实现后字段](FIELDS_AFTER.md)
+-- [六平面/模型/同读证据绑定](frames.py) / [冻结的原采集器工具](frozen_helpers.py)
+-- [计数、排他写入和封口](recorder.py) / [接受与拒绝事件日志边界](producer_events.py)
+-- [owner与高级参数字段输入](evidence.py) / [有界同戳组帧](transport.py)
+-- [明确标注的模拟夹具](fixtures.py) / [8文件离线回归](tests/)
+-- [待确认采集预算](capture_plan.json) / [未来单次命令，仅计划](FUTURE_SINGLE_CAPTURE.md)
+-- [未完成项](UNFINISHED.md) / [源码SHA清单](SOURCE_SHA256SUMS)
+-
+-复用的旧采集器未修改；原生、对齐未滤波、未滤波校正与实际处理后输入分开。缺owner/epoch/高级参数或源端总计数时保留unknown，绝不反推或填零。30预热+150分析仍待确认。未来live_once.py入口未运行，其生产侧证据及伴随流仍待接线/实际验收；当前不能据离线通过认定现场协议已完成。
+-
+-离线复查只使用run_offline_suite.py或check_existing_samples.py，输出新名称且日志直接SanStand。worker内禁止ROS/SDK/模型导入、网络及子进程，文件写入仅限独立外盘worker目录。保存的历史源码/参考入口不执行。模拟不是实物数据、滤波回放或精度验收。
+-'''.replace('REPORT',str(RUN/'PREPARATION_REPORT.md')))
+-    diffs=[]
+-    for p in sorted(HERE.rglob('*')):
+-        if p.is_file() and p.suffix in ('.py','.json','.md') and p.parts[len(HERE.parts)] not in ('vendor','reference'):
+-            diffs.extend(difflib.unified_diff([],p.read_text().splitlines(True),fromfile='/dev/null',tofile=str(p.relative_to(HERE))))
+-    write(RUN/'adapter_changes.patch',''.join(diffs))
+-    for p in HERE.rglob('*.py'):ast.parse(p.read_text(),filename=str(p))
+-    entries=[]
+-    for p in sorted(HERE.rglob('*')):
+-        if p.is_file():entries.append((str(p.relative_to(HERE)),sha(p.read_bytes())))
+-    write(HERE/'SOURCE_SHA256SUMS',''.join(h+'  '+n+'\n' for n,h in entries))
+-    source_seal=sha((HERE/'SOURCE_SHA256SUMS').read_bytes())
+-    write(HERE/'SOURCE_SHA256SUMS.sha256',source_seal+'  SOURCE_SHA256SUMS\n')
+-    archive=RUN/'adapter_source.tar.gz'
+-    with tarfile.open(archive,'w:gz') as t:t.add(HERE,arcname=HERE.name)
+-    archive_sha=sha(archive.read_bytes())
+-    write(RUN/'adapter_source.tar.gz.sha256',archive_sha+'  adapter_source.tar.gz\n')
+-    with tarfile.open(archive,'r:gz') as t:
+-        members=[m for m in t if m.isfile()]
+-        for m in members:
+-            relative=m.name[len(HERE.name)+1:]
+-            assert sha(t.extractfile(m).read())==sha((HERE/relative).read_bytes())
+-    write(RUN/'checks/source_snapshot_verification.json',dict(files_verified=len(members),source_SHA256SUMS_sha256=source_seal,
+-         adapter_archive_sha256=archive_sha,all_member_bytes_match=True))
+-    receipt=dict(status='offline_preparation_complete',code_dir=str(HERE),run_dir=str(RUN),
+-        source_archive=str(archive),source_archive_sha256=archive_sha,source_SHA256SUMS_sha256=source_seal,
+-        complete_adapter_suite=dict(run='full_r5',workers=8,files=8,passed_cases=53,missing=0,duplicates=0,
+-            wall_sec=full['measured_wall_sec'],worker_process_cpu_sec=worker_cpu),
+-        saved_data_check=dict(run='existing_r2',frames=9,source_files=324,source_changes=0),
+-        simulation_marking_verified=True,missing_fields_remain_unknown=True,
+-        budget_30_150='pending_not_used_for_selection',producer_integration_deployed=False,
+-        actual_capture_performed=False,physical_accuracy_verified=False,exact_filter_replay_performed=False,
+-        global_repository_regression_claimed=False,prior_failed_import_run_preserved=True,
+-        unfinished_items=unfinished,old_collector_sources_unchanged=True,old_audit_archive_unchanged=True,
+-        forbidden_actions=CONTEXT['forbidden_actions'],finished_utc=datetime.datetime.now(datetime.timezone.utc).isoformat())
+-    write(RUN/'FINAL_RECEIPT.json',receipt)
+-    write(RUN/'README.md','# 离线记录器准备交付\n\n'+
+-        '- [报告](PREPARATION_REPORT.md) / [最终回执](FINAL_RECEIPT.json)\n'+
+-        '- [源码目录]('+str(HERE/'README.md')+') / [可转存源码快照](adapter_source.tar.gz) / [SHA](adapter_source.tar.gz.sha256)\n'+
+-        '- [实现前字段](checks/fields_before_implementation.json) / [实现后字段](checks/fields_after_implementation.json)\n'+
+-        '- [最终完整离线回归](workers/full_r5/result.json) / [9帧旧资料验收](results/existing_r2/result.json)\n'+
+-        '- [明确模拟示例](results/synthetic_contract_r1/result.json) / [差异](adapter_changes.patch)\n'+
+-        '- [未来单次命令，未执行](future_single_capture_command.md) / [命令日志](logs/commands.jsonl)\n'+
+-        '- [验证历史](checks/validation_history.json) / [守卫问题及修正](checks/guard_diagnostic_note.json)\n\n'+
+-        '离线准备已完成；生产端真实证据接入、预算确认和硬件验收仍按报告列为未完成。没有部署、补采或精确滤波回放。\n')
+-    with (RUN/'logs/commands.jsonl').open('a',encoding='utf-8') as f:
+-        f.write(json.dumps({'argv':[sys.executable,'-I','-B',str(Path(__file__).resolve())],
+-            'cwd':os.getcwd(),'result':str(RUN/'FINAL_RECEIPT.json')},ensure_ascii=False)+'\n')
+-    artifact_entries=[]
+-    for p in sorted(RUN.rglob('*')):
+-        if p.is_file():artifact_entries.append((str(p.relative_to(RUN)),sha(p.read_bytes())))
+-    write(RUN/'ARTIFACT_SHA256SUMS',''.join(h+'  '+n+'\n' for n,h in artifact_entries))
+-    artifact_seal=sha((RUN/'ARTIFACT_SHA256SUMS').read_bytes())
+-    write(RUN/'ARTIFACT_SHA256SUMS.sha256',artifact_seal+'  ARTIFACT_SHA256SUMS\n')
+-    assert all(sha((RUN/n).read_bytes())==h for n,h in artifact_entries)
+-    assert all(sha((HERE/n).read_bytes())==h for n,h in entries)
+-    print(json.dumps(dict(status='offline_preparation_complete',code_dir=str(HERE),run_dir=str(RUN),
+-        passed_cases=53,workers=8,saved_frames_checked=9,artifact_files=len(artifact_entries),
+-        artifact_SHA256SUMS_sha256=artifact_seal,source_snapshot_sha256=archive_sha,
+-        finalization_wall_sec=time.monotonic()-start,actual_capture_performed=False),ensure_ascii=False))
+-
+-
+-if __name__=='__main__':main()
+--- prep_v1/fixed_view_plan.pending.json
++++ passive_v2/fixed_view_plan.pending.json
+@@ -0,0 +1,15 @@
++{
++  "confirmation": "pending",
++  "fixed_view_only": true,
++  "source_read_attempts": null,
++  "max_duration_sec": null,
++  "warmup_suggestion": 30,
++  "analysis_suggestion": 150,
++  "suggestions_are_not_confirmed_or_used_for_selection": true,
++  "target_mode": "unknown",
++  "target_preset": "high_accuracy",
++  "require_advanced_readback": true,
++  "require_stationary_gate": true,
++  "stop_on_source_error": true,
++  "no_motion_commands": true
++}
+--- prep_v1/frames.py
++++ passive_v2/frames.py
+@@ -247,6 +247,13 @@
+                 if evidence and evidence.get('initial_history_state') is not None else unknown('initial SDK filter state absent'))),
+         source_provenance=clone(envelope.get('source_provenance', {})),
+         physical_accuracy_verified=False, exact_filter_replay_claimed=False, budget_assigns_independent_samples=False)
++    if evidence:
++        record['advanced_parameters_reference']=(observed(evidence['advanced_parameters_reference'],'actual boundary readback; not a fresh per-frame assertion')
++            if evidence.get('advanced_parameters_reference') is not None else unknown('boundary readback reference absent'))
++        record['source_phase_evidence']=(observed(evidence['phase_result'],'actual camera read stages, including failed stages')
++            if evidence.get('phase_result') is not None else unknown('source phase trace absent'))
++        record['context_sequences']=(observed(evidence['context_sequences'],'actual continuous stream references; no TF fitting')
++            if evidence.get('context_sequences') is not None else unknown('continuous context references absent'))
+     documents = dict(envelope.get('source_documents', {}))
+     if raw_advanced is not None:
+         documents['advanced_parameters.original.json'] = raw_advanced
+--- prep_v1/passive_phases.py
++++ passive_v2/passive_phases.py
+@@ -0,0 +1,113 @@
++"""Passive phase accounting. A read error does not imply unfiltered input."""
++import copy
++import hashlib
++import json
++import threading
++import time
++
++
++def detached(value):
++    return json.loads(json.dumps(value, sort_keys=True, allow_nan=False, default=str))
++
++
++class PhaseJournal:
++    def __init__(self, source_kind, instance_id, emit):
++        self.kind, self.instance, self.emit = source_kind, instance_id, emit
++        self.lock = threading.RLock()
++        self.reads, self.sequence = {}, 0
++        self.counts = dict(source_started=0, source_complete=0, source_rejected=0, source_errors=0,
++            filter_entered_reads=0, filter_completed_reads=0, errors_after_filter_entry=0,
++            errors_history_possible=0, publication_attempts=0, publication_completed=0,
++            publication_failed=0, publication_dropped=0, context_received=0,
++            observer_emitted=0, observer_dropped=0)
++
++    def event(self, event, read_id=None, **fields):
++        with self.lock:
++            record = dict(schema='passive_phase_event_v2', source_kind=self.kind, instance_id=self.instance,
++                event=event, read_id=read_id, monotonic_sec=time.monotonic(), **detached(fields))
++            accepted = self.emit(record)
++            self.counts['observer_emitted' if accepted is not False else 'observer_dropped'] += 1
++            if accepted is False and read_id in self.reads:
++                self.reads[read_id]['trace_complete'] = False
++            return accepted
++
++    def begin(self, owner):
++        with self.lock:
++            read_id = '%s:%d' % (self.instance, self.sequence)
++            self.sequence += 1
++            state = dict(read_id=read_id, source_index=self.counts['source_started'], owner_before=detached(owner),
++                stages=[], filter_entered=False, filter_completed=False, history_update_possible=False,
++                phase_at_failure=None, history_possible_at_failure=None, cleanup_resets=[], trace_complete=True)
++            self.reads[read_id] = state
++            self.counts['source_started'] += 1
++            self.event('source_begin', read_id, owner=owner, source_index=state['source_index'])
++            return read_id
++
++    def stage(self, read_id, name, action, error=None, error_identity=None):
++        with self.lock:
++            state = self.reads[read_id]
++            sdk_filter = name.startswith('depth_filter_') or name == 'stationary_temporal_process' or name.startswith('regional_temporal_process:')
++            history = sdk_filter or name in ('stationary_scope', 'regional_stationary_depth', 'stationary_evidence')
++            if action == 'enter':
++                state['filter_entered'] |= sdk_filter
++                state['history_update_possible'] |= history
++            elif action == 'complete':
++                state['filter_completed'] |= sdk_filter
++            elif action == 'error' and state['phase_at_failure'] is None:
++                state['phase_at_failure'] = name
++                state['history_possible_at_failure'] = state['history_update_possible']
++                state['primary_error_identity'] = error_identity
++            state['stages'].append(dict(name=name, action=action, error=error))
++            self.event('source_stage', read_id, name=name, action=action, error=error,
++                       filter_entered=state['filter_entered'], history_update_possible=state['history_update_possible'])
++
++    def reset(self, read_id, before, after, reason):
++        with self.lock:
++            record = dict(epoch_before=before, epoch_after=after, reason=reason)
++            if read_id in self.reads:
++                self.reads[read_id]['cleanup_resets'].append(record)
++            self.event('history_reset', read_id, **record)
++
++    def finish(self, read_id, diagnostic, error, owner_after):
++        with self.lock:
++            state = self.reads[read_id]
++            outcome = 'read_error' if error is not None else ('complete' if diagnostic.get('result') == 'complete' else 'rejected')
++            self.counts[{'complete':'source_complete','rejected':'source_rejected','read_error':'source_errors'}[outcome]] += 1
++            self.counts['filter_entered_reads'] += int(state['filter_entered'])
++            self.counts['filter_completed_reads'] += int(state['filter_completed'])
++            if error is not None:
++                self.counts['errors_after_filter_entry'] += int(state['filter_entered'])
++                if state['history_possible_at_failure'] is None:
++                    state['history_possible_at_failure'] = state['history_update_possible'] if state['trace_complete'] else None
++                self.counts['errors_history_possible'] += int(state['history_possible_at_failure'] is True)
++            terminal_cleanup_error=(error is not None and state.get('primary_error_identity') is not None
++                                    and id(error)!=state['primary_error_identity'])
++            terminal_history=state['history_possible_at_failure']
++            if terminal_cleanup_error:
++                terminal_history=state['history_update_possible'] or any(r['epoch_before']!=r['epoch_after'] for r in state['cleanup_resets'])
++            result = dict(state, outcome=outcome, owner_after=detached(owner_after),
++                diagnostic=detached(diagnostic), error=None if error is None else type(error).__name__+': '+str(error),
++                filter_processed=(True if state['filter_completed'] else None if state['filter_entered'] else False) if state['trace_complete'] else None,
++                filter_processed_meaning='True: at least one SDK filter stage completed; False: complete trace with no filter entered; null: entered but incomplete or trace lost. Not a whole-pipeline claim',
++                history_may_have_updated_before_primary_error=state['history_possible_at_failure'],
++                history_may_have_updated_before_error=terminal_history,
++                terminal_error_differs_from_primary=terminal_cleanup_error,
++                cleanup_is_not_proof_of_unfiltered_read=True)
++            self.event('source_end', read_id, result=result)
++            return result
++
++    def publication(self, event, read_id=None, **fields):
++        with self.lock:
++            if event == 'publish_begin': self.counts['publication_attempts'] += 1
++            elif event == 'publish_complete': self.counts['publication_completed'] += 1
++            elif event == 'publish_failed': self.counts['publication_failed'] += 1
++            elif event in ('publication_not_due','replaced_pending','dropped_expired','dropped_future',
++                           'dropped_invalid_clock','dropped_on_failure','dropped_on_close','dropped_discarded',
++                           'rejected_after_failure','rejected_after_close','rejected_busy','rejected_generation_change'):
++                self.counts['publication_dropped'] += 1
++            self.event(event, read_id, scope='publication_not_source_or_writer', **fields)
++
++    def snapshot(self):
++        with self.lock:
++            return detached(dict(counts=self.counts, initial_filter_state='unknown',
++                exact_replay_verified=False, physical_accuracy_verified=False))
+--- prep_v1/passive_recording.defaults.json
++++ passive_v2/passive_recording.defaults.json
+@@ -0,0 +1,8 @@
++{
++  "enabled": false,
++  "adapter_root": "/home/zhuyupei/alicia_wa_full/tools/experiments/rgbd_passive_wiring_20261027T062204Z",
++  "source_kind": "live_observer",
++  "control_directory": "/home/zhuyupei/alicia_wa_full/picture/rgbd_recorder_control",
++  "output_root": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions",
++  "note": "Candidate only. Not deployed or loaded into running nodes. Enabling requires a separately authorized candidate deployment; a capture request never enables or configures a device."
++}
+--- prep_v1/passive_runtime.py
++++ passive_v2/passive_runtime.py
+@@ -0,0 +1,404 @@
++"""Opt-in borrowed-owner observer. No SDK construction, setters or motion I/O.
++
++The candidate camera owner calls these methods in its existing acquisition
++thread. Real device readback is possible only after an explicit recording
++request; this module is tested with clearly synthetic owners only this round.
++"""
++import copy
++import hashlib
++import io
++import json
++import os
++from pathlib import Path
++import re
++import threading
++import time
++import uuid
++
++from evidence import owner_evidence
++from passive_phases import PhaseJournal, detached
++from passive_sink import PassiveSink
++
++
++def sha(value):return hashlib.sha256(value).hexdigest()
++
++
++def fixed_configuration(value):
++    value=detached(value)
++    value.pop('stationary_temporal',None)  # Per-read evidence, not configuration.
++    if isinstance(value.get('runtime_profile'),dict):value['runtime_profile'].pop('stationary_temporal',None)
++    return value
++
++
++class PassiveRuntime:
++    def __init__(self, config, camera_config=None, ros=None, sink_factory=PassiveSink):
++        if config.get('enabled') is not True:raise ValueError('explicit enabled flag required')
++        self.config,self.camera_config,self.ros=copy.deepcopy(config),copy.deepcopy(camera_config or {}),ros
++        self.factory=sink_factory
++        self.control=Path(config['control_directory'])
++        self.output=Path(config['output_root'])
++        self.kind=config.get('source_kind','live_observer')
++        self.active=False;self.sink=None;self.journal=None;self.current_read=None
++        self.last_encoder=None;self.last_encoder_monotonic=None;self.last_context={};self.context_sequence=0
++        self.diagnostics={};self.completed={};self.errors=[];self.terminal=set();self.expected_publication=set();self.stamp_to_read={}
++        self.requests_seen=set();self.stop_reason=None;self.finalizer=None;self.final_result=None
++        self.lock=threading.RLock();self.instance=None;self.request=None;self.advanced_reference=None
++        self.boundary_requested=False;self.last_status=0.;self.command_baseline=None
++
++    def camera_owner(self, owner):
++        identity=('%s:%s:%s'%(id(owner),id(getattr(owner,'pipeline',None)),id(getattr(owner,'rs',None)))).encode()
++        return dict(camera_owner_id=sha(identity),history_epoch=getattr(owner,'_stationary_history_epoch',None),
++            history_owner_token=self._history_token(owner),simulated=bool(getattr(owner,'simulate',False)),
++            runtime_profile=detached(getattr(owner,'runtime_profile',{})),
++            configured_values=detached(self.camera_config))
++
++    @staticmethod
++    def _history_token(owner):
++        try:
++            token=owner._stationary_history_owner()
++            return None if token is None else sha(json.dumps(token,sort_keys=True,default=str).encode())
++        except Exception:return None
++
++    def bind_configuration(self,camera_config):self.camera_config=copy.deepcopy(camera_config)
++
++    def emit(self,event):
++        if self.sink is None:return False
++        ok=self.sink.emit(event)
++        if ok is False:self.request_stop('passive_observer_loss')
++        return ok
++
++    def observation_failed(self,method,error):
++        self.errors.append(dict(method=method,error=error))
++        if self.journal and self.current_read in self.journal.reads:
++            self.journal.reads[self.current_read]['trace_complete']=False
++        self.request_stop('passive_observation_error')
++
++    def _advanced(self,owner,boundary):
++        # Only the active owner-thread path reaches serialize_json(). No
++        # sensor construction, get_option(), temperature or configuration write.
++        record=dict(event='advanced_parameter_readback',boundary=boundary,source_kind=self.kind,
++                    owner=self.camera_owner(owner),sampled_monotonic_sec=time.monotonic(),status='unknown')
++        try:
++            preset=getattr(owner,'mode_depth_preset',None)
++            text=preset.advanced.serialize_json()
++            raw=text.encode('utf-8');parsed=json.loads(text)
++            if not isinstance(parsed.get('parameters'),dict) or len(raw)>1024**2:raise ValueError('advanced JSON invalid')
++            record.update(status='recorded',raw_sha256=sha(raw),_blobs={'advanced_parameters.original.json':raw})
++        except Exception as exc:record['reason']=type(exc).__name__+': '+str(exc)
++        self.emit(record)
++        self.advanced_reference={k:v for k,v in record.items() if k not in ('_blobs','owner')}
++        self.advanced_reference['camera_owner_id']=record['owner']['camera_owner_id']
++        self.advanced_reference['sampled_history_epoch']=record['owner']['history_epoch']
++        self.advanced_reference['scope']='boundary readback reference, NOT an asserted fresh per-frame device query'
++        return record
++
++    def start(self,owner,request):
++        if self.active or (self.finalizer and self.finalizer.is_alive()):raise ValueError('recording already active/draining')
++        if request.get('confirmation')!='confirmed' or request.get('fixed_view_only') is not True:
++            raise ValueError('explicit confirmed fixed-view request required; no automatic 30+150')
++        n=request.get('source_read_attempts')
++        if type(n) is not int or not 1<=n<=2000:raise ValueError('confirmed source-read count required')
++        if not 0<float(request.get('max_duration_sec',0))<=600:raise ValueError('bounded duration required')
++        name=request.get('session_name','')
++        if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]{0,95}',name):raise ValueError('new safe session name required')
++        actual=self.camera_owner(owner)
++        if self.kind=='live_observer' and actual['simulated']:raise ValueError('simulated camera cannot be recorded as real')
++        if self.camera_config.get('async_publication_enabled') is not True:
++            raise ValueError('passive full-source capture requires existing async mode; no reconfiguration')
++        mode=actual['runtime_profile'].get('mode_depth_preset',{})
++        if (mode.get('mode'),mode.get('preset'))!=(request.get('target_mode','unknown'),request.get('target_preset','high_accuracy')):
++            raise ValueError('actual mode/preset differs; recording will not change it')
++        required=('sdk_command','accepted_feedback','tf','tf_static') if self.kind=='live_observer' else ()
++        with self.lock:initial_context=copy.deepcopy(self.last_context)
++        missing=[k for k in required if k not in initial_context]
++        if missing:raise ValueError('required continuous context unknown: '+','.join(missing))
++        if self.kind=='live_observer' and request.get('require_stationary_gate',True):
++            if self.last_encoder is not True or self.last_encoder_monotonic is None or time.monotonic()-self.last_encoder_monotonic>.25:
++                raise ValueError('existing stationary gate unknown or stale; no extra provider call')
++        if request.get('expected_camera_owner_id')!=actual['camera_owner_id']:raise ValueError('camera instance changed')
++        self.instance=actual['camera_owner_id']+':'+uuid.uuid4().hex
++        self.sink=self.factory(self.output/name,self.kind)
++        self.journal=PhaseJournal(self.kind,self.instance,self.emit)
++        self.request=copy.deepcopy(request);self.started=time.monotonic();self.active=True
++        self.current_read=None;self.boundary_requested=False;self.stop_reason=None
++        self.source_admission_cutoff=None
++        self.initial_configuration=fixed_configuration(self.camera_config)
++        self.initial_runtime_profile=fixed_configuration(actual['runtime_profile'])
++        self.errors=[];self.completed={};self.diagnostics={};self.terminal=set();self.expected_publication=set();self.stamp_to_read={}
++        command=initial_context.get('sdk_command',{}).get('values',{})
++        self.command_baseline=(tuple(command.get('name',())),tuple(command.get('position',()))) if isinstance(command,dict) and command.get('position') is not None else None
++        self.journal.event('recording_start',request=request,owner=actual,initial_filter_state='unknown',no_motion_command_sent=True)
++        self._configuration_snapshot(owner,actual)
++        self._advanced(owner,'session_start')
++        if self.advanced_reference['status']=='unknown' and request.get('require_advanced_readback',True):
++            self.request_stop('advanced_readback_unavailable')
++        for kind,entry in initial_context.items():self.emit(dict(entry,pre_recording_context=True))
++        self._context_configuration()
++
++    def _configuration_snapshot(self,owner,actual):
++        raw=json.dumps(actual,sort_keys=True,ensure_ascii=False,allow_nan=False).encode()
++        self.emit(dict(event='configuration_snapshot',source_kind=self.kind,sha256=sha(raw),
++            representation='canonical JSON of existing owner/configuration values; not new sensor option queries',
++            _blobs={'configuration.canonical.json':raw}))
++        preset=getattr(owner,'mode_depth_preset',None)
++        baseline=getattr(preset,'baseline',None)
++        if isinstance(baseline,str):
++            raw=baseline.encode()
++            self.emit(dict(event='loaded_preset_baseline',source_kind=self.kind,sha256=sha(raw),
++                representation='exact in-memory baseline JSON string; not asserted original file bytes',
++                declared_baseline_sha256=getattr(preset,'baseline_hash',None),_blobs={'preset.loaded.json':raw}))
++        else:self.journal.event('loaded_preset_baseline_unknown',reason='existing owner has no readable in-memory baseline')
++        paths={Path(__file__).resolve()}
++        for cls in type(owner).__mro__:
++            method=cls.__dict__.get('read')
++            if hasattr(method,'__code__'):paths.add(Path(method.__code__.co_filename).resolve())
++        for path in sorted(paths):
++            try:
++                raw=path.read_bytes()
++                self.emit(dict(event='loaded_source_file',source_kind=self.kind,path=str(path),sha256=sha(raw),
++                    _blobs={path.name+'.source':raw}))
++            except Exception as exc:self.journal.event('loaded_source_file_unknown',path=str(path),reason=str(exc))
++
++    def _context_configuration(self):
++        if self.ros is None:return
++        for name in ('/handeye','/robot_description'):
++            try:
++                value=self.ros.get_param(name,{})
++                self.journal.event('context_configuration',name=name,value=value)
++                if name=='/handeye' and isinstance(value,dict) and value.get('calibration_file'):
++                    p=Path(os.path.expandvars(value['calibration_file'])).expanduser()
++                    raw=p.read_bytes()
++                    if len(raw)>4*1024**2:raise ValueError('calibration file bound exceeded')
++                    self.emit(dict(event='calibration_copy',source_kind=self.kind,path=str(p),sha256=sha(raw),_blobs={'calibration.original':raw}))
++            except Exception as exc:self.journal.event('context_configuration_unknown',name=name,reason=str(exc))
++
++    def begin_read(self,owner):
++        if not self.active or self.boundary_requested:
++            self.current_read=None
++            return None
++        actual=self.camera_owner(owner)
++        if actual['camera_owner_id']!=self.request['expected_camera_owner_id']:
++            self.request_stop('camera_owner_changed');return None
++        if (fixed_configuration(self.camera_config)!=self.initial_configuration or
++                fixed_configuration(actual['runtime_profile'])!=self.initial_runtime_profile):
++            self.request_stop('configuration_or_profile_changed');return None
++        mode=actual['runtime_profile'].get('mode_depth_preset',{})
++        if (mode.get('mode'),mode.get('preset'))!=(self.request.get('target_mode','unknown'),self.request.get('target_preset','high_accuracy')):
++            self.request_stop('actual_mode_or_preset_mismatch');return None
++        self.current_read=self.journal.begin(actual)
++        return self.current_read
++
++    def diagnostic_reference(self,read_id,diagnostic):
++        if read_id is not None:self.diagnostics[read_id]=diagnostic
++
++    def stage(self,read_id,name,action,error=None,error_identity=None):
++        if read_id in (self.journal.reads if self.journal else {}):self.journal.stage(read_id,name,action,error,error_identity)
++
++    def encoder_evidence(self,read_id,active):
++        self.last_encoder=bool(active)
++        self.last_encoder_monotonic=time.monotonic()
++        if read_id is not None:
++            self.journal.event('encoder_qualification',read_id,value=bool(active),source='actual existing gate result; provider not called again')
++            if not active and self.request.get('require_stationary_gate',True):self.request_stop('stationary_evidence_not_qualified')
++
++    def raw_frames(self,owner,read_id,frames,device_frames):
++        if read_id is None:return
++        arrays={};unknown=[]
++        for name,getter in [('color_native','get_color_frame'),('depth_native','get_depth_frame')]:
++            try:
++                import numpy as np
++                frame=getattr(frames,getter)()
++                if not frame:raise ValueError('SDK frame absent')
++                arrays[name]=np.asanyarray(frame.get_data())
++            except Exception as exc:unknown.append(dict(plane=name,reason=str(exc)))
++        self.emit(dict(event='source_native_input',source_kind=self.kind,read_id=read_id,
++                       device_frames=detached(device_frames),unknown_planes=unknown,_arrays=arrays))
++
++    def history_reset(self,read_id,before,after,reason):
++        if self.active and self.journal and read_id is not None:self.journal.reset(read_id,before,after,reason)
++
++    def regional_reset(self,read_id):
++        if self.active and self.journal and read_id is not None:self.journal.event('regional_history_reset',read_id,reason='actual regional.reset call; caller reason not guessed')
++
++    def end_read(self,owner,read_id,diagnostic,error,returned):
++        if read_id is None:return
++        d=diagnostic if diagnostic is not None else self.diagnostics.get(read_id,{})
++        result=self.journal.finish(read_id,d or {},error,self.camera_owner(owner))
++        self.completed[read_id]=result
++        if result['outcome']!='complete':
++            self.terminal.add(read_id)
++            if self.request.get('stop_on_source_error',True):self.request_stop('source_'+result['outcome'])
++        else:self.expected_publication.add(read_id)
++        if self.journal.counts['source_started']>=self.request['source_read_attempts']:
++            self.request_stop(self.stop_reason or 'confirmed_source_budget_reached')
++
++    def complete_pair(self,owner,color,depth,stamp_ns,read_monotonic,camera_config):
++        read_id=getattr(owner,'_passive_read_id',None)
++        if read_id is None or read_id not in self.completed:return
++        from alicia_flexible_grasp.vision.upstream_capture import descriptor
++        payload=getattr(owner,'last_upstream_pair',None)
++        if payload is None:
++            self.journal.event('source_pair_unknown',read_id,reason='complete upstream planes unavailable')
++            self.request_stop('source_planes_unavailable');return
++        activation=camera_config.get('runtime_profile',{}).get('geometry_activation_stamp_ns')
++        meta=descriptor(payload,color,depth,stamp_ns,activation)
++        self.stamp_to_read[stamp_ns]=read_id
++        if self.kind=='synthetic_fixture':meta['synthetic_fixture']=True
++        actual=self.camera_owner(owner)
++        ev=owner_evidence(meta,self.kind,owner_id=actual['camera_owner_id'],epoch=actual['history_epoch'],
++            configuration=actual,reset_reason=None,initial_history_state=None)
++        ev['advanced_parameters_reference']=copy.deepcopy(self.advanced_reference)
++        ev['source_read_id']=read_id;ev['phase_result']=self.completed[read_id]
++        with self.lock:
++            ev['context_sequences']={k:dict(sequence=v['sequence'],received_monotonic=v['received_monotonic'],publisher=v['publisher']) for k,v in self.last_context.items()}
++        meta['recording_owner_evidence']=ev;meta['_passive_read_id']=read_id
++        envelope=dict(source_kind=self.kind,upstream_metadata=meta,
++            arrays=dict(payload['arrays'],rgb=color,depth_processed=depth),owner_evidence=ev,
++            configured_values=detached(camera_config),source_input_index=self.completed[read_id]['source_index'],
++            source_provenance=dict(read_id=read_id,source='actual camera owner before publication; no stage replay'))
++        self.emit(dict(event='source_complete_pair',source_kind=self.kind,read_id=read_id,capture_id=meta['capture_id'],_envelope=envelope))
++
++    def publication(self,event,snapshot=None,read_id=None,**fields):
++        if not self.active or self.journal is None:return
++        if snapshot is not None:
++            upstream=getattr(snapshot,'upstream',None)
++            read_id=getattr(snapshot,'passive_read_id',None) or (upstream or {}).get('metadata',{}).get('_passive_read_id')
++        if read_id is None:return
++        self.journal.publication(event,read_id,**fields)
++        if event in ('publish_complete','publish_failed','publication_not_due','replaced_pending','dropped_expired','dropped_future',
++                     'dropped_invalid_clock','dropped_on_failure','dropped_on_close','dropped_discarded',
++                     'rejected_after_failure','rejected_after_close','rejected_busy','rejected_generation_change'):
++            self.terminal.add(read_id)
++            if event!='publish_complete':self.request_stop('publication_'+event)
++
++    def publication_component(self,component,action,stamp_ns,error=None):
++        if not self.active or self.journal is None:return
++        read_id=self.stamp_to_read.get(stamp_ns)
++        if read_id is None:
++            self.journal.event('publication_component_unbound',component=component,action=action,stamp_ns=stamp_ns,error=error)
++            return
++        with self.journal.lock:
++            key='publication_'+component+'_'+action
++            self.journal.counts[key]=self.journal.counts.get(key,0)+1
++            self.journal.event('publication_component',read_id,component=component,action=action,stamp_ns=stamp_ns,error=error,
++                meaning='ROS publish API call only; not observer delivery or disk write acknowledgement')
++
++    def context(self,kind,message,received_monotonic=None):
++        with self.lock:
++            self.context_sequence+=1
++            sequence=self.context_sequence
++        data=io.BytesIO();unknown=None
++        try:message.serialize(data);blob=data.getvalue()
++        except Exception as exc:blob=None;unknown=str(exc)
++        from frozen_helpers import legacy
++        event=dict(event='continuous_context',source_kind=self.kind,kind=kind,sequence=sequence,
++            received_monotonic=time.monotonic() if received_monotonic is None else received_monotonic,
++            values=legacy.jsonable(message),publisher=(getattr(message,'_connection_header',None) or {}).get('callerid'),
++            serialization_unknown=unknown)
++        event['message_type']=getattr(message,'_type',None)
++        event['md5sum']=getattr(message,'_md5sum',None)
++        if blob is not None:
++            event['_blobs']={kind+'.rosmsg':blob}
++            definition=getattr(message,'_full_text',None)
++            if isinstance(definition,str):event['_blobs'][kind+'.definition.msg']=definition.encode()
++        with self.lock:self.last_context[kind]=event
++        with self.lock:
++            if self.active:
++                with self.journal.lock:
++                    self.journal.counts['context_received']+=1
++                    key='context_'+kind+'_received'
++                    self.journal.counts[key]=self.journal.counts.get(key,0)+1
++                    self.emit(event)
++                if kind=='sdk_command':
++                    positions=(tuple(getattr(message,'name',())),tuple(getattr(message,'position',())))
++                    if self.command_baseline is None:self.command_baseline=positions
++                    elif positions!=self.command_baseline:self.request_stop('command_changed_during_fixed_view_recording')
++
++    def request_stop(self,reason):
++        if self.active:
++            if not self.boundary_requested:self.source_admission_cutoff=time.monotonic()
++            self.boundary_requested=True;self.stop_reason=reason
++
++    def owner_boundary(self,owner,reason):
++        if not self.active:return
++        self.journal.event('owner_lifecycle_boundary',reason=reason,owner=self.camera_owner(owner),
++            end_parameter_readback='unknown; no extra SDK call during lifecycle transition')
++        self.request_stop(reason)
++        self._close(None)
++
++    def poll(self,owner=None):
++        if self.active:
++            counts=getattr(self.sink,'counts',{})
++            frame_counts=getattr(getattr(self.sink,'frames',None),'counts',{})
++            if counts.get('writer_event_errors',0) or counts.get('frame_validation_rejected',0) or frame_counts.get('write_failed',0):
++                self.request_stop('passive_writer_failure')
++            if self.request.get('request_id'):
++                stop_file=self.control/('stop_'+self.request['request_id']+'.json')
++                if stop_file.is_file():self.request_stop('client_requested_recording_stop')
++            if time.monotonic()-self.started>self.request['max_duration_sec']:self.request_stop('duration_limit')
++            if self.boundary_requested and self.expected_publication<=self.terminal:
++                self._close(owner)
++            elif self.boundary_requested and time.monotonic()-self.started>self.request['max_duration_sec']+2:
++                self.stop_reason='publication_terminal_evidence_timeout';self._close(owner)
++            return
++        if owner is None or self.finalizer and self.finalizer.is_alive():return
++        if not self.control.is_dir():return
++        if time.monotonic()-self.last_status>.5:
++            self.last_status=time.monotonic()
++            status=dict(schema='passive_owner_status_v2',enabled=True,owner=self.camera_owner(owner),
++                        stationary_gate=self.last_encoder,recording_active=False,source_kind=self.kind,
++                        context_available=sorted(self.last_context),last_errors=self.errors[-8:],
++                        output_root=str(self.output),status_monotonic_sec=time.monotonic(),
++                        stationary_gate_observed_monotonic=self.last_encoder_monotonic)
++            temp=self.control/'status.next.json';temp.write_text(json.dumps(status,allow_nan=False));temp.replace(self.control/'status.json')
++        for p in sorted(self.control.glob('request_*.json')):
++            if str(p) in self.requests_seen:continue
++            self.requests_seen.add(str(p))
++            request=json.loads(p.read_text())
++            if time.time()>request.get('expires_wall_sec',0):continue
++            try:self.start(owner,request)
++            except Exception as exc:
++                self.errors.append(dict(method='recording_request',error=str(exc)))
++                rejected=p.with_suffix('.rejected.json')
++                if not rejected.exists():rejected.write_text(json.dumps(dict(status='not_started',reason=str(exc)),allow_nan=False))
++            break
++
++    def _close(self,owner):
++        with self.lock:
++            if not self.active:return
++            self.active=False  # Close the context interval before final readback/drain.
++        before=self.advanced_reference
++        if owner is not None:
++            actual=self.camera_owner(owner)
++            if actual['camera_owner_id']!=self.request['expected_camera_owner_id']:
++                self.stop_reason='camera_owner_changed'
++            elif (fixed_configuration(self.camera_config)!=self.initial_configuration or
++                  fixed_configuration(actual['runtime_profile'])!=self.initial_runtime_profile):
++                self.stop_reason='configuration_or_profile_changed'
++            self._advanced(owner,'session_end')
++            if self.advanced_reference.get('status')!='recorded':self.stop_reason='advanced_end_readback_unavailable'
++            elif before and before.get('raw_sha256')!=self.advanced_reference.get('raw_sha256'):
++                self.stop_reason='advanced_parameters_changed_during_recording'
++        else:
++            self.journal.event('advanced_parameter_readback_unknown',boundary='session_end',
++                reason='owner unavailable or lifecycle boundary; no SDK query attempted')
++        self.journal.event('recording_source_boundary',reason=self.stop_reason,
++            outstanding_publication=sorted(self.expected_publication-self.terminal),observer_errors=self.errors)
++        sink,phase,reason=self.sink,self.journal.snapshot(),self.stop_reason
++        phase['confirmed_request']=copy.deepcopy(self.request)
++        phase['outstanding_publication']=sorted(self.expected_publication-self.terminal)
++        phase['timing']=dict(owner_interval_monotonic_start=self.started,
++            source_admission_cutoff_monotonic_sec=self.source_admission_cutoff,
++            owner_interval_monotonic_end=time.monotonic(),
++            owner_interval_wall_sec=time.monotonic()-self.started,
++            read_wall_sum_sec=sum(r['diagnostic'].get('total_sec',0.) for r in self.completed.values()),
++            meaning='owner interval and original read diagnostic wall time include waiting and scheduling; not CPU-only or device-only time')
++        def finish():
++            try:self.final_result=sink.close(phase,reason)
++            except BaseException as exc:
++                failure=dict(method='seal',error=str(exc),status='failed_no_verified_master_seal',source_kind=self.kind)
++                self.errors.append(failure)
++                try:
++                    with (sink.root/'FAILED.json').open('x',encoding='utf-8') as f:json.dump(failure,f)
++                except Exception:pass  # Disk failure can also prevent its receipt; never invent a seal.
++        self.finalizer=threading.Thread(target=finish,name='passive-recording-seal',daemon=True);self.finalizer.start()
+--- prep_v1/passive_sink.py
++++ passive_v2/passive_sink.py
+@@ -0,0 +1,138 @@
++"""Bounded producer event writer, separate from published/observer frame counts."""
++import json
++from pathlib import Path
++import queue
++import threading
++import time
++
++import numpy as np
++from frozen_helpers import legacy, upstream
++from frames import digest
++from recorder import RecordingSession, verify_session
++
++
++class PassiveSink:
++    def __init__(self, output, source_kind, capacity=128):
++        self.root = Path(output)
++        self.root.mkdir()
++        (self.root/'source_tape').mkdir()
++        self.frames = RecordingSession(self.root/'observations', source_kind)
++        self.kind, self.lock = source_kind, threading.RLock()
++        self.queue = queue.Queue(maxsize=capacity)
++        self.accepting = True
++        self.counts = dict(observer_received=0, observer_enqueued=0, observer_dropped=0,
++            writer_events_written=0, writer_event_errors=0, observed_complete_frames=0,
++            frame_validation_rejected=0, source_array_bytes=0)
++        self.writer = legacy.Writer(self.root/'source_tape', self.frames.guard)
++        self.events = (self.root/'source_tape/events.jsonl').open('x',encoding='utf-8')
++        self.stop_reasons = []
++        self.writer_wall_sec=0.;self.writer_thread_cpu_sec=0.
++        self.worker = threading.Thread(target=self._run,name='passive-source-writer',daemon=True)
++        self.worker.start()
++
++    def emit(self, event):
++        with self.lock:
++            if not self.accepting:
++                return False
++            self.counts['observer_received'] += 1
++            arrays = event.get('_arrays', {})
++            envelope = event.get('_envelope')
++            raw = {k:v for k,v in event.items() if k not in ('_arrays','_envelope','_blobs')}
++            record = json.loads(json.dumps(raw,allow_nan=False,default=str))
++            frozen = {}
++            total = 0
++            for name,a in arrays.items():
++                a=np.asarray(a);total+=a.nbytes
++                if total > 16*1024**2:
++                    self.counts['observer_dropped']+=1;self.stop_reasons.append('source_snapshot_byte_bound');return False
++                frozen[name]=np.frombuffer(a.tobytes(order='C'),dtype=a.dtype).reshape(a.shape)
++            blobs={k:bytes(v) for k,v in event.get('_blobs',{}).items()}
++            if sum(map(len,blobs.values()))>16*1024**2 or len(json.dumps(record,default=str))>1024**2:
++                self.counts['observer_dropped']+=1;self.stop_reasons.append('event_byte_bound');return False
++            if envelope is not None:
++                if sum(np.asarray(v).nbytes for v in envelope['arrays'].values())>16*1024**2:
++                    self.counts['observer_dropped']+=1;self.stop_reasons.append('complete_snapshot_byte_bound');return False
++                envelope=dict(envelope,arrays={k:np.frombuffer(v.tobytes(order='C'),dtype=v.dtype).reshape(v.shape)
++                                              for k,v in envelope['arrays'].items()})
++            try:self.queue.put_nowait((record,frozen,blobs,envelope))
++            except queue.Full:
++                self.counts['observer_dropped']+=1;self.stop_reasons.append('observer_queue_overflow');return False
++            self.counts['observer_enqueued']+=1
++            return True
++
++    def _run(self):
++        while True:
++            item=self.queue.get()
++            wall_started=time.monotonic();cpu_started=time.thread_time()
++            try:
++                if item is None:return
++                record,arrays,blobs,envelope=item
++                seq=self.counts['writer_events_written']+self.counts['writer_event_errors']
++                attachments={}
++                for name,array in arrays.items():
++                    filename='%06d_%s.npy'%(seq,name)
++                    upstream.save_array(self.writer,filename,array)
++                    attachments[name]=dict(file=filename,data_sha256=digest(array.tobytes()),shape=list(array.shape),dtype=array.dtype.str)
++                    self.counts['source_array_bytes']+=array.nbytes
++                for name,raw in blobs.items():
++                    filename='%06d_%s'%(seq,name)
++                    self.writer.write(filename,raw);attachments[name]=dict(file=filename,sha256=digest(raw))
++                record['attachments']=attachments
++                if envelope is not None:
++                    self.counts['observed_complete_frames']+=1
++                    if not self.frames.submit(envelope):self.counts['frame_validation_rejected']+=1
++                self.events.write(json.dumps(record,ensure_ascii=False,allow_nan=False)+'\n');self.events.flush()
++                self.counts['writer_events_written']+=1
++            except BaseException as exc:
++                self.counts['writer_event_errors']+=1
++                self.stop_reasons.append('source_writer_error:'+type(exc).__name__+': '+str(exc))
++            finally:
++                self.writer_wall_sec+=time.monotonic()-wall_started
++                self.writer_thread_cpu_sec+=time.thread_time()-cpu_started
++                self.queue.task_done()
++
++    def close(self, phase_counts, reason):
++        with self.lock:self.accepting=False
++        self.queue.join();self.queue.put(None);self.worker.join(30)
++        if self.worker.is_alive():raise RuntimeError('source writer not closed; no seal')
++        self.events.close()
++        frame_summary=self.frames.close()
++        frame_verification=verify_session(self.frames.root)
++        result=dict(schema='passive_recording_result_v2',source_kind=self.kind,stop_reason=reason,
++            source={k:v for k,v in phase_counts['counts'].items() if k.startswith(('source_','filter_','errors_'))},
++            publication={k:v for k,v in phase_counts['counts'].items() if k.startswith('publication_')},
++            context={k:v for k,v in phase_counts['counts'].items() if k.startswith('context_')},
++            source_scope='all owner SDK read attempts admitted before the recorded cutoff; a read already in progress finishes its trace. Unadmitted reads during publication drain and sensor-internal acquisitions are outside this interval and remain unknown',
++            observer={k:v for k,v in self.counts.items() if k.startswith(('observer_','observed_','frame_validation_'))},frame_writer=frame_summary['counts'],
++            writer=dict(events_written=self.counts['writer_events_written'],event_errors=self.counts['writer_event_errors'],frames=frame_summary['counts']),
++            timing=dict(owner_interval=phase_counts.get('timing',{'status':'unknown'}),
++                source_writer_item_wall_sec=self.writer_wall_sec,source_writer_item_thread_cpu_sec=self.writer_thread_cpu_sec,
++                frame_writer_summary=frame_summary,
++                meaning='writer item wall includes filesystem I/O and scheduling; queue idle wait excluded; source and frame writers can overlap'),
++            phase_event_transport={k:v for k,v in phase_counts['counts'].items() if k.startswith('observer_')},
++            writer_stopped=True,stop_reasons=self.stop_reasons,
++            all_observer_events_accounted=self.counts['observer_received']==self.counts['observer_enqueued']+self.counts['observer_dropped'],
++            complete=self.counts['observer_dropped']==self.counts['writer_event_errors']==self.counts['frame_validation_rejected']==0,
++            initial_filter_state='unknown',precise_filter_replay=False,physical_accuracy_verified=False,
++            frame_seal=frame_verification)
++        result['confirmed_request']=phase_counts.get('confirmed_request')
++        result['outstanding_publication']=phase_counts.get('outstanding_publication',[])
++        result['all_writer_events_accounted']=self.counts['observer_enqueued']==self.counts['writer_events_written']+self.counts['writer_event_errors']
++        result['complete'] &= result['all_observer_events_accounted'] and result['all_writer_events_accounted']
++        result['evidence_integrity_complete']=result['complete']
++        result['capture_accepted']=(result['complete'] and reason=='confirmed_source_budget_reached'
++            and phase_counts['counts']['source_errors']==phase_counts['counts']['source_rejected']==0
++            and not phase_counts.get('outstanding_publication')
++            and self.counts['observed_complete_frames']==phase_counts['counts']['source_complete']
++            and frame_summary['counts']['written']==phase_counts['counts']['source_complete'])
++        result['complete']=result['capture_accepted']
++        top=legacy.Writer(self.root,self.frames.guard)
++        top.write('result.json',legacy.json_bytes(result))
++        files={}
++        for p in sorted(self.root.rglob('*')):
++            if p.is_file():
++                b=p.read_bytes();files[str(p.relative_to(self.root))]=dict(bytes=len(b),sha256=digest(b))
++        top.write('manifest.json',legacy.json_bytes(dict(schema='passive_source_manifest_v2',files=files)))
++        top.write('SEALED.json',legacy.json_bytes(dict(manifest_sha256=top.files['manifest.json']['sha256'],writer_stopped=True,
++            recording_complete=result['complete'],physical_accuracy_verified=False)))
++        return result
+--- prep_v1/production_source_manifest.json
++++ passive_v2/production_source_manifest.json
+@@ -0,0 +1,457 @@
++[
++  {
++    "original_path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/graspnet_input_context.py",
++    "relative_path": "src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/graspnet_input_context.py",
++    "sha256": "35f405d7080fb3171c8f7c916aec1dff967d33d9d2c91917f6643d121f6a5b1e",
++    "bytes": 25062,
++    "source_identity": [
++      2053,
++      2493488,
++      25062,
++      1784460218679278068,
++      1784460218679278068
++    ]
++  },
++  {
++    "original_path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/grasp6d_adapter.py",
++    "relative_path": "src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/grasp6d_adapter.py",
++    "sha256": "a6f8736cad14cac083da70057e32699a4bb59ebbda58f07fae6f3a8ea5b7f365",
++    "bytes": 10078,
++    "source_identity": [
++      2053,
++      2493487,
++      10078,
++      1784460218679278068,
++      1784460218679278068
++    ]
++  },
++  {
++    "original_path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/latest_rgbd_publication.py",
++    "relative_path": "src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/latest_rgbd_publication.py",
++    "sha256": "2c04fcf823190d09d5c4851f1e874c16a63b821881954f5c0737d862072243df",
++    "bytes": 14046,
++    "source_identity": [
++      2053,
++      2493495,
++      14046,
++      1792803911433496616,
++      1792803911433496616
++    ]
++  },
++  {
++    "original_path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/regular_box_inference.py",
++    "relative_path": "src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/regular_box_inference.py",
++    "sha256": "f8b3aca70da486dcd9912712b6eecc75880bd29d17c0bb47adb53d520732026b",
++    "bytes": 77673,
++    "source_identity": [
++      2053,
++      2513303,
++      77673,
++      1792310844985324116,
++      1792310844989324116
++    ]
++  },
++  {
++    "original_path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/cuboid_silhouette.py",
++    "relative_path": "src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/cuboid_silhouette.py",
++    "sha256": "181a9c7a2b52a01c7abe53d2ae911b2a73a918261e16e07b0d9f8213a907b3f5",
++    "bytes": 20316,
++    "source_identity": [
++      2053,
++      2533817,
++      20316,
++      1792211080260492775,
++      1792211080260492775
++    ]
++  },
++  {
++    "original_path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/precontact_observation_source.py",
++    "relative_path": "src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/precontact_observation_source.py",
++    "sha256": "8d8e1e0c72049c315512c7ac6a2e40899d9699f251d5b958c292d97f9ead264d",
++    "bytes": 19235,
++    "source_identity": [
++      2053,
++      2500412,
++      19235,
++      1791168395677849440,
++      1791168395677849440
++    ]
++  },
++  {
++    "original_path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/color_projection.py",
++    "relative_path": "src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/color_projection.py",
++    "sha256": "457834052dbcc706b62ae93f4148e49f2fae7b0c6b813e5fe298b4b5fc67b858",
++    "bytes": 3402,
++    "source_identity": [
++      2053,
++      2498799,
++      3402,
++      1789959985023921985,
++      1789959985023921985
++    ]
++  },
++  {
++    "original_path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/pair_history_continuity.py",
++    "relative_path": "src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/pair_history_continuity.py",
++    "sha256": "97e74fe3e787e66bf0fe78631fbebfe9c9b6c55128250c30cf380d3742f953fc",
++    "bytes": 5938,
++    "source_identity": [
++      2053,
++      2497067,
++      5938,
++      1791283397000895736,
++      1791283397000895736
++    ]
++  },
++  {
++    "original_path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/mujoco_digital_twin_client.py",
++    "relative_path": "src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/mujoco_digital_twin_client.py",
++    "sha256": "912ab47c8b5534e11621770b90184999373d2db1973e03d7d4ed32559a5b29ba",
++    "bytes": 40771,
++    "source_identity": [
++      2053,
++      2493491,
++      40771,
++      1792840709742619611,
++      1792840709742619611
++    ]
++  },
++  {
++    "original_path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/yolov8_detector.py",
++    "relative_path": "src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/yolov8_detector.py",
++    "sha256": "4323749c24eeb044df4ecbd14c379c156fc0c4382c2a392f76ea723ee00df619",
++    "bytes": 10288,
++    "source_identity": [
++      2053,
++      2493498,
++      10288,
++      1784460218683278589,
++      1784460218683278589
++    ]
++  },
++  {
++    "original_path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/remote_grasp6d_client.py",
++    "relative_path": "src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/remote_grasp6d_client.py",
++    "sha256": "948c68a61c1958c6ff5a761a25c7f41e18d0d690d76a0539cfa7cbee6242653f",
++    "bytes": 24696,
++    "source_identity": [
++      2053,
++      2493496,
++      24696,
++      1784460218683278589,
++      1784460218683278589
++    ]
++  },
++  {
++    "original_path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/rgbd_snapshot.py",
++    "relative_path": "src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/rgbd_snapshot.py",
++    "sha256": "120bc17ecd31f1b3fcb1e8287324695cabdd0d5950095714d8b7fe157e77beda",
++    "bytes": 39609,
++    "source_identity": [
++      2053,
++      2536029,
++      39609,
++      1793002964389188293,
++      1793002964389188293
++    ]
++  },
++  {
++    "original_path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/multiview_surface.py",
++    "relative_path": "src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/multiview_surface.py",
++    "sha256": "824f2be3afa648f11554dd845ee8393cdf0e51499cb75af64e509bfb5f777a15",
++    "bytes": 46473,
++    "source_identity": [
++      2053,
++      2490479,
++      46473,
++      1792215770800635919,
++      1792215770800635919
++    ]
++  },
++  {
++    "original_path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/__init__.py",
++    "relative_path": "src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/__init__.py",
++    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
++    "bytes": 0,
++    "source_identity": [
++      2053,
++      2493475,
++      0,
++      1784460218675277546,
++      1784460218675277546
++    ]
++  },
++  {
++    "original_path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/depth_projector.py",
++    "relative_path": "src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/depth_projector.py",
++    "sha256": "a904a71301c8c3ab44e6b7ff2c48ba745475226e1eadc62ba27bf15b0ec32fef",
++    "bytes": 194,
++    "source_identity": [
++      2053,
++      2493486,
++      194,
++      1784460218679278068,
++      1784460218679278068
++    ]
++  },
++  {
++    "original_path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/object_geometry.py",
++    "relative_path": "src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/object_geometry.py",
++    "sha256": "93737586eccf9268409c2722e4ce2abdc534db12836cf84cbe09f14bfdfaac28",
++    "bytes": 41794,
++    "source_identity": [
++      2053,
++      2493493,
++      41794,
++      1791166900973869715,
++      1791166900973869715
++    ]
++  },
++  {
++    "original_path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/model_selection.py",
++    "relative_path": "src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/model_selection.py",
++    "sha256": "e404d78f81c20b130e6e3eb6d413c1f75fbe9661bfd0aa9d9c10e9e07888274e",
++    "bytes": 4176,
++    "source_identity": [
++      2053,
++      2493490,
++      4176,
++      1784460218679278068,
++      1784460218679278068
++    ]
++  },
++  {
++    "original_path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/regional_stationary_depth.py",
++    "relative_path": "src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/regional_stationary_depth.py",
++    "sha256": "ebbe85faec63d345da6a88034653f794ccebea685af23d1d8fbed714ecd6fe0d",
++    "bytes": 13179,
++    "source_identity": [
++      2053,
++      2500438,
++      13179,
++      1791335511002486129,
++      1791335511002486129
++    ]
++  },
++  {
++    "original_path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/stationary_depth.py",
++    "relative_path": "src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/stationary_depth.py",
++    "sha256": "74453db1216e90cd8e24dfeac1be7cb13dc8aa6a0fbe2d1de9c8c6f7d8bf2397",
++    "bytes": 2661,
++    "source_identity": [
++      2053,
++      2499171,
++      2661,
++      1790157797637067785,
++      1790157797637067785
++    ]
++  },
++  {
++    "original_path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/request_preparation_profile.py",
++    "relative_path": "src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/request_preparation_profile.py",
++    "sha256": "41f08c6b0489bd8b7279a28b959d77b769dd83f411fa4ebbebc095e638af6053",
++    "bytes": 7578,
++    "source_identity": [
++      2053,
++      2533546,
++      7578,
++      1792310844989324116,
++      1792310844989324116
++    ]
++  },
++  {
++    "original_path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/box_surface_registration.py",
++    "relative_path": "src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/box_surface_registration.py",
++    "sha256": "959a3049b1df396c50729e83b291c467f17b6c498c5cc417175b6a3bcde20412",
++    "bytes": 12430,
++    "source_identity": [
++      2053,
++      2533956,
++      12430,
++      1792373924609190568,
++      1792373924609190568
++    ]
++  },
++  {
++    "original_path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/depth_preset.py",
++    "relative_path": "src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/depth_preset.py",
++    "sha256": "3e7e9fc7c10ff2494de54b98cf310e8d948251de59e7dcbe7973e3d35c820b85",
++    "bytes": 3698,
++    "source_identity": [
++      2053,
++      2499258,
++      3698,
++      1791168911121842449,
++      1791168911121842449
++    ]
++  },
++  {
++    "original_path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/outer_rgb_rectangle.py",
++    "relative_path": "src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/outer_rgb_rectangle.py",
++    "sha256": "19693a71aa3283592b0f42413b9ec254b414eb92b89b84c8777f67d32f0162c8",
++    "bytes": 34572,
++    "source_identity": [
++      2053,
++      2534245,
++      34572,
++      1792329077242282365,
++      1792329077242282365
++    ]
++  },
++  {
++    "original_path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/upstream_capture.py",
++    "relative_path": "src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/upstream_capture.py",
++    "sha256": "201e94fdf218d969bc1c93fe81382892440c1b17ce7d70ee368138ad0351d1c4",
++    "bytes": 5703,
++    "source_identity": [
++      2053,
++      2493399,
++      5703,
++      1792803911437496616,
++      1792803911437496616
++    ]
++  },
++  {
++    "original_path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/rgbd_rectification.py",
++    "relative_path": "src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/rgbd_rectification.py",
++    "sha256": "207fee3da71fe4be190a81fa83a23eaae9ac91c22014287ec4c8921b85c9ba33",
++    "bytes": 20958,
++    "source_identity": [
++      2053,
++      2500348,
++      20958,
++      1791120450725727119,
++      1791120450725727119
++    ]
++  },
++  {
++    "original_path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/fused_scene_geometry.py",
++    "relative_path": "src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/fused_scene_geometry.py",
++    "sha256": "6876fe224bb3fde31aa3c30492382a69d7bf3b1cdc0dc0721a0f3934b35cc1d0",
++    "bytes": 10714,
++    "source_identity": [
++      2053,
++      2500057,
++      10714,
++      1791701271132751117,
++      1791701704232764335
++    ]
++  },
++  {
++    "original_path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/latest_only_inference.py",
++    "relative_path": "src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/latest_only_inference.py",
++    "sha256": "bef95e31b378265f6da34680195a136863b5f289defb33bd9874440475ff837d",
++    "bytes": 8884,
++    "source_identity": [
++      2053,
++      2493489,
++      8884,
++      1789872317120046641,
++      1789872317120046641
++    ]
++  },
++  {
++    "original_path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/object_detector.py",
++    "relative_path": "src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/object_detector.py",
++    "sha256": "7e80e66b612dc46e03451ff79ea2fdbb12b7225520f2cfebc98a8cc159a42363",
++    "bytes": 5520,
++    "source_identity": [
++      2053,
++      2493492,
++      5520,
++      1784460218679278068,
++      1784460218679278068
++    ]
++  },
++  {
++    "original_path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/cuboid_rgb_interval.py",
++    "relative_path": "src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/cuboid_rgb_interval.py",
++    "sha256": "1199f6ad9d0f55a573e16749000a18d5c54240d81e8b92148c46877d1b45e0bb",
++    "bytes": 69275,
++    "source_identity": [
++      2053,
++      2498613,
++      69275,
++      1792329077230282364,
++      1792329077230282364
++    ]
++  },
++  {
++    "original_path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/target_observation.py",
++    "relative_path": "src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/target_observation.py",
++    "sha256": "c4854280d10846fc5dcd8ce7c1f94aa304b47941c9858d955c652d84d829f41f",
++    "bytes": 7393,
++    "source_identity": [
++      2053,
++      2493344,
++      7393,
++      1788571506687976952,
++      1788571506687976952
++    ]
++  },
++  {
++    "original_path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/pose_estimator.py",
++    "relative_path": "src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/pose_estimator.py",
++    "sha256": "58ff3645ee102149be045280294bfe06dd709912bb15f8bd3a0d5d36f7a777f0",
++    "bytes": 5086,
++    "source_identity": [
++      2053,
++      2493494,
++      5086,
++      1784460218683278589,
++      1784460218683278589
++    ]
++  },
++  {
++    "original_path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/visual_stationary.py",
++    "relative_path": "src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/visual_stationary.py",
++    "sha256": "b23e866e11601815643974f346ac8fcef0f46a9f4c24c6b385314acb5af25684",
++    "bytes": 8383,
++    "source_identity": [
++      2053,
++      2500091,
++      8383,
++      1791014424692123908,
++      1791014424692123908
++    ]
++  },
++  {
++    "original_path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/realsense_manager.py",
++    "relative_path": "src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/realsense_manager.py",
++    "sha256": "b9a14cd2795d508ec8e90f3fa4b7ce0163f6ea8f5a125cd3ad482745ecfeb083",
++    "bytes": 49287,
++    "source_identity": [
++      2053,
++      2536038,
++      49287,
++      1792803911433496616,
++      1792803911433496616
++    ]
++  },
++  {
++    "original_path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/scripts/camera_node.py",
++    "relative_path": "src/alicia_flexible_grasp_supervisor/scripts/camera_node.py",
++    "sha256": "94f55a2d3a971e79f34b53943de50c525fd0040e551449cf53614c365b123a5d",
++    "bytes": 39824,
++    "source_identity": [
++      2053,
++      2500126,
++      39824,
++      1792806389357572236,
++      1792806389357572236
++    ]
++  },
++  {
++    "original_path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/config/camera.yaml",
++    "relative_path": "src/alicia_flexible_grasp_supervisor/config/camera.yaml",
++    "sha256": "d14400f872e1a494db1fe490f52870b6b3eb9fbe2772e954055760ac383cd355",
++    "bytes": 3404,
++    "source_identity": [
++      2053,
++      2493307,
++      3404,
++      1791125259575242130,
++      1791125259575242130
++    ]
++  }
++]
+--- prep_v1/request_fixed_view_once.py
++++ passive_v2/request_fixed_view_once.py
+@@ -0,0 +1,86 @@
++"""Future one-shot recording ticket only. No ROS import/connection or motion.
++
++Does not enable/deploy hooks. Requires an already-enabled, matching camera
++owner status and separately confirmed source-read budget. Pending exits early.
++"""
++import argparse
++import json
++from pathlib import Path
++import re
++import sys
++import time
++import uuid
++
++
++def load_plan(path):
++    plan=json.loads(Path(path).read_text())
++    if plan.get('confirmation')!='confirmed' or plan.get('fixed_view_only') is not True:
++        raise ValueError('budget/fixed view not confirmed; 30+150 never auto-confirmed')
++    n=plan.get('source_read_attempts')
++    if type(n) is not int or not 1<=n<=2000:raise ValueError('confirmed source_read_attempts required')
++    if not 0<float(plan.get('max_duration_sec',0))<=600:raise ValueError('confirmed finite duration required')
++    if plan.get('target_mode','unknown') not in ('unknown','carton') or plan.get('target_preset','high_accuracy') not in ('high_accuracy','saved_baseline'):
++        raise ValueError('unsupported recording condition')
++    return plan
++
++
++def build_request(plan,status,session_name,allow_simulated=False):
++    if not isinstance(session_name,str) or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]{0,95}',session_name):
++        raise ValueError('new safe scene name required')
++    if status.get('schema')!='passive_owner_status_v2' or status.get('enabled') is not True:
++        raise ValueError('matching passive producer is not enabled; no legacy fallback or automatic deployment')
++    if status.get('source_kind')!='live_observer' and not allow_simulated:raise ValueError('simulation is not real capture')
++    if status.get('recording_active') or status.get('stationary_gate') is not True:raise ValueError('owner busy or stationary evidence not ready')
++    if not 0<=time.monotonic()-status.get('status_monotonic_sec',-1)<=2:raise ValueError('producer status stale')
++    owner=status['owner']
++    if owner.get('simulated') and not allow_simulated:raise ValueError('simulated owner cannot be requested as real')
++    request=dict(plan,session_name=session_name,request_id=uuid.uuid4().hex,
++        expected_camera_owner_id=owner['camera_owner_id'],expires_wall_sec=time.time()+5,
++        no_motion_commands=True)
++    return request
++
++
++def main(argv=None):
++    p=argparse.ArgumentParser(description=__doc__)
++    p.add_argument('--plan',type=Path,default=Path(__file__).with_name('fixed_view_plan.pending.json'))
++    p.add_argument('--control-directory',type=Path)
++    p.add_argument('--session-name')
++    p.add_argument('--allow-recording-request',action='store_true')
++    p.add_argument('--print-plan',action='store_true')
++    args=p.parse_args(argv)
++    if args.print_plan:print(args.plan.read_text());return 0
++    ticket=None;request=None
++    try:
++        plan=load_plan(args.plan)
++        if not args.allow_recording_request:raise ValueError('explicit later recording authorization required')
++        if args.control_directory is None or args.session_name is None:raise ValueError('explicit existing control directory and new scene name required')
++        control=args.control_directory
++        status=json.loads((control/'status.json').read_text())
++        request=build_request(plan,status,args.session_name)
++        ticket=control/('request_'+request['request_id']+'.json')
++        with ticket.open('x',encoding='utf-8') as f:json.dump(request,f,ensure_ascii=False,indent=2)
++        output=Path(status['output_root'])/args.session_name
++        deadline=time.monotonic()+plan['max_duration_sec']+5
++        while time.monotonic()<deadline:
++            rejected=ticket.with_suffix('.rejected.json')
++            if rejected.is_file():print(rejected.read_text());return 2
++            if (output/'FAILED.json').is_file():print((output/'FAILED.json').read_text());return 2
++            if (output/'SEALED.json').is_file():
++                result=json.loads((output/'result.json').read_text())
++                print(json.dumps(dict(output=str(output),result=result),ensure_ascii=False))
++                return 0 if result.get('capture_accepted') else 2
++            time.sleep(.05)
++        stop=control/('stop_'+request['request_id']+'.json')
++        with stop.open('x',encoding='utf-8') as f:json.dump(dict(request_id=request['request_id'],reason='requester_deadline'),f)
++        print('STOP_REQUESTED_NO_VERIFIED_SEAL: no device reset/disable; blocked SDK waits may delay owner response',file=sys.stderr)
++        return 2
++    except (OSError,ValueError,TypeError,KeyError) as exc:
++        if ticket is not None and ticket.exists():
++            stop=args.control_directory/('stop_'+request['request_id']+'.json')
++            if not stop.exists():
++                with stop.open('x',encoding='utf-8') as f:json.dump(dict(request_id=request['request_id'],reason='requester_error'),f)
++            print('STOP_REQUESTED_AFTER_TICKET: '+str(exc),file=sys.stderr);return 2
++        print('NOT_STARTED: '+str(exc),file=sys.stderr);return 78
++
++
++if __name__=='__main__':raise SystemExit(main())
+--- prep_v1/tests/passive_common.py
++++ passive_v2/tests/passive_common.py
+@@ -0,0 +1,170 @@
++"""SIMULATED borrowed owners. No SDK/ROS imports, initialization or connection."""
++import ast
++import copy
++from collections import deque
++import importlib
++import io
++import json
++import math
++from pathlib import Path
++import sys
++import threading
++import time
++from types import ModuleType, SimpleNamespace
++
++import numpy as np
++from common import Case
++from fixtures import fixture
++from passive_runtime import PassiveRuntime
++
++HERE=Path(__file__).resolve().parents[1]
++VISION=HERE/'candidate_ws/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision'
++for name,path in [('alicia_flexible_grasp',VISION.parent),('alicia_flexible_grasp.vision',VISION)]:
++    if name not in sys.modules:
++        m=ModuleType(name);m.__path__=[str(path)];sys.modules[name]=m
++import cv2
++cv2.setNumThreads(1)
++owner_module=importlib.import_module('alicia_flexible_grasp.vision.passive_owner')
++base_module=importlib.import_module('alicia_flexible_grasp.vision.realsense_manager')
++publication=importlib.import_module('alicia_flexible_grasp.vision.latest_rgbd_publication')
++regional=importlib.import_module('alicia_flexible_grasp.vision.regional_stationary_depth')
++
++
++class MemorySink:
++    def __init__(self,output,kind):self.events=[];self.kind=kind;self.closed=False;self.counts={}
++    def emit(self,event):self.events.append(copy.deepcopy(event));return True
++    def close(self,phase,reason):self.closed=True;return dict(phase=phase,reason=reason,source_kind=self.kind,physical_accuracy_verified=False)
++
++
++class FakeAdvanced:
++    def __init__(self):self.calls=0;self.text=' {"parameters":{"fixture":"SIMULATED"},"fixture":true}\n';self.fail=False
++    def serialize_json(self):
++        self.calls+=1
++        if self.fail:raise IOError('SIMULATED readback unavailable')
++        return self.text
++
++
++class Profile:
++    def __init__(self,k,stream):self.k=k;self.stream=stream
++    def fps(self):return 15
++    def stream_type(self):return 'stream.'+self.stream
++    def format(self):return 'format.bgr8' if self.stream=='color' else 'format.z16'
++    def stream_index(self):return 0
++    def unique_id(self):return 3 if self.stream=='color' else 0
++    def as_video_stream_profile(self):return self
++    def get_intrinsics(self):
++        return SimpleNamespace(width=self.k['width'],height=self.k['height'],fx=self.k['fx'],fy=self.k['fy'],
++            ppx=self.k['cx'],ppy=self.k['cy'],model=self.k['model'],coeffs=self.k['coeffs'])
++
++
++class Frame:
++    def __init__(self,a,k,stream,index=0):self.array=a;self.profile=Profile(k,stream);self.stream=stream;self.index=index
++    def get_data(self):return self.array
++    def get_profile(self):return self.profile
++    def get_frame_number(self):return (100 if self.stream=='color' else 200)+self.index
++    def get_timestamp(self):return 1000.+self.index*1000./15
++    def get_frame_timestamp_domain(self):return 'timestamp_domain.hardware_clock'
++    def supports_frame_metadata(self,name):return False
++
++
++class Frames:
++    def __init__(self,color,depth):self.color,self.depth=color,depth
++    def get_color_frame(self):return self.color
++    def get_depth_frame(self):return self.depth
++
++
++class Pipeline:
++    def __init__(self,e):self.e=e;self.index=0;self.fail=False
++    def wait_for_frames(self):
++        if self.fail:raise IOError('SIMULATED wait error')
++        e=self.e;i=self.index;self.index+=1
++        return Frames(Frame(e['arrays']['color_native'],e['upstream_metadata']['profile']['color_intrinsics'],'color',i),
++                      Frame(e['arrays']['depth_native'],e['upstream_metadata']['profile']['native_depth_intrinsics'],'depth',i))
++
++
++class Align:
++    def process(self,frames):
++        d=frames.depth;c=frames.color
++        return Frames(c,Frame(np.roll(d.array,1,axis=1),c.profile.k,'depth',d.index))
++
++
++class Rectifier:
++    identity=False
++    def __init__(self,shape):
++        h,w=shape;self.height,self.width=h+1,w+2
++        v,u=np.indices(shape);self.target_indices=((v+1)*self.width+u+1).ravel();self.fail=False
++    def apply(self,color,depth):
++        if self.fail:raise ValueError('SIMULATED rectifier failure after filtering')
++        rgb=np.zeros((self.height,self.width,3),np.uint8);z=np.zeros((self.height,self.width),np.uint16)
++        rgb.reshape(-1,3)[self.target_indices]=color.reshape(-1,3);z.ravel()[self.target_indices]=depth.ravel()
++        return rgb,z
++
++
++class Filter:
++    def __init__(self,fail=False,fail_before=False):self.calls=0;self.history_updates=0;self.fail=fail;self.fail_before=fail_before;self.options={}
++    def set_option(self,key,value):self.options[key]=value
++    def process(self,frame):
++        self.calls+=1
++        if self.fail_before:raise ValueError('SIMULATED filter entered before update')
++        self.history_updates+=1
++        if self.fail:raise ValueError('SIMULATED filter changed history then failed')
++        return frame
++
++
++class Message:
++    __slots__=('name','position','header','transforms','_connection_header')
++    _type='SIMULATED/Context';_md5sum='SIMULATED';_full_text='SIMULATED fixture definition'
++    def __init__(self,positions=(0.,0.),kind='accepted_feedback'):
++        self.name=['j1','j2'];self.position=list(positions);self.header={'stamp_ns':10,'frame_id':'sdk_measured'}
++        self.transforms=[{'parent':'base_link','child':'camera_link','source_kind':'synthetic_fixture'}]
++        self._connection_header={'callerid':'/alicia_d_driver_node' if kind in ('sdk_command','accepted_feedback') else '/SIMULATED_tf'}
++    def serialize(self,buffer):buffer.write(json.dumps({'name':self.name,'position':self.position,'header':self.header,'transforms':self.transforms}).encode())
++
++
++class PassiveCase(Case):
++    def runtime_owner(self,sink_factory=MemorySink,observed=True,regional_mode=False):
++        e=fixture();profile=copy.deepcopy(e['upstream_metadata']['profile'])
++        rt=PassiveRuntime(dict(enabled=True,control_directory=str(self.root/'control'),output_root=str(self.root),source_kind='synthetic_fixture'),
++            dict(async_publication_enabled=True,runtime_profile={'geometry_activation_stamp_ns':'123456'}),sink_factory=sink_factory)
++        cls=owner_module.ObservedRealSenseManager if observed else base_module.RealSenseManager
++        kwargs=dict(width=4,height=3,fps=15,mode_depth_preset_cfg=dict(stationary_temporal_enabled=True,regional_stationary_enabled=regional_mode))
++        if observed:kwargs['passive_observer']=rt
++        owner=cls(**kwargs);owner.runtime_profile=profile;owner.depth_scale=.00037;owner.depth_scale_source='sdk_depth_sensor'
++        owner.pipeline=Pipeline(e);owner.align=Align();owner._sdk_color_alignment_owner=owner.align
++        owner.pair_rectifier=Rectifier((3,4));owner.capture_upstream_enabled=True
++        adv=FakeAdvanced();owner.mode_depth_preset=SimpleNamespace(mode='unknown',advanced=adv)
++        owner.depth_filters=[Filter()];owner.applied_depth_filters=[{'name':'spatial','options':{}}]
++        owner.rs=SimpleNamespace(frame_metadata_value=SimpleNamespace(),
++            option=SimpleNamespace(filter_smooth_alpha='alpha',filter_smooth_delta='delta',holes_fill='persistence'),
++            temporal_filter=lambda:Filter())
++        owner.provider_calls=0
++        def provider():owner.provider_calls+=1;return True
++        owner.stationary_depth_provider=provider
++        return rt,owner,e
++
++    def start(self,rt,owner,n=1,**kwargs):
++        request=dict(confirmation='confirmed',fixed_view_only=True,source_read_attempts=n,max_duration_sec=10,
++            session_name='SIMULATED_session',expected_camera_owner_id=rt.camera_owner(owner)['camera_owner_id'],
++            target_mode='unknown',target_preset='high_accuracy',require_advanced_readback=True,require_stationary_gate=True)
++        request.update(kwargs);rt.start(owner,request);return request
++
++    def finish(self,rt,owner):
++        rt.poll(owner)
++        if rt.finalizer:rt.finalizer.join(10)
++        self.assertFalse(rt.finalizer and rt.finalizer.is_alive())
++        return rt.final_result
++
++    def complete_read(self,rt,owner,stamp=1792807897584093093):
++        color,depth=owner.read()
++        rt.complete_pair(owner,color,depth,stamp,time.monotonic(),rt.camera_config)
++        rt.publication('publish_complete',read_id=owner._passive_read_id)
++        return color,depth
++
++
++def camera_class(ros):
++    p=HERE/'candidate_ws/src/alicia_flexible_grasp_supervisor/scripts/camera_node.py'
++    tree=ast.parse(p.read_text());definitions=[n for n in tree.body if isinstance(n,(ast.FunctionDef,ast.ClassDef))]
++    namespace=dict(copy=copy,deque=deque,json=json,math=math,threading=threading,time=time,cv2=cv2,np=np,
++        rospy=ros,Image=Message,JointState=Message,String=Message,CvBridge=None,RealSenseManager=base_module.RealSenseManager)
++    exec(compile(ast.Module(body=definitions,type_ignores=[]),str(p),'exec'),namespace)
++    return namespace['CameraNode']
+--- prep_v1/tests/test_passive_context.py
++++ passive_v2/tests/test_passive_context.py
+@@ -0,0 +1,50 @@
++import copy
++import json
++from pathlib import Path
++from types import SimpleNamespace
++from passive_common import PassiveCase, Message, camera_class
++
++
++class Context(PassiveCase):
++    def test_TF_feedback_and_continuous_commands_keep_raw_bytes_definitions(self):
++        rt,m,_=self.runtime_owner();self.start(rt,m)
++        for kind in ('tf','tf_static','sdk_command','accepted_feedback'):rt.context(kind,Message(kind=kind))
++        rows=[e for e in rt.sink.events if e['event']=='continuous_context']
++        self.assertEqual(len(rows),4)
++        self.assertTrue(all(e['source_kind']=='synthetic_fixture' and e['_blobs'] for e in rows))
++        self.assertEqual(rt.journal.counts['context_received'],4)
++        for kind in ('tf','tf_static','sdk_command','accepted_feedback'):
++            self.assertEqual(rt.journal.counts['context_'+kind+'_received'],1)
++
++    def test_context_after_boundary_is_cached_without_mutating_closed_session(self):
++        rt,m,_=self.runtime_owner();self.start(rt,m);self.complete_read(rt,m);self.finish(rt,m)
++        count=len(rt.sink.events);rt.context('tf',Message())
++        self.assertEqual(len(rt.sink.events),count);self.assertIn('tf',rt.last_context)
++
++    def test_changed_command_stops_recorder_without_publishing_motion(self):
++        rt,m,_=self.runtime_owner();rt.context('sdk_command',Message((0.,0.),'sdk_command'));self.start(rt,m)
++        rt.context('sdk_command',Message((.1,0.),'sdk_command'))
++        self.assertEqual(rt.stop_reason,'command_changed_during_fixed_view_recording')
++        self.assertTrue(rt.boundary_requested)
++
++    def test_existing_gate_callback_runs_exactly_once_even_if_it_raises(self):
++        cls=camera_class(SimpleNamespace());node=object.__new__(cls);seen=[];recorded=[]
++        def observe(kind,msg):seen.append(kind);raise ValueError('SIMULATED gate callback failure')
++        node._stationary_window=SimpleNamespace(observe=observe)
++        node._passive_observer=SimpleNamespace(context=lambda *a:recorded.append(a),observation_failed=lambda *a:None)
++        with self.assertRaises(ValueError):node._observe_stationary('sdk',Message())
++        self.assertEqual(seen,['sdk']);self.assertEqual(len(recorded),1)
++
++    def test_context_and_calibration_copies_are_read_only_inputs(self):
++        rt,m,_=self.runtime_owner();p=self.root/'SIMULATED_calibration.yaml';p.write_bytes(b'SIMULATED: true\n')
++        before=p.read_bytes();calls=[]
++        def get(name,default):
++            calls.append(name);return {'calibration_file':str(p)} if name=='/handeye' else '<robot name="SIMULATED"/>'
++        rt.ros=SimpleNamespace(get_param=get);self.start(rt,m)
++        self.assertEqual(calls,['/handeye','/robot_description']);self.assertEqual(p.read_bytes(),before)
++        self.assertTrue(any(e['event']=='calibration_copy' for e in rt.sink.events))
++
++    def test_missing_required_live_context_is_unknown_not_synthesized(self):
++        rt,m,_=self.runtime_owner();rt.kind='live_observer'
++        with self.assertRaisesRegex(ValueError,'context unknown'):self.start(rt,m)
++        self.assertEqual(m.mode_depth_preset.advanced.calls,0);self.assertIsNone(rt.sink)
+--- prep_v1/tests/test_passive_defaults.py
++++ passive_v2/tests/test_passive_defaults.py
+@@ -0,0 +1,59 @@
++import ast
++import copy
++import importlib
++import threading
++from types import SimpleNamespace
++import numpy as np
++from passive_common import PassiveCase, HERE, VISION, owner_module, base_module
++
++
++class Defaults(PassiveCase):
++    def test_disabled_bootstrap_returns_before_loading_or_IO(self):
++        bootstrap=importlib.import_module('alicia_flexible_grasp.vision.passive_bootstrap')
++        before=set(threading.enumerate())
++        self.assertIsNone(bootstrap.create_runtime({'enabled':False,'adapter_root':'/NOT_PRESENT'},None,None))
++        self.assertEqual(set(threading.enumerate()),before)
++
++    def test_disabled_factory_returns_original_class_without_start(self):
++        owner=owner_module.make_manager(dict(width=4,height=3,fps=15))
++        self.assertIs(type(owner),base_module.RealSenseManager)
++        self.assertIsNone(owner.pipeline);self.assertIsNone(owner.rs)
++
++    def test_original_read_algorithm_AST_is_unchanged(self):
++        rel='src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/realsense_manager.py'
++        def method(root):
++            tree=ast.parse((root/rel).read_text())
++            cls=next(n for n in tree.body if isinstance(n,ast.ClassDef) and n.name=='RealSenseManager')
++            return ast.dump(next(n for n in cls.body if isinstance(n,ast.FunctionDef) and n.name=='read'),include_attributes=False)
++        self.assertEqual(method(HERE/'production_baseline'),method(HERE/'candidate_ws'))
++
++    def test_observed_and_original_paths_preserve_pixels_and_gate_calls(self):
++        rt,a,_=self.runtime_owner();_,b,_=self.runtime_owner(observed=False)
++        self.start(rt,a,n=3)
++        for i in range(2):
++            ac,az=a.read();bc,bz=b.read()
++            np.testing.assert_array_equal(ac,bc);np.testing.assert_array_equal(az,bz)
++        self.assertEqual(a.provider_calls,b.provider_calls);self.assertEqual(a.provider_calls,2)
++        self.assertEqual(rt.journal.counts['source_complete'],2)
++
++    def test_passive_exception_cannot_replace_original_read_exception(self):
++        rt,m,_=self.runtime_owner();m.pipeline.fail=True
++        original=m.pipeline.wait_for_frames
++        error=ValueError('SIMULATED original identity')
++        def fail():raise error
++        m.pipeline.wait_for_frames=fail
++        class Bad:
++            def __getattr__(self,name):
++                def broken(*a,**k):raise RuntimeError('SIMULATED observer failure')
++                return broken
++        m._passive_observer=Bad()
++        with self.assertRaises(ValueError) as caught:m.read()
++        self.assertIs(caught.exception,error)
++
++    def test_per_read_status_is_not_configuration_drift_but_geometry_is(self):
++        rt,m,_=self.runtime_owner();self.start(rt,m,n=3)
++        m.read();m.runtime_profile['stationary_temporal']={'active':True,'SIMULATED':1}
++        m.read();self.assertEqual(rt.journal.counts['source_complete'],2)
++        m.runtime_profile['color_intrinsics']['fx']+=1
++        m.read();self.assertEqual(rt.journal.counts['source_started'],2)
++        self.assertEqual(rt.stop_reason,'configuration_or_profile_changed')
+--- prep_v1/tests/test_passive_node_and_request.py
++++ passive_v2/tests/test_passive_node_and_request.py
+@@ -0,0 +1,76 @@
++import contextlib
++import io
++import json
++import threading
++import time
++from types import SimpleNamespace
++from passive_common import PassiveCase, Message, camera_class
++from request_fixed_view_once import main, build_request
++
++
++class NodeAndRequest(PassiveCase):
++    def node(self):
++        self.stamp=SimpleNamespace(to_nsec=lambda:1792807897584093093)
++        ros=SimpleNamespace(is_shutdown=lambda:False,Time=SimpleNamespace(now=lambda:self.stamp),logwarn_throttle=lambda *a:None)
++        cls=camera_class(ros);node=object.__new__(cls)
++        node._shutdown_requested=False;node._camera_started=True;node._runtime_geometry_ready=True
++        node._async_publication_enabled=True;node._recent_read_lock=threading.RLock();node._recent_read_generation=0
++        node._diagnostic_clock=time.monotonic;node._monotonic=time.monotonic
++        node._timed_stage=lambda timings,name,fn:fn();node._sync_depth_preset=lambda **kw:None
++        node._remember_successful_read=lambda *a,**kw:None;node._upstream_requested=lambda:False
++        node._report_slow_cycle=lambda *a:None;node._pace_simulated_camera=lambda:setattr(node,'_shutdown_requested',True)
++        node._upstream_for_publication=lambda cam:None
++        return node
++
++    def test_actual_spin_records_source_before_not_due_disposition(self):
++        node=self.node();rt,m,_=self.runtime_owner();self.start(rt,m,n=2)
++        node.cam=m;node.cfg=rt.camera_config;node._passive_observer=rt;node._publication_is_due=lambda:False
++        node.spin()
++        names=[e['event'] for e in rt.sink.events]
++        self.assertLess(names.index('source_complete_pair'),names.index('publication_not_due'))
++        self.assertEqual(rt.journal.counts['source_complete'],1);self.assertEqual(rt.journal.counts['publication_dropped'],1)
++
++    def test_actual_spin_hands_independent_read_id_to_existing_worker(self):
++        node=self.node();rt,m,_=self.runtime_owner();self.start(rt,m,n=2);received=[]
++        node.cam=m;node.cfg=rt.camera_config;node._passive_observer=rt;node._publication_is_due=lambda:True
++        node._publication_worker=SimpleNamespace(submit=lambda *a,**kw:received.append(kw) or True)
++        node.spin()
++        self.assertEqual(received,[{'passive_read_id':m._passive_read_id}]);self.assertTrue(m.capture_upstream_enabled)
++
++    def test_publish_API_failure_keeps_component_event_and_original_error(self):
++        node=self.node();rt,m,_=self.runtime_owner();self.start(rt,m,n=2);self.complete_read(rt,m,stamp=self.stamp.to_nsec())
++        node._passive_observer=rt;node.frame_id='SIMULATED_camera'
++        node.bridge=SimpleNamespace(cv2_to_imgmsg=lambda *a,**kw:SimpleNamespace(header=SimpleNamespace()))
++        error=IOError('SIMULATED publish failure')
++        def fail(msg):raise error
++        node.pub_color=SimpleNamespace(publish=fail);node.pub_depth=SimpleNamespace()
++        with self.assertRaises(IOError) as caught:node.publish_image(node.pub_color,None,'bgr8',self.stamp)
++        self.assertIs(caught.exception,error)
++        self.assertEqual(rt.journal.counts['publication_rgb_error'],1)
++        self.assertEqual(rt.journal.counts['source_errors'],0)
++
++    def test_pending_plan_exits_without_creating_control_or_scene(self):
++        before=list(self.root.iterdir())
++        with contextlib.redirect_stderr(io.StringIO()):result=main(['--control-directory',str(self.root/'absent'),'--session-name','SIMULATED'])
++        self.assertEqual(result,78);self.assertEqual(list(self.root.iterdir()),before)
++
++    def test_request_rejects_stale_status_simulation_and_unsafe_name(self):
++        plan=dict(confirmation='confirmed',source_read_attempts=2,max_duration_sec=1,fixed_view_only=True)
++        status=dict(schema='passive_owner_status_v2',enabled=True,source_kind='synthetic_fixture',recording_active=False,
++            stationary_gate=True,status_monotonic_sec=time.monotonic(),owner={'camera_owner_id':'SIMULATED','simulated':False})
++        with self.assertRaisesRegex(ValueError,'simulation'):build_request(plan,status,'new')
++        with self.assertRaisesRegex(ValueError,'safe'):build_request(plan,status,'../old',allow_simulated=True)
++        status['source_kind']='live_observer';status['status_monotonic_sec']-=10
++        with self.assertRaisesRegex(ValueError,'stale'):build_request(plan,status,'new')
++
++    def test_recording_stop_ticket_only_closes_recorder(self):
++        rt,m,_=self.runtime_owner();rt.control.mkdir();self.start(rt,m,n=3,request_id='SIMULATED')
++        (rt.control/'stop_SIMULATED.json').write_text('{}')
++        self.finish(rt,m);self.assertEqual(rt.stop_reason,'client_requested_recording_stop')
++        self.assertIsNotNone(m.pipeline);self.assertEqual(m.pipeline.index,0)
++
++    def test_lifecycle_boundary_does_not_query_or_change_device(self):
++        rt,m,_=self.runtime_owner();self.start(rt,m,n=3)
++        rt.owner_boundary(m,'SIMULATED_lifecycle_boundary');rt.finalizer.join(2)
++        self.assertFalse(rt.active);self.assertEqual(m.mode_depth_preset.advanced.calls,1)
++        self.assertEqual(m.pipeline.index,0);self.assertIn('lifecycle',rt.final_result['reason'])
+--- prep_v1/tests/test_passive_owner_readback.py
++++ passive_v2/tests/test_passive_owner_readback.py
+@@ -0,0 +1,53 @@
++import copy
++from passive_common import PassiveCase
++from frames import prepare
++
++
++class OwnerReadback(PassiveCase):
++    def test_inactive_owner_performs_zero_parameter_queries(self):
++        rt,m,_=self.runtime_owner();m.read()
++        self.assertEqual(m.mode_depth_preset.advanced.calls,0)
++        self.assertIsNone(rt.sink)
++
++    def test_borrowed_owner_id_epoch_raw_sdk_rows_and_readback_boundaries(self):
++        rt,m,_=self.runtime_owner();self.start(rt,m);self.complete_read(rt,m);self.finish(rt,m)
++        self.assertEqual(m.mode_depth_preset.advanced.calls,2)
++        rows=[e for e in rt.sink.events if e['event']=='advanced_parameter_readback']
++        self.assertEqual([x['boundary'] for x in rows],['session_start','session_end'])
++        self.assertEqual(rows[0]['owner']['camera_owner_id'],rows[1]['owner']['camera_owner_id'])
++        self.assertEqual(rows[0]['_blobs']['advanced_parameters.original.json'],m.mode_depth_preset.advanced.text.encode())
++        raw=next(e for e in rt.sink.events if e['event']=='source_native_input')
++        self.assertEqual(raw['device_frames']['color']['frame_number'],100)
++
++    def test_boundary_readback_is_not_promoted_to_fresh_per_frame_query(self):
++        rt,m,_=self.runtime_owner();self.start(rt,m);self.complete_read(rt,m)
++        event=next(e for e in rt.sink.events if e['event']=='source_complete_pair')
++        r=prepare(event['_envelope'])['record']
++        self.assertEqual(r['advanced_parameters']['status'],'unknown')
++        ref=r['advanced_parameters_reference']['value']
++        self.assertEqual(ref['status'],'recorded');self.assertIn('NOT',ref['scope'])
++        self.assertEqual(r['filter_state']['epoch']['value'],m._stationary_history_epoch)
++
++    def test_readback_failure_stops_recording_only(self):
++        rt,m,_=self.runtime_owner();m.mode_depth_preset.advanced.fail=True;self.start(rt,m)
++        self.assertTrue(rt.boundary_requested);color,depth=m.read()
++        self.assertIsNotNone(color);self.assertIsNotNone(depth)
++        self.assertEqual(rt.stop_reason,'advanced_readback_unavailable')
++
++    def test_changed_end_readback_not_accepted_as_one_configuration(self):
++        rt,m,_=self.runtime_owner();self.start(rt,m);self.complete_read(rt,m)
++        m.mode_depth_preset.advanced.text='{"parameters":{"fixture":"CHANGED_SIMULATION"}}'
++        self.finish(rt,m);self.assertEqual(rt.stop_reason,'advanced_parameters_changed_during_recording')
++
++    def test_configuration_snapshot_detached_and_no_setter_used(self):
++        rt,m,_=self.runtime_owner();self.start(rt,m);before=copy.deepcopy(rt.camera_config)
++        m.read();self.assertEqual(rt.camera_config,before)
++        self.assertEqual(m.provider_calls,1)
++        self.assertEqual(rt.last_encoder,True)
++
++    def test_budget_cutoff_excludes_subsequent_normal_owner_reads(self):
++        rt,m,_=self.runtime_owner();self.start(rt,m);self.complete_read(rt,m)
++        cutoff=rt.source_admission_cutoff;self.assertIsNotNone(cutoff)
++        m.read();self.assertEqual(m.pipeline.index,2)
++        self.assertEqual(rt.journal.counts['source_started'],1)
++        self.assertEqual(rt.source_admission_cutoff,cutoff)
+--- prep_v1/tests/test_passive_publication.py
++++ passive_v2/tests/test_passive_publication.py
+@@ -0,0 +1,58 @@
++import threading
++import time
++import numpy as np
++from passive_common import PassiveCase, publication
++
++
++class Publication(PassiveCase):
++    def wait(self,worker,key):
++        end=time.monotonic()+2
++        while not worker.summary()[key] and time.monotonic()<end:time.sleep(.001)
++        self.assertTrue(worker.summary()[key])
++
++    def observer(self):
++        class Observer:
++            def __init__(self):self.events=[]
++            def publication(self,event,**kw):self.events.append((event,kw))
++            def observation_failed(self,*args):raise AssertionError(args)
++        return Observer()
++
++    def test_read_id_survives_without_upstream_pixels(self):
++        obs=self.observer();seen=[];worker=publication.LatestRGBDPublication(seen.append,monotonic=lambda:1.,passive_observer=obs)
++        worker.submit(np.zeros((2,3,3),np.uint8),np.zeros((2,3),np.uint16),1.,123,passive_read_id='SIMULATED_read')
++        self.wait(worker,'published');worker.close()
++        self.assertEqual(seen[0].passive_read_id,'SIMULATED_read');self.assertIsNone(seen[0].upstream)
++        self.assertEqual([e for e,_ in obs.events],['publish_begin','publish_complete'])
++
++    def test_expiry_threshold_unmodified_and_exact_disposition_recorded(self):
++        obs=self.observer();seen=[];worker=publication.LatestRGBDPublication(seen.append,monotonic=lambda:2.,passive_observer=obs)
++        worker.submit(np.zeros((2,3,3),np.uint8),np.zeros((2,3),np.uint16),1.,123,passive_read_id='SIMULATED_expired')
++        self.wait(worker,'dropped_expired');worker.close()
++        self.assertEqual(worker.max_age_sec,.15);self.assertFalse(seen)
++        self.assertEqual(obs.events[0][0],'dropped_expired')
++
++    def test_callback_failure_not_miscounted_as_source_read_error(self):
++        obs=self.observer()
++        def fail(snapshot):raise ValueError('SIMULATED publication failure')
++        worker=publication.LatestRGBDPublication(fail,monotonic=lambda:1.,passive_observer=obs)
++        worker.submit(np.zeros((2,3,3),np.uint8),np.zeros((2,3),np.uint16),1.,123,passive_read_id='SIMULATED_read')
++        self.wait(worker,'publish_failures');worker.close()
++        self.assertEqual([e for e,_ in obs.events],['publish_begin','publish_failed'])
++
++    def test_pending_replacement_reports_old_snapshot_id(self):
++        obs=self.observer();gate=threading.Event();entered=threading.Event()
++        def hold(snapshot):entered.set();gate.wait(2)
++        worker=publication.LatestRGBDPublication(hold,monotonic=lambda:1.,passive_observer=obs)
++        a,b=np.zeros((2,3,3),np.uint8),np.zeros((2,3),np.uint16)
++        worker.submit(a,b,1.,123,passive_read_id='SIMULATED_0');self.assertTrue(entered.wait(1))
++        worker.submit(a,b,1.,124,passive_read_id='SIMULATED_1');worker.submit(a,b,1.,125,passive_read_id='SIMULATED_2')
++        replaced=next(kw['snapshot'] for e,kw in obs.events if e=='replaced_pending')
++        self.assertEqual(replaced.passive_read_id,'SIMULATED_1');gate.set();worker.close()
++
++    def test_observer_exception_does_not_change_publication_result(self):
++        class Bad:
++            def publication(self,*a,**k):raise IOError('SIMULATED recorder failure')
++            def observation_failed(self,*a):pass
++        seen=[];worker=publication.LatestRGBDPublication(seen.append,monotonic=lambda:1.,passive_observer=Bad())
++        worker.submit(np.zeros((2,3,3),np.uint8),np.zeros((2,3),np.uint16),1.,123)
++        self.wait(worker,'published');worker.close();self.assertEqual(len(seen),1)
+--- prep_v1/tests/test_passive_regional_faults.py
++++ passive_v2/tests/test_passive_regional_faults.py
+@@ -0,0 +1,61 @@
++from types import SimpleNamespace
++import numpy as np
++from passive_common import PassiveCase, Filter, Frame, regional
++
++
++class RegionalFaults(PassiveCase):
++    def setup_region(self,factory):
++        rt,m,e=self.runtime_owner();self.start(rt,m,n=3);read=rt.begin_read(m)
++        r=regional.RegionalStationaryDepth(factory);r._geometry((3,4))
++        class Qualified:
++            def __init__(self):self._anchor=object()
++            def observe(self,*a):return dict(qualified=True,reason='SIMULATED_qualified')
++            def reset(self):self._anchor=None
++        for row in r._regions:row['visual']=Qualified()
++        r._passive_observer=rt;r._passive_read_id=read
++        k=e['upstream_metadata']['profile']['native_depth_intrinsics']
++        frame=Frame(e['arrays']['depth_native'].copy(),k,'depth')
++        source=dict(frame_number=1,device_timestamp_ms=1000.,timestamp_domain='hardware_clock',stream_fps=15.)
++        return rt,m,r,read,frame,e['arrays']['color_native'],source
++
++    def test_partial_regional_history_error_then_reset_keeps_stage(self):
++        f=Filter(fail=True)
++        rt,m,r,read,frame,color,source=self.setup_region(lambda **kw:f)
++        with self.assertRaisesRegex(ValueError,'changed history') as caught:
++            r.process(frame,color,source,1.,True,aligned_to_color=True)
++        result=rt.journal.finish(read,{},caught.exception,rt.camera_owner(m))
++        self.assertEqual(f.history_updates,1);self.assertTrue(result['filter_entered'])
++        self.assertTrue(result['history_may_have_updated_before_error'])
++        self.assertTrue(all(x['filter'] is None for x in r._regions))
++        self.assertTrue(any(e['event']=='regional_history_reset' for e in rt.sink.events))
++
++    def test_current_zero_hole_rejection_remains_and_stage_completed(self):
++        class Fill(Filter):
++            def process(self,frame):
++                super().process(frame);z=frame.array.copy();z[z==0]=999
++                return Frame(z,frame.profile.k,'depth')
++        rt,m,r,read,frame,color,source=self.setup_region(lambda **kw:Fill())
++        frame.array[0,0]=0
++        with self.assertRaisesRegex(ValueError,'filled_current_depth_holes') as caught:
++            r.process(frame,color,source,1.,True,aligned_to_color=True)
++        result=rt.journal.finish(read,{},caught.exception,rt.camera_owner(m))
++        self.assertTrue(result['filter_completed']);self.assertTrue(result['history_may_have_updated_before_error'])
++        self.assertEqual(frame.array[0,0],0)
++
++    def test_success_retains_distinct_filter_instances_and_constants(self):
++        made=[]
++        def factory(**kw):
++            made.append((Filter(),kw));return made[-1][0]
++        rt,m,r,read,frame,color,source=self.setup_region(factory)
++        out,report=r.process(frame,color,source,1.,True,aligned_to_color=True)
++        self.assertEqual(len(made),5);self.assertEqual(len({id(x[0]) for x in made}),5)
++        self.assertTrue(all(kw==dict(alpha=.4,delta=100,persistence=0) for _,kw in made))
++        self.assertTrue(report['fully_active']);np.testing.assert_array_equal(out,frame.array)
++
++    def test_unqualified_encoder_keeps_original_rejection_and_no_filter(self):
++        made=[]
++        rt,m,r,read,frame,color,source=self.setup_region(lambda **kw:made.append(kw))
++        out,report=r.process(frame,color,source,1.,False,aligned_to_color=True)
++        self.assertFalse(made);self.assertEqual(report['reason'],'encoder_or_mode_inactive')
++        self.assertFalse(rt.journal.reads[read]['filter_entered'])
++        np.testing.assert_array_equal(out,frame.array)
+--- prep_v1/tests/test_passive_source_sink.py
++++ passive_v2/tests/test_passive_source_sink.py
+@@ -0,0 +1,74 @@
++import hashlib
++import json
++import numpy as np
++from passive_common import PassiveCase, Filter
++from passive_sink import PassiveSink
++from passive_phases import PhaseJournal
++
++
++class SourceSink(PassiveCase):
++    def verify_master(self,root):
++        seal=json.loads((root/'SEALED.json').read_text());raw=(root/'manifest.json').read_bytes()
++        self.assertEqual(hashlib.sha256(raw).hexdigest(),seal['manifest_sha256'])
++        for name,row in json.loads(raw)['files'].items():
++            b=(root/name).read_bytes();self.assertEqual(len(b),row['bytes'])
++            self.assertEqual(hashlib.sha256(b).hexdigest(),row['sha256'])
++
++    def test_real_writer_separates_all_four_count_namespaces(self):
++        rt,m,_=self.runtime_owner(sink_factory=PassiveSink);self.start(rt,m);self.complete_read(rt,m)
++        result=self.finish(rt,m);self.assertIsNotNone(result)
++        self.assertTrue(result['capture_accepted']);self.assertTrue(result['all_observer_events_accounted'])
++        self.assertTrue(result['all_writer_events_accounted'])
++        self.assertEqual(result['source']['source_started'],1)
++        self.assertEqual(result['publication']['publication_completed'],1)
++        self.assertEqual(result['writer']['frames']['written'],1)
++        self.assertGreater(result['observer']['observer_enqueued'],1)
++        self.verify_master(rt.sink.root)
++
++    def test_post_filter_failure_seals_failed_evidence_and_raw_native_planes(self):
++        rt,m,e=self.runtime_owner(sink_factory=PassiveSink);self.start(rt,m);m.depth_filters=[Filter(fail=True)]
++        with self.assertRaises(ValueError):m.read()
++        result=self.finish(rt,m);self.assertFalse(result['capture_accepted'])
++        self.assertTrue(result['evidence_integrity_complete']);self.assertEqual(result['source']['source_errors'],1)
++        self.assertEqual(result['source']['errors_after_filter_entry'],1)
++        self.assertEqual(result['writer']['frames']['written'],0)
++        rows=[json.loads(l) for l in (rt.sink.root/'source_tape/events.jsonl').read_text().splitlines()]
++        raw=next(r for r in rows if r['event']=='source_native_input')
++        z=np.load(rt.sink.root/'source_tape'/raw['attachments']['depth_native']['file'],allow_pickle=False)
++        np.testing.assert_array_equal(z,e['arrays']['depth_native']);self.verify_master(rt.sink.root)
++
++    def test_publication_drop_does_not_erase_source_complete_frame(self):
++        rt,m,_=self.runtime_owner(sink_factory=PassiveSink);self.start(rt,m)
++        c,z=m.read();rt.complete_pair(m,c,z,1792807897584093093,1.,rt.camera_config)
++        rt.publication('publication_not_due',read_id=m._passive_read_id)
++        result=self.finish(rt,m);self.assertFalse(result['capture_accepted'])
++        self.assertEqual(result['source']['source_complete'],1)
++        self.assertEqual(result['publication']['publication_dropped'],1)
++        self.assertEqual(result['writer']['frames']['written'],1)
++
++    def test_lost_phase_trace_remains_unknown_and_is_counted(self):
++        journal=PhaseJournal('synthetic_fixture','SIMULATED',lambda event:False)
++        read=journal.begin({});journal.stage(read,'depth_filter_0_temporal','enter')
++        result=journal.finish(read,{},ValueError('SIMULATED'),{})
++        self.assertFalse(result['trace_complete']);self.assertIsNone(result['filter_processed'])
++        self.assertGreater(journal.counts['observer_dropped'],0)
++
++    def test_bounded_snapshot_rejected_without_enqueuing_or_success_claim(self):
++        sink=PassiveSink(self.root/'bounded','synthetic_fixture')
++        self.assertFalse(sink.emit(dict(event='SIMULATED',_arrays={'large':np.zeros((17*1024**2,),np.uint8)})))
++        phase=PhaseJournal('synthetic_fixture','SIMULATED',lambda e:True).snapshot()
++        result=sink.close(phase,'passive_observer_loss')
++        self.assertEqual(result['observer']['observer_dropped'],1);self.assertFalse(result['evidence_integrity_complete'])
++
++    def test_background_writer_error_requests_recording_stop(self):
++        rt,m,_=self.runtime_owner(sink_factory=PassiveSink);self.start(rt,m,n=3)
++        original=rt.sink.writer.write
++        def write(name,data):
++            if 'SIMULATED_io_failure' in name:raise IOError('SIMULATED disk failure')
++            return original(name,data)
++        rt.sink.writer.write=write
++        rt.emit(dict(event='SIMULATED_io_failure',_blobs={'SIMULATED_io_failure':b'test'}))
++        rt.sink.queue.join();result=self.finish(rt,m)
++        self.assertEqual(rt.stop_reason,'passive_writer_failure');self.assertFalse(result['capture_accepted'])
++        self.assertEqual(result['writer']['event_errors'],1);self.assertTrue(result['all_writer_events_accounted'])
++        self.assertEqual(m.pipeline.index,0)
+--- prep_v1/tests/test_passive_stage_faults.py
++++ passive_v2/tests/test_passive_stage_faults.py
+@@ -0,0 +1,76 @@
++import copy
++from types import SimpleNamespace
++from passive_common import PassiveCase, Filter
++
++
++class StageFaults(PassiveCase):
++    def result(self,rt):return rt.completed[next(reversed(rt.completed))]
++
++    def test_wait_error_has_positive_pre_filter_trace_and_cleanup_reset(self):
++        rt,m,_=self.runtime_owner();self.start(rt,m);m.pipeline.fail=True
++        with self.assertRaisesRegex(IOError,'wait error'):m.read()
++        r=self.result(rt)
++        self.assertFalse(r['filter_entered']);self.assertFalse(r['history_may_have_updated_before_primary_error'])
++        self.assertEqual(r['phase_at_failure'],'wait_for_frames');self.assertTrue(r['cleanup_resets'])
++
++    def test_filter_entered_before_update_error_is_not_called_unfiltered(self):
++        rt,m,_=self.runtime_owner();self.start(rt,m);p=Filter(fail_before=True);m.depth_filters=[p]
++        with self.assertRaises(ValueError):m.read()
++        r=self.result(rt)
++        self.assertTrue(r['filter_entered']);self.assertFalse(r['filter_completed'])
++        self.assertTrue(r['history_may_have_updated_before_error']);self.assertEqual(p.history_updates,0)
++
++    def test_partial_mutation_then_error_preserved(self):
++        rt,m,_=self.runtime_owner();self.start(rt,m);p=Filter(fail=True);m.depth_filters=[p]
++        with self.assertRaisesRegex(ValueError,'changed history'):m.read()
++        r=self.result(rt)
++        self.assertEqual(p.history_updates,1);self.assertEqual(r['outcome'],'read_error')
++        self.assertTrue(r['filter_entered']);self.assertTrue(r['history_may_have_updated_before_error'])
++        self.assertIsNone(r['filter_processed']);self.assertTrue(r['cleanup_is_not_proof_of_unfiltered_read'])
++
++    def test_clip_failure_after_completed_filter_keeps_true_processed(self):
++        rt,m,_=self.runtime_owner();self.start(rt,m)
++        def fail(_):raise ValueError('SIMULATED clip exception')
++        m._clip_depth_range=fail
++        with self.assertRaises(ValueError):m.read()
++        r=self.result(rt);self.assertTrue(r['filter_processed']);self.assertEqual(r['phase_at_failure'],'depth_array_and_clip')
++
++    def test_rectification_failure_is_after_filtering(self):
++        rt,m,_=self.runtime_owner();self.start(rt,m);m.pair_rectifier.fail=True
++        with self.assertRaises(ValueError):m.read()
++        r=self.result(rt);self.assertTrue(r['filter_completed']);self.assertEqual(r['phase_at_failure'],'pair_rectification')
++
++    def test_exception_after_complete_diagnostic_does_not_become_success(self):
++        rt,m,_=self.runtime_owner();self.start(rt,m)
++        def fail(_):raise ValueError('SIMULATED remember failure')
++        m._remember_stationary_pair=fail
++        with self.assertRaises(ValueError):m.read()
++        r=self.result(rt)
++        self.assertEqual(r['diagnostic']['result'],'complete');self.assertEqual(r['outcome'],'read_error')
++        self.assertTrue(r['filter_completed']);self.assertTrue(r['history_may_have_updated_before_error'])
++
++    def test_cleanup_error_reports_separate_terminal_history_effect(self):
++        rt,m,_=self.runtime_owner();self.start(rt,m);m.pipeline.fail=True
++        def fail():raise RuntimeError('SIMULATED cleanup error')
++        m._visual_stationary.reset=fail
++        with self.assertRaisesRegex(RuntimeError,'cleanup'):m.read()
++        r=self.result(rt)
++        self.assertTrue(r['terminal_error_differs_from_primary'])
++        self.assertFalse(r['history_may_have_updated_before_primary_error'])
++        self.assertTrue(r['history_may_have_updated_before_error'])
++
++    def test_temporal_warmup_updates_history_without_active_output(self):
++        rt,m,_=self.runtime_owner();self.start(rt,m)
++        class Visual:
++            _anchor=object()
++            def observe(self,*args):return dict(qualified=False,reason='warming_up')
++            def reset(self):pass
++        m._visual_stationary=Visual();temporal=Filter();m.rs.temporal_filter=lambda:temporal
++        def fail(_):raise ValueError('SIMULATED after warmup')
++        m._clip_depth_range=fail
++        with self.assertRaises(ValueError):m.read()
++        r=self.result(rt)
++        self.assertGreater(temporal.history_updates,0)
++        self.assertFalse(r['diagnostic'].get('regional_stationary_evidence',{}).get('active',False))
++        self.assertTrue(any(x['name']=='stationary_temporal_process' and x['action']=='complete' for x in r['stages']))
++        self.assertTrue(r['history_may_have_updated_before_error'])
+--- prep_v1/wire_candidate.py
++++ passive_v2/wire_candidate.py
+@@ -0,0 +1,189 @@
++"""Generate opt-in call-site edits in the isolated candidate, never deploy."""
++from pathlib import Path
++import hashlib
++import json
++
++HERE=Path(__file__).resolve().parent
++PKG=Path('src/alicia_flexible_grasp_supervisor')
++VISION=PKG/'src/alicia_flexible_grasp/vision'
++
++
++def replace(text,old,new,n=1):
++    assert text.count(old)==n,(old[:100],text.count(old),n)
++    return text.replace(old,new)
++
++
++def put(rel,text):
++    (HERE/'candidate_ws'/rel).write_text(text)
++
++
++def main():
++    baseline=HERE/'production_baseline'
++    p=VISION/'realsense_manager.py';s=(baseline/p).read_text()
++    s=replace(s,'        encoder_active = active\n','        encoder_active = active\n'
++        "        passive = getattr(self, '_passive_encoder_evidence', None)\n"
++        '        if passive is not None:\n            passive(active)\n')
++    put(p,s)
++    p=VISION/'regional_stationary_depth.py';s=(baseline/p).read_text()
++    s=replace(s,"                    result = region['filter'].process(frame)",
++        "                    result = self._passive_process(region, frame)")
++    s=replace(s,'    def reset(self):\n','    def reset(self):\n        self._passive_notice(\'regional_reset\')\n')
++    s+='''
++    def _passive_notice(self, method, *args):
++        observer = getattr(self, '_passive_observer', None)
++        if observer is None:
++            return
++        try:
++            getattr(observer, method)(getattr(self, '_passive_read_id', None), *args)
++        except BaseException as exc:
++            try: observer.observation_failed(method, str(exc))
++            except BaseException: pass
++
++    def _passive_process(self, region, frame):
++        name = 'regional_temporal_process:' + region['name']
++        self._passive_notice('stage', name, 'enter')
++        try:
++            result = region['filter'].process(frame)
++        except BaseException as exc:
++            self._passive_notice('stage', name, 'error', type(exc).__name__+': '+str(exc), id(exc))
++            raise
++        self._passive_notice('stage', name, 'complete')
++        return result
++'''
++    put(p,s)
++    p=VISION/'latest_rgbd_publication.py';s=(baseline/p).read_text()
++    s=replace(s,'    upstream_error: object = None\n','    upstream_error: object = None\n    passive_read_id: object = None\n')
++    s=replace(s,'                  host_read_completed_stamp_ns, maximum_bytes, upstream=None):',
++        '                  host_read_completed_stamp_ns, maximum_bytes, upstream=None, passive_read_id=None):')
++    s=replace(s,'return cls(owned_color, owned_depth, completed, int(stamp), owned_upstream, upstream_error)',
++        'return cls(owned_color, owned_depth, completed, int(stamp), owned_upstream, upstream_error, passive_read_id)')
++    s=replace(s,"                 thread_name='latest-rgbd-publication'):",
++        "                 thread_name='latest-rgbd-publication', passive_observer=None):")
++    s=replace(s,'        self._publish = publish\n','        self._publish = publish\n        self._passive_observer = passive_observer\n        self._passive_input = threading.local() if passive_observer is not None else None\n')
++    s=replace(s,'               host_read_completed_stamp_ns, upstream=None):',
++        '               host_read_completed_stamp_ns, upstream=None, passive_read_id=None):\n'
++        '        if self._passive_input is not None:\n            self._passive_input.read_id = passive_read_id')
++    for counter in ['rejected_after_failure','rejected_after_close','rejected_busy','rejected_generation_change']:
++        old="self._counts['%s'] += 1"%counter
++        lines=s.splitlines(True);matches=[i for i,l in enumerate(lines) if old in l];assert len(matches)==1
++        i=matches[0];indent=lines[i][:len(lines[i])-len(lines[i].lstrip())]
++        lines.insert(i+1,indent+"self._passive_notice('%s')\n"%counter);s=''.join(lines)
++    s=replace(s,'                                                 self.maximum_snapshot_bytes)\n',
++        '                                                 self.maximum_snapshot_bytes, passive_read_id=passive_read_id)\n')
++    s=replace(s,'                                                 self.maximum_snapshot_bytes, upstream=upstream)\n',
++        '                                                 self.maximum_snapshot_bytes, upstream=upstream, passive_read_id=passive_read_id)\n')
++    s=replace(s,"                if self._pending is not None:\n                    self._counts['replaced_pending'] += 1",
++        "                if self._pending is not None:\n                    self._passive_notice('replaced_pending', self._pending[0])\n                    self._counts['replaced_pending'] += 1")
++    s=replace(s,"            cleared = int(self._pending is not None)\n            self._pending = None",
++        "            cleared = int(self._pending is not None)\n            if self._pending is not None:\n                self._passive_notice('dropped_discarded', self._pending[0])\n            self._pending = None")
++    s=replace(s,"        if self._pending is not None:\n            self._pending = None\n            self._counts['dropped_on_failure'] += 1",
++        "        if self._pending is not None:\n            self._passive_notice('dropped_on_failure', self._pending[0])\n            self._pending = None\n            self._counts['dropped_on_failure'] += 1")
++    s=replace(s,'            try:\n                self._publish(snapshot)',
++        "            try:\n                self._passive_notice('publish_begin', snapshot)\n                self._publish(snapshot)")
++    s=replace(s,"                if failure is None:\n                    self._counts['published'] += 1",
++        "                if failure is None:\n                    self._passive_notice('publish_complete', snapshot)\n                    self._counts['published'] += 1")
++    s=replace(s,"                else:\n                    self._counts['publish_failures'] += 1",
++        "                else:\n                    self._passive_notice('publish_failed', snapshot, error=str(failure))\n                    self._counts['publish_failures'] += 1")
++    s=replace(s,"                self._counts['dropped_invalid_clock'] += 1",
++        "                self._passive_notice('dropped_invalid_clock', snapshot)\n                self._counts['dropped_invalid_clock'] += 1")
++    s=replace(s,'            self._counts[reason] += 1',"            self._passive_notice(reason, snapshot)\n            self._counts[reason] += 1")
++    s=replace(s,"            if self._pending is not None:\n                self._pending = None\n                self._counts['dropped_on_close'] += 1",
++        "            if self._pending is not None:\n                self._passive_notice('dropped_on_close', self._pending[0])\n                self._pending = None\n                self._counts['dropped_on_close'] += 1")
++    s+='''
++    def _passive_notice(self, event, snapshot=None, **fields):
++        observer = getattr(self, '_passive_observer', None)
++        if observer is None:
++            return
++        try:
++            read_id = getattr(self._passive_input, 'read_id', None)
++            observer.publication(event, snapshot=snapshot, read_id=read_id, **fields)
++        except BaseException as exc:
++            try: observer.observation_failed('publication', str(exc))
++            except BaseException: pass
++'''
++    put(p,s)
++    p=PKG/'scripts/camera_node.py';s=(baseline/p).read_text()
++    s=replace(s,"        self.cfg = copy.deepcopy(rospy.get_param('/camera', {}))\n",
++        "        self.cfg = copy.deepcopy(rospy.get_param('/camera', {}))\n"
++        '        self._passive_observer = None\n        self._passive_context_subscribers = []\n'
++        "        passive_cfg = self.cfg.get('passive_recording', {})\n"
++        "        if isinstance(passive_cfg, dict) and passive_cfg.get('enabled') is True:\n"
++        '            try:\n                from alicia_flexible_grasp.vision.passive_bootstrap import create_runtime\n'
++        "                self._passive_observer = create_runtime(self.cfg['passive_recording'], self.cfg, rospy)\n"
++        "            except Exception as exc:\n                rospy.logwarn('Passive recording unavailable; camera behavior preserved: %s', str(exc))\n")
++    s=replace(s,"lambda msg: self._stationary_window.observe('sdk', msg)","lambda msg: self._observe_stationary('sdk', msg)")
++    s=replace(s,"lambda msg: self._stationary_window.observe('accepted', msg)","lambda msg: self._observe_stationary('accepted', msg)")
++    s=replace(s,'        self._camera_started = False\n        self._start_camera_or_defer(simulate)',
++        '        self._setup_passive_context()\n        self._camera_started = False\n        self._start_camera_or_defer(simulate)')
++    s=replace(s,'        return RealSenseManager(**camera_args)',
++        "        if getattr(self, '_passive_observer', None) is not None:\n"
++        '            from alicia_flexible_grasp.vision.passive_owner import make_manager\n'
++        '            return make_manager(camera_args, self._passive_observer)\n        return RealSenseManager(**camera_args)')
++    s=replace(s,'                    self._publish_snapshot, monotonic=self._monotonic)',
++        '                    self._publish_snapshot, monotonic=self._monotonic,\n'
++        "                    passive_observer=getattr(self, '_passive_observer', None))")
++    s=replace(s,'        self.cfg = copy.deepcopy(current)\n','        self.cfg = copy.deepcopy(current)\n        self._passive_notice(\'bind_configuration\', self.cfg)\n')
++    s=replace(s,'        pub.publish(msg)\n',
++        "        component = 'rgb' if pub is self.pub_color else 'depth_processed' if pub is self.pub_depth else 'preview_or_aux'\n"
++        "        self._passive_notice('publication_component', component, 'begin', stamp.to_nsec())\n"
++        '        try:\n            pub.publish(msg)\n'
++        '        except BaseException as exc:\n'
++        "            self._passive_notice('publication_component', component, 'error', stamp.to_nsec(), str(exc))\n            raise\n"
++        "        self._passive_notice('publication_component', component, 'complete', stamp.to_nsec())\n")
++    s=replace(s,'            cycle_started = self._diagnostic_clock()\n',
++        "            self._passive_notice('poll', self.cam)\n            cycle_started = self._diagnostic_clock()\n")
++    s=replace(s,'                read_camera.capture_upstream_enabled = self._upstream_requested()',
++        "                read_camera.capture_upstream_enabled = self._upstream_requested() or bool(getattr(getattr(self, '_passive_observer', None), 'active', False))")
++    s=replace(s,'                if read_completed_stamp is not None:\n                    self._remember_successful_read',
++        "                if read_completed_stamp is not None:\n                    self._passive_notice('complete_pair', read_camera, color, depth, read_completed_stamp.to_nsec(), read_completed_monotonic, self.cfg)\n                    self._remember_successful_read")
++    s=replace(s,"            except Exception as exc:\n                self._report_slow_cycle(cycle_started, timings, 'read_or_sync_error')",
++        "            except Exception as exc:\n                self._passive_notice('request_stop', 'camera_read_or_sync_exception')\n                self._report_slow_cycle(cycle_started, timings, 'read_or_sync_error')")
++    s=replace(s,'            if not self._publication_is_due():\n',
++        "            if not self._publication_is_due():\n                self._passive_notice('publication', 'publication_not_due', read_id=getattr(read_camera, '_passive_read_id', None))\n")
++    s=replace(s,'                upstream = self._upstream_for_publication(read_camera)\n',
++        "                upstream = self._upstream_for_publication(read_camera)\n                passive_args = {}\n                if getattr(self, '_passive_observer', None) is not None:\n                    passive_args['passive_read_id'] = getattr(read_camera, '_passive_read_id', None)\n")
++    s=replace(s,'                        color, depth, read_completed_monotonic, read_completed_stamp.to_nsec())',
++        '                        color, depth, read_completed_monotonic, read_completed_stamp.to_nsec(), **passive_args)')
++    s=replace(s,'                        color, depth, read_completed_monotonic, read_completed_stamp.to_nsec(), upstream=upstream)',
++        '                        color, depth, read_completed_monotonic, read_completed_stamp.to_nsec(), upstream=upstream, **passive_args)')
++    # Add methods to the class immediately before the module main function.
++    methods='''
++    def _passive_notice(self, method, *args, **kwargs):
++        observer = getattr(self, '_passive_observer', None)
++        if observer is None:
++            return None
++        try:
++            return getattr(observer, method)(*args, **kwargs)
++        except BaseException as exc:
++            try: observer.observation_failed(method, str(exc))
++            except BaseException: pass
++            return None
++
++    def _observe_stationary(self, kind, message):
++        try:
++            return self._stationary_window.observe(kind, message)
++        finally:
++            self._passive_notice('context', 'sdk_command' if kind == 'sdk' else 'accepted_feedback', message)
++
++    def _setup_passive_context(self):
++        if getattr(self, '_passive_observer', None) is None:
++            return
++        try:
++            from tf2_msgs.msg import TFMessage
++            for topic, kind in [('/tf','tf'),('/tf_static','tf_static')]:
++                self._passive_context_subscribers.append(rospy.Subscriber(topic, TFMessage,
++                    lambda msg, k=kind: self._passive_notice('context', k, msg), queue_size=50))
++            if self._stationary_window is None:
++                for topic, kind in [('/alicia_d/sdk_command','sdk_command'),('/alicia_d/accepted_joint_states','accepted_feedback')]:
++                    self._passive_context_subscribers.append(rospy.Subscriber(topic, JointState,
++                        lambda msg, k=kind: self._passive_notice('context', k, msg), queue_size=50))
++        except Exception as exc:
++            self._passive_notice('observation_failed', 'context_subscription', str(exc))
++
++'''
++    s=replace(s,'def main():\n',methods+'def main():\n')
++    put(p,s)
++    print(json.dumps({'candidate_only':True,'modified_production_files':4,'default_enabled':False}))
++
++
++if __name__=='__main__':main()

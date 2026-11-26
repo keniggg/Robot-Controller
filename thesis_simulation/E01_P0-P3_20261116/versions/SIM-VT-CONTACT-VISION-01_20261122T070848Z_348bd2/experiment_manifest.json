@@ -1,0 +1,41 @@
+{
+  "task": "SIM-VT-CONTACT-VISION-01",
+  "version": "SIM-VT-CONTACT-VISION-01_20261122T070848Z_348bd2",
+  "parent": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877",
+  "physical_sources": 1,
+  "independent_branch_processes": 2,
+  "regular_exposures": 1424,
+  "parent_inputs": "audit/baseline_exposure_sources.csv",
+  "frozen_source_lineage": "audit/baseline_lineage.csv",
+  "dirs": [
+    "anchor_events",
+    "audit",
+    "configs",
+    "figures",
+    "handoff",
+    "predictions",
+    "quality_gates",
+    "raw_replay",
+    "region_recovery",
+    "reports",
+    "results",
+    "source_snapshot",
+    "tactile_alignment",
+    "tracking"
+  ],
+  "evidence": {
+    "configs/active_schedule.json": "a30ea14539ffc8809e6cb3b30f75dca08035b2af6e6dd0f3603b417a9bb70228",
+    "audit/baseline_source_checks.json": "390b43bc3590a79ecba8dd1127aafd12e067481d79f0ab24efa66d4f06579d73",
+    "audit/baseline_exposure_sources.csv": "764a70f2e0ac12195a081939a2909160d2e155b99f148caeba52eb585702a903",
+    "audit/baseline_lineage.csv": "765efd670de7b71cd2a9d19a2c627e2857cd556573a49da393047e06984f5c60",
+    "audit/paired_prediction_seal.json": "ab0c3820031463b8b7d38d76537f7002fe9ab7c9db1ecc0a25614e5128cef29c",
+    "results/paired_summary.json": "b3509790099bfd958abdb0738088a654b1eb3524c40be34aadc11f8f2603d7af",
+    "figures/figure_manifest.json": "97588ff1843eff3fcc699714cdc0b28fdfa5097a9f72068571769e74651d8e7d",
+    "results/验收结论.json": "f4744a115c6add0814853eba8bc5d000a3f2d31b6d418d815b5276d9db484601",
+    "source_snapshot/replay_branch.py": "7c5909e462d7c752b33e65987b42182a681c7f2ffbfde969d3fb9eadf12bc8c8",
+    "source_snapshot/score_paired.py": "fc6ffa54d71093a30145bd869ebe680fcd02782465ea0f98063143eb2f8fdb69",
+    "source_snapshot/plot_paired.py": "9cac4c8b17859e630264abb506510eb36aaf6f57f10db96b83dd0395caf6d4c9"
+  },
+  "scope": "offline causal replay",
+  "formal_M0_M6": "HOLD"
+}

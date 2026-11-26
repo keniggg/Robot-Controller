@@ -1,0 +1,45 @@
+{
+  "schema": "research_source_mapping_v1",
+  "entries": [
+    {
+      "id": "collector_legacy",
+      "historical_copied_path": "/home/zhuyupei/alicia_wa_full/tools/experiments/rgbd_recorder_prep_20261027T030256Z/vendor/legacy_capture.py",
+      "relative_copy": "vendor/legacy_capture.py",
+      "sha256": "88aa0f5b5ea1ca753362bd4f7f11ffff566bccc7c26c5a98902c7ef9508bd8a0",
+      "original_path": "/home/zhuyupei/alicia_wa_full/tools/dual_view_rgbd_capture.py",
+      "role": "reused_python_helpers"
+    },
+    {
+      "id": "upstream_depth",
+      "historical_copied_path": "/home/zhuyupei/alicia_wa_full/tools/experiments/rgbd_recorder_prep_20261027T030256Z/vendor/upstream_depth.py",
+      "relative_copy": "vendor/upstream_depth.py",
+      "sha256": "ee917a1896caf36afa80fcbe94f0a7c1a59f02028405c8e297ba50c520ebdf71",
+      "original_path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_diagnostics_tool/upstream_depth.py",
+      "role": "reused_python_helpers"
+    },
+    {
+      "id": "geometry_bitmap",
+      "historical_copied_path": "/home/zhuyupei/alicia_wa_full/tools/experiments/rgbd_recorder_prep_20261027T030256Z/vendor/geometry_helpers.py",
+      "relative_copy": "vendor/geometry_helpers.py",
+      "sha256": "c6e11c4a4abf5ae99d954f9d99c0479b18d5f799444f5593e8c16a2e471cf15e",
+      "original_path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_diagnostics_tool/analysis.py",
+      "role": "validity_bitmap_helpers_only"
+    },
+    {
+      "id": "historical_staged_reference",
+      "historical_copied_path": "/home/zhuyupei/alicia_wa_full/tools/experiments/rgbd_recorder_prep_20261027T030256Z/reference/staged_capture_source.py",
+      "relative_copy": "reference/staged_capture_source.py",
+      "sha256": "38775a3ea0594a9324b421d571ea8e371e732565779561893a8337f1bd348fb2",
+      "original_path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_diagnostics_tool/staged_capture.py",
+      "role": "read_only_reference_not_imported"
+    },
+    {
+      "id": "historical_handoff_reference",
+      "historical_copied_path": "/home/zhuyupei/alicia_wa_full/tools/experiments/rgbd_recorder_prep_20261027T030256Z/reference/NEXT_CODEX_zh.txt",
+      "relative_copy": "reference/NEXT_CODEX_zh.txt",
+      "sha256": "38e1c42e6afc422007b01695c755bd7b3c9bfcbf79f5508274c5e9f568670c0b",
+      "original_path": "/home/zhuyupei/alicia_wa_full/交接指令/NEXT_CODEX_zh.txt",
+      "role": "user_invoked_request"
+    }
+  ]
+}

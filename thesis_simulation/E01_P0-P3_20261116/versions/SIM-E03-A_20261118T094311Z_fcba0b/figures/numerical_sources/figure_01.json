@@ -1,0 +1,147 @@
+{
+  "figure_id": "SIM-E03-A-F01",
+  "title": "整轨迹分组与四类支持量",
+  "values": [
+    {
+      "fold": "fold_0",
+      "role": "train",
+      "trials": [
+        "left_02",
+        "loss_right_01",
+        "near_01",
+        "right_02",
+        "view_a_01"
+      ],
+      "support": [
+        2159,
+        85,
+        82,
+        556
+      ]
+    },
+    {
+      "fold": "fold_0",
+      "role": "validation",
+      "trials": [
+        "left_01",
+        "view_a_02",
+        "view_contact_01"
+      ],
+      "support": [
+        1788,
+        122,
+        69,
+        223
+      ]
+    },
+    {
+      "fold": "fold_0",
+      "role": "test",
+      "trials": [
+        "loss_left_01",
+        "right_01",
+        "view_clip_01"
+      ],
+      "support": [
+        1429,
+        50,
+        93,
+        344
+      ]
+    },
+    {
+      "fold": "fold_1",
+      "role": "train",
+      "trials": [
+        "left_01",
+        "view_a_02",
+        "view_contact_01"
+      ],
+      "support": [
+        1788,
+        122,
+        69,
+        223
+      ]
+    },
+    {
+      "fold": "fold_1",
+      "role": "validation",
+      "trials": [
+        "loss_left_01",
+        "right_01",
+        "view_clip_01"
+      ],
+      "support": [
+        1429,
+        50,
+        93,
+        344
+      ]
+    },
+    {
+      "fold": "fold_1",
+      "role": "test",
+      "trials": [
+        "left_02",
+        "loss_right_01",
+        "near_01",
+        "right_02",
+        "view_a_01"
+      ],
+      "support": [
+        2159,
+        85,
+        82,
+        556
+      ]
+    },
+    {
+      "fold": "fold_2",
+      "role": "train",
+      "trials": [
+        "loss_left_01",
+        "right_01",
+        "view_clip_01"
+      ],
+      "support": [
+        1429,
+        50,
+        93,
+        344
+      ]
+    },
+    {
+      "fold": "fold_2",
+      "role": "validation",
+      "trials": [
+        "left_02",
+        "loss_right_01",
+        "near_01",
+        "right_02",
+        "view_a_01"
+      ],
+      "support": [
+        2159,
+        85,
+        82,
+        556
+      ]
+    },
+    {
+      "fold": "fold_2",
+      "role": "test",
+      "trials": [
+        "left_01",
+        "view_a_02",
+        "view_contact_01"
+      ],
+      "support": [
+        1788,
+        122,
+        69,
+        223
+      ]
+    }
+  ]
+}

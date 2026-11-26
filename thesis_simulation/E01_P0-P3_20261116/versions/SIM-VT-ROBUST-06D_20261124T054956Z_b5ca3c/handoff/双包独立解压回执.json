@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "verification_platform": "Linux; each portable verifier ran in a fresh extracted tree",
+  "archives": [
+    {
+      "scope": "complete",
+      "file": "Windows_手动交接_SIM-VT-ROBUST-06D_20261124T054956Z_b5ca3c.zip",
+      "bytes": 102934645,
+      "sha256": "cef20f8f1164cc7727bb8e74728a165d540810760a8ff2f398ee4da853b4f62a",
+      "payload_files": 233,
+      "archive_members": 234,
+      "fresh_extraction_directory": true,
+      "crc_errors": 0,
+      "sha_mismatches": 0,
+      "extra_or_missing_members": 0,
+      "verified_outputs": [
+        "PASS 233 files",
+        "finite diagnostics 986 certified complete 0",
+        "PASS 1 valid fixture and 6 expected failures; training 0, hardware 0"
+      ]
+    },
+    {
+      "scope": "review",
+      "file": "CHAT_REVIEW_SIM-VT-ROBUST-06D_20261124T054956Z_b5ca3c.zip",
+      "bytes": 4171162,
+      "sha256": "11b6b288115dc46b4a48624b6003f22f6837dd13426bc50491dfb6206d3cc3d6",
+      "payload_files": 175,
+      "archive_members": 176,
+      "fresh_extraction_directory": true,
+      "crc_errors": 0,
+      "sha_mismatches": 0,
+      "extra_or_missing_members": 0,
+      "verified_outputs": [
+        "PASS 175 files",
+        "finite diagnostics 986 certified complete 0",
+        "PASS 1 valid fixture and 6 expected failures; training 0, hardware 0"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "task": "SIM-VT-ROBUST-02",
+  "basis": "sealed SMALL_CORRECTION A -> original B, same fixed signed physical error sets, finite table and measured camera; original native prefix/hold_A/hold_B byte-preserved",
+  "source_dt_s": 0.002,
+  "groups": {
+    "A": "one lifted waypoint: at 0.50 line arc add +J2 in {0.02,0.04,0.06,0.08,0.10,0.12} and +J3 in {0,0.025,0.05}; require camera and collision geometry have positive height increase vs direct midpoint; no visibility admission on A waypoint",
+    "B": "one observation waypoint: 1,024 deterministic draws with center fraction [0.30,0.72] of original A-B line + independent joint offsets uniform [-1,1]*[.045,.10,.075,.09,.09,.06] then an additional +.03 rad J2 lift. Grid contains 3 deterministic A-B fractions 0.40, .50, .65 crossed with J2=+.055,+.095,+.15; original straight reference as comparator only",
+    "C": "original spatial line at 2x original transfer duration; no spatial change; evaluate velocity, acceleration, jerk and previous in-box witness. Timing alone does not contract the frozen static error set."
+  },
+  "seed": 20261123,
+  "B_observation_contract": {
+    "fov_intersection_ratio_min": 0.5,
+    "full_area_min_fraction_of_A": 0.4,
+    "range_m": [
+      0.08,
+      0.22
+    ],
+    "nominal_and_frozen_25_errors_required": true,
+    "carton_target_fixed": true,
+    "geometry_depth_near_far_and_jointlimits_required": true,
+    "screened_single_future_dynamic_exposures": 0,
+    "additional_report": "all 64 frozen box corners and all 22835 finite actual six-axis feedback vectors at selected waypoint; if continuum optical proof unavailable mark unsolved, do not infer from corners."
+  },
+  "screening": {
+    "coarse": "original MJCF FK, actual compiled convex finger vertices and actual box geometry of finite table and carton. Box-axis projection gaps are conservative lower bounds. Seven interior points per leg for broad B roster (nominal + known historical collision corner 0). Retain at most 12 B and all 18 A for fine evaluation. Filtering includes geometric frustum, arm bounds and B policy. No physical control, no new error data.",
+    "fine": "13 equal arc points per leg + all archived 25 observed errors, 64 signed-box corners and nominal, all eight coordinates real model FK without actuation. Use lower bounds for both fingertips against table & carton, minimum over time and errors. Interior and weighted path costs break endpoint bottleneck ties. Final full-scene continuous bound by independent native FCL module.",
+    "rank": "A: first maximize sampled minimum lower bound; ties within 0.05 mm lithographic ranking increment sorted by interior bottleneck (exclude first and last 10% of transfer), then shortest joint path, then stable ID. B: same rank applied to eligible observation poses; valid recovery may require changing orientation or range. Geometric visibility is a planning surrogate; no detector assumptions.",
+    "certification": "threshold sampling is not a permission; independent FCL covers complete joint-box and trajectory; stick to fixed legs; failed search is reported."
+  },
+  "motion_law": {
+    "series": "q(t) = q0+delta*(10u^3-15u^4+6u^5), piecewise quintic at rest; holds zero derivatives. Exact original dt=0.002, q/v/a continuous. End jerk finite, piecewise with documented jumps; original cap for jerk unavailable.",
+    "duration_legs": "ceil(max(.5s,1.005*max(1.875*abs(dq)/vlim),1.005*sqrt(max(10/sqrt(3)*abs(dq)/alim)))/dt)*dt; C duration exactly twice parent. Do not run dynamics."
+  },
+  "physical_runs": 0,
+  "initial_trial_source_groups": 1,
+  "registered_utc": "2026-11-23T03:13:50.140886+00:00"
+}

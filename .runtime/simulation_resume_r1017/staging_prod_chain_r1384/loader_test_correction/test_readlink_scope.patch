@@ -1,0 +1,23 @@
+--- a/simulation_validation/test_production_candidate_loader.py
++++ b/simulation_validation/test_production_candidate_loader.py
+@@ -137,11 +137,17 @@
+ @pytest.mark.parametrize('fault', ('not_sandbox','no_host_namespace','same_namespace','no_namespace'))
+ def test_selected_candidate_requires_declared_kernel_boundary(selection_case,monkeypatch,fault):
+     c=selection_case
++    original_readlink = c.m.os.readlink
+     if fault=='not_sandbox':monkeypatch.setenv('INTEGRATED_SANDBOX','0')
+     elif fault=='no_host_namespace':monkeypatch.delenv('INTEGRATED_HOST_NET_NS')
+-    elif fault=='same_namespace':monkeypatch.setattr(c.m.os,'readlink',lambda p:'net:[explicit-mock-host]')
+-    else:monkeypatch.setattr(c.m.os,'readlink',lambda p:'')
+-    with pytest.raises(ValueError):c.m._selection()
++    elif fault=='same_namespace':
++        monkeypatch.setattr(c.m.os,'readlink',lambda p:'net:[explicit-mock-host]'
++            if p == '/proc/self/ns/net' else original_readlink(p))
++    else:
++        monkeypatch.setattr(c.m.os,'readlink',lambda p:''
++            if p == '/proc/self/ns/net' else original_readlink(p))
++    with pytest.raises(ValueError, match='kernel isolation|private network namespace'):
++        c.m._selection()
+ 
+ 
+ @pytest.mark.parametrize('fault', ('extra_module','missing_module','outside_root','wrong_module_path','extra_original'))

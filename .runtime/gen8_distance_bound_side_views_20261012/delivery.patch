@@ -1,0 +1,910 @@
+--- a/src/alicia_grasp_modes/src/alicia_grasp_modes/observe_return_visual.py
++++ b/src/alicia_grasp_modes/src/alicia_grasp_modes/observe_return_visual.py
+@@ -223,6 +223,142 @@
+         return dict(failure, **best, ok=True, code='OBSERVE_RETURN_PREDICTED_NEW_MISSING_SIDE')
+     except (AttributeError, KeyError, TypeError, ValueError, OverflowError):
+         return dict(failure, code='OBSERVE_RETURN_VIEW_GAIN_INPUT_INVALID')
++
++
++def distance_bound_missing_side_rotation(gaps, camera_rotation, metadata,
++                                        target_center_base, camera_distance_m,
++                                        depth_uncertainty_m, support_normal_base, *,
++                                        existing_upper_angle_deg=None):
++    """Repair only a rejected minimum-angle proposal at its actual centre/depth.
++
++    Retained measurements are never recentered. An already accepted old pose
++    is returned exactly. A failed minimum-angle slot may move along its own
++    original direction inside its original angular interval; all downstream
++    endpoint/path gates still apply. The upper-angle alternative is untouched.
++    This bounded one-dimensional bracket search is not a global IK/path or
++    angular-optimality proof. No additional candidate slot is created.
++    """
++    rotation = np.asarray(camera_rotation, dtype=float)
++    center = np.asarray(target_center_base, dtype=float)
++    normal = np.asarray(support_normal_base, dtype=float)
++    distance, uncertainty = float(camera_distance_m), float(depth_uncertainty_m)
++    if (rotation.shape != (3, 3) or center.shape != (3,) or normal.shape != (3,)
++            or not np.all(np.isfinite(rotation)) or not np.all(np.isfinite(center))
++            or not np.all(np.isfinite(normal)) or abs(np.linalg.norm(normal)-1.) > 1e-8
++            or not np.allclose(rotation.T @ rotation, np.eye(3), atol=1e-8, rtol=0.)
++            or abs(np.linalg.det(rotation)-1.) > 1e-8
++            or not math.isfinite(distance) or distance <= 0.
++            or not math.isfinite(uncertainty) or uncertainty < 0.):
++        raise ValueError('finite actual observation centre, distance and rotation required')
++    gaps = tuple(g for g in gaps if g.get('target_epoch') == metadata.get('target_epoch')
++                 and g.get('target_track_id') == metadata.get('target_track_id'))
++    old_origin = center-distance*rotation[:, 0]
++    old_gain = missing_side_view_gain(gaps, old_origin, uncertainty)
++    if old_gain['ok']:
++        return rotation, metadata
++    lower = float(metadata['camera_rotation_offset_deg'])
++    minimum = float(metadata['minimum_required_rotation_deg'])
++    upper = float(metadata['maximum_rotation_deg'])
++    axis = np.asarray(metadata['rotation_axis_base'], dtype=float)
++    if (not all(math.isfinite(v) for v in (lower, minimum, upper))
++            or not 0. < lower < upper <= 90. or abs(lower-minimum) > 1e-8
++            or axis.shape != (3,) or not np.all(np.isfinite(axis))
++            or abs(np.linalg.norm(axis)-1.) > 1e-8):
++        return rotation, metadata
++    # The live caller supplies the largest *actually generated* peer angle,
++    # not merely the configuration cap. Standalone use retains the ordinary
++    # geodesic's min(cap, angle_to_side); expanded families need explicit peers.
++    if existing_upper_angle_deg is None:
++        if metadata.get('proposal_tier') == 'geometry_directed_expansion':
++            return rotation, metadata
++        x, y, z = axis
++        skew = np.array([[0.,-z,y], [z,0.,-x], [-y,x,0.]])
++        radians = -math.radians(lower)
++        initial_optical = (np.eye(3)+math.sin(radians)*skew+
++            (1.-math.cos(radians))*(skew@skew)) @ rotation[:,0]
++        wanted = -float(metadata['missing_side_sign'])*np.asarray(metadata['jaw_axis_base'])
++        upper = min(upper, math.degrees(math.acos(float(np.clip(initial_optical @ wanted, -1.,1.)))))
++    else:
++        existing = float(existing_upper_angle_deg)
++        if not math.isfinite(existing):
++            raise ValueError('finite existing direction upper angle required')
++        upper = min(upper, existing)
++    if upper <= lower:
++        return rotation, metadata
++    selected = [g for g in gaps
++        if (g.get('target_epoch') == metadata.get('target_epoch')
++            and g.get('target_track_id') == metadata.get('target_track_id')
++            and g.get('angle_deg') == metadata.get('angle_deg')
++            and metadata.get('missing_side_sign') in g.get('missing_side_signs', ())
++            and np.array_equal(np.asarray(g.get('jaw_axis_base')), np.asarray(metadata.get('jaw_axis_base'))))]
++    if len(selected) != 1:
++        return rotation, metadata
++    gap = selected[0]
++    gc = np.asarray(gap['target_center_base_m'], dtype=float)
++    jaw = np.asarray(gap['jaw_axis_base'], dtype=float)
++    initial = np.asarray(gap['initial_camera_origin_base_m'], dtype=float)-gc
++    height, half_width = float(gap['object_height_m']), .5*float(gap['whole_obb_width_m'])
++    sign = metadata['missing_side_sign']
++    if (any(v.shape != (3,) or not np.all(np.isfinite(v)) for v in (gc, jaw, initial))
++            or abs(np.linalg.norm(jaw)-1.) > 1e-8 or np.linalg.norm(initial) <= 1e-9
++            or not math.isfinite(height) or height <= 0.
++            or not math.isfinite(half_width) or half_width <= 0.):
++        return rotation, metadata
++    previous = height*max(0., sign*float(jaw @ initial)/float(np.linalg.norm(initial)))
++    # Keep the generator's existing one-micrometre numerical proposal reserve.
++    # Actual admission still invokes the unchanged original gate below.
++    reserve = 1e-6
++    x, y, z = axis
++    skew = np.array([[0.,-z,y], [z,0.,-x], [-y,x,0.]])
++
++    def proposal(angle):
++        radians = math.radians(angle-lower)
++        turn = np.eye(3)+math.sin(radians)*skew+(1.-math.cos(radians))*(skew@skew)
++        candidate = turn @ rotation
++        origin = center-distance*candidate[:, 0]
++        delta = origin-gc
++        length = float(np.linalg.norm(delta))
++        if length <= 1e-9:
++            return candidate, origin, False
++        exposed = height*max(0., sign*float(jaw @ delta)/length)
++        qualified = (float(candidate[:, 0] @ normal) < -1e-9
++            and sign*float(jaw @ delta) >= half_width+reserve
++            and exposed >= uncertainty+reserve
++            and exposed-previous >= uncertainty+reserve)
++        return candidate, origin, qualified
++
++    if not proposal(upper)[2]:
++        return rotation, metadata
++    lo, hi = lower, upper
++    # Deterministic bounded geometric work, independent of ROS/solver budgets.
++    for _ in range(48):
++        middle = .5*(lo+hi)
++        if proposal(middle)[2]:
++            hi = middle
++        else:
++            lo = middle
++    if hi >= upper-1e-8:
++        return rotation, metadata  # Existing upper slot already covers it.
++    candidate, origin, _ = proposal(hi)
++    gain = missing_side_view_gain((gap,), origin, uncertainty)
++    all_gain = missing_side_view_gain(gaps, origin, uncertainty)
++    if not gain['ok'] or not all_gain['ok'] or float(candidate[:, 0] @ normal) >= -1e-9:
++        return rotation, metadata
++    evidence = dict(metadata, **gain)
++    evidence.update(camera_rotation_offset_deg=hi,
++        original_minimum_required_rotation_deg=minimum,
++        minimum_required_rotation_deg=hi,
++        optimality_scope='bounded_actual_center_distance_failed_passed_bracket_only',
++        distance_bound_construction=dict(
++            policy='failed_minimum_slot_actual_center_and_distance',
++            original_angle_deg=lower, constructed_angle_deg=hi,
++            original_maximum_angle_deg=upper, target_center_base_m=center.tolist(),
++            camera_distance_m=distance, camera_origin_base_m=origin.tolist(),
++            retained_gap_center_base_m=gc.tolist(), retained_gap_recentered=False,
++            original_gain=old_gain, exact_original_gate=gain,
++            numeric_reserve_m=reserve, bisection_steps=48,
++            global_angular_optimum_claimed=False, execution_authority=False))
++    return candidate, evidence
+ 
+ 
+ def directed_missing_side_rotations(gaps, camera_rotation, support_normal,
+--- a/src/alicia_grasp_modes/scripts/mode_aware_remote_grasp6d.py
++++ b/src/alicia_grasp_modes/scripts/mode_aware_remote_grasp6d.py
+@@ -50,6 +50,7 @@
+ from alicia_flexible_grasp.vision.rgbd_rectification import require_rectified_source_after_activation
+ from alicia_grasp_modes.silhouette_observation_geometry import conservative_silhouette_observation_geometry
+ from alicia_grasp_modes.observe_return_visual import (directed_missing_side_rotations,
++    distance_bound_missing_side_rotation,
+     bounded_existing_camera_rolls, diversified_observation_checks)
+ 
+ 
+@@ -785,6 +786,45 @@
+             return tuple(standard) + tuple(added)
+         except (AttributeError, KeyError, TypeError, ValueError):
+             return standard
++
++    def _observation_distance_reference_variant(self, reference_variant, geometry, camera_distance):
++        variant = super()._observation_distance_reference_variant(
++            reference_variant, geometry, camera_distance)
++        if not (self._observe_return_selected() and self._observe_return_phase == 'observation_prefix'
++                and not self._observe_return_diagnostic_observation_only):
++            return variant
++        mount = original._readonly_rigid_transform(
++            self._tool_from_camera_matrix(), 'observation T_tool0_camera_link')
++        pose = original.pose_matrix(variant['reference_pose'])
++        rotation = pose[:3, :3] @ mount[:3, :3]
++        identity = self._current_stream_target_identity()
++        gaps = tuple(g for g in self._observe_return_view_gaps
++            if g.get('target_epoch') == identity.epoch and g.get('target_track_id') == identity.track_id)
++        for proposed, metadata in getattr(self, '_observe_return_directed_views', ()):
++            if (not original.np.allclose(rotation, proposed, atol=1e-8, rtol=0.)
++                    or metadata.get('target_epoch') != identity.epoch
++                    or metadata.get('target_track_id') != identity.track_id
++                    or abs(float(metadata['camera_rotation_offset_deg'])
++                        - float(metadata['minimum_required_rotation_deg'])) > 1e-8):
++                continue
++            peer_angles = [float(peer['camera_rotation_offset_deg'])
++                for _, peer in self._observe_return_directed_views
++                if all(peer.get(k) == metadata.get(k) for k in
++                    ('target_epoch','target_track_id','angle_deg','missing_side_sign','jaw_axis_base','rotation_axis_base'))]
++            fixed, evidence = distance_bound_missing_side_rotation(
++                gaps, rotation, metadata, geometry.center_base,
++                camera_distance, self._observe_return_view_uncertainty_m,
++                geometry.support_normal_base, existing_upper_angle_deg=max(peer_angles))
++            if evidence is metadata:
++                return variant  # An old passing pose, upper slot or no bounded proposal.
++            pose[:3, :3] = fixed @ mount[:3, :3].T
++            reference = variant['reference_pose']
++            return dict(variant,
++                reference_pose=original.make_pose_stamped(str(reference.header.frame_id or 'base_link'),
++                    pose[:3, 3], original.quaternion_from_matrix(pose), stamp=reference.header.stamp),
++                camera_tilt_offset_deg=float(evidence['camera_rotation_offset_deg']),
++                distance_bound_directed_missing_side=deepcopy(evidence))
++        return variant
+ 
+     @staticmethod
+     def _observation_rejected_variant_evidence(variant):
+--- a/src/alicia_flexible_grasp_supervisor/scripts/remote_grasp6d_node.py
++++ b/src/alicia_flexible_grasp_supervisor/scripts/remote_grasp6d_node.py
+@@ -7403,6 +7403,10 @@
+             self.grasp_config.get('observation_camera_target_min_distance_m', .180),
+             self.grasp_config.get('observation_camera_target_max_distance_m', .220))
+ 
++    def _observation_distance_reference_variant(self, reference_variant, geometry, camera_distance):
++        """Bind a proposal to its actual centre/depth before every endpoint gate."""
++        return reference_variant
++
+     def _far_field_observation_variants(
+         self,
+         grasp_pose,
+@@ -7493,6 +7497,8 @@
+         for preference_index, distance_index, camera_distance, reference_variant in indexed_jobs:
+             if getattr(self, '_stream_condition', None) is not None:
+                 self._require_stream_ticket_current(prepared.ticket)
++            reference_variant = self._observation_distance_reference_variant(
++                reference_variant, geometry, camera_distance)
+             sequence = self._make_observation_sequence(
+                 grasp_pose,
+                 geometry,
+@@ -7531,6 +7537,14 @@
+                 'camera_distance_preference_index': int(distance_index),
+                 'object_yaw_used': False,
+             })
++            if 'distance_bound_directed_missing_side' in reference_variant:
++                view_audit.update(
++                    observe_return_directed_missing_side=deepcopy(
++                        reference_variant['distance_bound_directed_missing_side']),
++                    orientation_source='measured_missing_side_geodesic',
++                    object_yaw_used=True, contact_candidate_yaw_used=False,
++                    direction_source='measured_bilateral_weak_side',
++                    measured_target_geometry_direction_used=True)
+             setattr(sequence, 'observation_view_audit', view_audit)
+             side_evidence = self._observation_side_evidence(
+                 geometry,
+--- a/src/alicia_grasp_modes/tests/test_observation_variant_local_reuse.py
++++ b/src/alicia_grasp_modes/tests/test_observation_variant_local_reuse.py
+@@ -62,6 +62,13 @@
+     templates = [candidate_view(geometry, .012, distance=d) for d in (.2, .3, .4)]
+     state = dict(geometry=geometry, prepared=prepared, source=source, reference=reference,
+         templates=templates, family=0, tool=np.eye(4))
++    # This unit fixture exercises endpoint-cache inputs after source admission.
++    # Source ownership/arrival admission have separate real-protocol tests;
++    # this minimal prepared object deliberately has no runtime stream ticket.
++    def admitted_source(context):
++        assert context is state['prepared']
++        return {'arrival_projection': None}
++    monkeypatch.setattr(node, '_require_diagnostic_observation_view_source', admitted_source)
+     monkeypatch.setattr(node, '_tool_from_camera_matrix', lambda: state['tool'])
+     counts = {'gain': 0}
+     actual_gain = node._observe_return_view_gain
+--- /dev/null
++++ b/src/alicia_grasp_modes/tests/test_gen8_missing_side_distance_binding.py
+@@ -0,0 +1,170 @@
++"""Recorded GEN8 rejected directions, without planning services or motion."""
++from copy import deepcopy
++import hashlib
++import json
++from pathlib import Path
++from types import SimpleNamespace as NS
++
++import numpy as np
++import pytest
++
++from alicia_grasp_modes.observe_return_visual import (
++    distance_bound_missing_side_rotation, missing_side_view_gain)
++from test_remote_modes import configured, base
++
++FIXTURE = Path(__file__).parent / 'fixtures/gen8_missing_side_distance_binding.json'
++
++
++def recorded():
++    raw = FIXTURE.read_bytes()
++    assert hashlib.sha256(raw).hexdigest() == '9c098e8bf307c26897e640ea2ede836f6b346321e1891554eb15678b741e84f4'
++    return json.loads(raw)
++
++
++def repair(data, direction, distance, rotation=None, center=None):
++    return distance_bound_missing_side_rotation(data['gaps'],
++        direction['minimum_camera_rotation'] if rotation is None else rotation,
++        direction['metadata'], data['target_center_base_m'] if center is None else center,
++        distance, .003, data['support_normal_base'])
++
++
++@pytest.mark.parametrize('direction_index', [0,1])
++@pytest.mark.parametrize('distance_index', range(4))
++@pytest.mark.parametrize('roll_deg', [0.,15.,-90.,180.])
++def test_recorded_low_slots_fail_at_actual_center_then_pass_unchanged_gate(
++        direction_index, distance_index, roll_deg):
++    data = recorded(); before = deepcopy(data)
++    direction = data['directions'][direction_index]
++    distance = direction['distances_m'][distance_index]
++    rotation = np.array(direction['minimum_camera_rotation'])
++    roll = np.deg2rad(roll_deg)
++    rotation = rotation @ np.array([[1,0,0],[0,np.cos(roll),-np.sin(roll)],[0,np.sin(roll),np.cos(roll)]])
++    center = np.array(data['target_center_base_m'])
++    old_center = np.array(data['gaps'][0]['target_center_base_m'])
++    assert direction['recorded_rejected_slot_count'] == 56
++    # Same old direction is valid around retained centre and invalid around
++    # the centre actually used by the original per-distance constructor.
++    assert missing_side_view_gain(data['gaps'], old_center-distance*rotation[:,0], .003)['ok']
++    assert not missing_side_view_gain(data['gaps'], center-distance*rotation[:,0], .003)['ok']
++    fixed, evidence = repair(data, direction, distance, rotation=rotation)
++    gain = missing_side_view_gain(data['gaps'], center-distance*fixed[:,0], .003)
++    assert gain['ok'] and gain['predicted_new_side_gain_m'] > .003
++    assert direction['metadata']['camera_rotation_offset_deg'] < evidence['camera_rotation_offset_deg'] < 45.
++    assert fixed[:,0] @ np.array(data['support_normal_base']) < 0.
++    np.testing.assert_allclose(fixed.T@fixed, np.eye(3), atol=1e-12, rtol=0.)
++    proof = evidence['distance_bound_construction']
++    assert proof['retained_gap_center_base_m'] == data['gaps'][0]['target_center_base_m']
++    assert proof['retained_gap_recentered'] is False and proof['execution_authority'] is False
++    assert proof['exact_original_gate']['ok'] and proof['global_angular_optimum_claimed'] is False
++    assert data == before
++
++
++def test_existing_passing_pose_is_preserved_exactly_even_if_another_gap_satisfies_it():
++    data = recorded(); direction = data['directions'][0]
++    rotation = np.asarray(direction['minimum_camera_rotation'])
++    center = np.asarray(data['gaps'][0]['target_center_base_m'])
++    fixed, metadata = repair(data, direction, .285, center=center)
++    assert np.array_equal(fixed, rotation)
++    assert metadata is direction['metadata']
++    # Add an independently valid side; a bad slot binding cannot replace a
++    # pose that already passes the original all-gap gate.
++    direction['metadata']['target_track_id'] = 'not-the-current-gap'
++    fixed, metadata = repair(data, direction, .285, center=center)
++    assert np.array_equal(fixed, rotation) and metadata is direction['metadata']
++
++
++@pytest.mark.parametrize('fault', ['wrong_track','wrong_epoch','wrong_jaw','wrong_sign','duplicate_gap',
++                                  'upper_slot','no_upper_proposal','upward','no_angular_room'])
++def test_unbound_or_unqualified_bracket_retains_original_slot(fault):
++    data = recorded(); direction = data['directions'][0]
++    metadata = direction['metadata']
++    if fault == 'wrong_track': metadata['target_track_id'] = 'other'
++    elif fault == 'wrong_epoch': metadata['target_epoch'] += 1
++    elif fault == 'wrong_jaw': metadata['jaw_axis_base'][0] += .01
++    elif fault == 'wrong_sign': metadata['missing_side_sign'] *= -1
++    elif fault == 'duplicate_gap': data['gaps'] += deepcopy(data['gaps'])
++    elif fault == 'upper_slot': metadata['camera_rotation_offset_deg'] = 45.
++    elif fault == 'no_upper_proposal': data['target_center_base_m'] = [4.,4.,4.]
++    elif fault == 'upward': data['support_normal_base'] = (-np.array(data['support_normal_base'])).tolist()
++    elif fault == 'no_angular_room': metadata['maximum_rotation_deg'] = metadata['camera_rotation_offset_deg']+1e-10
++    old = np.array(direction['minimum_camera_rotation'])
++    fixed, evidence = repair(data, direction, .285)
++    assert np.array_equal(fixed, old) and evidence is metadata
++
++
++@pytest.mark.parametrize('field,value', [('target_center_base_m',[float('nan'),0.,0.]),
++                                        ('support_normal_base',[0.,0.,0.])])
++def test_invalid_actual_geometry_does_not_construct_proposal(field,value):
++    data = recorded(); data[field] = value
++    with pytest.raises(ValueError): repair(data,data['directions'][0],.285)
++
++
++@pytest.mark.parametrize('distance', [0.,-1.,float('inf'),float('nan')])
++def test_invalid_actual_distance_is_rejected(distance):
++    data = recorded()
++    with pytest.raises(ValueError): repair(data,data['directions'][0],distance)
++
++
++def hook_context(configured, monkeypatch):
++    node, _ = configured
++    data = recorded(); direction = data['directions'][0]
++    rotation = np.array(direction['minimum_camera_rotation'])
++    mount = np.array(data['tool_from_camera'])
++    transform = np.eye(4); transform[:3,:3] = rotation@mount[:3,:3].T
++    reference = base.make_pose_stamped('base_link', transform[:3,3], base.quaternion_from_matrix(transform))
++    variant = dict(reference_pose=reference, preference_index=14, camera_roll_offset_deg=0.,
++                   camera_tilt_offset_deg=direction['metadata']['camera_rotation_offset_deg'])
++    node._mode_selection = dict(mode='unknown', strategy='observe_return', generation=8, stamp_ns=1)
++    node._observe_return_phase = 'observation_prefix'
++    node._observe_return_diagnostic_observation_only = False
++    node._observe_return_directed_views = ((rotation, direction['metadata']),
++        (np.eye(3),dict(direction['metadata'],camera_rotation_offset_deg=45.)))
++    node._observe_return_view_gaps = data['gaps']
++    node._observe_return_view_uncertainty_m = .003
++    monkeypatch.setattr(node,'_current_stream_target_identity',lambda: NS(epoch=4,track_id='g1-t4'))
++    monkeypatch.setattr(node, '_tool_from_camera_matrix', lambda: mount)
++    geometry = NS(center_base=np.array(data['target_center_base_m']),
++                  support_normal_base=np.array(data['support_normal_base']))
++    return node,data,geometry,variant,mount
++
++
++def test_hook_binds_each_distance_without_mutating_reference(configured,monkeypatch):
++    node,data,geometry,variant,mount = hook_context(configured,monkeypatch)
++    old = base.pose_matrix(variant['reference_pose']).copy()
++    outputs = [node._observation_distance_reference_variant(variant,geometry,d) for d in (.188,.285,.382)]
++    assert len({o['camera_tilt_offset_deg'] for o in outputs}) == 3
++    for output,distance in zip(outputs,(.188,.285,.382)):
++        camera = base.pose_matrix(output['reference_pose'])@mount
++        origin = geometry.center_base-distance*camera[:3,0]
++        assert missing_side_view_gain(data['gaps'],origin,.003)['ok']
++        assert output['distance_bound_directed_missing_side']['distance_bound_construction']['camera_distance_m'] == distance
++    assert np.array_equal(base.pose_matrix(variant['reference_pose']),old)
++
++
++def test_real_base_generator_still_rejects_repaired_pose_at_original_envelope_gate(configured,monkeypatch):
++    node,data,geometry,variant,mount = hook_context(configured,monkeypatch)
++    node._stream_condition = None
++    node.observation_envelope_gate_enabled = True
++    monkeypatch.setattr(node,'_observation_reference_roll_variants',lambda _: ())
++    monkeypatch.setattr(node,'_observation_reference_tilt_variants',lambda *_: (variant,))
++    monkeypatch.setattr(node,'_observation_distance_preferences',lambda *_: (.188,.285))
++    seen = []
++    def sequence(*args,**kwargs):
++        reference = kwargs['observation_reference_pose']
++        camera = base.pose_matrix(reference)@mount
++        camera[:3,3] = geometry.center_base-kwargs['observation_camera_distance_m']*camera[:3,0]
++        transform = camera@np.linalg.inv(mount)
++        pose = base.make_pose_stamped('base_link',transform[:3,3],base.quaternion_from_matrix(transform))
++        return NS(pregrasp=pose,observation_view_audit={},adaptive_stage_profile=None)
++    def reject(_geometry,pose):
++        camera = base.pose_matrix(pose)@mount
++        seen.append(camera)
++        assert missing_side_view_gain(data['gaps'],camera[:3,3],.003)['ok']
++        return NS(ok=False,failure_code='ORIGINAL_ENVELOPE_REJECTION',failure_reason='fixture collision',minimum_support_clearance_m=-1.)
++    monkeypatch.setattr(node,'_make_observation_sequence',sequence)
++    monkeypatch.setattr(node,'_observation_side_evidence',lambda *_: {'observation_side_evidence_deficit_m':0.})
++    monkeypatch.setattr(node,'_observation_envelope_gate',reject)
++    passing,rejected = base.RemoteGrasp6DNode._far_field_observation_variants(
++        node,None,geometry,None,NS(),variant['reference_pose'],NS(ticket=NS()))
++    assert passing == () and len(seen) == len(rejected) == 2
++    assert {r['failure_code'] for r in rejected} == {'ORIGINAL_ENVELOPE_REJECTION'}
+--- /dev/null
++++ b/src/alicia_grasp_modes/tests/fixtures/gen8_missing_side_distance_binding.json
+@@ -0,0 +1,335 @@
++{
++  "directions": [
++    {
++      "distances_m": [
++        0.188010670782,
++        0.230447598005,
++        0.285,
++        0.381989329218
++      ],
++      "metadata": {
++        "angle_deg": 56.92961466642687,
++        "camera_roll_offset_deg": 0.0,
++        "camera_rotation_offset_deg": 25.361204939787335,
++        "code": "OBSERVE_RETURN_PREDICTED_NEW_MISSING_SIDE",
++        "configured_existing_roll_variants": 14,
++        "contact_candidate_yaw_used": false,
++        "contact_or_motion_authorized": false,
++        "depth_uncertainty_m": 0.002999999999999999,
++        "direction_source": "measured_bilateral_weak_side",
++        "global_path_optimality_claimed": false,
++        "initial_projected_missing_side_m": 0.00649959408483855,
++        "jaw_axis_base": [
++          0.5450701222917776,
++          0.8380607369825447,
++          -0.023510910511945985
++        ],
++        "maximum_candidates_per_direction": 2,
++        "maximum_directions": 2,
++        "maximum_existing_roll_variants": 25,
++        "maximum_rotation_deg": 45.0,
++        "measured_registration_required": true,
++        "measured_target_geometry_direction_used": true,
++        "minimum_camera_distance_m": 0.26,
++        "minimum_required_rotation_deg": 25.361204939787335,
++        "missing_side_sign": -1,
++        "numeric_reserve_m": 1e-06,
++        "observation_only": true,
++        "ok": true,
++        "optical_axis_and_centered_camera_origin_unchanged": true,
++        "optimality_scope": "minimum_distance_centered_view_information_model_only",
++        "orientation_source": "measured_missing_side_geodesic",
++        "predicted_new_side_gain_m": 0.009080818675075715,
++        "projected_missing_side_m": 0.015580412759914265,
++        "rotation_axis_base": [
++          0.820436482938779,
++          -0.5274153558494504,
++          0.22071932375132955
++        ],
++        "source_view_stamps_ns": [
++          1791804304391103506,
++          1791804371007952213,
++          1791804372075210332
++        ],
++        "target_epoch": 4,
++        "target_track_id": "g1-t4"
++      },
++      "minimum_camera_rotation": [
++        [
++          0.39193294060279715,
++          0.9105075533885189,
++          -0.13177467622004657
++        ],
++        [
++          0.23775086382264465,
++          -0.23861028730093847,
++          -0.9415623492609242
++        ],
++        [
++          -0.8887424243401636,
++          0.3376997572054464,
++          -0.30999318889509814
++        ]
++      ],
++      "recorded_rejected_slot_count": 56
++    },
++    {
++      "distances_m": [
++        0.187830867121,
++        0.230447598005,
++        0.285,
++        0.382169132879
++      ],
++      "metadata": {
++        "angle_deg": 58.85922933285376,
++        "camera_roll_offset_deg": 0.0,
++        "camera_rotation_offset_deg": 25.38065841212244,
++        "code": "OBSERVE_RETURN_PREDICTED_NEW_MISSING_SIDE",
++        "configured_existing_roll_variants": 14,
++        "contact_candidate_yaw_used": false,
++        "contact_or_motion_authorized": false,
++        "depth_uncertainty_m": 0.002999999999999999,
++        "direction_source": "measured_bilateral_weak_side",
++        "global_path_optimality_claimed": false,
++        "initial_projected_missing_side_m": 0.006405880065601486,
++        "jaw_axis_base": [
++          0.5165750338363185,
++          0.8558503694885037,
++          -0.025891687148547202
++        ],
++        "maximum_candidates_per_direction": 2,
++        "maximum_directions": 2,
++        "maximum_existing_roll_variants": 25,
++        "maximum_rotation_deg": 45.0,
++        "measured_registration_required": true,
++        "measured_target_geometry_direction_used": true,
++        "minimum_camera_distance_m": 0.26,
++        "minimum_required_rotation_deg": 25.38065841212244,
++        "missing_side_sign": -1,
++        "numeric_reserve_m": 1e-06,
++        "observation_only": true,
++        "ok": true,
++        "optical_axis_and_centered_camera_origin_unchanged": true,
++        "optimality_scope": "minimum_distance_centered_view_information_model_only",
++        "orientation_source": "measured_missing_side_geodesic",
++        "predicted_new_side_gain_m": 0.009096088908918113,
++        "projected_missing_side_m": 0.015501968974519598,
++        "rotation_axis_base": [
++          0.8380902392228653,
++          -0.4991994682769416,
++          0.22001054927293667
++        ],
++        "source_view_stamps_ns": [
++          1791804304391103506,
++          1791804371007952213,
++          1791804372075210332
++        ],
++        "target_epoch": 4,
++        "target_track_id": "g1-t4"
++      },
++      "minimum_camera_rotation": [
++        [
++          0.38023939759937087,
++          0.9152891638375291,
++          -0.13290503028427642
++        ],
++        [
++          0.2453534692438639,
++          -0.23837270604735505,
++          -0.9396702230791726
++        ],
++        [
++          -0.891750904481329,
++          0.324690929305483,
++          -0.31520806586043126
++        ]
++      ],
++      "recorded_rejected_slot_count": 56
++    }
++  ],
++  "gaps": [
++    {
++      "angle_deg": 58.85922933285376,
++      "contact_or_motion_authorized": false,
++      "failure_code": "BILATERAL_SURFACE_EVIDENCE_MISSING",
++      "initial_camera_origin_base_m": [
++        -0.19167261493763565,
++        -0.38739407151728594,
++        0.23034112564229428
++      ],
++      "jaw_axis_base": [
++        0.5165750338363185,
++        0.8558503694885037,
++        -0.025891687148547202
++      ],
++      "max_inner_gap_m": 0.05,
++      "maximum_side_reach_m": 0.025,
++      "measured_common_height_m": null,
++      "minimum_points_per_side": 12,
++      "missing_side_policy": "insufficient_samples_or_weakest_independent_height",
++      "missing_side_signs": [
++        -1
++      ],
++      "negative_measured_height_m": 0.004551303364144974,
++      "negative_measured_points": 126,
++      "negative_reach_m": 0.021925634167858563,
++      "object_height_m": 0.021902087021850297,
++      "opening_fit_clearance_each_side_m": 0.0005,
++      "positive_measured_height_m": 0.01346664572445051,
++      "positive_measured_points": 269,
++      "positive_reach_m": 0.021925634167858563,
++      "required_open_width_m": 0.04385126833571715,
++      "side_measurement_basis": "before_common_support_intersection",
++      "source_view_stamps_ns": [
++        1791804304391103506,
++        1791804371007952213,
++        1791804372075210332
++      ],
++      "target_center_base_m": [
++        -0.12079512387947593,
++        -0.3581655041888499,
++        0.0136019793046878
++      ],
++      "target_epoch": 4,
++      "target_track_id": "g1-t4",
++      "whole_obb_width_m": 0.042851268335717146
++    },
++    {
++      "angle_deg": 59.99999999999999,
++      "contact_or_motion_authorized": false,
++      "failure_code": "BILATERAL_SURFACE_EVIDENCE_MISSING",
++      "initial_camera_origin_base_m": [
++        -0.19167261493763565,
++        -0.38739407151728594,
++        0.23034112564229428
++      ],
++      "jaw_axis_base": [
++        0.4994513419678603,
++        0.8659121527356852,
++        -0.02728554106399338
++      ],
++      "max_inner_gap_m": 0.05,
++      "maximum_side_reach_m": 0.025,
++      "measured_common_height_m": null,
++      "minimum_points_per_side": 12,
++      "missing_side_policy": "insufficient_samples_or_weakest_independent_height",
++      "missing_side_signs": [
++        -1
++      ],
++      "negative_measured_height_m": 0.004604151780162601,
++      "negative_measured_points": 123,
++      "negative_reach_m": 0.021929881603973703,
++      "object_height_m": 0.021902087021850297,
++      "opening_fit_clearance_each_side_m": 0.0005,
++      "positive_measured_height_m": 0.013469336424956211,
++      "positive_measured_points": 265,
++      "positive_reach_m": 0.021929881603973703,
++      "required_open_width_m": 0.045154313168960805,
++      "side_measurement_basis": "before_common_support_intersection",
++      "source_view_stamps_ns": [
++        1791804304391103506,
++        1791804371007952213,
++        1791804372075210332
++      ],
++      "target_center_base_m": [
++        -0.12079512387947593,
++        -0.3581655041888499,
++        0.0136019793046878
++      ],
++      "target_epoch": 4,
++      "target_track_id": "g1-t4",
++      "whole_obb_width_m": 0.044154313168960804
++    },
++    {
++      "angle_deg": 56.92961466642687,
++      "contact_or_motion_authorized": false,
++      "failure_code": "BILATERAL_SURFACE_EVIDENCE_MISSING",
++      "initial_camera_origin_base_m": [
++        -0.19167261493763565,
++        -0.38739407151728594,
++        0.23034112564229428
++      ],
++      "jaw_axis_base": [
++        0.5450701222917776,
++        0.8380607369825447,
++        -0.023510910511945985
++      ],
++      "max_inner_gap_m": 0.05,
++      "maximum_side_reach_m": 0.025,
++      "measured_common_height_m": null,
++      "minimum_points_per_side": 12,
++      "missing_side_policy": "insufficient_samples_or_weakest_independent_height",
++      "missing_side_signs": [
++        -1
++      ],
++      "negative_measured_height_m": 0.004533741916683508,
++      "negative_measured_points": 122,
++      "negative_reach_m": 0.021937790565485806,
++      "object_height_m": 0.021902087021850297,
++      "opening_fit_clearance_each_side_m": 0.0005,
++      "positive_measured_height_m": 0.01338534691223945,
++      "positive_measured_points": 265,
++      "positive_reach_m": 0.021937790565485806,
++      "required_open_width_m": 0.046045164341245164,
++      "side_measurement_basis": "before_common_support_intersection",
++      "source_view_stamps_ns": [
++        1791804304391103506,
++        1791804371007952213,
++        1791804372075210332
++      ],
++      "target_center_base_m": [
++        -0.12079512387947593,
++        -0.3581655041888499,
++        0.0136019793046878
++      ],
++      "target_epoch": 4,
++      "target_track_id": "g1-t4",
++      "whole_obb_width_m": 0.04504516434124516
++    }
++  ],
++  "original_audit_sha256": "f63fa4e3e56483b3f6c79f3b3ddbc11c887b1b4d6de3386f17fcc0db2a37c8c6",
++  "record_id": "20261012T112501.434384Z_ec184365e63145858bb80bea45a03b94",
++  "recorded_result": {
++    "code": "UNKNOWN_OBSERVATION_NO_SAFE_VIEW",
++    "preview_valid": false,
++    "reason": "UNKNOWN_OBSERVATION_NO_SAFE_VIEW",
++    "valid_plan": false
++  },
++  "support_normal_base": [
++    -0.04732684695260836,
++    0.061212093626768715,
++    0.9970021309663044
++  ],
++  "target_center_base_m": [
++    -0.11810712626326056,
++    -0.35759721868507593,
++    0.01399334575110673
++  ],
++  "tool_camera_sha256": "e9dfdb45ddebc391221c8dfdb052175092acc7e1ca95b75e665481a222b14732",
++  "tool_from_camera": [
++    [
++      -0.03977481663336216,
++      -0.020275293579598223,
++      -0.9990029411528496,
++      -0.08124712569175627
++    ],
++    [
++      0.003172496405352382,
++      0.9997865075298131,
++      -0.020417507876746316,
++      0.008418611687707862
++    ],
++    [
++      0.9992036325135838,
++      -0.003981435871651682,
++      -0.03970200171350913,
++      -0.10832724917416199
++    ],
++    [
++      0.0,
++      0.0,
++      0.0,
++      1.0
++    ]
++  ]
++}
+--- /dev/null
++++ b/src/alicia_grasp_modes/tests/test_gen8_distance_bound_independent.py
+@@ -0,0 +1,142 @@
++"""Independent proposal geometry checks; original gates and no ROS I/O."""
++from copy import deepcopy
++from types import SimpleNamespace as NS
++
++import numpy as np
++import pytest
++
++from test_remote_modes import configured, base
++
++from alicia_grasp_modes.observe_return_visual import (
++    directed_missing_side_rotations, distance_bound_missing_side_rotation,
++    missing_side_view_gain,
++)
++
++
++def case():
++    gap = dict(target_center_base_m=[0., 0., 0.],
++        initial_camera_origin_base_m=[0., 0., .3], jaw_axis_base=[1., 0., 0.],
++        object_height_m=.02, whole_obb_width_m=.04, required_open_width_m=.05,
++        angle_deg=0., missing_side_signs=[1], target_epoch=7,
++        target_track_id='independent-target', source_view_stamps_ns=[100])
++    reference = np.asarray([[0., 0., 1.], [0., 1., 0.], [-1., 0., 0.]])
++    generated = directed_missing_side_rotations((gap,), reference, [0., 0., 1.], .003, .26)
++    assert len(generated) == 2
++    return gap, generated
++
++
++@pytest.mark.parametrize('distance', [.018, .06, .18, .26, .8, 3.])
++@pytest.mark.parametrize('shift', [-.03, -.004, 0., .003, .05])
++def test_actual_center_and_distance_never_invent_gate_pass_or_discard_old_pass(distance, shift):
++    gap, generated = case()
++    rotation, metadata = generated[0]
++    center = np.asarray([shift, .001, .002])
++    old = missing_side_view_gain((gap,), center-distance*rotation[:, 0], .003)
++    old_rotation, old_metadata, old_gap = rotation.copy(), deepcopy(metadata), deepcopy(gap)
++    fixed, evidence = distance_bound_missing_side_rotation(
++        (gap,), rotation, metadata, center, distance, .003, [0., 0., 1.])
++    assert np.array_equal(rotation, old_rotation) and metadata == old_metadata and gap == old_gap
++    if old['ok']:
++        assert np.array_equal(fixed, rotation) and evidence is metadata
++    elif evidence is not metadata:
++        assert missing_side_view_gain((gap,), center-distance*fixed[:, 0], .003)['ok']
++        assert fixed[2, 0] < -1e-9
++        assert metadata['camera_rotation_offset_deg'] <= evidence['camera_rotation_offset_deg'] < 45.
++        assert evidence['distance_bound_construction']['execution_authority'] is False
++    else:
++        assert np.array_equal(fixed, rotation)
++
++
++def test_another_valid_gap_keeps_original_pose_exactly():
++    gap, generated = case()
++    rotation, metadata = generated[0]
++    second = dict(gap, angle_deg=90., jaw_axis_base=[0., 1., 0.])
++    center = np.asarray([-.004, .08, 0.])
++    origin = center-.26*rotation[:, 0]
++    assert not missing_side_view_gain((gap,), origin, .003)['ok']
++    assert missing_side_view_gain((second,), origin, .003)['ok']
++    fixed, evidence = distance_bound_missing_side_rotation(
++        (gap, second), rotation, metadata, center, .26, .003, [0., 0., 1.])
++    assert np.array_equal(fixed, rotation) and evidence is metadata
++
++
++@pytest.mark.parametrize('upper_slot,duplicate,missing_binding', [
++    (True, False, False), (False, True, False), (False, False, True)])
++def test_upper_or_ambiguous_or_missing_evidence_keeps_original(upper_slot, duplicate, missing_binding):
++    gap, generated = case()
++    rotation, metadata = generated[int(upper_slot)]
++    gaps = (gap, gap) if duplicate else (() if missing_binding else (gap,))
++    fixed, evidence = distance_bound_missing_side_rotation(
++        gaps, rotation, metadata, [-1., 0., 0.], .26, .003, [0., 0., 1.])
++    assert np.array_equal(fixed, rotation) and evidence is metadata
++
++
++@pytest.mark.parametrize('distance,center,normal', [
++    (0., [0., 0., 0.], [0., 0., 1.]),
++    (-1., [0., 0., 0.], [0., 0., 1.]),
++    (float('inf'), [0., 0., 0.], [0., 0., 1.]),
++    (.26, [float('nan'), 0., 0.], [0., 0., 1.]),
++    (.26, [0., 0., 0.], [0., 0., 0.]),
++])
++def test_invalid_geometry_is_explicitly_rejected(distance, center, normal):
++    gap, generated = case()
++    with pytest.raises(ValueError):
++        distance_bound_missing_side_rotation((gap,), *generated[0], center, distance, .003, normal)
++
++
++def test_unreachable_bracket_never_claims_no_ik_solution():
++    gap, generated = case()
++    rotation, metadata = generated[0]
++    fixed, evidence = distance_bound_missing_side_rotation(
++        (gap,), rotation, metadata, [-1., 0., 0.], .005, .003, [0., 0., 1.])
++    assert np.array_equal(fixed, rotation) and evidence is metadata
++
++
++def test_zero_turn_is_not_upgraded_to_a_new_direction():
++    gap, generated = case()
++    rotation, original = generated[0]
++    metadata = dict(original, camera_rotation_offset_deg=0., minimum_required_rotation_deg=0.)
++    fixed, evidence = distance_bound_missing_side_rotation(
++        (gap,), rotation, metadata, [-1., 0., 0.], .26, .003, [0., 0., 1.])
++    assert np.array_equal(fixed, rotation) and evidence is metadata
++
++
++def test_actual_generated_upper_bound_cannot_be_replaced_by_nominal_45_degree_cap():
++    gap, generated = case()
++    rotation, metadata = generated[0]
++    bounded_upper = metadata['camera_rotation_offset_deg'] + .01
++    fixed, evidence = distance_bound_missing_side_rotation(
++        (gap,), rotation, metadata, [-.004, 0., 0.], .26, .003, [0., 0., 1.],
++        existing_upper_angle_deg=bounded_upper)
++    assert np.array_equal(fixed, rotation) and evidence is metadata
++
++
++def test_mode_hook_filters_unrelated_epoch_before_old_pass_preservation(configured, monkeypatch):
++    node, _ = configured
++    gap, generated = case()
++    rotation, metadata = generated[0]
++    foreign = dict(gap, angle_deg=90., jaw_axis_base=[0., 1., 0.], target_epoch=999)
++    center = np.asarray([-.004, .08, 0.])
++    assert not missing_side_view_gain((gap,), center-.26*rotation[:, 0], .003)['ok']
++    assert missing_side_view_gain((foreign,), center-.26*rotation[:, 0], .003)['ok']
++    monkeypatch.setattr(node, '_observe_return_selected', lambda: True)
++    node._observe_return_phase = 'observation_prefix'
++    node._observe_return_diagnostic_observation_only = False
++    node._observe_return_view_gaps = (gap, foreign)
++    node._observe_return_directed_views = generated
++    node._observe_return_view_uncertainty_m = .003
++    monkeypatch.setattr(node, '_current_stream_target_identity',
++        lambda: NS(epoch=7, track_id='independent-target'))
++    monkeypatch.setattr(node, '_tool_from_camera_matrix', lambda: np.eye(4))
++    transform = np.eye(4)
++    transform[:3, :3] = rotation
++    variant = dict(reference_pose=base.make_pose_stamped('base_link', [0., 0., 0.],
++        base.quaternion_from_matrix(transform), stamp=base.rospy.Time(10)),
++        camera_tilt_offset_deg=metadata['camera_rotation_offset_deg'],
++        camera_roll_offset_deg=0., preference_index=1)
++    changed = node._observation_distance_reference_variant(variant,
++        NS(center_base=center, support_normal_base=np.asarray([0., 0., 1.])), .26)
++    assert changed is not variant
++    fixed = base.pose_matrix(changed['reference_pose'])[:3, :3]
++    assert missing_side_view_gain((gap,), center-.26*fixed[:, 0], .003)['ok']
++

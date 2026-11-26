@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "kind": "original_worker_pre_admission_settling",
+  "mode": "fixed reference gravity settling; never planning or pilot admission",
+  "source_group_id": "SIM-VT-M3-INDEP-01_20261122T042025Z_e2d526_physical_source_01",
+  "max_steps": 500,
+  "dt_s": 0.002,
+  "wall_limit_s": 15.0,
+  "individual_step_wall_limit_s": 2.0,
+  "inherited_progress_watchdog_s": 5.0,
+  "stationary_duration_s": 0.2,
+  "stationary_required_samples": 101,
+  "force_upward_min_n": 1e-06,
+  "maximum_support_penetration_m": 0.00025,
+  "maximum_position_displacement_m": 0.00025,
+  "maximum_orientation_distance_rad": 0.006060058168834897,
+  "terminal_linear_speed_max_m_s": 0.00125,
+  "terminal_angular_speed_max_rad_s": 0.03030029084417448,
+  "robot_limits": {
+    "max_arm_speed_rad_s": 1.0,
+    "max_arm_error_rad": 0.05,
+    "max_finger_error_m": 0.001,
+    "max_mimic_residual_m": 0.0005,
+    "max_aperture_m": 0.05,
+    "limit_numeric_tolerance": 1e-09
+  },
+  "threshold_basis": {
+    "orient_and_translation": "2 percent of nominal 12.5 mm thickness; rotation bound asin(displacement / carton horizontal circumscribed radius)",
+    "velocities": "displacement and angle budgets divided by observation window",
+    "dwell": "half the archived 0.4 s physical-only S0 observation, 100 intervals, 101 samples at 2 ms",
+    "penetration": "2 percent of carton thickness bounds support-only compliance in the new preparation; archived S0 of prior infinite plane below budget; unchanged P3 1 nm gate distinct",
+    "force": "inherited E02-B contact-positive minimum, with correct exact geom and active constraint address required",
+    "robot": "reuse original FIXTURE-02 worker stability and limiter values; no recalibration or movement"
+  },
+  "fixture": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-INDEP-01_20261122T042025Z_e2d526/audit/init/independent_fixture_rebind/configs/fixed_fixture_contract.json",
+    "sha256": "21c43081da7a59ee4577da8fa3ce843ed0e50cf54125c739bea99c4e93b95dbc"
+  },
+  "model": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-FIXTURE-02_20261119T095348Z_f41a80/models/fixture_scene/model.xml",
+    "sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57"
+  },
+  "scene": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-FIXTURE-02_20261119T095348Z_f41a80/configs/scene.json",
+    "sha256": "71ba37dce03b4dc57d86ef98e5728574159c7225a005e98a7ec3efabecd7636d"
+  },
+  "initial_scene": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-INDEP-01_20261122T042025Z_e2d526/configs/independent_init_scene.json",
+    "sha256": "a0ad483e3caca9e165eb7abef55238e790d291ae6b9f72d6858c26c10c7a1ad2"
+  },
+  "parent_guard": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-FIXTURE-02_20261119T095348Z_f41a80/source/worktree/simulation_validation/research_carton_scene.py",
+    "sha256": "82a54a6a7853a7be36e6adc28aa8958d1bc3459b5d315f1c33f72a62f95db193"
+  },
+  "parent_worker": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-FIXTURE-02_20261119T095348Z_f41a80/source/worktree/simulation_validation/a_physics_worker.py",
+    "sha256": "d395bbe10d1552217658b7e0cd97fd4c44234073203cd7b0281e1bad6b29fc46"
+  },
+  "FCL_positive_original": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-FIXTURE-02_20261119T095348Z_f41a80/plans/native_stationary/results.json",
+    "sha256": "ce1b5b179aa895daa7a249b806b16889f3ed0dafb4687a3f3b7b12a05ba6dbd0"
+  },
+  "prior_physical_rejection": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-FIXTURE-02_20261119T095348Z_f41a80/models/worker_fixture_preflight/research_carton_initial.json",
+    "sha256": "12ee1ca6dc9880d5d4d0eef9b1c344ff73c187ca1dd2aaa70775614ce9b8f301"
+  },
+  "prior_infinite_plane_S0": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/datasets/SIM_E02_B/physics_truth/view_contact_01/steps.jsonl",
+    "sha256": "341c554b210c059f37826ca527deed90a137f0896b20d6f7fbad0285be2a6b62"
+  },
+  "native_runtime_no_motion": true,
+  "controller_reference_changes_permitted": false,
+  "standard_initial_guard_unchanged": true,
+  "characterization_only": true,
+  "fresh_reset_geometry": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-INDEP-01_20261122T042025Z_e2d526/audit/init/independent_camera_geometry/camera_geometry_receipt.json",
+    "sha256": "e691613421cfa5059f247c6fa976743f30c46cb044600fb5c24903022067ee08"
+  }
+}

@@ -1,0 +1,54 @@
+[
+  {
+    "run_id": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508_formal",
+    "physical_source_group_id": null,
+    "source_group_id": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+    "initialization_group_id": null,
+    "object_instance_id": null,
+    "parent_snapshot_id": null,
+    "rollout_id": null,
+    "model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+    "group_block": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+    "version": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508",
+    "partition": "development_seen"
+  },
+  {
+    "run_id": "SIM-VT-M3-ONLINE-01_20261122T030453Z_7399a9_formal",
+    "physical_source_group_id": null,
+    "source_group_id": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+    "initialization_group_id": null,
+    "object_instance_id": null,
+    "parent_snapshot_id": null,
+    "rollout_id": null,
+    "model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+    "group_block": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+    "version": "SIM-VT-M3-ONLINE-01_20261122T030453Z_7399a9",
+    "partition": "development_seen"
+  },
+  {
+    "run_id": "SIM-VT-M3-INDEP-01_20261122T042025Z_e2d526_formal",
+    "physical_source_group_id": "SIM-VT-M3-INDEP-01_20261122T042025Z_e2d526_physical_source_01",
+    "source_group_id": "SIM-VT-M3-INDEP-01_20261122T042025Z_e2d526_physical_source_01",
+    "initialization_group_id": "SIM-VT-M3-INDEP-01_20261122T042025Z_e2d526_fresh_init_01",
+    "object_instance_id": "CARTON_REAL_001_FROZEN_PROXY",
+    "parent_snapshot_id": "d27866333cd473eee3c3f2f782751512d306d2180fd396556809ab628f5c3777",
+    "rollout_id": "SIM-VT-M3-INDEP-01_20261122T042025Z_e2d526_formal",
+    "model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+    "group_block": "SIM-VT-M3-INDEP-01_20261122T042025Z_e2d526_physical_source_01",
+    "version": "SIM-VT-M3-INDEP-01_20261122T042025Z_e2d526",
+    "partition": "development_seen"
+  },
+  {
+    "run_id": "SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877_formal",
+    "physical_source_group_id": "SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877_physical_source_01",
+    "source_group_id": "SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877_physical_source_01",
+    "initialization_group_id": "SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877_fresh_init_01",
+    "object_instance_id": "CARTON_REAL_001_FROZEN_PROXY",
+    "parent_snapshot_id": "00b5668d081d51312229c7e9213335aa89ac4907482dfadd5e62a7bc14af50f2",
+    "rollout_id": "SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877_formal",
+    "model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+    "group_block": "SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877_physical_source_01",
+    "version": "SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877",
+    "partition": "development_seen"
+  }
+]

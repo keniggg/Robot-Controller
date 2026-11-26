@@ -1,0 +1,112 @@
+{
+  "status": "PASS",
+  "scope": "original native model vs observed-only native model; no proof of global MuJoCo collision geometry equivalence",
+  "loaded_collision_links": 10,
+  "loaded_collision_shapes": 10,
+  "same_shapes_origins_vertices_and_faces": true,
+  "loaded_shape_hashes": {
+    "base_link": [
+      {
+        "mesh_resource": "package://alicia_d_descriptions/meshes/base_link.STL",
+        "vertex_count": 47889,
+        "triangle_count": 95998,
+        "shape_data_sha256": "545a6d0a4b6ace40b36f4dd655e3f62db06f0601cc36e62be4db90681b3cd46f"
+      }
+    ],
+    "Link1": [
+      {
+        "mesh_resource": "package://alicia_d_descriptions/meshes/Link1.STL",
+        "vertex_count": 37814,
+        "triangle_count": 75520,
+        "shape_data_sha256": "5001bea41fb7d1d5f0866dc394a530cddefaead788cb999d26aa39e4db2d8e2d"
+      }
+    ],
+    "Link2": [
+      {
+        "mesh_resource": "package://alicia_d_descriptions/meshes/Link2.STL",
+        "vertex_count": 38496,
+        "triangle_count": 76706,
+        "shape_data_sha256": "6139bb0993d8202c086a16cfda035419ca14ed230cf83978da1cae00ae09f925"
+      }
+    ],
+    "Link3": [
+      {
+        "mesh_resource": "package://alicia_d_descriptions/meshes/Link3.STL",
+        "vertex_count": 23073,
+        "triangle_count": 46072,
+        "shape_data_sha256": "802cd7c79302b54fd91b78059990780e1639be6530a6c37950e0245e33ca1bc8"
+      }
+    ],
+    "Link4": [
+      {
+        "mesh_resource": "package://alicia_d_descriptions/meshes/Link4.STL",
+        "vertex_count": 21027,
+        "triangle_count": 41918,
+        "shape_data_sha256": "8bcdb3e843ceb513f155334b99bf309296092529e17bfa7c1e295cca342278df"
+      }
+    ],
+    "Link5": [
+      {
+        "mesh_resource": "package://alicia_d_descriptions/meshes/Link5.STL",
+        "vertex_count": 6513,
+        "triangle_count": 13000,
+        "shape_data_sha256": "44316e4dc759875de985e61c915a9e391fce5f6dbd8c31a25d059081ca98ec2d"
+      }
+    ],
+    "Link6": [
+      {
+        "mesh_resource": "package://alicia_d_descriptions/meshes/Link6.STL",
+        "vertex_count": 3039,
+        "triangle_count": 6034,
+        "shape_data_sha256": "4011e97a77299c8028c884bb1e4acf7190f3a9f1f922d9053d3169e2c19fea82"
+      }
+    ],
+    "Grasp_base": [
+      {
+        "mesh_resource": "package://alicia_d_descriptions/meshes/Grasp_base.STL",
+        "vertex_count": 8765,
+        "triangle_count": 17564,
+        "shape_data_sha256": "f2885ceeb8d36d45dfb951da68babcfeff55b8fb97d8706c7dc4d3a07eedc1e8"
+      }
+    ],
+    "Link7": [
+      {
+        "mesh_resource": "package://alicia_d_descriptions/meshes/Link7.STL",
+        "vertex_count": 1313,
+        "triangle_count": 2650,
+        "shape_data_sha256": "4026fc71efdd97b1a230641a01895ada48bf90f0f81638870cbd1b52f863544a"
+      }
+    ],
+    "Link8": [
+      {
+        "mesh_resource": "package://alicia_d_descriptions/meshes/Link8.STL",
+        "vertex_count": 1313,
+        "triangle_count": 2650,
+        "shape_data_sha256": "4c38c0caa7c890aa6aaaab4939b9b984e238d57e3aa3922984dc422ee0327143"
+      }
+    ]
+  },
+  "exact_named_readbacks_binary64": {
+    "Joint1": true,
+    "Joint2": true,
+    "Joint3": true,
+    "Joint4": true,
+    "Joint5": true,
+    "Joint6": true,
+    "left_finger": true,
+    "right_finger": true
+  },
+  "observed_satisfies_bounds": true,
+  "changed_FK_due_to_original_mimic": [
+    "Link7"
+  ],
+  "original_output": {
+    "path": "runs/original_state_v3/native_stdout.json",
+    "sha256": "e153069aa93aec45852f0a46962e3d2f686cd38eba1b617b3bf047a2ed77dadc"
+  },
+  "observed_output": {
+    "path": "runs/observed_state/native_stdout.json",
+    "sha256": "5d81ed7d43211987f974a16b6cf1f36f9acb8d68bbb233da172830a0472ca07d"
+  },
+  "fcl_runs": 0
+}

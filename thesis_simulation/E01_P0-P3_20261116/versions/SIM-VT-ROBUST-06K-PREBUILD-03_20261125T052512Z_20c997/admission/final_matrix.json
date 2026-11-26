@@ -1,0 +1,79 @@
+{
+  "rows": [
+    {
+      "id": "01",
+      "check": "临时、主和未知数据对象分流",
+      "status": "PARTIAL",
+      "scope": "无模型原生与冻结 ABI 已区分；真实临时对象尚未产生。"
+    },
+    {
+      "id": "02",
+      "check": "真实 SDK 本体放行前独占预留",
+      "status": "PARTIAL",
+      "scope": "冻结实际库注册23个零预算哨兵；真实正预算预留与调用尚未运行。"
+    },
+    {
+      "id": "03",
+      "check": "正常返回与同一预留对账",
+      "status": "PASS",
+      "scope": "同一无模型原生子进程，1个模拟体进入、1次正常返回；真实积分返回0。"
+    },
+    {
+      "id": "04",
+      "check": "进入后崩溃永久闭锁",
+      "status": "PASS",
+      "scope": "无模型原生体进入1、正常返回0；实际账本 OUTCOME_UNKNOWN。"
+    },
+    {
+      "id": "05",
+      "check": "父进程独立核验审批",
+      "status": "PARTIAL",
+      "scope": "继承的 Ed25519 验签与范围核验已接入；生产回执 NOT_FOUND，正式信任来源 UNBOUND。"
+    },
+    {
+      "id": "06",
+      "check": "子端等待有效 ACK 和 GRANT",
+      "status": "PASS",
+      "scope": "严格软件模式，子侧两次核对签名、预算与身份；无效回执拒绝。"
+    },
+    {
+      "id": "07",
+      "check": "所有路径都受计数器覆盖",
+      "status": "PARTIAL",
+      "scope": "限定ELF和替身已检；最终正预算ELF未生成，无法排除未覆盖入口。"
+    },
+    {
+      "id": "08",
+      "check": "台账阻止重复构建",
+      "status": "PARTIAL",
+      "scope": "同一持久台账拒绝重复；同机双存储同时回滚可再次预留替身预算。"
+    },
+    {
+      "id": "09",
+      "check": "观察者独立",
+      "status": "PARTIAL",
+      "scope": "GDB与签名观察者均为独立进程；机外见证未绑定。"
+    },
+    {
+      "id": "10",
+      "check": "八个新模型验收入口串联",
+      "status": "PASS",
+      "scope": "同一软件包完成11阶段，8个验证器以子进程执行；实模及新数学证书未验收。"
+    },
+    {
+      "id": "11",
+      "check": "正式监督器达到运行资格",
+      "status": "BLOCKED",
+      "scope": "正式身份、机外台账、最终worker与真正计数器的正预算整体验证待补。"
+    },
+    {
+      "id": "12",
+      "check": "提交独立构建审批材料",
+      "status": "PASS",
+      "scope": "可提交条件性技术审阅。此结论没有执行效力；正式准入仍闭锁。"
+    }
+  ],
+  "decision": "BUILD_BLOCKED_NO_APPROVAL",
+  "production_budget": 0,
+  "M0_M6": "HOLD"
+}

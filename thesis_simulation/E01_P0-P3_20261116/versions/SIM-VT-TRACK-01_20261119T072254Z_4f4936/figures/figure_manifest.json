@@ -1,0 +1,255 @@
+{
+  "generator": "scripts/plot_tracking.py",
+  "generator_sha256": "a15be95443b84333b5d410565360628def2912f77f0a6a7478ca8259b77f723b",
+  "scope": "offline archive. Predictions are sealed before reading independent supervision.",
+  "figures": [
+    {
+      "figure": "F01_original_rgb_chronology",
+      "scope": "Original sampled RGB only. The numeric CSV lists each native exposure and whether it is shown.",
+      "artifacts": {
+        "png": {
+          "path": "figures/thesis_png/F01_original_rgb_chronology.png",
+          "sha256": "0bf347a1fb72dae7594644983147771cc354a9bd636ed7b65838eab3ffe74479"
+        },
+        "pdf": {
+          "path": "figures/thesis_pdf/F01_original_rgb_chronology.pdf",
+          "sha256": "adc568884b9f277bedc4d72ad55dcdeb960824a7ef0c336bb29d489d22b80efc"
+        },
+        "numbers": {
+          "path": "figures/numerical_sources/F01_original_rgb_chronology.csv",
+          "sha256": "55ca42ab36bc901504bd0346c1df18b755c86c7d841c4d18800ebd5d13969f1a"
+        }
+      },
+      "source_paths_and_sha256": [
+        {
+          "path": "audit/prediction_seal.json",
+          "sha256": "fba3f777d2e732bdbc6cdf1dbc4def21563eb38ddb68aada87bc515fcabb5d81"
+        },
+        {
+          "path": "configs/tracking_experiments.json",
+          "sha256": "21beb7d5af586cea8ceb9f7771057efe0cf8da0c3d3b37cdd06e1f7f8deee60f"
+        },
+        {
+          "path": "datasets/derived/observation_index/view_contact_01.jsonl",
+          "sha256": "287ebc39c03bd0d2b448421a8bfba8d3e510a7a472ccf645bf978887059f98ba"
+        },
+        {
+          "path": "evaluation/frame_metrics.csv",
+          "sha256": "9432d03608667a8ef675e4b1a88e3c320f49be2fe780abe5ec7f43eb6309a405"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-B-VT-01_20261119T024013Z_06829a/datasets/supervision/per_source/E02B__view_contact_01/physics_labels.jsonl",
+          "sha256": "29c5bcb0eff2873a6e196f38bd0751d8ec697ce7ddb3d229fe1d13ab6ecce6f9"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-B-VT-01_20261119T024013Z_06829a/datasets/observations/E02B__view_contact_01__nominal/abstract_deliveries.jsonl",
+          "sha256": "e847e27078ee9a5ea289df9c4a09df56bbc9130288024d7360bbcd344b4061ab"
+        },
+        {
+          "path": "datasets/derived/input_assets/view_contact_01/000095/rgb.png",
+          "sha256": "5191a2e7b56933f1a4b600ea2f7e561d7312217810478ddd9160929c49d0ae76"
+        },
+        {
+          "path": "datasets/derived/input_assets/view_contact_01/000096/rgb.png",
+          "sha256": "de3c750c90b5eff01c4a53684bdf05df200879da110a694ec278df453cdb0278"
+        },
+        {
+          "path": "datasets/derived/input_assets/view_contact_01/000103/rgb.png",
+          "sha256": "d791676a4db2590efb0889179817126fd66887bd2c460eccf1f7a1917347aad7"
+        },
+        {
+          "path": "datasets/derived/input_assets/view_contact_01/000112/rgb.png",
+          "sha256": "769d55c428e17fb8fb775cea53a1feba53d77dfcfc9495e91a94b738f05501a4"
+        },
+        {
+          "path": "datasets/derived/input_assets/view_contact_01/000120/rgb.png",
+          "sha256": "d78a6959b789d985eb338d1ada24d61ca37a2447b199ea121c3b9abeef59ca22"
+        },
+        {
+          "path": "datasets/derived/input_assets/view_contact_01/000129/rgb.png",
+          "sha256": "55281997dc39a4783e2e17c74afa30ec84e1b0fc0652eb08b33a4dabaee7809f"
+        },
+        {
+          "path": "datasets/derived/input_assets/view_contact_01/000138/rgb.png",
+          "sha256": "c783727ca8940a897ce1329e3e1ca3ae75a8ce869b07336e2d3f3024e758a744"
+        },
+        {
+          "path": "datasets/derived/input_assets/view_contact_01/000149/rgb.png",
+          "sha256": "fde3ce4bc8aa2ac825c32a7d77af773e3de88aed243051db7f4382732881543a"
+        },
+        {
+          "path": "datasets/derived/input_assets/view_contact_01/000156/rgb.png",
+          "sha256": "4ce02faf8d1facbad2d7a071f6a2b871c976edc94e15092f0600aec6c8c7655d"
+        },
+        {
+          "path": "datasets/derived/input_assets/view_contact_01/000158/rgb.png",
+          "sha256": "b54ab85e374e7d258b70fdf9488dadcfe271691579cac229d32050a06879f633"
+        },
+        {
+          "path": "datasets/derived/input_assets/view_contact_01/000159/rgb.png",
+          "sha256": "8bec27aa4c7e0d35acb2ea7c1faa9077eed64c6363355ec4e9e6c2083633c3f3"
+        },
+        {
+          "path": "datasets/derived/input_assets/view_contact_01/000187/rgb.png",
+          "sha256": "6c1c3896f24b0dc78e44c666784ab137510aec57dc90b54053bb0bf5ff7ae1fa"
+        }
+      ]
+    },
+    {
+      "figure": "F02_image_tracking_error",
+      "scope": "V0 stale geometric hold can be scored; tracker rejection has no admitted projection to score.",
+      "artifacts": {
+        "png": {
+          "path": "figures/thesis_png/F02_image_tracking_error.png",
+          "sha256": "be568d54980ed33d5fde059cac22b5d962e3b89f1db95de05779e77b7e350496"
+        },
+        "pdf": {
+          "path": "figures/thesis_pdf/F02_image_tracking_error.pdf",
+          "sha256": "8ae6f138f15a0e423a4aae9d439103ee755bb084656c8822499885c8f181c627"
+        },
+        "numbers": {
+          "path": "figures/numerical_sources/F02_image_tracking_error.csv",
+          "sha256": "ccce761d3a400667f9bd6e38470d56bf05eb7269db0867c8c7de999725533305"
+        }
+      },
+      "source_paths_and_sha256": [
+        {
+          "path": "audit/prediction_seal.json",
+          "sha256": "fba3f777d2e732bdbc6cdf1dbc4def21563eb38ddb68aada87bc515fcabb5d81"
+        },
+        {
+          "path": "configs/tracking_experiments.json",
+          "sha256": "21beb7d5af586cea8ceb9f7771057efe0cf8da0c3d3b37cdd06e1f7f8deee60f"
+        },
+        {
+          "path": "datasets/derived/observation_index/view_contact_01.jsonl",
+          "sha256": "287ebc39c03bd0d2b448421a8bfba8d3e510a7a472ccf645bf978887059f98ba"
+        },
+        {
+          "path": "evaluation/frame_metrics.csv",
+          "sha256": "9432d03608667a8ef675e4b1a88e3c320f49be2fe780abe5ec7f43eb6309a405"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-B-VT-01_20261119T024013Z_06829a/datasets/supervision/per_source/E02B__view_contact_01/physics_labels.jsonl",
+          "sha256": "29c5bcb0eff2873a6e196f38bd0751d8ec697ce7ddb3d229fe1d13ab6ecce6f9"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-B-VT-01_20261119T024013Z_06829a/datasets/observations/E02B__view_contact_01__nominal/abstract_deliveries.jsonl",
+          "sha256": "e847e27078ee9a5ea289df9c4a09df56bbc9130288024d7360bbcd344b4061ab"
+        },
+        {
+          "path": "datasets/derived/input_assets/view_contact_01/000096/rgb.png",
+          "sha256": "de3c750c90b5eff01c4a53684bdf05df200879da110a694ec278df453cdb0278"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-B-VT-01_20261119T024013Z_06829a/datasets/supervision/assets/E02B/datasets/SIM_E02_B/gt_visible_mask/view_contact_01/000096.npy",
+          "sha256": "004d28748e706bbb595a7e81d0cafa95b3c68c088951a4f17463869d34ef6761"
+        },
+        {
+          "path": "predictions/masks/view_contact_01/V0/000096.npy",
+          "sha256": "88ef5ca91e6a621a345b377ffc7c6812086919e2702ecfebcf4f48a471065ca1"
+        },
+        {
+          "path": "predictions/masks/view_contact_01/V1/000096.npy",
+          "sha256": "bf4097f1c2d2920e271d8e981d2e14d7b8f9488998ebaaec266742b368a993fd"
+        },
+        {
+          "path": "predictions/masks/view_contact_01/V2/000096.npy",
+          "sha256": "bf4097f1c2d2920e271d8e981d2e14d7b8f9488998ebaaec266742b368a993fd"
+        }
+      ]
+    },
+    {
+      "figure": "F03_quality_rejection_and_error",
+      "scope": "Outcome distribution includes gated rejections. No error is fabricated for a rejected mask that was not retained.",
+      "artifacts": {
+        "png": {
+          "path": "figures/thesis_png/F03_quality_rejection_and_error.png",
+          "sha256": "d8079b9a48c558b82d8f694ca3f0e2656aa399b5999d2762478f850c6521f589"
+        },
+        "pdf": {
+          "path": "figures/thesis_pdf/F03_quality_rejection_and_error.pdf",
+          "sha256": "3edb2dad1c2e6934813dc49ab66fc275a072ac44167520a012913129ba8ed649"
+        },
+        "numbers": {
+          "path": "figures/numerical_sources/F03_quality_rejection_and_error.csv",
+          "sha256": "cf8af563b45c31172a8abc92267fb05f967378e6d10347c6fe59a08582d7d887"
+        }
+      },
+      "source_paths_and_sha256": [
+        {
+          "path": "audit/prediction_seal.json",
+          "sha256": "fba3f777d2e732bdbc6cdf1dbc4def21563eb38ddb68aada87bc515fcabb5d81"
+        },
+        {
+          "path": "configs/tracking_experiments.json",
+          "sha256": "21beb7d5af586cea8ceb9f7771057efe0cf8da0c3d3b37cdd06e1f7f8deee60f"
+        },
+        {
+          "path": "evaluation/frame_metrics.csv",
+          "sha256": "9432d03608667a8ef675e4b1a88e3c320f49be2fe780abe5ec7f43eb6309a405"
+        },
+        {
+          "path": "predictions/view_contact_01.jsonl",
+          "sha256": "731872826e74f8283bc4a259ce91a08cd1abdc0edda51bd1294a49973dc440ef"
+        },
+        {
+          "path": "predictions/view_a_01.jsonl",
+          "sha256": "0d5f46faa66492601a4ba79fbce3add00fe27ca9c4b38f38acfa1c90fafc1af2"
+        },
+        {
+          "path": "predictions/view_clip_01.jsonl",
+          "sha256": "ef5aacd288ce220b5270d2026936005e2fdeb1192aa5039cc464c7d6f5c6f818"
+        }
+      ]
+    },
+    {
+      "figure": "F04_visual_tactile_timing",
+      "scope": "Simulation-time causal replay. Event-only images are excluded and timestamps do not represent real online vision delivery.",
+      "artifacts": {
+        "png": {
+          "path": "figures/thesis_png/F04_visual_tactile_timing.png",
+          "sha256": "5e7ae3db00fb1966e8f61bd3807db10b933cd519f46f280c177ef6d0bda0d2a3"
+        },
+        "pdf": {
+          "path": "figures/thesis_pdf/F04_visual_tactile_timing.pdf",
+          "sha256": "18d269eb1376d20344be6f7e75248924ed51a3d6bf292c12905c3b9639d1c74a"
+        },
+        "numbers": {
+          "path": "figures/numerical_sources/F04_visual_tactile_timing.csv",
+          "sha256": "0ae1528d8d7ffd89a14ca2db60defcee5dc2f4833e2c7bdb4bb96a2e7f792044"
+        }
+      },
+      "source_paths_and_sha256": [
+        {
+          "path": "audit/prediction_seal.json",
+          "sha256": "fba3f777d2e732bdbc6cdf1dbc4def21563eb38ddb68aada87bc515fcabb5d81"
+        },
+        {
+          "path": "configs/tracking_experiments.json",
+          "sha256": "21beb7d5af586cea8ceb9f7771057efe0cf8da0c3d3b37cdd06e1f7f8deee60f"
+        },
+        {
+          "path": "datasets/derived/observation_index/view_contact_01.jsonl",
+          "sha256": "287ebc39c03bd0d2b448421a8bfba8d3e510a7a472ccf645bf978887059f98ba"
+        },
+        {
+          "path": "evaluation/frame_metrics.csv",
+          "sha256": "9432d03608667a8ef675e4b1a88e3c320f49be2fe780abe5ec7f43eb6309a405"
+        },
+        {
+          "path": "evaluation/decision_timeline.csv",
+          "sha256": "32cddc8f45d2237352314dae750c2c13c8ba162e89e1c2cc9ccae78da3c37dac"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-B-VT-01_20261119T024013Z_06829a/datasets/supervision/per_source/E02B__view_contact_01/physics_labels.jsonl",
+          "sha256": "29c5bcb0eff2873a6e196f38bd0751d8ec697ce7ddb3d229fe1d13ab6ecce6f9"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-B-VT-01_20261119T024013Z_06829a/datasets/observations/E02B__view_contact_01__nominal/abstract_deliveries.jsonl",
+          "sha256": "e847e27078ee9a5ea289df9c4a09df56bbc9130288024d7360bbcd344b4061ab"
+        }
+      ]
+    }
+  ]
+}

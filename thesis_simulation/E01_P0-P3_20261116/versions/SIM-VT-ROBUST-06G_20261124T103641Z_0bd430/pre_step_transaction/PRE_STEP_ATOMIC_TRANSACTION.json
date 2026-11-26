@@ -1,0 +1,91 @@
+{
+  "ordered_events": [
+    {
+      "order": 1,
+      "event": "SOURCE_LOADED",
+      "requirement": "在本进程的唯一主 MjData 中恢复冻结初态"
+    },
+    {
+      "order": 2,
+      "event": "STATE_108_VERIFIED",
+      "requirement": "108 个 binary64 槽逐位复核"
+    },
+    {
+      "order": 3,
+      "event": "CTRL_READ",
+      "requirement": "读主对象中的八路控制参考"
+    },
+    {
+      "order": 4,
+      "event": "ROW0_VERIFIED",
+      "requirement": "对照冻结轨迹第 0 行"
+    },
+    {
+      "order": 5,
+      "event": "FINGERS_VERIFIED",
+      "requirement": "逐位核对 −0.02499 / +0.02499 m"
+    },
+    {
+      "order": 6,
+      "event": "QUEUE_EMPTY",
+      "requirement": "确认待提交队列为空"
+    },
+    {
+      "order": 7,
+      "event": "SINGLE_OWNER",
+      "requirement": "确认唯一写入者及父进程仍有效"
+    },
+    {
+      "order": 8,
+      "event": "FP_PRE_VERIFIED",
+      "requirement": "核对 CPU、库、解析地址与舍入控制位"
+    },
+    {
+      "order": 9,
+      "event": "TIME_ZERO",
+      "requirement": "核对仿真时钟 +0.0"
+    },
+    {
+      "order": 10,
+      "event": "PRE_SAVED",
+      "requirement": "完整步前状态持久化"
+    },
+    {
+      "order": 11,
+      "event": "PRE_FCL",
+      "requirement": "同一主对象运动学与 85 对 FCL；检查全部净距为正且碰撞数为零"
+    },
+    {
+      "order": 12,
+      "event": "PRE_REREAD_EQUAL",
+      "requirement": "FCL 后独立重读，逐位对照 108 槽"
+    },
+    {
+      "order": 13,
+      "event": "PRE_LOCKED",
+      "requirement": "持久锁定完整步前状态摘要"
+    },
+    {
+      "order": 14,
+      "event": "CONSUMED",
+      "requirement": "签名、身份与时效重验；先写销票记录并同步目录"
+    },
+    {
+      "order": 15,
+      "event": "BUDGET_RESERVED",
+      "requirement": "预算不可逆保留，重新核对状态、签名、所有权与浮点模式"
+    },
+    {
+      "order": 16,
+      "event": "STEP_ENTER",
+      "requirement": "记录唯一入口，原生层再读取销票与状态并消耗独立额度"
+    }
+  ],
+  "freeze_sha256": "5848e7b02202d76f9d3acd95696a55d009919b4c9067abcab8f8a631e8d90833",
+  "source_state_sha256": "7a811f8a113bdc2e48ffb45d4c5c3efb1f4433ec09d5525347c81436190971ed",
+  "physical_mode_budget": 0,
+  "cpu_memory": "exclusive process/thread owner and mutex",
+  "durability": "exclusive creation + fsync(file) + fsync(parent directory)",
+  "unknown_call_outcome": "keep spent and attempted markers; never retry",
+  "simulation_time_s": 0.0
+}

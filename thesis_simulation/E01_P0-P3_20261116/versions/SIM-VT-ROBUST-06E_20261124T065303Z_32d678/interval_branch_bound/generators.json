@@ -1,0 +1,36 @@
+[
+  {
+    "candidate": "D",
+    "from_file": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06D_20261124T054956Z_b5ca3c/nonlinear_invariance/quiet_parameters.npz",
+    "sha256": "3b75257f76c94c0f21a9ea090e20226a2f5b74d472f53c4791a40ab25357fc63",
+    "text": "62aba87c827c13ae2da3fbb93fb14cfcfcd0d37907f029fdc7efbdf9a6f429e8",
+    "minimum_verified_positive_generator_pivot": 1.99994775060162e-08,
+    "ellipsoid_covered_by_generator_ball": true,
+    "common_generator_coefficient_m": 2.4282050261822147e-06,
+    "symmetric_finger_cancellation_exact": true,
+    "center_sum_m": 9.427259071125016e-07,
+    "radius": 1.0,
+    "rho": 0.99625,
+    "common_physical_bounds": [
+      -1.4854791190697131e-06,
+      3.3709309332947163e-06
+    ]
+  },
+  {
+    "candidate": "A",
+    "from_file": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06E_20261124T065303Z_32d678/terminal_candidates/shapes.npz",
+    "sha256": "f31a50f45352eef2970a1bad3afa0f31fee349acd279c8632fd7637554ff9497",
+    "text": "c0e1b11447212d2443c447140ec3c2bb8055f7bbf515275c374e307430e30c81",
+    "minimum_verified_positive_generator_pivot": 1.9999982720074323e-08,
+    "ellipsoid_covered_by_generator_ball": true,
+    "common_generator_coefficient_m": 9.056525516349768e-07,
+    "symmetric_finger_cancellation_exact": true,
+    "center_sum_m": 9.427259071125016e-07,
+    "radius": 1.0,
+    "rho": 0.99625,
+    "common_physical_bounds": [
+      3.7073355477524765e-08,
+      1.8483784587474786e-06
+    ]
+  }
+]

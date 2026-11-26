@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "/usr/bin/c++",
+    "-std=c++17",
+    "-Werror",
+    "-fsyntax-only",
+    "-I../SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/include",
+    "-I/opt/ros/noetic/include",
+    "-I/usr/include/eigen3",
+    "fcl_85/same_state.cpp"
+  ],
+  "exit_code": 0,
+  "stderr": "",
+  "compiler_sha256": "0c0b987719385f8e242819dfef6a3e97b4b2540ce4035dbc11565df2966bd69e",
+  "checked_source_sha256": "2f293446447f95e17a0c9ddcd5726568a16426cadbe1430891968c801377bf18",
+  "genuine_mujoco_fcl_queries": 0,
+  "linked": false,
+  "executed": false
+}

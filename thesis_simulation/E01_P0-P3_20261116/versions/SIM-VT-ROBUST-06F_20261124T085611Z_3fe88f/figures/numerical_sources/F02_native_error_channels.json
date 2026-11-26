@@ -1,0 +1,56 @@
+{
+  "caption": "原生系数、Newton、稀疏求解及最终写回的联合有向上界。",
+  "series": [
+    {
+      "metric": "Schur_W",
+      "channel": "same_load_KKT_mu",
+      "upper": "1.8118706014879137e-08",
+      "condition": "same frozen state; full 24D correlated domain with 247 reference fibers"
+    },
+    {
+      "metric": "Schur_W",
+      "channel": "mass_different_constrained_and_implicit_solution",
+      "upper": "7.386248693059441e-10",
+      "condition": "same frozen state; full 24D correlated domain with 247 reference fibers"
+    },
+    {
+      "metric": "Schur_W",
+      "channel": "equality_input",
+      "upper": "3.4130560514358555e-14",
+      "condition": "same frozen state; full 24D correlated domain with 247 reference fibers"
+    },
+    {
+      "metric": "Schur_W",
+      "channel": "finite_Newton",
+      "upper": "2.3318781430987294e-06",
+      "condition": "same frozen state; full 24D correlated domain with 247 reference fibers"
+    },
+    {
+      "metric": "Schur_W",
+      "channel": "incremental_equality_force",
+      "upper": "2.858671431234656e-10",
+      "condition": "same frozen state; full 24D correlated domain with 247 reference fibers"
+    },
+    {
+      "metric": "Schur_W",
+      "channel": "implicit_factor_and_triangular_solve",
+      "upper": "4.0026998330498634e-12",
+      "condition": "same frozen state; full 24D correlated domain with 247 reference fibers"
+    },
+    {
+      "metric": "Schur_W",
+      "channel": "qvel_qpos_final_writes",
+      "upper": "1.0527995382414745e-10",
+      "condition": "same frozen state; full 24D correlated domain with 247 reference fibers"
+    },
+    {
+      "metric": "Schur_W",
+      "channel": "warm_copy",
+      "upper": "0.0",
+      "condition": "same frozen state; full 24D correlated domain with 247 reference fibers"
+    }
+  ],
+  "inputs": {
+    "implicitfast_error/error_channels.csv": "54b22f67946959d7bbacbd91755933c8ef3c429f00a013c757a33e08b4869551"
+  }
+}

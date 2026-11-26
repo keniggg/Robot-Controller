@@ -1,0 +1,16 @@
+{
+  "cpu_affinity": [
+    0,
+    1
+  ],
+  "timeout_s": 120,
+  "permitted_operations": [
+    "probe_original_state",
+    "probe_observed_state",
+    "check_observed_state"
+  ],
+  "new_mujoco_steps": 0,
+  "actuator_target_writes": 0,
+  "ctrl_writes": 0,
+  "hardware_connections": 0
+}

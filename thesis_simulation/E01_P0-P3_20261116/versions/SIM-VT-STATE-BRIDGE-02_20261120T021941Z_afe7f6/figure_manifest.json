@@ -1,0 +1,64 @@
+{
+  "version": "SIM-VT-STATE-BRIDGE-02_20261120T021941Z_afe7f6",
+  "figures": [
+    {
+      "id": "STATE-BRIDGE-02_frozen_fk_geometry",
+      "title": "Same archived measured joint positions, wrist collision geometry differs",
+      "source_group_id": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_physical",
+      "scope": "actual zero-step MuJoCo / MoveIt FK plus source mesh audit",
+      "numerical_sources": [
+        {
+          "path": "evaluation/fk_mesh_crosscheck.csv",
+          "sha256": "60164224f7276c0ceee66a293857ebd18fc090cebb4006183c9826c1863420f1",
+          "bytes": 2047
+        },
+        {
+          "path": "evaluation/fk_geometry_crosscheck.json",
+          "sha256": "dd676709393a74d51c05a4d41e9b224016f63887643dc44c7892f28053238dfc",
+          "bytes": 37323
+        }
+      ],
+      "outputs": [
+        {
+          "path": "figures/thesis_png/STATE-BRIDGE-02_frozen_fk_geometry.png",
+          "sha256": "d2898dface5c0e99b046bc5598351fcbbe2b6956b7cdb87ba01a53774495df63",
+          "bytes": 98779
+        },
+        {
+          "path": "figures/thesis_pdf/STATE-BRIDGE-02_frozen_fk_geometry.pdf",
+          "sha256": "4ba7e8b453b590fb7c3ee9e1f08d35fe7f90c7d208267f7a1b355037fdaadfff",
+          "bytes": 27835
+        }
+      ],
+      "generator": {
+        "path": "source/plot_fk_geometry_crosscheck.py",
+        "sha256": "71d4de4f454f8336ce6579e1c610bccc88cc59eec746786eada420c376bbf50b",
+        "bytes": 3742
+      },
+      "no_new_physics": true,
+      "fcl_result": false,
+      "source": [
+        {
+          "path": "evaluation/fk_mesh_crosscheck.csv",
+          "sha256": "60164224f7276c0ceee66a293857ebd18fc090cebb4006183c9826c1863420f1",
+          "bytes": 2047
+        },
+        {
+          "path": "evaluation/fk_geometry_crosscheck.json",
+          "sha256": "dd676709393a74d51c05a4d41e9b224016f63887643dc44c7892f28053238dfc",
+          "bytes": 37323
+        },
+        {
+          "path": "runs/observed_state/native_stdout.json",
+          "bytes": 21907520,
+          "sha256": "5d81ed7d43211987f974a16b6cf1f36f9acb8d68bbb233da172830a0472ca07d"
+        },
+        {
+          "path": "runs/mujoco_kinematics/mujoco_kinematics.json",
+          "bytes": 32121,
+          "sha256": "f31635a9b22917b75b730f489a221d373c402562949a3fa8e433d1048460f828"
+        }
+      ]
+    }
+  ]
+}

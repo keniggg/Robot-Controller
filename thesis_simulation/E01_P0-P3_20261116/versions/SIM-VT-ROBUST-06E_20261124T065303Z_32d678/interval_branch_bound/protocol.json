@@ -1,0 +1,13 @@
+{
+  "kind": "preregistered correlated Taylor and native-branch audit",
+  "primary": "A ellipsoid at full submitted radius; old D as reference",
+  "max_cells_per_set": 256,
+  "max_depth": 11,
+  "wall_budget_s": 240,
+  "address_space_limit_bytes": 1073741824,
+  "workers": 1,
+  "priority": "cover all eight roots, split feasible unresolved cells by remaining common-coordinate width and real Schur cost; continue across roots; stop genuinely certified or empty cells",
+  "units": "SI, unnormalized signed qL+qR metres",
+  "native_success": "requires both a whole input image and directed bounds for every possible native solver branch and floating operation",
+  "gate": "UNKNOWN admissible as persistence status only"
+}

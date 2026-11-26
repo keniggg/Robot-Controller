@@ -1,0 +1,412 @@
+{
+  "schema": 1,
+  "figures": [
+    {
+      "figure_id": "CONTROL-HANDOFF-01_arm_feedback",
+      "source_scope": "single physical continuation; simulation-derived",
+      "source_group_id": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+      "run_id": "SIM-VT-CONTROL-HANDOFF-01_20261120T042421Z_0b18bf_hold",
+      "step_start": 0,
+      "step_end": 100,
+      "simulation_time_start_s": 0.25600000000000017,
+      "simulation_time_end_s": 0.45600000000000035,
+      "source_model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+      "source": [
+        {
+          "path": "raw/hold/trajectory.jsonl",
+          "sha256": "04a98f43ed61be3e788c95e76f95d13bb9a24e6d0f612c12c34affa3617467da",
+          "bytes": 1024871
+        },
+        {
+          "path": "raw/hold/hold_result.json",
+          "sha256": "cca9fe4d209cf3938d14e3919413fa3a7ed06bd4380ec438117a347de0887bc7",
+          "bytes": 23367
+        }
+      ],
+      "config": {
+        "path": "configs/control_handoff_policy.json",
+        "sha256": "7620b40f9e6e766b9ba54862358aa022ba4aea2f91c7fa85acb4f3ebb8866e19",
+        "bytes": 5709
+      },
+      "snapshots": [
+        {
+          "phase": "start",
+          "step": 0,
+          "simulation_time": 0.25600000000000017,
+          "path": "raw/hold/start_snapshot.json",
+          "sha256": "c2f79f22d32e737fb8a5ed02f8c0349dcd12b8ed0ebd9644de1b9c4bf602ab0f",
+          "bytes": 6207
+        },
+        {
+          "phase": "end",
+          "step": 100,
+          "simulation_time": 0.45600000000000035,
+          "path": "raw/hold/end_snapshot.json",
+          "sha256": "ebfd21f0bb9df641f6f8080820014ed422e071406f9585381ac15d101138290f",
+          "bytes": 6293
+        }
+      ],
+      "numeric_sources": [
+        {
+          "path": "figures/numerical_sources/CONTROL-HANDOFF-01_arm_feedback.csv",
+          "sha256": "efdf9c0bda177f91ccca22b174d327dbf403a81b679a0a112bc8081b251c48b4",
+          "bytes": 89474
+        }
+      ],
+      "generator": {
+        "path": "source/plot_control_handoff.py",
+        "sha256": "eb3fc4a26a350ebde791c3c72e8dd39653beb40d0ae69ba943065ce776d8f3ad",
+        "bytes": 14325
+      },
+      "outputs": [
+        {
+          "path": "figures/thesis_png/CONTROL-HANDOFF-01_arm_feedback.png",
+          "sha256": "2742416004ce8ac19b30b950a89e2dff902ef6a1f87cb595f5797027c62459ca",
+          "bytes": 295903
+        },
+        {
+          "path": "figures/thesis_pdf/CONTROL-HANDOFF-01_arm_feedback.pdf",
+          "sha256": "f0b118ac188c00b44ba1b486a71c853fe549be7362c5941f9346166c0671d23a",
+          "bytes": 34652
+        }
+      ]
+    },
+    {
+      "figure_id": "CONTROL-HANDOFF-01_finger_feedback",
+      "source_scope": "single physical continuation; simulation-derived",
+      "source_group_id": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+      "run_id": "SIM-VT-CONTROL-HANDOFF-01_20261120T042421Z_0b18bf_hold",
+      "step_start": 0,
+      "step_end": 100,
+      "simulation_time_start_s": 0.25600000000000017,
+      "simulation_time_end_s": 0.45600000000000035,
+      "source_model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+      "source": [
+        {
+          "path": "raw/hold/trajectory.jsonl",
+          "sha256": "04a98f43ed61be3e788c95e76f95d13bb9a24e6d0f612c12c34affa3617467da",
+          "bytes": 1024871
+        },
+        {
+          "path": "raw/hold/hold_result.json",
+          "sha256": "cca9fe4d209cf3938d14e3919413fa3a7ed06bd4380ec438117a347de0887bc7",
+          "bytes": 23367
+        }
+      ],
+      "config": {
+        "path": "configs/control_handoff_policy.json",
+        "sha256": "7620b40f9e6e766b9ba54862358aa022ba4aea2f91c7fa85acb4f3ebb8866e19",
+        "bytes": 5709
+      },
+      "snapshots": [
+        {
+          "phase": "start",
+          "step": 0,
+          "simulation_time": 0.25600000000000017,
+          "path": "raw/hold/start_snapshot.json",
+          "sha256": "c2f79f22d32e737fb8a5ed02f8c0349dcd12b8ed0ebd9644de1b9c4bf602ab0f",
+          "bytes": 6207
+        },
+        {
+          "phase": "end",
+          "step": 100,
+          "simulation_time": 0.45600000000000035,
+          "path": "raw/hold/end_snapshot.json",
+          "sha256": "ebfd21f0bb9df641f6f8080820014ed422e071406f9585381ac15d101138290f",
+          "bytes": 6293
+        }
+      ],
+      "numeric_sources": [
+        {
+          "path": "figures/numerical_sources/CONTROL-HANDOFF-01_finger_feedback.csv",
+          "sha256": "d5233120159e324a03566485aa656d877438f74aac865d548e9a5b6b5d3a25ad",
+          "bytes": 48540
+        }
+      ],
+      "generator": {
+        "path": "source/plot_control_handoff.py",
+        "sha256": "eb3fc4a26a350ebde791c3c72e8dd39653beb40d0ae69ba943065ce776d8f3ad",
+        "bytes": 14325
+      },
+      "outputs": [
+        {
+          "path": "figures/thesis_png/CONTROL-HANDOFF-01_finger_feedback.png",
+          "sha256": "f344a051e6c412f808cf404c52f4e099e01715cfe428c73e32971ee61ca6e328",
+          "bytes": 258585
+        },
+        {
+          "path": "figures/thesis_pdf/CONTROL-HANDOFF-01_finger_feedback.pdf",
+          "sha256": "7b05502a1053c4c20ee608dcf200e3eeacd93796ae605cc61c63c96065cf061d",
+          "bytes": 25753
+        }
+      ]
+    },
+    {
+      "figure_id": "CONTROL-HANDOFF-01_carton_support_and_stationarity",
+      "source_scope": "single physical continuation; simulation-derived",
+      "source_group_id": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+      "run_id": "SIM-VT-CONTROL-HANDOFF-01_20261120T042421Z_0b18bf_hold",
+      "step_start": 0,
+      "step_end": 100,
+      "simulation_time_start_s": 0.25600000000000017,
+      "simulation_time_end_s": 0.45600000000000035,
+      "source_model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+      "source": [
+        {
+          "path": "raw/hold/trajectory.jsonl",
+          "sha256": "04a98f43ed61be3e788c95e76f95d13bb9a24e6d0f612c12c34affa3617467da",
+          "bytes": 1024871
+        },
+        {
+          "path": "raw/hold/hold_result.json",
+          "sha256": "cca9fe4d209cf3938d14e3919413fa3a7ed06bd4380ec438117a347de0887bc7",
+          "bytes": 23367
+        }
+      ],
+      "config": {
+        "path": "configs/control_handoff_policy.json",
+        "sha256": "7620b40f9e6e766b9ba54862358aa022ba4aea2f91c7fa85acb4f3ebb8866e19",
+        "bytes": 5709
+      },
+      "snapshots": [
+        {
+          "phase": "start",
+          "step": 0,
+          "simulation_time": 0.25600000000000017,
+          "path": "raw/hold/start_snapshot.json",
+          "sha256": "c2f79f22d32e737fb8a5ed02f8c0349dcd12b8ed0ebd9644de1b9c4bf602ab0f",
+          "bytes": 6207
+        },
+        {
+          "phase": "end",
+          "step": 100,
+          "simulation_time": 0.45600000000000035,
+          "path": "raw/hold/end_snapshot.json",
+          "sha256": "ebfd21f0bb9df641f6f8080820014ed422e071406f9585381ac15d101138290f",
+          "bytes": 6293
+        }
+      ],
+      "numeric_sources": [
+        {
+          "path": "figures/numerical_sources/CONTROL-HANDOFF-01_carton_support_and_stationarity.csv",
+          "sha256": "044a2711f3c5cce770a7ed5155eb168d4a4c16301a6fd7359de03a3ea67e095e",
+          "bytes": 49676
+        }
+      ],
+      "generator": {
+        "path": "source/plot_control_handoff.py",
+        "sha256": "eb3fc4a26a350ebde791c3c72e8dd39653beb40d0ae69ba943065ce776d8f3ad",
+        "bytes": 14325
+      },
+      "outputs": [
+        {
+          "path": "figures/thesis_png/CONTROL-HANDOFF-01_carton_support_and_stationarity.png",
+          "sha256": "fcd271008c949a531a693ae4642a0a148458ff03c0ee17d646315d903af0660b",
+          "bytes": 310474
+        },
+        {
+          "path": "figures/thesis_pdf/CONTROL-HANDOFF-01_carton_support_and_stationarity.pdf",
+          "sha256": "553852d098cf196fba6273153bdb33a7711782f3cd46337df62055dcbfc52c61",
+          "bytes": 25575
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "figure_id": "CONTROL-HANDOFF-01-screenshot-start-external_display",
+      "output": {
+        "path": "screenshots/start_step_0000_external_display.png",
+        "sha256": "dc7ecd57434e79dea25e1251e3d6127f7dd11d971fe8b3b0117d4f93a0bf0ad2",
+        "bytes": 40306
+      },
+      "snapshot": {
+        "path": "raw/hold/start_snapshot.json",
+        "sha256": "c2f79f22d32e737fb8a5ed02f8c0349dcd12b8ed0ebd9644de1b9c4bf602ab0f",
+        "bytes": 6207
+      },
+      "generator": {
+        "path": "source/render_hold_snapshots_v3.py",
+        "sha256": "9edd15efce4dcd2cdffee7f3d6f52a5f9bb3900830bfc0b454ef524fc0140271",
+        "bytes": 10687
+      },
+      "source_model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+      "run_id": "SIM-VT-CONTROL-HANDOFF-01_20261120T042421Z_0b18bf_hold",
+      "step": 0,
+      "simulation_time": 0.25600000000000017,
+      "source_step": 128,
+      "camera": "external_display",
+      "camera_description": "External display camera",
+      "camera_config": {
+        "lookat_world_m": [
+          -0.06,
+          -0.16,
+          0.15
+        ],
+        "distance_m": 0.98,
+        "azimuth_deg": 130.0,
+        "elevation_deg": -30.0
+      },
+      "raw_rgb_width": 653,
+      "raw_rgb_height": 489,
+      "motion": false,
+      "integrations": 0,
+      "ctrl_writes": 0
+    },
+    {
+      "figure_id": "CONTROL-HANDOFF-01-screenshot-start-wrist_unknown_rgbd",
+      "output": {
+        "path": "screenshots/start_step_0000_wrist_unknown_rgbd.png",
+        "sha256": "02c90cc325c92536c84a211b3a5af7984fee9908adbc058b39457a511fba3c3e",
+        "bytes": 26755
+      },
+      "snapshot": {
+        "path": "raw/hold/start_snapshot.json",
+        "sha256": "c2f79f22d32e737fb8a5ed02f8c0349dcd12b8ed0ebd9644de1b9c4bf602ab0f",
+        "bytes": 6207
+      },
+      "generator": {
+        "path": "source/render_hold_snapshots_v3.py",
+        "sha256": "9edd15efce4dcd2cdffee7f3d6f52a5f9bb3900830bfc0b454ef524fc0140271",
+        "bytes": 10687
+      },
+      "source_model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+      "run_id": "SIM-VT-CONTROL-HANDOFF-01_20261120T042421Z_0b18bf_hold",
+      "step": 0,
+      "simulation_time": 0.25600000000000017,
+      "source_step": 128,
+      "camera": "wrist_unknown_rgbd",
+      "camera_description": "Wrist camera: unknown_rgbd",
+      "camera_config": {
+        "camera_id": 0,
+        "world_pos_m": [
+          -0.06481832363220165,
+          -0.24038775945210414,
+          0.21454168787641467
+        ],
+        "world_rotation_3x3": [
+          [
+            -0.9459747931078601,
+            -0.2977292284919181,
+            0.12840949071680421
+          ],
+          [
+            0.3224031027164843,
+            -0.8216095645635464,
+            0.4701212213636866
+          ],
+          [
+            -0.03446636278062839,
+            0.48612244334046906,
+            0.873210764888619
+          ]
+        ]
+      },
+      "raw_rgb_width": 653,
+      "raw_rgb_height": 489,
+      "motion": false,
+      "integrations": 0,
+      "ctrl_writes": 0
+    },
+    {
+      "figure_id": "CONTROL-HANDOFF-01-screenshot-end-external_display",
+      "output": {
+        "path": "screenshots/end_step_0100_external_display.png",
+        "sha256": "ae84996f17448cb711b26248a4b6ad6b8f910a090de20c8ccaefd81702a32d61",
+        "bytes": 40440
+      },
+      "snapshot": {
+        "path": "raw/hold/end_snapshot.json",
+        "sha256": "ebfd21f0bb9df641f6f8080820014ed422e071406f9585381ac15d101138290f",
+        "bytes": 6293
+      },
+      "generator": {
+        "path": "source/render_hold_snapshots_v3.py",
+        "sha256": "9edd15efce4dcd2cdffee7f3d6f52a5f9bb3900830bfc0b454ef524fc0140271",
+        "bytes": 10687
+      },
+      "source_model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+      "run_id": "SIM-VT-CONTROL-HANDOFF-01_20261120T042421Z_0b18bf_hold",
+      "step": 100,
+      "simulation_time": 0.45600000000000035,
+      "source_step": 228,
+      "camera": "external_display",
+      "camera_description": "External display camera",
+      "camera_config": {
+        "lookat_world_m": [
+          -0.06,
+          -0.16,
+          0.15
+        ],
+        "distance_m": 0.98,
+        "azimuth_deg": 130.0,
+        "elevation_deg": -30.0
+      },
+      "raw_rgb_width": 653,
+      "raw_rgb_height": 489,
+      "motion": false,
+      "integrations": 0,
+      "ctrl_writes": 0
+    },
+    {
+      "figure_id": "CONTROL-HANDOFF-01-screenshot-end-wrist_unknown_rgbd",
+      "output": {
+        "path": "screenshots/end_step_0100_wrist_unknown_rgbd.png",
+        "sha256": "de8174f340ae866c8f83bb1ba9131e62b947a371ae5dbe812bbc2973372ca5cb",
+        "bytes": 26803
+      },
+      "snapshot": {
+        "path": "raw/hold/end_snapshot.json",
+        "sha256": "ebfd21f0bb9df641f6f8080820014ed422e071406f9585381ac15d101138290f",
+        "bytes": 6293
+      },
+      "generator": {
+        "path": "source/render_hold_snapshots_v3.py",
+        "sha256": "9edd15efce4dcd2cdffee7f3d6f52a5f9bb3900830bfc0b454ef524fc0140271",
+        "bytes": 10687
+      },
+      "source_model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+      "run_id": "SIM-VT-CONTROL-HANDOFF-01_20261120T042421Z_0b18bf_hold",
+      "step": 100,
+      "simulation_time": 0.45600000000000035,
+      "source_step": 228,
+      "camera": "wrist_unknown_rgbd",
+      "camera_description": "Wrist camera: unknown_rgbd",
+      "camera_config": {
+        "camera_id": 0,
+        "world_pos_m": [
+          -0.06478467920185524,
+          -0.2402764472606117,
+          0.21418689379857006
+        ],
+        "world_rotation_3x3": [
+          [
+            -0.9459610070223592,
+            -0.29793257508941506,
+            0.12803887649395362
+          ],
+          [
+            0.32244913806835485,
+            -0.8222914973918086,
+            0.46889577378785563
+          ],
+          [
+            -0.03441404585658174,
+            0.4848431437256042,
+            0.8739237949787464
+          ]
+        ]
+      },
+      "raw_rgb_width": 653,
+      "raw_rgb_height": 489,
+      "motion": false,
+      "integrations": 0,
+      "ctrl_writes": 0
+    }
+  ],
+  "shooting_manifest": {
+    "path": "screenshots/manifest.json",
+    "sha256": "55dd76a6995b1ae8b0e9fa480efe113a40a7b8b55c8e83d8a1f979e93edfa26e",
+    "bytes": 7094
+  }
+}

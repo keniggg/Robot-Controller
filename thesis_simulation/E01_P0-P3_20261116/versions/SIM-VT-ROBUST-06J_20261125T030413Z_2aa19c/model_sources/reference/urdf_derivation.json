@@ -1,0 +1,75 @@
+{
+  "status": "RESEARCH_TRIANGLE_URDF_BUILD_PASS",
+  "geometry_representation": "measured_camera_triangle_mesh",
+  "scope": "frozen measured source resource, statically observed state only",
+  "original_production_urdf": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-STATE-BRIDGE-02_20261120T021941Z_afe7f6/evidence/mapping_inputs/native_model.urdf",
+    "sha256": "7812d6b69e854ed9f37b4e3cbd813ecd53dab3504065b2d04d287abc6fd852e0",
+    "bytes": 13864
+  },
+  "mimic_only_observed_urdf": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-STATE-BRIDGE-02_20261120T021941Z_afe7f6/models/research/observed_state_only.urdf",
+    "sha256": "a3a127d285fcc527950fd609c8eff5d605b4a470d689d81c42a150296d2941e0",
+    "bytes": 13803
+  },
+  "generated_urdf": {
+    "path": "models/research/observed_state_measured_camera_collision.urdf",
+    "sha256": "9fd279d45fffdebc7314fa76a311290c0a7ffe29ff1abce3f020684389fa34ec",
+    "bytes": 13819
+  },
+  "original_srdf": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-STATE-BRIDGE-02_20261120T021941Z_afe7f6/evidence/source_excerpt/native_srdf__alicia_d_descriptions.srdf",
+    "sha256": "ac14d9a4de083d30444b3c8e762bc166a61382ec334ac455a93ac792ae6a42c2",
+    "bytes": 4567
+  },
+  "original_visual_and_collision_mesh": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-STATE-BRIDGE-02_20261120T021941Z_afe7f6/models/frozen_scene/assets/Grasp_base.STL",
+    "sha256": "ac32d9d5aada7ef2d49a76fefa06fc0c5262567488192020260bbce6475cff48",
+    "bytes": 878284
+  },
+  "replaced_collision_mesh": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-STATE-BRIDGE-02_20261120T021941Z_afe7f6/models/frozen_scene/assets/Grasp_base_measured_camera.STL",
+    "sha256": "07e4d4e1438f859511e38f6978e03347dda50ef204312dd1e5cfb4220f8036e7",
+    "bytes": 878284
+  },
+  "source_changes": {
+    "from_command": [
+      "remove left_finger mimic",
+      "replace Grasp_base collision mesh URI"
+    ],
+    "from_observed": [
+      "replace Grasp_base collision mesh URI"
+    ],
+    "untouched": [
+      "visual meshes",
+      "Grasp_base fixed joint",
+      "axes",
+      "mechanical limits",
+      "all other collisions",
+      "SRDF"
+    ]
+  },
+  "joint_limits_m": {
+    "left_finger": [
+      -0.05,
+      0.0
+    ],
+    "right_finger": [
+      0.0,
+      0.05
+    ]
+  },
+  "collision_uri": "package://alicia_d_descriptions/meshes/Grasp_base_measured_camera.STL",
+  "original_visual_uri": "package://alicia_d_descriptions/meshes/Grasp_base.STL",
+  "diff": {
+    "path": "audit/observed_state_measured_camera_collision.diff",
+    "sha256": "85fb5150716bf3601b6210f13a1d7289aaeab9a47f8aa30fe5840a03d2d6fe8b",
+    "bytes": 378
+  },
+  "script": {
+    "path": "source/build_measured_camera_urdf.py",
+    "sha256": "275eaaabd5a0faa7ea1bce41073aabcb4d5cff7874ccdae60ae99c5b6517a1a5",
+    "bytes": 5641
+  },
+  "no_planning_or_motion_authority": true
+}

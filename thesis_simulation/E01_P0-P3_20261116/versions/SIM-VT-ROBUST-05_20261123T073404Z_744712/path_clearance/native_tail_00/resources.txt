@@ -1,0 +1,23 @@
+	Command being timed: "/usr/bin/python3 -B -s /home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-05_20261123T073404Z_744712/path_clearance/static_platform/simulation_validation/child_bootstrap.py /home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-05_20261123T073404Z_744712/path_clearance/native_readback.py child /home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-05_20261123T073404Z_744712/path_clearance/static_tail_00_inputs.npz"
+	User time (seconds): 74.02
+	System time (seconds): 4.34
+	Percent of CPU this job got: 283%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:27.63
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 284608
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 1061168
+	Voluntary context switches: 317
+	Involuntary context switches: 7173
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 464
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

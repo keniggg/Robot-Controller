@@ -1,0 +1,71 @@
+{
+  "counts": {
+    "paired_references": 297272,
+    "unique_decisions": 148636,
+    "unique_exposures": 4462,
+    "tactile_samples": 29725,
+    "physical_groups": 3,
+    "independent_blind_groups": 0
+  },
+  "missing": {
+    "group_id": 0,
+    "init_id": 0,
+    "run_id": 0,
+    "decision_id": 0,
+    "source_step": 0,
+    "decision_sim_s": 0,
+    "decision_wall_ns": 0,
+    "method": 0,
+    "frame_uid": 0,
+    "exposure_step": 0,
+    "exposure_sim_s": 0,
+    "frame_delivery_step": 0,
+    "frame_method_use_ns": 0,
+    "frame_available": 0,
+    "q1": 0,
+    "q2": 67474,
+    "m3_mask_sha256": 78474,
+    "age_s": 0,
+    "wall_causal_verified": 67474,
+    "sample_id": 40,
+    "tactile_sample_step": 40,
+    "tactile_delivery_step": 40,
+    "tactile_use_ns": 40,
+    "tactile_usable": 0,
+    "tactile_nonzero": 0
+  },
+  "supervision_by_decision": {
+    "none": 146906,
+    "right_only": 1730
+  },
+  "separate_score_rows": 8924,
+  "join_keys": [
+    "run_id+decision_id+method",
+    "run_id+source_step",
+    "frame_uid+method",
+    "sample_id"
+  ],
+  "group_split": "all three physical groups previously seen; keep both methods/derivatives in same assignment",
+  "source_identity": {
+    "observations/advisory_only.csv.gz": "d63838b5a4916175ebdbb14617f2f50eba2680d3396cbcdbb32ff096b440f94a",
+    "observations/decision_visual_refs.csv.gz": "6d8152484c6ec8931c766b6d97aafcaf0c42cb3ae7481dbec0adcb873cd203d6",
+    "observations/decisions.csv.gz": "dbc5b3cbdc18f403c19141986ca713b7ea52875c035edb6a291dce8733302fe0",
+    "observations/exposures.csv.gz": "7ead7b64459085388a71d03fdcc206429285fcf28264834ee2d21348d19ba8fe",
+    "observations/historical_stop_events.csv.gz": "c16d0b38914173c8006f448b449176dae49cadf30a891ed46b16e07c49f8d450",
+    "observations/robot_feedback.csv.gz": "af44ff27ffc054405112aa2b92d6945635f65d93aae0ab28f46c23d11d5598c9",
+    "observations/tactile.csv.gz": "b7156129db0aec8ebd6a7b1796adbba050e592730cbd616f4ae6c15de19dae3c",
+    "observations/visual_quality.csv.gz": "51bca61b32de2e8690d4bddfe3fe061099f874d4e9de434986a23f8e16b3252f",
+    "independent_evaluation_only/contact_by_step.csv.gz": "1e72104ebe6f538d05caae5f1fa6ecb7dbdc0c103a4415a566de274795cfedd1",
+    "independent_evaluation_only/visual_scores.csv.gz": "eac2d0aa1be6aa57806ac85769fff4521bea8cd14e978ff652a6c012b9a9b36d",
+    "grouped_rollouts.json": "d12c1f59c4dec61d51783a32bc3914b68003d5027dd4d88ff3f85ac476018a9f",
+    "method_field_audit.json": "b6898b564f2fc3032b8f09103c09d3ce35e8c15a35ed568e19a8e264edb2ef69",
+    "missing_and_join_audit.json": "273436f62833c226f7528be153218900ce1854759e4150664d9872fc686abdf4",
+    "source_files.json": "5e0416cb7d019bcc2b3f97f456bc24a08fee084938be67c33473c1dfedf37efb",
+    "supplementary_source_files.json": "a5198dbb55a787393d8978ac47930d4020d6e2ebf79c927df3fb9d4b2e82acf6"
+  },
+  "derived_observations_sha256": "51c41dd6c7924a32ec0b9060942d3d0e85f41b2af894ab6239acb8115100bdcd",
+  "methods": "M0-M6 and C0-C4 proposals: see method_field_audit.json; formal HOLD",
+  "clocks": "compare monotonic nanoseconds within a rollout; no interpolation",
+  "new_exposures": 0,
+  "new_trials": 0
+}

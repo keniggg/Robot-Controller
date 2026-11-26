@@ -1,0 +1,48 @@
+{
+  "number": 2,
+  "title": "一次性预算何时用尽",
+  "caption": "替身最多调用一次。独立原生预算在全部阶段为零。",
+  "input_sha256": {
+    "tests/runtime_normal/ledger/by_trial/NORMAL/events.jsonl": "d1e6970c61e9bbd6f74fb31e53a8676c4171ce6a2e401e031a30d50d920f8786",
+    "tests/runtime_normal/ledger/by_trial/NORMAL/CONSUMED.json": "5ba0bf773445d22bcf7e0f38096842d9bba4698d3e6fa6c6de03d967c0da5c79",
+    "tests/runtime_normal/ledger/by_trial/NORMAL/final.json": "5637b1a9afcaf72e69ab2a265982868f563589d00f3a323b6a2908c9c800dcaf",
+    "admission/STEP_BUDGET_RECEIPT.json": "f00855e71b8d61fdf1ebad93e6b6c1417c91e80e5326d094b0275fbff1fc2986"
+  },
+  "labels": [
+    "起点",
+    "状态锁定",
+    "凭据消费",
+    "预算占用",
+    "替身返回",
+    "持有锁存",
+    "退出"
+  ],
+  "substitute_available": [
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0
+  ],
+  "native_budget": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "annotations": [
+    [
+      3,
+      "调用前已耗尽"
+    ],
+    [
+      6,
+      "无自动补步"
+    ]
+  ]
+}

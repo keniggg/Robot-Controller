@@ -1,0 +1,8 @@
+{
+  "stage": "inflight_986",
+  "manifest_pin": "798a241ced135fc3a4b2f73ca87ab2b2c84d28033a5e164e8cf7ce9777ef8f82",
+  "start_utc": "2026-11-25T05:07:14.298512+00:00",
+  "fixture": true,
+  "motion_permission": false,
+  "real_model_calls": 0
+}

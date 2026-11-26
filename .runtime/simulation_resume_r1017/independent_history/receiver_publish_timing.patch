@@ -1,0 +1,288 @@
+--- receiver.py
++++ receiver_publish_timing.py
+@@ -1,4 +1,4 @@
+-"""One finite native-render session for the sealed R1657 historical states."""
++"""Independent R1657 history receiver with Ubuntu-only publication timing."""
+ import argparse
+ import base64
+ import inspect
+@@ -9,6 +9,7 @@
+ import struct
+ import subprocess
+ import sys
++from textwrap import dedent
+ import time
+ import uuid
+ 
+@@ -16,7 +17,8 @@
+ from simulation_validation.evidence import checked_path, reference, write_new
+ from simulation_validation.gpu_session_service import ROOT, launch, unit_info
+ from simulation_validation.isolation import WORKSPACE, _storage, run_isolated
+-from simulation_validation.render_wire_v2 import validate_renderer
++from simulation_validation import render_spool
++from simulation_validation.render_wire_v2 import identity, validate_renderer
+ 
+ 
+ HOST = '192.168.26.129'
+@@ -27,10 +29,20 @@
+ SOURCE_HASH = 'fbac8efa3720e72bac416aabe4a2299cb35c0f3118694b043d819d676b8198a8'
+ INPUT_HASH = 'f2067b610129e4e64d507ec12d64f88aa5cdc72e97568dbbb3b5671af46c2bfe'
+ BROKER_HASH = '8b20fc18a93641208e5f04fbd6893d9ce32acaf458d1223378ce8ac147fcdd3e'
++SPOOL_HASH = 'ba5dcba726d5c2aa589c25c503e1a2113d9b4922c1ec17d7fa16ac5e0682f449'
++CHANNEL_HASH = 'b5b2388de088fd3e775fc702f49cbb615d92074121959b65069ce63a6834ed22'
+ REVIEW_KIT_HASH = '764cabefdc37172dcda986a6486718f86a7228ccec3ad48944ea4cb3d3c610bc'
+ ACCESS = ROOT / 'access/access.json'
+ CAMPAIGN = ROOT.parent / 'simulation_supplement_completion_20261109T041430Z'
+ UNIT = 'simulation-render-history-r1671.service'
++PUBLISH_POINTS = (
++    'json_serialize_begin_ns', 'json_serialize_end_ns', 'temp_write_begin_ns',
++    'temp_write_return_ns', 'temp_close_complete_ns', 'replace_begin_ns', 'replace_return_ns',
++    'temp_flush_begin_ns', 'temp_flush_return_ns', 'temp_fsync_begin_ns', 'temp_fsync_return_ns',
++)
++CONSUMER_POINTS = ('capture_begin_ns', 'consumer_read_begin_ns', 'consumer_read_return_ns',
++                   'consumer_validate_complete_ns')
++FRAME_KEY = ('session_id', 'frame_index', 'sequence', 'stamp_ns')
+ 
+ 
+ def read(path):
+@@ -45,6 +57,161 @@
+ def control():
+     require(read(CAMPAIGN / 'checkpoint/PAUSED.json')['user_paused'] is False,
+             'user pause is active')
++
++
++def response_publisher(original, samples):
++    """Time the original transient publish sequence only for the RGB-D response."""
++    def publish(path, reply):
++        path = Path(path)
++        if path.name != 'response.json':
++            return original(path, reply)
++        points = dict.fromkeys(PUBLISH_POINTS)
++        samples.append(dict(identity(reply), pixels_sha256=reply['pixels_sha256'], points=points))
++        temporary = path.with_name('.'+path.name+'.'+uuid.uuid4().hex)
++        try:
++            with temporary.open('xb') as stream:
++                points['json_serialize_begin_ns'] = time.monotonic_ns()
++                payload = render_spool.dumps(reply)
++                points['json_serialize_end_ns'] = time.monotonic_ns()
++                payload += b'\n'
++                points['temp_write_begin_ns'] = time.monotonic_ns()
++                stream.write(payload)
++                points['temp_write_return_ns'] = time.monotonic_ns()
++                del payload
++            points['temp_close_complete_ns'] = time.monotonic_ns()
++            points['replace_begin_ns'] = time.monotonic_ns()
++            temporary.replace(path)
++            points['replace_return_ns'] = time.monotonic_ns()
++        finally:
++            if temporary.exists():
++                temporary.unlink()
++
++    return publish
++
++
++def timing_clock():
++    try:
++        return dict(name='CLOCK_MONOTONIC', unit='ns',
++                    boot_id=Path('/proc/sys/kernel/random/boot_id').read_text().strip(),
++                    time_namespace=os.readlink('/proc/self/ns/time'))
++    except OSError:
++        return None
++
++
++def save_samples(path, samples):
++    """Defer diag I/O until the measured stream or last result ACK has ended."""
++    try:
++        if not path.exists():
++            render_spool.publish(path, dict(schema=1, clock=timing_clock(), frames=samples))
++    except OSError:
++        # A missing diagnostic file never changes a renderer ACK or result.
++        pass
++
++
++def install_consumer_timing(samples):
++    from simulation_validation import render_channel
++
++    checked_path(dict(path=render_channel.__file__, sha256=CHANNEL_HASH))
++    capture = inspect.getsource(render_channel.RemoteRenderer.capture)
++    read_call = "                    response_raw = (path/'response.json').read_bytes()\n"
++    receipt_written = "                    self.count += 1\n"
++    require(capture.count(read_call) == capture.count(receipt_written) == 1,
++            'frozen consumer timing sites differ')
++    capture = capture.replace(read_call,
++        "                    response_path = path/'response.json'\n"
++        '                    response_read_begin_ns = time.monotonic_ns()\n'
++        '                    response_raw = response_path.read_bytes()\n'
++        '                    response_read_return_ns = time.monotonic_ns()\n')
++    capture = capture.replace(receipt_written,
++        '                    record_response_read(job, reply, began, response_read_begin_ns,\n'
++        '                                         response_read_return_ns, received)\n' + receipt_written)
++
++    def record_response_read(job, reply, began, read_start, read_return, received):
++        samples.append(dict(identity(job), pixels_sha256=reply['pixels_sha256'], points=dict(
++            capture_begin_ns=began, consumer_read_begin_ns=read_start, consumer_read_return_ns=read_return,
++            consumer_validate_complete_ns=received)))
++
++    # Compile the SHA-bound function in this private child only. Keep module
++    # globals shared so its original dependencies and runtime guards still apply.
++    render_channel.record_response_read = record_response_read
++    namespace = {}
++    exec(compile(dedent(capture), str(Path(__file__).resolve()), 'exec'), vars(render_channel), namespace)
++    render_channel.RemoteRenderer.capture = namespace['capture']
++
++
++def history(out):
++    from simulation_validation import render_history
++
++    session_path = out / 'session.json'
++    session = read(session_path)
++    checked_path(session['receiver'])
++    inputs = checked_path(session['historical_inputs'])
++    samples = []
++    install_consumer_timing(samples)
++    original_argv = sys.argv
++    try:
++        sys.argv = [original_argv[0], '--inputs', str(inputs), '--render-session', str(session_path)]
++        render_history.main()
++    finally:
++        sys.argv = original_argv
++        save_samples(Path(os.environ['SIMULATION_VALIDATION_OUTPUT'])/'response_read_timing.json', samples)
++
++
++def timing_index(report):
++    frames = {}
++    for row in report['frames']:
++        key = tuple(row[k] for k in FRAME_KEY)
++        require(key not in frames, 'duplicate diagnostic frame identity')
++        frames[key] = row
++    return frames
++
++
++def join_response_timings(broker, consumer):
++    """Pair by source identity and preserve signed same-host overlap evidence."""
++    before, after = timing_index(broker), timing_index(consumer)
++    same_clock = bool(broker['clock'] and broker['clock'] == consumer['clock'])
++    frames = []
++    for key in sorted(before.keys() | after.keys()):
++        publication, reception = before.get(key), after.get(key)
++        row = dict(publication if publication is not None else reception)
++        row.pop('points')
++        if publication is not None and reception is not None:
++            require(all(reception[k] == row[k] for k in row), 'diagnostic source or pixel identity differs')
++        row.update(dict.fromkeys(PUBLISH_POINTS + CONSUMER_POINTS))
++        for observation in (publication, reception):
++            if observation is not None:
++                row.update(observation['points'])
++        replace_return, read_begin = row['replace_return_ns'], row['consumer_read_begin_ns']
++        gap = read_begin - replace_return if same_clock and None not in (replace_return, read_begin) else None
++        read_return = row['consumer_read_return_ns']
++        row['consumer_read_duration_ns'] = read_return - read_begin if None not in (read_return, read_begin) else None
++        row['replace_return_to_consumer_read_ns'] = gap
++        row['consumer_read_started_before_replace_return'] = None if gap is None else gap < 0
++        frames.append(row)
++    return dict(schema=1, broker_clock=broker['clock'], consumer_clock=consumer['clock'],
++                same_clock=same_clock, matched_frames=len(before.keys() & after.keys()), frames=frames)
++
++
++def collect_response_timings(out, physics, replay_passed):
++    unavailable = dict(clock=None, frames=[])
++    response_paths = (out/'broker/response_publish_timing.json', physics/'response_read_timing.json')
++    report_path = out/'response_timing.json'
++    try:
++        if replay_passed:
++            # This wait is after the isolated consumer has finished. Allow the
++            # already-sent last ACK's handler to drain its diagnostic buffer.
++            deadline = time.monotonic() + 2
++            while not response_paths[0].is_file() and time.monotonic() < deadline:
++                time.sleep(.02)
++        result = join_response_timings(*(read(path) if path.is_file() else unavailable for path in response_paths))
++        result['missing_reports'] = [p.name for p in response_paths if not p.is_file()]
++        render_spool.publish(report_path, result)
++    except (OSError, ValueError, KeyError, TypeError, RuntimeError) as exc:
++        # Keep diagnostic failure independent from the original result check.
++        try:
++            render_spool.publish(report_path, dict(schema=1, diagnostic_error=str(exc)))
++        except OSError:
++            pass
+ 
+ 
+ def verify_states(inputs, previous):
+@@ -70,8 +237,12 @@
+ 
+ 
+ def serve(out):
+-    """Use the reviewed relay with only a listen-port and discovery extension."""
++    """Use the independent relay with a local response-publish timer."""
+     source = checked_path(dict(path=render_broker.__file__, sha256=BROKER_HASH))
++    checked_path(dict(path=render_spool.__file__, sha256=SPOOL_HASH))
++    samples = []
++    timing_path = out/'broker/response_publish_timing.json'
++    render_broker.publish = response_publisher(render_broker.publish, samples)
+     original = inspect.getsource(render_broker.serve)
+     require(original.count('8770') == 3, 'reviewed broker port sites differ')
+     exec(compile(original.replace('8770', str(PORT)), str(source) + ':history-port', 'exec'),
+@@ -89,6 +260,11 @@
+         store, _, access, _, _, stop, _ = args
+ 
+         class HistoryHandler(base):
++            def handle_one_request(self):
++                super().handle_one_request()
++                if getattr(self, 'path', None) == '/result' and store.index == session['max_frames']:
++                    save_samples(timing_path, samples)
++
+             def do_GET(self):
+                 if self.path != '/windows-one-shot.py':
+                     return super().do_GET()
+@@ -104,9 +280,12 @@
+ 
+     render_broker.discovery_session = describe
+     render_broker.handler_type = handler
+-    render_broker.serve(argparse.Namespace(session=out / 'session.json', access=ACCESS,
+-        bundle=CAMPAIGN / 'windows_render_package_r1232/kit', output=out / 'broker',
+-        listen=HOST, http_phase_trace=True))
++    try:
++        render_broker.serve(argparse.Namespace(session=out / 'session.json', access=ACCESS,
++            bundle=CAMPAIGN / 'windows_render_package_r1232/kit', output=out / 'broker',
++            listen=HOST, http_phase_trace=True))
++    finally:
++        save_samples(timing_path, samples)
+ 
+ 
+ def interrupted(*_):
+@@ -160,10 +339,10 @@
+             require(reg['files'] == session['worker_files'], 'registered worker source differs')
+             validate_renderer(reg['renderer'])
+             write_new(out / 'actual_worker.json', dict(registration=reference(reg_path), status=status))
+-            result = run_isolated(physics, manifest, ['-m', 'simulation_validation.render_history',
+-                '--inputs', str(inputs), '--render-session', str(out / 'session.json')],
++            result = run_isolated(physics, manifest, [__file__, 'history', str(out)],
+                 cpus=[4, 5, 6, 7], timeout_sec=REPLAY_WATCHDOG)
+             write_new(out / 'isolation_receipt.json', result)
++            collect_response_timings(out, physics, result['passed'])
+             require(result['passed'], 'zero-step historical renderer failed')
+             history = read(physics / 'history_results.json')
+             require(history['frames'] == COUNT and history['ubuntu_physical_steps'] == 0
+@@ -222,8 +401,13 @@
+     helper = out / 'receiver.py'
+     helper.write_bytes(Path(__file__).read_bytes())
+     (out / 'windows_one_shot.py').write_bytes(launcher)
++    isolated_manifest = read(manifest)
++    isolated_manifest['canonical_source_sha256'][str(helper)] = reference(helper)['sha256']
++    isolated_manifest['response_timing_base_manifest'] = reference(manifest)
++    timed_manifest_path = out / 'source_manifest_with_response_timing.json'
++    write_new(timed_manifest_path, isolated_manifest)
+     session = dict(original, session_id='render-' + uuid.uuid4().hex, lifetime_sec=LIFETIME,
+-        storage_binding=binding, physics_output=str(physics), source_manifest=reference(manifest),
++        storage_binding=binding, physics_output=str(physics), source_manifest=reference(timed_manifest_path),
+         historical_inputs=reference(inputs))
+     session.pop('realtime_measurement_plan')
+     session.update(original_scene_archive=archive, history_launcher=reference(out / 'windows_one_shot.py'),
+@@ -254,7 +438,7 @@
+ 
+ if __name__ == '__main__':
+     parser = argparse.ArgumentParser(description=__doc__)
+-    parser.add_argument('operation', choices=('start', 'supervise', 'serve'))
++    parser.add_argument('operation', choices=('start', 'supervise', 'serve', 'history'))
+     parser.add_argument('output', type=Path)
+     args = parser.parse_args()
+     raise SystemExit(globals()[args.operation](args.output))

@@ -2447,6 +2447,7 @@ void AliciaDDriverNode::send_command_timer_callback(const ros::TimerEvent& event
         const double gripper_stroke_m = gripper_stroke_->load();
         control_reference_msg.position.push_back(
             static_cast<double>(gripper_hw_val) / 1000.0 * gripper_stroke_m);
+        physical_reference_->record_committed_write_locked(wire_msg,control_reference_msg);
         control_reference_pub_.publish(control_reference_msg);
         publish_actuation_status();
     }

@@ -5,12 +5,14 @@ proof. A source-bias model alone is insufficient to create this contract.
 Live typed driver/HW admission is a separate execution requirement.
 """
 from copy import deepcopy
-from dataclasses import dataclass
+from collections import OrderedDict
+from dataclasses import dataclass, fields
 import hashlib
 import io
 import json
 import math
 import re
+import threading
 from types import SimpleNamespace
 
 import numpy as np
@@ -23,6 +25,73 @@ WIRE_POLICY = 'commanded_stop_and_sdk_quantization_support_only_no_raw_tracking_
 
 class PhysicalReferenceError(ValueError):
     pass
+
+
+# Only successful, pure geometry checks of these exact immutable values are
+# retained. This contains no live source, ownership, clock or ARM admission.
+# A small per-process bound also limits retention of trajectory/audit bytes.
+_VALIDATED_CONTRACTS = OrderedDict()
+_VALIDATED_CONTRACTS_LOCK = threading.RLock()
+_VALIDATED_CONTRACT_LIMIT = 8
+
+
+class _UncacheableContract(TypeError):
+    pass
+
+
+def _immutable_validation_value(value):
+    """Preserve types and signed zero; numeric equality is not proof identity."""
+    kind = type(value)
+    if kind is str:
+        return ('str', value)
+    if kind is bytes:
+        return ('bytes', value)
+    if kind is int:
+        return ('int', value)
+    if kind is float and math.isfinite(value):
+        return ('float', value.hex())
+    if kind is np.float64 and math.isfinite(value):
+        return ('numpy.float64', value.tobytes())
+    if kind is tuple:
+        return ('tuple', tuple(_immutable_validation_value(item) for item in value))
+    if kind is SourceBiasModel:
+        return ('SourceBiasModel', tuple((field.name,
+            _immutable_validation_value(getattr(value, field.name)))
+            for field in fields(SourceBiasModel)))
+    # Noncanonical values retain the original full-validation path. Cache
+    # eligibility does not extend or narrow the validator's accepted inputs.
+    raise _UncacheableContract()
+
+
+def _contract_validation_key(contract):
+    validate_source_bias_model(contract.following_model)
+    try:
+        return tuple((field.name,
+            _immutable_validation_value(getattr(contract, field.name)))
+            for field in fields(DualReferenceContract))
+    except _UncacheableContract:
+        return None
+
+
+def _remember_validated_contract(contract):
+    key = _contract_validation_key(contract)
+    if key is not None:
+        with _VALIDATED_CONTRACTS_LOCK:
+            _VALIDATED_CONTRACTS[key] = None
+            _VALIDATED_CONTRACTS.move_to_end(key)
+            while len(_VALIDATED_CONTRACTS) > _VALIDATED_CONTRACT_LIMIT:
+                _VALIDATED_CONTRACTS.popitem(last=False)
+
+
+def _already_validated_contract(contract):
+    key = _contract_validation_key(contract)
+    if key is None:
+        return False
+    with _VALIDATED_CONTRACTS_LOCK:
+        if key not in _VALIDATED_CONTRACTS:
+            return False
+        _VALIDATED_CONTRACTS.move_to_end(key)
+        return True
 
 
 def message_bytes(message):
@@ -352,13 +421,15 @@ def bind_dual_reference(wire_plan, physical_plan, wire_audit, physical_audit, *,
         raise PhysicalReferenceError('PHYSICAL_DUAL_CONTEXT_MISMATCH')
     if kind == 'closed_lift' and wire_audit['body_geometry_snapshot'] != physical_audit['body_geometry_snapshot']:
         raise PhysicalReferenceError('PHYSICAL_LIFT_BODY_CONTEXT_MISMATCH')
-    return DualReferenceContract(following_model=model,
+    contract = DualReferenceContract(following_model=model,
         wire_robot_bytes=message_bytes(wire_plan), physical_robot_bytes=message_bytes(physical_plan),
         wire_audit_json=_json(wire_audit), physical_audit_json=_json(physical_audit),
         wire_reference=_reference(wire_reference), physical_reference=_reference(physical_reference),
         wire_trajectory_sha256=message_sha256(wire_plan.joint_trajectory),
         physical_trajectory_sha256=message_sha256(physical_plan.joint_trajectory),
         plan_sha256=wire_audit['scene_sha256'], proof_kind=kind)
+    _remember_validated_contract(contract)
+    return contract
 
 
 def validate_dual_reference(contract, wire_plan=None, physical_plan=None):
@@ -375,6 +446,8 @@ def validate_dual_reference(contract, wire_plan=None, physical_plan=None):
     if (message_bytes(wire) != contract.wire_robot_bytes
             or message_bytes(physical) != contract.physical_robot_bytes):
         raise PhysicalReferenceError('PHYSICAL_PROOF_TRAJECTORY_CHANGED')
+    if _already_validated_contract(contract):
+        return contract
     rebuilt = bind_dual_reference(wire, physical, json.loads(contract.wire_audit_json),
         json.loads(contract.physical_audit_json), following_model=contract.following_model,
         wire_reference=_ref_object(contract.wire_reference),

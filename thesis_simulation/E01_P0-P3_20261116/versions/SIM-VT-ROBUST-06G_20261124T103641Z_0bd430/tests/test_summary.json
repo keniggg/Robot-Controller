@@ -1,0 +1,61 @@
+{
+  "groups": [
+    {
+      "kind": "historical",
+      "label": "06F 数值与集合断言",
+      "passed": 20,
+      "total": 20,
+      "source": "tests/historical_replay.json",
+      "sha256": "ccbfc1cb4bb5a7b5997e8c0a3f962d1ed96595510b7b3c32e9b1edc4b81f4bfc"
+    },
+    {
+      "kind": "historical",
+      "label": "06F 封存软件结果回放",
+      "passed": 25,
+      "total": 25,
+      "source": "tests/historical_replay.json",
+      "sha256": "ccbfc1cb4bb5a7b5997e8c0a3f962d1ed96595510b7b3c32e9b1edc4b81f4bfc"
+    },
+    {
+      "kind": "new",
+      "label": "06G 事务与故障注入",
+      "passed": 55,
+      "total": 55,
+      "source": "tests/runtime_results.json",
+      "sha256": "8da2d0a68d3d31b4f09cba28ef59ce8c82de8d45db55c24c1de437a47443b477"
+    },
+    {
+      "kind": "new",
+      "label": "06G 独立审计与 STOP/HOLD",
+      "passed": 79,
+      "total": 79,
+      "source": "tests/observer_results.json",
+      "sha256": "a0501abde6ea43df7020a84fac35fcb2c6c0895dec73a1e2248a40a1110a3ff2"
+    },
+    {
+      "kind": "new",
+      "label": "06G 父进程看门狗",
+      "passed": 9,
+      "total": 9,
+      "source": "tests/parent_watch_results.json",
+      "sha256": "5ea1aa406af8a7160188f4c050063f8f7aed4991bac0fb64132e84535e44f99d"
+    },
+    {
+      "kind": "new",
+      "label": "06G C++ 单步锁",
+      "passed": 10,
+      "total": 10,
+      "source": "one_shot_executor/native/lock_fixture_receipt.json",
+      "sha256": "24dde1e05d61ff3e97a8d22f8afb04c42f5a03dcc55126e75d024cf82105cf7e"
+    }
+  ],
+  "passed_new": 153,
+  "distinct_new_test_cases": 153,
+  "historical": 45,
+  "required_P5_covered": 25,
+  "required_P5_total": 25,
+  "coverage_definition": "cases and specified obligations; no statement on line/branch coverage, physical independence or braking",
+  "development_runs_in_denominator": 0,
+  "physical_trials": 0,
+  "native_mj_step_calls": 0
+}

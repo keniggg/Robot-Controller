@@ -1,0 +1,28 @@
+{
+  "CHAT_REVIEW": {
+    "file": "CHAT_REVIEW_SIM-VT-ROBUST-01_20261122T120214Z_b6197c.zip",
+    "bytes": 778402,
+    "sha256": "6b09a11f9b9e0adbd126933d16f0eb4603b16dae19ea05dfe7cbcfcdc5cf4df0",
+    "verified_member_count_including_manifest": 48,
+    "verified_payload_files": 47,
+    "manifest_file": "文件清单.csv",
+    "manifest_sha256": "857d751136686cf39a4d53c287509b44fedf4647c0a3e1c78c8a8f0c5a75226c",
+    "payload_bytes": 1009091,
+    "source_readback_verified": true,
+    "independent_extraction": true,
+    "all_extracted_payloads_match_source": true
+  },
+  "Windows_手动交接": {
+    "file": "Windows_手动交接_SIM-VT-ROBUST-01_20261122T120214Z_b6197c.zip",
+    "bytes": 137912095,
+    "sha256": "62a9efaf8bd8101d76e83930d81afb9e7307bfab27a9bfe646d586a8fbe3c064",
+    "verified_member_count_including_manifest": 703,
+    "verified_payload_files": 702,
+    "manifest_file": "文件清单.csv",
+    "manifest_sha256": "d78e9914af1abf7c393ab435e5ea486658257b3db4d9e5c6c68430c8b6ab9cc2",
+    "payload_bytes": 339443731,
+    "source_readback_verified": true,
+    "independent_extraction": true,
+    "all_extracted_payloads_match_source": true
+  }
+}

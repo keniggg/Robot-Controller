@@ -1,0 +1,107 @@
+--- 
++++ 
+@@ -24,6 +24,8 @@
+ #include <chrono>
+ #include <memory>
+ #include <fcl/config.h>
++#include <moveit/collision_detection_fcl/collision_common.h>
++#include <fcl/narrowphase/distance.h>
+ #include <moveit/version.h>
+ #include <openssl/sha.h>
+ #include <sys/prctl.h>
+@@ -352,30 +354,77 @@
+     else if(operation=="inspect_archived_or_counterfactual_states"){
+       // Output only: arbitrary observed/counterfactual state. This operation provides no plan/authorization.
+       const auto& rows=input.get_child("states");require(rows.size() && rows.size()<=2000,"invalid diagnostic batch count");
+-      const bool detailed=input.get<bool>("detailed",false);
++
++      require(!input.get_child_optional("carton_pose"),"scene pose is frozen for endpoint inspection");
++      const bool detailed=input.get<bool>("detailed",true);
++      const bool include_worst=input.get<bool>("include_global",true);
++      std::vector<std::string> fingers={"Link7","Link8"};
++      const std::vector<std::string> objects={"carton_work_support","diagnostic_target"};
++      std::map<std::string,collision_detection::FCLGeometryConstPtr> native_geo;
++      for(const auto& name:fingers){
++        const auto* link=model->getLinkModel(name);require(link && link->getShapes().size()==1,"single original finger mesh");
++        native_geo[name]=collision_detection::createCollisionGeometry(link->getShapes()[0],link,0);
++      }
++      for(const auto& name:objects){
++        auto obj=scene.getWorld()->getObject(name);require(obj && obj->shapes_.size()==1,"single world shape");
++        native_geo[name]=collision_detection::createCollisionGeometry(obj->shapes_[0],obj.get());
++      }
+       ptree results;
+       moveit::core::RobotState probe(state);
+       for(const auto& x:rows){
+         auto q=values(x.second,8);std::vector<double> arm(q.begin(),q.begin()+6);
+         probe.setJointGroupPositions(group,arm);probe.setVariablePosition(left,q[6]);probe.setVariablePosition(right,q[7]);probe.update();
+-        require(probe.getVariablePosition(left)==q[6] && probe.getVariablePosition(right)==q[7],"two finger readback mismatch");
+-        ptree row;row.put("bounds",probe.satisfiesBounds(0.));row.add_child("q8_readback",numbers(q.data(),q.size()));
+-        collision_detection::CollisionRequest req;req.contacts=true;req.max_contacts=40;req.max_contacts_per_pair=4;
++        std::vector<double> actual;for(const auto& n:names)actual.push_back(probe.getVariablePosition(n));
++        require(actual==q,"native q8 readback mismatch");
++        ptree row;row.put("bounds",probe.satisfiesBounds(0.));row.add_child("q8_readback",numbers(actual.data(),8));
++        collision_detection::CollisionRequest req;req.contacts=true;req.max_contacts=10000;req.max_contacts_per_pair=32;
+         collision_detection::CollisionResult hits;scene.checkCollision(req,hits,probe,acm);
+-        row.put("collision",hits.collision);ptree pairs;
+-        for(const auto& v:hits.contacts){ptree p;p.put("a",v.first.first);p.put("b",v.first.second);
+-          double d=0;for(const auto& h:v.second)d=std::max(d,h.depth);p.put("depth",d);pairs.push_back({"",p});}
+-        row.add_child("contacts",pairs);
+-        if(!hits.collision){
+-          collision_detection::DistanceRequest reqd;reqd.acm=&acm;reqd.type=detailed ? collision_detection::DistanceRequestTypes::SINGLE : collision_detection::DistanceRequestTypes::GLOBAL;
+-          collision_detection::DistanceResult w,s;scene.getCollisionEnv()->distanceRobot(reqd,w,probe);scene.getCollisionEnvUnpadded()->distanceSelf(reqd,s,probe);
+-          row.put("world",w.minimum_distance.distance);row.put("self",s.minimum_distance.distance);
+-          row.put("world_a",w.minimum_distance.link_names[0]);row.put("world_b",w.minimum_distance.link_names[1]);
+-          if(detailed)for(const auto& pair:w.distances){for(const auto& dist:pair.second){
+-            auto a=dist.link_names[0],b=dist.link_names[1];
+-            if((a=="Link8" && b=="diagnostic_target")||(b=="Link8"&&a=="diagnostic_target")) row.put("link8_carton",dist.distance);
+-          }}
+-        }results.push_back({"",row});
++        row.put("collision",hits.collision);ptree contacts;std::map<std::pair<std::string,std::string>,double> depth;
++        double world_pen=-1,self_pen=-1;std::pair<std::string,std::string> world_key,self_key;
++        for(const auto& v:hits.contacts){
++          auto labels=v.first;double dep=0;for(const auto& h:v.second)dep=std::max(dep,h.depth);
++          ptree p;p.put("a",labels.first);p.put("b",labels.second);p.put("depth",dep);p.put("n",v.second.size());contacts.push_back({"",p});
++          depth[labels]=dep;depth[{labels.second,labels.first}]=dep;
++          if(world.count(labels.first)||world.count(labels.second)){if(dep>world_pen){world_pen=dep;world_key=labels;}}
++          else if(dep>self_pen){self_pen=dep;self_key=labels;}
++        }
++        row.add_child("contacts",contacts);
++        if(include_worst){
++          for(bool is_world:{true,false}){
++            std::string lab=is_world?"world":"self";double pen=is_world?world_pen:self_pen;
++            if(pen>=0){auto k=is_world?world_key:self_key;row.put(lab,-pen);row.put(lab+"_a",k.first);row.put(lab+"_b",k.second);}
++            else {
++              collision_detection::DistanceRequest rq;rq.acm=&acm;rq.type=collision_detection::DistanceRequestTypes::GLOBAL;
++              collision_detection::DistanceResult res;
++              if(is_world)scene.getCollisionEnv()->distanceRobot(rq,res,probe);
++              else scene.getCollisionEnvUnpadded()->distanceSelf(rq,res,probe);
++              require(res.minimum_distance.distance>=0,"missing native contact for nonpositive global distance");
++              row.put(lab,res.minimum_distance.distance);row.put(lab+"_a",res.minimum_distance.link_names[0]);row.put(lab+"_b",res.minimum_distance.link_names[1]);
++            }
++          }
++        }
++        if(detailed){
++          ptree distances;
++          for(auto& l:fingers)for(auto& obj:objects){
++            collision_detection::AllowedCollision::Type allowed;
++            require(!acm.getAllowedCollision(l,obj,allowed)||allowed==collision_detection::AllowedCollision::NEVER,"selected pair excluded");
++            const std::string k=l+(obj=="carton_work_support"?"_table":"_carton");
++            auto it=depth.find({l,obj});
++            if(it!=depth.end()) distances.put(k,-it->second);
++            else {
++              auto wobj=scene.getWorld()->getObject(obj);
++              fcl::Transform3d robot,object;
++              collision_detection::transform2fcl(probe.getCollisionBodyTransform(l,0),robot);
++              collision_detection::transform2fcl(wobj->shape_poses_[0],object);
++              fcl::DistanceRequestd request(false,false);fcl::DistanceResultd res;
++              double dist=fcl::distance(native_geo[l]->collision_geometry_.get(),robot,native_geo[obj]->collision_geometry_.get(),object,request,res);
++              require(std::isfinite(dist)&&dist>=0,"positive direct FCL pair distance unresolved");
++              distances.put(k,dist);
++            }
++          }
++          row.add_child("pairs",distances);
++        }
++        results.push_back({"",row});
+       }
+       out.put("diagnostic_only",true);out.put("planning_permission",false);out.add_child("rows",results);
+     }

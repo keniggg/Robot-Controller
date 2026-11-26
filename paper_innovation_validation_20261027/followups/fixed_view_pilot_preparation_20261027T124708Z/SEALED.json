@@ -1,0 +1,17 @@
+{
+  "schema": "fixed_view_preparation_seal_v1",
+  "utc": "2026-10-27T13:22:03.281596+00:00",
+  "manifest_sha256": "c63b0cbb27844d74f09c6993a86881cdb1d0f897729d85620c6a80f6051957d0",
+  "manifest_listed_files": 1029,
+  "persistent_new_files": 1032,
+  "source_manifest_sha256": "71742ee6d5a39ec12057349225d38e6026f693c256f810a978199943876ad430",
+  "source_files": 40,
+  "old_research_files_unchanged": 2424,
+  "real_enabled": false,
+  "confirmation": "pending",
+  "thirty_plus_150_status": "pending",
+  "final_unique_offline_tests": 102,
+  "final_cli_probes": 5,
+  "all_new_writes_within": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z",
+  "future_work_requires_new_followup": true
+}

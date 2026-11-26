@@ -1,0 +1,129 @@
+{
+  "scenario": "CONTACT_COOBS_01",
+  "source_sha256": "ebfd21f0bb9df641f6f8080820014ed422e071406f9585381ac15d101138290f",
+  "model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+  "source_step": 228,
+  "source_time_s": 0.45600000000000035,
+  "candidate_protocol_sha256": "ceb5ba58e84112ac947a1744b35da248a5eb646a2044843a1b8a1b503db21711",
+  "candidate_geometry_sha256": "b66caaca56d85231e590e56c4df5fa86868ea0d926bd3fbd02cca230a16f586a",
+  "historical_source_sha256": "e99f98f1911c9c1436398086e52689ca6715ea95cfd7810bc13f6f8665da4cf7",
+  "native_binary_sha256": "bae3dffaf58710f327dbd8eaf08c30824e85f166c53b6103328c6b3c31bfd3dc",
+  "physics_steps": 0,
+  "control_writes": 0,
+  "hardware_connected": false,
+  "selection_did_not_use_inference": true,
+  "selected_candidate": "C01",
+  "candidate_dispositions": [
+    {
+      "id": "C01",
+      "status": "PASS",
+      "reference_sha256": "147823affe49e76ddf7ac1a03e36c395c71a4152cb1b916ca2a48e601fb00f24",
+      "discrete_checks": 32986
+    },
+    {
+      "id": "C02",
+      "status": "NOT_SELECTED",
+      "reason": "Earlier candidate qualified by frozen ranking"
+    }
+  ],
+  "phase_intervals": {
+    "initial_observe": {
+      "start_step": 0,
+      "end_exclusive_step": 100,
+      "scaled_duration_s": 0.2
+    },
+    "bridge": {
+      "start_step": 100,
+      "end_exclusive_step": 350,
+      "unscaled_duration_s": 0.5,
+      "scaled_duration_s": 0.5,
+      "time_scale": 1.0
+    },
+    "outbound": {
+      "start_step": 350,
+      "end_exclusive_step": 32650,
+      "unscaled_duration_s": 36.676197501999994,
+      "scaled_duration_s": 64.6,
+      "time_scale": 1.7613603481243465
+    },
+    "terminal_hold": {
+      "start_step": 32650,
+      "end_exclusive_step": 32985,
+      "scaled_duration_s": 0.67
+    }
+  },
+  "planned_steps": 32985,
+  "target_arm_rad": [
+    -1.8620476065466467,
+    -0.7155841313736523,
+    1.1558883356860161,
+    0.0048169549607490975,
+    -1.080892927512332,
+    1.011317480570731
+  ],
+  "closure_probe": {
+    "status": "PASS",
+    "id": "C01",
+    "high_arm_rad": [
+      -1.8620560790613008,
+      -0.6602720404740067,
+      1.1780053005761593,
+      0.005171954620757767,
+      -1.1583184922458762,
+      1.0105026277656064
+    ],
+    "grasp_arm_rad": [
+      -1.8620476065466467,
+      -0.7155841313736523,
+      1.1558883356860161,
+      0.0048169549607490975,
+      -1.080892927512332,
+      1.011317480570731
+    ],
+    "origin": "Exact historically archived commanded grasp",
+    "reused_as_candidate_only": true,
+    "first_intended_static_solver_contact": {
+      "gap_coordinate_m": 0.03064999999999945,
+      "finger_target_contacts": [
+        {
+          "geom_pair": [
+            21,
+            20
+          ],
+          "finger": "right",
+          "midpoint_body": [
+            0.005892375455076482,
+            -0.0009708145640456682,
+            -0.0004923101862112693
+          ],
+          "finger_point_body": [
+            0.005892759279734487,
+            -0.0009703229744055577,
+            -0.0005011994617147849
+          ],
+          "normal_body": [
+            0.043072511321805104,
+            0.055165815684956626,
+            -0.9975477389820736
+          ],
+          "dist_m": -1.7822255830257433e-05,
+          "force_n": 0.07583839567527693,
+          "efc_address": 1
+        }
+      ],
+      "other_geom_pairs": []
+    },
+    "open_finger_target_distances_m": [
+      0.008015976344442843,
+      0.005079080323114771
+    ],
+    "open_and_transit_fcl_required": true,
+    "geometry_probe": {
+      "path": "evidence/approach/candidate_static_probe.json",
+      "sha256": "222ec9e7648da887cb210e0c423e4f2d19d4f073b327f158e57f5f9d899fe7be"
+    },
+    "scope": "Static contact eligibility; actual arrival and force are not forecast by zero-step exact-reference sampling"
+  },
+  "retimed_duration_s": 65.97,
+  "used_for_online_vision": false
+}

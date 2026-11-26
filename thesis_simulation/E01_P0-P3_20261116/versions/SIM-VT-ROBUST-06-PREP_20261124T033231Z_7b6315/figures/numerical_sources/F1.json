@@ -1,0 +1,90 @@
+{
+  "data": {
+    "nodes": [
+      [
+        0.14,
+        0.75,
+        "六轴轨迹缓存"
+      ],
+      [
+        0.14,
+        0.27,
+        "双指闭合曲线"
+      ],
+      [
+        0.48,
+        0.51,
+        "单一八路参考所有者\n索引、代次、停止锁存"
+      ],
+      [
+        0.84,
+        0.75,
+        "八路冻结参考\n软件日志"
+      ],
+      [
+        0.84,
+        0.27,
+        "状态反馈与测量\n轴序、身份、时钟"
+      ]
+    ],
+    "links": [
+      [
+        [
+          0.24,
+          0.74
+        ],
+        [
+          0.36,
+          0.56
+        ]
+      ],
+      [
+        [
+          0.24,
+          0.28
+        ],
+        [
+          0.36,
+          0.45
+        ]
+      ],
+      [
+        [
+          0.6,
+          0.56
+        ],
+        [
+          0.72,
+          0.74
+        ]
+      ],
+      [
+        [
+          0.6,
+          0.45
+        ],
+        [
+          0.72,
+          0.28
+        ]
+      ]
+    ],
+    "axis_order": [
+      "Joint1",
+      "Joint2",
+      "Joint3",
+      "Joint4",
+      "Joint5",
+      "Joint6",
+      "left_finger",
+      "right_finger"
+    ],
+    "observed_reference_owner": "eight_axis_software_owner"
+  },
+  "parents": {
+    "source/stop_owner.py": "6c75fed297597d0ba307e76c5c40b5d9d16a617165af1af5aea14c467b3f9542",
+    "source/stop_owner_adapter.py": "6719cf3390407d3678fffed3fe536593e9e9908e934ae8c35445e48feb8ec56a",
+    "source/measurement.py": "6472931e64f6f6bc43bbcce69205f3a6d99214fcd42923dc5a513599f0c2c5f3",
+    "owner_audit/events.jsonl": "8b153657b3642194548c975655a532b6eb1cca1c8fe6c9c6716d5701b37f7a9a"
+  }
+}

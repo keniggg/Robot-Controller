@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "reference_sha256": "a9ea47ddf345f25a30705c15283221d96a8434e398e85a6a27dc2e0324f3e99f",
+  "source_sha256": "ebfd21f0bb9df641f6f8080820014ed422e071406f9585381ac15d101138290f",
+  "model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+  "source_step": 228,
+  "source_time_s": 0.45600000000000035,
+  "checked_reference_count": 860,
+  "original_native_planned": true,
+  "original_native_retimed": true,
+  "post_transition_dense_fcl_pass": true,
+  "all_reference_fcl_valid": true,
+  "chosen_candidate": "candidate_01",
+  "native_trajectory_duration_s": 0.666666667,
+  "path_sha256": "17a6d3489a6bf07bd5c804c01fd0d0883d0f82a756d27eb0f512a3e27e24239d",
+  "reference_camera_fk_sha256": "8802afadb322dbb5199851e9459efcf6c2b41949251824b3a88b841df49efab5",
+  "native_binary_sha256": "46bd377e487f1d5da8cdf049d9c57cd930db838e21a96952bb1625c195e704fe",
+  "native_kinematics": "original KDL initialized and original MoveIt RobotState FK; preset joint-space yaw target",
+  "motion_scope": "single bounded non-contact research component; discrete FCL, not CCD",
+  "observed_finger_positions_held_in_fcl_m": [
+    -0.024999533422128625,
+    0.02500045704747647
+  ],
+  "original_signed_finger_command_fixed_m": [
+    -0.025,
+    0.025
+  ],
+  "min_world_distance_m": 0.07759102631752837,
+  "min_self_distance_m": 0.11116842294877818,
+  "native_request_sha256": "95eb968ba867278907fd5af51c912bb07300a0d338dd6547f230cbc4be1d4ded",
+  "native_result_sha256": "91dde8d4433e922eacc96c8f2c7a42dd39447047e62e16fbc162bf92a8970786",
+  "plan_result_sha256": "f89fa031d0c541d9da07cc754266d72c7ee57e4b445709f74fd6ce5137b83cbb",
+  "const_target_world_from_source": true,
+  "hardware_connected": false,
+  "physical_steps": 0
+}

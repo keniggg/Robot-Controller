@@ -1,0 +1,514 @@
+--- PILOT01/observation_pilot_vision.py
++++ PILOT02/observation_pilot_vision.py
+@@ -8,10 +8,16 @@
+ from pathlib import Path
+ import sys
+ import time
++import traceback
+ 
+ 
+ CLOCK = 'CLOCK_MONOTONIC in the single isolated process'
+ PREVIEW_ID = 'OBS-PILOT-01_start_preview'
++NORMAL_DETECTOR_RETURNS = frozenset(('no_detection','qualified_anchor','accepted_mask_quality_failed'))
++CACHE_PATHS = {
++    'YOLO_CONFIG_DIR':'ultralytics','TORCH_HOME':'torch',
++    'MPLCONFIGDIR':'matplotlib','XDG_CACHE_HOME':'cache',
++}
+ 
+ 
+ def checked(condition, message):
+@@ -55,6 +61,15 @@
+     """Resolve the frozen third-party import paths before importing NumPy or MuJoCo."""
+     checked(os.environ.get('INTEGRATED_SANDBOX') == '1', 'VISION_REQUIRES_ORIGINAL_ISOLATION')
+     cfg = read(cfg_file)
++    expected_numpy = cfg['dependencies']['numpy_init']['path']
++    if 'numpy' in sys.modules:
++        loaded = str(Path(sys.modules['numpy'].__file__).resolve())
++        checked(loaded == expected_numpy, f'VISION_RUNTIME_NUMPY_IMPORTED_TOO_EARLY:{loaded}')
++    fingerprint = sha(cfg_file)
++    configured = os.environ.get('OBS_VISION_RUNTIME_CONFIG_SHA256')
++    if configured:
++        checked(configured == fingerprint, 'VISION_RUNTIME_CONFIG_CHANGED')
++        return cfg
+     locations = [cfg[k] for k in ('opengl_path','mujoco_path','python_user_site')]
+     for path in locations:
+         checked(Path(path).is_dir(), 'VISION_RUNTIME_PATH_MISSING: ' + path)
+@@ -69,17 +84,26 @@
+                       EGL_PLATFORM='surfaceless', LP_NUM_THREADS='2', YOLO_OFFLINE='true',
+                       YOLO_AUTOINSTALL='false', YOLO_VERBOSE='false', WANDB_MODE='disabled',
+                       HF_HUB_OFFLINE='1', PIP_NO_INDEX='1')
++    os.environ['OBS_VISION_RUNTIME_CONFIG_SHA256'] = fingerprint
+     return cfg
+ 
+ 
+ def use_local_caches(output):
+-    runtime = output / 'runtime'
++    runtime = Path(output).resolve() / 'runtime'
++    bound = os.environ.get('OBS_VISION_CACHE_ROOT')
++    if bound is not None:
++        checked(bound == str(runtime), 'VISION_CACHE_OWNER_MISMATCH')
++        for key, name in CACHE_PATHS.items():
++            loc = runtime / name
++            checked(os.environ.get(key) == str(loc) and loc.is_dir(), 'VISION_CACHE_BINDING_CHANGED:' + key)
++        return runtime
+     runtime.mkdir()
+-    for key, name in [('YOLO_CONFIG_DIR','ultralytics'),('TORCH_HOME','torch'),
+-                      ('MPLCONFIGDIR','matplotlib'),('XDG_CACHE_HOME','cache')]:
++    for key, name in CACHE_PATHS.items():
+         loc = runtime / name
+         loc.mkdir()
+         os.environ[key] = str(loc)
++    os.environ['OBS_VISION_CACHE_ROOT'] = str(runtime)
++    return runtime
+ 
+ 
+ class InferenceConsumer:
+@@ -90,14 +114,23 @@
+             source = cfg['dependencies'][k]
+             checked(sha(source['path']) == source['sha256'], f'Frozen input hash mismatch {k}')
+         self.cfg = cfg
++        dependency_started_ns = time.monotonic_ns()
+         import cv2
+         import numpy as np
++        import torch
++        import ultralytics
++        from ultralytics import YOLO
++        self.detector_dependency_import_ns = time.monotonic_ns() - dependency_started_ns
++        checked(torch.__version__ == cfg['detector_provenance']['torch_version']
++                and ultralytics.__version__ == cfg['detector_provenance']['ultralytics_version']
++                and YOLO.__name__ == 'YOLO', 'FROZEN_DETECTOR_IMPORT_PROVENANCE')
+ 
+         self.cv2, self.np = cv2, np
+         checked(cv2.__version__ == cfg['detector_provenance']['opencv_version'], 'FROZEN_OPENCV_VERSION_MISMATCH')
+         self.perception = load_frozen('obspilot_frozen_e01_detector', cfg['dependencies']['detector_code'])
+         tracker = load_frozen('obspilot_frozen_track01', cfg['dependencies']['tracker'])
+         quality = load_frozen('obspilot_frozen_quality02', cfg['dependencies']['quality'])
++        # Keep the original constructor and measure weight loading after the imports.
+         t0 = time.monotonic_ns()
+         self.detector = self.perception.FrozenDetector(version)
+         self.model_load_ns = time.monotonic_ns() - t0
+@@ -108,15 +141,24 @@
+             checked(actual == expected, f'FROZEN_YOLO_RUNTIME_MISMATCH:{k}')
+         checked(str(self.detector.checkpoint.resolve()) == cfg['dependencies']['weights']['path'], 'FROZEN_YOLO_WEIGHT_ORIGIN')
+         self.track_config = read(cfg['dependencies']['tracker_config']['path'])
+-        self.tracker = tracker.TrackerSuite(self.track_config)
+-        self.gate = quality.Gate(read(cfg['dependencies']['quality_config']['path']))
+-        self.last_received_frame = -1
++        self.gate_config = read(cfg['dependencies']['quality_config']['path'])
++        self.tracker_type, self.gate_type = tracker.TrackerSuite, quality.Gate
++        self.reset_sequence(0)
++
++    def reset_sequence(self, first_frame_id):
++        self.tracker = self.tracker_type(self.track_config)
++        self.gate = self.gate_type(self.gate_config)
++        self.last_received_frame = first_frame_id - 1
++        checked(self.tracker.last_detector is None and all(v is None for v in self.tracker.state.values())
++                and all(v is None for v in self.tracker.last_evidence.values())
++                and all(not ep.pending and not ep.seen_edges and ep.previous_meta is None
++                        for ep in self.gate.by_method.values()), 'VISUAL_SEQUENCE_RESET_INCOMPLETE')
+ 
+     def infer(self, rgb_path, depth, support, intrinsics, scheduled):
+         record = {'scheduled': bool(scheduled), 'status': 'not_scheduled',
+                   'frozen_accepted': False, 'accepted_detector_anchor': False,
+                   'detector': None, 'prediction_depth': None, 'model_output_counts': None,
+-                  'input_sha256': sha(rgb_path), 'error': None}
++                  'input_sha256': sha(rgb_path), 'error': None, 'exception_chain': None}
+         if not scheduled:
+             return record, None
+         begin = time.monotonic_ns()
+@@ -136,7 +178,7 @@
+                           prediction_depth=geometry)
+             return record, mask
+         except Exception as exc:
+-            record.update(status='inference_error', error=repr(exc))
++            record.update(status='inference_error', error=repr(exc), exception_chain=traceback.format_exc())
+             return record, None
+         finally:
+             record['inference_started_ns'] = begin
+@@ -165,20 +207,19 @@
+ 
+ class ObservationVision:
+     """Uses only copied integration states and publishes no commands."""
+-    def __init__(self, output_dir, run_id, model_path, vision_config_path, mj):
++    def __init__(self, output_dir, run_id, model_path, vision_config_path, mj, *, preflight_dir=None):
+         t0 = time.monotonic_ns()
+         self.cfg = prepare_vision_runtime(vision_config_path)
+         self.mj, self.run_id = mj, run_id
+         self.model_path = Path(model_path).resolve()
+         self.base = Path(output_dir).resolve()
+-        self.out = self.base / 'vision'
+-        self.out.mkdir()
++        self.formal_out = self.base / 'vision'
++        self.preflight_out = Path(preflight_dir).resolve() if preflight_dir is not None else None
++        if self.preflight_out is not None:
++            checked(self.base in self.preflight_out.parents and self.preflight_out != self.formal_out,
++                    'PREFLIGHT_VISION_PATH_OUTSIDE_ISOLATION')
+         self.cfg_path = Path(vision_config_path).resolve()
+-        self.out_dirs = ('raw_rgb','raw_depth','capture_states','detection_masks',
+-                         'track_masks','rejected_proposals','outside_support')
+-        for dirname in self.out_dirs:
+-            (self.out / dirname).mkdir()
+-        use_local_caches(self.out)
++        self.cache_root = use_local_caches(self.base)
+         cfg = self.cfg
+         checked(mj.__version__ == cfg['mujoco_version'] and sha(self.model_path) == cfg['model_sha256'],
+                 'VISION_MODEL_IDENTITY')
+@@ -189,7 +230,9 @@
+         self.d = mj.MjData(self.model)
+         self.state_spec = mj.mjtState.mjSTATE_INTEGRATION
+         self.full_size = mj.mj_stateSize(self.model, self.state_spec)
++        before_renderer = time.monotonic_ns()
+         self.camera = self.renderer_method.Capture(mj, self.model, self.d, self.cv2)
++        self.renderer_init_ns = time.monotonic_ns() - before_renderer
+         from OpenGL import GL
+         gl_renderer = GL.glGetString(GL.GL_RENDERER)
+         gl_renderer = gl_renderer.decode('ascii') if gl_renderer is not None else 'unknown'
+@@ -198,6 +241,35 @@
+         self.gl_renderer = gl_renderer
+         self.w, self.h = cfg['resolution_wh']
+         self.support = self.np.ones((self.h,self.w), dtype=bool)
++        self.support.setflags(write=False)
++        self.warmup_result = None
++        self.preflight_completed = False
++        self.run_started = False
++        self.started_ns, self.closed = t0, False
++        self.startup_wall_ns = time.monotonic_ns() - t0
++        self.cam_name = cfg['camera_name']
++        found = int(self.camera.cam_id)
++        checked(self.model.camera(found).name == self.cam_name, 'MODEL_CAMERA_NAME_MISMATCH')
++        self.resource_identity = dict(
++            process_pid=os.getpid(), consumer_id=id(self.c), detector_id=id(self.c.detector),
++            renderer_id=id(self.camera), model_id=id(self.model), camera_data_id=id(self.d),
++            numpy_id=id(self.np), cache_root=str(self.cache_root))
++        if self.preflight_out is not None:
++            self._open_sequence(self.preflight_out, 'PREFLIGHT', -1)
++        else:
++            self._open_sequence(self.formal_out, 'STANDALONE_PREVIEW' if run_id == PREVIEW_ID else 'RUN', 0)
++
++    def _open_sequence(self, output, stage, first_frame_id):
++        self.out, self.sequence_phase, self.first_frame_id = output, stage, first_frame_id
++        self.out.mkdir()
++        self.sequence = 0
++        self.first_source_step = None
++        self.rows, self.rows_track = [], []
++        self.inference_bus, self.bus = deque(), deque()
++        self.c.reset_sequence(first_frame_id)
++        for name in ('raw_rgb','raw_depth','capture_states','detection_masks',
++                     'track_masks','rejected_proposals','outside_support'):
++            (self.out / name).mkdir()
+         self.support_path = self.out / 'depth_support.npy'
+         self.put_array(self.support_path, self.support)
+         self.support_sha = sha(self.support_path)
+@@ -205,16 +277,10 @@
+         self.predictions = (self.out / 'detections.jsonl').open('x', encoding='utf-8')
+         self.tracks = (self.out / 'tracking_q1.jsonl').open('x', encoding='utf-8')
+         self.events = (self.out / 'events.jsonl').open('x', encoding='utf-8')
+-        self.inference_bus, self.bus = deque(), deque()
+-        self.sequence = 0
+-        self.first_source_step = None
+-        self.capture_every_steps = 1_000_000 / (cfg['camera_fps'] * cfg['physics_step_us'])
+-        self.rows, self.rows_track = [], []
+-        self.started_ns, self.closed = t0, False
+-        self.startup_wall_ns = time.monotonic_ns() - t0
+-        self.cam_name = cfg['camera_name']
+-        found = int(self.camera.cam_id)
+-        checked(self.model.camera(found).name == self.cam_name, 'MODEL_CAMERA_NAME_MISMATCH')
++        self.capture_every_steps = 1_000_000 / (self.cfg['camera_fps'] * self.cfg['physics_step_us'])
++
++    def frame_uid(self, phase, frame_id):
++        return f'{self.run_id}:{phase}:{frame_id}'
+ 
+     def due(self, local_step):
+         expected = (self.sequence * 1_000_000 + self.cfg['camera_fps'] * self.cfg['physics_step_us'] - 1) // (
+@@ -252,14 +318,10 @@
+         if ns is not None:
+             append(self.events, dict(event=phase, at_monotonic_ns=ns, clock_domain=CLOCK,
+                                      run_id=self.run_id, frame_id=row['frame_id'], source_step=row['source_step'],
++                                     sequence_phase=row['sequence_phase'], frame_uid=row['frame_uid'],
+                                      simulation_time_s=row['source_time_s']))
+ 
+-    def capture(self, state, source_step, simulation_time_s, phase):
+-        checked(not self.closed, 'CAMERA_SESSION_CLOSED')
+-        begin = time.monotonic_ns()
+-        if self.first_source_step is None:
+-            self.first_source_step = int(source_step)
+-        checked(self.due(source_step-self.first_source_step), 'UNSCHEDULED_CAMERA_EXPOSURE')
++    def _sample(self, state, simulation_time_s):
+         full = self.restore_copy(state, simulation_time_s)
+         camera = self.camera
+         # Same measurement marker removal and optical display options as frozen SIM-E02-B.
+@@ -279,11 +341,9 @@
+         capture_complete = time.monotonic_ns()
+         checked(rgb.shape == (self.h,self.w,3) and depth.shape == self.support.shape
+                 and depth.dtype == self.np.float32,'RGBD_RASTER_SHAPE_OR_TYPE')
+-        fid = self.sequence
+-        pref = f'{fid:06d}'
+-        rgb_path = self.out / 'raw_rgb' / (pref + '.png')
+-        depth_path = self.out / 'raw_depth' / (pref + '.npy')
+-        state_path = self.out / 'capture_states' / (pref + '.npy')
++        return (rgb, depth, full, intrinsic, pose, capture_complete)
++
++    def _persist_sample(self, rgb, depth, full, rgb_path, depth_path, state_path):
+         bgr = self.cv2.cvtColor(rgb,self.cv2.COLOR_RGB2BGR)
+         good, encoded = self.cv2.imencode('.png',bgr)
+         checked(bool(good), 'RGB_PNG_ENCODE_FAILED')
+@@ -291,11 +351,103 @@
+             stream.write(encoded.tobytes())
+         self.put_array(depth_path,depth)
+         self.put_array(state_path,full)
++        return bgr
++
++    def warmup(self, state, source_step, simulation_time_s):
++        checked(not self.closed and self.sequence_phase == 'PREFLIGHT'
++                and self.warmup_result is None and not self.rows, 'WARMUP_PHASE_OR_DUPLICATE')
++        warmup = self.out / 'warmup'
++        warmup.mkdir()
++        begin = time.monotonic_ns()
++        rgb, depth, full, intrinsic, pose, complete = self._sample(state, simulation_time_s)
++        rgb_path = warmup / 'original.png'
++        depth_path = warmup / 'depth_m.npy'
++        state_path = warmup / 'integration_state.npy'
++        self._persist_sample(rgb, depth, full, rgb_path, depth_path, state_path)
++        detection, mask = self.c.infer(rgb_path, depth, self.support, intrinsic, True)
++        if mask is not None:
++            f = warmup / 'detector_mask.npy'
++            self.put_array(f,mask)
++            detection['mask'] = {'path':self.ref(f),'sha256':sha(f)}
++        ready = detection['status'] in NORMAL_DETECTOR_RETURNS
++        result = dict(status='WARMUP_COMPLETE' if ready else 'WARMUP_INFERENCE_FAILED',
++                      run_id=self.run_id, frame_id=-2, frame_uid=self.frame_uid('WARMUP',-2),
++                      sequence_phase='WARMUP', source_step=source_step, source_time_s=simulation_time_s,
++                      clock_domain=CLOCK,warmup_started_ns=begin,warmup_completed_ns=time.monotonic_ns(),
++                      capture_started_ns=begin,capture_complete_ns=complete,inference_started_ns=detection.get('inference_started_ns'),
++                      inference_complete_ns=detection.get('inference_complete_ns'),detection_status=detection['status'],
++                      raw_rgb_path=self.ref(rgb_path),raw_rgb_sha256=sha(rgb_path),
++                      raw_depth_path=self.ref(depth_path),raw_depth_sha256=sha(depth_path),
++                      integration_state_path=self.ref(state_path),integration_state_sha256=sha(state_path),
++                      camera_id=self.cam_name,camera_pose=pose,camera_intrinsics=intrinsic,
++                      detection=detection,formal_run_exposure=False,consumer_called=False,native_integrations=0)
++        write(warmup/'receipt.json',result)
++        self.warmup_result = result
++        for event in ('warmup_started_ns','capture_complete_ns','inference_started_ns','inference_complete_ns','warmup_completed_ns'):
++            self.event(event,result.get(event),result)
++        checked(ready, 'VISUAL_WARMUP_INFERENCE_ERROR: ' + (detection['exception_chain'] or str(detection['status'])))
++        return result
++
++    def preflight_capture(self, state, source_step, simulation_time_s):
++        checked(not self.closed and self.sequence_phase == 'PREFLIGHT' and not self.rows
++                and self.warmup_result is not None and self.warmup_result['status'] == 'WARMUP_COMPLETE'
++                and source_step == self.warmup_result['source_step']
++                and simulation_time_s == self.warmup_result['source_time_s'], 'PREFLIGHT_VISUAL_SEQUENCE_OR_SOURCE')
++        row = self._capture(state,source_step,simulation_time_s,'initial_preflight')
++        checked(row['detection_status'] in NORMAL_DETECTOR_RETURNS and row['consumer_completed']
++                and row['frame_id'] == -1 and row['sequence_phase'] == 'PREFLIGHT'
++                and row['capture_state_sha256'] == self.warmup_result['integration_state_sha256'],
++                'VISUAL_PREFLIGHT_NOT_READY')
++        self.preflight_completed = True
++        return row
++
++    def begin_run(self):
++        checked(not self.closed and self.sequence_phase == 'PREFLIGHT' and self.preflight_completed
++                and not self.bus and not self.inference_bus and len(self.rows) == 1,
++                'VISUAL_RUN_BEFORE_END_TO_END_PREFLIGHT')
++        checked(self.resource_identity['process_pid'] == os.getpid()
++                and self.resource_identity['detector_id'] == id(self.c.detector)
++                and self.resource_identity['renderer_id'] == id(self.camera)
++                and self.resource_identity['model_id'] == id(self.model),
++                'VISUAL_RESOURCES_CHANGED_AT_RUN_TRANSITION')
++        preflight_frame_uid = self.rows[0]['frame_uid']
++        self._seal_sequence()
++        self._open_sequence(self.formal_out,'RUN',0)
++        self.run_started = True
++        reset = dict(status='RUN_SEQUENCE_READY',sequence_phase='RUN',first_run_frame_id=0,
++                     scheduler_reset=self.sequence == 0 and self.first_source_step is None,
++                     consumer_history_reset=self.c.last_received_frame == -1,
++                     tracker_and_q1_histories_reset=True, preflight_frame_uid=preflight_frame_uid,
++                     prior_data_reused_as_formal_exposure=False,resources_reused=True,
++                     detector_id=id(self.c.detector),renderer_id=id(self.camera),
++                     reset_monotonic_ns=time.monotonic_ns(),**{'resource_identity':self.resource_identity})
++        write(self.out/'sequence_reset.json',reset)
++        return reset
++
++    def capture(self, state, source_step, simulation_time_s, phase):
++        checked(not self.closed and self.sequence_phase in ('RUN','STANDALONE_PREVIEW'),
++                'FORMAL_CAPTURE_REQUIRES_RUN_SEQUENCE')
++        return self._capture(state,source_step,simulation_time_s,phase)
++
++    def _capture(self, state, source_step, simulation_time_s, phase):
++        begin = time.monotonic_ns()
++        if self.first_source_step is None:
++            self.first_source_step = int(source_step)
++        checked(self.due(source_step-self.first_source_step), 'UNSCHEDULED_CAMERA_EXPOSURE')
++        rgb, depth, full, intrinsic, pose, capture_complete = self._sample(state,simulation_time_s)
++        fid = self.first_frame_id + self.sequence
++        pref = f'{fid:06d}'
++        rgb_path = self.out / 'raw_rgb' / (pref + '.png')
++        depth_path = self.out / 'raw_depth' / (pref + '.npy')
++        state_path = self.out / 'capture_states' / (pref + '.npy')
++        bgr = self._persist_sample(rgb,depth,full,rgb_path,depth_path,state_path)
+         saved = time.monotonic_ns()
+-        scheduled = fid % self.cfg['detection_stride_regular_frames'] == 0
++        scheduled = self.sequence % self.cfg['detection_stride_regular_frames'] == 0
+         row = dict(run_id=self.run_id, frame_id=fid, regular_sample=True, phase=phase,
++                   sequence_phase=self.sequence_phase, frame_uid=self.frame_uid(self.sequence_phase,fid),
++                   formal_run_exposure=self.sequence_phase == 'RUN',
+                    source_step=source_step, source_time_s=simulation_time_s,
+-                   camera_id=self.cam_name, camera_numeric_id=int(camera.cam_id),
++                   camera_id=self.cam_name, camera_numeric_id=int(self.camera.cam_id),
+                    clock_domain=CLOCK, synchronization='LOCKSTEP_PHYSICS_WAIT',
+                    capture_started_ns=begin, capture_complete_ns=capture_complete,
+                    rgbd_persisted_ns=saved,
+@@ -315,6 +467,20 @@
+         row.update(detection_status=detection['status'],
+                    accepted_detector_anchor=detection['accepted_detector_anchor'],
+                    prediction_valid=detection['accepted_detector_anchor'])
++        detection.update(frame_id=fid,run_id=self.run_id,source_step=source_step,source_time_s=simulation_time_s,
++                         sequence_phase=self.sequence_phase, frame_uid=row['frame_uid'],
++                         status_available_ns=prediction_complete,mask=self.mask_asset('detection_masks',pref,mask))
++        append(self.predictions,detection)
++        if (scheduled and detection['status'] not in NORMAL_DETECTOR_RETURNS) or (
++                not scheduled and detection['status'] != 'not_scheduled'):
++            row.update(frame_dropped=True,consumer_completed=False,delivery_step=None,delivery_time_s=None,
++                       published_ns=None,received_ns=None,used_ns=None,processing_completed_ns=None,
++                       terminal_reason=detection['error'] or detection['status'])
++            append(self.index,row)
++            for stage in ('capture_started_ns','capture_complete_ns','enqueue_ns','inference_started_ns','inference_complete_ns'):
++                self.event(stage,row.get(stage),row)
++            self.rows.append(row)
++            raise RuntimeError('VISUAL_FRAME_INFERENCE_ERROR: ' + (detection['exception_chain'] or str(detection['status'])))
+         # Only the typed observation fields are published; no capture state path or geometry.
+         packet_fields = ('run_id','frame_id','source_step','source_time_s','regular_sample',
+                          'camera_id','camera_numeric_id','camera_intrinsics','camera_pose',
+@@ -328,7 +494,20 @@
+         packet = self.bus.popleft()
+         receive = time.monotonic_ns()
+         use = time.monotonic_ns()
+-        outputs = self.c.consume(packet)
++        try:
++            outputs = self.c.consume(packet)
++            checked(tuple(outputs)==('V1','V2') and all('q1_state' in x[0] for x in outputs.values()),
++                    'VISUAL_GATE_CONSUMER_CHAIN_INCOMPLETE')
++        except Exception:
++            row.update(delivery_step=packet['frame']['delivery_step'], delivery_time_s=packet['frame']['delivery_time_s'],
++                       published_ns=pub,received_ns=receive,used_ns=use,processing_completed_ns=None,
++                       frame_dropped=True, consumer_completed=False, terminal_reason=traceback.format_exc())
++            append(self.index,row)
++            for stage in ('capture_started_ns','capture_complete_ns','enqueue_ns','inference_started_ns',
++                          'inference_complete_ns','published_ns','received_ns','used_ns'):
++                self.event(stage,row.get(stage),row)
++            self.rows.append(row)
++            raise
+         done = time.monotonic_ns()
+         row.update(delivery_step=packet['frame']['delivery_step'],delivery_time_s=packet['frame']['delivery_time_s'],
+                    published_ns=pub,received_ns=receive,used_ns=use,processing_completed_ns=done,
+@@ -336,11 +515,8 @@
+                    camera_step_wait_wall_ns=done-begin, camera_acquisition_wall_ns=capture_complete-begin,
+                    enqueue_to_publish_wall_ns=pub-row['enqueue_ns'], publish_to_receive_wall_ns=receive-pub,
+                    receive_to_use_wall_ns=use-receive, consumer_compute_wall_ns=done-use,
+-                   decision_completed_before_simulation_resumes=True, frame_dropped=False,
++                   decision_completed_before_simulation_resumes=True, frame_dropped=False,consumer_completed=True,
+                    outputs_affect_control=False, tactile_interface=self.cfg['tactile_interface'])
+-        detection.update(frame_id=fid,run_id=self.run_id,source_step=source_step,source_time_s=simulation_time_s,
+-                         status_available_ns=prediction_complete,
+-                         mask=self.mask_asset('detection_masks',pref,mask))
+         checked(begin <= capture_complete <= saved <= row['enqueue_ns'] <= pub <= receive <= use <= done,'NON_MONOTONE_VISION_TIMESTAMPS')
+         if scheduled:
+             checked(row['enqueue_ns'] <= row['inference_started_ns'] <= row['inference_complete_ns'] <= pub,
+@@ -349,10 +525,10 @@
+                       'inference_complete_ns','published_ns','received_ns','used_ns','processing_completed_ns'):
+             self.event(stage,row.get(stage),row)
+         append(self.index,row)
+-        append(self.predictions,detection)
+         for method, (record, region, reject, outside) in outputs.items():
+             label = pref + '_' + method
+             record.update(run_id=self.run_id,phase=phase,received_ns=receive,used_ns=use,
++                          sequence_phase=self.sequence_phase,frame_uid=row['frame_uid'],
+                           processing_completed_ns=done,clock_domain=CLOCK,
+                           mask=self.mask_asset('track_masks',label,region),
+                           rejected_proposal=self.mask_asset('rejected_proposals',label,reject),
+@@ -363,33 +539,37 @@
+         self.sequence += 1
+         return row
+ 
+-    def close(self):
+-        if self.closed:
+-            return
+-        self.closed = True
++    def _seal_sequence(self):
+         for stream in (self.index,self.predictions,self.tracks,self.events):
+             stream.close()
+-        self.camera.close()
+         rows = self.rows
+-        scheduled = [x for x in rows if x['detection_scheduled']]
++        completed = [x for x in rows if x['consumer_completed']]
++        scheduled = [x for x in rows if x['detection_scheduled'] and x['inference_complete_ns'] is not None]
+         inference = [x['inference_complete_ns']-x['inference_started_ns'] for x in scheduled]
+-        waits = [x['camera_step_wait_wall_ns'] for x in rows]
++        waits = [x['camera_step_wait_wall_ns'] for x in completed]
+         parts = {
+-            'capture': [x['camera_acquisition_wall_ns'] for x in rows],
++            'capture': [x['camera_acquisition_wall_ns'] for x in completed],
+             'enqueue_to_inference_start': [x['inference_started_ns']-x['enqueue_ns'] for x in scheduled],
+             'inference': inference,
+-            'publish_to_receive': [x['publish_to_receive_wall_ns'] for x in rows],
+-            'sample_to_receive': [x['received_ns']-x['capture_started_ns'] for x in rows],
+-            'sample_to_use': [x['used_ns']-x['capture_started_ns'] for x in rows],
+-            'estimator_compute': [x['consumer_compute_wall_ns'] for x in rows],
+-            'physics_lockstep_wait': waits,
++            'publish_to_receive': [x['publish_to_receive_wall_ns'] for x in completed],
++            'sample_to_publish': [x['published_ns']-x['capture_started_ns'] for x in completed],
++            'sample_to_receive': [x['received_ns']-x['capture_started_ns'] for x in completed],
++            'sample_to_use': [x['used_ns']-x['capture_started_ns'] for x in completed],
++            'sample_to_processing_complete': [x['processing_completed_ns']-x['capture_started_ns'] for x in completed],
++            'estimator_compute': [x['consumer_compute_wall_ns'] for x in completed],
++            'physics_lockstep_wait': waits if self.sequence_phase=='RUN' else [],
+         }
+         def stat(values):
+             return {'samples': len(values), 'min_ns': min(values), 'max_ns': max(values),
+                     'sum_ns': sum(values), 'median_ns': float(self.np.median(values))} if values else {'samples':0}
+-        status = ('PREVIEW_COMPLETE' if self.run_id == PREVIEW_ID and len(rows)==1 else
+-                  'ONLINE_VISUAL_SESSION_CLOSED' if rows else 'NO_ONLINE_FRAMES')
+-        summary = dict(status=status, run_id=self.run_id, nominal_camera_fps=self.cfg['camera_fps'],
++        if self.sequence_phase == 'PREFLIGHT':
++            status = 'SAME_PROCESS_VISUAL_PREFLIGHT_COMPLETE' if self.preflight_completed else 'VISUAL_PREFLIGHT_STOPPED'
++        elif self.sequence_phase == 'STANDALONE_PREVIEW':
++            status = 'PREVIEW_COMPLETE' if len(completed)==1 else 'PREVIEW_FAILED'
++        else:
++            status = 'ONLINE_VISUAL_SESSION_CLOSED' if completed else 'NO_ONLINE_FRAMES'
++        summary = dict(status=status, run_id=self.run_id, sequence_phase=self.sequence_phase,
++                       resource_identity=self.resource_identity, nominal_camera_fps=self.cfg['camera_fps'],
+                        nominal_yolo_hz=self.cfg['camera_fps']/self.cfg['detection_stride_regular_frames'],
+                        tracker_and_q1='each causally received frame, two methods, diagnostic only',
+                        camera_name=self.cam_name, camera_numeric_id=int(self.camera.cam_id),
+@@ -400,10 +580,13 @@
+                        ('qualified_anchor','accepted_mask_quality_failed') for x in rows),
+                        anchor_count=sum(x['accepted_detector_anchor'] for x in rows),
+                        inference_error_count=sum(x['detection_status']=='inference_error' for x in rows),
+-                       frames_used=len(rows),frozen_vis_thresholds=self.c.detector.provenance,
+-                       viz_adapter_mj_step_calls=0,new_mj_steps=0 if self.run_id==PREVIEW_ID else None,
++                       frames_used=len(completed),dropped_frames=len(rows)-len(completed),
++                       frozen_vis_thresholds=self.c.detector.provenance,
++                       viz_adapter_mj_step_calls=0,new_mj_steps=0 if self.sequence_phase != 'RUN' else None,
+                        truth_files_used_by_predictor=0, estimator_outputs_used_for_motion=False,
+                        startup_wall_ns=self.startup_wall_ns, detector_model_load_ns=self.c.model_load_ns,
++                       detector_dependency_import_ns=self.c.detector_dependency_import_ns,
++                       renderer_init_ns=self.renderer_init_ns, warmup=self.warmup_result,
+                        wall_budget_samples_ns={key:stat(values) for key,values in parts.items()},
+                        gl_renderer=self.gl_renderer, near_plane=self.camera.near_scope,
+                        tactile_interface=self.cfg['tactile_interface'],
+@@ -415,6 +598,15 @@
+         write(self.out/'vision_summary.json',summary)
+         return summary
+ 
++    def close(self):
++        if self.closed:
++            return
++        self.closed = True
++        try:
++            return self._seal_sequence()
++        finally:
++            self.camera.close()
++
+ 
+ def preview(args):
+     cfg = prepare_vision_runtime(args.config)

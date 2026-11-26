@@ -1,0 +1,23 @@
+{
+  "view_order": ["A", "repeat", "B"],
+  "source_score_scope": "frozen accepted predictions; no real segmentation GT",
+  "depth_display_rgbd_m": [0.14, 0.32],
+  "depth_display_B_detail_m": [0.145, 0.18],
+  "time_origin": "independent geometry_reference_stamp_ns at first frame of each burst",
+  "geometric_projection": "rectified RGB-D K; historical inv(T_base_B) @ T_base_A",
+  "plot_rendering": {"font": "Noto Sans CJK", "dpi": 170, "fixed_metadata": true},
+  "analysis_scripts_by_figure": {
+    "1": ["scripts/camera_audit.py"],
+    "2": ["scripts/camera_audit.py", "results/camera/image_domain_support_audit.json"],
+    "3": ["scripts/measure_geometry.py", "results/cross_view/geometry_config.json"],
+    "4": ["scripts/measure_geometry.py", "results/cross_view/geometry_config.json"],
+    "5": ["scripts/carton02_tracking.py", "results/tracking/config.json"],
+    "6": ["scripts/measure_geometry.py", "results/cross_view/geometry_config.json", "results/reprojection/diagnostics.json"],
+    "7": ["scripts/measure_geometry.py", "results/cross_view/geometry_config.json"],
+    "8": ["scripts/measure_geometry.py", "results/cross_view/geometry_config.json"],
+    "9": ["scripts/carton02_tracking.py", "results/tracking/config.json"],
+    "10": ["scripts/carton02_tracking.py", "results/tracking/config.json"],
+    "11": ["scripts/carton02_tracking.py", "scripts/predictor_diagnostic.py", "results/tracking/config.json"],
+    "12": ["scripts/measure_geometry.py", "scripts/carton02_tracking.py", "scripts/camera_audit.py", "scripts/predictor_diagnostic.py"]
+  }
+}

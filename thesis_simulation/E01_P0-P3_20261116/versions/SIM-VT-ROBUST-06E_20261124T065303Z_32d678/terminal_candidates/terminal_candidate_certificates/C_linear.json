@@ -1,0 +1,22 @@
+{
+  "forms": {
+    "A": {
+      "pivot_P": 35098.93713021235,
+      "pivot_loss": 580.9195514977748,
+      "pivot_48": 580.9195514977748,
+      "radius": 1.0000000000000002,
+      "defect_budget": 0.00748593750000006,
+      "qvwarmsize": 24,
+      "shape_sha256": "f31a50f45352eef2970a1bad3afa0f31fee349acd279c8632fd7637554ff9497"
+    }
+  },
+  "stages": [
+    0,
+    50,
+    100,
+    150
+  ],
+  "source_checks": 151,
+  "min_complete_conditional_cost": 0.0011820237760297404,
+  "obligation": "exact source radius at k gives target radius k+1 under listed full-state Schur bound; last maps to itself; all transitions required"
+}

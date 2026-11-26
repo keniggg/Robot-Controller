@@ -1,0 +1,88 @@
+{
+  "version": "SIM-VT-COLLISION-ALIGN-01_20261120T033747Z_3443d1",
+  "sealed_utc": "2026-11-20T03:47:00.890636+00:00",
+  "status": "SAME_STATE_NATIVE_FCL_PASS",
+  "scope": "single state and research MoveIt authored triangle representation; result is outside measured triangle FK uncertainty",
+  "source_run_id": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_physical",
+  "step": 128,
+  "simulation_time_s": 0.25600000000000017,
+  "source_target_world_center_m": [
+    -0.10774454,
+    -0.35981311,
+    0.00588577111949851
+  ],
+  "actual_collision_queries": 1,
+  "distance_telemetry_queries": 2,
+  "measured_camera_triangle_fcl": "PASS",
+  "mujoco_hull_native_fcl": "NOT_RUN",
+  "world_world_fcl": "NOT_RUN",
+  "new_mujoco_integrations": 0,
+  "actuator_target_writes": 0,
+  "data_ctrl_writes": 0,
+  "planning_invocations": 0,
+  "new_hardware_connections": 0,
+  "new_yolo_runs": 0,
+  "nonzero_motion_authority": false,
+  "T1_T6": "NOT_RUN",
+  "M0_M6": "HOLD",
+  "C0_C4": "NOT_RUN",
+  "reports": [
+    {
+      "path": "reports/SIM-VT-COLLISION-ALIGN-01_MoveIt研究碰撞模型生成.md",
+      "bytes": 1904,
+      "sha256": "35a8b5a36b2f48017d61ad49c6a8912be7a8c24c39c30c6ffb770c17ab435776"
+    },
+    {
+      "path": "reports/SIM-VT-COLLISION-ALIGN-01_MuJoCo编译碰撞几何分析.md",
+      "bytes": 4309,
+      "sha256": "60e3dbbc3bfb08af1e55db1539b3eabbd85bd1d9bf31abb6006210ced5792af8"
+    },
+    {
+      "path": "reports/SIM-VT-COLLISION-ALIGN-01_同状态原生FCL结果.md",
+      "bytes": 2399,
+      "sha256": "9f17b05e3f9f14ab6d3babc8c4c0220d3e795d2130c67583245f783fce6c270a"
+    },
+    {
+      "path": "reports/SIM-VT-COLLISION-ALIGN-01_后续规划准入.md",
+      "bytes": 1196,
+      "sha256": "4de432a5b273a8f0d153583cf7c34618c7743d7d0505a50cded4eeee0b638add"
+    },
+    {
+      "path": "reports/SIM-VT-COLLISION-ALIGN-01_测量相机碰撞网格来源核查.md",
+      "bytes": 2177,
+      "sha256": "2d786c97b6974f86b630135f59595c75870dc881966014356176450d5f8a2459"
+    },
+    {
+      "path": "reports/SIM-VT-COLLISION-ALIGN-01_逐链接FK与网格一致性.md",
+      "bytes": 3110,
+      "sha256": "298560bb96e3590662f4dbefb93c4c69f8f5e54fc0d766e365b68b78f44fdc04"
+    }
+  ],
+  "acceptance": {
+    "path": "results/acceptance.json",
+    "bytes": 2356,
+    "sha256": "c32a2c92dbc668c21501baa8a7c372dce82bd737447bcbb3472180d451e29e20"
+  },
+  "verdict": {
+    "path": "results/native_static_fcl_verdict.json",
+    "bytes": 3279,
+    "sha256": "f865a27c55c96d7fe2e58d0e06177cd2a971605d0d1b904239499afdfd22fbbb"
+  },
+  "figures": {
+    "path": "figure_manifest.json",
+    "bytes": 5872,
+    "sha256": "5d0e27a917727d4a640bfe804c5e87040c5b827d79bdbc16634abee6fcc9000e"
+  },
+  "lineage": {
+    "path": "data_lineage.csv",
+    "bytes": 9042,
+    "sha256": "e7aabb2a790d43bf61f13edcf62acebc5961321ade1b6e390b8380fdfe8becd8"
+  },
+  "windows_manual_handoff": {
+    "required_for_future_thesis_versions": true,
+    "folder": "handoff",
+    "zip": "Windows_手动交接_SIM-VT-COLLISION-ALIGN-01_20261120T033747Z_3443d1.zip",
+    "file_list": "文件清单.csv",
+    "verification": "ZIP校验.json"
+  }
+}

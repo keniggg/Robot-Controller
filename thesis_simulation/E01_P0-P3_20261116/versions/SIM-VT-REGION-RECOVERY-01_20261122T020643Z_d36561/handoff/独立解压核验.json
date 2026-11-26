@@ -1,0 +1,21 @@
+{
+  "status": "INDEPENDENT_EXTRACTION_AND_READBACK_PASS",
+  "file": "Windows_手动交接_SIM-VT-REGION-RECOVERY-01_20261122T020643Z_d36561.zip",
+  "bytes": 48408819,
+  "sha256": "f3bd6d0f91c4ecf0de7e8ef6ed4a4fc980b2e0e32b2f3176aaae6c9c81d70a6c",
+  "payload_files": 10193,
+  "total_members": 10194,
+  "package_member_manifest_sha256": "0b919905b7c0037cd30de56747bd6108008003d6d178269056b818d975433875",
+  "readonly_recount": {
+    "status": "READBACK_PASS",
+    "mode": "full",
+    "rows": 22160,
+    "contact_arm_method_rows": 130,
+    "gates": 180,
+    "provenance_rows": 120,
+    "source_groups": 3,
+    "count_from_raster_derived_pixel_metrics_and_gate_states": true,
+    "complete_algorithm_replay_requires_frozen_parent_RGBD": true
+  },
+  "full_raw_algorithm_replay_requires_pinned_parent_RGBD": true
+}

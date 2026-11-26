@@ -1,0 +1,24 @@
+{
+  "object": {
+    "object_id": "A_long_box",
+    "primitive": "box",
+    "dimensions_m": [
+      0.04,
+      0.03,
+      0.0125
+    ],
+    "reference": true
+  },
+  "source_model_sha256": "2f7b9f6f3d5226adaa7f3b6eb83c9042592a870ecafd141da13bc647f7a808ea",
+  "derived_model_sha256": "c3b5218be8fd0ccc5b1d584e1bf114b331a4803cb2bb1c498cdd3120c8d7c9c1",
+  "modifications": [
+    "meshdir relocation inside independent project"
+  ],
+  "geometry_provenance": "known synthetic primitive; not measured real-object twin",
+  "counterfactual_geometry": false,
+  "dynamics_validated_for_derived_object": false,
+  "new_mj_step_calls": 0,
+  "vertical_extent_policy": "all three objects use source reference height12.5mm; replay source center/z/yaw unchanged",
+  "comparison_scope": "lateral_dimensions_and_shape_only",
+  "height_choice_reason": "avoid added floating/support-penetration confound when reusing recorded object center; not a new contact simulation"
+}

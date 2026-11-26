@@ -1,0 +1,57 @@
+{
+  "clock_scope": "simulation time and same-process monotonic wall recorded separately",
+  "formal_rgbd": 1013,
+  "formal_complete": 1013,
+  "detector_outcomes": {
+    "qualified_anchor": 164,
+    "not_scheduled": 675,
+    "no_detection": 174
+  },
+  "capture_to_consume_end_scheduled_yolo_wall_ms": {
+    "n": 338,
+    "median": 465.5647835,
+    "p95": 602.540362,
+    "min": 391.555126,
+    "max": 1516.913525
+  },
+  "capture_to_consume_end_tracking_only_wall_ms": {
+    "n": 675,
+    "median": 169.883294,
+    "p95": 210.67741,
+    "min": 156.810799,
+    "max": 330.259459
+  },
+  "formal_sim_observation_age_at_consume_s": {
+    "n": 1013,
+    "median": 0.0,
+    "p95": 0.0,
+    "min": 0.0,
+    "max": 0.0
+  },
+  "last_valid_yolo_anchor_frame_uid": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508_formal:RUN:621",
+  "last_valid_yolo_anchor_at_sim_s": 41.85600000000519,
+  "last_valid_yolo_anchor_age_at_first_contact_sim_s": 25.204000000019924,
+  "first_contact_classification_to_first_nonzero_received_wall_ms": 8.388523,
+  "first_contact_to_first_nonzero_received_sim_s": 0.0059999999999860165,
+  "stop_request_to_takeover_wall_ms": 0.468707,
+  "stop_request_to_physical_confirmation_wall_ms": 1628.817098,
+  "prep_and_warmup": {
+    "bootstrap_to_worker_entry_s": 14.144318441991345,
+    "final_worker_summary_preparation_s": 0.004370265000034124,
+    "formal_run_wall_s": 350.4299084200029,
+    "forward_and_guard_s": 23.084838689290336,
+    "physics_step_s": 2.400822342358879,
+    "reference_writes_s": 0.4891850507556228,
+    "same_process_zero_step_preflight_s": 0.6433945009921445,
+    "sequence_reset_s": 0.007694312007515691,
+    "serialization_s": 9.665536780288676,
+    "synchronous_visual_wall_s": 294.8664027709892,
+    "total_worker_wall_s": 379.7923085629882,
+    "vision_close_and_seal_s": 0.02885582701128442,
+    "vision_model_and_render_initialization_s": 8.058068989004823,
+    "warmup_s": 4.903179933986394
+  },
+  "prior_monotonic_scope": "last anchor clock comes from this same actual physical run",
+  "trial_relative_path": "raw/contact_attempt_001",
+  "physical_steps_added_in_clock_readback": 0
+}

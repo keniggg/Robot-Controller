@@ -1,0 +1,22 @@
+{
+  "P3R_limited_supplement_delivered": true,
+  "full_P3_accepted": false,
+  "dynamic_cases": 3,
+  "actual_mj_steps": 29472,
+  "frames": 895,
+  "S0_to_S4_cases": 1,
+  "retained_no_contact_cases": 2,
+  "actual_dynamic_YOLO_calls": 177,
+  "dynamic_fresh_masks": 0,
+  "new_contract_checks": 26,
+  "saved_output_independent_checks": 78,
+  "figures": 10,
+  "reconstructed_png_pdf": 20,
+  "old_parent_anchors_unchanged": 37,
+  "formal_E01_started": false,
+  "E02_started": false,
+  "network_training_started": false,
+  "hardware_connected": false,
+  "automatic_progress": false,
+  "next_action_requires_user_instruction": true
+}

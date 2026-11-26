@@ -1,0 +1,87 @@
+{
+  "status": "INDEPENDENT_EXTRACTION_AND_READBACK_PASS",
+  "mode": "chat",
+  "zip_name": "CHAT_REVIEW_SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508.zip",
+  "zip_bytes": 3202091,
+  "zip_sha256": "1b1cca75b356aaada381c327cf47e0a01edb688afd2a50b8e9acc1dc105cdb31",
+  "payload_files_verified": 48,
+  "embedded_file_listing_sha256": "e3d92496326ebfe54a8b68cf1a8fa48bb46d366afec51006032f5239af84c697",
+  "readback_matches_archived_evidence": true,
+  "physical_experiment_rerun": false,
+  "additional_checks": {
+    "small_to_full_sha256_mapping_verified": true
+  },
+  "readback": {
+    "status": "CONTACT_CHAT_REVIEW_READBACK_PASS",
+    "new_mj_steps": 33736,
+    "control_writes": 33736,
+    "coobservation_status": "NO_QUALIFIED_COOBSERVATION",
+    "formal_exposures": 1013,
+    "exposure_rows": 2026,
+    "segment_rows": 30,
+    "contact_sampled_exposures": 13,
+    "milestone_steps": {
+      "first_solver_finger_contact": 33530,
+      "first_guarded_pad_force": 33530,
+      "first_nonzero_tactile_delivery": 33533,
+      "r0_contact_confirmed": 33538,
+      "stop_request": 33538,
+      "hold_takeover_write": 33538,
+      "first_held_feedback": 33539,
+      "physical_stop_confirmed": 33714,
+      "contact_loss": null
+    },
+    "nonzero_tactile": 87,
+    "methods": {
+      "V1": {
+        "online_exposures": 14,
+        "verified_exposures_any_source": 0,
+        "verified_contact_sampled_exposures": 0,
+        "q1_all_exposure_counts": {
+          "GOOD_ACCEPT": 799,
+          "BAD_ACCEPT": 214
+        },
+        "q1_good_denominator": 799,
+        "q1_bad_denominator": 214,
+        "first_last_qualified_exposure_span_s": 0.0,
+        "offline_verified_total_s": 0,
+        "longest_offline_verified_s": 0.0
+      },
+      "V2": {
+        "online_exposures": 14,
+        "verified_exposures_any_source": 0,
+        "verified_contact_sampled_exposures": 0,
+        "q1_all_exposure_counts": {
+          "GOOD_ACCEPT": 799,
+          "BAD_ACCEPT": 214
+        },
+        "q1_good_denominator": 799,
+        "q1_bad_denominator": 214,
+        "first_last_qualified_exposure_span_s": 0.0,
+        "offline_verified_total_s": 0,
+        "longest_offline_verified_s": 0.0
+      }
+    },
+    "full_archive_matches_required_on_build": true,
+    "mapped_files": 46,
+    "source_trial": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508_formal",
+    "experiment_rerun": false
+  },
+  "ceiling_bytes": 5000000,
+  "review_archive_size_profiles": [
+    {
+      "candidate": 1,
+      "bytes": 4058402,
+      "excerpt_radius_steps": 425,
+      "figure_max_width_px": 2200,
+      "included_full_tracking_ledger": true
+    },
+    {
+      "candidate": 2,
+      "bytes": 3202091,
+      "excerpt_radius_steps": 160,
+      "figure_max_width_px": 1800,
+      "included_full_tracking_ledger": false
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "path_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "reference_count": 80,
+  "scenario": "SYNTHETIC_TEST_ONLY",
+  "step_ns": 2000000,
+  "arm_abs_rad": [
+    0.01,
+    0.01,
+    0.01,
+    0.01,
+    0.01,
+    0.01
+  ],
+  "finger_abs_m": [
+    0.001,
+    0.001
+  ],
+  "common_abs_m": 8e-05,
+  "differential_abs_m": 8e-05,
+  "clearance_budget_m": 0.001,
+  "vision_age_ns": 4000000,
+  "tactile_age_ns": 2000000,
+  "feedback_age_ns": 2000000,
+  "clearance_age_ns": 2000000,
+  "ack_wall_ns": 2000000,
+  "freeze_wall_ns": 2000000,
+  "settle_wall_ns": 4000000,
+  "velocity_band": [
+    0.001,
+    0.001,
+    0.001,
+    0.001,
+    0.001,
+    0.001,
+    0.001,
+    0.001
+  ],
+  "stop_dwell_sim_ns": 2000000,
+  "max_drift": [
+    0.0002,
+    0.0002,
+    0.0002,
+    0.0002,
+    0.0002,
+    0.0002,
+    0.0002,
+    0.0002
+  ],
+  "max_closing_m": 0.0001
+}

@@ -1,0 +1,23 @@
+	Command being timed: "/usr/bin/python3 -B -s /home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877/source/native_worktree/simulation_validation/child_bootstrap.py /home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877/source/indep_native_child.py --root /home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877 --native /home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877/source_snapshot/native_independent/native_anchor_independent --config /home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-FIXTURE-02_20261119T095348Z_f41a80/plans/native_stationary/native/native_configuration.json --design /home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877/configs/approach/independent_candidate_protocol.json --jobs 5"
+	User time (seconds): 371.91
+	System time (seconds): 14.48
+	Percent of CPU this job got: 322%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:59.83
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 596020
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 2181
+	Minor (reclaiming a frame) page faults: 2138815
+	Voluntary context switches: 5789
+	Involuntary context switches: 65688
+	Swaps: 0
+	File system inputs: 512792
+	File system outputs: 322928
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

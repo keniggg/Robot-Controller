@@ -1,0 +1,14 @@
+{
+  "kind": "terminal_observation_not_native_receipt",
+  "original_incomplete": "native_primary",
+  "resumed_as": "native_primary_resume01",
+  "second_incomplete": "native_weak_tail",
+  "launched_by": "resume_native.py tail native_weak_tail",
+  "terminal_exit_code": 143,
+  "terminal_observation_utc": "2026-11-24T02:12:04Z",
+  "native_completion_receipt_absent": true,
+  "query_count_credited": 0,
+  "issuer_or_specific_cause": "unknown",
+  "observation": "The caller write_stdin returned process exit code 143 and no output. Existing bootstrap and seccomp records remained. A focused process check found no remaining child for static_tail_inputs.npz prior to chunked restart.",
+  "recovery": "tail_batch_plan.json links all 89,958 frozen q8 inputs to disjoint indices; count only native_tail_00 through native_tail_08 with verified receipts."
+}

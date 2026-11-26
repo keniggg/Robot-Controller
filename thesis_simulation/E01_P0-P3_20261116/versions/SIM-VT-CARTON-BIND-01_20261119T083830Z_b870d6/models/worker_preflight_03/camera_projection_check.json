@@ -1,0 +1,4100 @@
+{
+  "max_error_m": 0.00027580651758396524,
+  "median_error_m": 1.3853575592248646e-08,
+  "near_clip_m": 0.01936109956724569,
+  "nearer_physical_occluders": [
+    {
+      "axial_distance_m": 0.0037263898733776056,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.0037264028841299934,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.003726415894973235,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.003726428905907334,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.003726442439717288,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.0037264566104836102,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.003726470341027023,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.003726483441636356,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.0037264965423378016,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.003726509643131361,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.003726522744017034,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.003726535844994822,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.003726410020050843,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.0037264230309439145,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.003726436041927844,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.003726449053002631,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.0037264620641682747,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.003726475075424779,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.003726488903115731,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.003726503074235434,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.0037265164703962827,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.0037265295713299596,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.003726542672355752,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.0037265557734736604,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.003726430166941928,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.003726443177975688,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.0037264561891003052,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.0037264692003157827,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.0037264822116221193,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.0037264952230193172,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.0037265082345073752,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.003726521246086296,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.003726535367672854,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.003726549499741698,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.0037265626009076124,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.003726575702165644,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.0037264503140508613,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.0037264633252253117,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.0037264763364906217,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.003726489347846792,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.0037265023592938226,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.0037265153708317153,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.003726528382460472,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.0037265413941800917,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.0037265544059905775,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.003726567661669981,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.0037265818333886993,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.0037265956310707773,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.0037264705568770644,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.003726483472692791,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.0037264964840987955,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.0037265094955956607,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.0037265225071833876,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.003726535518861979,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.0037265485306314356,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.0037265615424917574,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.0037265745544429454,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.0037265875664850004,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.0037266005786179236,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.003726614128191173,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.003726490989682893,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.00372650373772103,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.003726516631924831,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.0037265296435623927,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.00372654265529082,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.003726555667110113,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.0037265686790202697,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.0037265816910212945,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.0037265947031131885,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.0037266077152959486,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.003726620727569581,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.0037266337399340832,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.0037265110394314946,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.0037265241622403593,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.0037265369191558924,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.0037265497917469944,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.003726562803616122,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.0037265758155761173,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.003726588827626979,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.0037266018397687107,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.003726614852001311,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.0037266278643247803,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.003726640876739122,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.0037266538892443365,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.003726531054037394,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.0037265441769872222,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.0037265573000294745,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.003726570101181666,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.003726582952159298,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.003726595964259998,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.0037266089764515665,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.003726621988734005,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.003726635001107315,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.0037266480135714967,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.00372666102612655,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.003726674038772478,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.0037265510688582848,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.003726564191949078,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.003726577315132297,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.003726590438407944,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.0037266032837983665,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.003726616113161757,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.0037266291254940353,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.0037266421379171847,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.0037266551504312054,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.0037266681630361005,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.0037266811757318686,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.0037266941885185137,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.0037265710838941743,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.0037265842071259325,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.003726597330450121,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.0037266104538667367,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.0037266235773757844,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.003726636467006009,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.0037266492747543884,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.0037266622873182494,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.003726675299972987,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.003726688312718597,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.0037267013255550814,
+      "body": "Link6"
+    },
+    {
+      "axial_distance_m": 0.0037267143384824442,
+      "body": "Link6"
+    }
+  ],
+  "nominal_optical_model": {
+    "near_intersections": [
+      {
+        "axial_distance_m": 0.0037263898733776056,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          24,
+          24
+        ],
+        "point_in_A_m": [
+          -0.08378734137358791,
+          0.010920257741937485,
+          0.02648005950825
+        ]
+      },
+      {
+        "axial_distance_m": 0.0038263876067552416,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          24,
+          24
+        ],
+        "point_in_A_m": [
+          -0.08385014109979742,
+          0.010995439959759316,
+          0.02657739839624279
+        ]
+      },
+      {
+        "axial_distance_m": 0.0037264028841299934,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          77,
+          24
+        ],
+        "point_in_A_m": [
+          -0.08377723161042847,
+          0.01042134631625006,
+          0.02648205902002901
+        ]
+      },
+      {
+        "axial_distance_m": 0.003826401064429169,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          77,
+          24
+        ],
+        "point_in_A_m": [
+          -0.08383976010211781,
+          0.010483140298201602,
+          0.026579451660183287
+        ]
+      },
+      {
+        "axial_distance_m": 0.003726415894973235,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          130,
+          24
+        ],
+        "point_in_A_m": [
+          -0.08376712177667191,
+          0.00992243140663534,
+          0.02648405854577072
+        ]
+      },
+      {
+        "axial_distance_m": 0.003826414522197769,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          130,
+          24
+        ],
+        "point_in_A_m": [
+          -0.08382937903141655,
+          0.009970837033043446,
+          0.026581504938566803
+        ]
+      },
+      {
+        "axial_distance_m": 0.003726428905907334,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          183,
+          24
+        ],
+        "point_in_A_m": [
+          -0.08375701187231754,
+          0.009423513013056845,
+          0.026486058085475293
+        ]
+      },
+      {
+        "axial_distance_m": 0.0038264279800610365,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          183,
+          24
+        ],
+        "point_in_A_m": [
+          -0.08381899788769287,
+          0.009458530164246817,
+          0.02658355823139348
+        ]
+      },
+      {
+        "axial_distance_m": 0.003726442439717288,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          236,
+          24
+        ],
+        "point_in_A_m": [
+          -0.0837469022200018,
+          0.008924591248549454,
+          0.02648805814914246
+        ]
+      },
+      {
+        "axial_distance_m": 0.003826441438018972,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          236,
+          24
+        ],
+        "point_in_A_m": [
+          -0.083808616670946,
+          0.00894621969177369,
+          0.026585611538663446
+        ]
+      },
+      {
+        "axial_distance_m": 0.0037264566104836102,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          289,
+          24
+        ],
+        "point_in_A_m": [
+          -0.0837367928855606,
+          0.008425665912492582,
+          0.026490058848959948
+        ]
+      },
+      {
+        "axial_distance_m": 0.0038264548960715646,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          289,
+          24
+        ],
+        "point_in_A_m": [
+          -0.08379823538117513,
+          0.008433905615586034,
+          0.026587664860376864
+        ]
+      },
+      {
+        "axial_distance_m": 0.003726470341027023,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          342,
+          24
+        ],
+        "point_in_A_m": [
+          -0.08372668320487316,
+          0.007926736804507145,
+          0.02649205913396248
+        ]
+      },
+      {
+        "axial_distance_m": 0.003826468620198314,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          342,
+          24
+        ],
+        "point_in_A_m": [
+          -0.0837878541810846,
+          0.007921587921950626,
+          0.026589718456292117
+        ]
+      },
+      {
+        "axial_distance_m": 0.003726483441636356,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          395,
+          24
+        ],
+        "point_in_A_m": [
+          -0.08371657306599027,
+          0.007427804136583281,
+          0.026494058818070928
+        ]
+      },
+      {
+        "axial_distance_m": 0.003826482057782006,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          395,
+          24
+        ],
+        "point_in_A_m": [
+          -0.08377747273196037,
+          0.007409266606437937,
+          0.02659177178684864
+        ]
+      },
+      {
+        "axial_distance_m": 0.0037264965423378016,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          448,
+          24
+        ],
+        "point_in_A_m": [
+          -0.08370646285602165,
+          0.006928867960597183,
+          0.026496058516239412
+        ]
+      },
+      {
+        "axial_distance_m": 0.003826495304042636,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          448,
+          24
+        ],
+        "point_in_A_m": [
+          -0.08376709109386742,
+          0.006896941753741631,
+          0.02659382494468248
+        ]
+      },
+      {
+        "axial_distance_m": 0.003726509643131361,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          501,
+          24
+        ],
+        "point_in_A_m": [
+          -0.08369635257496656,
+          0.0064299282765118496,
+          0.02649805822846809
+        ]
+      },
+      {
+        "axial_distance_m": 0.0038265085784033193,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          501,
+          24
+        ],
+        "point_in_A_m": [
+          -0.08375670940080238,
+          0.00638461334127686,
+          0.02659587814412935
+        ]
+      },
+      {
+        "axial_distance_m": 0.003726522744017034,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          554,
+          24
+        ],
+        "point_in_A_m": [
+          -0.08368624222282418,
+          0.005930985084290268,
+          0.026500057954757114
+        ]
+      },
+      {
+        "axial_distance_m": 0.003826521941508692,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          554,
+          24
+        ],
+        "point_in_A_m": [
+          -0.08374632768897536,
+          0.005872281322155875,
+          0.026597931444589724
+        ]
+      },
+      {
+        "axial_distance_m": 0.003726535844994822,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          607,
+          24
+        ],
+        "point_in_A_m": [
+          -0.08367613179959385,
+          0.005432038383895443,
+          0.026502057695106652
+        ]
+      },
+      {
+        "axial_distance_m": 0.0038265353231174836,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          607,
+          24
+        ],
+        "point_in_A_m": [
+          -0.08373594591564894,
+          0.005359945711372163,
+          0.026599984777419948
+        ]
+      },
+      {
+        "axial_distance_m": 0.003726410020050843,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          24,
+          71
+        ],
+        "point_in_A_m": [
+          -0.08334507539262728,
+          0.010929312129130099,
+          0.0264976559914754
+        ]
+      },
+      {
+        "axial_distance_m": 0.0038264081790678507,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          24,
+          71
+        ],
+        "point_in_A_m": [
+          -0.08339600684541232,
+          0.011004737234842615,
+          0.026595466968902512
+        ]
+      },
+      {
+        "axial_distance_m": 0.0037264230309439145,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          77,
+          71
+        ],
+        "point_in_A_m": [
+          -0.08333496403062192,
+          0.010430398037689522,
+          0.02649965557550353
+        ]
+      },
+      {
+        "axial_distance_m": 0.0038264216368864836,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          77,
+          71
+        ],
+        "point_in_A_m": [
+          -0.08338562419468912,
+          0.010492434851630289,
+          0.026597520307431073
+        ]
+      },
+      {
+        "axial_distance_m": 0.003726436041927844,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          130,
+          71
+        ],
+        "point_in_A_m": [
+          -0.08332485259800794,
+          0.009931480462284207,
+          0.02650165517349494
+        ]
+      },
+      {
+        "axial_distance_m": 0.003826435094799811,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          130,
+          71
+        ],
+        "point_in_A_m": [
+          -0.08337524147093228,
+          0.009980128864778993,
+          0.026599573660403244
+        ]
+      },
+      {
+        "axial_distance_m": 0.003726449053002631,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          183,
+          71
+        ],
+        "point_in_A_m": [
+          -0.08331474109478465,
+          0.009432559402877651,
+          0.026503654785449804
+        ]
+      },
+      {
+        "axial_distance_m": 0.003826448552807798,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          183,
+          71
+        ],
+        "point_in_A_m": [
+          -0.08336485867414099,
+          0.009467819274250716,
+          0.026601627027819173
+        ]
+      },
+      {
+        "axial_distance_m": 0.0037264620641682747,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          236,
+          71
+        ],
+        "point_in_A_m": [
+          -0.08330462952095123,
+          0.00893363485943338,
+          0.02650565441136824
+        ]
+      },
+      {
+        "axial_distance_m": 0.0038264620109104237,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          236,
+          71
+        ],
+        "point_in_A_m": [
+          -0.08335447580431449,
+          0.008955506080007409,
+          0.026603680409678976
+        ]
+      },
+      {
+        "axial_distance_m": 0.003726475075424779,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          289,
+          71
+        ],
+        "point_in_A_m": [
+          -0.08329451787650702,
+          0.008434706831914867,
+          0.026507654051250388
+        ]
+      },
+      {
+        "axial_distance_m": 0.003826475776543065,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          289,
+          71
+        ],
+        "point_in_A_m": [
+          -0.08334409301386236,
+          0.008443189308088999,
+          0.02660573410751349
+        ]
+      },
+      {
+        "axial_distance_m": 0.003726488903115731,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          342,
+          71
+        ],
+        "point_in_A_m": [
+          -0.0832844065639353,
+          0.007935775280232576,
+          0.026509654506196308
+        ]
+      },
+      {
+        "axial_distance_m": 0.003826489109862513,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          342,
+          71
+        ],
+        "point_in_A_m": [
+          -0.08333370993551283,
+          0.007930868871271288,
+          0.026607787395786606
+        ]
+      },
+      {
+        "axial_distance_m": 0.003726503074235434,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          395,
+          71
+        ],
+        "point_in_A_m": [
+          -0.08327429534466282,
+          0.007436839962991189,
+          0.02651165531308653
+        ]
+      },
+      {
+        "axial_distance_m": 0.0038265023681510577,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          395,
+          71
+        ],
+        "point_in_A_m": [
+          -0.08332332674796901,
+          0.007418544877833562,
+          0.02660984062460802
+        ]
+      },
+      {
+        "axial_distance_m": 0.0037265164703962827,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          448,
+          71
+        ],
+        "point_in_A_m": [
+          -0.08326418367056368,
+          0.00693790109659785,
+          0.026513655373773946
+        ]
+      },
+      {
+        "axial_distance_m": 0.003826515660594738,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          448,
+          71
+        ],
+        "point_in_A_m": [
+          -0.08331294350508149,
+          0.006906217323318515,
+          0.026611893901121307
+        ]
+      },
+      {
+        "axial_distance_m": 0.0037265295713299596,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          501,
+          71
+        ],
+        "point_in_A_m": [
+          -0.08325407178056618,
+          0.006438958776097265,
+          0.02651565515855992
+        ]
+      },
+      {
+        "axial_distance_m": 0.0038265290400097966,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          501,
+          71
+        ],
+        "point_in_A_m": [
+          -0.08330256023218194,
+          0.006393886170201473,
+          0.02661394727729563
+        ]
+      },
+      {
+        "axial_distance_m": 0.003726542672355752,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          554,
+          71
+        ],
+        "point_in_A_m": [
+          -0.08324395981946973,
+          0.005940012947423159,
+          0.02651765495740687
+        ]
+      },
+      {
+        "axial_distance_m": 0.003826542659676074,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          554,
+          71
+        ],
+        "point_in_A_m": [
+          -0.08329217700246914,
+          0.005881551293939167,
+          0.026616000904014635
+        ]
+      },
+      {
+        "axial_distance_m": 0.0037265557734736604,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          607,
+          71
+        ],
+        "point_in_A_m": [
+          -0.08323384778727365,
+          0.0054410636105385116,
+          0.026519654770314847
+        ]
+      },
+      {
+        "axial_distance_m": 0.003826556602964361,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          607,
+          71
+        ],
+        "point_in_A_m": [
+          -0.08328179385395883,
+          0.005369212538128933,
+          0.02661805486369883
+        ]
+      },
+      {
+        "axial_distance_m": 0.003726430166941928,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          24,
+          118
+        ],
+        "point_in_A_m": [
+          -0.08290280462943143,
+          0.010938366614228076,
+          0.026515252664972126
+        ]
+      },
+      {
+        "axial_distance_m": 0.003826428751601675,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          24,
+          118
+        ],
+        "point_in_A_m": [
+          -0.08294186770775716,
+          0.011014034609898788,
+          0.026613535735852185
+        ]
+      },
+      {
+        "axial_distance_m": 0.003726443177975688,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          77,
+          118
+        ],
+        "point_in_A_m": [
+          -0.08289269166854621,
+          0.010439449857005859,
+          0.026517252321250805
+        ]
+      },
+      {
+        "axial_distance_m": 0.00382644220956501,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          77,
+          118
+        ],
+        "point_in_A_m": [
+          -0.08293148340395541,
+          0.010501729505002916,
+          0.026615589148970272
+        ]
+      },
+      {
+        "axial_distance_m": 0.0037264561891003052,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          130,
+          118
+        ],
+        "point_in_A_m": [
+          -0.08288257863704084,
+          0.009940529615781457,
+          0.02651925199149336
+        ]
+      },
+      {
+        "axial_distance_m": 0.0038264556676230427,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          130,
+          118
+        ],
+        "point_in_A_m": [
+          -0.08292109902710801,
+          0.009989420796429576,
+          0.026617642576532582
+        ]
+      },
+      {
+        "axial_distance_m": 0.0037264692003157827,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          183,
+          118
+        ],
+        "point_in_A_m": [
+          -0.08287246553491458,
+          0.00944160589051838,
+          0.026521251675699936
+        ]
+      },
+      {
+        "axial_distance_m": 0.003826469136838346,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          183,
+          118
+        ],
+        "point_in_A_m": [
+          -0.08291071458144547,
+          0.00947710848806824,
+          0.02661969602942977
+        ]
+      },
+      {
+        "axial_distance_m": 0.0037264822116221193,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          236,
+          118
+        ],
+        "point_in_A_m": [
+          -0.08286235236216667,
+          0.008942678681180103,
+          0.02652325137387067
+        ]
+      },
+      {
+        "axial_distance_m": 0.003826482932914595,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          236,
+          118
+        ],
+        "point_in_A_m": [
+          -0.08290033018677348,
+          0.008964792645251502,
+          0.02662174981864062
+        ]
+      },
+      {
+        "axial_distance_m": 0.0037264952230193172,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          289,
+          118
+        ],
+        "point_in_A_m": [
+          -0.08285223911879638,
+          0.008443747987730165,
+          0.026525251086005702
+        ]
+      },
+      {
+        "axial_distance_m": 0.0038264961619690176,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          289,
+          118
+        ],
+        "point_in_A_m": [
+          -0.0828899455033818,
+          0.008452473058699792,
+          0.026623803063757126
+        ]
+      },
+      {
+        "axial_distance_m": 0.0037265082345073752,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          342,
+          118
+        ],
+        "point_in_A_m": [
+          -0.08284212580480303,
+          0.007944813810132047,
+          0.026527250812105184
+        ]
+      },
+      {
+        "axial_distance_m": 0.0038265094322855625,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          342,
+          118
+        ],
+        "point_in_A_m": [
+          -0.08287956076359732,
+          0.007940149927796302,
+          0.026625856363666857
+        ]
+      },
+      {
+        "axial_distance_m": 0.003726521246086296,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          395,
+          118
+        ],
+        "point_in_A_m": [
+          -0.08283201242018576,
+          0.007445876148349244,
+          0.026529250552169287
+        ]
+      },
+      {
+        "axial_distance_m": 0.0038265227590725316,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          395,
+          118
+        ],
+        "point_in_A_m": [
+          -0.08286917597273574,
+          0.007427823233222008,
+          0.02662790973343994
+        ]
+      },
+      {
+        "axial_distance_m": 0.003726535367672854,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          448,
+          118
+        ],
+        "point_in_A_m": [
+          -0.08282189937440856,
+          0.006946934653371288,
+          0.026531251401808134
+        ]
+      },
+      {
+        "axial_distance_m": 0.003826536138537222,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          448,
+          118
+        ],
+        "point_in_A_m": [
+          -0.08285879112893794,
+          0.0069154929534872255,
+          0.026629963169422913
+        ]
+      },
+      {
+        "axial_distance_m": 0.003726549499741698,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          501,
+          118
+        ],
+        "point_in_A_m": [
+          -0.08281178625578405,
+          0.006447989372267747,
+          0.02653325227685845
+        ]
+      },
+      {
+        "axial_distance_m": 0.003826549996262764,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          501,
+          118
+        ],
+        "point_in_A_m": [
+          -0.08284840638762314,
+          0.006403158876643096,
+          0.026632017092024347
+        ]
+      },
+      {
+        "axial_distance_m": 0.0037265626009076124,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          554,
+          118
+        ],
+        "point_in_A_m": [
+          -0.08280167268569967,
+          0.005949040907113236,
+          0.026535252148264698
+        ]
+      },
+      {
+        "axial_distance_m": 0.0038265639396045177,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          554,
+          118
+        ],
+        "point_in_A_m": [
+          -0.08283802160217547,
+          0.00589082103918339,
+          0.026634071114007053
+        ]
+      },
+      {
+        "axial_distance_m": 0.003726575702165644,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          607,
+          118
+        ],
+        "point_in_A_m": [
+          -0.08279155904450394,
+          0.005450088933710888,
+          0.026537252033732625
+        ]
+      },
+      {
+        "axial_distance_m": 0.003826577196603986,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          607,
+          118
+        ],
+        "point_in_A_m": [
+          -0.08282763649339876,
+          0.005378479959502386,
+          0.026636124472265196
+        ]
+      },
+      {
+        "axial_distance_m": 0.0037264503140508613,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          24,
+          165
+        ],
+        "point_in_A_m": [
+          -0.08246052908392286,
+          0.010947421197232987,
+          0.026532849528743206
+        ]
+      },
+      {
+        "axial_distance_m": 0.003826449324356711,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          24,
+          165
+        ],
+        "point_in_A_m": [
+          -0.08248772368675308,
+          0.011023332084929425,
+          0.02663160469709492
+        ]
+      },
+      {
+        "axial_distance_m": 0.0037264633252253117,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          77,
+          165
+        ],
+        "point_in_A_m": [
+          -0.0824504145241238,
+          0.010448501774200668,
+          0.026534849257273906
+        ]
+      },
+      {
+        "axial_distance_m": 0.003826462782464782,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          77,
+          165
+        ],
+        "point_in_A_m": [
+          -0.0824773377298379,
+          0.01051102425832113,
+          0.02663365818480406
+        ]
+      },
+      {
+        "axial_distance_m": 0.0037264763364906217,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          130,
+          165
+        ],
+        "point_in_A_m": [
+          -0.082440299893693,
+          0.009949578867128701,
+          0.026536848999769054
+        ]
+      },
+      {
+        "axial_distance_m": 0.0038264762931850167,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          130,
+          165
+        ],
+        "point_in_A_m": [
+          -0.08246695171386188,
+          0.00999871285380077,
+          0.026635711738878236
+        ]
+      },
+      {
+        "axial_distance_m": 0.003726489347846792,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          183,
+          165
+        ],
+        "point_in_A_m": [
+          -0.0824301851926298,
+          0.009450652475980587,
+          0.02653884875622879
+        ]
+      },
+      {
+        "axial_distance_m": 0.003826489988684923,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          183,
+          165
+        ],
+        "point_in_A_m": [
+          -0.08245656567326262,
+          0.00948639789747945,
+          0.0266377654901366
+        ]
+      },
+      {
+        "axial_distance_m": 0.0037265023592938226,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          236,
+          165
+        ],
+        "point_in_A_m": [
+          -0.08242007042093341,
+          0.00895172260071985,
+          0.026540848526653293
+        ]
+      },
+      {
+        "axial_distance_m": 0.003826503222030536,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          236,
+          165
+        ],
+        "point_in_A_m": [
+          -0.08244617943762843,
+          0.008974079170506737,
+          0.026639818798607898
+        ]
+      },
+      {
+        "axial_distance_m": 0.0037265153708317153,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          289,
+          165
+        ],
+        "point_in_A_m": [
+          -0.0824099555786031,
+          0.008452789241309969,
+          0.026542848311042644
+        ]
+      },
+      {
+        "axial_distance_m": 0.0038265164964461514,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          289,
+          165
+        ],
+        "point_in_A_m": [
+          -0.08243579314074322,
+          0.008461756903640535,
+          0.026641872161859356
+        ]
+      },
+      {
+        "axial_distance_m": 0.003726528382460472,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          342,
+          165
+        ],
+        "point_in_A_m": [
+          -0.08239984066563812,
+          0.007953852397714465,
+          0.02654484810939705
+        ]
+      },
+      {
+        "axial_distance_m": 0.0038265298575766832,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          342,
+          165
+        ],
+        "point_in_A_m": [
+          -0.08242540679394188,
+          0.007949431078366416,
+          0.026643925625179886
+        ]
+      },
+      {
+        "axial_distance_m": 0.0037265413941800917,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          395,
+          165
+        ],
+        "point_in_A_m": [
+          -0.08238972568203776,
+          0.007454912069896853,
+          0.02654684792171661
+        ]
+      },
+      {
+        "axial_distance_m": 0.0038265433895840056,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          395,
+          165
+        ],
+        "point_in_A_m": [
+          -0.08241502041780616,
+          0.007437101644864788,
+          0.026645979272137292
+        ]
+      },
+      {
+        "axial_distance_m": 0.0037265544059905775,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          448,
+          165
+        ],
+        "point_in_A_m": [
+          -0.08237961062780125,
+          0.006955968257820605,
+          0.026548847748001498
+        ]
+      },
+      {
+        "axial_distance_m": 0.003826557332877595,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          448,
+          165
+        ],
+        "point_in_A_m": [
+          -0.0824046340711012,
+          0.006924768459495423,
+          0.026648033341449502
+        ]
+      },
+      {
+        "axial_distance_m": 0.003726567661669981,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          501,
+          165
+        ],
+        "point_in_A_m": [
+          -0.08236949556326581,
+          0.006457020852754211,
+          0.02655084783016747
+        ]
+      },
+      {
+        "axial_distance_m": 0.0038265709225247017,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          501,
+          165
+        ],
+        "point_in_A_m": [
+          -0.08239424756114683,
+          0.0064124316981251945,
+          0.026650087074685656
+        ]
+      },
+      {
+        "axial_distance_m": 0.0037265818333886993,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          554,
+          165
+        ],
+        "point_in_A_m": [
+          -0.08235938065099012,
+          0.0059580693670432065,
+          0.026552848835998066
+        ]
+      },
+      {
+        "axial_distance_m": 0.003826584156834749,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          554,
+          165
+        ],
+        "point_in_A_m": [
+          -0.08238386089040986,
+          0.005900091503781447,
+          0.026652140469601533
+        ]
+      },
+      {
+        "axial_distance_m": 0.0037265956310707773,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          607,
+          165
+        ],
+        "point_in_A_m": [
+          -0.08234926557120895,
+          0.005459114353414153,
+          0.026554849485362936
+        ]
+      },
+      {
+        "axial_distance_m": 0.00382659747748892,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          607,
+          165
+        ],
+        "point_in_A_m": [
+          -0.08237347416870755,
+          0.005387747703983207,
+          0.026654193964406474
+        ]
+      },
+      {
+        "axial_distance_m": 0.0037264705568770644,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          24,
+          212
+        ],
+        "point_in_A_m": [
+          -0.0820182487706603,
+          0.010956475950873264,
+          0.02655044667755376
+        ]
+      },
+      {
+        "axial_distance_m": 0.0038264698973329687,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          24,
+          212
+        ],
+        "point_in_A_m": [
+          -0.08203357478232146,
+          0.011032629659936174,
+          0.026649673852633872
+        ]
+      },
+      {
+        "axial_distance_m": 0.003726483472692791,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          77,
+          212
+        ],
+        "point_in_A_m": [
+          -0.08200813259727706,
+          0.010457553789275518,
+          0.02655244638357592
+        ]
+      },
+      {
+        "axial_distance_m": 0.0038264834495584732,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          77,
+          212
+        ],
+        "point_in_A_m": [
+          -0.08202318718640503,
+          0.010520319170568861,
+          0.026651727508232713
+        ]
+      },
+      {
+        "axial_distance_m": 0.0037264964840987955,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          130,
+          212
+        ],
+        "point_in_A_m": [
+          -0.08199801636788691,
+          0.009958628216327498,
+          0.026554446198325116
+        ]
+      },
+      {
+        "axial_distance_m": 0.003826497040794649,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          130,
+          212
+        ],
+        "point_in_A_m": [
+          -0.08201279952266155,
+          0.010008005071498747,
+          0.026653781217034146
+        ]
+      },
+      {
+        "axial_distance_m": 0.0037265094955956607,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          183,
+          212
+        ],
+        "point_in_A_m": [
+          -0.08198790006785274,
+          0.009459699159265885,
+          0.026556446027039455
+        ]
+      },
+      {
+        "axial_distance_m": 0.003826510286168199,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          183,
+          212
+        ],
+        "point_in_A_m": [
+          -0.08200241173492216,
+          0.009495687208549326,
+          0.02665583459658359
+        ]
+      },
+      {
+        "axial_distance_m": 0.0037265225071833876,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          236,
+          212
+        ],
+        "point_in_A_m": [
+          -0.08197778369717389,
+          0.008960766618054177,
+          0.02655844586971914
+        ]
+      },
+      {
+        "axial_distance_m": 0.0038265235766367445,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          236,
+          212
+        ],
+        "point_in_A_m": [
+          -0.08199202388167659,
+          0.008983365808993638,
+          0.026657888035100337
+        ]
+      },
+      {
+        "axial_distance_m": 0.003726535518861979,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          289,
+          212
+        ],
+        "point_in_A_m": [
+          -0.08196766725584953,
+          0.008461830592655884,
+          0.026560445726364262
+        ]
+      },
+      {
+        "axial_distance_m": 0.0038265369561071567,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          289,
+          212
+        ],
+        "point_in_A_m": [
+          -0.08198163596869065,
+          0.008471040858762517,
+          0.026659941576341415
+        ]
+      },
+      {
+        "axial_distance_m": 0.0037265485306314356,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          342,
+          212
+        ],
+        "point_in_A_m": [
+          -0.08195755074387898,
+          0.007962891083034523,
+          0.026562445596975022
+        ]
+      },
+      {
+        "axial_distance_m": 0.0038265507261735048,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          342,
+          212
+        ],
+        "point_in_A_m": [
+          -0.0819712480365487,
+          0.007958712309504411,
+          0.02666199552067929
+        ]
+      },
+      {
+        "axial_distance_m": 0.0037265615424917574,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          395,
+          212
+        ],
+        "point_in_A_m": [
+          -0.08194743416126149,
+          0.007463948089153572,
+          0.02656444548155152
+        ]
+      },
+      {
+        "axial_distance_m": 0.003826564648466014,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          395,
+          212
+        ],
+        "point_in_A_m": [
+          -0.08196086005006684,
+          0.007446380046206408,
+          0.026664049631319894
+        ]
+      },
+      {
+        "axial_distance_m": 0.0037265745544429454,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          448,
+          212
+        ],
+        "point_in_A_m": [
+          -0.08193731750799628,
+          0.006965001610976535,
+          0.026566445380093923
+        ]
+      },
+      {
+        "axial_distance_m": 0.0038265778827326394,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          448,
+          212
+        ],
+        "point_in_A_m": [
+          -0.0819504718974787,
+          0.00693404426783574,
+          0.026666103071158798
+        ]
+      },
+      {
+        "axial_distance_m": 0.0037265875664850004,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          501,
+          212
+        ],
+        "point_in_A_m": [
+          -0.0819272007840827,
+          0.006466051648466939,
+          0.02656844529260239
+        ]
+      },
+      {
+        "axial_distance_m": 0.00382659115063814,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          501,
+          212
+        ],
+        "point_in_A_m": [
+          -0.0819400836773567,
+          0.006421704930724776,
+          0.026668156558650777
+        ]
+      },
+      {
+        "axial_distance_m": 0.0037266005786179236,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          554,
+          212
+        ],
+        "point_in_A_m": [
+          -0.08191708398951991,
+          0.00596709820158826,
+          0.026570445219077032
+        ]
+      },
+      {
+        "axial_distance_m": 0.0038266045351857472,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          554,
+          212
+        ],
+        "point_in_A_m": [
+          -0.08192969539989427,
+          0.005909361973440948,
+          0.026670210176654482
+        ]
+      },
+      {
+        "axial_distance_m": 0.003726614128191173,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          607,
+          212
+        ],
+        "point_in_A_m": [
+          -0.08190696719061288,
+          0.005468140888126247,
+          0.026572445695869792
+        ]
+      },
+      {
+        "axial_distance_m": 0.0038266179198269672,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          607,
+          212
+        ],
+        "point_in_A_m": [
+          -0.08191930704975989,
+          0.005397015432025766,
+          0.026672263809024422
+        ]
+      },
+      {
+        "axial_distance_m": 0.003726490989682893,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          24,
+          259
+        ],
+        "point_in_A_m": [
+          -0.08157596365882144,
+          0.010965530947858869,
+          0.02656804420673735
+        ]
+      },
+      {
+        "axial_distance_m": 0.003826490605958682,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          24,
+          259
+        ],
+        "point_in_A_m": [
+          -0.08157942099906561,
+          0.011041927438383442,
+          0.026667743337493485
+        ]
+      },
+      {
+        "axial_distance_m": 0.00372650373772103,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          77,
+          259
+        ],
+        "point_in_A_m": [
+          -0.08156584589166681,
+          0.010466605976167376,
+          0.02657004381721282
+        ]
+      },
+      {
+        "axial_distance_m": 0.003826504092930388,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          77,
+          259
+        ],
+        "point_in_A_m": [
+          -0.08156903173636121,
+          0.01052961416813529,
+          0.026669797002964887
+        ]
+      },
+      {
+        "axial_distance_m": 0.003726516631924831,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          130,
+          259
+        ],
+        "point_in_A_m": [
+          -0.08155572805954489,
+          0.009967677663379432,
+          0.026572043587164605
+        ]
+      },
+      {
+        "axial_distance_m": 0.0038265173503319373,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          130,
+          259
+        ],
+        "point_in_A_m": [
+          -0.08155864239372675,
+          0.01001729717248486,
+          0.026671850453693156
+        ]
+      },
+      {
+        "axial_distance_m": 0.0037265296435623927,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          183,
+          259
+        ],
+        "point_in_A_m": [
+          -0.08154561016050586,
+          0.009468745940375839,
+          0.026574043488135014
+        ]
+      },
+      {
+        "axial_distance_m": 0.003826530675143918,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          183,
+          259
+        ],
+        "point_in_A_m": [
+          -0.08154825298088074,
+          0.009504976651239389,
+          0.026673903985874332
+        ]
+      },
+      {
+        "axial_distance_m": 0.00372654265529082,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          236,
+          259
+        ],
+        "point_in_A_m": [
+          -0.08153549219081052,
+          0.008969810733184695,
+          0.02657604340307131
+        ]
+      },
+      {
+        "axial_distance_m": 0.0038265441194922094,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          236,
+          259
+        ],
+        "point_in_A_m": [
+          -0.08153786349851021,
+          0.008992652589228831,
+          0.026675957651696607
+        ]
+      },
+      {
+        "axial_distance_m": 0.003726555667110113,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          289,
+          259
+        ],
+        "point_in_A_m": [
+          -0.08152537415045816,
+          0.008470872041769505,
+          0.02657804333197367
+        ]
+      },
+      {
+        "axial_distance_m": 0.0038265580627911463,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          289,
+          259
+        ],
+        "point_in_A_m": [
+          -0.08152747395360817,
+          0.00848032497430463,
+          0.026678011830636946
+        ]
+      },
+      {
+        "axial_distance_m": 0.0037265686790202697,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          342,
+          259
+        ],
+        "point_in_A_m": [
+          -0.08151525603944802,
+          0.00797192986609378,
+          0.02658004327484222
+        ]
+      },
+      {
+        "axial_distance_m": 0.00382657160865112,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          342,
+          259
+        ],
+        "point_in_A_m": [
+          -0.0815170843257223,
+          0.007967993641338926,
+          0.026680065626929768
+        ]
+      },
+      {
+        "axial_distance_m": 0.0037265816910212945,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          395,
+          259
+        ],
+        "point_in_A_m": [
+          -0.08150513785777942,
+          0.007472984206121015,
+          0.0265820432316771
+        ]
+      },
+      {
+        "axial_distance_m": 0.0038265848429658933,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          395,
+          259
+        ],
+        "point_in_A_m": [
+          -0.08150669461942707,
+          0.007455658735087787,
+          0.026682119125895527
+        ]
+      },
+      {
+        "axial_distance_m": 0.0037265947031131885,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          448,
+          259
+        ],
+        "point_in_A_m": [
+          -0.08149501960545158,
+          0.006974035061814718,
+          0.02658404320247847
+        ]
+      },
+      {
+        "axial_distance_m": 0.003826598208311626,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          448,
+          259
+        ],
+        "point_in_A_m": [
+          -0.0814963048429482,
+          0.006943320244756158,
+          0.026684172770169996
+        ]
+      },
+      {
+        "axial_distance_m": 0.0037266077152959486,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          501,
+          259
+        ],
+        "point_in_A_m": [
+          -0.08148490128246373,
+          0.006475082433138383,
+          0.026586043187246465
+        ]
+      },
+      {
+        "axial_distance_m": 0.0038266115929085835,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          501,
+          259
+        ],
+        "point_in_A_m": [
+          -0.08148591499408528,
+          0.006430978167011275,
+          0.026686226447982513
+        ]
+      },
+      {
+        "axial_distance_m": 0.003726620727569581,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          554,
+          259
+        ],
+        "point_in_A_m": [
+          -0.08147478288881521,
+          0.005976126320055518,
+          0.02658804318598125
+        ]
+      },
+      {
+        "axial_distance_m": 0.0038266241347613425,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          554,
+          259
+        ],
+        "point_in_A_m": [
+          -0.08147552506628412,
+          0.005918632989693605,
+          0.02668827929536265
+        ]
+      },
+      {
+        "axial_distance_m": 0.0037266337399340832,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          607,
+          259
+        ],
+        "point_in_A_m": [
+          -0.0814646644245052,
+          0.005477166722529617,
+          0.02659004319868294
+        ]
+      },
+      {
+        "axial_distance_m": 0.003826636262699768,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          607,
+          259
+        ],
+        "point_in_A_m": [
+          -0.08146513506842769,
+          0.005406284747348125,
+          0.026690331741018772
+        ]
+      },
+      {
+        "axial_distance_m": 0.0037265110394314946,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          24,
+          306
+        ],
+        "point_in_A_m": [
+          -0.08113367372896198,
+          0.01097458575040053,
+          0.026585641544964393
+        ]
+      },
+      {
+        "axial_distance_m": 0.003826511145092124,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          24,
+          306
+        ],
+        "point_in_A_m": [
+          -0.08112526231435263,
+          0.011051225187399722,
+          0.02668581284792909
+        ]
+      },
+      {
+        "axial_distance_m": 0.0037265241622403593,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          77,
+          306
+        ],
+        "point_in_A_m": [
+          -0.08112355436179323,
+          0.010475658362252928,
+          0.026587641601872568
+        ]
+      },
+      {
+        "axial_distance_m": 0.0038265244145217667,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          77,
+          306
+        ],
+        "point_in_A_m": [
+          -0.08111487141403316,
+          0.010538909062324022,
+          0.026687866369936992
+        ]
+      },
+      {
+        "axial_distance_m": 0.0037265369191558924,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          130,
+          306
+        ],
+        "point_in_A_m": [
+          -0.08111343495612607,
+          0.00997672727768726,
+          0.026589641305864484
+        ]
+      },
+      {
+        "axial_distance_m": 0.0038265377736774273,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          130,
+          306
+        ],
+        "point_in_A_m": [
+          -0.08110448043362088,
+          0.01002658942874835,
+          0.026689919996070163
+        ]
+      },
+      {
+        "axial_distance_m": 0.0037265497917469944,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          183,
+          306
+        ],
+        "point_in_A_m": [
+          -0.08110331547051154,
+          0.009477792819312058,
+          0.02659164113951855
+        ]
+      },
+      {
+        "axial_distance_m": 0.003826551456084518,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          183,
+          306
+        ],
+        "point_in_A_m": [
+          -0.08109408935083995,
+          0.009514266335806472,
+          0.026691973960770922
+        ]
+      },
+      {
+        "axial_distance_m": 0.003726562803616122,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          236,
+          306
+        ],
+        "point_in_A_m": [
+          -0.08109319590176572,
+          0.008978854946112978,
+          0.02659364112671294
+        ]
+      },
+      {
+        "axial_distance_m": 0.0038265653345901816,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          236,
+          306
+        ],
+        "point_in_A_m": [
+          -0.0810836981751336,
+          0.009001939624307691,
+          0.02669402813691462
+        ]
+      },
+      {
+        "axial_distance_m": 0.0037265758155761173,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          289,
+          306
+        ],
+        "point_in_A_m": [
+          -0.08108307626235137,
+          0.008479913588652388,
+          0.026595641127873958
+        ]
+      },
+      {
+        "axial_distance_m": 0.003826578568861551,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          289,
+          306
+        ],
+        "point_in_A_m": [
+          -0.08107330698699666,
+          0.00848960913401355,
+          0.026696081680803133
+        ]
+      },
+      {
+        "axial_distance_m": 0.003726588827626979,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          342,
+          306
+        ],
+        "point_in_A_m": [
+          -0.08107295655226769,
+          0.007980968746893824,
+          0.026597641143001734
+        ]
+      },
+      {
+        "axial_distance_m": 0.003826591881458438,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          342,
+          306
+        ],
+        "point_in_A_m": [
+          -0.081062915719128,
+          0.007977275097002082,
+          0.02669813531751434
+        ]
+      },
+      {
+        "axial_distance_m": 0.0037266018397687107,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          395,
+          306
+        ],
+        "point_in_A_m": [
+          -0.08106283677151398,
+          0.007482020420800763,
+          0.026599641172096455
+        ]
+      },
+      {
+        "axial_distance_m": 0.0038266052660111474,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          395,
+          306
+        ],
+        "point_in_A_m": [
+          -0.08105252437154649,
+          0.007464937482900771,
+          0.026700189040769158
+        ]
+      },
+      {
+        "axial_distance_m": 0.003726614852001311,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          448,
+          306
+        ],
+        "point_in_A_m": [
+          -0.08105271692008946,
+          0.006983068610336695,
+          0.02660164121515822
+        ]
+      },
+      {
+        "axial_distance_m": 0.003826618055750362,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          448,
+          306
+        ],
+        "point_in_A_m": [
+          -0.08104213301423391,
+          0.006952596465979952,
+          0.02670224217992783
+        ]
+      },
+      {
+        "axial_distance_m": 0.0037266278643247803,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          501,
+          306
+        ],
+        "point_in_A_m": [
+          -0.08104259699799342,
+          0.0064841133154651485,
+          0.026603641272187208
+        ]
+      },
+      {
+        "axial_distance_m": 0.003826630183650251,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          501,
+          306
+        ],
+        "point_in_A_m": [
+          -0.08103174165931117,
+          0.006440252314552577,
+          0.02670429466657666
+        ]
+      },
+      {
+        "axial_distance_m": 0.003726640876739122,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          554,
+          306
+        ],
+        "point_in_A_m": [
+          -0.08103247700522512,
+          0.005985154536149599,
+          0.02660564134318355
+        ]
+      },
+      {
+        "axial_distance_m": 0.003826642848861604,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          554,
+          306
+        ],
+        "point_in_A_m": [
+          -0.08102135017874448,
+          0.005927904607956543,
+          0.02670634770725442
+        ]
+      },
+      {
+        "axial_distance_m": 0.0037266538892443365,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          607,
+          306
+        ],
+        "point_in_A_m": [
+          -0.08102235694178384,
+          0.005486192272353577,
+          0.026607641428147408
+        ]
+      },
+      {
+        "axial_distance_m": 0.0038266559186930457,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          607,
+          306
+        ],
+        "point_in_A_m": [
+          -0.08101095858328151,
+          0.005415553224102973,
+          0.026708401169123774
+        ]
+      },
+      {
+        "axial_distance_m": 0.003726531054037394,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          24,
+          353
+        ],
+        "point_in_A_m": [
+          -0.08069137904691671,
+          0.010983640623194115,
+          0.02660323903696564
+        ]
+      },
+      {
+        "axial_distance_m": 0.003826531492711493,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          24,
+          353
+        ],
+        "point_in_A_m": [
+          -0.08067109879299841,
+          0.011060522888820807,
+          0.02670388235937896
+        ]
+      },
+      {
+        "axial_distance_m": 0.0037265441769872222,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          77,
+          353
+        ],
+        "point_in_A_m": [
+          -0.08068125806786076,
+          0.010484710587249651,
+          0.026605239166585318
+        ]
+      },
+      {
+        "axial_distance_m": 0.003826544872237258,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          77,
+          353
+        ],
+        "point_in_A_m": [
+          -0.0806607062398878,
+          0.010548204141531304,
+          0.026705936065688156
+        ]
+      },
+      {
+        "axial_distance_m": 0.0037265573000294745,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          130,
+          353
+        ],
+        "point_in_A_m": [
+          -0.0806711370175226,
+          0.009985777037336404,
+          0.026607239310291943
+        ]
+      },
+      {
+        "axial_distance_m": 0.0038265587927049653,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          130,
+          353
+        ],
+        "point_in_A_m": [
+          -0.08065031350147955,
+          0.010035882082556923,
+          0.026707990331261172
+        ]
+      },
+      {
+        "axial_distance_m": 0.003726570101181666,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          183,
+          353
+        ],
+        "point_in_A_m": [
+          -0.08066101596382291,
+          0.009486839855199854,
+          0.026609239143518156
+        ]
+      },
+      {
+        "axial_distance_m": 0.0038265722947777867,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          183,
+          353
+        ],
+        "point_in_A_m": [
+          -0.08063992077573677,
+          0.009523556142395365,
+          0.026710044189924523
+        ]
+      },
+      {
+        "axial_distance_m": 0.003726582952159298,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          236,
+          353
+        ],
+        "point_in_A_m": [
+          -0.08065089482996195,
+          0.008987899256840614,
+          0.02661123904064706
+        ]
+      },
+      {
+        "axial_distance_m": 0.003826585554626175,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          236,
+          353
+        ],
+        "point_in_A_m": [
+          -0.08062952802842657,
+          0.009011226530195674,
+          0.02671209781868774
+        ]
+      },
+      {
+        "axial_distance_m": 0.003726595964259998,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          289,
+          353
+        ],
+        "point_in_A_m": [
+          -0.08064077359145157,
+          0.008488955233306141,
+          0.026613239114068196
+        ]
+      },
+      {
+        "axial_distance_m": 0.0038265989391346182,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          289,
+          353
+        ],
+        "point_in_A_m": [
+          -0.08061913518213643,
+          0.008498893379711244,
+          0.026714151587384535
+        ]
+      },
+      {
+        "axial_distance_m": 0.0037266089764515665,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          342,
+          353
+        ],
+        "point_in_A_m": [
+          -0.08063065228226035,
+          0.007990007725436244,
+          0.026615239201456673
+        ]
+      },
+      {
+        "axial_distance_m": 0.0038266119767586897,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          342,
+          353
+        ],
+        "point_in_A_m": [
+          -0.0806087423391629,
+          0.007986556657143378,
+          0.02671620502012992
+        ]
+      },
+      {
+        "axial_distance_m": 0.003726621988734005,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          395,
+          353
+        ],
+        "point_in_A_m": [
+          -0.08062053090238755,
+          0.007491056733194387,
+          0.026617239302812658
+        ]
+      },
+      {
+        "axial_distance_m": 0.003826624104620044,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          395,
+          353
+        ],
+        "point_in_A_m": [
+          -0.08059834962718253,
+          0.007474216596610692,
+          0.02671825754777125
+        ]
+      },
+      {
+        "axial_distance_m": 0.003726635001107315,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          448,
+          353
+        ],
+        "point_in_A_m": [
+          -0.08061040945183241,
+          0.006992102256544083,
+          0.026619239418136282
+        ]
+      },
+      {
+        "axial_distance_m": 0.0038266365237206914,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          448,
+          353
+        ],
+        "point_in_A_m": [
+          -0.08058795678395295,
+          0.006961873200486473,
+          0.026720310382699175
+        ]
+      },
+      {
+        "axial_distance_m": 0.0037266480135714967,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          501,
+          353
+        ],
+        "point_in_A_m": [
+          -0.08060028793059415,
+          0.006493144295448817,
+          0.02662123954742769
+        ]
+      },
+      {
+        "axial_distance_m": 0.0038266495935089444,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          501,
+          353
+        ],
+        "point_in_A_m": [
+          -0.08057756372542142,
+          0.006449526195008229,
+          0.02672236388886349
+        ]
+      },
+      {
+        "axial_distance_m": 0.00372666102612655,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          554,
+          353
+        ],
+        "point_in_A_m": [
+          -0.08059016633867211,
+          0.005994182849872116,
+          0.02662323969068705
+        ]
+      },
+      {
+        "axial_distance_m": 0.003826662747859873,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          554,
+          353
+        ],
+        "point_in_A_m": [
+          -0.08056717057647024,
+          0.005937175641544309,
+          0.026724417494522125
+        ]
+      },
+      {
+        "axial_distance_m": 0.003726674038772478,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          607,
+          353
+        ],
+        "point_in_A_m": [
+          -0.0805800446760655,
+          0.005495217919777449,
+          0.026625239847914477
+        ]
+      },
+      {
+        "axial_distance_m": 0.003826676206034591,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          607,
+          353
+        ],
+        "point_in_A_m": [
+          -0.08055677728539525,
+          0.005424821351779956,
+          0.02672647142176697
+        ]
+      },
+      {
+        "axial_distance_m": 0.0037265510688582848,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          24,
+          400
+        ],
+        "point_in_A_m": [
+          -0.08024907961383163,
+          0.01099269559325329,
+          0.02662083671799556
+        ]
+      },
+      {
+        "axial_distance_m": 0.0038265521859958285,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          24,
+          400
+        ],
+        "point_in_A_m": [
+          -0.08021693033049673,
+          0.011069820955549663,
+          0.02672195241229932
+        ]
+      },
+      {
+        "axial_distance_m": 0.003726564191949078,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          77,
+          400
+        ],
+        "point_in_A_m": [
+          -0.08023895702285434,
+          0.010493762909483884,
+          0.026622836920328213
+        ]
+      },
+      {
+        "axial_distance_m": 0.0038265660207146062,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          77,
+          400
+        ],
+        "point_in_A_m": [
+          -0.0802065359856404,
+          0.010557499760249917,
+          0.026724006653259965
+        ]
+      },
+      {
+        "axial_distance_m": 0.003726577315132297,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          130,
+          400
+        ],
+        "point_in_A_m": [
+          -0.0802288343605832,
+          0.00999482671170818,
+          0.02662483713674837
+        ]
+      },
+      {
+        "axial_distance_m": 0.0038265792549906992,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          130,
+          400
+        ],
+        "point_in_A_m": [
+          -0.08019614176195247,
+          0.010045174558036118,
+          0.026726060301198125
+        ]
+      },
+      {
+        "axial_distance_m": 0.003726590438407944,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          183,
+          400
+        ],
+        "point_in_A_m": [
+          -0.08021871162701738,
+          0.009495886999889038,
+          0.026626837367256212
+        ]
+      },
+      {
+        "axial_distance_m": 0.0038265926122790276,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          183,
+          400
+        ],
+        "point_in_A_m": [
+          -0.08018574742584797,
+          0.009532845857459643,
+          0.026728114087828894
+        ]
+      },
+      {
+        "axial_distance_m": 0.0037266032837983665,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          236,
+          400
+        ],
+        "point_in_A_m": [
+          -0.0802085889145421,
+          0.008996943708472132,
+          0.026628837330183112
+        ]
+      },
+      {
+        "axial_distance_m": 0.0038266058977863607,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          236,
+          400
+        ],
+        "point_in_A_m": [
+          -0.08017535304106443,
+          0.009020513563199538,
+          0.026730167815969194
+        ]
+      },
+      {
+        "axial_distance_m": 0.003726616113161757,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          289,
+          400
+        ],
+        "point_in_A_m": [
+          -0.08019846613768125,
+          0.008497996975732357,
+          0.026630837290559466
+        ]
+      },
+      {
+        "axial_distance_m": 0.003826618025609181,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          289,
+          400
+        ],
+        "point_in_A_m": [
+          -0.08016495897203511,
+          0.008508177593538113,
+          0.02673222038460273
+        ]
+      },
+      {
+        "axial_distance_m": 0.0037266291254940353,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          342,
+          400
+        ],
+        "point_in_A_m": [
+          -0.0801883432293485,
+          0.007999046801722632,
+          0.026632837450210074
+        ]
+      },
+      {
+        "axial_distance_m": 0.0038266301924879827,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          342,
+          400
+        ],
+        "point_in_A_m": [
+          -0.08015456482395447,
+          0.007995838375079967,
+          0.026734273005785153
+        ]
+      },
+      {
+        "axial_distance_m": 0.0037266421379171847,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          395,
+          400
+        ],
+        "point_in_A_m": [
+          -0.08017822025032259,
+          0.007500093143303492,
+          0.026634837623828775
+        ]
+      },
+      {
+        "axial_distance_m": 0.003826643268345749,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          395,
+          400
+        ],
+        "point_in_A_m": [
+          -0.08014417030029941,
+          0.007483495747754794,
+          0.026736326562444544
+        ]
+      },
+      {
+        "axial_distance_m": 0.0037266551504312054,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          448,
+          400
+        ],
+        "point_in_A_m": [
+          -0.08016809720060279,
+          0.007001136000438448,
+          0.026636837811415688
+        ]
+      },
+      {
+        "axial_distance_m": 0.0038266563381800386,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          448,
+          400
+        ],
+        "point_in_A_m": [
+          -0.08013377570770448,
+          0.006971149620830867,
+          0.026738380126931235
+        ]
+      },
+      {
+        "axial_distance_m": 0.0037266681630361005,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          501,
+          400
+        ],
+        "point_in_A_m": [
+          -0.08015797408018835,
+          0.006502175373090991,
+          0.026638838012970997
+        ]
+      },
+      {
+        "axial_distance_m": 0.0038266697630998828,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          501,
+          400
+        ],
+        "point_in_A_m": [
+          -0.08012338092130177,
+          0.0064587998400971415,
+          0.02674043406610223
+        ]
+      },
+      {
+        "axial_distance_m": 0.0037266811757318686,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          554,
+          400
+        ],
+        "point_in_A_m": [
+          -0.08014785088907857,
+          0.006003211261224631,
+          0.026640838228494806
+        ]
+      },
+      {
+        "axial_distance_m": 0.0038266832213239574,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          554,
+          400
+        ],
+        "point_in_A_m": [
+          -0.08011298605038507,
+          0.005946446445583217,
+          0.026742488053442048
+        ]
+      },
+      {
+        "axial_distance_m": 0.0037266941885185137,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          607,
+          400
+        ],
+        "point_in_A_m": [
+          -0.08013772762727268,
+          0.005504243664802843,
+          0.026642838457987275
+        ]
+      },
+      {
+        "axial_distance_m": 0.0038266966796427007,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          607,
+          400
+        ],
+        "point_in_A_m": [
+          -0.08010259110635157,
+          0.005434089447209299,
+          0.026744542055229473
+        ]
+      },
+      {
+        "axial_distance_m": 0.0037265710838941743,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          24,
+          447
+        ],
+        "point_in_A_m": [
+          -0.07980677542963008,
+          0.011001750660579668,
+          0.026638434588057244
+        ]
+      },
+      {
+        "axial_distance_m": 0.0038265729809046876,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          24,
+          447
+        ],
+        "point_in_A_m": [
+          -0.07976275691119009,
+          0.011079119201294802,
+          0.02674002276366994
+        ]
+      },
+      {
+        "axial_distance_m": 0.0037265842071259325,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          77,
+          447
+        ],
+        "point_in_A_m": [
+          -0.07979665122669745,
+          0.010502815328957195,
+          0.026640434863104297
+        ]
+      },
+      {
+        "axial_distance_m": 0.0038265862854443343,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          77,
+          447
+        ],
+        "point_in_A_m": [
+          -0.07975236110267402,
+          0.010566794916162902,
+          0.0267420765421024
+        ]
+      },
+      {
+        "axial_distance_m": 0.003726597330450121,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          130,
+          447
+        ],
+        "point_in_A_m": [
+          -0.07978652695245922,
+          0.010003876483290904,
+          0.026642435152239456
+        ]
+      },
+      {
+        "axial_distance_m": 0.003826599669957902,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          130,
+          447
+        ],
+        "point_in_A_m": [
+          -0.07974196518627202,
+          0.010054467108848835,
+          0.026744130416050102
+        ]
+      },
+      {
+        "axial_distance_m": 0.0037266104538667367,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          183,
+          447
+        ],
+        "point_in_A_m": [
+          -0.07977640260691463,
+          0.00950493412354367,
+          0.026644435455462877
+        ]
+      },
+      {
+        "axial_distance_m": 0.0038266119466176026,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          183,
+          447
+        ],
+        "point_in_A_m": [
+          -0.07973156969386246,
+          0.00954213530535051,
+          0.026746183177071264
+        ]
+      },
+      {
+        "axial_distance_m": 0.0037266235773757844,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          236,
+          447
+        ],
+        "point_in_A_m": [
+          -0.07976627819006289,
+          0.00900598824967837,
+          0.026646435772774684
+        ]
+      },
+      {
+        "axial_distance_m": 0.003826624074478763,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          236,
+          447
+        ],
+        "point_in_A_m": [
+          -0.07972117420189943,
+          0.009029800179021939,
+          0.026748235799707615
+        ]
+      },
+      {
+        "axial_distance_m": 0.003726636467006009,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          289,
+          447
+        ],
+        "point_in_A_m": [
+          -0.07975615380806839,
+          0.008507038837271042,
+          0.0266484358658687
+        ]
+      },
+      {
+        "axial_distance_m": 0.0038266369432034394,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          289,
+          447
+        ],
+        "point_in_A_m": [
+          -0.0797107783079083,
+          0.008517461882359603,
+          0.026750289189867167
+        ]
+      },
+      {
+        "axial_distance_m": 0.0037266492747543884,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          342,
+          447
+        ],
+        "point_in_A_m": [
+          -0.07974602939345447,
+          0.008008085975754566,
+          0.026650435889265068
+        ]
+      },
+      {
+        "axial_distance_m": 0.003826650012994536,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          342,
+          447
+        ],
+        "point_in_A_m": [
+          -0.07970038225225441,
+          0.008005120133794398,
+          0.0267523427986485
+        ]
+      },
+      {
+        "axial_distance_m": 0.0037266622873182494,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          395,
+          447
+        ],
+        "point_in_A_m": [
+          -0.07973590481524148,
+          0.0075091296511296535,
+          0.02665243613514793
+        ]
+      },
+      {
+        "axial_distance_m": 0.0038266633201868867,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          395,
+          447
+        ],
+        "point_in_A_m": [
+          -0.07968998601661563,
+          0.007492774846622652,
+          0.026754396663420058
+        ]
+      },
+      {
+        "axial_distance_m": 0.003726675299972987,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          448,
+          447
+        ],
+        "point_in_A_m": [
+          -0.07972578016632306,
+          0.00701016984202137,
+          0.026654436394999585
+        ]
+      },
+      {
+        "axial_distance_m": 0.003826676778365654,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          448,
+          447
+        ],
+        "point_in_A_m": [
+          -0.07967958963897306,
+          0.006980425951191455,
+          0.02675645069640733
+        ]
+      },
+      {
+        "axial_distance_m": 0.003726688312718597,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          501,
+          447
+        ],
+        "point_in_A_m": [
+          -0.07971565544669844,
+          0.006511206548393235,
+          0.026656436668820217
+        ]
+      },
+      {
+        "axial_distance_m": 0.0038266902366390493,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          501,
+          447
+        ],
+        "point_in_A_m": [
+          -0.07966919318820319,
+          0.0064680734519379866,
+          0.026758504743842483
+        ]
+      },
+      {
+        "axial_distance_m": 0.0037267013255550814,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          554,
+          447
+        ],
+        "point_in_A_m": [
+          -0.07970553065636692,
+          0.006012239770208703,
+          0.026658436956609917
+        ]
+      },
+      {
+        "axial_distance_m": 0.0038267036950071377,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          554,
+          447
+        ],
+        "point_in_A_m": [
+          -0.07965879666430521,
+          0.00595571734882422,
+          0.026760558805725723
+        ]
+      },
+      {
+        "axial_distance_m": 0.0037267143384824442,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          607,
+          447
+        ],
+        "point_in_A_m": [
+          -0.07969540579532773,
+          0.005513269507431318,
+          0.02666043725836888
+        ]
+      },
+      {
+        "axial_distance_m": 0.003826717153469877,
+        "body": "Link6",
+        "geom_id": 14,
+        "nominal_optical_plate": true,
+        "pixel_uv": [
+          607,
+          447
+        ],
+        "point_in_A_m": [
+          -0.07964840006727836,
+          0.005443357641812118,
+          0.026762612882057175
+        ]
+      }
+    ],
+    "passed": true,
+    "rejected_intersections": [],
+    "scope": "nominal transparent optical plate; not real calibration acceptance"
+  },
+  "nominal_sensor_accepted": true,
+  "optical_origin_occlusion_unresolved": true,
+  "p95_error_m": 4.7409299047673764e-08,
+  "passed": true,
+  "samples": 120,
+  "tolerance_m": 0.001
+}

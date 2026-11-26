@@ -1,0 +1,132 @@
+{
+  "kind": "same_state_static_fcl_single_use",
+  "authorized": true,
+  "operation": "check_observed_state",
+  "issued_unix": 1795146151,
+  "expires_unix": 1795146751,
+  "max_queries": 1,
+  "motion_authority": false,
+  "binary_sha256": "068e7b2195e408e56432fb67051b91ee5950b64af03101f5504aa0334d6b7854",
+  "urdf_sha256": "9fd279d45fffdebc7314fa76a311290c0a7ffe29ff1abce3f020684389fa34ec",
+  "srdf_sha256": "ac14d9a4de083d30444b3c8e762bc166a61382ec334ac455a93ac792ae6a42c2",
+  "request_sha256": "36d45348ce9a3253019740d2a147f7e81b6d61219904bf5c8361e7dc68543040",
+  "model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+  "scene_sha256": "7d286ca9d3b441ad5721fbe745afb85583fe8da47e0bf32cad3245dd93b7e8ee",
+  "scene_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-COLLISION-ALIGN-01_20261120T033747Z_3443d1/configs/observed_scene.json",
+  "fk_receipt_sha256": "4f59b67fc335213b064a087225cfe782768b8adb1c7e55b4702cda8bfee1c706",
+  "fk_receipt_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-COLLISION-ALIGN-01_20261120T033747Z_3443d1/fk/fk_mesh_crosscheck.json",
+  "compiled_geometry_receipt_sha256": "2554d289413cba050fca288fffaf27920867d5e139cf20695e2476ec117d24e6",
+  "compiled_geometry_receipt_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-COLLISION-ALIGN-01_20261120T033747Z_3443d1/runs/compiled_mujoco/compiled_collision_receipt.json",
+  "allowed_pair": [
+    "base_link",
+    "observed_support"
+  ],
+  "mesh_sha256": {
+    "Grasp_base.STL": "ac32d9d5aada7ef2d49a76fefa06fc0c5262567488192020260bbce6475cff48",
+    "Grasp_base_measured_camera.STL": "07e4d4e1438f859511e38f6978e03347dda50ef204312dd1e5cfb4220f8036e7",
+    "Link1.STL": "00ebc589d18069853db01988083deddad2f8f4544df2c4cd10d5fc56da403cc8",
+    "Link2.STL": "52720425532822c71f0c71c4372f3a198e21095b4238f2dac3cc75a4013ec740",
+    "Link3.STL": "ac7a05ab3b75e8f244a28d0ca886338e45acd30e992f5489ae033573f590b62f",
+    "Link4.STL": "d71631f2276387d6f096388edaabf2cf6b6ad081f78768ab72ad02cd31b33d07",
+    "Link5.STL": "d96dc8d494f05feac03b1f22f749f951542dd521b1c8a3234646a2c1035f9f2c",
+    "Link6.STL": "4a27d9c31bce70799bda15268007741ef18b0f929aa3d5e810f90edc51e940ac",
+    "Link7.STL": "ff006151147d25c431d868fc6a0f46b96275690d30526d13c741ffe51ac6fcea",
+    "Link8.STL": "fd49b1a4c9ecf39854d0de1ee3645239aae2427cca6ce7a24b195bf041c6098e",
+    "base_link.STL": "32310d1b2a556da303235b6bb322cac9854ab942554993df50bc81dfc6e3751f"
+  },
+  "world_objects": [
+    {
+      "id": "diagnostic_target",
+      "size": [
+        0.0784,
+        0.02571,
+        0.0125
+      ],
+      "transform": [
+        -0.6879043742922282,
+        -0.7258013308265686,
+        1.7832933647293164e-17,
+        -0.10774454,
+        0.7258013308265686,
+        -0.6879043742922282,
+        1.7226895890019445e-17,
+        -0.35981311,
+        -2.359509005508296e-19,
+        2.479362401196846e-17,
+        1.0,
+        0.00588577111949851,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "type": "box"
+    },
+    {
+      "id": "observed_support",
+      "type": "box",
+      "size": [
+        0.1550000011920929,
+        0.1550000011920929,
+        0.04
+      ],
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        -0.02,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "id": "carton_work_support",
+      "type": "box",
+      "size": [
+        0.32,
+        0.26,
+        0.04
+      ],
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        -0.07,
+        0.0,
+        1.0,
+        0.0,
+        -0.32,
+        0.0,
+        0.0,
+        1.0,
+        -0.02,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ],
+  "joint_positions": {
+    "Joint1": -1.8607186805391034,
+    "Joint2": 0.3349661807422812,
+    "Joint3": -0.11920352649293574,
+    "Joint4": -0.010730818460017506,
+    "Joint5": -0.37276890309543714,
+    "Joint6": -0.006152439222218723,
+    "left_finger": -0.02499954624715729,
+    "right_finger": 0.02500044422391421
+  },
+  "consume_marker": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-COLLISION-ALIGN-01_20261120T033747Z_3443d1/runs/native_fcl/fcl_single_use.lock",
+  "representation": "measured_camera_triangle_mesh"
+}

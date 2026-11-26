@@ -1,0 +1,125 @@
+{
+  "task": "SIM-VT-APPEARANCE-01",
+  "status": "COMPLETED_DEVELOPMENT_ONLY",
+  "decisions": [
+    {
+      "stage": "render",
+      "status": "PASS",
+      "record": {
+        "path": "configs/effective_render_config.json",
+        "sha256": "ddce9a5d2461d1c6e2b72508f56aaa214191c3f3d7807fa78e079ff760342c03"
+      }
+    },
+    {
+      "stage": "matrix_prediction",
+      "status": "PASS",
+      "record": {
+        "path": "diagnostics/prediction/prediction_receipt.json",
+        "sha256": "3f16449a3e96bae53a6eac6fa0938fb6e47490c9b9abf91ac3db9b58340b9ab4"
+      }
+    },
+    {
+      "stage": "matrix_offline_scoring",
+      "status": "PASS",
+      "record": {
+        "path": "supervision/matrix/score_receipt.json",
+        "sha256": "a7e801b85d6851a273b97bb370a98940744b854e02997d0f8d4917eb4c924814"
+      }
+    },
+    {
+      "stage": "preset_d0",
+      "status": "PASS",
+      "record": {
+        "path": "configs/continuation_gate.json",
+        "sha256": "611c7cbaefc5e80b8c52d387394042e161b22eb494214753cdd959cd0b629c88"
+      }
+    },
+    {
+      "stage": "native_admission_860_boundaries",
+      "status": "PASS",
+      "record": {
+        "path": "plans/native_admission.json",
+        "sha256": "dec302dd5d780239ab9057d6c965253cc42e0f3db2b0327da66d0b30a43deed2"
+      }
+    },
+    {
+      "stage": "zero_step_same_process_preflight",
+      "status": "PASS",
+      "record": {
+        "path": "raw/physical/same_process_preflight.json",
+        "sha256": "07b4c464302be18b084f5b65ba5c6642f838327e5312db0e5e286515d83f4592"
+      }
+    },
+    {
+      "stage": "fresh_formal_anchor",
+      "status": "PASS",
+      "record": {
+        "path": "raw/physical/formal_first_anchor_gate.json",
+        "sha256": "463ad5a9508f9eadd93ffe272cc3edf6bee6431536a6cffacf71174429200d95"
+      }
+    },
+    {
+      "stage": "original_observation_path",
+      "status": "PASS",
+      "record": {
+        "path": "raw/physical/observation_result.json",
+        "sha256": "95b02fd4bee4dec91e1e6214fffec42c544d6ef57b42234147268459b6071a3c"
+      }
+    },
+    {
+      "stage": "branch_counterfactual_pairs",
+      "status": "PASS",
+      "record": {
+        "path": "results/gray_black_comparison.json",
+        "sha256": "e080f89880a70d04e71a8020b0de5a9a4c34d92685b0cf14b323cee8c873284a"
+      }
+    },
+    {
+      "stage": "formal_tracker_updates",
+      "status": "PASS",
+      "record": {
+        "path": "results/p4_tracking/appearance_tracking_metrics.json",
+        "sha256": "09b974350abcccd1bca305e598cdaeaa35fe7ce4f3cc08c66ac3ca5cc9c98a7f"
+      }
+    },
+    {
+      "stage": "q1_good_sample_retention",
+      "status": "PASS",
+      "record": {
+        "path": "results/p4_tracking/appearance_tracking_metrics.json",
+        "sha256": "09b974350abcccd1bca305e598cdaeaa35fe7ce4f3cc08c66ac3ca5cc9c98a7f"
+      }
+    },
+    {
+      "stage": "q1_rejection_of_bad_samples",
+      "status": "NOT_EVALUABLE_ZERO_DENOMINATOR",
+      "record": {
+        "path": "results/p4_tracking/appearance_tracking_metrics.json",
+        "sha256": "09b974350abcccd1bca305e598cdaeaa35fe7ce4f3cc08c66ac3ca5cc9c98a7f"
+      }
+    },
+    {
+      "stage": "formal_m0_m6",
+      "status": "HOLD",
+      "record": {
+        "path": "evidence/pilot02/acceptance.json",
+        "sha256": "1ae151eebfc268d70f0f7f3385aedf17fc9c8ec873cb47d544ea6cf0b7fbfc34"
+      }
+    }
+  ],
+  "actual_dynamic_pilots": 1,
+  "static_calls": 12,
+  "formal_run_exposures": 26,
+  "formal_detector_calls": 9,
+  "preflight_formal_exposures": 0,
+  "actual_mj_steps": 859,
+  "control_write_calls": 859,
+  "new_independent_source_groups": 0,
+  "contact_boundaries": 0,
+  "formal_m0_m6": "HOLD",
+  "t1_t6": "NOT_STARTED",
+  "c0_c4": "NOT_STARTED",
+  "real_hardware": false,
+  "new_experiments_authorized_by_this_receipt": false,
+  "stopped_reason": "Prespecified static matrix and single original observation pilot completed"
+}

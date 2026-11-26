@@ -1,0 +1,13 @@
+--- a/src/alicia_grasp_modes/tests/test_arrival_dense_identity_recorded.py
++++ b/src/alicia_grasp_modes/tests/test_arrival_dense_identity_recorded.py
+@@ -150,7 +150,9 @@
+     if kind == 'wrong_source': proposal = candidate.HomographyProposal(reference.digest, source-1, proposal.matrix)
+     result = candidate.evaluate_appearance(reference, frame['color'], frame['mask'], frame['rgb_valid'], source,
+                                            proposal, deadline_monotonic=1., clock=lambda: 0.)
+-    assert not result.appearance_match and result.code == 'HOMOGRAPHY_SOURCE_BINDING_MISMATCH'
++    expected = ('HOMOGRAPHY_PROPOSAL_UNAVAILABLE' if kind == 'missing'
++                else 'HOMOGRAPHY_SOURCE_BINDING_MISMATCH')
++    assert not result.appearance_match and result.code == expected
+ 
+ 
+ @pytest.mark.parametrize('stage', ['entry', 'before_dense', 'inside_fit', 'histogram_return'])

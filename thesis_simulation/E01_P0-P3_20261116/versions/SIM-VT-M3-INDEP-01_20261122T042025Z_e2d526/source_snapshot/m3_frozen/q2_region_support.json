@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "candidate": "Q2_ANCHOR_TARGET_VS_LOCAL_LAB_CONTEXT",
+  "lab_bins_per_channel": 16,
+  "histogram_smoothing_radius_bins": 1,
+  "minimum_reference_sample_pixels_per_class": 32,
+  "reference_boundary_guard_px": 2,
+  "context_radius_divisor": 8,
+  "minimum_class_likelihood_ratio": 2.0,
+  "minimum_majority_fraction": 0.50,
+  "protocol": {
+    "reference_source": "accepted detector mask of a genuinely delivered exposure",
+    "positive_source": "eroded detector mask",
+    "negative_source": "adjacent exterior ring with a 2 px gap from the anchor mask",
+    "wrapper": "only add an appearance veto or UNKNOWN to Q1 VALID; Q1 REJECTED stays REJECTED, Q1 UNCERTAIN maps to UNKNOWN",
+    "reference_update_scope": "only accepted delivered detector; if a replacement is inseparable, mark UNKNOWN",
+    "sensor_scope": "current archived BGR and candidate mask plus causal detector-only appearance history",
+    "truth_scope": "IoU, contact and supervision strictly unavailable until candidate states sealed",
+    "incompatible_appearance": "unknown or withhold rather than presume target support",
+    "quantization_basis": "one fixed 16-code-value bin width for each uint8 Lab channel and one-bin smoothing for quantization boundaries",
+    "spatial_parameters_basis": "16 bins each, relative anchor ring width sqrt(area)/8 rounded upward, 2 pixel uncertain contour removed, 32 values per class minimum for finite support. Fixed engineering design scales.",
+    "decision_parameters_basis": "equal class priors and 2:1 likelihood dominance; greater than half of candidate area with dominant evidence required; no thresholds fitted to IoU or compared after Q2 result.",
+    "not_a_calibrated_threshold": true,
+    "threshold_sweep": false
+  }
+}

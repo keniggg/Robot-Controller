@@ -1,0 +1,20 @@
+--- /home/zhuyupei/alicia_wa_full/.runtime/handeye_external_wide_rotation_20261124_a01/evaluate.py
++++ /home/zhuyupei/alicia_wa_full/.runtime/handeye_external_second_axis_20261124_a01/evaluate.py
+@@ -6,7 +6,7 @@
+ F=ROOT/'.runtime/handeye_diagnostic_current_mount_20261124_a02'
+ P=Path(__file__).resolve().parent
+ M=Path('/home/zhuyupei/ssd_data/实验记录/Robot-Controller/maintenance')
+-PREFIX='handeye_wide_rotation_20261124T033226347992Z'
++PREFIX='handeye_wide_second_axis_20261124T034158984202Z'
+ EXPECTED='e690a00a7daee36efd057818c419e8a749a435687ea0a8c02dd73f876ee762dd'
+ def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+ def read(p):return json.loads(Path(p).read_text())
+@@ -60,7 +60,7 @@
+ def main():
+     parser=argparse.ArgumentParser();parser.add_argument('--last',type=int,required=True);parser.add_argument('--snapshot',required=True);a=parser.parse_args();b,metric,fk,refs,anchor,fingerprint=setup();results=[]
+     for step in range(1,a.last+1):
+-        d=M/(PREFIX+'_s%02d_j6'%step);dest=P/('station_%02d.json'%step)
++        paths=list(M.glob(PREFIX+'_s%02d_j*'%step));require(len(paths)==1,'station path ambiguous');d=paths[0];dest=P/('station_%02d.json'%step)
+         if (P/('station_%02d_FAILED.json'%step)).exists():raise RuntimeError('previous station mismatch retained; no retry')
+         if dest.exists():
+             row=read(dest)

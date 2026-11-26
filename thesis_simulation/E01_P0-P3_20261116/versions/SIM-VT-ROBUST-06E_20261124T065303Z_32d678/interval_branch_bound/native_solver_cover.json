@@ -1,0 +1,51 @@
+{
+  "config_sha": "e5b19f58eca90fbfa6d47b5dbbc404c6f86f8b0ed6d923cffbe353d5e95cf9a9",
+  "rows": "b7962b3e4e82b5258fe797241656f8977cdb278405f8402cb0142f4c81535ecf",
+  "nodes": 255,
+  "leaves": 128,
+  "native_unresolved": 128,
+  "conditional_pivots": [
+    [
+      0.010219404166223163,
+      0.010219734050213551
+    ],
+    [
+      0.01858731274299025,
+      0.01858766622955694
+    ],
+    [
+      0.019058030415245526,
+      0.019058605703113494
+    ],
+    [
+      0.0003212381066411565,
+      0.0003214584085061563
+    ],
+    [
+      0.000400262588496032,
+      0.00040079604767483476
+    ],
+    [
+      8.141311676878263e-05,
+      8.202197123292276e-05
+    ],
+    [
+      0.1113325241259421,
+      0.11134847333934944
+    ],
+    [
+      0.045359919254743704,
+      0.04540986739255496
+    ]
+  ],
+  "conditional_mass_positive_all": true,
+  "possible_zero_search_leaves": 128,
+  "stopping_obligations": {
+    "initial search norm may touch solver zero exit": 128
+  },
+  "wall_s": 0.29360631400049897,
+  "real_ancestor": "A_32:6",
+  "native_full_state_certified": false,
+  "dependency": "Mass/free bands assumed; original common-mode Taylor and coupled 24-D ellipsoid retained at source; subdivide outer projection of warm only, a conservative cover",
+  "native_steps": 0
+}

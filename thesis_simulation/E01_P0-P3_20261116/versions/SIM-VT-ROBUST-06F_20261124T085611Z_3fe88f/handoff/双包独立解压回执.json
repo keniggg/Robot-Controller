@@ -1,0 +1,68 @@
+[
+  {
+    "filename": "SIM-VT-ROBUST-06F_20261124T085611Z_3fe88f_CHAT_REVIEW.zip",
+    "bytes": 1895800,
+    "sha256": "826432ce3b8587a154df2e2beeaea3ed0f9e7af79b40182809f836c7c3b32801",
+    "files_with_manifest": 191,
+    "independent_extraction": true,
+    "crc": "PASS",
+    "verification": [
+      {
+        "status": "PASS",
+        "verified_regular_files": 190,
+        "manifest_sha256": "4199c50751e8ce5703453e6613f608fe80210d03976aa47438b2b3de3ee4d140"
+      },
+      {
+        "status": "PASS",
+        "scope": "review",
+        "matrix": 15,
+        "cover": 189,
+        "leaves": 96,
+        "prefixes": 247,
+        "timings": 493,
+        "subcases": 986,
+        "native_static": "PASS: 28 source digests; 108 private state slots; 85 positive FCL pairs; native steps 0",
+        "software_assertions": 45,
+        "figures": 6,
+        "checked_parent_source_rows": 0,
+        "supplement_sha256": "48e0492da6ed1e2d32fcf2577e2d1df1d9c2b81447ab435bab0f1d064e76802c",
+        "native_steps": 0,
+        "motion_permission": false
+      }
+    ],
+    "file_list": "CHAT_REVIEW_文件清单.csv"
+  },
+  {
+    "filename": "SIM-VT-ROBUST-06F_20261124T085611Z_3fe88f_WINDOWS_HANDOFF.zip",
+    "bytes": 135063114,
+    "sha256": "b73147620ffab6381784ef7210fd6db80ed68f987771261a29e4294a70300616",
+    "files_with_manifest": 913,
+    "independent_extraction": true,
+    "crc": "PASS",
+    "verification": [
+      {
+        "status": "PASS",
+        "verified_regular_files": 912,
+        "manifest_sha256": "afa115fcea72749d32d74785dcad433d9da5a7e6a0b1346cd5038d1f646cf2c2"
+      },
+      {
+        "status": "PASS",
+        "scope": "full",
+        "matrix": 15,
+        "cover": 189,
+        "leaves": 96,
+        "prefixes": 247,
+        "timings": 493,
+        "subcases": 986,
+        "native_static": "PASS: 28 source digests; 108 private state slots; 85 positive FCL pairs; native steps 0",
+        "software_assertions": 45,
+        "figures": 6,
+        "checked_parent_source_rows": 664,
+        "supplement_sha256": "48e0492da6ed1e2d32fcf2577e2d1df1d9c2b81447ab435bab0f1d064e76802c",
+        "native_steps": 0,
+        "motion_permission": false
+      }
+    ],
+    "file_list": "WINDOWS_HANDOFF_文件清单.csv"
+  }
+]

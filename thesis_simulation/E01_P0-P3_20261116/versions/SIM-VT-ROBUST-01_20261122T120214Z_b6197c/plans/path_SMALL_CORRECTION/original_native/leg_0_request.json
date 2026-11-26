@@ -1,0 +1,15 @@
+{
+  "operation": "plan",
+  "source_sha256": "e7793bc1944ade79ccf794d042c3d4a45ca386ce7d719cebb5747a10f98898cf",
+  "goal": [
+    -1.8580617087585258,
+    -0.48436391759347186,
+    1.0500725558355233,
+    0.003482811301630067,
+    -1.002677482343973,
+    0.8993662571736675
+  ],
+  "planning_time_sec": 5.0,
+  "velocity_scaling": 0.15,
+  "acceleration_scaling": 0.2
+}

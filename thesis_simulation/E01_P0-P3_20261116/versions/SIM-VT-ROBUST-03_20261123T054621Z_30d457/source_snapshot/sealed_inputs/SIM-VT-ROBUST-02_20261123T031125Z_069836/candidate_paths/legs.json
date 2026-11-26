@@ -1,0 +1,697 @@
+{
+  "schema": 1,
+  "candidates": {
+    "A": {
+      "waypoints_q8": [
+        [
+          -1.8678489631620538,
+          -0.7184910818629797,
+          1.1629687400341,
+          -0.0039191293003760065,
+          -1.0832037373917442,
+          1.021244328232758,
+          -0.025,
+          0.025
+        ],
+        [
+          -1.8713433673810957,
+          -0.5733891231022913,
+          1.190462165530173,
+          0.08968106037765784,
+          -1.1563081296244793,
+          0.9734017136643137,
+          -0.025,
+          0.025
+        ],
+        [
+          -1.8748377716001374,
+          -0.6682871643416028,
+          1.1179555910262458,
+          0.18328125005569168,
+          -1.2294125218572143,
+          0.9255590990958695,
+          -0.025,
+          0.025
+        ]
+      ],
+      "leg_names": [
+        "A_to_A_waypoint",
+        "A_waypoint_to_B"
+      ],
+      "durations_s": [
+        4.41,
+        4.41
+      ],
+      "duration_steps": [
+        2205,
+        2205
+      ],
+      "original_A_q8": [
+        -1.8678489631620538,
+        -0.7184910818629797,
+        1.1629687400341,
+        -0.0039191293003760065,
+        -1.0832037373917442,
+        1.021244328232758,
+        -0.025,
+        0.025
+      ],
+      "original_B_q8": [
+        -1.8748377716001374,
+        -0.6682871643416028,
+        1.1179555910262458,
+        0.18328125005569168,
+        -1.2294125218572143,
+        0.9255590990958695,
+        -0.025,
+        0.025
+      ],
+      "choice": {
+        "family": "A",
+        "i": 17,
+        "q": [
+          -1.8713433673810957,
+          -0.5733891231022913,
+          1.190462165530173,
+          0.08968106037765784,
+          -1.1563081296244793,
+          0.9734017136643137
+        ],
+        "nominal_fov": 0.7192771443416164,
+        "nominal_area_fraction": 0.3944591338204007,
+        "range_m": 0.18855200450539222,
+        "camera_rise_m": 0.06146250407430834,
+        "min_finger_rise_m": 0.053369846651262785,
+        "eligible": true,
+        "estimated_min_m": 0.0033459205334857647,
+        "estimated_inner_min_m": 0.012283193607977297,
+        "actual_numerical_path_length_rad": 0.37061756711836985
+      },
+      "start_index": 31681,
+      "end_index": 36091,
+      "interpolation": "joint_straight_quintic_zero_endpoint_velocity_acceleration",
+      "no_new_physical_samples": true,
+      "leg_global_index": [
+        {
+          "leg": 0,
+          "begin_index": 31681,
+          "end_index_inclusive": 33886,
+          "position_samples_including_shared_end": 2206,
+          "endpoint_derivatives": {
+            "velocity": 0,
+            "acceleration": 0
+          }
+        },
+        {
+          "leg": 1,
+          "begin_index": 33886,
+          "end_index_inclusive": 36091,
+          "position_samples_including_shared_end": 2206,
+          "endpoint_derivatives": {
+            "velocity": 0,
+            "acceleration": 0
+          }
+        }
+      ],
+      "trajectory_path": "candidate_paths/A/trajectory.npz",
+      "trajectory_sha256": "36dc95fec64ea36c339b086244de8082c7cbd302f3bfeca2b8ee3a287f40cc56",
+      "reference_npz_field": "ref",
+      "whole_reference_rows": 36758,
+      "whole_reference_duration_s": 73.514,
+      "path_time_s": 8.82,
+      "prefix_bytes_equal": true,
+      "prefix_rows": 31681,
+      "prefix_phase_equal": true,
+      "suffix_bytes_equal": true,
+      "suffix_rows": 667,
+      "suffix_phase": "hold_B",
+      "timing_bounds": [
+        {
+          "leg": 0,
+          "native_min_s": 3.869385567,
+          "jerk_requirement_s": 1.4718055508551104,
+          "initial_n": 2205,
+          "final_n": 2205
+        },
+        {
+          "leg": 1,
+          "native_min_s": 2.530614433,
+          "jerk_requirement_s": 1.2775515335170533,
+          "initial_n": 2205,
+          "final_n": 2205
+        }
+      ],
+      "transfer_arc_length_rad": 0.37061756711836985,
+      "whole_arc_length_rad": 2.4807567196148286,
+      "new_leg_native_receipts": [
+        {
+          "role": "A",
+          "leg": 0,
+          "native_plan_id": "A_0",
+          "solved": true,
+          "trajectory": [
+            {
+              "positions": [
+                -1.8678489631620538,
+                -0.7184910818629797,
+                1.1629687400341,
+                -0.0039191293003760065,
+                -1.0832037373917442,
+                1.021244328232758
+              ],
+              "velocities": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "accelerations": [
+                -0.00046678739713747967,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "time_from_start_sec": 0.0
+            },
+            {
+              "positions": [
+                -1.8713433673810957,
+                -0.5733891231022913,
+                1.190462165530173,
+                0.08968106037765784,
+                -1.1563081296244793,
+                0.9734017136643137
+              ],
+              "velocities": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "accelerations": [
+                0.00046678739713747967,
+                -0.019382922353505628,
+                -0.003672610185098698,
+                -0.012503244093313035,
+                0.009765386838673163,
+                0.006390883288476231
+              ],
+              "time_from_start_sec": 3.869385567
+            }
+          ],
+          "same_two_endpoints_and_straight_segment": true,
+          "source_finger_state_m": [
+            -0.02499954624715729,
+            0.02500044422391421
+          ],
+          "diagnostic_fixed_finger_positions_m": [
+            -0.025,
+            0.025
+          ],
+          "original_postcheck": 31,
+          "result_file": "A_0_result.json",
+          "sha256": "db554b0ee2debc357e238afaea6dd60f8c6322a15e7f26a17526be9d3089cd4f"
+        },
+        {
+          "role": "A",
+          "leg": 1,
+          "native_plan_id": "A_1",
+          "solved": true,
+          "trajectory": [
+            {
+              "positions": [
+                -1.8713433673810957,
+                -0.5733891231022913,
+                1.190462165530173,
+                0.08968106037765784,
+                -1.1563081296244793,
+                0.9734017136643137
+              ],
+              "velocities": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "accelerations": [
+                -0.0010913176405599437,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "time_from_start_sec": 0.0
+            },
+            {
+              "positions": [
+                -1.8748377716001374,
+                -0.6682871643416028,
+                1.1179555910262458,
+                0.18328125005569168,
+                -1.2294125218572143,
+                0.9255590990958695
+              ],
+              "velocities": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "accelerations": [
+                0.0010913176405599437,
+                0.029637071147838617,
+                0.0226441186687927,
+                -0.029231746458744958,
+                0.02283081974639908,
+                0.01494145667651809
+              ],
+              "time_from_start_sec": 2.530614433
+            }
+          ],
+          "same_two_endpoints_and_straight_segment": true,
+          "source_finger_state_m": [
+            -0.02499954624715729,
+            0.02500044422391421
+          ],
+          "diagnostic_fixed_finger_positions_m": [
+            -0.025,
+            0.025
+          ],
+          "original_postcheck": 20,
+          "result_file": "A_1_result.json",
+          "sha256": "c176bb252dabafe9c22a02104050da16bba8a07ed6f4f9f30055683810f139ae"
+        }
+      ],
+      "all_platform_rate_checks_pass": true,
+      "jerk_right_hand_at_internal_knots": true
+    },
+    "B": {
+      "waypoints_q8": [
+        [
+          -1.8678489631620538,
+          -0.7184910818629797,
+          1.1629687400341,
+          -0.0039191293003760065,
+          -1.0832037373917442,
+          1.021244328232758,
+          -0.025,
+          0.025
+        ],
+        [
+          -1.8809623137890863,
+          -0.5623303320122925,
+          1.1685326538333014,
+          0.04805467966212107,
+          -1.108858972894792,
+          1.0087877649736696,
+          -0.025,
+          0.025
+        ],
+        [
+          -1.8748377716001374,
+          -0.6682871643416028,
+          1.1179555910262458,
+          0.18328125005569168,
+          -1.2294125218572143,
+          0.9255590990958695,
+          -0.025,
+          0.025
+        ]
+      ],
+      "leg_names": [
+        "A_to_B_waypoint",
+        "B_waypoint_to_B"
+      ],
+      "durations_s": [
+        4.166,
+        6.372
+      ],
+      "duration_steps": [
+        2083,
+        3186
+      ],
+      "original_A_q8": [
+        -1.8678489631620538,
+        -0.7184910818629797,
+        1.1629687400341,
+        -0.0039191293003760065,
+        -1.0832037373917442,
+        1.021244328232758,
+        -0.025,
+        0.025
+      ],
+      "original_B_q8": [
+        -1.8748377716001374,
+        -0.6682871643416028,
+        1.1179555910262458,
+        0.18328125005569168,
+        -1.2294125218572143,
+        0.9255590990958695,
+        -0.025,
+        0.025
+      ],
+      "choice": {
+        "family": "B",
+        "i": 996,
+        "q": [
+          -1.8809623137890863,
+          -0.5623303320122925,
+          1.1685326538333014,
+          0.04805467966212107,
+          -1.108858972894792,
+          1.0087877649736696
+        ],
+        "nominal_fov": 0.6059648470400922,
+        "nominal_area_fraction": 0.4077093818815971,
+        "range_m": 0.19177628301573102,
+        "camera_rise_m": 0.06518756171472742,
+        "min_finger_rise_m": 0.05290780412457754,
+        "eligible": true,
+        "estimated_min_m": 0.0033459205334857647,
+        "estimated_inner_min_m": 0.012014460008371475,
+        "actual_numerical_path_length_rad": 0.39909100722411983
+      },
+      "start_index": 31681,
+      "end_index": 36950,
+      "interpolation": "joint_straight_quintic_zero_endpoint_velocity_acceleration",
+      "no_new_physical_samples": true,
+      "leg_global_index": [
+        {
+          "leg": 0,
+          "begin_index": 31681,
+          "end_index_inclusive": 33764,
+          "position_samples_including_shared_end": 2084,
+          "endpoint_derivatives": {
+            "velocity": 0,
+            "acceleration": 0
+          }
+        },
+        {
+          "leg": 1,
+          "begin_index": 33764,
+          "end_index_inclusive": 36950,
+          "position_samples_including_shared_end": 3187,
+          "endpoint_derivatives": {
+            "velocity": 0,
+            "acceleration": 0
+          }
+        }
+      ],
+      "trajectory_path": "candidate_paths/B/trajectory.npz",
+      "trajectory_sha256": "cd6873963546a6f20a8bc1ab1658e129e1de216ec6e506404a0891d24428c1fe",
+      "reference_npz_field": "ref",
+      "whole_reference_rows": 37617,
+      "whole_reference_duration_s": 75.232,
+      "path_time_s": 10.538,
+      "prefix_bytes_equal": true,
+      "prefix_rows": 31681,
+      "prefix_phase_equal": true,
+      "suffix_bytes_equal": true,
+      "suffix_rows": 667,
+      "suffix_phase": "hold_B",
+      "timing_bounds": [
+        {
+          "leg": 0,
+          "native_min_s": 4.164286663,
+          "jerk_requirement_s": 1.508284634440378,
+          "initial_n": 1840,
+          "final_n": 2083
+        },
+        {
+          "leg": 1,
+          "native_min_s": 3.606041877,
+          "jerk_requirement_s": 1.4376285515781038,
+          "initial_n": 3186,
+          "final_n": 3186
+        }
+      ],
+      "transfer_arc_length_rad": 0.39909100722411983,
+      "whole_arc_length_rad": 2.5092301597205786,
+      "new_leg_native_receipts": [
+        {
+          "role": "B",
+          "leg": 0,
+          "native_plan_id": "B_0",
+          "solved": true,
+          "trajectory": [
+            {
+              "positions": [
+                -1.8678489631620538,
+                -0.7184910818629797,
+                1.1629687400341,
+                -0.0039191293003760065,
+                -1.0832037373917442,
+                1.021244328232758
+              ],
+              "velocities": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "accelerations": [
+                -0.0015123852505881468,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "time_from_start_sec": 0.0
+            },
+            {
+              "positions": [
+                -1.8809623137890863,
+                -0.5623303320122925,
+                1.1685326538333014,
+                0.04805467966212107,
+                -1.108858972894792,
+                1.0087877649736696
+              ],
+              "velocities": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "accelerations": [
+                0.0015123852505881468,
+                -0.018010287493426907,
+                -0.0006416957347353662,
+                -0.005994228655011171,
+                0.0029588623745932206,
+                0.0014366368353811514
+              ],
+              "time_from_start_sec": 4.164286663
+            }
+          ],
+          "same_two_endpoints_and_straight_segment": true,
+          "source_finger_state_m": [
+            -0.02499954624715729,
+            0.02500044422391421
+          ],
+          "diagnostic_fixed_finger_positions_m": [
+            -0.025,
+            0.025
+          ],
+          "original_postcheck": 33,
+          "result_file": "B_0_result.json",
+          "sha256": "107ca2875e70908bad5800bde292786c76ecd31af764fb687535f320f89ec092"
+        },
+        {
+          "role": "B",
+          "leg": 1,
+          "native_plan_id": "B_1",
+          "solved": true,
+          "trajectory": [
+            {
+              "positions": [
+                -1.8809623137890863,
+                -0.5623303320122925,
+                1.1685326538333014,
+                0.04805467966212107,
+                -1.108858972894792,
+                1.0087877649736696
+              ],
+              "velocities": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "accelerations": [
+                0.0009419808946768132,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "time_from_start_sec": 0.0
+            },
+            {
+              "positions": [
+                -1.8748377716001374,
+                -0.6682871643416028,
+                1.1179555910262458,
+                0.18328125005569168,
+                -1.2294125218572143,
+                0.9255590990958695
+              ],
+              "velocities": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "accelerations": [
+                -0.0009419808946768132,
+                0.01629661591600771,
+                0.007778969497358036,
+                -0.02079842734911009,
+                0.018541653629718456,
+                0.012800926294179575
+              ],
+              "time_from_start_sec": 3.606041877
+            }
+          ],
+          "same_two_endpoints_and_straight_segment": true,
+          "source_finger_state_m": [
+            -0.02499954624715729,
+            0.02500044422391421
+          ],
+          "diagnostic_fixed_finger_positions_m": [
+            -0.025,
+            0.025
+          ],
+          "original_postcheck": 29,
+          "result_file": "B_1_result.json",
+          "sha256": "6a9f6f527152aa701c18092c30cd64196713d07ffef782d6b533e378e287934e"
+        }
+      ],
+      "all_platform_rate_checks_pass": true,
+      "jerk_right_hand_at_internal_knots": true
+    },
+    "C": {
+      "waypoints_q8": [
+        [
+          -1.8678489631620538,
+          -0.7184910818629797,
+          1.1629687400341,
+          -0.0039191293003760065,
+          -1.0832037373917442,
+          1.021244328232758,
+          -0.025,
+          0.025
+        ],
+        [
+          -1.8748377716001374,
+          -0.6682871643416028,
+          1.1179555910262458,
+          0.18328125005569168,
+          -1.2294125218572143,
+          0.9255590990958695,
+          -0.025,
+          0.025
+        ]
+      ],
+      "leg_names": [
+        "A_to_B_same_geometry"
+      ],
+      "durations_s": [
+        17.64
+      ],
+      "duration_steps": [
+        8820
+      ],
+      "original_A_q8": [
+        -1.8678489631620538,
+        -0.7184910818629797,
+        1.1629687400341,
+        -0.0039191293003760065,
+        -1.0832037373917442,
+        1.021244328232758,
+        -0.025,
+        0.025
+      ],
+      "original_B_q8": [
+        -1.8748377716001374,
+        -0.6682871643416028,
+        1.1179555910262458,
+        0.18328125005569168,
+        -1.2294125218572143,
+        0.9255590990958695,
+        -0.025,
+        0.025
+      ],
+      "choice": null,
+      "start_index": 31681,
+      "end_index": 40501,
+      "interpolation": "joint_straight_quintic_zero_endpoint_velocity_acceleration",
+      "no_new_physical_samples": true,
+      "leg_global_index": [
+        {
+          "leg": 0,
+          "begin_index": 31681,
+          "end_index_inclusive": 40501,
+          "position_samples_including_shared_end": 8821,
+          "endpoint_derivatives": {
+            "velocity": 0,
+            "acceleration": 0
+          }
+        }
+      ],
+      "trajectory_path": "candidate_paths/C/trajectory.npz",
+      "trajectory_sha256": "d99894b2bfb8de16744bae0b9e514bcefb7c454ecc822b5618adb3fc496329fd",
+      "reference_npz_field": "ref",
+      "whole_reference_rows": 41168,
+      "whole_reference_duration_s": 82.334,
+      "path_time_s": 17.64,
+      "prefix_bytes_equal": true,
+      "prefix_rows": 31681,
+      "prefix_phase_equal": true,
+      "suffix_bytes_equal": true,
+      "suffix_rows": 667,
+      "suffix_phase": "hold_B",
+      "timing_bounds": [
+        {
+          "leg": 0,
+          "native_min_s": 0,
+          "jerk_requirement_s": 1.602242520744976,
+          "initial_n": 8820,
+          "final_n": 8820
+        }
+      ],
+      "transfer_arc_length_rad": 0.26490019653142105,
+      "whole_arc_length_rad": 2.37503934902788,
+      "new_leg_native_receipts": [],
+      "all_platform_rate_checks_pass": true,
+      "jerk_right_hand_at_internal_knots": true,
+      "original_rows_every_second_output_exactly_equal": true,
+      "shared_geometric_witness_parent_row": 33952,
+      "shared_geometric_witness_new_row": 36223
+    }
+  },
+  "old_reference": "cee1ff4716fd4ba6089c73cd8df77503b34db8f1fee6cb3e793aca59cc6c7497",
+  "formula": "q=a+(b-a)*(10*u^3-15*u^4+6*u^5); 0<=u<=1 per leg",
+  "array_contract": "ref[N,8], phase[N], t_s[N], v_ref/a_ref/jerk_ref[N,8]. Derivatives are analytic; jerk at knot is right-side. Shared endpoint belongs to the following labeled stage."
+}

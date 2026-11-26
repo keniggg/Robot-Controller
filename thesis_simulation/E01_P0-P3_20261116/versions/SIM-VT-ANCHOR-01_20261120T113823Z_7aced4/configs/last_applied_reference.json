@@ -1,0 +1,171 @@
+{
+  "source_step": 228,
+  "simulation_time_s": 0.45600000000000035,
+  "source_group_id": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+  "control_reference": [
+    -1.8607186957052828,
+    0.3390097541227267,
+    -0.11351457830353745,
+    -0.010737865515199488,
+    -0.3712233506683252,
+    -0.006135923151542565,
+    -0.025,
+    0.025
+  ],
+  "source_snapshot_sha256": "ebfd21f0bb9df641f6f8080820014ed422e071406f9585381ac15d101138290f",
+  "control_reference_f64le_sha256": "591890a7a167f71726b2fb7fe167d7d7118cbb18480bc76c0989e5310b350bf2",
+  "observed_channels": [
+    {
+      "joint": "Joint1",
+      "unit": "rad",
+      "position": -1.8607186864904408,
+      "speed": -4.014631340104529e-08,
+      "applied_reference": -1.8607186957052828,
+      "error": 9.214842000559997e-09,
+      "qpos_address": 0,
+      "qvel_address": 0,
+      "actuator_id": 0,
+      "mechanical_limits": [
+        -2.16,
+        2.16
+      ],
+      "command_limits": [
+        -2.16,
+        2.16
+      ]
+    },
+    {
+      "joint": "Joint2",
+      "unit": "rad",
+      "position": 0.3344446628442415,
+      "speed": -0.0010979046538340902,
+      "applied_reference": 0.3390097541227267,
+      "error": -0.0045650912784852005,
+      "qpos_address": 1,
+      "qvel_address": 1,
+      "actuator_id": 1,
+      "mechanical_limits": [
+        -1.57,
+        1.57
+      ],
+      "command_limits": [
+        -1.57,
+        1.57
+      ]
+    },
+    {
+      "joint": "Joint3",
+      "unit": "rad",
+      "position": -0.11992654101238266,
+      "speed": -0.0015104363525127041,
+      "applied_reference": -0.11351457830353745,
+      "error": -0.006411962708845212,
+      "qpos_address": 2,
+      "qvel_address": 2,
+      "actuator_id": 2,
+      "mechanical_limits": [
+        -0.5,
+        2.35619
+      ],
+      "command_limits": [
+        -0.5,
+        2.35619
+      ]
+    },
+    {
+      "joint": "Joint4",
+      "unit": "rad",
+      "position": -0.010729787277758125,
+      "speed": 2.3065181500786473e-06,
+      "applied_reference": -0.010737865515199488,
+      "error": 8.07823744136335e-06,
+      "qpos_address": 3,
+      "qvel_address": 3,
+      "actuator_id": 3,
+      "mechanical_limits": [
+        -3.14,
+        3.14
+      ],
+      "command_limits": [
+        -3.14,
+        3.14
+      ]
+    },
+    {
+      "joint": "Joint5",
+      "unit": "rad",
+      "position": -0.372989932631185,
+      "speed": -0.0004899887871141468,
+      "applied_reference": -0.3712233506683252,
+      "error": -0.0017665819628598367,
+      "qpos_address": 4,
+      "qvel_address": 4,
+      "actuator_id": 4,
+      "mechanical_limits": [
+        -1.57,
+        1.5
+      ],
+      "command_limits": [
+        -1.57,
+        1.5
+      ]
+    },
+    {
+      "joint": "Joint6",
+      "unit": "rad",
+      "position": -0.006155182969231294,
+      "speed": -6.589414126251893e-06,
+      "applied_reference": -0.006135923151542565,
+      "error": -1.9259817688728996e-05,
+      "qpos_address": 5,
+      "qvel_address": 5,
+      "actuator_id": 5,
+      "mechanical_limits": [
+        -3.14,
+        3.14
+      ],
+      "command_limits": [
+        -3.14,
+        3.14
+      ]
+    },
+    {
+      "joint": "left_finger",
+      "unit": "m",
+      "position": -0.024999533422128625,
+      "speed": 2.887906622437113e-08,
+      "applied_reference": -0.025,
+      "error": 4.6657787137679985e-07,
+      "qpos_address": 6,
+      "qvel_address": 6,
+      "actuator_id": 6,
+      "mechanical_limits": [
+        -0.05,
+        0.0
+      ],
+      "command_limits": [
+        -0.025,
+        0.0
+      ]
+    },
+    {
+      "joint": "right_finger",
+      "unit": "m",
+      "position": 0.02500045704747647,
+      "speed": 2.888377350879057e-08,
+      "applied_reference": 0.025,
+      "error": 4.570474764695187e-07,
+      "qpos_address": 7,
+      "qvel_address": 7,
+      "actuator_id": 7,
+      "mechanical_limits": [
+        0.0,
+        0.05
+      ],
+      "command_limits": [
+        0.0,
+        0.025
+      ]
+    }
+  ]
+}

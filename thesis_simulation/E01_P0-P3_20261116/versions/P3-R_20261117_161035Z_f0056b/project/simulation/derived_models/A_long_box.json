@@ -1,0 +1,56 @@
+{
+  "source_model_sha256": "2f7b9f6f3d5226adaa7f3b6eb83c9042592a870ecafd141da13bc647f7a808ea",
+  "derived_model_sha256": "1cc5cccd5304e59c9ebde204852b6718f2f3fa5e11c24ac6cbd3da3f3ee1ffed",
+  "geometry_source": "exact analytic synthetic primitive in MuJoCo; not measured carton CAD",
+  "model_precision": "simulation-analytic only; hardware geometry/material not validated",
+  "object": {
+    "object_id": "A_long_box",
+    "primitive": "box",
+    "dimensions_m": [
+      0.04,
+      0.03,
+      0.0125
+    ],
+    "reference": true
+  },
+  "reference_density_kg_m3": 208.33333333333334,
+  "vertical_extent_m": 0.0125,
+  "robot_physical_parameters_modified": false,
+  "solver_or_collision_parameters_modified": false,
+  "object_physics_modified": false,
+  "yolo_trained_category_claimed": false,
+  "preserved_physics_contract": {
+    "checked_fields": [
+      "body_mass",
+      "body_inertia",
+      "body_pos",
+      "body_quat",
+      "body_ipos",
+      "body_iquat",
+      "geom_type",
+      "geom_pos",
+      "geom_quat",
+      "geom_size",
+      "geom_friction",
+      "geom_solref",
+      "geom_solimp",
+      "geom_contype",
+      "geom_conaffinity",
+      "geom_rgba",
+      "jnt_range",
+      "jnt_axis",
+      "jnt_pos",
+      "jnt_stiffness",
+      "actuator_ctrlrange",
+      "actuator_forcerange",
+      "actuator_gainprm",
+      "actuator_biasprm",
+      "eq_data",
+      "exclude_signature",
+      "dof_damping",
+      "dof_armature",
+      "dof_frictionloss"
+    ],
+    "physics_options_unchanged": true
+  }
+}

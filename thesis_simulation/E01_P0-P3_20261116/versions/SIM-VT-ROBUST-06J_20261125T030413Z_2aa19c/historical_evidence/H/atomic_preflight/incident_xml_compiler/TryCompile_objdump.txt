@@ -1,0 +1,38 @@
+
+/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06H_20261124T113958Z_95ce06/../SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/libmujoco.so.3.2.3:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+00000000002cf510 <mjCModel::TryCompile(mjModel_*&, mjData_*&, mjVFS_ const*)+0x12b40>:
+  2cf510:	c7 84 24 90 07 00 00 	movl   $0x0,0x790(%rsp)
+  2cf517:	00 00 00 00 
+  2cf51b:	48 8d bc 24 90 07 00 	lea    0x790(%rsp),%rdi
+  2cf522:	00 
+  2cf523:	4c 89 fe             	mov    %r15,%rsi
+  2cf526:	e8 e5 c7 12 00       	callq  3fbd10 <mj_makeRawData@plt>
+  2cf52b:	4c 8b b4 24 90 07 00 	mov    0x790(%rsp),%r14
+  2cf532:	00 
+  2cf533:	4d 85 f6             	test   %r14,%r14
+  2cf536:	0f 84 01 0b 00 00    	je     2d003d <mjCModel::TryCompile(mjModel_*&, mjData_*&, mjVFS_ const*)+0x1366d>
+  2cf53c:	4c 89 ff             	mov    %r15,%rdi
+  2cf53f:	4c 89 f6             	mov    %r14,%rsi
+  2cf542:	e8 b9 c7 12 00       	callq  3fbd00 <mj_initPlugin@plt>
+  2cf547:	4c 89 ff             	mov    %r15,%rdi
+  2cf54a:	4c 89 f6             	mov    %r14,%rsi
+  2cf54d:	31 d2                	xor    %edx,%edx
+  2cf54f:	e8 7c 57 ee ff       	callq  1b4cd0 <_resetData.llvm.2643850723204300837>
+  2cf554:	4d 89 34 24          	mov    %r14,(%r12)
+  2cf558:	49 8b 7d 00          	mov    0x0(%r13),%rdi
+  2cf55c:	4c 89 f6             	mov    %r14,%rsi
+  2cf55f:	e8 6c c6 12 00       	callq  3fbbd0 <mj_step@plt>
+  2cf564:	49 8b 3c 24          	mov    (%r12),%rdi
+  2cf568:	e8 b3 c7 12 00       	callq  3fbd20 <mj_deleteData@plt>
+  2cf56d:	49 8b 45 00          	mov    0x0(%r13),%rax
+  2cf571:	8b 4c 24 18          	mov    0x18(%rsp),%ecx
+  2cf575:	89 88 60 02 00 00    	mov    %ecx,0x260(%rax)
+  2cf57b:	49                   	rex.WB
+  2cf57c:	c7                   	.byte 0xc7
+  2cf57d:	04 24                	add    $0x24,%al
+  2cf57f:	00 00                	add    %al,(%rax)
+	...

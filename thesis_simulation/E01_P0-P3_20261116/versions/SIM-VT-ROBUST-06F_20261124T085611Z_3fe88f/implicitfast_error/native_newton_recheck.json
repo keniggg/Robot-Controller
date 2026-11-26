@@ -1,0 +1,57 @@
+{
+  "lambda_H_lower": 5.264627260555219e-05,
+  "H_2_upper": 0.2177635115585055,
+  "M_2_upper": 0.04037587651918039,
+  "position_control_ref_unchanged": true,
+  "stored_LLt_deviation": 3.6210325702517065e-15,
+  "triangular_backward_matrix_error": 7.768492085724976e-15,
+  "warm_2_upper": 0.38275768899700907,
+  "stationary_acc_2_upper": 0.9258251652620676,
+  "computed_search_2_upper": 1.3085828545214346,
+  "gradient_assembly_error": 3.6464447355608265e-15,
+  "directional_linear_cost_error_per_search_norm": 5.1050226297851575e-15,
+  "directional_curvature_error_per_search_norm_squared": 1.1212850784287374e-14,
+  "search_action_residual_before_line_search": 1.381216028442599e-14,
+  "alpha_minus_one_times_search_norm": 6.380345814177852e-10,
+  "terminal_worst_acceleration_l2_error": 9.003931330069643e-10,
+  "tiny_search_exit_error": 7.348219210760466e-11,
+  "accepted_quotient_error": 9.003931330069643e-10,
+  "near_zero_linear_term_reset_error": 6.216839593537612e-10,
+  "computed_final_scaled_gradient_upper": 1.671556559947305e-09,
+  "gradient_stop_tolerance": 1e-08,
+  "initial_quotient_slope_per_norm_upper": 1.0123869656050727e-15,
+  "initial_slope_tolerance_per_norm_lower": 1.1731293750551348e-11,
+  "physical_steps": 0,
+  "conditional_total_domain": "every one of the 247 A_R/32 fibers, all eight q/v/warm coordinates including sides of every Newton exit; conditional hypotheses checked against current P1",
+  "warm_cost_upper": 0.01630352639874587,
+  "smooth_cost_lower": 0.02096128766166864,
+  "warm_selector_margin": 0.004657761262922769,
+  "warm_costs": [
+    [
+      -0.010674642062149622,
+      0.01630352639874587
+    ],
+    [
+      0.02096128766166864,
+      0.07355150512375072
+    ]
+  ],
+  "sparse_mass_pivot_lower": 0.00011457208079392929,
+  "widened_D_reciprocal_roundoff_cap": 2e-17,
+  "widened_aref_perturbation_cap": 1e-12,
+  "widened_R_perturbation_cap": 1e-13,
+  "computed_constraint_force_incremental_error": 1.4520477724168896e-14,
+  "source_transfer_code": "be7de2741ec3f8ab73b0e36fba1c2943ecd3e20ad4f51616ac364095af8d7487",
+  "source_8d_kernel": "d3d64bc8fdcf7df53dd3bab81a1561aec9b79038cce4394ce57dbb53eb8cef4e",
+  "source_warm": "9d6c7e2233fb1e243c8b59f55098344241239ca5e2600fab57dbde7583745071",
+  "coefficient_source": "ae4a34cfeebc5468704e5c5cb43608b65d660c97ea0fc70b3b40e1380abd389e",
+  "branch_modes": [
+    "WARM chosen by comparison with smooth",
+    "tiny search => no line step",
+    "initial-cost reset or vanishing quotient",
+    "accepted line quotient",
+    "gradient convergence after accepted line"
+  ],
+  "status": "PASS_CONDITIONAL_BRANCH_PROOF_WITH_P1_POINTWISE_INPUT_CAPS_VERIFIED",
+  "steps": 0
+}

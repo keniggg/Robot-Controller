@@ -1,0 +1,112 @@
+{
+  "model_sha256": "c2e4f6d7c16eb34306a412a0b2a035a842cf6f5157fb15730e1181d07724007c",
+  "scene_contract_sha256": "bc73d823248d5f0edf23d71af8d9b2578e05cd4ecdd0ca6d7b9e5f85ef35bf0a",
+  "source_mjcf_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+  "mujoco": "3.2.3",
+  "fcl": "0.6.1",
+  "fcl_backend": "native FCL BVHModel OBBRSS double triangle surfaces and analytic Box; no PlanningScene/ROS",
+  "compiled_geometry_stream_sha256": "f96192f243790d9b79f443674ef914513b2fe6b5534ace79e0d4be37a9a16270",
+  "immutable_fixture": true,
+  "inner_face_abs_m": 2.0,
+  "furthest_robot_reach_upper_m": 0.945951337618239,
+  "min_outer_wall_gap_lower_m": 1.0540486623817609,
+  "all_fixed_wall_envelope": "PASS under full model position ranges even independent slider signs",
+  "internal_collision_free_full_travel": "BLOCKED",
+  "certified_stop_overshoot_envelope": "BLOCKED",
+  "seed": 606,
+  "witness_zero_based_index": 0,
+  "states": {
+    "reference": {
+      "q8": [
+        -1.8258121106653962,
+        0.3390097541227267,
+        -0.11351457830353745,
+        -0.010737865515199488,
+        -0.3712233506683252,
+        -0.006135923151542565,
+        -0.025,
+        0.025
+      ],
+      "checked_pairs": 85,
+      "hits": 0,
+      "colliding_pairs": [],
+      "min_unsigned_fcl_distance_m": 0.10490000077442663,
+      "closest_pair": [
+        "Link1",
+        "fixed_base_mount_geom"
+      ]
+    },
+    "source_actual_geometry_only": {
+      "q8": [
+        -1.825812095499217,
+        0.3349661807422812,
+        -0.11920352649293574,
+        -0.010730818460017506,
+        -0.37276890309543714,
+        -0.006152439222218725,
+        -0.02499954624715729,
+        0.02500044422391421
+      ],
+      "checked_pairs": 85,
+      "hits": 0,
+      "colliding_pairs": [],
+      "min_unsigned_fcl_distance_m": 0.10490000077442659,
+      "closest_pair": [
+        "Link1",
+        "fixed_base_mount_geom"
+      ]
+    },
+    "counterexample": {
+      "q8": [
+        1.1851104203162968,
+        0.7269365870671718,
+        -0.42300768432077457,
+        -0.40160176022596694,
+        -1.273768955140922,
+        -2.860517167042528,
+        -0.0083350179951114,
+        0.0083350179951114
+      ],
+      "checked_pairs": 85,
+      "hits": 6,
+      "colliding_pairs": [
+        [
+          "base_link",
+          "Grasp_base"
+        ],
+        [
+          "base_link",
+          "Link7"
+        ],
+        [
+          "Link1",
+          "Grasp_base"
+        ],
+        [
+          "Link1",
+          "Link7"
+        ],
+        [
+          "Link1",
+          "Link8"
+        ],
+        [
+          "Link2",
+          "Grasp_base"
+        ]
+      ],
+      "min_unsigned_fcl_distance_m": 0.0,
+      "closest_pair": [
+        "base_link",
+        "Grasp_base"
+      ]
+    }
+  },
+  "attempted_joint_path_executions": 0,
+  "mujoCo_integration_steps": 0,
+  "actuator_target_writes": 0,
+  "simulation_time": 0.0,
+  "control_dispatches": 0,
+  "physical_trials": 0,
+  "ros_connections": 0
+}

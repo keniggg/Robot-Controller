@@ -1,0 +1,21 @@
+# 到位观察器夹具审阅和独立复验
+
+r1440 的真实结果仍为12收集/12执行，11过1失败。最后正例在同一无等待burst中提交3条request/ACK前奏和8条frame记录；实际队列上限8，日志显示8条入队/3条溢出，全部原方法调用各1次。运行代码正确标记incomplete，该结果没有被改写。
+
+本次只修正正例对后台writer调度的假设：先等前奏实际pending=0且enqueued=written，再调用原frame函数，等待由原builtin perf_counter_ns绝对2秒限定，失败仍使测试失败。它位于原算法调用之前，不进入运行代码、不刷新图像/lease时戳、不增大8项/64MiB队列、不放宽原截止或完整性条件。其它11项函数AST完全不变；唯一改变函数的所有原语句、断言与原frame调用AST也完整保留。旧注释误称已有单独fullqueue测试已更正；现有12项只有frame quota反例，r1440本身才是这次真实queue overflow证据。
+
+观察器运行文件在原副本、新副本和proposal中均为SHA256 4eef245bd979be7dc2700a2ddf551791470aab72a683e4ac4709b23858a0d5c1。新夹具SHA为8d22aadcd2ad3046c87c696bac9705a529c7aae268a7baa3b4178579a0b5b9f2。PREVIOUS c5c9…准备稿继续保留，二者只差上述不实测试覆盖注释的修正。
+
+已按root后续明确授权完成独立复验：新冻结copy arrival_capture_component_r1458，source_manifest_r1458基于实际1444加3份隔离文件；arrival_capture_checks_r1459先真实collect12并冻结inventory，再run12，12/12通过，0失败/错误/跳过，完整Junit ID一致。总实测8.201秒，collect/run source_changed、import_violations、boundary_attempts均为空。CPU[4,5]、每入口120秒，未重试旧输出。
+
+这些是Mock输入下的观察器契约检查，未接线实际SV、未修改生产源码、没有物理或服务操作，不构成全程图像记录、历史23帧重现或物理成功。单个有界队列正例通过也不能证明实际高分辨率持续负载无丢记录；运行中任何overflow/复制或IO问题仍须标incomplete，不能覆盖原算法结果。
+
+# 诊断分类是否并入下一完整任务
+
+建议下一完整物理任务继续只测性能因素，暂不合入诊断分类或启用观察器。20项配对分类组件已实际通过，当前8条消费者源SHA仍匹配审计；所有接受/拒绝和clock调用数保持。唯一按code路由处只比较SAME_STATION_COMPLETE_OUTLINE_MISMATCH，旧/新None码均不进入该恢复分支。这证明当前已审计仓库中的分类改动可供后续独立候选，不证明历史case07接受链已修复。
+
+既有实际A1394、B1414完整任务的状态消息内，HOMOGRAPHY_SOURCE_BINDING_MISMATCH与INSUFFICIENT_MATCHES_TO_PROPOSE_H均为0次字符串出现；ORIGINAL_HISTOGRAM_PASS分别有947/511次（重复状态字符串计数，不是独立图像或尝试数）。因此仅把新标签装入相同完整任务，很可能根本不经过目标None分支，不能作为该分支集成验收。观察器还会新增复制、writer和磁盘IO，直接污染存储/codec性能对照。
+
+保留20项分类与12项观察器为分开的组件证据；主性能因子验证完成后，再冻结一个独立到位诊断窗口，以精确源RGB-D/mask/reference特征和实际反馈/TF回执作对照。仍不得用邻近帧冒充原23帧，也不因新拒绝标签放宽外观、source、lease或截止门控。
+
+全部精确引用、来源、旧失败、新结果及分支观察见RECHECK_RESULTS.json；该文件未替代SSD上的原结果或验收。

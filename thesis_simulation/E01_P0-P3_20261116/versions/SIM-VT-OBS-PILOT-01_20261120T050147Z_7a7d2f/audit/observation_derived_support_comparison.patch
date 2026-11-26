@@ -1,0 +1,23 @@
+--- exact_derived_force_initial
++++ recomputed_support_with_original_guard
+@@ -388,9 +388,19 @@
+     stop_check()
+     first = row(0)
+     need(first['active_support'] and not first['guard_failure'], 'OBS_ACTUAL_START_GUARD_REJECTED')
+-    for field in ('target_pos_m','target_quaternion_wxyz','support_force_up_n','support_penetration_m'):
++    for field in ('target_pos_m','target_quaternion_wxyz','support_penetration_m'):
+         need(first[field] == old_terminal[field], 'OBS_PARENT_FEEDBACK_MISMATCH:'+field)
+     need(abs(first['opening_m']-old_terminal['opening_m']) < 1e-14, 'OBS_PARENT_APERTURE_MISMATCH')
++    # Solved force is a derived measurement recomputed by mj_forward on the
++    # restored state. Qualification uses the actual original support guard above.
++    source_force=float(old_terminal['support_force_up_n'])
++    restored_force=float(first['support_force_up_n'])
++    write_new(out/'restored_support_comparison.json',dict(
++        source_solved_force_up_n=source_force,restored_solved_force_up_n=restored_force,
++        difference_n=restored_force-source_force,source_time_s=START_TIME,
++        identity_fields=('target_pos_m','target_quaternion_wxyz','support_penetration_m'),
++        current_support_guard='PASS',current_active_support=True,
++        scope='recomputed force under inherited support guard; previous force retained for comparison'))
+     start_snapshot = out/'start_snapshot.json'
+     write_new(start_snapshot,snapshot())
+     scope = dict(run_id=run_id,continuation_of=PARENT_RUN,source_group_id=GROUP,

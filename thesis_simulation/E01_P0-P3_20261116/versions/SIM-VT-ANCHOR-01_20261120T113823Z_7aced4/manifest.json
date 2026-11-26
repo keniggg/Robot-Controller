@@ -1,0 +1,63 @@
+{
+  "task": "SIM-VT-ANCHOR-01",
+  "version": "SIM-VT-ANCHOR-01_20261120T113823Z_7aced4",
+  "status": "STOP_AT_P2_VISUAL_QUALIFICATION",
+  "evidence": [
+    {
+      "path": "reports/SIM-VT-ANCHOR-01_总报告.md",
+      "sha256": "fce0a9e7e03b43553e6193dd7b07bdee3738a2f3c68f24bd9f8826bf79920c4c"
+    },
+    {
+      "path": "reports/P0_P1_历史阳性与固定五帧对账.md",
+      "sha256": "21be5c83e0ba8e93eaa3fc74b6b378d94f941857f15cf703fe03818c92a50c9c"
+    },
+    {
+      "path": "results/p2_summary.json",
+      "sha256": "d391c17c303450f9df0fff5806d1d5fa7d8c189a8d569eef36b6c46b3e63967f"
+    },
+    {
+      "path": "results/p2_candidate_table.csv",
+      "sha256": "f8c24322abdf75d1fc04cbf71a72a2baf84d54d977d3f9f4b41dce95d0a32feb"
+    },
+    {
+      "path": "results/acceptance.json",
+      "sha256": "cc704af2049d17e33a4e16cf1f0ce64620c229eb12ad0807fa37974175111227"
+    },
+    {
+      "path": "results/anchor_archive_readback.json",
+      "sha256": "ee61800cf8cde65a82a1185d735a1c99961b9a76d6f74058df14a4960f51c8d7"
+    },
+    {
+      "path": "configs/candidate_sources.json",
+      "sha256": "499720a53cd1ffd4a0d77e6865fea4fc00e363aca9ef340e8fb42c20fa4b911a"
+    },
+    {
+      "path": "configs/p1_contrast_manifest.json",
+      "sha256": "615446586f893e3eda1903a5696955221dac20a61b853c3ee13bf70230e54ebf"
+    },
+    {
+      "path": "raw/p1/p1_result.json",
+      "sha256": "0100bebafbe74d2825625fe7281ed899f1238da307589e3d429e4d0faae294a7"
+    },
+    {
+      "path": "raw/p1/contrast_table.csv",
+      "sha256": "3a318edb101ed2924add85c045a6d304ac7d69aec3efc93783c7fc2ca33091cb"
+    },
+    {
+      "path": "figure_manifest.json",
+      "sha256": "5fed08f0adc46c18ed71a073ac3e2b951cf335ec1a8f17f02c78e23ea22c0618"
+    },
+    {
+      "path": "data_lineage.csv",
+      "sha256": "6b2acc7631eadbe888b70b42f0cdce01c5cbbc6238e9b8e292ca0ee86d37c89e"
+    }
+  ],
+  "physical_trials": 0,
+  "actual_robot_reference_writes": 0,
+  "new_mj_steps": 0,
+  "formal_exposures": 0,
+  "hardware_connected": false,
+  "formal_m0_m6": "HOLD",
+  "new_independent_groups": 0,
+  "windows_handoff": "handoff/Windows_手动交接_SIM-VT-ANCHOR-01_20261120T113823Z_7aced4.zip"
+}

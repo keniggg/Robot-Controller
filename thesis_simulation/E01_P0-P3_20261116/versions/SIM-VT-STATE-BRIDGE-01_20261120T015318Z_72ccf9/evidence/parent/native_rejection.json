@@ -1,0 +1,191 @@
+{
+  "actual_target_transform": [
+    -0.6879043742922282,
+    -0.7258013308265686,
+    1.7832933647293164e-17,
+    -0.10774454,
+    0.7258013308265686,
+    -0.6879043742922282,
+    1.7226895890019445e-17,
+    -0.35981311,
+    -2.359509005508296e-19,
+    2.479362401196846e-17,
+    1.0,
+    0.00588577111949851,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+  ],
+  "execution_authority": false,
+  "fixture_token_sent": false,
+  "measured_cad_gap_m": 0.049999484467285665,
+  "measured_left_finger_represented_in_native_state": false,
+  "measured_left_right_mimic_residual_m": 8.979767569215757e-07,
+  "measured_right_clamped": false,
+  "measured_right_minus_cap_m": 4.442239142088411e-07,
+  "native_queries": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-SETTLE-03_20261119T161332Z_970a5b/runs/native_rejection/native/queries.jsonl",
+    "sha256": "cce48dca47426fe709225a58187c0e84bb10e06e83d803c54fc1aff80c4f9d91"
+  },
+  "native_requests": 1,
+  "native_runtime_error": "native backend: 50mm aperture exceeded",
+  "native_startup_readiness": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-SETTLE-03_20261119T161332Z_970a5b/runs/native_rejection/native/startup_readiness.json",
+    "sha256": "63e52442b9d786041c094159a0ab5730f2a2746a4de1d720e7af659a7ec10bfb"
+  },
+  "native_stdout": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-SETTLE-03_20261119T161332Z_970a5b/runs/native_rejection/native/native_stdout.log",
+    "sha256": "83d8288621c4f00989455293501b747da95b1ce3929b16dc17b7e367f5357c45"
+  },
+  "new_actual_state_fcl_checks": 0,
+  "new_native_recheck_pass": false,
+  "new_physics_steps": 0,
+  "nominal_target_transform": [
+    -0.6879043742922284,
+    -0.7258013308265687,
+    0.0,
+    -0.10774454,
+    0.7258013308265687,
+    -0.6879043742922284,
+    0.0,
+    -0.35981311,
+    0.0,
+    0.0,
+    1.0,
+    0.00625,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+  ],
+  "note": "Original operand is a native position/command bound, distinct from measured CAD gap. No fixture approval token sent. The left slider is logged as source evidence; the original protocol cannot represent both simultaneously.",
+  "original_right_finger_hard_cap_m": 0.025,
+  "planning_authority": false,
+  "raw_native_rejection_verified": true,
+  "raw_native_response": {
+    "error": "50mm aperture exceeded",
+    "solved": false
+  },
+  "request": {
+    "objects": [
+      {
+        "id": "diagnostic_target",
+        "size": [
+          0.0784,
+          0.02571,
+          0.0125
+        ],
+        "transform": [
+          -0.6879043742922282,
+          -0.7258013308265686,
+          1.7832933647293164e-17,
+          -0.10774454,
+          0.7258013308265686,
+          -0.6879043742922282,
+          1.7226895890019445e-17,
+          -0.35981311,
+          -2.359509005508296e-19,
+          2.479362401196846e-17,
+          1.0,
+          0.00588577111949851,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "type": "box"
+      },
+      {
+        "id": "observed_support",
+        "size": [
+          0.1550000011920929,
+          0.1550000011920929,
+          0.04
+        ],
+        "transform": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          -0.02,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "type": "box"
+      },
+      {
+        "id": "carton_work_support",
+        "size": [
+          0.32,
+          0.26,
+          0.04
+        ],
+        "transform": [
+          1.0,
+          0.0,
+          0.0,
+          -0.07,
+          0.0,
+          1.0,
+          0.0,
+          -0.32,
+          0.0,
+          0.0,
+          1.0,
+          -0.02,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "type": "box"
+      }
+    ],
+    "operation": "check",
+    "right_finger_position_m": 0.02500044422391421,
+    "start": [
+      -1.8607186805391034,
+      0.3349661807422812,
+      -0.11920352649293574,
+      -0.010730818460017506,
+      -0.37276890309543714,
+      -0.006152439222218723
+    ]
+  },
+  "schema": 1,
+  "scope": "one original native input-guard diagnostic; no actual-state FCL, planning or permission",
+  "source_model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+  "sources": {
+    "fixture_contract": {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-FIXTURE-02_20261119T095348Z_f41a80/configs/fixed_fixture_contract.json",
+      "sha256": "fdbcce44300b443f5b23293dc5218bf2914850c80388d558842f826b4752c9eb"
+    },
+    "native_build": {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-FIXTURE-02_20261119T095348Z_f41a80/source/native_build/results.json",
+      "sha256": "a532c0b54b63ec28613b7a0c50094d0638eb2e0ea7cd24157cdb24d6b69e5880"
+    },
+    "native_parameters": {
+      "path": "/home/zhuyupei/ssd_data/实验记录/Robot-Controller/maintenance/simulation_supplement_completion_20261109T041430Z/simulation_speed_parameters_r1192/derived_parameters.json",
+      "sha256": "d5a5bb408c3d9c2824f69ac1a1f7d620f947ea811d9a87ea9684c9dfb01c7802"
+    },
+    "restoration": {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-SETTLE-03_20261119T161332Z_970a5b/characterization/restore/post_settle_revalidation.json",
+      "sha256": "2e2e642e1fe5832dbf600dfe07b668fa7eb9405864c11601579802a5fc7c95ac"
+    },
+    "restoration_isolation": {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-SETTLE-03_20261119T161332Z_970a5b/characterization/restore/isolation_result.json",
+      "sha256": "4e21419bd72ac52b22c389f417d78e4b23f6abce4df9dec7e88dde7ce6089b4d"
+    }
+  },
+  "status": "NATIVE_ORIGINAL_INPUT_REJECTED_BEFORE_FCL_AS_EXPECTED"
+}

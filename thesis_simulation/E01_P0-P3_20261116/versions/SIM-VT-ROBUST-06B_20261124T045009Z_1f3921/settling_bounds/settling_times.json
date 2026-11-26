@@ -1,0 +1,25 @@
+{
+  "arm_settled_upper_sim_s": null,
+  "finger_settled_upper_sim_s": null,
+  "all_settled_upper_sim_s": null,
+  "hold_end_upper_sim_s": null,
+  "wall_accept_upper_s": null,
+  "positive_dynamic_budget": false,
+  "initial_qdd_is_not_effective_implicit_acceleration": true,
+  "projected_equilibrium_offsets": [
+    0.0,
+    -0.00470573545085845,
+    -0.006603822906267404,
+    8.395057013391855e-06,
+    -0.0018331798909481667,
+    -2.024766205922096e-05,
+    4.7060508259061384e-07,
+    4.610754101713743e-07
+  ],
+  "subset_logic": "contained positions at two past steps bound implied past velocity; no next-step invariance",
+  "physical_contract": "No physical group-velocity, slide differential-speed, positive dwell, hold drift or qualified finite observation horizon; EightAxisOwner.observe raises physical_settling_criteria_unbound when policy absent",
+  "wall_clock_scope": "For any putative positive finite deadline T an OS pause of T+1 ns is consistent with the current interface. This does not advance simulation.",
+  "synchronous_published_old_additional_steps": 0,
+  "maximum_already_inflight": 1,
+  "actual_stop_trial_count": 0
+}

@@ -1,0 +1,27 @@
+{
+  "subcases": 986,
+  "all_finite_diagnostic": 986,
+  "reference_orderings": 493,
+  "distinct_freeze_rows": 247,
+  "source_graph": "d4e67cb7f4e552bd2df59ad0e116456c3da20745d1781fce4e62bc207ca440b4",
+  "correct_source_step_feedback": true,
+  "wall_ages_are_injected": true,
+  "measured_model_wall_latency_s": null,
+  "integration_steps": 0,
+  "dispatches": 0,
+  "scope": "conditional finite simulation-clock evidence",
+  "workers": 3,
+  "computation_wall_s": 18.489954156999374,
+  "bindings": {
+    "model_hash": "c2e4f6d7c16eb34306a412a0b2a035a842cf6f5157fb15730e1181d07724007c",
+    "scene_hash": "bc73d823248d5f0edf23d71af8d9b2578e05cd4ecdd0ca6d7b9e5f85ef35bf0a",
+    "path_hash": "99fe4dd38fa36777366bf976fa217bf81d9b5b6076796a985817a89e7544a3e2",
+    "equilibrium_hash": "337cba22bc0a9f22287dcd752f44dbcb6f41219e8326d75390481955d90e03cd",
+    "local_domain_hash": "04c984e3deec27e963547a3921a17380fe9fefc9557d1322c1a38371e65203f7",
+    "controller_hash": "3274d86c669ab32026f3fce32d5a16709213cbfbca90203a115c27080f0bbae2",
+    "source_state_hash": "7a811f8a113bdc2e48ffb45d4c5c3efb1f4433ec09d5525347c81436190971ed",
+    "continuous_certificate_hash": "4310858a2a19323a9f71124f70564b9c282a5a3c56abd89c651542b357ffe6c0",
+    "roster_hash": "8357591cd4f024ddd2a5295f6294054b51d30fc73e74db19eda4fdd913926fd5",
+    "policy_hash": "c4d41b65ed1392d051f2bcd85d2be57fc4e1c80fc50d85afbaba18c0d570733d"
+  }
+}

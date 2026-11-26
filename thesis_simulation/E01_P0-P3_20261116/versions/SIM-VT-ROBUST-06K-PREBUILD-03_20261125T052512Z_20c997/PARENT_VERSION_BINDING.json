@@ -1,0 +1,19 @@
+{
+  "versions": {
+    "02": "SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29",
+    "A": "SIM-VT-ROBUST-06K-APPROVAL_20261125T043209Z_e720da",
+    "K": "SIM-VT-ROBUST-06K_20261125T033326Z_ba3d6e",
+    "J": "SIM-VT-ROBUST-06J_20261125T030413Z_2aa19c"
+  },
+  "previous_version_inventory_sha256": "f1f7824c52ec8d536f46a90a96e86e21118f23242b429870f1b4b1f2f4de9b11",
+  "inherits": {
+    "source_registrations": 54,
+    "stl": 10,
+    "toolchain_records": 31,
+    "approval_faults": 28,
+    "prebuild02_required_faults": 20
+  },
+  "rescans": 0,
+  "prior_suite_rerun": false,
+  "source_mismatches": []
+}

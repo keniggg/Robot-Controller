@@ -1,0 +1,759 @@
+{
+  "identities": {
+    "run_id": "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical",
+    "physical_source_group_id": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+    "physical_model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+    "appearance_config_sha256": "149dc951c059921aec66a1fc1410a800fc3aefb7bdae0f325200902b2f9ebe25",
+    "exposure_ids": [
+      "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:0",
+      "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:1",
+      "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:2",
+      "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:3",
+      "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:4",
+      "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:5",
+      "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:6",
+      "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:7",
+      "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:8",
+      "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:9",
+      "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:10",
+      "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:11",
+      "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:12",
+      "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:13",
+      "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:14",
+      "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:15",
+      "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:16",
+      "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:17",
+      "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:18",
+      "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:19",
+      "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:20",
+      "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:21",
+      "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:22",
+      "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:23",
+      "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:24",
+      "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:25"
+    ]
+  },
+  "clock_domain": "CLOCK_MONOTONIC in the single isolated process",
+  "unit": "ms",
+  "completed_exposures": [
+    {
+      "exposure_uid": "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:0",
+      "frame_id": 0,
+      "source_step": 228,
+      "time_s": 0.45600000000000035,
+      "phase": "initial_observe",
+      "camera_position_world_m": [
+        -0.06478467920185524,
+        -0.2402764472606117,
+        0.21418689379857006
+      ],
+      "YOLO_scheduled": true,
+      "detector_status": "qualified_anchor",
+      "detector_anchor": true,
+      "consumer_completed": true,
+      "terminal_reason": null,
+      "timing_ms": {
+        "acquisition": 135.592022,
+        "YOLO_inference": 362.750913,
+        "other_capture_to_use": 13.26059399999997,
+        "estimator_tracker_Q1": 24.980701,
+        "capture_to_receive": 511.598729,
+        "capture_to_use": 511.603529,
+        "lockstep_total": 536.58423,
+        "simulation_age_at_use_s": 0.0
+      }
+    },
+    {
+      "exposure_uid": "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:1",
+      "frame_id": 1,
+      "source_step": 262,
+      "time_s": 0.5240000000000004,
+      "phase": "initial_observe",
+      "camera_position_world_m": [
+        -0.06478098007097327,
+        -0.24026420918740604,
+        0.21414775932082036
+      ],
+      "YOLO_scheduled": false,
+      "detector_status": "not_scheduled",
+      "detector_anchor": false,
+      "consumer_completed": true,
+      "terminal_reason": null,
+      "timing_ms": {
+        "acquisition": 113.659695,
+        "YOLO_inference": null,
+        "other_capture_to_use": 87.20310699999999,
+        "estimator_tracker_Q1": 165.855479,
+        "capture_to_receive": 200.857401,
+        "capture_to_use": 200.862802,
+        "lockstep_total": 366.718281,
+        "simulation_age_at_use_s": 0.0
+      }
+    },
+    {
+      "exposure_uid": "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:2",
+      "frame_id": 2,
+      "source_step": 295,
+      "time_s": 0.5900000000000004,
+      "phase": "initial_observe",
+      "camera_position_world_m": [
+        -0.06477885014268105,
+        -0.2402571624858859,
+        0.21412517543895465
+      ],
+      "YOLO_scheduled": false,
+      "detector_status": "not_scheduled",
+      "detector_anchor": false,
+      "consumer_completed": true,
+      "terminal_reason": null,
+      "timing_ms": {
+        "acquisition": 130.946858,
+        "YOLO_inference": null,
+        "other_capture_to_use": 12.299802,
+        "estimator_tracker_Q1": 46.639428,
+        "capture_to_receive": 143.24186,
+        "capture_to_use": 143.24666,
+        "lockstep_total": 189.886088,
+        "simulation_age_at_use_s": 0.0
+      }
+    },
+    {
+      "exposure_uid": "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:3",
+      "frame_id": 3,
+      "source_step": 328,
+      "time_s": 0.6560000000000005,
+      "phase": "initial_observe",
+      "camera_position_world_m": [
+        -0.06477757601253867,
+        -0.24025294694343088,
+        0.21411163265642982
+      ],
+      "YOLO_scheduled": true,
+      "detector_status": "qualified_anchor",
+      "detector_anchor": true,
+      "consumer_completed": true,
+      "terminal_reason": null,
+      "timing_ms": {
+        "acquisition": 118.467957,
+        "YOLO_inference": 571.008955,
+        "other_capture_to_use": 14.45868500000006,
+        "estimator_tracker_Q1": 29.918862,
+        "capture_to_receive": 703.930897,
+        "capture_to_use": 703.935597,
+        "lockstep_total": 733.854459,
+        "simulation_age_at_use_s": 0.0
+      }
+    },
+    {
+      "exposure_uid": "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:4",
+      "frame_id": 4,
+      "source_step": 362,
+      "time_s": 0.7240000000000005,
+      "phase": "transition",
+      "camera_position_world_m": [
+        -0.06477618754462897,
+        -0.24024834899684927,
+        0.21409697455369606
+      ],
+      "YOLO_scheduled": false,
+      "detector_status": "not_scheduled",
+      "detector_anchor": false,
+      "consumer_completed": true,
+      "terminal_reason": null,
+      "timing_ms": {
+        "acquisition": 118.709655,
+        "YOLO_inference": null,
+        "other_capture_to_use": 12.513801,
+        "estimator_tracker_Q1": 42.040565,
+        "capture_to_receive": 131.218556,
+        "capture_to_use": 131.223456,
+        "lockstep_total": 173.264021,
+        "simulation_age_at_use_s": 0.0
+      }
+    },
+    {
+      "exposure_uid": "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:5",
+      "frame_id": 5,
+      "source_step": 395,
+      "time_s": 0.7900000000000006,
+      "phase": "transition",
+      "camera_position_world_m": [
+        -0.06476863152711904,
+        -0.24022332057699686,
+        0.2140180577157869
+      ],
+      "YOLO_scheduled": false,
+      "detector_status": "not_scheduled",
+      "detector_anchor": false,
+      "consumer_completed": true,
+      "terminal_reason": null,
+      "timing_ms": {
+        "acquisition": 112.059808,
+        "YOLO_inference": null,
+        "other_capture_to_use": 32.143643999999995,
+        "estimator_tracker_Q1": 43.907251,
+        "capture_to_receive": 144.199052,
+        "capture_to_use": 144.203452,
+        "lockstep_total": 188.110703,
+        "simulation_age_at_use_s": 0.0
+      }
+    },
+    {
+      "exposure_uid": "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:6",
+      "frame_id": 6,
+      "source_step": 428,
+      "time_s": 0.8560000000000006,
+      "phase": "transition",
+      "camera_position_world_m": [
+        -0.06474643320617604,
+        -0.24014980820433968,
+        0.21378683187966824
+      ],
+      "YOLO_scheduled": true,
+      "detector_status": "qualified_anchor",
+      "detector_anchor": true,
+      "consumer_completed": true,
+      "terminal_reason": null,
+      "timing_ms": {
+        "acquisition": 115.085184,
+        "YOLO_inference": 543.002277,
+        "other_capture_to_use": 41.167773999999895,
+        "estimator_tracker_Q1": 27.157284,
+        "capture_to_receive": 699.250535,
+        "capture_to_use": 699.255235,
+        "lockstep_total": 726.412519,
+        "simulation_age_at_use_s": 0.0
+      }
+    },
+    {
+      "exposure_uid": "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:7",
+      "frame_id": 7,
+      "source_step": 462,
+      "time_s": 0.9240000000000007,
+      "phase": "transition",
+      "camera_position_world_m": [
+        -0.06470520451079145,
+        -0.24001329067002938,
+        0.213359131693701
+      ],
+      "YOLO_scheduled": false,
+      "detector_status": "not_scheduled",
+      "detector_anchor": false,
+      "consumer_completed": true,
+      "terminal_reason": null,
+      "timing_ms": {
+        "acquisition": 126.348994,
+        "YOLO_inference": null,
+        "other_capture_to_use": 12.719098000000002,
+        "estimator_tracker_Q1": 51.179693,
+        "capture_to_receive": 139.063593,
+        "capture_to_use": 139.068092,
+        "lockstep_total": 190.247785,
+        "simulation_age_at_use_s": 0.0
+      }
+    },
+    {
+      "exposure_uid": "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:8",
+      "frame_id": 8,
+      "source_step": 495,
+      "time_s": 0.9900000000000008,
+      "phase": "transition",
+      "camera_position_world_m": [
+        -0.06465231545926718,
+        -0.2398381727603051,
+        0.212813745135012
+      ],
+      "YOLO_scheduled": false,
+      "detector_status": "not_scheduled",
+      "detector_anchor": false,
+      "consumer_completed": true,
+      "terminal_reason": null,
+      "timing_ms": {
+        "acquisition": 119.471548,
+        "YOLO_inference": null,
+        "other_capture_to_use": 40.40747900000001,
+        "estimator_tracker_Q1": 51.706189,
+        "capture_to_receive": 159.874427,
+        "capture_to_use": 159.879027,
+        "lockstep_total": 211.585216,
+        "simulation_age_at_use_s": 0.0
+      }
+    },
+    {
+      "exposure_uid": "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:9",
+      "frame_id": 9,
+      "source_step": 528,
+      "time_s": 1.0560000000000007,
+      "phase": "transition",
+      "camera_position_world_m": [
+        -0.06459734737391812,
+        -0.2396561778902883,
+        0.2122507043785821
+      ],
+      "YOLO_scheduled": true,
+      "detector_status": "qualified_anchor",
+      "detector_anchor": true,
+      "consumer_completed": true,
+      "terminal_reason": null,
+      "timing_ms": {
+        "acquisition": 123.287418,
+        "YOLO_inference": 706.224079,
+        "other_capture_to_use": 35.99361299999998,
+        "estimator_tracker_Q1": 26.879186,
+        "capture_to_receive": 865.500511,
+        "capture_to_use": 865.50511,
+        "lockstep_total": 892.384296,
+        "simulation_age_at_use_s": 0.0
+      }
+    },
+    {
+      "exposure_uid": "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:10",
+      "frame_id": 10,
+      "source_step": 562,
+      "time_s": 1.1240000000000008,
+      "phase": "transition",
+      "camera_position_world_m": [
+        -0.06455061846677827,
+        -0.23950147158328197,
+        0.21177484089679058
+      ],
+      "YOLO_scheduled": false,
+      "detector_status": "not_scheduled",
+      "detector_anchor": false,
+      "consumer_completed": true,
+      "terminal_reason": null,
+      "timing_ms": {
+        "acquisition": 121.731131,
+        "YOLO_inference": null,
+        "other_capture_to_use": 10.72481400000001,
+        "estimator_tracker_Q1": 45.968435,
+        "capture_to_receive": 132.451345,
+        "capture_to_use": 132.455945,
+        "lockstep_total": 178.42438,
+        "simulation_age_at_use_s": 0.0
+      }
+    },
+    {
+      "exposure_uid": "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:11",
+      "frame_id": 11,
+      "source_step": 595,
+      "time_s": 1.1900000000000008,
+      "phase": "motion",
+      "camera_position_world_m": [
+        -0.06452044319677983,
+        -0.23940290440215184,
+        0.21147233947800104
+      ],
+      "YOLO_scheduled": false,
+      "detector_status": "not_scheduled",
+      "detector_anchor": false,
+      "consumer_completed": true,
+      "terminal_reason": null,
+      "timing_ms": {
+        "acquisition": 138.1695,
+        "YOLO_inference": null,
+        "other_capture_to_use": 63.12969799999999,
+        "estimator_tracker_Q1": 50.397999,
+        "capture_to_receive": 201.294098,
+        "capture_to_use": 201.299198,
+        "lockstep_total": 251.697197,
+        "simulation_age_at_use_s": 0.0
+      }
+    },
+    {
+      "exposure_uid": "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:12",
+      "frame_id": 12,
+      "source_step": 628,
+      "time_s": 1.256000000000001,
+      "phase": "motion",
+      "camera_position_world_m": [
+        -0.064477296598745,
+        -0.23935038272552794,
+        0.21129062802401585
+      ],
+      "YOLO_scheduled": true,
+      "detector_status": "qualified_anchor",
+      "detector_anchor": true,
+      "consumer_completed": true,
+      "terminal_reason": null,
+      "timing_ms": {
+        "acquisition": 114.973985,
+        "YOLO_inference": 744.528973,
+        "other_capture_to_use": 64.63048500000014,
+        "estimator_tracker_Q1": 28.006776,
+        "capture_to_receive": 924.128843,
+        "capture_to_use": 924.133443,
+        "lockstep_total": 952.140219,
+        "simulation_age_at_use_s": 0.0
+      }
+    },
+    {
+      "exposure_uid": "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:13",
+      "frame_id": 13,
+      "source_step": 662,
+      "time_s": 1.324000000000001,
+      "phase": "motion",
+      "camera_position_world_m": [
+        -0.06432596155761798,
+        -0.23935180514110127,
+        0.21117923679669437
+      ],
+      "YOLO_scheduled": false,
+      "detector_status": "not_scheduled",
+      "detector_anchor": false,
+      "consumer_completed": true,
+      "terminal_reason": null,
+      "timing_ms": {
+        "acquisition": 124.388009,
+        "YOLO_inference": null,
+        "other_capture_to_use": 50.703197,
+        "estimator_tracker_Q1": 52.584981,
+        "capture_to_receive": 175.086206,
+        "capture_to_use": 175.091206,
+        "lockstep_total": 227.676187,
+        "simulation_age_at_use_s": 0.0
+      }
+    },
+    {
+      "exposure_uid": "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:14",
+      "frame_id": 14,
+      "source_step": 695,
+      "time_s": 1.390000000000001,
+      "phase": "motion",
+      "camera_position_world_m": [
+        -0.06398635932108655,
+        -0.23942019363497094,
+        0.21111498878456422
+      ],
+      "YOLO_scheduled": false,
+      "detector_status": "not_scheduled",
+      "detector_anchor": false,
+      "consumer_completed": true,
+      "terminal_reason": null,
+      "timing_ms": {
+        "acquisition": 127.382886,
+        "YOLO_inference": null,
+        "other_capture_to_use": 44.887243,
+        "estimator_tracker_Q1": 44.205048,
+        "capture_to_receive": 172.264929,
+        "capture_to_use": 172.270129,
+        "lockstep_total": 216.475177,
+        "simulation_age_at_use_s": 0.0
+      }
+    },
+    {
+      "exposure_uid": "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:15",
+      "frame_id": 15,
+      "source_step": 728,
+      "time_s": 1.456000000000001,
+      "phase": "motion",
+      "camera_position_world_m": [
+        -0.06341947393313474,
+        -0.23955745869681017,
+        0.2110764864177337
+      ],
+      "YOLO_scheduled": true,
+      "detector_status": "qualified_anchor",
+      "detector_anchor": true,
+      "consumer_completed": true,
+      "terminal_reason": null,
+      "timing_ms": {
+        "acquisition": 112.179007,
+        "YOLO_inference": 679.799288,
+        "other_capture_to_use": 45.887133999999946,
+        "estimator_tracker_Q1": 25.463398,
+        "capture_to_receive": 837.86073,
+        "capture_to_use": 837.865429,
+        "lockstep_total": 863.328827,
+        "simulation_age_at_use_s": 0.0
+      }
+    },
+    {
+      "exposure_uid": "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:16",
+      "frame_id": 16,
+      "source_step": 762,
+      "time_s": 1.5240000000000011,
+      "phase": "motion",
+      "camera_position_world_m": [
+        -0.0626252558802389,
+        -0.23975805009442597,
+        0.2110528831290523
+      ],
+      "YOLO_scheduled": false,
+      "detector_status": "not_scheduled",
+      "detector_anchor": false,
+      "consumer_completed": true,
+      "terminal_reason": null,
+      "timing_ms": {
+        "acquisition": 126.82659,
+        "YOLO_inference": null,
+        "other_capture_to_use": 12.813497999999996,
+        "estimator_tracker_Q1": 49.706504,
+        "capture_to_receive": 139.635488,
+        "capture_to_use": 139.640088,
+        "lockstep_total": 189.346592,
+        "simulation_age_at_use_s": 0.0
+      }
+    },
+    {
+      "exposure_uid": "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:17",
+      "frame_id": 17,
+      "source_step": 795,
+      "time_s": 1.5900000000000012,
+      "phase": "motion",
+      "camera_position_world_m": [
+        -0.06173265042521647,
+        -0.23998467991683858,
+        0.21103926659437985
+      ],
+      "YOLO_scheduled": false,
+      "detector_status": "not_scheduled",
+      "detector_anchor": false,
+      "consumer_completed": true,
+      "terminal_reason": null,
+      "timing_ms": {
+        "acquisition": 122.289026,
+        "YOLO_inference": null,
+        "other_capture_to_use": 35.593717,
+        "estimator_tracker_Q1": 42.865259,
+        "capture_to_receive": 157.878143,
+        "capture_to_use": 157.882743,
+        "lockstep_total": 200.748002,
+        "simulation_age_at_use_s": 0.0
+      }
+    },
+    {
+      "exposure_uid": "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:18",
+      "frame_id": 18,
+      "source_step": 828,
+      "time_s": 1.6560000000000012,
+      "phase": "motion",
+      "camera_position_world_m": [
+        -0.06083400494546857,
+        -0.24021120992526548,
+        0.2110310940193023
+      ],
+      "YOLO_scheduled": true,
+      "detector_status": "qualified_anchor",
+      "detector_anchor": true,
+      "consumer_completed": true,
+      "terminal_reason": null,
+      "timing_ms": {
+        "acquisition": 117.798262,
+        "YOLO_inference": 647.101347,
+        "other_capture_to_use": 47.2642239999999,
+        "estimator_tracker_Q1": 24.883202,
+        "capture_to_receive": 812.159333,
+        "capture_to_use": 812.163833,
+        "lockstep_total": 837.047035,
+        "simulation_age_at_use_s": 0.0
+      }
+    },
+    {
+      "exposure_uid": "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:19",
+      "frame_id": 19,
+      "source_step": 862,
+      "time_s": 1.7240000000000013,
+      "phase": "motion",
+      "camera_position_world_m": [
+        -0.06002391693955314,
+        -0.24041316489383024,
+        0.2110260615659174
+      ],
+      "YOLO_scheduled": false,
+      "detector_status": "not_scheduled",
+      "detector_anchor": false,
+      "consumer_completed": true,
+      "terminal_reason": null,
+      "timing_ms": {
+        "acquisition": 113.473996,
+        "YOLO_inference": null,
+        "other_capture_to_use": 10.623014999999995,
+        "estimator_tracker_Q1": 46.229132,
+        "capture_to_receive": 124.092411,
+        "capture_to_use": 124.097011,
+        "lockstep_total": 170.326143,
+        "simulation_age_at_use_s": 0.0
+      }
+    },
+    {
+      "exposure_uid": "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:20",
+      "frame_id": 20,
+      "source_step": 895,
+      "time_s": 1.7900000000000014,
+      "phase": "motion",
+      "camera_position_world_m": [
+        -0.059435722311568434,
+        -0.24055823656161598,
+        0.21102313715099558
+      ],
+      "YOLO_scheduled": false,
+      "detector_status": "not_scheduled",
+      "detector_anchor": false,
+      "consumer_completed": true,
+      "terminal_reason": null,
+      "timing_ms": {
+        "acquisition": 117.271766,
+        "YOLO_inference": null,
+        "other_capture_to_use": 66.37017200000001,
+        "estimator_tracker_Q1": 48.307715,
+        "capture_to_receive": 183.637438,
+        "capture_to_use": 183.641938,
+        "lockstep_total": 231.949653,
+        "simulation_age_at_use_s": 0.0
+      }
+    },
+    {
+      "exposure_uid": "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:21",
+      "frame_id": 21,
+      "source_step": 928,
+      "time_s": 1.8560000000000014,
+      "phase": "terminal_hold",
+      "camera_position_world_m": [
+        -0.059057020447788815,
+        -0.24065087221709547,
+        0.21102137299234364
+      ],
+      "YOLO_scheduled": true,
+      "detector_status": "qualified_anchor",
+      "detector_anchor": true,
+      "consumer_completed": true,
+      "terminal_reason": null,
+      "timing_ms": {
+        "acquisition": 114.494988,
+        "YOLO_inference": 522.905836,
+        "other_capture_to_use": 14.630882999999926,
+        "estimator_tracker_Q1": 30.532657,
+        "capture_to_receive": 652.026808,
+        "capture_to_use": 652.031707,
+        "lockstep_total": 682.564364,
+        "simulation_age_at_use_s": 0.0
+      }
+    },
+    {
+      "exposure_uid": "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:22",
+      "frame_id": 22,
+      "source_step": 962,
+      "time_s": 1.9240000000000015,
+      "phase": "terminal_hold",
+      "camera_position_world_m": [
+        -0.05882208662800385,
+        -0.2407080275075495,
+        0.2110202894694838
+      ],
+      "YOLO_scheduled": false,
+      "detector_status": "not_scheduled",
+      "detector_anchor": false,
+      "consumer_completed": true,
+      "terminal_reason": null,
+      "timing_ms": {
+        "acquisition": 117.556364,
+        "YOLO_inference": null,
+        "other_capture_to_use": 10.438917000000004,
+        "estimator_tracker_Q1": 42.183564,
+        "capture_to_receive": 127.990981,
+        "capture_to_use": 127.995281,
+        "lockstep_total": 170.178845,
+        "simulation_age_at_use_s": 0.0
+      }
+    },
+    {
+      "exposure_uid": "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:23",
+      "frame_id": 23,
+      "source_step": 995,
+      "time_s": 1.9900000000000015,
+      "phase": "terminal_hold",
+      "camera_position_world_m": [
+        -0.058685184315913005,
+        -0.2407412247568949,
+        0.21101966480533582
+      ],
+      "YOLO_scheduled": false,
+      "detector_status": "not_scheduled",
+      "detector_anchor": false,
+      "consumer_completed": true,
+      "terminal_reason": null,
+      "timing_ms": {
+        "acquisition": 113.876694,
+        "YOLO_inference": null,
+        "other_capture_to_use": 10.810314000000005,
+        "estimator_tracker_Q1": 44.554145,
+        "capture_to_receive": 124.682607,
+        "capture_to_use": 124.687008,
+        "lockstep_total": 169.241153,
+        "simulation_age_at_use_s": 0.0
+      }
+    },
+    {
+      "exposure_uid": "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:24",
+      "frame_id": 24,
+      "source_step": 1028,
+      "time_s": 2.055999999999995,
+      "phase": "terminal_hold",
+      "camera_position_world_m": [
+        -0.05860231661994667,
+        -0.2407612814595774,
+        0.21101929113168727
+      ],
+      "YOLO_scheduled": true,
+      "detector_status": "qualified_anchor",
+      "detector_anchor": true,
+      "consumer_completed": true,
+      "terminal_reason": null,
+      "timing_ms": {
+        "acquisition": 112.976901,
+        "YOLO_inference": 280.950763,
+        "other_capture_to_use": 14.843480999999997,
+        "estimator_tracker_Q1": 27.822979,
+        "capture_to_receive": 408.766745,
+        "capture_to_use": 408.771145,
+        "lockstep_total": 436.594124,
+        "simulation_age_at_use_s": 0.0
+      }
+    },
+    {
+      "exposure_uid": "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:25",
+      "frame_id": 25,
+      "source_step": 1062,
+      "time_s": 2.1239999999999877,
+      "phase": "terminal_hold",
+      "camera_position_world_m": [
+        -0.05855099799125453,
+        -0.2407736886710722,
+        0.21101906266576692
+      ],
+      "YOLO_scheduled": false,
+      "detector_status": "not_scheduled",
+      "detector_anchor": false,
+      "consumer_completed": true,
+      "terminal_reason": null,
+      "timing_ms": {
+        "acquisition": 119.827246,
+        "YOLO_inference": null,
+        "other_capture_to_use": 12.21280200000001,
+        "estimator_tracker_Q1": 43.757152,
+        "capture_to_receive": 132.035448,
+        "capture_to_use": 132.040048,
+        "lockstep_total": 175.7972,
+        "simulation_age_at_use_s": 0.0
+      }
+    }
+  ],
+  "incomplete_exposures_separate": [],
+  "summary": {
+    "Scheduled YOLO": {
+      "n": 9,
+      "median_ms": 733.854459,
+      "min_ms": 436.594124,
+      "max_ms": 952.140219
+    },
+    "Tracking-only dispatch": {
+      "n": 17,
+      "median_ms": 189.886088,
+      "min_ms": 169.241153,
+      "max_ms": 366.718281
+    }
+  },
+  "YOLO_not_scheduled_duration_value": null,
+  "scope": "Formal worker exposures only; initialization, warmup and preflight excluded"
+}

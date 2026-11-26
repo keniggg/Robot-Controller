@@ -1,0 +1,26 @@
+{
+  "status": "INDEPENDENT_EXTRACTION_AND_READBACK_PASS",
+  "file": "Windows_手动交接_SIM-VT-M3-INDEP-01_20261122T042025Z_e2d526.zip",
+  "bytes": 844850844,
+  "sha256": "52aa50773725a3a66c814bb290cf1071dd3fdbc5840152f84b3bd9f052b1868c",
+  "payload_files": 14221,
+  "total_members": 14222,
+  "package_member_manifest_sha256": "241cabd4cf8d38ec0d77e59982e870a06dac161196a301001173b583a8ee6eb0",
+  "readonly_recount": {
+    "status": "READBACK_PASS",
+    "mode": "full",
+    "trial_count": 1,
+    "science": {
+      "summary_status": "PASS",
+      "formal_exposures": 1012,
+      "method_rows": 2024,
+      "contact_method_rows": 26,
+      "candidate_pair_rows": 1700,
+      "timestamp_recount": "integer monotonic intervals and aggregated medians",
+      "qualification_recount": "online decisions, QoS predicates, held intervals, mask counts and causal tactile samples"
+    },
+    "no_real_hardware": true,
+    "external_parent_data_required_to_execute_the_simulation_again": true
+  },
+  "frozen_parent_dependencies_required_to_run_simulation": true
+}

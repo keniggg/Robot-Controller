@@ -1,0 +1,184 @@
+{
+  "scope": "Frozen simulation-only. No new dynamics, planning, or FCL.",
+  "model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+  "source_group_id": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+  "source_step": 128,
+  "source_simulated_s": 0.25600000000000017,
+  "exact_measured_q_inside_both_models": true,
+  "original_native_request_right_cap_m": 0.025,
+  "original_native_request_right_cap_violation_m": 4.442239142088411e-07,
+  "exact_mimic_residual_m": 8.979767569215757e-07,
+  "symmetric_nominal_command_opening_m": 0.05,
+  "difference_of_joint_coordinates_m": 0.049999990471071495,
+  "cad_projected_aperture_m": 0.049999484467285665,
+  "first_right_over_step": 1,
+  "max_right_tracking": {
+    "scope": "frozen_simulated_actuator_measurement",
+    "source_step": 5,
+    "source_simulated_s": 0.01,
+    "q_left_m": -0.0249986954922513,
+    "q_right_m": 0.02500130298103698,
+    "ctrl_left_m": -0.025,
+    "ctrl_right_m": 0.025,
+    "q_left_minus_ctrl_m": 1.3045077487013057e-06,
+    "q_right_minus_ctrl_m": 1.302981036978984e-06,
+    "exact_mimic_residual_m": 2.6074887856802897e-06,
+    "coordinate_stroke_m": 0.04999999847328828,
+    "CAD_projected_aperture_m": 0.04999949246950238,
+    "right_beyond_native_request_limit": true
+  },
+  "native_result_archived": {
+    "error": "50mm aperture exceeded",
+    "solved": false
+  },
+  "fixture_expiry_utc": "2026-11-20T00:00:00Z",
+  "no_execution_authority": true,
+  "type_A": "No sign/index/unit fault for actual right qpos. Native single-variable protocol loses the independent left measurement.",
+  "type_B": "No MJCF/URDF mechanical range difference. The different native request/actuator control range limits a different quantity.",
+  "type_C": "Right qpos outside original native per-side request range; still inside both frozen mechanical model ranges.",
+  "source_records": "audit/gripper_source_inventory.json",
+  "joints": [
+    {
+      "side": "left",
+      "joint": "left_finger",
+      "link": "Link7",
+      "mj_local_axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "urdf_local_axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "mj_palm_axis": [
+        0.0,
+        -0.999999999991,
+        4.242642374234087e-06
+      ],
+      "urdf_palm_axis": [
+        0.0,
+        -0.9999999999932537,
+        3.673205103346574e-06
+      ],
+      "mj_origin_m": [
+        -0.0002,
+        0.000502,
+        0.13118
+      ],
+      "urdf_origin_m": [
+        -0.0002,
+        0.000502,
+        0.131180183660255
+      ],
+      "mj_origin_quaternion_wxyz": [
+        0.707105,
+        -0.707108,
+        0.0,
+        0.0
+      ],
+      "urdf_origin_rpy_rad": [
+        -1.5708,
+        0.0,
+        0.0
+      ],
+      "mj_origin_x_angle_rad": -1.5708005694372709,
+      "transform_rounding_xyz_difference_m": [
+        0.0,
+        0.0,
+        -1.8366025500426986e-07
+      ],
+      "joint_range_m": [
+        -0.05,
+        0.0
+      ],
+      "urdf_joint_range_m": [
+        -0.05,
+        0.0
+      ],
+      "actuator_control_range_m": [
+        -0.025,
+        0.0
+      ],
+      "source_archive_robot_vector_index": 6,
+      "source_archive_qpos_m": -0.02499954624715729,
+      "source_archive_qvel_m_s": 1.221654648511931e-07,
+      "ctrl_m": -0.025,
+      "servo_tracking_error_m": 4.5375284271273464e-07,
+      "source_actuator_force_n": -9.160572679611789e-05,
+      "calculated_pd_force_n": -9.160572679650528e-05
+    },
+    {
+      "side": "right",
+      "joint": "right_finger",
+      "link": "Link8",
+      "mj_local_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "urdf_local_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "mj_palm_axis": [
+        0.0,
+        -0.999999999991,
+        -4.242642374234087e-06
+      ],
+      "urdf_palm_axis": [
+        0.0,
+        -0.9999999999932537,
+        -3.673205103346574e-06
+      ],
+      "mj_origin_m": [
+        -0.0002,
+        -0.000498,
+        0.13118
+      ],
+      "urdf_origin_m": [
+        -0.0002,
+        -0.000498,
+        0.131180183660255
+      ],
+      "mj_origin_quaternion_wxyz": [
+        0.707105,
+        0.707108,
+        0.0,
+        0.0
+      ],
+      "urdf_origin_rpy_rad": [
+        1.5708,
+        0.0,
+        0.0
+      ],
+      "mj_origin_x_angle_rad": 1.5708005694372709,
+      "transform_rounding_xyz_difference_m": [
+        0.0,
+        0.0,
+        -1.8366025500426986e-07
+      ],
+      "joint_range_m": [
+        0.0,
+        0.05
+      ],
+      "urdf_joint_range_m": [
+        0.0,
+        0.05
+      ],
+      "actuator_control_range_m": [
+        0.0,
+        0.025
+      ],
+      "source_archive_robot_vector_index": 7,
+      "source_archive_qpos_m": 0.02500044422391421,
+      "source_archive_qvel_m_s": 1.2208278182663422e-07,
+      "ctrl_m": 0.025,
+      "servo_tracking_error_m": 4.442239142088411e-07,
+      "source_actuator_force_n": -8.969936231473241e-05,
+      "calculated_pd_force_n": -8.969936231455466e-05
+    }
+  ]
+}

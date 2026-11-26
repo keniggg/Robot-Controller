@@ -1,0 +1,89 @@
+{
+  "identities": {
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06D_20261124T054956Z_b5ca3c/settling_criteria/policy.json": "c4d41b65ed1392d051f2bcd85d2be57fc4e1c80fc50d85afbaba18c0d570733d",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06D_20261124T054956Z_b5ca3c/nonlinear_invariance/design_parameters.npz": "f89b07b33eb1a3cb95a8f690ad4973e83ad984cc07d94945095e2fafb3dd6d1b",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06D_20261124T054956Z_b5ca3c/nonlinear_invariance/quiet_parameters.npz": "3b75257f76c94c0f21a9ea090e20226a2f5b74d472f53c4791a40ab25357fc63"
+  },
+  "result": {
+    "A_original_P_R": {
+      "radius": 0.007071067811869973,
+      "rho": 0.999998,
+      "minimum_positive_pivot_P": 0.9999999999999998,
+      "minimum_positive_pivot_Q": 0.7869207574646205,
+      "minimum_positive_pivot_full_48_schur": 0.7869207574646205,
+      "global_schur_budget_lower": 1.999997999949033e-10,
+      "frozen_reference_count": 247,
+      "geometry_support_pass": true,
+      "all_velocity_support_pass": false,
+      "all_peak_to_peak_drift_support_pass": false,
+      "equality_residual_support_pass": true,
+      "global_Fh_remainder_upper": null,
+      "full_native_invariance": false
+    },
+    "B_discount_P_R": {
+      "radius": 0.008688282434021569,
+      "rho": 0.99625,
+      "minimum_positive_pivot_P": 0.9999999999999998,
+      "minimum_positive_pivot_Q": 0.9925140624999997,
+      "minimum_positive_pivot_full_48_schur": 0.9925140624999997,
+      "global_schur_budget_lower": 5.650853619860877e-07,
+      "frozen_reference_count": 247,
+      "geometry_support_pass": true,
+      "all_velocity_support_pass": false,
+      "all_peak_to_peak_drift_support_pass": false,
+      "equality_residual_support_pass": true,
+      "global_Fh_remainder_upper": null,
+      "full_native_invariance": false
+    },
+    "B_discount_P_half": {
+      "radius": 0.0043441412170107845,
+      "rho": 0.99625,
+      "minimum_positive_pivot_P": 0.9999999999999998,
+      "minimum_positive_pivot_Q": 0.9925140624999997,
+      "minimum_positive_pivot_full_48_schur": 0.9925140624999997,
+      "global_schur_budget_lower": 1.4127134049652194e-07,
+      "frozen_reference_count": 247,
+      "geometry_support_pass": true,
+      "all_velocity_support_pass": false,
+      "all_peak_to_peak_drift_support_pass": true,
+      "equality_residual_support_pass": true,
+      "global_Fh_remainder_upper": null,
+      "full_native_invariance": false
+    },
+    "B_discount_P_quarter": {
+      "radius": 0.0021720706085053922,
+      "rho": 0.99625,
+      "minimum_positive_pivot_P": 0.9999999999999998,
+      "minimum_positive_pivot_Q": 0.9925140624999997,
+      "minimum_positive_pivot_full_48_schur": 0.9925140624999997,
+      "global_schur_budget_lower": 3.5317835124130484e-08,
+      "frozen_reference_count": 247,
+      "geometry_support_pass": true,
+      "all_velocity_support_pass": false,
+      "all_peak_to_peak_drift_support_pass": true,
+      "equality_residual_support_pass": true,
+      "global_Fh_remainder_upper": null,
+      "full_native_invariance": false
+    },
+    "B_policy_scaled": {
+      "radius": 1.0,
+      "rho": 0.99625,
+      "minimum_positive_pivot_P": 0.9999999999999997,
+      "minimum_positive_pivot_Q": 0.9925140624999996,
+      "minimum_positive_pivot_full_48_schur": 0.9925140624999996,
+      "global_schur_budget_lower": 0.00748593750000006,
+      "frozen_reference_count": 247,
+      "geometry_support_pass": true,
+      "all_velocity_support_pass": true,
+      "all_peak_to_peak_drift_support_pass": true,
+      "equality_residual_support_pass": true,
+      "global_Fh_remainder_upper": null,
+      "full_native_invariance": false
+    }
+  },
+  "form": "For every z,e, V(Az+e) <= rho^2 V(z) + e^T W e by positive interval LDL of 48x48 Schur block. e is the full true nonlinear residual, including center drift and binary rounding. Statement valid for all fibers because e is measured against the same stored real matrix.",
+  "interval_decimal_digits": 80,
+  "support_proof": "radius * sqrt(b^T P^-1 b) from outward 80-digit LDL and substitution; angular units rad, slider SI metres; coupling adds exact absolute center value; arbitrary pair drift uses diameter.",
+  "full_domain_native_defect": null,
+  "point_witnesses_separate": true
+}

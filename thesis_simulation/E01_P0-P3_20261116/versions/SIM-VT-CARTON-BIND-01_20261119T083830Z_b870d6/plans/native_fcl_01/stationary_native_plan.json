@@ -1,0 +1,152 @@
+{
+  "error": {
+    "message": "original FCL stationary state check failed",
+    "type": "ValueError"
+  },
+  "hardware_connected": false,
+  "inputs": {
+    "build_result": {
+      "path": "/home/zhuyupei/ssd_data/实验记录/Robot-Controller/maintenance/simulation_cuda_campaign_20261107T093118Z/native_build_r217/results.json",
+      "sha256": "16f6c3edeb9866bcc2b1c8a368021c7ee0e48874973cd55ebfde040ca0341679"
+    },
+    "initial_scene": {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-CARTON-BIND-01_20261119T083830Z_b870d6/configs/initial_scene.json",
+      "sha256": "9a9c8158c9df470a0c251f663ee4883a7e999f6da3e768472fafaa9e64b40c18"
+    },
+    "model": {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-CARTON-BIND-01_20261119T083830Z_b870d6/models/worker_preflight_03/scene/model.xml",
+      "sha256": "e2821dfa90f275170b9acef6eb8cd2cf41e436f9d12b4a1df5171b83af205dc0"
+    },
+    "parameters": {
+      "path": "/home/zhuyupei/ssd_data/实验记录/Robot-Controller/maintenance/simulation_supplement_completion_20261109T041430Z/simulation_speed_parameters_r1192/derived_parameters.json",
+      "sha256": "d5a5bb408c3d9c2824f69ac1a1f7d620f947ea811d9a87ea9684c9dfb01c7802"
+    }
+  },
+  "motion_authorized": false,
+  "mujoco_steps": 0,
+  "native_queries": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-CARTON-BIND-01_20261119T083830Z_b870d6/plans/native_fcl_01/native/queries.jsonl",
+    "sha256": "f481f462649267fe46db8aee9913d86bfe4c74889dff08a525cd244f2b10ef06"
+  },
+  "native_result": {
+    "hardware_connected": false,
+    "ros_connections": 0,
+    "schema": 1,
+    "seed": 20261119,
+    "start_valid": false,
+    "tool0_transform": [
+      0.2818924001993714,
+      0.9515092889436899,
+      -0.12315335059880687,
+      -0.06352542374508657,
+      0.8410896864122569,
+      -0.30683342514044687,
+      -0.44544515782250294,
+      -0.2185785819601369,
+      -0.46163276976485285,
+      0.021984591660003553,
+      -0.8867986601302312,
+      0.08354880121523964,
+      0,
+      0,
+      0,
+      1
+    ],
+    "valid": false,
+    "validity_checks": 2,
+    "wall_sec": 0.002791072
+  },
+  "operation": "native_FCL_static_observation_check",
+  "path_scope": "zero commanded displacement; no OMPL motion generated or dispatched",
+  "request": {
+    "objects": [
+      {
+        "id": "diagnostic_target",
+        "size": [
+          0.0784,
+          0.02571,
+          0.0125
+        ],
+        "transform": [
+          -0.6879043742922284,
+          -0.7258013308265687,
+          0.0,
+          -0.10774454,
+          0.7258013308265687,
+          -0.6879043742922284,
+          0.0,
+          -0.35981311,
+          0.0,
+          0.0,
+          1.0,
+          0.00625,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "type": "box"
+      },
+      {
+        "id": "detected_support",
+        "plane": [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "transform": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "type": "plane"
+      }
+    ],
+    "operation": "check",
+    "right_finger_position_m": 0.025,
+    "start": [
+      -1.8607186957052828,
+      0.3390097541227267,
+      -0.11351457830353745,
+      -0.010737865515199488,
+      -0.3712233506683252,
+      -0.006135923151542565
+    ]
+  },
+  "schema": 1,
+  "scope": "private static MoveIt check; physical model and mapped planning robot need separate collision checks",
+  "stationary_command_rad": {
+    "goal": [
+      -1.8607186957052828,
+      0.3390097541227267,
+      -0.11351457830353745,
+      -0.010737865515199488,
+      -0.3712233506683252,
+      -0.006135923151542565
+    ],
+    "start": [
+      -1.8607186957052828,
+      0.3390097541227267,
+      -0.11351457830353745,
+      -0.010737865515199488,
+      -0.3712233506683252,
+      -0.006135923151542565
+    ]
+  },
+  "status": "BLOCKED",
+  "world_coordinates": "fixed MuJoCo world = planning scene base_link for frozen A model"
+}

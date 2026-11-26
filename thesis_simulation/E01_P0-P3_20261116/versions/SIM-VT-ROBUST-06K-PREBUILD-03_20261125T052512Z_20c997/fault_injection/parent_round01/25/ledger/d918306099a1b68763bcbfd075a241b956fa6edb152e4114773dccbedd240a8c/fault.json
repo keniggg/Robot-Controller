@@ -1,0 +1,1 @@
+{"automatic_retry":false,"last_acknowledged":"PARENT_ACK","outcome":"PERMANENTLY_CLOSED","pending":"PARENT_ACK","reason":"ValueError:EVENT_ORDER"}

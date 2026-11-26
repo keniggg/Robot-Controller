@@ -1,0 +1,48 @@
+{
+  "version": "SIM-VT-ROBUST-06E_20261124T065303Z_32d678",
+  "activity": "zero-step computational proof and archive audit",
+  "parent_manifests": {
+    "SIM-VT-ROBUST-06D_20261124T054956Z_b5ca3c": "f655e9e94e1353e4455d13401ac6faab11909cb9ce1170624bef8cdf6c402cad",
+    "SIM-VT-ROBUST-06C_20261124T051440Z_5bc589": "e828f0073be3cc7c838fd30b585d1b954aee4487520e351acc0dc21ca86f352f",
+    "SIM-VT-ROBUST-06B_20261124T045009Z_1f3921": "a71fc3317a613e8601225c37d1253e6a29c99eb03d83d0b697b300ee594ef4ec",
+    "SIM-VT-ROBUST-06A_20261124T040129Z_2b6c20": "ff2d86d8014b58e0aa6ffecca36c1eae2a88b23876a348006c614c8ad3073938",
+    "SIM-VT-ROBUST-06-PREP_20261124T033231Z_7b6315": "0a187bc2e0be568563c04df1ae02274525cd27f4a128fcafa88e906d13ef211c",
+    "SIM-VT-ROBUST-05_20261123T073404Z_744712": "6ff120344123e38b72ac039a5f403268e936cc9eb9184c7fde8297909e6589f7"
+  },
+  "outputs": {
+    "audit/baseline_terminal_manifest.json": "b24bd429c5c5864fec0f5935815206b56f4fe5096b2371bef707d91299639d52",
+    "terminal_candidates/terminal_selection.json": "23e310b95564d2783bbff05d062e72e36284a94cfa897dfe767d0eed82629727",
+    "interval_branch_bound/final_eight.csv": "50abe036eae628ec9457e5030ea515a763b0837f6ff58ced86b87e4ab8eeb029",
+    "nonlinear_invariance/final_evidence.json": "2e2989d34ffbf0502822f715e1eaa752f2a1b5175b6d89bc26ee8b4733e5828b",
+    "prefix_final_audit/final_coverage.json": "adbdce76a92fcdb8b0edd145566950b7393cf50512e5ba7a9e9639d8f419e8a7",
+    "wallclock_watchdog/receipt.json": "7f4e23658808892af00da2362c59402b81d38931c8387c79ae47d504c359eb3f",
+    "bench_single_axis/preflight_receipt.json": "5f4ac62017b0049caa1c35d9bd322c07844138b2c9d64b698f47f3615205c865",
+    "tests/combined_faults.csv": "b36e61a3763c44debef16c36effb7dba51684ebcb9ce5acf632c90ada168cea7",
+    "admission/decision.json": "4db3716389b5e2690fb629d02c57175972ef59142a9bed5b66e0738f686b2ab4",
+    "phase2_data_preparation/missing_and_join_audit.json": "273436f62833c226f7528be153218900ce1854759e4150664d9872fc686abdf4",
+    "figures/figure_manifest.json": "10656da487b4626dca16e0fbce2d3bcb1146abf3a917ee53e33a1929f724b6ba",
+    "audit/portable_inputs.csv": "0759d03480fa7da40f3cffcdd2a5fbf72180234700d104f18987f580e6943156",
+    "reports/SIM-VT-ROBUST-06E_总体进度与首次积分准入.md": "e2cf29b33c326ea6d8646a59db14e91f8abe870bbe35f13170489ecce6f05363"
+  },
+  "runtime": {
+    "native_engine": "MuJoCo 3.2.3",
+    "native_binary_sha256": "78f5455cbcbc2b4c1452f09a096aaa1d79893d63bbeb0bad93f610ddde19d264",
+    "design_scope": "24 dimensions q8, v8, warm8; frozen reference; 2ms mathematical successor",
+    "correlated_oracle_source": "0ffb47395d0e24c6c1dd20328e0312426fef2810f08f89a903bf44ed0cd29ff8",
+    "adaptive_protocol_sha256": "9c03826a28b1d44108c9c808e173a4c89dabdcef4e96e518a6970766fc5a2a67"
+  },
+  "actual": {
+    "new_mujoco_steps": 0,
+    "new_physical_trials": 0,
+    "target_dispatches": 0,
+    "real_hardware": 0,
+    "new_rgbd": 0,
+    "yolo_forwards": 0,
+    "method_B_motions": 0,
+    "training_runs": 0
+  },
+  "final_status": "BLOCKED_AT_GLOBAL_NATIVE_INVARIANCE",
+  "first_integration_application": false,
+  "formal_M0_M6": "HOLD",
+  "checksum_scope": "SHA256SUMS indexes version payload; handoff/HANDOFF_SHA256SUMS indexes verified ZIPs and transfer receipts"
+}

@@ -1,0 +1,11 @@
+{
+  "file": "Windows_手动交接_SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877.zip",
+  "bytes": 1144726283,
+  "sha256": "46d3c1d04a93550f64c81bb09bfc495af4e06a98e267f0460470b6639abfba63",
+  "verified_member_count_including_manifest": 18566,
+  "verified_payload_files": 18565,
+  "manifest_file": "文件清单.csv",
+  "manifest_sha256": "fe1e6695806bed3ed0e5bea59ef4239516d7315c58d4218b7ddec0e49014e83f",
+  "payload_bytes": 6387794853,
+  "source_readback_verified": true
+}

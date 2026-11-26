@@ -1,0 +1,1995 @@
+{
+ "number": 4,
+ "title": "247 个停止前缀进入终端候选的时间",
+ "caption": "同一前缀取最晚分支。有限保持覆盖 247/247，完整通过 0/247。\n时间来自离散映射数学边界，实际物理积分 0 步。",
+ "data": {
+  "rows": [
+   {
+    "prefix": "0",
+    "entry_s": "0.0",
+    "at_freeze_in": "True",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.402",
+    "complete": "False"
+   },
+   {
+    "prefix": "1",
+    "entry_s": "0.0",
+    "at_freeze_in": "True",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.402",
+    "complete": "False"
+   },
+   {
+    "prefix": "2",
+    "entry_s": "0.0",
+    "at_freeze_in": "True",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.402",
+    "complete": "False"
+   },
+   {
+    "prefix": "3",
+    "entry_s": "0.0",
+    "at_freeze_in": "True",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.402",
+    "complete": "False"
+   },
+   {
+    "prefix": "4",
+    "entry_s": "0.0",
+    "at_freeze_in": "True",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.402",
+    "complete": "False"
+   },
+   {
+    "prefix": "5",
+    "entry_s": "0.0",
+    "at_freeze_in": "True",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.402",
+    "complete": "False"
+   },
+   {
+    "prefix": "6",
+    "entry_s": "0.0",
+    "at_freeze_in": "True",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.402",
+    "complete": "False"
+   },
+   {
+    "prefix": "7",
+    "entry_s": "0.0",
+    "at_freeze_in": "True",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.402",
+    "complete": "False"
+   },
+   {
+    "prefix": "8",
+    "entry_s": "0.004",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.402",
+    "complete": "False"
+   },
+   {
+    "prefix": "9",
+    "entry_s": "0.008",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.402",
+    "complete": "False"
+   },
+   {
+    "prefix": "10",
+    "entry_s": "0.018000000000000002",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.402",
+    "complete": "False"
+   },
+   {
+    "prefix": "11",
+    "entry_s": "0.038",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.402",
+    "complete": "False"
+   },
+   {
+    "prefix": "12",
+    "entry_s": "0.07",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.402",
+    "complete": "False"
+   },
+   {
+    "prefix": "13",
+    "entry_s": "0.098",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.402",
+    "complete": "False"
+   },
+   {
+    "prefix": "14",
+    "entry_s": "0.122",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.402",
+    "complete": "False"
+   },
+   {
+    "prefix": "15",
+    "entry_s": "0.146",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.402",
+    "complete": "False"
+   },
+   {
+    "prefix": "16",
+    "entry_s": "0.168",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.402",
+    "complete": "False"
+   },
+   {
+    "prefix": "17",
+    "entry_s": "0.188",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.402",
+    "complete": "False"
+   },
+   {
+    "prefix": "18",
+    "entry_s": "0.20800000000000002",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.40800000000000003",
+    "complete": "False"
+   },
+   {
+    "prefix": "19",
+    "entry_s": "0.226",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.426",
+    "complete": "False"
+   },
+   {
+    "prefix": "20",
+    "entry_s": "0.242",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.442",
+    "complete": "False"
+   },
+   {
+    "prefix": "21",
+    "entry_s": "0.256",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.456",
+    "complete": "False"
+   },
+   {
+    "prefix": "22",
+    "entry_s": "0.272",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.47200000000000003",
+    "complete": "False"
+   },
+   {
+    "prefix": "23",
+    "entry_s": "0.28400000000000003",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.484",
+    "complete": "False"
+   },
+   {
+    "prefix": "24",
+    "entry_s": "0.298",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.498",
+    "complete": "False"
+   },
+   {
+    "prefix": "25",
+    "entry_s": "0.31",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.51",
+    "complete": "False"
+   },
+   {
+    "prefix": "26",
+    "entry_s": "0.322",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.522",
+    "complete": "False"
+   },
+   {
+    "prefix": "27",
+    "entry_s": "0.332",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.532",
+    "complete": "False"
+   },
+   {
+    "prefix": "28",
+    "entry_s": "0.342",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.542",
+    "complete": "False"
+   },
+   {
+    "prefix": "29",
+    "entry_s": "0.352",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.552",
+    "complete": "False"
+   },
+   {
+    "prefix": "30",
+    "entry_s": "0.36",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.56",
+    "complete": "False"
+   },
+   {
+    "prefix": "31",
+    "entry_s": "0.37",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.5700000000000001",
+    "complete": "False"
+   },
+   {
+    "prefix": "32",
+    "entry_s": "0.378",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.578",
+    "complete": "False"
+   },
+   {
+    "prefix": "33",
+    "entry_s": "0.386",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.586",
+    "complete": "False"
+   },
+   {
+    "prefix": "34",
+    "entry_s": "0.392",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.592",
+    "complete": "False"
+   },
+   {
+    "prefix": "35",
+    "entry_s": "0.4",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.6",
+    "complete": "False"
+   },
+   {
+    "prefix": "36",
+    "entry_s": "0.406",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.606",
+    "complete": "False"
+   },
+   {
+    "prefix": "37",
+    "entry_s": "0.41200000000000003",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.612",
+    "complete": "False"
+   },
+   {
+    "prefix": "38",
+    "entry_s": "0.418",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.618",
+    "complete": "False"
+   },
+   {
+    "prefix": "39",
+    "entry_s": "0.424",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.624",
+    "complete": "False"
+   },
+   {
+    "prefix": "40",
+    "entry_s": "0.428",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.628",
+    "complete": "False"
+   },
+   {
+    "prefix": "41",
+    "entry_s": "0.434",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.634",
+    "complete": "False"
+   },
+   {
+    "prefix": "42",
+    "entry_s": "0.438",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.638",
+    "complete": "False"
+   },
+   {
+    "prefix": "43",
+    "entry_s": "0.442",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.642",
+    "complete": "False"
+   },
+   {
+    "prefix": "44",
+    "entry_s": "0.446",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.646",
+    "complete": "False"
+   },
+   {
+    "prefix": "45",
+    "entry_s": "0.45",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.65",
+    "complete": "False"
+   },
+   {
+    "prefix": "46",
+    "entry_s": "0.454",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.654",
+    "complete": "False"
+   },
+   {
+    "prefix": "47",
+    "entry_s": "0.456",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.656",
+    "complete": "False"
+   },
+   {
+    "prefix": "48",
+    "entry_s": "0.46",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.66",
+    "complete": "False"
+   },
+   {
+    "prefix": "49",
+    "entry_s": "0.462",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.662",
+    "complete": "False"
+   },
+   {
+    "prefix": "50",
+    "entry_s": "0.464",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.664",
+    "complete": "False"
+   },
+   {
+    "prefix": "51",
+    "entry_s": "0.466",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.666",
+    "complete": "False"
+   },
+   {
+    "prefix": "52",
+    "entry_s": "0.468",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.668",
+    "complete": "False"
+   },
+   {
+    "prefix": "53",
+    "entry_s": "0.47000000000000003",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.67",
+    "complete": "False"
+   },
+   {
+    "prefix": "54",
+    "entry_s": "0.47200000000000003",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.672",
+    "complete": "False"
+   },
+   {
+    "prefix": "55",
+    "entry_s": "0.47200000000000003",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.672",
+    "complete": "False"
+   },
+   {
+    "prefix": "56",
+    "entry_s": "0.47400000000000003",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.674",
+    "complete": "False"
+   },
+   {
+    "prefix": "57",
+    "entry_s": "0.47400000000000003",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.674",
+    "complete": "False"
+   },
+   {
+    "prefix": "58",
+    "entry_s": "0.47400000000000003",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.674",
+    "complete": "False"
+   },
+   {
+    "prefix": "59",
+    "entry_s": "0.47600000000000003",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.676",
+    "complete": "False"
+   },
+   {
+    "prefix": "60",
+    "entry_s": "0.47600000000000003",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.676",
+    "complete": "False"
+   },
+   {
+    "prefix": "61",
+    "entry_s": "0.47600000000000003",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.676",
+    "complete": "False"
+   },
+   {
+    "prefix": "62",
+    "entry_s": "0.47600000000000003",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.676",
+    "complete": "False"
+   },
+   {
+    "prefix": "63",
+    "entry_s": "0.47400000000000003",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.674",
+    "complete": "False"
+   },
+   {
+    "prefix": "64",
+    "entry_s": "0.47400000000000003",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.674",
+    "complete": "False"
+   },
+   {
+    "prefix": "65",
+    "entry_s": "0.47400000000000003",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.674",
+    "complete": "False"
+   },
+   {
+    "prefix": "66",
+    "entry_s": "0.47200000000000003",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.672",
+    "complete": "False"
+   },
+   {
+    "prefix": "67",
+    "entry_s": "0.47200000000000003",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.672",
+    "complete": "False"
+   },
+   {
+    "prefix": "68",
+    "entry_s": "0.47000000000000003",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.67",
+    "complete": "False"
+   },
+   {
+    "prefix": "69",
+    "entry_s": "0.47000000000000003",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.67",
+    "complete": "False"
+   },
+   {
+    "prefix": "70",
+    "entry_s": "0.468",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.668",
+    "complete": "False"
+   },
+   {
+    "prefix": "71",
+    "entry_s": "0.466",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.666",
+    "complete": "False"
+   },
+   {
+    "prefix": "72",
+    "entry_s": "0.464",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.664",
+    "complete": "False"
+   },
+   {
+    "prefix": "73",
+    "entry_s": "0.462",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.662",
+    "complete": "False"
+   },
+   {
+    "prefix": "74",
+    "entry_s": "0.46",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.66",
+    "complete": "False"
+   },
+   {
+    "prefix": "75",
+    "entry_s": "0.458",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.658",
+    "complete": "False"
+   },
+   {
+    "prefix": "76",
+    "entry_s": "0.456",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.656",
+    "complete": "False"
+   },
+   {
+    "prefix": "77",
+    "entry_s": "0.454",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.654",
+    "complete": "False"
+   },
+   {
+    "prefix": "78",
+    "entry_s": "0.452",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.652",
+    "complete": "False"
+   },
+   {
+    "prefix": "79",
+    "entry_s": "0.45",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.65",
+    "complete": "False"
+   },
+   {
+    "prefix": "80",
+    "entry_s": "0.448",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.648",
+    "complete": "False"
+   },
+   {
+    "prefix": "81",
+    "entry_s": "0.446",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.646",
+    "complete": "False"
+   },
+   {
+    "prefix": "82",
+    "entry_s": "0.444",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.644",
+    "complete": "False"
+   },
+   {
+    "prefix": "83",
+    "entry_s": "0.442",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.642",
+    "complete": "False"
+   },
+   {
+    "prefix": "84",
+    "entry_s": "0.438",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.638",
+    "complete": "False"
+   },
+   {
+    "prefix": "85",
+    "entry_s": "0.434",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.634",
+    "complete": "False"
+   },
+   {
+    "prefix": "86",
+    "entry_s": "0.432",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.632",
+    "complete": "False"
+   },
+   {
+    "prefix": "87",
+    "entry_s": "0.428",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.628",
+    "complete": "False"
+   },
+   {
+    "prefix": "88",
+    "entry_s": "0.424",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.624",
+    "complete": "False"
+   },
+   {
+    "prefix": "89",
+    "entry_s": "0.42",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.62",
+    "complete": "False"
+   },
+   {
+    "prefix": "90",
+    "entry_s": "0.41400000000000003",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.614",
+    "complete": "False"
+   },
+   {
+    "prefix": "91",
+    "entry_s": "0.40800000000000003",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.608",
+    "complete": "False"
+   },
+   {
+    "prefix": "92",
+    "entry_s": "0.402",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.602",
+    "complete": "False"
+   },
+   {
+    "prefix": "93",
+    "entry_s": "0.396",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.596",
+    "complete": "False"
+   },
+   {
+    "prefix": "94",
+    "entry_s": "0.388",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.588",
+    "complete": "False"
+   },
+   {
+    "prefix": "95",
+    "entry_s": "0.38",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.58",
+    "complete": "False"
+   },
+   {
+    "prefix": "96",
+    "entry_s": "0.37",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.5700000000000001",
+    "complete": "False"
+   },
+   {
+    "prefix": "97",
+    "entry_s": "0.36",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.56",
+    "complete": "False"
+   },
+   {
+    "prefix": "98",
+    "entry_s": "0.34800000000000003",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.548",
+    "complete": "False"
+   },
+   {
+    "prefix": "99",
+    "entry_s": "0.336",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.536",
+    "complete": "False"
+   },
+   {
+    "prefix": "100",
+    "entry_s": "0.32",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.52",
+    "complete": "False"
+   },
+   {
+    "prefix": "101",
+    "entry_s": "0.302",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.502",
+    "complete": "False"
+   },
+   {
+    "prefix": "102",
+    "entry_s": "0.278",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.47800000000000004",
+    "complete": "False"
+   },
+   {
+    "prefix": "103",
+    "entry_s": "0.252",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.452",
+    "complete": "False"
+   },
+   {
+    "prefix": "104",
+    "entry_s": "0.216",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.41600000000000004",
+    "complete": "False"
+   },
+   {
+    "prefix": "105",
+    "entry_s": "0.164",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.402",
+    "complete": "False"
+   },
+   {
+    "prefix": "106",
+    "entry_s": "0.078",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.402",
+    "complete": "False"
+   },
+   {
+    "prefix": "107",
+    "entry_s": "0.07",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.402",
+    "complete": "False"
+   },
+   {
+    "prefix": "108",
+    "entry_s": "0.164",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.402",
+    "complete": "False"
+   },
+   {
+    "prefix": "109",
+    "entry_s": "0.22",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.42",
+    "complete": "False"
+   },
+   {
+    "prefix": "110",
+    "entry_s": "0.258",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.458",
+    "complete": "False"
+   },
+   {
+    "prefix": "111",
+    "entry_s": "0.28800000000000003",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.488",
+    "complete": "False"
+   },
+   {
+    "prefix": "112",
+    "entry_s": "0.314",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.514",
+    "complete": "False"
+   },
+   {
+    "prefix": "113",
+    "entry_s": "0.334",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.534",
+    "complete": "False"
+   },
+   {
+    "prefix": "114",
+    "entry_s": "0.352",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.552",
+    "complete": "False"
+   },
+   {
+    "prefix": "115",
+    "entry_s": "0.368",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.5680000000000001",
+    "complete": "False"
+   },
+   {
+    "prefix": "116",
+    "entry_s": "0.382",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.582",
+    "complete": "False"
+   },
+   {
+    "prefix": "117",
+    "entry_s": "0.396",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.596",
+    "complete": "False"
+   },
+   {
+    "prefix": "118",
+    "entry_s": "0.406",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.606",
+    "complete": "False"
+   },
+   {
+    "prefix": "119",
+    "entry_s": "0.418",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.618",
+    "complete": "False"
+   },
+   {
+    "prefix": "120",
+    "entry_s": "0.428",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.628",
+    "complete": "False"
+   },
+   {
+    "prefix": "121",
+    "entry_s": "0.436",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.636",
+    "complete": "False"
+   },
+   {
+    "prefix": "122",
+    "entry_s": "0.444",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.644",
+    "complete": "False"
+   },
+   {
+    "prefix": "123",
+    "entry_s": "0.452",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.652",
+    "complete": "False"
+   },
+   {
+    "prefix": "124",
+    "entry_s": "0.46",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.66",
+    "complete": "False"
+   },
+   {
+    "prefix": "125",
+    "entry_s": "0.466",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.666",
+    "complete": "False"
+   },
+   {
+    "prefix": "126",
+    "entry_s": "0.47200000000000003",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.672",
+    "complete": "False"
+   },
+   {
+    "prefix": "127",
+    "entry_s": "0.47800000000000004",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.678",
+    "complete": "False"
+   },
+   {
+    "prefix": "128",
+    "entry_s": "0.484",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.684",
+    "complete": "False"
+   },
+   {
+    "prefix": "129",
+    "entry_s": "0.488",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.6880000000000001",
+    "complete": "False"
+   },
+   {
+    "prefix": "130",
+    "entry_s": "0.492",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.6920000000000001",
+    "complete": "False"
+   },
+   {
+    "prefix": "131",
+    "entry_s": "0.498",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.6980000000000001",
+    "complete": "False"
+   },
+   {
+    "prefix": "132",
+    "entry_s": "0.502",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.7020000000000001",
+    "complete": "False"
+   },
+   {
+    "prefix": "133",
+    "entry_s": "0.504",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.704",
+    "complete": "False"
+   },
+   {
+    "prefix": "134",
+    "entry_s": "0.508",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.708",
+    "complete": "False"
+   },
+   {
+    "prefix": "135",
+    "entry_s": "0.512",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.712",
+    "complete": "False"
+   },
+   {
+    "prefix": "136",
+    "entry_s": "0.514",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.714",
+    "complete": "False"
+   },
+   {
+    "prefix": "137",
+    "entry_s": "0.518",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.718",
+    "complete": "False"
+   },
+   {
+    "prefix": "138",
+    "entry_s": "0.52",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.72",
+    "complete": "False"
+   },
+   {
+    "prefix": "139",
+    "entry_s": "0.522",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.722",
+    "complete": "False"
+   },
+   {
+    "prefix": "140",
+    "entry_s": "0.524",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.724",
+    "complete": "False"
+   },
+   {
+    "prefix": "141",
+    "entry_s": "0.526",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.726",
+    "complete": "False"
+   },
+   {
+    "prefix": "142",
+    "entry_s": "0.528",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.728",
+    "complete": "False"
+   },
+   {
+    "prefix": "143",
+    "entry_s": "0.53",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.73",
+    "complete": "False"
+   },
+   {
+    "prefix": "144",
+    "entry_s": "0.53",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.73",
+    "complete": "False"
+   },
+   {
+    "prefix": "145",
+    "entry_s": "0.532",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.732",
+    "complete": "False"
+   },
+   {
+    "prefix": "146",
+    "entry_s": "0.532",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.732",
+    "complete": "False"
+   },
+   {
+    "prefix": "147",
+    "entry_s": "0.532",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.732",
+    "complete": "False"
+   },
+   {
+    "prefix": "148",
+    "entry_s": "0.534",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.734",
+    "complete": "False"
+   },
+   {
+    "prefix": "149",
+    "entry_s": "0.534",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.734",
+    "complete": "False"
+   },
+   {
+    "prefix": "150",
+    "entry_s": "0.534",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.734",
+    "complete": "False"
+   },
+   {
+    "prefix": "151",
+    "entry_s": "0.534",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.734",
+    "complete": "False"
+   },
+   {
+    "prefix": "152",
+    "entry_s": "0.534",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.734",
+    "complete": "False"
+   },
+   {
+    "prefix": "153",
+    "entry_s": "0.534",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.734",
+    "complete": "False"
+   },
+   {
+    "prefix": "154",
+    "entry_s": "0.534",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.734",
+    "complete": "False"
+   },
+   {
+    "prefix": "155",
+    "entry_s": "0.534",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.734",
+    "complete": "False"
+   },
+   {
+    "prefix": "156",
+    "entry_s": "0.532",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.732",
+    "complete": "False"
+   },
+   {
+    "prefix": "157",
+    "entry_s": "0.532",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.732",
+    "complete": "False"
+   },
+   {
+    "prefix": "158",
+    "entry_s": "0.53",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.73",
+    "complete": "False"
+   },
+   {
+    "prefix": "159",
+    "entry_s": "0.53",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.73",
+    "complete": "False"
+   },
+   {
+    "prefix": "160",
+    "entry_s": "0.528",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.728",
+    "complete": "False"
+   },
+   {
+    "prefix": "161",
+    "entry_s": "0.528",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.728",
+    "complete": "False"
+   },
+   {
+    "prefix": "162",
+    "entry_s": "0.526",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.726",
+    "complete": "False"
+   },
+   {
+    "prefix": "163",
+    "entry_s": "0.524",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.724",
+    "complete": "False"
+   },
+   {
+    "prefix": "164",
+    "entry_s": "0.522",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.722",
+    "complete": "False"
+   },
+   {
+    "prefix": "165",
+    "entry_s": "0.522",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.722",
+    "complete": "False"
+   },
+   {
+    "prefix": "166",
+    "entry_s": "0.52",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.72",
+    "complete": "False"
+   },
+   {
+    "prefix": "167",
+    "entry_s": "0.518",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.718",
+    "complete": "False"
+   },
+   {
+    "prefix": "168",
+    "entry_s": "0.516",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.716",
+    "complete": "False"
+   },
+   {
+    "prefix": "169",
+    "entry_s": "0.514",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.714",
+    "complete": "False"
+   },
+   {
+    "prefix": "170",
+    "entry_s": "0.512",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.712",
+    "complete": "False"
+   },
+   {
+    "prefix": "171",
+    "entry_s": "0.51",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.71",
+    "complete": "False"
+   },
+   {
+    "prefix": "172",
+    "entry_s": "0.508",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.708",
+    "complete": "False"
+   },
+   {
+    "prefix": "173",
+    "entry_s": "0.506",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.706",
+    "complete": "False"
+   },
+   {
+    "prefix": "174",
+    "entry_s": "0.504",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.704",
+    "complete": "False"
+   },
+   {
+    "prefix": "175",
+    "entry_s": "0.5",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.7000000000000001",
+    "complete": "False"
+   },
+   {
+    "prefix": "176",
+    "entry_s": "0.498",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.6980000000000001",
+    "complete": "False"
+   },
+   {
+    "prefix": "177",
+    "entry_s": "0.496",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.6960000000000001",
+    "complete": "False"
+   },
+   {
+    "prefix": "178",
+    "entry_s": "0.494",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.6940000000000001",
+    "complete": "False"
+   },
+   {
+    "prefix": "179",
+    "entry_s": "0.49",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.6900000000000001",
+    "complete": "False"
+   },
+   {
+    "prefix": "180",
+    "entry_s": "0.488",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.6880000000000001",
+    "complete": "False"
+   },
+   {
+    "prefix": "181",
+    "entry_s": "0.486",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.686",
+    "complete": "False"
+   },
+   {
+    "prefix": "182",
+    "entry_s": "0.482",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.682",
+    "complete": "False"
+   },
+   {
+    "prefix": "183",
+    "entry_s": "0.47800000000000004",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.678",
+    "complete": "False"
+   },
+   {
+    "prefix": "184",
+    "entry_s": "0.47400000000000003",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.674",
+    "complete": "False"
+   },
+   {
+    "prefix": "185",
+    "entry_s": "0.47000000000000003",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.67",
+    "complete": "False"
+   },
+   {
+    "prefix": "186",
+    "entry_s": "0.466",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.666",
+    "complete": "False"
+   },
+   {
+    "prefix": "187",
+    "entry_s": "0.462",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.662",
+    "complete": "False"
+   },
+   {
+    "prefix": "188",
+    "entry_s": "0.458",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.658",
+    "complete": "False"
+   },
+   {
+    "prefix": "189",
+    "entry_s": "0.452",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.652",
+    "complete": "False"
+   },
+   {
+    "prefix": "190",
+    "entry_s": "0.446",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.646",
+    "complete": "False"
+   },
+   {
+    "prefix": "191",
+    "entry_s": "0.44",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.64",
+    "complete": "False"
+   },
+   {
+    "prefix": "192",
+    "entry_s": "0.434",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.634",
+    "complete": "False"
+   },
+   {
+    "prefix": "193",
+    "entry_s": "0.428",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.628",
+    "complete": "False"
+   },
+   {
+    "prefix": "194",
+    "entry_s": "0.42",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.62",
+    "complete": "False"
+   },
+   {
+    "prefix": "195",
+    "entry_s": "0.41200000000000003",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.612",
+    "complete": "False"
+   },
+   {
+    "prefix": "196",
+    "entry_s": "0.402",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.602",
+    "complete": "False"
+   },
+   {
+    "prefix": "197",
+    "entry_s": "0.394",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.594",
+    "complete": "False"
+   },
+   {
+    "prefix": "198",
+    "entry_s": "0.384",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.584",
+    "complete": "False"
+   },
+   {
+    "prefix": "199",
+    "entry_s": "0.372",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.5720000000000001",
+    "complete": "False"
+   },
+   {
+    "prefix": "200",
+    "entry_s": "0.36",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.56",
+    "complete": "False"
+   },
+   {
+    "prefix": "201",
+    "entry_s": "0.34600000000000003",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.546",
+    "complete": "False"
+   },
+   {
+    "prefix": "202",
+    "entry_s": "0.33",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.53",
+    "complete": "False"
+   },
+   {
+    "prefix": "203",
+    "entry_s": "0.314",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.514",
+    "complete": "False"
+   },
+   {
+    "prefix": "204",
+    "entry_s": "0.294",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.494",
+    "complete": "False"
+   },
+   {
+    "prefix": "205",
+    "entry_s": "0.27",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.47000000000000003",
+    "complete": "False"
+   },
+   {
+    "prefix": "206",
+    "entry_s": "0.242",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.442",
+    "complete": "False"
+   },
+   {
+    "prefix": "207",
+    "entry_s": "0.20800000000000002",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.40800000000000003",
+    "complete": "False"
+   },
+   {
+    "prefix": "208",
+    "entry_s": "0.16",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.402",
+    "complete": "False"
+   },
+   {
+    "prefix": "209",
+    "entry_s": "0.088",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.402",
+    "complete": "False"
+   },
+   {
+    "prefix": "210",
+    "entry_s": "0.024",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.402",
+    "complete": "False"
+   },
+   {
+    "prefix": "211",
+    "entry_s": "0.10200000000000001",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.402",
+    "complete": "False"
+   },
+   {
+    "prefix": "212",
+    "entry_s": "0.164",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.402",
+    "complete": "False"
+   },
+   {
+    "prefix": "213",
+    "entry_s": "0.20400000000000001",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.404",
+    "complete": "False"
+   },
+   {
+    "prefix": "214",
+    "entry_s": "0.234",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.434",
+    "complete": "False"
+   },
+   {
+    "prefix": "215",
+    "entry_s": "0.258",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.458",
+    "complete": "False"
+   },
+   {
+    "prefix": "216",
+    "entry_s": "0.278",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.47800000000000004",
+    "complete": "False"
+   },
+   {
+    "prefix": "217",
+    "entry_s": "0.294",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.494",
+    "complete": "False"
+   },
+   {
+    "prefix": "218",
+    "entry_s": "0.308",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.508",
+    "complete": "False"
+   },
+   {
+    "prefix": "219",
+    "entry_s": "0.318",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.518",
+    "complete": "False"
+   },
+   {
+    "prefix": "220",
+    "entry_s": "0.328",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.528",
+    "complete": "False"
+   },
+   {
+    "prefix": "221",
+    "entry_s": "0.338",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.538",
+    "complete": "False"
+   },
+   {
+    "prefix": "222",
+    "entry_s": "0.34600000000000003",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.546",
+    "complete": "False"
+   },
+   {
+    "prefix": "223",
+    "entry_s": "0.352",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.552",
+    "complete": "False"
+   },
+   {
+    "prefix": "224",
+    "entry_s": "0.358",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.558",
+    "complete": "False"
+   },
+   {
+    "prefix": "225",
+    "entry_s": "0.362",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.562",
+    "complete": "False"
+   },
+   {
+    "prefix": "226",
+    "entry_s": "0.368",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.5680000000000001",
+    "complete": "False"
+   },
+   {
+    "prefix": "227",
+    "entry_s": "0.37",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.5700000000000001",
+    "complete": "False"
+   },
+   {
+    "prefix": "228",
+    "entry_s": "0.374",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.5740000000000001",
+    "complete": "False"
+   },
+   {
+    "prefix": "229",
+    "entry_s": "0.376",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.5760000000000001",
+    "complete": "False"
+   },
+   {
+    "prefix": "230",
+    "entry_s": "0.378",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.578",
+    "complete": "False"
+   },
+   {
+    "prefix": "231",
+    "entry_s": "0.38",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.58",
+    "complete": "False"
+   },
+   {
+    "prefix": "232",
+    "entry_s": "0.382",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.582",
+    "complete": "False"
+   },
+   {
+    "prefix": "233",
+    "entry_s": "0.382",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.582",
+    "complete": "False"
+   },
+   {
+    "prefix": "234",
+    "entry_s": "0.382",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.582",
+    "complete": "False"
+   },
+   {
+    "prefix": "235",
+    "entry_s": "0.382",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.582",
+    "complete": "False"
+   },
+   {
+    "prefix": "236",
+    "entry_s": "0.382",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.582",
+    "complete": "False"
+   },
+   {
+    "prefix": "237",
+    "entry_s": "0.382",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.582",
+    "complete": "False"
+   },
+   {
+    "prefix": "238",
+    "entry_s": "0.382",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.582",
+    "complete": "False"
+   },
+   {
+    "prefix": "239",
+    "entry_s": "0.38",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.58",
+    "complete": "False"
+   },
+   {
+    "prefix": "240",
+    "entry_s": "0.378",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.578",
+    "complete": "False"
+   },
+   {
+    "prefix": "241",
+    "entry_s": "0.378",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.578",
+    "complete": "False"
+   },
+   {
+    "prefix": "242",
+    "entry_s": "0.376",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.5760000000000001",
+    "complete": "False"
+   },
+   {
+    "prefix": "243",
+    "entry_s": "0.374",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.5740000000000001",
+    "complete": "False"
+   },
+   {
+    "prefix": "244",
+    "entry_s": "0.372",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.5720000000000001",
+    "complete": "False"
+   },
+   {
+    "prefix": "245",
+    "entry_s": "0.37",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.5700000000000001",
+    "complete": "False"
+   },
+   {
+    "prefix": "246",
+    "entry_s": "0.368",
+    "at_freeze_in": "False",
+    "finite_hold": "True",
+    "terminal_hold_end_s": "0.5680000000000001",
+    "complete": "False"
+   }
+  ]
+ },
+ "inputs": [
+  {
+   "path": "prefix_final_audit/247_prefixes.csv",
+   "sha256": "50534384375179070b3e67769eb6a95f0188eb41a77d8deaf07827854ec32492"
+  },
+  {
+   "path": "prefix_final_audit/final_coverage.json",
+   "sha256": "adbdce76a92fcdb8b0edd145566950b7393cf50512e5ba7a9e9639d8f419e8a7"
+  }
+ ]
+}

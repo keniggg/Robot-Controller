@@ -1,0 +1,15 @@
+{
+  "confirmation": "pending",
+  "fixed_view_only": true,
+  "source_read_attempts": null,
+  "max_duration_sec": null,
+  "warmup_suggestion": 30,
+  "analysis_suggestion": 150,
+  "suggestions_are_not_confirmed_or_used_for_selection": true,
+  "target_mode": "unknown",
+  "target_preset": "high_accuracy",
+  "require_advanced_readback": true,
+  "require_stationary_gate": true,
+  "stop_on_source_error": true,
+  "no_motion_commands": true
+}

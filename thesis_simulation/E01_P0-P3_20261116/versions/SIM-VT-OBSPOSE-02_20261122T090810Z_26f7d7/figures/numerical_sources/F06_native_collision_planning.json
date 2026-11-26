@@ -1,0 +1,33 @@
+{
+  "scope": "simulation-derived | original wrist mount | analytic projection / native planning | no observation exposure",
+  "sources": {
+    "results/selected_path_evidence.csv": "f4506a3f6305177c8f540c5a6186973e2e4f16f51b9b8e8ff26de914961b64f9",
+    "plans/fcl_B_branches/route_summary.json": "03e05af1ee2aa87d90e4fcaa03a95da60bd3e20d5a01d7a29c05b940a0e78358",
+    "plans/fcl_aux_pairs/route_summary.json": "3d154b2b0ea0831c9891f4bd8082554a3a358f7afbc04c7571e2e37799efc8e0",
+    "plans/fcl_batch00/route_summary.json": "1a71ef07dc991edc8bee5d5dcb60471d9c268ea82a1af73a3e8e5541a3497e5f",
+    "plans/fcl_main_A_pairs/route_summary.json": "dc5a31fc5d3e3e16990cefae44167b649a915ac0214c8c232aa7a3439b64c2cc"
+  },
+  "data": {
+    "names": [
+      "Start to A",
+      "A to terminal best",
+      "A to strict B",
+      "A to operational B",
+      "Prior A micro-correction"
+    ],
+    "env_mm": [
+      0.5288338592322638,
+      2.1533834259671796,
+      2.158497962096627,
+      2.0817185852863695,
+      20.205820430172984
+    ],
+    "self_mm": [
+      109.3059661576095,
+      193.53049613019255,
+      193.54075251672174,
+      193.35953734456066,
+      181.94296830465086
+    ]
+  }
+}

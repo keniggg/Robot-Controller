@@ -1,0 +1,104 @@
+{
+  "status": "INDEPENDENT_EXTRACTION_AND_READBACK_PASS",
+  "zip_name": "Windows_手动交接_SIM-VT-APPEARANCE-01_20261121T030414Z_133f92.zip",
+  "zip_bytes": 42982327,
+  "zip_sha256": "a88e8bd85acb6620185ad25942b89d4d5fd9f552ff720f35e9f8b937b0442510",
+  "embedded_file_listing_sha256": "34c5cfe77d47dfd3dfad03858d2ba976fa057f764551ca0839be6c080837a238",
+  "payload_files_verified": 730,
+  "zip_members_including_listing": 731,
+  "utf8_bom": true,
+  "readback_matches_archived_evidence": true,
+  "archive_readback": {
+    "status": "APPEARANCE_ARCHIVE_READBACK_PASS",
+    "static": {
+      "cells": 12,
+      "qualified": {
+        "A": 0,
+        "B": 3,
+        "C": 0,
+        "D": 2
+      },
+      "no_prediction": 7,
+      "comparisons": 18,
+      "exact_depth": 18,
+      "exact_projected_geometry": 18,
+      "exact_visible_geometry": 18,
+      "d0_mask_iou": 0.904387482308539,
+      "d0_anchor": true,
+      "d0_source_step": 228,
+      "historical_controls": 2,
+      "static_new_mj_steps": 0
+    },
+    "physical": {
+      "status": "OBSERVATION_PLANNED_SCHEDULE_COMPLETED",
+      "actual_physical_trials": 1,
+      "steps": 859,
+      "control_writes": 859,
+      "formal_exposures": 26,
+      "completed": true,
+      "first_anchor_gate": "PASS",
+      "accepted_anchors": 9,
+      "detector_dispatches": 9,
+      "support_end": true,
+      "robot_carton_contact_boundaries": 0,
+      "reference_count": 860
+    },
+    "comparison": {
+      "status": "ACTUAL_BRANCH_READBACK_COMPLETE",
+      "comparison_matches_step_reference_and_full_snapshot": true,
+      "physical_common_steps": 860,
+      "exposure_common_source_steps": 26,
+      "new_mj_steps_in_comparison": 0,
+      "black_physical_steps": 859,
+      "gray_physical_steps": 859,
+      "bitwise_equal_physical_boundaries": 860,
+      "black_exposures": 26,
+      "gray_exposures": 26,
+      "same_state_exposure_pairs": 26,
+      "bitwise_equal_depth_pairs": 26,
+      "exact_rgb_pairs": 0,
+      "exact_scope": "Equality evaluated on common executed boundaries. Pairs require archived full integration state hash."
+    },
+    "tracking": {
+      "methods": {
+        "V1": {
+          "updates": 17,
+          "qualified": 17,
+          "moving": 6,
+          "states": {
+            "VALID": 26
+          },
+          "good_denominator": 26,
+          "bad_denominator": 0
+        },
+        "V2": {
+          "updates": 17,
+          "qualified": 17,
+          "moving": 6,
+          "states": {
+            "VALID": 26
+          },
+          "good_denominator": 26,
+          "bad_denominator": 0
+        }
+      },
+      "latency_capture_start_to_consumer_finish_ms": {
+        "scheduled_yolo": {
+          "n": 9,
+          "median": 733.854459
+        },
+        "unscheduled_yolo": {
+          "n": 17,
+          "median": 189.886088
+        }
+      },
+      "archived_per_exposure_rows": 52,
+      "metrics_sha256": "09b974350abcccd1bca305e598cdaeaa35fe7ce4f3cc08c66ac3ca5cc9c98a7f",
+      "per_exposure_sha256": "88b5ac4d660ad9bc2e07148acc01d064660f3f25444bc6884dbfb6f84650039f"
+    },
+    "figure_count": 5,
+    "new_independent_source_groups": 0,
+    "formal_m0_m6": "HOLD",
+    "inference_or_simulation_executed": false
+  }
+}

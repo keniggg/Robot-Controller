@@ -1,0 +1,72 @@
+{
+  "id": "F6_path_bounds",
+  "title": "Coverage of the whole trajectory under joint error",
+  "script": {
+    "path": "scripts/paper_figures.py",
+    "sha256": "2313854269cb3e56b204215212efca99beaa7845103d759fb4a163dc3d8a4e3c"
+  },
+  "numerical": {
+    "path": "figures/numerical_sources/F6_path_bounds.csv",
+    "sha256": "d9ba273f361a43f3679ee89dfba437ea6c16d880fa4232ea7afc82fbd583bbff"
+  },
+  "sources": [
+    {
+      "path": "collision_analysis/path_robust_original_r2/coverage_map.npz",
+      "sha256": "8c77fca726c2a7f6d2bb03362c30782eb9ddec6e6ad824be373cf71140de221c"
+    },
+    {
+      "path": "collision_analysis/path_grid2_original_r2/nominal_each_2ms.npz",
+      "sha256": "e17fd061612182180c91334e60c28eda759a5098b6f6687cd2ef4f55494f3d29"
+    },
+    {
+      "path": "collision_analysis/path_robust_original_r2/coverage_empirical.npz",
+      "sha256": "1f43358ad1d470c14a059783d680c33169706eb7b999e04631d11f7f44c1c541"
+    },
+    {
+      "path": "collision_analysis/path_robust_original_r2/coverage_joint_box.npz",
+      "sha256": "df114acedd504c9872d2ae0d9e13ba40be82f4d1d1888eedb85f53995cea18ae"
+    },
+    {
+      "path": "collision_analysis/path_robust_original_r2/coverage_single.npz",
+      "sha256": "db80c8f92699d8b7e724f9f284b5f980996c540cb0abc4eee77ee83001fac552"
+    },
+    {
+      "path": "collision_analysis/path_robust_original_r2/summary.json",
+      "sha256": "0de74f0c0262b82c9e03cf13aea74907159b62bd646e73338da8d6c2fc4fe8ef"
+    },
+    {
+      "path": "collision_analysis/path_robust_SMALL_CORRECTION/coverage_map.npz",
+      "sha256": "eac4b585605db09b1673b886a3eca91884daed7e74913e7268def89c1659b7c5"
+    },
+    {
+      "path": "collision_analysis/path_grid2_SMALL_CORRECTION/nominal_each_2ms.npz",
+      "sha256": "67ac36d93faa6c21bf2da097157dbea3c25e0f263db9a54f7d7f9a861b6a0e4b"
+    },
+    {
+      "path": "collision_analysis/path_substep_SMALL_CORRECTION/substep_complete_empirical.npz",
+      "sha256": "3426e41851e81aad53943af5c424298d541bf727e582a3b8c143c33174dc1327"
+    },
+    {
+      "path": "collision_analysis/path_robust_SMALL_CORRECTION/coverage_joint_box.npz",
+      "sha256": "5326ba5ce6a6815d778ce796336915c8eb5927dca8398c573963e8abbc4e6dd3"
+    },
+    {
+      "path": "collision_analysis/path_robust_SMALL_CORRECTION/coverage_single.npz",
+      "sha256": "00132b487714574de085ca9364e468a64a0c5076b4cfa23a8598852145f0e3e6"
+    },
+    {
+      "path": "collision_analysis/path_robust_SMALL_CORRECTION/summary.json",
+      "sha256": "c5414442ec132f3fc5ba608f0be8d8cebbe2da336ce160f0ffe3ae596be14e6a"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "figures/thesis_png/F6_path_bounds.png",
+      "sha256": "cae707ce371a917983f79fbdb4bd5375135fde8755f5571286dd9fd775ca5ff9"
+    },
+    {
+      "path": "figures/thesis_pdf/F6_path_bounds.pdf",
+      "sha256": "d7e8c95898b3fd1be91a87df1c4e6b386e8904d73dbd5b27139407bb42075d63"
+    }
+  ]
+}

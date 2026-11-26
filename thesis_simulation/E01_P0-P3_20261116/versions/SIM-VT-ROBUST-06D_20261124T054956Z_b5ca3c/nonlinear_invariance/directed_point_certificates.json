@@ -1,0 +1,66 @@
+{
+  "results": {
+    "B_discount_P_half": {
+      "rows": 591,
+      "all_point_images_inside": true,
+      "upper_largest_point_cost_ratio": 3.950742137228644e-05,
+      "lower_largest_point_cost_ratio": 3.95074213313088e-05,
+      "largest_point_image_ratio_upper": 0.9850457171608064,
+      "sufficient_cost_failures": 0,
+      "newton_iterations": [
+        1
+      ],
+      "whole_native_cost_upper": null
+    },
+    "B_discount_P_R": {
+      "rows": 591,
+      "all_point_images_inside": true,
+      "upper_largest_point_cost_ratio": 0.0004382006131052365,
+      "lower_largest_point_cost_ratio": 0.00043820061296258306,
+      "largest_point_image_ratio_upper": 0.9850457172064433,
+      "sufficient_cost_failures": 0,
+      "newton_iterations": [
+        1
+      ],
+      "whole_native_cost_upper": null
+    },
+    "A_original_P_R": {
+      "rows": 591,
+      "all_point_images_inside": true,
+      "upper_largest_point_cost_ratio": 215.04555100294314,
+      "lower_largest_point_cost_ratio": 215.04555092770406,
+      "largest_point_image_ratio_upper": 0.9999891303180101,
+      "sufficient_cost_failures": 36,
+      "newton_iterations": [
+        1
+      ],
+      "whole_native_cost_upper": null
+    },
+    "B_discount_P_quarter": {
+      "rows": 591,
+      "all_point_images_inside": true,
+      "upper_largest_point_cost_ratio": 4.69055479029973e-06,
+      "lower_largest_point_cost_ratio": 4.690554777432032e-06,
+      "largest_point_image_ratio_upper": 0.9850457171397243,
+      "sufficient_cost_failures": 0,
+      "newton_iterations": [
+        1
+      ],
+      "whole_native_cost_upper": null
+    },
+    "B_policy_scaled": {
+      "rows": 591,
+      "all_point_images_inside": true,
+      "upper_largest_point_cost_ratio": 1.6958460483308973e-06,
+      "lower_largest_point_cost_ratio": 1.6958460481086984e-06,
+      "largest_point_image_ratio_upper": 0.9850437894174271,
+      "sufficient_cost_failures": 0,
+      "newton_iterations": [
+        1
+      ],
+      "whole_native_cost_upper": null
+    }
+  },
+  "states": 2955,
+  "meaning": "individual binary input/output points with outward cross terms for P and W; finite-difference second differences do not enclose the full Jacobian or Hessian"
+}

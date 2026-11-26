@@ -1,0 +1,15 @@
+{
+  "result": "PASS",
+  "sampled_trajectories_received": 0,
+  "unique_prefix_files": 247,
+  "unique_stop_orderings": 493,
+  "unique_offset_subcases": 986,
+  "readback_hashes": 13,
+  "identity_hashes": 10,
+  "individually_rejected_alterations": 10,
+  "individually_rejected_missing": 10,
+  "finite_window_dwell_and_hold_coverage": "247/493/986",
+  "complete_whole_set": false,
+  "mode": "signed offline readback",
+  "native_steps": 0
+}

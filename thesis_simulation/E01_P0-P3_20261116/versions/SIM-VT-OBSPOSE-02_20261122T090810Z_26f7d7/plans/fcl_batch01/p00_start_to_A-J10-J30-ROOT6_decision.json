@@ -1,0 +1,27 @@
+{
+  "begin": "start",
+  "end": "A-J10-J30-ROOT6",
+  "accepted": true,
+  "native_receipt": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/plans/fcl_batch01/p00_start_to_A-J10-J30-ROOT6_result.json",
+    "sha256": "5e9b0b2f09260feadc75b0719260992df8d83374e43b113b3722698050e0ec15"
+  },
+  "original_start": "true",
+  "original_goal": "true",
+  "original_solved": "true",
+  "waypoints": 2,
+  "IPTP_duration_s": 33.835987485,
+  "dense_postcheck_count": 255,
+  "bounded_linear_geodesics": [
+    {
+      "qualified": true,
+      "intervals": 942,
+      "sample_count": 943,
+      "sample_min_world_m": 0.0014995636334517233,
+      "sample_min_self_m": 0.11130532058133553,
+      "point_motion_upper_m": 0.0009997233148109728,
+      "continuous_world_lower_m": 0.0004998303186407505,
+      "continuous_self_lower_m": 0.1093058639517136
+    }
+  ]
+}

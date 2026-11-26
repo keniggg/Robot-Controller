@@ -1,0 +1,55 @@
+{
+  "source": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/datasets/SIM_E02_B/physics_truth/view_contact_01/steps.jsonl",
+    "sha256": "341c554b210c059f37826ca527deed90a137f0896b20d6f7fbad0285be2a6b62"
+  },
+  "pregrasp_archived_step": 4645,
+  "archive_timestamp_s": 9.289999999999772,
+  "pregrasp_actual_arm_rad": [
+    -1.8620476161913386,
+    -0.7317920239700504,
+    1.1496097299455303,
+    0.005238724841352022,
+    -1.0813086473966267,
+    1.0112858837634013
+  ],
+  "pregrasp_command_arm_rad": [
+    -1.8620476065466467,
+    -0.7155841313736523,
+    1.1558883356860161,
+    0.0048169549607490975,
+    -1.080892927512332,
+    1.011317480570731
+  ],
+  "pregrasp_actual_finger_m": [
+    -0.02499943061609946,
+    0.025000558717325025
+  ],
+  "historical_finger_reference_m": [
+    -0.025,
+    0.025
+  ],
+  "actual_max_arm_error_rad_in_last_point_2s": 0.0162078925963981,
+  "actual_max_arm_vel_rad_s_in_last_point_2s": 0.0018118787931669575,
+  "historical_first_valid_right_contact_step": 4961,
+  "historical_first_valid_right_contact_qpos": [
+    -1.8620476068367362,
+    -0.7318147176501851,
+    1.1496018911093215,
+    0.005238152909007064,
+    -1.0812472263286221,
+    1.0112871595234372,
+    -0.019315445292739316,
+    0.019316987931086077,
+    -0.10774454,
+    -0.35981311,
+    0.006065876482481902,
+    0.39502887597476455,
+    1.0718410052781995e-18,
+    5.777797216172075e-18,
+    0.9186687036936189
+  ],
+  "historical_first_contact_force_n": 0.010961121874565346,
+  "historical_FIRST_contact_differences": "Archival plane support vs current finite support, hence check current frame from private static compiled model only",
+  "archived_appearance_used_for_planning": false
+}

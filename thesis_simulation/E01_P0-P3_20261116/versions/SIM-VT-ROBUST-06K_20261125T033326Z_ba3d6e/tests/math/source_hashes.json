@@ -1,0 +1,120 @@
+{
+  "parent_manifest_sha256": "86ab5ce531f16935a72703b555f698e1f44d8ab8bc107cd87fc9a998b6affc47",
+  "files": [
+    {
+      "source": "certificate_inputs/H/inputs/freeze.json",
+      "sha256": "5848e7b02202d76f9d3acd95696a55d009919b4c9067abcab8f8a631e8d90833",
+      "bytes": 35946
+    },
+    {
+      "source": "certificate_inputs/C/equilibrium/bound_candidate.json",
+      "sha256": "337cba22bc0a9f22287dcd752f44dbcb6f41219e8326d75390481955d90e03cd",
+      "bytes": 6781
+    },
+    {
+      "source": "model_sources/qualified_inputs/model.xml",
+      "sha256": "c2e4f6d7c16eb34306a412a0b2a035a842cf6f5157fb15730e1181d07724007c",
+      "bytes": 8648
+    },
+    {
+      "source": "model_sources/reference/alicia_original.srdf",
+      "sha256": "ac14d9a4de083d30444b3c8e762bc166a61382ec334ac455a93ac792ae6a42c2",
+      "bytes": 4567
+    },
+    {
+      "source": "model_sources/qualified_inputs/scene_contract.json",
+      "sha256": "bc73d823248d5f0edf23d71af8d9b2578e05cd4ecdd0ca6d7b9e5f85ef35bf0a",
+      "bytes": 3386
+    },
+    {
+      "source": "model_sources/reference/pair_roster.csv",
+      "sha256": "8357591cd4f024ddd2a5295f6294054b51d30fc73e74db19eda4fdd913926fd5",
+      "bytes": 6210
+    },
+    {
+      "source": "certificate_inputs/I/same_state_fcl/pair_reference.csv",
+      "sha256": "4d45f77133b910cb317ff65203d6c365b781037747e2224076db2cba265548c7",
+      "bytes": 5644
+    },
+    {
+      "source": "certificate_inputs/I/final_elf_preflight/frozen_slots.csv",
+      "sha256": "472bfbf854a75be52aa3915c80d6bbef67a9b61f09b8694dd8e9ab4e3ca190de",
+      "bytes": 4454
+    },
+    {
+      "source": "certificate_inputs/F/native_launcher_06f/initial.bin",
+      "sha256": "7a811f8a113bdc2e48ffb45d4c5c3efb1f4433ec09d5525347c81436190971ed",
+      "bytes": 864
+    },
+    {
+      "source": "certificate_inputs/C/geometry_binding/geometry_proof.json",
+      "sha256": "4310858a2a19323a9f71124f70564b9c282a5a3c56abd89c651542b357ffe6c0",
+      "bytes": 1284
+    },
+    {
+      "source": "certificate_inputs/C/geometry_binding/pair_interval_separators.csv",
+      "sha256": "993aaa363040156ed484ff05af4e6e9495815fbaf4b15279edea778ac5b6f899",
+      "bytes": 15612
+    },
+    {
+      "source": "certificate_inputs/C/geometry_binding/local_safe_domain.json",
+      "sha256": "04c984e3deec27e963547a3921a17380fe9fefc9557d1322c1a38371e65203f7",
+      "bytes": 2665
+    },
+    {
+      "source": "certificate_inputs/E/terminal_candidates/selected_shape_definition.json",
+      "sha256": "15fc234dad4ca7cc2358f863064cf12a348a57aa1c0b809e1fe38a0531dae4d7",
+      "bytes": 416
+    },
+    {
+      "source": "certificate_inputs/F/terminal_invariance/strip5_constraint_map.json",
+      "sha256": "b64f7d39068911389111345d3bc5f9fba9accaa9db52f52095543364474b09ec",
+      "bytes": 860
+    },
+    {
+      "source": "certificate_inputs/F/strip5_branch_bound/full_inclusion.json",
+      "sha256": "b2f43eb04e437aa8f3bc5699edcb51b1eef97614adc60fb84cf1c78421ea153a",
+      "bytes": 4364
+    },
+    {
+      "source": "certificate_inputs/F/strip5_branch_bound/strip5_cells.csv",
+      "sha256": "a11bd4a9e71c8ed04ee3f15f88c82c6dc833a9896b7f0dbcfdac432385db1e05",
+      "bytes": 84636
+    },
+    {
+      "source": "bench_evidence/reference_247.csv",
+      "sha256": "3253c432c779cf42c609059c00d7c77757ec2c7bc472a7e3a6f7daaf36044900",
+      "bytes": 37903
+    },
+    {
+      "source": "certificate_inputs/D/settling_criteria/policy.json",
+      "sha256": "c4d41b65ed1392d051f2bcd85d2be57fc4e1c80fc50d85afbaba18c0d570733d",
+      "bytes": 4039
+    },
+    {
+      "source": "certificate_inputs/F/prefix_rebinding/247_prefix.csv",
+      "sha256": "2f3a8a77f22f2503b82f592e833dd7be44c43c268cae4d739aac5fd292a01722",
+      "bytes": 60646
+    },
+    {
+      "source": "certificate_inputs/F/prefix_rebinding/493_timing.csv",
+      "sha256": "99202ad81eedf710a98ea2c70fd24433850bb2b3458b3518a8ba6336b6e03dd6",
+      "bytes": 120956
+    },
+    {
+      "source": "certificate_inputs/F/prefix_rebinding/986_inflight.csv",
+      "sha256": "aa640866ebacba0410314d358a4c783a85d498db7c2cae2b7da655b788b5a18e",
+      "bytes": 549124
+    },
+    {
+      "source": "certificate_inputs/F/prefix_rebinding/final_binding.json",
+      "sha256": "18cde825c544be0724a895e5e8be9257529db10b70971b354386819d3601d869",
+      "bytes": 1397
+    },
+    {
+      "source": "certificate_inputs/C/equilibrium_search/bench_path.npz",
+      "sha256": "99fe4dd38fa36777366bf976fa217bf81d9b5b6076796a985817a89e7544a3e2",
+      "bytes": 3167
+    }
+  ]
+}

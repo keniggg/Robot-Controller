@@ -1,0 +1,12 @@
+{
+  "cpu_affinity": [
+    0,
+    1
+  ],
+  "wall_timeout_s": 100,
+  "collision_queries_max": 1,
+  "state_step": 128,
+  "physics_steps": 0,
+  "ctrl_writes": 0,
+  "actuator_targets": 0
+}

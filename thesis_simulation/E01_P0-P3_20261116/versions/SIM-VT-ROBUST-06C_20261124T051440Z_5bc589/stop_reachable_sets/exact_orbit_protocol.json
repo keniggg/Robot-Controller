@@ -1,0 +1,7 @@
+{
+  "max_edges": 4096,
+  "selection": "only prefix=0; first exact recurrence in all 24 binary64 q,v,w components; no tolerance or velocity threshold",
+  "success": "every recurrent vertex maps to its recorded successor; all positions enclosed; test clock translations and audit autonomous source",
+  "scope": "a finite reachable component at the initial held reference only; no global claim or settled threshold",
+  "no_integrations": true
+}

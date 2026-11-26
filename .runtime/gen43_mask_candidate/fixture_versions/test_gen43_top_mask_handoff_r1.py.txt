@@ -1,0 +1,165 @@
+"""Top-only segmentation must retain the independently rendered RGB cuboid.
+
+The existing source/ACK/three-frame/registration/common acceptance/task chain
+and SDK settle gates run unchanged. Only scene pixels and explicit existing
+device/transport providers are fixtures. A simulated close is not grip proof.
+"""
+from copy import deepcopy
+import hashlib
+import json
+
+import numpy as np
+import pytest
+
+import test_gen35_minimal_chain_replay as chain
+from test_gen38_cuboid_chain import cuboid_scene
+from test_gen39_registration_chain import _install_real_reached_source_adapter
+
+
+@pytest.fixture(autouse=True)
+def no_unsimulated_boundaries(monkeypatch):
+    import rospy
+    import socket
+
+    def forbidden(*args, **kwargs):
+        raise chain.UnsimulatedExternalCall('GEN43 unsimulated boundary '+repr(args))
+
+    for name in ('connect','connect_ex','sendto','bind','listen'):
+        monkeypatch.setattr(socket.socket, name, forbidden)
+    monkeypatch.setattr(socket, 'create_connection', forbidden)
+    for name in ('init_node','Publisher','Subscriber','Service','ServiceProxy',
+                 'wait_for_service','set_param','delete_param'):
+        monkeypatch.setattr(rospy, name, forbidden)
+
+
+def top_only_depth_scene(*, width=.030, length=.065):
+    """Independent slab intersection with lost side depth and unchanged RGB.
+
+    The original GEN35 renderer paints RGB from scene.mask. Keep that full
+    independently ray-cast silhouette; zero only the actually visible side
+    depth. The unchanged producer owns its final segmentation and metadata.
+    This is an analytic sensor-failure fixture, not a new observation search.
+    """
+    scene = cuboid_scene(width=width, length=length, tilt=35.)
+    assert np.count_nonzero(scene.visible_side) > 100
+    scene.depth = scene.depth.copy()
+    scene.depth[scene.visible_side] = 0
+    assert np.all(scene.mask[scene.visible_side] == 255)
+    return scene
+
+
+def _install(monkeypatch, *, manual=False):
+    monkeypatch.setattr(chain, 'ray_scene', top_only_depth_scene)
+    _install_real_reached_source_adapter(monkeypatch)
+    original_accept = chain.accepted_same_scene
+    captured = []
+
+    def accept(context, patch, tmp_path):
+        result = original_accept(context, patch, tmp_path)
+        captured.append(context)
+        if manual:
+            # A real live-control fact changes after healthy source-qualified
+            # planning. Original task gates must reject it before contact.
+            context.params['/gui/joint_direct_mode'] = True
+            context.injected_events.append('manual_control_taken_after_qualified_plan')
+        return result
+
+    monkeypatch.setattr(chain, 'accepted_same_scene', accept)
+    return captured
+
+
+def _source_and_model(context):
+    from alicia_flexible_grasp.grasp.contact_evidence import decode_contact_evidence
+    from alicia_flexible_grasp.vision.regular_box_inference import RegularBoxInference
+
+    source = context.ticket.payload[0]
+    retained = source.original_sample
+    evidence = decode_contact_evidence(context.contact, required=True)
+    assert evidence['measurement_source'] == 'regular_box_model_inference'
+    model = RegularBoxInference.from_evidence_dict(evidence['box_model_evidence'])
+    interval = model.qualification['cuboid_rgb_interval']
+    # These are the meaningful regression conditions: producer segmentation
+    # omits a visible side while its retained RGB still contains that side.
+    missing_side = context.scene.visible_side & (retained.object_mask == 0)
+    assert np.count_nonzero(missing_side) > 100
+    assert np.all(retained.color_bgr[context.scene.visible_side] == (20,20,20))
+    assert np.array_equal(retained.color_bgr, context.rgb)
+    assert np.all(retained.depth_raw[context.scene.visible_side] == 0)
+    assert interval['silhouette_mask_coverage'] < .88
+    assert interval['top_mask_coverage'] >= .88
+    assert max(interval['full_silhouette_rgb_distances_px']) <= np.sqrt(8.)
+    assert max(interval['corner_rgb_distances_px']) <= np.sqrt(8.)
+    assert interval['source_color_sha256'] == hashlib.sha256(
+        np.ascontiguousarray(retained.color_bgr).tobytes()).hexdigest()
+    assert model.source['stamp_ns'] == source.stamp_ns == context.current_row['object'].header.stamp.to_nsec()
+    assert model.source['target_identity']['track_id'] == context.identity.track_id
+    assert context.remote._regular_box_snapshot['result'].audit['measured_side_surfaces'] is False
+    assert evidence['required_open_width_m'] <= .05
+    assert context.contact.required_open_width_m <= .05
+    return interval, evidence
+
+
+@pytest.mark.parametrize('order', [
+    ('status','ack','object','mask'),
+    ('mask','object','status','ack'),
+    ('ack','mask','status','object'),
+])
+def test_partial_side_mask_keeps_full_rgb_and_traverses_original_common_handoff_once(
+        monkeypatch, tmp_path, order):
+    monkeypatch.setenv('ROS_LOG_DIR', str(tmp_path/'runtime_logs'))
+    captured = _install(monkeypatch)
+    context = chain.unified_replay(monkeypatch, tmp_path, order, perturb=True)
+    assert len(captured) == 1 and captured[0] is context
+    interval, evidence = _source_and_model(context)
+    from alicia_flexible_grasp.grasp.rich_plan_integrity import compute_plan_id
+    assert context.contact.valid and compute_plan_id(context.contact) == context.contact.plan_id
+    assert [row['state'] for row in context.requests] == ['executing','requalifying','qualified']
+    assert {'qualified_then_late_pending_and_duplicate_ack','late_ancestor_clock_preview',
+        'duplicate_preview_audit','duplicate_start_rejected'} <= set(context.injected_events)
+    observation = [row for row in context.device_calls
+        if row[0] == 'motion' and row[1] == context.origin.plan_id]
+    contact = [row for row in context.device_calls
+        if row[0] == 'motion' and row[1] == context.contact.plan_id]
+    close = [row for row in context.device_calls if row[0] == 'gripper' and row[2] < .05]
+    assert len(observation) == 1 and len(contact) == 3 and len(close) == 1
+    assert len(context.task._frozen_contact_pub.messages) == 1
+    assert context.execution_result is False and context.states[-1].state == 'HOLDING'
+    assert 'GRASP_HOLD_UNVERIFIED' in context.states[-1].message
+    assert not any(row[0] == 'lift' for row in context.device_calls)
+    (tmp_path/'gen43_top_mask_handoff.json').write_text(json.dumps(dict(
+        source_stamp_ns=context.ticket.payload[0].stamp_ns,
+        source_rgb_preserved=True, actual_producer_segmentation_used=True,
+        whole_mask_coverage=interval['silhouette_mask_coverage'],
+        top_mask_coverage=interval['top_mask_coverage'],
+        required_open_width_m=evidence['required_open_width_m'],
+        injected_events=context.injected_events, physical_grasp_verified=False,
+        original_source_geometry_registration_qualification_and_task_gates=True,
+        original_worker_main_claimed=False, device_and_transport_providers='explicit simulators'),
+        indent=2)+'\n')
+
+
+@pytest.mark.parametrize('change', ['manual_control','target_geometry_conflict'])
+def test_qualified_top_mask_never_bypasses_real_control_or_target_revocation(
+        monkeypatch, tmp_path, change):
+    monkeypatch.setenv('ROS_LOG_DIR', str(tmp_path/'runtime_logs'))
+    captured = _install(monkeypatch, manual=change == 'manual_control')
+    context = chain.unified_replay(monkeypatch, tmp_path,
+        ('mask','object','status','ack'), perturb=True,
+        fault='same_source_conflict' if change == 'target_geometry_conflict' else None)
+    assert len(captured) == 1 and captured[0] is context
+    interval, _evidence = _source_and_model(context)
+    assert context.execution_result is False and context.states[-1].state == 'FAILED'
+    assert sum(row[0] == 'motion' for row in context.device_calls) == 1
+    assert not any(row[0] == 'gripper' and row[2] < .05 for row in context.device_calls)
+    assert not context.task._frozen_contact_pub.messages
+    if change == 'manual_control':
+        assert any('MANUAL' in row.message for row in context.states), context.states
+    else:
+        assert context.task._execution_authority_revoked
+        assert 'same_source_geometry_conflict' in context.injected_events
+    (tmp_path/'gen43_top_mask_true_revocation.json').write_text(json.dumps(dict(
+        change=change, whole_mask_coverage=interval['silhouette_mask_coverage'],
+        top_mask_coverage=interval['top_mask_coverage'],
+        states=[dict(state=row.state,message=row.message) for row in context.states],
+        actual_common_plan_was_qualified=True, contact_motions=0, closes=0,
+        physical_grasp_verified=False), indent=2)+'\n')

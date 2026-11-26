@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "task": "SIM-VT-CARTON-BIND-01_20261119T083830Z_b870d6",
+  "generated_model": {
+    "path": "models/worker_preflight_03/scene/model.xml",
+    "sha256": "e2821dfa90f275170b9acef6eb8cd2cf41e436f9d12b4a1df5171b83af205dc0"
+  },
+  "run_status": {
+    "source_group_candidate": "SIM-VT-CARTON-BIND-01_pilot_stationary_01",
+    "study_scope": "fixed_carton_private_stationary_component",
+    "model_sha256": "e2821dfa90f275170b9acef6eb8cd2cf41e436f9d12b4a1df5171b83af205dc0",
+    "dynamic_run_id": null,
+    "dynamic_trial_started": false,
+    "dynamic_trials": 0,
+    "mj_step_calls": 0,
+    "static_native_worker_attempts": 3,
+    "native_plan_motion_generated": false,
+    "native_static_fcl_queries": 1,
+    "fcl_pair_diagnostic_queries": 1,
+    "fcl_joint_bounds_pass": true,
+    "pilot_admitted": false,
+    "observed_target_finger_contacts": null,
+    "new_tactile_samples": 0,
+    "new_independent_blind_source_groups": 0,
+    "online_visual_delivery_measured": false,
+    "rgbd_step_zero_exposures": 1,
+    "new_offline_yolo_calls": 1,
+    "new_tracking_updates": 0,
+    "new_q1_updates": 0,
+    "hardware_connections": 0,
+    "formal_m0_m6": "HOLD",
+    "historical_coobs_gate": "BLOCKED_AT_GATE_1",
+    "t1_t6_started": 0,
+    "termination": "P3_ORIGINAL_FCL_CHECK_BLOCKED",
+    "automatic_retry": false,
+    "sealed_utc": "2026-11-19T08:55:37.350878+00:00"
+  },
+  "acceptance": {
+    "CARTON_MODEL_BINDING": {
+      "status": "PASS",
+      "evidence": {
+        "path": "models/worker_preflight_03/research_carton_model.json",
+        "sha256": "6e7b3ccd5fa99373e7cb51f2f1391c265c36aa9bdc27f754502f9f96571f6016"
+      }
+    },
+    "CARTON_INITIAL_STATE": {
+      "status": "PASS",
+      "evidence": {
+        "path": "models/worker_preflight_03/research_carton_initial.json",
+        "sha256": "a73a0fbb93c18fc907030384bd78695226ca23d31d7a28ff187d01b60ecc14d2"
+      }
+    },
+    "NATIVE_PLANNING_AND_GUARDS": {
+      "status": "BLOCKED",
+      "evidence": {
+        "path": "plans/native_fcl_01/stationary_native_plan.json",
+        "sha256": "b877f6e455df9c19663e126798a307723e4c70f5d6ba297dd2d1db56f01a257e"
+      }
+    },
+    "FCL_CONTACT_PAIRS": {
+      "status": "BASE_LINK_VS_SUPPORT",
+      "evidence": {
+        "path": "plans/fcl_pair_diagnostic/diagnostic_provenance.json",
+        "sha256": "63a1702ee889265966fd4e849e0b05f49416b234f3edd219c7af07738787b645"
+      }
+    },
+    "NATIVE_DYNAMIC_PILOT": {
+      "status": "BLOCKED",
+      "evidence": {
+        "path": "runs/status.json",
+        "sha256": "d57f1e0bbd77d3f7bc17353cb342632961a8cfa07870a98bb6adc1939c047554"
+      }
+    },
+    "RGBD_TACTILE_CAPTURE": {
+      "status": "PARTIAL",
+      "evidence": {
+        "path": "results/static_vision/static_vision.json",
+        "sha256": "6b0c98f5682a0b49e80c8f3eaf698c1877926cb6cf83b362a524259d41bde286"
+      }
+    },
+    "ONLINE_DELIVERY_READINESS": {
+      "status": "BLOCKED",
+      "evidence": {
+        "path": "reports/SIM-VT-CARTON-BIND-01_RGBD与抽象触觉记录核查.md",
+        "sha256": "5cb7e9cfe052cadc7d548f15e0ff448ea6bb92cc4bb3b4865d0d9afa41feacbd"
+      }
+    },
+    "FORMAL_M0_M6": {
+      "status": "HOLD",
+      "evidence": {
+        "path": "reports/SIM-VT-CARTON-BIND-01_下一步独立Q1测试准入.md",
+        "sha256": "ecb01410ca43f117b93972a6fbca98795557c1dd92ad54367c4851768fd57f9b"
+      }
+    }
+  },
+  "code": {
+    "path": "audit/execution_source_manifest_v04.json",
+    "sha256": "9504d12f9af300c8e4ad4433eb2f57ee59b0a50bb5d7b0142c5a19ce59b8e599"
+  },
+  "data_lineage": {
+    "path": "data_lineage.csv",
+    "sha256": "69a14308c5600b1b72452ae1cde95b0ccf73262c10558bd6b5986884d3023b74"
+  },
+  "figures": {
+    "path": "figures/figure_manifest.json",
+    "sha256": "4c43b5a5cfc336a3dc0805d4ee3cfd7acc12a6e0e0885ff4910c5dd7e8b596d1"
+  },
+  "decision_log": {
+    "path": "audit/decision_log.jsonl",
+    "sha256": "09776aee58eb2d6e03482f88006be94c12b1f51034c0dc433bda6236d15c85bb"
+  },
+  "references_policy": "immutable archive links, no bulk copy"
+}

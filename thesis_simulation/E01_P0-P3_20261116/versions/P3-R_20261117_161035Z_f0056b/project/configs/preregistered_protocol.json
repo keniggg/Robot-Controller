@@ -1,0 +1,24 @@
+{
+  "scope": "P3-R finite dynamic observation validation, not formal E01/autonomous production grasp",
+  "max_trials": 3,
+  "objects": "analytic box40x30x12.5mm, smallbox15x12x12.5mm, cylinder20diax12.5mm; none asserted YOLO carton trained category",
+  "task_object_priority": "actual carton class audited; no measured CAD/instance identity so no fake digital twin trial",
+  "initialization": "one state restore at recorded230s per trial",
+  "commands": "9324 frozen8channel historical controls at2ms, then <=1s final-command hold",
+  "camera_fps": 15,
+  "stages": [
+    "S0初始观察",
+    "S1接近",
+    "S2首接触",
+    "S3持续闭合",
+    "S4双侧接触后保持"
+  ],
+  "S4_criterion": "last0.5s bilateral MuJoCo numeric force >1e-6N each; no calibrated skin force/lift claim",
+  "prediction_every_regular_frames": 5,
+  "WSL_service_dependency": false,
+  "WSL_note": "user starting WSL; this fixed-input dynamics and local CPU YOLO branch does not use remote service",
+  "collision_solver_limits": "unchanged; stop and retain unexpected collision/numeric/range failures; no auto tuning/retry",
+  "full_object_pose": "availability audit; visible-surface centroid/PCA only if genuine predicted mask supports it",
+  "deadline_policy": "deadline_policy.json",
+  "old_records": "immutable parent37 anchor hashes; old63frames/43checks/11fig not rerun"
+}

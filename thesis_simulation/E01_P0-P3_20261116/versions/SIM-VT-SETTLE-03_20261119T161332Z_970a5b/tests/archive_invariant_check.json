@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "physics_steps": 128,
+  "active_support_steps": 128,
+  "sampled_window_boundaries": 101,
+  "archive_prefix_fields_equal": true,
+  "original_native_request_rejected": true,
+  "same_state_fcl_checks": 0,
+  "audit_only": true
+}

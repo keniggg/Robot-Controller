@@ -1,0 +1,28 @@
+{
+  "status": "FROZEN_BEFORE_FULL_TRACE_SCAN",
+  "scope": "Single sealed failed formal trial. User-provided historical J2 peak is known; no outcomes from the full trace were used to choose the following diagnostics.",
+  "sign": "q_actual minus current physically-applied q_reference. Joint1..6 radians; Link7/8 prismatic metres (never combine these units). Step 0 reconstructed boundary; steps 1..last the integral denominator.",
+  "time": "Actual source_step, local physics step, simulation_time_s and host CLOCK_MONOTONIC. Time evolution in simulated time; never interpreted as host tracking delay.",
+  "phase": "Use recorded source_hold, transition, move_A; nonexecuted stages reported separately. In addition to entire move_A, split move_A into four equal progress bins of the planned native move_A reference interval, report actual counts. Report last sample per phase.",
+  "bands": {
+    "unit": "deg",
+    "bounds": [
+      0.1,
+      0.25,
+      0.5,
+      1
+    ],
+    "crossing": "abs(error) strictly greater, in any new formal step, plus offsets from that phase's first reference state. Chosen round descriptive angular scales; no certification, physical tolerance or use as a collision guard.",
+    "recovery": "For each crossing report first subsequent reentry at or below threshold, final exit-to-end below threshold if established, excursion count, duration, and whether still exceeded at stop. For overall peak also first subsequent reentry under half of the peak; never infer recovery after abort."
+  },
+  "derivatives": "Apply backward differences at 2 ms to actual archived qvel and each arm command. v_ref=(ref[k]-ref[k-1])/dt; a_ref backward derivative of v_ref, jerk_ref backward derivative of a_ref. a_meas backward derivative of recorded qvel. Derivatives requiring unavailable earlier samples are unavailable. No time smoothing or interpolation.",
+  "lag": {
+    "method": "Within each executed phase compare v_actual[k] and v_ref[k-l] for all signed integer lags, on the same trimmed time indices for every lag. Positive l = response trails reference. W=min(250,floor((N-1)/4)). Loss by Pearson correlation of mean-centered velocities. Report exact optimal lag, sign, zero-lag correlation, reduction/ambiguity interval within 0.001 of maximum, and whether the optimum hits a search edge; low-excitation phases/unresolved peaks are flagged. A slowly varying bias is not equivalent to temporal transport delay.",
+    "range_s": 0.5,
+    "correlation_plateau_delta": 0.001,
+    "low_excitation_spread_rad_s": 1e-08
+  },
+  "servo": "Trace output vs XML finite ctrl and force range and position servo law. Check actual finite output reaches a bound within 1e-9 times max(1,abs(limit)); report exact counts and fractions. Evaluate force = kp*(qref-q)-kv*qdot against state timing before and after integration. Do not infer contact causes from scalar extrema or estimate payload from kinematics.",
+  "uncertainty": "No empirical quantiles are confidence intervals. Source group count one. Unvisited states, counterfactual gains and forces remain unverified.",
+  "registered_utc": "2026-11-22T10:34:07.593503+00:00"
+}

@@ -1,0 +1,9 @@
+{
+  "case": 9,
+  "fixture_authority_domain": "PREBUILD03/NO_MODEL_ONLY/1",
+  "trial": "0f70822e-9121-49f0-85ae-8352178e7bca",
+  "real_grants": 0,
+  "raw_result": "fault_injection/parent_round01/9/parent_result.json",
+  "outcome": "BLOCKED",
+  "observation": "PARENT_IDENTITY"
+}

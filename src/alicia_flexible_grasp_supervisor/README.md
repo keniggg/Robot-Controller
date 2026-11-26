@@ -35,6 +35,7 @@ catkin_ws/src/
 - MoveIt 路径规划：调用 `move_group`，默认 group 为 `alicia` / `hand`
 - 笛卡尔空间点动：通过 `/supervisor/cartesian_jog` 服务实现小步位姿控制
 - RealSense 摄像头实时显示：`camera_node.py` 采集并发布图像，GUI 显示
+- 图像采集：实时 RGB 预览，按物体名称建目录并从 `001.png` 自动编号，显示当前数量；[操作说明](docs/image_capture_gui.md)
 - 电子皮肤力反馈：封装 Electronic-Skin-ML SDK，发布压力数组和总力
 - 自主柔顺抓取状态机：视觉定位 → 预抓取 → 力反馈闭合 → 抬升验证
 - ROS 话题总表：`docs/ros_topics.md`

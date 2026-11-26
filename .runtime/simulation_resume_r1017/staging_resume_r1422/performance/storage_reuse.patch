@@ -1,0 +1,636 @@
+--- a/simulation_validation/live_telemetry.py
++++ b/simulation_validation/live_telemetry.py
+@@ -190,13 +190,14 @@
+                      frame_id='camera_link',camera=dict(self.camera,depth_scale=scale),
+                      joint_names=['Joint%d'%i for i in range(1,7)],
+                      time_source='actual_mujoco_time_with_declared_session_epoch'))
++        archive_proof=None
+         if self.stream:
+-            self.stream.append(self.packet,simulation_time=float(data.time),cycle=cycle,
++            archive_proof=self.stream.append(self.packet,simulation_time=float(data.time),cycle=cycle,
+                                frame_index=self.frame_index-1)
+         if self.fault:
+             self.packet=self.fault.apply(self.packet,self.frame_index-1)
+             self.derived_stream.append(self.packet,simulation_time=float(data.time),cycle=cycle,
+-                                       frame_index=self.frame_index-1)
++                                       frame_index=self.frame_index-1,reuse_archive=archive_proof)
+             payload.update(sensor_fault=self.fault.config,
+                 scope='ideal rendered display; algorithm depth has separately recorded uncalibrated stress injection')
+         return payload
+--- a/simulation_validation/sensor_stream.py
++++ b/simulation_validation/sensor_stream.py
+@@ -18,13 +18,20 @@
+         self.run_id = run_id
+         self.count = self.rejected = self.io_ns = 0
+         self.last_time = None
++        from .sensor_stream_storage_policy import selected_policy
++        self.storage_policy = selected_policy()
++        self.storage_counts = dict(materialized=0, reused=0, reused_bytes=0, completed_originals=0,
++                                   fallback_reasons={})
+ 
+-    def append(self, packet, *, simulation_time, cycle, frame_index):
++    def append(self, packet, *, simulation_time, cycle, frame_index, reuse_archive=None):
+         tick = time.perf_counter_ns()
+         if cycle != 0 or (self.last_time is not None and simulation_time <= self.last_time):
+             raise ValueError('sensor stream requires one cycle and advancing physical sample times')
+         row = dict(frame_index=frame_index, cycle=cycle, simulation_time_sec=simulation_time,
+                    packet=None, rejection=None)
++        if self.storage_policy is not None:
++            self.storage_policy.assert_current()
++        proof = event = None
+         if packet is None:
+             row['rejection'] = 'optical_input_not_qualified'
+             self.rejected += 1
+@@ -35,21 +42,54 @@
+                 raise ValueError('sensor stream identity/time differs from physical capture')
+             directory = self.directory / ('frame_%06d' % frame_index)
+             directory.mkdir()
+-            np.savez_compressed(directory / 'sensor.npz', **arrays)
++            reused, reason, source = False, 'policy_disabled', None
++            if self.storage_policy is not None:
++                reused, reason, source = self.storage_policy.try_link(directory,arrays,metadata,reuse_archive)
++            if not reused:
++                np.savez_compressed(directory / 'sensor.npz', **arrays)
+             metadata = dict(metadata, arrays_sha256=reference(directory / 'sensor.npz')['sha256'])
+             write_new(directory / 'sensor.json', metadata)
+-            load_packet(directory)
++            loaded = load_packet(directory)
+             row['packet'] = reference(directory / 'sensor.json')
++            if self.storage_policy is not None:
++                if reused:
++                    self.storage_policy.verify_readback(directory,arrays,metadata,reuse_archive,loaded)
++                else:
++                    self.storage_policy.assert_current()
++                proof = self.storage_policy.completed(directory,arrays,metadata,loaded)
++                counts = self.storage_counts
++                counts['reused' if reused else 'materialized'] += 1
++                counts['completed_originals'] += int(proof is not None)
++                if reused:
++                    counts['reused_bytes'] += (directory/'sensor.npz').stat().st_size
++                else:
++                    reasons = counts['fallback_reasons']; reasons[reason] = reasons.get(reason,0)+1
++                event = dict(schema=1,frame_index=frame_index,simulation_time_sec=simulation_time,
++                    mode='same_capture_hardlink' if reused else 'materialized',reason=reason,
++                    policy_record=self.storage_policy.record_ref,original_archive=source,
++                    archive=reference(directory/'sensor.npz'),metadata=row['packet'],
++                    required_packet_readback_completed=True,source_stamps_changed=False,
++                    sensor_bytes_changed=False,physical_steps=0)
+         with (self.directory / 'frames.jsonl').open('a') as stream:
+             stream.write(json.dumps(row, allow_nan=False) + '\n')
++        if event is not None:
++            with (self.directory / 'storage_reuse.jsonl').open('a') as stream:
++                stream.write(json.dumps(event,allow_nan=False)+'\n')
+         self.count += 1
+         self.last_time = simulation_time
+         self.io_ns += time.perf_counter_ns() - tick
++        return proof
+ 
+     def metrics(self):
+-        return dict(frames=self.count, rejected_frames=self.rejected, record_io_sec=self.io_ns / 1e9,
++        value = dict(frames=self.count, rejected_frames=self.rejected, record_io_sec=self.io_ns / 1e9,
+                     scope='offline sensor-only recording; not production cadence or task execution',
+                     index=reference(self.directory / 'frames.jsonl') if self.count else None)
++        if self.storage_policy is not None:
++            value['storage_policy'] = dict(policy_record=self.storage_policy.record_ref,
++                implementation=self.storage_policy.record['policy'],**self.storage_counts,
++                required_packet_readback_preserved=True,sensor_or_clock_modified=False,
++                events=reference(self.directory/'storage_reuse.jsonl') if (self.directory/'storage_reuse.jsonl').exists() else None)
++        return value
+ 
+ 
+ def load_stream(directory):
+--- a/simulation_validation/sensor_stream_storage_policy.py
++++ b/simulation_validation/sensor_stream_storage_policy.py
+@@ -0,0 +1,280 @@
++"""Opt-in exact same-capture NPZ reuse; no sensor, clock or control authority."""
++from dataclasses import dataclass
++import errno
++import hashlib
++import inspect
++import json
++import os
++from pathlib import Path
++import stat
++import zipfile
++import zlib
++
++from .evidence import checked_path, reference
++
++MANIFEST_KEY = 'sensor_stream_storage_record'
++KIND = 'isolated_sensor_stream_storage_record'
++POLICY = 'same_capture_npz_hardlink_v1'
++SOURCE_NAMES = ('sensor_stream_storage_policy.py', 'sensor_stream.py', 'live_telemetry.py')
++SOURCE_DIRECTORY = Path(__file__).resolve().parent
++_TOKEN = object()
++_UNSUPPORTED = {errno.EXDEV, errno.EPERM, errno.EACCES, errno.ENOSYS, errno.EMLINK,
++                errno.EOPNOTSUPP, getattr(errno, 'ENOTSUP', errno.EOPNOTSUPP)}
++
++
++def _need(value, message):
++    if not value:
++        raise ValueError(message)
++
++
++def _ref(value):
++    _need(isinstance(value, dict) and set(value) == {'path', 'sha256'},
++          'exact storage path/SHA reference required')
++    p = Path(value['path'])
++    _need(p.is_absolute() and p.resolve(strict=True) == p and p.is_file(),
++          'canonical storage reference required')
++    return checked_path(value)
++
++
++def _stack():
++    import numpy as np
++    return dict(numpy_version=np.__version__, numpy_module=reference(np.__file__),
++        numpy_savez_source=reference(inspect.getsourcefile(inspect.unwrap(np.savez_compressed))),
++        zipfile_source=reference(zipfile.__file__), zlib_runtime_version=zlib.ZLIB_RUNTIME_VERSION)
++
++
++def record_for_current_runtime(storage_binding):
++    """Host preparation only: returns data and never selects/installs a policy."""
++    return dict(schema=1, kind=KIND, policy=POLICY, hardware_connected=False,
++        production_files_modified=False, storage_binding=dict(storage_binding),
++        source_files={str(SOURCE_DIRECTORY/n): reference(SOURCE_DIRECTORY/n)['sha256'] for n in SOURCE_NAMES},
++        numerical_stack=_stack())
++
++
++def selected_policy():
++    path = os.environ.get('INTEGRATED_SOURCE_MANIFEST')
++    if path is None:
++        return None
++    manifest_path = Path(path)
++    _need(manifest_path.is_absolute() and manifest_path.resolve(strict=True) == manifest_path,
++          'canonical source manifest required')
++    _need(manifest_path.stat().st_size <= 16 * 1024**2, 'bounded source manifest required')
++    raw = manifest_path.read_bytes(); manifest = json.loads(raw)
++    selected = manifest.get(MANIFEST_KEY)
++    if selected is None:
++        return None
++    _need(os.environ.get('INTEGRATED_SANDBOX') == '1', 'storage policy requires kernel isolation')
++    host = os.environ.get('INTEGRATED_HOST_NET_NS')
++    current = os.readlink('/proc/self/ns/net')
++    _need(host and current and current != host, 'private network namespace required')
++    record_path = _ref(selected)
++    _need(record_path.stat().st_size <= 32768, 'bounded storage record required')
++    record = json.loads(record_path.read_bytes())
++    _need(set(record) == {'schema','kind','policy','hardware_connected','production_files_modified',
++                         'storage_binding','source_files','numerical_stack'}, 'storage record fields differ')
++    _need(type(record['schema']) is int and record['schema'] == 1 and record['kind'] == KIND
++          and record['policy'] == POLICY and record['hardware_connected'] is False
++          and record['production_files_modified'] is False, 'unsupported storage policy')
++    source_files = {str(SOURCE_DIRECTORY/n) for n in SOURCE_NAMES}
++    _need(set(record['source_files']) == source_files, 'storage implementation allowlist differs')
++    canonical = manifest['canonical_source_sha256']
++    refs = [selected] + [dict(path=p,sha256=h) for p,h in record['source_files'].items()]
++    for ref in refs:
++        _need(canonical.get(ref['path']) == ref['sha256'], 'storage source not manifest-bound')
++        _ref(ref)
++    _need(record['numerical_stack'] == _stack(), 'storage numerical stack differs')
++    root = Path(os.environ['SIMULATION_VALIDATION_OUTPUT'])
++    _need(root.is_absolute() and root.resolve(strict=True) == root, 'canonical actual output required')
++    alias = json.loads((root/'storage_alias.json').read_bytes())
++    root_stat = root.stat()
++    binding = record['storage_binding']
++    _need(binding.get('backend') == 'ssd' and binding.get('filesystem_type') == 'ext4'
++          and isinstance(binding.get('filesystem_uuid'),str) and binding['filesystem_uuid'],
++          'explicit verified SSD/ext4 binding required')
++    _need(alias.get('same_physical_output') is True and alias.get('copy_or_fallback') is False
++          and alias.get('host_path') == str(root) and alias.get('physical_storage_binding') == binding
++          and alias.get('device') == root_stat.st_dev and alias.get('inode') == root_stat.st_ino,
++          'actual SSD output alias differs')
++    return StoragePolicy(reference(manifest_path), selected, record, root, root_stat.st_dev)
++
++
++def array_identity(arrays):
++    """Order, dtype, shape and every sensor byte; no world/private arrays."""
++    return tuple((key, value.dtype.str, tuple(value.shape),
++                  bool(value.flags.f_contiguous and not value.flags.c_contiguous),
++                  hashlib.sha256(value.tobytes(order='C')).hexdigest()) for key,value in arrays.items())
++
++
++def metadata_identity(meta):
++    return json.dumps({k:v for k,v in meta.items() if k != 'arrays_sha256'},
++                      sort_keys=True, separators=(',', ':'), allow_nan=False)
++
++
++def _identity(s):
++    return (s.st_dev, s.st_ino, s.st_mode, s.st_size, s.st_mtime_ns)
++
++
++def _digest_fd(fd):
++    os.lseek(fd, 0, os.SEEK_SET); sha = hashlib.sha256()
++    while True:
++        chunk = os.read(fd, 1024**2)
++        if not chunk:
++            return sha.hexdigest()
++        sha.update(chunk)
++
++
++def _canonical_directory(path, root):
++    path = Path(path)
++    return path.is_absolute() and root in path.parents and path.resolve(strict=True) == path
++
++
++@dataclass(frozen=True)
++class CompletedArchive:
++    token: object
++    policy_record: str
++    path: str
++    archive: str
++    metadata_file: str
++    file_identity: tuple
++    metadata_file_identity: tuple
++    array_identity: tuple
++    metadata_identity: str
++    numpy_writer: object
++    zip_compressor: object
++    zlib_compressor: object
++
++
++class StoragePolicy:
++    def __init__(self, manifest_ref, record_ref, record, root, device):
++        self.manifest_ref = dict(manifest_ref); self.record_ref = dict(record_ref)
++        self.record = record; self.root = root; self.device = device
++        self.alias_ref = reference(root/'storage_alias.json')
++
++    def assert_current(self):
++        _ref(self.manifest_ref); _ref(self.record_ref)
++        _ref(self.alias_ref)
++        for path, sha in self.record['source_files'].items():
++            _ref(dict(path=path,sha256=sha))
++        _need(self.record['numerical_stack'] == _stack(), 'storage numerical stack changed')
++
++    def completed(self, directory, arrays, meta, loaded):
++        """Mint only after the original writer closed and load_packet completed."""
++        import numpy as np
++        directory = Path(directory)
++        if directory.parent.name != 'public_sensor_stream' or not _canonical_directory(directory,self.root):
++            return None
++        if any(type(value) is not np.ndarray for value in arrays.values()):
++            return None
++        restored_meta, restored_arrays = loaded
++        signature = array_identity(arrays)
++        _need(metadata_identity(meta) == metadata_identity(restored_meta)
++              and signature == array_identity(restored_arrays), 'saved original packet differs')
++        source = directory/'sensor.npz'; info = directory/'sensor.json'
++        _need(source.resolve(strict=True) == source and info.resolve(strict=True) == info,
++              'original packet contains a symbolic link')
++        before = source.stat(); info_before = info.stat()
++        _need(before.st_dev == self.device and stat.S_ISREG(before.st_mode)
++              and before.st_nlink == 1, 'original archive is not a closed private SSD file')
++        # Fixed ZipInfo timestamps make the exact pinned writer deterministic.
++        # Unsupported writers retain the original materialization route.
++        with zipfile.ZipFile(source) as archive:
++            entries = archive.infolist()
++            if ([i.filename for i in entries] != [k+'.npy' for k in arrays]
++                    or any(i.date_time != (1980,1,1,0,0,0) or i.compress_type != zipfile.ZIP_DEFLATED
++                           or i.flag_bits & 1 for i in entries)):
++                return None
++        original = reference(source); metadata_ref = reference(info)
++        _need(original['sha256'] == restored_meta['arrays_sha256'], 'original archive digest differs')
++        _need(_identity(before) == _identity(source.stat())
++              and _identity(info_before) == _identity(info.stat()), 'original packet changed while sealing')
++        return CompletedArchive(_TOKEN, self.record_ref['sha256'], str(source), original['sha256'],
++            metadata_ref['sha256'], _identity(before), _identity(info_before), signature,
++            metadata_identity(meta), np.savez_compressed, zipfile._get_compressor, zlib.compressobj)
++
++    def try_link(self, directory, arrays, meta, proof):
++        """Return (reused, reason, source ref); uncertain inputs never alias."""
++        import numpy as np
++        directory = Path(directory)
++        if proof is None:
++            return False, 'no_completed_original', None
++        if type(proof) is not CompletedArchive or proof.token is not _TOKEN:
++            return False, 'unsupported_proof', None
++        source = Path(proof.path); source_dir = source.parent
++        if (proof.policy_record != self.record_ref['sha256']
++                or directory.parent.name != 'derived_sensor_stream'
++                or source_dir.parent.name != 'public_sensor_stream'
++                or source_dir.name != directory.name
++                or source_dir.parent.parent != directory.parent.parent
++                or not _canonical_directory(directory,self.root)
++                or not _canonical_directory(source_dir,self.root)):
++            return False, 'different_capture_or_path', None
++        if (proof.numpy_writer is not np.savez_compressed
++                or proof.zip_compressor is not zipfile._get_compressor
++                or proof.zlib_compressor is not zlib.compressobj):
++            return False, 'unsupported_writer', None
++        if any(type(value) is not np.ndarray for value in arrays.values()):
++            return False, 'unsupported_array_type', None
++        if proof.metadata_identity != metadata_identity(meta) or proof.array_identity != array_identity(arrays):
++            return False, 'changed_sensor_packet', None
++        self.assert_current()
++        destination = directory/'sensor.npz'; metadata_file = source_dir/'sensor.json'
++        source_parent_fd = destination_parent_fd = source_fd = None
++        linked = False
++        def unchanged():
++            s = os.fstat(source_fd)
++            _need(_identity(s) == proof.file_identity and stat.S_ISREG(s.st_mode), 'source archive identity changed')
++            _need(_identity(os.stat(source.name,dir_fd=source_parent_fd,follow_symlinks=False)) == proof.file_identity,
++                  'source archive path changed')
++            _need(_digest_fd(source_fd) == proof.archive, 'source archive bytes changed')
++            _need(_identity(os.stat(metadata_file,follow_symlinks=False)) == proof.metadata_file_identity
++                  and reference(metadata_file)['sha256'] == proof.metadata_file, 'source metadata changed')
++            return s
++        try:
++            source_parent_fd = os.open(source_dir,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW)
++            destination_parent_fd = os.open(directory,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW)
++            source_fd = os.open(source.name,os.O_RDONLY|os.O_NOFOLLOW,dir_fd=source_parent_fd)
++            before = unchanged()
++            _need(before.st_nlink == 1, 'original archive acquired an unexpected owner link')
++            if before.st_dev != self.device or os.fstat(destination_parent_fd).st_dev != self.device:
++                return False, 'different_filesystem', None
++            try:
++                os.link(source.name,destination.name,src_dir_fd=source_parent_fd,
++                        dst_dir_fd=destination_parent_fd,follow_symlinks=False)
++                linked = True
++            except OSError as exc:
++                unchanged()
++                _need(not destination.exists() and not destination.is_symlink(), 'failed link left destination data')
++                if exc.errno in _UNSUPPORTED:
++                    return False, 'hardlink_unsupported_%s'%exc.errno, None
++                raise
++            after = unchanged()
++            target = os.stat(destination.name,dir_fd=destination_parent_fd,follow_symlinks=False)
++            _need(_identity(target) == proof.file_identity and after.st_nlink == target.st_nlink == 2,
++                  'hardlink destination does not name the verified source')
++            return True, 'exact_same_capture', dict(path=str(source),sha256=proof.archive)
++        except BaseException:
++            if linked:
++                os.unlink(destination.name,dir_fd=destination_parent_fd)
++            raise
++        finally:
++            for fd in (source_fd,destination_parent_fd,source_parent_fd):
++                if fd is not None:
++                    os.close(fd)
++
++    def verify_readback(self, directory, arrays, meta, proof, loaded):
++        """Additional reuse integrity check after the unchanged load_packet call."""
++        self.assert_current()
++        restored_meta, restored_arrays = loaded
++        destination = Path(directory)/'sensor.npz'; source = Path(proof.path)
++        _need(metadata_identity(restored_meta) == proof.metadata_identity == metadata_identity(meta)
++              and array_identity(restored_arrays) == proof.array_identity == array_identity(arrays),
++              'reused destination packet changed')
++        _need(reference(source)['sha256'] == reference(destination)['sha256'] == proof.archive,
++              'reused source or destination bytes changed during readback')
++        _need(_identity(os.stat(source,follow_symlinks=False)) == proof.file_identity
++              and _identity(os.stat(destination,follow_symlinks=False)) == proof.file_identity,
++              'reused source or destination identity changed during readback')
++        source_meta = source.with_name('sensor.json')
++        _need(_identity(os.stat(source_meta,follow_symlinks=False)) == proof.metadata_file_identity
++              and reference(source_meta)['sha256'] == proof.metadata_file,
++              'original metadata changed during destination readback')
+--- a/simulation_validation/test_sensor_stream_storage_policy.py
++++ b/simulation_validation/test_sensor_stream_storage_policy.py
+@@ -0,0 +1,249 @@
++"""Real files/hardlinks with explicit Mock selection metadata; no physics."""
++from copy import deepcopy
++from dataclasses import replace
++import errno
++import functools
++import json
++import os
++from pathlib import Path
++from types import SimpleNamespace as NS
++
++import numpy as np
++import pytest
++
++from . import sensor_stream as stream_module
++from . import sensor_stream_storage_policy as policy
++from .evidence import reference
++from .test_sensor_stream import packet
++from .unknown_packet import load_packet
++
++
++def dump(path,value):
++    path.write_text(json.dumps(value,sort_keys=True,indent=2)+'\n')
++
++
++@pytest.fixture
++def selected(tmp_path,monkeypatch):
++    root=tmp_path/'output';root.mkdir();implementation=tmp_path/'implementation';implementation.mkdir()
++    for name in policy.SOURCE_NAMES:
++        (implementation/name).write_bytes((Path(policy.__file__).parent/name).read_bytes())
++    monkeypatch.setattr(policy,'SOURCE_DIRECTORY',implementation)
++    binding=dict(backend='ssd',filesystem_type='ext4',filesystem_uuid='explicit-mock-ssd-identity')
++    dump(root/'storage_alias.json',dict(host_path=str(root),physical_storage_binding=binding,
++        device=root.stat().st_dev,inode=root.stat().st_ino,same_physical_output=True,copy_or_fallback=False))
++    record=policy.record_for_current_runtime(binding)
++    rp=tmp_path/'record.json';mp=tmp_path/'manifest.json'
++    def refresh():
++        dump(rp,record)
++        dump(mp,dict(canonical_source_sha256=dict(record['source_files'],**{str(rp):reference(rp)['sha256']}),
++            sensor_stream_storage_record=reference(rp)))
++    refresh()
++    monkeypatch.setenv('INTEGRATED_SOURCE_MANIFEST',str(mp))
++    monkeypatch.setenv('SIMULATION_VALIDATION_OUTPUT',str(root))
++    monkeypatch.setenv('INTEGRATED_SANDBOX','1')
++    monkeypatch.setenv('INTEGRATED_HOST_NET_NS','net:[explicit-mock-host]')
++    original=os.readlink
++    monkeypatch.setattr(policy.os,'readlink',lambda p,*a,**k:'net:[explicit-mock-private]'
++        if str(p)=='/proc/self/ns/net' else original(p,*a,**k))
++    return NS(root=root,implementation=implementation,record=record,record_path=rp,
++              manifest_path=mp,refresh=refresh)
++
++
++def streams(c):
++    return (stream_module.SensorStream(c.root/'public_sensor_stream','mujoco-test'),
++            stream_module.SensorStream(c.root/'derived_sensor_stream','mujoco-test'))
++
++
++def original(c):
++    a,b=streams(c);value=packet(0.)
++    proof=a.append(value,simulation_time=0.,cycle=0,frame_index=0)
++    assert proof is not None
++    return a,b,value,proof
++
++
++def paths(a,b,index=0):
++    return (a.directory/f'frame_{index:06d}'/'sensor.npz',b.directory/f'frame_{index:06d}'/'sensor.npz')
++
++
++def test_default_off_does_not_read_output_or_create_reuse_audit(monkeypatch,tmp_path):
++    monkeypatch.delenv('INTEGRATED_SOURCE_MANIFEST',raising=False)
++    monkeypatch.delenv('SIMULATION_VALIDATION_OUTPUT',raising=False)
++    a=stream_module.SensorStream(tmp_path/'stream','mujoco-test')
++    assert a.append(packet(0.),simulation_time=0.,cycle=0,frame_index=0,reuse_archive=object()) is None
++    assert 'storage_policy' not in a.metrics()
++    assert not (a.directory/'storage_reuse.jsonl').exists()
++    assert len(list(stream_module.load_stream(a.directory)))==1
++
++
++def test_manifest_without_selection_is_default_off(monkeypatch,tmp_path):
++    p=tmp_path/'source.json';dump(p,{'canonical_source_sha256':{}})
++    monkeypatch.setenv('INTEGRATED_SOURCE_MANIFEST',str(p));monkeypatch.delenv('INTEGRATED_SANDBOX',raising=False)
++    assert policy.selected_policy() is None
++
++
++@pytest.mark.parametrize('key,value',[('schema',True),('schema',2),('kind','other'),('policy','other'),
++    ('hardware_connected',True),('production_files_modified',True),('extra',0)])
++def test_invalid_selection_record_never_activates(selected,key,value):
++    selected.record[key]=value;selected.refresh()
++    with pytest.raises(ValueError):policy.selected_policy()
++
++
++@pytest.mark.parametrize('fault',['unbound_record','unbound_source','wrong_numpy','wrong_alias','host_namespace'])
++def test_source_stack_storage_and_kernel_binding_remain_required(selected,monkeypatch,fault):
++    if fault.startswith('unbound'):
++        m=json.loads(selected.manifest_path.read_bytes())
++        del m['canonical_source_sha256'][str(selected.record_path) if fault=='unbound_record'
++            else next(iter(selected.record['source_files']))]
++        dump(selected.manifest_path,m)
++    elif fault=='wrong_numpy':
++        selected.record['numerical_stack']['numpy_version']='not-the-current-version';selected.refresh()
++    elif fault=='wrong_alias':
++        d=json.loads((selected.root/'storage_alias.json').read_bytes());d['inode']+=1;dump(selected.root/'storage_alias.json',d)
++    else:
++        monkeypatch.setenv('INTEGRATED_HOST_NET_NS','net:[explicit-mock-private]')
++    with pytest.raises(ValueError):policy.selected_policy()
++
++
++def test_exact_same_capture_reuses_real_inode_and_every_byte_but_keeps_two_readbacks(selected,monkeypatch):
++    readbacks=[];real=stream_module.load_packet
++    monkeypatch.setattr(stream_module,'load_packet',lambda p:readbacks.append(Path(p)) or real(p))
++    a,b,value,proof=original(selected)
++    b.append(deepcopy(value),simulation_time=0.,cycle=0,frame_index=0,reuse_archive=proof)
++    src,dst=paths(a,b)
++    assert src.stat().st_ino==dst.stat().st_ino and src.stat().st_nlink==2
++    assert src.read_bytes()==dst.read_bytes()
++    assert src.with_name('sensor.json').read_bytes()==dst.with_name('sensor.json').read_bytes()
++    assert readbacks==[src.parent,dst.parent]
++    assert 'arrays_sha256' not in value[1]
++    assert b.metrics()['storage_policy']['reused']==1
++    assert b.metrics()['storage_policy']['materialized']==0
++    rows=list(stream_module.load_stream(b.directory))
++    assert rows[0][1]['stamp_ns']==value[1]['stamp_ns']
++    assert policy.array_identity(rows[0][2])==policy.array_identity(value[0])
++    log=json.loads((b.directory/'storage_reuse.jsonl').read_text())
++    assert log['mode']=='same_capture_hardlink' and log['required_packet_readback_completed']
++    assert log['original_archive']==reference(src) and log['archive']==reference(dst)
++
++
++@pytest.mark.parametrize('key',['color_bgr','depth_raw','joint_positions','T_base_camera_link','T_tool_camera_link'])
++def test_any_changed_sensor_array_materializes_without_alias(selected,key):
++    a,b,value,proof=original(selected);changed=deepcopy(value)
++    if key.startswith('T_'):changed[0][key][0,3]+=.001
++    else:changed[0][key].flat[0]+=1
++    b.append(changed,simulation_time=0.,cycle=0,frame_index=0,reuse_archive=proof)
++    src,dst=paths(a,b);assert src.stat().st_ino!=dst.stat().st_ino
++    assert policy.array_identity(load_packet(dst.parent)[1])==policy.array_identity(changed[0])
++    assert b.metrics()['storage_policy']['fallback_reasons']=={'changed_sensor_packet':1}
++
++
++@pytest.mark.parametrize('key',['stamp_ns','sequence','camera'])
++def test_changed_capture_metadata_is_not_reused(selected,key):
++    a,b,value,proof=original(selected);changed=deepcopy(value)
++    if key=='camera':changed[1][key]['fx']+=.01
++    else:changed[1][key]+=1
++    b.append(changed,simulation_time=0.,cycle=0,frame_index=0,reuse_archive=proof)
++    src,dst=paths(a,b);assert src.stat().st_ino!=dst.stat().st_ino
++    assert load_packet(dst.parent)[0][key]==changed[1][key]
++
++
++def test_equal_values_with_different_npy_memory_order_do_not_reuse_container_bytes(selected):
++    a,b,value,proof=original(selected);changed=deepcopy(value)
++    changed[0]['T_base_camera_link']=np.asfortranarray(changed[0]['T_base_camera_link'])
++    assert np.array_equal(changed[0]['T_base_camera_link'],value[0]['T_base_camera_link'])
++    b.append(changed,simulation_time=0.,cycle=0,frame_index=0,reuse_archive=proof)
++    src,dst=paths(a,b);assert src.stat().st_ino!=dst.stat().st_ino and src.read_bytes()!=dst.read_bytes()
++
++
++@pytest.mark.parametrize('fault',['foreign_proof','different_frame','different_parent','writer_changed'])
++def test_uncertain_provenance_uses_original_materialization(selected,monkeypatch,fault):
++    a,b,value,proof=original(selected);index=0
++    if fault=='foreign_proof':proof=object()
++    elif fault=='different_frame':index=1
++    elif fault=='different_parent':
++        other=selected.root/'other';other.mkdir();b=stream_module.SensorStream(other/'derived_sensor_stream','mujoco-test')
++    else:
++        real=np.savez_compressed
++        @functools.wraps(real)
++        def another_callable(*a,**k):return real(*a,**k)
++        monkeypatch.setattr(np,'savez_compressed',another_callable)
++    b.append(value,simulation_time=0.,cycle=0,frame_index=index,reuse_archive=proof)
++    src=a.directory/'frame_000000/sensor.npz';dst=b.directory/f'frame_{index:06d}'/'sensor.npz'
++    assert src.stat().st_ino!=dst.stat().st_ino and load_packet(dst.parent)[0]['stamp_ns']==value[1]['stamp_ns']
++
++
++@pytest.mark.parametrize('fault',['bytes','inode','mtime','metadata','symlink'])
++def test_changed_sealed_source_is_hard_failure_not_fallback(selected,fault):
++    a,b,value,proof=original(selected);src=a.directory/'frame_000000/sensor.npz'
++    if fault=='bytes':src.write_bytes(b'changed closed source')
++    elif fault=='inode':
++        raw=src.read_bytes();src.unlink();src.write_bytes(raw)
++    elif fault=='mtime':os.utime(src,ns=(src.stat().st_atime_ns,src.stat().st_mtime_ns+1_000_000))
++    elif fault=='metadata':src.with_name('sensor.json').write_text('{}')
++    else:
++        saved=src.with_name('retained.npz');src.rename(saved);src.symlink_to(saved)
++    with pytest.raises((ValueError,OSError)):
++        b.append(value,simulation_time=0.,cycle=0,frame_index=0,reuse_archive=proof)
++    assert not (b.directory/'frames.jsonl').exists()
++
++
++@pytest.mark.parametrize('error',[errno.EXDEV,errno.EPERM,errno.EOPNOTSUPP])
++def test_unsupported_hardlink_falls_back_to_original_compression(selected,monkeypatch,error):
++    a,b,value,proof=original(selected)
++    def unsupported(*a,**k):raise OSError(error,'declared unsupported hardlink')
++    monkeypatch.setattr(policy.os,'link',unsupported)
++    b.append(value,simulation_time=0.,cycle=0,frame_index=0,reuse_archive=proof)
++    src,dst=paths(a,b);assert src.stat().st_ino!=dst.stat().st_ino and src.read_bytes()==dst.read_bytes()
++    assert b.metrics()['storage_policy']['fallback_reasons']=={f'hardlink_unsupported_{error}':1}
++
++
++def test_cross_device_precheck_never_attempts_a_link(selected,monkeypatch):
++    a,b,value,proof=original(selected);b.storage_policy.device+=1
++    monkeypatch.setattr(policy.os,'link',lambda *a,**k:pytest.fail('cross-device alias attempted'))
++    b.append(value,simulation_time=0.,cycle=0,frame_index=0,reuse_archive=proof)
++    src,dst=paths(a,b);assert src.stat().st_ino!=dst.stat().st_ino
++    assert b.metrics()['storage_policy']['fallback_reasons']=={'different_filesystem':1}
++
++
++@pytest.mark.parametrize('fault',['bytes_after_link','path_swap_before_link'])
++def test_link_race_is_detected_and_only_new_destination_alias_removed(selected,monkeypatch,fault):
++    a,b,value,proof=original(selected);src=a.directory/'frame_000000/sensor.npz';real=os.link
++    def race(*args,**kwargs):
++        if fault=='path_swap_before_link':
++            saved=src.with_name('retained.npz');raw=src.read_bytes();src.rename(saved);src.write_bytes(raw)
++        real(*args,**kwargs)
++        if fault=='bytes_after_link':src.write_bytes(b'declared concurrent mutation')
++    monkeypatch.setattr(policy.os,'link',race)
++    with pytest.raises(ValueError):b.append(value,simulation_time=0.,cycle=0,frame_index=0,reuse_archive=proof)
++    assert src.exists() and not (b.directory/'frame_000000/sensor.npz').exists()
++    assert not (b.directory/'frames.jsonl').exists()
++
++
++@pytest.mark.parametrize('fault',['record','manifest','source'])
++def test_selected_authority_mutation_is_rejected_before_reuse(selected,fault):
++    a,b,value,proof=original(selected)
++    p={'record':selected.record_path,'manifest':selected.manifest_path,
++       'source':selected.implementation/'sensor_stream.py'}[fault]
++    p.write_bytes(p.read_bytes()+b'\n')
++    with pytest.raises(ValueError):b.append(value,simulation_time=0.,cycle=0,frame_index=0,reuse_archive=proof)
++    assert not (b.directory/'frame_000000/sensor.npz').exists()
++
++
++def test_original_destination_readback_cannot_be_skipped(selected,monkeypatch):
++    a,b,value,proof=original(selected);real=stream_module.load_packet;seen=[]
++    def reject(directory):
++        seen.append(Path(directory))
++        if Path(directory).parent==b.directory:raise ValueError('declared destination readback rejection')
++        return real(directory)
++    monkeypatch.setattr(stream_module,'load_packet',reject)
++    with pytest.raises(ValueError,match='destination readback rejection'):
++        b.append(value,simulation_time=0.,cycle=0,frame_index=0,reuse_archive=proof)
++    assert seen==[b.directory/'frame_000000'] and not (b.directory/'frames.jsonl').exists()
++
++
++def test_zero_noise_same_bytes_can_reuse_without_a_hardcoded_frame_window(selected):
++    a,b=streams(selected)
++    for i in range(2):
++        value=packet(float(i));proof=a.append(value,simulation_time=float(i),cycle=0,frame_index=i)
++        b.append(value,simulation_time=float(i),cycle=0,frame_index=i,reuse_archive=proof)
++    assert b.metrics()['storage_policy']['reused']==2
++    assert len(list(stream_module.load_stream(b.directory)))==2

@@ -1,0 +1,28 @@
+{
+  "id": "F3_error_sets",
+  "title": "Frozen A under four error sets",
+  "script": {
+    "path": "scripts/paper_figures.py",
+    "sha256": "2313854269cb3e56b204215212efca99beaa7845103d759fb4a163dc3d8a4e3c"
+  },
+  "numerical": {
+    "path": "figures/numerical_sources/F3_error_sets.csv",
+    "sha256": "85d8733630c05ff1c56c08b7854a347789a98102f992a52dc3368eecba963cdc"
+  },
+  "sources": [
+    {
+      "path": "collision_analysis/endpoint_runs/ORIGINAL_A/all_states.csv.gz",
+      "sha256": "0d792c0efc180d15da309a2fe880dfe119137b7c13bbf2d161e886ec76ff1082"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "figures/thesis_png/F3_error_sets.png",
+      "sha256": "fc004e41034818734098e055eced5604da9a852c8bb2d92a8ff6ae65761f03b8"
+    },
+    {
+      "path": "figures/thesis_pdf/F3_error_sets.pdf",
+      "sha256": "f22cec2aa68ba88164269ee9cd4c043d4b8f5b604b73b707775d9ced86b6249b"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "scope": "frozen 3.2.3 binary, no physics, original 108 slots, 24 free dynamic coordinates; all 243 distinct fixed references separately",
+  "candidates": [
+    "A_original_P_R",
+    "B_discount_P_R",
+    "B_discount_P_half",
+    "B_discount_P_quarter",
+    "C_nested_finite_graph",
+    "D_fixedpoint_branch"
+  ],
+  "discount_design": 0.9925,
+  "young_proof_gamma": 0.99625,
+  "old_gamma": 0.999998,
+  "compare_radius": "new metric radius chosen to equal old support radius on J1, then divide by 2 or 4",
+  "selection": "positive invariant before any partially verified candidate; then maximize number of final-reference rows entering and staying in the recorded window, then largest ratio of directional nonlinear budget to tested directional demand; only compare candidates with all 24 coordinates, positive geometry margin and finite membership table",
+  "directions": "13 old directions + every q/v/a basis coordinate, common and differential fingers in each block, top 3 right singular of P-weighted A, and 2-axis interpolants of top gain and common q/v; both signs. radii 0, .5, .99999999 on first and extreme J1 references. Preset no optimization by comparison results.",
+  "nonlinear_target": "certify signed-error Young/Schur majorizer. Explicitly missing any operator coefficient or real-vs-binary remainder cannot be silently taken as 0.",
+  "other": "Exact finite-graph stage inclusion for all finite sets, plus candidate-cycle continuation on rows 0,123,246, maximum 8192 additional mathematical queries per row. Repeat if and only if all 24 coordinates identical under frozen ctrl, current time not influencing autonomous map.",
+  "integrations": 0
+}

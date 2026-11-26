@@ -1,0 +1,25 @@
+{
+  "scope": "inert fixture, pre-dispatch artifact identity binding; no dynamic model load",
+  "input": {
+    "expected_relocations": [
+      {
+        "section": ".rela.data.rel.ro",
+        "offset": "0000000000000000",
+        "info": "0000000a00000001",
+        "type": "R_X86_64_64",
+        "symbol_and_addend": "0000000000000000 audit_marker + 0"
+      }
+    ],
+    "presented_relocations": [
+      {
+        "section": ".rela.data.rel.ro",
+        "offset": "0000000000000000",
+        "info": "0000000a00000001",
+        "type": "R_X86_64_64",
+        "symbol_and_addend": "0000000000000000 audit_marker + 4"
+      }
+    ]
+  },
+  "reason": "RELOCATION_MAP_CHANGED",
+  "permitted": false
+}

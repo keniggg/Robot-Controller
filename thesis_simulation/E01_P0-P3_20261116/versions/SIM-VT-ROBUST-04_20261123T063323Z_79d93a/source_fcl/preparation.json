@@ -1,0 +1,14 @@
+{
+  "inputs": 23,
+  "all_parent_hashes_match": true,
+  "method_B_rows": {
+    "A": 31681,
+    "W": 33764,
+    "B": 36950
+  },
+  "eight_axes": true,
+  "proposed_requests": 7,
+  "native_queries_executed_during_preparation": 0,
+  "requires_current_p2_and_p3": true,
+  "contract_handling": "reuse typed offline scene and fixed ACM, no issued/expires/contract service"
+}

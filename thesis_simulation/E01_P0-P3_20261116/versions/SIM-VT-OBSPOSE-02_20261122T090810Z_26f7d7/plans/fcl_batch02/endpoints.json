@@ -1,0 +1,902 @@
+{
+  "start": {
+    "valid": true,
+    "arm_rad": [
+      -1.825812095499217,
+      0.3349661807422812,
+      -0.11920352649293574,
+      -0.010730818460017506,
+      -0.37276890309543714,
+      -0.006152439222218725
+    ],
+    "finger_positions_m": [
+      -0.02499954624715729,
+      0.02500044422391421
+    ],
+    "finger_ctrl_m": [
+      -0.025,
+      0.025
+    ],
+    "mechanical_limits": true,
+    "world_min_m": 0.0779029593709689,
+    "self_min_m": 0.11130532058133553,
+    "closest_world_pair": [
+      "Link8",
+      "carton_work_support"
+    ],
+    "endpoint_contacts": [],
+    "dedicated_mesh_distances": {
+      "Grasp_base_world": {
+        "a": "Grasp_base",
+        "b": "carton_work_support",
+        "distance_m": 0.128565449422088
+      },
+      "Grasp_base_self": {
+        "a": "Grasp_base",
+        "b": "Link1",
+        "distance_m": 0.11379992683733436
+      },
+      "Link7_world": {
+        "a": "Link7",
+        "b": "carton_work_support",
+        "distance_m": 0.07912156235624553
+      },
+      "Link7_self": {
+        "a": "Link7",
+        "b": "base_link",
+        "distance_m": 0.12009364868746486
+      },
+      "Link8_world": {
+        "a": "Link8",
+        "b": "carton_work_support",
+        "distance_m": 0.0779029593709689
+      },
+      "Link8_self": {
+        "a": "Link8",
+        "b": "base_link",
+        "distance_m": 0.11818765106648565
+      }
+    },
+    "all_readonly_pairs": {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/plans/fcl_batch02/endpoint_start_result.json",
+      "sha256": "604c131091edb17c57cbba1424704268478552fe9c543ad272adbb82dbb45a49"
+    }
+  },
+  "A": {
+    "valid": true,
+    "arm_rad": [
+      -1.8620476160152943,
+      -0.7316968510956436,
+      1.149646004213198,
+      0.0052395520586876335,
+      -1.0805313516892976,
+      1.0112842983012489
+    ],
+    "finger_positions_m": [
+      -0.02499954624715729,
+      0.02500044422391421
+    ],
+    "finger_ctrl_m": [
+      -0.025,
+      0.025
+    ],
+    "mechanical_limits": true,
+    "world_min_m": 0.0030791696990603076,
+    "self_min_m": 0.19538264238463787,
+    "closest_world_pair": [
+      "Link8",
+      "carton_work_support"
+    ],
+    "endpoint_contacts": [],
+    "dedicated_mesh_distances": {
+      "Grasp_base_world": {
+        "a": "Grasp_base",
+        "b": "diagnostic_target",
+        "distance_m": 0.04688760501515675
+      },
+      "Grasp_base_self": {
+        "a": "Grasp_base",
+        "b": "Link2",
+        "distance_m": 0.22340993226156775
+      },
+      "Link7_world": {
+        "a": "Link7",
+        "b": "carton_work_support",
+        "distance_m": 0.005058758215915756
+      },
+      "Link7_self": {
+        "a": "Link7",
+        "b": "base_link",
+        "distance_m": 0.23001840278509328
+      },
+      "Link8_world": {
+        "a": "Link8",
+        "b": "carton_work_support",
+        "distance_m": 0.0030791696990603076
+      },
+      "Link8_self": {
+        "a": "Link8",
+        "b": "base_link",
+        "distance_m": 0.28911908940307246
+      }
+    },
+    "all_readonly_pairs": {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/plans/fcl_batch02/endpoint_A_result.json",
+      "sha256": "2c07f15720395457b9113c0c19f1920be4e2e7561653f36441fce7d1796c0c79"
+    }
+  },
+  "A-J12-J30-ROOT5": {
+    "valid": true,
+    "arm_rad": [
+      -1.8870476160152942,
+      -0.7316968510956436,
+      1.149646004213198,
+      0.0052395520586876335,
+      -1.0075996423520042,
+      1.0112842983012489
+    ],
+    "finger_positions_m": [
+      -0.02499954624715729,
+      0.02500044422391421
+    ],
+    "finger_ctrl_m": [
+      -0.025,
+      0.025
+    ],
+    "mechanical_limits": true,
+    "world_min_m": 0.0010202670949391367,
+    "self_min_m": 0.19541595001456888,
+    "closest_world_pair": [
+      "Link7",
+      "diagnostic_target"
+    ],
+    "endpoint_contacts": [],
+    "dedicated_mesh_distances": {
+      "Grasp_base_world": {
+        "a": "Grasp_base",
+        "b": "diagnostic_target",
+        "distance_m": 0.04716232288906478
+      },
+      "Grasp_base_self": {
+        "a": "Grasp_base",
+        "b": "Link2",
+        "distance_m": 0.22798679458103577
+      },
+      "Link7_world": {
+        "a": "Link7",
+        "b": "diagnostic_target",
+        "distance_m": 0.0010202670949391367
+      },
+      "Link7_self": {
+        "a": "Link7",
+        "b": "base_link",
+        "distance_m": 0.23737749329845145
+      },
+      "Link8_world": {
+        "a": "Link8",
+        "b": "carton_work_support",
+        "distance_m": 0.005042830946515303
+      },
+      "Link8_self": {
+        "a": "Link8",
+        "b": "base_link",
+        "distance_m": 0.2975985233305425
+      }
+    },
+    "all_readonly_pairs": {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/plans/fcl_batch02/endpoint_A-J12-J30-ROOT5_result.json",
+      "sha256": "f0ea2c32fc6b41a8a7d30d77be829c2f81ba4031f8dfd57833f19e228a2df849"
+    }
+  },
+  "B-strict_max-06": {
+    "valid": true,
+    "arm_rad": [
+      -1.8672613919412326,
+      -0.7259558705830593,
+      1.1407036482737176,
+      0.022491750304486843,
+      -1.0859835103017519,
+      1.0069225114286222
+    ],
+    "finger_positions_m": [
+      -0.02499954624715729,
+      0.02500044422391421
+    ],
+    "finger_ctrl_m": [
+      -0.025,
+      0.025
+    ],
+    "mechanical_limits": true,
+    "world_min_m": 0.0034571268980738935,
+    "self_min_m": 0.1953820586809554,
+    "closest_world_pair": [
+      "Link8",
+      "carton_work_support"
+    ],
+    "endpoint_contacts": [],
+    "dedicated_mesh_distances": {
+      "Grasp_base_world": {
+        "a": "Grasp_base",
+        "b": "diagnostic_target",
+        "distance_m": 0.04727551576677262
+      },
+      "Grasp_base_self": {
+        "a": "Grasp_base",
+        "b": "Link2",
+        "distance_m": 0.2231356660363511
+      },
+      "Link7_world": {
+        "a": "Link7",
+        "b": "carton_work_support",
+        "distance_m": 0.005395177585265203
+      },
+      "Link7_self": {
+        "a": "Link7",
+        "b": "base_link",
+        "distance_m": 0.22706287357681518
+      },
+      "Link8_world": {
+        "a": "Link8",
+        "b": "carton_work_support",
+        "distance_m": 0.0034571268980738935
+      },
+      "Link8_self": {
+        "a": "Link8",
+        "b": "base_link",
+        "distance_m": 0.28671925533133386
+      }
+    },
+    "all_readonly_pairs": {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/plans/fcl_batch02/endpoint_B-strict_max-06_result.json",
+      "sha256": "a1ab942c6e6058db5441b515d5750aedbf64f137607e5dd78b9cd6fb8d2a713a"
+    }
+  },
+  "B-strict_max-12": {
+    "valid": true,
+    "arm_rad": [
+      -1.8672613925339783,
+      -0.7259558724020744,
+      1.1407036521240759,
+      0.022491752170175048,
+      -1.0859835101413404,
+      1.0069225147449403
+    ],
+    "finger_positions_m": [
+      -0.02499954624715729,
+      0.02500044422391421
+    ],
+    "finger_ctrl_m": [
+      -0.025,
+      0.025
+    ],
+    "mechanical_limits": true,
+    "world_min_m": 0.0034571270262516323,
+    "self_min_m": 0.19538205867885652,
+    "closest_world_pair": [
+      "Link8",
+      "carton_work_support"
+    ],
+    "endpoint_contacts": [],
+    "dedicated_mesh_distances": {
+      "Grasp_base_world": {
+        "a": "Grasp_base",
+        "b": "diagnostic_target",
+        "distance_m": 0.04727551589872219
+      },
+      "Grasp_base_self": {
+        "a": "Grasp_base",
+        "b": "Link2",
+        "distance_m": 0.223135666053454
+      },
+      "Link7_world": {
+        "a": "Link7",
+        "b": "carton_work_support",
+        "distance_m": 0.005395177567092523
+      },
+      "Link7_self": {
+        "a": "Link7",
+        "b": "base_link",
+        "distance_m": 0.2270628741145854
+      },
+      "Link8_world": {
+        "a": "Link8",
+        "b": "carton_work_support",
+        "distance_m": 0.0034571270262516323
+      },
+      "Link8_self": {
+        "a": "Link8",
+        "b": "base_link",
+        "distance_m": 0.2867192561970812
+      }
+    },
+    "all_readonly_pairs": {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/plans/fcl_batch02/endpoint_B-strict_max-12_result.json",
+      "sha256": "5d6808d01ee4daaafa9d7a83e87419e8fbdac4127ee5887fcdca0d07675ef0ee"
+    }
+  },
+  "B-strict_margin-04": {
+    "valid": true,
+    "arm_rad": [
+      -1.8667468630382906,
+      -0.7265039305051885,
+      1.1415744227974318,
+      0.0207673723931047,
+      -1.085441408849388,
+      1.007361865980508
+    ],
+    "finger_positions_m": [
+      -0.02499954624715729,
+      0.02500044422391421
+    ],
+    "finger_ctrl_m": [
+      -0.025,
+      0.025
+    ],
+    "mechanical_limits": true,
+    "world_min_m": 0.003422090021735856,
+    "self_min_m": 0.1953825700532759,
+    "closest_world_pair": [
+      "Link8",
+      "carton_work_support"
+    ],
+    "endpoint_contacts": [],
+    "dedicated_mesh_distances": {
+      "Grasp_base_world": {
+        "a": "Grasp_base",
+        "b": "diagnostic_target",
+        "distance_m": 0.047240236662489096
+      },
+      "Grasp_base_self": {
+        "a": "Grasp_base",
+        "b": "Link2",
+        "distance_m": 0.2231627751886895
+      },
+      "Link7_world": {
+        "a": "Link7",
+        "b": "carton_work_support",
+        "distance_m": 0.0053643622521970125
+      },
+      "Link7_self": {
+        "a": "Link7",
+        "b": "base_link",
+        "distance_m": 0.22735353378967585
+      },
+      "Link8_world": {
+        "a": "Link8",
+        "b": "carton_work_support",
+        "distance_m": 0.003422090021735856
+      },
+      "Link8_self": {
+        "a": "Link8",
+        "b": "base_link",
+        "distance_m": 0.28695446484319936
+      }
+    },
+    "all_readonly_pairs": {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/plans/fcl_batch02/endpoint_B-strict_margin-04_result.json",
+      "sha256": "18be58147f9830152def0e89f842161cc00b1817298c0664e148275a209823c6"
+    }
+  },
+  "B-strict_margin-09": {
+    "valid": true,
+    "arm_rad": [
+      -1.8667468629505055,
+      -0.7265039297000206,
+      1.1415744211328978,
+      0.02076737115314361,
+      -1.0854414087996151,
+      1.0073618603970758
+    ],
+    "finger_positions_m": [
+      -0.02499954624715729,
+      0.02500044422391421
+    ],
+    "finger_ctrl_m": [
+      -0.025,
+      0.025
+    ],
+    "mechanical_limits": true,
+    "world_min_m": 0.003422089974929505,
+    "self_min_m": 0.19538257005437681,
+    "closest_world_pair": [
+      "Link8",
+      "carton_work_support"
+    ],
+    "endpoint_contacts": [],
+    "dedicated_mesh_distances": {
+      "Grasp_base_world": {
+        "a": "Grasp_base",
+        "b": "diagnostic_target",
+        "distance_m": 0.04724023661468305
+      },
+      "Grasp_base_self": {
+        "a": "Grasp_base",
+        "b": "Link2",
+        "distance_m": 0.22316277519311997
+      },
+      "Link7_world": {
+        "a": "Link7",
+        "b": "carton_work_support",
+        "distance_m": 0.005364362266893394
+      },
+      "Link7_self": {
+        "a": "Link7",
+        "b": "base_link",
+        "distance_m": 0.22735353367527666
+      },
+      "Link8_world": {
+        "a": "Link8",
+        "b": "carton_work_support",
+        "distance_m": 0.003422089974929505
+      },
+      "Link8_self": {
+        "a": "Link8",
+        "b": "base_link",
+        "distance_m": 0.2869544643439199
+      }
+    },
+    "all_readonly_pairs": {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/plans/fcl_batch02/endpoint_B-strict_margin-09_result.json",
+      "sha256": "8e3b9b1454a02206fd10a2430a166ca05568678431b2c9ac8e0cac279936f669"
+    }
+  },
+  "B-OP-compromise-925-1": {
+    "valid": true,
+    "arm_rad": [
+      -1.8748380516845473,
+      -0.668287758067044,
+      1.1179561588374527,
+      0.18328259905343472,
+      -1.2294114649587207,
+      0.9255604307701668
+    ],
+    "finger_positions_m": [
+      -0.02499954624715729,
+      0.02500044422391421
+    ],
+    "finger_ctrl_m": [
+      -0.025,
+      0.025
+    ],
+    "mechanical_limits": true,
+    "world_min_m": 0.011522588152905872,
+    "self_min_m": 0.19539475512273052,
+    "closest_world_pair": [
+      "Link8",
+      "diagnostic_target"
+    ],
+    "endpoint_contacts": [],
+    "dedicated_mesh_distances": {
+      "Grasp_base_world": {
+        "a": "Grasp_base",
+        "b": "diagnostic_target",
+        "distance_m": 0.06586308158444215
+      },
+      "Grasp_base_self": {
+        "a": "Grasp_base",
+        "b": "base_link",
+        "distance_m": 0.20772560017032454
+      },
+      "Link7_world": {
+        "a": "Link7",
+        "b": "carton_work_support",
+        "distance_m": 0.025084776730893862
+      },
+      "Link7_self": {
+        "a": "Link7",
+        "b": "base_link",
+        "distance_m": 0.20789704441777423
+      },
+      "Link8_world": {
+        "a": "Link8",
+        "b": "diagnostic_target",
+        "distance_m": 0.011522588152905872
+      },
+      "Link8_self": {
+        "a": "Link8",
+        "b": "base_link",
+        "distance_m": 0.2660991104017661
+      }
+    },
+    "all_readonly_pairs": {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/plans/fcl_batch02/endpoint_B-OP-compromise-925-1_result.json",
+      "sha256": "4647859507eff90a9420942d8759b9b2d6be2e4ea532a402a22581f057fe039b"
+    }
+  },
+  "A-J10-J33-ROOT5": {
+    "valid": true,
+    "arm_rad": [
+      -1.8620476160152943,
+      -0.7316968510956436,
+      1.199646004213198,
+      0.0052395520586876335,
+      -1.1056196132572627,
+      1.0112842983012489
+    ],
+    "finger_positions_m": [
+      -0.02499954624715729,
+      0.02500044422391421
+    ],
+    "finger_ctrl_m": [
+      -0.025,
+      0.025
+    ],
+    "mechanical_limits": true,
+    "world_min_m": 0.009577879994244575,
+    "self_min_m": 0.19537751084047475,
+    "closest_world_pair": [
+      "Link7",
+      "diagnostic_target"
+    ],
+    "endpoint_contacts": [],
+    "dedicated_mesh_distances": {
+      "Grasp_base_world": {
+        "a": "Grasp_base",
+        "b": "diagnostic_target",
+        "distance_m": 0.05710687059782467
+      },
+      "Grasp_base_self": {
+        "a": "Grasp_base",
+        "b": "Link2",
+        "distance_m": 0.22181773377058892
+      },
+      "Link7_world": {
+        "a": "Link7",
+        "b": "diagnostic_target",
+        "distance_m": 0.009577879994244575
+      },
+      "Link7_self": {
+        "a": "Link7",
+        "b": "base_link",
+        "distance_m": 0.23944743182504277
+      },
+      "Link8_world": {
+        "a": "Link8",
+        "b": "carton_work_support",
+        "distance_m": 0.01345112518590199
+      },
+      "Link8_self": {
+        "a": "Link8",
+        "b": "Link2",
+        "distance_m": 0.2963239087580247
+      }
+    },
+    "all_readonly_pairs": {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/plans/fcl_batch02/endpoint_A-J10-J33-ROOT5_result.json",
+      "sha256": "a9d1ffdc2bb3a7fdabf43c54ddda8999f517d2e2a0c32ea9e8a2cde3e83f0fd6"
+    }
+  },
+  "A-J10-J36-ROOT5": {
+    "valid": false,
+    "arm_rad": [
+      -1.8620476160152943,
+      -0.7316968510956436,
+      1.074646004213198,
+      0.0052395520586876335,
+      -1.0445317786882247,
+      1.0112842983012489
+    ],
+    "finger_positions_m": [
+      -0.02499954624715729,
+      0.02500044422391421
+    ],
+    "finger_ctrl_m": [
+      -0.025,
+      0.025
+    ],
+    "mechanical_limits": true,
+    "world_min_m": -1.0,
+    "self_min_m": 0.195463912341224,
+    "closest_world_pair": [
+      "Link7",
+      "carton_work_support"
+    ],
+    "endpoint_contacts": [
+      {
+        "a": "Link7",
+        "b": "carton_work_support",
+        "penetration_m": "0.0079531090594308629"
+      },
+      {
+        "a": "Link8",
+        "b": "carton_work_support",
+        "penetration_m": "0.0092414086513910535"
+      },
+      {
+        "a": "Link8",
+        "b": "diagnostic_target",
+        "penetration_m": "0.01718922626872095"
+      }
+    ],
+    "dedicated_mesh_distances": {
+      "Grasp_base_world": {
+        "a": "Grasp_base",
+        "b": "diagnostic_target",
+        "distance_m": 0.03153106455038503
+      },
+      "Grasp_base_self": {
+        "a": "Grasp_base",
+        "b": "base_link",
+        "distance_m": 0.21446666188727923
+      },
+      "Link7_world": {
+        "a": "Link7",
+        "b": "carton_work_support",
+        "distance_m": -1.0
+      },
+      "Link7_self": {
+        "a": "Link7",
+        "b": "base_link",
+        "distance_m": 0.21540579010430203
+      },
+      "Link8_self": {
+        "a": "Link8",
+        "b": "base_link",
+        "distance_m": 0.27413569646751457
+      }
+    },
+    "all_readonly_pairs": {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/plans/fcl_batch02/endpoint_A-J10-J36-ROOT5_result.json",
+      "sha256": "f2638474ab19132473d1962da49256c7d24627c693ba4eab55f31153fe9744eb"
+    }
+  },
+  "A-J11-J33-ROOT5": {
+    "valid": false,
+    "arm_rad": [
+      -1.8370476160152944,
+      -0.7316968510956436,
+      1.199646004213198,
+      0.0052395520586876335,
+      -1.1794479996702527,
+      1.0112842983012489
+    ],
+    "finger_positions_m": [
+      -0.02499954624715729,
+      0.02500044422391421
+    ],
+    "finger_ctrl_m": [
+      -0.025,
+      0.025
+    ],
+    "mechanical_limits": true,
+    "world_min_m": -1.0,
+    "self_min_m": 0.19537600621090515,
+    "closest_world_pair": [
+      "Link8",
+      "diagnostic_target"
+    ],
+    "endpoint_contacts": [
+      {
+        "a": "Link8",
+        "b": "diagnostic_target",
+        "penetration_m": "2.7246019196163423e-05"
+      }
+    ],
+    "dedicated_mesh_distances": {
+      "Grasp_base_world": {
+        "a": "Grasp_base",
+        "b": "diagnostic_target",
+        "distance_m": 0.05540509250187791
+      },
+      "Grasp_base_self": {
+        "a": "Grasp_base",
+        "b": "Link2",
+        "distance_m": 0.21701151286501458
+      },
+      "Link7_world": {
+        "a": "Link7",
+        "b": "carton_work_support",
+        "distance_m": 0.016027618300295508
+      },
+      "Link7_self": {
+        "a": "Link7",
+        "b": "base_link",
+        "distance_m": 0.23198633024776733
+      },
+      "Link8_world": {
+        "a": "Link8",
+        "b": "diagnostic_target",
+        "distance_m": -1.0
+      },
+      "Link8_self": {
+        "a": "Link8",
+        "b": "base_link",
+        "distance_m": 0.2897492081830637
+      }
+    },
+    "all_readonly_pairs": {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/plans/fcl_batch02/endpoint_A-J11-J33-ROOT5_result.json",
+      "sha256": "762b3b581f36c040101d2988285e09bf530c9679de124261e307bffef27324bc"
+    }
+  },
+  "A-J12-J32-ROOT5": {
+    "valid": false,
+    "arm_rad": [
+      -1.8870476160152942,
+      -0.7316968510956436,
+      1.124646004213198,
+      0.0052395520586876335,
+      -0.991560971879908,
+      1.0112842983012489
+    ],
+    "finger_positions_m": [
+      -0.02499954624715729,
+      0.02500044422391421
+    ],
+    "finger_ctrl_m": [
+      -0.025,
+      0.025
+    ],
+    "mechanical_limits": true,
+    "world_min_m": -1.0,
+    "self_min_m": 0.19541932411221913,
+    "closest_world_pair": [
+      "Link7",
+      "carton_work_support"
+    ],
+    "endpoint_contacts": [
+      {
+        "a": "Link7",
+        "b": "carton_work_support",
+        "penetration_m": "0.00067982676992341259"
+      }
+    ],
+    "dedicated_mesh_distances": {
+      "Grasp_base_world": {
+        "a": "Grasp_base",
+        "b": "diagnostic_target",
+        "distance_m": 0.042607176697638686
+      },
+      "Grasp_base_self": {
+        "a": "Grasp_base",
+        "b": "Link2",
+        "distance_m": 0.22894786806639644
+      },
+      "Link7_world": {
+        "a": "Link7",
+        "b": "carton_work_support",
+        "distance_m": -1.0
+      },
+      "Link7_self": {
+        "a": "Link7",
+        "b": "base_link",
+        "distance_m": 0.23303258706073252
+      },
+      "Link8_self": {
+        "a": "Link8",
+        "b": "base_link",
+        "distance_m": 0.29317244811347987
+      }
+    },
+    "all_readonly_pairs": {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/plans/fcl_batch02/endpoint_A-J12-J32-ROOT5_result.json",
+      "sha256": "35c50a66fd805f7170e290310e4c0c37e172a08600e1b9acf67ecaa88914786e"
+    }
+  },
+  "A-J14-J35-ROOT5": {
+    "valid": true,
+    "arm_rad": [
+      -1.9120476160152944,
+      -0.7316968510956436,
+      1.224646004213198,
+      0.0052395520586876335,
+      -0.9956391156352145,
+      1.0112842983012489
+    ],
+    "finger_positions_m": [
+      -0.02499954624715729,
+      0.02500044422391421
+    ],
+    "finger_ctrl_m": [
+      -0.025,
+      0.025
+    ],
+    "mechanical_limits": true,
+    "world_min_m": 0.005207208117429357,
+    "self_min_m": 0.195444523015894,
+    "closest_world_pair": [
+      "Link7",
+      "diagnostic_target"
+    ],
+    "endpoint_contacts": [],
+    "dedicated_mesh_distances": {
+      "Grasp_base_world": {
+        "a": "Grasp_base",
+        "b": "diagnostic_target",
+        "distance_m": 0.05882893284780494
+      },
+      "Grasp_base_self": {
+        "a": "Grasp_base",
+        "b": "Link2",
+        "distance_m": 0.22868591352417286
+      },
+      "Link7_world": {
+        "a": "Link7",
+        "b": "diagnostic_target",
+        "distance_m": 0.005207208117429357
+      },
+      "Link7_self": {
+        "a": "Link7",
+        "b": "base_link",
+        "distance_m": 0.2562388004911078
+      },
+      "Link8_world": {
+        "a": "Link8",
+        "b": "carton_work_support",
+        "distance_m": 0.02292623427494898
+      },
+      "Link8_self": {
+        "a": "Link8",
+        "b": "Link2",
+        "distance_m": 0.3043531149076158
+      }
+    },
+    "all_readonly_pairs": {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/plans/fcl_batch02/endpoint_A-J14-J35-ROOT5_result.json",
+      "sha256": "67cf498527c75a08debb079a501a5fdabe5a7640f0b6504f6ab826fdd83df008"
+    }
+  },
+  "B-OP-compromise-900-1": {
+    "valid": true,
+    "arm_rad": [
+      -1.8750621298992314,
+      -0.6707584913142426,
+      1.1179328593294944,
+      0.17764139163107853,
+      -1.222523710385687,
+      0.9286125231946044
+    ],
+    "finger_positions_m": [
+      -0.02499954624715729,
+      0.02500044422391421
+    ],
+    "finger_ctrl_m": [
+      -0.025,
+      0.025
+    ],
+    "mechanical_limits": true,
+    "world_min_m": 0.010210528241754602,
+    "self_min_m": 0.19539194410014868,
+    "closest_world_pair": [
+      "Link8",
+      "diagnostic_target"
+    ],
+    "endpoint_contacts": [],
+    "dedicated_mesh_distances": {
+      "Grasp_base_world": {
+        "a": "Grasp_base",
+        "b": "diagnostic_target",
+        "distance_m": 0.06480468011430958
+      },
+      "Grasp_base_self": {
+        "a": "Grasp_base",
+        "b": "base_link",
+        "distance_m": 0.20815422075888326
+      },
+      "Link7_world": {
+        "a": "Link7",
+        "b": "carton_work_support",
+        "distance_m": 0.023954591333766637
+      },
+      "Link7_self": {
+        "a": "Link7",
+        "b": "base_link",
+        "distance_m": 0.20838770356567002
+      },
+      "Link8_world": {
+        "a": "Link8",
+        "b": "diagnostic_target",
+        "distance_m": 0.010210528241754602
+      },
+      "Link8_self": {
+        "a": "Link8",
+        "b": "base_link",
+        "distance_m": 0.26692801892729834
+      }
+    },
+    "all_readonly_pairs": {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/plans/fcl_batch02/endpoint_B-OP-compromise-900-1_result.json",
+      "sha256": "d1ce065f99a05a24ef791668113813ef2f85a8459a20ef46e996ce99f16e0dc0"
+    }
+  }
+}

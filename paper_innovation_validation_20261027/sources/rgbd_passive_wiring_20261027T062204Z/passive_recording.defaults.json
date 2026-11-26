@@ -1,0 +1,8 @@
+{
+  "enabled": false,
+  "adapter_root": "/home/zhuyupei/alicia_wa_full/tools/experiments/rgbd_passive_wiring_20261027T062204Z",
+  "source_kind": "live_observer",
+  "control_directory": "/home/zhuyupei/alicia_wa_full/picture/rgbd_recorder_control",
+  "output_root": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions",
+  "note": "Candidate only. Not deployed or loaded into running nodes. Enabling requires a separately authorized candidate deployment; a capture request never enables or configures a device."
+}

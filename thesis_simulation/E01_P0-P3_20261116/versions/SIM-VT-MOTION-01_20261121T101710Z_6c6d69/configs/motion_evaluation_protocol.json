@@ -1,0 +1,48 @@
+{
+  "status": "FROZEN_BEFORE_CANDIDATE_SCORING",
+  "development_scope": "seen archived exposure groups only",
+  "task_attachment_sha256": "1ec57ad725b3ce796085c8db5bfd3b2e909c37e1f79c5eaffc325a367fa9eb93",
+  "parent_identity_file": "audit/motion_parent_sources.json",
+  "base_main_denominators": {
+    "good": 964,
+    "bad": 49,
+    "candidate_missing": 0
+  },
+  "legacy_recursive_denominators_context_only": {
+    "good": 799,
+    "bad": 214
+  },
+  "iou_min": 0.5,
+  "exposure_windows": {
+    "good_late_control": [
+      940,
+      963
+    ],
+    "remaining_bad": [
+      964,
+      1012
+    ],
+    "contact": [
+      1000,
+      1012
+    ]
+  },
+  "universe": "published CONTACT 1013 plus native and detector-suppressed N1..N3 and two archived TRACK views",
+  "analysis": {
+    "per_candidate": "truth-visible pixels, TP FP FN IoU precision recall area",
+    "fixed_randomness": "same frozen pre-fit pool and original paired fixed seed, unbiased single fit per arm",
+    "absent_candidate": "separate transition, never counted as fix",
+    "intervals": "current observation must be available and fresh; close at next delivery, .20s visual expiry, or terminal; tactile .040s",
+    "geometric_accuracy": "requires correspondence of the same physical surface point with documented observability; otherwise unavailable",
+    "isolate_supervision": "baseline/algorithm logs sealed by SHA-256 prior to offline scoring"
+  },
+  "zero_actions": [
+    "MuJoCo mj_step",
+    "physical trials",
+    "render",
+    "YOLO inference",
+    "planning",
+    "training",
+    "hardware"
+  ]
+}

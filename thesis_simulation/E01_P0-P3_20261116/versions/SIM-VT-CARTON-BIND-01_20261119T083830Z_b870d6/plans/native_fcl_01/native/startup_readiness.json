@@ -1,0 +1,57 @@
+{
+  "hardware_connected": false,
+  "initialized_before_live_sensor_graph": true,
+  "model_startup_timeout_sec": 45.0,
+  "original_pipe_timeout_sec": 8.0,
+  "process_after": {
+    "rss_bytes": 282931200,
+    "state": "S",
+    "system_cpu_sec": 0.14,
+    "user_cpu_sec": 1.25
+  },
+  "process_before": {
+    "rss_bytes": 417792,
+    "state": "D",
+    "system_cpu_sec": 0.0,
+    "user_cpu_sec": 0.0
+  },
+  "response": {
+    "hardware_connected": false,
+    "neutral_fcl": {
+      "hardware_connected": false,
+      "ros_connections": 0,
+      "schema": 1,
+      "seed": 20261119,
+      "start_valid": true,
+      "tool0_transform": [
+        -0.8103153769159122,
+        0.011769807708681173,
+        0.5858758072835275,
+        0.28947967946053194,
+        0.014588571932958433,
+        0.9998935770623036,
+        9.010277040839803e-05,
+        -9.12363583000272e-05,
+        -0.5858123961667084,
+        0.008620103018700089,
+        -0.8104008454594351,
+        0.06201614113710075,
+        0,
+        0,
+        0,
+        1
+      ],
+      "valid": true,
+      "validity_checks": 2,
+      "wall_sec": 0.928454147
+    },
+    "phase": "model_ready",
+    "ros_connections": 0,
+    "schema": 1,
+    "startup_wall_sec": 1.338174746
+  },
+  "schema": 1,
+  "scope": "model/FCL initialization only; no motion or planning authority",
+  "status": "MODEL_READY",
+  "wall_sec": 1.5751438309998775
+}

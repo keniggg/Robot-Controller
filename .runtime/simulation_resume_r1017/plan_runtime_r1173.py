@@ -1,0 +1,14 @@
+import json,sys,time
+from pathlib import Path
+W=Path.cwd();sys.path.insert(0,str(W))
+from simulation_validation.evidence import reference,write_new
+from simulation_validation.isolation import _storage
+C=Path(Path('/tmp/simulation_current_campaign_path').read_text().strip());out=C/'runtime_plan_r1173';s,b=_storage(out,'ssd')
+assert json.loads((C/'main_motion_speed_r1171/results.json').read_bytes())['accepted']
+assert json.loads((C/'simulation_speed_requalification_r1166/results.json').read_bytes())['accepted']
+assert json.loads((C/'logic_speed_checks_r1165/results.json').read_bytes())['all_passed']
+assert json.loads((C/'main_motion_checks_r1167b/results.json').read_bytes())['all_passed']
+manifest=C/'source_manifest_r1170.json'
+for p,h in json.loads(manifest.read_bytes())['canonical_source_sha256'].items():assert reference(p)['sha256']==h,p
+out.mkdir();d=dict(schema=1,created_utc_ns=time.time_ns(),authorization=reference(C/'simulation_speed_plan_r1164/authorization.json'),previous_run=reference(C/'runtime_review_r1157/results.json'),source_manifest=reference(manifest),speed_plan=reference(C/'simulation_speed_plan_r1164/criteria.json'),parameter_record=reference(C/'simulation_speed_parameters_r1165/derived_parameters.json'),speed_component=reference(C/'main_motion_speed_r1171/results.json'),qualification=reference(C/'simulation_speed_requalification_r1166/results.json'),logic_checks=reference(C/'logic_speed_checks_r1165/results.json'),worker_component_checks=reference(C/'main_motion_checks_r1167b/results.json'),tolerance_plan=reference(C/'contract_diagnostic_r1161/criteria.json'),sealing_clock_plan=reference(C/'sealing_clock_plan_r1162/criteria.json'),maximum_complete_task_entries=1,automatic_retry=False,no_scene_search=True,stop_on_first_failure=True,purpose='actual unknown-object supplemental-view to bilateral loaded closure under separately authorized higher simulation main-arm limits',main_motion_speed_policy='arm_main_speed_4x_v1',factors=['four explicit main-motion speed parameters qualified on recorded path','isolated descent producer tolerance intersection .09 maximum, stricter than configured .12','record sealing clock sampled after progress read'],physical_model_unchanged=True,each_step_checks_unchanged=True,scene_seed_initial_state_noise_unchanged=True,production_source_read_only=True,hardware_connected=False,lift_tested=False,task_clock='physics',simulated_horizon_sec=360,outer_wall_sec=1700,closing_reserve_sec=60,render_policy_retained='source_time_functional_4s_v1',render_history=reference(C/'render_activation_r1151/results.json'),original_limit_success_claimed=False,real_time_performance_accepted=False,launch_helper=reference(W/'.runtime/simulation_resume_r1017/launch_r1174.py'),review_helper=reference(W/'.runtime/simulation_resume_r1017/review_r1178.py'),storage_binding=b)
+write_new(out/'criteria.json',d);s.validate(out,expected=b);print(str(out))

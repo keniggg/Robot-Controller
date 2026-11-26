@@ -1,0 +1,1 @@
+Original1390 plan preserved unused. New1406 plan binds corrected read-only reviewer proof-inventory schema and fresh helpers. No physical task/data activation started. Algorithm/model/limits/acceptance predicates unchanged. Root original preparation failed once reading an absent optional review_error field; get(None) reading follows the retained original review contract.

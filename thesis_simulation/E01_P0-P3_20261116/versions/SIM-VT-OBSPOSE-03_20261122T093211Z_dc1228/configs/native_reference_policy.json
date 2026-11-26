@@ -1,0 +1,33 @@
+{
+  "discrete_limits": [
+    0.08,
+    0.08,
+    0.04,
+    0.04,
+    0.08,
+    0.04
+  ],
+  "initial_observe_s": 0.2,
+  "temporal_bridge_s": 0.5,
+  "steps_ceiling": 52000,
+  "boundary_observe_s": 1.334,
+  "terminal_hold_s": 1.332,
+  "terminal_written_rows": 667,
+  "includes_terminal_sample": true,
+  "hold_A_steps": 667,
+  "hold_B_steps": 667,
+  "native_reference_exposure_offsets": [
+    500,
+    534,
+    567,
+    600,
+    634
+  ],
+  "max_parallel_fcl": 6,
+  "batch_size": 800,
+  "continuous_bound": "Per-segment exact linear-geodesic equivalence plus FCL lower bound; maximum polynomial derivative with 32 subdivisions supplies per-2ms interval displacement bound.",
+  "original_source_sha256": "348ef91b1af37061865edb2a5f77ccad6943ac12264fae13a21bdb460be33248",
+  "original_source_path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877/source_snapshot/native/plan_quality_trajectory.py",
+  "original_protocol_sha256": "06aea5327f6cde4a04a50e55a728c20298543c4e7575bfa8fa0737431acf50b9",
+  "original_protocol_path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877/configs/approach/independent_candidate_protocol.json"
+}

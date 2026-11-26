@@ -1,0 +1,24 @@
+{
+  "config_sha256": "f1117ce20c279e3f8ff74fc6bd887afd6811f01faa2e20590d850aa57e6af077",
+  "split_sha256": "95acf17a427276e8e781b44d7c45586db6b883286d0752791ce571d90d4c5c23",
+  "selected": {
+    "R0_instant": {
+      "threshold_left_right_relative": [
+        0.0,
+        0.0
+      ],
+      "release_to_entry_ratio": 1.0,
+      "audit_hold_ticks": 0,
+      "validation_macro_f1": 1.0
+    },
+    "R0_quality": {
+      "threshold_left_right_relative": [
+        0.0,
+        0.0
+      ],
+      "release_to_entry_ratio": 0.5,
+      "audit_hold_ticks": 2,
+      "validation_macro_f1": 1.0
+    }
+  }
+}

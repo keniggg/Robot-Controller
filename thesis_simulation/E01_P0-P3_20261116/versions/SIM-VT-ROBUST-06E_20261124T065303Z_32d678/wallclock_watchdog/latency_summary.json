@@ -1,0 +1,23 @@
+{
+  "source": "e31cf80ca31551952b93187a2a944240cec5a523c8d6931a82e0a01eac83c07f",
+  "count": 32,
+  "method": "nearest rank",
+  "statistics": {
+    "freeze_us": {
+      "0.5": 180.272,
+      "0.95": 324.3,
+      "1.0": 324.504
+    },
+    "fsync_after_freeze_us": {
+      "0.5": 805.839,
+      "0.95": 4832.267,
+      "1.0": 4938.961
+    },
+    "durable_ack_us": {
+      "0.5": 1104.113,
+      "0.95": 5282.184,
+      "1.0": 5391.676
+    }
+  },
+  "worst_wall_bound_ns": null
+}

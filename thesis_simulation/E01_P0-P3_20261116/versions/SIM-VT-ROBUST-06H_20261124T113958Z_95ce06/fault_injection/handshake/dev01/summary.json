@@ -1,0 +1,1 @@
+{"actual_mj_step_calls":0,"passed":2,"rows":[{"case":"normal","expected":"COMPLETE","observed":"COMPLETE","passed":true},{"case":"crash_after_reserve","expected":"CRASH","observed":"CRASH","passed":true}],"software_only":true,"total":2}

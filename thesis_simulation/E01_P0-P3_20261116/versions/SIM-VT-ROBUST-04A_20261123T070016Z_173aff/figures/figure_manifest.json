@@ -1,0 +1,108 @@
+[
+  {
+    "figure": "F01_state",
+    "script": "source_snapshot/plot_evidence.py",
+    "data": "figures/numerical_sources/F01_state.json",
+    "input_files_sha256": {
+      "restored_state/state_vectors.npz": "4443c4e82107f232a64b4ad96d2deec802877fa33d5e1469cfa37525ae7f9e81",
+      "state_readback/13_groups.csv": "431120c133fab28e6001c22523593b4c179ca6d0d91defef24d3cfb967cdeeed"
+    },
+    "outputs_sha256": {
+      "figures/thesis_png/F01_state.png": "b2fa84324f86c8de0e6815878238f32496551aeccfb555411b6f2b8305e29dc9",
+      "figures/thesis_pdf/F01_state.pdf": "f73795ec2fb8cfc596c431b81df9e582832aaf7b2432180bad3d68a53484b3ba",
+      "figures/numerical_sources/F01_state.json": "405a9e84ac6b410d445b3b3a59c432f23d41f291fe9ddf054eb8415006e162a9",
+      "source_snapshot/plot_evidence.py": "dcce4f5d9263a25776e1e1c171fd6ac6e6ff3c52204810f3e7c3f055bff13c29"
+    }
+  },
+  {
+    "figure": "F02_ctrl_time",
+    "script": "source_snapshot/plot_evidence.py",
+    "data": "figures/numerical_sources/F02_ctrl_time.json",
+    "input_files_sha256": {
+      "restored_state/state_vectors.npz": "4443c4e82107f232a64b4ad96d2deec802877fa33d5e1469cfa37525ae7f9e81",
+      "state_readback/CTRL.csv": "9ee9f624fffb4b9428f877070fbf5495f56b5fd47cc32acd5b267cdad72510e5",
+      "results/zero_motion.json": "f77e94a4a13f259631845d0c59e791b8cb6452b2b1ba80352f6b08fcda9b7673"
+    },
+    "outputs_sha256": {
+      "figures/thesis_png/F02_ctrl_time.png": "2d040c267fa74665e77cdfd73e0aa978b8f7b9c12e38bbfe6d7a1425fa11532d",
+      "figures/thesis_pdf/F02_ctrl_time.pdf": "c847e867e55e60a8abdedd778211216ed93cbc63fa0b4eac089811efcf9e3e3a",
+      "figures/numerical_sources/F02_ctrl_time.json": "49b4350f36551866530f544d9ed5e243d90dbf815e0c4d26e256941357adb780",
+      "source_snapshot/plot_evidence.py": "dcce4f5d9263a25776e1e1c171fd6ac6e6ff3c52204810f3e7c3f055bff13c29"
+    }
+  },
+  {
+    "figure": "F03_static_distances",
+    "script": "source_snapshot/plot_evidence.py",
+    "data": "figures/numerical_sources/F03_static_distances.json",
+    "input_files_sha256": {
+      "source_fcl/isolated/source_actual_receipt.json": "d6e095d3d1eb6bc36a5fdd55e0b79d7e0fbac5e9c44a5e8d0930805b83e5c847",
+      "source_fcl/isolated/A_N_receipt.json": "222f2e0ab7a95cda795ae9f3b15fbcde82c9cf28b890b784af79bc008dbb7dc1",
+      "source_fcl/isolated/A_S_receipt.json": "6057b0552605a66ab2be533e4ac2f8004df3af55e4795425a7d0fe5ae7326d0b",
+      "source_fcl/isolated/W_N_receipt.json": "36b755c38648fbe94b2eee17402b0169b96bb0e45ae94e23f410d7edf099acf7",
+      "source_fcl/isolated/W_S_receipt.json": "c912223258d61f59a685f39471df6b48ce38f0e1ab1042a9db4444cbfa4170e6",
+      "source_fcl/isolated/B_N_receipt.json": "6e2345de0e4933ab3da34807ded09effcee245ad76b4771eb1470a02639653eb",
+      "source_fcl/isolated/B_S_receipt.json": "4ae6e6b9213a53c279b9612b783b84a7e04b40256457fb08e1c6c6ef42753bd8"
+    },
+    "outputs_sha256": {
+      "figures/thesis_png/F03_static_distances.png": "e3f04519280536b7381bcdd6ba835cb42a711f1959210eafa56e16aa07f4dcb7",
+      "figures/thesis_pdf/F03_static_distances.pdf": "34aebf5412fb9b347e64a19dbbadbe8d3807c95dc5e6e823dd3e61f95ab797a9",
+      "figures/numerical_sources/F03_static_distances.json": "68551b934336e437b49b70f91a840fddaa039761eb862cb4760a9c3d7386087a",
+      "source_snapshot/plot_evidence.py": "dcce4f5d9263a25776e1e1c171fd6ac6e6ff3c52204810f3e7c3f055bff13c29"
+    }
+  },
+  {
+    "figure": "F04_NS",
+    "script": "source_snapshot/plot_evidence.py",
+    "data": "figures/numerical_sources/F04_NS.json",
+    "input_files_sha256": {
+      "source_fcl/isolated/A_N_receipt.json": "222f2e0ab7a95cda795ae9f3b15fbcde82c9cf28b890b784af79bc008dbb7dc1",
+      "source_fcl/isolated/A_S_receipt.json": "6057b0552605a66ab2be533e4ac2f8004df3af55e4795425a7d0fe5ae7326d0b",
+      "source_fcl/isolated/W_N_receipt.json": "36b755c38648fbe94b2eee17402b0169b96bb0e45ae94e23f410d7edf099acf7",
+      "source_fcl/isolated/W_S_receipt.json": "c912223258d61f59a685f39471df6b48ce38f0e1ab1042a9db4444cbfa4170e6",
+      "source_fcl/isolated/B_N_receipt.json": "6e2345de0e4933ab3da34807ded09effcee245ad76b4771eb1470a02639653eb",
+      "source_fcl/isolated/B_S_receipt.json": "4ae6e6b9213a53c279b9612b783b84a7e04b40256457fb08e1c6c6ef42753bd8"
+    },
+    "outputs_sha256": {
+      "figures/thesis_png/F04_NS.png": "cf5dd150dfdc20e9d898270e928a59ea8cd82a43953d3d6de2af81e1127f4627",
+      "figures/thesis_pdf/F04_NS.pdf": "6891b18082042d602383194e7bd41cae70634eb8d36f675fbdd90fe0777a5881",
+      "figures/numerical_sources/F04_NS.json": "48d045b4da3b65d1d824472fad15aefcf6f78245a6ab3cae625d68879c61efa4",
+      "source_snapshot/plot_evidence.py": "dcce4f5d9263a25776e1e1c171fd6ac6e6ff3c52204810f3e7c3f055bff13c29"
+    }
+  },
+  {
+    "figure": "F05_pairs",
+    "script": "source_snapshot/plot_evidence.py",
+    "data": "figures/numerical_sources/F05_pairs.json",
+    "input_files_sha256": {
+      "source_fcl/isolated/source_actual_pairs.csv": "a6905094ae3cb1941700fd009c772bd751d93e9afd4c34fedc70f9e058c839c7",
+      "source_fcl/isolated/A_N_pairs.csv": "f57d01530bbf0c51d5489e6d54587ed317926200fb13c6b93d323b537d25fca4",
+      "source_fcl/isolated/A_S_pairs.csv": "f69c52a1fa07c78e2257654191c6d6096a3e2d41ff93ecc95a0a8de3f39f6d42",
+      "source_fcl/isolated/W_N_pairs.csv": "3366c752f670747f276db1dbb81085bafebf35138f0af55d1f616d5c8bb2b436",
+      "source_fcl/isolated/W_S_pairs.csv": "3835fe8d9b0cf43688890ada527747087f75709fc264d5bbceac44cd87f63799",
+      "source_fcl/isolated/B_N_pairs.csv": "6d21e60d4008a23d8d277d589f5f8955719945f22cd4420728b8f98c7604aa52",
+      "source_fcl/isolated/B_S_pairs.csv": "188d3885b10e4476efff21c91fc5932d7f8d071a5e533227971208327f6f46d1"
+    },
+    "outputs_sha256": {
+      "figures/thesis_png/F05_pairs.png": "08044a89c529bca87d4b6ff1dca439cba4a1da756018e94a2da054ac4be53f19",
+      "figures/thesis_pdf/F05_pairs.pdf": "cb86e27271ebe452ed227ad8d060ef2920b10fb533a29096d7bb4576b1f66327",
+      "figures/numerical_sources/F05_pairs.json": "9dec868cbf9893313931488b66ed4224f5fdc2eb26a022af29e25e7936903db5",
+      "source_snapshot/plot_evidence.py": "dcce4f5d9263a25776e1e1c171fd6ac6e6ff3c52204810f3e7c3f055bff13c29"
+    }
+  },
+  {
+    "figure": "F06_sensitivity",
+    "script": "source_snapshot/plot_evidence.py",
+    "data": "figures/numerical_sources/F06_sensitivity.json",
+    "input_files_sha256": {
+      "finger_comparison/sensitivity_mesh_geometry.csv": "ff762c1bd2500f12c152bc6fc2e8e652cfcb9bfc8a48ca30d189ac4e5be1b3a9",
+      "finger_comparison/sensitivity_axes.csv": "1e539c41ca7157e504f663273a1709a87b53222bd0ea8fd39fe23b739909289a",
+      "finger_comparison/sensitivity_03a_archived_FCL_summary.csv": "41e949eb69c4f662c6e5cf5c9fe00d14ebdde8ae96483624e3e96191ceec62e5"
+    },
+    "outputs_sha256": {
+      "figures/thesis_png/F06_sensitivity.png": "0c5d94fd17cb6e317f54fbea3278f9bc04a4b0887bd617f8c13248911dcdd7f2",
+      "figures/thesis_pdf/F06_sensitivity.pdf": "8f49e09a5e9570c13fa54603f6330e41b99fa2d41b2b88e54aeb7eeffe8d3daf",
+      "figures/numerical_sources/F06_sensitivity.json": "2a8e14426730a6e262db74d675465b7e8680fd6f8cb8a02fd855a7d9e8a87afc",
+      "source_snapshot/plot_evidence.py": "dcce4f5d9263a25776e1e1c171fd6ac6e6ff3c52204810f3e7c3f055bff13c29"
+    }
+  }
+]

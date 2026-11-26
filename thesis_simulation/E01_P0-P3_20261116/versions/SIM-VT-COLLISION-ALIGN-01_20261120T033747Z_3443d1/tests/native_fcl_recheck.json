@@ -1,0 +1,80 @@
+{
+  "status": "PASS",
+  "native_scope": "native triangle mesh, same physical state",
+  "fcl_invocations": 1,
+  "native_collision_count": 0,
+  "native_contacts": 0,
+  "world_world_queried": false,
+  "temporary_fixture_contract": "used once; hash matches atomic marker",
+  "symmetric_allowed_pair_counts": [
+    29,
+    30
+  ],
+  "added_allowed_pairs": [
+    [
+      "base_link",
+      "observed_support"
+    ]
+  ],
+  "exact_loaded_collision_geometry_equal_probe_to_query": true,
+  "exact_states_equal_prequery_captured_query_token_and_source": true,
+  "separate_native_clearance_checks": {
+    "robot_world": {
+      "pair": [
+        "Link8",
+        "carton_work_support"
+      ],
+      "reported_clearance_m": 0.0779029593709689,
+      "fk_triangle_bound_m": 3.697600420968725e-07,
+      "clearance_minus_bound_m": 0.0779025896109268
+    },
+    "self": {
+      "pair": [
+        "Link1",
+        "Link4"
+      ],
+      "reported_clearance_m": 0.11130532058133552,
+      "fk_triangle_bound_m": 7.180480694800958e-07,
+      "clearance_minus_bound_m": 0.11130460253326604
+    }
+  },
+  "motion_authority": false,
+  "inputs": [
+    {
+      "path": "runs/native_probe/native_result.json",
+      "sha256": "4b9bc07e70e69c701869e96174ba41684c190b507eeb0c3654d1c9245e6640da"
+    },
+    {
+      "path": "runs/native_fcl/native_result.json",
+      "sha256": "677d515deb4ec134179a4a557d8b84aad8bcbf4b6d60a7ba83ce137ad6c8753f"
+    },
+    {
+      "path": "configs/one_shot_static_fcl_contract.json",
+      "sha256": "526cc39b51a91221f16886e4dc7c1d5a04f1d2e93d7111d9fa81435795001aba"
+    },
+    {
+      "path": "configs/check_candidate.json",
+      "sha256": "36d45348ce9a3253019740d2a147f7e81b6d61219904bf5c8361e7dc68543040"
+    },
+    {
+      "path": "configs/observed_scene.json",
+      "sha256": "7d286ca9d3b441ad5721fbe745afb85583fe8da47e0bf32cad3245dd93b7e8ee"
+    },
+    {
+      "path": "runs/native_fcl/isolation_result.json",
+      "sha256": "9b51fac53450a854f4872aab2a8c97a398b80c05293c46966e7deaf7fd29e677"
+    },
+    {
+      "path": "evidence/parent/bridge01_restore_identity.json",
+      "sha256": "f61a1752937fb71651da8b536e14f76636de6a586edf3c9315242c12716cdbfe"
+    },
+    {
+      "path": "fk/fk_mesh_crosscheck.json",
+      "sha256": "4f59b67fc335213b064a087225cfe782768b8adb1c7e55b4702cda8bfee1c706"
+    },
+    {
+      "path": "runs/native_fcl/fcl_single_use.lock",
+      "sha256": "87b73090ae0ac6dafa2fc761fd3c20ee6e32d4849ac3d834c9ba6a350adb97fd"
+    }
+  ]
+}

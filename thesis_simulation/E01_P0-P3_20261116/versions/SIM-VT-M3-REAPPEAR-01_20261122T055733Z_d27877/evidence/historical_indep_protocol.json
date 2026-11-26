@@ -1,0 +1,108 @@
+{
+  "status": "CONTACT_PROTOCOL_FROZEN",
+  "task": "SIM-VT-M3-INDEP-01",
+  "version": "SIM-VT-M3-INDEP-01_20261122T042025Z_e2d526",
+  "run_id": "SIM-VT-M3-INDEP-01_20261122T042025Z_e2d526_formal",
+  "policy_sha256": "fe9eada16cdba58ee5297104102b23896a94c4695ac4bf61f28e122effcda95e",
+  "sources": {
+    "native_admission": {
+      "path": "plans/approach/native_admission.json",
+      "sha256": "e37368ae9ecb194a9b73d4011f755e867b7b7cafe2072e3b6b2cdf7fed2b6b77"
+    },
+    "closure_admission": {
+      "path": "plans/approach/closure_admission.json",
+      "sha256": "fd1912835c2643413ebf7b32b2a6b757a728859a3f361f64e8757b1678ab09b6"
+    },
+    "native_isolation": {
+      "path": "plans/approach/isolation_result.json",
+      "sha256": "4c0daab5df9dd07f4f48443cc39a26d142c457988ee2d4863c94451b37d57f04"
+    },
+    "reference_trajectory": {
+      "path": "plans/approach/reference_trajectory.json",
+      "sha256": "581d661ef3ff3faccd4fe78c5db5b1d7a05b8aec880bcf778bbaf117d5452463"
+    },
+    "settling_fixed_fixture": {
+      "path": "audit/init/independent_fixture_rebind/configs/fixed_fixture_contract.json",
+      "sha256": "21c43081da7a59ee4577da8fa3ce843ed0e50cf54125c739bea99c4e93b95dbc"
+    },
+    "contact_regions": {
+      "path": "configs/contact_regions.json",
+      "sha256": "6370751a4e44b12dcaaa742ec420cc8e6531cc28b85a2bc342f7255969ab4543"
+    },
+    "region_validation": {
+      "path": "plans/approach/closure_admission.json",
+      "sha256": "fd1912835c2643413ebf7b32b2a6b757a728859a3f361f64e8757b1678ab09b6"
+    },
+    "contact_limits": {
+      "path": "configs/contact_limits.json",
+      "sha256": "2382047f3e0cbd8ae5a9156822abbb8c78d1332eafe288c93cbbab12bbc76415"
+    },
+    "tactile_protocol": {
+      "path": "configs/tactile_contact_protocol.json",
+      "sha256": "71c1dc41256ea3a3e0ea0b490b441225e0ba563ca327908c9b420eaf4e7d77aa"
+    },
+    "vision_config": {
+      "path": "configs/observation_vision.json",
+      "sha256": "0fd4d5cb46756887a16a7221d19d90e9ed8b0538e4b58c72ec56c270bea120dd"
+    },
+    "m3_online_dependencies": {
+      "path": "configs/m3_online_dependencies.json",
+      "sha256": "1e61a1700c50666e60673e45066d3472fd076002127930db9a481b4385296f12"
+    },
+    "appearance_config": {
+      "path": "configs/appearances/D.json",
+      "sha256": "149dc951c059921aec66a1fc1410a800fc3aefb7bdae0f325200902b2f9ebe25"
+    },
+    "independent_source_contract": {
+      "path": "configs/independent_source_contract.json",
+      "sha256": "69fa481b6849b2bee58d6be2c0218c604770046eb1cd767fa4b9d58430e9199f"
+    },
+    "settling_receipt": {
+      "path": "raw/independent_settled/settling_result.json",
+      "sha256": "227f007c550f23a87f02c93e63149256d82670894c5a855e146a94d07cc9b443"
+    },
+    "camera_selection_receipt": {
+      "path": "audit/init/independent_camera_settled/camera_settled_receipt.json",
+      "sha256": "cdf6ea7222fe1f9531421722b31b501c45ccfaa9128c5cf6f3ba46348f8bc5dd"
+    },
+    "settling_isolation": {
+      "path": "raw/independent_settled/isolation_result.json",
+      "sha256": "4067ea2eb1d17aaca83e5d2729785961e2d799992486f2787442732fb16985d9"
+    },
+    "source_snapshot": {
+      "path": "evidence/observed_start.json",
+      "sha256": "d27866333cd473eee3c3f2f782751512d306d2180fd396556809ab628f5c3777"
+    },
+    "camera_registration": {
+      "path": "configs/independent_camera_registration.json",
+      "sha256": "5c5a3d68d5197ac213541cbd4e0d44255a5a0a8d661c0e7706d93c9b4198a57b"
+    },
+    "initialization_ids": {
+      "path": "results/init/independent_initialization.json",
+      "sha256": "4811bf2547ab5702f1aa1566a8985baf13df21648f5a5c20f29ab1f8429aac70"
+    }
+  },
+  "isolator_wall_limit_s": 1224,
+  "source_snapshot_id": "d27866333cd473eee3c3f2f782751512d306d2180fd396556809ab628f5c3777",
+  "independent_initializations_new": 1,
+  "stage_scope": "observation / original no-contact approach / guarded arrival / bounded closure / original hold reference",
+  "formal_trial_with_steps_max": 1,
+  "diagnostic_iou_min": 0.5,
+  "minimum_consecutive_unique_exposures": 5,
+  "minimum_exposure_span_s": 0.25,
+  "post_stop_target_s": 0.5,
+  "post_stop_cap_s": 1.0,
+  "applies_only_to": "this simulation-derived single carton proxy",
+  "hardware_connected": false,
+  "echo_original_quality_trajectory_acceptance": {
+    "path": "evidence/quality_trajectory_acceptance.json",
+    "sha256": "cdfe4a8a8cf66c1e6bb7e46099fa8e59253a769910736ea7fbdd5617878d8089"
+  },
+  "online_modalities": "lockstep RGB-D with frozen M3/Q1/Q2 and nominal 100 Hz abstract tactile with frozen R0",
+  "parent_contact_trajectory_unchanged": false,
+  "native_requalified_in_this_version": true,
+  "historical_weights_frozen": true,
+  "stimulus_truth_sensors_separated": true,
+  "formal_m0_m6": "HOLD",
+  "new_approach_same_nominal_grasp": true
+}

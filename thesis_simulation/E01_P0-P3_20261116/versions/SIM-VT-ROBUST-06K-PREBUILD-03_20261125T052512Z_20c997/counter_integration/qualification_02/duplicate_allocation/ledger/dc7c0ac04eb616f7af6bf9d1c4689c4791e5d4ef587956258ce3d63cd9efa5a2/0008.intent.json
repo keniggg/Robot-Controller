@@ -1,0 +1,1 @@
+{"headers":{"nonce":"2fe744efa2d249b7a9be6716934083ee","request_id":"06K-ba3d6e-build-01","trial_id":"33c5ffa5-7006-43ed-88cf-bb1ec066f191"},"kind":"FAULT","payload":{"automatic_retry":false,"outcome":"PERMANENTLY_CLOSED","reason":"ALLOC_OVERLAP"},"previous":"69be0b9e0a033a743767a1b7971df603c3a8fce3e5925ca39455931985aa4f51","sequence":8}

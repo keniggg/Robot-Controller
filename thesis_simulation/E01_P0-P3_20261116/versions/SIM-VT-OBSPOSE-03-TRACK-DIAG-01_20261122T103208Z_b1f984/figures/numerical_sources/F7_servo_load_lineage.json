@@ -1,0 +1,28 @@
+{
+  "figure": "F7_servo_load",
+  "title": "Gravity and velocity terms at the stop pose",
+  "script": {
+    "path": "source_snapshot/thesis_figures.py",
+    "sha256": "915b9aea56afa4412cc9266224d6424781458a51aeb9ea342bb330da192fbca0"
+  },
+  "numeric": {
+    "path": "figures/numerical_sources/F7_servo_load.csv",
+    "sha256": "ace081b8fc6c75be8c4d28b178a9d53d5638cdfde95e2d6c441395ff6b9c0ceb"
+  },
+  "sources": [
+    {
+      "path": "tracking/model_force_balance.csv",
+      "sha256": "4968c7ca7f6278f0f829fb0d1c4b240389be1dd43c476f7b471bd7d8a761df81"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "figures/thesis_png/F7_servo_load.png",
+      "sha256": "3ecd93ff2dfa9616d7b276b4245f586214a6807708e515d060222e06f99c4ab3"
+    },
+    {
+      "path": "figures/thesis_pdf/F7_servo_load.pdf",
+      "sha256": "b2ab8c41c584f8f1572bcb94c3d676400330188848ffc15ab1017065139e1cb0"
+    }
+  ]
+}

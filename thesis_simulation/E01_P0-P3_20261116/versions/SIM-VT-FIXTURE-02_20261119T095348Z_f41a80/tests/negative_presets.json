@@ -1,0 +1,2419 @@
+{
+  "schema": 1,
+  "kind": "fixed_fixture_scene_negative_presets",
+  "new_execution_authority": false,
+  "capture_scope": "Pair diagnostic using actual original MoveIt FCL under a private network/mount/pid namespace. No collision exemptions are installed by this probe. Mount pair is preserved in raw evidence.",
+  "physical_mj_steps": 0,
+  "dynamic_trials": 0,
+  "source": {
+    "file": "finite_scene_probe.cpp",
+    "sha256": "4ca9b306736c3c580a9564c58e50aac242a225dbd66885a734f91263f3262a44"
+  },
+  "execution_receipt": {
+    "file": "native_execution.json",
+    "sha256": "3aa53f43de14db688f02123d9f2ade5fa1a061cadf7460b5510fc4fa16b72ada"
+  },
+  "fixed_distinct_world_objects": [
+    {
+      "id": "diagnostic_target",
+      "type": "box",
+      "size": [
+        0.0784,
+        0.02571,
+        0.0125
+      ],
+      "transform": [
+        -0.6879043742922284,
+        -0.7258013308265687,
+        0.0,
+        -0.10774454,
+        0.7258013308265687,
+        -0.6879043742922284,
+        0.0,
+        -0.35981311,
+        0.0,
+        0.0,
+        1.0,
+        0.00625,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "id": "diagnostic_worktop",
+      "type": "box",
+      "size": [
+        0.32,
+        0.26,
+        0.04
+      ],
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        -0.07,
+        0.0,
+        1.0,
+        0.0,
+        -0.32,
+        0.0,
+        0.0,
+        1.0,
+        -0.02,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "id": "diagnostic_mount",
+      "type": "box",
+      "size": [
+        0.1550000011920929,
+        0.1550000011920929,
+        0.04
+      ],
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        -0.02,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ],
+  "cases": {
+    "frozen_state_baseline": {
+      "source_input": {
+        "file": "case_baseline.json",
+        "sha256": "6678eda7a65606b9c98ea56dc1e4ae0dd2e726500eca9a9be6d668a57df1dab7"
+      },
+      "source_result": {
+        "file": "native_baseline.json",
+        "sha256": "106aafd5a6352e4395727ff9fbdb9e654d2b1d08dfcd84e5502b478c7c9e6fe6"
+      },
+      "state_index": 0,
+      "arm_q_rad": [
+        -1.8607186957052828,
+        0.3390097541227267,
+        -0.11351457830353745,
+        -0.010737865515199488,
+        -0.3712233506683252,
+        -0.006135923151542565
+      ],
+      "right_half_opening_m": 0.025,
+      "additional_object": null,
+      "original_bounds_pass": true,
+      "original_collision": true,
+      "original_all_pairs": [
+        [
+          "base_link",
+          "diagnostic_mount"
+        ]
+      ],
+      "required_pairs_in_addition_to_mount": [],
+      "original_all_pair_contacts": [
+        {
+          "first": "base_link",
+          "second": "diagnostic_mount",
+          "depth_m": "1.490116086078077e-10",
+          "fcl_body_name_1": "base_link",
+          "fcl_body_name_2": "diagnostic_mount",
+          "position_in_planning_frame_m": [
+            "-0.070977232928175427",
+            "-0.072045804790497298",
+            "-1.4901160860780749e-10"
+          ],
+          "normal_in_planning_frame": [
+            "4.0745363550156977e-08",
+            "3.4924597328705982e-08",
+            "-0.99999999999999867"
+          ]
+        },
+        {
+          "first": "base_link",
+          "second": "diagnostic_mount",
+          "depth_m": "1.4901160860780762e-10",
+          "fcl_body_name_1": "base_link",
+          "fcl_body_name_2": "diagnostic_mount",
+          "position_in_planning_frame_m": [
+            "-0.06965160819788542",
+            "-0.072484971600743464",
+            "-1.4901160860780751e-10"
+          ],
+          "normal_in_planning_frame": [
+            "3.4924597328705995e-08",
+            "-2.3283064885803996e-08",
+            "-0.99999999999999911"
+          ]
+        },
+        {
+          "first": "base_link",
+          "second": "diagnostic_mount",
+          "depth_m": "1.4901160860780826e-10",
+          "fcl_body_name_1": "base_link",
+          "fcl_body_name_2": "diagnostic_mount",
+          "position_in_planning_frame_m": [
+            "-0.071968864942166977",
+            "-0.071090507986318038",
+            "-1.4901160860780749e-10"
+          ],
+          "normal_in_planning_frame": [
+            "-9.8953025764666561e-08",
+            "-2.9103831107254871e-08",
+            "-0.99999999999999478"
+          ]
+        },
+        {
+          "first": "base_link",
+          "second": "diagnostic_mount",
+          "depth_m": "1.4901160860780759e-10",
+          "fcl_body_name_1": "base_link",
+          "fcl_body_name_2": "diagnostic_mount",
+          "position_in_planning_frame_m": [
+            "-0.072303713797326669",
+            "-0.069918058899260227",
+            "-1.4901160860780754e-10"
+          ],
+          "normal_in_planning_frame": [
+            "-3.4924597328706002e-08",
+            "1.1641532442902001e-08",
+            "-0.99999999999999933"
+          ]
+        },
+        {
+          "first": "base_link",
+          "second": "diagnostic_mount",
+          "depth_m": "1.4901160860780852e-10",
+          "fcl_body_name_1": "base_link",
+          "fcl_body_name_2": "diagnostic_mount",
+          "position_in_planning_frame_m": [
+            "-0.077322489411997347",
+            "-0.067928551888670363",
+            "-1.4901160860780754e-10"
+          ],
+          "normal_in_planning_frame": [
+            "-1.8189894442034263e-10",
+            "-1.1762040493580405e-07",
+            "-0.99999999999999312"
+          ]
+        }
+      ]
+    },
+    "fixed_worktop_vs_link4": {
+      "source_input": {
+        "file": "case_scan.json",
+        "sha256": "eb6d6c26525e1a678cfdb12aa7b1049c8a8b68c409d04c0451f587acf1aed1bd"
+      },
+      "source_result": {
+        "file": "native_scan.json",
+        "sha256": "74d5d92dcfff649d7d9f5b7e2b43cdf88aaa0a5ecdd502b49ed305577f8e8b21"
+      },
+      "state_index": 35,
+      "arm_q_rad": [
+        -1.9472342375823641,
+        -1.5689532589456987,
+        0.9049315781524692,
+        2.5905829413775057,
+        1.0125186443609364,
+        -0.8178971651030551
+      ],
+      "right_half_opening_m": 0.025,
+      "additional_object": null,
+      "original_bounds_pass": true,
+      "original_collision": true,
+      "original_all_pairs": [
+        [
+          "Link4",
+          "diagnostic_worktop"
+        ],
+        [
+          "base_link",
+          "diagnostic_mount"
+        ]
+      ],
+      "required_pairs_in_addition_to_mount": [
+        [
+          "Link4",
+          "diagnostic_worktop"
+        ]
+      ],
+      "original_all_pair_contacts": [
+        {
+          "first": "Link4",
+          "second": "diagnostic_worktop",
+          "depth_m": "0.011279505245255481",
+          "fcl_body_name_1": "Link4",
+          "fcl_body_name_2": "diagnostic_worktop",
+          "position_in_planning_frame_m": [
+            "-0.059894464857313867",
+            "-0.20114430565441044",
+            "-0.0017145085622169956"
+          ],
+          "normal_in_planning_frame": [
+            "1.2303543024328922e-15",
+            "-0.99864674041747048",
+            "-0.052006613555982892"
+          ]
+        },
+        {
+          "first": "Link4",
+          "second": "diagnostic_worktop",
+          "depth_m": "0.013521651894743147",
+          "fcl_body_name_1": "Link4",
+          "fcl_body_name_2": "diagnostic_worktop",
+          "position_in_planning_frame_m": [
+            "-0.060530464794852253",
+            "-0.20338211085055738",
+            "-0.002058786284701132"
+          ],
+          "normal_in_planning_frame": [
+            "-0",
+            "-0.9992152121550516",
+            "-0.039610097171493136"
+          ]
+        },
+        {
+          "first": "Link4",
+          "second": "diagnostic_worktop",
+          "depth_m": "0.014428917305777609",
+          "fcl_body_name_1": "Link4",
+          "fcl_body_name_2": "diagnostic_worktop",
+          "position_in_planning_frame_m": [
+            "-0.061250582881499822",
+            "-0.20430532527837744",
+            "-0.0022008192735965279"
+          ],
+          "normal_in_planning_frame": [
+            "-0",
+            "-0.99895008513775974",
+            "-0.045811869676563657"
+          ]
+        },
+        {
+          "first": "Link4",
+          "second": "diagnostic_worktop",
+          "depth_m": "0.0095751720967974813",
+          "fcl_body_name_1": "Link4",
+          "fcl_body_name_2": "diagnostic_worktop",
+          "position_in_planning_frame_m": [
+            "-0.060040420983122095",
+            "-0.19950413778990028",
+            "-0.0014621750446000448"
+          ],
+          "normal_in_planning_frame": [
+            "-0",
+            "-0.9995492638657304",
+            "-0.030021144306580677"
+          ]
+        },
+        {
+          "first": "Link4",
+          "second": "diagnostic_worktop",
+          "depth_m": "0.01455451912875903",
+          "fcl_body_name_1": "Link4",
+          "fcl_body_name_2": "diagnostic_worktop",
+          "position_in_planning_frame_m": [
+            "-0.061423090373177072",
+            "-0.20445695102908848",
+            "-0.0022241463121674522"
+          ],
+          "normal_in_planning_frame": [
+            "9.5350369772042937e-16",
+            "-0.99881929130240898",
+            "-0.048580071244836626"
+          ]
+        },
+        {
+          "first": "base_link",
+          "second": "diagnostic_mount",
+          "depth_m": "1.490116086078077e-10",
+          "fcl_body_name_1": "base_link",
+          "fcl_body_name_2": "diagnostic_mount",
+          "position_in_planning_frame_m": [
+            "-0.070977232928175427",
+            "-0.072045804790497298",
+            "-1.4901160860780749e-10"
+          ],
+          "normal_in_planning_frame": [
+            "4.0745363550156977e-08",
+            "3.4924597328705982e-08",
+            "-0.99999999999999867"
+          ]
+        },
+        {
+          "first": "base_link",
+          "second": "diagnostic_mount",
+          "depth_m": "1.4901160860780762e-10",
+          "fcl_body_name_1": "base_link",
+          "fcl_body_name_2": "diagnostic_mount",
+          "position_in_planning_frame_m": [
+            "-0.06965160819788542",
+            "-0.072484971600743464",
+            "-1.4901160860780751e-10"
+          ],
+          "normal_in_planning_frame": [
+            "3.4924597328705995e-08",
+            "-2.3283064885803996e-08",
+            "-0.99999999999999911"
+          ]
+        },
+        {
+          "first": "base_link",
+          "second": "diagnostic_mount",
+          "depth_m": "1.4901160860780826e-10",
+          "fcl_body_name_1": "base_link",
+          "fcl_body_name_2": "diagnostic_mount",
+          "position_in_planning_frame_m": [
+            "-0.071968864942166977",
+            "-0.071090507986318038",
+            "-1.4901160860780749e-10"
+          ],
+          "normal_in_planning_frame": [
+            "-9.8953025764666561e-08",
+            "-2.9103831107254871e-08",
+            "-0.99999999999999478"
+          ]
+        },
+        {
+          "first": "base_link",
+          "second": "diagnostic_mount",
+          "depth_m": "1.4901160860780759e-10",
+          "fcl_body_name_1": "base_link",
+          "fcl_body_name_2": "diagnostic_mount",
+          "position_in_planning_frame_m": [
+            "-0.072303713797326669",
+            "-0.069918058899260227",
+            "-1.4901160860780754e-10"
+          ],
+          "normal_in_planning_frame": [
+            "-3.4924597328706002e-08",
+            "1.1641532442902001e-08",
+            "-0.99999999999999933"
+          ]
+        },
+        {
+          "first": "base_link",
+          "second": "diagnostic_mount",
+          "depth_m": "1.4901160860780852e-10",
+          "fcl_body_name_1": "base_link",
+          "fcl_body_name_2": "diagnostic_mount",
+          "position_in_planning_frame_m": [
+            "-0.077322489411997347",
+            "-0.067928551888670363",
+            "-1.4901160860780754e-10"
+          ],
+          "normal_in_planning_frame": [
+            "-1.8189894442034263e-10",
+            "-1.1762040493580405e-07",
+            "-0.99999999999999312"
+          ]
+        }
+      ]
+    },
+    "fixed_worktop_vs_right_finger": {
+      "source_input": {
+        "file": "case_scan.json",
+        "sha256": "eb6d6c26525e1a678cfdb12aa7b1049c8a8b68c409d04c0451f587acf1aed1bd"
+      },
+      "source_result": {
+        "file": "native_scan.json",
+        "sha256": "74d5d92dcfff649d7d9f5b7e2b43cdf88aaa0a5ecdd502b49ed305577f8e8b21"
+      },
+      "state_index": 38,
+      "arm_q_rad": [
+        -0.44254199324205024,
+        -1.2989823817171704,
+        0.7078367224417361,
+        1.4823231839491595,
+        -1.5448392676570049,
+        -3.125916764362252
+      ],
+      "right_half_opening_m": 0.025,
+      "additional_object": null,
+      "original_bounds_pass": true,
+      "original_collision": true,
+      "original_all_pairs": [
+        [
+          "Link8",
+          "diagnostic_worktop"
+        ],
+        [
+          "base_link",
+          "diagnostic_mount"
+        ]
+      ],
+      "required_pairs_in_addition_to_mount": [
+        [
+          "Link8",
+          "diagnostic_worktop"
+        ]
+      ],
+      "original_all_pair_contacts": [
+        {
+          "first": "Link8",
+          "second": "diagnostic_worktop",
+          "depth_m": "0.0018979498279112494",
+          "fcl_body_name_1": "Link8",
+          "fcl_body_name_2": "diagnostic_worktop",
+          "position_in_planning_frame_m": [
+            "0.088157556042186683",
+            "-0.19395008957914189",
+            "-0.029729214195613231"
+          ],
+          "normal_in_planning_frame": [
+            "-1",
+            "1.0967983139275639e-14",
+            "7.1291890405291659e-14"
+          ]
+        },
+        {
+          "first": "Link8",
+          "second": "diagnostic_worktop",
+          "depth_m": "0.0018979498279112494",
+          "fcl_body_name_1": "Link8",
+          "fcl_body_name_2": "diagnostic_worktop",
+          "position_in_planning_frame_m": [
+            "0.088156475916656596",
+            "-0.19395168592648673",
+            "-0.029725350926531377"
+          ],
+          "normal_in_planning_frame": [
+            "-1",
+            "1.0967983139275639e-14",
+            "7.1291890405291659e-14"
+          ]
+        },
+        {
+          "first": "Link8",
+          "second": "diagnostic_worktop",
+          "depth_m": "0.0018979498279112494",
+          "fcl_body_name_1": "Link8",
+          "fcl_body_name_2": "diagnostic_worktop",
+          "position_in_planning_frame_m": [
+            "0.08815818238236299",
+            "-0.19394925710226457",
+            "-0.029733410859124274"
+          ],
+          "normal_in_planning_frame": [
+            "-1",
+            "1.0967983139275639e-14",
+            "7.1291890405291659e-14"
+          ]
+        },
+        {
+          "first": "Link8",
+          "second": "diagnostic_worktop",
+          "depth_m": "0.0018979498279112494",
+          "fcl_body_name_1": "Link8",
+          "fcl_body_name_2": "diagnostic_worktop",
+          "position_in_planning_frame_m": [
+            "0.088154995933199892",
+            "-0.19395396660613468",
+            "-0.029722017347726903"
+          ],
+          "normal_in_planning_frame": [
+            "-1",
+            "1.0967983139275639e-14",
+            "7.1291890405291659e-14"
+          ]
+        },
+        {
+          "first": "Link8",
+          "second": "diagnostic_worktop",
+          "depth_m": "0.0018979498279112494",
+          "fcl_body_name_1": "Link8",
+          "fcl_body_name_2": "diagnostic_worktop",
+          "position_in_planning_frame_m": [
+            "0.08815319029876599",
+            "-0.19395681742500556",
+            "-0.029719383987405756"
+          ],
+          "normal_in_planning_frame": [
+            "-1",
+            "1.0967983139275639e-14",
+            "7.1291890405291659e-14"
+          ]
+        },
+        {
+          "first": "base_link",
+          "second": "diagnostic_mount",
+          "depth_m": "1.490116086078077e-10",
+          "fcl_body_name_1": "base_link",
+          "fcl_body_name_2": "diagnostic_mount",
+          "position_in_planning_frame_m": [
+            "-0.070977232928175427",
+            "-0.072045804790497298",
+            "-1.4901160860780749e-10"
+          ],
+          "normal_in_planning_frame": [
+            "4.0745363550156977e-08",
+            "3.4924597328705982e-08",
+            "-0.99999999999999867"
+          ]
+        },
+        {
+          "first": "base_link",
+          "second": "diagnostic_mount",
+          "depth_m": "1.4901160860780762e-10",
+          "fcl_body_name_1": "base_link",
+          "fcl_body_name_2": "diagnostic_mount",
+          "position_in_planning_frame_m": [
+            "-0.06965160819788542",
+            "-0.072484971600743464",
+            "-1.4901160860780751e-10"
+          ],
+          "normal_in_planning_frame": [
+            "3.4924597328705995e-08",
+            "-2.3283064885803996e-08",
+            "-0.99999999999999911"
+          ]
+        },
+        {
+          "first": "base_link",
+          "second": "diagnostic_mount",
+          "depth_m": "1.4901160860780826e-10",
+          "fcl_body_name_1": "base_link",
+          "fcl_body_name_2": "diagnostic_mount",
+          "position_in_planning_frame_m": [
+            "-0.071968864942166977",
+            "-0.071090507986318038",
+            "-1.4901160860780749e-10"
+          ],
+          "normal_in_planning_frame": [
+            "-9.8953025764666561e-08",
+            "-2.9103831107254871e-08",
+            "-0.99999999999999478"
+          ]
+        },
+        {
+          "first": "base_link",
+          "second": "diagnostic_mount",
+          "depth_m": "1.4901160860780759e-10",
+          "fcl_body_name_1": "base_link",
+          "fcl_body_name_2": "diagnostic_mount",
+          "position_in_planning_frame_m": [
+            "-0.072303713797326669",
+            "-0.069918058899260227",
+            "-1.4901160860780754e-10"
+          ],
+          "normal_in_planning_frame": [
+            "-3.4924597328706002e-08",
+            "1.1641532442902001e-08",
+            "-0.99999999999999933"
+          ]
+        },
+        {
+          "first": "base_link",
+          "second": "diagnostic_mount",
+          "depth_m": "1.4901160860780852e-10",
+          "fcl_body_name_1": "base_link",
+          "fcl_body_name_2": "diagnostic_mount",
+          "position_in_planning_frame_m": [
+            "-0.077322489411997347",
+            "-0.067928551888670363",
+            "-1.4901160860780754e-10"
+          ],
+          "normal_in_planning_frame": [
+            "-1.8189894442034263e-10",
+            "-1.1762040493580405e-07",
+            "-0.99999999999999312"
+          ]
+        }
+      ]
+    },
+    "robot_self_collision": {
+      "source_input": {
+        "file": "case_scan.json",
+        "sha256": "eb6d6c26525e1a678cfdb12aa7b1049c8a8b68c409d04c0451f587acf1aed1bd"
+      },
+      "source_result": {
+        "file": "native_scan.json",
+        "sha256": "74d5d92dcfff649d7d9f5b7e2b43cdf88aaa0a5ecdd502b49ed305577f8e8b21"
+      },
+      "state_index": 76,
+      "arm_q_rad": [
+        -0.5138488758048507,
+        1.091102071034677,
+        -0.09355829265159703,
+        -0.08923790971098645,
+        -1.5316811332577263,
+        -0.8433327678945435
+      ],
+      "right_half_opening_m": 0.025,
+      "additional_object": null,
+      "original_bounds_pass": true,
+      "original_collision": true,
+      "original_all_pairs": [
+        [
+          "Link2",
+          "Link8"
+        ],
+        [
+          "base_link",
+          "diagnostic_mount"
+        ]
+      ],
+      "required_pairs_in_addition_to_mount": [
+        [
+          "Link2",
+          "Link8"
+        ]
+      ],
+      "original_all_pair_contacts": [
+        {
+          "first": "Link2",
+          "second": "Link8",
+          "depth_m": "0.0019173508017400406",
+          "fcl_body_name_1": "Link8",
+          "fcl_body_name_2": "Link2",
+          "position_in_planning_frame_m": [
+            "0.0082878419271653694",
+            "-0.012544093970273939",
+            "0.17572640833791073"
+          ],
+          "normal_in_planning_frame": [
+            "-0.65923309916755046",
+            "0.36084287209712795",
+            "-0.65970003988073522"
+          ]
+        },
+        {
+          "first": "Link2",
+          "second": "Link8",
+          "depth_m": "0.0025515572549821494",
+          "fcl_body_name_1": "Link8",
+          "fcl_body_name_2": "Link2",
+          "position_in_planning_frame_m": [
+            "0.0058770296256252796",
+            "-0.0099397364351323098",
+            "0.18875119895361442"
+          ],
+          "normal_in_planning_frame": [
+            "-0.86046693571199762",
+            "0.47047444652047821",
+            "-0.19557721676528661"
+          ]
+        },
+        {
+          "first": "Link2",
+          "second": "Link8",
+          "depth_m": "0.0019364936531043771",
+          "fcl_body_name_1": "Link8",
+          "fcl_body_name_2": "Link2",
+          "position_in_planning_frame_m": [
+            "0.0082878419271653694",
+            "-0.012544093970273939",
+            "0.17572640833791073"
+          ],
+          "normal_in_planning_frame": [
+            "-0.61620555009034472",
+            "0.34779745492572894",
+            "-0.70663119828170817"
+          ]
+        },
+        {
+          "first": "Link2",
+          "second": "Link8",
+          "depth_m": "0.0019025336645234533",
+          "fcl_body_name_1": "Link8",
+          "fcl_body_name_2": "Link2",
+          "position_in_planning_frame_m": [
+            "0.0082878419271653694",
+            "-0.012544093970273939",
+            "0.17572640833791073"
+          ],
+          "normal_in_planning_frame": [
+            "-0.75448103808872979",
+            "0.42584261826593678",
+            "-0.4994160866781982"
+          ]
+        },
+        {
+          "first": "Link2",
+          "second": "Link8",
+          "depth_m": "0.0018410422325465491",
+          "fcl_body_name_1": "Link8",
+          "fcl_body_name_2": "Link2",
+          "position_in_planning_frame_m": [
+            "0.0082878419271653694",
+            "-0.012544093970273939",
+            "0.17572640833791073"
+          ],
+          "normal_in_planning_frame": [
+            "-0.82516336628675913",
+            "0.46573699093814835",
+            "-0.31967870465544712"
+          ]
+        },
+        {
+          "first": "base_link",
+          "second": "diagnostic_mount",
+          "depth_m": "1.490116086078077e-10",
+          "fcl_body_name_1": "base_link",
+          "fcl_body_name_2": "diagnostic_mount",
+          "position_in_planning_frame_m": [
+            "-0.070977232928175427",
+            "-0.072045804790497298",
+            "-1.4901160860780749e-10"
+          ],
+          "normal_in_planning_frame": [
+            "4.0745363550156977e-08",
+            "3.4924597328705982e-08",
+            "-0.99999999999999867"
+          ]
+        },
+        {
+          "first": "base_link",
+          "second": "diagnostic_mount",
+          "depth_m": "1.4901160860780762e-10",
+          "fcl_body_name_1": "base_link",
+          "fcl_body_name_2": "diagnostic_mount",
+          "position_in_planning_frame_m": [
+            "-0.06965160819788542",
+            "-0.072484971600743464",
+            "-1.4901160860780751e-10"
+          ],
+          "normal_in_planning_frame": [
+            "3.4924597328705995e-08",
+            "-2.3283064885803996e-08",
+            "-0.99999999999999911"
+          ]
+        },
+        {
+          "first": "base_link",
+          "second": "diagnostic_mount",
+          "depth_m": "1.4901160860780826e-10",
+          "fcl_body_name_1": "base_link",
+          "fcl_body_name_2": "diagnostic_mount",
+          "position_in_planning_frame_m": [
+            "-0.071968864942166977",
+            "-0.071090507986318038",
+            "-1.4901160860780749e-10"
+          ],
+          "normal_in_planning_frame": [
+            "-9.8953025764666561e-08",
+            "-2.9103831107254871e-08",
+            "-0.99999999999999478"
+          ]
+        },
+        {
+          "first": "base_link",
+          "second": "diagnostic_mount",
+          "depth_m": "1.4901160860780759e-10",
+          "fcl_body_name_1": "base_link",
+          "fcl_body_name_2": "diagnostic_mount",
+          "position_in_planning_frame_m": [
+            "-0.072303713797326669",
+            "-0.069918058899260227",
+            "-1.4901160860780754e-10"
+          ],
+          "normal_in_planning_frame": [
+            "-3.4924597328706002e-08",
+            "1.1641532442902001e-08",
+            "-0.99999999999999933"
+          ]
+        },
+        {
+          "first": "base_link",
+          "second": "diagnostic_mount",
+          "depth_m": "1.4901160860780852e-10",
+          "fcl_body_name_1": "base_link",
+          "fcl_body_name_2": "diagnostic_mount",
+          "position_in_planning_frame_m": [
+            "-0.077322489411997347",
+            "-0.067928551888670363",
+            "-1.4901160860780754e-10"
+          ],
+          "normal_in_planning_frame": [
+            "-1.8189894442034263e-10",
+            "-1.1762040493580405e-07",
+            "-0.99999999999999312"
+          ]
+        }
+      ]
+    },
+    "robot_finger_vs_carton": {
+      "source_input": {
+        "file": "case_scan.json",
+        "sha256": "eb6d6c26525e1a678cfdb12aa7b1049c8a8b68c409d04c0451f587acf1aed1bd"
+      },
+      "source_result": {
+        "file": "native_scan.json",
+        "sha256": "74d5d92dcfff649d7d9f5b7e2b43cdf88aaa0a5ecdd502b49ed305577f8e8b21"
+      },
+      "state_index": 75,
+      "arm_q_rad": [
+        -1.8673450670096456,
+        -0.4963152045230279,
+        0.6613589824337138,
+        0.2646969576379169,
+        -0.42944650142382046,
+        -1.2697857748128476
+      ],
+      "right_half_opening_m": 0.025,
+      "additional_object": null,
+      "original_bounds_pass": true,
+      "original_collision": true,
+      "original_all_pairs": [
+        [
+          "Link8",
+          "diagnostic_target"
+        ],
+        [
+          "base_link",
+          "diagnostic_mount"
+        ]
+      ],
+      "required_pairs_in_addition_to_mount": [
+        [
+          "Link8",
+          "diagnostic_target"
+        ]
+      ],
+      "original_all_pair_contacts": [
+        {
+          "first": "Link8",
+          "second": "diagnostic_target",
+          "depth_m": "0.0036538819868651312",
+          "fcl_body_name_1": "Link8",
+          "fcl_body_name_2": "diagnostic_target",
+          "position_in_planning_frame_m": [
+            "-0.12377368553662449",
+            "-0.3259160394306812",
+            "0.010756996511844995"
+          ],
+          "normal_in_planning_frame": [
+            "0.62866316325808735",
+            "-0.77767771419935605",
+            "4.3322011425632405e-15"
+          ]
+        },
+        {
+          "first": "Link8",
+          "second": "diagnostic_target",
+          "depth_m": "0.0036466366206275467",
+          "fcl_body_name_1": "Link8",
+          "fcl_body_name_2": "diagnostic_target",
+          "position_in_planning_frame_m": [
+            "-0.12378003489942983",
+            "-0.3259026123394746",
+            "0.010415768989596143"
+          ],
+          "normal_in_planning_frame": [
+            "0.5812519882194126",
+            "-0.81315101094448194",
+            "0.030521461153536131"
+          ]
+        },
+        {
+          "first": "Link8",
+          "second": "diagnostic_target",
+          "depth_m": "0.0035560692841110323",
+          "fcl_body_name_1": "Link8",
+          "fcl_body_name_2": "diagnostic_target",
+          "position_in_planning_frame_m": [
+            "-0.12381794164385546",
+            "-0.32582245038774049",
+            "0.010139609346996028"
+          ],
+          "normal_in_planning_frame": [
+            "0.61282979179251795",
+            "-0.79016354775920117",
+            "0.0090118857145225217"
+          ]
+        },
+        {
+          "first": "Link8",
+          "second": "diagnostic_target",
+          "depth_m": "0.0034147794517809037",
+          "fcl_body_name_1": "Link8",
+          "fcl_body_name_2": "diagnostic_target",
+          "position_in_planning_frame_m": [
+            "-0.12388252755774397",
+            "-0.32568586960270363",
+            "0.0099636715705425354"
+          ],
+          "normal_in_planning_frame": [
+            "0.62400689523756925",
+            "-0.78141883436219362",
+            "-1.5113135164086506e-14"
+          ]
+        },
+        {
+          "first": "Link8",
+          "second": "diagnostic_target",
+          "depth_m": "0.0035948349215947631",
+          "fcl_body_name_1": "Link8",
+          "fcl_body_name_2": "diagnostic_target",
+          "position_in_planning_frame_m": [
+            "-0.12388985815570748",
+            "-0.32567036747903039",
+            "0.011867325322730229"
+          ],
+          "normal_in_planning_frame": [
+            "0.62873553831507967",
+            "-0.77761920170456622",
+            "1.4514499466283619e-15"
+          ]
+        },
+        {
+          "first": "base_link",
+          "second": "diagnostic_mount",
+          "depth_m": "1.490116086078077e-10",
+          "fcl_body_name_1": "base_link",
+          "fcl_body_name_2": "diagnostic_mount",
+          "position_in_planning_frame_m": [
+            "-0.070977232928175427",
+            "-0.072045804790497298",
+            "-1.4901160860780749e-10"
+          ],
+          "normal_in_planning_frame": [
+            "4.0745363550156977e-08",
+            "3.4924597328705982e-08",
+            "-0.99999999999999867"
+          ]
+        },
+        {
+          "first": "base_link",
+          "second": "diagnostic_mount",
+          "depth_m": "1.4901160860780762e-10",
+          "fcl_body_name_1": "base_link",
+          "fcl_body_name_2": "diagnostic_mount",
+          "position_in_planning_frame_m": [
+            "-0.06965160819788542",
+            "-0.072484971600743464",
+            "-1.4901160860780751e-10"
+          ],
+          "normal_in_planning_frame": [
+            "3.4924597328705995e-08",
+            "-2.3283064885803996e-08",
+            "-0.99999999999999911"
+          ]
+        },
+        {
+          "first": "base_link",
+          "second": "diagnostic_mount",
+          "depth_m": "1.4901160860780826e-10",
+          "fcl_body_name_1": "base_link",
+          "fcl_body_name_2": "diagnostic_mount",
+          "position_in_planning_frame_m": [
+            "-0.071968864942166977",
+            "-0.071090507986318038",
+            "-1.4901160860780749e-10"
+          ],
+          "normal_in_planning_frame": [
+            "-9.8953025764666561e-08",
+            "-2.9103831107254871e-08",
+            "-0.99999999999999478"
+          ]
+        },
+        {
+          "first": "base_link",
+          "second": "diagnostic_mount",
+          "depth_m": "1.4901160860780759e-10",
+          "fcl_body_name_1": "base_link",
+          "fcl_body_name_2": "diagnostic_mount",
+          "position_in_planning_frame_m": [
+            "-0.072303713797326669",
+            "-0.069918058899260227",
+            "-1.4901160860780754e-10"
+          ],
+          "normal_in_planning_frame": [
+            "-3.4924597328706002e-08",
+            "1.1641532442902001e-08",
+            "-0.99999999999999933"
+          ]
+        },
+        {
+          "first": "base_link",
+          "second": "diagnostic_mount",
+          "depth_m": "1.4901160860780852e-10",
+          "fcl_body_name_1": "base_link",
+          "fcl_body_name_2": "diagnostic_mount",
+          "position_in_planning_frame_m": [
+            "-0.077322489411997347",
+            "-0.067928551888670363",
+            "-1.4901160860780754e-10"
+          ],
+          "normal_in_planning_frame": [
+            "-1.8189894442034263e-10",
+            "-1.1762040493580405e-07",
+            "-0.99999999999999312"
+          ]
+        }
+      ]
+    },
+    "joint1_exceeds_original_bound": {
+      "source_input": {
+        "file": "case_scan.json",
+        "sha256": "eb6d6c26525e1a678cfdb12aa7b1049c8a8b68c409d04c0451f587acf1aed1bd"
+      },
+      "source_result": {
+        "file": "native_scan.json",
+        "sha256": "74d5d92dcfff649d7d9f5b7e2b43cdf88aaa0a5ecdd502b49ed305577f8e8b21"
+      },
+      "state_index": 77,
+      "arm_q_rad": [
+        -2.17,
+        0.3390097541227267,
+        -0.11351457830353745,
+        -0.010737865515199488,
+        -0.3712233506683252,
+        -0.006135923151542565
+      ],
+      "right_half_opening_m": 0.025,
+      "additional_object": null,
+      "original_bounds_pass": false,
+      "original_collision": true,
+      "original_all_pairs": [
+        [
+          "base_link",
+          "diagnostic_mount"
+        ]
+      ],
+      "required_pairs_in_addition_to_mount": [],
+      "original_all_pair_contacts": [
+        {
+          "first": "base_link",
+          "second": "diagnostic_mount",
+          "depth_m": "1.490116086078077e-10",
+          "fcl_body_name_1": "base_link",
+          "fcl_body_name_2": "diagnostic_mount",
+          "position_in_planning_frame_m": [
+            "-0.070977232928175427",
+            "-0.072045804790497298",
+            "-1.4901160860780749e-10"
+          ],
+          "normal_in_planning_frame": [
+            "4.0745363550156977e-08",
+            "3.4924597328705982e-08",
+            "-0.99999999999999867"
+          ]
+        },
+        {
+          "first": "base_link",
+          "second": "diagnostic_mount",
+          "depth_m": "1.4901160860780762e-10",
+          "fcl_body_name_1": "base_link",
+          "fcl_body_name_2": "diagnostic_mount",
+          "position_in_planning_frame_m": [
+            "-0.06965160819788542",
+            "-0.072484971600743464",
+            "-1.4901160860780751e-10"
+          ],
+          "normal_in_planning_frame": [
+            "3.4924597328705995e-08",
+            "-2.3283064885803996e-08",
+            "-0.99999999999999911"
+          ]
+        },
+        {
+          "first": "base_link",
+          "second": "diagnostic_mount",
+          "depth_m": "1.4901160860780826e-10",
+          "fcl_body_name_1": "base_link",
+          "fcl_body_name_2": "diagnostic_mount",
+          "position_in_planning_frame_m": [
+            "-0.071968864942166977",
+            "-0.071090507986318038",
+            "-1.4901160860780749e-10"
+          ],
+          "normal_in_planning_frame": [
+            "-9.8953025764666561e-08",
+            "-2.9103831107254871e-08",
+            "-0.99999999999999478"
+          ]
+        },
+        {
+          "first": "base_link",
+          "second": "diagnostic_mount",
+          "depth_m": "1.4901160860780759e-10",
+          "fcl_body_name_1": "base_link",
+          "fcl_body_name_2": "diagnostic_mount",
+          "position_in_planning_frame_m": [
+            "-0.072303713797326669",
+            "-0.069918058899260227",
+            "-1.4901160860780754e-10"
+          ],
+          "normal_in_planning_frame": [
+            "-3.4924597328706002e-08",
+            "1.1641532442902001e-08",
+            "-0.99999999999999933"
+          ]
+        },
+        {
+          "first": "base_link",
+          "second": "diagnostic_mount",
+          "depth_m": "1.4901160860780852e-10",
+          "fcl_body_name_1": "base_link",
+          "fcl_body_name_2": "diagnostic_mount",
+          "position_in_planning_frame_m": [
+            "-0.077322489411997347",
+            "-0.067928551888670363",
+            "-1.4901160860780754e-10"
+          ],
+          "normal_in_planning_frame": [
+            "-1.8189894442034263e-10",
+            "-1.1762040493580405e-07",
+            "-0.99999999999999312"
+          ]
+        }
+      ]
+    },
+    "additional_support_vs_link1_link2": {
+      "source_input": {
+        "file": "case_obstacle_link1.json",
+        "sha256": "36005878eb3f9936c6bb1c30c57cd51e434cda0cc45b4382a9644c3076a0199d"
+      },
+      "source_result": {
+        "file": "native_obstacle_link1.json",
+        "sha256": "f8b6f3068de588fd0b7943c0957208ae381f69ecf68aba1fe05daaa88ec49fc9"
+      },
+      "state_index": 0,
+      "arm_q_rad": [
+        -1.8607186957052828,
+        0.3390097541227267,
+        -0.11351457830353745,
+        -0.010737865515199488,
+        -0.3712233506683252,
+        -0.006135923151542565
+      ],
+      "right_half_opening_m": 0.025,
+      "additional_object": {
+        "id": "independent_obstacle_Link1",
+        "type": "box",
+        "size": [
+          0.055,
+          0.055,
+          0.06
+        ],
+        "transform": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.147,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "original_bounds_pass": true,
+      "original_collision": true,
+      "original_all_pairs": [
+        [
+          "Link1",
+          "independent_obstacle_Link1"
+        ],
+        [
+          "Link2",
+          "independent_obstacle_Link1"
+        ],
+        [
+          "base_link",
+          "diagnostic_mount"
+        ]
+      ],
+      "required_pairs_in_addition_to_mount": [
+        [
+          "Link1",
+          "independent_obstacle_Link1"
+        ],
+        [
+          "Link2",
+          "independent_obstacle_Link1"
+        ]
+      ],
+      "original_all_pair_contacts": [
+        {
+          "first": "Link1",
+          "second": "independent_obstacle_Link1",
+          "depth_m": "0.0011077219261156103",
+          "fcl_body_name_1": "Link1",
+          "fcl_body_name_2": "independent_obstacle_Link1",
+          "position_in_planning_frame_m": [
+            "-0.014295927081723199",
+            "0.026507090919909375",
+            "0.12450000011175873"
+          ],
+          "normal_in_planning_frame": [
+            "-0",
+            "-1",
+            "1.5660279309084997e-15"
+          ]
+        },
+        {
+          "first": "Link1",
+          "second": "independent_obstacle_Link1",
+          "depth_m": "0.0012999976381375018",
+          "fcl_body_name_1": "Link1",
+          "fcl_body_name_2": "independent_obstacle_Link1",
+          "position_in_planning_frame_m": [
+            "-0.014662702227746013",
+            "0.026257924977663414",
+            "0.12450000011175871"
+          ],
+          "normal_in_planning_frame": [
+            "2.6688101963971784e-15",
+            "-1",
+            "1.3344050981985892e-15"
+          ]
+        },
+        {
+          "first": "Link1",
+          "second": "independent_obstacle_Link1",
+          "depth_m": "0.0012999976381375018",
+          "fcl_body_name_1": "Link1",
+          "fcl_body_name_2": "independent_obstacle_Link1",
+          "position_in_planning_frame_m": [
+            "-0.014608179563126163",
+            "0.026203025110593834",
+            "0.12850218254116341"
+          ],
+          "normal_in_planning_frame": [
+            "5.3376203927943568e-15",
+            "-1",
+            "-0"
+          ]
+        },
+        {
+          "first": "Link1",
+          "second": "independent_obstacle_Link1",
+          "depth_m": "0.0052852857929578494",
+          "fcl_body_name_1": "Link1",
+          "fcl_body_name_2": "independent_obstacle_Link1",
+          "position_in_planning_frame_m": [
+            "-0.0197413942692551",
+            "0.022867507377196644",
+            "0.12450000011175871"
+          ],
+          "normal_in_planning_frame": [
+            "-0",
+            "-0.99999999999999989",
+            "3.2821753523492794e-16"
+          ]
+        },
+        {
+          "first": "Link1",
+          "second": "independent_obstacle_Link1",
+          "depth_m": "0.00049999989569188275",
+          "fcl_body_name_1": "Link1",
+          "fcl_body_name_2": "independent_obstacle_Link1",
+          "position_in_planning_frame_m": [
+            "-0.010816354492448345",
+            "0.013110348477884493",
+            "0.11744999989874662"
+          ],
+          "normal_in_planning_frame": [
+            "6.9388953514734479e-15",
+            "6.9388953514734479e-15",
+            "0.99999999999999989"
+          ]
+        },
+        {
+          "first": "Link2",
+          "second": "independent_obstacle_Link1",
+          "depth_m": "0.012455587827712389",
+          "fcl_body_name_1": "Link2",
+          "fcl_body_name_2": "independent_obstacle_Link1",
+          "position_in_planning_frame_m": [
+            "0.0072751425194365026",
+            "-0.015224657785653701",
+            "0.16468955167616911"
+          ],
+          "normal_in_planning_frame": [
+            "-0",
+            "-0",
+            "-1"
+          ]
+        },
+        {
+          "first": "Link2",
+          "second": "independent_obstacle_Link1",
+          "depth_m": "0.012455587827712389",
+          "fcl_body_name_1": "Link2",
+          "fcl_body_name_2": "independent_obstacle_Link1",
+          "position_in_planning_frame_m": [
+            "0.0074258581725916714",
+            "-0.01516247198619358",
+            "0.1647559848386895"
+          ],
+          "normal_in_planning_frame": [
+            "-0",
+            "-0",
+            "-1"
+          ]
+        },
+        {
+          "first": "Link2",
+          "second": "independent_obstacle_Link1",
+          "depth_m": "0.012933652149085928",
+          "fcl_body_name_1": "Link2",
+          "fcl_body_name_2": "independent_obstacle_Link1",
+          "position_in_planning_frame_m": [
+            "0.006798355619390798",
+            "-0.014908540783815458",
+            "0.1641783155564977"
+          ],
+          "normal_in_planning_frame": [
+            "-0",
+            "-1.3412479754215492e-16",
+            "-1"
+          ]
+        },
+        {
+          "first": "Link2",
+          "second": "independent_obstacle_Link1",
+          "depth_m": "0.012933652149085928",
+          "fcl_body_name_1": "Link2",
+          "fcl_body_name_2": "independent_obstacle_Link1",
+          "position_in_planning_frame_m": [
+            "0.0069492755186992411",
+            "-0.014892321490112584",
+            "0.16422732859424788"
+          ],
+          "normal_in_planning_frame": [
+            "-4.0237439262646477e-16",
+            "-1.3412479754215492e-16",
+            "-1"
+          ]
+        },
+        {
+          "first": "Link2",
+          "second": "independent_obstacle_Link1",
+          "depth_m": "0.011783322594671436",
+          "fcl_body_name_1": "Link2",
+          "fcl_body_name_2": "independent_obstacle_Link1",
+          "position_in_planning_frame_m": [
+            "0.007717399476378662",
+            "-0.015261947559842767",
+            "0.16530559801436551"
+          ],
+          "normal_in_planning_frame": [
+            "5.888741353007752e-16",
+            "-1.472185338251938e-16",
+            "-1"
+          ]
+        },
+        {
+          "first": "base_link",
+          "second": "diagnostic_mount",
+          "depth_m": "1.490116086078077e-10",
+          "fcl_body_name_1": "base_link",
+          "fcl_body_name_2": "diagnostic_mount",
+          "position_in_planning_frame_m": [
+            "-0.070977232928175427",
+            "-0.072045804790497298",
+            "-1.4901160860780749e-10"
+          ],
+          "normal_in_planning_frame": [
+            "4.0745363550156977e-08",
+            "3.4924597328705982e-08",
+            "-0.99999999999999867"
+          ]
+        },
+        {
+          "first": "base_link",
+          "second": "diagnostic_mount",
+          "depth_m": "1.4901160860780762e-10",
+          "fcl_body_name_1": "base_link",
+          "fcl_body_name_2": "diagnostic_mount",
+          "position_in_planning_frame_m": [
+            "-0.06965160819788542",
+            "-0.072484971600743464",
+            "-1.4901160860780751e-10"
+          ],
+          "normal_in_planning_frame": [
+            "3.4924597328705995e-08",
+            "-2.3283064885803996e-08",
+            "-0.99999999999999911"
+          ]
+        },
+        {
+          "first": "base_link",
+          "second": "diagnostic_mount",
+          "depth_m": "1.4901160860780826e-10",
+          "fcl_body_name_1": "base_link",
+          "fcl_body_name_2": "diagnostic_mount",
+          "position_in_planning_frame_m": [
+            "-0.071968864942166977",
+            "-0.071090507986318038",
+            "-1.4901160860780749e-10"
+          ],
+          "normal_in_planning_frame": [
+            "-9.8953025764666561e-08",
+            "-2.9103831107254871e-08",
+            "-0.99999999999999478"
+          ]
+        },
+        {
+          "first": "base_link",
+          "second": "diagnostic_mount",
+          "depth_m": "1.4901160860780759e-10",
+          "fcl_body_name_1": "base_link",
+          "fcl_body_name_2": "diagnostic_mount",
+          "position_in_planning_frame_m": [
+            "-0.072303713797326669",
+            "-0.069918058899260227",
+            "-1.4901160860780754e-10"
+          ],
+          "normal_in_planning_frame": [
+            "-3.4924597328706002e-08",
+            "1.1641532442902001e-08",
+            "-0.99999999999999933"
+          ]
+        },
+        {
+          "first": "base_link",
+          "second": "diagnostic_mount",
+          "depth_m": "1.4901160860780852e-10",
+          "fcl_body_name_1": "base_link",
+          "fcl_body_name_2": "diagnostic_mount",
+          "position_in_planning_frame_m": [
+            "-0.077322489411997347",
+            "-0.067928551888670363",
+            "-1.4901160860780754e-10"
+          ],
+          "normal_in_planning_frame": [
+            "-1.8189894442034263e-10",
+            "-1.1762040493580405e-07",
+            "-0.99999999999999312"
+          ]
+        }
+      ]
+    },
+    "additional_support_vs_link2_only": {
+      "source_input": {
+        "file": "case_obstacle_link2.json",
+        "sha256": "670f2cc1bf8f8c59ffc5e1ec52e67901d566d76db37011eb2488739df38d97eb"
+      },
+      "source_result": {
+        "file": "native_obstacle_link2.json",
+        "sha256": "346641e96d220c944846114f420c6305a31cd8320526aabb0db9ee3d2ccdb2c8"
+      },
+      "state_index": 0,
+      "arm_q_rad": [
+        -1.8607186957052828,
+        0.3390097541227267,
+        -0.11351457830353745,
+        -0.010737865515199488,
+        -0.3712233506683252,
+        -0.006135923151542565
+      ],
+      "right_half_opening_m": 0.025,
+      "additional_object": {
+        "id": "independent_obstacle_Link2",
+        "type": "box",
+        "size": [
+          0.07,
+          0.07,
+          0.075
+        ],
+        "transform": [
+          1.0,
+          0.0,
+          0.0,
+          0.0114,
+          0.0,
+          1.0,
+          0.0,
+          0.0313,
+          0.0,
+          0.0,
+          1.0,
+          0.2853,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "original_bounds_pass": true,
+      "original_collision": true,
+      "original_all_pairs": [
+        [
+          "Link2",
+          "independent_obstacle_Link2"
+        ],
+        [
+          "base_link",
+          "diagnostic_mount"
+        ]
+      ],
+      "required_pairs_in_addition_to_mount": [
+        [
+          "Link2",
+          "independent_obstacle_Link2"
+        ]
+      ],
+      "original_all_pair_contacts": [
+        {
+          "first": "Link2",
+          "second": "independent_obstacle_Link2",
+          "depth_m": "0.0011607439893794591",
+          "fcl_body_name_1": "Link2",
+          "fcl_body_name_2": "independent_obstacle_Link2",
+          "position_in_planning_frame_m": [
+            "0.015829321417561687",
+            "0.0033886159450021605",
+            "0.24878661423585219"
+          ],
+          "normal_in_planning_frame": [
+            "-5.9779709973917712e-15",
+            "2.9889854986958856e-15",
+            "1"
+          ]
+        },
+        {
+          "first": "Link2",
+          "second": "independent_obstacle_Link2",
+          "depth_m": "0.017681303306352175",
+          "fcl_body_name_1": "Link2",
+          "fcl_body_name_2": "independent_obstacle_Link2",
+          "position_in_planning_frame_m": [
+            "0.016551105250420341",
+            "0.026887092322629407",
+            "0.25824773459893108"
+          ],
+          "normal_in_planning_frame": [
+            "1.9622122260111803e-16",
+            "-0",
+            "1"
+          ]
+        },
+        {
+          "first": "Link2",
+          "second": "independent_obstacle_Link2",
+          "depth_m": "0.0062936821932821629",
+          "fcl_body_name_1": "Link2",
+          "fcl_body_name_2": "independent_obstacle_Link2",
+          "position_in_planning_frame_m": [
+            "0.01375793808234364",
+            "0.010962090519069993",
+            "0.25267679675345067"
+          ],
+          "normal_in_planning_frame": [
+            "-0",
+            "5.5125868218399716e-16",
+            "1"
+          ]
+        },
+        {
+          "first": "Link2",
+          "second": "independent_obstacle_Link2",
+          "depth_m": "0.017681303306352175",
+          "fcl_body_name_1": "Link2",
+          "fcl_body_name_2": "independent_obstacle_Link2",
+          "position_in_planning_frame_m": [
+            "0.017983893673558307",
+            "0.026459656799114644",
+            "0.25824773459891903"
+          ],
+          "normal_in_planning_frame": [
+            "1.9622122260111803e-16",
+            "-0",
+            "1"
+          ]
+        },
+        {
+          "first": "Link2",
+          "second": "independent_obstacle_Link2",
+          "depth_m": "0.016734515009745071",
+          "fcl_body_name_1": "Link2",
+          "fcl_body_name_2": "independent_obstacle_Link2",
+          "position_in_planning_frame_m": [
+            "0.01872394868707206",
+            "0.030575104523920284",
+            "0.25779046506878661"
+          ],
+          "normal_in_planning_frame": [
+            "2.0732282650158899e-16",
+            "-0",
+            "1"
+          ]
+        },
+        {
+          "first": "base_link",
+          "second": "diagnostic_mount",
+          "depth_m": "1.490116086078077e-10",
+          "fcl_body_name_1": "base_link",
+          "fcl_body_name_2": "diagnostic_mount",
+          "position_in_planning_frame_m": [
+            "-0.070977232928175427",
+            "-0.072045804790497298",
+            "-1.4901160860780749e-10"
+          ],
+          "normal_in_planning_frame": [
+            "4.0745363550156977e-08",
+            "3.4924597328705982e-08",
+            "-0.99999999999999867"
+          ]
+        },
+        {
+          "first": "base_link",
+          "second": "diagnostic_mount",
+          "depth_m": "1.4901160860780762e-10",
+          "fcl_body_name_1": "base_link",
+          "fcl_body_name_2": "diagnostic_mount",
+          "position_in_planning_frame_m": [
+            "-0.06965160819788542",
+            "-0.072484971600743464",
+            "-1.4901160860780751e-10"
+          ],
+          "normal_in_planning_frame": [
+            "3.4924597328705995e-08",
+            "-2.3283064885803996e-08",
+            "-0.99999999999999911"
+          ]
+        },
+        {
+          "first": "base_link",
+          "second": "diagnostic_mount",
+          "depth_m": "1.4901160860780826e-10",
+          "fcl_body_name_1": "base_link",
+          "fcl_body_name_2": "diagnostic_mount",
+          "position_in_planning_frame_m": [
+            "-0.071968864942166977",
+            "-0.071090507986318038",
+            "-1.4901160860780749e-10"
+          ],
+          "normal_in_planning_frame": [
+            "-9.8953025764666561e-08",
+            "-2.9103831107254871e-08",
+            "-0.99999999999999478"
+          ]
+        },
+        {
+          "first": "base_link",
+          "second": "diagnostic_mount",
+          "depth_m": "1.4901160860780759e-10",
+          "fcl_body_name_1": "base_link",
+          "fcl_body_name_2": "diagnostic_mount",
+          "position_in_planning_frame_m": [
+            "-0.072303713797326669",
+            "-0.069918058899260227",
+            "-1.4901160860780754e-10"
+          ],
+          "normal_in_planning_frame": [
+            "-3.4924597328706002e-08",
+            "1.1641532442902001e-08",
+            "-0.99999999999999933"
+          ]
+        },
+        {
+          "first": "base_link",
+          "second": "diagnostic_mount",
+          "depth_m": "1.4901160860780852e-10",
+          "fcl_body_name_1": "base_link",
+          "fcl_body_name_2": "diagnostic_mount",
+          "position_in_planning_frame_m": [
+            "-0.077322489411997347",
+            "-0.067928551888670363",
+            "-1.4901160860780754e-10"
+          ],
+          "normal_in_planning_frame": [
+            "-1.8189894442034263e-10",
+            "-1.1762040493580405e-07",
+            "-0.99999999999999312"
+          ]
+        }
+      ]
+    },
+    "independent_obstacle_vs_link6": {
+      "source_input": {
+        "file": "case_obstacle_link6.json",
+        "sha256": "ab3b6a367c3559d894a591594a8eba82e8a73f33f81298e823d6629466f75af4"
+      },
+      "source_result": {
+        "file": "native_obstacle_link6.json",
+        "sha256": "48ff3223ae638e15be1ec58d727f53b93a9f823b6f439a7ab5e4ad9b89491f65"
+      },
+      "state_index": 0,
+      "arm_q_rad": [
+        -1.8607186957052828,
+        0.3390097541227267,
+        -0.11351457830353745,
+        -0.010737865515199488,
+        -0.3712233506683252,
+        -0.006135923151542565
+      ],
+      "right_half_opening_m": 0.025,
+      "additional_object": {
+        "id": "independent_obstacle_link6",
+        "type": "box",
+        "size": [
+          0.025,
+          0.025,
+          0.025
+        ],
+        "transform": [
+          1,
+          0,
+          0,
+          -0.04687439,
+          0,
+          1,
+          0,
+          -0.15951216,
+          0,
+          0,
+          1,
+          0.20090194,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "original_bounds_pass": true,
+      "original_collision": true,
+      "original_all_pairs": [
+        [
+          "Grasp_base",
+          "independent_obstacle_link6"
+        ],
+        [
+          "Link5",
+          "independent_obstacle_link6"
+        ],
+        [
+          "Link6",
+          "independent_obstacle_link6"
+        ],
+        [
+          "base_link",
+          "diagnostic_mount"
+        ]
+      ],
+      "required_pairs_in_addition_to_mount": [
+        [
+          "Grasp_base",
+          "independent_obstacle_link6"
+        ],
+        [
+          "Link5",
+          "independent_obstacle_link6"
+        ],
+        [
+          "Link6",
+          "independent_obstacle_link6"
+        ]
+      ],
+      "original_all_pair_contacts": [
+        {
+          "first": "Grasp_base",
+          "second": "independent_obstacle_link6",
+          "depth_m": "0.00040284237278448041",
+          "fcl_body_name_1": "Grasp_base",
+          "fcl_body_name_2": "independent_obstacle_link6",
+          "position_in_planning_frame_m": [
+            "-0.059091364650432653",
+            "-0.17172913465043266",
+            "0.19165120937504318"
+          ],
+          "normal_in_planning_frame": [
+            "0.59782387227139588",
+            "0.80162748065571809",
+            "-0"
+          ]
+        },
+        {
+          "first": "Grasp_base",
+          "second": "independent_obstacle_link6",
+          "depth_m": "0.0004452876743016726",
+          "fcl_body_name_1": "Grasp_base",
+          "fcl_body_name_2": "independent_obstacle_link6",
+          "position_in_planning_frame_m": [
+            "-0.058939172052222488",
+            "-0.17102532377992413",
+            "0.19124251868627823"
+          ],
+          "normal_in_planning_frame": [
+            "1",
+            "4.3827036387981548e-15",
+            "-0"
+          ]
+        },
+        {
+          "first": "Grasp_base",
+          "second": "independent_obstacle_link6",
+          "depth_m": "0.00056964650543786521",
+          "fcl_body_name_1": "Grasp_base",
+          "fcl_body_name_2": "independent_obstacle_link6",
+          "position_in_planning_frame_m": [
+            "-0.058811417460044785",
+            "-0.17017368542373829",
+            "0.19078700464598608"
+          ],
+          "normal_in_planning_frame": [
+            "1",
+            "-3.8065788594704714e-15",
+            "-0"
+          ]
+        },
+        {
+          "first": "Grasp_base",
+          "second": "independent_obstacle_link6",
+          "depth_m": "4.6785284362850358e-05",
+          "fcl_body_name_1": "Grasp_base",
+          "fcl_body_name_2": "independent_obstacle_link6",
+          "position_in_planning_frame_m": [
+            "-0.05933994502370904",
+            "-0.17197771502370901",
+            "0.1900416796454365"
+          ],
+          "normal_in_planning_frame": [
+            "0.89889979620155747",
+            "0.43815426095018006",
+            "-0"
+          ]
+        },
+        {
+          "first": "Grasp_base",
+          "second": "independent_obstacle_link6",
+          "depth_m": "0.0004452876743016726",
+          "fcl_body_name_1": "Grasp_base",
+          "fcl_body_name_2": "independent_obstacle_link6",
+          "position_in_planning_frame_m": [
+            "-0.058935146765333214",
+            "-0.17102090435559128",
+            "0.19120508332780672"
+          ],
+          "normal_in_planning_frame": [
+            "1",
+            "4.3827036387981548e-15",
+            "-0"
+          ]
+        },
+        {
+          "first": "Link5",
+          "second": "independent_obstacle_link6",
+          "depth_m": "0.00027457902043448446",
+          "fcl_body_name_1": "Link5",
+          "fcl_body_name_2": "independent_obstacle_link6",
+          "position_in_planning_frame_m": [
+            "-0.036996373877402178",
+            "-0.16602270199987379",
+            "0.2131975717344988"
+          ],
+          "normal_in_planning_frame": [
+            "9.4766352135999314e-15",
+            "-3.1588784045333107e-15",
+            "-1"
+          ]
+        },
+        {
+          "first": "Link5",
+          "second": "independent_obstacle_link6",
+          "depth_m": "0.0023961303399104212",
+          "fcl_body_name_1": "Link5",
+          "fcl_body_name_2": "independent_obstacle_link6",
+          "position_in_planning_frame_m": [
+            "-0.035891615124452249",
+            "-0.16260978562023537",
+            "0.2118847148755478"
+          ],
+          "normal_in_planning_frame": [
+            "-0.85831732762679636",
+            "7.2396874539039448e-16",
+            "-0.5131192503654437"
+          ]
+        },
+        {
+          "first": "Link5",
+          "second": "independent_obstacle_link6",
+          "depth_m": "0.00037934931888017331",
+          "fcl_body_name_1": "Link5",
+          "fcl_body_name_2": "independent_obstacle_link6",
+          "position_in_planning_frame_m": [
+            "-0.034718065062233225",
+            "-0.15009298570037011",
+            "0.20508760118613462"
+          ],
+          "normal_in_planning_frame": [
+            "-1",
+            "-0",
+            "-0"
+          ]
+        },
+        {
+          "first": "Link5",
+          "second": "independent_obstacle_link6",
+          "depth_m": "3.2635125562523529e-05",
+          "fcl_body_name_1": "Link5",
+          "fcl_body_name_2": "independent_obstacle_link6",
+          "position_in_planning_frame_m": [
+            "-0.034397942865533285",
+            "-0.16026886368305113",
+            "0.21337838713446672"
+          ],
+          "normal_in_planning_frame": [
+            "-0.95402272004069599",
+            "-2.6577551734148572e-14",
+            "-0.29973429841469929"
+          ]
+        },
+        {
+          "first": "Link5",
+          "second": "independent_obstacle_link6",
+          "depth_m": "0.00027457902043448446",
+          "fcl_body_name_1": "Link5",
+          "fcl_body_name_2": "independent_obstacle_link6",
+          "position_in_planning_frame_m": [
+            "-0.036987161205349839",
+            "-0.16598614380135768",
+            "0.21323399666670462"
+          ],
+          "normal_in_planning_frame": [
+            "9.4766352135999314e-15",
+            "-3.1588784045333107e-15",
+            "-1"
+          ]
+        },
+        {
+          "first": "Link6",
+          "second": "independent_obstacle_link6",
+          "depth_m": "0.0032936572042483875",
+          "fcl_body_name_1": "Link6",
+          "fcl_body_name_2": "independent_obstacle_link6",
+          "position_in_planning_frame_m": [
+            "-0.056118518587088134",
+            "-0.16054949396685197",
+            "0.20405748985617678"
+          ],
+          "normal_in_planning_frame": [
+            "0.99999999999999989",
+            "-0",
+            "-0"
+          ]
+        },
+        {
+          "first": "Link6",
+          "second": "independent_obstacle_link6",
+          "depth_m": "0.0031848923266840287",
+          "fcl_body_name_1": "Link6",
+          "fcl_body_name_2": "independent_obstacle_link6",
+          "position_in_planning_frame_m": [
+            "-0.056227401470368213",
+            "-0.16135358222747559",
+            "0.2040171563937867"
+          ],
+          "normal_in_planning_frame": [
+            "0.99999999999999989",
+            "-1.0893451319799722e-15",
+            "-1.3616814149749652e-16"
+          ]
+        },
+        {
+          "first": "Link6",
+          "second": "independent_obstacle_link6",
+          "depth_m": "0.0029672155932973718",
+          "fcl_body_name_1": "Link6",
+          "fcl_body_name_2": "independent_obstacle_link6",
+          "position_in_planning_frame_m": [
+            "-0.056449616689905537",
+            "-0.16059167574615624",
+            "0.20367800147318435"
+          ],
+          "normal_in_planning_frame": [
+            "1",
+            "-1.7538902261386384e-15",
+            "1.4615751884488653e-16"
+          ]
+        },
+        {
+          "first": "Link6",
+          "second": "independent_obstacle_link6",
+          "depth_m": "0.0029672155932973718",
+          "fcl_body_name_1": "Link6",
+          "fcl_body_name_2": "independent_obstacle_link6",
+          "position_in_planning_frame_m": [
+            "-0.056438908635168816",
+            "-0.16076885044017222",
+            "0.20359718230790325"
+          ],
+          "normal_in_planning_frame": [
+            "1",
+            "5.8463007537954611e-16",
+            "-0"
+          ]
+        },
+        {
+          "first": "Link6",
+          "second": "independent_obstacle_link6",
+          "depth_m": "0.0037954616450925766",
+          "fcl_body_name_1": "Link6",
+          "fcl_body_name_2": "independent_obstacle_link6",
+          "position_in_planning_frame_m": [
+            "-0.055719575713070638",
+            "-0.16331032167264048",
+            "0.2026614585373675"
+          ],
+          "normal_in_planning_frame": [
+            "0.99999999999999989",
+            "-0",
+            "4.570520369293561e-16"
+          ]
+        },
+        {
+          "first": "base_link",
+          "second": "diagnostic_mount",
+          "depth_m": "1.490116086078077e-10",
+          "fcl_body_name_1": "base_link",
+          "fcl_body_name_2": "diagnostic_mount",
+          "position_in_planning_frame_m": [
+            "-0.070977232928175427",
+            "-0.072045804790497298",
+            "-1.4901160860780749e-10"
+          ],
+          "normal_in_planning_frame": [
+            "4.0745363550156977e-08",
+            "3.4924597328705982e-08",
+            "-0.99999999999999867"
+          ]
+        },
+        {
+          "first": "base_link",
+          "second": "diagnostic_mount",
+          "depth_m": "1.4901160860780762e-10",
+          "fcl_body_name_1": "base_link",
+          "fcl_body_name_2": "diagnostic_mount",
+          "position_in_planning_frame_m": [
+            "-0.06965160819788542",
+            "-0.072484971600743464",
+            "-1.4901160860780751e-10"
+          ],
+          "normal_in_planning_frame": [
+            "3.4924597328705995e-08",
+            "-2.3283064885803996e-08",
+            "-0.99999999999999911"
+          ]
+        },
+        {
+          "first": "base_link",
+          "second": "diagnostic_mount",
+          "depth_m": "1.4901160860780826e-10",
+          "fcl_body_name_1": "base_link",
+          "fcl_body_name_2": "diagnostic_mount",
+          "position_in_planning_frame_m": [
+            "-0.071968864942166977",
+            "-0.071090507986318038",
+            "-1.4901160860780749e-10"
+          ],
+          "normal_in_planning_frame": [
+            "-9.8953025764666561e-08",
+            "-2.9103831107254871e-08",
+            "-0.99999999999999478"
+          ]
+        },
+        {
+          "first": "base_link",
+          "second": "diagnostic_mount",
+          "depth_m": "1.4901160860780759e-10",
+          "fcl_body_name_1": "base_link",
+          "fcl_body_name_2": "diagnostic_mount",
+          "position_in_planning_frame_m": [
+            "-0.072303713797326669",
+            "-0.069918058899260227",
+            "-1.4901160860780754e-10"
+          ],
+          "normal_in_planning_frame": [
+            "-3.4924597328706002e-08",
+            "1.1641532442902001e-08",
+            "-0.99999999999999933"
+          ]
+        },
+        {
+          "first": "base_link",
+          "second": "diagnostic_mount",
+          "depth_m": "1.4901160860780852e-10",
+          "fcl_body_name_1": "base_link",
+          "fcl_body_name_2": "diagnostic_mount",
+          "position_in_planning_frame_m": [
+            "-0.077322489411997347",
+            "-0.067928551888670363",
+            "-1.4901160860780754e-10"
+          ],
+          "normal_in_planning_frame": [
+            "-1.8189894442034263e-10",
+            "-1.1762040493580405e-07",
+            "-0.99999999999999312"
+          ]
+        }
+      ]
+    },
+    "independent_obstacle_vs_base": {
+      "source_input": {
+        "file": "case_obstacle_base.json",
+        "sha256": "847596e9cfcd757b5be20516e1fbdce1ac270d37e7537d4f99917d7f482b1f42"
+      },
+      "source_result": {
+        "file": "native_obstacle_base.json",
+        "sha256": "ae3800af56d18f11517c37a25a790f1c34552e57cdbe3d7d468e9380e59fac7e"
+      },
+      "state_index": 0,
+      "arm_q_rad": [
+        -1.8607186957052828,
+        0.3390097541227267,
+        -0.11351457830353745,
+        -0.010737865515199488,
+        -0.3712233506683252,
+        -0.006135923151542565
+      ],
+      "right_half_opening_m": 0.025,
+      "additional_object": {
+        "id": "independent_obstacle_base",
+        "type": "box",
+        "size": [
+          0.02,
+          0.025,
+          0.045
+        ],
+        "transform": [
+          1,
+          0,
+          0,
+          0.07,
+          0,
+          1,
+          0,
+          0.0,
+          0,
+          0,
+          1,
+          0.04,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "original_bounds_pass": true,
+      "original_collision": true,
+      "original_all_pairs": [
+        [
+          "base_link",
+          "diagnostic_mount"
+        ],
+        [
+          "base_link",
+          "independent_obstacle_base"
+        ]
+      ],
+      "required_pairs_in_addition_to_mount": [
+        [
+          "base_link",
+          "independent_obstacle_base"
+        ]
+      ],
+      "original_all_pair_contacts": [
+        {
+          "first": "base_link",
+          "second": "diagnostic_mount",
+          "depth_m": "1.490116086078077e-10",
+          "fcl_body_name_1": "base_link",
+          "fcl_body_name_2": "diagnostic_mount",
+          "position_in_planning_frame_m": [
+            "-0.070977232928175427",
+            "-0.072045804790497298",
+            "-1.4901160860780749e-10"
+          ],
+          "normal_in_planning_frame": [
+            "4.0745363550156977e-08",
+            "3.4924597328705982e-08",
+            "-0.99999999999999867"
+          ]
+        },
+        {
+          "first": "base_link",
+          "second": "diagnostic_mount",
+          "depth_m": "1.4901160860780762e-10",
+          "fcl_body_name_1": "base_link",
+          "fcl_body_name_2": "diagnostic_mount",
+          "position_in_planning_frame_m": [
+            "-0.06965160819788542",
+            "-0.072484971600743464",
+            "-1.4901160860780751e-10"
+          ],
+          "normal_in_planning_frame": [
+            "3.4924597328705995e-08",
+            "-2.3283064885803996e-08",
+            "-0.99999999999999911"
+          ]
+        },
+        {
+          "first": "base_link",
+          "second": "diagnostic_mount",
+          "depth_m": "1.4901160860780826e-10",
+          "fcl_body_name_1": "base_link",
+          "fcl_body_name_2": "diagnostic_mount",
+          "position_in_planning_frame_m": [
+            "-0.071968864942166977",
+            "-0.071090507986318038",
+            "-1.4901160860780749e-10"
+          ],
+          "normal_in_planning_frame": [
+            "-9.8953025764666561e-08",
+            "-2.9103831107254871e-08",
+            "-0.99999999999999478"
+          ]
+        },
+        {
+          "first": "base_link",
+          "second": "diagnostic_mount",
+          "depth_m": "1.4901160860780759e-10",
+          "fcl_body_name_1": "base_link",
+          "fcl_body_name_2": "diagnostic_mount",
+          "position_in_planning_frame_m": [
+            "-0.072303713797326669",
+            "-0.069918058899260227",
+            "-1.4901160860780754e-10"
+          ],
+          "normal_in_planning_frame": [
+            "-3.4924597328706002e-08",
+            "1.1641532442902001e-08",
+            "-0.99999999999999933"
+          ]
+        },
+        {
+          "first": "base_link",
+          "second": "diagnostic_mount",
+          "depth_m": "1.4901160860780852e-10",
+          "fcl_body_name_1": "base_link",
+          "fcl_body_name_2": "diagnostic_mount",
+          "position_in_planning_frame_m": [
+            "-0.077322489411997347",
+            "-0.067928551888670363",
+            "-1.4901160860780754e-10"
+          ],
+          "normal_in_planning_frame": [
+            "-1.8189894442034263e-10",
+            "-1.1762040493580405e-07",
+            "-0.99999999999999312"
+          ]
+        },
+        {
+          "first": "base_link",
+          "second": "independent_obstacle_base",
+          "depth_m": "0.00080000102519988542",
+          "fcl_body_name_1": "base_link",
+          "fcl_body_name_2": "independent_obstacle_base",
+          "position_in_planning_frame_m": [
+            "0.060779221717925998",
+            "-0.011108791134446606",
+            "0.02526733841776228"
+          ],
+          "normal_in_planning_frame": [
+            "1",
+            "-5.4210039154117813e-16",
+            "8.67360626465885e-15"
+          ]
+        },
+        {
+          "first": "base_link",
+          "second": "independent_obstacle_base",
+          "depth_m": "0.0010867925441692084",
+          "fcl_body_name_1": "base_link",
+          "fcl_body_name_2": "independent_obstacle_base",
+          "position_in_planning_frame_m": [
+            "0.06115714096296386",
+            "-0.011471500543588397",
+            "0.019351299021540883"
+          ],
+          "normal_in_planning_frame": [
+            "-0",
+            "0.99973637868559295",
+            "0.022960251144457999"
+          ]
+        },
+        {
+          "first": "base_link",
+          "second": "independent_obstacle_base",
+          "depth_m": "0.0003919640641239213",
+          "fcl_body_name_1": "base_link",
+          "fcl_body_name_2": "independent_obstacle_base",
+          "position_in_planning_frame_m": [
+            "0.061502506286050598",
+            "-0.012136151916304853",
+            "0.018154926550651269"
+          ],
+          "normal_in_planning_frame": [
+            "-5.5321508868870634e-16",
+            "0.9995082439199976",
+            "0.031357141705878951"
+          ]
+        },
+        {
+          "first": "base_link",
+          "second": "independent_obstacle_base",
+          "depth_m": "0.00080000102519988542",
+          "fcl_body_name_1": "base_link",
+          "fcl_body_name_2": "independent_obstacle_base",
+          "position_in_planning_frame_m": [
+            "0.060759494530430579",
+            "-0.011103505279987363",
+            "0.02935442899065361"
+          ],
+          "normal_in_planning_frame": [
+            "1",
+            "-0",
+            "-0"
+          ]
+        },
+        {
+          "first": "base_link",
+          "second": "independent_obstacle_base",
+          "depth_m": "0.0015454813787551638",
+          "fcl_body_name_1": "base_link",
+          "fcl_body_name_2": "independent_obstacle_base",
+          "position_in_planning_frame_m": [
+            "0.060971396135790584",
+            "-0.011285754830261785",
+            "0.029174312629465685"
+          ],
+          "normal_in_planning_frame": [
+            "0.70710846791666071",
+            "0.70710509445241099",
+            "-0"
+          ]
+        }
+      ]
+    }
+  },
+  "separate_aperture_bound_case": {
+    "arm_q_rad": [
+      -1.8607186957052828,
+      0.3390097541227267,
+      -0.11351457830353745,
+      -0.010737865515199488,
+      -0.3712233506683252,
+      -0.006135923151542565
+    ],
+    "right_half_opening_m": 0.026,
+    "expected_original_guard": "50 mm cap. Run separately because the original parser rejects before producing FCL pairs.",
+    "measured_in_this_receipt": false
+  }
+}

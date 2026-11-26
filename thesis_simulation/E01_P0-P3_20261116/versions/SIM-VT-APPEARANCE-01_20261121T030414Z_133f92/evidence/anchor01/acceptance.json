@@ -1,0 +1,57 @@
+{
+  "task": "SIM-VT-ANCHOR-01",
+  "status": "STOP_AT_P2_VISUAL_QUALIFICATION",
+  "acceptance": {
+    "HISTORICAL_POSITIVE_REPRODUCTION": {
+      "status": "PASS",
+      "historical_positives": 2,
+      "pilot02_negatives": 3,
+      "frozen_detector_calls": 5
+    },
+    "CURRENT_SCENE_CANDIDATE": {
+      "status": "BLOCKED_NO_QUALIFIED_CANDIDATE",
+      "checked": 3,
+      "native_geometry_passes": 3,
+      "static_previews": 3,
+      "qualified": 0
+    },
+    "NATIVE_NEW_OBSERVATION_PLAN": {
+      "status": "NOT_RUN",
+      "reason": "No static candidate passed visual qualification"
+    },
+    "PHYSICAL_NONCONTACT_EXECUTION": {
+      "status": "NOT_RUN",
+      "trials": 0,
+      "new_mj_steps": 0,
+      "control_writes": 0
+    },
+    "FRESH_RUNTIME_ANCHOR": {
+      "status": "NOT_RUN",
+      "formal_exposures": 0,
+      "anchors": 0
+    },
+    "ONLINE_TRACKING_AFTER_ANCHOR": {
+      "status": "NOT_EVALUABLE",
+      "detector_seed": null,
+      "tracker_update": null
+    },
+    "OFFLINE_VISIBLE_MASK_EVALUATION": {
+      "status": "PARTIAL_STATIC_ONLY",
+      "candidate_visible_masks": 3,
+      "formal_visible_masks": 0,
+      "quality_ratio": null
+    },
+    "Q1_DEVELOPMENT_EVALUATION": {
+      "status": "NOT_EVALUABLE",
+      "formal_q1_rows": 0
+    },
+    "ONLINE_OFFLINE_RECONCILIATION": {
+      "status": "NOT_RUN",
+      "formal_delivery_rows": 0
+    }
+  },
+  "prior_pilot02_physical_and_delivery_pass_retained": true,
+  "formal_m0_m6": "HOLD",
+  "hardware_connected": false,
+  "new_independent_groups": 0
+}

@@ -1,0 +1,80 @@
+{
+  "full": {
+    "file": "Windows_手动交接_SIM-VT-CONTACT-VISION-01_20261122T070848Z_348bd2.zip",
+    "bytes": 20525189,
+    "sha256": "c8ec05cc495040dd0190dc258b46afc1e23d05073df1615f3c6b611046e10eaf",
+    "verified_member_count_including_manifest": 10165,
+    "verified_payload_files": 10164,
+    "manifest_file": "文件清单.csv",
+    "manifest_sha256": "92b1706d8403eb7e0704b03835f49ead923fd68bf650ad89b37d5f9e32c0943c",
+    "payload_bytes": 59610307,
+    "source_readback_verified": false,
+    "scientific_readback": {
+      "A_V1": {
+        "exposures": 13,
+        "median_iou": 0.48230668414154654,
+        "qualified_exposures": 0,
+        "longest_s": 0
+      },
+      "A_V2": {
+        "exposures": 13,
+        "median_iou": 0.48230668414154654,
+        "qualified_exposures": 0,
+        "longest_s": 0
+      },
+      "B_V1": {
+        "exposures": 13,
+        "median_iou": 0.48230668414154654,
+        "qualified_exposures": 0,
+        "longest_s": 0
+      },
+      "B_V2": {
+        "exposures": 13,
+        "median_iou": 0.48230668414154654,
+        "qualified_exposures": 0,
+        "longest_s": 0
+      }
+    },
+    "independent_extraction": "PASS",
+    "verified_on": "Ubuntu SSD"
+  },
+  "chat_review": {
+    "file": "CHAT_REVIEW_SIM-VT-CONTACT-VISION-01_20261122T070848Z_348bd2.zip",
+    "bytes": 695949,
+    "sha256": "db2cdb9430abb0ea1cdb85b25a1a702b6cecf92763894c2dcc25f782dfc125e1",
+    "verified_member_count_including_manifest": 48,
+    "verified_payload_files": 47,
+    "manifest_file": "文件清单.csv",
+    "manifest_sha256": "ea2bdb3fd00c1280080f68e954bde8938bbf6575db001621b55a6398ee38ff2d",
+    "payload_bytes": 1196316,
+    "source_readback_verified": false,
+    "scientific_readback": {
+      "A_V1": {
+        "exposures": 13,
+        "median_iou": 0.48230668414154654,
+        "qualified_exposures": 0,
+        "longest_s": 0
+      },
+      "A_V2": {
+        "exposures": 13,
+        "median_iou": 0.48230668414154654,
+        "qualified_exposures": 0,
+        "longest_s": 0
+      },
+      "B_V1": {
+        "exposures": 13,
+        "median_iou": 0.48230668414154654,
+        "qualified_exposures": 0,
+        "longest_s": 0
+      },
+      "B_V2": {
+        "exposures": 13,
+        "median_iou": 0.48230668414154654,
+        "qualified_exposures": 0,
+        "longest_s": 0
+      }
+    },
+    "independent_extraction": "PASS",
+    "verified_on": "Ubuntu SSD"
+  }
+}

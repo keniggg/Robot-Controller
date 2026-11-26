@@ -1,0 +1,10 @@
+{
+  "failure": "relative __file__ became invalid after intended cwd binding",
+  "physics_started": false,
+  "new_mj_steps": 0,
+  "source_or_control_parameters_changed": false,
+  "resolution": "invoke same frozen script by absolute path",
+  "preserved_log": "logs/dynamic_batch_01.log",
+  "preserved_runtime_directory": "logs/dynamic_runtime_preflight_failure_01",
+  "at_utc": "2026-11-17T16:24:13.301409+00:00"
+}

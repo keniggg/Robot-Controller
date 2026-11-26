@@ -1,0 +1,229 @@
+{
+  "status": "PARTIAL_LOCAL_DERIVATIVE_DIAGNOSTIC",
+  "input": "7a811f8a113bdc2e48ffb45d4c5c3efb1f4433ec09d5525347c81436190971ed",
+  "reference_q8": [
+    -1.8258121106653962,
+    0.34373035099279525,
+    -0.10683752146212977,
+    -0.010746258104686001,
+    -0.3693631357105486,
+    -0.00611540748881013,
+    -0.02499,
+    0.02499
+  ],
+  "path_sha256": "99fe4dd38fa36777366bf976fa217bf81d9b5b6076796a985817a89e7544a3e2",
+  "model": "c2e4f6d7c16eb34306a412a0b2a035a842cf6f5157fb15730e1181d07724007c",
+  "A24_order": [
+    "q8",
+    "v8",
+    "warmstart8"
+  ],
+  "constant_eq_active": 1,
+  "nominal_map_residual_q8": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "nominal_map_residual_v8": [
+    9.205282855130769e-18,
+    -1.720503635216966e-17,
+    -5.995880054342973e-17,
+    -5.65893198525274e-18,
+    -9.927393033259489e-18,
+    -1.6447273646932156e-18,
+    3.394795482766624e-17,
+    2.5590752487330688e-17
+  ],
+  "nominal_map_residual_warmstart8": [
+    8.60935147461357e-15,
+    -9.067929707534914e-15,
+    -1.279665654571946e-13,
+    -6.213755172398503e-13,
+    2.3959405484347283e-13,
+    3.089969823297372e-13,
+    5.697910471183221e-14,
+    5.0519079154763753e-14
+  ],
+  "bitwise_fixed_point": false,
+  "one_step_force_N_Nm": [
+    0.0,
+    -6.661338147750939e-16,
+    -1.5543122344752192e-15,
+    -2.0166160408230382e-17,
+    -3.3306690738754696e-16,
+    -9.540979117872439e-18,
+    6.548581121812447e-16,
+    4.891920202254596e-16
+  ],
+  "native_solver_iterations": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "constraint_force": [
+    -0.005436872445719279
+  ],
+  "constraint_R": [
+    10.807161886601786
+  ],
+  "mass_extremes": [
+    4.682659067913443e-05,
+    0.03257594909251425
+  ],
+  "mass_implicit_extremes": [
+    0.014232898122453003,
+    0.05636323076932442
+  ],
+  "kp": [
+    90.0,
+    90.0,
+    90.0,
+    70.0,
+    70.0,
+    45.0,
+    200.0,
+    200.0
+  ],
+  "kv": [
+    12.0,
+    12.0,
+    12.0,
+    10.0,
+    10.0,
+    7.0,
+    7.0,
+    7.0
+  ],
+  "timestep_s": 0.002,
+  "environment": {
+    "calls": 193,
+    "physical_steps": 0,
+    "integrator_calls": 0
+  },
+  "finite_difference": [
+    {
+      "multiplier": 0.25,
+      "spectral_radius": 0.9871445900903356,
+      "max_singular_value": 1090286.346026535,
+      "warmstart_input_column_norm": 1.8351774311545144e-11,
+      "perturb_qv_blocks": [
+        1e-06,
+        1e-06,
+        1e-06,
+        1e-06,
+        1e-06,
+        1e-06,
+        1e-08,
+        1e-08,
+        1e-05,
+        1e-05,
+        1e-05,
+        1e-05,
+        1e-05,
+        1e-05,
+        1e-06,
+        1e-06,
+        0.0001,
+        0.0001,
+        0.0001,
+        0.0001,
+        0.0001,
+        0.0001,
+        1e-06,
+        1e-06
+      ],
+      "absolute_change_to_baseline": 0.00019730004714801908
+    },
+    {
+      "multiplier": 1.0,
+      "spectral_radius": 0.9871445900930081,
+      "max_singular_value": 1090286.3461194406,
+      "warmstart_input_column_norm": 2.649453666193398e-11,
+      "perturb_qv_blocks": [
+        1e-06,
+        1e-06,
+        1e-06,
+        1e-06,
+        1e-06,
+        1e-06,
+        1e-08,
+        1e-08,
+        1e-05,
+        1e-05,
+        1e-05,
+        1e-05,
+        1e-05,
+        1e-05,
+        1e-06,
+        1e-06,
+        0.0001,
+        0.0001,
+        0.0001,
+        0.0001,
+        0.0001,
+        0.0001,
+        1e-06,
+        1e-06
+      ],
+      "absolute_change_to_baseline": 0.0
+    },
+    {
+      "multiplier": 4.0,
+      "spectral_radius": 0.987144590092647,
+      "max_singular_value": 1090286.3461360699,
+      "warmstart_input_column_norm": 1.590001913725876e-11,
+      "perturb_qv_blocks": [
+        1e-06,
+        1e-06,
+        1e-06,
+        1e-06,
+        1e-06,
+        1e-06,
+        1e-08,
+        1e-08,
+        1e-05,
+        1e-05,
+        1e-05,
+        1e-05,
+        1e-05,
+        1e-05,
+        1e-06,
+        1e-06,
+        0.0001,
+        0.0001,
+        0.0001,
+        0.0001,
+        0.0001,
+        0.0001,
+        1e-06,
+        1e-06
+      ],
+      "absolute_change_to_baseline": 2.1116167772561312e-05
+    }
+  ],
+  "augmented_ctrl_exact_unit_eigenvalues": 8,
+  "reference_update": "r_next=r on each frozen reference fiber, eq_active fixed discrete bit",
+  "caveat": "Finite differences evaluate the native discrete response locally for this fixed process and tested scales. Floating-point branch boundaries and an entire terminal set are not covered; stored matrices are smooth-scale diagnostics rather than rigorous nonlinear contraction rates."
+}

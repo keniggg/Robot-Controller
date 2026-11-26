@@ -1,0 +1,14 @@
+{
+  "discrete_reference_states": 243,
+  "total_edges_checked_with_duplicates": 110656,
+  "distinct_source_vertices": 109762,
+  "distinct_vertices_with_complete_successor": 109762,
+  "size_of_greatest_positive_invariant_subset": 0,
+  "complete_invariant_source_rows": 0,
+  "max_edges_to_exit_finite_candidate": 449,
+  "min_edges_to_exit_finite_candidate": 1,
+  "equality": "bitwise eight positions, eight velocities, eight warmstart values and eight frozen commands, equality enabled; same autonomous model",
+  "method": "Deterministic functional graph; recursively delete states with a successor outside the union or a deleted vertex. Remaining cycles plus their trapped predecessor trees give the greatest subset.",
+  "scope": "leaving this finite list does not imply exit from the continuous ellipsoid or geometric domain",
+  "integrations": 0
+}

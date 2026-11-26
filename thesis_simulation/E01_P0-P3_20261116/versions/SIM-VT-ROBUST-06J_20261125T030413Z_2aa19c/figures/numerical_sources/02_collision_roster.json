@@ -1,0 +1,22 @@
+{
+  "kind": "geometry",
+  "title": "冻结单轴台架的碰撞几何",
+  "names": [
+    "必须检查",
+    "SRDF 装配排除",
+    "固定环境之间",
+    "基座与安装板"
+  ],
+  "values": [
+    85,
+    29,
+    21,
+    1
+  ],
+  "solids": 17,
+  "total": 136,
+  "note": "几何分类来自冻结模型和配对规则。新模型的 FCL 查询数为 0，尚无新的碰撞净距。",
+  "sources": {
+    "model_sources/static_audit_receipt.json": "8a7d676c7bf64a7ce9d7799ad20f860249e27c5836af16a23c1bb23102de4502"
+  }
+}

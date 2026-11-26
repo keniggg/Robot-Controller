@@ -1,0 +1,4 @@
+<launch>
+  <param name="/robot_description" textfile="/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/.runtime/candidate_models/current_assembly_20261124_a01/current_assembly_effective78.urdf"/>
+  <rosparam command="load" file="/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/.runtime/candidate_models/current_assembly_20261124_a01/handeye_config.yaml"/>
+</launch>

@@ -1,0 +1,64 @@
+[
+  {
+    "filename": "SIM-VT-ROBUST-06K-PREBUILD-03_20261125T052512Z_20c997_CHAT_REVIEW.zip",
+    "bytes": 1483537,
+    "sha256": "ec9f553204bd68e87330010e0464375ae2bc426ce8799e64a2fa70a69af93801",
+    "files_with_manifest": 119,
+    "independent_extraction": true,
+    "crc": "PASS",
+    "verification": [
+      {
+        "status": "PASS",
+        "verified_regular_files": 118,
+        "manifest_sha256": "20c206da1777e1ffac163a39c13f5fef65178303679a3a402d2a79203c13fc6e"
+      },
+      {
+        "status": "PASS",
+        "package": "review",
+        "faults_verified": 43,
+        "real_sdk_sentinels": 23,
+        "fixture_only_enter_return": [
+          1,
+          1
+        ],
+        "child_proofs": 2,
+        "off_guest_witness": "UNBOUND",
+        "real_model_stages": 0,
+        "effective_budget": 0,
+        "gate_replayed": false
+      }
+    ],
+    "file_list": "CHAT_REVIEW_文件清单.csv"
+  },
+  {
+    "filename": "SIM-VT-ROBUST-06K-PREBUILD-03_20261125T052512Z_20c997_WINDOWS_HANDOFF.zip",
+    "bytes": 3513496,
+    "sha256": "d51e7188d7a0f781d83669c8694864f4160a0335ae4f2792dc45dc7296d3f4a4",
+    "files_with_manifest": 2163,
+    "independent_extraction": true,
+    "crc": "PASS",
+    "verification": [
+      {
+        "status": "PASS",
+        "verified_regular_files": 2162,
+        "manifest_sha256": "3de5ac745371a798efa177610e6f66f8e9cf833ff0ea70511ca497bf41fac35a"
+      },
+      {
+        "status": "PASS",
+        "package": "full",
+        "faults_verified": 43,
+        "real_sdk_sentinels": 23,
+        "fixture_only_enter_return": [
+          1,
+          1
+        ],
+        "child_proofs": 2,
+        "off_guest_witness": "UNBOUND",
+        "real_model_stages": 0,
+        "effective_budget": 0,
+        "gate_replayed": true
+      }
+    ],
+    "file_list": "WINDOWS_HANDOFF_文件清单.csv"
+  }
+]

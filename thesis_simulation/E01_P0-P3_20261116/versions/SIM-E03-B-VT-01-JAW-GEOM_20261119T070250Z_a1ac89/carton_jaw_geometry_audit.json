@@ -1,0 +1,426 @@
+{
+  "conclusion": "仍缺依据",
+  "geometry_binding_complete": false,
+  "source_model_sha256": "e2821dfa90f275170b9acef6eb8cd2cf41e436f9d12b4a1df5171b83af205dc0",
+  "unit": "m in authored MJCF, raw STL contains no unit metadata",
+  "transform_scope": "authored mesh-to-body mapping only; no engine compile or reconstruction",
+  "fingers": [
+    {
+      "side": "left",
+      "body": "Link7",
+      "parent": "Link6",
+      "mesh_filename": "Link7.STL",
+      "mesh_sha256": "ff006151147d25c431d868fc6a0f46b96275690d30526d13c741ffe51ac6fcea",
+      "mesh_metadata": {
+        "binary_bytes": 132584,
+        "triangle_records": 2650,
+        "header_nonzero_bytes": 0,
+        "nonzero_triangle_attribute_words": 0,
+        "length_unit_encoded": false
+      },
+      "authored_mesh_to_body": {
+        "translation_m": [
+          0,
+          0,
+          0
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "implicit_coordinate_scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "body_origin_at_zero_in_Link6_m": [
+        -0.0002,
+        0.000502,
+        0.13118
+      ],
+      "body_rotation_at_zero_in_Link6_wxyz_authored": [
+        0.707105,
+        -0.707108,
+        0.0,
+        0.0
+      ],
+      "joint_origin_in_body_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "joint_axis_in_body": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "joint_name": "left_finger",
+      "joint_position_interval_m": [
+        -0.05,
+        0.0
+      ],
+      "actuator_command_interval_m": [
+        -0.025,
+        0.0
+      ],
+      "display_mesh_collision_disabled": {
+        "type": "mesh",
+        "contype": "0",
+        "conaffinity": "0",
+        "group": "1",
+        "density": "0",
+        "rgba": "1 1 1 1",
+        "mesh": "Link7"
+      },
+      "collidable_mesh": {
+        "type": "mesh",
+        "rgba": "1 1 1 1",
+        "mesh": "Link7"
+      },
+      "matched_stl_files": [
+        "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/project/simulation/reference_scene/assets/Link7.STL",
+        "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/source_snapshot/active_worktree/src/arm-mujoco/synriard/meshes/Alicia_D_v5_5/Link7.STL",
+        "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/source_snapshot/active_worktree/src/real-arm/alicia_d_descriptions/meshes/Link7.STL"
+      ],
+      "excluded_v5_6_mesh_sha256": "d546b7ab908c74281a41261412089a2f83f7519c2444739afe8ffff46450d19d",
+      "working_face_region": null,
+      "working_center_body_m": null
+    },
+    {
+      "side": "right",
+      "body": "Link8",
+      "parent": "Link6",
+      "mesh_filename": "Link8.STL",
+      "mesh_sha256": "fd49b1a4c9ecf39854d0de1ee3645239aae2427cca6ce7a24b195bf041c6098e",
+      "mesh_metadata": {
+        "binary_bytes": 132584,
+        "triangle_records": 2650,
+        "header_nonzero_bytes": 0,
+        "nonzero_triangle_attribute_words": 0,
+        "length_unit_encoded": false
+      },
+      "authored_mesh_to_body": {
+        "translation_m": [
+          0,
+          0,
+          0
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "implicit_coordinate_scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "body_origin_at_zero_in_Link6_m": [
+        -0.0002,
+        -0.000498,
+        0.13118
+      ],
+      "body_rotation_at_zero_in_Link6_wxyz_authored": [
+        0.707105,
+        0.707108,
+        0.0,
+        0.0
+      ],
+      "joint_origin_in_body_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "joint_axis_in_body": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "joint_name": "right_finger",
+      "joint_position_interval_m": [
+        0.0,
+        0.05
+      ],
+      "actuator_command_interval_m": [
+        0.0,
+        0.025
+      ],
+      "display_mesh_collision_disabled": {
+        "type": "mesh",
+        "contype": "0",
+        "conaffinity": "0",
+        "group": "1",
+        "density": "0",
+        "rgba": "1 1 1 1",
+        "mesh": "Link8"
+      },
+      "collidable_mesh": {
+        "type": "mesh",
+        "rgba": "1 1 1 1",
+        "mesh": "Link8"
+      },
+      "matched_stl_files": [
+        "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/project/simulation/reference_scene/assets/Link8.STL",
+        "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/source_snapshot/active_worktree/src/arm-mujoco/synriard/meshes/Alicia_D_v5_5/Link8.STL",
+        "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/source_snapshot/active_worktree/src/real-arm/alicia_d_descriptions/meshes/Link8.STL"
+      ],
+      "excluded_v5_6_mesh_sha256": "5e5b548734269b731c1d60502c742e3d70d5a97a1e8316db523e2232b4c5043b",
+      "working_face_region": null,
+      "working_center_body_m": null
+    }
+  ],
+  "tool_marker": {
+    "Link6_body_offset_m": [
+      -0.0002,
+      -0.0003,
+      0.13118
+    ],
+    "purpose": "fixed visual reference; not an identified paired work-center midpoint"
+  },
+  "joint_coordinate_checks": {
+    "state_evaluations_run": 0,
+    "source": "model.xml and legacy physics_fov_checked.py",
+    "reported_joint_position_difference": "q_right-q_left [m], opening gauge",
+    "nominal_opening_direction": "left joint more negative, right joint more positive",
+    "nominal_left_to_right_motion_axis_in_Link6_approx": [
+      0,
+      -1,
+      0
+    ],
+    "scope": "nominal kinematic orientation only; not the verified line joining functional work centers",
+    "reference_aperture_note": "q_right-q_left (opening command gauge; mesh gap differs)"
+  },
+  "existing_contact_receipts": {
+    "file": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/datasets/SIM_E02_B/physics_truth/view_contact_01/steps.jsonl",
+    "target_collider": {
+      "name": "target_obb",
+      "type": "box",
+      "size": "0.039199999999999999 0.012855 0.0062500000000000003",
+      "rgba": "0 0 0 0",
+      "friction": "0.10000 0.00500 0.00010",
+      "density": "208.33333333333334",
+      "group": "5"
+    },
+    "events": [
+      {
+        "step": 4961,
+        "side": "right",
+        "existing_contact": {
+          "geom1": "target_obb",
+          "geom2": 20,
+          "body1": "diagnostic_target",
+          "body2": "Link8",
+          "distance_m": -9.77724933145863e-06,
+          "normal_force_n": 0.010961121874565346,
+          "position_world_m": [
+            -0.12378753806278511,
+            -0.36156659012287895,
+            0.005819660696756047
+          ],
+          "normal_world_from_geom1_to_geom2": [
+            -0.7258013308266122,
+            -0.6879043742921822,
+            3.5484897994679877e-13
+          ],
+          "force_torque_contact_frame": [
+            0.010961121874565346,
+            6.890205774150171e-05,
+            0.0008478771579538548,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "work_face_identifier_in_contact_record": false
+      },
+      {
+        "step": 5308,
+        "side": "left",
+        "existing_contact": {
+          "geom1": "target_obb",
+          "geom2": 18,
+          "body1": "diagnostic_target",
+          "body2": "Link7",
+          "distance_m": -1.0563696012384942e-05,
+          "normal_force_n": 0.019897573165658624,
+          "position_world_m": [
+            -0.08923902141770496,
+            -0.3527368096483922,
+            0.01235550650096565
+          ],
+          "normal_world_from_geom1_to_geom2": [
+            0.7540773821893866,
+            0.6557975046334031,
+            0.036012978035755074
+          ],
+          "force_torque_contact_frame": [
+            0.019897573165658624,
+            -0.002125577539928844,
+            -0.0007234557511403422,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "work_face_identifier_in_contact_record": false
+      }
+    ]
+  },
+  "matching_active_mesh_contract": {
+    "file": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/source_snapshot/active_worktree/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/robot/finger_cad_separation.py",
+    "sha256": "dff8acd3ab4cca5396b9b6129574357ef5cc074f7f91d7dca59e6c634c090428",
+    "interpretation": "byte-identified full mesh support and separation; does not label a region or center"
+  },
+  "required_bindings": [
+    {
+      "entry": "left and right working faces",
+      "status": "局部几何对应可复算，协议用途待绑定",
+      "local_face_comparison": "pad_subpatch_correspondence.json",
+      "evidence_needed": "bind the verified historical pad subpatch to the protocol in this specific carton proxy model; confirm facing functional regions and edge treatment"
+    },
+    {
+      "entry": "left and right working centers",
+      "status": "待绑定",
+      "evidence_needed": "named points or documented deterministic center convention in each finger body, tied to the two work-face regions"
+    },
+    {
+      "entry": "grasp section and signed closing line",
+      "status": "待绑定",
+      "evidence_needed": "frozen origin, section normal, left-to-right sign and whether the two working centers agree with the nominal slide direction"
+    },
+    {
+      "entry": "working-center spacing and surface net gap",
+      "status": "未计算",
+      "evidence_needed": "the identified facing pairs and section; freeze shared support, measurement location or range rule if nonparallel, stepped or no unique gap"
+    }
+  ],
+  "local_pad_shape_comparison_separately_recorded": "pad_subpatch_correspondence.json",
+  "grasp_section": null,
+  "working_center_spacing_m": null,
+  "working_face_axial_gap_m": null,
+  "original_gate": "BLOCKED_AT_GATE_1",
+  "carton_dynamic_admission": "NOT_ENTERED",
+  "formal_m0_m6": "HOLD",
+  "new_mj_steps": 0,
+  "new_dynamic_trials": 0,
+  "new_inference_calls": 0,
+  "new_rendered_frames": 0,
+  "new_model_compiles": 0,
+  "read_only_inputs_with_sha256": {
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/models/SIM_E02_B/carton_proxy/model.xml": {
+      "sha256": "e2821dfa90f275170b9acef6eb8cd2cf41e436f9d12b4a1df5171b83af205dc0",
+      "scope": "authored carton proxy MJCF",
+      "matched_frozen_sums": true
+    },
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/models/SIM_E02_B/carton_proxy/physics_config.json": {
+      "sha256": "0d8d3768da66ec639590944e7bb7deb0d145dab432273ab91fb1722bf01dea53",
+      "scope": "source, preserved authored model, and target collision definition",
+      "matched_frozen_sums": true
+    },
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/project/simulation/reference_scene/model.xml": {
+      "sha256": "2f7b9f6f3d5226adaa7f3b6eb83c9042592a870ecafd141da13bc647f7a808ea",
+      "scope": "matching A ancestor base scene",
+      "matched_frozen_sums": false
+    },
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/models/SIM_E02_B/carton_proxy/static_preflight.json": {
+      "sha256": "827a1e15171083b7df62571b99e7e86b9feb931766412a8fdc854fc7af2950f1",
+      "scope": "legacy opening semantics, examined in place",
+      "matched_frozen_sums": true
+    },
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/scripts/physics_fov_checked.py": {
+      "sha256": "d92af09721024c0592ee34699ddd6be35380dc25525dab76de357e9febd1fca7",
+      "scope": "contact logging, gripper gauge and fixed marker semantics",
+      "matched_frozen_sums": true
+    },
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-B-VT-01-PRIOR_20261119T042925Z_5343bf/results/prior_coverage_summary.json": {
+      "sha256": "dfb4ee5c81724e455ba19e758190b32dfbbcf7a2a7f0620fca196ade253c8b47",
+      "scope": "status carry-over only",
+      "matched_frozen_sums": true
+    },
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/models/SIM_E02_B/carton_proxy/assets/Link7.STL": {
+      "sha256": "ff006151147d25c431d868fc6a0f46b96275690d30526d13c741ffe51ac6fcea",
+      "scope": "frozen authored finger mesh",
+      "matched_frozen_sums": true
+    },
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/project/simulation/reference_scene/assets/Link7.STL": {
+      "sha256": "ff006151147d25c431d868fc6a0f46b96275690d30526d13c741ffe51ac6fcea",
+      "scope": "byte-identical independent identity copy only",
+      "matched_frozen_sums": false
+    },
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/source_snapshot/active_worktree/src/arm-mujoco/synriard/meshes/Alicia_D_v5_5/Link7.STL": {
+      "sha256": "ff006151147d25c431d868fc6a0f46b96275690d30526d13c741ffe51ac6fcea",
+      "scope": "byte-identical independent identity copy only",
+      "matched_frozen_sums": false
+    },
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/source_snapshot/active_worktree/src/real-arm/alicia_d_descriptions/meshes/Link7.STL": {
+      "sha256": "ff006151147d25c431d868fc6a0f46b96275690d30526d13c741ffe51ac6fcea",
+      "scope": "byte-identical independent identity copy only",
+      "matched_frozen_sums": false
+    },
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/source_snapshot/active_worktree/src/arm-mujoco/synriard/meshes/Alicia_D_v5_6/gripper_50mm/Link7.STL": {
+      "sha256": "d546b7ab908c74281a41261412089a2f83f7519c2444739afe8ffff46450d19d",
+      "scope": "v5.6 50mm pad source, identity excluded",
+      "matched_frozen_sums": false
+    },
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/models/SIM_E02_B/carton_proxy/assets/Link8.STL": {
+      "sha256": "fd49b1a4c9ecf39854d0de1ee3645239aae2427cca6ce7a24b195bf041c6098e",
+      "scope": "frozen authored finger mesh",
+      "matched_frozen_sums": true
+    },
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/project/simulation/reference_scene/assets/Link8.STL": {
+      "sha256": "fd49b1a4c9ecf39854d0de1ee3645239aae2427cca6ce7a24b195bf041c6098e",
+      "scope": "byte-identical independent identity copy only",
+      "matched_frozen_sums": false
+    },
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/source_snapshot/active_worktree/src/arm-mujoco/synriard/meshes/Alicia_D_v5_5/Link8.STL": {
+      "sha256": "fd49b1a4c9ecf39854d0de1ee3645239aae2427cca6ce7a24b195bf041c6098e",
+      "scope": "byte-identical independent identity copy only",
+      "matched_frozen_sums": false
+    },
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/source_snapshot/active_worktree/src/real-arm/alicia_d_descriptions/meshes/Link8.STL": {
+      "sha256": "fd49b1a4c9ecf39854d0de1ee3645239aae2427cca6ce7a24b195bf041c6098e",
+      "scope": "byte-identical independent identity copy only",
+      "matched_frozen_sums": false
+    },
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/source_snapshot/active_worktree/src/arm-mujoco/synriard/meshes/Alicia_D_v5_6/gripper_50mm/Link8.STL": {
+      "sha256": "5e5b548734269b731c1d60502c742e3d70d5a97a1e8316db523e2232b4c5043b",
+      "scope": "v5.6 50mm pad source, identity excluded",
+      "matched_frozen_sums": false
+    },
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/source_snapshot/active_worktree/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/robot/finger_cad_separation.py": {
+      "sha256": "dff8acd3ab4cca5396b9b6129574357ef5cc074f7f91d7dca59e6c634c090428",
+      "scope": "exact hash binding is active whole-mesh separation, not pad classification",
+      "matched_frozen_sums": false
+    },
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/source_snapshot/active_worktree/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/grasp/gripper_geometry.py": {
+      "sha256": "db32861eed9abf727777a769f1c95bbcc661458abaafce2d8b44dd6dc9c5c4fb",
+      "scope": "authoritative local comparator for v5.6 pad only; carton local match verified separately",
+      "matched_frozen_sums": false
+    },
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/source_snapshot/active_worktree/docs/verification/2026-09-29-lift-pad-cad-narrow-phase-scope.md": {
+      "sha256": "9c6d1fe24946f64916d96b49e15c4477f5ea902e83e57368c61952bd760fca58",
+      "scope": "binds alternative pad to v5.6 50mm mesh hashes",
+      "matched_frozen_sums": false
+    },
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/source_snapshot/active_worktree/simulation_validation/cad_aperture.py": {
+      "sha256": "725851ca61c6e88b78ffb6911c7eaea92fe0583e371f6ba4e9a9e7f3acc47b6e",
+      "scope": "native whole-mesh axial support distance scope; no sectional pad definition",
+      "matched_frozen_sums": false
+    },
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/source_snapshot/active_worktree/src/real-arm/alicia_d_moveit/config/gazebo_alicia_D_v5_5.urdf": {
+      "sha256": "6b23abac0da1b286317836e445bfeed2f4d0ba397e0a7e953061cc8686f1b35a",
+      "scope": "v5.5 registered STL placements and tool0 identity",
+      "matched_frozen_sums": false
+    },
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/datasets/SIM_E02_B/physics_truth/view_contact_01/steps.jsonl": {
+      "sha256": "341c554b210c059f37826ca527deed90a137f0896b20d6f7fbad0285be2a6b62",
+      "scope": "existing solver contacts, no new state or joint calculation",
+      "matched_frozen_sums": true
+    }
+  }
+}

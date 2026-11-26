@@ -1,0 +1,19 @@
+{
+  "scenarios": 36,
+  "passed": 36,
+  "source_kind": "synthetic_software_feedback",
+  "physical_samples": 0,
+  "physical_stop_distance": null,
+  "all_software_thresholds": {
+    "arm_speed": 0.01,
+    "finger_speed": 0.0001,
+    "gap_speed": 0.0002,
+    "dwell_ns": 6000000,
+    "ack_timeout_ns": 3000000,
+    "feedback_timeout_ns": 25000000,
+    "hold_drift_arm": 0.0005,
+    "hold_drift_finger": 2e-05,
+    "provenance": "synthetic software fixture, not a motion or hardware tolerance"
+  },
+  "elapsed_wall_s": 0.09189261600022292
+}

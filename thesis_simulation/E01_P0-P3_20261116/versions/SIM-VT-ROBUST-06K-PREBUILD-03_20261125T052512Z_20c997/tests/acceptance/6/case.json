@@ -1,0 +1,9 @@
+{
+  "case": 6,
+  "fixture_authority_domain": "PREBUILD03/NO_MODEL_ONLY/1",
+  "trial": "fa56d822-0842-4b96-8f78-bcc30664ca58",
+  "real_grants": 0,
+  "role": "sdk",
+  "replaced_sha256": "8c3e5ef0976d5ece93c9b171d41480678c6d873a476bc3106947946d2659c163",
+  "observation": "SDK_IDENTITY"
+}

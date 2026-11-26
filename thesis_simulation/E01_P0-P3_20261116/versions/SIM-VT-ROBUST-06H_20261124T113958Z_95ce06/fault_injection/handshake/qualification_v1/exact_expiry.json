@@ -1,0 +1,1 @@
+{"case":"exact_expiry","detail":"TICKET_EXPIRED_AT_FINAL","expected":"EXACT_BOUND_DENIED","native":false,"observed":"EXACT_BOUND_DENIED","passed":true}

@@ -1,0 +1,86 @@
+{
+  "OBSPOSE03_SETTLE": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-05_20261123T073404Z_744712/raw_index/OBSPOSE03_SETTLE.npz",
+    "sha256": "60909956f268356c7782096b3723bbb0eb50672480d3dfcc27c1c0ad1402c7d3",
+    "n": 128,
+    "qref_equal": true,
+    "max_abs_actual_from_own_reference": [
+      1.6800176982911807e-07,
+      0.004043573380445531,
+      0.005688948189398288,
+      7.047055181981857e-06,
+      0.0015455524271119625,
+      1.651607067616051e-05,
+      1.3046644302024124e-06,
+      1.302981036978984e-06
+    ],
+    "max_abs_qvel": [
+      3.0794659321475905e-05,
+      0.0328183841596862,
+      0.04637393476321305,
+      6.306189419058061e-05,
+      0.012163252892042432,
+      0.0001242960432076157,
+      0.00018664256589955182,
+      0.00018647612145431875
+    ],
+    "source_group": "SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228_physical_source_01",
+    "scope": "historical preparatory states; not a guaranteed bound"
+  },
+  "M3_INDEP_SETTLE": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-05_20261123T073404Z_744712/raw_index/M3_INDEP_SETTLE.npz",
+    "sha256": "3b963d3af5df9c3bcc3769ba82a9a80efa2689f214f00499ea493b0dffe1d087",
+    "n": 128,
+    "qref_equal": false,
+    "max_abs_actual_from_own_reference": [
+      1.6800176982911807e-07,
+      0.004043573380445531,
+      0.005688948189398288,
+      7.047055181980122e-06,
+      0.0015455524271119625,
+      1.6516070676158776e-05,
+      1.3046644302024124e-06,
+      1.302981036978984e-06
+    ],
+    "max_abs_qvel": [
+      3.079465932144744e-05,
+      0.03281838415968618,
+      0.04637393476321303,
+      6.306189419058312e-05,
+      0.012163252892042422,
+      0.0001242960432077242,
+      0.00018664256589943595,
+      0.00018647612145420293
+    ],
+    "source_group": "SIM-VT-M3-INDEP-01_20261122T042025Z_e2d526_physical_source_01",
+    "scope": "historical preparatory states; not a guaranteed bound"
+  },
+  "M3_REAPPEAR_SETTLE": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-05_20261123T073404Z_744712/raw_index/M3_REAPPEAR_SETTLE.npz",
+    "sha256": "8314be4c17ab1c9bf7f048f4998b2558a99916a202b3e048fc89cc57e39fa983",
+    "n": 128,
+    "qref_equal": true,
+    "max_abs_actual_from_own_reference": [
+      1.6800176982911807e-07,
+      0.004043573380445531,
+      0.005688948189398288,
+      7.047055181981857e-06,
+      0.0015455524271119625,
+      1.651607067616051e-05,
+      1.3046644302024124e-06,
+      1.302981036978984e-06
+    ],
+    "max_abs_qvel": [
+      3.0794659321475905e-05,
+      0.0328183841596862,
+      0.04637393476321305,
+      6.306189419058061e-05,
+      0.012163252892042432,
+      0.0001242960432076157,
+      0.00018664256589955182,
+      0.00018647612145431875
+    ],
+    "source_group": "SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877_physical_source_01",
+    "scope": "historical preparatory states; not a guaranteed bound"
+  }
+}

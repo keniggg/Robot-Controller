@@ -1,0 +1,457 @@
+[
+  {
+    "number": 1,
+    "title": "原路径两类 FCL 碰撞反例",
+    "inputs_and_products": {
+      "numerical": {
+        "path": "figures/numerical_sources/F1_original_collision.csv",
+        "bytes": 511042,
+        "sha256": "b490d7bed3c086cdc6e2a697617ed8951fd51d17e719b12a35db445e28834361"
+      },
+      "script": {
+        "path": "source_snapshot/plot_paths.py",
+        "bytes": 5373,
+        "sha256": "69a81e657893f86fbb6cab81aa18fbd86309acfaf3385d0da2fd8ed4fc69ca46"
+      },
+      "style": {
+        "path": "source_snapshot/plot_io.py",
+        "bytes": 1741,
+        "sha256": "0dcb0752f86ac959ab63912b1380822e544b9b2709bc8a9f3804c7f1e3f585d5"
+      },
+      "sources": [
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-01_20261122T120214Z_b6197c/collision_analysis/path_grid2_SMALL_CORRECTION/nominal_each_2ms.npz",
+          "bytes": 1392365,
+          "sha256": "67ac36d93faa6c21bf2da097157dbea3c25e0f263db9a54f7d7f9a861b6a0e4b"
+        },
+        {
+          "path": "collision_analysis/baseline_native_import_r2/replayed.json",
+          "bytes": 17369,
+          "sha256": "78639d14883b681f06a3b499047607f6c2ae9f44d0526529686120812a8a8610"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-01_20261122T120214Z_b6197c/collision_analysis/path_robust_SMALL_CORRECTION/probe_corners.npz",
+          "bytes": 190783,
+          "sha256": "888d1c81ee0dec5fa51911b647c98d9d1e239a841561d308397fcf349866e726"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-01_20261122T120214Z_b6197c/collision_analysis/path_robust_SMALL_CORRECTION/probe_joint_box.npz",
+          "bytes": 65057,
+          "sha256": "f68c686986d1e473463419baefe3b16ddd3126e1c79a5db19db28a63d84fb104"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "figures/thesis_png/F1_original_collision.png",
+          "bytes": 150375,
+          "sha256": "ea57354b30e65b4796d4e350527c4f2ad03c58350754d9db25f1a4936cbb4707"
+        },
+        {
+          "path": "figures/thesis_pdf/F1_original_collision.pdf",
+          "bytes": 29043,
+          "sha256": "e998bcdace6f42ef9a7b5d0bcffb2445a0c1968baef1230617d5f427762a08c7"
+        }
+      ]
+    },
+    "lineage": {
+      "path": "figures/numerical_sources/F1_original_collision_lineage.json",
+      "bytes": 2030,
+      "sha256": "916bbd0fa39c267a2bc5ff8a370df2dc66976caebd1b7339adac05f2ffe8d2d2"
+    }
+  },
+  {
+    "number": 2,
+    "title": "三种过渡方案的关节路径",
+    "inputs_and_products": {
+      "numerical": {
+        "path": "figures/numerical_sources/F2_joint_paths.csv",
+        "bytes": 129026,
+        "sha256": "4bc3aa5528c0ef5fe8262d375e5e71a6b127ac4df73fed198565f47a8ff6c176"
+      },
+      "script": {
+        "path": "source_snapshot/plot_paths.py",
+        "bytes": 5373,
+        "sha256": "69a81e657893f86fbb6cab81aa18fbd86309acfaf3385d0da2fd8ed4fc69ca46"
+      },
+      "style": {
+        "path": "source_snapshot/plot_io.py",
+        "bytes": 1741,
+        "sha256": "0dcb0752f86ac959ab63912b1380822e544b9b2709bc8a9f3804c7f1e3f585d5"
+      },
+      "sources": [
+        {
+          "path": "candidate_paths/legs.json",
+          "bytes": 19630,
+          "sha256": "7e62af7d5c8b85da2f42b6ff0461b2e7285b9adadb09e984bc3deb13eea22d28"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "figures/thesis_png/F2_joint_paths.png",
+          "bytes": 195684,
+          "sha256": "8990d7826eb3842f1ebf7d1cc7889ddac52e5e7e4fbba337650c569b3fac08a6"
+        },
+        {
+          "path": "figures/thesis_pdf/F2_joint_paths.pdf",
+          "bytes": 26269,
+          "sha256": "49920afa5d10b65d0c3ded0c987cc74d880f6a65e8ea068c331c213f23412a1c"
+        }
+      ]
+    },
+    "lineage": {
+      "path": "figures/numerical_sources/F2_joint_paths_lineage.json",
+      "bytes": 1057,
+      "sha256": "18b04bc5f7254f8bbf130f0a75ae90c585083daccbb81249d14a131b1cbc9fb0"
+    }
+  },
+  {
+    "number": 3,
+    "title": "完整路径联合误差盒沿程下界",
+    "inputs_and_products": {
+      "numerical": {
+        "path": "figures/numerical_sources/F3_box_along_path.csv",
+        "bytes": 252688,
+        "sha256": "54a1d331e6804533728c11ba741a41f7bbb32f4cb7b7efcb557bbfb290de0a2a"
+      },
+      "script": {
+        "path": "source_snapshot/plot_clearances.py",
+        "bytes": 9137,
+        "sha256": "caa7c945ec97290a768f760850a7c63aa0c38100e5be1b9104c248de2c8120d8"
+      },
+      "style": {
+        "path": "source_snapshot/plot_io.py",
+        "bytes": 1741,
+        "sha256": "0dcb0752f86ac959ab63912b1380822e544b9b2709bc8a9f3804c7f1e3f585d5"
+      },
+      "sources": [
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-01_20261122T120214Z_b6197c/collision_analysis/path_robust_SMALL_CORRECTION/coverage_joint_box.npz",
+          "bytes": 1422273,
+          "sha256": "5326ba5ce6a6815d778ce796336915c8eb5927dca8398c573963e8abbc4e6dd3"
+        },
+        {
+          "path": "candidate_paths/legs.json",
+          "bytes": 19630,
+          "sha256": "7e62af7d5c8b85da2f42b6ff0461b2e7285b9adadb09e984bc3deb13eea22d28"
+        },
+        {
+          "path": "collision_analysis/precision_frontier_A.csv.gz",
+          "bytes": 1332988,
+          "sha256": "e1abcb112f580aedc5140c379ab63ede8f786d4c292f595c45cae0e988e4f55f"
+        },
+        {
+          "path": "collision_analysis/precision_frontier_B.csv.gz",
+          "bytes": 926938,
+          "sha256": "de47c94fbe2865780c8f813d8b6b3d6b722c8d484524b53ad9284658bf0f594b"
+        },
+        {
+          "path": "continuous_certificates/common_tighter/isolated/strengthened_common.npz",
+          "bytes": 2126770,
+          "sha256": "a468656405e63ef6c81c9870d491564836d758256ce646b0e405f10dd1c44559"
+        },
+        {
+          "path": "continuous_certificates/continuous_A/signed_box/positive_leaves.csv.gz",
+          "bytes": 6700,
+          "sha256": "1b70d8cf05dd39fe27554f5063117f497ebdf385ae2a57736fb58fe63fb261d5"
+        },
+        {
+          "path": "continuous_certificates/continuous_A/signed_box/result.json",
+          "bytes": 3505,
+          "sha256": "9d21ffc37793f0fe684875ea02340d52875f981c32d508b2eb36ad49f1d3b17c"
+        },
+        {
+          "path": "continuous_certificates/continuous_B/signed_box/positive_leaves.csv.gz",
+          "bytes": 6581,
+          "sha256": "c0e158499be3506d8eae1a07280a7449dc585eb8cf672605a7aea24ff7d3edfc"
+        },
+        {
+          "path": "continuous_certificates/continuous_B/signed_box/result.json",
+          "bytes": 3380,
+          "sha256": "d9755f4543c82dd05ab085813d78e1dab144f3dc8cd7ebb8e23d5391e974366d"
+        },
+        {
+          "path": "continuous_certificates/precision_A/signed_box/positive_leaves.csv.gz",
+          "bytes": 1902013,
+          "sha256": "d2470b9abab5fb0cca20c7fc404e66d2b2089507674773b6727236fc2988a1b1"
+        },
+        {
+          "path": "continuous_certificates/precision_A/signed_box/result.json",
+          "bytes": 5455,
+          "sha256": "37265a73dddbafd4132c9338c6f104ee4e95e6c5a8e50ecf7d2617c168e5dab2"
+        },
+        {
+          "path": "continuous_certificates/precision_B/signed_box/positive_leaves.csv.gz",
+          "bytes": 1871823,
+          "sha256": "408d3cd1147852cf2603c0231a5454882c20838d8bcbef07c391823a8abc3541"
+        },
+        {
+          "path": "continuous_certificates/precision_B/signed_box/result.json",
+          "bytes": 5452,
+          "sha256": "ece3671a3bd6a2b3774c6360e758c03ccb3ba180277c3631870848febe99b8b3"
+        },
+        {
+          "path": "continuous_certificates/station_fcl/C_counterexamples.json",
+          "bytes": 3365,
+          "sha256": "3fd156a18a5be868ee127a9a5232469bb17d6c4b008c38fb2c869f430011e0e6"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "figures/thesis_png/F3_box_along_path.png",
+          "bytes": 137114,
+          "sha256": "16099960f1167ea778b4626db88d40a815a47b11cd9ec0bb02a696626fe1c0f3"
+        },
+        {
+          "path": "figures/thesis_pdf/F3_box_along_path.pdf",
+          "bytes": 26067,
+          "sha256": "7f3bf681632d6b5e1cac2d0858aa3ce8988f0a9bc69e46261f64b0742351ced0"
+        }
+      ]
+    },
+    "lineage": {
+      "path": "figures/numerical_sources/F3_box_along_path_lineage.json",
+      "bytes": 3749,
+      "sha256": "ce7c8b040a194d7b21d2a2da5277f1fe919ab16830510a2405b5d5c174c935b6"
+    }
+  },
+  {
+    "number": 4,
+    "title": "Link8 与 carton、工作台的分项裕量",
+    "inputs_and_products": {
+      "numerical": {
+        "path": "figures/numerical_sources/F4_critical_pairs.csv",
+        "bytes": 558444,
+        "sha256": "6de0ce67cb1bd19bff31e212d13c19f822ad8b4983f130054c585060bcb06393"
+      },
+      "script": {
+        "path": "source_snapshot/plot_clearances.py",
+        "bytes": 9137,
+        "sha256": "caa7c945ec97290a768f760850a7c63aa0c38100e5be1b9104c248de2c8120d8"
+      },
+      "style": {
+        "path": "source_snapshot/plot_io.py",
+        "bytes": 1741,
+        "sha256": "0dcb0752f86ac959ab63912b1380822e544b9b2709bc8a9f3804c7f1e3f585d5"
+      },
+      "sources": [
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-01_20261122T120214Z_b6197c/collision_analysis/path_robust_SMALL_CORRECTION/coverage_joint_box.npz",
+          "bytes": 1422273,
+          "sha256": "5326ba5ce6a6815d778ce796336915c8eb5927dca8398c573963e8abbc4e6dd3"
+        },
+        {
+          "path": "candidate_paths/legs.json",
+          "bytes": 19630,
+          "sha256": "7e62af7d5c8b85da2f42b6ff0461b2e7285b9adadb09e984bc3deb13eea22d28"
+        },
+        {
+          "path": "collision_analysis/precision_frontier_A.csv.gz",
+          "bytes": 1332988,
+          "sha256": "e1abcb112f580aedc5140c379ab63ede8f786d4c292f595c45cae0e988e4f55f"
+        },
+        {
+          "path": "collision_analysis/precision_frontier_B.csv.gz",
+          "bytes": 926938,
+          "sha256": "de47c94fbe2865780c8f813d8b6b3d6b722c8d484524b53ad9284658bf0f594b"
+        },
+        {
+          "path": "collision_analysis/station_profile_final.csv",
+          "bytes": 119479,
+          "sha256": "17b07b7b182b21b786e679876f8673789115de201db2ed61ae159991c14a973d"
+        },
+        {
+          "path": "continuous_certificates/continuous_A/signed_box/positive_leaves.csv.gz",
+          "bytes": 6700,
+          "sha256": "1b70d8cf05dd39fe27554f5063117f497ebdf385ae2a57736fb58fe63fb261d5"
+        },
+        {
+          "path": "continuous_certificates/continuous_A/signed_box/result.json",
+          "bytes": 3505,
+          "sha256": "9d21ffc37793f0fe684875ea02340d52875f981c32d508b2eb36ad49f1d3b17c"
+        },
+        {
+          "path": "continuous_certificates/continuous_B/signed_box/positive_leaves.csv.gz",
+          "bytes": 6581,
+          "sha256": "c0e158499be3506d8eae1a07280a7449dc585eb8cf672605a7aea24ff7d3edfc"
+        },
+        {
+          "path": "continuous_certificates/continuous_B/signed_box/result.json",
+          "bytes": 3380,
+          "sha256": "d9755f4543c82dd05ab085813d78e1dab144f3dc8cd7ebb8e23d5391e974366d"
+        },
+        {
+          "path": "continuous_certificates/precision_A/signed_box/positive_leaves.csv.gz",
+          "bytes": 1902013,
+          "sha256": "d2470b9abab5fb0cca20c7fc404e66d2b2089507674773b6727236fc2988a1b1"
+        },
+        {
+          "path": "continuous_certificates/precision_A/signed_box/result.json",
+          "bytes": 5455,
+          "sha256": "37265a73dddbafd4132c9338c6f104ee4e95e6c5a8e50ecf7d2617c168e5dab2"
+        },
+        {
+          "path": "continuous_certificates/precision_B/signed_box/positive_leaves.csv.gz",
+          "bytes": 1871823,
+          "sha256": "408d3cd1147852cf2603c0231a5454882c20838d8bcbef07c391823a8abc3541"
+        },
+        {
+          "path": "continuous_certificates/precision_B/signed_box/result.json",
+          "bytes": 5452,
+          "sha256": "ece3671a3bd6a2b3774c6360e758c03ccb3ba180277c3631870848febe99b8b3"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "figures/thesis_png/F4_critical_pairs.png",
+          "bytes": 132362,
+          "sha256": "640ec78c14060f2bb5d3fe9ca48336034d204a1310081ac3fd07fb17e2524c2c"
+        },
+        {
+          "path": "figures/thesis_pdf/F4_critical_pairs.pdf",
+          "bytes": 33466,
+          "sha256": "d65203da9e1e46a473ac38f4809755b1fb12dfe03184c692dab0ff583760d3af"
+        }
+      ]
+    },
+    "lineage": {
+      "path": "figures/numerical_sources/F4_critical_pairs_lineage.json",
+      "bytes": 3528,
+      "sha256": "20f5d009ebc4def3ce956e29a238d0ff157a8e954bc0245c4f5c4bf6db1a7594"
+    }
+  },
+  {
+    "number": 5,
+    "title": "64 个角点与已知内部误差的直接查询",
+    "inputs_and_products": {
+      "numerical": {
+        "path": "figures/numerical_sources/F5_corner_interior.csv",
+        "bytes": 13914,
+        "sha256": "a0d20353cb16a6a4f29e059b2abb9e5c792938458621f7d8538bcdc17e588227"
+      },
+      "script": {
+        "path": "source_snapshot/plot_paths.py",
+        "bytes": 5373,
+        "sha256": "69a81e657893f86fbb6cab81aa18fbd86309acfaf3385d0da2fd8ed4fc69ca46"
+      },
+      "style": {
+        "path": "source_snapshot/plot_io.py",
+        "bytes": 1741,
+        "sha256": "0dcb0752f86ac959ab63912b1380822e544b9b2709bc8a9f3804c7f1e3f585d5"
+      },
+      "sources": [
+        {
+          "path": "candidate_paths/legs.json",
+          "bytes": 19630,
+          "sha256": "7e62af7d5c8b85da2f42b6ff0461b2e7285b9adadb09e984bc3deb13eea22d28"
+        },
+        {
+          "path": "continuous_certificates/station_fcl/A/stations_for_figure.csv",
+          "bytes": 39386,
+          "sha256": "2227dd51e1b068f2fbad1826700f9c415b6eae3e71bc832e966bedc1dacdc239"
+        },
+        {
+          "path": "continuous_certificates/station_fcl/B/stations_for_figure.csv",
+          "bytes": 39399,
+          "sha256": "12ab139bf9f2659b3fb1a67358eac9153f3c4ea283804d680f3639793b62a1b3"
+        },
+        {
+          "path": "continuous_certificates/station_fcl/C/stations_for_figure.csv",
+          "bytes": 20366,
+          "sha256": "73be92732781e1efd0b16dd1b6549949d832e82fa45b692caa29f41669b731b0"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "figures/thesis_png/F5_corner_interior.png",
+          "bytes": 117890,
+          "sha256": "eac6f6c164aa1adb12d1642885f9f6f660f506becb8503044eae7d889974eb34"
+        },
+        {
+          "path": "figures/thesis_pdf/F5_corner_interior.pdf",
+          "bytes": 27568,
+          "sha256": "4e5a5a2e4aa2f677400e5dfd1d3a62cfa2ad8c6f3966fa133e849ffa7729f121"
+        }
+      ]
+    },
+    "lineage": {
+      "path": "figures/numerical_sources/F5_corner_interior_lineage.json",
+      "bytes": 1659,
+      "sha256": "0516d93e2309860fcf2ef6447ce76fd1841cc05528e1fc152207748f0baa3b86"
+    }
+  },
+  {
+    "number": 6,
+    "title": "连续细分证书与净距分辨率",
+    "inputs_and_products": {
+      "numerical": {
+        "path": "figures/numerical_sources/F6_cover_resolution.csv",
+        "bytes": 256,
+        "sha256": "1833b6b3c28aee99e5d6331fb2a8ab7bd27ea3f45badcbe8fec69ed995e62449"
+      },
+      "script": {
+        "path": "source_snapshot/plot_clearances.py",
+        "bytes": 9137,
+        "sha256": "caa7c945ec97290a768f760850a7c63aa0c38100e5be1b9104c248de2c8120d8"
+      },
+      "style": {
+        "path": "source_snapshot/plot_io.py",
+        "bytes": 1741,
+        "sha256": "0dcb0752f86ac959ab63912b1380822e544b9b2709bc8a9f3804c7f1e3f585d5"
+      },
+      "sources": [
+        {
+          "path": "continuous_certificates/continuous_A/signed_box/result.json",
+          "bytes": 3505,
+          "sha256": "9d21ffc37793f0fe684875ea02340d52875f981c32d508b2eb36ad49f1d3b17c"
+        },
+        {
+          "path": "continuous_certificates/precision_A/signed_box/result.json",
+          "bytes": 5455,
+          "sha256": "37265a73dddbafd4132c9338c6f104ee4e95e6c5a8e50ecf7d2617c168e5dab2"
+        },
+        {
+          "path": "collision_analysis/precision_frontier_A.json",
+          "bytes": 1031,
+          "sha256": "8b8c47664cef3dc654bd3c6ed68c88f59a710a4522046cc2483a570b116995e7"
+        },
+        {
+          "path": "continuous_certificates/continuous_B/signed_box/result.json",
+          "bytes": 3380,
+          "sha256": "d9755f4543c82dd05ab085813d78e1dab144f3dc8cd7ebb8e23d5391e974366d"
+        },
+        {
+          "path": "continuous_certificates/precision_B/signed_box/result.json",
+          "bytes": 5452,
+          "sha256": "ece3671a3bd6a2b3774c6360e758c03ccb3ba180277c3631870848febe99b8b3"
+        },
+        {
+          "path": "collision_analysis/precision_frontier_B.json",
+          "bytes": 1031,
+          "sha256": "36a7c65d8199feff4a48a653d46fb76860de17e6631c1260a449d1e9888f4b93"
+        },
+        {
+          "path": "collision_analysis/station_profile_final.csv",
+          "bytes": 119479,
+          "sha256": "17b07b7b182b21b786e679876f8673789115de201db2ed61ae159991c14a973d"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "figures/thesis_png/F6_cover_resolution.png",
+          "bytes": 135009,
+          "sha256": "45b05cb62f1dd6a6552135ce36609ea5fb3b0ecb2de11a25cbbaebb70ffaea7b"
+        },
+        {
+          "path": "figures/thesis_pdf/F6_cover_resolution.pdf",
+          "bytes": 24467,
+          "sha256": "1a8b6915c1b9ede8f87a117006acc01e5ea295e37ccd64051cba4d334b8519f0"
+        }
+      ]
+    },
+    "lineage": {
+      "path": "figures/numerical_sources/F6_cover_resolution_lineage.json",
+      "bytes": 2226,
+      "sha256": "0277df381782d0c2ddda682703842e189c02838b24f4be25fbd1ecbce27f6b7a"
+    }
+  }
+]

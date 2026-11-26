@@ -1,0 +1,41 @@
+{
+  "result": "PASS",
+  "identities": {
+    "model_hash": "c2e4f6d7c16eb34306a412a0b2a035a842cf6f5157fb15730e1181d07724007c",
+    "scene_hash": "bc73d823248d5f0edf23d71af8d9b2578e05cd4ecdd0ca6d7b9e5f85ef35bf0a",
+    "path_hash": "a604db689bf67385fa6ac9904c1fad0cb86a3080bf67de648ba6507f3da6aa54",
+    "source_state_hash": "86a28cc2716d3bf07ae2aa837a61f36f395df12ce7cca0ef7b3d0e5269e8fc88",
+    "trial_id": "static-reference-readback-no-physical-trial"
+  },
+  "scene_contract": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06-PREP_20261124T033231Z_7b6315/models/stop_bench/scene_contract.json",
+  "sample_count": 1,
+  "checked_pairs": 85,
+  "minimum_clearance_m": 0.10490000077442661,
+  "closest_pair": [
+    "Link1",
+    "fixed_base_mount_geom"
+  ],
+  "independent_native_states": 2,
+  "control_echo_origin": "fresh MjData.ctrl, read only",
+  "wall_clock": "linux.monotonic_ns.one_process",
+  "sim_clock": "bench.private.mjData.time",
+  "sim_step": 0,
+  "sim_time_s": 0,
+  "actual_carton_route_loaded": false,
+  "stale_writer_denied": true,
+  "source_state_integration_sha256": "86a28cc2716d3bf07ae2aa837a61f36f395df12ce7cca0ef7b3d0e5269e8fc88",
+  "final_state_integration_sha256": "86a28cc2716d3bf07ae2aa837a61f36f395df12ce7cca0ef7b3d0e5269e8fc88",
+  "all_settled_claimed": false,
+  "braking_distance": null,
+  "metrics": "measured/metrics.json",
+  "observed_owner_events": [
+    "initialized",
+    "stop_request",
+    "stop_accept",
+    "reference_freeze",
+    "stale_reference",
+    "feedback"
+  ],
+  "integrated_physics_steps": 0,
+  "dispatched_references": 0
+}

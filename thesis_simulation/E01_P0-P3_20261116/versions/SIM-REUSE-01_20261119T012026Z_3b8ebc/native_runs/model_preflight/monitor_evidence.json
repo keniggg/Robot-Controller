@@ -1,0 +1,60 @@
+{
+  "observation_decision": {
+    "evidence_scope": "recorded_source_decision",
+    "grasp_success": null,
+    "label": "初始视角已有候选，继续抓取检查",
+    "motion_authorized": false,
+    "reason": "原初始视角生成了 14 个接触候选，未在此处触发补视；不代表完整抓取已获准。",
+    "reevaluated_in_current_run": false,
+    "schema": 1,
+    "source": {
+      "preflight": {
+        "path": "/home/zhuyupei/ssd_data/实验记录/Robot-Controller/maintenance/simulation_closed_loop_20261105T161417Z/explicit_gate_boundary_r21/physics/production_graph/observation_preflight.jsonl",
+        "sha256": "4a211fd7cdf9efc4695448949d5ca44cfda3427a20aee939a8aee620c7e81342"
+      },
+      "preparation": [
+        {
+          "path": "/home/zhuyupei/ssd_data/实验记录/Robot-Controller/maintenance/simulation_dynamic_execution_20261106T012653Z/prepare_close_r27/results.json",
+          "sha256": "5ec7cd2b38e0fbbe0b4d4980488113282ff5d3af228b5031afef6d1527a109e2"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/实验记录/Robot-Controller/maintenance/simulation_dynamic_execution_20261106T012653Z/prepare_pregrasp_r23/results.json",
+          "sha256": "7d3665ce05d5ca6d0dfd2b798adebf6276c89c50da2c3389a553f0ecf3e167dc"
+        }
+      ],
+      "request": {
+        "path": "/home/zhuyupei/ssd_data/实验记录/Robot-Controller/maintenance/simulation_closed_loop_20261105T161417Z/explicit_gate_boundary_r21/physics/production_graph/planning_diagnostics/00002_request.bin",
+        "sha256": "cfe70673f4f7c8a3e7fac8e469810692357de8c97b6369d42f2b539fda5c8dea"
+      }
+    },
+    "source_stamp_ns": 1793906016591379920,
+    "state": "direct_candidate_available"
+  },
+  "physical_fidelity": {
+    "camera": "CAD 名义针孔 RGB-D；不是已验收的真实相机噪声／手眼模型",
+    "camera_mount_from_recorded_measurement": false,
+    "contact": "原模型质量、惯量和接触数值；物体材料摩擦尚无实测证书",
+    "driver": "现有位置伺服参数；尚未对 A 型硬件做动态辨识",
+    "engine": "MuJoCo 3.2.3",
+    "fidelity_level": "CAD 与物理方程仿真；尚未完成实机一致性标定",
+    "full_real_world_equivalence_verified": false,
+    "gravity_m_s2": [
+      0.0,
+      0.0,
+      -9.81
+    ],
+    "hardware_calibrated": false,
+    "object_attachment": false,
+    "physics_source": "Ubuntu real mj_step",
+    "qpos_prescribed_during_stepping": false,
+    "schema": 1,
+    "support_moved": false,
+    "target_freejoint": true,
+    "timestep_sec": 0.002,
+    "uncalibrated": [
+      "驱动动态响应",
+      "目标及指垫接触材料",
+      "名义相机与实测手眼差异"
+    ]
+  }
+}

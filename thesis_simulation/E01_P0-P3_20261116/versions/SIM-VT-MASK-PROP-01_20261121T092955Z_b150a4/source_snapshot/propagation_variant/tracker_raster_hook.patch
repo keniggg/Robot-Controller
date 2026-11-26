@@ -1,0 +1,35 @@
+--- source_snapshot/frozen_visual/tracking_algorithms.py
++++ source_snapshot/propagation_variant/tracking_with_raster_hook.py
+@@ -177,6 +177,14 @@
+             gray, depth if good_depth else None, support if good_depth else None, valid,
+             _intrinsics(meta, shape), _pose(meta, self.cfg["pose_orthogonality_tolerance"]),
+         )
++
++    def _observe_affine(self, affine):
++        pass
++
++    def _rasterize(self, previous, current, affine):
++        height, width = current.gray.shape
++        return cv2.warpAffine(previous.mask.astype(np.uint8), affine,
++                              (width, height), flags=cv2.INTER_NEAREST).astype(bool)
+ 
+     def _flow(self, previous, current, diagnostics):
+         c = self.cfg
+@@ -224,6 +232,7 @@
+         )
+         if affine is None or inliers is None or not np.isfinite(affine).all():
+             raise Reject("ransac_geometry_unavailable")
++        self._observe_affine(affine)
+         model_residual = np.linalg.norm(old_xy @ affine[:, :2].T + affine[:, 2] - new_xy, axis=1)
+         hit = inliers.reshape(-1).astype(bool) & (model_residual <= c["ransac_reprojection_max_px"])
+         n_hit = int(hit.sum())
+@@ -243,8 +252,7 @@
+         diagnostics["affine_scale"] = scale
+         if not c["min_scale_step"] <= scale <= c["max_scale_step"]:
+             raise Reject("affine_scale_inconsistent")
+-        h, w = current.gray.shape
+-        warp = cv2.warpAffine(pmask.astype(np.uint8), affine, (w, h), flags=cv2.INTER_NEAREST).astype(bool)
++        warp = self._rasterize(previous, current, affine)
+         preserved = warp.sum() / max(1., pmask.sum() * det)
+         diagnostics["warped_area_retained_fraction"] = float(min(1., preserved))
+         diagnostics["candidate_warp_mask_px"] = int(warp.sum())

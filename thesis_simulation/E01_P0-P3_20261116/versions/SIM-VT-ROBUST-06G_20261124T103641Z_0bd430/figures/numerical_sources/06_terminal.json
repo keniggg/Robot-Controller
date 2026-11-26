@@ -1,0 +1,27 @@
+{
+  "number": 6,
+  "title": "冻结行 0 的终端集与后继范数上界",
+  "caption": "图左为 24 维二次型的二维截面。虚线显示证书范数上界；实际首步后继仍待独立观测。",
+  "input_sha256": {
+    "source_inputs/freeze.json": "5848e7b02202d76f9d3acd95696a55d009919b4c9067abcab8f8a631e8d90833",
+    "source_inputs/full_inclusion.json": "b2f43eb04e437aa8f3bc5699edcb51b1eef97614adc60fb84cf1c78421ea153a",
+    "source_inputs/strip5_full_domain.json": "60d4b4b74cc95eee0e41742363b5c2def5c24bff9e757a0e6c5ef6f799e4de60"
+  },
+  "P_section": [
+    [
+      334754.208044551,
+      137.67373697925174
+    ],
+    [
+      137.67373697925174,
+      35098.99375103264
+    ]
+  ],
+  "state_axes": [
+    0,
+    1
+  ],
+  "dims": 24,
+  "radius": 0.03125,
+  "bound": 0.03113479698499538
+}

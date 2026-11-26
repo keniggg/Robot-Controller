@@ -1,0 +1,605 @@
+# Ubuntu Codex 科研任务：SIM-E04-B-IFACE MuJoCo反馈桥接接口开发与无运动预验收
+
+## 一、研究背景
+
+我的控制工程硕士毕业设计包含三个核心研究内容：
+
+1. 视触觉可观测性分析与多模态数据质量评价。
+2. 质量约束的视触觉时序交互状态估计。
+3. 基于交互状态与置信度的自适应夹持控制。
+
+目前已经完成：
+
+- SIM-E01：MuJoCo抓取阶段视觉可观测性。
+- SIM-E02-A：抽象虚拟触觉和因果数据接口。
+- SIM-E02-B：不同接触顺序、接触丢失与重获工况。
+- SIM-E03-A：R0规则、M0统计原型、M1单向GRU接触状态估计。
+- SIM-E04-A：离线夹持决策器与质量门控。
+
+SIM-E04-A验收PASS。
+
+11个物理源组、33条估计流、21,000个决策时刻，生成63,000条动作建议。
+
+50项软件安全测试通过，33条回放流独立重建逐字节一致。
+
+当前已经有：
+
+状态估计 → 数据质量门控 → 夹持动作建议
+
+但还没有完成：
+
+动作建议 → MuJoCo执行器 → 机器人反馈 → 下一时刻状态估计
+
+本次任务正式命名为：
+
+**SIM-E04-B-IFACE：MuJoCo仿真反馈桥接接口开发与无运动预验收。**
+
+本次只开发接口和验证反馈链路，不启动物理闭环动作执行。
+
+---
+
+## 二、最高优先级：工程隔离
+
+父工程：
+
+/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/
+
+主要输入：
+
+versions/SIM-E04-A_20261118T101611Z_abd829/
+
+同时只读参考：
+
+versions/SIM-E03-A_20261118T094311Z_fcba0b/
+
+versions/SIM-E02-B_20261118T082354Z_1ba6ab/
+
+versions/SIM-E01-01_20261118T043732Z_87707d/
+
+创建新的独立版本：
+
+versions/SIM-E04-B-IFACE_<UTC时间>_<唯一标识>/
+
+所有新脚本、配置、模型副本、日志、测试、报告、截图和图表均放入新版本。
+
+严禁：
+
+1. 修改生产Robot-Controller仓库。
+2. 修改原始机械臂控制器。
+3. 修改原始A模型。
+4. 覆盖SIM-E01至SIM-E04-A的任何文件。
+5. 重新训练或修改SIM-E03-A检查点。
+6. 修改原始电子皮肤标定数据。
+7. 连接真实机械臂、夹爪或电子皮肤。
+8. 启动真实机器人通信。
+9. 自动发送任何机械臂或夹爪运动命令。
+10. 因为软件测试通过就自动启动物理闭环。
+
+所有子进程显式设置cwd、环境和输出目录。
+
+开始前与结束后检查保护文件SHA256。
+
+---
+
+## 三、P0：完整核查现有MuJoCo模型与执行器
+
+不要凭经验重新编写一套机械臂控制器。
+
+首先只读检查当前冻结MuJoCo模型和相关控制接口。
+
+需要查明：
+
+### 1. 机械臂状态
+
+- 关节名称和顺序。
+- qpos。
+- qvel。
+- 关节位置范围。
+- 关节速度限制。
+- 当前末端执行器位姿。
+- 仿真时间。
+- 仿真步长。
+- 控制更新频率。
+
+### 2. 夹爪状态
+
+- 左右夹爪关节名称。
+- 实际开口与关节位置映射。
+- 开口最大值与最小值。
+- 正反向驱动关系。
+- 控制输入。
+- 位置反馈。
+- 速度反馈。
+- 机械限位。
+
+必须区分：
+
+夹爪开口指令。
+
+MuJoCo关节位置。
+
+真实几何开口。
+
+三者不能未经核实就使用同一数值。
+
+### 3. 执行器
+
+检查：
+
+- actuator类型。
+- control range。
+- force range。
+- position actuator或velocity actuator。
+- 是否存在低层位置伺服。
+- 控制指令与物理关节运动之间的实际关系。
+
+如果现有模型缺少独立执行器反馈，明确报告。
+
+不得自行猜测夹爪驱动方向和单位。
+
+### 4. 碰撞与运动学
+
+检查：
+
+- 机器人碰撞几何。
+- 桌面碰撞几何。
+- 物体碰撞几何。
+- 自碰撞设置。
+- 末端执行器碰撞关系。
+- 夹爪与目标物接触关系。
+- 现有碰撞检查实现。
+
+建立：
+
+reports/SIM-E04-B-IFACE_P0模型与执行器审计.md
+
+如果当前模型不足以支持安全运动许可，保留缺口。
+
+---
+
+## 四、P1：设计独立仿真反馈桥接架构
+
+新建独立模块：
+
+bridge/
+
+至少分成以下逻辑层。
+
+### 1. StateAdapter
+
+负责读取合法公开状态：
+
+- sim_time。
+- physics_step。
+- joint_position。
+- joint_velocity。
+- end_effector_pose。
+- gripper_opening_feedback。
+- gripper_velocity_feedback。
+- actuator_feedback。
+- state_timestamp。
+- state_validity。
+
+不得从MuJoCo隐藏真值中读取接触标签或物体真实位姿来授权控制。
+
+隐藏物理真值只允许进入独立审计模块。
+
+### 2. EstimatorAdapter
+
+复用SIM-E04-A已经封存的估计输出接口。
+
+读取：
+
+- R0_quality。
+- M0_prototype。
+- M1_prototype。
+
+不得重训模型。
+
+不得修改模型输出。
+
+不得把未经校准的分数当成物理控制阈值。
+
+必须保留：
+
+contact_state。
+
+decision_valid。
+
+reject_reason。
+
+tactile_age_ms。
+
+estimator_version。
+
+score_calibrated。
+
+slip_valid。
+
+stability_valid。
+
+其中滑移和稳定性当前仍然无效。
+
+### 3. DecisionAdapter
+
+读取SIM-E04-A动作建议：
+
+- STOP_CLOSING。
+- HOLD_POSITION。
+- REQUEST_NEW_OBSERVATION。
+- ABSTAIN_UNSAFE。
+- MANUAL_REVIEW_REQUIRED。
+
+保留原始建议与最终安全门控结果。
+
+不允许绕过质量门控。
+
+### 4. SafetySupervisor
+
+建立独立于状态估计器的安全监督模块。
+
+重点检查：
+
+- 当前控制模式。
+- 机器人反馈是否有效。
+- 关节是否在允许范围。
+- 夹爪是否在机械限位内。
+- 当前命令是否允许。
+- 观测是否过期。
+- 运动许可是否存在。
+- 许可是否仍然有效。
+- 许可是否适用于当前动作。
+- 碰撞余量是否满足要求。
+
+任何一项无法确认时：
+
+不得产生运动许可。
+
+### 5. CommandAdapter
+
+定义统一的仿真执行命令接口：
+
+- STOP。
+- HOLD。
+- REQUEST_NEW_OBSERVATION。
+- REJECT。
+- FAULT_LATCH。
+
+本次所有命令默认仅进入：
+
+shadow_command_log。
+
+不允许写入：
+
+data.ctrl。
+
+不允许调用执行器控制写入接口。
+
+不允许修改真实关节目标。
+
+### 6. FeedbackMonitor
+
+负责记录：
+
+- command_created_time。
+- command_received_time。
+- command_accepted_time。
+- command_rejected_time。
+- execution_feedback_time。
+- feedback_state。
+- command_id。
+- watchdog_state。
+- fault_state。
+
+必须区分：
+
+命令已创建。
+
+命令已接收。
+
+命令已接受。
+
+命令已执行。
+
+收到物理反馈。
+
+不能用一条日志证明以上所有阶段均已完成。
+
+---
+
+## 五、P2：独立运动许可证书
+
+这是后续闭环控制的关键前置条件。
+
+设计：
+
+MotionCertificate
+
+但本轮不允许伪造或自动签发真实运动许可。
+
+证书结构至少包括：
+
+- certificate_id。
+- model_hash。
+- robot_state_hash。
+- action_type。
+- target_scope。
+- valid_from。
+- valid_until。
+- allowed_joint_range。
+- maximum_joint_velocity。
+- maximum_gripper_increment。
+- maximum_gripper_velocity。
+- collision_clearance。
+- kinematics_check。
+- continuous_collision_check。
+- generation_source。
+- verification_status。
+
+要求：
+
+1. 运动学检查与碰撞检查必须独立于决策器。
+2. 证书绑定具体模型和当前机器人状态。
+3. 证书只能授权指定动作。
+4. 状态发生变化后必须重新核验。
+5. 超过有效时间自动失效。
+6. 证书缺失时默认拒绝动作。
+7. 不能用仿真GT的物体位姿直接伪造在线定位证书。
+8. 不允许将软件测试构造的证书当成实际仿真运动证据。
+
+如果当前没有可靠的独立连续碰撞检查程序：
+
+只实现证书数据结构和验证接口。
+
+状态标记：
+
+motion_certificate_generation = unavailable
+
+不得为了PASS自行编造碰撞安全距离。
+
+---
+
+## 六、P3：建立只读和无运动测试模式
+
+本轮默认配置：
+
+execution_mode = SHADOW_ONLY
+
+actuation_enabled = false
+
+physics_stepping_enabled = false
+
+允许：
+
+- 读取冻结模型。
+- 恢复封存的机器人状态。
+- 使用mj_forward更新静态派生量。
+- 读取关节、开口和末端状态。
+- 读取已保存估计结果。
+- 生成shadow_command_log。
+- 运行MockBackend软件测试。
+
+禁止：
+
+- mj_step。
+- mj_step1。
+- mj_step2。
+- data.ctrl写入。
+- 真实运动命令。
+- 自动开爪。
+- 自动闭爪。
+- 提升。
+- 搬运。
+
+如果当前程序调用链中存在以上禁止操作，必须在桥接模式中明确拦截。
+
+### 软件测试必须覆盖
+
+1. 正常读取关节状态。
+2. 正常读取夹爪开口。
+3. STOP建议生成。
+4. HOLD建议生成。
+5. 拒识建议生成。
+6. 重新观察建议生成。
+7. 过期运动许可被拒绝。
+8. 模型哈希不一致被拒绝。
+9. 机器人状态哈希不一致被拒绝。
+10. 关节越限被拒绝。
+11. 夹爪越限被拒绝。
+12. 碰撞许可缺失被拒绝。
+13. 反馈时间戳倒退被拒绝。
+14. 命令重复发送被识别。
+15. 看门狗超时触发故障锁存。
+16. 试次重置清空上下文。
+
+MockBackend返回的回执必须标记：
+
+source = software_fixture
+
+不得当作真实MuJoCo执行反馈。
+
+---
+
+## 七、P4：离线回放集成
+
+复用SIM-E04-A封存的：
+
+11个物理源组。
+
+33条估计流。
+
+63,000条动作建议。
+
+不改变原始轨迹。
+
+分别接入：
+
+R0_quality。
+
+M0_prototype。
+
+M1_prototype。
+
+检查：
+
+- 接触事件与停闭建议。
+- 双侧接触与HOLD建议。
+- 接触丢失与故障锁存。
+- 观测缺失和过期。
+- 重新观察。
+- 状态重置。
+- 命令建议时间戳。
+- 状态反馈时间戳。
+
+特别检查：
+
+M0的失接触新停闭转换缺陷。
+
+不得因为接口接通而忽略已知失败。
+
+R0、M1和M0全部保留独立结果。
+
+本轮不根据离线结果重新挑选最优模型。
+
+---
+
+## 八、P5：生成后续闭环执行的预检方案
+
+只生成方案，不执行运动。
+
+后续真正的SIM-E04-B物理闭环需要按顺序：
+
+阶段A：无物体、静态安全姿态。
+
+阶段B：无物体、极小受限命令与停止反馈测试。
+
+阶段C：静态支撑物体接触。
+
+阶段D：受限名义闭合。
+
+阶段E：延迟和丢样条件。
+
+每个阶段都需要独立验收后才可进入下一阶段。
+
+本轮不启动以上动作试验。
+
+特别要求：
+
+- 不允许自动提升或搬运。
+- 不允许根据双侧接触直接判断稳定抓取。
+- 不允许根据抽象触觉响应换算真实力值。
+- 不允许将失接触自动解释为允许松爪。
+- 不允许缺测时继续闭合。
+- 不允许无合法运动级目标定位时接近物体。
+
+生成：
+
+reports/SIM-E04-B-IFACE_后续闭环分阶段执行方案.md
+
+---
+
+## 九、数据与论文材料自动保存
+
+所有内容保存到本次独立版本。
+
+建议：
+
+bridge/
+
+configs/
+
+scripts/
+
+tests/
+
+logs/
+
+audit/
+
+results/
+
+figures/thesis_png/
+
+figures/thesis_pdf/
+
+reports/
+
+至少生成以下图表：
+
+1. SIM-E03到SIM-E04-B反馈桥接架构。
+2. 状态估计、决策、监督、执行接口关系。
+3. 命令建议与反馈状态机。
+4. STOP/HOLD/REJECT测试结果。
+5. 运动许可证书结构。
+6. 反馈时间戳和命令回执关系。
+7. 失接触故障锁存流程。
+
+所有图表必须来自实际实现或明确标注的软件测试。
+
+不能把架构示意图标成真实执行结果。
+
+PNG和PDF同时保存。
+
+保留图表数值源、生成脚本、图表manifest和data lineage。
+
+所有交付材料计算SHA256。
+
+---
+
+## 十、最终验收
+
+本次验收目标是：
+
+SIM-E04-B-IFACE接口开发完成。
+
+必须回答：
+
+1. 是否找到了真实MuJoCo模型执行器？
+2. 机械臂和夹爪反馈能否读取？
+3. 夹爪开口与关节位置映射是否明确？
+4. STOP/HOLD/REJECT/REQUEST_NEW_OBSERVATION是否接通？
+5. 命令回执与反馈是否能够区分？
+6. 独立运动许可证书结构是否建立？
+7. 证书缺失和过期是否会拒绝运动？
+8. 看门狗与故障锁存是否工作？
+9. M0失接触缺陷是否被正确保留？
+10. 33条历史估计流是否能够重新接入？
+11. 是否存在任何执行器写入？
+12. 是否调用了任何物理推进函数？
+13. 原始仓库和历史实验是否完全未改变？
+
+验收状态：
+
+PASS / PARTIAL / BLOCKED。
+
+如果接口开发完成，但独立运动许可生成尚不可用，可以判定：
+
+BRIDGE_INTERFACE_PASS
+
+同时：
+
+PHYSICAL_CLOSED_LOOP = HOLD。
+
+不得将二者合并成一个PASS。
+
+最终交付：
+
+reports/SIM-E04-B-IFACE_反馈桥接接口验收报告.md
+
+reports/SIM-E04-B-IFACE_安全监督与许可审计.md
+
+reports/SIM-E04-B-IFACE_后续闭环分阶段执行方案.md
+
+sim_e04b_iface_manifest.json
+
+sim_e04b_iface_figure_manifest.json
+
+sim_e04b_iface_data_lineage.csv
+
+SHA256SUMS
+
+本轮结束后立即停止。
+
+不自动启动SIM-E04-B物理运动，不启动C0—C4正式对照，不连接真实机械臂。
+
+**最终目标：把已经完成的状态估计和离线决策，真正准备成一套具备状态反馈、独立运动许可、命令回执和安全监督能力的MuJoCo仿真执行接口，为后续第三项研究内容的物理闭环实验做好准备。**

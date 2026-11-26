@@ -1,0 +1,59 @@
+{
+  "scope": "unexecuted native piecewise linear OMPL joint geometry in fresh t=0 world",
+  "segments": [
+    {
+      "id": 0,
+      "result": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-01_20261122T082246Z_bcd240/plans/native_AB/03_segment_0_result.json",
+      "source_sha256": "66162555302f60c45a6a914ea88be0f4cb1ea3b3805fb36803e06b1c64e5736c",
+      "intervals": 1024,
+      "q0": [
+        -1.8258121106653962,
+        0.3390097541227267,
+        -0.11351457830353745,
+        -0.010737865515199488,
+        -0.3712233506683252,
+        -0.006135923151542565
+      ],
+      "q1": [
+        -1.8620476160152943,
+        -0.7316968510956436,
+        1.149646004213198,
+        0.0052395520586876335,
+        -1.0814582570640632,
+        1.0112842983012489
+      ]
+    },
+    {
+      "id": 1,
+      "result": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-01_20261122T082246Z_bcd240/plans/native_AB/03_segment_1_result.json",
+      "source_sha256": "8903cb7627fdf5b30475e9464dae2b35b910ae451f25d80ff744b526ef906b9f",
+      "intervals": 256,
+      "q0": [
+        -1.8620476160152943,
+        -0.7316968510956436,
+        1.149646004213198,
+        0.0052395520586876335,
+        -1.0814582570640632,
+        1.0112842983012489
+      ],
+      "q1": [
+        -2.000530962439355,
+        -0.6245808549043956,
+        0.9332463434968205,
+        0.010951042151294456,
+        -0.9729434616013398,
+        1.1473537963024947
+      ]
+    }
+  ],
+  "joint_radii_upper_bounds_m": [
+    0.7714098169667624,
+    0.728539787808853,
+    0.503731719973199,
+    0.40510894319217344,
+    0.28235885154251317,
+    0.2249285894849533
+  ],
+  "floating_allowance_m": 1e-08,
+  "formula": "an interval point is at most 0.5/n in path parameter from its nearest sample. Any robot point moves by <=sum_i r_i * abs(Delta q_i) * 0.5/n. For self distances double the bound. r_i is the largest link-subtree upper bound using original URDF offsets, static prismatic extensions and maximum norm of all collision STL vertices."
+}

@@ -1,0 +1,377 @@
+--- a/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/robot/contact_pregrasp_gateway.py
++++ b/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/robot/contact_pregrasp_gateway.py
+@@ -283,10 +283,83 @@
+             return None
+         return dict(position_error_m=pe, orientation_error_rad=ae, held_prediction=proof)
+ 
++    def _contact_pregrasp_compute_guard(self, context, audit):
++        """Bound arithmetic without repeating parameter RPCs for each derivative.
++
++        Local revocation/deadline checks run on every call. The unchanged full
++        context check runs at least every 100 ms during computation; all the
++        caller's original stage, return and physical submission checks remain.
++        This callback is not an execution permission or a feedback snapshot.
++        """
++        evidence = dict(local_checks=0, full_checks=0,
++                        full_check_interval_sec=.1, full_check_elapsed_sec=0.)
++        audit['compute_guard'] = evidence
++        last_full = [None]
++
++        def local_remaining():
++            evidence['local_checks'] += 1
++            with self._observation_context_lock:
++                self._require_live_observation_task()
++                if (rospy.is_shutdown() or getattr(self, '_gui_direct_mode', False)
++                        or self._pregrasp_task_stage != GraspStages.MOVE_PREGRASP
++                        or self._control_reference_epoch_ns != context['epoch']
++                        or self._observation_contexts.revocation != context['revocation']):
++                    raise ObservationPathError('CONTACT_PREGRASP_COMPUTE_AUTHORITY_CHANGED')
++                outer = context['outer_observation_session']
++                current = getattr(self, '_observe_return_origin', None)
++                if outer is None:
++                    if current is not None and current.get('selection') == context['selection']:
++                        raise ObservationPathError('CONTACT_PREGRASP_SESSION_APPEARED')
++                else:
++                    origin = outer['origin']
++                    if (current is not origin or origin.get('identity') != outer['identity']
++                            or origin.get('deadline') != outer['origin_deadline']
++                            or origin.get('epoch') != context['epoch']
++                            or origin.get('revocation') != context['revocation']
++                            or origin.get('selection') != context['selection']
++                            or origin.get('view_session') != outer['view_session']):
++                        raise ObservationPathError('CONTACT_PREGRASP_SESSION_CHANGED')
++                    session = outer['view_session']
++                    if (session is not None
++                            and int(rospy.get_time()*1e9) >= session['deadline_ns']):
++                        raise ObservationPathError('CONTACT_PREGRASP_SESSION_EXPIRED')
++            if not self._fresh_actuation_status().startswith('CONFIRMED:'):
++                raise ObservationPathError('CONTACT_PREGRASP_COMPUTE_ACTUATION_UNCONFIRMED')
++            left = context['deadline']-time.monotonic()
++            if left <= 0.:
++                raise ObservationPathError('CONTACT_PREGRASP_DEADLINE_EXPIRED')
++            return left
++
++        def remaining():
++            left = local_remaining()
++            now = time.monotonic()
++            if last_full[0] is None or now-last_full[0] >= .1:
++                started = now
++                evidence['full_checks'] += 1
++                try:
++                    self._validate_contact_pregrasp_context(context)
++                finally:
++                    evidence['full_check_elapsed_sec'] += time.monotonic()-started
++                last_full[0] = started
++                left = local_remaining()
++            return left
++        return remaining
++
+     def handle_contact_pregrasp(self, req):
+         audit = dict(execution_policy=POLICY, plan_id=str(req.plan.plan_id),
+                      execution_requested=bool(req.execute), real_grasp_success=False,
+-                     hardware_response_verified=False, endpoint_confirmation_required=True)
++                     hardware_response_verified=False, endpoint_confirmation_required=True,
++                     stage_timings=[])
++        def timed(stage, action):
++            started = time.monotonic()
++            completed = False
++            try:
++                result = action()
++                completed = True
++                return result
++            finally:
++                audit['stage_timings'].append(dict(stage=stage,
++                    elapsed_sec=time.monotonic()-started, completed=completed))
+         planner, saved, context = None, {}, None
+         with self._planner_operation_lock():
+             try:
+@@ -304,6 +377,7 @@
+                         raise ObservationPathError('CONTACT_PREGRASP_DEADLINE_EXPIRED')
+                     return left
+                 remaining()
++                compute_remaining = self._contact_pregrasp_compute_guard(context, audit)
+                 key = hashlib.sha256(('%s:%s' % (
+                     context['epoch'], context['scene'].digest)).encode()).hexdigest()
+                 consumed = '/supervisor/contact_pregrasp_executions/'+key
+@@ -351,8 +425,9 @@
+                 goal.pose = deepcopy(context['plan'].poses[0])
+                 real_start = self._contact_pregrasp_start(
+                     planner.robot.get_current_state(), sample['accepted_positions_rad'])
+-                seed_path, reason = planner._plan_pose_from_start_state(real_start, goal,
+-                    planning_time_limit_sec=min(remaining(), 2.))
++                seed_path, reason = timed('moveit_seed', lambda:
++                    planner._plan_pose_from_start_state(real_start, goal,
++                        planning_time_limit_sec=min(remaining(), 2.)))
+                 if seed_path is None:
+                     raise ObservationPathError('CONTACT_PREGRASP_SEED_FAILED: '+str(reason))
+                 jt = seed_path.joint_trajectory
+@@ -361,12 +436,13 @@
+                 seed = dict(zip(jt.joint_names, jt.points[-1].positions))
+                 if len(seed) != 6:
+                     raise ObservationPathError('CONTACT_PREGRASP_SEED_INVALID')
+-                target, selection = select_held_pregrasp_endpoint(fk, sample,
++                target, selection = timed('held_endpoint_selection', lambda:
++                    select_held_pregrasp_endpoint(fk, sample,
+                     pose_values(context['plan'].poses[0]), pose_values(context['plan'].poses[1]),
+                     [seed[n] for n in ARM_NAMES],
+                     position_tolerance_m=measured_position_tolerance(cfg, 'unknown_tabletop'),
+                     orientation_tolerance_rad=math.radians(float(cfg['measured_endpoint_orientation_tolerance_deg'])),
+-                    deadline_check=remaining)
++                    deadline_check=compute_remaining))
+                 remaining()
+                 target = np.asarray(target, dtype=float)
+                 if target.shape != (6,) or not np.all(np.isfinite(target)):
+@@ -398,6 +474,7 @@
+                     proof = {}
+                     predict_held_approach(endpoint, fk, fresh, context['plan'].poses[0],
+                         context['plan'].poses[1], cfg, proof)
++                    remaining()
+                     audit['fresh_fixed_endpoint_prediction'] = proof
+                     return fresh
+ 
+@@ -411,12 +488,14 @@
+                     fresh = fresh_start()
+                     current_state = self._contact_pregrasp_start(
+                         planner.robot.get_current_state(), fresh['accepted_positions_rad'])
+-                    audit['selected_path_prediction'] = validate_selected_pregrasp_path(
+-                        path, fk, fresh, context['scene'], gripper, opening, planner,
+-                        current_state, self._contact_command_collision_check, remaining)
+-                    result = self._validate_frozen_observation_path(
+-                        (context['scene'], context['revocation']), path, planner,
+-                        context_validator=validate)
++                    audit['selected_path_prediction'] = timed('selected_path_validation', lambda:
++                        validate_selected_pregrasp_path(
++                            path, fk, fresh, context['scene'], gripper, opening, planner,
++                            current_state, self._contact_command_collision_check, compute_remaining))
++                    result = timed('frozen_path_validation', lambda:
++                        self._validate_frozen_observation_path(
++                            (context['scene'], context['revocation']), path, planner,
++                            context_validator=validate))
+                     duration = tr.points[-1].time_from_start.to_sec()
+                     if duration+float(result['controller_constraints_snapshot']['goal_time'])+2. >= remaining():
+                         raise ObservationPathError('CONTACT_PREGRASP_INSUFFICIENT_EXECUTION_TIME')
+@@ -425,13 +504,15 @@
+ 
+                 if not req.execute:
+                     command_start = self._contact_pregrasp_start(real_start, sample['sdk_positions_rad'])
+-                    path, reason = planner._plan_joint_from_start_state(command_start, target,
+-                        planning_time_limit_sec=min(remaining(), 2.))
++                    path, reason = timed('moveit_joint_plan', lambda:
++                        planner._plan_joint_from_start_state(command_start, target,
++                            planning_time_limit_sec=min(remaining(), 2.)))
+                     if path is None:
+                         raise ObservationPathError('CONTACT_PREGRASP_JOINT_PLAN_FAILED: '+str(reason))
+-                    audit['selected_path_prediction'] = validate_selected_pregrasp_path(
+-                        path, fk, sample, context['scene'], gripper, opening, planner,
+-                        real_start, self._contact_command_collision_check, remaining)
++                    audit['selected_path_prediction'] = timed('selected_path_validation', lambda:
++                        validate_selected_pregrasp_path(
++                            path, fk, sample, context['scene'], gripper, opening, planner,
++                            real_start, self._contact_command_collision_check, compute_remaining))
+                     fresh_start()
+                     audit.update(code='CONTACT_PREGRASP_CHECKED_ONLY', execution_authorized=False)
+                     return CompensatePregraspResponse(True, json.dumps(audit))
+--- /dev/null
++++ b/src/alicia_flexible_grasp_supervisor/tests/test_contact_pregrasp_compute_guard.py
+@@ -0,0 +1,201 @@
++"""Bound repeated arithmetic while retaining actual gateway admission gates.
++
++No ROS master/hardware. Numerical callbacks and planner transport are fixtures;
++all ownership/context checks use the real gateway implementation.
++"""
++from copy import deepcopy
++import json
++from types import MethodType, SimpleNamespace as NS
++from unittest.mock import Mock
++
++import pytest
++
++from test_contact_pregrasp_gateway import case, captured_session
++from alicia_flexible_grasp.robot import contact_pregrasp_gateway as module
++from alicia_flexible_grasp.robot.observation_path_guard import ObservationPathError
++from alicia_flexible_grasp.grasp.grasp_state_machine import GraspStages
++
++
++def guarded(monkeypatch):
++    clock = [100.]
++    monkeypatch.setattr(module.time, 'monotonic', lambda: clock[0])
++    c = case(monkeypatch)
++    origin = captured_session(c, monkeypatch)
++    c.node._gui_direct_mode = False
++    c.node._observation_task_state_stamp_ns = 0
++    c.node._observation_task_sub = NS(get_num_connections=lambda: int(c.state.get('connected', True)))
++    c.node._require_live_observation_task = MethodType(type(c.node)._require_live_observation_task, c.node)
++    c.node._manual_control_active = lambda: (c.node._gui_direct_mode
++        or c.params.get('/gui/joint_direct_mode', False) is True)
++    context = c.node._pregrasp_context(deepcopy(c.plan), 0)
++    context['geometry'] = deepcopy(c.params['/grasp_6d/remote/gripper_geometry'])
++    context['gripper_config'] = deepcopy(c.params['/gripper'])
++    c.node._bind_contact_pregrasp_session(context)
++    audit = {}
++    full = Mock(wraps=c.node._validate_contact_pregrasp_context)
++    c.node._validate_contact_pregrasp_context = full
++    guard = c.node._contact_pregrasp_compute_guard(context, audit)
++    return NS(c=c, clock=clock, context=context, origin=origin, audit=audit, full=full, guard=guard)
++
++
++def test_many_derivative_checks_do_not_repeat_full_parameter_validation(monkeypatch):
++    g = guarded(monkeypatch)
++    original_deadline = g.context['deadline']
++    for _ in range(2000):
++        assert g.guard() > 0
++    assert g.full.call_count == 1
++    assert g.audit['compute_guard']['local_checks'] == 2001
++    g.clock[0] += .10001
++    g.guard()
++    assert g.full.call_count == 2
++    assert g.context['deadline'] == original_deadline
++
++
++@pytest.mark.parametrize('fault', ['manual_topic', 'epoch', 'revocation', 'inactive', 'blocked',
++    'latch', 'disconnected', 'stage', 'actuation', 'origin', 'session', 'identity',
++    'deadline', 'session_deadline', 'shutdown'])
++def test_local_revocation_interrupts_every_compute_step_before_next_full_poll(monkeypatch, fault):
++    g = guarded(monkeypatch); g.guard()
++    c = g.c
++    if fault == 'manual_topic': c.node._gui_direct_mode = True
++    elif fault == 'epoch': c.node._control_reference_epoch_ns += 1
++    elif fault == 'revocation': c.node._observation_contexts.clear()
++    elif fault == 'inactive': c.node._observation_contexts.set_active(False)
++    elif fault == 'blocked': c.node._observation_contexts.blocked = True
++    elif fault == 'latch': c.node._observation_task_requires_inactive = True
++    elif fault == 'disconnected':
++        c.state['connected'] = False
++        c.node._contact_frozen_notifications = {'old': {'notice': True}}
++        c.node._contact_frozen_admissions = {'old': {'admitted': True}}
++    elif fault == 'stage': c.node._pregrasp_task_stage = GraspStages.APPROACH_TARGET
++    elif fault == 'actuation': c.node._fresh_actuation_status = lambda: ''
++    elif fault == 'origin': c.node._observe_return_origin = deepcopy(g.origin)
++    elif fault == 'session': g.origin['view_session']['view_index'] += 1
++    elif fault == 'identity': g.origin['identity'] = 'changed'
++    elif fault == 'deadline': g.clock[0] = g.context['deadline']
++    elif fault == 'session_deadline': c.state['now'] = g.origin['view_session']['deadline_ns'] * 1e-9
++    else: monkeypatch.setattr(module.rospy, 'is_shutdown', lambda: True)
++    with pytest.raises(ObservationPathError): g.guard()
++    assert g.full.call_count == 1
++    assert not c.calls
++    if fault == 'disconnected':
++        assert c.node._observation_task_requires_inactive is True
++        assert c.node._contact_pregrasp_receipts == {}
++        assert c.node._contact_frozen_notifications == {}
++        assert c.node._contact_frozen_admissions == {}
++
++
++@pytest.mark.parametrize('fault', ['manual_param', 'config', 'model', 'selection', 'geometry', 'plan'])
++def test_parameter_or_content_changes_are_checked_within_original_computation_poll(monkeypatch, fault):
++    g = guarded(monkeypatch); g.guard()
++    c = g.c
++    if fault == 'manual_param': c.params['/gui/joint_direct_mode'] = True
++    elif fault == 'config': c.params['/grasp']['measured_endpoint_check_enabled'] = False
++    elif fault == 'model': c.params['/robot_description'] += ' '
++    elif fault == 'selection': c.params['/grasp_mode/selection']['generation'] += 1
++    elif fault == 'geometry': c.params['/grasp_6d/remote/gripper_geometry']['support_clearance_m'] = .01
++    else: g.context['plan'].poses[0].position.x += .01
++    # Pure arithmetic can finish a sub-100-ms chunk, never submit a motion.
++    g.clock[0] += .05
++    assert g.guard() > 0
++    g.clock[0] += .05001
++    with pytest.raises(ObservationPathError): g.guard()
++    assert g.full.call_count == 2 and not c.calls
++
++
++def test_slow_full_validation_cannot_return_a_cached_positive_budget(monkeypatch):
++    g = guarded(monkeypatch)
++    real = g.full
++    def slow(context):
++        real(context)
++        g.clock[0] = context['deadline']
++    g.c.node._validate_contact_pregrasp_context = slow
++    with pytest.raises(ObservationPathError, match='DEADLINE_EXPIRED'): g.guard()
++
++
++def test_poll_interval_counts_from_start_of_slow_full_validation(monkeypatch):
++    g = guarded(monkeypatch)
++    real = g.full
++    def slow(context):
++        real(context)
++        g.clock[0] += .11
++    g.c.node._validate_contact_pregrasp_context = slow
++    g.guard(); g.guard()
++    assert real.call_count == 2
++
++
++@pytest.mark.parametrize('phase', ['selection', 'path'])
++@pytest.mark.parametrize('execute', [False, True])
++def test_actual_service_keeps_full_gate_after_pure_computation(monkeypatch, phase, execute):
++    c = case(monkeypatch)
++    c.node._gui_direct_mode = False
++    original_select = c.select.side_effect
++    if phase == 'selection':
++        def selection(*args, **kwargs):
++            for _ in range(500): kwargs['deadline_check']()
++            result = original_select(*args, **kwargs)
++            c.params['/grasp']['measured_endpoint_check_enabled'] = False
++            return result
++        c.select.side_effect = selection
++    else:
++        def path(*args, **kwargs):
++            remaining = args[9]
++            for _ in range(500): remaining()
++            c.params['/grasp']['measured_endpoint_check_enabled'] = False
++            return {'command': {}, 'predicted_actual': {}}
++        c.curve.side_effect = path
++    result = c.node.handle_contact_pregrasp(NS(plan=c.plan, execute=execute))
++    assert not result.success, result.message
++    assert 'CONFIGURATION' in json.loads(result.message)['reason']
++    assert not c.calls and c.state['moves'] == 0
++
++
++@pytest.mark.parametrize('execute', [False, True])
++def test_actual_service_uses_bounded_callback_but_keeps_each_curve_and_fresh_sample(monkeypatch, execute):
++    c = case(monkeypatch)
++    original_select = c.select.side_effect
++    def select(*args, **kwargs):
++        for _ in range(200): kwargs['deadline_check']()
++        return original_select(*args, **kwargs)
++    c.select.side_effect = select
++    def curve(*args, **kwargs):
++        for _ in range(200): args[9]()
++        return {'command': {}, 'predicted_actual': {}}
++    c.curve.side_effect = curve
++    result = c.node.handle_contact_pregrasp(NS(plan=c.plan, execute=execute))
++    assert result.success, result.message
++    audit = json.loads(result.message)
++    assert audit['compute_guard']['local_checks'] >= 400
++    assert audit['compute_guard']['full_checks'] < audit['compute_guard']['local_checks']/10
++    assert c.curve.call_count == 1
++    assert c.node._validate_frozen_observation_path.call_count == int(execute)
++    stages = [row['stage'] for row in audit['stage_timings']]
++    assert 'moveit_seed' in stages and 'held_endpoint_selection' in stages
++    assert 'selected_path_validation' in stages
++    assert all(row['completed'] for row in audit['stage_timings'])
++
++
++def test_failed_curve_stage_retains_elapsed_diagnostic_and_never_submits(monkeypatch):
++    c = case(monkeypatch)
++    def fail(*args, **kwargs):
++        args[9]()
++        raise ObservationPathError('recorded test collision')
++    c.curve.side_effect = fail
++    result = c.node.handle_contact_pregrasp(NS(plan=c.plan, execute=False))
++    assert not result.success
++    audit = json.loads(result.message)
++    row = audit['stage_timings'][-1]
++    assert row['stage'] == 'selected_path_validation' and row['completed'] is False
++    assert row['elapsed_sec'] >= 0. and not c.calls
++
++
++@pytest.mark.parametrize('execute', [False, True])
++def test_fresh_prediction_must_finish_before_the_final_full_context_gate(monkeypatch, execute):
++    c = case(monkeypatch)
++    def stale_prediction(*args, **kwargs):
++        args[-1]['success'] = True
++        c.params['/grasp']['measured_endpoint_check_enabled'] = False
++    monkeypatch.setattr(module, 'predict_held_approach', stale_prediction)
++    result = c.node.handle_contact_pregrasp(NS(plan=c.plan, execute=execute))
++    assert not result.success and 'CONFIGURATION' in json.loads(result.message)['reason']
++    assert not c.calls and c.state['moves'] == 0

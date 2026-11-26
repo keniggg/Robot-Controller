@@ -1,0 +1,14 @@
+{
+  "scope": "simulation-derived archived RGB-D; no new rendering",
+  "figure_count": 3,
+  "manifests": [
+    {
+      "path": "figures/F01_manifest.json",
+      "sha256": "025bfa90fd3aac0b14ea1db512f4ad10a069cbc456abaf0c09dd4ca61fb240a2"
+    },
+    {
+      "path": "figures/summary_figure_manifest.json",
+      "sha256": "944d9bd9664f729a3da365fd9f379b5c081c5cc223d1f657d393df828c326f30"
+    }
+  ]
+}

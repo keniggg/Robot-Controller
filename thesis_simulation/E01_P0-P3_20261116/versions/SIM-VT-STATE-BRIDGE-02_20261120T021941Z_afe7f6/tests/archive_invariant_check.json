@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "all_eight_observed_values_bit_exact": true,
+  "native_collision_model_local_shapes_preserved": 10,
+  "no_contract_issued": true,
+  "fcl_called": false,
+  "supports_motion": false
+}

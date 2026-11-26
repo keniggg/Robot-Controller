@@ -1,0 +1,22 @@
+{
+  "status": "INDEPENDENT_EXTRACTION_AND_READBACK_PASS",
+  "file": "CHAT_REVIEW_SIM-VT-MOTION-01_20261121T101710Z_6c6d69.zip",
+  "bytes": 3355381,
+  "sha256": "991d86e85c0b1c89f867e2a79cdccb0ad1f6398ad425b2c75f67316bd841d6fd",
+  "payload_files": 59,
+  "total_members": 60,
+  "package_member_manifest_sha256": "72c42f794f52ccb5e5e5ae1cfda338546ec4d5212100fb8bbf5e3187f2fc4b9c",
+  "readonly_recount": {
+    "status": "READBACK_PASS",
+    "mode": "chat",
+    "exposure_method_rows": 4432,
+    "contact_method_rows": 26,
+    "gate_summary_rows": 72,
+    "physical_source_group_ids": 3,
+    "archived_rollouts": 6,
+    "coobservation_summary_rows": 8,
+    "candidate_IoU_rebuilt_from_sealed_pixel_counts": true,
+    "scientific_scope": "offline score, state and provenance tables; regenerating rasters requires parent RGB-D"
+  },
+  "full_raw_algorithm_replay_requires_pinned_parent_RGBD": true
+}

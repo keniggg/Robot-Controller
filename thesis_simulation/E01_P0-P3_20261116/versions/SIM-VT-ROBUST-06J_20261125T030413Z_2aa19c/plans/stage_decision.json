@@ -1,0 +1,40 @@
+{
+  "decision": "B_FROZEN_XML_REQUALIFICATION_DESIGN",
+  "scope": "source recipe and preparation only",
+  "historical_mjb": "d552981ff54d2c32d0db776b0d26658778e6f424652b55d996681e5da097f645",
+  "historical_recovery": "UNRECOVERABLE_IN_VERIFIED_ACCESSIBLE_SCOPE",
+  "uninspected_windows_storage": "UNKNOWN",
+  "new_build_status": "NOT_BUILT",
+  "new_mjb_sha256": null,
+  "source_recipe_sha256": "d28436891d0ddc58f9aacde6da8480ae21de3d621396bfc4f017a732bd11ca32",
+  "certificate_class_counts": {
+    "RECOMPUTE_REQUIRED": 5,
+    "REBOUND_REQUIRED": 5,
+    "REUSABLE": 2,
+    "INVALID_UNDER_NEW_IDENTITY": 2
+  },
+  "first_step": "BLOCKED",
+  "effective_step_budget": 0,
+  "compilation_authorized": false,
+  "zero_motion_native_preflight": "DESIGNED_NOT_RUN",
+  "formal_M0_M6": "HOLD",
+  "method_B_motion_authorized": false,
+  "actual_06J": {
+    "mj_step_calls": 0,
+    "mujoco_integration_steps": 0,
+    "formal_trials": 0,
+    "actuator_dispatches": 0,
+    "hardware_connections": 0,
+    "rgbd_exposures": 0,
+    "yolo_forwards": 0,
+    "official_authorizations_issued": 0,
+    "official_authorizations_consumed": 0,
+    "simulator_xml_loads": 0,
+    "xml_compilations": 0,
+    "new_mjb_generated": 0,
+    "native_model_loads": 0,
+    "native_preflights": 0,
+    "native_fcl_queries": 0,
+    "unix_entire_ssd_rescans": 0
+  }
+}

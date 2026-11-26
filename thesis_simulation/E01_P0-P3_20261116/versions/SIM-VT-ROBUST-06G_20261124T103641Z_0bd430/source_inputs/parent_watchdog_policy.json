@@ -1,0 +1,28 @@
+{
+  "scope": "software-only, single-use offline trial, a physical step and external output are absent",
+  "clock": "CLOCK_MONOTONIC of one host boot",
+  "startup_ns": 3000000000,
+  "response_ns": 350000000,
+  "term_grace_ns": 100000000,
+  "exit_ns": 1000000000,
+  "max_inflight": 1,
+  "retries": 0,
+  "default_state": "STOP",
+  "restart": "new externally issued, trial-bound authorization for another software fixture only",
+  "supported": [
+    "normal",
+    "duplicate_stop",
+    "late_publication",
+    "late_receive",
+    "heartbeat_missing",
+    "child_exit",
+    "disk_fault",
+    "old_queue",
+    "resubmit",
+    "stale_clock",
+    "wrong_trial",
+    "parent_disconnect",
+    "frozen_no_hold_resume"
+  ],
+  "authority": "The offline test driver issues a unique test authorization. This entry has no actuator or integration operation. Time settings from 06D; worst host deadline unverified."
+}

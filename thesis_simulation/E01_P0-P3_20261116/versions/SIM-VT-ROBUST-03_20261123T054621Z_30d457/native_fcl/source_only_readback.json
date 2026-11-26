@@ -1,0 +1,104 @@
+{
+  "source_and_inputs": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-03_20261123T054621Z_30d457/finger_audit/input_hashes.json",
+    "sha256": "77e05556e801affad40424099121572e2e767d52985287cbb58c655b9b08b4ea"
+  },
+  "query": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-03_20261123T054621Z_30d457/native_fcl/isolated/source_only_actual_native.json",
+    "sha256": "81dd0037d0f99567ca2b5cc1fb3f01e2abe0f1683850c1267fde9a6e30ec4ea8"
+  },
+  "original_source": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-01_20261122T120214Z_b6197c/collision_analysis/endpoint_native/native_measured.cpp",
+    "sha256": "2ec93a2fc102c984ca9c766c152143e78da8483f91403766df05084f0d820ab7",
+    "expected_parent_sha256": "2ec93a2fc102c984ca9c766c152143e78da8483f91403766df05084f0d820ab7",
+    "manifest": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-01_20261122T120214Z_b6197c/SHA256SUMS"
+  },
+  "original_adapter": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-01_20261122T120214Z_b6197c/scripts/endpoint_native.py",
+    "sha256": "f75010a40d9e0732212e37673459d12b3e03fc35ef396d361e54239150b123fe",
+    "expected_parent_sha256": "f75010a40d9e0732212e37673459d12b3e03fc35ef396d361e54239150b123fe",
+    "manifest": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-01_20261122T120214Z_b6197c/SHA256SUMS"
+  },
+  "fresh_isolation": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-03_20261123T054621Z_30d457/native_fcl/isolated/isolation_result.json",
+    "sha256": "da286e2b5bee34d1c5e3cd1f059e6b88f5b9711b6f09b3764080300356573d42"
+  },
+  "report": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-03_20261123T054621Z_30d457/reports/双指实测状态与命令边界核验.md",
+    "sha256": "fd45a65c3d9187dd3df92c7237c53127bf9b841c9f451a1308ddbc2f4918719d"
+  },
+  "original_source_lines": {
+    "validate_runtime_scope": [
+      135,
+      146
+    ],
+    "fixed_world_geometry_validation": [
+      190,
+      203
+    ],
+    "frozen_native_model_and_fingers": [
+      249,
+      272
+    ],
+    "scene_and_ACM": [
+      294,
+      324
+    ],
+    "exact_eight_state_collision_queries": [
+      354,
+      427
+    ],
+    "only_allowed_main_operation": [
+      553,
+      571
+    ]
+  },
+  "orientation": "Reuses the immutable typed legacy diagnostic geometry and SRDF/ACM; fixed pair is recreated only in FCL process memory. No contract issuance, expiry override or rollout authority.",
+  "archived_or_new": "one new FCL evaluation on one archived source state",
+  "new_state_rows": 1,
+  "other_pose_rows": 0,
+  "new_scene_contracts": 0,
+  "ctrl_writes": 0,
+  "new_mujoco_calls": 0,
+  "p0_at_query_launch": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-03_20261123T054621Z_30d457/scene_identity/original_fixture_audit/receipt.json",
+    "sha256": "2d4bccd43309fa0da8166c3eec7681d1f89401b896572a2e800c7bacc5abacb5"
+  },
+  "p0_after_supplement": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-03_20261123T054621Z_30d457/scene_identity/receipt.json",
+    "sha256": "11bb5fa9413f1bad749a6a599d63f4f59a70fc09d44c30aff22d87ad97d73998"
+  },
+  "query_records_launch_p0_sha256": "2d4bccd43309fa0da8166c3eec7681d1f89401b896572a2e800c7bacc5abacb5",
+  "verified_trajectory_lengths": {
+    "A": {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-02_20261123T031125Z_069836/candidate_paths/A/trajectory.npz",
+      "sha256": "36dc95fec64ea36c339b086244de8082c7cbd302f3bfeca2b8ee3a287f40cc56",
+      "row_count": 36758,
+      "column_count": 8,
+      "constant_finger_pair_m": [
+        -0.025,
+        0.025
+      ],
+      "verified_all_rows": true
+    },
+    "B": {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-02_20261123T031125Z_069836/candidate_paths/B/trajectory.npz",
+      "sha256": "cd6873963546a6f20a8bc1ab1658e129e1de216ec6e506404a0891d24428c1fe",
+      "row_count": 37617,
+      "column_count": 8,
+      "constant_finger_pair_m": [
+        -0.025,
+        0.025
+      ],
+      "verified_all_rows": true
+    }
+  },
+  "parent_trajectory_manifest": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-02_20261123T031125Z_069836/candidate_paths/legs.json",
+    "sha256": "7e62af7d5c8b85da2f42b6ff0461b2e7285b9adadb09e984bc3deb13eea22d28"
+  },
+  "state_reconstruction_P1": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-03_20261123T054621Z_30d457/restored_state/recovery_receipt.json",
+    "sha256": "55b1c36bb64d6c730964d5542b9c5a3c2319ae7e4de36d7b51a1e71139b10237"
+  }
+}

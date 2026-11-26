@@ -1,0 +1,37 @@
+{
+ "number": 6,
+ "title": "986 个在途子情况的有限覆盖与完整性",
+ "caption": "每条时序分支分别考虑冻结前在途积分偏移 0 和 1，两类各 493 个。有限状态集合的成员关系逐案核对。\n完整性列还要求终端集合全域不变。",
+ "data": {
+  "counts": [
+   [
+    17,
+    59,
+    493,
+    0
+   ],
+   [
+    17,
+    61,
+    493,
+    0
+   ]
+  ],
+  "keys": [
+   "at_freeze_in",
+   "original_hold_all_in",
+   "finite_hold",
+   "complete"
+  ]
+ },
+ "inputs": [
+  {
+   "path": "prefix_final_audit/986_subcases.csv",
+   "sha256": "8365c61a1cae09d5fbdd0f7b7e28c474c6378128ebd60784272a8ad3852a79c1"
+  },
+  {
+   "path": "prefix_final_audit/final_coverage.json",
+   "sha256": "adbdce76a92fcdb8b0edd145566950b7393cf50512e5ba7a9e9639d8f419e8a7"
+  }
+ ]
+}

@@ -2,6 +2,11 @@
 import pathlib
 import sys
 import unittest
+from types import SimpleNamespace
+from unittest import mock
+
+from PyQt5 import QtWidgets
+import rospy
 
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -47,7 +52,42 @@ class GuiRosLifecycleTest(unittest.TestCase):
         self.assertTrue(widget._subscriber.unregistered)
 
     def test_tactile_widget_ignores_callbacks_after_shutdown(self):
-        self.assert_widget_callback_stops_after_shutdown(TactileWidget)
+        app = QtWidgets.QApplication.instance() or QtWidgets.QApplication([])
+        with mock.patch.object(rospy, 'Subscriber', return_value=FakeSubscriber()):
+            widget = TactileWidget()
+        widget._receive('first')
+        widget.close()
+        widget._receive('second')
+        self.assertIsNone(widget._pending)
+        self.assertTrue(widget._subscriber.unregistered)
+        self.assertFalse(widget.timer.isActive())
+        app.processEvents()
+
+    def test_tactile_feedback_renders_latest_both_sides_and_clears_on_timeout(self):
+        app = QtWidgets.QApplication.instance() or QtWidgets.QApplication([])
+        with mock.patch.object(rospy, 'Subscriber', return_value=FakeSubscriber()):
+            widget = TactileWidget()
+        left = SimpleNamespace(valid=True, total_force_mn=60, values=list(range(60)))
+        right = SimpleNamespace(valid=True, total_force_mn=90, values=list(range(60, 120)))
+        msg = SimpleNamespace(valid=True, left=left, right=right, object_grasped=False,
+                              slip_detected=False, total_grip_force_mn=150, force_diff_mn=-30)
+        widget._receive(object())
+        widget._receive(msg)
+        widget.refresh()
+        self.assertEqual(widget.arrays['left'].values, tuple(left.values))
+        self.assertEqual(widget.arrays['right'].values, tuple(right.values))
+        self.assertEqual(widget.arrays['left'].positions[59], (12, 7))
+        right.values = right.values[:30]
+        widget._receive(msg)
+        widget.refresh()
+        self.assertIsNone(widget.arrays['right'].values)
+        self.assertIsNotNone(widget.arrays['left'].values)
+        widget._received -= 2
+        widget.refresh()
+        self.assertIsNone(widget.arrays['left'].values)
+        self.assertEqual(widget.total_chip.text(), '总量 --')
+        widget.close()
+        app.processEvents()
 
     def test_robot_state_widget_ignores_callbacks_after_shutdown(self):
         self.assert_widget_callback_stops_after_shutdown(RobotStateWidget)

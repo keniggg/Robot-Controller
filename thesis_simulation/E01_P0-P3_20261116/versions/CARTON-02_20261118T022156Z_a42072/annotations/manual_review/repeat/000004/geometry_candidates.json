@@ -1,0 +1,25 @@
+{
+  "status": "pending_review",
+  "semantics": "candidate visible top only",
+  "candidate_source": "CARTON-02 visual reading of enlarged repeat frame zero, informed by A corner location",
+  "corner_order": "cyclic top polygon",
+  "points_original_rectified_xy_px": [
+    [
+      293.0,
+      183.0
+    ],
+    [
+      411.0,
+      239.0
+    ],
+    [
+      394.0,
+      272.0
+    ],
+    [
+      272.0,
+      216.0
+    ]
+  ],
+  "image_path": "rgb.png"
+}

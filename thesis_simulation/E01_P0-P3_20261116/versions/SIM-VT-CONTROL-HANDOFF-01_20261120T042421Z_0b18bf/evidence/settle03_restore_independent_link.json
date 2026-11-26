@@ -1,0 +1,505 @@
+{
+  "execution_authority": false,
+  "fixture_geometry": [
+    {
+      "body_id": 11,
+      "conaffinity": 1,
+      "contype": 1,
+      "geom_id": 24,
+      "id": "observed_support",
+      "pos_m": [
+        0.0,
+        0.0,
+        -0.02
+      ],
+      "size_m": [
+        0.1550000011920929,
+        0.1550000011920929,
+        0.04
+      ],
+      "weld_id": 0
+    },
+    {
+      "body_id": 10,
+      "conaffinity": 1,
+      "contype": 1,
+      "geom_id": 23,
+      "id": "carton_work_support",
+      "pos_m": [
+        -0.07,
+        -0.32,
+        -0.02
+      ],
+      "size_m": [
+        0.32,
+        0.26,
+        0.04
+      ],
+      "weld_id": 0
+    }
+  ],
+  "full_integration_vector_exact_after_import": true,
+  "model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+  "native_projection": {
+    "CAD_aperture_m": 0.049999484467285665,
+    "arm_joint_positions_rad": [
+      -1.8607186805391034,
+      0.3349661807422812,
+      -0.11920352649293574,
+      -0.010730818460017506,
+      -0.37276890309543714,
+      -0.006152439222218723
+    ],
+    "diagnostic_target": {
+      "id": "diagnostic_target",
+      "size": [
+        0.0784,
+        0.02571,
+        0.0125
+      ],
+      "transform": [
+        -0.6879043742922282,
+        -0.7258013308265686,
+        1.7832933647293164e-17,
+        -0.10774454,
+        0.7258013308265686,
+        -0.6879043742922282,
+        1.7226895890019445e-17,
+        -0.35981311,
+        -2.359509005508296e-19,
+        2.479362401196846e-17,
+        1.0,
+        0.00588577111949851,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "type": "box"
+    },
+    "left_finger_m": -0.02499954624715729,
+    "mismatch_to_urdf_mimic_m": 8.979767569215757e-07,
+    "permission": false,
+    "right_finger_m": 0.02500044422391421,
+    "state_matches_strict_urdf_mimic": false
+  },
+  "new_fcl_queries": 0,
+  "new_physical_steps": 0,
+  "original_guard": {
+    "passed": false,
+    "reason": "RESEARCH_CARTON_INITIAL_STATE_CLOCK_OR_NONFINITE",
+    "scope": "cold start diagnostic only; original clock preserved"
+  },
+  "original_support_subcondition_violated": true,
+  "passed": true,
+  "persistent_state_exact_after_forward": true,
+  "post_settle_qualification": true,
+  "post_settle_running_guard_reason": null,
+  "recomputed": {
+    "active_support": true,
+    "actuator_force": [
+      -1.5876518943969131e-06,
+      0.42595750721265446,
+      0.5984089173235958,
+      -0.0005917800058118372,
+      0.12941683164834217,
+      0.0009185097741689074,
+      -9.160572679611789e-05,
+      -8.969936231473241e-05
+    ],
+    "actuator_position_reference": [
+      -1.8607186957052828,
+      0.3390097541227267,
+      -0.11351457830353745,
+      -0.010737865515199488,
+      -0.3712233506683252,
+      -0.006135923151542565,
+      -0.025,
+      0.025
+    ],
+    "all_pairs": [
+      {
+        "body1": "diagnostic_target",
+        "body2": "detected_support",
+        "distance_m": -0.0001821144402507453,
+        "force_torque_contact_frame": [
+          0.012874643783311747,
+          5.204170427930421e-19,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "geom1": 21,
+        "geom2": 23,
+        "normal_contact_frame": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "normal_force_n": 0.012874643783311747,
+        "position_m": [
+          -0.1253802153644798,
+          -0.3225186871000719,
+          -0.00018211444025074616
+        ],
+        "target_finger": false,
+        "target_support": true
+      },
+      {
+        "body1": "diagnostic_target",
+        "body2": "detected_support",
+        "distance_m": -0.0001821144402507453,
+        "force_torque_contact_frame": [
+          0.01287464378331174,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "geom1": 21,
+        "geom2": 23,
+        "normal_contact_frame": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "normal_force_n": 0.01287464378331174,
+        "position_m": [
+          -0.0714485124199691,
+          -0.37942151143687486,
+          -0.00018211444025074616
+        ],
+        "target_finger": false,
+        "target_support": true
+      },
+      {
+        "body1": "diagnostic_target",
+        "body2": "detected_support",
+        "distance_m": -0.00018211444025074497,
+        "force_torque_contact_frame": [
+          0.012874643783311763,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "geom1": 21,
+        "geom2": 23,
+        "normal_contact_frame": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "normal_force_n": 0.012874643783311763,
+        "position_m": [
+          -0.14404056758003086,
+          -0.3402047085631251,
+          -0.00018211444025074616
+        ],
+        "target_finger": false,
+        "target_support": true
+      },
+      {
+        "body1": "diagnostic_target",
+        "body2": "detected_support",
+        "distance_m": -0.00018211444025074497,
+        "force_torque_contact_frame": [
+          0.012874643783311756,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "geom1": 21,
+        "geom2": 23,
+        "normal_contact_frame": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "normal_force_n": 0.012874643783311756,
+        "position_m": [
+          -0.09010886463552019,
+          -0.39710753289992806,
+          -0.00018211444025074616
+        ],
+        "target_finger": false,
+        "target_support": true
+      }
+    ],
+    "angular_speed_rad_s": 4.932263091464441e-16,
+    "constraint_count": 17,
+    "footprint_clearance_m": 0.05289246710007195,
+    "geometric_bottom_overlap_m": 0.0003642288805014906,
+    "guard_failure": null,
+    "horizontal_displacement_m": 0.0,
+    "linear_speed_m_s": 6.0634029504010227e-05,
+    "model_weight_n": 0.05149391625000001,
+    "monotonic_ns": 7521659135269,
+    "numeric_platform_observation": "original checks run per actual step",
+    "opening_m": 0.049999484467285665,
+    "orientation_displacement_rad": 2.479474671123562e-17,
+    "original_0p250mm_center_exceeded": true,
+    "position_displacement_m": 0.0003642288805014906,
+    "robot_qpos": [
+      -1.8607186805391034,
+      0.3349661807422812,
+      -0.11920352649293574,
+      -0.010730818460017506,
+      -0.37276890309543714,
+      -0.006152439222218723,
+      -0.02499954624715729,
+      0.02500044422391421
+    ],
+    "robot_qvel": [
+      1.855797897709434e-08,
+      -0.005169658581046486,
+      -0.007200298356479171,
+      9.848614307305672e-06,
+      -0.0021228161750501953,
+      -2.504094196311669e-05,
+      1.221654648511931e-07,
+      1.2208278182663422e-07
+    ],
+    "signed_vertical_displacement_m": -0.0003642288805014906,
+    "simulated_seconds": 0.25600000000000017,
+    "stable_sample": true,
+    "stage": "STATIONARY_QUALIFICATION",
+    "step": 128,
+    "support_contacts": [
+      {
+        "active": true,
+        "body1": "diagnostic_target",
+        "body2": "detected_support",
+        "constraint_type": 6,
+        "distance_m": -0.0001821144402507453,
+        "efc_address": 1,
+        "force_torque_contact_frame": [
+          0.012874643783311747,
+          5.204170427930421e-19,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "geom1": 21,
+        "geom2": 23,
+        "normal_contact_frame": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "normal_force_n": 0.012874643783311747,
+        "normal_world": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_m": [
+          -0.1253802153644798,
+          -0.3225186871000719,
+          -0.00018211444025074616
+        ],
+        "support_force_up_n": 0.012874643783311747,
+        "target_finger": false,
+        "target_support": true,
+        "within_top_footprint": true
+      },
+      {
+        "active": true,
+        "body1": "diagnostic_target",
+        "body2": "detected_support",
+        "constraint_type": 6,
+        "distance_m": -0.0001821144402507453,
+        "efc_address": 5,
+        "force_torque_contact_frame": [
+          0.01287464378331174,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "geom1": 21,
+        "geom2": 23,
+        "normal_contact_frame": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "normal_force_n": 0.01287464378331174,
+        "normal_world": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_m": [
+          -0.0714485124199691,
+          -0.37942151143687486,
+          -0.00018211444025074616
+        ],
+        "support_force_up_n": 0.01287464378331174,
+        "target_finger": false,
+        "target_support": true,
+        "within_top_footprint": true
+      },
+      {
+        "active": true,
+        "body1": "diagnostic_target",
+        "body2": "detected_support",
+        "constraint_type": 6,
+        "distance_m": -0.00018211444025074497,
+        "efc_address": 9,
+        "force_torque_contact_frame": [
+          0.012874643783311763,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "geom1": 21,
+        "geom2": 23,
+        "normal_contact_frame": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "normal_force_n": 0.012874643783311763,
+        "normal_world": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_m": [
+          -0.14404056758003086,
+          -0.3402047085631251,
+          -0.00018211444025074616
+        ],
+        "support_force_up_n": 0.012874643783311763,
+        "target_finger": false,
+        "target_support": true,
+        "within_top_footprint": true
+      },
+      {
+        "active": true,
+        "body1": "diagnostic_target",
+        "body2": "detected_support",
+        "constraint_type": 6,
+        "distance_m": -0.00018211444025074497,
+        "efc_address": 13,
+        "force_torque_contact_frame": [
+          0.012874643783311756,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "geom1": 21,
+        "geom2": 23,
+        "normal_contact_frame": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "normal_force_n": 0.012874643783311756,
+        "normal_world": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_m": [
+          -0.09010886463552019,
+          -0.39710753289992806,
+          -0.00018211444025074616
+        ],
+        "support_force_up_n": 0.012874643783311756,
+        "target_finger": false,
+        "target_support": true,
+        "within_top_footprint": true
+      }
+    ],
+    "support_force_up_n": 0.051498575133247,
+    "support_penetration_m": 0.0001821144402507453,
+    "target_angular_velocity_rad_s": [
+      3.5329394360215627e-16,
+      -3.441737663568507e-16,
+      -3.712218131424428e-34
+    ],
+    "target_kinetic_j": 9.649166064048527e-12,
+    "target_linear_velocity_m_s": [
+      -2.3133501930012435e-18,
+      -1.982871594001062e-18,
+      -6.0634029504010227e-05
+    ],
+    "target_pos_m": [
+      -0.10774454,
+      -0.35981311,
+      0.00588577111949851
+    ],
+    "target_qacc_world_m_s2": [
+      4.206047166809502e-18,
+      6.4810391151031375e-18,
+      0.0008875542584713286
+    ],
+    "target_quaternion_wxyz": [
+      0.39502887597476455,
+      4.78871835842223e-18,
+      1.1435166924985936e-17,
+      0.9186687036936189
+    ],
+    "unexpected_pairs": [],
+    "warning_counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "weight_plus_vertical_accel_n": 0.05149857513324701,
+    "world_kinetic_j": 0.0,
+    "world_potential_j": 0.0
+  },
+  "recomputed_window": {
+    "basis": "integrated diagnostic speed budget at original sample clock; not a mechanical certification",
+    "duration_s": 0.20000000000000012,
+    "end_step": 128,
+    "position_diameter_cap_m": 0.00025,
+    "position_diameter_m": 7.453182433751673e-05,
+    "rotation_diameter_cap_rad": 0.006060058168834896,
+    "rotation_diameter_rad": 6.178786071320527e-17,
+    "samples": 101,
+    "start_step": 28
+  },
+  "restore_import_completed": true,
+  "schema": 1,
+  "scope": "isolated restored-state audit; no planning or admission",
+  "snapshot": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-SETTLE-03_20261119T161332Z_970a5b/characterization/physical/physically_settled_initial_state.json",
+    "sha256": "842f4a92b8be32bf86d3b13a89c1d37fd0b4742e0a0ba429d48b5a97977a090f"
+  },
+  "source_run_id": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_physical",
+  "source_simulated_seconds": 0.25600000000000017,
+  "source_step": 128,
+  "source_time_preserved": 0.25600000000000017,
+  "source_window": {
+    "basis": "integrated diagnostic speed budget at original sample clock; not a mechanical certification",
+    "duration_s": 0.20000000000000012,
+    "end_step": 128,
+    "position_diameter_cap_m": 0.00025,
+    "position_diameter_m": 7.453182433751673e-05,
+    "rotation_diameter_cap_rad": 0.006060058168834896,
+    "rotation_diameter_rad": 6.178786071320527e-17,
+    "samples": 101,
+    "start_step": 28
+  },
+  "status": "POST_SETTLE_REVALIDATION_PASS"
+}

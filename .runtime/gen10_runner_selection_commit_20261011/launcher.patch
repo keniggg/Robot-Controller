@@ -1,0 +1,95 @@
+--- .runtime/run_reboot_realigned_grasp_20261010.py
++++ .runtime/run_reboot_realigned_grasp_20261010.py
+@@ -10,6 +10,69 @@
+ import subprocess
+ import sys
+ import time
++
++
++def wait_for_selection_commit(rospy, prior, timeout_sec=8.0):
++    """Wait for the router's completed transaction, not its early parameter.
++
++    The router publishes the latched selection only after both reset ACKs.
++    Its matching status supplies either commit completion or the reset error.
++    This waits once within the existing selection deadline; it never retries
++    selection, computation, or motion and does not require target detection.
++    """
++    import threading
++    from std_msgs.msg import String
++    from alicia_grasp_modes.selection import parse_selection
++
++    lock = threading.Lock()
++    received = {}
++    subscriptions = []
++    deadline = time.monotonic() + timeout_sec
++
++    def receive(name, message):
++        try:
++            payload = json.loads(message.data)
++            selection = parse_selection(payload)
++        except (TypeError, ValueError):
++            return
++        with lock:
++            received[name] = (selection, payload)
++
++    selected = None
++    try:
++        for name in ('selection', 'status'):
++            subscriptions.append(rospy.Subscriber(
++                '/grasp_mode/' + name, String,
++                lambda message, topic=name: receive(topic, message), queue_size=2))
++        while time.monotonic() < deadline and not rospy.is_shutdown():
++            candidate = parse_selection(rospy.get_param('/grasp_mode/selection'))
++            if candidate != prior:
++                assert candidate['generation'] == prior['generation'] + 1
++                assert candidate['stamp_ns'] > prior['stamp_ns']
++                assert candidate['mode'] == 'unknown' and candidate['strategy'] == 'observe_return'
++                assert selected is None or candidate == selected, 'Selection changed during acknowledgement'
++                selected = candidate
++            elif selected is not None:
++                raise RuntimeError('Selection changed during acknowledgement')
++            with lock:
++                committed = received.get('selection')
++                status = received.get('status')
++            if selected is not None and status is not None and status[0] == selected:
++                if status[1].get('state') == 'error':
++                    raise RuntimeError('Selection reset failed: ' + str(status[1].get('detail', '')))
++                if (committed is not None and committed[0] == selected
++                        and status[1].get('state') in ('waiting_for_target', 'ready')):
++                    # Recheck the exact parameter before releasing the runner;
++                    # its existing expected-selection guard also checks on entry.
++                    assert parse_selection(rospy.get_param('/grasp_mode/selection')) == selected
++                    if time.monotonic() >= deadline or rospy.is_shutdown():
++                        break
++                    return selected, dict(status[1])
++            time.sleep(.05)
++        raise RuntimeError('Selection commit acknowledgement missing; no automatic retry')
++    finally:
++        for subscription in subscriptions:
++            subscription.unregister()
+ 
+ 
+ def main():
+@@ -96,19 +159,10 @@
+     authorization['selection_response'] = dict(success=response.success, message=response.message)
+     save()
+     assert response.success, response.message
+-    selected = None
+-    deadline = time.monotonic() + 8
+-    while time.monotonic() < deadline:
+-        candidate = parse_selection(rospy.get_param('/grasp_mode/selection'))
+-        if candidate != prior:
+-            assert candidate['generation'] == prior['generation'] + 1
+-            assert candidate['stamp_ns'] > prior['stamp_ns']
+-            assert candidate['mode'] == 'unknown' and candidate['strategy'] == 'observe_return'
+-            selected = candidate
+-            break
+-        time.sleep(.05)
+-    assert selected is not None, 'Selection acknowledgement missing; no automatic retry'
++    selected, commit_status = wait_for_selection_commit(rospy, prior)
+     authorization['selection'] = selected
++    authorization['selection_commit'] = dict(
++        latched_selection_matched=True, router_status=commit_status)
+     save()
+     print('USER_REQUESTED_GRASP ' + json.dumps(authorization, ensure_ascii=False), flush=True)
+     command = ['rosrun', 'alicia_grasp_modes', 'mode_aware_grasp_runner.py',

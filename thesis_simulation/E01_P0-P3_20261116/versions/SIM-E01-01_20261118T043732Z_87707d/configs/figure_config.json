@@ -1,0 +1,11 @@
+{
+  "type":"SIM-E01-01 saved-data reproducible plots",
+  "regular_camera_fps":15,
+  "phases":["S0","S1","S2","S3","S4"],
+  "depth_display_m":[0.03,0.55],
+  "visibility_denominator":"same-state in-FOV isolated target pixels",
+  "fov_coverage_denominator":"complete projection only if proven",
+  "font":"Noto Sans CJK Regular",
+  "dpi":170,
+  "source_data_only":true
+}

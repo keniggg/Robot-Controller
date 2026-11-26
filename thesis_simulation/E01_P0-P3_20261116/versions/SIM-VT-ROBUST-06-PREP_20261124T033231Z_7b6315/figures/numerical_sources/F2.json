@@ -1,0 +1,219 @@
+{
+  "data": [
+    {
+      "case": "normal_stop",
+      "name": "正常STOP与持续保持",
+      "transitions": [
+        {
+          "state": "RUNNING",
+          "event": "initialized",
+          "step": 0,
+          "event_index": 0
+        },
+        {
+          "state": "STOP_REQUESTED",
+          "event": "stop_request",
+          "step": 2,
+          "event_index": 6
+        },
+        {
+          "state": "STOP_LATCHED",
+          "event": "stop_accept",
+          "step": 2,
+          "event_index": 7
+        },
+        {
+          "state": "REFERENCE_FROZEN",
+          "event": "reference_freeze",
+          "step": 2,
+          "event_index": 8
+        },
+        {
+          "state": "DECELERATING",
+          "event": "settlement_check",
+          "step": 3,
+          "event_index": 10
+        },
+        {
+          "state": "ARM_SETTLED",
+          "event": "arm_settled",
+          "step": 6,
+          "event_index": 16
+        },
+        {
+          "state": "FINGER_SETTLED",
+          "event": "finger_settled",
+          "step": 7,
+          "event_index": 19
+        },
+        {
+          "state": "ALL_SETTLED",
+          "event": "all_settled",
+          "step": 7,
+          "event_index": 20
+        },
+        {
+          "state": "HOLDING",
+          "event": "hold_start",
+          "step": 8,
+          "event_index": 22
+        }
+      ]
+    },
+    {
+      "case": "fingers_closing",
+      "name": "六轴静止但夹指继续闭合",
+      "transitions": [
+        {
+          "state": "RUNNING",
+          "event": "initialized",
+          "step": 0,
+          "event_index": 0
+        },
+        {
+          "state": "STOP_REQUESTED",
+          "event": "stop_request",
+          "step": 2,
+          "event_index": 6
+        },
+        {
+          "state": "STOP_LATCHED",
+          "event": "stop_accept",
+          "step": 2,
+          "event_index": 7
+        },
+        {
+          "state": "REFERENCE_FROZEN",
+          "event": "reference_freeze",
+          "step": 2,
+          "event_index": 8
+        },
+        {
+          "state": "DECELERATING",
+          "event": "settlement_check",
+          "step": 3,
+          "event_index": 10
+        },
+        {
+          "state": "ARM_SETTLED",
+          "event": "arm_settled",
+          "step": 5,
+          "event_index": 14
+        }
+      ]
+    },
+    {
+      "case": "arm_moving",
+      "name": "双指静止但六轴继续运动",
+      "transitions": [
+        {
+          "state": "RUNNING",
+          "event": "initialized",
+          "step": 0,
+          "event_index": 0
+        },
+        {
+          "state": "STOP_REQUESTED",
+          "event": "stop_request",
+          "step": 2,
+          "event_index": 6
+        },
+        {
+          "state": "STOP_LATCHED",
+          "event": "stop_accept",
+          "step": 2,
+          "event_index": 7
+        },
+        {
+          "state": "REFERENCE_FROZEN",
+          "event": "reference_freeze",
+          "step": 2,
+          "event_index": 8
+        },
+        {
+          "state": "DECELERATING",
+          "event": "settlement_check",
+          "step": 3,
+          "event_index": 10
+        },
+        {
+          "state": "FINGER_SETTLED",
+          "event": "finger_settled",
+          "step": 5,
+          "event_index": 14
+        }
+      ]
+    },
+    {
+      "case": "hold_overwrite",
+      "name": "HOLD参考读回异常",
+      "transitions": [
+        {
+          "state": "RUNNING",
+          "event": "initialized",
+          "step": 0,
+          "event_index": 0
+        },
+        {
+          "state": "STOP_REQUESTED",
+          "event": "stop_request",
+          "step": 2,
+          "event_index": 6
+        },
+        {
+          "state": "STOP_LATCHED",
+          "event": "stop_accept",
+          "step": 2,
+          "event_index": 7
+        },
+        {
+          "state": "REFERENCE_FROZEN",
+          "event": "reference_freeze",
+          "step": 2,
+          "event_index": 8
+        },
+        {
+          "state": "DECELERATING",
+          "event": "settlement_check",
+          "step": 3,
+          "event_index": 10
+        },
+        {
+          "state": "ARM_SETTLED",
+          "event": "arm_settled",
+          "step": 6,
+          "event_index": 16
+        },
+        {
+          "state": "FINGER_SETTLED",
+          "event": "finger_settled",
+          "step": 7,
+          "event_index": 19
+        },
+        {
+          "state": "ALL_SETTLED",
+          "event": "all_settled",
+          "step": 7,
+          "event_index": 20
+        },
+        {
+          "state": "HOLDING",
+          "event": "hold_start",
+          "step": 8,
+          "event_index": 22
+        },
+        {
+          "state": "FAULT",
+          "event": "fault",
+          "step": 12,
+          "event_index": 30
+        }
+      ]
+    }
+  ],
+  "parents": {
+    "owner_audit/events.jsonl": "8b153657b3642194548c975655a532b6eb1cca1c8fe6c9c6716d5701b37f7a9a",
+    "tests/owner_cases.csv": "795a86593dda270f4b8025926a10e2dfc5cc8fd715b030505bf7b3d6ee68506d",
+    "source/stop_owner.py": "6c75fed297597d0ba307e76c5c40b5d9d16a617165af1af5aea14c467b3f9542"
+  }
+}

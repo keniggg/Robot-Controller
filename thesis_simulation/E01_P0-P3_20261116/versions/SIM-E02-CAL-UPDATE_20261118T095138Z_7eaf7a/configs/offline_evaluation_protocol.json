@@ -1,0 +1,23 @@
+{
+  "standalone_analyzer": "scripts/evaluate_calibration.py",
+  "analyzer_sha256": "56ccfc88d41f2bad899846982e537925e95b6e154ecbafe04565af6a0b5ed53d",
+  "trial_plan_sha256": "2f629965a8e81efa939de5d784374f13fa0a6683e221c59418f3d749a19c9a4f",
+  "parameters": {
+    "reference_max_age_ns": 50000000,
+    "loaded_settle_ns": 500000000,
+    "minimum_stable_frames": 5,
+    "minimum_independent_repeats": 5,
+    "trigger_frames": 3,
+    "trigger_minimum_N": 0.01,
+    "trigger_minimum_adc_count": 1.0,
+    "trigger_baseline_std_factor": 3.0,
+    "hysteresis_force_match_tolerance_N": 0.01,
+    "vendor_whole_force_min_N": 0.5,
+    "vendor_whole_force_max_N": 20.0,
+    "vendor_whole_relative_limit": 0.15
+  },
+  "bounds": "bench reference timing, engineering trigger and vendor-declared whole-compression envelope",
+  "timing": "latest reference at or before measurement; single mapped monotonic clock per trial",
+  "mode_scope": "ADC values remain digital counts; mN-to-N scaling only for explicitly declared device force; no channel mapping inferred",
+  "executed_scope": "synthetic software self-test only, no bench acquisition"
+}

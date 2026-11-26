@@ -1,0 +1,134 @@
+{
+  "source_sha256": "ebfd21f0bb9df641f6f8080820014ed422e071406f9585381ac15d101138290f",
+  "model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+  "new_mj_steps": 0,
+  "detector_calls": 0,
+  "candidates": {
+    "C01": {
+      "status": "PASS",
+      "id": "C01",
+      "high_arm_rad": [
+        -1.8620560790613008,
+        -0.6602720404740067,
+        1.1780053005761593,
+        0.005171954620757767,
+        -1.1583184922458762,
+        1.0105026277656064
+      ],
+      "grasp_arm_rad": [
+        -1.8620476065466467,
+        -0.7155841313736523,
+        1.1558883356860161,
+        0.0048169549607490975,
+        -1.080892927512332,
+        1.011317480570731
+      ],
+      "origin": "Exact historically archived commanded grasp",
+      "reused_as_candidate_only": true,
+      "first_intended_static_solver_contact": {
+        "gap_coordinate_m": 0.03064999999999945,
+        "finger_target_contacts": [
+          {
+            "geom_pair": [
+              21,
+              20
+            ],
+            "finger": "right",
+            "midpoint_body": [
+              0.005892375455076482,
+              -0.0009708145640456682,
+              -0.0004923101862112693
+            ],
+            "finger_point_body": [
+              0.005892759279734487,
+              -0.0009703229744055577,
+              -0.0005011994617147849
+            ],
+            "normal_body": [
+              0.043072511321805104,
+              0.055165815684956626,
+              -0.9975477389820736
+            ],
+            "dist_m": -1.7822255830257433e-05,
+            "force_n": 0.07583839567527693,
+            "efc_address": 1
+          }
+        ],
+        "other_geom_pairs": []
+      },
+      "open_finger_target_distances_m": [
+        0.008015976344442843,
+        0.005079080323114771
+      ],
+      "open_and_transit_fcl_required": true,
+      "geometry_probe": {
+        "path": "evidence/approach/candidate_static_probe.json",
+        "sha256": "222ec9e7648da887cb210e0c423e4f2d19d4f073b327f158e57f5f9d899fe7be"
+      },
+      "scope": "Static contact eligibility; actual arrival and force are not forecast by zero-step exact-reference sampling"
+    },
+    "C02": {
+      "status": "PASS",
+      "id": "C02",
+      "high_arm_rad": [
+        -1.8620560790613008,
+        -0.6602720404740067,
+        1.1780053005761593,
+        0.005171954620757767,
+        -1.1583184922458762,
+        1.0105026277656064
+      ],
+      "grasp_arm_rad": [
+        -1.8620474809952696,
+        -0.7164562813570446,
+        1.1556669602244785,
+        0.004811333085861682,
+        -1.0797994532692357,
+        1.0113294330932916
+      ],
+      "origin": "Geometry-only correction of C01 z by current settled target height difference -0.368 mm",
+      "reused_as_candidate_only": true,
+      "first_intended_static_solver_contact": {
+        "gap_coordinate_m": 0.03069999999999945,
+        "finger_target_contacts": [
+          {
+            "geom_pair": [
+              21,
+              20
+            ],
+            "finger": "right",
+            "midpoint_body": [
+              0.0063906488723840214,
+              -0.0013414824627385777,
+              -0.0004970030090247478
+            ],
+            "finger_point_body": [
+              0.006390798462439394,
+              -0.0013412908728551096,
+              -0.0005004674741519785
+            ],
+            "normal_body": [
+              0.04307251364555036,
+              0.05516581867499934,
+              -0.9975477387163838
+            ],
+            "dist_m": -6.945963571990584e-06,
+            "force_n": 0.07550850284517535,
+            "efc_address": 1
+          }
+        ],
+        "other_geom_pairs": []
+      },
+      "open_finger_target_distances_m": [
+        0.007775851112244103,
+        0.004816026814511876
+      ],
+      "open_and_transit_fcl_required": true,
+      "geometry_probe": {
+        "path": "evidence/approach/candidate_static_probe.json",
+        "sha256": "222ec9e7648da887cb210e0c423e4f2d19d4f073b327f158e57f5f9d899fe7be"
+      },
+      "scope": "Static contact eligibility; actual arrival and force are not forecast by zero-step exact-reference sampling"
+    }
+  }
+}

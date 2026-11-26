@@ -1,0 +1,31 @@
+{
+  "records": 14,
+  "formal_or_component": 11,
+  "preparatory": 3,
+  "archived_integrated_rows": 191951,
+  "formal_rows": 191567,
+  "source_lineages": 5,
+  "carton_source_lineages": 4,
+  "named_fresh_carton_initializations": 3,
+  "same_feedback_series": {
+    "shared": "CONTACT_COOBS/M3_ONLINE",
+    "n": 33736,
+    "source_group": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+    "exact_field_equal": {
+      "q_actual": true,
+      "v_actual": true,
+      "ctrl": true,
+      "e8": true,
+      "actuator_force": true,
+      "sim_time_s": true,
+      "source_step": true,
+      "phase": true,
+      "left_contact_force_n": true,
+      "right_contact_force_n": true
+    },
+    "same_wall_clock_vector": false
+  },
+  "verified_parent_files": 34,
+  "new_physics_steps": 0,
+  "gravity_archive_unique_integrated_steps": 917
+}

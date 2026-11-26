@@ -1,0 +1,14 @@
+{
+  "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-04A_20261123T070016Z_173aff/certificate_binding/old_source_finger_counts.csv": {
+    "actual_sha256": "d5bfddc1b8572bd2e24296d9059b31759fb7002862947d36a82cc1d4cc45b5c9",
+    "parent": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-04A_20261123T070016Z_173aff/SHA256SUMS",
+    "parent_manifest_sha256": "3e044b53c4376c20047ed252178b892d45752b5c2ddc072a11dc9f46a3388227",
+    "size": 185
+  },
+  "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-04A_20261123T070016Z_173aff/finger_comparison/sensitivity_conditional_bounds.csv": {
+    "actual_sha256": "ae8baca892dc67d4783609b53ba959754cf5a357aa7fa53759bc4fb32eb05c52",
+    "parent": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-04A_20261123T070016Z_173aff/SHA256SUMS",
+    "parent_manifest_sha256": "3e044b53c4376c20047ed252178b892d45752b5c2ddc072a11dc9f46a3388227",
+    "size": 3659
+  }
+}

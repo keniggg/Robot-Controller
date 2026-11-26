@@ -1,0 +1,38 @@
+{
+  "task": "SIM-VT-ROBUST-06B",
+  "result": "FIRST_INTEGRATION_BLOCKED",
+  "reviewed_gates": 15,
+  "gate_counts": {
+    "PASS": 11,
+    "PARTIAL": 2,
+    "BLOCKED": 2
+  },
+  "stages": {
+    "P0": "PASS",
+    "P1": "PASS_SOURCE_MAPPING",
+    "P2": "PARTIAL",
+    "P3": "PARTIAL_FULL_STOP_BLOCKED",
+    "P4": "PARTIAL",
+    "P5": "PASS",
+    "P6": "PASS",
+    "P7": "BLOCKED",
+    "P8": "COMPLETED"
+  },
+  "zero_integrations": true,
+  "actual_counts": {
+    "native_integrations": 0,
+    "physical_trials": 0,
+    "actuator_dispatches": 0,
+    "physical_groups_added": 0,
+    "hardware_connections": 0,
+    "ROS_motion": 0,
+    "RGBD_exposures": 0,
+    "YOLO_forwards": 0,
+    "rendering": 0,
+    "formal_method_B_motion": 0
+  },
+  "isolated_complete_state_restorations": 2,
+  "restored_private_CTRL_slots": 16,
+  "transfer_to_physical_controller": 0,
+  "M0_M6": "HOLD"
+}

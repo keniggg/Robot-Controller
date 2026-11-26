@@ -1,0 +1,31 @@
+{
+  "candidates": {
+    "A": {
+      "points": 699,
+      "max_image": 0.9850552722127439,
+      "max_directional_cost_ratio": 0.0010060378968738087,
+      "exact_point_exits": 0
+    },
+    "B": {
+      "points": 699,
+      "max_image": 0.9850858095373605,
+      "max_directional_cost_ratio": 0.0010060378968738087,
+      "exact_point_exits": 0
+    },
+    "C": {
+      "points": 699,
+      "max_image": 0.9850552717445593,
+      "max_directional_cost_ratio": 0.0004747693574354276,
+      "exact_point_exits": 0
+    },
+    "D": {
+      "points": 699,
+      "max_image": 0.9850437894174271,
+      "max_directional_cost_ratio": 0.06276847727380415,
+      "exact_point_exits": 0
+    }
+  },
+  "directional_second_differences": 1392,
+  "counterexamples": 3,
+  "source": "19d281d83afdea211fd36146a5b617e01e5fa65ce02e869c4c1223252df976b4"
+}

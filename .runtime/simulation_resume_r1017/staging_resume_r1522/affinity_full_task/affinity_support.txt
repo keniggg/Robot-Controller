@@ -1,0 +1,129 @@
+def source_transition():
+    historical=caller_source_transition()
+    transition=declared_delta(CALLER_SOURCE,SOURCE,AFFINITY_PLAN,live=True)
+    old=read(reference(CALLER_SOURCE));new=read(reference(SOURCE));plan=read(reference(AFFINITY_PLAN))
+    path=str(W/'simulation_validation/process_affinity.py')
+    need(set(transition['changed'])=={path},'affinity changed another existing runtime source')
+    for key in ('production_candidate_record','perception_candidate_record','arrival_input_capture_record','sensor_stream_codec_record'):
+        need(new[key]==old[key],'affinity changed another selected record: '+key)
+    ignored={'canonical_source_sha256','retained_runtime_source_bindings','process_affinity_record'}
+    need({k:v for k,v in old.items() if k not in ignored}=={k:v for k,v in new.items() if k not in ignored},'affinity unrelated manifest metadata changed')
+    retained=dict(old.get('retained_runtime_source_bindings',{}));canonical=new['canonical_source_sha256']
+    for p in transition['changed']:
+        if p in retained:retained[p]=canonical[p]
+    actual=new.get('retained_runtime_source_bindings',{})
+    need(all(actual.get(p)==h for p,h in retained.items())
+         and all(p in transition['added'] and canonical[p]==h for p,h in actual.items() if p not in retained),
+        'retained bindings changed beyond declared affinity sources')
+    record_ref=new['process_affinity_record'];record=read(record_ref)
+    need(record_ref==plan['process_affinity_record']==reference(AFFINITY_PLAN.parent/'process_affinity_record.json')
+         and new['canonical_source_sha256'].get(record_ref['path'])==record_ref['sha256']
+         and record['policy']=='physics2_graph4_prediction2_v1' and record['cpu_budget']==list(range(4,12))
+         and record['allocation']==dict(physics=[4,5],graph=[6,7,8,9],prediction=[10,11])
+         and record['source_files']=={path:new['canonical_source_sha256'][path]}
+         and record['max_threads']==256 and record['max_passes']==3
+         and record['hardware_connected'] is False and record['production_files_modified'] is False,
+        'selected affinity policy/source/budget differs')
+    need(plan['default_enabled'] is False and plan['maximum_full_task_entries']==1
+         and plan['automatic_retry'] is False and plan['physical_model_speed_clock_thresholds_unchanged'] is True
+         and plan['baseline_full_review']==reference(C/'runtime_review_r1518/results.json'),
+        'affinity finite single-factor scope differs')
+    return dict(transition,historical_caller_transition=historical,process_affinity_record=record_ref)
+
+
+def affinity_prerequisites():
+    transition=source_transition();plan=read(reference(AFFINITY_PLAN));source=read(reference(SOURCE))
+    summary=read(reference(AFFINITY_CHECKS));criteria=read(summary['criteria'])
+    need(summary['all_passed'] is True and summary['exact_collected_test_coverage'] is True
+         and summary['collected']==summary['executed']==50
+         and all(summary[k]==0 for k in ('failures','errors','skipped','physical_steps'))
+         and summary['plan']==criteria['plan']==reference(AFFINITY_PLAN)
+         and summary['source_manifest']==criteria['source_manifest']==reference(SOURCE)
+         and summary['process_affinity_record']==criteria['process_affinity_record']==source['process_affinity_record']
+         and criteria['cpus']==list(range(4,12)) and criteria['maximum_workers']==1,
+        'actual fifty affinity checks/source/cpu allocation differs')
+    off_ref=criteria['defaultoff_manifest'];off=read(off_ref);expected=dict(source)
+    need(expected.pop('process_affinity_record')==source['process_affinity_record'] and off==expected,'affinity default-off manifest changed beyond selector')
+    collected=read(summary['collection']);executed=read(summary['inventory']);ids=collected['case_ids']
+    need(len(ids)==len(set(ids))==50 and executed['collected_case_ids']==ids
+         and executed['exitstatus']==0 and executed['intact_cpu_budget']==list(range(4,12))
+         and executed['actual_namespace_is_private'] is True,'actual affinity inventory or intact budget differs')
+    tree=ET.parse(checked_path(summary['junit']));actual=[x.get('classname','')+'::'+x.get('name','') for x in tree.iter('testcase')]
+    need(len(actual)==50 and sorted(actual)==sorted(collected['expected_junit_ids'])==sorted(summary['actual_junit_ids'])
+         and not list(tree.iter('failure')) and not list(tree.iter('error')) and not list(tree.iter('skipped')),'affinity JUnit coverage differs')
+    for stage in ('collect','run'):
+        root=AFFINITY_CHECKS.parent/stage;iso=read(reference(root/'isolation_result.json'));command=read(reference(root/'command.json'))
+        need(iso['passed'] is True and iso['returncode']==0 and iso['source_manifest_sha256']==off_ref['sha256']
+             and not iso['source_changed'] and not iso['import_violations'] and not iso['boundary_attempts']
+             and command['manifest']==off_ref['path'] and command['cpus']==list(range(4,12)), 'affinity actual isolation differs')
+        audits=list(root.glob('imports.*.json'));need(audits and len(audits)==iso['imported_source_audits'],'affinity import audit missing')
+        for p in audits:
+            audit=read(reference(p));need(audit['complete'] is True and not audit['violations'],'affinity import audit incomplete')
+            for item in audit['sources']:
+                need(item['sha256']==item['expected_sha256']==reference(item['path'])['sha256'],'affinity actual import bytes changed')
+                if item['category']=='project':need(off['canonical_source_sha256'].get(item['path'])==item['sha256'],'affinity project import not frozen')
+    retained=read(plan['retained_dependency_audit'])
+    for name,count in (('production_loader_checks_r1404',246),('sensor_codec_checks_r1445',200),('perception_candidate_wiring_checks_r1503',61)):
+        item=retained['retained'][name];historical=read(item['results'])
+        need(item['cases']==count and item['reexecuted'] is False and item['affinity_imported'] is False
+             and historical['source_manifest']==item['execution_source'] and historical['all_passed'] is True,
+            'retained historical execution source/count differs')
+        for p,h in item['actual_sources'].items():need(reference(p)['sha256']==h,'retained actual import bytes changed: '+p)
+        need(str(W/'simulation_validation/process_affinity.py') not in item['actual_sources'],'historical check imported changed affinity source')
+    q=qualification_dependencies_current()
+    helpers=dict(affinity_evidence_helper=reference(W/'.runtime/simulation_resume_r1017/affinity_runtime_evidence_r1532.py'),
+        arm_owner_review_helper=reference(W/'.runtime/simulation_resume_r1017/staging_resume_r1522/arm_owner_review/arm_owner_steps.py'))
+    cpu_checks_ref=reference(C/'cpu_runtime_checks_r1534/results.json');cpu_checks=read(cpu_checks_ref)
+    arm_checks_ref=reference(C/'arm_owner_review_checks_r1533/results.json');arm_checks=read(arm_checks_ref)
+    arm_receipt_ref=reference(C/'arm_owner_review_plan_r1533/execution_receipt.json');arm_receipt=read(arm_receipt_ref)
+    cpu_criterion=read(cpu_checks['criteria']);cpu_preparation=read(cpu_criterion['preparation']);cpu_sources=cpu_preparation['helpers'][:2]
+    arm_plan=read(arm_checks['plan']);arm_sources=arm_plan['helper_sources']
+    need(cpu_checks['all_passed'] is True and cpu_checks['collected']==cpu_checks['executed']==5
+         and all(cpu_checks[k]==0 for k in ('failures','errors','skipped','physical_steps'))
+         and cpu_checks['source_manifest']==reference(SOURCE)
+         and cpu_checks['exact_collected_case_ids']==cpu_criterion['expected_case_ids']
+         and cpu_checks['helper']==cpu_sources[0]
+         and cpu_checks['helper']['sha256']==helpers['affinity_evidence_helper']['sha256']
+         and cpu_checks['actual_runtime_cpu_use_claimed'] is False,
+        'CPU evidence helper finite checks/source differ')
+    need(arm_checks['all_passed'] is True and arm_checks['total_cases']==len(arm_checks['case_ids'])==27
+         and arm_checks['skipped']==arm_checks['physical_steps']==0
+         and all(case['passed'] is True for case in arm_checks['cases'])
+         and arm_checks['case_ids']==arm_plan['expected_check_ids']==[case['id'] for case in arm_checks['cases']]
+         and arm_checks['helper_sources']==arm_sources and arm_checks['fixture']==arm_plan['fixture']
+         and helpers['arm_owner_review_helper'] in arm_checks['helper_sources']
+         and arm_checks['fixture_source_manifest']==reference(CALLER_SOURCE)
+         and arm_checks['fixture_source_relabelled'] is False
+         and arm_receipt['accepted'] is True and arm_receipt['results']==arm_checks_ref,
+        'generic ARM readonly evidence checks or original fixture attribution differ')
+    for manifest_ref,extra in ((cpu_criterion['test_manifest'],cpu_sources),(arm_checks['test_source_manifest'],arm_sources)):
+        test_source=read(manifest_ref);expected_source=dict(source)
+        expected_source['canonical_source_sha256']=dict(source['canonical_source_sha256'])
+        expected_source['canonical_source_sha256'].update({r['path']:r['sha256'] for r in extra})
+        need(test_source==expected_source,'evidence-helper test manifest differs beyond its two declared files')
+        for r in extra:checked_path(r)
+    test_runs=((cpu_checks['collection'],cpu_criterion['test_manifest'],cpu_sources,[6,7]),
+        (cpu_checks['isolation'],cpu_criterion['test_manifest'],cpu_sources,[6,7]),
+        (arm_receipt['isolation'],arm_checks['test_source_manifest'],arm_sources,[8,9]))
+    for iso_ref,test_ref,extra,cpus in test_runs:
+        iso=read(iso_ref);root=checked_path(iso_ref).parent;command=read(reference(root/'command.json'))
+        need(iso['passed'] is True and iso['returncode']==0 and not iso['source_changed']
+             and not iso['import_violations'] and not iso['boundary_attempts']
+             and iso['source_manifest_sha256']==test_ref['sha256']
+             and command['manifest']==test_ref['path'] and command['manifest_sha256']==test_ref['sha256']
+             and command['cpus']==cpus,
+            'readonly evidence helper isolation failed')
+        imported={};audits=list(root.glob('imports.*.json'))
+        need(audits and len(audits)==iso['imported_source_audits'],'evidence helper actual import audit missing')
+        frozen=read(test_ref)['canonical_source_sha256']
+        for p in audits:
+            audit=read(reference(p));need(audit['complete'] is True and not audit['violations'],'evidence helper import audit incomplete')
+            for item in audit['sources']:
+                need(item['sha256']==item['expected_sha256']==reference(item['path'])['sha256'],'evidence helper imported bytes changed')
+                if item['category']=='project':need(frozen.get(item['path'])==item['sha256'],'evidence helper import not frozen')
+                imported[item['path']]=item['sha256']
+        need(all(imported.get(r['path'])==r['sha256'] for r in extra),'evidence helper or test file not actually imported')
+    return dict(process_affinity_record=source['process_affinity_record'],affinity_source_plan=reference(AFFINITY_PLAN),
+        affinity_checks=reference(AFFINITY_CHECKS),affinity_requalification=reference(QROOT/'results.json'),
+        affinity_transition=transition,affinity_qualification=q,retained_dependency_audit=plan['retained_dependency_audit'],
+        cpu_evidence_checks=cpu_checks_ref,arm_owner_evidence_checks=arm_checks_ref,arm_owner_execution_receipt=arm_receipt_ref,**helpers)

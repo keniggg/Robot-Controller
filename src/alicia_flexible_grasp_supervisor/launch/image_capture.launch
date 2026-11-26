@@ -1,0 +1,18 @@
+<launch>
+  <!-- Camera and GUI only: no robot driver, controller, planner or task node. -->
+  <arg name="capture_root" default="/home/zhuyupei/alicia_ws_full" />
+  <rosparam command="load" file="$(dirname)/../config/camera.yaml" />
+  <rosparam command="load" file="$(dirname)/../config/gui_config.yaml" />
+  <param name="/camera/simulate" value="false" />
+  <param name="/camera/fallback_to_simulation" value="false" />
+  <param name="/gui/image_capture_root" value="$(arg capture_root)" />
+  <param name="/gui/start_on_image_capture" value="true" />
+  <node pkg="alicia_flexible_grasp_supervisor" type="camera_node.py"
+        name="supervisor_camera" output="screen"
+        launch-prefix="$(dirname)/../../../tools/with_local_realsense_sdk.sh" />
+  <node pkg="alicia_flexible_grasp_supervisor" type="main_gui.py"
+        name="alicia_supervisor_gui" output="screen">
+    <param name="preserve_controller_state_on_startup" value="true" />
+    <param name="default_joint_direct_control" value="false" />
+  </node>
+</launch>

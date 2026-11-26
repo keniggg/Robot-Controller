@@ -1,0 +1,573 @@
+{
+  "figures": [
+    {
+      "figure_id": "OBS-PILOT-02_reference_feedback",
+      "outputs": [
+        {
+          "path": "figures/thesis_png/OBS-PILOT-02_reference_feedback.png",
+          "sha256": "565b8ad1b4d48e0cbb93fae7d251157d9dcd35395dd04ff192ecb9c7e5bfc860"
+        },
+        {
+          "path": "figures/thesis_pdf/OBS-PILOT-02_reference_feedback.pdf",
+          "sha256": "2a192473cf017ee5261777565dbf5b00b6da046034b37feca1ae689946ac77bf"
+        },
+        {
+          "path": "figures/numerical_sources/OBS-PILOT-02_reference_feedback.csv",
+          "sha256": "dec1a8b857deeda486d772cef305ab5eb543b467aab0d677dffd28aa54b7b972"
+        }
+      ],
+      "data_sources": [
+        {
+          "path": "raw/physical_attempt_002/trajectory.jsonl",
+          "sha256": "c5c7a3ce6e9a44459a7f9e1cbd86c80ab1ba36871076bf9c968f8c8b51ffc1d2"
+        },
+        {
+          "path": "raw/physical_attempt_002/first_actual_reference_write.json",
+          "sha256": "8dcf342c94ba7b059bff5a7dac6a61ef63cf65b51a741d54147bdeaf49d37dae"
+        }
+      ],
+      "script": {
+        "path": "source/make_pilot02_figures.py",
+        "sha256": "6ad9762c5a7cca2a1c0f09ced55510b34b22ebc79d4ce632aa0bd7a57682ae78"
+      },
+      "caption": "Only executed intervals are plotted. The initial marker is the verified prior reference at the first write.",
+      "run_id": "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002",
+      "source_group_id": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+      "model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+      "source_snapshot_sha256": "ebfd21f0bb9df641f6f8080820014ed422e071406f9585381ac15d101138290f",
+      "first_source_step": 228,
+      "last_source_step": 1087,
+      "first_simulation_time_s": 0.45600000000000035,
+      "last_simulation_time_s": 2.173999999999982,
+      "phase": "executed physical trace",
+      "frame_id": null
+    },
+    {
+      "figure_id": "OBS-PILOT-02_camera_support",
+      "outputs": [
+        {
+          "path": "figures/thesis_png/OBS-PILOT-02_camera_support.png",
+          "sha256": "54503d269bd9f510952db77fdaa8c5728706b5187a4858d79bdb5bc245fadba3"
+        },
+        {
+          "path": "figures/thesis_pdf/OBS-PILOT-02_camera_support.pdf",
+          "sha256": "f48481b54dea1c2f7fc30a7b227098f235b071f48650ed44d6f6ce28049dc9e6"
+        },
+        {
+          "path": "figures/numerical_sources/OBS-PILOT-02_camera_support.csv",
+          "sha256": "ec9d3c4d65d7b135021da62df3fb27ae2fcbe8d51072726c9d0f349bbf480ccb"
+        }
+      ],
+      "data_sources": [
+        {
+          "path": "raw/physical_attempt_002/trajectory.jsonl",
+          "sha256": "c5c7a3ce6e9a44459a7f9e1cbd86c80ab1ba36871076bf9c968f8c8b51ffc1d2"
+        }
+      ],
+      "script": {
+        "path": "source/make_pilot02_figures.py",
+        "sha256": "6ad9762c5a7cca2a1c0f09ced55510b34b22ebc79d4ce632aa0bd7a57682ae78"
+      },
+      "caption": "Actual wrist translation is relative to the recovered source state. Support is from the worktop.",
+      "run_id": "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002",
+      "source_group_id": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+      "model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+      "source_snapshot_sha256": "ebfd21f0bb9df641f6f8080820014ed422e071406f9585381ac15d101138290f",
+      "first_source_step": 228,
+      "last_source_step": 1087,
+      "first_simulation_time_s": 0.45600000000000035,
+      "last_simulation_time_s": 2.173999999999982,
+      "phase": "executed physical trace",
+      "frame_id": null
+    },
+    {
+      "figure_id": "OBS-PILOT-02_wall_clock_delivery",
+      "outputs": [
+        {
+          "path": "figures/thesis_png/OBS-PILOT-02_wall_clock_delivery.png",
+          "sha256": "f2bd08d09cd34d76b665592297548ca5785b5207ef04987cd38021207abaf46f"
+        },
+        {
+          "path": "figures/thesis_pdf/OBS-PILOT-02_wall_clock_delivery.pdf",
+          "sha256": "f6b33eeb01ae5de825cd2a81b42e98058817026fb3f72535858dc55faf7defa5"
+        },
+        {
+          "path": "figures/numerical_sources/OBS-PILOT-02_wall_clock_delivery.csv",
+          "sha256": "ecbbde15b5dc339c33d8cb6ee19a277b06815ef5f558fa5b8c62589bca63ef2a"
+        }
+      ],
+      "data_sources": [
+        {
+          "path": "raw/physical_attempt_002/vision/frames.jsonl",
+          "sha256": "5a3e6d3b4d358762d563d575858b0be8120dfee32b95671075ef45e9da2ce8b7"
+        },
+        {
+          "path": "raw/physical_attempt_002/vision/events.jsonl",
+          "sha256": "f8ea72f7372a483ca60888f4cfc3165266d7d07b60522c80b67e7e98989d3c02"
+        }
+      ],
+      "script": {
+        "path": "source/make_pilot02_figures.py",
+        "sha256": "6ad9762c5a7cca2a1c0f09ced55510b34b22ebc79d4ce632aa0bd7a57682ae78"
+      },
+      "caption": "Each marker refers to a formal exposure. Wall delay and simulation frame age use separate clocks.",
+      "run_id": "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002",
+      "source_group_id": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+      "model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+      "source_snapshot_sha256": "ebfd21f0bb9df641f6f8080820014ed422e071406f9585381ac15d101138290f",
+      "first_source_step": 228,
+      "last_source_step": 1062,
+      "first_simulation_time_s": 0.45600000000000035,
+      "last_simulation_time_s": 2.1239999999999877,
+      "phase": "RUN",
+      "frame_id": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "frame_uid": [
+        "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002:RUN:0",
+        "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002:RUN:1",
+        "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002:RUN:2",
+        "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002:RUN:3",
+        "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002:RUN:4",
+        "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002:RUN:5",
+        "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002:RUN:6",
+        "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002:RUN:7",
+        "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002:RUN:8",
+        "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002:RUN:9",
+        "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002:RUN:10",
+        "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002:RUN:11",
+        "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002:RUN:12",
+        "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002:RUN:13",
+        "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002:RUN:14",
+        "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002:RUN:15",
+        "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002:RUN:16",
+        "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002:RUN:17",
+        "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002:RUN:18",
+        "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002:RUN:19",
+        "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002:RUN:20",
+        "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002:RUN:21",
+        "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002:RUN:22",
+        "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002:RUN:23",
+        "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002:RUN:24",
+        "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002:RUN:25"
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "figure_id": "first_000",
+      "artifact": {
+        "path": "screenshots/first_000.png",
+        "sha256": "18bae316205e4fe15f8c595cb825129c50a97df33778de7bf333b5a1e467d96e"
+      },
+      "data": {
+        "path": "raw/physical_attempt_002/vision/raw_rgb/000000.png",
+        "sha256": "d562972dc9656809237a0a64a5b91eeb74d6e15761f61d5cc6b982a9bf771e9e"
+      },
+      "script": {
+        "path": "source/make_pilot02_figures.py",
+        "sha256": "6ad9762c5a7cca2a1c0f09ced55510b34b22ebc79d4ce632aa0bd7a57682ae78"
+      },
+      "caption": "Display annotation from an actual recorded wrist exposure",
+      "run_id": "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002",
+      "source_group_id": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+      "model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+      "source_snapshot_sha256": "ebfd21f0bb9df641f6f8080820014ed422e071406f9585381ac15d101138290f",
+      "frame_id": 0,
+      "frame_uid": "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002:RUN:0",
+      "phase": "initial_observe",
+      "source_step": 228,
+      "source_time_s": 0.45600000000000035,
+      "camera_id": "unknown_rgbd"
+    },
+    {
+      "figure_id": "transition_010",
+      "artifact": {
+        "path": "screenshots/transition_010.png",
+        "sha256": "cd0a7567ef63b77640fcdec9ee45aacec5fcd14ecb4f1be74454cd2c313bb6f8"
+      },
+      "data": {
+        "path": "raw/physical_attempt_002/vision/raw_rgb/000010.png",
+        "sha256": "eaff36dea9d988acd8911d7170d688d434b222c0e7636d37f04d5310bbb8ea67"
+      },
+      "script": {
+        "path": "source/make_pilot02_figures.py",
+        "sha256": "6ad9762c5a7cca2a1c0f09ced55510b34b22ebc79d4ce632aa0bd7a57682ae78"
+      },
+      "caption": "Display annotation from an actual recorded wrist exposure",
+      "run_id": "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002",
+      "source_group_id": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+      "model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+      "source_snapshot_sha256": "ebfd21f0bb9df641f6f8080820014ed422e071406f9585381ac15d101138290f",
+      "frame_id": 10,
+      "frame_uid": "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002:RUN:10",
+      "phase": "transition",
+      "source_step": 562,
+      "source_time_s": 1.1240000000000008,
+      "camera_id": "unknown_rgbd"
+    },
+    {
+      "figure_id": "motion_020",
+      "artifact": {
+        "path": "screenshots/motion_020.png",
+        "sha256": "5fbcfb4ebffb4c85543e484add365c978a90c6d85d526e43410d7bb0012e393f"
+      },
+      "data": {
+        "path": "raw/physical_attempt_002/vision/raw_rgb/000020.png",
+        "sha256": "fcbe4711302f25a7756c4edc9f1551acffb2755c8b5aa2693eec6e8bc67a45c4"
+      },
+      "script": {
+        "path": "source/make_pilot02_figures.py",
+        "sha256": "6ad9762c5a7cca2a1c0f09ced55510b34b22ebc79d4ce632aa0bd7a57682ae78"
+      },
+      "caption": "Display annotation from an actual recorded wrist exposure",
+      "run_id": "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002",
+      "source_group_id": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+      "model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+      "source_snapshot_sha256": "ebfd21f0bb9df641f6f8080820014ed422e071406f9585381ac15d101138290f",
+      "frame_id": 20,
+      "frame_uid": "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002:RUN:20",
+      "phase": "motion",
+      "source_step": 895,
+      "source_time_s": 1.7900000000000014,
+      "camera_id": "unknown_rgbd"
+    },
+    {
+      "figure_id": "last_exposure_025",
+      "artifact": {
+        "path": "screenshots/last_exposure_025.png",
+        "sha256": "61df0afc201545478070fc784e8218cc5a9b8aaa23cf9d03b190ef64db564d91"
+      },
+      "data": {
+        "path": "raw/physical_attempt_002/vision/raw_rgb/000025.png",
+        "sha256": "f5a5def6bcadf789caaf6191cf1dd3b0a201f89de517acc8ed51c1e592ae59af"
+      },
+      "script": {
+        "path": "source/make_pilot02_figures.py",
+        "sha256": "6ad9762c5a7cca2a1c0f09ced55510b34b22ebc79d4ce632aa0bd7a57682ae78"
+      },
+      "caption": "Display annotation from an actual recorded wrist exposure",
+      "run_id": "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002",
+      "source_group_id": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+      "model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+      "source_snapshot_sha256": "ebfd21f0bb9df641f6f8080820014ed422e071406f9585381ac15d101138290f",
+      "frame_id": 25,
+      "frame_uid": "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002:RUN:25",
+      "phase": "terminal_hold",
+      "source_step": 1062,
+      "source_time_s": 2.1239999999999877,
+      "camera_id": "unknown_rgbd"
+    }
+  ],
+  "video": {
+    "artifact": {
+      "path": "videos/formal_wrist_exposures_lockstep.mp4",
+      "sha256": "726612099a6b6551b9c6974ccb2ed133cf8941a651319455d374147f4dee0363"
+    },
+    "script": {
+      "path": "source/make_pilot02_figures.py",
+      "sha256": "6ad9762c5a7cca2a1c0f09ced55510b34b22ebc79d4ce632aa0bd7a57682ae78"
+    },
+    "scope": "simulation-derived | synchronous lockstep | continued source group",
+    "source_frame_count": 26,
+    "display_hz": 15,
+    "wall_rate_claim": false,
+    "ordered_frames": [
+      {
+        "run_id": "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002",
+        "frame_id": 0,
+        "frame_uid": "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002:RUN:0",
+        "phase": "initial_observe",
+        "source_step": 228,
+        "source_time_s": 0.45600000000000035,
+        "rgb_path": "raw_rgb/000000.png",
+        "rgb_sha256": "d562972dc9656809237a0a64a5b91eeb74d6e15761f61d5cc6b982a9bf771e9e"
+      },
+      {
+        "run_id": "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002",
+        "frame_id": 1,
+        "frame_uid": "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002:RUN:1",
+        "phase": "initial_observe",
+        "source_step": 262,
+        "source_time_s": 0.5240000000000004,
+        "rgb_path": "raw_rgb/000001.png",
+        "rgb_sha256": "547e0f0305542d2c7976c4481f8cbfe0020e6e177d0d984c1ae81a85f3027813"
+      },
+      {
+        "run_id": "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002",
+        "frame_id": 2,
+        "frame_uid": "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002:RUN:2",
+        "phase": "initial_observe",
+        "source_step": 295,
+        "source_time_s": 0.5900000000000004,
+        "rgb_path": "raw_rgb/000002.png",
+        "rgb_sha256": "686dd8dbf69673d80e8092adac17cb5fec0a5f0251daa8f1a09bf71d12c338a3"
+      },
+      {
+        "run_id": "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002",
+        "frame_id": 3,
+        "frame_uid": "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002:RUN:3",
+        "phase": "initial_observe",
+        "source_step": 328,
+        "source_time_s": 0.6560000000000005,
+        "rgb_path": "raw_rgb/000003.png",
+        "rgb_sha256": "e9a56f7f9f4a7c1022ef8f048fc2306f5181b8d4a1490d5b010bf5ef4946fec1"
+      },
+      {
+        "run_id": "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002",
+        "frame_id": 4,
+        "frame_uid": "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002:RUN:4",
+        "phase": "transition",
+        "source_step": 362,
+        "source_time_s": 0.7240000000000005,
+        "rgb_path": "raw_rgb/000004.png",
+        "rgb_sha256": "2794c630d7449538275204a04941f038b5cbac1629531e4a83a1bfb3a4b63426"
+      },
+      {
+        "run_id": "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002",
+        "frame_id": 5,
+        "frame_uid": "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002:RUN:5",
+        "phase": "transition",
+        "source_step": 395,
+        "source_time_s": 0.7900000000000006,
+        "rgb_path": "raw_rgb/000005.png",
+        "rgb_sha256": "cf68a36e04ba4329a2730d71409a591d52b6fc20873e0e1d04c93bd441bc401f"
+      },
+      {
+        "run_id": "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002",
+        "frame_id": 6,
+        "frame_uid": "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002:RUN:6",
+        "phase": "transition",
+        "source_step": 428,
+        "source_time_s": 0.8560000000000006,
+        "rgb_path": "raw_rgb/000006.png",
+        "rgb_sha256": "b8c321fcb7e6d593879f1016ac1548109931d3fc1fa8444f515684f52cae4025"
+      },
+      {
+        "run_id": "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002",
+        "frame_id": 7,
+        "frame_uid": "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002:RUN:7",
+        "phase": "transition",
+        "source_step": 462,
+        "source_time_s": 0.9240000000000007,
+        "rgb_path": "raw_rgb/000007.png",
+        "rgb_sha256": "9d2dab2d95430d2867086dd4a97130cb06cf98bcebdcac5b4e9a7009e17cb5b6"
+      },
+      {
+        "run_id": "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002",
+        "frame_id": 8,
+        "frame_uid": "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002:RUN:8",
+        "phase": "transition",
+        "source_step": 495,
+        "source_time_s": 0.9900000000000008,
+        "rgb_path": "raw_rgb/000008.png",
+        "rgb_sha256": "bc62cc125ef0e6da8db97f4311ea5f6bc495a0b7f7d6ab13f548876e4d4d7b76"
+      },
+      {
+        "run_id": "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002",
+        "frame_id": 9,
+        "frame_uid": "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002:RUN:9",
+        "phase": "transition",
+        "source_step": 528,
+        "source_time_s": 1.0560000000000007,
+        "rgb_path": "raw_rgb/000009.png",
+        "rgb_sha256": "c2caecfc46fc95da1e3b53dd3958ba15aaa63042e214b953a877bc353c82fe4f"
+      },
+      {
+        "run_id": "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002",
+        "frame_id": 10,
+        "frame_uid": "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002:RUN:10",
+        "phase": "transition",
+        "source_step": 562,
+        "source_time_s": 1.1240000000000008,
+        "rgb_path": "raw_rgb/000010.png",
+        "rgb_sha256": "eaff36dea9d988acd8911d7170d688d434b222c0e7636d37f04d5310bbb8ea67"
+      },
+      {
+        "run_id": "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002",
+        "frame_id": 11,
+        "frame_uid": "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002:RUN:11",
+        "phase": "motion",
+        "source_step": 595,
+        "source_time_s": 1.1900000000000008,
+        "rgb_path": "raw_rgb/000011.png",
+        "rgb_sha256": "21f8a6fd6131f755da752c09edaf404883bd3a5141d7fe025ef39356a98fe043"
+      },
+      {
+        "run_id": "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002",
+        "frame_id": 12,
+        "frame_uid": "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002:RUN:12",
+        "phase": "motion",
+        "source_step": 628,
+        "source_time_s": 1.256000000000001,
+        "rgb_path": "raw_rgb/000012.png",
+        "rgb_sha256": "a776d5df3b5322c03fa0010ecaa49bc1655075a9382b5ec851aba6435bfeae6e"
+      },
+      {
+        "run_id": "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002",
+        "frame_id": 13,
+        "frame_uid": "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002:RUN:13",
+        "phase": "motion",
+        "source_step": 662,
+        "source_time_s": 1.324000000000001,
+        "rgb_path": "raw_rgb/000013.png",
+        "rgb_sha256": "f770284389ee679abf53b2a5fb8e99f0b190015dc2c106586b8640544bec20f8"
+      },
+      {
+        "run_id": "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002",
+        "frame_id": 14,
+        "frame_uid": "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002:RUN:14",
+        "phase": "motion",
+        "source_step": 695,
+        "source_time_s": 1.390000000000001,
+        "rgb_path": "raw_rgb/000014.png",
+        "rgb_sha256": "7aef4ff6ab1b8d990d0a7d813ee69839f9f29675d4575c75e3ebd70ec23dd5bc"
+      },
+      {
+        "run_id": "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002",
+        "frame_id": 15,
+        "frame_uid": "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002:RUN:15",
+        "phase": "motion",
+        "source_step": 728,
+        "source_time_s": 1.456000000000001,
+        "rgb_path": "raw_rgb/000015.png",
+        "rgb_sha256": "98f60f9d9dd9eb6d51bcd33ed4ac4c20c1002c3a0f7c3ca91dbd2171dd18ca74"
+      },
+      {
+        "run_id": "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002",
+        "frame_id": 16,
+        "frame_uid": "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002:RUN:16",
+        "phase": "motion",
+        "source_step": 762,
+        "source_time_s": 1.5240000000000011,
+        "rgb_path": "raw_rgb/000016.png",
+        "rgb_sha256": "c31c1a58cd5fae5860dea737ea7767772355ab5ba7ad9aea42da35c320320f78"
+      },
+      {
+        "run_id": "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002",
+        "frame_id": 17,
+        "frame_uid": "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002:RUN:17",
+        "phase": "motion",
+        "source_step": 795,
+        "source_time_s": 1.5900000000000012,
+        "rgb_path": "raw_rgb/000017.png",
+        "rgb_sha256": "47de6cc609350298554baf31239e61467bb2e8b6297d8d7023304d9652c4d90e"
+      },
+      {
+        "run_id": "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002",
+        "frame_id": 18,
+        "frame_uid": "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002:RUN:18",
+        "phase": "motion",
+        "source_step": 828,
+        "source_time_s": 1.6560000000000012,
+        "rgb_path": "raw_rgb/000018.png",
+        "rgb_sha256": "45e84f9bdb8fde63b6a09fdcdb66ad70ea0dc8d6e498f87065648a8085de61b5"
+      },
+      {
+        "run_id": "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002",
+        "frame_id": 19,
+        "frame_uid": "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002:RUN:19",
+        "phase": "motion",
+        "source_step": 862,
+        "source_time_s": 1.7240000000000013,
+        "rgb_path": "raw_rgb/000019.png",
+        "rgb_sha256": "d3768386461144704be116fb205ae7b5e4df7f66cbd6bf273eb7923df2d07af1"
+      },
+      {
+        "run_id": "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002",
+        "frame_id": 20,
+        "frame_uid": "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002:RUN:20",
+        "phase": "motion",
+        "source_step": 895,
+        "source_time_s": 1.7900000000000014,
+        "rgb_path": "raw_rgb/000020.png",
+        "rgb_sha256": "fcbe4711302f25a7756c4edc9f1551acffb2755c8b5aa2693eec6e8bc67a45c4"
+      },
+      {
+        "run_id": "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002",
+        "frame_id": 21,
+        "frame_uid": "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002:RUN:21",
+        "phase": "terminal_hold",
+        "source_step": 928,
+        "source_time_s": 1.8560000000000014,
+        "rgb_path": "raw_rgb/000021.png",
+        "rgb_sha256": "a2f344b44854550de64cd6055a53b5c2fcbf8ba9c2d9d4676172e11fab54b23c"
+      },
+      {
+        "run_id": "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002",
+        "frame_id": 22,
+        "frame_uid": "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002:RUN:22",
+        "phase": "terminal_hold",
+        "source_step": 962,
+        "source_time_s": 1.9240000000000015,
+        "rgb_path": "raw_rgb/000022.png",
+        "rgb_sha256": "87f15a4fef2d77a05b6690c4fb08d9a92a43b57ec79286a7a3108d79d4e9696d"
+      },
+      {
+        "run_id": "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002",
+        "frame_id": 23,
+        "frame_uid": "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002:RUN:23",
+        "phase": "terminal_hold",
+        "source_step": 995,
+        "source_time_s": 1.9900000000000015,
+        "rgb_path": "raw_rgb/000023.png",
+        "rgb_sha256": "a8986c23445916d4b5117f4a2815d1187101498d2db680c1fc3c5926445e3e00"
+      },
+      {
+        "run_id": "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002",
+        "frame_id": 24,
+        "frame_uid": "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002:RUN:24",
+        "phase": "terminal_hold",
+        "source_step": 1028,
+        "source_time_s": 2.055999999999995,
+        "rgb_path": "raw_rgb/000024.png",
+        "rgb_sha256": "b477f34d839aa761e6f5e6d2f192cc64269f93aac60dc025a37a7f2a14a9cebb"
+      },
+      {
+        "run_id": "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002",
+        "frame_id": 25,
+        "frame_uid": "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002:RUN:25",
+        "phase": "terminal_hold",
+        "source_step": 1062,
+        "source_time_s": 2.1239999999999877,
+        "rgb_path": "raw_rgb/000025.png",
+        "rgb_sha256": "f5a5def6bcadf789caaf6191cf1dd3b0a201f89de517acc8ed51c1e592ae59af"
+      }
+    ]
+  },
+  "configurations": [
+    {
+      "path": "configs/observation_pilot_policy.json",
+      "sha256": "b922a24c856c5b39caa7d23a4e75eec9373c11f9b4fa8d5bb54047d15ad7ed5a"
+    },
+    {
+      "path": "configs/observation_vision.json",
+      "sha256": "616b5561150507ea28ad5480ab5836181e50a55d848deebb1f675c2c4d2ddcae"
+    }
+  ]
+}

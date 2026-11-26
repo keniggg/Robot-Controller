@@ -1,0 +1,11 @@
+--- /home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/src/real-arm/alicia_d_calibration/scripts/charuco_tracker.py
++++ /home/zhuyupei/alicia_wa_full/.runtime/gen36_visual_pose_audit_20261121/charuco_tracker_pixel_center_candidate.py
+@@ -50,7 +50,7 @@
+ def rescale_corners_to_source(corners, scale, offset_xy=(0.0, 0.0)):
+     if corners is None:
+         return None
+-    restored = np.asarray(corners, dtype=np.float32) / float(scale)
++    restored = (np.asarray(corners, dtype=np.float32) + 0.5) / float(scale) - 0.5
+     restored[..., 0] += float(offset_xy[0])
+     restored[..., 1] += float(offset_xy[1])
+     return restored

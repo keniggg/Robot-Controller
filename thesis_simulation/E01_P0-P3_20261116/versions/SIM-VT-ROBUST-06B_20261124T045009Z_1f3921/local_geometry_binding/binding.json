@@ -1,0 +1,88 @@
+{
+  "status": "PASS",
+  "predecessor": "SIM-VT-ROBUST-06A_20261124T040129Z_2b6c20",
+  "predecessor_manifest": "ff2d86d8014b58e0aa6ffecca36c1eae2a88b23876a348006c614c8ad3073938",
+  "parent_files_read_back": 263,
+  "model_sha256": "c2e4f6d7c16eb34306a412a0b2a035a842cf6f5157fb15730e1181d07724007c",
+  "scene_sha256": "bc73d823248d5f0edf23d71af8d9b2578e05cd4ecdd0ca6d7b9e5f85ef35bf0a",
+  "roster_sha256": "8357591cd4f024ddd2a5295f6294054b51d30fc73e74db19eda4fdd913926fd5",
+  "trajectory_sha256": "0522144d17e17bde57a9116a20d62f8bbd6e83b9f2644fb2f535090c014ebb83",
+  "mesh_sha256": {
+    "Grasp_base_measured_camera.STL": "07e4d4e1438f859511e38f6978e03347dda50ef204312dd1e5cfb4220f8036e7",
+    "Link1.STL": "00ebc589d18069853db01988083deddad2f8f4544df2c4cd10d5fc56da403cc8",
+    "Link2.STL": "52720425532822c71f0c71c4372f3a198e21095b4238f2dac3cc75a4013ec740",
+    "Link3.STL": "ac7a05ab3b75e8f244a28d0ca886338e45acd30e992f5489ae033573f590b62f",
+    "Link4.STL": "d71631f2276387d6f096388edaabf2cf6b6ad081f78768ab72ad02cd31b33d07",
+    "Link5.STL": "d96dc8d494f05feac03b1f22f749f951542dd521b1c8a3234646a2c1035f9f2c",
+    "Link6.STL": "4a27d9c31bce70799bda15268007741ef18b0f929aa3d5e810f90edc51e940ac",
+    "Link7.STL": "ff006151147d25c431d868fc6a0f46b96275690d30526d13c741ffe51ac6fcea",
+    "Link8.STL": "fd49b1a4c9ecf39854d0de1ee3645239aae2427cca6ce7a24b195bf041c6098e",
+    "base_link.STL": "32310d1b2a556da303235b6bb322cac9854ab942554993df50bc81dfc6e3751f"
+  },
+  "joint_limits_sha256": "6824553f306b34d99d5a1941433c494ebc2e2eacf7fecd934396363b316a9ff1",
+  "box": [
+    [
+      -1.840812110665396,
+      -1.8108121106653963
+    ],
+    [
+      0.3210097541227267,
+      0.35700975412272673
+    ],
+    [
+      -0.13351457830353744,
+      -0.09351457830353745
+    ],
+    [
+      -0.025737865515199486,
+      0.004262134484800511
+    ],
+    [
+      -0.3872233506683252,
+      -0.35522335066832517
+    ],
+    [
+      -0.022135923151542565,
+      0.009864076848457436
+    ],
+    [
+      -0.033,
+      -0.017
+    ],
+    [
+      0.017,
+      0.033
+    ]
+  ],
+  "limiting_pair": [
+    "base_link",
+    "Link8"
+  ],
+  "lower_m": 0.043497049349250014,
+  "all_85_original_pairs": true,
+  "recomputed_geometry": false,
+  "nonresolved": 0,
+  "reference_rows": 247,
+  "intervals": 246,
+  "sim_reference_span_s": 0.492,
+  "six_axis_variable": "Joint1 only",
+  "waypoint_index": [
+    76,
+    170
+  ],
+  "fingers_m": [
+    -0.025,
+    0.025
+  ],
+  "initial_q8": [
+    -1.8258121106653962,
+    0.3390097541227267,
+    -0.11351457830353745,
+    -0.010737865515199488,
+    -0.3712233506683252,
+    -0.006135923151542565,
+    -0.025,
+    0.025
+  ],
+  "motion_permission": false
+}

@@ -1,0 +1,391 @@
+{
+  "reference": "same station with nominal finger coordinates",
+  "unit": "um",
+  "ranges": [
+    {
+      "scenario": "L+",
+      "pair": "Link7_carton",
+      "stations": 10,
+      "min_um": -0.4526697726606882,
+      "median_um": -0.13945053577851807,
+      "max_um": 0.05477717547608396
+    },
+    {
+      "scenario": "L-",
+      "pair": "Link7_carton",
+      "stations": 10,
+      "min_um": -0.05477717547608396,
+      "median_um": 0.13945401905815502,
+      "max_um": 0.4526697726624229
+    },
+    {
+      "scenario": "R+",
+      "pair": "Link7_carton",
+      "stations": 10,
+      "min_um": 0.0,
+      "median_um": 0.0,
+      "max_um": 0.0
+    },
+    {
+      "scenario": "R-",
+      "pair": "Link7_carton",
+      "stations": 10,
+      "min_um": 0.0,
+      "median_um": 0.0,
+      "max_um": 0.0
+    },
+    {
+      "scenario": "++",
+      "pair": "Link7_carton",
+      "stations": 10,
+      "min_um": -0.4526697726606882,
+      "median_um": -0.13945053577851807,
+      "max_um": 0.05477717547608396
+    },
+    {
+      "scenario": "--",
+      "pair": "Link7_carton",
+      "stations": 10,
+      "min_um": -0.05477717547608396,
+      "median_um": 0.13945401905815502,
+      "max_um": 0.4526697726624229
+    },
+    {
+      "scenario": "+-",
+      "pair": "Link7_carton",
+      "stations": 10,
+      "min_um": -0.4526697726606882,
+      "median_um": -0.13945053577851807,
+      "max_um": 0.05477717547608396
+    },
+    {
+      "scenario": "-+",
+      "pair": "Link7_carton",
+      "stations": 10,
+      "min_um": -0.05477717547608396,
+      "median_um": 0.13945401905815502,
+      "max_um": 0.4526697726624229
+    },
+    {
+      "scenario": "L+",
+      "pair": "Link7_table",
+      "stations": 10,
+      "min_um": -0.016593637193473842,
+      "median_um": 0.007577140699599472,
+      "max_um": 0.05477717547608396
+    },
+    {
+      "scenario": "L-",
+      "pair": "Link7_table",
+      "stations": 10,
+      "min_um": -0.05477717547608396,
+      "median_um": -0.007577140699599472,
+      "max_um": 0.016593637193473842
+    },
+    {
+      "scenario": "R+",
+      "pair": "Link7_table",
+      "stations": 10,
+      "min_um": 0.0,
+      "median_um": 0.0,
+      "max_um": 0.0
+    },
+    {
+      "scenario": "R-",
+      "pair": "Link7_table",
+      "stations": 10,
+      "min_um": 0.0,
+      "median_um": 0.0,
+      "max_um": 0.0
+    },
+    {
+      "scenario": "++",
+      "pair": "Link7_table",
+      "stations": 10,
+      "min_um": -0.016593637193473842,
+      "median_um": 0.007577140699599472,
+      "max_um": 0.05477717547608396
+    },
+    {
+      "scenario": "--",
+      "pair": "Link7_table",
+      "stations": 10,
+      "min_um": -0.05477717547608396,
+      "median_um": -0.007577140699599472,
+      "max_um": 0.016593637193473842
+    },
+    {
+      "scenario": "+-",
+      "pair": "Link7_table",
+      "stations": 10,
+      "min_um": -0.016593637193473842,
+      "median_um": 0.007577140699599472,
+      "max_um": 0.05477717547608396
+    },
+    {
+      "scenario": "-+",
+      "pair": "Link7_table",
+      "stations": 10,
+      "min_um": -0.05477717547608396,
+      "median_um": -0.007577140699599472,
+      "max_um": 0.016593637193473842
+    },
+    {
+      "scenario": "L+",
+      "pair": "Link7_mount",
+      "stations": 10,
+      "min_um": -0.10147463880283425,
+      "median_um": 0.29789957468884243,
+      "max_um": 0.31022488766740963
+    },
+    {
+      "scenario": "L-",
+      "pair": "Link7_mount",
+      "stations": 10,
+      "min_um": -0.31022447455342217,
+      "median_um": -0.2978990772811718,
+      "max_um": 0.10147463877507867
+    },
+    {
+      "scenario": "R+",
+      "pair": "Link7_mount",
+      "stations": 10,
+      "min_um": 0.0,
+      "median_um": 0.0,
+      "max_um": 0.0
+    },
+    {
+      "scenario": "R-",
+      "pair": "Link7_mount",
+      "stations": 10,
+      "min_um": 0.0,
+      "median_um": 0.0,
+      "max_um": 0.0
+    },
+    {
+      "scenario": "++",
+      "pair": "Link7_mount",
+      "stations": 10,
+      "min_um": -0.10147463880283425,
+      "median_um": 0.29789957468884243,
+      "max_um": 0.31022488766740963
+    },
+    {
+      "scenario": "--",
+      "pair": "Link7_mount",
+      "stations": 10,
+      "min_um": -0.31022447455342217,
+      "median_um": -0.2978990772811718,
+      "max_um": 0.10147463877507867
+    },
+    {
+      "scenario": "+-",
+      "pair": "Link7_mount",
+      "stations": 10,
+      "min_um": -0.10147463880283425,
+      "median_um": 0.29789957468884243,
+      "max_um": 0.31022488766740963
+    },
+    {
+      "scenario": "-+",
+      "pair": "Link7_mount",
+      "stations": 10,
+      "min_um": -0.31022447455342217,
+      "median_um": -0.2978990772811718,
+      "max_um": 0.10147463877507867
+    },
+    {
+      "scenario": "L+",
+      "pair": "Link8_carton",
+      "stations": 10,
+      "min_um": 0.0,
+      "median_um": 0.0,
+      "max_um": 0.0
+    },
+    {
+      "scenario": "L-",
+      "pair": "Link8_carton",
+      "stations": 10,
+      "min_um": 0.0,
+      "median_um": 0.0,
+      "max_um": 0.0
+    },
+    {
+      "scenario": "R+",
+      "pair": "Link8_carton",
+      "stations": 10,
+      "min_um": -0.033716889891177715,
+      "median_um": 0.2465356751940595,
+      "max_um": 0.44311921326353754
+    },
+    {
+      "scenario": "R-",
+      "pair": "Link8_carton",
+      "stations": 10,
+      "min_um": -0.443119213267007,
+      "median_um": -0.24653366759858075,
+      "max_um": 0.03371834475518476
+    },
+    {
+      "scenario": "++",
+      "pair": "Link8_carton",
+      "stations": 10,
+      "min_um": -0.033716889891177715,
+      "median_um": 0.2465356751940595,
+      "max_um": 0.44311921326353754
+    },
+    {
+      "scenario": "--",
+      "pair": "Link8_carton",
+      "stations": 10,
+      "min_um": -0.443119213267007,
+      "median_um": -0.24653366759858075,
+      "max_um": 0.03371834475518476
+    },
+    {
+      "scenario": "+-",
+      "pair": "Link8_carton",
+      "stations": 10,
+      "min_um": -0.443119213267007,
+      "median_um": -0.24653366759858075,
+      "max_um": 0.03371834475518476
+    },
+    {
+      "scenario": "-+",
+      "pair": "Link8_carton",
+      "stations": 10,
+      "min_um": -0.033716889891177715,
+      "median_um": 0.2465356751940595,
+      "max_um": 0.44311921326353754
+    },
+    {
+      "scenario": "L+",
+      "pair": "Link8_table",
+      "stations": 10,
+      "min_um": 0.0,
+      "median_um": 0.0,
+      "max_um": 0.0
+    },
+    {
+      "scenario": "L-",
+      "pair": "Link8_table",
+      "stations": 10,
+      "min_um": 0.0,
+      "median_um": 0.0,
+      "max_um": 0.0
+    },
+    {
+      "scenario": "R+",
+      "pair": "Link8_table",
+      "stations": 10,
+      "min_um": -0.016241980135833778,
+      "median_um": 0.0074212748620017255,
+      "max_um": 0.053630077573307844
+    },
+    {
+      "scenario": "R-",
+      "pair": "Link8_table",
+      "stations": 10,
+      "min_um": -0.053630077573307844,
+      "median_um": -0.0074212748620017255,
+      "max_um": 0.016241980135833778
+    },
+    {
+      "scenario": "++",
+      "pair": "Link8_table",
+      "stations": 10,
+      "min_um": -0.016241980135833778,
+      "median_um": 0.0074212748620017255,
+      "max_um": 0.053630077573307844
+    },
+    {
+      "scenario": "--",
+      "pair": "Link8_table",
+      "stations": 10,
+      "min_um": -0.053630077573307844,
+      "median_um": -0.0074212748620017255,
+      "max_um": 0.016241980135833778
+    },
+    {
+      "scenario": "+-",
+      "pair": "Link8_table",
+      "stations": 10,
+      "min_um": -0.053630077573307844,
+      "median_um": -0.0074212748620017255,
+      "max_um": 0.016241980135833778
+    },
+    {
+      "scenario": "-+",
+      "pair": "Link8_table",
+      "stations": 10,
+      "min_um": -0.016241980135833778,
+      "median_um": 0.0074212748620017255,
+      "max_um": 0.053630077573307844
+    },
+    {
+      "scenario": "L+",
+      "pair": "Link8_mount",
+      "stations": 10,
+      "min_um": 0.0,
+      "median_um": 0.0,
+      "max_um": 0.0
+    },
+    {
+      "scenario": "L-",
+      "pair": "Link8_mount",
+      "stations": 10,
+      "min_um": 0.0,
+      "median_um": 0.0,
+      "max_um": 0.0
+    },
+    {
+      "scenario": "R+",
+      "pair": "Link8_mount",
+      "stations": 10,
+      "min_um": -0.04178305934576798,
+      "median_um": 0.35772400344691313,
+      "max_um": 0.36578321027658234
+    },
+    {
+      "scenario": "R-",
+      "pair": "Link8_mount",
+      "stations": 10,
+      "min_um": -0.36578297052392017,
+      "median_um": -0.35772378728649024,
+      "max_um": 0.041783059318012405
+    },
+    {
+      "scenario": "++",
+      "pair": "Link8_mount",
+      "stations": 10,
+      "min_um": -0.04178305934576798,
+      "median_um": 0.35772400344691313,
+      "max_um": 0.36578321027658234
+    },
+    {
+      "scenario": "--",
+      "pair": "Link8_mount",
+      "stations": 10,
+      "min_um": -0.36578297052392017,
+      "median_um": -0.35772378728649024,
+      "max_um": 0.041783059318012405
+    },
+    {
+      "scenario": "+-",
+      "pair": "Link8_mount",
+      "stations": 10,
+      "min_um": -0.36578297052392017,
+      "median_um": -0.35772378728649024,
+      "max_um": 0.041783059318012405
+    },
+    {
+      "scenario": "-+",
+      "pair": "Link8_mount",
+      "stations": 10,
+      "min_um": -0.04178305934576798,
+      "median_um": 0.35772400344691313,
+      "max_um": 0.36578321027658234
+    }
+  ],
+  "number_of_geometry_rows": 540
+}

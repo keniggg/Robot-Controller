@@ -1,0 +1,18 @@
+{
+  "protocol": "SIM-VT-MOTION-01 figure windows frozen before candidate scoring",
+  "scope": "Simulation-derived / offline replay",
+  "baseline": "SIM-VT-MASK-PROP-01_20261121T092955Z_b150a4",
+  "contact": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508",
+  "sequence": "CONTACT",
+  "branch": "nominal",
+  "method_order": ["V1", "V2"],
+  "last_detector_anchor_frame_id": 621,
+  "last_pre_failure_frame_id": 963,
+  "first_remaining_bad_frame_id": 964,
+  "first_contact_frame_id": 1000,
+  "last_frame_id": 1012,
+  "fixed_pool_pair_display": {"method": "V1", "current_frame_ids": [963, 964, 1000], "context_pad_px": 20},
+  "baseline_fixed_cohorts": {"GOOD": 964, "BAD": 49},
+  "diagnostic_iou_min": 0.5,
+  "dpi": 165
+}

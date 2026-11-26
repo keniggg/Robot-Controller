@@ -1,0 +1,30 @@
+{
+  "cases": [
+    {
+      "id": 37,
+      "name": "closed_output_replaced",
+      "expected": "OUTPUT_FILE_REPLACED",
+      "observed": "OUTPUT_FILE_REPLACED",
+      "pass": true,
+      "raw": "requalification_orchestrator/software_attempt/closed_output_replaced/summary.json"
+    },
+    {
+      "id": 38,
+      "name": "wrong_expected_mjb_digest",
+      "expected": "OUTPUT_DIGEST_MISMATCH",
+      "observed": "OUTPUT_DIGEST_MISMATCH",
+      "pass": true,
+      "raw": "requalification_orchestrator/software_attempt/wrong_expected_mjb_digest/summary.json"
+    },
+    {
+      "id": 39,
+      "name": "late_validator_input_missing",
+      "expected": "ValueError: MISSING_RAW_TIMING_493",
+      "observed": "ValueError: MISSING_RAW_TIMING_493",
+      "pass": true,
+      "raw": "requalification_orchestrator/software_attempt/late_validator_input_missing/summary.json"
+    }
+  ],
+  "complementary_checks": 3,
+  "source": "software_attempt/suite.json"
+}

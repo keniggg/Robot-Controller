@@ -1,0 +1,67 @@
+{
+  "status": "APPEARANCE_STATIC_D0_REFERENCE_PASS",
+  "reason": "D0_REFERENCE_ACCEPTED",
+  "state_id": "D0",
+  "rgba": [
+    0,
+    0,
+    0,
+    1
+  ],
+  "cell_id": "D0__D",
+  "qualified_anchor": true,
+  "baseline_reproduced": true,
+  "matrix_complete": true,
+  "matrix_cells": [
+    "D0__A",
+    "D0__B",
+    "D0__C",
+    "D0__D",
+    "D1__A",
+    "D1__B",
+    "D1__C",
+    "D1__D",
+    "D2__A",
+    "D2__B",
+    "D2__C",
+    "D2__D"
+  ],
+  "detected_status": "qualified_anchor",
+  "mask_iou": 0.904387482308539,
+  "model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+  "source_sha256": "ebfd21f0bb9df641f6f8080820014ed422e071406f9585381ac15d101138290f",
+  "reference_sha256": "a9ea47ddf345f25a30705c15283221d96a8434e398e85a6a27dc2e0324f3e99f",
+  "appearance_config_sha256": "149dc951c059921aec66a1fc1410a800fc3aefb7bdae0f325200902b2f9ebe25",
+  "physical_static_scope_unchanged": true,
+  "native_admission_sha256": "dec302dd5d780239ab9057d6c965253cc42e0f3db2b0327da66d0b30a43deed2",
+  "source_color_control_preserved": true,
+  "protocol": {
+    "path": "configs/protocol.json",
+    "sha256": "97975e8dcd15eb25b8861db7d8e9be2d5518dc9e011bcfed840de48ecf6e8a0b"
+  },
+  "static_prediction": {
+    "path": "diagnostics/prediction/prediction_receipt.json",
+    "sha256": "3f16449a3e96bae53a6eac6fa0938fb6e47490c9b9abf91ac3db9b58340b9ab4"
+  },
+  "static_score": {
+    "path": "supervision/matrix/score_receipt.json",
+    "sha256": "a7e801b85d6851a273b97bb370a98940744b854e02997d0f8d4917eb4c924814"
+  },
+  "stage_isolation": [
+    {
+      "path": "diagnostics/effective_render/isolation_result.json",
+      "sha256": "4e3c23e2e3afaeeb37de5e7c8b44079c7ed8c56ec209ff1c394d937c5a2cbc96"
+    },
+    {
+      "path": "diagnostics/prediction/isolation_result.json",
+      "sha256": "e8c126838fbef2e9f3f66c3b59d6df4fa2b4e1b53cb81e4c9ad70ad2e95131a3"
+    },
+    {
+      "path": "supervision/matrix/isolation_result.json",
+      "sha256": "3112df398121b70428d8c1b41e05ed24b983f1f8d6acd099e4397eb8cf655d98"
+    }
+  ],
+  "current_anchor_findings_use_as_run_seed": false,
+  "additional_path_planning": false,
+  "still_requires_fresh_formal_index_zero": true
+}

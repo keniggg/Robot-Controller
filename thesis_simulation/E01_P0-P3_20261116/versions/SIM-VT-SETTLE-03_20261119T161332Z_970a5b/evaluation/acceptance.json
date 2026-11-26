@@ -1,0 +1,52 @@
+{
+  "MODEL_GEOMETRY_ENVELOPE": {
+    "status": "PASS",
+    "reason": "冻结几何计算与零步进编译一致；纯仿真表征用",
+    "evidence": "configs/geometry_envelope.json"
+  },
+  "CHARACTERIZATION_GUARDS": {
+    "status": "PASS",
+    "reason": "零步进预检通过；唯一物理试次内原并行保护及分量边界未触发",
+    "evidence": "characterization/preflight_v2/characterization_preflight.json"
+  },
+  "POST_SETTLE_PROTOCOL": {
+    "status": "PASS",
+    "reason": "后沉降审计使用物理窗口及独立恢复重算；没有迁移原冷启动或运动入口",
+    "evidence": "characterization/restore/post_settle_revalidation.json"
+  },
+  "PHYSICAL_CHARACTERIZATION": {
+    "status": "PASS",
+    "reason": "同一冻结模型、同一名义初态完成128个实际2 ms步",
+    "evidence": "characterization/physical/settling_result.json"
+  },
+  "ACTIVE_SUPPORT": {
+    "status": "PASS",
+    "reason": "积分步骤1–128有指定几何对的活动承托及实际向上求解力",
+    "evidence": "characterization/physical/trajectory.jsonl"
+  },
+  "STATIONARY_QUALIFICATION": {
+    "status": "PASS",
+    "reason": "步骤28–128的101个边界样本满足诊断资格，跨度0.200 s；仅支持独立恢复审计",
+    "evidence": "characterization/physical/physically_settled_initial_state.json"
+  },
+  "STATE_RESTORATION": {
+    "status": "PASS",
+    "reason": "在新MjData中完整积分向量逐值匹配、保留原源时钟，新增积分0",
+    "evidence": "characterization/restore/post_settle_revalidation.json"
+  },
+  "POST_SETTLE_REVALIDATION": {
+    "status": "PASS",
+    "reason": "重新求解并核实承托及原并行物理保护；原冷启动守卫真实拒绝",
+    "evidence": "characterization/restore/post_settle_revalidation.json"
+  },
+  "NATIVE_FCL_RECHECK": {
+    "status": "BLOCKED",
+    "reason": "真实原生请求返回 50mm aperture exceeded，先于实际场景碰撞检查；两指镜像及目标变换也与名义回执不同",
+    "evidence": "runs/native_rejection/native_measured_state_rejection.json"
+  },
+  "STATIC_HOLD_PILOT": {
+    "status": "NOT_RUN",
+    "reason": "未取得同实际起点、同目标与夹爪状态的新原生准入",
+    "evidence": "evaluation/acceptance.json"
+  }
+}

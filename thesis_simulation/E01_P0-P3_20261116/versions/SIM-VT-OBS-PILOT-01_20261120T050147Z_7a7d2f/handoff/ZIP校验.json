@@ -1,0 +1,11 @@
+{
+  "file": "Windows_手动交接_SIM-VT-OBS-PILOT-01_20261120T050147Z_7a7d2f.zip",
+  "bytes": 14073856,
+  "sha256": "0441bf743978dd20dc361e220c98d65ded4b3944f0e10d7ae236c0132cc56ec7",
+  "verified_member_count_including_manifest": 417,
+  "verified_payload_files": 416,
+  "manifest_file": "文件清单.csv",
+  "manifest_sha256": "aa0b237642766940495fc986518fd74eaec81bd27a7726c27c7920c1936cac46",
+  "payload_bytes": 51927636,
+  "source_readback_verified": true
+}

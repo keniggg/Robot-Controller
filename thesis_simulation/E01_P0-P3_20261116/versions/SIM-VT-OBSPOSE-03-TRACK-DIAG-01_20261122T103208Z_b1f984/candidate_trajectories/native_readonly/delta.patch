@@ -1,0 +1,56 @@
+--- /home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/source_snapshot/native_build/native_measured.cpp
++++ /home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03-TRACK-DIAG-01_20261122T103208Z_b1f984/candidate_trajectories/native_readonly/native_measured.cpp
+@@ -348,6 +348,44 @@
+     bool solved=false;
+     if(operation=="check")out.put("valid",valid(state));
+ 
++
++    else if(operation=="inspect_archived_or_counterfactual_states"){
++      // Output only: arbitrary observed/counterfactual state. This operation provides no plan/authorization.
++      const auto& rows=input.get_child("states");require(rows.size() && rows.size()<=2000,"invalid diagnostic batch count");
++      const bool detailed=input.get<bool>("detailed",false);
++      if(input.get_child_optional("carton_pose")){
++        const auto pose=object_transform(values(input.get_child("carton_pose"),16));
++        const auto item=scene.getWorld()->getObject("diagnostic_target");
++        require(item && item->shapes_.size()==1,"original carton geometry absent");
++        require(scene.getWorldNonConst()->moveShapeInObject("diagnostic_target",item->shapes_[0],pose),"carton pose diagnostic failed");
++        require(scene.getWorld()->getObject("diagnostic_target")->shape_poses_[0].matrix()==pose.matrix(),"carton diagnostic readback mismatch");
++      }
++      ptree results;
++      moveit::core::RobotState probe(state);
++      for(const auto& x:rows){
++        auto q=values(x.second,8);std::vector<double> arm(q.begin(),q.begin()+6);
++        probe.setJointGroupPositions(group,arm);probe.setVariablePosition(left,q[6]);probe.setVariablePosition(right,q[7]);probe.update();
++        require(probe.getVariablePosition(left)==q[6] && probe.getVariablePosition(right)==q[7],"two finger readback mismatch");
++        ptree row;row.put("bounds",probe.satisfiesBounds(0.));row.add_child("q8_readback",numbers(q.data(),q.size()));
++        collision_detection::CollisionRequest req;req.contacts=true;req.max_contacts=40;req.max_contacts_per_pair=4;
++        collision_detection::CollisionResult hits;scene.checkCollision(req,hits,probe,acm);
++        row.put("collision",hits.collision);ptree pairs;
++        for(const auto& v:hits.contacts){ptree p;p.put("a",v.first.first);p.put("b",v.first.second);
++          double d=0;for(const auto& h:v.second)d=std::max(d,h.depth);p.put("depth",d);pairs.push_back({"",p});}
++        row.add_child("contacts",pairs);
++        if(!hits.collision || detailed){
++          collision_detection::DistanceRequest reqd;reqd.acm=&acm;reqd.type=detailed ? collision_detection::DistanceRequestTypes::SINGLE : collision_detection::DistanceRequestTypes::GLOBAL;
++          collision_detection::DistanceResult w,s;scene.getCollisionEnv()->distanceRobot(reqd,w,probe);scene.getCollisionEnvUnpadded()->distanceSelf(reqd,s,probe);
++          row.put("world",w.minimum_distance.distance);row.put("self",s.minimum_distance.distance);
++          row.put("world_a",w.minimum_distance.link_names[0]);row.put("world_b",w.minimum_distance.link_names[1]);
++          if(detailed)for(const auto& pair:w.distances){for(const auto& dist:pair.second){
++            auto a=dist.link_names[0],b=dist.link_names[1];
++            if((a=="Link8" && b=="diagnostic_target")||(b=="Link8"&&a=="diagnostic_target")) row.put("link8_carton",dist.distance);
++          }}
++        }results.push_back({"",row});
++      }
++      out.put("diagnostic_only",true);out.put("planning_permission",false);out.add_child("rows",results);
++    }
+     else if(operation=="query_endpoint_pairs"){
+       // Supplementary read-only diagnostic. The original unmodified valid() call owns endpoint admission.
+       const auto q=values(input.get_child("positions"),6);
+@@ -484,7 +522,7 @@
+     try {
+       ptree input;std::istringstream in(line);boost::property_tree::read_json(in,input);
+       const auto op=key(input,"operation");
+-      require(op=="check" || op=="plan" || op=="ik" || op=="plan_post_anchor" || op=="verify_references" || op=="query_endpoint_pairs","unsupported operation in research binary");
++      require(op=="inspect_archived_or_counterfactual_states","read-only diagnostic operation required");
+       out=core.query(input);
+     }catch(const std::exception& e){out.put("error",e.what());out.put("solved",false);}
+     std::ostringstream encoded;boost::property_tree::write_json(encoded,out,false);

@@ -1,0 +1,334 @@
+{
+  "scope": "all A_R/32 and both registered strict subsets under the recorded model, ABI and static contact mode; each of 247 fixed references. Bounds hold at the same exact binary64 input as the ideal map.",
+  "assumptions": [
+    "pinned libm/CPU and RN-nearest x86 ABI with no underflow flushing of relevant normal operations",
+    "06D equality transfer plus 06E A subset nesting",
+    "immutable single bilateral equality, no contact, no actuator saturation or other supplied force",
+    "acceleration bounds taken from the same ideal Taylor kernel; separate P2 output checks this premise"
+  ],
+  "sources": {
+    "SIM-VT-ROBUST-06F_20261124T085611Z_3fe88f/roundoff_joint_bounds/joint_coefficient_error.json": "ae4a34cfeebc5468704e5c5cb43608b65d660c97ea0fc70b3b40e1380abd389e",
+    "SIM-VT-ROBUST-06F_20261124T085611Z_3fe88f/terminal_invariance/component_gains.csv": "8b09b66567fce6734c895565427a7da8168d7103f79371d9e1c47a8a42341889",
+    "SIM-VT-ROBUST-06F_20261124T085611Z_3fe88f/terminal_invariance/signed_transfer.json": "3308267443fb7e69d7f860d047900456de0a8c8044f1d224ca5d13b9f14035c4",
+    "SIM-VT-ROBUST-06F_20261124T085611Z_3fe88f/implicitfast_error/inverse_response.json": "2e0b96a54050e1d4419f39b7eff99c86918d9c187a2c4935278c66d08f044226",
+    "SIM-VT-ROBUST-06F_20261124T085611Z_3fe88f/implicitfast_error/implicit_tail_receipt.json": "682ed73724d51fd386b6efbb24cfd472a01c745db2e52a262ba8902fed82cb0a",
+    "SIM-VT-ROBUST-06F_20261124T085611Z_3fe88f/implicitfast_error/native_newton_recheck.json": "a94f60339a9bfca073bf82090c4af9c8d51a1d2eada54fd358c4079d27035ddf",
+    "SIM-VT-ROBUST-06F_20261124T085611Z_3fe88f/strip5_branch_bound/three_radii_real.json": "0fffd8e3772d8684d278ca7d361be8444ef520e4ee37ad38c021563dcd76d1fb",
+    "SIM-VT-ROBUST-06E_20261124T065303Z_32d678/nonlinear_invariance/native_newton_transfer.json": "45a9acabf6ea0c7bc6b3967ad142eef9975677a1f43a0e6cf185980ed6e2d753",
+    "SIM-VT-ROBUST-06E_20261124T065303Z_32d678/nonlinear_invariance/native_newton_derivation.md": "2257adc1c12e5f401acf02ad71008450bb29302f27b702d8cb49737b1fc98add",
+    "SIM-VT-ROBUST-06E_20261124T065303Z_32d678/nonlinear_invariance/native_newton_complement.json": "cbb6075ea0e8ecb5c54d8b123449b0ca25991285586f9118c804d741358d8bcf",
+    "SIM-VT-ROBUST-06E_20261124T065303Z_32d678/terminal_candidates/warm_selector_transfer.csv": "e0d6237d04a0de5b55eff04c7cb0fe453ef6fd4e4686c089195c00a7f5b12c0c",
+    "SIM-VT-ROBUST-06B_20261124T045009Z_1f3921/native_discrete_model/upstream_3.2.3/src/engine/engine_solver.c": "ab3470b34a341bc9749fe53442d5698560f3c72af1570000d4f8f9f12bc856d7",
+    "SIM-VT-ROBUST-06B_20261124T045009Z_1f3921/native_discrete_model/upstream_3.2.3/src/engine/engine_util_solve.c": "0bd485ffa75418fa34eca21e91176869218a7fd30b77f01959e02075d96eeafe"
+  },
+  "mass_abs": [
+    [
+      9.073310504343282e-15,
+      5.313893233176675e-15,
+      6.898687754166019e-15,
+      8.1012451067516e-15,
+      3.662608050843607e-15,
+      8.017521660986059e-15,
+      2.915624331532725e-15,
+      3.055606922142694e-15
+    ],
+    [
+      5.313893233176675e-15,
+      1.5683176674439245e-14,
+      1.4210115218329191e-14,
+      5.544874143718291e-15,
+      8.794749351850697e-15,
+      4.556149986383721e-15,
+      1.2452694787205316e-15,
+      1.2195272938026995e-15
+    ],
+    [
+      6.898687754166019e-15,
+      1.4210115218329191e-14,
+      2.0723562109066437e-14,
+      9.928174990655392e-15,
+      1.2500114592013139e-14,
+      8.912517956677805e-15,
+      2.58062123136164e-15,
+      2.5513096550196585e-15
+    ],
+    [
+      8.1012451067516e-15,
+      5.544874143718291e-15,
+      9.928174990655392e-15,
+      8.592912478873035e-15,
+      5.164962197766959e-15,
+      7.15715558040963e-15,
+      4.410946454017499e-15,
+      4.360862577578161e-15
+    ],
+    [
+      3.662608050843607e-15,
+      8.794749351850697e-15,
+      1.2500114592013139e-14,
+      5.164962197766959e-15,
+      1.0048011240548953e-14,
+      4.543169850067917e-15,
+      1.874793247740378e-15,
+      1.865495304690854e-15
+    ],
+    [
+      8.017521660986059e-15,
+      4.556149986383721e-15,
+      8.912517956677805e-15,
+      7.15715558040963e-15,
+      4.543169850067917e-15,
+      7.70673715042548e-15,
+      5.3889528510823475e-15,
+      5.385409942981201e-15
+    ],
+    [
+      2.915624331532725e-15,
+      1.2452694787205316e-15,
+      2.58062123136164e-15,
+      4.410946454017499e-15,
+      1.874793247740378e-15,
+      5.3889528510823475e-15,
+      7.208355486246664e-15,
+      0.0
+    ],
+    [
+      3.055606922142694e-15,
+      1.2195272938026995e-15,
+      2.5513096550196585e-15,
+      4.360862577578161e-15,
+      1.865495304690854e-15,
+      5.385409942981201e-15,
+      0.0,
+      7.201604205167434e-15
+    ]
+  ],
+  "bias_abs": [
+    2.6924655484049797e-21,
+    3.075620732203326e-13,
+    2.766422085705178e-13,
+    1.915537810783512e-13,
+    2.4595519790258107e-13,
+    1.236995773673203e-13,
+    2.855680891725615e-14,
+    2.7310207317032548e-14
+  ],
+  "free_abs": [
+    5.474134436787044e-14,
+    3.1781986550117653e-13,
+    2.8004625866023463e-13,
+    1.9180452343679024e-13,
+    2.5461078738769045e-13,
+    1.2379180007139497e-13,
+    3.02221519533294e-14,
+    2.89755892004455e-14
+  ],
+  "servo_abs": [
+    5.473827740239207e-14,
+    1.025721916164178e-14,
+    3.4034975406697794e-15,
+    2.505187171936326e-16,
+    8.655220124459827e-15,
+    9.202819516421314e-17,
+    1.6646714246977292e-15,
+    1.664713079957521e-15
+  ],
+  "kkt_residual_abs": [
+    5.83822906527852e-14,
+    3.2290486806377765e-13,
+    2.876889262738241e-13,
+    1.9556678833338483e-13,
+    2.5850201786167024e-13,
+    1.2733843152645114e-13,
+    3.2301405659458123e-14,
+    3.104162863590761e-14
+  ],
+  "implicit_only_mass_remainder_abs": [
+    5.021313711477849e-15,
+    7.620158106940854e-15,
+    1.0196316253951157e-14,
+    5.640283731117289e-15,
+    6.361525394081495e-15,
+    5.157282288364722e-15,
+    2.370083503545036e-15,
+    2.359451547395775e-15
+  ],
+  "equality_scalar_error_abs": 2.6411074690973913e-17,
+  "constrained_coefficient_abs": [
+    3.862846161017616e-10,
+    4.097743737434577e-11,
+    2.4860549994697617e-10,
+    2.5677217145826913e-09,
+    8.711657182118574e-10,
+    3.1489258220194264e-09,
+    7.374176894477193e-12,
+    7.367675468398602e-12
+  ],
+  "constrained_with_newton_abs": [
+    1.286677749108726e-09,
+    9.413705703813103e-10,
+    1.1489986329539407e-09,
+    3.468114847589656e-09,
+    1.771558851218822e-09,
+    4.0493189550263914e-09,
+    9.077673099014416e-10,
+    9.07760808475363e-10
+  ],
+  "implicit_coefficient_abs": [
+    9.794921873338572e-10,
+    2.3160345371984475e-11,
+    4.475868927296056e-11,
+    3.868009832502981e-10,
+    1.5330103519063374e-11,
+    6.71968841803878e-11,
+    3.151664936492354e-09,
+    3.1516334440631e-09
+  ],
+  "native_vs_real_qpos_upper": [
+    4.120704121545782e-15,
+    1.3028062350292446e-16,
+    1.916392000956157e-16,
+    1.5484005006721304e-15,
+    1.0253601378852681e-16,
+    2.694702468743941e-16,
+    1.260945746723279e-14,
+    1.260933172979339e-14
+  ],
+  "native_vs_real_qvel_upper": [
+    1.9589901684885655e-12,
+    4.6321243887268535e-14,
+    8.951801787115769e-14,
+    7.73603946998152e-13,
+    3.0660771111440385e-14,
+    1.3439436100403542e-13,
+    6.3033400420310204e-12,
+    6.30327705717178e-12
+  ],
+  "native_vs_real_warm_upper": [
+    1.286677749108726e-09,
+    9.413705703813103e-10,
+    1.1489986329539407e-09,
+    3.468114847589656e-09,
+    1.771558851218822e-09,
+    4.0493189550263914e-09,
+    9.077673099014416e-10,
+    9.07760808475363e-10
+  ],
+  "independent_absolute_response": {
+    "Schur_W": 2.448147090294491e-06,
+    "terminal_P": 2.1023848128208315e-07
+  },
+  "signed_response": {
+    "Schur_W": 2.351130657910258e-06,
+    "terminal_P": 2.0254754570587283e-07
+  },
+  "final_upper": {
+    "Schur_W": 2.351130657910258e-06,
+    "terminal_P": 2.0254754570587283e-07
+  },
+  "native_coefficient_condition_verified": true,
+  "upstream_real_acceleration_caps_verified": true,
+  "native_finite_newton_all_exits_included": true,
+  "all_warmstart_inputs": true,
+  "native_constraints": "R raw lower >10 (mjMINVAL unused), D stored reciprocal; J fixed 6 zeros and 2 ones; callback-free, zero other forces, no topology change.",
+  "actual_integrator_calls": 0,
+  "physical_executions": 0,
+  "budget_rows": [
+    {
+      "metric": "Schur_W",
+      "channel": "same_load_KKT_mu",
+      "upper": 1.8118706014879137e-08,
+      "condition": "same frozen state; full 24D correlated domain with 247 reference fibers"
+    },
+    {
+      "metric": "Schur_W",
+      "channel": "mass_different_constrained_and_implicit_solution",
+      "upper": 7.386248693059441e-10,
+      "condition": "same frozen state; full 24D correlated domain with 247 reference fibers"
+    },
+    {
+      "metric": "Schur_W",
+      "channel": "equality_input",
+      "upper": 3.4130560514358555e-14,
+      "condition": "same frozen state; full 24D correlated domain with 247 reference fibers"
+    },
+    {
+      "metric": "Schur_W",
+      "channel": "finite_Newton",
+      "upper": 2.3318781430987294e-06,
+      "condition": "same frozen state; full 24D correlated domain with 247 reference fibers"
+    },
+    {
+      "metric": "Schur_W",
+      "channel": "incremental_equality_force",
+      "upper": 2.858671431234656e-10,
+      "condition": "same frozen state; full 24D correlated domain with 247 reference fibers"
+    },
+    {
+      "metric": "Schur_W",
+      "channel": "implicit_factor_and_triangular_solve",
+      "upper": 4.0026998330498634e-12,
+      "condition": "same frozen state; full 24D correlated domain with 247 reference fibers"
+    },
+    {
+      "metric": "Schur_W",
+      "channel": "qvel_qpos_final_writes",
+      "upper": 1.0527995382414745e-10,
+      "condition": "same frozen state; full 24D correlated domain with 247 reference fibers"
+    },
+    {
+      "metric": "Schur_W",
+      "channel": "warm_copy",
+      "upper": 0.0,
+      "condition": "same frozen state; full 24D correlated domain with 247 reference fibers"
+    },
+    {
+      "metric": "terminal_P",
+      "channel": "same_load_KKT_mu",
+      "upper": 2.014530209775167e-09,
+      "condition": "same frozen state; full 24D correlated domain with 247 reference fibers"
+    },
+    {
+      "metric": "terminal_P",
+      "channel": "mass_different_constrained_and_implicit_solution",
+      "upper": 7.898996288578158e-11,
+      "condition": "same frozen state; full 24D correlated domain with 247 reference fibers"
+    },
+    {
+      "metric": "terminal_P",
+      "channel": "equality_input",
+      "upper": 4.0913308026934614e-15,
+      "condition": "same frozen state; full 24D correlated domain with 247 reference fibers"
+    },
+    {
+      "metric": "terminal_P",
+      "channel": "finite_Newton",
+      "upper": 2.0041681651385607e-07,
+      "condition": "same frozen state; full 24D correlated domain with 247 reference fibers"
+    },
+    {
+      "metric": "terminal_P",
+      "channel": "incremental_equality_force",
+      "upper": 2.461934256364136e-11,
+      "condition": "same frozen state; full 24D correlated domain with 247 reference fibers"
+    },
+    {
+      "metric": "terminal_P",
+      "channel": "implicit_factor_and_triangular_solve",
+      "upper": 3.454470606861312e-13,
+      "condition": "same frozen state; full 24D correlated domain with 247 reference fibers"
+    },
+    {
+      "metric": "terminal_P",
+      "channel": "qvel_qpos_final_writes",
+      "upper": 1.2240138400537597e-11,
+      "condition": "same frozen state; full 24D correlated domain with 247 reference fibers"
+    },
+    {
+      "metric": "terminal_P",
+      "channel": "warm_copy",
+      "upper": 0.0,
+      "condition": "same frozen state; full 24D correlated domain with 247 reference fibers"
+    }
+  ]
+}

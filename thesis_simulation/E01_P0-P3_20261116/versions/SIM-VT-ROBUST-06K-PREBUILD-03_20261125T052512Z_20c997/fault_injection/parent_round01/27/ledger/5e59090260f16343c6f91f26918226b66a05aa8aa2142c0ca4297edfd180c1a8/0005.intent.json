@@ -1,0 +1,1 @@
+{"headers":{"nonce":"764fb2bde35e45cebfc8281f57545cd6","request_id":"06K-ba3d6e-build-01","trial_id":"4a8f6e9c-7bb4-4bbd-9d5b-2f761e8e337c"},"kind":"TIMEOUT","payload":{"automatic_retry":false,"outcome":"PERMANENTLY_CLOSED","reason":"FINAL_CHECK_TIMEOUT"},"previous":"16cf2e8a0fa02ea548a8d5fd705c1151cd7806670a928c10e847c76963e8402f","sequence":5}

@@ -1,0 +1,92 @@
+{
+  "purpose": "Frozen geometry-only bounded endpoint selection before native motion planning; no image or prediction inputs",
+  "source_sha256": "ebfd21f0bb9df641f6f8080820014ed422e071406f9585381ac15d101138290f",
+  "model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+  "fixed_normal_Joint5_delta_rad": 0.08,
+  "joint_delta_grid_rad": [
+    [
+      0.216,
+      0.24,
+      0.264,
+      0.288,
+      0.312,
+      0.336
+    ],
+    [
+      -0.048,
+      0,
+      0.048
+    ],
+    [
+      -0.072,
+      -0.048,
+      -0.024,
+      0,
+      0.024,
+      0.048,
+      0.072
+    ],
+    [
+      -0.072,
+      -0.048,
+      -0.024,
+      0,
+      0.024,
+      0.048,
+      0.072
+    ],
+    [
+      -0.144,
+      -0.096,
+      -0.048,
+      0,
+      0.048,
+      0.096,
+      0.144
+    ],
+    [
+      0
+    ]
+  ],
+  "families": {
+    "N2": "right_edge"
+  },
+  "crop_extent_px_range": [
+    16,
+    55
+  ],
+  "non_crop_margin_px": 12,
+  "no_camera_approach_beyond_m": 0.015,
+  "temporal_bridge_s": 0.5,
+  "initial_observe_s": 0.2,
+  "boundary_observe_s": 0.3,
+  "terminal_hold_s": 0.8,
+  "terminal_hold_reveal_adjustment": false,
+  "discrete_limits": [
+    0.08,
+    0.08,
+    0.04,
+    0.04,
+    0.08,
+    0.04
+  ],
+  "ranking": "minimum max abs joint travel divided by original strict speed caps; then minimum total normalized travel; then crop distance closest to 25 px; then lexicographic joint deltas",
+  "max_native_goal_sets_each_family": 1,
+  "fail_policy": "No new geometry search after native planning; preserve blocked family and complete other predeclared families",
+  "previous_single_joint_preview": "design_grid.json; no model inference/render/steps",
+  "solver_wall_s": 2.5,
+  "native_velocity_scaling": 0.15,
+  "native_acceleration_scaling": 0.2,
+  "final_checked_dt_s": 0.002,
+  "steps_ceiling": 9000,
+  "assumed_delivery_gap_s": 1.0,
+  "why_extension": "Initial grid delivered zero right-edge endpoints before any native query or predictions",
+  "prior_diagnostic_stimulus_result_sha256": "8916136f2e3df05353e1b93724faad78cb6b409f9d643bff9365c50cd4faac82",
+  "temporal_windows": {
+    "length_steps": 500,
+    "N1_marker": "midpoint of native-motion phase",
+    "N2_N3_marker": "first complete re-entry reference boundary after leaving clipped hold",
+    "start_step_offset": -250,
+    "end_step_offset_exclusive": 250
+  }
+}

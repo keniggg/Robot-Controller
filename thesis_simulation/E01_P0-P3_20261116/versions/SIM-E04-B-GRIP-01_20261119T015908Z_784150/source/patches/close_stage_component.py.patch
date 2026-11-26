@@ -1,0 +1,27 @@
+--- source1562_reuse/simulation_validation/close_stage_component.py
++++ GRIP-01/simulation_validation/close_stage_component.py
+@@ -100,7 +100,7 @@
+         if self.phase=='finger_closing':target[-2:]=_polynomial(self.coefficients,elapsed/self.config['closing_sec'])
+         return target
+ 
+-    def observe(self,measurement,data):
++    def observe(self,measurement,data,*,closing_interrupted=False):
+         pairs=measurement['contact_pairs'];engine=self.engine
+         contacts=[engine.BodyContact(p['body1'],p['body2'],p['distance_m']) for p in pairs]
+         classification=engine._classify_close_contacts(contacts,'Link7','Link8',object_body='diagnostic_target')
+@@ -136,7 +136,14 @@
+                 self.maximum_object_displacement_m=max(self.maximum_object_displacement_m,displacement)
+                 if classification.left_contact!=classification.right_contact and displacement>engine.MAX_SINGLE_FINGER_OBJECT_MOTION_M:
+                     failure=failure or 'MUJOCO_CLOSE_SINGLE_FINGER_OBJECT_MOTION'
+-            if self.phase=='finger_closing':
++            if closing_interrupted:
++                # Deliberately stopped closing has no successful-contact
++                # endpoint to qualify. All collision, support and single-
++                # finger object-displacement guards above remain active.
++                if self.phase!='research_gripper_hold':
++                    raise RuntimeError('GRIP01_INTERRUPTED_HOLD_PHASE_MISMATCH')
++                detail['original_positive_closure_evaluation']='interrupted'
++            elif self.phase=='finger_closing':
+                 self.close_samples+=1
+                 if self.close_samples==self.closing_steps:
+                     self.end_of_close=dict(detail)

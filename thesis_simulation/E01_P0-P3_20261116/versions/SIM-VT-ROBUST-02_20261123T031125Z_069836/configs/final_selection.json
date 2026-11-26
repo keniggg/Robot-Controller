@@ -1,0 +1,22 @@
+{
+  "scope": "A and B fixed. No new motion or physical evidence.",
+  "eligible": [
+    "same frozen endpoints and reference fingers",
+    "full robot-world and self continuous strictly positive on both nominal and full signed box; also 12 separate single-axis extrema",
+    "every path interval resolved",
+    "kinematic limits and bounds verified",
+    "method-specific observation criteria satisfied"
+  ],
+  "ranking": [
+    "largest certified whole-route lower bound (m), treating results identical to within the frozen 1e-8 m numerical reserve as tied",
+    "largest certified A-to-B lower bound under comparable stopping policies",
+    "shorter analytical transition duration",
+    "lexical method ID"
+  ],
+  "engineering_reference": "Compare mm-scale certified separation with prior 1.963275 nm finite-set lower bound. No hardware tolerance/registered safety threshold is available. Also report achieved FCL clearances separately from lower bounds. A lower bound tie caused by common prefix is not a proof of equal true maxima.",
+  "excluded_causal_claims": [
+    "time scaling reduces the signed error box",
+    "one trajectory estimates a new velocity-to-error response",
+    "positive inferred clearance grants motion"
+  ]
+}

@@ -1,0 +1,380 @@
+{
+  "figure_id": "figure_06",
+  "scope": "implemented_data_structure",
+  "units_as_in_source": true,
+  "sources": [
+    {
+      "path": "certificates/preflight_record.json",
+      "sha256": "0b03f188a54ae2e92b2db5a6a0f652a45e3d316ec7810b9fe1d39111d941dad3"
+    },
+    {
+      "path": "certificates/schema.json",
+      "sha256": "e61bf5b1af320866648e2761ca4bec3f7adb89521b70fc86679926216b0334a6"
+    },
+    {
+      "path": "scripts/figures_p0.py",
+      "sha256": "28557c63aac157f74d2cd2a32cf95c6e24f8ed1f6538d7d9fd699c618de6591f"
+    }
+  ],
+  "data": {
+    "groups": [
+      [
+        "Model and request",
+        [
+          "model_package_hash",
+          "scene_hash",
+          "start_state_hash / target_state_hash",
+          "action_type / target_scope",
+          "path_hash"
+        ]
+      ],
+      [
+        "Checker and validity",
+        [
+          "certificate_id",
+          "checker_version / checker_code_hash",
+          "issuer_id",
+          "valid_from / valid_until",
+          "verification_status"
+        ]
+      ],
+      [
+        "Limits",
+        [
+          "joint_position_bounds",
+          "joint_velocity_bounds",
+          "joint_acceleration_bounds",
+          "gripper_opening_bounds",
+          "gripper_velocity_bounds"
+        ]
+      ],
+      [
+        "Independent checks",
+        [
+          "kinematics_status",
+          "continuous_collision_status",
+          "dynamics_status",
+          "minimum_collision_clearance",
+          "collision_uncertainty_margin"
+        ]
+      ]
+    ],
+    "record": {
+      "certificate_id": "8410e53c6a3d616f9d39f496fd02a11e90c245de8927b3f0b3fd4a1ce70076d5",
+      "model_package_hash": "8ca4b71d7babe06a29414deaabdc3388550678127aafec7ab1cdf30aadff4b73",
+      "scene_hash": "191d086ca52156219b8d4fff266494cb4d3cf95fe97154685da44c842982b2a4",
+      "start_state_hash": "efe79874f4012997493ddc71ea62c64743391e6dbea54a45479890070fde3d3e",
+      "target_state_hash": "dd2d8a169045cfcc2a248d57c9964fc11204d9cd8677b3c81e7c048c1ca74352",
+      "action_type": "NO_PAYLOAD_JOINT_PATH",
+      "target_scope": "frozen_model_offline_scenario",
+      "path_hash": "fc597e269594a963a0de8ef2b08ba90f73ae560d4eff7cb38d7bcab391f6abfe",
+      "checker_version": "SIM-E04-B-P0.motion-certificate/1",
+      "checker_code_hash": "732fc408f935a3b05188b57358bdeeb7ea59148342b4f318e56a2e30b593fa2d",
+      "valid_from": 0.0,
+      "valid_until": 0.25,
+      "joint_position_bounds": {
+        "Joint1": [
+          -2.16,
+          2.16
+        ],
+        "Joint2": [
+          -1.57,
+          1.57
+        ],
+        "Joint3": [
+          -0.5,
+          2.35619
+        ],
+        "Joint4": [
+          -3.14,
+          3.14
+        ],
+        "Joint5": [
+          -1.57,
+          1.5
+        ],
+        "Joint6": [
+          -3.14,
+          3.14
+        ],
+        "left_finger": [
+          -0.05,
+          0.0
+        ],
+        "right_finger": [
+          0.0,
+          0.05
+        ]
+      },
+      "joint_velocity_bounds": null,
+      "joint_acceleration_bounds": null,
+      "gripper_opening_bounds": [
+        0.0,
+        0.05
+      ],
+      "gripper_velocity_bounds": null,
+      "minimum_collision_clearance": null,
+      "collision_uncertainty_margin": 0.001,
+      "kinematics_status": "PASS",
+      "continuous_collision_status": "COLLISION",
+      "dynamics_status": "BLOCKED",
+      "issuer_id": "SIM-E04-B-P0.offline-preflight",
+      "verification_status": "BLOCKED_NON_AUTHORIZING",
+      "clock_domain": "offline_diagnostic_clock_s",
+      "check_receipt_hashes": {
+        "kinematics": "c87385d82b287da9af0468756a4d2545b47285e373e097db4f62837ad5c413a8",
+        "collision": "8ca180e72ad437de5d28bc5554c72354fc6fb248f121e40d9757e6135794f2a1",
+        "dynamics": "8d132db87fe13285a022aa559ebb253d59e8768ff151596fe0502cc3c3f8c156"
+      },
+      "policy_hash": "fe5a3d0957cf72e3c7f834d9a10c0e6c000e6bf9d504891ced94ae40cbe5f221",
+      "blocked_reasons": [
+        "collision_check_not_pass",
+        "dynamics_check_not_pass",
+        "trusted_live_issuer_unavailable",
+        "p0_motion_authority_disabled"
+      ],
+      "motion_permitted": false
+    },
+    "schema": {
+      "source": "implemented_schema",
+      "schema_version": "SIM-E04-B-P0.motion-certificate/1",
+      "field_groups": [
+        {
+          "group": "identity_scope",
+          "group_zh": "证书标识与范围",
+          "fields": [
+            "certificate_id",
+            "issuer_id",
+            "action_type",
+            "target_scope",
+            "checker_version"
+          ]
+        },
+        {
+          "group": "content_binding",
+          "group_zh": "证据内容绑定",
+          "fields": [
+            "model_package_hash",
+            "scene_hash",
+            "start_state_hash",
+            "target_state_hash",
+            "path_hash",
+            "checker_code_hash",
+            "policy_hash",
+            "check_receipt_hashes"
+          ]
+        },
+        {
+          "group": "time",
+          "group_zh": "校验时间窗口",
+          "fields": [
+            "clock_domain",
+            "valid_from",
+            "valid_until"
+          ]
+        },
+        {
+          "group": "bounds",
+          "group_zh": "位置、动态与碰撞边界",
+          "fields": [
+            "joint_position_bounds",
+            "joint_velocity_bounds",
+            "joint_acceleration_bounds",
+            "gripper_opening_bounds",
+            "gripper_velocity_bounds",
+            "minimum_collision_clearance",
+            "collision_uncertainty_margin"
+          ]
+        },
+        {
+          "group": "status",
+          "group_zh": "独立检查与结论",
+          "fields": [
+            "kinematics_status",
+            "continuous_collision_status",
+            "dynamics_status",
+            "verification_status",
+            "blocked_reasons",
+            "motion_permitted"
+          ]
+        }
+      ],
+      "field_values": {
+        "certificate_id": "8410e53c6a3d616f9d39f496fd02a11e90c245de8927b3f0b3fd4a1ce70076d5",
+        "model_package_hash": "8ca4b71d7babe06a29414deaabdc3388550678127aafec7ab1cdf30aadff4b73",
+        "scene_hash": "191d086ca52156219b8d4fff266494cb4d3cf95fe97154685da44c842982b2a4",
+        "start_state_hash": "efe79874f4012997493ddc71ea62c64743391e6dbea54a45479890070fde3d3e",
+        "target_state_hash": "dd2d8a169045cfcc2a248d57c9964fc11204d9cd8677b3c81e7c048c1ca74352",
+        "action_type": "NO_PAYLOAD_JOINT_PATH",
+        "target_scope": "frozen_model_offline_scenario",
+        "path_hash": "fc597e269594a963a0de8ef2b08ba90f73ae560d4eff7cb38d7bcab391f6abfe",
+        "checker_version": "SIM-E04-B-P0.motion-certificate/1",
+        "checker_code_hash": "732fc408f935a3b05188b57358bdeeb7ea59148342b4f318e56a2e30b593fa2d",
+        "valid_from": 0.0,
+        "valid_until": 0.25,
+        "joint_position_bounds": {
+          "Joint1": [
+            -2.16,
+            2.16
+          ],
+          "Joint2": [
+            -1.57,
+            1.57
+          ],
+          "Joint3": [
+            -0.5,
+            2.35619
+          ],
+          "Joint4": [
+            -3.14,
+            3.14
+          ],
+          "Joint5": [
+            -1.57,
+            1.5
+          ],
+          "Joint6": [
+            -3.14,
+            3.14
+          ],
+          "left_finger": [
+            -0.05,
+            0.0
+          ],
+          "right_finger": [
+            0.0,
+            0.05
+          ]
+        },
+        "joint_velocity_bounds": null,
+        "joint_acceleration_bounds": null,
+        "gripper_opening_bounds": [
+          0.0,
+          0.05
+        ],
+        "gripper_velocity_bounds": null,
+        "minimum_collision_clearance": null,
+        "collision_uncertainty_margin": 0.001,
+        "kinematics_status": "PASS",
+        "continuous_collision_status": "COLLISION",
+        "dynamics_status": "BLOCKED",
+        "issuer_id": "SIM-E04-B-P0.offline-preflight",
+        "verification_status": "BLOCKED_NON_AUTHORIZING",
+        "clock_domain": "offline_diagnostic_clock_s",
+        "check_receipt_hashes": {
+          "kinematics": "c87385d82b287da9af0468756a4d2545b47285e373e097db4f62837ad5c413a8",
+          "collision": "8ca180e72ad437de5d28bc5554c72354fc6fb248f121e40d9757e6135794f2a1",
+          "dynamics": "8d132db87fe13285a022aa559ebb253d59e8768ff151596fe0502cc3c3f8c156"
+        },
+        "policy_hash": "fe5a3d0957cf72e3c7f834d9a10c0e6c000e6bf9d504891ced94ae40cbe5f221",
+        "blocked_reasons": [
+          "collision_check_not_pass",
+          "dynamics_check_not_pass",
+          "trusted_live_issuer_unavailable",
+          "p0_motion_authority_disabled"
+        ],
+        "motion_permitted": false
+      },
+      "issuer_kind": "offline audit companion",
+      "trusted_live_issuer": null,
+      "content_hash_definition": "SHA-256 content integrity and lineage, no authentication or digital signature.",
+      "source_file_sha256": {
+        "safety/certificates/__init__.py": "eca6bff75e36754f1916a0e419e01eef6cc356f464339e40ffd2da1c40784eaa",
+        "safety/collision_checker/__init__.py": "a3da69e3a9a4e209c2d781181ace29c476ab34b9a03b5e96ad089623add2ee8b",
+        "safety/collision_checker/fixtures.py": "32bc9f5d69bd8f4683b278ba35f07480e1afbe3f9dd3f766c544997fea2a3c37",
+        "safety/collision_checker/frozen.py": "7e1c559f346f1636c7d67741adb7c3ac1b86614caae9f6f2d106664c4d57ac21",
+        "safety/collision_checker/swept.py": "80757a56d024ab65955236ed607a394a0c7c9457e59574f415d25c9a45ce3a77",
+        "safety/dynamics.py": "626e5f2924f46cc406a6e2f17b91af7b885408ee5c5d974bfd3bb230ba11b01a",
+        "safety/kinematics_checker/__init__.py": "e6dbb5b58e6ceaa328ddb6b297aa78ffa5ede5bb50f71bf1161abe310b4e5ca3"
+      },
+      "validity_policy": "valid_from <= now < valid_until",
+      "field_units": {
+        "joint_position_bounds": "rad hinges, m fingers",
+        "joint_velocity_bounds": "rad/s hinges, m/s fingers",
+        "joint_acceleration_bounds": "rad/s² hinges, m/s² fingers",
+        "gripper_opening_bounds": "m",
+        "gripper_velocity_bounds": "m/s",
+        "minimum_collision_clearance": "m",
+        "collision_uncertainty_margin": "m",
+        "valid_from": "s in declared offline clock",
+        "valid_until": "s in declared offline clock"
+      }
+    },
+    "draft": {
+      "certificate_id": "8410e53c6a3d616f9d39f496fd02a11e90c245de8927b3f0b3fd4a1ce70076d5",
+      "model_package_hash": "8ca4b71d7babe06a29414deaabdc3388550678127aafec7ab1cdf30aadff4b73",
+      "scene_hash": "191d086ca52156219b8d4fff266494cb4d3cf95fe97154685da44c842982b2a4",
+      "start_state_hash": "efe79874f4012997493ddc71ea62c64743391e6dbea54a45479890070fde3d3e",
+      "target_state_hash": "dd2d8a169045cfcc2a248d57c9964fc11204d9cd8677b3c81e7c048c1ca74352",
+      "action_type": "NO_PAYLOAD_JOINT_PATH",
+      "target_scope": "frozen_model_offline_scenario",
+      "path_hash": "fc597e269594a963a0de8ef2b08ba90f73ae560d4eff7cb38d7bcab391f6abfe",
+      "checker_version": "SIM-E04-B-P0.motion-certificate/1",
+      "checker_code_hash": "732fc408f935a3b05188b57358bdeeb7ea59148342b4f318e56a2e30b593fa2d",
+      "valid_from": 0.0,
+      "valid_until": 0.25,
+      "joint_position_bounds": {
+        "Joint1": [
+          -2.16,
+          2.16
+        ],
+        "Joint2": [
+          -1.57,
+          1.57
+        ],
+        "Joint3": [
+          -0.5,
+          2.35619
+        ],
+        "Joint4": [
+          -3.14,
+          3.14
+        ],
+        "Joint5": [
+          -1.57,
+          1.5
+        ],
+        "Joint6": [
+          -3.14,
+          3.14
+        ],
+        "left_finger": [
+          -0.05,
+          0.0
+        ],
+        "right_finger": [
+          0.0,
+          0.05
+        ]
+      },
+      "joint_velocity_bounds": null,
+      "joint_acceleration_bounds": null,
+      "gripper_opening_bounds": [
+        0.0,
+        0.05
+      ],
+      "gripper_velocity_bounds": null,
+      "minimum_collision_clearance": null,
+      "collision_uncertainty_margin": 0.001,
+      "kinematics_status": "PASS",
+      "continuous_collision_status": "COLLISION",
+      "dynamics_status": "BLOCKED",
+      "issuer_id": "SIM-E04-B-P0.offline-preflight",
+      "verification_status": "BLOCKED_NON_AUTHORIZING",
+      "clock_domain": "offline_diagnostic_clock_s",
+      "check_receipt_hashes": {
+        "kinematics": "c87385d82b287da9af0468756a4d2545b47285e373e097db4f62837ad5c413a8",
+        "collision": "8ca180e72ad437de5d28bc5554c72354fc6fb248f121e40d9757e6135794f2a1",
+        "dynamics": "8d132db87fe13285a022aa559ebb253d59e8768ff151596fe0502cc3c3f8c156"
+      },
+      "policy_hash": "fe5a3d0957cf72e3c7f834d9a10c0e6c000e6bf9d504891ced94ae40cbe5f221",
+      "blocked_reasons": [
+        "collision_check_not_pass",
+        "dynamics_check_not_pass",
+        "trusted_live_issuer_unavailable",
+        "p0_motion_authority_disabled"
+      ],
+      "motion_permitted": false
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "original_byte_coverage": "PASS",
+  "originals_compared": 19,
+  "windows_bytes": 7,
+  "windows_digest_only_resolved": 12,
+  "shared_objects": 14,
+  "signed_python_sources": 5,
+  "separate_loader_processes": 2,
+  "preinit_maps_and_phdr_per_build": 14,
+  "signed_candidate_libs_executed": 0,
+  "native_model_loads": 0,
+  "actual_mj_step_calls": 0,
+  "xml_operations": 0,
+  "actual_worker_mapping_status": "NOT_RUN",
+  "P4": "PARTIAL",
+  "signed_manifest_sha256": "564b5b76f98c0f69cb62e6c6862a69ecc10c5e13869f3592d4d5aea2c2f2ff7a",
+  "matrix_sha256": "cc38cc3906771e0430ab508fc58825bd8ef0b4094bb3a5d80c2e8d1fc3334d7d"
+}

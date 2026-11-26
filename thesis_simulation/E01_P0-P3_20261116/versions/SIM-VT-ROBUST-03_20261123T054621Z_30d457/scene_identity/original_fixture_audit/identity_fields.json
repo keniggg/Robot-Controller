@@ -1,0 +1,304 @@
+{
+  "original_A_source1562_r1583": {
+    "static_run_id": "mujoco-52e0885f9ada4c02bc3637370d7edf99",
+    "static_xml_sha256": "cc2cf099ce36a5e02f6e8d43939f3cb8a1d61c92cf8c9cfba7a7007994ea0c3f",
+    "source1562_manifest_sha256": "2c06041f60ee3929c339273933b8458f94bd08c136b1bda12d815ffa1628fbaa",
+    "r1583_run_id": "mujoco-3479c627d310495e97573cf4e10a5e9b",
+    "r1583_xml_sha256": "2f7b9f6f3d5226adaa7f3b6eb83c9042592a870ecafd141da13bc647f7a808ea",
+    "capture": "user-confirmed A CAD, static optical/kinematic inspection only"
+  },
+  "active_frozen_MJCF": {
+    "sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57"
+  },
+  "carton_source_chain": {
+    "carton_parent": "e2821dfa90f275170b9acef6eb8cd2cf41e436f9d12b4a1df5171b83af205dc0",
+    "bound_model_original": "2f7b9f6f3d5226adaa7f3b6eb83c9042592a870ecafd141da13bc647f7a808ea"
+  },
+  "active_mesh_Grasp_base": {
+    "mjcf_mesh_name": "Grasp_base",
+    "active_filename": "Grasp_base_measured_camera.STL",
+    "mujoco_collision_geoms": 1,
+    "urdf_roles": {
+      "visual": [
+        "Grasp_base.STL"
+      ],
+      "collision": [
+        "Grasp_base_measured_camera.STL"
+      ]
+    },
+    "mesh_sha256": "07e4d4e1438f859511e38f6978e03347dda50ef204312dd1e5cfb4220f8036e7"
+  },
+  "active_mesh_Link7": {
+    "mjcf_mesh_name": "Link7",
+    "active_filename": "Link7.STL",
+    "mujoco_collision_geoms": 1,
+    "urdf_roles": {
+      "visual": [
+        "Link7.STL"
+      ],
+      "collision": [
+        "Link7.STL"
+      ]
+    },
+    "mesh_sha256": "ff006151147d25c431d868fc6a0f46b96275690d30526d13c741ffe51ac6fcea"
+  },
+  "active_mesh_Link8": {
+    "mjcf_mesh_name": "Link8",
+    "active_filename": "Link8.STL",
+    "mujoco_collision_geoms": 1,
+    "urdf_roles": {
+      "visual": [
+        "Link8.STL"
+      ],
+      "collision": [
+        "Link8.STL"
+      ]
+    },
+    "mesh_sha256": "fd49b1a4c9ecf39854d0de1ee3645239aae2427cca6ce7a24b195bf041c6098e"
+  },
+  "two_palm_assets": {
+    "total_faces": 17564,
+    "changed_faces": 3804,
+    "unaffected_faces": 13760,
+    "unaffected_triangles_byte_identical": true,
+    "original_sha256": "ac32d9d5aada7ef2d49a76fefa06fc0c5262567488192020260bbce6475cff48",
+    "registered_sha256": "07e4d4e1438f859511e38f6978e03347dda50ef204312dd1e5cfb4220f8036e7"
+  },
+  "carton_geometry_pose_and_render_assets": {
+    "dims_m": [
+      0.0784,
+      0.02571,
+      0.0125
+    ],
+    "nominal_xml_pose": {
+      "name": "diagnostic_target",
+      "pos": "0.31373939961093616 0.00050413658465588141 0.0062500000000000003",
+      "quat": "0.69021369565260737 1.1314792769568503e-17 1.2849629021669956e-17 0.72360559307786576"
+    },
+    "settled_target_qpos": [
+      -0.10774454,
+      -0.35981311,
+      0.00588577111949851,
+      0.39502887597476455,
+      1.796182540388284e-17,
+      4.095025795666686e-17,
+      0.9186687036936189
+    ],
+    "force_geom": {
+      "name": "target_obb",
+      "type": "box",
+      "size": "0.039199999999999999 0.012855 0.0062500000000000003",
+      "rgba": "0 0 0 0",
+      "friction": "0.10000 0.00500 0.00010",
+      "density": "208.33333333333334",
+      "group": "5"
+    },
+    "mass_kg": 0.005249125,
+    "inertia_kg_m2": [
+      3.5748907730520836e-07,
+      2.7570197951041668e-06,
+      2.9778129088677085e-06
+    ],
+    "side_geom": {
+      "name": "carton_side_proxy",
+      "type": "box",
+      "size": "0.039199999999999999 0.012855 0.0061749999999999999",
+      "rgba": ".14 .38 .19 1",
+      "group": "4",
+      "mass": "0",
+      "contype": "0",
+      "conaffinity": "0"
+    },
+    "skin": "carton_top_skin",
+    "physics_param_source": "0d8d3768da66ec639590944e7bb7deb0d145dab432273ab91fb1722bf01dea53",
+    "current_world_objects": [
+      "diagnostic_target",
+      "observed_support",
+      "carton_work_support"
+    ]
+  },
+  "fixture_contract_and_table": {
+    "contract_sha256": "fdbcce44300b443f5b23293dc5218bf2914850c80388d558842f826b4752c9eb",
+    "pre_settle_scene_file_sha256": "71ba37dce03b4dc57d86ef98e5728574159c7225a005e98a7ec3efabecd7636d",
+    "model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+    "objects": {
+      "observed_support": {
+        "role": "permanent base pedestal",
+        "fcl_id": "observed_support",
+        "mj_body": "fixed_base_mount",
+        "geometry": {
+          "id": "observed_support",
+          "type": "box",
+          "size": [
+            0.1550000011920929,
+            0.1550000011920929,
+            0.04
+          ],
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            -0.02,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "simulation_world_fixed": true
+      },
+      "carton_work_support": {
+        "role": "independent finite target worktop",
+        "fcl_id": "carton_work_support",
+        "mj_body": "detected_support",
+        "geometry": {
+          "id": "carton_work_support",
+          "type": "box",
+          "size": [
+            0.32,
+            0.26,
+            0.04
+          ],
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            -0.07,
+            0.0,
+            1.0,
+            0.0,
+            -0.32,
+            0.0,
+            0.0,
+            1.0,
+            -0.02,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "top_z_m": 0.0
+      }
+    },
+    "matching_support_fields": {
+      "observed_support": true,
+      "carton_work_support": true
+    },
+    "settled_world_snapshot_sha256": "e7793bc1944ade79ccf794d042c3d4a45ca386ce7d719cebb5747a10f98898cf"
+  },
+  "URDF_SRDF_original_ACM": {
+    "URDF": "9fd279d45fffdebc7314fa76a311290c0a7ffe29ff1abce3f020684389fa34ec",
+    "SRDF": "ac14d9a4de083d30444b3c8e762bc166a61382ec334ac455a93ac792ae6a42c2",
+    "srdf_explicit_pairs": 29,
+    "effective_pairs": 30,
+    "added_pairs": [
+      [
+        "base_link",
+        "observed_support"
+      ]
+    ],
+    "removed_pairs": [],
+    "native_world_excluded_pairs": [
+      [
+        "base_link",
+        "observed_support"
+      ]
+    ],
+    "mjcf_body_exclusions": [
+      {
+        "name": "A_srdf_base_adjacent",
+        "body1": "world",
+        "body2": "Link1"
+      }
+    ]
+  },
+  "measured_wrist_camera": {
+    "camera": {
+      "name": "unknown_rgbd",
+      "mode": "fixed",
+      "pos": "-0.08144712569175624 0.00811861168770786 0.022852750825838028",
+      "quat": "-0.01278820930846443 0.7141247149430427 -0.6997340264445554 0.015318141071655642",
+      "resolution": "653 489",
+      "sensorsize": "1 1",
+      "focal": "0.6060769985134715 0.8090035842240222",
+      "principal": "0.001537328839849732 0.013975428169734152",
+      "ipd": "0"
+    },
+    "source_registration_sha256": "7f49d9467241b1ec9cd1cf682cc017ee83640648271d74c2d1195124858ae0bd",
+    "calibration_sha256": "637701accca5eb5042075c213c5e00e9b189d3cd7788d916c8c06bf89f7b1a0c",
+    "T_palm_camera_GL": [
+      [
+        0.020275293579598213,
+        -0.9990029411528495,
+        0.03977481663336192,
+        -0.08144712569175624
+      ],
+      [
+        -0.9997865075298132,
+        -0.02041750787674636,
+        -0.0031724964053523874,
+        0.00811861168770786
+      ],
+      [
+        0.003981435871651683,
+        -0.03970200171350889,
+        -0.9992036325135836,
+        0.022852750825838028
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "T_tool_camera_link_yaml": [
+      [
+        -0.03977481663336194,
+        -0.020275293579598223,
+        -0.9990029411528495,
+        -0.08124712569175627
+      ],
+      [
+        0.003172496405352382,
+        0.9997865075298131,
+        -0.020417507876746316,
+        0.008418611687707862
+      ],
+      [
+        0.9992036325135837,
+        -0.00398143587165168,
+        -0.039702001713508905,
+        -0.10832724917416199
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "intrinsics": [
+      395.76829105615616,
+      395.60275626182556,
+      324.99612428131513,
+      250.83398449607193
+    ],
+    "xml_principal_offset": "0.001537328839849732 0.013975428169734152",
+    "hardware_revalidated": false
+  },
+  "scene_file_hashes": {
+    "comparisons": 84,
+    "unique_resolved_files": 56,
+    "parent_manifest_sha256": "fa39580e4772432b14d86cd5436f8d657322e246b1788e1d0faf12930a8d5683"
+  }
+}

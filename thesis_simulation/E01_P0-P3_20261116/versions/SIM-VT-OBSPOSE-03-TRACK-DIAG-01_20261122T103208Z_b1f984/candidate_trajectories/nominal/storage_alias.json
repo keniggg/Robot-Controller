@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "isolated_path": "/tmp/simulation_output",
+  "host_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03-TRACK-DIAG-01_20261122T103208Z_b1f984/candidate_trajectories/nominal",
+  "physical_storage_binding": {
+    "backend": "ssd",
+    "experiment_root": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03-TRACK-DIAG-01_20261122T103208Z_b1f984",
+    "archive_root": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03-TRACK-DIAG-01_20261122T103208Z_b1f984/candidate_trajectories",
+    "ros_log_root": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03-TRACK-DIAG-01_20261122T103208Z_b1f984/candidate_trajectories",
+    "config_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03-TRACK-DIAG-01_20261122T103208Z_b1f984/source_snapshot/route_platform/.runtime/experiment_storage.json",
+    "config_sha256": "0ad527936a7e6cc08a8a4673b79a408fb99ecce3259bc0ee9a200be04b182cb9",
+    "mount_id": 187,
+    "device": "8:17",
+    "filesystem_uuid": "32eb02e3-31f1-42c4-9b1a-6af81f5751e3",
+    "filesystem_type": "ext4",
+    "mount_point": "/home/zhuyupei/ssd_data"
+  },
+  "device": 2065,
+  "inode": 19037814,
+  "same_physical_output": true,
+  "copy_or_fallback": false
+}

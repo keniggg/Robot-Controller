@@ -1,0 +1,276 @@
+{
+  "records": [
+    {
+      "id": "F1_fixed_A",
+      "title": "Fixed A and the historical-error counterexample",
+      "script": {
+        "path": "scripts/paper_figures.py",
+        "sha256": "2313854269cb3e56b204215212efca99beaa7845103d759fb4a163dc3d8a4e3c"
+      },
+      "numerical": {
+        "path": "figures/numerical_sources/F1_fixed_A.csv",
+        "sha256": "7028bb4b0b6cfaad972de0b3fa0aabc6d1878710d945581b9ad632bb44324ea8"
+      },
+      "sources": [
+        {
+          "path": "geometry/orig_A_projected_collision_hulls.csv",
+          "sha256": "438c4525fbccc7f55116decc662669bf1c05de99d3c1ea40f4863d74af89aa2d"
+        },
+        {
+          "path": "geometry/orig_A_static_contacts.csv",
+          "sha256": "d8337d5da241f7a4eeff029a8f05a5db0067023351d125a46b32e0d3cc3f4964"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "figures/thesis_png/F1_fixed_A.png",
+          "sha256": "36857bc385ccf898bc9fee37bbc7127c6118e4a3295c8a70b5fc1293e4698bac"
+        },
+        {
+          "path": "figures/thesis_pdf/F1_fixed_A.pdf",
+          "sha256": "148f320021400eeb1f20bdfae7228c9b9f968e53bf970fe4b9b5cf77ba61426f"
+        }
+      ],
+      "ledger": {
+        "path": "figures/numerical_sources/F1_fixed_A_lineage.json",
+        "bytes": 1026,
+        "sha256": "8048cf181c2be34ef6837026c1f6c53dfbb7682ee909b233a42e89bcfaafa8c4"
+      }
+    },
+    {
+      "id": "F2_axis_sensitivity",
+      "title": "The ranking of joint sensitivity depends on the collision pair",
+      "script": {
+        "path": "scripts/paper_figures.py",
+        "sha256": "2313854269cb3e56b204215212efca99beaa7845103d759fb4a163dc3d8a4e3c"
+      },
+      "numerical": {
+        "path": "figures/numerical_sources/F2_axis_sensitivity.csv",
+        "sha256": "f0f5315a8c086761018fe46dd010f643a868d0b8fdc7ae3c754144f2d6fda1eb"
+      },
+      "sources": [
+        {
+          "path": "collision_analysis/endpoint_fd/six_axis_fd.csv",
+          "sha256": "c0b6728447f03ef97b9a92d2bcf0a67504faa4e53334a3e45ef05b09c998a70b"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "figures/thesis_png/F2_axis_sensitivity.png",
+          "sha256": "11561af90b12103bdc71dc196909d286c3147fcaf1308d1bcfe26eb71e72c39e"
+        },
+        {
+          "path": "figures/thesis_pdf/F2_axis_sensitivity.pdf",
+          "sha256": "e468ccc1bf470998eec7c5bc010ea669e3b7db69066f618b4797a39b5f9d38c4"
+        }
+      ],
+      "ledger": {
+        "path": "figures/numerical_sources/F2_axis_sensitivity_lineage.json",
+        "bytes": 929,
+        "sha256": "00b93b03ee51fcf3be5a5cd60247dbbb393b89a2ead3592d022050486c758688"
+      }
+    },
+    {
+      "id": "F3_error_sets",
+      "title": "Frozen A under four error sets",
+      "script": {
+        "path": "scripts/paper_figures.py",
+        "sha256": "2313854269cb3e56b204215212efca99beaa7845103d759fb4a163dc3d8a4e3c"
+      },
+      "numerical": {
+        "path": "figures/numerical_sources/F3_error_sets.csv",
+        "sha256": "85d8733630c05ff1c56c08b7854a347789a98102f992a52dc3368eecba963cdc"
+      },
+      "sources": [
+        {
+          "path": "collision_analysis/endpoint_runs/ORIGINAL_A/all_states.csv.gz",
+          "sha256": "0d792c0efc180d15da309a2fe880dfe119137b7c13bbf2d161e886ec76ff1082"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "figures/thesis_png/F3_error_sets.png",
+          "sha256": "fc004e41034818734098e055eced5604da9a852c8bb2d92a8ff6ae65761f03b8"
+        },
+        {
+          "path": "figures/thesis_pdf/F3_error_sets.pdf",
+          "sha256": "f22cec2aa68ba88164269ee9cd4c043d4b8f5b604b73b707775d9ced86b6249b"
+        }
+      ],
+      "ledger": {
+        "path": "figures/numerical_sources/F3_error_sets_lineage.json",
+        "bytes": 888,
+        "sha256": "28f179bb535fcced027fd082c9c80e9458eaf016cea6be715ded7638166be797"
+      }
+    },
+    {
+      "id": "F4_optical_task",
+      "title": "What the new poses preserve in the wrist view",
+      "script": {
+        "path": "scripts/paper_figures.py",
+        "sha256": "2313854269cb3e56b204215212efca99beaa7845103d759fb4a163dc3d8a4e3c"
+      },
+      "numerical": {
+        "path": "figures/numerical_sources/F4_optical_task.csv",
+        "sha256": "574017283d47220141fe3ed2af864f019c7d0fc679298187b9af614e2af6bf2e"
+      },
+      "sources": [
+        {
+          "path": "candidate_poses/shortlist.json",
+          "sha256": "a8bb7a4a6467785b156c28bdf56a8d5a2cab24f439b7a9700403cf0b217109bd"
+        },
+        {
+          "path": "geometry/optical_stress_summary.csv",
+          "sha256": "0579037f56ed49b7dc06301397a84e2fb7f051088a389a53a094f35978826630"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "figures/thesis_png/F4_optical_task.png",
+          "sha256": "6d85e62d1cf1352650d8cf22687e66c0549b604a268990eb492fd9f45cc7840d"
+        },
+        {
+          "path": "figures/thesis_pdf/F4_optical_task.pdf",
+          "sha256": "d544c5c5fd120d8cacc37dcefed34b311c0623f82f02776a054cebb6b6978944"
+        }
+      ],
+      "ledger": {
+        "path": "figures/numerical_sources/F4_optical_task_lineage.json",
+        "bytes": 1029,
+        "sha256": "2f9e14fc7b1f06d6711b89677410086f3f2ac0364eadc111595ddf4eb9e3c1ba"
+      }
+    },
+    {
+      "id": "F5_endpoint_margins",
+      "title": "Only full error-box coverage qualifies an endpoint",
+      "script": {
+        "path": "scripts/paper_figures.py",
+        "sha256": "2313854269cb3e56b204215212efca99beaa7845103d759fb4a163dc3d8a4e3c"
+      },
+      "numerical": {
+        "path": "figures/numerical_sources/F5_endpoint_margins.csv",
+        "sha256": "73d7b7994daf7e1c7b87e1053b4ab5053394c857e258291f6833344de79c62c2"
+      },
+      "sources": [
+        {
+          "path": "collision_analysis/endpoint_runs/ORIGINAL_A/endpoint_summary.json",
+          "sha256": "969c35d04e8409a99c56717bb2ee5a9b114da7d05c3e15b55fbcf6f60e53b078"
+        },
+        {
+          "path": "collision_analysis/endpoint_runs/STRICT_LOCAL/endpoint_summary.json",
+          "sha256": "e37c4e98cec75f52d0cd656767b1633afb0f8873c2cbce0002c1e5471b65f70d"
+        },
+        {
+          "path": "collision_analysis/endpoint_runs/SMALL_CORRECTION/endpoint_summary.json",
+          "sha256": "75220d25c9e43cb0c391eb8bd3f5f125a1b689740fd3bec849d60be7200f2f66"
+        },
+        {
+          "path": "collision_analysis/endpoint_runs/MAX_MARGIN/endpoint_summary.json",
+          "sha256": "9e667a0b8321bc68a66c65c9af6b268561d031c44eb71c9ea3bbe3ed9f44f2aa"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "figures/thesis_png/F5_endpoint_margins.png",
+          "sha256": "6348de8d4d99f16bf4cd355a1e796f229d9b11ff7a5f7c2a41250e20f2a156a4"
+        },
+        {
+          "path": "figures/thesis_pdf/F5_endpoint_margins.pdf",
+          "sha256": "99d93a6c209c6b2fa1de3071236c65d26a319215e7b90b4f6886cdd05e3485be"
+        }
+      ],
+      "ledger": {
+        "path": "figures/numerical_sources/F5_endpoint_margins_lineage.json",
+        "bytes": 1481,
+        "sha256": "c94da3c5bd43b234d3032d6f632617b34aba7cb55300f3eea37d92efa1970159"
+      }
+    },
+    {
+      "id": "F6_path_bounds",
+      "title": "Coverage of the whole trajectory under joint error",
+      "script": {
+        "path": "scripts/paper_figures.py",
+        "sha256": "2313854269cb3e56b204215212efca99beaa7845103d759fb4a163dc3d8a4e3c"
+      },
+      "numerical": {
+        "path": "figures/numerical_sources/F6_path_bounds.csv",
+        "sha256": "d9ba273f361a43f3679ee89dfba437ea6c16d880fa4232ea7afc82fbd583bbff"
+      },
+      "sources": [
+        {
+          "path": "collision_analysis/path_robust_original_r2/coverage_map.npz",
+          "sha256": "8c77fca726c2a7f6d2bb03362c30782eb9ddec6e6ad824be373cf71140de221c"
+        },
+        {
+          "path": "collision_analysis/path_grid2_original_r2/nominal_each_2ms.npz",
+          "sha256": "e17fd061612182180c91334e60c28eda759a5098b6f6687cd2ef4f55494f3d29"
+        },
+        {
+          "path": "collision_analysis/path_robust_original_r2/coverage_empirical.npz",
+          "sha256": "1f43358ad1d470c14a059783d680c33169706eb7b999e04631d11f7f44c1c541"
+        },
+        {
+          "path": "collision_analysis/path_robust_original_r2/coverage_joint_box.npz",
+          "sha256": "df114acedd504c9872d2ae0d9e13ba40be82f4d1d1888eedb85f53995cea18ae"
+        },
+        {
+          "path": "collision_analysis/path_robust_original_r2/coverage_single.npz",
+          "sha256": "db80c8f92699d8b7e724f9f284b5f980996c540cb0abc4eee77ee83001fac552"
+        },
+        {
+          "path": "collision_analysis/path_robust_original_r2/summary.json",
+          "sha256": "0de74f0c0262b82c9e03cf13aea74907159b62bd646e73338da8d6c2fc4fe8ef"
+        },
+        {
+          "path": "collision_analysis/path_robust_SMALL_CORRECTION/coverage_map.npz",
+          "sha256": "eac4b585605db09b1673b886a3eca91884daed7e74913e7268def89c1659b7c5"
+        },
+        {
+          "path": "collision_analysis/path_grid2_SMALL_CORRECTION/nominal_each_2ms.npz",
+          "sha256": "67ac36d93faa6c21bf2da097157dbea3c25e0f263db9a54f7d7f9a861b6a0e4b"
+        },
+        {
+          "path": "collision_analysis/path_substep_SMALL_CORRECTION/substep_complete_empirical.npz",
+          "sha256": "3426e41851e81aad53943af5c424298d541bf727e582a3b8c143c33174dc1327"
+        },
+        {
+          "path": "collision_analysis/path_robust_SMALL_CORRECTION/coverage_joint_box.npz",
+          "sha256": "5326ba5ce6a6815d778ce796336915c8eb5927dca8398c573963e8abbc4e6dd3"
+        },
+        {
+          "path": "collision_analysis/path_robust_SMALL_CORRECTION/coverage_single.npz",
+          "sha256": "00132b487714574de085ca9364e468a64a0c5076b4cfa23a8598852145f0e3e6"
+        },
+        {
+          "path": "collision_analysis/path_robust_SMALL_CORRECTION/summary.json",
+          "sha256": "c5414442ec132f3fc5ba608f0be8d8cebbe2da336ce160f0ffe3ae596be14e6a"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "figures/thesis_png/F6_path_bounds.png",
+          "sha256": "cae707ce371a917983f79fbdb4bd5375135fde8755f5571286dd9fd775ca5ff9"
+        },
+        {
+          "path": "figures/thesis_pdf/F6_path_bounds.pdf",
+          "sha256": "d7e8c95898b3fd1be91a87df1c4e6b386e8904d73dbd5b27139407bb42075d63"
+        }
+      ],
+      "ledger": {
+        "path": "figures/numerical_sources/F6_path_bounds_lineage.json",
+        "bytes": 2880,
+        "sha256": "1756d91256946fc7fc568449c50d7d07891aaee85b21dd1f0f288a8b94050af7"
+      }
+    }
+  ],
+  "figure_helper": {
+    "path": "scripts/paper_figures.py",
+    "bytes": 7586,
+    "sha256": "2313854269cb3e56b204215212efca99beaa7845103d759fb4a163dc3d8a4e3c"
+  },
+  "analysis_script": {
+    "path": "scripts/recover.py",
+    "bytes": 6021,
+    "sha256": "7d637a09d502fdd5a3e567b4b9ab81d72b4a6bf22c9669ceca57c2e99581f3a4"
+  }
+}

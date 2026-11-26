@@ -1,0 +1,43 @@
+--- a/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/robot/physical_reference_client.py
++++ b/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/robot/physical_reference_client.py
+@@ -284,7 +284,8 @@
+                         'phase','binding_id','owner_token','epoch_ns','request_sequence',
+                         'goal_token','action_goal_id','action_goal_stamp_ns','proof_sha256',
+                         'physical_trajectory_sha256','wire_trajectory_sha256',
+-                        'sdk_stamp_ns','encoder_stamp_ns','controller_stamp_ns','output_gated')})
++                        'sdk_stamp_ns','encoder_stamp_ns','controller_stamp_ns','output_gated',
++                        'last_command_sequence')})
+                 receipt['state']['sdk_counts'] = list(state.sdk_counts)
+                 receipt['state']['state_stamp_ns'] = state.header.stamp.to_nsec()
+             return response
+@@ -394,7 +395,29 @@
+             return states
+         if any(s.phase != self.EXECUTING or not s.goal_terminal for s in states):
+             raise PhysicalReferenceError('PHYSICAL_QUIESCE_TERMINAL_REQUIRED')
+-        return self._both(self.QUIESCE, (self.ACTIVE_IDLE,), armed=True)
++        # Stop issuing goal-tagged commands at the source first. The hardware
++        # peer gate now waits for the driver to reach ACTIVE_IDLE, while the
++        # driver can still accept previously queued EXECUTING commands.
++        request = self._request(self.QUIESCE)
++        hardware = self._state(self._call(self.hardware_call, request),
++            (self.ACTIVE_IDLE,), armed=True)
++        if hardware.request_sequence != request.request_sequence:
++            raise PhysicalReferenceError('PHYSICAL_HARDWARE_QUIESCE_ACK_CHANGED')
++        barrier_deadline = min(self.local_deadline, self.clock() + .1)
++        while True:
++            driver = self._state(self._call(self.driver_call, self._request(self.QUERY)),
++                (self.EXECUTING,), armed=True)
++            if self.clock() >= barrier_deadline:
++                raise PhysicalReferenceError('PHYSICAL_QUIESCE_QUEUE_BARRIER_TIMEOUT')
++            if driver.last_command_sequence >= hardware.last_command_sequence:
++                break
++            time.sleep(.002)
++        request = self._request(self.QUIESCE)
++        driver = self._state(self._call(self.driver_call, request),
++            (self.ACTIVE_IDLE,), armed=True)
++        if driver.request_sequence != request.request_sequence:
++            raise PhysicalReferenceError('PHYSICAL_DRIVER_QUIESCE_ACK_CHANGED')
++        return driver, hardware
+ 
+     def bind_next_goal(self, contract, *, goal_token):
+         validate_dual_reference(contract)

@@ -1,0 +1,22 @@
+{
+  "status": "INDEPENDENT_EXTRACTION_AND_READBACK_PASS",
+  "file": "CHAT_REVIEW_SIM-VT-MASK-PROP-01_20261121T092955Z_b150a4.zip",
+  "bytes": 2783189,
+  "sha256": "a3e7e60e1d95a76ac45dd658fad524f60ef8cb6eccb05538ff71d98b5c83e8d3",
+  "payload_files": 48,
+  "total_members": 49,
+  "package_member_manifest_sha256": "449a5de13ffb4d05d4924475cb054faae2521f25e691ff4b9dafe09a4ed1e947",
+  "readonly_recount": {
+    "status": "READBACK_PASS",
+    "mode": "chat",
+    "exposure_method_rows": 4432,
+    "contact_method_rows": 26,
+    "gate_summary_rows": 72,
+    "physical_source_group_ids": 3,
+    "archived_rollouts": 6,
+    "coobservation_summary_rows": 8,
+    "candidate_IoU_rebuilt_from_sealed_pixel_counts": true,
+    "scientific_scope": "offline score, state and provenance tables; regenerating rasters requires parent RGB-D"
+  },
+  "full_raw_algorithm_replay_requires_pinned_parent_RGBD": true
+}

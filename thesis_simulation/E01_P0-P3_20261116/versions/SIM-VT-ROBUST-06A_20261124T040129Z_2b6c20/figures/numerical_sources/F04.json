@@ -1,0 +1,1183 @@
+{
+  "figure": 4,
+  "title": "双指软约束储能切片与剩余能量预算",
+  "values": {
+    "slice": [
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "-0.0",
+        "lambda_position_N": "-0.0",
+        "lambda_free_accel_coupling_N": "0.000343930854917407",
+        "position_storage_slice_J": "-0.0",
+        "quad_2h_vs_h_abs_diff_J": "0.0",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.0",
+        "lambda_position_N": "-0.0",
+        "lambda_free_accel_coupling_N": "0.000343930854917407",
+        "position_storage_slice_J": "-0.0",
+        "quad_2h_vs_h_abs_diff_J": "0.0",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.000125",
+        "lambda_position_N": "-0.043928396337544286",
+        "lambda_free_accel_coupling_N": "0.012079481548996834",
+        "position_storage_slice_J": "2.742658151488074e-06",
+        "quad_2h_vs_h_abs_diff_J": "2.866619608444243e-09",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.00025",
+        "lambda_position_N": "-0.08859181538381079",
+        "lambda_free_accel_coupling_N": "0.023889706083880153",
+        "position_storage_slice_J": "1.1016547594572338e-05",
+        "quad_2h_vs_h_abs_diff_J": "1.1490409108872593e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.000375",
+        "lambda_position_N": "-0.1347311504996241",
+        "lambda_free_accel_coupling_N": "0.03584754477329613",
+        "position_storage_slice_J": "2.4959784362330358e-05",
+        "quad_2h_vs_h_abs_diff_J": "2.5939009065535347e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.0005",
+        "lambda_position_N": "-0.18309872444309278",
+        "lambda_free_accel_coupling_N": "0.0480239582317693",
+        "position_storage_slice_J": "4.4803767506392606e-05",
+        "quad_2h_vs_h_abs_diff_J": "4.6323048923087664e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.000625",
+        "lambda_position_N": "-0.2332181011768716",
+        "lambda_free_accel_coupling_N": "0.0603665821116621",
+        "position_storage_slice_J": "7.081855862354399e-05",
+        "quad_2h_vs_h_abs_diff_J": "5.133353301948454e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.00075",
+        "lambda_position_N": "-0.28360267350100277",
+        "lambda_free_accel_coupling_N": "0.07272967603978933",
+        "position_storage_slice_J": "0.00010312073125229472",
+        "quad_2h_vs_h_abs_diff_J": "5.045932163590312e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.000875",
+        "lambda_position_N": "-0.33349645061049693",
+        "lambda_free_accel_coupling_N": "0.08504292881054054",
+        "position_storage_slice_J": "0.0001416962229813803",
+        "quad_2h_vs_h_abs_diff_J": "4.3662849519060434e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.001",
+        "lambda_position_N": "-0.38214136911824165",
+        "lambda_free_accel_coupling_N": "0.09723638004361353",
+        "position_storage_slice_J": "0.0001864363003922426",
+        "quad_2h_vs_h_abs_diff_J": "3.094917170291681e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.0011250000000000001",
+        "lambda_position_N": "-0.4299098969395517",
+        "lambda_free_accel_coupling_N": "0.10934650937301096",
+        "position_storage_slice_J": "0.00023718950195809974",
+        "quad_2h_vs_h_abs_diff_J": "3.095173445791092e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.00125",
+        "lambda_position_N": "-0.47767877708388873",
+        "lambda_free_accel_coupling_N": "0.12145663609460838",
+        "position_storage_slice_J": "0.0002939137911422749",
+        "quad_2h_vs_h_abs_diff_J": "3.095467674774175e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.001375",
+        "lambda_position_N": "-0.5254480581304086",
+        "lambda_free_accel_coupling_N": "0.13356675985514632",
+        "position_storage_slice_J": "0.0003566092150213644",
+        "quad_2h_vs_h_abs_diff_J": "3.095799855172814e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.0015",
+        "lambda_position_N": "-0.5732177886554852",
+        "lambda_free_accel_coupling_N": "0.14567688030138592",
+        "position_storage_slice_J": "0.00042527582674418735",
+        "quad_2h_vs_h_abs_diff_J": "3.0961699847183166e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.0016250000000000001",
+        "lambda_position_N": "-0.6209880172324175",
+        "lambda_free_accel_coupling_N": "0.15778699708011215",
+        "position_storage_slice_J": "0.0004999136855314198",
+        "quad_2h_vs_h_abs_diff_J": "3.096578060873649e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.00175",
+        "lambda_position_N": "-0.6687587924311189",
+        "lambda_free_accel_coupling_N": "0.16989710983813525",
+        "position_storage_slice_J": "0.0005805228566751907",
+        "quad_2h_vs_h_abs_diff_J": "3.097024080874096e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.001875",
+        "lambda_position_N": "-0.7165301628178186",
+        "lambda_free_accel_coupling_N": "0.18200721822229285",
+        "position_storage_slice_J": "0.0006671034115386408",
+        "quad_2h_vs_h_abs_diff_J": "3.0975080417164173e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.002",
+        "lambda_position_N": "-0.7643021769547578",
+        "lambda_free_accel_coupling_N": "0.19411732187945238",
+        "position_storage_slice_J": "0.0007596554275554421",
+        "quad_2h_vs_h_abs_diff_J": "3.098029940202217e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.002125",
+        "lambda_position_N": "-0.8120748833998921",
+        "lambda_free_accel_coupling_N": "0.20622742045651343",
+        "position_storage_slice_J": "0.0008581789882292815",
+        "quad_2h_vs_h_abs_diff_J": "3.0985897728403634e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.0022500000000000003",
+        "lambda_position_N": "-0.859848330706585",
+        "lambda_free_accel_coupling_N": "0.21833751360040904",
+        "position_storage_slice_J": "0.0009626741831333055",
+        "quad_2h_vs_h_abs_diff_J": "3.099187535933728e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.002375",
+        "lambda_position_N": "-0.9076225674233116",
+        "lambda_free_accel_coupling_N": "0.23044760095811018",
+        "position_storage_slice_J": "0.0010731411079095278",
+        "quad_2h_vs_h_abs_diff_J": "3.099823225535814e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.0025",
+        "lambda_position_N": "-0.9553976420933469",
+        "lambda_free_accel_coupling_N": "0.24255768217662457",
+        "position_storage_slice_J": "0.0011895798642681996",
+        "quad_2h_vs_h_abs_diff_J": "3.100496837483285e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.002625",
+        "lambda_position_N": "-1.003173603254485",
+        "lambda_free_accel_coupling_N": "0.2546677569030018",
+        "position_storage_slice_J": "0.0013119905599871407",
+        "quad_2h_vs_h_abs_diff_J": "3.1012083673417554e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.00275",
+        "lambda_position_N": "-1.0509504994387069",
+        "lambda_free_accel_coupling_N": "0.26677782478433404",
+        "position_storage_slice_J": "0.0014403733089110335",
+        "quad_2h_vs_h_abs_diff_J": "3.101957810492523e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.002875",
+        "lambda_position_N": "-1.0987283791719145",
+        "lambda_free_accel_coupling_N": "0.2788878854677585",
+        "position_storage_slice_J": "0.0015747282309506823",
+        "quad_2h_vs_h_abs_diff_J": "3.1027451620133095e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.003",
+        "lambda_position_N": "-1.146507290973603",
+        "lambda_free_accel_coupling_N": "0.2909979386004604",
+        "position_storage_slice_J": "0.0017150554520822291",
+        "quad_2h_vs_h_abs_diff_J": "3.1035704167649975e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.003125",
+        "lambda_position_N": "-1.1942872833565683",
+        "lambda_free_accel_coupling_N": "0.30310798382967324",
+        "position_storage_slice_J": "0.0018613551043463372",
+        "quad_2h_vs_h_abs_diff_J": "3.104433569543416e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.0032500000000000003",
+        "lambda_position_N": "-1.2420684048266057",
+        "lambda_free_accel_coupling_N": "0.31521802080268324",
+        "position_storage_slice_J": "0.0020136273258473344",
+        "quad_2h_vs_h_abs_diff_J": "3.105334614667346e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.003375",
+        "lambda_position_N": "-1.2898507038822156",
+        "lambda_free_accel_coupling_N": "0.3273280491668304",
+        "position_storage_slice_J": "0.002171872260752319",
+        "quad_2h_vs_h_abs_diff_J": "3.1062735462820956e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.0035",
+        "lambda_position_N": "-1.3376342290142873",
+        "lambda_free_accel_coupling_N": "0.33943806856951036",
+        "position_storage_slice_J": "0.0023360900592902297",
+        "quad_2h_vs_h_abs_diff_J": "3.107250358359501e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.003625",
+        "lambda_position_N": "-1.3854190287058201",
+        "lambda_free_accel_coupling_N": "0.35154807865817683",
+        "position_storage_slice_J": "0.002506280877750874",
+        "quad_2h_vs_h_abs_diff_J": "3.108265044611189e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.00375",
+        "lambda_position_N": "-1.4332051514316055",
+        "lambda_free_accel_coupling_N": "0.36365807908034536",
+        "position_storage_slice_J": "0.0026824448784839236",
+        "quad_2h_vs_h_abs_diff_J": "3.1093175985319466e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.003875",
+        "lambda_position_N": "-1.4809926456579299",
+        "lambda_free_accel_coupling_N": "0.37576806948359204",
+        "position_storage_slice_J": "0.002864582229897871",
+        "quad_2h_vs_h_abs_diff_J": "3.110408013399721e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.004",
+        "lambda_position_N": "-1.5287815598422756",
+        "lambda_free_accel_coupling_N": "0.38787804951555965",
+        "position_storage_slice_J": "0.003052693106458947",
+        "quad_2h_vs_h_abs_diff_J": "3.1115362821455134e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.004125",
+        "lambda_position_N": "-1.5765719424330267",
+        "lambda_free_accel_coupling_N": "0.39998801882395724",
+        "position_storage_slice_J": "0.0032467776886899993",
+        "quad_2h_vs_h_abs_diff_J": "3.112702397570222e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.00425",
+        "lambda_position_N": "-1.624363841869162",
+        "lambda_free_accel_coupling_N": "0.4120979770565623",
+        "position_storage_slice_J": "0.00344683616316934",
+        "quad_2h_vs_h_abs_diff_J": "3.113906352214535e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.004375",
+        "lambda_position_N": "-1.6721573065799598",
+        "lambda_free_accel_coupling_N": "0.4242079238612253",
+        "position_storage_slice_J": "0.0036528687225295493",
+        "quad_2h_vs_h_abs_diff_J": "3.1151481383155655e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.0045000000000000005",
+        "lambda_position_N": "-1.7199523849846947",
+        "lambda_free_accel_coupling_N": "0.436317858885869",
+        "position_storage_slice_J": "0.003864875565456243",
+        "quad_2h_vs_h_abs_diff_J": "3.116427748067058e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.004625",
+        "lambda_position_N": "-1.767749125492336",
+        "lambda_free_accel_coupling_N": "0.4484277817784915",
+        "position_storage_slice_J": "0.004082856896686805",
+        "quad_2h_vs_h_abs_diff_J": "3.117745173142339e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.00475",
+        "lambda_position_N": "-1.815547576501261",
+        "lambda_free_accel_coupling_N": "0.4605376921871707",
+        "position_storage_slice_J": "0.004306812927009083",
+        "quad_2h_vs_h_abs_diff_J": "3.1191004053014726e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.004875",
+        "lambda_position_N": "-1.8633477863989252",
+        "lambda_free_accel_coupling_N": "0.4726475897600628",
+        "position_storage_slice_J": "0.00453674387326004",
+        "quad_2h_vs_h_abs_diff_J": "3.120493435784105e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.005",
+        "lambda_position_N": "-1.911149803561621",
+        "lambda_free_accel_coupling_N": "0.4847574741454075",
+        "position_storage_slice_J": "0.004772649958324375",
+        "quad_2h_vs_h_abs_diff_J": "3.121924255743147e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.005125",
+        "lambda_position_N": "-1.9589536763541047",
+        "lambda_free_accel_coupling_N": "0.49686734499152796",
+        "position_storage_slice_J": "0.005014531411133103",
+        "quad_2h_vs_h_abs_diff_J": "3.123392856244772e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.00525",
+        "lambda_position_N": "-2.0067594531293653",
+        "lambda_free_accel_coupling_N": "0.5089772019468339",
+        "position_storage_slice_J": "0.0052623884666621054",
+        "quad_2h_vs_h_abs_diff_J": "3.1248992277480014e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.0053750000000000004",
+        "lambda_position_N": "-2.0545671822282743",
+        "lambda_free_accel_coupling_N": "0.5210870446598246",
+        "position_storage_slice_J": "0.005516221365930628",
+        "quad_2h_vs_h_abs_diff_J": "3.126443360798592e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.0055",
+        "lambda_position_N": "-2.1023769119793196",
+        "lambda_free_accel_coupling_N": "0.5331968727790897",
+        "position_storage_slice_J": "0.005776030355999755",
+        "quad_2h_vs_h_abs_diff_J": "3.1280252453351476e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.005625",
+        "lambda_position_N": "-2.1501886906983065",
+        "lambda_free_accel_coupling_N": "0.5453066859533119",
+        "position_storage_slice_J": "0.006041815689970843",
+        "quad_2h_vs_h_abs_diff_J": "3.129644871729953e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.00575",
+        "lambda_position_N": "-2.1980025666880327",
+        "lambda_free_accel_coupling_N": "0.55741648383127",
+        "position_storage_slice_J": "0.006313577626983912",
+        "quad_2h_vs_h_abs_diff_J": "3.131302229574667e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.005875",
+        "lambda_position_N": "-2.2458185882380217",
+        "lambda_free_accel_coupling_N": "0.5695262660618393",
+        "position_storage_slice_J": "0.006591316432216003",
+        "quad_2h_vs_h_abs_diff_J": "3.1329973082874774e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.006",
+        "lambda_position_N": "-2.293636803624206",
+        "lambda_free_accel_coupling_N": "0.5816360322939946",
+        "position_storage_slice_J": "0.006875032376879503",
+        "quad_2h_vs_h_abs_diff_J": "3.134730097199834e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.006125",
+        "lambda_position_N": "-2.3414572611086437",
+        "lambda_free_accel_coupling_N": "0.5937457821768142",
+        "position_storage_slice_J": "0.007164725738220424",
+        "quad_2h_vs_h_abs_diff_J": "3.1365005853829786e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.00625",
+        "lambda_position_N": "-2.3892800089391972",
+        "lambda_free_accel_coupling_N": "0.6058555153594771",
+        "position_storage_slice_J": "0.007460396799516652",
+        "quad_2h_vs_h_abs_diff_J": "3.1383087616479455e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.0063750000000000005",
+        "lambda_position_N": "-2.437105095349272",
+        "lambda_free_accel_coupling_N": "0.6179652314912718",
+        "position_storage_slice_J": "0.007762045850076153",
+        "quad_2h_vs_h_abs_diff_J": "3.140154614458823e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.006500000000000001",
+        "lambda_position_N": "-2.484932568557497",
+        "lambda_free_accel_coupling_N": "0.6300749302215934",
+        "position_storage_slice_J": "0.00806967318523515",
+        "quad_2h_vs_h_abs_diff_J": "3.1420381321062285e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.006625",
+        "lambda_position_N": "-2.53276247676742",
+        "lambda_free_accel_coupling_N": "0.6421846111999469",
+        "position_storage_slice_J": "0.008383279106356245",
+        "quad_2h_vs_h_abs_diff_J": "3.143959303140986e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.00675",
+        "lambda_position_N": "-2.5805948681672457",
+        "lambda_free_accel_coupling_N": "0.654294274075951",
+        "position_storage_slice_J": "0.008702863920826543",
+        "quad_2h_vs_h_abs_diff_J": "3.1459181150730875e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.006875",
+        "lambda_position_N": "-2.6284297909294896",
+        "lambda_free_accel_coupling_N": "0.666403918499338",
+        "position_storage_slice_J": "0.009028427942055686",
+        "quad_2h_vs_h_abs_diff_J": "3.147914555412523e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.007",
+        "lambda_position_N": "-2.676267293210732",
+        "lambda_free_accel_coupling_N": "0.6785135441199591",
+        "position_storage_slice_J": "0.009359971489473887",
+        "quad_2h_vs_h_abs_diff_J": "3.149948611669284e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.007125",
+        "lambda_position_N": "-2.724107423151303",
+        "lambda_free_accel_coupling_N": "0.6906231505877813",
+        "position_storage_slice_J": "0.009697494888529919",
+        "quad_2h_vs_h_abs_diff_J": "3.1520202711798895e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.00725",
+        "lambda_position_N": "-2.771950228874969",
+        "lambda_free_accel_coupling_N": "0.7027327375528959",
+        "position_storage_slice_J": "0.010040998470689063",
+        "quad_2h_vs_h_abs_diff_J": "3.1541295209339126e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.0073750000000000005",
+        "lambda_position_N": "-2.819795758488668",
+        "lambda_free_accel_coupling_N": "0.714842304665515",
+        "position_storage_slice_J": "0.010390482573431024",
+        "quad_2h_vs_h_abs_diff_J": "3.156276347573983e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.0075",
+        "lambda_position_N": "-2.867644060082184",
+        "lambda_free_accel_coupling_N": "0.7269518515759786",
+        "position_storage_slice_J": "0.010745947540247797",
+        "quad_2h_vs_h_abs_diff_J": "3.158460737916202e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.007625",
+        "lambda_position_N": "-2.9154951817278905",
+        "lambda_free_accel_coupling_N": "0.7390613779347515",
+        "position_storage_slice_J": "0.01110739372064153",
+        "quad_2h_vs_h_abs_diff_J": "3.1606826777358377e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.00775",
+        "lambda_position_N": "-2.9633491714804387",
+        "lambda_free_accel_coupling_N": "0.751170883392431",
+        "position_storage_slice_J": "0.011474821470122297",
+        "quad_2h_vs_h_abs_diff_J": "3.1629421531551016e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.007875",
+        "lambda_position_N": "-3.0112060773764293",
+        "lambda_free_accel_coupling_N": "0.7632803675997436",
+        "position_storage_slice_J": "0.011848231150205881",
+        "quad_2h_vs_h_abs_diff_J": "3.165239150122734e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.008",
+        "lambda_position_N": "-3.0590659474341795",
+        "lambda_free_accel_coupling_N": "0.7753898302075524",
+        "position_storage_slice_J": "0.012227623128411504",
+        "quad_2h_vs_h_abs_diff_J": "3.16757365424053e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.008125",
+        "lambda_position_N": "-3.1069288296533912",
+        "lambda_free_accel_coupling_N": "0.7874992708668547",
+        "position_storage_slice_J": "0.01261299777825951",
+        "quad_2h_vs_h_abs_diff_J": "3.169945650936812e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.00825",
+        "lambda_position_N": "-3.154794772014867",
+        "lambda_free_accel_coupling_N": "0.7996086892287869",
+        "position_storage_slice_J": "0.013004355479269036",
+        "quad_2h_vs_h_abs_diff_J": "3.1723551249460136e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.008375",
+        "lambda_position_N": "-3.202663822480213",
+        "lambda_free_accel_coupling_N": "0.8117180849446253",
+        "position_storage_slice_J": "0.013401696616955616",
+        "quad_2h_vs_h_abs_diff_J": "3.174802061176041e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.0085",
+        "lambda_position_N": "-3.2505360289915717",
+        "lambda_free_accel_coupling_N": "0.8238274576657892",
+        "position_storage_slice_J": "0.013805021582828769",
+        "quad_2h_vs_h_abs_diff_J": "3.1772864447082716e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.008625",
+        "lambda_position_N": "-3.298411439471256",
+        "lambda_free_accel_coupling_N": "0.8359368070438425",
+        "position_storage_slice_J": "0.014214330774389543",
+        "quad_2h_vs_h_abs_diff_J": "3.179808259930195e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.00875",
+        "lambda_position_N": "-3.346290101821582",
+        "lambda_free_accel_coupling_N": "0.8480461327304958",
+        "position_storage_slice_J": "0.014629624595128038",
+        "quad_2h_vs_h_abs_diff_J": "3.182367490708882e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.008875000000000001",
+        "lambda_position_N": "-3.3941720639244544",
+        "lambda_free_accel_coupling_N": "0.8601554343776082",
+        "position_storage_slice_J": "0.015050903454520863",
+        "quad_2h_vs_h_abs_diff_J": "3.1849641209114044e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.009000000000000001",
+        "lambda_position_N": "-3.442057373641164",
+        "lambda_free_accel_coupling_N": "0.8722647116371899",
+        "position_storage_slice_J": "0.015478167768028574",
+        "quad_2h_vs_h_abs_diff_J": "3.1875981349252513e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.009125",
+        "lambda_position_N": "-3.489946078812011",
+        "lambda_free_accel_coupling_N": "0.8843739641614053",
+        "position_storage_slice_J": "0.015911417957093082",
+        "quad_2h_vs_h_abs_diff_J": "3.190269515923605e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.00925",
+        "lambda_position_N": "-3.5378382272561097",
+        "lambda_free_accel_coupling_N": "0.8964831916025725",
+        "position_storage_slice_J": "0.016350654449135027",
+        "quad_2h_vs_h_abs_diff_J": "3.192978247426592e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.009375",
+        "lambda_position_N": "-3.585733866771033",
+        "lambda_free_accel_coupling_N": "0.9085923936131676",
+        "position_storage_slice_J": "0.016795877677551075",
+        "quad_2h_vs_h_abs_diff_J": "3.1957243122604506e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.0095",
+        "lambda_position_N": "-3.6336330451325405",
+        "lambda_free_accel_coupling_N": "0.9207015698458265",
+        "position_storage_slice_J": "0.017247088081711243",
+        "quad_2h_vs_h_abs_diff_J": "3.198507692731001e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.009625",
+        "lambda_position_N": "-3.6815358100942683",
+        "lambda_free_accel_coupling_N": "0.9328107199533466",
+        "position_storage_slice_J": "0.017704286106956117",
+        "quad_2h_vs_h_abs_diff_J": "3.201328372878787e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.00975",
+        "lambda_position_N": "-3.7294422093875177",
+        "lambda_free_accel_coupling_N": "0.9449198435886876",
+        "position_storage_slice_J": "0.01816747220459412",
+        "quad_2h_vs_h_abs_diff_J": "3.204186333968795e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.009875",
+        "lambda_position_N": "-3.7773522907208585",
+        "lambda_free_accel_coupling_N": "0.9570289404049765",
+        "position_storage_slice_J": "0.01863664683189865",
+        "quad_2h_vs_h_abs_diff_J": "3.207081558306846e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.01",
+        "lambda_position_N": "-3.8252661017799",
+        "lambda_free_accel_coupling_N": "0.9691380100555081",
+        "position_storage_slice_J": "0.01911181045210525",
+        "quad_2h_vs_h_abs_diff_J": "3.21001402819876e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.010125",
+        "lambda_position_N": "-3.873183690227019",
+        "lambda_free_accel_coupling_N": "0.9812470521937469",
+        "position_storage_slice_J": "0.019592963534408717",
+        "quad_2h_vs_h_abs_diff_J": "3.212983724562579e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.01025",
+        "lambda_position_N": "-3.9211051037010147",
+        "lambda_free_accel_coupling_N": "0.9933560664733282",
+        "position_storage_slice_J": "0.020080106553960163",
+        "quad_2h_vs_h_abs_diff_J": "3.215990630051069e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.010375",
+        "lambda_position_N": "-3.9690303898168846",
+        "lambda_free_accel_coupling_N": "1.0054650525480637",
+        "position_storage_slice_J": "0.02057323999186408",
+        "quad_2h_vs_h_abs_diff_J": "3.219034725235326e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.0105",
+        "lambda_position_N": "-4.016959596165467",
+        "lambda_free_accel_coupling_N": "1.0175740100719393",
+        "position_storage_slice_J": "0.02107236433517532",
+        "quad_2h_vs_h_abs_diff_J": "3.222115991033392e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.010625",
+        "lambda_position_N": "-4.064892770313244",
+        "lambda_free_accel_coupling_N": "1.0296829386991209",
+        "position_storage_slice_J": "0.021577480076896065",
+        "quad_2h_vs_h_abs_diff_J": "3.2252344087102536e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.010750000000000001",
+        "lambda_position_N": "-4.1128299598019655",
+        "lambda_free_accel_coupling_N": "1.0417918380839533",
+        "position_storage_slice_J": "0.022088587715972767",
+        "quad_2h_vs_h_abs_diff_J": "3.228389958837008e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.010875000000000001",
+        "lambda_position_N": "-4.16077121214841",
+        "lambda_free_accel_coupling_N": "1.0539007078809655",
+        "position_storage_slice_J": "0.02260568775729304",
+        "quad_2h_vs_h_abs_diff_J": "3.231582621290863e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.011",
+        "lambda_position_N": "-4.208716574844115",
+        "lambda_free_accel_coupling_N": "1.0660095477448677",
+        "position_storage_slice_J": "0.023128780711682506",
+        "quad_2h_vs_h_abs_diff_J": "3.2348123769898596e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.011125",
+        "lambda_position_N": "-4.256666095355025",
+        "lambda_free_accel_coupling_N": "1.0781183573305615",
+        "position_storage_slice_J": "0.02365786709590167",
+        "quad_2h_vs_h_abs_diff_J": "3.238079205117317e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.01125",
+        "lambda_position_N": "-4.304619821121293",
+        "lambda_free_accel_coupling_N": "1.0902271362931337",
+        "position_storage_slice_J": "0.024192947432642633",
+        "quad_2h_vs_h_abs_diff_J": "3.241383085897387e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.011375",
+        "lambda_position_N": "-4.352577799556928",
+        "lambda_free_accel_coupling_N": "1.1023358842878637",
+        "position_storage_slice_J": "0.024734022250525897",
+        "quad_2h_vs_h_abs_diff_J": "3.244723998513388e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.0115",
+        "lambda_position_N": "-4.400540078049539",
+        "lambda_free_accel_coupling_N": "1.114444600970223",
+        "position_storage_slice_J": "0.025281092084097064",
+        "quad_2h_vs_h_abs_diff_J": "3.2481019221486385e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.011625",
+        "lambda_position_N": "-4.448506703960042",
+        "lambda_free_accel_coupling_N": "1.1265532859958762",
+        "position_storage_slice_J": "0.025834157473823522",
+        "quad_2h_vs_h_abs_diff_J": "3.251516836333401e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.01175",
+        "lambda_position_N": "-4.496477724622398",
+        "lambda_free_accel_coupling_N": "1.1386619390206885",
+        "position_storage_slice_J": "0.026393218966091092",
+        "quad_2h_vs_h_abs_diff_J": "3.254968719557105e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.011875",
+        "lambda_position_N": "-4.544453187343324",
+        "lambda_free_accel_coupling_N": "1.1507705597007207",
+        "position_storage_slice_J": "0.026958277113200643",
+        "quad_2h_vs_h_abs_diff_J": "3.2584575503091795e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.012",
+        "lambda_position_N": "-4.592433139401967",
+        "lambda_free_accel_coupling_N": "1.1628791476922382",
+        "position_storage_slice_J": "0.027529332473364657",
+        "quad_2h_vs_h_abs_diff_J": "3.2619833074259974e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.012125",
+        "lambda_position_N": "-4.640417628049674",
+        "lambda_free_accel_coupling_N": "1.1749877026517062",
+        "position_storage_slice_J": "0.028106385610703773",
+        "quad_2h_vs_h_abs_diff_J": "3.2655459687030985e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.01225",
+        "lambda_position_N": "-4.688406700509709",
+        "lambda_free_accel_coupling_N": "1.1870962242357959",
+        "position_storage_slice_J": "0.028689437095243308",
+        "quad_2h_vs_h_abs_diff_J": "3.269145511589078e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.012375",
+        "lambda_position_N": "-4.736400403976921",
+        "lambda_free_accel_coupling_N": "1.1992047121013876",
+        "position_storage_slice_J": "0.029278487502909695",
+        "quad_2h_vs_h_abs_diff_J": "3.272781914226419e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.0125",
+        "lambda_position_N": "-4.784398785617521",
+        "lambda_free_accel_coupling_N": "1.2113131659055696",
+        "position_storage_slice_J": "0.02987353741552695",
+        "quad_2h_vs_h_abs_diff_J": "3.2764551544106624e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.012625",
+        "lambda_position_N": "-4.832401892568785",
+        "lambda_free_accel_coupling_N": "1.223421585305639",
+        "position_storage_slice_J": "0.030474587420813045",
+        "quad_2h_vs_h_abs_diff_J": "3.2801652092434574e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.012750000000000001",
+        "lambda_position_N": "-4.880409771938756",
+        "lambda_free_accel_coupling_N": "1.235529969959111",
+        "position_storage_slice_J": "0.031081638112376304",
+        "quad_2h_vs_h_abs_diff_J": "3.28391205547951e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.012875000000000001",
+        "lambda_position_N": "-4.928422470805945",
+        "lambda_free_accel_coupling_N": "1.2476383195237135",
+        "position_storage_slice_J": "0.031694690089711694",
+        "quad_2h_vs_h_abs_diff_J": "3.287695671261304e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.013000000000000001",
+        "lambda_position_N": "-4.97644003621916",
+        "lambda_free_accel_coupling_N": "1.2597466336573913",
+        "position_storage_slice_J": "0.032313743958197166",
+        "quad_2h_vs_h_abs_diff_J": "3.291516030567987e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.013125",
+        "lambda_position_N": "-5.024462515197063",
+        "lambda_free_accel_coupling_N": "1.2718549120183087",
+        "position_storage_slice_J": "0.03293880032908986",
+        "quad_2h_vs_h_abs_diff_J": "3.2953731118889884e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.01325",
+        "lambda_position_N": "-5.072489954728063",
+        "lambda_free_accel_coupling_N": "1.2839631542648549",
+        "position_storage_slice_J": "0.03356985981952238",
+        "quad_2h_vs_h_abs_diff_J": "3.299266891632069e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.013375",
+        "lambda_position_N": "-5.120522401769872",
+        "lambda_free_accel_coupling_N": "1.2960713600556366",
+        "position_storage_slice_J": "0.03420692305249897",
+        "quad_2h_vs_h_abs_diff_J": "3.30319734481721e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.0135",
+        "lambda_position_N": "-5.168559903249377",
+        "lambda_free_accel_coupling_N": "1.308179529049491",
+        "position_storage_slice_J": "0.03484999065689165",
+        "quad_2h_vs_h_abs_diff_J": "3.307164447158284e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.013625",
+        "lambda_position_N": "-5.216602506062261",
+        "lambda_free_accel_coupling_N": "1.320287660905481",
+        "position_storage_slice_J": "0.03549906326743635",
+        "quad_2h_vs_h_abs_diff_J": "3.3111681750630506e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.01375",
+        "lambda_position_N": "-5.264650257072785",
+        "lambda_free_accel_coupling_N": "1.3323957552828973",
+        "position_storage_slice_J": "0.03615414152472901",
+        "quad_2h_vs_h_abs_diff_J": "3.315208502857603e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.013875",
+        "lambda_position_N": "-5.312703203113473",
+        "lambda_free_accel_coupling_N": "1.3445038118412658",
+        "position_storage_slice_J": "0.03681522607522161",
+        "quad_2h_vs_h_abs_diff_J": "3.319285406949701e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.014",
+        "lambda_position_N": "-5.360761390984855",
+        "lambda_free_accel_coupling_N": "1.3566118302403425",
+        "position_storage_slice_J": "0.03748231757121823",
+        "quad_2h_vs_h_abs_diff_J": "3.32339886027766e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.014125",
+        "lambda_position_N": "-5.408824867455181",
+        "lambda_free_accel_coupling_N": "1.3687198101401208",
+        "position_storage_slice_J": "0.03815541667087094",
+        "quad_2h_vs_h_abs_diff_J": "3.327548839249239e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.01425",
+        "lambda_position_N": "-5.456893679260198",
+        "lambda_free_accel_coupling_N": "1.3808277512008307",
+        "position_storage_slice_J": "0.03883452403817586",
+        "quad_2h_vs_h_abs_diff_J": "3.331735318190532e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.014375",
+        "lambda_position_N": "-5.504967873102798",
+        "lambda_free_accel_coupling_N": "1.3929356530829424",
+        "position_storage_slice_J": "0.03951964034296903",
+        "quad_2h_vs_h_abs_diff_J": "3.3359582700398516e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.0145",
+        "lambda_position_N": "-5.553047495652765",
+        "lambda_free_accel_coupling_N": "1.405043515447167",
+        "position_storage_slice_J": "0.04021076626092226",
+        "quad_2h_vs_h_abs_diff_J": "3.3402176698171804e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.014625",
+        "lambda_position_N": "-5.601132593546566",
+        "lambda_free_accel_coupling_N": "1.4171513379544591",
+        "position_storage_slice_J": "0.040907902473539",
+        "quad_2h_vs_h_abs_diff_J": "3.3445134911547214e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.014750000000000001",
+        "lambda_position_N": "-5.649223213387024",
+        "lambda_free_accel_coupling_N": "1.4292591202660188",
+        "position_storage_slice_J": "0.041611049668150185",
+        "quad_2h_vs_h_abs_diff_J": "3.348845707684678e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.014875000000000001",
+        "lambda_position_N": "-5.69731940174302",
+        "lambda_free_accel_coupling_N": "1.4413668620432936",
+        "position_storage_slice_J": "0.042320208537909965",
+        "quad_2h_vs_h_abs_diff_J": "3.3532142923453634e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.015",
+        "lambda_position_N": "-5.745421205149261",
+        "lambda_free_accel_coupling_N": "1.4534745629479824",
+        "position_storage_slice_J": "0.04303537978179145",
+        "quad_2h_vs_h_abs_diff_J": "3.35761922015676e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.015125",
+        "lambda_position_N": "-5.793528670106014",
+        "lambda_free_accel_coupling_N": "1.4655822226420312",
+        "position_storage_slice_J": "0.043756564104582486",
+        "quad_2h_vs_h_abs_diff_J": "3.3620604619755134e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.01525",
+        "lambda_position_N": "-5.84164184307885",
+        "lambda_free_accel_coupling_N": "1.4776898407876413",
+        "position_storage_slice_J": "0.044483762216881245",
+        "quad_2h_vs_h_abs_diff_J": "3.366537991433827e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.015375",
+        "lambda_position_N": "-5.889760770498315",
+        "lambda_free_accel_coupling_N": "1.489797417047272",
+        "position_storage_slice_J": "0.04521697483509192",
+        "quad_2h_vs_h_abs_diff_J": "3.3710517814700136e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.0155",
+        "lambda_position_N": "-5.937885498759696",
+        "lambda_free_accel_coupling_N": "1.5019049510836369",
+        "position_storage_slice_J": "0.04595620268142032",
+        "quad_2h_vs_h_abs_diff_J": "3.3756018043284985e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.015625",
+        "lambda_position_N": "-5.986016074222759",
+        "lambda_free_accel_coupling_N": "1.514012442559707",
+        "position_storage_slice_J": "0.04670144648386945",
+        "quad_2h_vs_h_abs_diff_J": "3.3801880315598165e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.01575",
+        "lambda_position_N": "-6.034152543211503",
+        "lambda_free_accel_coupling_N": "1.5261198911387195",
+        "position_storage_slice_J": "0.04745270697623506",
+        "quad_2h_vs_h_abs_diff_J": "3.3848104347145025e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.015875",
+        "lambda_position_N": "-6.082294952013775",
+        "lambda_free_accel_coupling_N": "1.5382272964841714",
+        "position_storage_slice_J": "0.048209984898101126",
+        "quad_2h_vs_h_abs_diff_J": "3.38946898673087e-08",
+        "quadrature_step_m": "6.25e-05"
+      },
+      {
+        "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+        "signed_residual_m": "0.016",
+        "lambda_position_N": "-6.1304433468812",
+        "lambda_free_accel_coupling_N": "1.5503346582598245",
+        "position_storage_slice_J": "0.04897328099483534",
+        "quad_2h_vs_h_abs_diff_J": "3.394163657771676e-08",
+        "quadrature_step_m": "6.25e-05"
+      }
+    ],
+    "remaining_mJ": 1.1494310365663176
+  },
+  "upstream": {
+    "reachable_sets/soft_storage_slice.csv": "eca71f94d69ed28bdcc9feda457af0a142776833cd078b21d00de773909a87d6",
+    "reachable_sets/native_error_budget_target.json": "83657f94f3993dcd2f2249fec46eefdb4d134e4269c867e15bb562d939cdd3e3"
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "scenario": "N2",
+  "source_sha256": "ebfd21f0bb9df641f6f8080820014ed422e071406f9585381ac15d101138290f",
+  "model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+  "source_step": 228,
+  "source_time_s": 0.45600000000000035,
+  "physics_steps": 0,
+  "control_writes": 0,
+  "frozen_stimulus_sha256": "34e747424fbc329c3b2fddb2e8858fbc555fc2245cdb0e827b4f293aa2df3d13",
+  "geometry_protocol_sha256": "a0a6809e89c38ceb093fb302e783b44dc1bde4fe941a9a640023a09fceac6f92",
+  "selected_goal_rad": [
+    -1.5487186864904408,
+    0.2864446628442415,
+    -0.16792654101238266,
+    -0.010729787277758125,
+    -0.516989932631185,
+    -0.006155182969231294
+  ],
+  "selected_delta_rad": [
+    0.312,
+    -0.048,
+    -0.048,
+    0,
+    -0.144,
+    0
+  ],
+  "selection_did_not_use_inference": true,
+  "native_binary_sha256": "bae3dffaf58710f327dbd8eaf08c30824e85f166c53b6103328c6b3c31bfd3dc",
+  "sealed_original_native_routes": true,
+  "new_native_solver_calls": 0,
+  "original_native_receipt_sha256": "d6c57709d7408ab90861840ccf466839e0c260648d03c1469f6c519f1d57e1ed",
+  "reference_storage_cap_amendment_sha256": "b73788572d34ee8e5d0365c03d8866f309090b11bcd11b82cdd6f2233e548fd3",
+  "reference_reveal_marker_method": "nominal static FK; no detector, tracking or Q1 used",
+  "return_begin_source_step": 4888,
+  "planned_boundary_hold_begin_source_step": 4738,
+  "nominal_first_full_reveal_source_step": 5697,
+  "delivery_gap_source_step_start": 5447,
+  "delivery_gap_source_step_end_exclusive": 5947,
+  "delivery_gap_marker_source_step": 5697,
+  "delivery_gap_steps": 500,
+  "detector_delivery_gap_branch": "assumed_detector_delivery_gap",
+  "interval": "left-inclusive, right-exclusive; discard covered detector results; no backfill",
+  "reference_sha256": "00b1483e2c86bfae27a59098ddf6932722a24743c8639283bcc0c75a3eb745be",
+  "planned_steps": 9220,
+  "phase_intervals": {
+    "initial_observe": {
+      "start_step": 0,
+      "end_exclusive_step": 100,
+      "scaled_duration_s": 0.2
+    },
+    "bridge": {
+      "start_step": 100,
+      "end_exclusive_step": 350,
+      "unscaled_duration_s": 0.5,
+      "scaled_duration_s": 0.5,
+      "time_scale": 1.0
+    },
+    "outbound": {
+      "start_step": 350,
+      "end_exclusive_step": 4510,
+      "unscaled_duration_s": 8.32,
+      "scaled_duration_s": 8.32,
+      "time_scale": 1.0
+    },
+    "boundary_hold": {
+      "start_step": 4510,
+      "end_exclusive_step": 4660,
+      "scaled_duration_s": 0.3
+    },
+    "return": {
+      "start_step": 4660,
+      "end_exclusive_step": 8820,
+      "unscaled_duration_s": 8.32,
+      "scaled_duration_s": 8.32,
+      "time_scale": 1.0
+    },
+    "terminal_hold": {
+      "start_step": 8820,
+      "end_exclusive_step": 9220,
+      "scaled_duration_s": 0.8
+    }
+  },
+  "planned_travel_cap_m": 0.015,
+  "terminal_hold_s": 0.8,
+  "retimed_duration_s": 18.44,
+  "used_for_online_vision": false
+}

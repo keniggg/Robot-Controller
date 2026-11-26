@@ -1,0 +1,35 @@
+{
+  "format": "SIM-VT-ROBUST-06I/ENROLLMENT/v1",
+  "authority": {
+    "role": "production-authority",
+    "owner_id": null,
+    "organization": null,
+    "purpose": "PRODUCTION_AUTHORIZATION",
+    "key_sha256": null,
+    "custody_evidence_sha256": null
+  },
+  "witness": {
+    "role": "production-witness",
+    "owner_id": null,
+    "organization": null,
+    "purpose": "PRODUCTION_WITNESS",
+    "key_sha256": null,
+    "custody_evidence_sha256": null
+  },
+  "off_guest": {
+    "service_id": null,
+    "ledger_id": null,
+    "ledger_origin_sha256": null,
+    "service_identity_sha256": null,
+    "fencing_evidence_sha256": null,
+    "guest_and_witness_rollback_domains_separate": null
+  },
+  "scope": {
+    "release_manifest_sha256": "564b5b76f98c0f69cb62e6c6862a69ecc10c5e13869f3592d4d5aea2c2f2ff7a",
+    "edge_id": "SIM-VT-ROBUST-06H/FIRST_2MS",
+    "step_count": 1,
+    "step_size_s": 0.002,
+    "reference_index": 0
+  },
+  "independent_confirmation_record_id": null
+}

@@ -1,0 +1,51 @@
+{
+  "numerical": {
+    "path": "figures/numerical_sources/F5_corner_interior.csv",
+    "bytes": 13914,
+    "sha256": "a0d20353cb16a6a4f29e059b2abb9e5c792938458621f7d8538bcdc17e588227"
+  },
+  "script": {
+    "path": "source_snapshot/plot_paths.py",
+    "bytes": 5373,
+    "sha256": "69a81e657893f86fbb6cab81aa18fbd86309acfaf3385d0da2fd8ed4fc69ca46"
+  },
+  "style": {
+    "path": "source_snapshot/plot_io.py",
+    "bytes": 1741,
+    "sha256": "0dcb0752f86ac959ab63912b1380822e544b9b2709bc8a9f3804c7f1e3f585d5"
+  },
+  "sources": [
+    {
+      "path": "candidate_paths/legs.json",
+      "bytes": 19630,
+      "sha256": "7e62af7d5c8b85da2f42b6ff0461b2e7285b9adadb09e984bc3deb13eea22d28"
+    },
+    {
+      "path": "continuous_certificates/station_fcl/A/stations_for_figure.csv",
+      "bytes": 39386,
+      "sha256": "2227dd51e1b068f2fbad1826700f9c415b6eae3e71bc832e966bedc1dacdc239"
+    },
+    {
+      "path": "continuous_certificates/station_fcl/B/stations_for_figure.csv",
+      "bytes": 39399,
+      "sha256": "12ab139bf9f2659b3fb1a67358eac9153f3c4ea283804d680f3639793b62a1b3"
+    },
+    {
+      "path": "continuous_certificates/station_fcl/C/stations_for_figure.csv",
+      "bytes": 20366,
+      "sha256": "73be92732781e1efd0b16dd1b6549949d832e82fa45b692caa29f41669b731b0"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "figures/thesis_png/F5_corner_interior.png",
+      "bytes": 117890,
+      "sha256": "eac6f6c164aa1adb12d1642885f9f6f660f506becb8503044eae7d889974eb34"
+    },
+    {
+      "path": "figures/thesis_pdf/F5_corner_interior.pdf",
+      "bytes": 27568,
+      "sha256": "4e5a5a2e4aa2f677400e5dfd1d3a62cfa2ad8c6f3966fa133e849ffa7729f121"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "counter_intervals_while_latched": 9,
+  "shadow_reference_updates_after_freeze": 0,
+  "witnessed_states": [
+    "REFERENCE_FROZEN",
+    "ARM_SETTLED",
+    "FINGER_SETTLED",
+    "ALL_SETTLED",
+    "HOLDING",
+    "FAULT"
+  ],
+  "interval_attempt_after_fault": "BLOCKED",
+  "physics_steps": 0,
+  "formal_trials": 0,
+  "scope": "software identity-bound interval counter, no MuJoCo"
+}

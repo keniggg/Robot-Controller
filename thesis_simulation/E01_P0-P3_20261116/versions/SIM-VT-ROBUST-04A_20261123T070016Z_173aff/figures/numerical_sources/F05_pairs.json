@@ -1,0 +1,547 @@
+{
+  "candidate_pairs": [
+    {
+      "body_a": "base_link",
+      "body_b": "Link1",
+      "domain": "self",
+      "query_eligible": "False",
+      "explicit_fcl_pair_distance_call": "0"
+    },
+    {
+      "body_a": "base_link",
+      "body_b": "Link2",
+      "domain": "self",
+      "query_eligible": "False",
+      "explicit_fcl_pair_distance_call": "0"
+    },
+    {
+      "body_a": "base_link",
+      "body_b": "Link3",
+      "domain": "self",
+      "query_eligible": "False",
+      "explicit_fcl_pair_distance_call": "0"
+    },
+    {
+      "body_a": "base_link",
+      "body_b": "Link4",
+      "domain": "self",
+      "query_eligible": "True",
+      "explicit_fcl_pair_distance_call": "1"
+    },
+    {
+      "body_a": "base_link",
+      "body_b": "Link5",
+      "domain": "self",
+      "query_eligible": "True",
+      "explicit_fcl_pair_distance_call": "1"
+    },
+    {
+      "body_a": "base_link",
+      "body_b": "Link6",
+      "domain": "self",
+      "query_eligible": "True",
+      "explicit_fcl_pair_distance_call": "1"
+    },
+    {
+      "body_a": "base_link",
+      "body_b": "Grasp_base",
+      "domain": "self",
+      "query_eligible": "True",
+      "explicit_fcl_pair_distance_call": "1"
+    },
+    {
+      "body_a": "base_link",
+      "body_b": "Link7",
+      "domain": "self",
+      "query_eligible": "True",
+      "explicit_fcl_pair_distance_call": "1"
+    },
+    {
+      "body_a": "base_link",
+      "body_b": "Link8",
+      "domain": "self",
+      "query_eligible": "True",
+      "explicit_fcl_pair_distance_call": "1"
+    },
+    {
+      "body_a": "Link1",
+      "body_b": "Link2",
+      "domain": "self",
+      "query_eligible": "False",
+      "explicit_fcl_pair_distance_call": "0"
+    },
+    {
+      "body_a": "Link1",
+      "body_b": "Link3",
+      "domain": "self",
+      "query_eligible": "False",
+      "explicit_fcl_pair_distance_call": "0"
+    },
+    {
+      "body_a": "Link1",
+      "body_b": "Link4",
+      "domain": "self",
+      "query_eligible": "True",
+      "explicit_fcl_pair_distance_call": "1"
+    },
+    {
+      "body_a": "Link1",
+      "body_b": "Link5",
+      "domain": "self",
+      "query_eligible": "True",
+      "explicit_fcl_pair_distance_call": "1"
+    },
+    {
+      "body_a": "Link1",
+      "body_b": "Link6",
+      "domain": "self",
+      "query_eligible": "True",
+      "explicit_fcl_pair_distance_call": "1"
+    },
+    {
+      "body_a": "Link1",
+      "body_b": "Grasp_base",
+      "domain": "self",
+      "query_eligible": "True",
+      "explicit_fcl_pair_distance_call": "1"
+    },
+    {
+      "body_a": "Link1",
+      "body_b": "Link7",
+      "domain": "self",
+      "query_eligible": "True",
+      "explicit_fcl_pair_distance_call": "1"
+    },
+    {
+      "body_a": "Link1",
+      "body_b": "Link8",
+      "domain": "self",
+      "query_eligible": "True",
+      "explicit_fcl_pair_distance_call": "1"
+    },
+    {
+      "body_a": "Link2",
+      "body_b": "Link3",
+      "domain": "self",
+      "query_eligible": "False",
+      "explicit_fcl_pair_distance_call": "0"
+    },
+    {
+      "body_a": "Link2",
+      "body_b": "Link4",
+      "domain": "self",
+      "query_eligible": "False",
+      "explicit_fcl_pair_distance_call": "0"
+    },
+    {
+      "body_a": "Link2",
+      "body_b": "Link5",
+      "domain": "self",
+      "query_eligible": "True",
+      "explicit_fcl_pair_distance_call": "1"
+    },
+    {
+      "body_a": "Link2",
+      "body_b": "Link6",
+      "domain": "self",
+      "query_eligible": "False",
+      "explicit_fcl_pair_distance_call": "0"
+    },
+    {
+      "body_a": "Link2",
+      "body_b": "Grasp_base",
+      "domain": "self",
+      "query_eligible": "True",
+      "explicit_fcl_pair_distance_call": "1"
+    },
+    {
+      "body_a": "Link2",
+      "body_b": "Link7",
+      "domain": "self",
+      "query_eligible": "True",
+      "explicit_fcl_pair_distance_call": "1"
+    },
+    {
+      "body_a": "Link2",
+      "body_b": "Link8",
+      "domain": "self",
+      "query_eligible": "True",
+      "explicit_fcl_pair_distance_call": "1"
+    },
+    {
+      "body_a": "Link3",
+      "body_b": "Link4",
+      "domain": "self",
+      "query_eligible": "False",
+      "explicit_fcl_pair_distance_call": "0"
+    },
+    {
+      "body_a": "Link3",
+      "body_b": "Link5",
+      "domain": "self",
+      "query_eligible": "False",
+      "explicit_fcl_pair_distance_call": "0"
+    },
+    {
+      "body_a": "Link3",
+      "body_b": "Link6",
+      "domain": "self",
+      "query_eligible": "False",
+      "explicit_fcl_pair_distance_call": "0"
+    },
+    {
+      "body_a": "Link3",
+      "body_b": "Grasp_base",
+      "domain": "self",
+      "query_eligible": "False",
+      "explicit_fcl_pair_distance_call": "0"
+    },
+    {
+      "body_a": "Link3",
+      "body_b": "Link7",
+      "domain": "self",
+      "query_eligible": "False",
+      "explicit_fcl_pair_distance_call": "0"
+    },
+    {
+      "body_a": "Link3",
+      "body_b": "Link8",
+      "domain": "self",
+      "query_eligible": "False",
+      "explicit_fcl_pair_distance_call": "0"
+    },
+    {
+      "body_a": "Link4",
+      "body_b": "Link5",
+      "domain": "self",
+      "query_eligible": "False",
+      "explicit_fcl_pair_distance_call": "0"
+    },
+    {
+      "body_a": "Link4",
+      "body_b": "Link6",
+      "domain": "self",
+      "query_eligible": "False",
+      "explicit_fcl_pair_distance_call": "0"
+    },
+    {
+      "body_a": "Link4",
+      "body_b": "Grasp_base",
+      "domain": "self",
+      "query_eligible": "False",
+      "explicit_fcl_pair_distance_call": "0"
+    },
+    {
+      "body_a": "Link4",
+      "body_b": "Link7",
+      "domain": "self",
+      "query_eligible": "False",
+      "explicit_fcl_pair_distance_call": "0"
+    },
+    {
+      "body_a": "Link4",
+      "body_b": "Link8",
+      "domain": "self",
+      "query_eligible": "False",
+      "explicit_fcl_pair_distance_call": "0"
+    },
+    {
+      "body_a": "Link5",
+      "body_b": "Link6",
+      "domain": "self",
+      "query_eligible": "False",
+      "explicit_fcl_pair_distance_call": "0"
+    },
+    {
+      "body_a": "Link5",
+      "body_b": "Grasp_base",
+      "domain": "self",
+      "query_eligible": "False",
+      "explicit_fcl_pair_distance_call": "0"
+    },
+    {
+      "body_a": "Link5",
+      "body_b": "Link7",
+      "domain": "self",
+      "query_eligible": "False",
+      "explicit_fcl_pair_distance_call": "0"
+    },
+    {
+      "body_a": "Link5",
+      "body_b": "Link8",
+      "domain": "self",
+      "query_eligible": "False",
+      "explicit_fcl_pair_distance_call": "0"
+    },
+    {
+      "body_a": "Link6",
+      "body_b": "Grasp_base",
+      "domain": "self",
+      "query_eligible": "False",
+      "explicit_fcl_pair_distance_call": "0"
+    },
+    {
+      "body_a": "Link6",
+      "body_b": "Link7",
+      "domain": "self",
+      "query_eligible": "False",
+      "explicit_fcl_pair_distance_call": "0"
+    },
+    {
+      "body_a": "Link6",
+      "body_b": "Link8",
+      "domain": "self",
+      "query_eligible": "False",
+      "explicit_fcl_pair_distance_call": "0"
+    },
+    {
+      "body_a": "Grasp_base",
+      "body_b": "Link7",
+      "domain": "self",
+      "query_eligible": "False",
+      "explicit_fcl_pair_distance_call": "0"
+    },
+    {
+      "body_a": "Grasp_base",
+      "body_b": "Link8",
+      "domain": "self",
+      "query_eligible": "False",
+      "explicit_fcl_pair_distance_call": "0"
+    },
+    {
+      "body_a": "Link7",
+      "body_b": "Link8",
+      "domain": "self",
+      "query_eligible": "False",
+      "explicit_fcl_pair_distance_call": "0"
+    },
+    {
+      "body_a": "base_link",
+      "body_b": "diagnostic_target",
+      "domain": "world",
+      "query_eligible": "True",
+      "explicit_fcl_pair_distance_call": "1"
+    },
+    {
+      "body_a": "base_link",
+      "body_b": "observed_support",
+      "domain": "world",
+      "query_eligible": "False",
+      "explicit_fcl_pair_distance_call": "0"
+    },
+    {
+      "body_a": "base_link",
+      "body_b": "carton_work_support",
+      "domain": "world",
+      "query_eligible": "True",
+      "explicit_fcl_pair_distance_call": "1"
+    },
+    {
+      "body_a": "Link1",
+      "body_b": "diagnostic_target",
+      "domain": "world",
+      "query_eligible": "True",
+      "explicit_fcl_pair_distance_call": "1"
+    },
+    {
+      "body_a": "Link1",
+      "body_b": "observed_support",
+      "domain": "world",
+      "query_eligible": "True",
+      "explicit_fcl_pair_distance_call": "1"
+    },
+    {
+      "body_a": "Link1",
+      "body_b": "carton_work_support",
+      "domain": "world",
+      "query_eligible": "True",
+      "explicit_fcl_pair_distance_call": "1"
+    },
+    {
+      "body_a": "Link2",
+      "body_b": "diagnostic_target",
+      "domain": "world",
+      "query_eligible": "True",
+      "explicit_fcl_pair_distance_call": "1"
+    },
+    {
+      "body_a": "Link2",
+      "body_b": "observed_support",
+      "domain": "world",
+      "query_eligible": "True",
+      "explicit_fcl_pair_distance_call": "1"
+    },
+    {
+      "body_a": "Link2",
+      "body_b": "carton_work_support",
+      "domain": "world",
+      "query_eligible": "True",
+      "explicit_fcl_pair_distance_call": "1"
+    },
+    {
+      "body_a": "Link3",
+      "body_b": "diagnostic_target",
+      "domain": "world",
+      "query_eligible": "True",
+      "explicit_fcl_pair_distance_call": "1"
+    },
+    {
+      "body_a": "Link3",
+      "body_b": "observed_support",
+      "domain": "world",
+      "query_eligible": "True",
+      "explicit_fcl_pair_distance_call": "1"
+    },
+    {
+      "body_a": "Link3",
+      "body_b": "carton_work_support",
+      "domain": "world",
+      "query_eligible": "True",
+      "explicit_fcl_pair_distance_call": "1"
+    },
+    {
+      "body_a": "Link4",
+      "body_b": "diagnostic_target",
+      "domain": "world",
+      "query_eligible": "True",
+      "explicit_fcl_pair_distance_call": "1"
+    },
+    {
+      "body_a": "Link4",
+      "body_b": "observed_support",
+      "domain": "world",
+      "query_eligible": "True",
+      "explicit_fcl_pair_distance_call": "1"
+    },
+    {
+      "body_a": "Link4",
+      "body_b": "carton_work_support",
+      "domain": "world",
+      "query_eligible": "True",
+      "explicit_fcl_pair_distance_call": "1"
+    },
+    {
+      "body_a": "Link5",
+      "body_b": "diagnostic_target",
+      "domain": "world",
+      "query_eligible": "True",
+      "explicit_fcl_pair_distance_call": "1"
+    },
+    {
+      "body_a": "Link5",
+      "body_b": "observed_support",
+      "domain": "world",
+      "query_eligible": "True",
+      "explicit_fcl_pair_distance_call": "1"
+    },
+    {
+      "body_a": "Link5",
+      "body_b": "carton_work_support",
+      "domain": "world",
+      "query_eligible": "True",
+      "explicit_fcl_pair_distance_call": "1"
+    },
+    {
+      "body_a": "Link6",
+      "body_b": "diagnostic_target",
+      "domain": "world",
+      "query_eligible": "True",
+      "explicit_fcl_pair_distance_call": "1"
+    },
+    {
+      "body_a": "Link6",
+      "body_b": "observed_support",
+      "domain": "world",
+      "query_eligible": "True",
+      "explicit_fcl_pair_distance_call": "1"
+    },
+    {
+      "body_a": "Link6",
+      "body_b": "carton_work_support",
+      "domain": "world",
+      "query_eligible": "True",
+      "explicit_fcl_pair_distance_call": "1"
+    },
+    {
+      "body_a": "Grasp_base",
+      "body_b": "diagnostic_target",
+      "domain": "world",
+      "query_eligible": "True",
+      "explicit_fcl_pair_distance_call": "1"
+    },
+    {
+      "body_a": "Grasp_base",
+      "body_b": "observed_support",
+      "domain": "world",
+      "query_eligible": "True",
+      "explicit_fcl_pair_distance_call": "1"
+    },
+    {
+      "body_a": "Grasp_base",
+      "body_b": "carton_work_support",
+      "domain": "world",
+      "query_eligible": "True",
+      "explicit_fcl_pair_distance_call": "1"
+    },
+    {
+      "body_a": "Link7",
+      "body_b": "diagnostic_target",
+      "domain": "world",
+      "query_eligible": "True",
+      "explicit_fcl_pair_distance_call": "1"
+    },
+    {
+      "body_a": "Link7",
+      "body_b": "observed_support",
+      "domain": "world",
+      "query_eligible": "True",
+      "explicit_fcl_pair_distance_call": "1"
+    },
+    {
+      "body_a": "Link7",
+      "body_b": "carton_work_support",
+      "domain": "world",
+      "query_eligible": "True",
+      "explicit_fcl_pair_distance_call": "1"
+    },
+    {
+      "body_a": "Link8",
+      "body_b": "diagnostic_target",
+      "domain": "world",
+      "query_eligible": "True",
+      "explicit_fcl_pair_distance_call": "1"
+    },
+    {
+      "body_a": "Link8",
+      "body_b": "observed_support",
+      "domain": "world",
+      "query_eligible": "True",
+      "explicit_fcl_pair_distance_call": "1"
+    },
+    {
+      "body_a": "Link8",
+      "body_b": "carton_work_support",
+      "domain": "world",
+      "query_eligible": "True",
+      "explicit_fcl_pair_distance_call": "1"
+    }
+  ],
+  "states": [
+    "source_actual",
+    "A_N",
+    "A_S",
+    "W_N",
+    "W_S",
+    "B_N",
+    "B_S"
+  ],
+  "explicit_distances_per_state": [
+    45,
+    45,
+    45,
+    45,
+    45,
+    45,
+    45
+  ]
+}

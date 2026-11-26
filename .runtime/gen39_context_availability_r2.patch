@@ -1,0 +1,68 @@
+--- src/alicia_flexible_grasp_supervisor/scripts/remote_grasp6d_node.py
++++ src/alicia_flexible_grasp_supervisor/scripts/remote_grasp6d_node.py
+@@ -4759,27 +4759,26 @@
+             return surface is not None
+ 
+     def _prepare_reached_box_registration(self, observation):
+-        """Qualify the reached source outside the phase/stream commit locks.
+-
+-        A context with empty inputs keeps the original measured route, while
+-        still making delayed qualification check its original source owner.
+-        Missing source context adds no model assumption or new hard gate.
++        """Capture a commit token, qualifying only a matching raw source.
++
++        An older, missing or differently owned cache does not establish that
++        this reached measurement was revoked. It supplies no box constraint;
++        the original measured path remains available if the captured state is
++        unchanged at commit. Only a matching raw source can qualify a model.
+         """
+         with self._stream_condition, self._geometry_state_guard():
+             raw_source = getattr(self, '_latest_raw_geometry_source', None)
+             lifecycle = self._multiview_lifecycle_token()
+-            if (raw_source is None
+-                    and observation is getattr(self, '_latest_target_observation', None)):
+-                return None
+-            context = dict(source=raw_source, observation=observation,
+-                lifecycle=raw_source['lifecycle'] if raw_source is not None else lifecycle,
+-                inputs={})
+-            if (raw_source is None or raw_source['observation'] is not observation
+-                    or raw_source['lifecycle'] != lifecycle
+-                    or observation is not getattr(self, '_latest_target_observation', None)):
+-                # A known replaced source is cancellation, not unavailability.
+-                # Keep the stale owner token so commit cannot fall back to ICP.
+-                return context
++            latest = getattr(self, '_latest_target_observation', None)
++            matched = (raw_source is not None
++                and raw_source['observation'] is observation
++                and raw_source['lifecycle'] == lifecycle
++                and latest is observation)
++            context = dict(source=raw_source, latest_observation=latest,
++                observation=observation, lifecycle=lifecycle,
++                raw_source_matched=matched, inputs={})
++        if not matched:
++            return context
+         model = self._raw_box_registration_model(raw_source['snapshot'],
+             raw_source['geometry'], raw_source['transform'], observation,
+             camera_intrinsics=raw_source['intrinsics'])
+@@ -4788,14 +4787,16 @@
+         return context
+ 
+     def _reached_box_registration_current(self, observation, context):
+-        """Called before phase advance under the existing commit locks."""
++        """Check captured state, not an inference from initial cache absence."""
+         return (context['observation'] is observation
+-            and context['source'] is not None
+-            and context['source']['observation'] is observation
+             and context['source'] is getattr(self, '_latest_raw_geometry_source', None)
+-            and observation is getattr(self, '_latest_target_observation', None)
++            and context['latest_observation'] is getattr(self, '_latest_target_observation', None)
+             and context['lifecycle'] == self._multiview_lifecycle_token()
+-            and observation.identity == self._current_stream_target_identity())
++            and observation.identity == self._current_stream_target_identity()
++            and (not context['raw_source_matched'] or (
++                context['source'] is not None
++                and context['source']['observation'] is observation
++                and context['source']['lifecycle'] == context['lifecycle'])))
+ 
+     def near_field_state_cb(self, msg):
+         """Reset candidate evidence only at the explicit near-field boundary."""

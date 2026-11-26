@@ -1,0 +1,1125 @@
+{
+  "data": {
+    "geometry": {
+      "model_sha256": "c2e4f6d7c16eb34306a412a0b2a035a842cf6f5157fb15730e1181d07724007c",
+      "scene_contract_sha256": "bc73d823248d5f0edf23d71af8d9b2578e05cd4ecdd0ca6d7b9e5f85ef35bf0a",
+      "source_mjcf_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+      "mujoco": "3.2.3",
+      "fcl": "0.6.1",
+      "fcl_backend": "native FCL BVHModel OBBRSS double triangle surfaces and analytic Box; no PlanningScene/ROS",
+      "compiled_geometry_stream_sha256": "f96192f243790d9b79f443674ef914513b2fe6b5534ace79e0d4be37a9a16270",
+      "immutable_fixture": true,
+      "inner_face_abs_m": 2.0,
+      "furthest_robot_reach_upper_m": 0.945951337618239,
+      "min_outer_wall_gap_lower_m": 1.0540486623817609,
+      "all_fixed_wall_envelope": "PASS under full model position ranges even independent slider signs",
+      "internal_collision_free_full_travel": "BLOCKED",
+      "certified_stop_overshoot_envelope": "BLOCKED",
+      "seed": 606,
+      "witness_zero_based_index": 0,
+      "states": {
+        "reference": {
+          "q8": [
+            -1.8258121106653962,
+            0.3390097541227267,
+            -0.11351457830353745,
+            -0.010737865515199488,
+            -0.3712233506683252,
+            -0.006135923151542565,
+            -0.025,
+            0.025
+          ],
+          "checked_pairs": 85,
+          "hits": 0,
+          "colliding_pairs": [],
+          "min_unsigned_fcl_distance_m": 0.10490000077442663,
+          "closest_pair": [
+            "Link1",
+            "fixed_base_mount_geom"
+          ]
+        },
+        "source_actual_geometry_only": {
+          "q8": [
+            -1.825812095499217,
+            0.3349661807422812,
+            -0.11920352649293574,
+            -0.010730818460017506,
+            -0.37276890309543714,
+            -0.006152439222218725,
+            -0.02499954624715729,
+            0.02500044422391421
+          ],
+          "checked_pairs": 85,
+          "hits": 0,
+          "colliding_pairs": [],
+          "min_unsigned_fcl_distance_m": 0.10490000077442659,
+          "closest_pair": [
+            "Link1",
+            "fixed_base_mount_geom"
+          ]
+        },
+        "counterexample": {
+          "q8": [
+            1.1851104203162968,
+            0.7269365870671718,
+            -0.42300768432077457,
+            -0.40160176022596694,
+            -1.273768955140922,
+            -2.860517167042528,
+            -0.0083350179951114,
+            0.0083350179951114
+          ],
+          "checked_pairs": 85,
+          "hits": 6,
+          "colliding_pairs": [
+            [
+              "base_link",
+              "Grasp_base"
+            ],
+            [
+              "base_link",
+              "Link7"
+            ],
+            [
+              "Link1",
+              "Grasp_base"
+            ],
+            [
+              "Link1",
+              "Link7"
+            ],
+            [
+              "Link1",
+              "Link8"
+            ],
+            [
+              "Link2",
+              "Grasp_base"
+            ]
+          ],
+          "min_unsigned_fcl_distance_m": 0.0,
+          "closest_pair": [
+            "base_link",
+            "Grasp_base"
+          ]
+        }
+      },
+      "attempted_joint_path_executions": 0,
+      "mujoCo_integration_steps": 0,
+      "actuator_target_writes": 0,
+      "simulation_time": 0.0,
+      "control_dispatches": 0,
+      "physical_trials": 0,
+      "ros_connections": 0
+    },
+    "reach": [
+      {
+        "geom": "base_link",
+        "chain_origin_offsets_m": "0.0",
+        "max_slide_m": "0.0",
+        "geom_origin_m": "0.045434665317630206",
+        "furthest_vertex_m": "0.11542612771480208",
+        "reach_upper_m": "0.16086079303243228",
+        "boundary_gap_lower_m": "1.8391392069675678"
+      },
+      {
+        "geom": "Link1",
+        "chain_origin_offsets_m": "0.1295",
+        "max_slide_m": "0.0",
+        "geom_origin_m": "0.008747467897241939",
+        "furthest_vertex_m": "0.07128252863692752",
+        "reach_upper_m": "0.20952999653416945",
+        "boundary_gap_lower_m": "1.7904700034658305"
+      },
+      {
+        "geom": "Link2",
+        "chain_origin_offsets_m": "0.1723700291579094",
+        "max_slide_m": "0.0",
+        "geom_origin_m": "0.16610552224771385",
+        "furthest_vertex_m": "0.17795601409543793",
+        "reach_upper_m": "0.5164315655010612",
+        "boundary_gap_lower_m": "1.4835684344989388"
+      },
+      {
+        "geom": "Link3",
+        "chain_origin_offsets_m": "0.3971780969935634",
+        "max_slide_m": "0.0",
+        "geom_origin_m": "0.061988623711955744",
+        "furthest_vertex_m": "0.07525143143993403",
+        "reach_upper_m": "0.5344181521454532",
+        "boundary_gap_lower_m": "1.4655818478545468"
+      },
+      {
+        "geom": "Link4",
+        "chain_origin_offsets_m": "0.495800873774589",
+        "max_slide_m": "0.0",
+        "geom_origin_m": "0.0799920880020835",
+        "furthest_vertex_m": "0.08015187164752215",
+        "reach_upper_m": "0.6559448334241946",
+        "boundary_gap_lower_m": "1.3440551665758054"
+      },
+      {
+        "geom": "Link5",
+        "chain_origin_offsets_m": "0.6185509654242493",
+        "max_slide_m": "0.0",
+        "geom_origin_m": "0.03650717841716297",
+        "furthest_vertex_m": "0.05500487587441506",
+        "reach_upper_m": "0.7100630197158273",
+        "boundary_gap_lower_m": "1.2899369802841727"
+      },
+      {
+        "geom": "Link6",
+        "chain_origin_offsets_m": "0.6759812274818091",
+        "max_slide_m": "0.0",
+        "geom_origin_m": "0.0015304549316230605",
+        "furthest_vertex_m": "0.010075559872283903",
+        "reach_upper_m": "0.6875872422857161",
+        "boundary_gap_lower_m": "1.312412757714284"
+      },
+      {
+        "geom": "Grasp_base",
+        "chain_origin_offsets_m": "0.6759812274818091",
+        "max_slide_m": "0.0",
+        "geom_origin_m": "0.03968412871910689",
+        "furthest_vertex_m": "0.09357128252653824",
+        "reach_upper_m": "0.8092366387274542",
+        "boundary_gap_lower_m": "1.1907633612725457"
+      },
+      {
+        "geom": "Link7",
+        "chain_origin_offsets_m": "0.8071623404668726",
+        "max_slide_m": "0.05",
+        "geom_origin_m": "0.04421859651168438",
+        "furthest_vertex_m": "0.044570400639682026",
+        "reach_upper_m": "0.945951337618239",
+        "boundary_gap_lower_m": "1.0540486623817609"
+      },
+      {
+        "geom": "Link8",
+        "chain_origin_offsets_m": "0.8071623252207745",
+        "max_slide_m": "0.05",
+        "geom_origin_m": "0.04421859651168496",
+        "furthest_vertex_m": "0.044570400639682026",
+        "reach_upper_m": "0.9459513223721414",
+        "boundary_gap_lower_m": "1.0540486776278586"
+      }
+    ],
+    "static_path": [
+      {
+        "fraction": "0.0",
+        "q8_json": "[-1.8258121106653962, 0.3390097541227267, -0.11351457830353745, -0.010737865515199488, -0.3712233506683252, -0.006135923151542565, -0.025, 0.025]",
+        "n_disallowed_contact_records": "0",
+        "geom1": "",
+        "geom2": "",
+        "signed_contact_m": "",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.01",
+        "q8_json": "[-1.7957028853555792, 0.3428890224521712, -0.11660950936370981, -0.014646504462307162, -0.38024880671305117, -0.03467973559045242, -0.024833350179951114, 0.024833350179951114]",
+        "n_disallowed_contact_records": "0",
+        "geom1": "",
+        "geom2": "",
+        "signed_contact_m": "",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.02",
+        "q8_json": "[-1.7655936600457625, 0.34676829078161564, -0.11970444042388219, -0.01855514340941484, -0.3892742627577771, -0.06322354802936227, -0.02466670035990223, 0.02466670035990223]",
+        "n_disallowed_contact_records": "0",
+        "geom1": "",
+        "geom2": "",
+        "signed_contact_m": "",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.03",
+        "q8_json": "[-1.7354844347359453, 0.35064755911106005, -0.12279937148405455, -0.02246378235652251, -0.39829971880250303, -0.09176736046827212, -0.02450005053985334, 0.02450005053985334]",
+        "n_disallowed_contact_records": "0",
+        "geom1": "",
+        "geom2": "",
+        "signed_contact_m": "",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.04",
+        "q8_json": "[-1.7053752094261283, 0.3545268274405045, -0.12589430254422693, -0.026372421303630184, -0.407325174847229, -0.12031117290718198, -0.024333400719804457, 0.024333400719804457]",
+        "n_disallowed_contact_records": "0",
+        "geom1": "",
+        "geom2": "",
+        "signed_contact_m": "",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.05",
+        "q8_json": "[-1.6752659841163116, 0.358406095769949, -0.1289892336043993, -0.03028106025073786, -0.416350630891955, -0.14885498534609184, -0.02416675089975557, 0.02416675089975557]",
+        "n_disallowed_contact_records": "0",
+        "geom1": "",
+        "geom2": "",
+        "signed_contact_m": "",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.06",
+        "q8_json": "[-1.6451567588064946, 0.36228536409939344, -0.13208416466457168, -0.034189699197845536, -0.425376086936681, -0.17739879778500167, -0.024000101079706685, 0.024000101079706685]",
+        "n_disallowed_contact_records": "0",
+        "geom1": "",
+        "geom2": "",
+        "signed_contact_m": "",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.07",
+        "q8_json": "[-1.6150475334966774, 0.36616463242883784, -0.13517909572474404, -0.03809833814495321, -0.434401542981407, -0.20594261022391158, -0.023833451259657797, 0.023833451259657797]",
+        "n_disallowed_contact_records": "0",
+        "geom1": "",
+        "geom2": "",
+        "signed_contact_m": "",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.08",
+        "q8_json": "[-1.5849383081868609, 0.3700439007582823, -0.13827402678491643, -0.04200697709206089, -0.4434269990261329, -0.2344864226628214, -0.023666801439608916, 0.023666801439608916]",
+        "n_disallowed_contact_records": "0",
+        "geom1": "",
+        "geom2": "",
+        "signed_contact_m": "",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.09",
+        "q8_json": "[-1.554829082877044, 0.37392316908772677, -0.1413689578450888, -0.045915616039168564, -0.4524524550708589, -0.26303023510173124, -0.02350015161956003, 0.02350015161956003]",
+        "n_disallowed_contact_records": "0",
+        "geom1": "",
+        "geom2": "",
+        "signed_contact_m": "",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.1",
+        "q8_json": "[-1.5247198575672267, 0.37780243741717123, -0.14446388890526118, -0.04982425498627623, -0.4614779111155849, -0.29157404754064115, -0.023333501799511144, 0.023333501799511144]",
+        "n_disallowed_contact_records": "0",
+        "geom1": "",
+        "geom2": "",
+        "signed_contact_m": "",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.11",
+        "q8_json": "[-1.49461063225741, 0.3816817057466157, -0.14755881996543355, -0.05373289393338391, -0.4705033671603108, -0.320117859979551, -0.023166851979462257, 0.023166851979462257]",
+        "n_disallowed_contact_records": "0",
+        "geom1": "",
+        "geom2": "",
+        "signed_contact_m": "",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.12",
+        "q8_json": "[-1.464501406947593, 0.38556097407606016, -0.1506537510256059, -0.057641532880491585, -0.47952882320503676, -0.3486616724184608, -0.02300020215941337, 0.02300020215941337]",
+        "n_disallowed_contact_records": "0",
+        "geom1": "",
+        "geom2": "",
+        "signed_contact_m": "",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.13",
+        "q8_json": "[-1.434392181637776, 0.38944024240550457, -0.15374868208577827, -0.061550171827599254, -0.4885542792497628, -0.3772054848573707, -0.022833552339364484, 0.022833552339364484]",
+        "n_disallowed_contact_records": "0",
+        "geom1": "",
+        "geom2": "",
+        "signed_contact_m": "",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.14",
+        "q8_json": "[-1.4042829563279593, 0.39331951073494903, -0.15684361314595063, -0.06545881077470694, -0.49757973529448873, -0.40574929729628056, -0.022666902519315597, 0.022666902519315597]",
+        "n_disallowed_contact_records": "0",
+        "geom1": "",
+        "geom2": "",
+        "signed_contact_m": "",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.15",
+        "q8_json": "[-1.374173731018142, 0.3971987790643935, -0.15993854420612302, -0.0693674497218146, -0.5066051913392147, -0.43429310973519036, -0.022500252699266712, 0.022500252699266712]",
+        "n_disallowed_contact_records": "0",
+        "geom1": "",
+        "geom2": "",
+        "signed_contact_m": "",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.16",
+        "q8_json": "[-1.3440645057083251, 0.4010780473938379, -0.16303347526629539, -0.07327608866892228, -0.5156306473839407, -0.4628369221741002, -0.022333602879217825, 0.022333602879217825]",
+        "n_disallowed_contact_records": "0",
+        "geom1": "",
+        "geom2": "",
+        "signed_contact_m": "",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.17",
+        "q8_json": "[-1.3139552803985084, 0.40495731572328236, -0.16612840632646775, -0.07718472761602996, -0.5246561034286666, -0.49138073461301013, -0.02216695305916894, 0.02216695305916894]",
+        "n_disallowed_contact_records": "0",
+        "geom1": "",
+        "geom2": "",
+        "signed_contact_m": "",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.18",
+        "q8_json": "[-1.2838460550886914, 0.4088365840527268, -0.16922333738664014, -0.08109336656313763, -0.5336815594733926, -0.5199245470519199, -0.022000303239120056, 0.022000303239120056]",
+        "n_disallowed_contact_records": "0",
+        "geom1": "",
+        "geom2": "",
+        "signed_contact_m": "",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.19",
+        "q8_json": "[-1.2537368297788745, 0.4127158523821713, -0.1723182684468125, -0.08500200551024531, -0.5427070155181186, -0.5484683594908298, -0.02183365341907117, 0.02183365341907117]",
+        "n_disallowed_contact_records": "0",
+        "geom1": "",
+        "geom2": "",
+        "signed_contact_m": "",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.2",
+        "q8_json": "[-1.2236276044690577, 0.41659512071161575, -0.1754131995069849, -0.08891064445735297, -0.5517324715628446, -0.5770121719297397, -0.021667003599022284, 0.021667003599022284]",
+        "n_disallowed_contact_records": "0",
+        "geom1": "",
+        "geom2": "",
+        "signed_contact_m": "",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.21",
+        "q8_json": "[-1.1935183791592407, 0.42047438904106016, -0.17850813056715725, -0.09281928340446065, -0.5607579276075705, -0.6055559843686495, -0.021500353778973396, 0.021500353778973396]",
+        "n_disallowed_contact_records": "0",
+        "geom1": "",
+        "geom2": "",
+        "signed_contact_m": "",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.22",
+        "q8_json": "[-1.1634091538494236, 0.4243536573705047, -0.18160306162732964, -0.09672792235156832, -0.5697833836522965, -0.6340997968075593, -0.02133370395892451, 0.02133370395892451]",
+        "n_disallowed_contact_records": "0",
+        "geom1": "",
+        "geom2": "",
+        "signed_contact_m": "",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.23",
+        "q8_json": "[-1.1332999285396068, 0.4282329256999491, -0.18469799268750198, -0.100636561298676, -0.5788088396970225, -0.6626436092464693, -0.021167054138875624, 0.021167054138875624]",
+        "n_disallowed_contact_records": "0",
+        "geom1": "",
+        "geom2": "",
+        "signed_contact_m": "",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.24",
+        "q8_json": "[-1.1031907032297898, 0.43211219402939355, -0.18779292374767437, -0.10454520024578368, -0.5878342957417484, -0.691187421685379, -0.02100040431882674, 0.02100040431882674]",
+        "n_disallowed_contact_records": "0",
+        "geom1": "",
+        "geom2": "",
+        "signed_contact_m": "",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.25",
+        "q8_json": "[-1.073081477919973, 0.43599146235883796, -0.19088785480784673, -0.10845383919289135, -0.5968597517864744, -0.719731234124289, -0.020833754498777852, 0.020833754498777852]",
+        "n_disallowed_contact_records": "0",
+        "geom1": "",
+        "geom2": "",
+        "signed_contact_m": "",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.26",
+        "q8_json": "[-1.0429722526101561, 0.4398707306882824, -0.1939827858680191, -0.11236247813999903, -0.6058852078312004, -0.7482750465631988, -0.020667104678728964, 0.020667104678728964]",
+        "n_disallowed_contact_records": "0",
+        "geom1": "",
+        "geom2": "",
+        "signed_contact_m": "",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.27",
+        "q8_json": "[-1.012863027300339, 0.44374999901772694, -0.19707771692819148, -0.11627111708710672, -0.6149106638759263, -0.7768188590021087, -0.020500454858680076, 0.020500454858680076]",
+        "n_disallowed_contact_records": "0",
+        "geom1": "",
+        "geom2": "",
+        "signed_contact_m": "",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.28",
+        "q8_json": "[-0.9827538019905221, 0.44762926734717134, -0.20017264798836384, -0.1201797560342144, -0.6239361199206523, -0.8053626714410186, -0.020333805038631192, 0.020333805038631192]",
+        "n_disallowed_contact_records": "0",
+        "geom1": "",
+        "geom2": "",
+        "signed_contact_m": "",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.29",
+        "q8_json": "[-0.9526445766807052, 0.45150853567661575, -0.2032675790485362, -0.12408839498132204, -0.6329615759653782, -0.8339064838799283, -0.020167155218582304, 0.020167155218582304]",
+        "n_disallowed_contact_records": "0",
+        "geom1": "",
+        "geom2": "",
+        "signed_contact_m": "",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.3",
+        "q8_json": "[-0.9225353513708883, 0.4553878040060602, -0.20636251010870857, -0.12799703392842973, -0.6419870320101042, -0.8624502963188382, -0.020000505398533416, 0.020000505398533416]",
+        "n_disallowed_contact_records": "0",
+        "geom1": "",
+        "geom2": "",
+        "signed_contact_m": "",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.31",
+        "q8_json": "[-0.8924261260610712, 0.4592670723355047, -0.20945744116888096, -0.1319056728755374, -0.6510124880548301, -0.890994108757748, -0.019833855578484532, 0.019833855578484532]",
+        "n_disallowed_contact_records": "0",
+        "geom1": "",
+        "geom2": "",
+        "signed_contact_m": "",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.32",
+        "q8_json": "[-0.8623169007512543, 0.4631463406649491, -0.21255237222905332, -0.13581431182264508, -0.6600379440995561, -0.9195379211966579, -0.019667205758435644, 0.019667205758435644]",
+        "n_disallowed_contact_records": "0",
+        "geom1": "",
+        "geom2": "",
+        "signed_contact_m": "",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.33",
+        "q8_json": "[-0.8322076754414374, 0.4670256089943936, -0.2156473032892257, -0.13972295076975275, -0.6690634001442821, -0.9480817336355678, -0.01950055593838676, 0.01950055593838676]",
+        "n_disallowed_contact_records": "0",
+        "geom1": "",
+        "geom2": "",
+        "signed_contact_m": "",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.34",
+        "q8_json": "[-0.8020984501316205, 0.470904877323838, -0.2187422343493981, -0.1436315897168604, -0.678088856189008, -0.9766255460744777, -0.019333906118337872, 0.019333906118337872]",
+        "n_disallowed_contact_records": "0",
+        "geom1": "",
+        "geom2": "",
+        "signed_contact_m": "",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.35000000000000003",
+        "q8_json": "[-0.7719892248218034, 0.4747841456532825, -0.22183716540957044, -0.1475402286639681, -0.6871143122337341, -1.0051693585133876, -0.019167256298288988, 0.019167256298288988]",
+        "n_disallowed_contact_records": "0",
+        "geom1": "",
+        "geom2": "",
+        "signed_contact_m": "",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.36",
+        "q8_json": "[-0.7418799995119867, 0.47866341398272694, -0.2249320964697428, -0.15144886761107576, -0.69613976827846, -1.0337131709522973, -0.019000606478240104, 0.019000606478240104]",
+        "n_disallowed_contact_records": "0",
+        "geom1": "",
+        "geom2": "",
+        "signed_contact_m": "",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.37",
+        "q8_json": "[-0.7117707742021698, 0.48254268231217146, -0.22802702752991516, -0.15535750655818345, -0.705165224323186, -1.062256983391207, -0.01883395665819122, 0.01883395665819122]",
+        "n_disallowed_contact_records": "0",
+        "geom1": "",
+        "geom2": "",
+        "signed_contact_m": "",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.38",
+        "q8_json": "[-0.681661548892353, 0.4864219506416158, -0.23112195859008755, -0.1592661455052911, -0.7141906803679119, -1.0908007958301171, -0.01866730683814233, 0.01866730683814233]",
+        "n_disallowed_contact_records": "1",
+        "geom1": "base_link",
+        "geom2": "Grasp_base",
+        "signed_contact_m": "-0.0010088005678994705",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.39",
+        "q8_json": "[-0.6515523235825358, 0.49030121897106027, -0.23421688965025994, -0.1631747844523988, -0.7232161364126379, -1.1193446082690268, -0.018500657018093447, 0.018500657018093447]",
+        "n_disallowed_contact_records": "2",
+        "geom1": "base_link",
+        "geom2": "Grasp_base",
+        "signed_contact_m": "-0.0025866734963736404",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.4",
+        "q8_json": "[-0.6214430982727189, 0.49418048730050473, -0.2373118207104323, -0.16708342339950646, -0.732241592457364, -1.147888420707937, -0.01833400719804456, 0.01833400719804456]",
+        "n_disallowed_contact_records": "2",
+        "geom1": "Link1",
+        "geom2": "Grasp_base",
+        "signed_contact_m": "-0.004907914612775487",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.41000000000000003",
+        "q8_json": "[-0.5913338729629021, 0.4980597556299492, -0.24040675177060467, -0.17099206234661415, -0.7412670485020898, -1.1764322331468466, -0.01816735737799567, 0.01816735737799567]",
+        "n_disallowed_contact_records": "2",
+        "geom1": "Link1",
+        "geom2": "Grasp_base",
+        "signed_contact_m": "-0.007383868452577924",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.42",
+        "q8_json": "[-0.5612246476530851, 0.5019390239593936, -0.24350168283077706, -0.17490070129372182, -0.7502925045468158, -1.2049760455857563, -0.01800070755794679, 0.01800070755794679]",
+        "n_disallowed_contact_records": "2",
+        "geom1": "Link1",
+        "geom2": "Grasp_base",
+        "signed_contact_m": "-0.009654456047486944",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.43",
+        "q8_json": "[-0.5311154223432683, 0.5058182922888381, -0.24659661389094942, -0.1788093402408295, -0.7593179605915418, -1.2335198580246662, -0.017834057737897903, 0.017834057737897903]",
+        "n_disallowed_contact_records": "2",
+        "geom1": "Link1",
+        "geom2": "Grasp_base",
+        "signed_contact_m": "-0.011846708874714111",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.44",
+        "q8_json": "[-0.5010061970334514, 0.5096975606182825, -0.24969154495112178, -0.18271797918793717, -0.7683434166362678, -1.2620636704635761, -0.01766740791784902, 0.01766740791784902]",
+        "n_disallowed_contact_records": "2",
+        "geom1": "Link1",
+        "geom2": "Grasp_base",
+        "signed_contact_m": "-0.014003032389327702",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.45",
+        "q8_json": "[-0.4708969717236344, 0.513576828947727, -0.25278647601129417, -0.18662661813504483, -0.7773688726809937, -1.290607482902486, -0.01750075809780013, 0.01750075809780013]",
+        "n_disallowed_contact_records": "2",
+        "geom1": "Link1",
+        "geom2": "Grasp_base",
+        "signed_contact_m": "-0.015393882947372255",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.46",
+        "q8_json": "[-0.44078774641381746, 0.5174560972771715, -0.2558814070714665, -0.19053525708215252, -0.7863943287257197, -1.319151295341396, -0.017334108277751246, 0.017334108277751246]",
+        "n_disallowed_contact_records": "2",
+        "geom1": "Link1",
+        "geom2": "Grasp_base",
+        "signed_contact_m": "-0.017285689886979122",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.47000000000000003",
+        "q8_json": "[-0.4106785211040005, 0.521335365606616, -0.2589763381316389, -0.19444389602926018, -0.7954197847704457, -1.3476951077803057, -0.01716745845770236, 0.01716745845770236]",
+        "n_disallowed_contact_records": "2",
+        "geom1": "Link1",
+        "geom2": "Grasp_base",
+        "signed_contact_m": "-0.0186986180315266",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.48",
+        "q8_json": "[-0.38056929579418364, 0.5252146339360604, -0.26207126919181123, -0.19835253497636787, -0.8044452408151715, -1.3762389202192156, -0.01700080863765347, 0.01700080863765347]",
+        "n_disallowed_contact_records": "2",
+        "geom1": "Link1",
+        "geom2": "Grasp_base",
+        "signed_contact_m": "-0.02061016900587463",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.49",
+        "q8_json": "[-0.35046007048436656, 0.5290939022655048, -0.2651662002519836, -0.20226117392347553, -0.8134706968598976, -1.4047827326581255, -0.016834158817604587, 0.016834158817604587]",
+        "n_disallowed_contact_records": "2",
+        "geom1": "Link1",
+        "geom2": "Grasp_base",
+        "signed_contact_m": "-0.021565519272011932",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.5",
+        "q8_json": "[-0.3203508451745497, 0.5329731705949492, -0.268261131312156, -0.20616981287058322, -0.8224961529046235, -1.4333265450970354, -0.016667508997555702, 0.016667508997555702]",
+        "n_disallowed_contact_records": "2",
+        "geom1": "Link1",
+        "geom2": "Grasp_base",
+        "signed_contact_m": "-0.023438271002512834",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.51",
+        "q8_json": "[-0.29024161986473285, 0.5368524389243937, -0.2713560623723284, -0.2100784518176909, -0.8315216089493495, -1.461870357535945, -0.016500859177506814, 0.016500859177506814]",
+        "n_disallowed_contact_records": "2",
+        "geom1": "Link1",
+        "geom2": "Grasp_base",
+        "signed_contact_m": "-0.023198410342473004",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.52",
+        "q8_json": "[-0.26013239455491577, 0.5407317072538382, -0.2744509934325008, -0.21398709076479858, -0.8405470649940755, -1.490414169974855, -0.016334209357457927, 0.016334209357457927]",
+        "n_disallowed_contact_records": "2",
+        "geom1": "Link1",
+        "geom2": "Grasp_base",
+        "signed_contact_m": "-0.02350618999147373",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.53",
+        "q8_json": "[-0.2300231692450989, 0.5446109755832826, -0.2775459244926731, -0.21789572971190624, -0.8495725210388014, -1.518957982413765, -0.016167559537409042, 0.016167559537409042]",
+        "n_disallowed_contact_records": "3",
+        "geom1": "Link1",
+        "geom2": "Grasp_base",
+        "signed_contact_m": "-0.02502571856982507",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.54",
+        "q8_json": "[-0.19991394393528183, 0.548490243912727, -0.2806408555528455, -0.22180436865901393, -0.8585979770835275, -1.5475017948526748, -0.016000909717360158, 0.016000909717360158]",
+        "n_disallowed_contact_records": "3",
+        "geom1": "Link1",
+        "geom2": "Grasp_base",
+        "signed_contact_m": "-0.023584635662627744",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.55",
+        "q8_json": "[-0.16980471862546498, 0.5523695122421716, -0.28373578661301785, -0.22571300760612162, -0.8676234331282535, -1.5760456072915845, -0.01583425989731127, 0.01583425989731127]",
+        "n_disallowed_contact_records": "3",
+        "geom1": "Link1",
+        "geom2": "Grasp_base",
+        "signed_contact_m": "-0.024318616517608083",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.56",
+        "q8_json": "[-0.139695493315648, 0.556248780571616, -0.28683071767319024, -0.22962164655322928, -0.8766488891729793, -1.6045894197304946, -0.015667610077262382, 0.015667610077262382]",
+        "n_disallowed_contact_records": "3",
+        "geom1": "Link1",
+        "geom2": "Grasp_base",
+        "signed_contact_m": "-0.024903780622151567",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.5700000000000001",
+        "q8_json": "[-0.10958626800583104, 0.5601280489010604, -0.28992564873336263, -0.23353028550033697, -0.8856743452177054, -1.6331332321694043, -0.015500960257213498, 0.015500960257213498]",
+        "n_disallowed_contact_records": "3",
+        "geom1": "Link1",
+        "geom2": "Grasp_base",
+        "signed_contact_m": "-0.025981103383041312",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.58",
+        "q8_json": "[-0.07947704269601441, 0.5640073172305049, -0.29302057979353496, -0.23743892444744458, -0.8946998012624312, -1.661677044608314, -0.015334310437164614, 0.015334310437164614]",
+        "n_disallowed_contact_records": "3",
+        "geom1": "Link1",
+        "geom2": "Grasp_base",
+        "signed_contact_m": "-0.026511498867547636",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.59",
+        "q8_json": "[-0.04936781738619733, 0.5678865855599493, -0.29611551085370735, -0.2413475633945523, -0.9037252573071572, -1.690220857047224, -0.015167660617115728, 0.015167660617115728]",
+        "n_disallowed_contact_records": "3",
+        "geom1": "Link1",
+        "geom2": "Grasp_base",
+        "signed_contact_m": "-0.02486233332205052",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.6",
+        "q8_json": "[-0.019258592076380476, 0.5717658538893937, -0.2992104419138797, -0.24525620234165996, -0.9127507133518832, -1.7187646694861336, -0.015001010797066842, 0.015001010797066842]",
+        "n_disallowed_contact_records": "3",
+        "geom1": "Link1",
+        "geom2": "Grasp_base",
+        "signed_contact_m": "-0.0250716363458555",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.61",
+        "q8_json": "[0.01085063323343649, 0.5756451222188382, -0.3023053729740521, -0.24916484128876765, -0.9217761693966091, -1.7473084819250437, -0.014834360977017956, 0.014834360977017956]",
+        "n_disallowed_contact_records": "3",
+        "geom1": "Link1",
+        "geom2": "Grasp_base",
+        "signed_contact_m": "-0.025474170419074897",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.62",
+        "q8_json": "[0.04095985854325346, 0.5795243905482828, -0.30540030403422447, -0.25307348023587534, -0.9308016254413352, -1.7758522943639534, -0.01466771115696907, 0.01466771115696907]",
+        "n_disallowed_contact_records": "3",
+        "geom1": "Link1",
+        "geom2": "Grasp_base",
+        "signed_contact_m": "-0.02552761896797587",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.63",
+        "q8_json": "[0.07106908385307031, 0.583403658877727, -0.30849523509439686, -0.25698211918298297, -0.9398270814860611, -1.8043961068028636, -0.014501061336920182, 0.014501061336920182]",
+        "n_disallowed_contact_records": "3",
+        "geom1": "Link1",
+        "geom2": "Grasp_base",
+        "signed_contact_m": "-0.025921469055619734",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.64",
+        "q8_json": "[0.10117830916288739, 0.5872829272071716, -0.31159016615456925, -0.26089075813009066, -0.9488525375307871, -1.8329399192417732, -0.014334411516871294, 0.014334411516871294]",
+        "n_disallowed_contact_records": "3",
+        "geom1": "Link1",
+        "geom2": "Grasp_base",
+        "signed_contact_m": "-0.02636034785822222",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.65",
+        "q8_json": "[0.13128753447270425, 0.591162195536616, -0.3146850972147416, -0.26479939707719835, -0.9578779935755131, -1.8614837316806832, -0.01416776169682241, 0.01416776169682241]",
+        "n_disallowed_contact_records": "3",
+        "geom1": "Link1",
+        "geom2": "Grasp_base",
+        "signed_contact_m": "-0.02684321181194168",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.66",
+        "q8_json": "[0.16139675978252122, 0.5950414638660605, -0.317780028274914, -0.268708036024306, -0.966903449620239, -1.890027544119593, -0.014001111876773522, 0.014001111876773522]",
+        "n_disallowed_contact_records": "3",
+        "geom1": "Link1",
+        "geom2": "Grasp_base",
+        "signed_contact_m": "-0.026924045182624555",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.67",
+        "q8_json": "[0.19150598509233818, 0.5989207321955049, -0.32087495933508636, -0.2726166749714137, -0.975928905664965, -1.918571356558503, -0.013834462056724638, 0.013834462056724638]",
+        "n_disallowed_contact_records": "3",
+        "geom1": "Link1",
+        "geom2": "Grasp_base",
+        "signed_contact_m": "-0.027691409793119626",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.68",
+        "q8_json": "[0.22161521040215515, 0.6028000005249494, -0.32396989039525875, -0.27652531391852136, -0.984954361709691, -1.9471151689974129, -0.01366781223667575, 0.01366781223667575]",
+        "n_disallowed_contact_records": "3",
+        "geom1": "Link1",
+        "geom2": "Grasp_base",
+        "signed_contact_m": "-0.02836904588609302",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.6900000000000001",
+        "q8_json": "[0.2517244357119721, 0.6066792688543938, -0.32706482145543103, -0.28043395286562905, -0.993979817754417, -1.9756589814363228, -0.013501162416626866, 0.013501162416626866]",
+        "n_disallowed_contact_records": "3",
+        "geom1": "Link1",
+        "geom2": "Grasp_base",
+        "signed_contact_m": "-0.028196407709394935",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.7000000000000001",
+        "q8_json": "[0.2818336610217891, 0.6105585371838382, -0.3301597525156034, -0.2843425918127367, -1.003005273799143, -2.0042027938752325, -0.01333451259657798, 0.01333451259657798]",
+        "n_disallowed_contact_records": "4",
+        "geom1": "Link1",
+        "geom2": "Grasp_base",
+        "signed_contact_m": "-0.02981475829026809",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.71",
+        "q8_json": "[0.3119428863316057, 0.6144378055132828, -0.33325468357577576, -0.2882512307598444, -1.0120307298438689, -2.0327466063141424, -0.013167862776529093, 0.013167862776529093]",
+        "n_disallowed_contact_records": "4",
+        "geom1": "Link1",
+        "geom2": "Grasp_base",
+        "signed_contact_m": "-0.029614540858974855",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.72",
+        "q8_json": "[0.3420521116414227, 0.6183170738427272, -0.33634961463594815, -0.29215986970695207, -1.021056185888595, -2.0612904187530523, -0.013001212956480209, 0.013001212956480209]",
+        "n_disallowed_contact_records": "4",
+        "geom1": "Link1",
+        "geom2": "Grasp_base",
+        "signed_contact_m": "-0.030953247917402428",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.73",
+        "q8_json": "[0.3721613369512396, 0.6221963421721717, -0.33944454569612054, -0.2960685086540597, -1.0300816419333207, -2.0898342311919618, -0.012834563136431321, 0.012834563136431321]",
+        "n_disallowed_contact_records": "5",
+        "geom1": "Link1",
+        "geom2": "Grasp_base",
+        "signed_contact_m": "-0.03032242002499105",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.74",
+        "q8_json": "[0.4022705622610566, 0.6260756105016161, -0.3425394767562929, -0.2999771476011674, -1.0391070979780468, -2.1183780436308717, -0.012667913316382437, 0.012667913316382437]",
+        "n_disallowed_contact_records": "5",
+        "geom1": "Link1",
+        "geom2": "Grasp_base",
+        "signed_contact_m": "-0.03103633551149449",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.75",
+        "q8_json": "[0.43237978757087353, 0.6299548788310605, -0.34563440781646526, -0.3038857865482751, -1.0481325540227728, -2.146921856069782, -0.01250126349633355, 0.01250126349633355]",
+        "n_disallowed_contact_records": "5",
+        "geom1": "Link1",
+        "geom2": "Grasp_base",
+        "signed_contact_m": "-0.03222722038537228",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.76",
+        "q8_json": "[0.46248901288069044, 0.6338341471605049, -0.34872933887663765, -0.3077944254953828, -1.0571580100674987, -2.1754656685086915, -0.012334613676284665, 0.012334613676284665]",
+        "n_disallowed_contact_records": "5",
+        "geom1": "Link1",
+        "geom2": "Grasp_base",
+        "signed_contact_m": "-0.03355104857049938",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.77",
+        "q8_json": "[0.49259823819050746, 0.6377134154899494, -0.35182426993681004, -0.3117030644424904, -1.0661834661122247, -2.2040094809476014, -0.012167963856235777, 0.012167963856235777]",
+        "n_disallowed_contact_records": "5",
+        "geom1": "Link1",
+        "geom2": "Grasp_base",
+        "signed_contact_m": "-0.03489189179700091",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.78",
+        "q8_json": "[0.5227074635003244, 0.6415926838193938, -0.35491920099698243, -0.3156117033895981, -1.0752089221569507, -2.2325532933865113, -0.012001314036186893, 0.012001314036186893]",
+        "n_disallowed_contact_records": "5",
+        "geom1": "Link1",
+        "geom2": "Grasp_base",
+        "signed_contact_m": "-0.03638899955366012",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.79",
+        "q8_json": "[0.5528166888101413, 0.6454719521488383, -0.35801413205715477, -0.3195203423367058, -1.0842343782016766, -2.261097105825421, -0.011834664216138005, 0.011834664216138005]",
+        "n_disallowed_contact_records": "6",
+        "geom1": "Link1",
+        "geom2": "Grasp_base",
+        "signed_contact_m": "-0.03870524773068743",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.8",
+        "q8_json": "[0.5829259141199583, 0.6493512204782828, -0.36110906311732716, -0.3234289812838135, -1.0932598342464026, -2.289640918264331, -0.011668014396089119, 0.011668014396089119]",
+        "n_disallowed_contact_records": "6",
+        "geom1": "Link1",
+        "geom2": "Grasp_base",
+        "signed_contact_m": "-0.0398038048593415",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.81",
+        "q8_json": "[0.6130351394297753, 0.6532304888077272, -0.36420399417749955, -0.3273376202309211, -1.1022852902911286, -2.318184730703241, -0.011501364576040233, 0.011501364576040233]",
+        "n_disallowed_contact_records": "6",
+        "geom1": "Link1",
+        "geom2": "Grasp_base",
+        "signed_contact_m": "-0.04102558481041086",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.8200000000000001",
+        "q8_json": "[0.6431443647395922, 0.6571097571371717, -0.36729892523767194, -0.3312462591780288, -1.1113107463358545, -2.3467285431421505, -0.011334714755991347, 0.011334714755991347]",
+        "n_disallowed_contact_records": "6",
+        "geom1": "Link1",
+        "geom2": "Grasp_base",
+        "signed_contact_m": "-0.042430744319391735",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.8300000000000001",
+        "q8_json": "[0.6732535900494092, 0.6609890254666161, -0.37039385629784427, -0.33515489812513655, -1.1203362023805805, -2.3752723555810604, -0.01116806493594246, 0.01116806493594246]",
+        "n_disallowed_contact_records": "6",
+        "geom1": "Link1",
+        "geom2": "Grasp_base",
+        "signed_contact_m": "-0.04389383760498146",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.84",
+        "q8_json": "[0.7033628153592258, 0.6648682937960605, -0.3734887873580166, -0.3390635370722441, -1.1293616584253063, -2.4038161680199703, -0.011001415115893576, 0.011001415115893576]",
+        "n_disallowed_contact_records": "6",
+        "geom1": "Link1",
+        "geom2": "Grasp_base",
+        "signed_contact_m": "-0.04529538639081123",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.85",
+        "q8_json": "[0.7334720406690427, 0.668747562125505, -0.376583718418189, -0.3429721760193518, -1.1383871144700324, -2.4323599804588802, -0.01083476529584469, 0.01083476529584469]",
+        "n_disallowed_contact_records": "6",
+        "geom1": "Link1",
+        "geom2": "Grasp_base",
+        "signed_contact_m": "-0.046792862654052546",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.86",
+        "q8_json": "[0.7635812659788598, 0.6726268304549494, -0.3796786494783614, -0.3468808149664595, -1.1474125705147582, -2.4609037928977897, -0.010668115475795804, 0.010668115475795804]",
+        "n_disallowed_contact_records": "7",
+        "geom1": "Link1",
+        "geom2": "Grasp_base",
+        "signed_contact_m": "-0.04658418294569355",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.87",
+        "q8_json": "[0.7936904912886766, 0.6765060987843939, -0.3827735805385338, -0.3507894539135672, -1.1564380265594845, -2.4894476053367, -0.010501465655746918, 0.010501465655746918]",
+        "n_disallowed_contact_records": "7",
+        "geom1": "Link1",
+        "geom2": "Grasp_base",
+        "signed_contact_m": "-0.04473096389034433",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.88",
+        "q8_json": "[0.8237997165984936, 0.6803853671138383, -0.38586851159870617, -0.35469809286067483, -1.1654634826042105, -2.51799141777561, -0.010334815835698032, 0.010334815835698032]",
+        "n_disallowed_contact_records": "7",
+        "geom1": "Link1",
+        "geom2": "Grasp_base",
+        "signed_contact_m": "-0.04586657844303003",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.89",
+        "q8_json": "[0.8539089419083106, 0.6842646354432829, -0.3889634426588785, -0.3586067318077825, -1.1744889386489363, -2.5465352302145194, -0.010168166015649144, 0.010168166015649144]",
+        "n_disallowed_contact_records": "7",
+        "geom1": "Link2",
+        "geom2": "Grasp_base",
+        "signed_contact_m": "-0.04728186137987947",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.9",
+        "q8_json": "[0.8840181672181276, 0.6881439037727273, -0.39205837371905083, -0.3625153707548902, -1.1835143946936624, -2.5750790426534294, -0.01000151619560026, 0.01000151619560026]",
+        "n_disallowed_contact_records": "7",
+        "geom1": "Link2",
+        "geom2": "Grasp_base",
+        "signed_contact_m": "-0.049401714749144544",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.91",
+        "q8_json": "[0.9141273925279445, 0.6920231721021717, -0.3951533047792232, -0.36642400970199784, -1.1925398507383884, -2.6036228550923397, -0.009834866375551372, 0.009834866375551372]",
+        "n_disallowed_contact_records": "7",
+        "geom1": "Link2",
+        "geom2": "Grasp_base",
+        "signed_contact_m": "-0.05131386108235834",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.92",
+        "q8_json": "[0.9442366178377615, 0.6959024404316162, -0.3982482358393956, -0.37033264864910553, -1.2015653067831142, -2.632166667531249, -0.009668216555502488, 0.009668216555502488]",
+        "n_disallowed_contact_records": "7",
+        "geom1": "Link2",
+        "geom2": "Grasp_base",
+        "signed_contact_m": "-0.05312344638004141",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.93",
+        "q8_json": "[0.9743458431475784, 0.6997817087610606, -0.40134316689956795, -0.3742412875962132, -1.2105907628278403, -2.660710479970159, -0.0095015667354536, 0.0095015667354536]",
+        "n_disallowed_contact_records": "7",
+        "geom1": "Link1",
+        "geom2": "Grasp_base",
+        "signed_contact_m": "-0.04503533348488224",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.9400000000000001",
+        "q8_json": "[1.0044550684573952, 0.7036609770905051, -0.40443809795974034, -0.3781499265433209, -1.2196162188725663, -2.689254292409069, -0.009334916915404716, 0.009334916915404716]",
+        "n_disallowed_contact_records": "7",
+        "geom1": "Link1",
+        "geom2": "Grasp_base",
+        "signed_contact_m": "-0.057548170722167266",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.9500000000000001",
+        "q8_json": "[1.0345642937672124, 0.7075402454199495, -0.40753302901991273, -0.38205856549042855, -1.2286416749172921, -2.7177981048479793, -0.009168267095355828, 0.009168267095355828]",
+        "n_disallowed_contact_records": "7",
+        "geom1": "Link1",
+        "geom2": "Grasp_base",
+        "signed_contact_m": "-0.05706937631229979",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.96",
+        "q8_json": "[1.064673519077029, 0.7114195137493939, -0.41062796008008506, -0.38596720443753624, -1.237667130962018, -2.7463419172868884, -0.009001617275306944, 0.009001617275306944]",
+        "n_disallowed_contact_records": "7",
+        "geom1": "Link1",
+        "geom2": "Grasp_base",
+        "signed_contact_m": "-0.059869112130195926",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.97",
+        "q8_json": "[1.0947827443868459, 0.7152987820788385, -0.41372289114025745, -0.3898758433846439, -1.246692587006744, -2.7748857297257983, -0.008834967455258058, 0.008834967455258058]",
+        "n_disallowed_contact_records": "7",
+        "geom1": "Link1",
+        "geom2": "Grasp_base",
+        "signed_contact_m": "-0.059473875512529",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.98",
+        "q8_json": "[1.1248919696966628, 0.7191780504082829, -0.4168178222004298, -0.3937844823317516, -1.25571804305147, -2.8034295421647086, -0.008668317635209172, 0.008668317635209172]",
+        "n_disallowed_contact_records": "7",
+        "geom1": "Link1",
+        "geom2": "Grasp_base",
+        "signed_contact_m": "-0.055955786041791515",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "0.99",
+        "q8_json": "[1.1550011950064798, 0.7230573187377274, -0.4199127532606022, -0.39769312127885925, -1.2647434990961959, -2.831973354603618, -0.008501667815160286, 0.008501667815160286]",
+        "n_disallowed_contact_records": "7",
+        "geom1": "Link1",
+        "geom2": "Grasp_base",
+        "signed_contact_m": "-0.06632841289925222",
+        "source": "static joint interpolation"
+      },
+      {
+        "fraction": "1.0",
+        "q8_json": "[1.1851104203162968, 0.7269365870671718, -0.42300768432077457, -0.40160176022596694, -1.273768955140922, -2.860517167042528, -0.0083350179951114, 0.0083350179951114]",
+        "n_disallowed_contact_records": "6",
+        "geom1": "Link1",
+        "geom2": "Grasp_base",
+        "signed_contact_m": "-0.05870591964120639",
+        "source": "static joint interpolation"
+      }
+    ]
+  },
+  "parents": {
+    "geometry/range_receipt.json": "d538e438a306217e61f730dc46f5f21a0cee58c2f2022508896c4f92dd594401",
+    "geometry/reachable_boundary.csv": "2b0badb0ea536e54fe32d1e9ce91399ca256dbe4cc49f5671708b15694eb62e5",
+    "geometry/static_interpolation.csv": "250aaf472ff5098619e373dcc0c5cff5a97ebde373876c98915f2ba075b727db",
+    "geometry/static_fcl_pairs.csv": "a878b98d76f008869dfaa1cf686da96e815ca85871a3d62891083d82b0a072ff"
+  }
+}

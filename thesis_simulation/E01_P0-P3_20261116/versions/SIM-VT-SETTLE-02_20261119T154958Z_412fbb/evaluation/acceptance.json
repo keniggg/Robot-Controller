@@ -1,0 +1,46 @@
+{
+  "TRANSIENT_MOTION_ANALYSIS": {
+    "status": "PASS",
+    "reason": "父版完整 17 步、初始样本及停止回执已复核"
+  },
+  "INITIAL_GUARD_SEMANTICS": {
+    "status": "PASS",
+    "reason": "原源码及只读/构造对照证实不同阶段的接触判据"
+  },
+  "STAGED_SETTLING_PROTOCOL": {
+    "status": "PARTIAL",
+    "reason": "两阶段判定及历史门限已登记；同场景安全包络无独立依据"
+  },
+  "SOFTWARE_SAFETY_REGRESSION": {
+    "status": "PASS",
+    "reason": "23/23 构造用例：17 项研究判定，6 项原守卫"
+  },
+  "PHYSICAL_SETTLING": {
+    "status": "BLOCKED",
+    "reason": "没有可冻结的有限工作台瞬态安全包络；未运行"
+  },
+  "STATIONARY_SUPPORT": {
+    "status": "BLOCKED",
+    "reason": "没有合格的新物理窗口；历史有效静止样本 0"
+  },
+  "STATE_RECONSTRUCTION": {
+    "status": "BLOCKED",
+    "reason": "没有合格末态；未恢复"
+  },
+  "ORIGINAL_GUARD_REVALIDATION": {
+    "status": "BLOCKED",
+    "reason": "没有实际恢复状态；未重验"
+  },
+  "NATIVE_FCL_RECHECK": {
+    "status": "BLOCKED",
+    "reason": "没有实际恢复后的场景与初态；未发起查询"
+  },
+  "STATIC_HOLD_PILOT": {
+    "status": "BLOCKED",
+    "reason": "未获同恢复态的原生准入；未启动"
+  },
+  "RGBD_CAPTURE": {
+    "status": "BLOCKED",
+    "reason": "未启动静止保持；无新增曝光"
+  }
+}

@@ -1,0 +1,387 @@
+--- a/src/alicia_grasp_modes/src/alicia_grasp_modes/observe_return_visual.py
++++ b/src/alicia_grasp_modes/src/alicia_grasp_modes/observe_return_visual.py
+@@ -306,6 +306,9 @@
+     With neither side measured, retain the existing first-side exploration;
+     precision-target records likewise keep their separately typed policy.
+     """
++    if 'bilateral_unresolved_first_side_evidence' in gap:
++        from .bilateral_unresolved_observation import unresolved_first_side_span
++        return unresolved_first_side_span(gap, sign)
+     height = float(gap['object_height_m'])
+     if not math.isfinite(height) or height <= 0. or type(sign) is not int or sign not in (-1, 1):
+         raise ValueError('invalid missing-side observation span input')
+@@ -409,6 +412,10 @@
+             return dict(failure, code='OBSERVE_RETURN_VIEW_GAIN_INPUT_INVALID')
+         accepted = []
+         for gap in gaps:
++            if 'bilateral_unresolved_first_side_evidence' in gap:
++                from .bilateral_unresolved_observation import validate_unresolved_first_side_evidence
++                validate_unresolved_first_side_evidence(
++                    gap, expected_depth_uncertainty_m=uncertainty)
+             center = np.asarray(gap['target_center_base_m'], dtype=float)
+             initial = np.asarray(gap['initial_camera_origin_base_m'], dtype=float) - center
+             delta = camera - center
+--- a/src/alicia_grasp_modes/src/alicia_grasp_modes/observe_return_remote.py
++++ b/src/alicia_grasp_modes/src/alicia_grasp_modes/observe_return_remote.py
+@@ -66,6 +66,31 @@
+ 
+ 
+ class ObserveReturnRemoteMixin:
++    def _bind_initial_unresolved_side_exploration(self, gaps, uncertainty, ticket, snapshot):
++        """Acquire a first resolvable side only within the existing multi-view budget.
++
++        This does not run after a physical view or turn measured top-edge
++        samples into contact evidence. Missing explicit configuration keeps
++        the original paired prediction; no implicit extra view is granted.
++        """
++        from .bilateral_unresolved_observation import bind_unresolved_first_side_exploration
++        if (self._observe_return_session is not None
++                or self._observe_return_phase not in ('initial_contact', 'observation_prefix')
++                or self._observe_return_pending_supplement is not None
++                or self._observe_return_diagnostic_observation_only):
++            return gaps
++        config = getattr(self, 'grasp_config', None)
++        names = ('unknown_observe_return_session_version', 'unknown_observe_return_max_observations')
++        if not isinstance(config, dict) or any(name not in config for name in names):
++            return gaps
++        if (type(config[names[0]]) is not int or config[names[0]] != 2
++                or type(config[names[1]]) is not int or not 2 <= config[names[1]] <= 3):
++            return gaps  # Preserve the existing one-view/version-one path.
++        return bind_unresolved_first_side_exploration(gaps,
++            depth_uncertainty_m=uncertainty, source_binding=request_binding(ticket, snapshot),
++            session_version=config[names[0]], max_observations=config[names[1]],
++            completed_observations=0)
++
+     def _reset_observe_return(self):
+         reset_measurement = getattr(self, '_reset_observation_measurement_remote', None)
+         if reset_measurement is not None:
+@@ -288,6 +313,8 @@
+                     and diagnostics.get('plan_phase') == 'CONTACT_EXECUTION_PLAN'
+                     and diagnostics.get('contact_execution_gate_deferred') is False)
+                 if zero and gaps:
++                    gaps = self._bind_initial_unresolved_side_exploration(
++                        gaps, uncertainty, ticket, snapshot)
+                     old_trigger = deepcopy(self._observe_return_trigger_evidence)
+                     audit = dict(kind='same_station_registered_measurement_refresh',
+                         original_trigger_evidence=deepcopy((old_trigger or {}).get('source_refresh', {}).get(
+@@ -921,6 +948,9 @@
+             try:
+                 profiles = self._adaptive_stage_profiles(geometry, snapshot)
+                 uncertainty = observation_information_uncertainty_m(profiles)
++                if not precision:
++                    gaps = self._bind_initial_unresolved_side_exploration(
++                        gaps, uncertainty, ticket, snapshot)
+             except (AttributeError, TypeError, ValueError, OverflowError):
+                 return False
+             self._require_stream_ticket_current_locked(ticket)
+@@ -1223,7 +1253,18 @@
+                     include_thin=visual_opportunity is not None)
+             except (AttributeError, KeyError, TypeError, ValueError):
+                 gaps = ()
++            if gaps and snapshot is not None:
++                try:
++                    source_profiles = prepared.remote_diagnostics['tabletop_geometry']['adaptive_stage_profiles']
++                    source_uncertainty = observation_information_uncertainty_m(source_profiles)
++                    gaps = self._bind_initial_unresolved_side_exploration(
++                        gaps, source_uncertainty, ticket, snapshot)
++                except (AttributeError, KeyError, TypeError, ValueError, OverflowError):
++                    return False
+             trigger_evidence = deepcopy(visual_opportunity)
++            if trigger_evidence is not None and any('bilateral_unresolved_first_side_evidence' in g for g in gaps):
++                trigger_evidence['measured_missing_sides'] = deepcopy(list(gaps))
++                trigger_evidence['missing_surface_direction'] = deepcopy(gaps[0])
+             if gaps and snapshot is not None and trigger_evidence is None:
+                 proof = self._observe_return_completed_contact_failure(
+                     prepared, 'NEAR_FIELD_NO_HARD_SAFE_CANDIDATE')
+--- a/src/alicia_grasp_modes/src/alicia_grasp_modes/observe_return_task.py
++++ b/src/alicia_grasp_modes/src/alicia_grasp_modes/observe_return_task.py
+@@ -274,6 +274,9 @@
+                 raise ValueError('ACTUATION_PREFIX_STATE_CHANGED')
+             report = self._observe_return_report(plan)
+             metadata = report['observe_return']
++            from .bilateral_unresolved_plan import validate_unresolved_first_side_plan
++            validate_unresolved_first_side_plan(metadata, gcfg, report=report,
++                active_session=self._observe_return_session)
+             source = positive_ns(plan.header.stamp.to_nsec())
+             if (metadata.get('phase') != 'observation_prefix'
+                     or metadata.get('diagnostic_observation_only', False) is not False
+@@ -1242,6 +1245,9 @@
+     def _begin_observe_return(self, plan, gcfg):
+         report = self._observe_return_report(plan)
+         metadata = report['observe_return']
++        from .bilateral_unresolved_plan import validate_unresolved_first_side_plan
++        validate_unresolved_first_side_plan(metadata, gcfg, report=report,
++                active_session=self._observe_return_session)
+         if metadata.get('phase') != 'observation_prefix':
+             raise ValueError('OBSERVE_RETURN_OBSERVATION_PREFIX_REQUIRED')
+         with self._observe_return_condition:
+--- /dev/null
++++ b/src/alicia_grasp_modes/src/alicia_grasp_modes/bilateral_unresolved_observation.py
+@@ -0,0 +1,214 @@
++"""Source-bound first-side exploration, never measured contact evidence.
++
++This isolated candidate distinguishes two unresolved side heights from an
++already measured opposing face. It preserves every original point count,
++height and bound. Real registration and contact gates remain necessary.
++"""
++from copy import deepcopy
++import hashlib
++import json
++import math
++from numbers import Real
++
++
++FIELD = 'bilateral_unresolved_first_side_evidence'
++POLICY = 'bilateral_unresolved_first_side_exploration_v1'
++BINDING_KEYS = ('request_id', 'generation', 'target_epoch', 'target_track_id',
++                'snapshot_stamp_ns')
++
++
++def _digest(value):
++    return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(',', ':'),
++        allow_nan=False).encode()).hexdigest()
++
++
++def _number(value, name, *, positive=False):
++    if (isinstance(value, bool) or not isinstance(value, Real)
++            or not math.isfinite(value) or value < 0. or (positive and value <= 0.)):
++        raise ValueError('invalid ' + name)
++    return float(value)
++
++
++def _binding(value):
++    if not isinstance(value, dict) or set(value) != set(BINDING_KEYS):
++        raise ValueError('first-side exploration requires exact source binding')
++    result = deepcopy(value)
++    for key in ('request_id', 'generation', 'target_epoch', 'snapshot_stamp_ns'):
++        if type(result[key]) is not int or result[key] < (1 if key in
++                ('request_id', 'snapshot_stamp_ns') else 0):
++            raise ValueError('invalid source ' + key)
++    if not isinstance(result['target_track_id'], str) or not result['target_track_id'].strip():
++        raise ValueError('invalid source target_track_id')
++    return result
++
++
++def _budget(session_version, max_observations, completed_observations):
++    if (type(session_version) is not int or session_version != 2
++            or type(max_observations) is not int or not 1 <= max_observations <= 3
++            or type(completed_observations) is not int
++            or not 0 <= completed_observations <= max_observations):
++        raise ValueError('invalid first-side exploration observation budget')
++    return dict(session_version=session_version, max_observations=max_observations,
++        completed_observations=completed_observations,
++        remaining_observations=max_observations-completed_observations)
++
++
++def _source_measurements(gap, binding):
++    """Validate both original measurement directions, without a new gate."""
++    from .observe_return_visual import missing_side_observation_span
++    if not isinstance(gap, dict):
++        raise ValueError('first-side exploration requires a measured gap')
++    raw = deepcopy(gap)
++    raw.pop(FIELD, None)
++    if (raw.get('failure_code') != 'BILATERAL_SURFACE_EVIDENCE_MISSING'
++            or raw.get('contact_or_motion_authorized') is not False
++            or raw.get('side_measurement_basis') != 'before_common_support_intersection'
++            or raw.get('missing_side_policy') != 'insufficient_samples_or_weakest_independent_height'
++            or raw.get('support_height_reference') != 'target_center_along_support_normal'
++            or raw.get('target_epoch') != binding['target_epoch']
++            or type(raw.get('target_epoch')) is not int
++            or raw.get('target_track_id') != binding['target_track_id']):
++        raise ValueError('first-side exploration measurement identity or basis differs')
++    stamps = raw.get('source_view_stamps_ns')
++    if (not isinstance(stamps, (list, tuple)) or not stamps
++            or any(type(v) is not int or not 0 < v <= binding['snapshot_stamp_ns'] for v in stamps)
++            or any(a >= b for a, b in zip(stamps, stamps[1:]))
++            or binding['snapshot_stamp_ns'] != stamps[-1]):
++        raise ValueError('first-side exploration source stamps differ')
++    signs = raw.get('missing_side_signs')
++    if (not isinstance(signs, (tuple, list)) or not signs
++            or any(type(v) is not int or v not in (-1, 1) for v in signs)
++            or len(set(signs)) != len(signs)):
++        raise ValueError('invalid measured missing side signs')
++    if 'measured_common_height_m' not in raw:
++        raise ValueError('measured common-height result missing')
++    common = raw['measured_common_height_m']
++    if common is not None:
++        _number(common, 'measured common height')
++    _number(raw.get('object_height_m'), 'object height', positive=True)
++    # The original helper validates the count/span contract and each opposite
++    # bound separately. Removing only our own marker prevents recursion.
++    for sign in (-1, 1):
++        missing_side_observation_span(raw, sign)
++    for side in ('negative', 'positive'):
++        bounds = raw.get(side+'_support_height_bounds_m')
++        if bounds is None:
++            raise ValueError('independent side-height bounds missing')
++    return raw
++
++
++def _eligible(raw, noise, budget):
++    # Do not replace any positive existing common band, even one smaller than
++    # the observation noise. Original contact/precision paths retain it.
++    if (raw['measured_common_height_m'] is not None
++            and raw['measured_common_height_m'] > 0.):
++        return False
++    if budget['completed_observations'] != 0 or budget['remaining_observations'] < 2:
++        return False
++    minimum = raw['minimum_points_per_side']
++    for side in ('negative', 'positive'):
++        count = raw[side+'_measured_points']
++        span = raw[side+'_measured_height_m']
++        # Already supported zero/insufficient-count exploration stays original.
++        if count < minimum or not 1e-9 < span <= noise:
++            return False
++    return raw['object_height_m'] > noise
++
++
++def bind_unresolved_first_side_exploration(gaps, *, depth_uncertainty_m,
++        source_binding, session_version, max_observations, completed_observations):
++    """Return copied gaps with a narrowly typed proposal, or original copies.
++
++    Invalid source/budget/measurement evidence raises ValueError. A valid but
++    inapplicable source keeps the original capped policy, without a fallback.
++    This candidate permits only the initial view (completed_observations=0).
++    """
++    noise = _number(depth_uncertainty_m, 'source visual uncertainty', positive=True)
++    binding = _binding(source_binding)
++    budget = _budget(session_version, max_observations, completed_observations)
++    if not isinstance(gaps, (tuple, list)) or not gaps:
++        raise ValueError('measured missing-side gaps missing')
++    result = []
++    for gap in gaps:
++        if not isinstance(gap, dict):
++            raise ValueError('first-side exploration requires a measured gap')
++        if FIELD in gap:
++            validate_unresolved_first_side_evidence(gap,
++                expected_source_binding=binding, expected_budget=budget,
++                expected_depth_uncertainty_m=noise)
++        raw = _source_measurements(gap, binding)
++        if _eligible(raw, noise, budget):
++            proof = dict(policy=POLICY, source_binding=deepcopy(binding),
++                depth_uncertainty_m=noise, observation_budget=deepcopy(budget),
++                required_remaining_observations=2, original_gap_sha256=_digest(raw),
++                prediction_only=True, measured_registration_required=True,
++                common_contact_band_predicted=False, contact_or_motion_authorized=False,
++                reason='both_measured_side_height_spans_unresolved_at_source_resolution')
++            proof['evidence_sha256'] = _digest(proof)
++            raw[FIELD] = proof
++        result.append(raw)
++    return tuple(result)
++
++
++def validate_unresolved_first_side_evidence(gap, *, expected_source_binding=None,
++        expected_budget=None, expected_depth_uncertainty_m=None):
++    """Validate the type and every binding before interpreting its prediction."""
++    if not isinstance(gap, dict) or not isinstance(gap.get(FIELD), dict):
++        raise ValueError('first-side exploration evidence missing')
++    proof = deepcopy(gap[FIELD])
++    expected_fields = {'policy', 'source_binding', 'depth_uncertainty_m',
++        'observation_budget', 'required_remaining_observations', 'original_gap_sha256',
++        'prediction_only', 'measured_registration_required', 'common_contact_band_predicted',
++        'contact_or_motion_authorized', 'reason', 'evidence_sha256'}
++    if set(proof) != expected_fields:
++        raise ValueError('first-side exploration evidence fields differ')
++    checksum = proof.pop('evidence_sha256')
++    if checksum != _digest(proof):
++        raise ValueError('first-side exploration evidence digest differs')
++    if (proof['policy'] != POLICY or proof['prediction_only'] is not True
++            or proof['measured_registration_required'] is not True
++            or proof['common_contact_band_predicted'] is not False
++            or proof['contact_or_motion_authorized'] is not False
++            or type(proof['required_remaining_observations']) is not int
++            or proof['required_remaining_observations'] != 2
++            or proof['reason'] != 'both_measured_side_height_spans_unresolved_at_source_resolution'):
++        raise ValueError('first-side exploration claim differs')
++    binding = _binding(proof['source_binding'])
++    noise = _number(proof['depth_uncertainty_m'], 'source visual uncertainty', positive=True)
++    b = proof['observation_budget']
++    if not isinstance(b, dict) or set(b) != {'session_version', 'max_observations',
++            'completed_observations', 'remaining_observations'}:
++        raise ValueError('first-side exploration budget fields differ')
++    budget = _budget(b['session_version'], b['max_observations'], b['completed_observations'])
++    if b != budget or type(b['remaining_observations']) is not int:
++        raise ValueError('first-side exploration remaining budget differs')
++    if expected_source_binding is not None and binding != _binding(expected_source_binding):
++        raise ValueError('first-side exploration source binding changed')
++    if expected_budget is not None and budget != expected_budget:
++        raise ValueError('first-side exploration configured budget changed')
++    if (expected_depth_uncertainty_m is not None
++            and noise != _number(expected_depth_uncertainty_m, 'source visual uncertainty', positive=True)):
++        raise ValueError('first-side exploration source resolution changed')
++    raw = _source_measurements(gap, binding)
++    if proof['original_gap_sha256'] != _digest(raw) or not _eligible(raw, noise, budget):
++        raise ValueError('first-side exploration measurements or eligibility changed')
++    proof['evidence_sha256'] = checksum
++    return proof
++
++
++def unresolved_first_side_span(gap, sign):
++    """Return exploration extent only after original measured checks pass."""
++    proof = validate_unresolved_first_side_evidence(gap)
++    if type(sign) is not int or sign not in gap['missing_side_signs']:
++        raise ValueError('first-side exploration requested an unbound side')
++    height = float(gap['object_height_m'])
++    return height, dict(observation_span_policy=POLICY, observation_span_m=height,
++        exploration_source_binding=deepcopy(proof['source_binding']),
++        exploration_evidence_sha256=proof['evidence_sha256'],
++        exploration_depth_uncertainty_m=proof['depth_uncertainty_m'],
++        exploration_observation_budget=deepcopy(proof['observation_budget']),
++        opposite_measured_points=gap[('positive' if sign == -1 else 'negative')+'_measured_points'],
++        opposite_measured_span_m=gap[('positive' if sign == -1 else 'negative')+'_measured_height_m'],
++        retained_opposite_height_resolved=False, exploration_prediction_only=True,
++        common_contact_band_predicted=False, measured_registration_required=True,
++        contact_or_motion_authorized=False)
+--- /dev/null
++++ b/src/alicia_grasp_modes/src/alicia_grasp_modes/bilateral_unresolved_plan.py
+@@ -0,0 +1,50 @@
++"""Validate an initial exploration budget before any task gateway operation."""
++from collections.abc import Mapping
++
++from .bilateral_unresolved_observation import (
++    FIELD, POLICY, BINDING_KEYS, validate_unresolved_first_side_evidence)
++
++
++def validate_unresolved_first_side_plan(metadata, grasp_config, *, report=None, active_session=None):
++    trigger = metadata.get('trigger_evidence', {})
++    gaps = metadata.get('measured_missing_sides', ())
++    source_gaps = trigger.get('measured_missing_sides', ()) if isinstance(trigger, Mapping) else ()
++    def marked(rows):
++        return isinstance(rows, (list, tuple)) and any(
++            isinstance(row, Mapping) and FIELD in row for row in rows)
++    if not (marked(gaps) or marked(source_gaps)):
++        return  # Existing ordinary/precision/one-view policies are unchanged.
++    if (metadata.get('phase') != 'observation_prefix'
++            or metadata.get('diagnostic_observation_only') is not False
++            or active_session is not None
++            or any(k in metadata for k in ('session_id', 'view_index', 'previous_view_index'))
++            or gaps != source_gaps or not isinstance(trigger, dict)
++            or trigger.get('contact_or_motion_authorized') is not False
++            or metadata.get('target_epoch') != trigger.get('target_epoch')
++            or metadata.get('target_track_id') != trigger.get('target_track_id')):
++        raise ValueError('FIRST_SIDE_EXPLORATION_PLAN_SOURCE_MISMATCH')
++    binding = {name: trigger.get(name) for name in BINDING_KEYS}
++    version = grasp_config.get('unknown_observe_return_session_version')
++    limit = grasp_config.get('unknown_observe_return_max_observations')
++    if (type(version) is not int or version != 2 or type(limit) is not int
++            or not 2 <= limit <= 3):
++        raise ValueError('FIRST_SIDE_EXPLORATION_BUDGET_UNAVAILABLE')
++    budget = dict(session_version=version, max_observations=limit,
++        completed_observations=0, remaining_observations=limit)
++    try:
++        gain = report['selected']['observation_view']['observe_return_missing_side_gain']
++        noise = gain['depth_uncertainty_m']
++        if gain['ok'] is not True:
++            raise ValueError('selected view has no validated information gain')
++    except (KeyError, TypeError) as exc:
++        raise ValueError('FIRST_SIDE_EXPLORATION_SELECTED_GAIN_MISSING') from exc
++    proofs = []
++    for gap in gaps:
++        if FIELD in gap:
++            proofs.append(validate_unresolved_first_side_evidence(gap,
++                expected_source_binding=binding, expected_budget=budget,
++                expected_depth_uncertainty_m=noise))
++    if gain.get('observation_span_policy') == POLICY and not any(
++            gain.get('exploration_evidence_sha256') == proof['evidence_sha256']
++            and gain.get('exploration_source_binding') == binding for proof in proofs):
++        raise ValueError('FIRST_SIDE_EXPLORATION_SELECTED_SOURCE_MISMATCH')

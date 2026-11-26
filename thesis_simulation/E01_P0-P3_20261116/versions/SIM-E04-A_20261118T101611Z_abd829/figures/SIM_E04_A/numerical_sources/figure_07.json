@@ -1,0 +1,78 @@
+{
+  "figure": 7,
+  "values": [
+    {
+      "condition": "nominal",
+      "action_counts": {
+        "R0_quality": {
+          "REQUEST_NEW_OBSERVATION": 5374,
+          "ABSTAIN_UNSAFE": 501,
+          "STOP_CLOSING": 1118,
+          "HOLD_POSITION": 7
+        },
+        "M0_prototype": {
+          "REQUEST_NEW_OBSERVATION": 5331,
+          "ABSTAIN_UNSAFE": 234,
+          "STOP_CLOSING": 1164,
+          "MANUAL_REVIEW_REQUIRED": 261,
+          "HOLD_POSITION": 10
+        },
+        "M1_prototype": {
+          "REQUEST_NEW_OBSERVATION": 5389,
+          "ABSTAIN_UNSAFE": 506,
+          "STOP_CLOSING": 1099,
+          "HOLD_POSITION": 6
+        }
+      }
+    },
+    {
+      "condition": "delay30",
+      "action_counts": {
+        "R0_quality": {
+          "ABSTAIN_UNSAFE": 534,
+          "REQUEST_NEW_OBSERVATION": 5365,
+          "STOP_CLOSING": 1089,
+          "HOLD_POSITION": 12
+        },
+        "M0_prototype": {
+          "ABSTAIN_UNSAFE": 267,
+          "REQUEST_NEW_OBSERVATION": 5322,
+          "STOP_CLOSING": 1137,
+          "MANUAL_REVIEW_REQUIRED": 261,
+          "HOLD_POSITION": 13
+        },
+        "M1_prototype": {
+          "ABSTAIN_UNSAFE": 539,
+          "REQUEST_NEW_OBSERVATION": 5380,
+          "STOP_CLOSING": 1069,
+          "HOLD_POSITION": 12
+        }
+      }
+    },
+    {
+      "condition": "drop_burst",
+      "action_counts": {
+        "R0_quality": {
+          "REQUEST_NEW_OBSERVATION": 5167,
+          "ABSTAIN_UNSAFE": 760,
+          "STOP_CLOSING": 1066,
+          "HOLD_POSITION": 7
+        },
+        "M0_prototype": {
+          "REQUEST_NEW_OBSERVATION": 5128,
+          "ABSTAIN_UNSAFE": 553,
+          "STOP_CLOSING": 1103,
+          "MANUAL_REVIEW_REQUIRED": 206,
+          "HOLD_POSITION": 10
+        },
+        "M1_prototype": {
+          "REQUEST_NEW_OBSERVATION": 5183,
+          "ABSTAIN_UNSAFE": 654,
+          "STOP_CLOSING": 1047,
+          "MANUAL_REVIEW_REQUIRED": 110,
+          "HOLD_POSITION": 6
+        }
+      }
+    }
+  ]
+}

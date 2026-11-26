@@ -1,0 +1,1 @@
+{"kind":"mujoco_physical_stepping_finished","run_id":"mujoco-20048bf7215540a58cb8e56d976cdb15","real_steps":4000,"finished_monotonic_ns":1945359931279,"termination":"completed","scope":"physical owner will execute no more mj_step; sealing records only"}

@@ -135,10 +135,14 @@ class MoveItPlanner:
             import moveit_commander
             self.moveit_commander = moveit_commander
             moveit_commander.roscpp_initialize(sys.argv)
+            description_before = self._description_for_observation_reach()
             self.robot = moveit_commander.RobotCommander()
             self.scene = moveit_commander.PlanningSceneInterface()
             self.manipulator = moveit_commander.MoveGroupCommander(manipulator_group)
             self.gripper = moveit_commander.MoveGroupCommander(gripper_group)
+            description_after = self._description_for_observation_reach()
+            self._observation_reach_description = (description_after
+                if description_before == description_after else None)
             self.manipulator.set_max_velocity_scaling_factor(float(velocity))
             self.manipulator.set_max_acceleration_scaling_factor(0.5)
             planning_time = float(rospy.get_param('~planning_time', rospy.get_param('/robot/planning_time', 2.0)))
@@ -2134,6 +2138,37 @@ class MoveItPlanner:
             raise ValueError('OBSERVATION_BRANCH_FK_TARGET_MISMATCH: stage=%s position=%.9fm orientation=%.9frad'
                              % (stage, position_error, orientation_error))
 
+    @staticmethod
+    def _description_for_observation_reach():
+        try:
+            description = rospy.get_param('/robot_description', '')
+        except Exception:
+            return None
+        return description if isinstance(description, str) and description.strip() else None
+
+    def _observation_reach_exclusion(self, description, names, pose):
+        # Only use the model stable across construction of this commander,
+        # in the original goal frame and for this six-axis tool chain.
+        if not description or description != getattr(self, '_observation_reach_description', None):
+            return None
+        try:
+            if (self.manipulator_group != 'alicia'
+                    or self.manipulator.get_planning_frame() != 'base_link'
+                    or self.manipulator.get_pose_reference_frame() != 'base_link'
+                    or self.manipulator.get_end_effector_link() != 'tool0'):
+                return None
+            from .observation_reach import excluded_observation_pose
+            position = float(self.manipulator.get_goal_position_tolerance())
+            cached_position = float(self.cached_plan_position_tolerance_m)
+            if not all(math.isfinite(v) and v >= 0. for v in (position, cached_position)):
+                return None
+            return excluded_observation_pose(description, names, pose, min(position, cached_position),
+                float(self.manipulator.get_goal_orientation_tolerance()),
+                float(self.cached_plan_orientation_tolerance_rad))
+        except Exception:
+            # An unavailable optional proof leaves the original MoveIt path intact.
+            return None
+
     def _plan_observation_with_branch_hint(self, pose):
         """Fresh collision planning to a previously checked joint branch.
 
@@ -2157,6 +2192,12 @@ class MoveItPlanner:
                 raise ValueError('OBSERVATION_BRANCH_START_STATE_INVALID')
             self.manipulator.set_start_state(start_state)
             if hint is None:
+                excluded = self._observation_reach_exclusion(description, names, pose)
+                if excluded:
+                    if (rospy.get_param('/robot_description', '') != description
+                            or self._observation_branch_signature()[0] != key[0]):
+                        raise ValueError('OBSERVATION_BRANCH_MODEL_CHANGED')
+                    raise ValueError(excluded)
                 self.manipulator.set_pose_target(pose)
             else:
                 goal_by_name = dict(zip(hint['names'], hint['goal']))

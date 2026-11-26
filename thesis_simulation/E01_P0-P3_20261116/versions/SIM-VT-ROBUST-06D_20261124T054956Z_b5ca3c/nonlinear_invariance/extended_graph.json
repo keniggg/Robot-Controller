@@ -1,0 +1,16 @@
+{
+  "status": "PASS_FINITE_ENCLOSURE_ONLY",
+  "archive": "b15da53b94edff94a2c5c043b0b380cf1ffba9244b1e3312ecd7b20bb01a6679",
+  "start_sha256": "b641c854aaad688f0c712a43283be623e0f2ff563dbd591235d4728eafe2ba1f",
+  "reference_sha256": "99fe4dd38fa36777366bf976fa217bf81d9b5b6076796a985817a89e7544a3e2",
+  "kernel": "a73139326e556826d8ba0781608d54bbb61a6f159cc177a694236cda2ad654e3",
+  "enclosure": "361d5abe6ae9d7d2445310c8b24846e525714208752346154a9451cd424a3e7b",
+  "start_relative_boundary": 247,
+  "new_relative_last_boundary": 447,
+  "ref_rows": 247,
+  "extra_native_forward_queries": 49400,
+  "extra_math_edges": 49400,
+  "total_distinct_certified_graph_edges": 110655,
+  "physical_integrations": 0,
+  "control_dispatches": 0
+}

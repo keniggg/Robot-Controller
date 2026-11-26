@@ -1,0 +1,27 @@
+{
+  "status": "FROZEN_BEFORE_ONLINE_TRIAL",
+  "task_sha256": "f3b7103f484fbfb3afcb91626dba961b781ef679fdab7ae1e9db47717f0121cc",
+  "allowed_actual_formal_physical_trials": 1,
+  "source_step": 228,
+  "source_time_s": 0.456,
+  "retained_source_group": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+  "parent_snapshot_id": "ebfd21f0bb9df641f6f8080820014ed422e071406f9585381ac15d101138290f",
+  "no_hardware": true,
+  "automatic_formal_retry": false,
+  "unused_one_time_plan_receipt_required": true,
+  "diagnostic": {
+    "minimum_distinct_frames": 5,
+    "minimum_exposure_span_s": 0.25,
+    "iou_min": 0.5,
+    "vision_age_max_s": 0.2,
+    "tactile_age_max_s": 0.04
+  },
+  "comparison": {
+    "previous_longest_offline_s": 0.804,
+    "previous_offline_exposures": 13,
+    "previous_offline_tactile_samples": 82
+  },
+  "post_stop_observe_s": 0.5,
+  "new_independent_initializations": 0,
+  "formal_M0_M6": "HOLD"
+}

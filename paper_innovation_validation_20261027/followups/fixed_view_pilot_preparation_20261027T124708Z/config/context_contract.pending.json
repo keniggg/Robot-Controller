@@ -1,0 +1,101 @@
+{
+  "monotonic_clock": null,
+  "roles": {
+    "reference": null,
+    "tcp": null,
+    "mount": null,
+    "color_optical": null,
+    "depth_optical": null
+  },
+  "tf_edges": [],
+  "joint_names": null,
+  "joint_units": null,
+  "publishers": {
+    "accepted_feedback": null,
+    "sdk_command": null
+  },
+  "message_contracts": {
+    "tf": {
+      "message_type": "tf2_msgs/TFMessage",
+      "md5": null,
+      "definition_sha256": null,
+      "source": "historical camera_node.py imports/subscriptions; actual loaded definition/MD5 pending"
+    },
+    "tf_static": {
+      "message_type": "tf2_msgs/TFMessage",
+      "md5": null,
+      "definition_sha256": null,
+      "source": "historical camera_node.py imports/subscriptions; actual loaded definition/MD5 pending"
+    },
+    "accepted_feedback": {
+      "message_type": "sensor_msgs/JointState",
+      "md5": null,
+      "definition_sha256": null,
+      "source": "historical camera_node.py imports/subscriptions; actual loaded definition/MD5 pending"
+    },
+    "sdk_command": {
+      "message_type": "sensor_msgs/JointState",
+      "md5": null,
+      "definition_sha256": null,
+      "source": "historical camera_node.py imports/subscriptions; actual loaded definition/MD5 pending"
+    }
+  },
+  "policies": {
+    "max_clock_uncertainty_sec": {
+      "value": null,
+      "source": null,
+      "scope": "pending_real_measurement_or_contract"
+    },
+    "quaternion_norm_tolerance": {
+      "value": null,
+      "source": null,
+      "scope": "pending_real_measurement_or_contract"
+    },
+    "tf_max_gap_sec": {
+      "value": null,
+      "source": null,
+      "scope": "pending_real_measurement_or_contract"
+    },
+    "tf_max_age_sec": {
+      "value": null,
+      "source": null,
+      "scope": "pending_real_measurement_or_contract"
+    },
+    "accepted_feedback_max_gap_sec": {
+      "value": null,
+      "source": null,
+      "scope": "pending_real_measurement_or_contract"
+    },
+    "accepted_feedback_max_age_sec": {
+      "value": null,
+      "source": null,
+      "scope": "pending_real_measurement_or_contract"
+    },
+    "sdk_command_max_gap_sec": {
+      "value": null,
+      "source": null,
+      "scope": "pending_real_measurement_or_contract"
+    },
+    "sdk_command_max_age_sec": {
+      "value": null,
+      "source": null,
+      "scope": "pending_real_measurement_or_contract"
+    }
+  },
+  "joint_contracts": {
+    "sdk_command": {
+      "names": null,
+      "units": null,
+      "header_frame_id": null,
+      "source": null,
+      "historical_reference": "StationaryDepthWindow expects Joint1..Joint6, plus right_finger for accepted; sdk_transmitted vs sdk_measured header; actual bindings pending"
+    },
+    "accepted_feedback": {
+      "names": null,
+      "units": null,
+      "header_frame_id": null,
+      "source": null,
+      "historical_reference": "StationaryDepthWindow expects Joint1..Joint6, plus right_finger for accepted; sdk_transmitted vs sdk_measured header; actual bindings pending"
+    }
+  }
+}

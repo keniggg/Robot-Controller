@@ -1,0 +1,15 @@
+{
+  "r": 0.03125,
+  "at_freeze": 9,
+  "finite_entry": 247,
+  "finite_final_suffix": 247,
+  "latest_entry": 267,
+  "latest_suffix": 267,
+  "last_boundary": 447,
+  "finite_candidate_residence_200ms": 247,
+  "source_shape": "f31a50f45352eef2970a1bad3afa0f31fee349acd279c8632fd7637554ff9497",
+  "source_directed_quadratics": "2a9c5b46e0b748450dcd4ecb20ec4f961d39d167fe71a7f03c7bde71682d7629",
+  "reduced_membership": "93348388f720a46c7e8d9557c58fe0c9c25eeb2476c014194b96550571b9c40a",
+  "interval_threshold_exact": 0.0009765625,
+  "global_native_membership": "separate independent branch certificate required"
+}

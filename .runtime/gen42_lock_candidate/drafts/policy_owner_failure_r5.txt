@@ -1,0 +1,54 @@
+
+
+def test_failed_strict_policy_read_cannot_clear_another_box_cache_writer(
+        monkeypatch, tmp_path):
+    """The live policy stays hard while a concurrent newer cache survives."""
+    ctx = _original_prepare_race(monkeypatch, tmp_path, 'policy_failure')
+    n, snapshot = ctx.node, ctx.ticket.payload[0]
+    geometry, _depth, transform = n._prepare_snapshot_geometry(
+        snapshot, wire._at(snapshot.stamp_ns))
+    assert geometry.ok
+    n._prepare_regular_box_snapshot(snapshot, geometry, transform)
+    previous = n._regular_box_snapshot
+    assert previous is not None and previous['result'].ok
+    competing = dict(previous)
+    done = threading.Event()
+    errors, writers, policy_calls = [], [], []
+
+    def unavailable(name, *args, **kwargs):
+        policy_calls.append(name)
+        assert name == '/grasp/unknown_require_measured_bilateral_contact'
+
+        def commit():
+            try:
+                with n._geometry_state_guard():
+                    n._regular_box_snapshot = competing
+            except BaseException as exc:
+                errors.append(exc)
+            finally:
+                done.set()
+        thread = threading.Thread(target=commit, name='gen42-strict-policy-cache-writer')
+        writers.append(thread)
+        thread.start()
+        assert done.wait(3.), 'strict policy RPC retained the geometry lock'
+        assert not errors
+        raise RuntimeError('explicit unavailable strict-policy transport provider')
+
+    monkeypatch.setattr(base.rospy, 'get_param_cached', unavailable)
+    try:
+        with pytest.raises(base.CandidateContractError) as rejected:
+            n._prepare_regular_box_snapshot(snapshot, geometry, transform)
+        assert rejected.value.code == 'GRASP_CONFIG_UNAVAILABLE'
+        assert policy_calls == ['/grasp/unknown_require_measured_bilateral_contact']
+        assert n._regular_box_snapshot is competing
+        assert n._latest_target_observation is competing['observation']
+        assert ctx.counters['candidates'] == ctx.counters['paths'] == ctx.counters['learned'] == ctx.counters['accept'] == 0
+        (tmp_path/'gen42_policy_failure_cache_owner.json').write_text(json.dumps(dict(
+            policy_code=rejected.value.code, policy_calls=policy_calls,
+            old_cache_writer_superseded=True, new_cache_writer_preserved=True,
+            physical_grasp_verified=False, strict_live_policy_defaulted=False), indent=2)+'\n')
+    finally:
+        for thread in writers:
+            thread.join(3.)
+            assert not thread.is_alive()
+        _join_common_writers(ctx)

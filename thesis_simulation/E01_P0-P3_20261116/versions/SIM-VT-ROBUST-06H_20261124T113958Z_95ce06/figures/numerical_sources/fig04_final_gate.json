@@ -1,0 +1,31 @@
+{
+  "id": "fig04_final_gate",
+  "title": "Final entry checks",
+  "subtitle": "Code paths of the candidate and observed wire-parser controls",
+  "kind": "diagram",
+  "plot": {
+    "labels": [
+      "Private state",
+      "Parent confirmation",
+      "Revalidation",
+      "One-time reservation",
+      "Deadline and expiry",
+      "Candidate call site"
+    ],
+    "details": [
+      "Exact frozen state, references, owner and geometry",
+      "Kernel peer identity and bound GRANT1",
+      "Check 85 pairs, release, signer and ticket",
+      "Persist exclusive entry marker before any possible call",
+      "Read monotonic clock and UTC expiry at entry",
+      "Compiled call count = 1; admitted calls = 0"
+    ]
+  },
+  "footnote": "Design and compiled artifacts. The final candidate requires a byte-matched binary model.",
+  "sources": {
+    "release_candidate/native/native.cpp": "94906902376e3407739b58143afec6b526be8a1364662c923eaaf7126e5b4554",
+    "release_candidate/native/channel.cpp": "bba1e62a34ababc79d14e9b671fa63a14bad4fffdafa2e04b6a8a94603677754",
+    "release_candidate/native/receipt.cpp": "8949a954527be6c43382a3eea0f1da82d0b43fcf9089f4d7cb01ea072a6b9be2",
+    "fault_injection/native_wire/results.json": "c9f196b8c997d7418651e1443c1956c019ba30583060578402947ffc563fc2cb"
+  }
+}

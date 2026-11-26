@@ -1,0 +1,73 @@
+{
+  "scope": "frozen 06A stop_bench and 247-row path; offline, private MuJoCo 3.2.3",
+  "model_sha256": "c2e4f6d7c16eb34306a412a0b2a035a842cf6f5157fb15730e1181d07724007c",
+  "scene_sha256": "bc73d823248d5f0edf23d71af8d9b2578e05cd4ecdd0ca6d7b9e5f85ef35bf0a",
+  "path_sha256": "0522144d17e17bde57a9116a20d62f8bbd6e83b9f2644fb2f535090c014ebb83",
+  "state_sha256": "4726805ea5c0015349a5de63e800414118ce784242769af51835e2758083bdf3",
+  "route_A": "BLOCKED",
+  "route_B": "BLOCKED",
+  "native_common_edges": 1,
+  "first_unresolved_native_transition": [
+    1,
+    2
+  ],
+  "positive_energy_defect_first_edge_upper_J": 0.0,
+  "positive_energy_defect_all_stop_and_hold_upper_J": null,
+  "reference_prefixes": 247,
+  "finite_timing_combinations": 493,
+  "complete_prefixes": 0,
+  "first_exit_in_actual_trajectory": null,
+  "all_settled_time_s": null,
+  "actual_stop_clearance_lower_m": null,
+  "bound_at_enclosed_configurations_m": 0.043497049349250014,
+  "unconditional_reachable_set_subset": "UNPROVEN",
+  "first_integration": "BLOCKED",
+  "motion_authorized": false,
+  "phases": [
+    {
+      "phase": "normal run",
+      "covered": "shared first edge where applicable",
+      "full_native_coverage": false
+    },
+    {
+      "phase": "request published, awaiting acceptance",
+      "covered": "shared first edge where applicable",
+      "full_native_coverage": false
+    },
+    {
+      "phase": "accepted, awaiting freeze",
+      "covered": "shared first edge where applicable",
+      "full_native_coverage": false
+    },
+    {
+      "phase": "arm settling",
+      "covered": "shared first edge where applicable",
+      "full_native_coverage": false
+    },
+    {
+      "phase": "fingers settling",
+      "covered": "shared first edge where applicable",
+      "full_native_coverage": false
+    },
+    {
+      "phase": "all settled",
+      "covered": "shared first edge where applicable",
+      "full_native_coverage": false
+    },
+    {
+      "phase": "finite hold end",
+      "covered": "shared first edge where applicable",
+      "full_native_coverage": false
+    }
+  ],
+  "proof_files": {
+    "initial_state_identity/readback/receipt.json": "e485123900f491317c06c2f10454c02cd11fb8a9589cb287944605c171f6fc90",
+    "local_geometry_binding/binding.json": "539ea183f0f43fd2f680d39491ec2770ee48024052d35b072bced959086b3632",
+    "discrete_energy_defect/route_A_certificate.json": "ddab25070252ed24589e0196033747a4fee8dcbbb4be783db0ca703617da8b22",
+    "discrete_energy_defect/route_A_final.json": "b09bc6d31e31770e0bfb84dde714beaabed5cef65491dc6a1787993e4dd6fc2c",
+    "discrete_energy_defect/first_native_energy.json": "5dfec6b156c786da096931bf728d7d6f402d2a1f3f99ffaca84ddacef739a446",
+    "interval_transition/first_boundary.json": "d8150375489b1bcb726b3cd7b752ffbbae4d52438350678069b91ad7b8c3fc97",
+    "interval_transition/interval_coverage.json": "4a37fec5acc069950439afc73502e6791cde5df48e5c57cb0ab9162eb2ef1f22",
+    "settling_bounds/settling_times.json": "eab61b3183f89bcf05ddc38ea74c71da4171f5029c0d56d0b0f34bfaf4f6f81e"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "parent": "SIM-VT-ROBUST-06H_20261124T113958Z_95ce06",
+  "manifest_sha256": "564b5b76f98c0f69cb62e6c6862a69ecc10c5e13869f3592d4d5aea2c2f2ff7a",
+  "source_snapshot": {
+    "worker": {
+      "path": "release_candidate/driver_worker.py",
+      "sha256": "8e7081521967a90ee99abb4489ef6d436c67ab13c1db31aab149acbb9af3de1c",
+      "signed_member": true
+    },
+    "parent": {
+      "path": "parent_child_handshake/supervisor.py",
+      "sha256": "62e900a69bce75773a6a0c1c342ec1a86be56ee42deabb70980ac7373472b538",
+      "signed_member": true
+    },
+    "wire": {
+      "path": "parent_child_handshake/wire.py",
+      "sha256": "58568c72c256c0db03cec84c4623996a5236c4e6a8ce89ffa2c6d92d2b468095",
+      "signed_member": true
+    },
+    "native": {
+      "path": "release_candidate/native/native.cpp",
+      "sha256": "94906902376e3407739b58143afec6b526be8a1364662c923eaaf7126e5b4554",
+      "signed_member": true
+    },
+    "channel": {
+      "path": "release_candidate/native/channel.cpp",
+      "sha256": "bba1e62a34ababc79d14e9b671fa63a14bad4fffdafa2e04b6a8a94603677754",
+      "signed_member": true
+    },
+    "receipt": {
+      "path": "release_candidate/native/receipt.cpp",
+      "sha256": "8949a954527be6c43382a3eea0f1da82d0b43fcf9089f4d7cb01ea072a6b9be2",
+      "signed_member": true
+    },
+    "budget": {
+      "path": "persistent_ledger/budget.py",
+      "sha256": "a89789d6cd72d9aa16b96f3c35c3b3d5e1ce8e4ac56717ab68c28dea215a50d0",
+      "signed_member": true
+    },
+    "store": {
+      "path": "persistent_ledger/store.py",
+      "sha256": "e69041ce041fa3292c552473dbd233c376b24537fb807539052dafd1b6005715",
+      "signed_member": true
+    },
+    "driver": {
+      "path": "release_candidate/driver_native.py",
+      "sha256": "9ed6067c5b70f142e099d04cb37a0a19e806e13a0c072851d854934637906508",
+      "signed_member": true
+    }
+  }
+}

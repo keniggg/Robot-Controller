@@ -1,0 +1,30 @@
+{
+  "lo_rad": [
+    -1.9435319131844153e-08,
+    -0.01295869586213183,
+    -0.011698929114996759,
+    1.2222916973211873e-06,
+    -0.0018034637687665,
+    -0.0048463585891169725
+  ],
+  "hi_rad": [
+    0.00014973514796179366,
+    -0.003188084299889593,
+    -0.004460832355113797,
+    0.00034418303810716117,
+    0.00206482876964309,
+    -1.3316357714614202e-05
+  ],
+  "rows": 22835,
+  "corners": 64,
+  "single": 12,
+  "simultaneous_sample_count": 25,
+  "full_error_source": "OBSPOSE03",
+  "provenance": {
+    "version": "SIM-VT-ROBUST-02_20261123T031125Z_069836",
+    "relative_path": "error_sets/sets.npz",
+    "sha256": "7552e74270e04d5059bf2a3f563534a02c96bb43fbd9d165135cc75b242b9051",
+    "purpose": "frozen six-axis certificate box and synchronous samples",
+    "new_physical_groups": 0
+  }
+}

@@ -1,0 +1,17 @@
+# One finite codec trial draft (1450)
+
+This directory contains only proposed orchestration/review helpers. It does not change current simulation or production source, create SSD experiment outputs, control services, or start physics. The root agent owns review, installation and the single possible full A trial.
+
+The proposed factor is the source-selected, lossless NPZ Deflate level 1 writer. Source1444 modifies only SensorStream relative to source1424 and adds the codec module/test, two isolated child runners, and exact codec record. Current CameraTelemetry and the inactive legacy hardlink API remain bytewise retained. The failed1426 hardlink benchmark remains failed; no1430 world trial occurred.
+
+The preparation and launcher require actual1445 checks and1446 benchmark evidence. Checks1445 contain200 executed cases across8 files (42 new codec,46 retained legacy policy,112 original consumer cases). Loader checks1404 remain246 historical executions under1403; qualification1400 remains7 historical executions under1403 with all47 bound and142 imported source bytes unchanged. No historical execution is relabelled1444, and no fresh qualification is claimed.
+
+The benchmark independently checks the five decompressed NPY members, their order/header and all bytes against the exact eight accepted A1394 input packets. Metadata must match except arrays_sha256, which follows the intentionally changed container bytes. Every pair, including both changed-prefix controls, enters both gates: median combined original+derived append wall ratio at most0.90 and median total NPZ byte ratio at most1.50. NPZ container byte identity is measured but not required.
+
+The reviewer preserves all29 original acceptance expressions exactly and adds one codec evidence check. That check verifies every runtime event/index/packet/archive hash, level/record, mandatory packet-readback and bitwise-comparison receipts, source clocks, metadata and final counts. Pixel equality in the world run is enforced in the bound runtime before event publication; the reviewer does not independently decompress all world frames. The eight-input component benchmark provides the separate independent decompressed-byte check.
+
+One A initialization, model, simulated speed, fault schedule, source/protocol clocks and physical acceptance checks remain frozen. There is no retry, tuning, scene search, lift, hardware access, production change, or real-time acceptance. Current user resume1422 has no deadline; expired1405/1418 timer is not reused. The generated pause helper can act only on the declared1454/1453 tasks and exact registered data services. The Windows executable package is unchanged.
+
+Before freeze, run only AST/compile and the provided read-only structural preflight. It imports the reviewer and calls custody functions without configure/main, SSD writes, services or stepping. Missing, failed or inconsistent evidence prevents preparation and launch. Run the preparation and launcher only after root review and fresh CUDA/R5 registration plus genuine roundtrip checks.
+
+Actual outcome: codec1446 passed independent array/header/payload and metadata integrity, and combined append wall ratio0.8280314708 passed the frozen0.90 threshold. Its median total NPZ byte ratio2.0385609388 exceeded the frozen1.50 disk limit. The read-only preflight returned2 and refused prerequisites. This1450 draft is blocked and must not be installed/frozen/launched from this result; no1450 master/world was created. Both this failure and the preceding1426 failure remain visible.

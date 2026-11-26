@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "task_id": "SIM-VT-CONTROL-HANDOFF-01",
+  "version_id": "SIM-VT-CONTROL-HANDOFF-01_20261120T042421Z_0b18bf",
+  "run_id": "SIM-VT-CONTROL-HANDOFF-01_20261120T042421Z_0b18bf_hold",
+  "continuation_of": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_physical",
+  "source_group_id": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+  "model": {
+    "path": "models/frozen_scene/model.xml",
+    "sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+    "bytes": 9815
+  },
+  "policy": {
+    "path": "configs/control_handoff_policy.json",
+    "sha256": "7620b40f9e6e766b9ba54862358aa022ba4aea2f91c7fa85acb4f3ebb8866e19",
+    "bytes": 5709
+  },
+  "run_count": 1,
+  "new_mj_steps": 100,
+  "runtime_reference_writes": 100,
+  "changed_ctrl_values": 0,
+  "fcl_queries": 2,
+  "dispatched_actions": 0,
+  "planner_invocations": 0,
+  "hardware_connected": false,
+  "new_t1_t6_source_groups": 0,
+  "formal_m0_m6": "HOLD",
+  "q1_frozen": true,
+  "evidence": [
+    {
+      "path": "audit/locked_inputs.json",
+      "sha256": "360b47bd97472a2066cc5dc9509898a9469b1a56b99b4cc062ef113737f5eefe",
+      "bytes": 12009
+    },
+    {
+      "path": "audit/protected_history_verification.json",
+      "sha256": "5d5538ade609244663f7c65bbb1c2a6c63a3080985f907d1c70d5193334f80f2",
+      "bytes": 28474
+    },
+    {
+      "path": "raw/preflight/hold_preflight.json",
+      "sha256": "d099bf7e733cb4634ed358fde66ea28ce86b33acf7e21e69c4db5424468b4371",
+      "bytes": 2429
+    },
+    {
+      "path": "raw/hold/start_snapshot.json",
+      "sha256": "c2f79f22d32e737fb8a5ed02f8c0349dcd12b8ed0ebd9644de1b9c4bf602ab0f",
+      "bytes": 6207
+    },
+    {
+      "path": "raw/hold/end_snapshot.json",
+      "sha256": "ebfd21f0bb9df641f6f8080820014ed422e071406f9585381ac15d101138290f",
+      "bytes": 6293
+    },
+    {
+      "path": "raw/hold/trajectory.jsonl",
+      "sha256": "04a98f43ed61be3e788c95e76f95d13bb9a24e6d0f612c12c34affa3617467da",
+      "bytes": 1024871
+    },
+    {
+      "path": "raw/hold/hold_result.json",
+      "sha256": "cca9fe4d209cf3938d14e3919413fa3a7ed06bd4380ec438117a347de0887bc7",
+      "bytes": 23367
+    },
+    {
+      "path": "results/acceptance.json",
+      "sha256": "a3d2a3a547c0740f5ffa857ec11f464ebd9581815120342f6401f61990913bf2",
+      "bytes": 2795
+    },
+    {
+      "path": "results/saved_hold_trace_independent_audit.json",
+      "sha256": "2a170263d69971db000bba0d5f32acf8a61d12a1dbfbe43c80564ce39118de60",
+      "bytes": 4312
+    },
+    {
+      "path": "results/native_fcl_independent_audit.json",
+      "sha256": "48b97bfd927b08765c54c8fa36bc37dea366200acd08dc9cf80e71b50e255f94",
+      "bytes": 1096
+    },
+    {
+      "path": "figure_manifest.json",
+      "sha256": "0e558ca3621ce8632064c29298a8505852d6cd3c4b5c427da408978734af61cb",
+      "bytes": 14354
+    },
+    {
+      "path": "screenshots/manifest.json",
+      "sha256": "55dd76a6995b1ae8b0e9fa480efe113a40a7b8b55c8e83d8a1f979e93edfa26e",
+      "bytes": 7094
+    },
+    {
+      "path": "data_lineage.csv",
+      "sha256": "7380ddf769f73f7fd5c818123eede262b550bd3f933f73066bd460e7a9f52ef9",
+      "bytes": 29275
+    },
+    {
+      "path": "reports/SIM-VT-CONTROL-HANDOFF-01_总报告.md",
+      "sha256": "bf849642f2630434be58a521d2bf6f587a1d955172b6b4f4cb8abce8c00d6e46",
+      "bytes": 4838
+    },
+    {
+      "path": "复现说明.md",
+      "sha256": "da5cc4da148b3059e8a6071b0a94bdfc7f1062850acbc94760f4ba9188f02ae7",
+      "bytes": 1660
+    }
+  ],
+  "windows_handoff": "handoff/Windows_手动交接_SIM-VT-CONTROL-HANDOFF-01_20261120T042421Z_0b18bf.zip"
+}

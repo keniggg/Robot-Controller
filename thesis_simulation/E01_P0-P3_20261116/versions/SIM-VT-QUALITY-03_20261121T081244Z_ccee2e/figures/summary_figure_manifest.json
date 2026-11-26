@@ -1,0 +1,65 @@
+{
+  "figures": [
+    {
+      "id": "F02",
+      "scope": "simulation-derived sealed frames; offline causal replay",
+      "description": "Contact elapsed IoU, target and local context appearance support, detector age and gate states",
+      "png": {
+        "path": "thesis_png/F02_quality_timeline.png",
+        "sha256": "57aff122746a94d59089cbdb1ea0d815a4db9d42c4867c13caf6b111f1615019"
+      },
+      "pdf": {
+        "path": "thesis_pdf/F02_quality_timeline.pdf",
+        "sha256": "782855d2a9a9ee878cdb173ffe1a2761a9cc0990130c9f4064251fe0a87989f2"
+      },
+      "numerical_source": {
+        "path": "numerical_sources/F02_quality_timeline.json",
+        "sha256": "a81be38aaffbe614dc2d911bcc3cdd1cf8771d7e873beb37f5e96e871c8d0b0b"
+      },
+      "inputs": [
+        {
+          "path": "results/regression_metrics/regression_exposure_results.csv",
+          "sha256": "6203c5751a1ce87900e879de96fb77c2da3ded6f5e22192d339fdeb73befdeaa"
+        },
+        {
+          "path": "configs/q2_region_support.json",
+          "sha256": "f69210bcf618f64cd36e2ff16a6598f1c3a4bc3677848d9ee17fb6a31c6bba9a"
+        }
+      ],
+      "script": {
+        "path": "source/make_q03_summary_figures.py",
+        "sha256": "e854b8a8c2efb1abdf43ac5bf8f6387d4e26e8ab3ca6522ff40e56f67f21b377"
+      },
+      "rebuild": "python3 -B source/make_q03_summary_figures.py --root . --output <directory>"
+    },
+    {
+      "id": "F03",
+      "scope": "simulation-derived sealed frames; offline causal replay",
+      "description": "Bad-accept rate versus retention of IoU-qualified candidates across all input branches",
+      "png": {
+        "path": "thesis_png/F03_gate_tradeoff.png",
+        "sha256": "1f20e3bcf742acbed6d5bf5819e5183d16bce40e73da625e4c52067e54b6b379"
+      },
+      "pdf": {
+        "path": "thesis_pdf/F03_gate_tradeoff.pdf",
+        "sha256": "02ec0ed3c4694afd4ff2835107ab98ca0aed2f247c01991174646b2fb9da6164"
+      },
+      "numerical_source": {
+        "path": "numerical_sources/F03_gate_tradeoff.json",
+        "sha256": "c9db3d457cf21063b6150297d00905383b536bfa487d202b0fe7fd9117c32248"
+      },
+      "inputs": [
+        {
+          "path": "results/regression_metrics/regression_gate_metrics.csv",
+          "sha256": "557d7bb7ec1e439b4bd0444224f37c42c183e831b9003e4645f40be9abc86dcd"
+        }
+      ],
+      "script": {
+        "path": "source/make_q03_summary_figures.py",
+        "sha256": "e854b8a8c2efb1abdf43ac5bf8f6387d4e26e8ab3ca6522ff40e56f67f21b377"
+      },
+      "rebuild": "python3 -B source/make_q03_summary_figures.py --root . --output <directory>"
+    }
+  ],
+  "output_paths_relative_to": "figures/"
+}

@@ -1,0 +1,12 @@
+{
+  "name": "A_R/32",
+  "P_key": "A_P",
+  "W_key": "A_W",
+  "radius_exact": "1/32",
+  "squared_radius_exact": "1/1024",
+  "centers": "q8,v8,warm8; first q coordinate = frozen yaw reference",
+  "source_matrix_sha256": "43ea341bdd7dc28ea32559bb3b8681ca61f044352180a1928cdddb5efaf13be1",
+  "shapes_sha256": "f31a50f45352eef2970a1bad3afa0f31fee349acd279c8632fd7637554ff9497",
+  "rho": 0.99625,
+  "reference_count": 247
+}

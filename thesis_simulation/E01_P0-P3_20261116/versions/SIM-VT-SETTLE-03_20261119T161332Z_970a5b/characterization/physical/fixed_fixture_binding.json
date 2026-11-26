@@ -1,0 +1,26 @@
+{
+  "before": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-SETTLE-03_20261119T161332Z_970a5b/characterization/physical/before_fixed_fixture.xml",
+    "sha256": "e2821dfa90f275170b9acef6eb8cd2cf41e436f9d12b4a1df5171b83af205dc0"
+  },
+  "contract": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-FIXTURE-02_20261119T095348Z_f41a80/configs/fixed_fixture_contract.json",
+    "sha256": "fdbcce44300b443f5b23293dc5218bf2914850c80388d558842f826b4752c9eb"
+  },
+  "copies_exact_bound_artifact": true,
+  "native_model": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-FIXTURE-02_20261119T095348Z_f41a80/models/fixture_scene/model.xml",
+    "sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57"
+  },
+  "physical_steps": 0,
+  "scene": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-FIXTURE-02_20261119T095348Z_f41a80/configs/scene.json",
+    "sha256": "71ba37dce03b4dc57d86ef98e5728574159c7225a005e98a7ec3efabecd7636d"
+  },
+  "schema": 1,
+  "scope": "synthetic fixed mount and independently collidable finite work support",
+  "worker_model": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-SETTLE-03_20261119T161332Z_970a5b/characterization/physical/scene/model.xml",
+    "sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57"
+  }
+}

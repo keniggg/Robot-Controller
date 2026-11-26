@@ -1,0 +1,129 @@
+{
+  "kind": "PROPOSED_SINGLE_EDGE_NOT_AUTHORIZATION",
+  "version": "SIM-VT-ROBUST-06G_20261124T103641Z_0bd430",
+  "previous": "SIM-VT-ROBUST-06F",
+  "scope": "isolated J1 bench",
+  "identities": {
+    "model_hash": "c2e4f6d7c16eb34306a412a0b2a035a842cf6f5157fb15730e1181d07724007c",
+    "scene_hash": "bc73d823248d5f0edf23d71af8d9b2578e05cd4ecdd0ca6d7b9e5f85ef35bf0a",
+    "initial_state_hash": "7a811f8a113bdc2e48ffb45d4c5c3efb1f4433ec09d5525347c81436190971ed",
+    "equilibrium_hash": "337cba22bc0a9f22287dcd752f44dbcb6f41219e8326d75390481955d90e03cd",
+    "local_domain_hash": "04c984e3deec27e963547a3921a17380fe9fefc9557d1322c1a38371e65203f7",
+    "terminal_set_hash": "15fc234dad4ca7cc2358f863064cf12a348a57aa1c0b809e1fe38a0531dae4d7",
+    "bench_path_hash": "99fe4dd38fa36777366bf976fa217bf81d9b5b6076796a985817a89e7544a3e2",
+    "controller_hash": "99bd789626497288154ae5827634eacf60dbb9fa548c53f291f1d5680217d859",
+    "stop_owner_hash": "6c75fed297597d0ba307e76c5c40b5d9d16a617165af1af5aea14c467b3f9542",
+    "watchdog_hash": "a00ea905ca9b3b70111f33392a4e23513fd2b21cbe9430619ee20d3e2ccb7a62"
+  },
+  "freeze_sha256": "5848e7b02202d76f9d3acd95696a55d009919b4c9067abcab8f8a631e8d90833",
+  "release_bundle": "detached file inventory with original signed NATIVE ticket; no signing key available here",
+  "ticket_bindings": [
+    "trial_id",
+    "nonce",
+    "identities",
+    "bundle_hash",
+    "domain",
+    "reference_index",
+    "issued_at_ns",
+    "expires_at_ns",
+    "step_count",
+    "step_size"
+  ],
+  "proposed_steps": 1,
+  "current_budget": 0,
+  "proposed_dt_seconds": 0.002,
+  "source_step": 0,
+  "proposed_sim_times_s": [
+    0.0,
+    0.002
+  ],
+  "reference_index": 0,
+  "reference8": [
+    -1.8258121106653962,
+    0.34373035099279525,
+    -0.10683752146212977,
+    -0.010746258104686001,
+    -0.3693631357105486,
+    -0.00611540748881013,
+    -0.02499,
+    0.02499
+  ],
+  "fixed_reference_indices_zero_based": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "fixed_finger_references_m": [
+    -0.02499,
+    0.02499
+  ],
+  "initial_108_slots": "7a811f8a113bdc2e48ffb45d4c5c3efb1f4433ec09d5525347c81436190971ed",
+  "owners": [
+    "one authorized worker",
+    "one private primary MjData",
+    "one serialization lock",
+    "one parent monitor"
+  ],
+  "native_authorization_issued": false,
+  "real_execution_enabled": false,
+  "automatic_retry": false,
+  "previous_goals_invalid": true,
+  "current_float_check": {
+    "sin_offset": 554336,
+    "cos_offset": 556432,
+    "rounding_mode": 0,
+    "mxcsr": 8064,
+    "mxcsr_control_masked": 0,
+    "mantissa_bits": 53,
+    "radix": 2,
+    "double_bytes": 8
+  },
+  "future_process_float_requirement": {
+    "machine": "x86_64",
+    "cpu_vendor": "GenuineIntel",
+    "cpu_family": "6",
+    "cpu_model": "191",
+    "cpu_stepping": "2",
+    "cpu_name": "13th Gen Intel(R) Core(TM) i7-13700HX",
+    "flags_sha256": "c87e98a63c47f0364c93e1be871b7f2e4a08a1cacf5830738ad863a30cfdb3a8",
+    "binary64_bytes": 8,
+    "mantissa_bits": 53,
+    "mujoco_version": 323,
+    "mujoco_hash": "78f5455cbcbc2b4c1452f09a096aaa1d79893d63bbeb0bad93f610ddde19d264",
+    "libm_hash": "a0e70f48f02a399e8dd37f861a99e226c285a9daf50a25d19fff7ccf18b97f9c",
+    "sin_offset": 554336,
+    "cos_offset": 556432,
+    "rounding": "nearest_even",
+    "ftz": false,
+    "daz": false
+  },
+  "stage_rows_considered_now": [
+    0
+  ],
+  "terminal": {
+    "P_norm_successor_upper": 0.03113479698499538,
+    "radius": 0.03125,
+    "leaves": 32,
+    "unresolved": 0,
+    "reference_row": 0
+  },
+  "separate_hold_diagnostic": {
+    "settled_dwell_s": 0.2,
+    "additional_hold_s": 0.2,
+    "model_window_s": 0.402
+  },
+  "inherited_wallclock_policy_sha256": "024dc12b6c2b546a6348b127c772286c3696969031865616fccd66cb3a807b99",
+  "monitor": {
+    "startup_ns": 3000000000,
+    "post_state_lock_to_exit_timeout_ns": 350000000,
+    "term_grace_ns": 100000000,
+    "exit_ns": 1000000000,
+    "wallclock_worst_case_proved": false
+  },
+  "M0_M6": "HOLD",
+  "next_step_requires_new_review": true
+}

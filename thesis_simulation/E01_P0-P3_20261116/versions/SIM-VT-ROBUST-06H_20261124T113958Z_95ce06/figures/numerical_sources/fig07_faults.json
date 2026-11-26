@@ -1,0 +1,48 @@
+{
+  "id": "fig07_faults",
+  "title": "Software qualification and historical checks",
+  "subtitle": "Completed assertions per suite; targeted repeats shown on their own line",
+  "kind": "counts",
+  "plot": {
+    "labels": [
+      "Handshake, main batch",
+      "Handshake, targeted repeats",
+      "Observer and trust",
+      "Compiled wire protocol",
+      "Detached signature checks",
+      "06G software regressions",
+      "06F numerical assertions",
+      "06F outcome replay"
+    ],
+    "total": [
+      52,
+      3,
+      25,
+      8,
+      4,
+      153,
+      20,
+      25
+    ],
+    "passed": [
+      49,
+      3,
+      25,
+      8,
+      4,
+      153,
+      20,
+      25
+    ],
+    "axis": "Assertions meeting their expected result / attempted assertions"
+  },
+  "footnote": "The three targeted runs used fresh software test identities. Bars do not represent independent physical trials.",
+  "sources": {
+    "fault_injection/handshake/qualification_v2/summary.json": "3dc47870dfd586b3a136f424e27b365b44940579d5e039d3d9537638317444b9",
+    "fault_injection/handshake/qualification_v2_targeted/summary.json": "a6d5ecd43ab809a330348eb01e09e7bee40d5f9f848ac2b1bb34508cbb7af026",
+    "fault_injection/trust/results.json": "8bd1fc5ec6f4cbb1888788abb6b76154d2624b4966d79781215a6959767c5cd2",
+    "fault_injection/native_wire/results.json": "c9f196b8c997d7418651e1443c1956c019ba30583060578402947ffc563fc2cb",
+    "fault_injection/history.json": "20e599ae441b82d1451e21114c03a0ff430375dba4c1dc0f74cd9174e47ee267",
+    "trust_anchor/EXTERNAL_RELEASE_REVIEW.json": "2eb27c03739d8e7728a6425a53fedcb4eea9cdb9e1f4d3f3d0dcdae40ca265df"
+  }
+}

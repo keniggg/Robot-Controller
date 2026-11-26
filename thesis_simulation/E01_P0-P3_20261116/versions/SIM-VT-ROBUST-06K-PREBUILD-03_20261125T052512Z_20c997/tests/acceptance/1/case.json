@@ -1,0 +1,16 @@
+{
+  "case": 1,
+  "fixture_authority_domain": "PREBUILD03/NO_MODEL_ONLY/1",
+  "trial": "9b5ff33f-4e57-41c0-ae8b-98ecd2b55173",
+  "real_grants": 0,
+  "raw": {
+    "review_status": "NOT_FOUND",
+    "request_id": "06K-ba3d6e-build-01",
+    "execution": "DENY",
+    "effective_budget": 0,
+    "external_claim": null,
+    "receipt_sha256": null,
+    "trust_state": "NO_BOUND_KEY_SUPPLIED"
+  },
+  "observation": "NOT_FOUND"
+}

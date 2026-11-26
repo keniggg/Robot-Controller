@@ -1,0 +1,95 @@
+{
+  "id": "01_witness_architecture",
+  "title": "见证服务与快照边界",
+  "subtitle": "同主机测试服务已有预留回执。独立机外服务地址和受托公钥均未绑定。",
+  "kind": "blocks",
+  "footnote": "箭头文字表示实际交互方向。单个进程的独立 PID 不提供机外部署证明。",
+  "sources": [
+    {
+      "path": "integration/accepted_timeline.csv",
+      "bytes": 6777,
+      "sha256": "a9e3bf79d8b1b38746ae09b98cc8ddabe5fec203d658403f77a02d2c5b7ddc8c"
+    },
+    {
+      "path": "integration/qualification/normal/external_reservation.json",
+      "bytes": 1856,
+      "sha256": "6a6ff412616cfc8f5cb0e2af6b6365635e35ff7e7547d5ede1e7b0a35a68ec1b"
+    },
+    {
+      "path": "integration/qualification/normal/parent_result.json",
+      "bytes": 5659,
+      "sha256": "0039fb29a1d735b3980cfbaf681fb4e79776e1904c670539873cb28e8f085b54"
+    },
+    {
+      "path": "integration/qualification/normal/integrated_exit.json",
+      "bytes": 1554,
+      "sha256": "483c13b3f3a056ab133806084139f915a817375f9bca2d500aaf3244e1ccb1c2"
+    },
+    {
+      "path": "integration/qualification/normal/integration.jsonl",
+      "bytes": 49942,
+      "sha256": "69f526038ed082e183f6d758fc2669802225f5f923e35a9b0378888acca97b38"
+    },
+    {
+      "path": "trust_domains/current_binding_review.json",
+      "bytes": 731,
+      "sha256": "488b4db369108a37546b9cbbd2587fec10c79fca1d143a789f5420ff28bea4b8"
+    },
+    {
+      "path": "off_guest_witness/off_guest_witness_client.py",
+      "bytes": 9378,
+      "sha256": "0b69dc3c28838b86cb8a228cc6e088f8d43d32d73d70ac720d02aa0b93664602"
+    },
+    {
+      "path": "off_guest_witness/off_guest_witness_server.py",
+      "bytes": 7716,
+      "sha256": "21756d596cda248f3e5d2dfedafd537617bc096a9609b5fe8720b457d6bbbf24"
+    },
+    {
+      "path": "off_guest_witness/off_guest_witness_verifier.py",
+      "bytes": 3532,
+      "sha256": "3ddfe6e6c00a4fdedb8c0952aea091980a1994d1fe5c84cc959b1b11e561e1e6"
+    }
+  ],
+  "cards": [
+    {
+      "name": "父端监督进程",
+      "lines": [
+        "PID 70425；本地事务与退出回执",
+        "请求 → 见证客户端",
+        "从父进程读取真实单调时钟"
+      ],
+      "color": "#146c80"
+    },
+    {
+      "name": "见证客户端与验证器",
+      "lines": [
+        "发送 challenge 与预算绑定摘要",
+        "验证签名、服务代次、序号和账本头",
+        "已签预留 → 本地事务"
+      ],
+      "color": "#146c80"
+    },
+    {
+      "name": "本地观察者与无模型子进程",
+      "lines": [
+        "观察者 PID 70441；子端 PID 70435",
+        "父端应答及计数器事件受监督",
+        "双方各有进程身份和持久记录"
+      ],
+      "color": "#146c80"
+    },
+    {
+      "name": "测试见证账本",
+      "lines": [
+        "账本序号 1；替身构建额度已预留 1 次",
+        "同机软件服务独立保存账本",
+        "生产域 OFF_GUEST_WITNESS 为 UNBOUND"
+      ],
+      "color": "#96601a"
+    }
+  ],
+  "trial_id": "8fadc31511754f3fb01132f4f0d4f364",
+  "external_reservation_hash": "2cf704b46a5ee38b2e9b8d1f82525ecd9fb7fef3b1a776cc74dbc7a3d79b88bc",
+  "deployment": "UNBOUND"
+}

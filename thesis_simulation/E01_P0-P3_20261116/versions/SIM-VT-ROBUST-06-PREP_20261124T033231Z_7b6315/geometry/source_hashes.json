@@ -1,0 +1,82 @@
+[
+  {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877/models/frozen_scene/model.xml",
+    "sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+    "verified_parent_SHA256SUMS": true
+  },
+  {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877/models/research/alicia_original.srdf",
+    "sha256": "ac14d9a4de083d30444b3c8e762bc166a61382ec334ac455a93ac792ae6a42c2",
+    "verified_parent_SHA256SUMS": true
+  },
+  {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877/models/research/observed_state_measured_camera_collision.urdf",
+    "sha256": "9fd279d45fffdebc7314fa76a311290c0a7ffe29ff1abce3f020684389fa34ec",
+    "verified_parent_SHA256SUMS": true
+  },
+  {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-05_20261123T073404Z_744712/segment_protocols/frozen_segment_parameters.json",
+    "sha256": "7dc293738915691b05f4c80aaff738df101a68c206a678f578be572ca5e1ac86",
+    "verified_parent_SHA256SUMS": true
+  },
+  {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-04A_20261123T070016Z_173aff/state_readback/geometry_source.json",
+    "sha256": "b7c6361ebd0600a4fff66a91aa407642a6eb1f55b70eb2b6ae15a3f5f4c8bcac",
+    "verified_parent_SHA256SUMS": true
+  },
+  {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877/configs/observation_vision.json",
+    "sha256": "0fd4d5cb46756887a16a7221d19d90e9ed8b0538e4b58c72ec56c270bea120dd",
+    "verified_parent_SHA256SUMS": true
+  },
+  {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877/models/frozen_scene/assets/base_link.STL",
+    "sha256": "32310d1b2a556da303235b6bb322cac9854ab942554993df50bc81dfc6e3751f",
+    "verified_parent_SHA256SUMS": true
+  },
+  {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877/models/frozen_scene/assets/Link1.STL",
+    "sha256": "00ebc589d18069853db01988083deddad2f8f4544df2c4cd10d5fc56da403cc8",
+    "verified_parent_SHA256SUMS": true
+  },
+  {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877/models/frozen_scene/assets/Link2.STL",
+    "sha256": "52720425532822c71f0c71c4372f3a198e21095b4238f2dac3cc75a4013ec740",
+    "verified_parent_SHA256SUMS": true
+  },
+  {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877/models/frozen_scene/assets/Link3.STL",
+    "sha256": "ac7a05ab3b75e8f244a28d0ca886338e45acd30e992f5489ae033573f590b62f",
+    "verified_parent_SHA256SUMS": true
+  },
+  {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877/models/frozen_scene/assets/Link4.STL",
+    "sha256": "d71631f2276387d6f096388edaabf2cf6b6ad081f78768ab72ad02cd31b33d07",
+    "verified_parent_SHA256SUMS": true
+  },
+  {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877/models/frozen_scene/assets/Link5.STL",
+    "sha256": "d96dc8d494f05feac03b1f22f749f951542dd521b1c8a3234646a2c1035f9f2c",
+    "verified_parent_SHA256SUMS": true
+  },
+  {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877/models/frozen_scene/assets/Link6.STL",
+    "sha256": "4a27d9c31bce70799bda15268007741ef18b0f929aa3d5e810f90edc51e940ac",
+    "verified_parent_SHA256SUMS": true
+  },
+  {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877/models/frozen_scene/assets/Grasp_base_measured_camera.STL",
+    "sha256": "07e4d4e1438f859511e38f6978e03347dda50ef204312dd1e5cfb4220f8036e7",
+    "verified_parent_SHA256SUMS": true
+  },
+  {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877/models/frozen_scene/assets/Link7.STL",
+    "sha256": "ff006151147d25c431d868fc6a0f46b96275690d30526d13c741ffe51ac6fcea",
+    "verified_parent_SHA256SUMS": true
+  },
+  {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877/models/frozen_scene/assets/Link8.STL",
+    "sha256": "fd49b1a4c9ecf39854d0de1ee3645239aae2427cca6ce7a24b195bf041c6098e",
+    "verified_parent_SHA256SUMS": true
+  }
+]

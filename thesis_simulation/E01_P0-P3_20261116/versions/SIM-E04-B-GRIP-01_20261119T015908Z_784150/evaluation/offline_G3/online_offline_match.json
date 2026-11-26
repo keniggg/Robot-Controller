@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "run_id": "mujoco-fa1b38c782864b70b6f26eeef518166f",
+  "rows": 800,
+  "exact_online_r0": 800,
+  "exact_online_advice": 800,
+  "prefix_ticks_checked": 400,
+  "prefix_exact_matches": 400,
+  "prefix_advice_exact_matches": 400,
+  "initial_observation_missing": true,
+  "independent_compiled_full_frozen_rule": true,
+  "delivered_schedule_checked": true,
+  "raw_contact_trace_opened": false,
+  "online_sha256": {
+    "abstract_raw.jsonl": "a91a4b9f6ccf77dad9536adc98ac8a6bd163eaf515980ea214819fc9267899b1",
+    "abstract_delivery.jsonl": "fa291e51cf6c44461bcf5891e97fa1e0b8d57d24267d080424d09b686381993d",
+    "public_feedback.jsonl": "0724f9937f11c39d4d104c14e7b39efa024e5fd23eb16126e0b38b1a681351ab",
+    "online_decisions.jsonl": "f60cc7a700955896bf88472cfab1539115ca8aad7c24fcf2b89f3abe7df78090"
+  },
+  "offline_artifacts": {
+    "offline_r0.jsonl": "4e4795f00017a331c7aeda639c037980eeda970ef6b5a39194270e31829c7e61",
+    "offline_advice.jsonl": "b7fa6b284fe215363c6f53164b0ea7c0a80426412610827cd51594151d798c09"
+  }
+}

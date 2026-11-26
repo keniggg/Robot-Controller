@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "scope": "single CARTON_REAL_001 proxy, abstract_simulation contact state only",
+  "training_condition": "nominal",
+  "validation_condition": "nominal",
+  "test_conditions": ["nominal", "delay30", "drop_burst"],
+  "allowed_tactile_columns": ["left", "right", "valid_left", "valid_right", "missing", "expired", "age_s"],
+  "robot_diagnostic_columns": ["opening_m", "commanded_gap_m", "backward_opening_rate_m_s"],
+  "class_order": ["no_contact", "left_only_contact", "right_only_contact", "bilateral_contact"],
+  "quality": {
+    "tactile_max_age_s": 0.04,
+    "data_quality_gate_required": true,
+    "R0_audit_hold_s": 0.02,
+    "R0_audit_hold_release_scope": "held state remains an audit candidate when current input is unavailable",
+    "equal_delivery_order": "delivery before decision when the recorded simulation clock ties"
+  },
+  "r0": {
+    "threshold_grid_relative": [0.0, 0.00000001, 0.00001, 0.0003, 0.001, 0.003, 0.01, 0.02, 0.04, 0.08],
+    "release_to_entry_ratio_grid": [0.5, 0.75, 1.0],
+    "comparison": "strict greater than threshold",
+    "grid_score": "nominal validation macro-F1 on all supported classes, invalid outputs counted as misses",
+    "tie_order": "first parameter tuple in listed grid ordering"
+  },
+  "statistics": {
+    "trailing_window_ticks": 50,
+    "features": ["raw_tactile_quality_vector", "valid_left_mean", "valid_right_mean", "valid_left_std", "valid_right_std", "left_current_minus_last_valid", "right_current_minus_last_valid", "left_available_fraction", "right_available_fraction"],
+    "history_policy": "causal masked values and finite updates; never bridge trajectories"
+  },
+  "gru": {
+    "layers": 1,
+    "hidden_size": 16,
+    "window_ticks": 50,
+    "bidirectional": false,
+    "state_initialization": "zeros for each finite window and per-trial reset",
+    "padding": [0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+  },
+  "training": {
+    "max_epochs": 30,
+    "patience": 6,
+    "early_stop_metric": "ungated nominal validation macro-F1 on classes present, one winning epoch earliest on ties",
+    "batch_size": 256,
+    "learning_rate": {"M0_prototype": 0.025, "M1_prototype": 0.004, "robot_diagnostic": 0.025},
+    "optimizer": "AdamW",
+    "weight_decay": 0.0001,
+    "class_weight": "inverse square root of training-only support, normalized to mean 1 among present classes",
+    "normalization": "population mean and standard deviation, training-only nominal features, constant scale=1, standardized values clipped to [-8,8]",
+    "range_clip_normalized": 8.0,
+    "seed": 361902,
+    "fold_seed_stride": 100,
+    "device": "cpu",
+    "torch_threads": 1,
+    "deterministic_algorithms": true
+  },
+  "prototype_score_calibrated": false,
+  "slip_and_stability": {"value": null, "valid": false},
+  "robot_diagnostic": {"quality_gate": "independent lawful robot observations only", "timing_features": "none; opening/gap/backward opening rate only"},
+  "claim_boundary": "mechanism comparison on held-out source conditions of one same physics proxy; no real sensor or formal fusion evaluation"
+}

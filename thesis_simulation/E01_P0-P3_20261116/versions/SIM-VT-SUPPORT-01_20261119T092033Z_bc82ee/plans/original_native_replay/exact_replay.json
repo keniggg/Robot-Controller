@@ -1,0 +1,139 @@
+{
+  "config": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-SUPPORT-01_20261119T092033Z_bc82ee/configs/source_binding.json",
+    "sha256": "fce56cf2a899d38597964eb7139f792422cad3ae981ad3eb94a2f2b80a59a7a2"
+  },
+  "execution_authority": false,
+  "native_result": {
+    "hardware_connected": false,
+    "ros_connections": 0,
+    "schema": 1,
+    "seed": 20261119,
+    "start_valid": false,
+    "tool0_transform": [
+      0.2818924001993714,
+      0.9515092889436899,
+      -0.12315335059880687,
+      -0.06352542374508657,
+      0.8410896864122569,
+      -0.30683342514044687,
+      -0.44544515782250294,
+      -0.2185785819601369,
+      -0.46163276976485285,
+      0.021984591660003553,
+      -0.8867986601302312,
+      0.08354880121523964,
+      0,
+      0,
+      0,
+      1
+    ],
+    "valid": false,
+    "validity_checks": 2,
+    "wall_sec": 0.00171677
+  },
+  "native_result_deterministic_fields_match": true,
+  "original": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-CARTON-BIND-01_20261119T083830Z_b870d6/plans/native_fcl_01/stationary_native_plan.json",
+    "sha256": "b877f6e455df9c19663e126798a307723e4c70f5d6ba297dd2d1db56f01a257e"
+  },
+  "original_result": {
+    "hardware_connected": false,
+    "ros_connections": 0,
+    "schema": 1,
+    "seed": 20261119,
+    "start_valid": false,
+    "tool0_transform": [
+      0.2818924001993714,
+      0.9515092889436899,
+      -0.12315335059880687,
+      -0.06352542374508657,
+      0.8410896864122569,
+      -0.30683342514044687,
+      -0.44544515782250294,
+      -0.2185785819601369,
+      -0.46163276976485285,
+      0.021984591660003553,
+      -0.8867986601302312,
+      0.08354880121523964,
+      0,
+      0,
+      0,
+      1
+    ],
+    "valid": false,
+    "validity_checks": 2,
+    "wall_sec": 0.002791072
+  },
+  "physical_steps": 0,
+  "request": {
+    "objects": [
+      {
+        "id": "diagnostic_target",
+        "size": [
+          0.0784,
+          0.02571,
+          0.0125
+        ],
+        "transform": [
+          -0.6879043742922284,
+          -0.7258013308265687,
+          0.0,
+          -0.10774454,
+          0.7258013308265687,
+          -0.6879043742922284,
+          0.0,
+          -0.35981311,
+          0.0,
+          0.0,
+          1.0,
+          0.00625,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "type": "box"
+      },
+      {
+        "id": "detected_support",
+        "plane": [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "transform": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "type": "plane"
+      }
+    ],
+    "operation": "check",
+    "right_finger_position_m": 0.025,
+    "start": [
+      -1.8607186957052828,
+      0.3390097541227267,
+      -0.11351457830353745,
+      -0.010737865515199488,
+      -0.3712233506683252,
+      -0.006135923151542565
+    ]
+  },
+  "status": "REJECTED_AS_ARCHIVED"
+}

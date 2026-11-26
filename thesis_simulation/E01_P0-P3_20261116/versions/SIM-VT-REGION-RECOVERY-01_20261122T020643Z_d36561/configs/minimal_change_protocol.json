@@ -1,0 +1,63 @@
+{
+  "task": "SIM-VT-QUALITY-03",
+  "status": "FROZEN_BEFORE_CANDIDATE_SCORING",
+  "branch": "B_Q2_REGION_SUPPORT_ONLY",
+  "source": {
+    "path": "source/region_support_q2.py",
+    "sha256": "c41122c54401576235d832d7d3eb703eabcabd67d1b500e4aeaa86696b567503"
+  },
+  "code_diff": {
+    "path": "source_snapshot/minimal_change/Q2.patch",
+    "sha256": "56340cd8fe070a7e89c43ac82ac6c43fc1c54643235d206c1acf5fe449ef9974"
+  },
+  "configuration": {
+    "path": "configs/q2_region_support.json",
+    "sha256": "f69210bcf618f64cd36e2ff16a6598f1c3a4bc3677848d9ee17fb6a31c6bba9a"
+  },
+  "diagnostic_sources": [
+    {
+      "path": "results/diagnosis/pixel_quality_receipt.json",
+      "sha256": "407bd057051199be2ed8d2a148ec7fa611542e7aa9697f9c909c8eed52fb616f"
+    },
+    {
+      "path": "results/diagnosis/observed_appearance_probe.json",
+      "sha256": "21cf3611eade3701605114285af092eae6c513723fc761217799bfe59539403f"
+    }
+  ],
+  "selection_basis": [
+    "P2 original flow and dense reproject consistency allow a previously propagated background region.",
+    "Exact affine tracing at f801–804 confirms moving continuous affine and ordinary nearest rasterization despite bit-identical masks, with reference frame advancing on each observation.",
+    "Contrast against nearby context is observed to distinguish parts of TP vs FP in sparse diagnostic frames; uncontrasted palette membership covers much background. One appearance-support signal was adopted.",
+    "P2 does not identify a reproducible implementation or cache error; model and gate coverage limitations remain. No causal split among crop, age, state drift."
+  ],
+  "prohibited_features": [
+    "truth masks",
+    "hidden object pose",
+    "contact labels",
+    "phase",
+    "scenario identifiers",
+    "absolute frame index",
+    "absolute run time",
+    "frame age",
+    "anchor age"
+  ],
+  "identical_pre_gate_mask_comparison": [
+    "Q0",
+    "Q1",
+    "Q-age",
+    "Q2",
+    "ALL_REJECT"
+  ],
+  "unknown_scope": "unknown excluded from usable coverage and false acceptance, reported separately from hard rejection",
+  "outbound_contract": "Q2 non-VALID hides usable visual mask/new observation while preserving audit candidate",
+  "frozen_iou_minimum": 0.5,
+  "source_groups_increment": 0,
+  "physical_trials": 0,
+  "new_yolo_calls": 0,
+  "new_renders": 0,
+  "mujoco_steps": 0,
+  "hardware_connected": false,
+  "formal_m0_m6": "HOLD",
+  "threshold_sweep_or_second_branch": false,
+  "development_scope": "CONTACT-COOBS already examined; prior regression sequences are already seen conditions"
+}

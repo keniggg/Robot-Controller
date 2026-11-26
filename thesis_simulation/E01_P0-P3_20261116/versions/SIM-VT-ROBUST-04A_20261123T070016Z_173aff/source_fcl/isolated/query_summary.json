@@ -1,0 +1,17 @@
+{
+  "P4": "PASS",
+  "P5": "PASS",
+  "requested_rows": 7,
+  "p4_rows": 1,
+  "p5_rows": 6,
+  "native_process_calls": 2,
+  "extra_internal_known_start_validity_checks": 2,
+  "unique_submitted_rows": 7,
+  "scene": "e7793bc1944ade79ccf794d042c3d4a45ca386ce7d719cebb5747a10f98898cf",
+  "checked_acm": "exact frozen before/after matrices plus enumeration for all robot pairs",
+  "other_query_states": 0,
+  "integrations": 0,
+  "controller_writes": 0,
+  "contract_issuance": 0,
+  "hardware_connections": 0
+}

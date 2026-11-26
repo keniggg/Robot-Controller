@@ -1,0 +1,1235 @@
+{
+  "build_id": "synthetic-postbuild-interface",
+  "model_sha256": "97a48c9e391622cbe5ff114c12e9ec1968f2ade36cf88d79a7ebd677c617ac48",
+  "kernel_sha256": "82813d28d406b55d2f2f66b81f726aeea973cfd71652542ddd2d95a5eb21f387",
+  "shape_sha256": "585f49ef47d36c77131c8cffc0fd24b56de5cf83505167774e0ceca5ae025f7a",
+  "root": "0",
+  "nodes": [
+    {
+      "id": "0",
+      "parent": null,
+      "region": [
+        [
+          -1.0,
+          1.0
+        ],
+        [
+          -1.0,
+          1.0
+        ]
+      ],
+      "cost_W_upper": "0.0",
+      "residual_P_upper": "0.0",
+      "children": [
+        "1",
+        "32"
+      ],
+      "axis": 0,
+      "cut": 0.0
+    },
+    {
+      "id": "1",
+      "parent": "0",
+      "region": [
+        [
+          -1.0,
+          0.0
+        ],
+        [
+          -1.0,
+          1.0
+        ]
+      ],
+      "cost_W_upper": "0.0",
+      "residual_P_upper": "0.0",
+      "children": [
+        "2",
+        "17"
+      ],
+      "axis": 1,
+      "cut": 0.0
+    },
+    {
+      "id": "2",
+      "parent": "1",
+      "region": [
+        [
+          -1.0,
+          0.0
+        ],
+        [
+          -1.0,
+          0.0
+        ]
+      ],
+      "cost_W_upper": "0.0",
+      "residual_P_upper": "0.0",
+      "children": [
+        "3",
+        "10"
+      ],
+      "axis": 0,
+      "cut": -0.5
+    },
+    {
+      "id": "3",
+      "parent": "2",
+      "region": [
+        [
+          -1.0,
+          -0.5
+        ],
+        [
+          -1.0,
+          0.0
+        ]
+      ],
+      "cost_W_upper": "0.0",
+      "residual_P_upper": "0.0",
+      "children": [
+        "4",
+        "7"
+      ],
+      "axis": 1,
+      "cut": -0.5
+    },
+    {
+      "id": "4",
+      "parent": "3",
+      "region": [
+        [
+          -1.0,
+          -0.5
+        ],
+        [
+          -1.0,
+          -0.5
+        ]
+      ],
+      "cost_W_upper": "0.0",
+      "residual_P_upper": "0.0",
+      "children": [
+        "5",
+        "6"
+      ],
+      "axis": 0,
+      "cut": -0.75
+    },
+    {
+      "id": "5",
+      "parent": "4",
+      "region": [
+        [
+          -1.0,
+          -0.75
+        ],
+        [
+          -1.0,
+          -0.5
+        ]
+      ],
+      "cost_W_upper": "0.0",
+      "residual_P_upper": "0.0",
+      "children": []
+    },
+    {
+      "id": "6",
+      "parent": "4",
+      "region": [
+        [
+          -0.75,
+          -0.5
+        ],
+        [
+          -1.0,
+          -0.5
+        ]
+      ],
+      "cost_W_upper": "0.0",
+      "residual_P_upper": "0.0",
+      "children": []
+    },
+    {
+      "id": "7",
+      "parent": "3",
+      "region": [
+        [
+          -1.0,
+          -0.5
+        ],
+        [
+          -0.5,
+          0.0
+        ]
+      ],
+      "cost_W_upper": "0.0",
+      "residual_P_upper": "0.0",
+      "children": [
+        "8",
+        "9"
+      ],
+      "axis": 0,
+      "cut": -0.75
+    },
+    {
+      "id": "8",
+      "parent": "7",
+      "region": [
+        [
+          -1.0,
+          -0.75
+        ],
+        [
+          -0.5,
+          0.0
+        ]
+      ],
+      "cost_W_upper": "0.0",
+      "residual_P_upper": "0.0",
+      "children": []
+    },
+    {
+      "id": "9",
+      "parent": "7",
+      "region": [
+        [
+          -0.75,
+          -0.5
+        ],
+        [
+          -0.5,
+          0.0
+        ]
+      ],
+      "cost_W_upper": "0.0",
+      "residual_P_upper": "0.0",
+      "children": []
+    },
+    {
+      "id": "10",
+      "parent": "2",
+      "region": [
+        [
+          -0.5,
+          0.0
+        ],
+        [
+          -1.0,
+          0.0
+        ]
+      ],
+      "cost_W_upper": "0.0",
+      "residual_P_upper": "0.0",
+      "children": [
+        "11",
+        "14"
+      ],
+      "axis": 1,
+      "cut": -0.5
+    },
+    {
+      "id": "11",
+      "parent": "10",
+      "region": [
+        [
+          -0.5,
+          0.0
+        ],
+        [
+          -1.0,
+          -0.5
+        ]
+      ],
+      "cost_W_upper": "0.0",
+      "residual_P_upper": "0.0",
+      "children": [
+        "12",
+        "13"
+      ],
+      "axis": 0,
+      "cut": -0.25
+    },
+    {
+      "id": "12",
+      "parent": "11",
+      "region": [
+        [
+          -0.5,
+          -0.25
+        ],
+        [
+          -1.0,
+          -0.5
+        ]
+      ],
+      "cost_W_upper": "0.0",
+      "residual_P_upper": "0.0",
+      "children": []
+    },
+    {
+      "id": "13",
+      "parent": "11",
+      "region": [
+        [
+          -0.25,
+          0.0
+        ],
+        [
+          -1.0,
+          -0.5
+        ]
+      ],
+      "cost_W_upper": "0.0",
+      "residual_P_upper": "0.0",
+      "children": []
+    },
+    {
+      "id": "14",
+      "parent": "10",
+      "region": [
+        [
+          -0.5,
+          0.0
+        ],
+        [
+          -0.5,
+          0.0
+        ]
+      ],
+      "cost_W_upper": "0.0",
+      "residual_P_upper": "0.0",
+      "children": [
+        "15",
+        "16"
+      ],
+      "axis": 0,
+      "cut": -0.25
+    },
+    {
+      "id": "15",
+      "parent": "14",
+      "region": [
+        [
+          -0.5,
+          -0.25
+        ],
+        [
+          -0.5,
+          0.0
+        ]
+      ],
+      "cost_W_upper": "0.0",
+      "residual_P_upper": "0.0",
+      "children": []
+    },
+    {
+      "id": "16",
+      "parent": "14",
+      "region": [
+        [
+          -0.25,
+          0.0
+        ],
+        [
+          -0.5,
+          0.0
+        ]
+      ],
+      "cost_W_upper": "0.0",
+      "residual_P_upper": "0.0",
+      "children": []
+    },
+    {
+      "id": "17",
+      "parent": "1",
+      "region": [
+        [
+          -1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "cost_W_upper": "0.0",
+      "residual_P_upper": "0.0",
+      "children": [
+        "18",
+        "25"
+      ],
+      "axis": 0,
+      "cut": -0.5
+    },
+    {
+      "id": "18",
+      "parent": "17",
+      "region": [
+        [
+          -1.0,
+          -0.5
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "cost_W_upper": "0.0",
+      "residual_P_upper": "0.0",
+      "children": [
+        "19",
+        "22"
+      ],
+      "axis": 1,
+      "cut": 0.5
+    },
+    {
+      "id": "19",
+      "parent": "18",
+      "region": [
+        [
+          -1.0,
+          -0.5
+        ],
+        [
+          0.0,
+          0.5
+        ]
+      ],
+      "cost_W_upper": "0.0",
+      "residual_P_upper": "0.0",
+      "children": [
+        "20",
+        "21"
+      ],
+      "axis": 0,
+      "cut": -0.75
+    },
+    {
+      "id": "20",
+      "parent": "19",
+      "region": [
+        [
+          -1.0,
+          -0.75
+        ],
+        [
+          0.0,
+          0.5
+        ]
+      ],
+      "cost_W_upper": "0.0",
+      "residual_P_upper": "0.0",
+      "children": []
+    },
+    {
+      "id": "21",
+      "parent": "19",
+      "region": [
+        [
+          -0.75,
+          -0.5
+        ],
+        [
+          0.0,
+          0.5
+        ]
+      ],
+      "cost_W_upper": "0.0",
+      "residual_P_upper": "0.0",
+      "children": []
+    },
+    {
+      "id": "22",
+      "parent": "18",
+      "region": [
+        [
+          -1.0,
+          -0.5
+        ],
+        [
+          0.5,
+          1.0
+        ]
+      ],
+      "cost_W_upper": "0.0",
+      "residual_P_upper": "0.0",
+      "children": [
+        "23",
+        "24"
+      ],
+      "axis": 0,
+      "cut": -0.75
+    },
+    {
+      "id": "23",
+      "parent": "22",
+      "region": [
+        [
+          -1.0,
+          -0.75
+        ],
+        [
+          0.5,
+          1.0
+        ]
+      ],
+      "cost_W_upper": "0.0",
+      "residual_P_upper": "0.0",
+      "children": []
+    },
+    {
+      "id": "24",
+      "parent": "22",
+      "region": [
+        [
+          -0.75,
+          -0.5
+        ],
+        [
+          0.5,
+          1.0
+        ]
+      ],
+      "cost_W_upper": "0.0",
+      "residual_P_upper": "0.0",
+      "children": []
+    },
+    {
+      "id": "25",
+      "parent": "17",
+      "region": [
+        [
+          -0.5,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "cost_W_upper": "0.0",
+      "residual_P_upper": "0.0",
+      "children": [
+        "26",
+        "29"
+      ],
+      "axis": 1,
+      "cut": 0.5
+    },
+    {
+      "id": "26",
+      "parent": "25",
+      "region": [
+        [
+          -0.5,
+          0.0
+        ],
+        [
+          0.0,
+          0.5
+        ]
+      ],
+      "cost_W_upper": "0.0",
+      "residual_P_upper": "0.0",
+      "children": [
+        "27",
+        "28"
+      ],
+      "axis": 0,
+      "cut": -0.25
+    },
+    {
+      "id": "27",
+      "parent": "26",
+      "region": [
+        [
+          -0.5,
+          -0.25
+        ],
+        [
+          0.0,
+          0.5
+        ]
+      ],
+      "cost_W_upper": "0.0",
+      "residual_P_upper": "0.0",
+      "children": []
+    },
+    {
+      "id": "28",
+      "parent": "26",
+      "region": [
+        [
+          -0.25,
+          0.0
+        ],
+        [
+          0.0,
+          0.5
+        ]
+      ],
+      "cost_W_upper": "0.0",
+      "residual_P_upper": "0.0",
+      "children": []
+    },
+    {
+      "id": "29",
+      "parent": "25",
+      "region": [
+        [
+          -0.5,
+          0.0
+        ],
+        [
+          0.5,
+          1.0
+        ]
+      ],
+      "cost_W_upper": "0.0",
+      "residual_P_upper": "0.0",
+      "children": [
+        "30",
+        "31"
+      ],
+      "axis": 0,
+      "cut": -0.25
+    },
+    {
+      "id": "30",
+      "parent": "29",
+      "region": [
+        [
+          -0.5,
+          -0.25
+        ],
+        [
+          0.5,
+          1.0
+        ]
+      ],
+      "cost_W_upper": "0.0",
+      "residual_P_upper": "0.0",
+      "children": []
+    },
+    {
+      "id": "31",
+      "parent": "29",
+      "region": [
+        [
+          -0.25,
+          0.0
+        ],
+        [
+          0.5,
+          1.0
+        ]
+      ],
+      "cost_W_upper": "0.0",
+      "residual_P_upper": "0.0",
+      "children": []
+    },
+    {
+      "id": "32",
+      "parent": "0",
+      "region": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          -1.0,
+          1.0
+        ]
+      ],
+      "cost_W_upper": "0.0",
+      "residual_P_upper": "0.0",
+      "children": [
+        "33",
+        "48"
+      ],
+      "axis": 1,
+      "cut": 0.0
+    },
+    {
+      "id": "33",
+      "parent": "32",
+      "region": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          -1.0,
+          0.0
+        ]
+      ],
+      "cost_W_upper": "0.0",
+      "residual_P_upper": "0.0",
+      "children": [
+        "34",
+        "41"
+      ],
+      "axis": 0,
+      "cut": 0.5
+    },
+    {
+      "id": "34",
+      "parent": "33",
+      "region": [
+        [
+          0.0,
+          0.5
+        ],
+        [
+          -1.0,
+          0.0
+        ]
+      ],
+      "cost_W_upper": "0.0",
+      "residual_P_upper": "0.0",
+      "children": [
+        "35",
+        "38"
+      ],
+      "axis": 1,
+      "cut": -0.5
+    },
+    {
+      "id": "35",
+      "parent": "34",
+      "region": [
+        [
+          0.0,
+          0.5
+        ],
+        [
+          -1.0,
+          -0.5
+        ]
+      ],
+      "cost_W_upper": "0.0",
+      "residual_P_upper": "0.0",
+      "children": [
+        "36",
+        "37"
+      ],
+      "axis": 0,
+      "cut": 0.25
+    },
+    {
+      "id": "36",
+      "parent": "35",
+      "region": [
+        [
+          0.0,
+          0.25
+        ],
+        [
+          -1.0,
+          -0.5
+        ]
+      ],
+      "cost_W_upper": "0.0",
+      "residual_P_upper": "0.0",
+      "children": []
+    },
+    {
+      "id": "37",
+      "parent": "35",
+      "region": [
+        [
+          0.25,
+          0.5
+        ],
+        [
+          -1.0,
+          -0.5
+        ]
+      ],
+      "cost_W_upper": "0.0",
+      "residual_P_upper": "0.0",
+      "children": []
+    },
+    {
+      "id": "38",
+      "parent": "34",
+      "region": [
+        [
+          0.0,
+          0.5
+        ],
+        [
+          -0.5,
+          0.0
+        ]
+      ],
+      "cost_W_upper": "0.0",
+      "residual_P_upper": "0.0",
+      "children": [
+        "39",
+        "40"
+      ],
+      "axis": 0,
+      "cut": 0.25
+    },
+    {
+      "id": "39",
+      "parent": "38",
+      "region": [
+        [
+          0.0,
+          0.25
+        ],
+        [
+          -0.5,
+          0.0
+        ]
+      ],
+      "cost_W_upper": "0.0",
+      "residual_P_upper": "0.0",
+      "children": []
+    },
+    {
+      "id": "40",
+      "parent": "38",
+      "region": [
+        [
+          0.25,
+          0.5
+        ],
+        [
+          -0.5,
+          0.0
+        ]
+      ],
+      "cost_W_upper": "0.0",
+      "residual_P_upper": "0.0",
+      "children": []
+    },
+    {
+      "id": "41",
+      "parent": "33",
+      "region": [
+        [
+          0.5,
+          1.0
+        ],
+        [
+          -1.0,
+          0.0
+        ]
+      ],
+      "cost_W_upper": "0.0",
+      "residual_P_upper": "0.0",
+      "children": [
+        "42",
+        "45"
+      ],
+      "axis": 1,
+      "cut": -0.5
+    },
+    {
+      "id": "42",
+      "parent": "41",
+      "region": [
+        [
+          0.5,
+          1.0
+        ],
+        [
+          -1.0,
+          -0.5
+        ]
+      ],
+      "cost_W_upper": "0.0",
+      "residual_P_upper": "0.0",
+      "children": [
+        "43",
+        "44"
+      ],
+      "axis": 0,
+      "cut": 0.75
+    },
+    {
+      "id": "43",
+      "parent": "42",
+      "region": [
+        [
+          0.5,
+          0.75
+        ],
+        [
+          -1.0,
+          -0.5
+        ]
+      ],
+      "cost_W_upper": "0.0",
+      "residual_P_upper": "0.0",
+      "children": []
+    },
+    {
+      "id": "44",
+      "parent": "42",
+      "region": [
+        [
+          0.75,
+          1.0
+        ],
+        [
+          -1.0,
+          -0.5
+        ]
+      ],
+      "cost_W_upper": "0.0",
+      "residual_P_upper": "0.0",
+      "children": []
+    },
+    {
+      "id": "45",
+      "parent": "41",
+      "region": [
+        [
+          0.5,
+          1.0
+        ],
+        [
+          -0.5,
+          0.0
+        ]
+      ],
+      "cost_W_upper": "0.0",
+      "residual_P_upper": "0.0",
+      "children": [
+        "46",
+        "47"
+      ],
+      "axis": 0,
+      "cut": 0.75
+    },
+    {
+      "id": "46",
+      "parent": "45",
+      "region": [
+        [
+          0.5,
+          0.75
+        ],
+        [
+          -0.5,
+          0.0
+        ]
+      ],
+      "cost_W_upper": "0.0",
+      "residual_P_upper": "0.0",
+      "children": []
+    },
+    {
+      "id": "47",
+      "parent": "45",
+      "region": [
+        [
+          0.75,
+          1.0
+        ],
+        [
+          -0.5,
+          0.0
+        ]
+      ],
+      "cost_W_upper": "0.0",
+      "residual_P_upper": "0.0",
+      "children": []
+    },
+    {
+      "id": "48",
+      "parent": "32",
+      "region": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "cost_W_upper": "0.0",
+      "residual_P_upper": "0.0",
+      "children": [
+        "49",
+        "56"
+      ],
+      "axis": 0,
+      "cut": 0.5
+    },
+    {
+      "id": "49",
+      "parent": "48",
+      "region": [
+        [
+          0.0,
+          0.5
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "cost_W_upper": "0.0",
+      "residual_P_upper": "0.0",
+      "children": [
+        "50",
+        "53"
+      ],
+      "axis": 1,
+      "cut": 0.5
+    },
+    {
+      "id": "50",
+      "parent": "49",
+      "region": [
+        [
+          0.0,
+          0.5
+        ],
+        [
+          0.0,
+          0.5
+        ]
+      ],
+      "cost_W_upper": "0.0",
+      "residual_P_upper": "0.0",
+      "children": [
+        "51",
+        "52"
+      ],
+      "axis": 0,
+      "cut": 0.25
+    },
+    {
+      "id": "51",
+      "parent": "50",
+      "region": [
+        [
+          0.0,
+          0.25
+        ],
+        [
+          0.0,
+          0.5
+        ]
+      ],
+      "cost_W_upper": "0.0",
+      "residual_P_upper": "0.0",
+      "children": []
+    },
+    {
+      "id": "52",
+      "parent": "50",
+      "region": [
+        [
+          0.25,
+          0.5
+        ],
+        [
+          0.0,
+          0.5
+        ]
+      ],
+      "cost_W_upper": "0.0",
+      "residual_P_upper": "0.0",
+      "children": []
+    },
+    {
+      "id": "53",
+      "parent": "49",
+      "region": [
+        [
+          0.0,
+          0.5
+        ],
+        [
+          0.5,
+          1.0
+        ]
+      ],
+      "cost_W_upper": "0.0",
+      "residual_P_upper": "0.0",
+      "children": [
+        "54",
+        "55"
+      ],
+      "axis": 0,
+      "cut": 0.25
+    },
+    {
+      "id": "54",
+      "parent": "53",
+      "region": [
+        [
+          0.0,
+          0.25
+        ],
+        [
+          0.5,
+          1.0
+        ]
+      ],
+      "cost_W_upper": "0.0",
+      "residual_P_upper": "0.0",
+      "children": []
+    },
+    {
+      "id": "55",
+      "parent": "53",
+      "region": [
+        [
+          0.25,
+          0.5
+        ],
+        [
+          0.5,
+          1.0
+        ]
+      ],
+      "cost_W_upper": "0.0",
+      "residual_P_upper": "0.0",
+      "children": []
+    },
+    {
+      "id": "56",
+      "parent": "48",
+      "region": [
+        [
+          0.5,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "cost_W_upper": "0.0",
+      "residual_P_upper": "0.0",
+      "children": [
+        "57",
+        "60"
+      ],
+      "axis": 1,
+      "cut": 0.5
+    },
+    {
+      "id": "57",
+      "parent": "56",
+      "region": [
+        [
+          0.5,
+          1.0
+        ],
+        [
+          0.0,
+          0.5
+        ]
+      ],
+      "cost_W_upper": "0.0",
+      "residual_P_upper": "0.0",
+      "children": [
+        "58",
+        "59"
+      ],
+      "axis": 0,
+      "cut": 0.75
+    },
+    {
+      "id": "58",
+      "parent": "57",
+      "region": [
+        [
+          0.5,
+          0.75
+        ],
+        [
+          0.0,
+          0.5
+        ]
+      ],
+      "cost_W_upper": "0.0",
+      "residual_P_upper": "0.0",
+      "children": []
+    },
+    {
+      "id": "59",
+      "parent": "57",
+      "region": [
+        [
+          0.75,
+          1.0
+        ],
+        [
+          0.0,
+          0.5
+        ]
+      ],
+      "cost_W_upper": "0.0",
+      "residual_P_upper": "0.0",
+      "children": []
+    },
+    {
+      "id": "60",
+      "parent": "56",
+      "region": [
+        [
+          0.5,
+          1.0
+        ],
+        [
+          0.5,
+          1.0
+        ]
+      ],
+      "cost_W_upper": "0.0",
+      "residual_P_upper": "0.0",
+      "children": [
+        "61",
+        "62"
+      ],
+      "axis": 0,
+      "cut": 0.75
+    },
+    {
+      "id": "61",
+      "parent": "60",
+      "region": [
+        [
+          0.5,
+          0.75
+        ],
+        [
+          0.5,
+          1.0
+        ]
+      ],
+      "cost_W_upper": "0.0",
+      "residual_P_upper": "0.0",
+      "children": []
+    },
+    {
+      "id": "62",
+      "parent": "60",
+      "region": [
+        [
+          0.75,
+          1.0
+        ],
+        [
+          0.5,
+          1.0
+        ]
+      ],
+      "cost_W_upper": "0.0",
+      "residual_P_upper": "0.0",
+      "children": []
+    }
+  ]
+}

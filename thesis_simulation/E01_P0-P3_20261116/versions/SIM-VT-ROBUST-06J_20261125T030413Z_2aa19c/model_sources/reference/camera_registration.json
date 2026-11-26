@@ -1,0 +1,57 @@
+{
+  "identical_controller_assets": [
+    {
+      "role": "weight",
+      "controller": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/carton_segment_model/best.pt",
+      "archive": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/source_snapshot/active_worktree/carton_segment_model/best.pt",
+      "sha256": "8aa5ff5112ac9912471323feaba61d3ecc955b91959233d57ba6c41857853ef6",
+      "bytes": 23852788
+    },
+    {
+      "role": "wrapper",
+      "controller": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/yolov8_detector.py",
+      "archive": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/source_snapshot/yolov8_detector.py",
+      "sha256": "4323749c24eeb044df4ecbd14c379c156fc0c4382c2a392f76ea723ee00df619",
+      "bytes": 10288
+    }
+  ],
+  "hardware_software_selection": {
+    "profile_source": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/model_selection.py",
+    "profile_sha256": "e404d78f81c20b130e6e3eb6d413c1f75fbe9661bfd0aa9d9c10e9e07888274e",
+    "profile": "carton_segment",
+    "ros_perception_node": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/scripts/perception_node.py",
+    "ros_node_sha256": "7a01f664e9f3781cbe3eae73d4cf22e9ee32127f67e482739d756983d1b22c9d"
+  },
+  "measured_mount": {
+    "calibration": {
+      "path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/.runtime/candidate_models/expanded_metric_20260929/d405_expanded_metric_candidate_eye_on_hand.yaml",
+      "sha256": "637701accca5eb5042075c213c5e00e9b189d3cd7788d916c8c06bf89f7b1a0c"
+    },
+    "paired_urdf": {
+      "path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/.runtime/candidate_models/expanded_metric_20260929/alicia_expanded_metric_candidate.urdf",
+      "sha256": "7812d6b69e854ed9f37b4e3cbd813ecd53dab3504065b2d04d287abc6fd852e0"
+    },
+    "mounting_source": "actual recorded startup configuration and its paired measured calibration; user requested applying to simulation",
+    "limitations": [
+      "camera housing follows registered optical-to-mechanical transform; not fresh installation metrology",
+      "original lumped Link6 mass/inertia retained; separate camera inertia unavailable",
+      "ideal optical plate and pinhole; lens/stereo noise not calibrated",
+      "MuJoCo collision mesh hull changes with the explicitly requested camera installation correction",
+      "production planner still has its original CAD; this derivative is not full planning/collision validation"
+    ]
+  },
+  "this_task": "continuous geometric projection of the known simulation carton; zero camera acquisition, rendering, YOLO invocation or ROS runtime query",
+  "inference_in_prior_diagnostic": {
+    "conf": 0.5,
+    "iou": 0.45,
+    "imgsz": 640,
+    "device": "cpu",
+    "target_class": "carton",
+    "expected_task": "segment",
+    "require_instance_mask": true
+  },
+  "deployment_profile_currently_selected": "not checked on live apparatus",
+  "unknown_grasp_perception_equivalence": "not established by matching the carton segment profile",
+  "projection_source": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877/source_snapshot/native/reappear_geometry.py",
+  "projection_sha256": "c04eb7883f5dbdd8aa287a2117a66359f2a2a6097801ce669c3f970e843854ab"
+}

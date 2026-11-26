@@ -1,0 +1,8 @@
+{
+  "build_id": "synthetic-postbuild-interface",
+  "model_sha256": "97a48c9e391622cbe5ff114c12e9ec1968f2ade36cf88d79a7ebd677c617ac48",
+  "stage": "terminal_set",
+  "mode": "synthetic",
+  "producer_instance": "software-fixture",
+  "postbuild_step_calls": 0
+}

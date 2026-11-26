@@ -1,0 +1,8 @@
+{
+  "stage": "state_108",
+  "manifest_pin": "82a1f63944611b85afc8042cd705b321f2412c55611e7a717068b0447f03e62c",
+  "start_utc": "2026-11-25T05:07:15.010526+00:00",
+  "fixture": false,
+  "motion_permission": false,
+  "real_model_calls": 0
+}

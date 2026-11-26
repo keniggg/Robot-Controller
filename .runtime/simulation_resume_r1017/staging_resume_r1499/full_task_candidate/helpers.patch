@@ -1,0 +1,995 @@
+--- /home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/.runtime/simulation_resume_r1017/arrival_trial_support_r1480.py
++++ /home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/.runtime/simulation_resume_r1017/staging_resume_r1499/full_task_candidate/caller_trial_support_r1505.py
+@@ -12,10 +12,12 @@
+ sys.path.insert(0,str(W))
+ from simulation_validation.evidence import checked_path,reference
+ C=Path('/home/zhuyupei/ssd_data/实验记录/Robot-Controller/maintenance/simulation_supplement_completion_20261109T041430Z')
+-SOURCE=C/'source_manifest_r1471.json'
++SOURCE=C/'source_manifest_r1506.json'
+ CODEC_SOURCE=C/'source_manifest_r1444.json'
+ ARRIVAL_PLAN=C/'arrival_capture_plan_r1470/criteria.json'
+-ARRIVAL_CHECKS=C/'arrival_wiring_checks_r1472/results.json'
++ARRIVAL_SOURCE=C/'source_manifest_r1471.json'
++CALLER_PLAN=C/'perception_candidate_plan_r1500/criteria.json'
++ARRIVAL_CHECKS=C/'perception_candidate_wiring_checks_r1503/results.json'
+ BASE_SOURCE=C/'source_manifest_r1403.json'
+ PREVIOUS_SOURCE=C/'source_manifest_r1424.json'
+ FAILED_STORAGE_PLAN=C/'sensor_storage_plan_r1423/criteria.json'
+@@ -24,12 +26,11 @@
+ BENCHMARK=C/'sensor_codec_benchmark_r1446/results.json'
+ QROOT=C/'production_candidate_requalification_r1400'
+ POLICY='npz_deflate_level1_v1'
+-CAPACITY_PLAN=C/'arrival_capture_absolute_budget_plan_r1480/criteria.json'
+-ANALYSIS=W/'.runtime/simulation_resume_r1017/staging_resume_r1449/arrival_trial_proposal/arrival_budget_analysis.json'
+-BUDGET_PROPOSAL=Path(__file__).resolve().with_name('arrival_capture_absolute_budget_proposal_r1480.json')
+-BUDGET_PROPOSAL_SHA='3b9cba20d881dbf8030d8e981b0cef788959480ec83e65ca3056eb005b723ffc'
++CAPACITY_PLAN=C/'rgb_valid_caller_absolute_budget_plan_r1505/criteria.json'
++ANALYSIS=CAPACITY_PLAN.parent/'analysis.json'
++RETAINED_CAPACITY=C/'arrival_capture_absolute_budget_plan_r1480/criteria.json'
+ OLD_DRAFT=W/'.runtime/simulation_resume_r1017/staging_resume_r1422/codec_trial_proposal/DRAFT_PREPARATION.json'
+-RESUME=C/'resume_r1449/authorization.json'
++RESUME=C/'resume_r1513/authorization.json'
+ GIB=1024**3
+ 
+ def need(ok,message):
+@@ -263,51 +264,60 @@
+     need(old.get('status')=='blocked_by_predeclared_component_disk_gate' and old.get('full1450_world_started') is False
+          and old.get('disk_gate_passed') is False and old.get('benchmark')==reference(BENCHMARK),
+         'blocked1450 draft outcome was changed')
+-    return dict(prerequisites,codec_benchmark=reference(BENCHMARK),codec_benchmark_evidence=proof,
++    binding=codec_current_binding()
++    return dict(prerequisites,sensor_stream_codec_record=binding['active_record'],codec_storage_rebind=binding,
++        codec_benchmark=reference(BENCHMARK),codec_benchmark_evidence=proof,
+         old_relative_disk_gate_passed=False,old_relative_benchmark_all_passed=False,
+         blocked1450_draft=reference(OLD_DRAFT))
+ 
+ def capacity_evidence(proposal_only=False):
+-    ref=reference(BUDGET_PROPOSAL if proposal_only else CAPACITY_PLAN);plan=read(ref);analysis=read(reference(ANALYSIS))
+-    need(ref['sha256']==BUDGET_PROPOSAL_SHA and plan.get('target')==str(CAPACITY_PLAN),
+-        'absolute budget bytes differ from the independently reviewed proposal')
+-    need(plan.get('schema')==1 and plan.get('kind')=='single_trial_absolute_storage_budget'
+-         and plan.get('source_manifest')==reference(SOURCE) and plan.get('user_resume')==reference(RESUME)
+-         and plan.get('analysis')==reference(ANALYSIS) and plan.get('codec_checks')==reference(CHECKS)
+-         and plan.get('codec_benchmark')==reference(BENCHMARK)
+-         and plan.get('absolute_task_growth_budget_bytes')==12*GIB and plan.get('ssd_available_floor_bytes')==20*GIB
+-         and plan.get('minimum_available_before_start_bytes')==32*GIB
+-         and plan.get('monitor_period_sec')==2 and plan.get('maximum_complete_task_entries')==1
+-         and plan.get('automatic_retry') is False and plan.get('automatic_tuning') is False
+-         and plan.get('hardware_connected') is False and plan.get('lift_tested') is False
+-         and plan.get('old_relative_disk_gate_passed') is False and plan.get('old_relative_benchmark_all_passed') is False
+-         and plan.get('old_relative_gate_threshold')==1.50 and plan.get('old_gate_failure_preserved') is True
+-         and plan.get('resource_stop_is_not_hard_byte_ceiling') is True
++    need(not proposal_only and CAPACITY_PLAN.exists(),'freeze the new finite capacity plan before preflight')
++    ref=reference(CAPACITY_PLAN);plan=read(ref);old=read(reference(RETAINED_CAPACITY));analysis=read(reference(ANALYSIS))
++    need(plan.get('retained_budget_plan')==reference(RETAINED_CAPACITY)
++         and plan.get('target')==str(CAPACITY_PLAN) and plan.get('source_manifest')==reference(SOURCE)
++         and plan.get('user_resume')==reference(RESUME) and plan.get('analysis')==reference(ANALYSIS),
++        'new capacity plan/source/resume custody differs')
++    limits=dict(absolute_task_growth_budget_bytes=12*GIB,ssd_available_floor_bytes=20*GIB,
++        minimum_available_before_start_bytes=32*GIB,monitor_period_sec=2,maximum_complete_task_entries=1,
++        max_frames=5402,source_horizon_sec=360,outer_wall_sec=1700,observer_payload_cap_bytes=512*1024**2,
++        observer_allocation_overhead_allowance_bytes=128*1024**2)
++    need(all(plan.get(k)==old.get(k)==v for k,v in limits.items()),'declared capacity/scene/time limits changed')
++    need(all(plan.get(k) is False for k in ('automatic_retry','automatic_tuning','automatic_resume',
++         'hardware_connected','lift_tested','old_relative_disk_gate_passed','old_relative_benchmark_all_passed'))
++         and all(plan.get(k) is True for k in ('old_gate_failure_preserved','resource_stop_is_not_hard_byte_ceiling',
++             'observer_bytes_included_in_same_12GiB','same_model_speed_fault_and_29_checks'))
++         and plan.get('old_relative_gate_threshold')==1.5
++         and plan.get('codec_checks')==reference(CHECKS) and plan.get('codec_benchmark')==reference(BENCHMARK)
+          and plan.get('old_blocked1450_draft')==reference(OLD_DRAFT)
+-         and plan.get('arrival_source_plan')==reference(ARRIVAL_PLAN) and plan.get('arrival_checks')==reference(ARRIVAL_CHECKS)
+-         and plan.get('observer_payload_cap_bytes')==512*1024**2 and plan.get('observer_bytes_included_in_same_12GiB') is True,
+-        'separate absolute storage budget differs from its frozen finite policy')
+-    need(plan.get('storage_binding')==analysis.get('storage_binding')
+-         and plan.get('empirical_projection_bytes')==analysis['envelope']['empirical_conservative_projection_bytes']
+-         and plan['empirical_projection_bytes']<=12*GIB
+-         and plan.get('max_frames')==5402 and plan.get('source_horizon_sec')==360
+-         and plan.get('outer_wall_sec')==1700 and plan.get('same_model_speed_fault_and_29_checks') is True,
+-        'absolute capacity policy changed scene/control limits or lost measured budget provenance')
++         and plan.get('arrival_source_plan')==reference(CALLER_PLAN)
++         and plan.get('arrival_checks')==reference(ARRIVAL_CHECKS)
++         and plan.get('arrival_input_capture_record')==read(reference(SOURCE))['arrival_input_capture_record'],
++        'finite capacity policy or exact current evidence differs')
++    binding=plan['storage_binding'];prior=old['storage_binding']
++    need(binding==analysis['storage_binding']
++         and binding['filesystem_uuid']==prior['filesystem_uuid']=='32eb02e3-31f1-42c4-9b1a-6af81f5751e3'
++         and {k for k in set(binding)|set(prior) if binding.get(k)!=prior.get(k)}<={'mount_id','device'}
++         and analysis['retained_analysis']==old['analysis']
++         and plan['empirical_projection_bytes']==old['empirical_projection_bytes']
++             ==analysis['envelope']['empirical_conservative_projection_bytes']<=12*GIB,
++        'capacity analysis or same-SSD remount identity differs')
+     v=os.statvfs(C);available=v.f_bavail*v.f_frsize
+     return dict(plan=ref,analysis=reference(ANALYSIS),absolute_task_growth_budget_bytes=12*GIB,
+         ssd_available_floor_bytes=20*GIB,minimum_available_before_start_bytes=32*GIB,
+         empirical_projection_bytes=plan['empirical_projection_bytes'],current_available_bytes=available,
+         current_start_admission=available>=32*GIB,monitor_period_sec=2,
+         independent_absolute_budget_stage=True,old_relative_gate_failure_preserved=True,
+-        resource_stop_is_not_hard_byte_ceiling=True,budget_frozen=not proposal_only)
++        resource_stop_is_not_hard_byte_ceiling=True,budget_frozen=True)
+ 
+ def prerequisite_records():
+     prerequisites=component_evidence();capacity=capacity_evidence()
+     # Start admission is checked by preparation/launcher. Post-run review keeps
+     # the same policy without requiring a second 32GiB of unused capacity.
+     return dict(prerequisites,absolute_budget_plan=capacity['plan'],absolute_budget_evidence=capacity,
+-        arrival_source_plan=reference(ARRIVAL_PLAN),arrival_input_capture_record=read(reference(SOURCE))['arrival_input_capture_record'],
+-        arrival_checks=reference(ARRIVAL_CHECKS),arrival_check_evidence=arrival_checks_evidence())
++        arrival_source_plan=reference(CALLER_PLAN),arrival_input_capture_record=read(reference(SOURCE))['arrival_input_capture_record'],
++        arrival_checks=reference(ARRIVAL_CHECKS),arrival_check_evidence=arrival_checks_evidence(),
++        perception_candidate_record=read(reference(SOURCE))['perception_candidate_record'],
++        perception_candidate_plan=reference(CALLER_PLAN),retained_caller_checks=reference(C/'rgb_valid_caller_checks_r1497/results.json'))
+ 
+ def benchmark_evidence(summary):
+     """Recompute both predeclared codec gates from all eight actual packet pairs."""
+@@ -588,19 +598,19 @@
+ 
+ def actual_capacity_evidence(physics):
+     """Verify the separate resource observer; never call it a hard byte cap."""
+-    policy=capacity_evidence();root=C/'performance_r1486';criteria_ref=reference(root/'criteria.json')
++    policy=capacity_evidence();root=C/'performance_r1512';criteria_ref=reference(root/'criteria.json')
+     criteria=read(criteria_ref);result_ref=reference(root/'results.json');result=read(result_ref)
+-    launch_ref=reference(C/'arrival_capture_full_r1481/criteria.json');launch=read(launch_ref)
++    launch_ref=reference(C/'rgb_valid_caller_full_r1507/criteria.json');launch=read(launch_ref)
+     start=launch['absolute_budget_start_available_bytes'];stop=launch['absolute_budget_stop_available_bytes']
+     need(type(start) is int and start>=32*GIB and stop==max(20*GIB,start-12*GIB)
+          and launch.get('absolute_budget_plan')==policy['plan'],
+         'actual launch absolute capacity admission or stop line differs')
+-    master=read(reference(C/'arrival_capture_full_plan_r1480/criteria.json'))
++    master=read(reference(C/'rgb_valid_caller_full_plan_r1505/criteria.json'))
+     need(criteria.get('helper')==result.get('helper')==master.get('load_helper'),'actual resource observer helper differs')
+     for record in (criteria,result):
+         need(record.get('absolute_budget_plan')==policy['plan'] and record.get('launch_criteria')==launch_ref
+              and record.get('launch_available_bytes')==start and record.get('stop_available_bytes')==stop
+-             and record.get('unit')=='simulation-arrival-capture-full-r1484.service'
++             and record.get('unit')=='simulation-rgb-valid-caller-full-r1510.service'
+              and record.get('resource_stop_is_not_hard_byte_ceiling') is True,
+             'actual resource observer policy/launch binding differs')
+     need(criteria.get('physics_output')==str(physics) and criteria.get('period_sec')==2 and criteria.get('samples')==1000
+@@ -630,42 +640,95 @@
+         filesystem_growth_includes_unrelated_writers=True,resource_stop_is_not_hard_byte_ceiling=True,
+         old_relative_disk_gate_passed=False,old_relative_gate_failure_preserved=True)
+ 
++def historical_arrival_transition():
++    transition=declared_delta(CODEC_SOURCE,ARRIVAL_SOURCE,ARRIVAL_PLAN,live=False)
++    old=read(reference(ARRIVAL_SOURCE));record=read(old['arrival_input_capture_record'])
++    need(set(transition['changed'])=={str(W/'simulation_validation/perception_process.py')},
++        'historical observer transition changed another runtime file')
++    for name in ('arrival_input_capture.py','arrival_capture_selection.py'):
++        path=str(W/'simulation_validation'/name)
++        need(record['source_files'][path]==old['canonical_source_sha256'][path]==reference(path)['sha256'],
++            'retained observer implementation changed')
++    return transition
++
++def codec_current_binding():
++    old_ref=read(reference(CODEC_SOURCE))['sensor_stream_codec_record'];old=read(old_ref)
++    new_ref=read(reference(SOURCE))['sensor_stream_codec_record'];new=read(new_ref)
++    plan=read(reference(CALLER_PLAN))
++    need(new_ref['path']==str(CALLER_PLAN.parent/'stream_codec_record.json'),
++        'active codec storage record escapes the exact current source plan')
++    need({k:v for k,v in new.items() if k!='storage_binding'}=={k:v for k,v in old.items() if k!='storage_binding'},
++        'codec remount changed implementation/policy beyond storage binding')
++    before=old['storage_binding'];after=new['storage_binding']
++    changes={k:dict(before=before.get(k),after=after.get(k)) for k in set(before)|set(after) if before.get(k)!=after.get(k)}
++    need(set(changes)<={'mount_id','device'} and before['filesystem_uuid']==after['filesystem_uuid']
++         =='32eb02e3-31f1-42c4-9b1a-6af81f5751e3' and plan['storage_binding']==after,
++        'codec storage remount changed disk identity or frozen plan binding')
++    need(read(reference(SOURCE))['canonical_source_sha256'].get(new_ref['path'])==new_ref['sha256'],
++        'active codec storage record is not manifest bound')
++    receipt=read(plan['codec_storage_rebind'])
++    need(receipt.get('previous_record')==old_ref and receipt.get('current_record')==new_ref
++         and receipt.get('storage_binding_changes')=={k:[v['before'],v['after']] for k,v in changes.items()}
++         and receipt.get('same_physical_storage_uuid') is True
++         and receipt.get('codec_source_parameters_and_numerical_stack_unchanged') is True
++         and receipt.get('historical_codec_checks_reexecuted') is False,
++        'same-SSD codec operational rebind receipt differs')
++    return dict(active_record=new_ref,retained_test_record=old_ref,changes=changes,receipt=plan['codec_storage_rebind'],
++        policy_and_implementation_unchanged=True,retained_checks_reexecuted=False)
++
+ def source_transition():
+-    transition=declared_delta(CODEC_SOURCE,SOURCE,ARRIVAL_PLAN,live=True)
+-    old=read(reference(CODEC_SOURCE));new=read(reference(SOURCE));plan=read(reference(ARRIVAL_PLAN))
+-    need(set(transition['changed'])=={str(W/'simulation_validation/perception_process.py')},'arrival wiring changed another runtime file')
+-    ignored={'canonical_source_sha256','retained_runtime_source_bindings','arrival_input_capture_record'}
++    historical_arrival_transition()
++    transition=declared_delta(ARRIVAL_SOURCE,SOURCE,CALLER_PLAN,live=True)
++    old=read(reference(ARRIVAL_SOURCE));new=read(reference(SOURCE));plan=read(reference(CALLER_PLAN))
++    need(set(transition['changed'])=={str(W/'simulation_validation/perception_process.py')},
++        'caller wiring changed another existing runtime file')
++    ignored={'canonical_source_sha256','retained_runtime_source_bindings','arrival_input_capture_record',
++             'perception_candidate_record','sensor_stream_codec_record'}
+     need({k:v for k,v in old.items() if k not in ignored}=={k:v for k,v in new.items() if k not in ignored},
+-        'arrival source changed codec/physical selection or other metadata')
++        'caller source changed unrelated selection or metadata')
++    codec_current_binding()
++    from simulation_validation.perception_candidate_selection import record_for_current_runtime
++    candidate_ref=new['perception_candidate_record'];candidate=read(candidate_ref)
++    need(candidate_ref==plan['perception_candidate_record']
++         and candidate_ref==reference(CALLER_PLAN.parent/'perception_candidate_record.json')
++         and candidate==record_for_current_runtime(plan['storage_binding']),
++        'fixed caller candidate source/proof binding differs')
+     record_ref=new['arrival_input_capture_record'];record=read(record_ref)
+-    need(record_ref==plan['arrival_input_capture_record'] and record_ref==reference(ARRIVAL_PLAN.parent/'arrival_input_capture_record.json')
+-         and new['canonical_source_sha256'].get(record_ref['path'])==record_ref['sha256'], 'arrival record was not frozen exactly')
+-    need(record.get('kind')=='isolated_arrival_input_capture_record' and record.get('policy')=='read_only_arrival_freeze_capture_v1'
+-         and record.get('enabled') is True and record.get('algorithm_or_clock_or_deadline_changed') is False
+-         and record.get('hardware_connected') is False and record.get('motion_authorized') is False
+-         and record.get('observer_close_wait_budget_sec')==2. and record.get('entire_close_wall_upper_bound_claimed') is False,
+-        'arrival observer record authority/clock scope differs')
+-    names={str(W/'simulation_validation'/n) for n in ('arrival_input_capture.py','arrival_capture_selection.py','perception_process.py')}
+-    need(set(record['source_files'])==names and all(new['canonical_source_sha256'][p]==h==reference(p)['sha256'] for p,h in record['source_files'].items()),
+-        'arrival observer exact three-file binding differs')
+-    checked_path(record['original_source'])
+-    need(plan.get('maximum_complete_task_entries')==1 and plan.get('automatic_retry') is False and plan.get('automatic_tuning') is False
+-         and plan.get('observer_max_durable_bytes')==512*1024**2 and plan.get('observer_queue_put_join_wait_budget_sec')==2.,
+-        'arrival diagnostic finite limits differ')
+-    return dict(transition,arrival_record=record_ref)
++    from simulation_validation.arrival_capture_selection import record_for_current_runtime as observer_record
++    need(record_ref==plan['arrival_input_capture_record']
++         and record_ref==reference(CALLER_PLAN.parent/'arrival_input_capture_record.json')
++         and record==observer_record(plan['storage_binding'],candidate['candidate_source']),
++        'observer is not bound to the actual selected caller')
++    for name in ('arrival_input_capture.py','arrival_capture_selection.py'):
++        path=str(W/'simulation_validation'/name)
++        need(new['canonical_source_sha256'][path]==old['canonical_source_sha256'][path]==reference(path)['sha256'],
++            'caller comparison changed observer implementation')
++    need(plan.get('maximum_complete_task_entries')==1 and plan.get('automatic_retry') is False
++         and plan.get('automatic_tuning') is False and plan.get('default_enabled') is False
++         and plan.get('observer_implementation_and_limits_unchanged') is True
++         and plan.get('original_geometry_ownership_clock_and_deadline_checks_retained') is True,
++        'caller finite single-factor scope differs')
++    return dict(transition,arrival_record=record_ref,perception_candidate_record=candidate_ref,
++        operational_codec_remount=codec_current_binding())
+ 
+ def arrival_checks_evidence():
+     summary=read(reference(ARRIVAL_CHECKS));criteria=read(summary['criteria'])
+     need(summary.get('source_manifest')==reference(SOURCE) and summary.get('all_passed') is True
+-         and summary.get('collected')==summary.get('executed')==31 and summary.get('exact_collected_test_coverage') is True
+-         and all(summary.get(k)==0 for k in ['failures','errors','skipped']) and summary.get('physical_steps')==0,
+-        'actual31-case arrival wiring component evidence incomplete')
+-    off_ref=criteria['defaultoff_manifest'];off=read(off_ref);expected=dict(read(reference(SOURCE)));expected.pop('arrival_input_capture_record')
+-    need(off==expected and criteria.get('plan')==reference(ARRIVAL_PLAN),'arrival check default-off/source plan differs')
+-    collected=read(summary['collected_cases']);shards=summary['shards'];need(len(collected['shards'])==len(shards)==2,'arrival shard inventory differs')
++         and summary.get('collected')==summary.get('executed')>31
++         and summary.get('exact_collected_test_coverage') is True
++         and all(summary.get(k)==0 for k in ('failures','errors','skipped','physical_steps')),
++        'current caller/observer child wiring evidence is incomplete')
++    off_ref=criteria['defaultoff_manifest'];off=read(off_ref);expected=dict(read(reference(SOURCE)))
++    expected.pop('arrival_input_capture_record');expected.pop('perception_candidate_record')
++    need(off==expected and criteria.get('plan')==reference(CALLER_PLAN),
++        'current child checks changed more than the two default-off selections')
++    collected=read(summary['collected_cases']);shards=summary['shards']
++    expected_files=['test_perception_candidate_selection.py','test_arrival_capture_wiring.py','test_node_pipe.py']
++    need(len(collected['shards'])==len(shards)==3 and [x['job']['file'] for x in collected['shards']]==expected_files,
++        'current caller checks omit an affected child lifecycle file')
+     all_ids=[];verified=[]
+     for col,run in zip(collected['shards'],shards):
+-        job=col['job'];name=job['name'];need(run['name']==name and run.get('passed') is True,'arrival executed shard differs')
++        job=col['job'];name=job['name'];need(run['name']==name and run.get('passed') is True,'current executed shard differs')
+         for stage,row in [('collect',col),('run',run)]:
+             root=ARRIVAL_CHECKS.parent/(stage+'_'+name);iso_ref=reference(root/'isolation_result.json');iso=read(iso_ref)
+             command=read(reference(root/'command.json'));inventory=read(row['inventory'])
+@@ -676,21 +739,30 @@
+                  and command.get('manifest')==off_ref['path'] and command.get('hardware_access') is False
+                  and command.get('network_permitted') is False and command.get('production_writable') is False
+                  and inventory['exitstatus']==0 and inventory['collected_case_ids']==col['ids'],
+-                'arrival exact collection/execution isolation failed')
+-            audits=list(root.glob('imports.*.json'));need(audits and len(audits)==iso.get('imported_source_audits'),'arrival import audit missing')
++                'current child exact collection/execution isolation failed')
++            audits=list(root.glob('imports.*.json'));need(audits and len(audits)==iso.get('imported_source_audits'),
++                'current child import audit missing')
+             for path in audits:
+-                audit=read(reference(path));need(audit.get('complete') is True and not audit.get('violations'),'arrival import audit incomplete')
++                audit=read(reference(path));need(audit.get('complete') is True and not audit.get('violations'),
++                    'current child import audit incomplete')
+                 for item in audit['sources']:
+-                    need(item['sha256']==item['expected_sha256']==reference(item['path'])['sha256'],'arrival imported source bytes changed')
+-                    if item.get('category')=='project':need(off['canonical_source_sha256'].get(item['path'])==item['sha256'],'arrival project import not frozen')
++                    need(item['sha256']==item['expected_sha256']==reference(item['path'])['sha256'],
++                        'current child imported source bytes changed')
++                    if item.get('category')=='project':
++                        need(off['canonical_source_sha256'].get(item['path'])==item['sha256'],'current child project import not frozen')
+         tree=ET.parse(checked_path(run['junit']));actual=[x.get('classname','')+'::'+x.get('name','') for x in tree.iter('testcase')]
+-        need(len(actual)==run['executed']==job['count'] and sorted(actual)==sorted(col['expected_junit_ids'])==sorted(run['actual_junit_ids'])
++        need(len(actual)==run['executed']==len(col['ids'])
++             and sorted(actual)==sorted(col['expected_junit_ids'])==sorted(run['actual_junit_ids'])
+              and not list(tree.iter('failure')) and not list(tree.iter('error')) and not list(tree.iter('skipped')),
+-            'arrival actual JUnit failed or differs from collected identities')
++            'current child actual JUnit failed or differs from collection')
+         all_ids+=col['ids'];verified.append(dict(name=name,cases=len(actual),isolation=run['isolation'],junit=run['junit']))
+-    need(len(all_ids)==len(set(all_ids))==31 and all_ids==collected['case_ids'],'arrival cases omitted or duplicated')
+-    return dict(results=reference(ARRIVAL_CHECKS),criteria=summary['criteria'],fresh_cases=31,shards=verified,
+-        retained_observer26=criteria['retained_exact_byte_observer_checks'],historical200_and246_reexecuted=False)
++    need(len(all_ids)==len(set(all_ids))==summary['executed'] and all_ids==collected['case_ids'],
++        'current child cases omitted or duplicated')
++    need(criteria['retained_caller_checks']==reference(C/'rgb_valid_caller_checks_r1497/results.json')
++         and criteria['retained_caller_checks_reexecuted'] is False,'retained118 source proof was relabelled')
++    return dict(results=reference(ARRIVAL_CHECKS),criteria=summary['criteria'],fresh_cases=len(all_ids),shards=verified,
++        retained_caller118=criteria['retained_caller_checks'],historical200_and246_reexecuted=False,
++        historical_observer26=reference(C/'arrival_freeze_checks_r1469/results.json'))
+ 
+ def actual_arrival_diagnostic(physics):
+     """Validate recorded live calls, not reproduce or qualify their geometry."""
+@@ -741,3 +813,87 @@
+         processing_calls=result.get('processed_arrival_calls'),sourceframe_input_is_live_not_fixed_replay=True,
+         sourceframe_or_trajectory_identity_with1464_claimed=False,geometry_result_not_changed_or_requalified=True,
+         diagnostic_dataset_complete=True,physical_phase_success_not_inferred=True)
++
++def actual_perception_candidate_binding(physics):
++    """Prove the effective child source; do not infer algorithm success from loading."""
++    root=Path(physics)/'production_graph/perception_process'
++    runtime_ref=reference(root/'runtime.json');child_ref=reference(root/'child_results.json')
++    runtime=read(runtime_ref);child=read(child_ref);configuration=read(reference(root/'configuration.json'))
++    manifest=read(reference(SOURCE));record_ref=manifest['perception_candidate_record'];record=read(record_ref)
++    candidate=record['candidate_source'];original=record['original_source']
++    need(configuration.get('original_source')==original and runtime.get('source')==candidate,
++        'perception configuration baseline or effective runtime source differs')
++    for data in (runtime,child):
++        item=data.get('perception_candidate')
++        need(isinstance(item,dict) and item.get('record')==record_ref
++             and item.get('policy')=='rgb_valid_none_caller_v1'
++             and item.get('original_source')==original and item.get('candidate_source')==candidate
++             and item.get('actual_module_source')==candidate and item.get('callback_code_filename')==candidate['path']
++             and item.get('targeted_checks')==record['targeted_checks']
++             and item.get('production_applied') is False and item.get('hardware_connected') is False,
++            'actual child/callback import did not bind the exact tested perception candidate')
++    need(child.get('source_timestamps_preserved') is True and child.get('physical_steps')==0
++         and runtime.get('monotonic_clock')=='same parent physical task clock',
++        'selected perception source changed clock or physical ownership')
++    pid=runtime['pid'];audit_ref=reference(Path(physics)/('imports.%s.json'%pid));audit=read(audit_ref)
++    need(audit.get('pid')==pid and audit.get('complete') is True and not audit.get('violations'),
++        'actual perception child import audit incomplete')
++    sources=[r for r in audit['sources'] if r['path']==candidate['path']]
++    need(sources and all(r['sha256']==r['expected_sha256']==candidate['sha256'] for r in sources)
++         and not any(r['path']==original['path'] and r.get('label')=='exec' for r in audit['sources']),
++        'child actually executed another perception caller source')
++    observer=read(manifest['arrival_input_capture_record'])
++    capture_configuration=read(reference(root/'arrival_input_capture/configuration.json'))
++    need(observer['original_source']==capture_configuration['original_node_source']==candidate,
++        'arrival observer is labelled as a different effective caller')
++    return dict(record=record_ref,runtime=runtime_ref,child=child_ref,actual_import_audit=audit_ref,
++        actual_original_source=original,actual_effective_source=candidate,
++        candidate_import_verified=True,candidate_behavior_accepted_from_import=False,
++        production_applied=False,physical_steps=0)
++
++def actual_caller_freeze_behavior(physics):
++    """Report retained real input/return pairs even if the optional whole recorder overflowed."""
++    import numpy as np
++    output=Path(physics)/'production_graph/perception_process/arrival_input_capture'
++    summary=read(reference(output/'results.json'));record=read(read(reference(SOURCE))['perception_candidate_record'])
++    candidate=record['candidate_source'];inputs={};returns={};appearance=[]
++    for receipt in summary['receipts']:
++        path=checked_path(receipt);need(path.parent==output,'freeze record escapes actual observation output')
++        row=read(receipt);kind=row['kind'];body=row['structure']
++        if kind=='freeze_measured_face_input':
++            key=body['freeze_call_index'];need(key not in inputs,'duplicate actual freeze input')
++            inputs[key]=(receipt,row)
++        elif kind=='freeze_measured_face_return':
++            key=body['freeze_call_index'];need(key not in returns,'duplicate actual freeze return')
++            returns[key]=(receipt,row)
++        elif kind=='appearance_return':appearance.append(receipt)
++    pairs=[];failures={}
++    for index in sorted(set(inputs)&set(returns)):
++        ir,entry=inputs[index];rr,returned=returns[index];body=entry['structure'];result=returned['structure']
++        need(body['check_current']['source']==candidate and body.get('features_tf_depth_conversion_not_invoked') is True
++             and result.get('original_called_once') is True,'freeze input did not use selected caller/currentness check once')
++        valid=body.get('rgb_valid');array_valid=False;all_true=None;array_ref=None
++        if isinstance(valid,dict) and 'array' in valid:
++            array_ref=entry['arrays'][valid['array']];path=checked_path(array_ref)
++            need(path.parent==output and path.name=='array_'+array_ref['sha256']+'.npy','validity array identity differs')
++            value=np.load(path,allow_pickle=False)
++            array_valid=value.dtype==np.dtype(bool) and list(value.shape)==body['whole_mask']['shape']==valid['shape']
++            all_true=bool(np.all(value)) if array_valid else None
++        exc=result.get('actual_exception');value=result.get('actual_return')
++        need((exc is None)!=(value is None),'freeze result/exception boundary absent')
++        succeeded=bool(exc is None and isinstance(value,dict) and value.get('returned_none') is False
++            and value.get('source_is_actual_input') is True and value.get('reference_digest'))
++        if exc is not None:
++            message=exc.get('type','')+': '+exc.get('message','');failures[message]=failures.get(message,0)+1
++        pairs.append(dict(index=index,input=ir,returned=rr,actual_validity_is_boolean_image=array_valid,
++            validity_all_true=all_true,validity_array=array_ref,freeze_returned_bound_face=succeeded,
++            actual_exception=exc,actual_return=value,source_clock_record=body.get('clock')))
++    return dict(observer_result=reference(output/'results.json'),whole_dataset_complete=summary.get('complete') is True,
++        observed_freeze_calls=summary.get('observed_freeze_calls'),retained_input_count=len(inputs),retained_return_count=len(returns),
++        paired_freeze_count=len(pairs),unpaired_inputs=sorted(set(inputs)-set(returns)),unpaired_returns=sorted(set(returns)-set(inputs)),
++        pairs=pairs,actual_boolean_normalization_observed=bool(pairs) and all(p['actual_validity_is_boolean_image'] for p in pairs),
++        successful_bound_freeze_returns=sum(p['freeze_returned_bound_face'] for p in pairs),actual_failures=failures,
++        actual_original_input_invalid_rejection_observed=any('measured_face_source_inputs_invalid' in key for key in failures),
++        appearance_return_records=appearance,common_face_identity_fallback_verified=False,
++        common_face_identity_scope='not inferred from freeze success or module loading; appearance return paths require separate review',
++        diagnostic_records_dropped=summary.get('dropped_records'),physical_phase_success_not_inferred=True)
+--- /home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/.runtime/simulation_resume_r1017/launch_arrival_capture_full_r1481.py
++++ /home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/.runtime/simulation_resume_r1017/staging_resume_r1499/full_task_candidate/launch_rgb_valid_caller_full_r1507.py
+@@ -22,32 +22,32 @@
+ DEADLINE=None
+ PAUSE_REQUEST=None
+ B=W/'.runtime/simulation_resume_r1017'
+-MASTER=C/'arrival_capture_full_plan_r1480/criteria.json'
+-MANIFEST=C/'source_manifest_r1471.json'
++MASTER=C/'rgb_valid_caller_full_plan_r1505/criteria.json'
++MANIFEST=C/'source_manifest_r1506.json'
+ BASE_SOURCE=C/'source_manifest_r1403.json'
+-CONTROL_SOURCE=C/'source_manifest_r1444.json'
++CONTROL_SOURCE=C/'source_manifest_r1471.json'
+ QROOT=C/'production_candidate_requalification_r1400'
+ CHECKS=C/'production_loader_checks_r1404/results.json'
+-SUPPORT=B/'arrival_trial_support_r1480.py'
+-LOAD_UNIT='simulation-arrival-capture-load-r1486.service'
+-SAMPLER=B/'load_arrival_capture_full_r1486.py'
++SUPPORT=B/'caller_trial_support_r1505.py'
++LOAD_UNIT='simulation-rgb-valid-caller-load-r1512.service'
++SAMPLER=B/'load_rgb_valid_caller_full_r1512.py'
+ sys.path.insert(0,str(Path(__file__).parent))
+-from arrival_trial_support_r1480 import prerequisite_records
++from caller_trial_support_r1505 import prerequisite_records
+ LIVE=('active','activating','deactivating')
+ prerequisites=prerequisite_records()
+ assert prerequisites['absolute_budget_evidence']['budget_frozen'] is True
+ assert prerequisites['absolute_budget_evidence']['current_start_admission'] is True
+ master_ref=reference(MASTER);master=json.loads(checked_path(master_ref).read_bytes())
+-resume_ref=reference(C/'resume_r1449/authorization.json')
++resume_ref=reference(C/'resume_r1513/authorization.json')
+ assert master['source_manifest']==reference(MANIFEST) and master['user_resume']==resume_ref
+ assert master['maximum_complete_task_entries']==1 and master['automatic_retry'] is False
+ assert master['manual_case_launch_only'] is True and [x['case_id'] for x in master['cases']]==['A']
+ case=master['cases'][0]
+-expected=dict(launch_root=str(C/'arrival_capture_full_r1481'),link_root=str(C/'link_r1482'),
+-    render_root=str(C/'render_task_r1483'),task_name='arrival_capture_full_r1484',
+-    task_unit='simulation-arrival-capture-full-r1484.service',render_unit='simulation-render-data-r1483.service',
+-    load_unit=LOAD_UNIT,load_output=str(C/'performance_r1486'),
+-    review_output=str(C/'runtime_review_r1485'),runtime_plan=str(MASTER.parent/'runtime_criteria.json'))
++expected=dict(launch_root=str(C/'rgb_valid_caller_full_r1507'),link_root=str(C/'link_r1508'),
++    render_root=str(C/'render_task_r1509'),task_name='rgb_valid_caller_full_r1510',
++    task_unit='simulation-rgb-valid-caller-full-r1510.service',render_unit='simulation-render-data-r1509.service',
++    load_unit=LOAD_UNIT,load_output=str(C/'performance_r1512'),
++    review_output=str(C/'runtime_review_r1511'),runtime_plan=str(MASTER.parent/'runtime_criteria.json'))
+ assert all(case[k]==v for k,v in expected.items())
+ root=Path(case['launch_root']);link=Path(case['link_root']);render=Path(case['render_root'])
+ unit=case['task_unit'];render_unit=case['render_unit'];name=case['task_name']
+@@ -83,13 +83,15 @@
+ assert runtime['qualification']==qreview['qualification'] and runtime['phase_qualification']==reference(qualification)
+ actual_refs=[record_ref,reference(W/'simulation_validation/production_candidate_loader.py'),*record['modules'].values()]
+ assert all(q['binding']['sources'].get(r['path'])==r['sha256'] for r in actual_refs)
+-previous_ref=reference(C/'runtime_review_r1465/results.json')
++previous_ref=reference(C/'runtime_review_r1494/results.json')
+ previous=json.loads(checked_path(previous_ref).read_bytes())
+ assert case['previous_review']==previous_ref['path'] and runtime['previous_run']==previous_ref
+ assert previous['cleanup_complete'] is True and previous.get('review_error') is None
+ assert master['baseline_review']==runtime['baseline_review']==previous_ref
+-assert previous['simulation_phase_success'] is False and previous['source_manifest']==reference(CONTROL_SOURCE)
+-assert len(previous['checks'])==30 and not all(previous['checks'].values())
++assert previous['simulation_phase_success'] is True and previous['source_manifest']==reference(CONTROL_SOURCE)
++assert previous['original30_checks_passed'] and not previous['diagnostic_dataset_accepted']
++assert len(previous['checks'])==31 and previous['protected_original_refs_unchanged']
++assert previous['audit_correction']['original_review']==reference(C/'runtime_review_r1485/results.json')
+ initial=checked_path(case['initial_scene']);world=checked_path(case['world_object'])
+ assert initial==C/'rectangular_box_r873/box/catalog/centered_004/results.json'
+ assert world==C/'rectangular_box_r873/box/world.json'
+@@ -136,7 +138,7 @@
+     case_id='A',batch_declared_task_entries=1,maximum_task_entries=1,maximum_correction_repeat_entries=0,
+     contrast_total_task_entries=1,automatic_retry=False,only_new_factor=case['only_new_factor'],
+     previous_task=previous_ref,baseline_review=master['baseline_review'],user_resume=resume_ref,
+-    resume_plan=reference(C/'resume_r1449/authorization.json'),new_user_deadline=DEADLINE,user_pause_deadline=DEADLINE,timed_pause_request=PAUSE_REQUEST,
++    resume_plan=reference(C/'resume_r1513/authorization.json'),new_user_deadline=DEADLINE,user_pause_deadline=DEADLINE,timed_pause_request=PAUSE_REQUEST,
+     phase_qualification=reference(qualification),qualification=qreview['qualification'],qualification_reexecuted=False,
+     qualification_sources_unchanged=True,qualification_execution_manifest=reference(BASE_SOURCE),retained_qualification_case_count=7,
+     retained_qualification_source_count=len(q['binding']['sources']),actual_qualification_source_count=len(q['binding']['sources']),
+@@ -157,11 +159,12 @@
+     sensor_stream_codec_record=master['sensor_stream_codec_record'],codec_checks=master['codec_checks'],
+     codec_benchmark=master['codec_benchmark'],codec_support=master['codec_support'],
+     arrival_source_plan=master['arrival_source_plan'],arrival_input_capture_record=master['arrival_input_capture_record'],arrival_checks=master['arrival_checks'],
++    perception_candidate_record=master['perception_candidate_record'],perception_candidate_plan=master['perception_candidate_plan'],retained_caller_checks=master['retained_caller_checks'],
+     absolute_budget_plan=master['absolute_budget_plan'],absolute_budget_start_available_bytes=launch_available_bytes,
+     absolute_budget_stop_available_bytes=stop_available_bytes,absolute_task_growth_budget_bytes=12*1024**3,
+     ssd_available_floor_bytes=20*1024**3,resource_stop_is_not_hard_byte_ceiling=True,old_relative_disk_gate_passed=False,
+     paired_control_review=master['baseline_review'])
+-for field in ('codec_source_plan','sensor_stream_codec_record','codec_checks','codec_benchmark','absolute_budget_plan','arrival_source_plan','arrival_input_capture_record','arrival_checks'):
++for field in ('codec_source_plan','sensor_stream_codec_record','codec_checks','codec_benchmark','absolute_budget_plan','arrival_source_plan','arrival_input_capture_record','arrival_checks','perception_candidate_record','perception_candidate_plan','retained_caller_checks'):
+     assert master[field]==runtime[field]==launch_doc[field]==prerequisites[field]
+ assert master['codec_support']==reference(SUPPORT)
+ write_new(root/'criteria.json',launch_doc)
+@@ -172,7 +175,7 @@
+     physics_output=str(link/'experiments'/name/'physics'),source_manifest=reference(MANIFEST),review_output=case['review_output']))
+ registry['owned_renders'].append(dict(case_id='A',unit=render_unit,session=str(render/'session.json'),output=str(render/'broker')))
+ registry['owned_cuda'].append(dict(case_id='A',session=str(link/'session.json')))
+-registry['owned_observers'].append(dict(case_id='A',unit=LOAD_UNIT,output=str(C/'performance_r1486'),helper=master['load_helper']))
++registry['owned_observers'].append(dict(case_id='A',unit=LOAD_UNIT,output=str(C/'performance_r1512'),helper=master['load_helper']))
+ current_control();atomic_json(registry_path,registry)
+ write_new(root/'ownership_registration.json',dict(batch_plan=master_ref,case_id='A',user_resume=resume_ref,
+     registry=reference(registry_path),pause_helper=owner['pause_helper'],new_task=unit,
+@@ -192,6 +195,7 @@
+     user_pause_deadline=DEADLINE,timed_pause_request=PAUSE_REQUEST,physics_output=str(link/'experiments'/name/'physics'),
+     worker_files=descriptor['files'],source_manifest=reference(MANIFEST),production_candidate_record=record_ref,
+     sensor_stream_codec_record=source['sensor_stream_codec_record'],arrival_input_capture_record=source['arrival_input_capture_record'],
++    perception_candidate_record=source['perception_candidate_record'],
+     completion_source_poll_candidate=True,completion_source_poll_plan=old['completion_source_poll_plan'],
+     completion_source_poll_checks=old['completion_source_poll_checks'],retained_endpoint_source_manifest=old['retained_endpoint_source_manifest'],
+     qualification=reference(C/'render_activation_r1235/experiments/history/physics/history_results.json'),
+@@ -238,8 +242,8 @@
+     assert master['load_helper']==reference(SAMPLER)
+     write_new(root/'load_start.json',launch(LOAD_UNIT,['/usr/bin/python3','-B',str(SAMPLER)],2050.))
+     load_ready=time.monotonic()+5.
+-    while time.monotonic()<load_ready and not (C/'performance_r1486/criteria.json').exists():time.sleep(.1)
+-    assert (C/'performance_r1486/criteria.json').exists() and unit_info(LOAD_UNIT).get('ActiveState')=='active','owned resource observer failed to start'
++    while time.monotonic()<load_ready and not (C/'performance_r1512/criteria.json').exists():time.sleep(.1)
++    assert (C/'performance_r1512/criteria.json').exists() and unit_info(LOAD_UNIT).get('ActiveState')=='active','owned resource observer failed to start'
+     final_status=status();final_worker=json.loads((render/'broker/worker_status.json').read_bytes())
+     assert final_status['activation']['session_id']==h['activation']['session_id'] and final_status['worker_fresh']
+     assert final_status['activation']['service_deadline_epoch_sec']-time.time()>1700
+--- /home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/.runtime/simulation_resume_r1017/load_arrival_capture_full_r1486.py
++++ /home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/.runtime/simulation_resume_r1017/staging_resume_r1499/full_task_candidate/load_rgb_valid_caller_full_r1512.py
+@@ -10,15 +10,15 @@
+ from simulation_validation.evidence import checked_path,reference,write_new
+ from simulation_validation.isolation import _storage
+ C=Path('/home/zhuyupei/ssd_data/实验记录/Robot-Controller/maintenance/simulation_supplement_completion_20261109T041430Z')
+-batch_ref=reference(C/'arrival_capture_full_plan_r1480/criteria.json');batch=json.loads(checked_path(batch_ref).read_bytes())
++batch_ref=reference(C/'rgb_valid_caller_full_plan_r1505/criteria.json');batch=json.loads(checked_path(batch_ref).read_bytes())
+ assert [x['case_id'] for x in batch['cases']]==['A'] and batch['maximum_complete_task_entries']==1
+ case=batch['cases'][0]
+-unit='simulation-arrival-capture-full-r1484.service';assert case['task_unit']==unit and case['task_name']=='arrival_capture_full_r1484'
+-assert case['load_unit']=='simulation-arrival-capture-load-r1486.service' and case['load_output']==str(C/'performance_r1486')
+-P=C/'link_r1482/experiments/arrival_capture_full_r1484/physics';assert case['link_root']==str(P.parents[2])
+-assert batch['source_manifest']==reference(C/'source_manifest_r1471.json')
++unit='simulation-rgb-valid-caller-full-r1510.service';assert case['task_unit']==unit and case['task_name']=='rgb_valid_caller_full_r1510'
++assert case['load_unit']=='simulation-rgb-valid-caller-load-r1512.service' and case['load_output']==str(C/'performance_r1512')
++P=C/'link_r1508/experiments/rgb_valid_caller_full_r1510/physics';assert case['link_root']==str(P.parents[2])
++assert batch['source_manifest']==reference(C/'source_manifest_r1506.json')
+ budget_ref=batch['absolute_budget_plan'];budget=json.loads(checked_path(budget_ref).read_bytes())
+-assert budget_ref==reference(C/'arrival_capture_absolute_budget_plan_r1480/criteria.json')
++assert budget_ref==reference(C/'rgb_valid_caller_absolute_budget_plan_r1505/criteria.json')
+ assert budget['absolute_task_growth_budget_bytes']==12*1024**3 and budget['ssd_available_floor_bytes']==20*1024**3
+ launch_path=Path(case['launch_root'])/'criteria.json';launch_wait=time.monotonic()+95
+ while not launch_path.exists() and time.monotonic()<launch_wait:time.sleep(.25)
+@@ -28,7 +28,7 @@
+ launch_available=launch_doc['absolute_budget_start_available_bytes'];stop_available=launch_doc['absolute_budget_stop_available_bytes']
+ assert type(launch_available) is int and launch_available>=32*1024**3
+ assert stop_available==max(20*1024**3,launch_available-12*1024**3)
+-out=C/'performance_r1486';storage,binding=_storage(out,'ssd');out.mkdir()
++out=C/'performance_r1512';storage,binding=_storage(out,'ssd');out.mkdir()
+ write_new(out/'criteria.json',dict(schema=1,batch_plan=batch_ref,case_id='A',unit=unit,physics_output=str(P),
+  samples=1000,period_sec=2,initial_worker_wait_sec=140,storage_reserve_bytes=20*1024**3,
+  absolute_budget_plan=budget_ref,launch_criteria=launch_ref,launch_available_bytes=launch_available,
+--- /home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/.runtime/simulation_resume_r1017/manual_pause_arrival_capture_template_r1480.py
++++ /home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/.runtime/simulation_resume_r1017/staging_resume_r1499/full_task_candidate/manual_pause_rgb_valid_caller_template_r1505.py
+@@ -26,8 +26,8 @@
+ from simulation_validation.gpu_session_service import BROKER,DISPATCH
+ from experiment_storage import select
+ C=Path('/home/zhuyupei/ssd_data/实验记录/Robot-Controller/maintenance/simulation_supplement_completion_20261109T041430Z')
+-MASTER=C/'arrival_capture_full_plan_r1480/criteria.json';REGISTRY=MASTER.parent/'owned_registry.json'
+-SOURCE=C/'source_manifest_r1471.json';CONTROL=C/'checkpoint/PAUSED.json'
++MASTER=C/'rgb_valid_caller_full_plan_r1505/criteria.json';REGISTRY=MASTER.parent/'owned_registry.json'
++SOURCE=C/'source_manifest_r1506.json';CONTROL=C/'checkpoint/PAUSED.json'
+ SOURCE_SHA='@SOURCE_SHA@'
+ MASTER_SHA='@MASTER_SHA@'
+ DISPLAY='simulation-resident-display-r1017.service'
+@@ -94,7 +94,7 @@
+ 
+ def pin_task(row,info,source_ref):
+     unit=row['unit'];output=confined(row['output']);physics=confined(row['physics_output'])
+-    need(re.fullmatch(r'simulation-arrival-capture-full-r1484\.service',unit),'declared full-task unit required')
++    need(re.fullmatch(r'simulation-rgb-valid-caller-full-r1510\.service',unit),'declared full-task unit required')
+     need(physics==output/'physics' and row.get('source_manifest')==source_ref,'exact source/physics output required')
+     argv=argv_of(info);module='simulation_validation.a_physics_run'
+     prefixes=([ '/usr/bin/python3','-B','-m',module,'run'],['/usr/bin/python3','-B','-s','-m',module,'run'])
+@@ -133,15 +133,15 @@
+                 need(row['unit']==case['render_unit'] and row['session']==str(Path(case['render_root'])/'session.json')
+                      and row['output']==str(Path(case['render_root'])/'broker'),'declared render ownership differs')
+             elif role=='owned_cuda':need(row['session']==str(Path(case['link_root'])/'session.json'),'declared CUDA ownership differs')
+-            else:need(row['unit']==case['load_unit']=='simulation-arrival-capture-load-r1486.service'
+-                and row['output']==case['load_output']==str(C/'performance_r1486')
++            else:need(row['unit']==case['load_unit']=='simulation-rgb-valid-caller-load-r1512.service'
++                and row['output']==case['load_output']==str(C/'performance_r1512')
+                 and row['helper']==master['load_helper'],'declared resource observer ownership differs')
+     return registry,ref
+ 
+ 
+ def main():
+     p=argparse.ArgumentParser(description=__doc__);p.add_argument('operation',choices=('describe','pause'),nargs='?',default='describe')
+-    p.add_argument('--output',type=Path,default=C/'pause_r1480');args=p.parse_args()
++    p.add_argument('--output',type=Path,default=C/'pause_r1505');args=p.parse_args()
+     if args.operation=='describe':
+         print(json.dumps(dict(operation='describe',execution_started=False,output=str(args.output),master=str(MASTER),
+             registry=str(REGISTRY),pause_control=str(CONTROL),total_stop_wait_budget_sec=60,
+--- /home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/.runtime/simulation_resume_r1017/preflight_arrival_capture_full_r1485.py
++++ /home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/.runtime/simulation_resume_r1017/staging_resume_r1499/full_task_candidate/preflight_rgb_valid_caller_full_r1511.py
+@@ -13,13 +13,13 @@
+     raw=path.read_bytes();assert hashlib.sha256(raw).hexdigest()==a.expected_sha256
+     sys.path.insert(0,str(path.parent));spec=importlib.util.spec_from_file_location('codec_trial_readonly_preflight',path)
+     module=importlib.util.module_from_spec(spec);sys.modules[spec.name]=module;spec.loader.exec_module(module)
+-    actual_original=module.C/'runtime_review_r1465/reviewer.py'
++    actual_original=module.C/'runtime_review_r1494/reviewer.py'
+     old=predicates(actual_original.read_bytes());new=predicates(raw)
+-    assert len(old)==30 and len(new)==31 and all(new[name]==value for name,value in old.items())
++    assert len(old)==31 and len(new)==32 and all(new[name]==value for name,value in old.items())
+     _,record_ref,_,binding=module.production_candidate_binding()
+     lineage=module.finger_source_lineage();loader=module.verify_loader_checks(binding)
+-    from arrival_trial_support_r1480 import component_evidence,capacity_evidence,CAPACITY_PLAN
+-    components=component_evidence();arrival_checks=module.arrival_checks_evidence();capacity=capacity_evidence(proposal_only=not CAPACITY_PLAN.exists())
++    from caller_trial_support_r1505 import component_evidence,capacity_evidence,CAPACITY_PLAN
++    components=component_evidence();arrival_checks=module.arrival_checks_evidence();capacity=capacity_evidence()
+     gate_error=None;prerequisites=None
+     if capacity['budget_frozen']:
+         prerequisites=module.codec_prerequisites()
+@@ -27,7 +27,7 @@
+     resume=module.verify_resume_request()
+     print(json.dumps(dict(structural_preflight_success=True,reviewer=module.reference(path),
+         prior_actual_review_source=module.reference(actual_original),retained_30_predicates_exact=True,
+-        total_predicates=31,source_transition_count=len(lineage['transitions']),
++        total_predicates=32,retained_diagnostic_predicate_exact=True,source_transition_count=len(lineage['transitions']),
+         ordinary_candidate_record=record_ref,retained_loader_checks=loader['summary'],
+         retained_loader_execution_source=module.reference(module.RETAINED_COMMON_SOURCE),
+         components=components,arrival_checks=arrival_checks,capacity=capacity,prerequisites=prerequisites,resume=resume,
+--- /home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/.runtime/simulation_resume_r1017/prepare_arrival_capture_absolute_budget_r1480.py
++++ /home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/.runtime/simulation_resume_r1017/staging_resume_r1499/full_task_candidate/prepare_rgb_valid_caller_absolute_budget_r1505.py
+@@ -1,26 +1,42 @@
+-"""Freeze only the reviewed absolute capacity policy; never start a task."""
+-import hashlib,json,shutil,sys,time
++"""Freeze unchanged finite capacity limits for the new same-SSD caller trial."""
++import copy,json,shutil,sys,time
+ from pathlib import Path
+ W=Path('/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade');sys.path.insert(0,str(W));sys.path.insert(0,str(Path(__file__).parent))
+ from simulation_validation.evidence import checked_path,reference,write_new
+ from simulation_validation.isolation import _storage
+-from arrival_trial_support_r1480 import component_evidence,capacity_evidence,CAPACITY_PLAN,BUDGET_PROPOSAL,SOURCE,RESUME,C
+-components=component_evidence();capacity=capacity_evidence(proposal_only=True)
++from caller_trial_support_r1505 import component_evidence,arrival_checks_evidence,source_transition,capacity_evidence,CAPACITY_PLAN,RETAINED_CAPACITY,ANALYSIS,SOURCE,RESUME,C,CALLER_PLAN,ARRIVAL_CHECKS
+ control=json.loads((C/'checkpoint/PAUSED.json').read_bytes())
+ assert control.get('user_paused') is False and control.get('resume')==reference(RESUME)
+ assert control.get('new_user_deadline') is None and control.get('timed_pause_request') is None
+ source=json.loads(SOURCE.read_bytes());assert all(reference(p)['sha256']==h for p,h in source['canonical_source_sha256'].items())
+-assert capacity['current_start_admission'] and not capacity['budget_frozen']
+-raw=checked_path(reference(BUDGET_PROPOSAL)).read_bytes();proposal=json.loads(raw)
+ assert not CAPACITY_PLAN.parent.exists()
+-storage,binding=_storage(CAPACITY_PLAN.parent,'ssd');assert binding==proposal['storage_binding']
+-assert shutil.disk_usage(C).free>=proposal['minimum_available_before_start_bytes']
++components=component_evidence();wiring=arrival_checks_evidence();transition=source_transition()
++old_ref=reference(RETAINED_CAPACITY);old=json.loads(checked_path(old_ref).read_bytes())
++analysis_ref=old['analysis'];analysis=json.loads(checked_path(analysis_ref).read_bytes())
++storage,binding=_storage(CAPACITY_PLAN.parent,'ssd')
++changes={k:[old['storage_binding'].get(k),binding.get(k)] for k in set(old['storage_binding'])|set(binding) if old['storage_binding'].get(k)!=binding.get(k)}
++assert set(changes)<={'mount_id','device'} and binding['filesystem_uuid']==old['storage_binding']['filesystem_uuid']=='32eb02e3-31f1-42c4-9b1a-6af81f5751e3'
++assert shutil.disk_usage(C).free>=32*1024**3
++assert old['absolute_task_growth_budget_bytes']==12*1024**3 and old['ssd_available_floor_bytes']==20*1024**3
++assert old['minimum_available_before_start_bytes']==32*1024**3 and old['monitor_period_sec']==2
+ CAPACITY_PLAN.parent.mkdir()
+-with CAPACITY_PLAN.open('xb') as stream:assert stream.write(raw)==len(raw)
+-assert reference(CAPACITY_PLAN)['sha256']==reference(BUDGET_PROPOSAL)['sha256']
+-write_new(CAPACITY_PLAN.parent/'freeze_receipt.json',dict(schema=1,plan=reference(CAPACITY_PLAN),proposal=reference(BUDGET_PROPOSAL),
+- helper=reference(__file__),frozen_utc_ns=time.time_ns(),source_manifest=reference(SOURCE),user_resume=reference(RESUME),
+- available_bytes_at_freeze=shutil.disk_usage(C).free,storage_binding=binding,old_relative_gate_failure_preserved=True,
+- services_started=False,physics_started=False,hardware_connected=False,lift_tested=False))
++new_analysis=copy.deepcopy(analysis);new_analysis.update(storage_binding=binding,retained_analysis=analysis_ref,
++    operational_storage_rebind=changes,empirical_projection_recomputed=False)
++write_new(ANALYSIS,new_analysis)
++plan=copy.deepcopy(old);plan.update(target=str(CAPACITY_PLAN),prepared_utc_ns=time.time_ns(),source_manifest=reference(SOURCE),
++    user_resume=reference(RESUME),analysis=reference(ANALYSIS),storage_binding=binding,
++    retained_budget_plan=old_ref,retained_analysis=analysis_ref,operational_storage_rebind=changes,
++    arrival_source_plan=reference(CALLER_PLAN),arrival_checks=reference(ARRIVAL_CHECKS),
++    arrival_input_capture_record=source['arrival_input_capture_record'],perception_candidate_record=source['perception_candidate_record'],
++    immediate_predecessor=reference(C/'runtime_review_r1494/results.json'),predecessor_phase_passed=True,
++    caller_algorithm_correction_separately_declared=True,budget_change_modifies_source_or_algorithm=False)
++plan.pop('source_or_algorithm_or_sensor_or_physics_changes',None)
++plan['budget_policy_changes_source_or_algorithm_or_sensor_or_physics']=False
++write_new(CAPACITY_PLAN,plan)
++write_new(CAPACITY_PLAN.parent/'freeze_receipt.json',dict(schema=1,plan=reference(CAPACITY_PLAN),retained_budget_plan=old_ref,
++    helper=reference(__file__),frozen_utc_ns=time.time_ns(),source_manifest=reference(SOURCE),user_resume=reference(RESUME),
++    available_bytes_at_freeze=shutil.disk_usage(C).free,storage_binding=binding,old_relative_gate_failure_preserved=True,
++    old_analysis_and_plan_unchanged=True,services_started=False,physics_started=False,hardware_connected=False,lift_tested=False))
++capacity=capacity_evidence();assert capacity['budget_frozen'] and capacity['current_start_admission']
+ storage.validate(CAPACITY_PLAN.parent,expected=binding)
+ print(json.dumps(dict(absolute_budget_plan=reference(CAPACITY_PLAN),services_started=False,physics_started=False),ensure_ascii=False))
+--- /home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/.runtime/simulation_resume_r1017/prepare_arrival_capture_full_r1480.py
++++ /home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/.runtime/simulation_resume_r1017/staging_resume_r1499/full_task_candidate/prepare_rgb_valid_caller_full_r1505.py
+@@ -1,4 +1,4 @@
+-"""Freeze one unchanged-A full-chain trial of a lossless sensor evidence codec."""
++"""Freeze one unchanged-A full-chain trial of the tested two-line perception caller."""
+ import copy
+ import hashlib
+ import json
+@@ -15,22 +15,22 @@
+ DEADLINE=None
+ PAUSE_REQUEST=None
+ B=W/'.runtime/simulation_resume_r1017'
+-OUT=C/'arrival_capture_full_plan_r1480'
+-SOURCE=C/'source_manifest_r1471.json'
++OUT=C/'rgb_valid_caller_full_plan_r1505'
++SOURCE=C/'source_manifest_r1506.json'
+ BASE_SOURCE=C/'source_manifest_r1403.json'
+-CONTROL_SOURCE=C/'source_manifest_r1444.json'
++CONTROL_SOURCE=C/'source_manifest_r1471.json'
+ CHECKS=C/'production_loader_checks_r1404/results.json'
+ QROOT=C/'production_candidate_requalification_r1400'
+-LAUNCHER=B/'launch_arrival_capture_full_r1481.py'
+-REVIEWER=B/'review_arrival_capture_full_r1485.py'
+-PAUSE_TEMPLATE=B/'manual_pause_arrival_capture_template_r1480.py'
+-PAUSE=B/'manual_pause_arrival_capture_r1480.py'
+-SAMPLER=B/'load_arrival_capture_full_r1486.py'
+-RESUME=reference(C/'resume_r1449/authorization.json')
+-FACTOR='bounded read-only arrival/freeze observer; codec/model/speed/fault/clocks/checks retained; live asynchronous source frames are not fixed replay'
+-SUPPORT=B/'arrival_trial_support_r1480.py'
++LAUNCHER=B/'launch_rgb_valid_caller_full_r1507.py'
++REVIEWER=B/'review_rgb_valid_caller_full_r1511.py'
++PAUSE_TEMPLATE=B/'manual_pause_rgb_valid_caller_template_r1505.py'
++PAUSE=B/'manual_pause_rgb_valid_caller_r1505.py'
++SAMPLER=B/'load_rgb_valid_caller_full_r1512.py'
++RESUME=reference(C/'resume_r1513/authorization.json')
++FACTOR='fixed two-line RGB-validity None normalization in actual perception caller; same model/speed/fault/clocks/checks/observer; operational same-SSD remount separately bound; live inputs not fixed replay'
++SUPPORT=B/'caller_trial_support_r1505.py'
+ sys.path.insert(0,str(Path(__file__).parent))
+-from arrival_trial_support_r1480 import prerequisite_records
++from caller_trial_support_r1505 import prerequisite_records
+ prerequisites=prerequisite_records()
+ assert prerequisites['absolute_budget_evidence']['budget_frozen'] is True
+ assert prerequisites['absolute_budget_evidence']['current_start_admission'] is True
+@@ -55,25 +55,23 @@
+ actual_refs=[record_ref,reference(W/'simulation_validation/production_candidate_loader.py'),*record['modules'].values()]
+ assert q['qualified'] is True
+ assert all(q['binding']['sources'].get(r['path'])==r['sha256'] for r in actual_refs)
+-previous=reference(C/'runtime_review_r1465/results.json')
++previous=reference(C/'runtime_review_r1494/results.json')
+ previous_doc=json.loads(checked_path(previous).read_bytes())
+ assert previous_doc['cleanup_complete'] is True and previous_doc.get('review_error') is None
+-assert previous_doc['simulation_phase_success'] is False and previous_doc['source_manifest']==reference(CONTROL_SOURCE)
+-assert len(previous_doc['checks'])==30 and not all(previous_doc['checks'].values())
++assert previous_doc['simulation_phase_success'] is True and previous_doc['source_manifest']==reference(CONTROL_SOURCE)
++assert previous_doc['original30_checks_passed'] is True and previous_doc['diagnostic_dataset_accepted'] is False
++assert previous_doc['protected_original_refs_unchanged'] is True and len(previous_doc['checks'])==31
++assert previous_doc['audit_correction']['original_review']==reference(C/'runtime_review_r1485/results.json')
+ baseline=previous
+-baseline_doc=json.loads(checked_path(baseline).read_bytes())
+-assert baseline_doc['simulation_phase_success'] is False and baseline_doc['cleanup_complete'] is True
+-assert baseline_doc['source_manifest']==reference(CONTROL_SOURCE)
+-assert len(baseline_doc['checks'])==30 and not all(baseline_doc['checks'].values())
+ for path in (LAUNCHER,REVIEWER,PAUSE_TEMPLATE,SAMPLER,SUPPORT):assert path.is_file(),path
+ storage,binding=_storage(OUT,'ssd');OUT.mkdir()
+ master=copy.deepcopy(json.loads((C/'production_full_chain_plan_r1406/criteria.json').read_bytes()))
+ case=copy.deepcopy(master['cases'][0])
+-case.update(launch_root=str(C/'arrival_capture_full_r1481'),link_root=str(C/'link_r1482'),
+-    render_root=str(C/'render_task_r1483'),task_name='arrival_capture_full_r1484',
+-    task_unit='simulation-arrival-capture-full-r1484.service',render_unit='simulation-render-data-r1483.service',
+-    load_unit='simulation-arrival-capture-load-r1486.service',load_output=str(C/'performance_r1486'),
+-    review_output=str(C/'runtime_review_r1485'),runtime_plan=str(OUT/'runtime_criteria.json'),
++case.update(launch_root=str(C/'rgb_valid_caller_full_r1507'),link_root=str(C/'link_r1508'),
++    render_root=str(C/'render_task_r1509'),task_name='rgb_valid_caller_full_r1510',
++    task_unit='simulation-rgb-valid-caller-full-r1510.service',render_unit='simulation-render-data-r1509.service',
++    load_unit='simulation-rgb-valid-caller-load-r1512.service',load_output=str(C/'performance_r1512'),
++    review_output=str(C/'runtime_review_r1511'),runtime_plan=str(OUT/'runtime_criteria.json'),
+     review_helper=str(REVIEWER),previous_review=previous['path'],only_new_factor=FACTOR)
+ assert case['case_id']=='A' and case['initial_scene']==reference(C/'rectangular_box_r873/box/catalog/centered_004/results.json')
+ assert case['world_object']==reference(C/'rectangular_box_r873/box/world.json') and case['geometry_preflight'] is None
+@@ -99,10 +97,11 @@
+ master['retained_original_batch_plan']=reference(C/'complete_batch_plan_r1344/criteria.json')
+ # Historical source/check references remain under their actual original sources.
+ # Their old maximum_correction_repeat_entries does not license a new retry.
+-master.update(prerequisites=prerequisites,**{k:prerequisites[k] for k in ('codec_source_plan','sensor_stream_codec_record','codec_checks','codec_benchmark','absolute_budget_plan','arrival_source_plan','arrival_input_capture_record','arrival_checks')},
++master.update(prerequisites=prerequisites,**{k:prerequisites[k] for k in ('codec_source_plan','sensor_stream_codec_record','codec_checks','codec_benchmark','absolute_budget_plan','arrival_source_plan','arrival_input_capture_record','arrival_checks','perception_candidate_record','perception_candidate_plan','retained_caller_checks')},
+     codec_support=reference(SUPPORT),paired_control_review=baseline,historical_success_reference=reference(C/'runtime_review_r1395/results.json'),
+-    fixed_sourceframe_replay_claimed=False,diagnostic_dataset_acceptance_separate_from_original30=True,retained_original_a_review=reference(C/'runtime_review_r1349/results.json'),
+-    required_total_chain_checks=31,absolute_storage_acceptance='separate_12GiB_growth_and20GiB_floor',
++    fixed_sourceframe_replay_claimed=False,diagnostic_dataset_acceptance_separate_from_original30=True,
++    caller_binding_acceptance_separate_from_original30=True,expected_physical_check_count=30,expected_diagnostic_check_count=1,expected_caller_binding_check_count=1,retained_original_a_review=reference(C/'runtime_review_r1349/results.json'),
++    required_total_chain_checks=32,absolute_storage_acceptance='separate_12GiB_growth_and20GiB_floor',
+     old_relative_disk_gate_passed=False,old_relative_gate_failure_preserved=True)
+ write_new(OUT/'criteria.json',master)
+ master_ref=reference(OUT/'criteria.json')
+@@ -111,7 +110,7 @@
+     batch_plan=master_ref,case_id='A',batch_declared_task_entries=1,previous_run=previous,baseline_review=baseline,
+     historical_quiesce_diagnosis=runtime['historical_quiesce_diagnosis'],diagnosis=reference(C/'production_candidate_checks_r1383/results.json'),
+     historical_gripper_baseline=runtime['historical_gripper_baseline'],expected_baseline=baseline,
+-    historical_previous_performance=runtime['historical_previous_performance'],latest_actual_performance=reference(C/'checkpoint_r1421/PROGRESS.json'),
++    historical_previous_performance=runtime['historical_previous_performance'],latest_actual_performance=reference(C/'checkpoint_r1498/PROGRESS.json'),
+     qualification=qref,phase_qualification=seal,actual_qualification_source_count=len(q['binding']['sources']),
+     fresh_qualification_case_count=0,retained_qualification_case_count=7,qualification_reexecuted=False,
+     qualification_sources_unchanged=True,qualification_execution_manifest=reference(BASE_SOURCE),
+@@ -129,11 +128,12 @@
+     launch_helper=reference(LAUNCHER),review_helper=reference(REVIEWER),storage_binding=binding,
+     source_message_bytes_and_timestamps_unchanged=True,original_deadlines_and_starts_unchanged=True,
+     simulated_horizon_sec=360,outer_wall_sec=1700,closing_reserve_sec=60,
+-    new_user_deadline=DEADLINE,user_pause_deadline=DEADLINE,timed_pause_request=PAUSE_REQUEST,required_total_chain_checks=31,
++    new_user_deadline=DEADLINE,user_pause_deadline=DEADLINE,timed_pause_request=PAUSE_REQUEST,required_total_chain_checks=32,
+     real_time_performance_accepted=False,lift_tested=False,hardware_connected=False)
+-runtime.update(prerequisites=prerequisites,**{k:prerequisites[k] for k in ('codec_source_plan','sensor_stream_codec_record','codec_checks','codec_benchmark','absolute_budget_plan','arrival_source_plan','arrival_input_capture_record','arrival_checks')},
++runtime.update(prerequisites=prerequisites,**{k:prerequisites[k] for k in ('codec_source_plan','sensor_stream_codec_record','codec_checks','codec_benchmark','absolute_budget_plan','arrival_source_plan','arrival_input_capture_record','arrival_checks','perception_candidate_record','perception_candidate_plan','retained_caller_checks')},
+     codec_support=reference(SUPPORT),paired_control_review=baseline,historical_success_reference=reference(C/'runtime_review_r1395/results.json'),
+-    fixed_sourceframe_replay_claimed=False,diagnostic_dataset_acceptance_separate_from_original30=True,retained_original_a_review=reference(C/'runtime_review_r1349/results.json'))
++    fixed_sourceframe_replay_claimed=False,diagnostic_dataset_acceptance_separate_from_original30=True,
++    caller_binding_acceptance_separate_from_original30=True,expected_physical_check_count=30,expected_diagnostic_check_count=1,expected_caller_binding_check_count=1,retained_original_a_review=reference(C/'runtime_review_r1349/results.json'))
+ write_new(OUT/'runtime_criteria.json',runtime)
+ write_new(OUT/'owned_registry.json',dict(schema=1,batch_plan=master_ref,owned_tasks=[],owned_renders=[],owned_cuda=[],owned_observers=[],
+     user_resume=RESUME,new_user_deadline=DEADLINE,timed_pause_request=PAUSE_REQUEST,automatic_resume=False))
+--- /home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/.runtime/simulation_resume_r1017/review_arrival_capture_full_r1485.py
++++ /home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/.runtime/simulation_resume_r1017/staging_resume_r1499/full_task_candidate/review_rgb_valid_caller_full_r1511.py
+@@ -29,19 +29,20 @@
+ 
+ C = Path('/home/zhuyupei/ssd_data/实验记录/Robot-Controller/maintenance/simulation_supplement_completion_20261109T041430Z')
+ P = G = TASK = None
+-MASTER_PATH = C/'arrival_capture_full_plan_r1480/criteria.json'
++MASTER_PATH = C/'rgb_valid_caller_full_plan_r1505/criteria.json'
+ MASTER_REF = CASE = LAUNCH_ROOT = RUNTIME_PLAN = REVIEW_OUTPUT = PREVIOUS_REVIEW_REF = None
+ DISPLAY = 'simulation-resident-display-r1017.service'
+-MANIFEST = C/'source_manifest_r1471.json'
++MANIFEST = C/'source_manifest_r1506.json'
+ RETAINED_COMMON_SOURCE = C/'source_manifest_r1403.json'
+ QUALIFICATION_SOURCE = RETAINED_COMMON_SOURCE
+ CODEC_PLAN = C/'sensor_codec_plan_r1443/criteria.json'
+ ARRIVAL_PLAN = C/'arrival_capture_plan_r1470/criteria.json'
+-CONTROL_SOURCE = C/'source_manifest_r1444.json'
++CALLER_PLAN = C/'perception_candidate_plan_r1500/criteria.json'
++CONTROL_SOURCE = C/'source_manifest_r1471.json'
+ FAILED_STORAGE_PLAN = C/'sensor_storage_plan_r1423/criteria.json'
+-CODEC_SUPPORT = Path(__file__).with_name('arrival_trial_support_r1480.py')
++CODEC_SUPPORT = Path(__file__).with_name('caller_trial_support_r1505.py')
+ sys.path.insert(0,str(Path(__file__).parent))
+-from arrival_trial_support_r1480 import failed_storage_transition, codec_source_transition, source_transition as arrival_source_transition, actual_arrival_diagnostic, arrival_checks_evidence, prerequisite_records as codec_prerequisites, qualification_dependencies_current, actual_codec_evidence
++from caller_trial_support_r1505 import failed_storage_transition, codec_source_transition, historical_arrival_transition, source_transition as caller_source_transition, actual_arrival_diagnostic, arrival_checks_evidence, actual_perception_candidate_binding, actual_caller_freeze_behavior, prerequisite_records as codec_prerequisites, qualification_dependencies_current, actual_codec_evidence
+ COMPLETION_SOURCE = C/'source_manifest_r1341.json'
+ LOADER_SOURCE = C/'source_manifest_r1387.json'
+ LOADER_TEST_SOURCE = C/'source_manifest_r1398.json'
+@@ -75,7 +76,7 @@
+             or master.get('new_user_deadline')!=USER_PAUSE_DEADLINE):
+         raise ValueError('master must retain the new explicit resume with no expired deadline')
+     if (master.get('schema')!=1 or master.get('source_manifest')!=reference(MANIFEST)
+-            or master.get('user_resume')!=reference(C/'resume_r1449/authorization.json')
++            or master.get('user_resume')!=reference(C/'resume_r1513/authorization.json')
+             or master.get('maximum_complete_task_entries')!=1 or master.get('automatic_retry') is not False
+             or master.get('stop_on_infrastructure_failure') is not True
+             or master.get('manual_case_launch_only') is not True
+@@ -83,12 +84,12 @@
+             or [x.get('case_id') for x in master['cases']]!=['A'] or case_id!='A'):
+         raise ValueError('new bounded single-case production candidate plan/source contract differs')
+     CASE=master['cases'][0]
+-    expected=dict(launch_root=str(C/'arrival_capture_full_r1481'),
+-        link_root=str(C/'link_r1482'),render_root=str(C/'render_task_r1483'),
+-        task_name='arrival_capture_full_r1484',task_unit='simulation-arrival-capture-full-r1484.service',
+-        render_unit='simulation-render-data-r1483.service',review_output=str(C/'runtime_review_r1485'),
+-        runtime_plan=str(C/'arrival_capture_full_plan_r1480/runtime_criteria.json'),
+-        review_helper=str(W/'.runtime/simulation_resume_r1017/review_arrival_capture_full_r1485.py'))
++    expected=dict(launch_root=str(C/'rgb_valid_caller_full_r1507'),
++        link_root=str(C/'link_r1508'),render_root=str(C/'render_task_r1509'),
++        task_name='rgb_valid_caller_full_r1510',task_unit='simulation-rgb-valid-caller-full-r1510.service',
++        render_unit='simulation-render-data-r1509.service',review_output=str(C/'runtime_review_r1511'),
++        runtime_plan=str(C/'rgb_valid_caller_full_plan_r1505/runtime_criteria.json'),
++        review_helper=str(W/'.runtime/simulation_resume_r1017/review_rgb_valid_caller_full_r1511.py'))
+     if any(CASE.get(k)!=v for k,v in expected.items()):
+         raise ValueError('new single-case owner/path identities differ')
+     for key in ('launch_root','link_root','render_root','review_output'):
+@@ -97,23 +98,21 @@
+             raise ValueError('canonical direct campaign child required: '+key)
+     for key in ('initial_scene','world_object'):
+         checked_path(CASE[key])
+-    expected_previous=C/'runtime_review_r1465/results.json'
++    expected_previous=C/'runtime_review_r1494/results.json'
+     if type(CASE.get('previous_review')) is not str or CASE['previous_review']!=str(expected_previous):
+-        raise ValueError('predecessor must be the exact sealed1465 path string')
++        raise ValueError('predecessor must be the exact protected1494 review path string')
+     PREVIOUS_REVIEW_REF=reference(expected_previous)
+     previous=json.loads(checked_path(PREVIOUS_REVIEW_REF).read_bytes())
+     if (previous.get('cleanup_complete') is not True or previous.get('review_error') is not None
+-            or previous.get('simulation_phase_success') is not False
++            or previous.get('simulation_phase_success') is not True
+             or previous.get('source_manifest')!=reference(CONTROL_SOURCE)
+-            or len(previous.get('checks',{}))!=30 or all(previous['checks'].values())):
+-        raise ValueError('previous actual failed1464 source/review/cleanup differs')
+-    baseline_ref=PREVIOUS_REVIEW_REF
+-    baseline=json.loads(checked_path(baseline_ref).read_bytes())
+-    if (master.get('baseline_review')!=baseline_ref
+-            or baseline.get('source_manifest')!=reference(CONTROL_SOURCE)
+-            or baseline.get('simulation_phase_success') is not False or baseline.get('cleanup_complete') is not True
+-            or len(baseline.get('checks',{}))!=30 or all(v is True for v in baseline['checks'].values())):
+-        raise ValueError('control is actual failed1464 under1444; historical successes are references only')
++            or len(previous.get('checks',{}))!=31 or previous.get('original30_checks_passed') is not True
++            or previous.get('diagnostic_dataset_accepted') is not False
++            or previous.get('protected_original_refs_unchanged') is not True
++            or previous['audit_correction']['original_review']!=reference(C/'runtime_review_r1485/results.json')):
++        raise ValueError('previous actual1484 source/protected1494 review/cleanup differs')
++    if master.get('baseline_review')!=PREVIOUS_REVIEW_REF:
++        raise ValueError('control must be actual1484 physical result with separate failed diagnostic outcome')
+     if not isinstance(CASE.get('scene_case'),str) or not CASE['scene_case'] or not CASE.get('only_new_factor'):
+         raise ValueError('predeclared scene/factor description required')
+     LAUNCH_ROOT=Path(CASE['launch_root']);LINK=Path(CASE['link_root']);RENDER=Path(CASE['render_root'])
+@@ -132,7 +131,7 @@
+             or initial.get('world_object_configuration')!=expected_world):
+         raise ValueError('initial scene lacks actual private world/preflight binding')
+     runtime=json.loads(checked_path(reference(RUNTIME_PLAN)).read_bytes())
+-    resume_ref=reference(C/'resume_r1449/authorization.json')
++    resume_ref=reference(C/'resume_r1513/authorization.json')
+     if launch.get('previous_task')!=PREVIOUS_REVIEW_REF or runtime.get('previous_run')!=PREVIOUS_REVIEW_REF:
+         raise ValueError('active predecessor references differ from actual predeclared review bytes')
+     for record in (launch,runtime):
+@@ -397,7 +396,7 @@
+     corrections=[production_fixture_correction_transition(stage,reference=reference,
+         checked_path=checked_path,source_delta=source_delta) for stage in SOURCE_CORRECTIONS]
+     return dict(transitions=[first,second,third,fourth,fifth['transition'],
+-            *[proof['transition'] for proof in corrections],failed_storage_transition(),codec_source_transition(),arrival_source_transition()],
++            *[proof['transition'] for proof in corrections],failed_storage_transition(),codec_source_transition(),historical_arrival_transition(),caller_source_transition()],
+         production_loader_transition=fifth,production_fixture_corrections=corrections,
+         retained_gripper_source=reference(GRIPPER_SOURCE),
+         retained_gripper_checks=reference(C/'gripper_clock_checks_r1248/results.json'),
+@@ -1498,7 +1497,7 @@
+     """Find exact old bytes only in the explicitly declared correction archives."""
+     target=json.loads(checked_path(reference(manifest_path)).read_bytes())['canonical_source_sha256']
+     result={}
+-    for plan_path in [LOADER_PLAN,*[stage[0] for stage in SOURCE_CORRECTIONS],FAILED_STORAGE_PLAN,CODEC_PLAN,ARRIVAL_PLAN]:
++    for plan_path in [LOADER_PLAN,*[stage[0] for stage in SOURCE_CORRECTIONS],FAILED_STORAGE_PLAN,CODEC_PLAN,ARRIVAL_PLAN,CALLER_PLAN]:
+         plan=json.loads(checked_path(reference(plan_path)).read_bytes())
+         predecessor=json.loads(checked_path(plan['previous_manifest']).read_bytes())['canonical_source_sha256']
+         for path in plan.get('changed_sources',[]):
+@@ -1781,9 +1780,9 @@
+ 
+ 
+ def verify_resume_request():
+-    ref=reference(C/'resume_r1449/authorization.json')
++    ref=reference(C/'resume_r1513/authorization.json')
+     request=json.loads(checked_path(ref).read_bytes())
+-    _require_review(request.get('schema')==1 and request.get('user_request')=='继续推进仿真'
++    _require_review(request.get('schema')==1 and request.get('user_request')=='继续按照要求推进'
+         and request.get('new_user_deadline') is None and request.get('timed_pause_request') is None
+         and request.get('expired_deadline_not_reused') is True
+         and request.get('automatic_resume') is False and request.get('hardware_connected') is False
+@@ -2193,7 +2192,7 @@
+     storage, binding = _storage(out, 'ssd'); out.mkdir(); (out/'snapshots').mkdir()
+     result = dict(schema=1, at_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),
+         task_output=str(P), task_unit=task,case_id=CASE['case_id'],batch_plan=MASTER_REF,
+-        runtime_plan=reference(RUNTIME_PLAN),user_resume=reference(C/'resume_r1449/authorization.json'),
++        runtime_plan=reference(RUNTIME_PLAN),user_resume=reference(C/'resume_r1513/authorization.json'),
+         timed_pause_request=verify_resume_request()['reference'],user_pause_deadline=USER_PAUSE_DEADLINE,
+         acceptance_scope='independent supplemental-view to actual world bilateral loaded closure; no lift',
+         simulation_phase_success=False, full_task_passed=False,
+@@ -3609,7 +3608,7 @@
+             if (policy_runtime.get('candidate_plan')!=reference(C/'gripper_clock_plan_r1247/criteria.json')
+                     or policy_runtime.get('candidate_checks')!=reference(C/'gripper_clock_checks_r1248/results.json')
+                     or policy_runtime.get('legacy_candidate_fields_describe_retained_gripper_clock') is not True
+-                    or policy_runtime.get('required_total_chain_checks')!=30
++                    or policy_runtime.get('required_total_chain_checks')!=32
+                     or policy_runtime.get('maximum_fresh_complete_task_entries')!=1):
+                 raise ValueError('retained runtime compatibility fields/new finite check scope differs')
+             if (policy_launch.get('runtime_plan')!=reference(RUNTIME_PLAN)
+@@ -3720,7 +3719,7 @@
+             launch_storage=json.loads(checked_path(reference(LAUNCH_ROOT/'criteria.json')).read_bytes())
+             prerequisites=codec_prerequisites()
+             for active_record in (master_storage,runtime_storage,launch_storage):
+-                for field in ('codec_source_plan','sensor_stream_codec_record','codec_checks','codec_benchmark','absolute_budget_plan','arrival_source_plan','arrival_input_capture_record','arrival_checks'):
++                for field in ('codec_source_plan','sensor_stream_codec_record','codec_checks','codec_benchmark','absolute_budget_plan','arrival_source_plan','arrival_input_capture_record','arrival_checks','perception_candidate_record','perception_candidate_plan','retained_caller_checks'):
+                     if active_record.get(field)!=prerequisites[field]:
+                         raise ValueError('actual storage prerequisite binding differs: '+field)
+                 if active_record.get('codec_support')!=reference(CODEC_SUPPORT):
+@@ -3740,16 +3739,36 @@
+             geometry_or_physical_authority=False,live_source_frames_not_fixed_replay=True)
+         check('actual_arrival_input_capture_dataset',not diagnostic_errors,
+             'arrival diagnostic dataset incomplete: '+'; '.join(diagnostic_errors))
++        caller_errors=[];caller_binding={};caller_behavior={};caller_behavior_errors=[]
++        try:caller_binding=actual_perception_candidate_binding(P)
++        except (OSError,KeyError,TypeError,ValueError,AttributeError,ImportError) as exc:
++            caller_errors.append(type(exc).__name__+': '+str(exc))
++        try:caller_behavior=actual_caller_freeze_behavior(P)
++        except (OSError,KeyError,TypeError,ValueError,AttributeError,ImportError) as exc:
++            caller_behavior_errors.append(type(exc).__name__+': '+str(exc))
++        result['perception_candidate']=dict(binding_errors=caller_errors,binding=caller_binding,
++            behavior_errors=caller_behavior_errors,actual_freeze_behavior=caller_behavior,
++            module_load_is_not_algorithm_acceptance=True)
++        check('actual_perception_candidate_loaded',not caller_errors,
++            'actual fixed perception caller import/binding incomplete: '+'; '.join(caller_errors))
+         required_missing = any(x['required'] for x in result['missing']) or any(x['required'] for x in result['parse_errors'])
+         check('required_evidence_complete', not required_missing, 'one or more required original records are missing/incomplete')
+-        expected_check_names=['actual_arrival_input_capture_dataset','actual_lossless_sensor_stream_codec','actual_completion_source_deadline_loop','actual_original_inactive_terminal_handoff', 'actual_actions_confirmed', 'actual_arm_lifecycle_handoff', 'actual_arrival_and_new_rgbd', 'actual_contact_tolerance_intersection', 'actual_dynamic_closure_finger_policy', 'actual_gripper_clock_handoff', 'actual_new_speed_parameter_binding', 'actual_quiesce_idle_drain_handoff', 'actual_transient_depth_receipts', 'actual_transient_depth_single_factor_binding', 'actual_world_loaded_closure', 'actual_world_steps', 'closed_plan_wire_integrity', 'complete_isolation_passed', 'actual_production_candidate_mapped_baseline_exercised', 'graph_completed_without_transport_failure', 'gripper_clock_correction_source_binding', 'no_lift_actual_owner_boundary', 'owned_sensor_durable_completion', 'paired_reference_write_barrier_exercised', 'post_commit_stationary_candidate', 'r5_capture_timing_evidence', 'r5_explicit_policy_and_fresh_qualification', 'required_evidence_complete', 'retained_speed_qualification_actual_binding', 'same_plan_registered_replanning_chain', 'world_worker_finalization_complete']
++        expected_check_names=['actual_perception_candidate_loaded','actual_arrival_input_capture_dataset','actual_lossless_sensor_stream_codec','actual_completion_source_deadline_loop','actual_original_inactive_terminal_handoff', 'actual_actions_confirmed', 'actual_arm_lifecycle_handoff', 'actual_arrival_and_new_rgbd', 'actual_contact_tolerance_intersection', 'actual_dynamic_closure_finger_policy', 'actual_gripper_clock_handoff', 'actual_new_speed_parameter_binding', 'actual_quiesce_idle_drain_handoff', 'actual_transient_depth_receipts', 'actual_transient_depth_single_factor_binding', 'actual_world_loaded_closure', 'actual_world_steps', 'closed_plan_wire_integrity', 'complete_isolation_passed', 'actual_production_candidate_mapped_baseline_exercised', 'graph_completed_without_transport_failure', 'gripper_clock_correction_source_binding', 'no_lift_actual_owner_boundary', 'owned_sensor_durable_completion', 'paired_reference_write_barrier_exercised', 'post_commit_stationary_candidate', 'r5_capture_timing_evidence', 'r5_explicit_policy_and_fresh_qualification', 'required_evidence_complete', 'retained_speed_qualification_actual_binding', 'same_plan_registered_replanning_chain', 'world_worker_finalization_complete']
+         if set(result['checks'])!=set(expected_check_names):
+-            raise ValueError('the required30original+1diagnostic check set changed')
++            raise ValueError('the required30original+1diagnostic+1callerbinding check set changed')
+         result['expected_check_names']=expected_check_names
+-        physical_names=set(result['checks'])-{'actual_arrival_input_capture_dataset'}
++        physical_names=set(result['checks'])-{'actual_arrival_input_capture_dataset','actual_perception_candidate_loaded'}
+         passed=len(physical_names)==30 and all(result['checks'][name] for name in physical_names)
+         result.update(original30_checks_passed=passed,diagnostic_dataset_accepted=not diagnostic_errors,
+-            all31_evidence_checks_passed=passed and not diagnostic_errors,
++            all32_evidence_checks_passed=passed and not diagnostic_errors and not caller_errors,
++            caller_binding_accepted=not caller_errors,candidate_full_phase_passed=passed and not caller_errors,
++            caller_behavior_evidence_complete=(not caller_behavior_errors
++                and type(caller_behavior.get('observed_freeze_calls')) is int
++                and caller_behavior['observed_freeze_calls']>0
++                and caller_behavior.get('paired_freeze_count')==caller_behavior.get('retained_input_count')
++                    ==caller_behavior.get('retained_return_count')==caller_behavior['observed_freeze_calls']
++                and not caller_behavior.get('unpaired_inputs') and not caller_behavior.get('unpaired_returns')),
++            common_face_identity_fallback_verified=False,
+             diagnostic_acceptance_separate_from_physical_phase=True,whole_task_codec_or_observer_causal_speedup_claimed=False)
+         result.update(simulation_phase_success=passed, full_task_passed=passed,
+             classification='complete_supplemental_to_loaded_closure_phase_passed' if passed else

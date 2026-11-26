@@ -1,0 +1,93 @@
+{
+  "figures": [
+    {
+      "name": "01_mjb_provenance",
+      "data": "figures/numerical_sources/01_mjb_provenance.json",
+      "artifacts": {
+        "figures/numerical_sources/01_mjb_provenance.json": "1c97f00e7cc4feac8c756f941c563e3aaec259589c35c3e7771ffae81bc17a1e",
+        "figures/thesis_png/01_mjb_provenance.png": "3a06e5f37f5d0c72da9e6cc2bc202f563e36a49ad917af564a6d59437ff3e824",
+        "figures/thesis_pdf/01_mjb_provenance.pdf": "f471881767deb24299b107312ee03cff2dc1382eb5fc6ec7f5881d5e58a66e50",
+        "figures/plot.py": "6bbce5d39204b35e950a8c731ba7fe5816f88781f5574cf8903de5fd19f9528a",
+        "figures/make_sources.py": "3849eb023a5b675806514fe9a490dee1400b5f9c69b8c8cadb48cdc710a526a3"
+      }
+    },
+    {
+      "name": "02_elf_dependencies",
+      "data": "figures/numerical_sources/02_elf_dependencies.json",
+      "artifacts": {
+        "figures/numerical_sources/02_elf_dependencies.json": "bd1b79f067082e717a38a9fe24a719ebe4a531ac775fc6e99911864f9b09561a",
+        "figures/thesis_png/02_elf_dependencies.png": "daf31fcff5a99e0270abae8bd5c687f048a5507d82637773794a17d4ad98ae02",
+        "figures/thesis_pdf/02_elf_dependencies.pdf": "78c52eb997b526f7b2dcd50884d15b0f46d98541bb13ebb3692df3790875f083",
+        "figures/plot.py": "6bbce5d39204b35e950a8c731ba7fe5816f88781f5574cf8903de5fd19f9528a",
+        "figures/make_sources.py": "3849eb023a5b675806514fe9a490dee1400b5f9c69b8c8cadb48cdc710a526a3"
+      }
+    },
+    {
+      "name": "03_integration_scope",
+      "data": "figures/numerical_sources/03_integration_scope.json",
+      "artifacts": {
+        "figures/numerical_sources/03_integration_scope.json": "92484e584a18bee9fe29202bdaeb6db800cba58dbf6fc4e2914ceb6e3c5e59ab",
+        "figures/thesis_png/03_integration_scope.png": "35a51cc90b4b8aea6594dcb9c45fd6ceddb128b882da4f96540ed171fa1d0e9a",
+        "figures/thesis_pdf/03_integration_scope.pdf": "ac84fba110b6ed4578d76c34522e3bed69695a267d694409c1a0465a1b99b142",
+        "figures/plot.py": "6bbce5d39204b35e950a8c731ba7fe5816f88781f5574cf8903de5fd19f9528a",
+        "figures/make_sources.py": "3849eb023a5b675806514fe9a490dee1400b5f9c69b8c8cadb48cdc710a526a3"
+      }
+    },
+    {
+      "name": "04_state108",
+      "data": "figures/numerical_sources/04_state108.json",
+      "artifacts": {
+        "figures/numerical_sources/04_state108.json": "1086bf9afa505ec169632942878289e0b2c28d6f7fcaf947e1a5c018a8c74b63",
+        "figures/thesis_png/04_state108.png": "033c76ee6366a0acd348d086cbc2fdb258fcefecc702162081ab452efb8373cd",
+        "figures/thesis_pdf/04_state108.pdf": "0764b5b85a52134517e331ed435dad3b74f55db813ec225425ecc69847411c6a",
+        "figures/plot.py": "6bbce5d39204b35e950a8c731ba7fe5816f88781f5574cf8903de5fd19f9528a",
+        "figures/make_sources.py": "3849eb023a5b675806514fe9a490dee1400b5f9c69b8c8cadb48cdc710a526a3"
+      }
+    },
+    {
+      "name": "05_fcl85",
+      "data": "figures/numerical_sources/05_fcl85.json",
+      "artifacts": {
+        "figures/numerical_sources/05_fcl85.json": "62f58f7a51e655a7ec0700bf5bb4735035be83a562a2b7152785fb5ef5266d11",
+        "figures/thesis_png/05_fcl85.png": "1ca9212821e32bb08226dd9b84ad5f582b4d7ab97dca1c9bffb4547b6c7a1886",
+        "figures/thesis_pdf/05_fcl85.pdf": "2f47f77ccf79e9b5c9b6510f61da96c89d2287e0df6bec8887ec369cb23d1dc0",
+        "figures/plot.py": "6bbce5d39204b35e950a8c731ba7fe5816f88781f5574cf8903de5fd19f9528a",
+        "figures/make_sources.py": "3849eb023a5b675806514fe9a490dee1400b5f9c69b8c8cadb48cdc710a526a3"
+      }
+    },
+    {
+      "name": "06_handshake",
+      "data": "figures/numerical_sources/06_handshake.json",
+      "artifacts": {
+        "figures/numerical_sources/06_handshake.json": "afaf566f308d9ac0426de07e0353f3b4d3968735f7cb2a749652c796dfe70b44",
+        "figures/thesis_png/06_handshake.png": "47c1af24ce15385c4dec7282aff4c43627455a15bcf9764bafc511d251a54149",
+        "figures/thesis_pdf/06_handshake.pdf": "960beab0ffc276964821dea30d6a97e80419193e18a32f160825c38bc8403e58",
+        "figures/plot.py": "6bbce5d39204b35e950a8c731ba7fe5816f88781f5574cf8903de5fd19f9528a",
+        "figures/make_sources.py": "3849eb023a5b675806514fe9a490dee1400b5f9c69b8c8cadb48cdc710a526a3"
+      }
+    },
+    {
+      "name": "07_trust_chain",
+      "data": "figures/numerical_sources/07_trust_chain.json",
+      "artifacts": {
+        "figures/numerical_sources/07_trust_chain.json": "ec91ec17402eed98df88b2660aefbc02bbaa25e7514b3c1a55902952c42ba996",
+        "figures/thesis_png/07_trust_chain.png": "6d36d51286c4773d8b6f230c43a1a4811e564354e8576feddf1566dbbde323a1",
+        "figures/thesis_pdf/07_trust_chain.pdf": "dce03ae4a97ba14250a1c4617a2ba17c3c1a6ae22dc818697e00d5b74c247aa3",
+        "figures/plot.py": "6bbce5d39204b35e950a8c731ba7fe5816f88781f5574cf8903de5fd19f9528a",
+        "figures/make_sources.py": "3849eb023a5b675806514fe9a490dee1400b5f9c69b8c8cadb48cdc710a526a3"
+      }
+    },
+    {
+      "name": "08_admission",
+      "data": "figures/numerical_sources/08_admission.json",
+      "artifacts": {
+        "figures/numerical_sources/08_admission.json": "22e89cef3ffcc56ecbcb3a291b3ec8ea83a8558c3b0940be18d6d98ee42481d1",
+        "figures/thesis_png/08_admission.png": "411800fcfb330fa9e824b1a9dcc2525a8257595f9708f5b01db322f793a0ac8d",
+        "figures/thesis_pdf/08_admission.pdf": "c0a79033c26c2b4d162e30d2fbd8f6a23a2be11e0981f3fdb3e9f5407a95d766",
+        "figures/plot.py": "6bbce5d39204b35e950a8c731ba7fe5816f88781f5574cf8903de5fd19f9528a",
+        "figures/make_sources.py": "3849eb023a5b675806514fe9a490dee1400b5f9c69b8c8cadb48cdc710a526a3"
+      }
+    }
+  ],
+  "plot_scope": "Offline archive figures; no simulated camera rendering."
+}

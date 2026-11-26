@@ -1,0 +1,8 @@
+{
+  "stage": "fcl_85",
+  "manifest_pin": "ea6050bf44ab4098f8bae850b305f0fb68bc97a5608a17c250bf8e559f073d3c",
+  "start_utc": "2026-11-25T05:07:14.800893+00:00",
+  "fixture": true,
+  "motion_permission": false,
+  "real_model_calls": 0
+}

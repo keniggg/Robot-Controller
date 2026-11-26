@@ -1,0 +1,55 @@
+{
+  "selection_utc": "2026-11-19T04:04:56.138000+00:00",
+  "branch": "B_single_fixed_wrist_input_region",
+  "camera_name": "unknown_rgbd",
+  "mount_body": "Link6",
+  "camera_domain": "sealed SIM-E02-B carton model only",
+  "native_intrinsics": {
+    "width": 653,
+    "height": 489,
+    "fx": 395.7682800292969,
+    "fy": 395.6027526855469,
+    "cx": 324.9961242675781,
+    "cy": 250.833984375,
+    "depth_unit": "m"
+  },
+  "selected_roi_xyxy_half_open": [
+    127,
+    151,
+    523,
+    489
+  ],
+  "selected_roi_shape_wh": [
+    396,
+    338
+  ],
+  "crop_projection_rule": {
+    "optical_axes": "right, down, forward",
+    "horizontal_x_over_z": [
+      -0.5,
+      0.5
+    ],
+    "minimum_vertical_y_over_z": -0.25,
+    "bottom_bound": "native bottom edge",
+    "rounding": "floor inclusive upper-left; ceil exclusive right; clip to raster"
+  },
+  "rationale": "Forward working cone around the frozen camera optical axis, with the lower working region preserved to the bottom raster edge for the approaching gripper. Generic hypothesis; the ray bounds do not certify contact-target coverage.",
+  "data_used_for_selection": "frozen model and camera intrinsics only",
+  "development_physical_groups": [],
+  "evaluation_pixels_labels_detection_outputs_used_for_region_choice": false,
+  "expected_logo_or_detection_location_preset": false,
+  "other_regions_tested": false,
+  "frozen_inference_preprocessing_unchanged": true,
+  "map_back": "Use wrapper outputs in crop-native pixels. Paste binary mask unchanged into original-size all-false canvas; add x0 and y0 offsets to xyxy or to the origin only in xywh. Internal square letterbox/resize is reversed by the frozen wrapper.",
+  "full_raster_depth": "compute original prediction diagnostic on full-size mapped mask and same original exposure axial depth/support",
+  "source_identity": [
+    {
+      "artifact": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/models/SIM_E02_B/carton_proxy/model.xml",
+      "sha256": "e2821dfa90f275170b9acef6eb8cd2cf41e436f9d12b4a1df5171b83af205dc0"
+    },
+    {
+      "artifact": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/models/SIM_E02_B/carton_proxy/physics_config.json",
+      "sha256": "0d8d3768da66ec639590944e7bb7deb0d145dab432273ab91fb1722bf01dea53"
+    }
+  ]
+}

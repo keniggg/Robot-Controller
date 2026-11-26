@@ -1,0 +1,11 @@
+{
+  "file": "Windows_手动交接_SIM-VT-M3-ONLINE-01_20261122T030453Z_7399a9.zip",
+  "bytes": 821738771,
+  "sha256": "841bfc72e6e6c7a6a7df46a3c31ec9fda9810d952a7b7feae38e0daeb061e9d0",
+  "verified_member_count_including_manifest": 13889,
+  "verified_payload_files": 13888,
+  "manifest_file": "文件清单.csv",
+  "manifest_sha256": "c86aeae2aab30493b38b0b0510e3dda0324b31ab3895358a739d980351b498af",
+  "payload_bytes": 4794401058,
+  "source_readback_verified": true
+}

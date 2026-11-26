@@ -1,0 +1,9 @@
+import sys,time,json
+from pathlib import Path
+W=Path.cwd();sys.path.insert(0,str(W))
+from simulation_validation.evidence import reference,write_new
+from simulation_validation.isolation import _storage
+C=Path('/home/zhuyupei/ssd_data/实验记录/Robot-Controller/maintenance/simulation_supplement_completion_20261109T041430Z');o=C/'render_tail_plan_r1136';s,b=_storage(o,'ssd');o.mkdir()
+P=C/'link_r1129/experiments/gpu_render_task_r1131/physics'
+write_new(o/'criteria.json',dict(at_utc_ns=time.time_ns(),authorization=reference(C/'resume_r1124/authorization.json'),prior_run=reference(C/'runtime_review_r1132/results.json'),first_failure='frame697 warm render request2sec elapsed; claimed in5.622088ms, no return; graphRPCnotfailed; postCOMMITcandidateuncalled',sensor_failure=reference(P/'sensor_process/child_results.json'),prefix_trace=reference(C/'render_task_r1130/broker/http_phase_trace_status.json'),only_change='bounded last256admitted HTTPphase events/256KiBmemory retained beyondprefixcap and savedonlyatnormalclose; diagnosticsdefaultoff',preserved=['current4096events/2MiBprefix and its incomplete/cap accounting','sanitizedfieldallowlist','nonblockingindependenttracelock','no per-event fsync','protocol/headers/payload/worker/sourcebytes','120secfirst/2secwarm/5secsocket deadlines','allphysical/algorithmgates'],tests=['prefixcapdoesnotloseboundedtail','invalid/privatefieldsrejected','empty nextpollsstillsuppressed','lock/io/activeclose failures stayincomplete','boundedcountandbytes','disablednooutput','tailnoauthority or fulllifecycleclaim'],maximum_complete_task_entries=0,purpose='prepare diagnostic while waiting for requested Windows failure log; no blind taskretry',physical_steps=0,storage_binding=b))
+(o/'helper.py').write_bytes(Path(__file__).read_bytes());s.validate(o,expected=b);print(str(o))

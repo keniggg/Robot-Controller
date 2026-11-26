@@ -1,0 +1,46 @@
+{
+  "soft_equality": "s=qL+qR; no hard elimination of a finger coordinate",
+  "q_common": "(qL+qR)/2",
+  "q_diff": "(qR-qL)/2",
+  "soft_solimp": [
+    [
+      0.9,
+      0.95,
+      0.001,
+      0.5,
+      2.0
+    ]
+  ],
+  "soft_solref": [
+    [
+      0.004,
+      1.0
+    ]
+  ],
+  "equality_model": "c2e4f6d7c16eb34306a412a0b2a035a842cf6f5157fb15730e1181d07724007c",
+  "warmstart": "8 previous constrained accelerations retained",
+  "stop": "latched fixed reference; pending dispatch revoked by owner",
+  "actual_servo": [
+    90.0,
+    90.0,
+    90.0,
+    70.0,
+    70.0,
+    45.0,
+    200.0,
+    200.0
+  ],
+  "actual_damping": [
+    12.0,
+    12.0,
+    12.0,
+    10.0,
+    10.0,
+    7.0,
+    7.0,
+    7.0
+  ],
+  "timestep": 0.002,
+  "freeze_owner_receipt_hash": "81805e601aeffe0494b1cb86250bc30750d28c9bb613f0e43ea0e86d7dd609b6",
+  "no_integration": true
+}

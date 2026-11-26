@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "pid": 3,
+  "complete": true,
+  "sources": [
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/plans/fcl_aux/bootstrap/handoff_import_audit.py",
+      "sha256": "e4d52d386730625fe803c4329eee03778fbd265d5b8c49ae2380383b20df658f",
+      "category": "runner_bootstrap",
+      "label": "audit_plugin",
+      "pid": 3,
+      "expected_sha256": "e4d52d386730625fe803c4329eee03778fbd265d5b8c49ae2380383b20df658f"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/plans/fcl_aux/bootstrap/sitecustomize.py",
+      "sha256": "5d59685f14402994e28892f29733a22f98ac2598ef583bcfb3d7765b9592bbf9",
+      "category": "runner_bootstrap",
+      "label": "offline_guard",
+      "pid": 3,
+      "expected_sha256": "5d59685f14402994e28892f29733a22f98ac2598ef583bcfb3d7765b9592bbf9"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/source_snapshot/native_platform/simulation_validation/child_bootstrap.py",
+      "sha256": "bdc98c4467dcd76af6c54ecf89c0fca839aabe7b1ca97def0b62f3b3c8be8a6c",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "bdc98c4467dcd76af6c54ecf89c0fca839aabe7b1ca97def0b62f3b3c8be8a6c"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/source_snapshot/native_design_routes.py",
+      "sha256": "f134a3cbbe37473ad09a8d292b8aa6a023d717f8159e016bec9d20edfc679eca",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "f134a3cbbe37473ad09a8d292b8aa6a023d717f8159e016bec9d20edfc679eca"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877/source_snapshot/native/pilot01_readonly.py",
+      "sha256": "c5bc2079a9fb522ff13ca960d2b69ae3f5f0a9e72f7d5c84783b27d6afd3f8fc",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "c5bc2079a9fb522ff13ca960d2b69ae3f5f0a9e72f7d5c84783b27d6afd3f8fc"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-01_20261122T082246Z_bcd240/source_snapshot/native_continuous.py",
+      "sha256": "c30cb56d501e37eb2e793e426ce21b38ac2de32a690e6c96ce8f52eb1550a9a2",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "c30cb56d501e37eb2e793e426ce21b38ac2de32a690e6c96ce8f52eb1550a9a2"
+    }
+  ],
+  "violations": []
+}

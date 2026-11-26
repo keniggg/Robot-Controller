@@ -1,0 +1,66 @@
+{
+  "status": "PASS",
+  "scope": "local reference static identity and entirely offline initial definition",
+  "model_hash": "c2e4f6d7c16eb34306a412a0b2a035a842cf6f5157fb15730e1181d07724007c",
+  "scene_hash": "bc73d823248d5f0edf23d71af8d9b2578e05cd4ecdd0ca6d7b9e5f85ef35bf0a",
+  "path_hash": "0522144d17e17bde57a9116a20d62f8bbd6e83b9f2644fb2f535090c014ebb83",
+  "q8": [
+    -1.8258121106653962,
+    0.3390097541227267,
+    -0.11351457830353745,
+    -0.010737865515199488,
+    -0.3712233506683252,
+    -0.006135923151542565,
+    -0.025,
+    0.025
+  ],
+  "v8": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "proposed_r8": [
+    -1.8258121106653962,
+    0.3390097541227267,
+    -0.11351457830353745,
+    -0.010737865515199488,
+    -0.3712233506683252,
+    -0.006135923151542565,
+    -0.025,
+    0.025
+  ],
+  "live_ctrl8": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "source_step": 0,
+  "sim_s": 0.0,
+  "vector_length": 108,
+  "state_spec": 8191,
+  "ctrl_offset": 25,
+  "ctrl_length": 8,
+  "source_state_hash": "4726805ea5c0015349a5de63e800414118ce784242769af51835e2758083bdf3",
+  "actual_private_state_hash": "1829fb98b85e1b49bccbca3ea9ccdc9bf3a9c9e1c735ae621463e7637a5cc069",
+  "intended_state_installed": false,
+  "native_minimum_m": 0.10490000077442663,
+  "native_closest_pair": [
+    "Link1",
+    "fixed_base_mount_geom"
+  ],
+  "complete_pair_count": 85,
+  "overlap_count": 0,
+  "control_writes": 0,
+  "steps": 0,
+  "dispatches": 0
+}

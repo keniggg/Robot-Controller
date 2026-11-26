@@ -1,0 +1,8 @@
+{
+  "goal_m": 0.003245505,
+  "max_new_native_rows": 16384,
+  "block_rows": 160,
+  "floating_reserve_m": 1e-08,
+  "scope": "only inherited rows with world lower bound below target; each closed original half-step interval mapped through original quintic, full signed six-axis box, exact nominal slides",
+  "policy": "prior original 16 disjoint error cells, split largest surface displacement between path-parameter and weighted joint widths, lowest world lower bound first; leave accepted and inherited positive bounds untouched"
+}

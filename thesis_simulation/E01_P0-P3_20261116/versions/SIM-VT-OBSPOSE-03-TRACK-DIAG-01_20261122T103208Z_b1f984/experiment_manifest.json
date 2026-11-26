@@ -1,0 +1,133 @@
+{
+  "study": "SIM-VT-OBSPOSE-03-TRACK-DIAG-01_20261122T103208Z_b1f984",
+  "parent_archive": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228",
+  "parent_manifest_sha256": "82a668ed4b97e24facc4b3eaed4e34a81811c3da09545f828f5f898f77398c2d",
+  "observed_source_groups": 1,
+  "source_group_ids": [
+    "SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228_physical_source_01"
+  ],
+  "historical_formal_steps": 22835,
+  "feedback_records_including_boundary": 22836,
+  "archived_reference_rows": 35665,
+  "new_physical_steps": 0,
+  "new_trials": 0,
+  "new_exposures": 0,
+  "new_yolo_forwards": 0,
+  "hardware_connections": 0,
+  "historic_guard": "PREGRASP_UNEXPECTED_PHYSICAL_CONTACT",
+  "motion_admission": "BLOCKED",
+  "development_candidate": "VIA_PITCH",
+  "M0_M6": "HOLD",
+  "historical_coverage_end": "move_A terminated; no post-contact feedback and no formal A/B exposures",
+  "evidence_classes": [
+    "reference-based FCL",
+    "actual feedback replay",
+    "counterfactual static geometry",
+    "candidate trajectory simulation-free analysis"
+  ],
+  "model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+  "indexes": [
+    {
+      "path": "raw/input_sha256.csv",
+      "bytes": 11394,
+      "sha256": "e4e90b62dcd83fef2b3a2a8db8c8482c38c9b2abd41633796027f546ad3178b2"
+    },
+    {
+      "path": "audit/source_verification.json",
+      "bytes": 2288,
+      "sha256": "eebef37e13a7c2a9b93426d13efe0178f0f591464fbe811cbc5c57b815e7e762"
+    },
+    {
+      "path": "results/reference_native_readback.json",
+      "bytes": 14353,
+      "sha256": "aa840e8a3f49ab25409cbab598dc66bd9890b1ac868e3fd455f76e47e9328733"
+    },
+    {
+      "path": "tracking/tracking_input_receipt.json",
+      "bytes": 5699,
+      "sha256": "aa7176b39a55688472aa66049fa3fec2f18f8b6cfd3ea6a83c645ad867adf0f7"
+    },
+    {
+      "path": "collision_analysis/distance_summary.json",
+      "bytes": 7309,
+      "sha256": "cb36e0676e164cca0be252db50595a6d39d6c95d96be86385a329b09fa18f20c"
+    },
+    {
+      "path": "sensitivity/joint_summary.json",
+      "bytes": 1043,
+      "sha256": "d44486ff001eee3c135debcba9dbfae82de921f5d9814548e6e1e8c81b09855b"
+    },
+    {
+      "path": "results/force_balance.json",
+      "bytes": 5567,
+      "sha256": "48a74102d58ba5f71d8449de954c515bf9e1f95bae42d03ae21c47aef7188501"
+    },
+    {
+      "path": "candidate_trajectories/candidate_comparison.csv",
+      "bytes": 1896,
+      "sha256": "6937fb178b25284759dd35c45ab9d9e1b8333d9be33618577141b8c00015bba4"
+    },
+    {
+      "path": "figures/figure_manifest.json",
+      "bytes": 10349,
+      "sha256": "319d78e820f581d7981c51e47059129d79c3399f568016d27f1e9f1133b0fe38"
+    },
+    {
+      "path": "results/decision.json",
+      "bytes": 555,
+      "sha256": "7e734dcc21f69e83f5c0e007c92165b7386f77b04333acf5ec80bbf46be6faca"
+    }
+  ],
+  "reports": [
+    {
+      "path": "reports/P1_逐步跟踪误差.md",
+      "bytes": 2689,
+      "sha256": "46b8257aa00ba73a62de7ed30a93599d12baf23d9a460843845140a0787bcfef"
+    },
+    {
+      "path": "reports/P4_位置伺服跟踪机制.md",
+      "bytes": 4725,
+      "sha256": "7fdc0ceb02415833be766a3c5763f482d8308df193019a35abadd36f4fd46d44"
+    },
+    {
+      "path": "reports/SIM-VT-OBSPOSE-03-TRACK-DIAG-01_中文总报告.md",
+      "bytes": 5883,
+      "sha256": "947fc298031fcb9f6d6d26d83b619dfeb49699b32b6fd45866049d41180f738d"
+    },
+    {
+      "path": "reports/下一次观察试验准入建议.md",
+      "bytes": 1113,
+      "sha256": "6e46d9e28374a68101711de9b073125ca4f99d17cfea9ff2746cf35282b892d9"
+    },
+    {
+      "path": "reports/候选观察轨迹比较.md",
+      "bytes": 2251,
+      "sha256": "2bb9eb12577ed3586aebafbba64588afde463b60994df737cabaa67e28a3209e"
+    },
+    {
+      "path": "reports/关节误差对碰撞距离的局部敏感度.md",
+      "bytes": 3915,
+      "sha256": "3d628fa6a0eee568836a13a9dd4be0563b300d6e834a1b7c1a231d753f0fa98f"
+    },
+    {
+      "path": "reports/动态碰撞裕量与双引擎反例.md",
+      "bytes": 3504,
+      "sha256": "10505a57343a5f216bc6786d479daea412aa5f4fa345b416386028d4b7830e2d"
+    },
+    {
+      "path": "reports/图表清单.md",
+      "bytes": 2084,
+      "sha256": "a9d3e3b94dd99dde534a95c799ccd3ca21d3d34acb647c4a75ff482bcafcd923"
+    },
+    {
+      "path": "reports/实际碰撞距离时间线.md",
+      "bytes": 4424,
+      "sha256": "e353e1ead8d2deb1c10389ef5af1e51cc8936f6cdabb6733e80bd567b3456f4c"
+    },
+    {
+      "path": "reports/数据来源与复核说明.md",
+      "bytes": 2765,
+      "sha256": "ce1e618377bf11e279a742b1330009545b8c97563f91e794b6fc6047f076fe4b"
+    }
+  ]
+}

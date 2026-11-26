@@ -1,0 +1,357 @@
+--- research_observation_pilot_pilot01.py	2026-11-20 02:42:02.890550777 -0800
++++ research_observation_pilot.py	2026-11-20 02:44:15.172209704 -0800
+@@ -5,7 +5,9 @@
+ import os
+ from pathlib import Path
+ import re
++import sys
+ import time
++import traceback
+ import xml.etree.ElementTree as ET
+ 
+ from .research_control_handoff import (
+@@ -20,6 +22,8 @@
+ DT = .002
+ PHASES = ('initial_observe', 'transition', 'motion', 'terminal_hold')
+ CAMERA = 'unknown_rgbd'
++REFERENCE_SHA = 'a9ea47ddf345f25a30705c15283221d96a8434e398e85a6a27dc2e0324f3e99f'
++PREFLIGHT_STATUSES = {'no_detection', 'qualified_anchor', 'accepted_mask_quality_failed'}
+ 
+ 
+ def parse_options(argv):
+@@ -96,7 +100,62 @@
+     return samples, full, checkpoints
+ 
+ 
++
++def validate_preflight_frame(row, run_id, camera_id):
++    """Only an actual fully delivered frozen observation can authorize RUN."""
++    need(row['detection_status'] in PREFLIGHT_STATUSES, 'OBS_PREFLIGHT_DETECTION_FAILURE')
++    need(row['sequence_phase']=='PREFLIGHT' and row['frame_id']==-1 and row['frame_uid'] and
++         row['run_id']==run_id and row['source_step']==row['delivery_step']==STEP and
++         row['source_time_s']==row['delivery_time_s']==START_TIME and row['camera_id']==CAMERA and
++         row['camera_numeric_id']==camera_id and row['detection_scheduled'] is True and
++         row['consumer_completed'] is True, 'OBS_PREFLIGHT_FRAME_IDENTITY_OR_CONSUMPTION')
++    stamps=[row[k] for k in ('capture_started_ns','capture_complete_ns','rgbd_persisted_ns','enqueue_ns',
++                             'inference_started_ns','inference_complete_ns','published_ns','received_ns',
++                             'used_ns','processing_completed_ns')]
++    need(all(type(n) is int and n>0 for n in stamps) and stamps==sorted(stamps) and
++         stamps[-1]>stamps[0], 'OBS_PREFLIGHT_TIME_ORDER')
++    return True
++
++
++def validate_sequence_reset(reset, first_delivery):
++    """A warmup/preflight packet cannot seed the formal observation history."""
++    need(reset['status']=='RUN_SEQUENCE_READY' and reset['first_run_frame_id']==0 and
++         reset['preflight_frame_uid']==first_delivery['frame_uid'] and
++         reset['prior_data_reused_as_formal_exposure'] is False and
++         all(reset[k] is True for k in ('scheduler_reset','consumer_history_reset',
++             'tracker_and_q1_histories_reset','resources_reused')) and
++         reset['reset_monotonic_ns']>=first_delivery['processing_completed_ns'],
++         'OBS_SEQUENCE_RESET_NOT_EVIDENCED')
++    return True
++
++
+ def run(argv, *, step_engine, write_reference, check_stop_deadline):
++    # Only owner invocation wrappers maintain these counters. Exceptions before
++    # opening the physical trace still receive a non-ambiguous execution receipt.
++    counters={'real_mj_step_calls':0,'ctrl_write_calls':0}
++
++    def count_step(*args):
++        counters['real_mj_step_calls'] += 1
++        return step_engine(*args)
++
++    def count_write(*args):
++        counters['ctrl_write_calls'] += 1
++        return write_reference(*args)
++
++    try:
++        return _run(argv, step_engine=count_step, write_reference=count_write,
++                    check_stop_deadline=check_stop_deadline, counters=counters)
++    except Exception as exc:
++        location=os.environ.get('SIMULATION_VALIDATION_OUTPUT')
++        if location and os.environ.get('INTEGRATED_SANDBOX')=='1':
++            from .evidence import write_new
++            write_new(Path(location)/'worker_exception.json', dict(
++                status='WORKER_EXCEPTION',error_type=type(exc).__name__,message=str(exc),
++                traceback=traceback.format_exc(),pid=os.getpid(),**counters))
++        raise
++
++
++def _run(argv, *, step_engine, write_reference, check_stop_deadline, counters):
+     from .a_dynamic_model import load_engine
+     from .cad_aperture import CadAperture
+     from .evidence import reference, sha256_file, write_new
+@@ -110,22 +169,35 @@
+     root = cfg.parent.parent
+     out = Path(os.environ['SIMULATION_VALIDATION_OUTPUT']).resolve(strict=True)
+     phase_name = 'preflight' if opts.research_observation_pilot_check_only else 'physical'
+-    need(os.environ.get('INTEGRATED_SANDBOX') == '1' and cfg.parent == root/'configs'
+-         and out == root/'raw'/phase_name, 'OBS_REQUIRES_ORIGINAL_ISOLATION_IN_NEW_VERSION')
++    output_matches=(out.name=='preflight' if phase_name=='preflight' else
++                    re.fullmatch(r'physical(?:_attempt_[0-9]{3})?',out.name) is not None)
++    need(os.environ.get('INTEGRATED_SANDBOX')=='1' and cfg.parent==root/'configs' and
++         out.parent==root/'raw' and output_matches, 'OBS_REQUIRES_ORIGINAL_ISOLATION_IN_NEW_VERSION')
+     run_id = opts.observation_run_id
+     p = json.loads(cfg.read_bytes())
+     need(p['kind'] == 'source1562_noncontact_observation_pilot' and p['source_step'] == STEP and
+          p['initial_simulation_time_s'] == START_TIME and p['source_group_id'] == GROUP and
+          p['continuation_of'] == PARENT_RUN and p['hardware_connected'] is False and
+          p['trial_count_max'] == 1 and p['target_continuation'] == SUPPORT and
+-         p['camera_name'] == CAMERA and not p['production_motion_authority'],
++         p['camera_name']==CAMERA and not p['production_motion_authority'] and
++         p['protocol']=='OBS_PILOT_02_SAME_PROCESS' and p['reference_trajectory']['sha256']==REFERENCE_SHA,
+          'OBS_POLICY_SCOPE')
+     budget = p['budget']
+-    need(budget['dt_s'] == DT and 0 < budget['max_steps'] <= 5000 and
++    need(budget['dt_s']==DT and budget['max_steps']==859 and
+          math.isfinite(budget['wall_limit_s']) and budget['wall_limit_s'] > 0,
+          'OBS_BUDGET_INVALID')
+-    started = time.monotonic()
+-    deadline = started + budget['wall_limit_s']
++    bootstrap_receipt=None
++    entered_ns=time.monotonic_ns()
++    started=entered_ns/1e9
++    if phase_name=='physical':
++        bootstrap_receipt=out/'combined_bootstrap.json'
++        bootstrap=json.loads(bootstrap_receipt.read_bytes())
++        need(bootstrap['status']=='COMBINED_PROCESS_BOOTSTRAP_PASS' and
++             bootstrap['pid']==os.getpid() and os.environ.get('OBS_PILOT02_BOOTSTRAP_PID')==str(os.getpid()) and
++             0<bootstrap['started_monotonic_ns']<=bootstrap['ready_monotonic_ns']<=entered_ns and
++             bootstrap['vision_config_sha256']==p['vision_config']['sha256'], 'OBS_COMBINED_BOOTSTRAP_REQUIRED')
++        started=bootstrap['started_monotonic_ns']/1e9
++    deadline=started+budget['wall_limit_s']
+     def stop_check():
+         check_stop_deadline(out, run_id, deadline)
+ 
+@@ -154,7 +226,6 @@
+     admission = read(p['native_admission'])
+     vcfg = locked(p['vision_config'])
+     preview = locked(p['vision_preview_receipt'])
+-    need(json.loads(preview.read_bytes())['status'] == 'PREVIEW_COMPLETE', 'OBS_STATIC_RGBD_PREVIEW_REQUIRED')
+     need(p['model']['sha256'] == COLLISION_MODEL and p['source_snapshot']['sha256'] == PARENT_SNAPSHOT_SHA and
+          p['historical_fixture']['sha256'] == HISTORICAL_FIXTURE and
+          fixture['scope'] == 'synthetic_simulation_only' and fixture['allowed_pair'] == ['base_link','observed_support'] and
+@@ -177,19 +248,27 @@
+          original['dt_s'] == DT and original['individual_step_wall_limit_s'] == budget['step_wall_limit_s'] and
+          original['inherited_progress_watchdog_s'] == budget['progress_watchdog_s'],
+          'OBS_ARCHIVED_RUNTIME_GUARD_CHANGED')
+-    if phase_name == 'physical':
+-        pre_path = root/'raw/preflight/observation_preflight.json'
+-        preflight = json.loads(pre_path.read_bytes())
+-        iso = json.loads((pre_path.parent/'isolation_result.json').read_bytes())
+-        need(preflight['status'] == 'OBSERVATION_PREFLIGHT_PASS' and preflight['policy']['sha256'] == sha256_file(cfg) and
+-             preflight['new_mj_steps'] == preflight['ctrl_write_calls'] == 0 and iso['passed'] and
+-             iso['sandbox']['private_namespace_verified'] and not iso['seccomp']['network_syscalls_permitted'] and
+-             not any(iso[k] for k in ('boundary_attempts','source_changed','import_violations')),
+-             'OBS_PREFLIGHT_REQUIRED')
+-    if phase_name == 'physical':
+-        from .observation_pilot_vision import prepare_vision_runtime
+-        prepare_vision_runtime(vcfg)
+-    mj, np, engine = load_engine()
++    engine_started_ns=time.monotonic_ns()
++    mj,np,engine=load_engine()
++    if phase_name=='physical':
++        vision_lock=json.loads(vcfg.read_bytes())
++        canonical_np=sys.modules['numpy']
++        canonical_mj=sys.modules['mujoco']
++        np_source=vision_lock['dependencies']['numpy_init']
++        np_path=Path(np.__file__).resolve(strict=True)
++        mj_path=Path(mj.__file__).resolve(strict=True)
++        origin=bootstrap['module_origins']
++        np_sha,mj_sha=sha256_file(np_path),sha256_file(mj_path)
++        need(np is canonical_np and np.__version__=='1.24.4'==origin['numpy']['version'] and
++             str(np_path)==np_source['path']==origin['numpy']['file'] and np_sha==np_source['sha256']==origin['numpy']['sha256'] and
++             mj is canonical_mj and mj.__version__==vision_lock['mujoco_version']==origin['mujoco']['version'] and
++             mj_path.parent.parent==Path(vision_lock['mujoco_path']).resolve() and str(mj_path)==origin['mujoco']['file'] and
++             mj_sha==origin['mujoco']['sha256'], 'OBS_COMBINED_ENGINE_INSTANCE_MISMATCH')
++        write_new(out/'engine_numeric_binding.json',dict(status='ENGINE_CANONICAL_NUMERIC_PASS',pid=os.getpid(),
++            numpy_is_canonical=True,mujoco_is_canonical=True,numpy_version=np.__version__,
++            numpy_module_path=str(np_path),numpy_module_sha256=np_sha,
++            mujoco_version=mj.__version__,mujoco_module_path=str(mj_path),mujoco_module_sha256=mj_sha,
++            bootstrap=reference(bootstrap_receipt),engine_load_wall_ns=time.monotonic_ns()-engine_started_ns))
+     model = mj.MjModel.from_xml_path(str(model_path))
+     data = mj.MjData(model)
+     spec = mj.mjtState.mjSTATE_INTEGRATION
+@@ -433,6 +512,13 @@
+     visual_count = 0
+     waiting_s = physics_s = controller_s = serialization_s = forward_and_guard_s = 0.
+     first_matches = None
++    acquisition_stage='INITIALIZE'
++    ready_receipt=None
++    running_started=None
++    running_completed=None
++    final_archive_started=None
++    vision_init_s=warmup_s=preflight_s=reset_s=close_s=0.
++    reset_receipt=None
+ 
+     def emit(log, payload):
+         nonlocal serialization_s
+@@ -450,8 +536,11 @@
+         state_before = integration_state()
+         began = time.monotonic()
+         try:
+-            vision.capture(copy['state'], copy['source_step'], copy['simulation_time_s'], copy['phase'])
++            observed=vision.capture(copy['state'],copy['source_step'],copy['simulation_time_s'],copy['phase'])
++            need(observed['sequence_phase']=='RUN' and observed['frame_id']==visual_count and
++                 observed['consumer_completed'] is True, 'OBS_RUN_FRAME_ID_OR_CONSUMPTION')
+             visual_count += 1
++            need(observed['detection_status']!='inference_error','OBS_RUN_FROZEN_INFERENCE_ERROR')
+         finally:
+             waiting_s += time.monotonic()-began
+         need(b64_equal(np,state_before,integration_state()), 'OBS_ACQUISITION_ALTERED_WORKER_STATE')
+@@ -469,11 +558,64 @@
+         emit(stream,first)
+         try:
+             stop_check()
+-            # Locked-step preview/collector uses independent MjData. The original
+-            # worker waits here and records spent wall time without advancing simulation.
+-            vision = ObservationVision(out,run_id,model_path,vcfg,mj)
++            initial_live=integration_state()
++            need(b64_equal(np,initial_live,source_vector) and data.time==START_TIME and
++                 not any(counters.values()), 'OBS_PRECHECK_START_ALREADY_CHANGED')
++            began=time.monotonic()
++            try:
++                # One resource instance. Cameras render private copied MjData only.
++                vision=ObservationVision(out,run_id,model_path,vcfg,mj,preflight_dir=out/'vision_preflight')
++            finally:
++                vision_init_s=time.monotonic()-began
++            stop_check()
++            acquisition_stage='WARMUP'
++            preflight_source=snapshot()
++            began=time.monotonic()
++            try:
++                warm=vision.warmup(preflight_source['state'],STEP,START_TIME)
++            finally:
++                warmup_s=time.monotonic()-began
++            need(warm['status']=='WARMUP_COMPLETE' and warm['sequence_phase']=='WARMUP' and
++                 warm['source_step']==STEP and warm['source_time_s']==START_TIME and warm['frame_id']==-2 and
++                 warm['detection_status'] in PREFLIGHT_STATUSES and
++                 0<warm['warmup_started_ns']<=warm['inference_started_ns']<warm['inference_complete_ns']
++                 <=warm['warmup_completed_ns'], 'OBS_WARMUP_NOT_REAL_FROZEN_INFERENCE')
++            stop_check()
++            acquisition_stage='PREFLIGHT'
++            began=time.monotonic()
++            try:
++                first_delivery=vision.preflight_capture(preflight_source['state'],STEP,START_TIME)
++                validate_preflight_frame(first_delivery,run_id,camera)
++            finally:
++                preflight_s=time.monotonic()-began
++            precheck_end=time.monotonic_ns()
++            need(b64_equal(np,initial_live,integration_state()) and b64_equal(np,data.ctrl,source_ctrl) and
++                 data.time==START_TIME and cur_step==writes==changes==0 and not any(counters.values()),
++                'OBS_PRECHECK_ALTERED_LIVE_PHYSICS')
++            acquisition_stage='SEQUENCE_RESET'
++            stop_check()
++            began=time.monotonic()
++            try:
++                reset_receipt=vision.begin_run()
++                validate_sequence_reset(reset_receipt,first_delivery)
++            finally:
++                reset_s=time.monotonic()-began
++            need(isinstance(reset_receipt,dict) and b64_equal(np,initial_live,integration_state()) and
++                 not any(counters.values()),'OBS_SEQUENCE_RESET_ALTERED_LIVE_PHYSICS')
++            stop_check()
++            acquisition_stage='RUN'
++            ready_receipt=out/'same_process_preflight.json'
++            write_new(ready_receipt,dict(
++                status='SAME_PROCESS_ZERO_STEP_PREFLIGHT_PASS',pid=os.getpid(),run_id=run_id,source_step=STEP,
++                source_snapshot=p['source_snapshot'],source_group_id=GROUP,clock_s=float(data.time),
++                complete_source_integration_vector_unchanged=True,source_ctrl_unchanged=True,
++                actual_mj_step_calls=0,actual_ctrl_write_calls=0,setup_budget_s=budget['wall_limit_s'],
++                seconds_remaining_before_run=deadline-time.monotonic(),monotonic_ns=precheck_end,
++                bootstrap=reference(bootstrap_receipt),engine_binding=reference(out/'engine_numeric_binding.json'),
++                warmup=warm,first_delivered_frame=first_delivery,sequence_reset=reset_receipt))
++            running_started=time.monotonic()
++            progress=running_started
+             acquire()
+-            progress = time.monotonic()
+             while cur_step < budget['max_steps']:
+                 stop_check()
+                 need(time.monotonic()-progress <= budget['progress_watchdog_s'],'OBS_PHYSICAL_PROGRESS_WATCHDOG')
+@@ -490,11 +632,23 @@
+                 write_reference(owner,model,data,jid,aid,expected)
+                 controller_s += time.monotonic()-began
+                 changes += int(not b64_equal(np,ctrl0,data.ctrl))
+-                need(b64_equal(np,data.ctrl,expected) and b64_equal(np,q0,data.qpos)
+-                     and b64_equal(np,v0,data.qvel) and data.time==previous,'OBS_POSTWRITE_INVARIANT')
+-                if cur_step == 0:
+-                    first_matches = b64_equal(np,data.ctrl,source_ctrl)
++                position_unchanged=b64_equal(np,q0,data.qpos)
++                velocity_unchanged=b64_equal(np,v0,data.qvel)
++                time_unchanged=data.time==previous
++                exact_written=b64_equal(np,data.ctrl,expected)
++                if cur_step==0:
++                    first_matches=b64_equal(np,data.ctrl,source_ctrl)
++                    write_new(out/'first_actual_reference_write.json',dict(
++                        status='PASS' if first_matches and position_unchanged and velocity_unchanged and time_unchanged and exact_written else 'BLOCKED',
++                        pid=os.getpid(),run_id=run_id,source_step=STEP,source_time_s=START_TIME,monotonic_ns=time.monotonic_ns(),
++                        preflight=reference(ready_receipt),same_process_preflight=True,first_ctrl_call_returned=True,
++                        actual_ctrl_write_calls=counters['ctrl_write_calls'],actual_mj_step_calls=counters['real_mj_step_calls'],
++                        ctrl_before=crop(ctrl0),ctrl_written=crop(data.ctrl),reference_index=0,
++                        exact_prior_reference=first_matches,exact_admitted_reference=exact_written,
++                        actual_qpos_unchanged=position_unchanged,actual_qvel_unchanged=velocity_unchanged,
++                        source_time_unchanged=time_unchanged))
+                     need(first_matches,'OBS_FIRST_ACTUAL_WRITE_DISCONTINUITY')
++                need(exact_written and position_unchanged and velocity_unchanged and time_unchanged,'OBS_POSTWRITE_INVARIANT')
+                 stop_check()
+                 applied_index = cur_step
+                 began = time.monotonic()
+@@ -532,19 +686,24 @@
+         except Exception as err:
+             result='OBSERVATION_GUARD_OR_CAPTURE_STOP'
+             failure=f'{type(err).__name__}: {err}'
++            write_new(out/'runtime_exception.json',dict(
++                stage=acquisition_stage,pid=os.getpid(),run_id=run_id,source_step=STEP+cur_step,
++                error_type=type(err).__name__,error=str(err),traceback=traceback.format_exc(),**counters))
+             write_new(out/'last_verified_before_stop.json',last_checked)
+             if _finite(data,np):
+                 write_new(out/'stopped_snapshot.json',snapshot())
+         finally:
++            running_completed=time.monotonic() if running_started is not None else None
+             if vision is not None:
+-                began = time.monotonic()
++                began=time.monotonic()
+                 try:
+                     vision.close()
+                 except Exception as err:
+-                    # Preserve any primary motion/safety failure. Vision closure
+-                    # gets its own receipt and does not rewrite physical outcome.
+-                    write_new(out/'vision_close_error.json',dict(error=f'{type(err).__name__}: {err}'))
+-                waiting_s += time.monotonic()-began
++                    # Keep the primary failure and the original close traceback.
++                    write_new(out/'vision_close_error.json',dict(error=f'{type(err).__name__}: {err}',
++                        traceback=traceback.format_exc(),pid=os.getpid(),run_id=run_id,**counters))
++                close_s=time.monotonic()-began
++            final_archive_started=time.monotonic()
+ 
+     camera_start=np.asarray(first['camera_world_pos_m'])
+     motion_begin=next(i for i,r in enumerate(samples) if r['phase']=='motion')
+@@ -557,13 +716,22 @@
+         return math.acos(float(np.clip(theta,-1,1)))
+ 
+     camera_end=last_row['camera_world_pos_m']
+-    timing=dict(physics_step_s=physics_s,reference_writes_s=controller_s,
+-                forward_and_guard_s=forward_and_guard_s,serialization_s=serialization_s,
+-                synchronous_visual_wall_s=waiting_s,total_worker_wall_s=time.monotonic()-started)
++    now=time.monotonic()
++    timing=dict(bootstrap_to_worker_entry_s=entered_ns/1e9-started,vision_model_and_render_initialization_s=vision_init_s,
++                warmup_s=warmup_s,same_process_zero_step_preflight_s=preflight_s,sequence_reset_s=reset_s,
++                physics_step_s=physics_s,reference_writes_s=controller_s,forward_and_guard_s=forward_and_guard_s,
++                serialization_s=serialization_s,synchronous_visual_wall_s=waiting_s,
++                formal_run_wall_s=None if running_started is None else running_completed-running_started,
++                vision_close_and_seal_s=close_s,final_worker_summary_preparation_s=now-final_archive_started,
++                total_worker_wall_s=now-started)
+     write_new(out/'observation_result.json',dict(status=result,termination_reason=failure or result,
+         terminal_source_step=STEP+cur_step,terminal_simulation_time_s=float(data.time),
+-        elapsed_simulation_s=elapsed(),new_mj_steps=cur_step,real_mj_step_calls=cur_step,
+-        ctrl_write_calls=writes,ctrl_values_changed=changes,first_command_matches_last_applied=first_matches,
++        elapsed_simulation_s=elapsed(),new_mj_steps=cur_step,real_mj_step_calls=counters['real_mj_step_calls'],
++        ctrl_write_calls=counters['ctrl_write_calls'],ctrl_values_changed=changes,first_command_matches_last_applied=first_matches,
++        same_process_preflight=reference(ready_receipt) if ready_receipt is not None and ready_receipt.is_file() else None,
++        execution_pid=os.getpid(),terminal_execution_stage=acquisition_stage,
++        first_actual_reference_write=reference(out/'first_actual_reference_write.json') if (out/'first_actual_reference_write.json').is_file() else None,
++        runtime_exception=reference(out/'runtime_exception.json') if (out/'runtime_exception.json').is_file() else None,
+         finger_reference_changed=False,complete_admitted_sequence=not failure,trial_count=1,
+         commanded_references=reference(root/p['reference_trajectory']['path']),
+         snapshot_index=saved,trajectory=reference(trace_path),physical_component_completed=not failure,

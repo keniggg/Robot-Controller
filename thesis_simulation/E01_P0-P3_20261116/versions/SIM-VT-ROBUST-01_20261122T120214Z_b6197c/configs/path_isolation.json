@@ -1,0 +1,47 @@
+{
+  "sources": [
+    [
+      "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03-TRACK-DIAG-01_20261122T103208Z_b1f984/source_snapshot/route_platform/.runtime/experiment_storage.json",
+      "0ad527936a7e6cc08a8a4673b79a408fb99ecce3259bc0ee9a200be04b182cb9",
+      "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-01_20261122T120214Z_b6197c/scripts/path_platform/.runtime/experiment_storage.json",
+      "df0776d07652a0870e25e560e8fdefddd4c9941df3cf7ff729c0062082faf24c"
+    ],
+    [
+      "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03-TRACK-DIAG-01_20261122T103208Z_b1f984/source_snapshot/route_platform/.runtime/integrated_import_audit.py",
+      "e4d52d386730625fe803c4329eee03778fbd265d5b8c49ae2380383b20df658f",
+      "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-01_20261122T120214Z_b6197c/scripts/path_platform/.runtime/integrated_import_audit.py",
+      "e4d52d386730625fe803c4329eee03778fbd265d5b8c49ae2380383b20df658f"
+    ],
+    [
+      "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03-TRACK-DIAG-01_20261122T103208Z_b1f984/source_snapshot/route_platform/.runtime/integrated_offline_guard.py",
+      "5d59685f14402994e28892f29733a22f98ac2598ef583bcfb3d7765b9592bbf9",
+      "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-01_20261122T120214Z_b6197c/scripts/path_platform/.runtime/integrated_offline_guard.py",
+      "5d59685f14402994e28892f29733a22f98ac2598ef583bcfb3d7765b9592bbf9"
+    ],
+    [
+      "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03-TRACK-DIAG-01_20261122T103208Z_b1f984/source_snapshot/route_platform/simulation_validation/__init__.py",
+      "0cfad071e6e1f134ea4b6e270006de1d6ce6568ea4f14f93f558798fcfbdc074",
+      "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-01_20261122T120214Z_b6197c/scripts/path_platform/simulation_validation/__init__.py",
+      "0cfad071e6e1f134ea4b6e270006de1d6ce6568ea4f14f93f558798fcfbdc074"
+    ],
+    [
+      "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03-TRACK-DIAG-01_20261122T103208Z_b1f984/source_snapshot/route_platform/simulation_validation/child_bootstrap.py",
+      "bdc98c4467dcd76af6c54ecf89c0fca839aabe7b1ca97def0b62f3b3c8be8a6c",
+      "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-01_20261122T120214Z_b6197c/scripts/path_platform/simulation_validation/child_bootstrap.py",
+      "bdc98c4467dcd76af6c54ecf89c0fca839aabe7b1ca97def0b62f3b3c8be8a6c"
+    ],
+    [
+      "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03-TRACK-DIAG-01_20261122T103208Z_b1f984/source_snapshot/route_platform/simulation_validation/isolation.py",
+      "e786176e61774f07a04a848fa0a2c3989df887088b84ba029588f98b9c85af87",
+      "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-01_20261122T120214Z_b6197c/scripts/path_platform/simulation_validation/isolation.py",
+      "e786176e61774f07a04a848fa0a2c3989df887088b84ba029588f98b9c85af87"
+    ],
+    [
+      "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03-TRACK-DIAG-01_20261122T103208Z_b1f984/source_snapshot/route_platform/tools/experiment_storage.py",
+      "29e1693f50e043cdc26a6c5110131cd5d5545e211afe2f0912e5aa6bf78db35c",
+      "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-01_20261122T120214Z_b6197c/scripts/path_platform/tools/experiment_storage.py",
+      "29e1693f50e043cdc26a6c5110131cd5d5545e211afe2f0912e5aa6bf78db35c"
+    ]
+  ],
+  "scope": "offline FK/FCL with no devices/network"
+}

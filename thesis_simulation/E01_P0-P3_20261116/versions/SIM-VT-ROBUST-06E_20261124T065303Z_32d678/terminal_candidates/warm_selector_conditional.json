@@ -1,0 +1,23 @@
+{
+  "full_set": "A_R/32 across frozen fibers",
+  "source_model": "mass and free-force stage real correlated Taylor, marginal enclosure then native sparse LDL and cost propagation",
+  "full_native": false,
+  "conditions": [
+    "stored qM and qfrc_smooth globally within specified per-entry perturbation of real representation",
+    "original no simple DOF shortcut and one bilateral equality",
+    "original frozen binary and round-to-nearest"
+  ],
+  "native_scalar_errors": {
+    "impedance": 9.992082915578804e-17,
+    "regularizer": 1.55979742402297e-14,
+    "reference_acceleration_m_s2": 1.5507618602506454e-16
+  },
+  "model_code_hashes": {
+    "engine_core_smooth.c": "b3448a95c7edb43f743d35cd932481f8880212e90b96868da58d1a20fc53fe86",
+    "engine_forward.c": "3fd61739f1101588cdc8ffdd5a03e9776c31abe346c7298f81a9232cc01398a6",
+    "engine_support.c": "b7506c5cad3a3c3c5f25ee65d0bf022d488ea3291894f04b84b743e64ac8252a",
+    "engine_core_constraint.c": "4b771eb665610cd7029f7c7a3f4b6dcdafd4b27d4d744c288b9e0615f9dbb4fb"
+  },
+  "table_sha": "e0d6237d04a0de5b55eff04c7cb0fe453ef6fd4e4686c089195c00a7f5b12c0c",
+  "known_gap": "full-domain native CRB and recursive bias/forward kinematics coefficient error; Newton successor inclusion independent of selector"
+}

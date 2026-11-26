@@ -1,0 +1,385 @@
+{
+  "scope": "read-only exact local mesh comparison; historical face definition names patch; no work point or trial",
+  "sources_relative_to_thesis_root": {
+    "versions/SIM-E02-B_20261118T082354Z_1ba6ab/models/SIM_E02_B/carton_proxy/assets/Link7.STL": "ff006151147d25c431d868fc6a0f46b96275690d30526d13c741ffe51ac6fcea",
+    "versions/SIM-E02-B_20261118T082354Z_1ba6ab/models/SIM_E02_B/carton_proxy/assets/Link8.STL": "fd49b1a4c9ecf39854d0de1ee3645239aae2427cca6ce7a24b195bf041c6098e",
+    "source_snapshot/active_worktree/src/arm-mujoco/synriard/meshes/Alicia_D_v5_6/gripper_50mm/Link7.STL": "d546b7ab908c74281a41261412089a2f83f7519c2444739afe8ffff46450d19d",
+    "source_snapshot/active_worktree/src/arm-mujoco/synriard/meshes/Alicia_D_v5_6/gripper_50mm/Link8.STL": "5e5b548734269b731c1d60502c742e3d70d5a97a1e8316db523e2232b4c5043b",
+    "source_snapshot/active_worktree/src/arm-mujoco/synriard/urdf/Alicia_D_v5_6/Alicia_D_v5_6_gripper_50mm.urdf": "7e08a01f1a6cf3b45ed78a26d3a9f5939e2bb6bc33f6bc01032db097882edaeb",
+    "source_snapshot/active_worktree/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/grasp/gripper_geometry.py": "db32861eed9abf727777a769f1c95bbcc661458abaafce2d8b44dd6dc9c5c4fb"
+  },
+  "historical_selection": "ANALYTICAL_FINGER_CONTACT_PATCH_TOOL_XZ_M; usable planar inner contact patch",
+  "historical_translation_reference": "ANALYTICAL_FINGER_PAIR_CENTER_TOOL_XYZ_M; common whole-finger CAD AABB reference, no individual work centers",
+  "coordinate_precision_m_for_rounded_historical_polygon_comparison": 1e-07,
+  "inner_plane_band_m_for_finding_triangles_before_explicit_patch_identity": 1e-09,
+  "working_surface_geometric_correspondence": "exact local region after matching the opposite asset names by physical side, no full-model substitution",
+  "carton_application_authorization_or_individual_work_centers": null,
+  "selected_carton_cross_section_or_operational_net_gap": null,
+  "pairs": [
+    {
+      "historical_polygon_vertices": 26,
+      "matched_boundary_edges": 26,
+      "maximum_tool_xz_residual_m": 6.605354739804477e-08,
+      "historical_side_by_link6_y_at_urdf_zero": "positive",
+      "boundary_ordered_in_raw_mesh_coords_m": [
+        [
+          -0.02110328525,
+          0.05751862004,
+          -0.00050000002
+        ],
+        [
+          -0.02092385851,
+          0.05805565044,
+          -0.00050000002
+        ],
+        [
+          -0.02062818408,
+          0.05853853002,
+          -0.00050000002
+        ],
+        [
+          -0.02023143321,
+          0.05894249305,
+          -0.00050000002
+        ],
+        [
+          -0.01975395344,
+          0.05924681202,
+          -0.00050000002
+        ],
+        [
+          -0.01922024041,
+          0.05943588167,
+          -0.00050000002
+        ],
+        [
+          -0.01865767129,
+          0.05950000137,
+          -0.00050000002
+        ],
+        [
+          -0.00499999989,
+          0.05950000137,
+          -0.00050000002
+        ],
+        [
+          -0.00499999989,
+          0.0549999997,
+          -0.00050000002
+        ],
+        [
+          0.00499999989,
+          0.0549999997,
+          -0.00050000002
+        ],
+        [
+          0.00499999989,
+          0.05950000137,
+          -0.00050000002
+        ],
+        [
+          0.01865767129,
+          0.05950000137,
+          -0.00050000002
+        ],
+        [
+          0.01922024041,
+          0.05943588167,
+          -0.00050000002
+        ],
+        [
+          0.01975395344,
+          0.05924681202,
+          -0.00050000002
+        ],
+        [
+          0.02023143321,
+          0.05894249305,
+          -0.00050000002
+        ],
+        [
+          0.02062818408,
+          0.05853853002,
+          -0.00050000002
+        ],
+        [
+          0.02092385851,
+          0.05805565044,
+          -0.00050000002
+        ],
+        [
+          0.02110328712,
+          0.05751862004,
+          -0.00050000002
+        ],
+        [
+          0.02115726657,
+          0.05695498735,
+          -0.00050000002
+        ],
+        [
+          0.02108302712,
+          0.0563936606,
+          -0.00050000002
+        ],
+        [
+          0.00754173473,
+          0.00222848961,
+          -0.00050000002
+        ],
+        [
+          0.00532792509,
+          0.00049999956,
+          -0.00050000002
+        ],
+        [
+          -0.00532792462,
+          0.00049999956,
+          -0.00050000002
+        ],
+        [
+          -0.00754173426,
+          0.00222848961,
+          -0.00050000002
+        ],
+        [
+          -0.02108302712,
+          0.0563936606,
+          -0.00050000002
+        ],
+        [
+          -0.02115726471,
+          0.05695498735,
+          -0.00050000002
+        ]
+      ],
+      "carton_link": "Link7",
+      "historical_v5_6_link": "Link8",
+      "exact_undirected_triangles_matched": 24,
+      "carton_local_patch_plane_z_m": -0.0005000000237487257,
+      "carton_local_pad_bounds_m": [
+        [
+          -0.021157264709472656,
+          0.0004999995580874383,
+          -0.0005000000237487257
+        ],
+        [
+          0.021157266572117805,
+          0.05950000137090683,
+          -0.0005000000237487257
+        ]
+      ],
+      "carton_whole_mesh_bounds_m": [
+        [
+          -0.02165718376636505,
+          -1.4603137588053983e-09,
+          -0.0005000000237487257
+        ],
+        [
+          0.02165718376636505,
+          0.06000000238418579,
+          0.02805631421506405
+        ]
+      ],
+      "historical_whole_mesh_bounds_m": [
+        [
+          -0.02165718376636505,
+          -1.4603137588053983e-09,
+          -0.0005000000237487257
+        ],
+        [
+          0.02165718376636505,
+          0.06000000238418579,
+          0.02800000086426735
+        ]
+      ],
+      "carton_stl_triangles": 2650,
+      "carton_stl_nonzero_attribute_triangles": 0
+    },
+    {
+      "historical_polygon_vertices": 26,
+      "matched_boundary_edges": 26,
+      "maximum_tool_xz_residual_m": 6.605354739804477e-08,
+      "historical_side_by_link6_y_at_urdf_zero": "negative",
+      "boundary_ordered_in_raw_mesh_coords_m": [
+        [
+          -0.02110328712,
+          -0.05751862004,
+          -0.00050000002
+        ],
+        [
+          -0.02092385851,
+          -0.05805565044,
+          -0.00050000002
+        ],
+        [
+          -0.02062818408,
+          -0.05853853002,
+          -0.00050000002
+        ],
+        [
+          -0.02023143321,
+          -0.05894249305,
+          -0.00050000002
+        ],
+        [
+          -0.01975395344,
+          -0.05924681202,
+          -0.00050000002
+        ],
+        [
+          -0.01922024041,
+          -0.05943588167,
+          -0.00050000002
+        ],
+        [
+          -0.01865767129,
+          -0.05950000137,
+          -0.00050000002
+        ],
+        [
+          -0.00499999989,
+          -0.05950000137,
+          -0.00050000002
+        ],
+        [
+          -0.00499999989,
+          -0.0549999997,
+          -0.00050000002
+        ],
+        [
+          0.00499999989,
+          -0.0549999997,
+          -0.00050000002
+        ],
+        [
+          0.00499999989,
+          -0.05950000137,
+          -0.00050000002
+        ],
+        [
+          0.01865767129,
+          -0.05950000137,
+          -0.00050000002
+        ],
+        [
+          0.01922024041,
+          -0.05943588167,
+          -0.00050000002
+        ],
+        [
+          0.01975395344,
+          -0.05924681202,
+          -0.00050000002
+        ],
+        [
+          0.02023143321,
+          -0.05894249305,
+          -0.00050000002
+        ],
+        [
+          0.02062818408,
+          -0.05853853002,
+          -0.00050000002
+        ],
+        [
+          0.02092385851,
+          -0.05805565044,
+          -0.00050000002
+        ],
+        [
+          0.02110328525,
+          -0.05751862004,
+          -0.00050000002
+        ],
+        [
+          0.02115726471,
+          -0.05695498735,
+          -0.00050000002
+        ],
+        [
+          0.02108302712,
+          -0.0563936606,
+          -0.00050000002
+        ],
+        [
+          0.00754173426,
+          -0.00222848961,
+          -0.00050000002
+        ],
+        [
+          0.00532792462,
+          -0.00049999956,
+          -0.00050000002
+        ],
+        [
+          -0.00532792509,
+          -0.00049999956,
+          -0.00050000002
+        ],
+        [
+          -0.00754173473,
+          -0.00222848961,
+          -0.00050000002
+        ],
+        [
+          -0.02108302712,
+          -0.0563936606,
+          -0.00050000002
+        ],
+        [
+          -0.02115726657,
+          -0.05695498735,
+          -0.00050000002
+        ]
+      ],
+      "carton_link": "Link8",
+      "historical_v5_6_link": "Link7",
+      "exact_undirected_triangles_matched": 24,
+      "carton_local_patch_plane_z_m": -0.0005000000237487257,
+      "carton_local_pad_bounds_m": [
+        [
+          -0.021157266572117805,
+          -0.05950000137090683,
+          -0.0005000000237487257
+        ],
+        [
+          0.021157264709472656,
+          -0.0004999995580874383,
+          -0.0005000000237487257
+        ]
+      ],
+      "carton_whole_mesh_bounds_m": [
+        [
+          -0.02165718376636505,
+          -0.06000000238418579,
+          -0.0005000000237487257
+        ],
+        [
+          0.02165718376636505,
+          1.4602929976348378e-09,
+          0.02805631421506405
+        ]
+      ],
+      "historical_whole_mesh_bounds_m": [
+        [
+          -0.02165718376636505,
+          -0.06000000238418579,
+          -0.0005000000237487257
+        ],
+        [
+          0.02165718376636505,
+          1.4603138698277007e-09,
+          0.02800000086426735
+        ]
+      ],
+      "carton_stl_triangles": 2650,
+      "carton_stl_nonzero_attribute_triangles": 0
+    }
+  ],
+  "most_relevant_limit": "No individual working centers, operational section or gap formula is inferred from the historical AABB center.",
+  "new_mujoco_steps": 0,
+  "new_dynamic_trials": 0,
+  "new_inference_calls": 0,
+  "new_renders": 0
+}

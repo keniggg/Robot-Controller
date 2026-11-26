@@ -1,0 +1,36 @@
+{
+  "figure": "F5_joint_sensitivity",
+  "title": "Joint error and terminal clearance",
+  "script": {
+    "path": "source_snapshot/sensitivity_figure.py",
+    "sha256": "f383181d6eab882824533d440476de88231222e5608e81ac33467ced409d2448"
+  },
+  "numeric": {
+    "path": "figures/numerical_sources/F5_joint_sensitivity.csv",
+    "sha256": "19a0f4e3c0d49c36869949d1953db7a2a7384a7cb19b812560fcc6dc185881da"
+  },
+  "sources": [
+    {
+      "path": "sensitivity/final_joint_effects.csv",
+      "sha256": "a93ca91072aaca22ff905aaf70ccca37b8b6239b219188e1a479343578f107a1"
+    },
+    {
+      "path": "sensitivity/final_mixed_states.csv",
+      "sha256": "c48381212604f08b3501b85c448fef55f43c0fd45fb71c74529b3b90fad4e5b8"
+    },
+    {
+      "path": "sensitivity/joint_summary.json",
+      "sha256": "d44486ff001eee3c135debcba9dbfae82de921f5d9814548e6e1e8c81b09855b"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "figures/thesis_png/F5_joint_sensitivity.png",
+      "sha256": "218d31e6d1c217f62d323c0a32e8b9b4a00053155a4771c19e3510355155ba72"
+    },
+    {
+      "path": "figures/thesis_pdf/F5_joint_sensitivity.pdf",
+      "sha256": "64aca4ca89963ecc5a7230458deaea02afc0ffcf9a25f91e930ef382a41fdbe1"
+    }
+  ]
+}

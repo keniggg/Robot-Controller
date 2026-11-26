@@ -1,0 +1,33 @@
+{
+  "study": "SIM-VT-OBSPOSE-03",
+  "comparison": "operational observation pose, same physical source",
+  "A": "A-J10-J30-ROOT5",
+  "B": "B-OP-compromise-925-0",
+  "exposures_requested_per_pose": 5,
+  "formal_attempt_limit": 1,
+  "preparatory_settling_steps": 128,
+  "sampling": {
+    "planned_hold_steps": 667,
+    "clock_step_s": 0.002,
+    "exposure_hold_offsets": [
+      500,
+      534,
+      567,
+      600,
+      634
+    ],
+    "warmup": "historical exposure recorded separately"
+  },
+  "interpretation": {
+    "unit": "one rollout, repeated exposures within pose",
+    "comparison": "descriptive observed counts and ranges; no independent-group tests",
+    "empty_detector": "no legal anchor; no prediction-domain depth fraction without a mask",
+    "no_output": "unavailable mask errors and quality are NA; do not impute IoU zero",
+    "projection": "new initial-state FK, observed pose at actual exposure, and semantic confidence are separate",
+    "truncation_scale_and_angle": "joint intervention; individual contributions not identifiable",
+    "negative": "no retry or pose replacement",
+    "guard_stop": "archive original refusal and actual observations; unevaluable phases remain missing",
+    "safety": "no robot or finger contact with carton; original fixture and support only",
+    "M0_M6": "HOLD"
+  }
+}

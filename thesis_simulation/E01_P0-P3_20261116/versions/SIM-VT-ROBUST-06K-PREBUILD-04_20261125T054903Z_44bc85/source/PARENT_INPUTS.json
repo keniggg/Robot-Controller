@@ -1,0 +1,163 @@
+[
+  {
+    "version": "SIM-VT-ROBUST-06K-PREBUILD-03_20261125T052512Z_20c997",
+    "member": "persistent_ledger/transaction.py",
+    "bytes": 7705,
+    "sha256": "9bbc7dca8d0c8fb60044b91cf8a86ea87095c526777d80db533b83b094f8ad96",
+    "matches_sealed": true
+  },
+  {
+    "version": "SIM-VT-ROBUST-06K-PREBUILD-03_20261125T052512Z_20c997",
+    "member": "persistent_ledger/test_transactions.py",
+    "bytes": 9779,
+    "sha256": "79bd80e400646c7e0b1fcbd78a7c44a8bfceb35c79158fafbc42fffdf644c9cc",
+    "matches_sealed": true
+  },
+  {
+    "version": "SIM-VT-ROBUST-06K-PREBUILD-03_20261125T052512Z_20c997",
+    "member": "parent_supervisor/supervisor.py",
+    "bytes": 10723,
+    "sha256": "e022270495c099b7df425e83d8f07c43c18ec8b976df6fa8a4cad7b1a6cea381",
+    "matches_sealed": true
+  },
+  {
+    "version": "SIM-VT-ROBUST-06K-PREBUILD-03_20261125T052512Z_20c997",
+    "member": "counter_integration/native_counter.py",
+    "bytes": 5453,
+    "sha256": "eeaf8a4f7a8067fb735edb723a4770f1cdaef6ff8d379ce2019148a4a50b4514",
+    "matches_sealed": true
+  },
+  {
+    "version": "SIM-VT-ROBUST-06K-PREBUILD-03_20261125T052512Z_20c997",
+    "member": "observer/service.py",
+    "bytes": 5791,
+    "sha256": "512bc42ef25fe3d096fdf2b2ee37794d3f349facc86bec43c6ae445d02bfeda2",
+    "matches_sealed": true
+  },
+  {
+    "version": "SIM-VT-ROBUST-06K-PREBUILD-03_20261125T052512Z_20c997",
+    "member": "witness/deployment.json",
+    "bytes": 331,
+    "sha256": "2fd315d7475bdeefe6a27d657f9a01ce785d3f4a365f6a9142e3ba0988b40c65",
+    "matches_sealed": true
+  },
+  {
+    "version": "SIM-VT-ROBUST-06K-PREBUILD-03_20261125T052512Z_20c997",
+    "member": "prebuild_final_gate.py",
+    "bytes": 3846,
+    "sha256": "f08b3f8b767229d076ecb5a912e7fd5dd69cc6f52eaf65b2a0e425b4e6994e65",
+    "matches_sealed": true
+  },
+  {
+    "version": "SIM-VT-ROBUST-06K-PREBUILD-03_20261125T052512Z_20c997",
+    "member": "counter_integration/sdk_zero_only/receipt.json",
+    "bytes": 2487,
+    "sha256": "c0b07bd8673bcafd8d436320ed35c17649e4791a8aa81eb728eb47f1c1772f3a",
+    "matches_sealed": true
+  },
+  {
+    "version": "SIM-VT-ROBUST-06K-PREBUILD-03_20261125T052512Z_20c997",
+    "member": "source/approval/APPROVAL_STATUS.json",
+    "bytes": 1893,
+    "sha256": "f701d58e7d59960a43c60e68dd005f0f42fa0fade506b6dce75c48347727c9ae",
+    "matches_sealed": true
+  },
+  {
+    "version": "SIM-VT-ROBUST-06K-PREBUILD-03_20261125T052512Z_20c997",
+    "member": "source/approval/review/receipt_review.py",
+    "bytes": 5416,
+    "sha256": "8e6f22b4aa85dba3226d627e719896999c852d50c2825b245873bd632dce3a9d",
+    "matches_sealed": true
+  },
+  {
+    "version": "SIM-VT-ROBUST-06K-PREBUILD-03_20261125T052512Z_20c997",
+    "member": "source/approval/APPROVAL_RECEIPT_SCHEMA.json",
+    "bytes": 4150,
+    "sha256": "16f6de110b4e04bc5c00290ee4c272d08ae09ed5ac5bdb3f3615db556fdc1fc6",
+    "matches_sealed": true
+  },
+  {
+    "version": "SIM-VT-ROBUST-06K-PREBUILD-03_20261125T052512Z_20c997",
+    "member": "source/approval/review/execution_lock.py",
+    "bytes": 463,
+    "sha256": "694ab73b501ace542caadea8a77551b7a70e0acf5b7b0a9fe0d936519f7caee3",
+    "matches_sealed": true
+  },
+  {
+    "version": "SIM-VT-ROBUST-06K-PREBUILD-03_20261125T052512Z_20c997",
+    "member": "audit/portable_verify.py",
+    "bytes": 3153,
+    "sha256": "fb3f1f3ba9e10ccda53fc1d157d771978a52db8d85e90eaaa973990a968b9c91",
+    "matches_sealed": true
+  },
+  {
+    "version": "SIM-VT-ROBUST-06K-PREBUILD-03_20261125T052512Z_20c997",
+    "member": "audit/seal.py",
+    "bytes": 3919,
+    "sha256": "d44ec5a6bdce6b4e0e45fc59272dcd0ba66fef3ab1045badbecb17c2d3e0c6c9",
+    "matches_sealed": true
+  },
+  {
+    "version": "SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29",
+    "member": "APPROVAL_RECEIPT_STATUS.json",
+    "bytes": 1444,
+    "sha256": "a4afe80a74a3d595952a0c31a232456787c780e0a1697189cf845d452388eb41",
+    "matches_sealed": true
+  },
+  {
+    "version": "SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29",
+    "member": "BUILD_TOOLCHAIN_IDENTITY.json",
+    "bytes": 20404,
+    "sha256": "01ff5afebeb5378c91327718f27e3dd63777ecfd6362dc10d88566f29f8843c4",
+    "matches_sealed": true
+  },
+  {
+    "version": "SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29",
+    "member": "ISOLATION_FINAL_CHECK.json",
+    "bytes": 1690,
+    "sha256": "1c0f2ec1473d8962ea7035ba1a37f2a3e7e0fa5cbc91a3bcc8aa46ae958fb58a",
+    "matches_sealed": true
+  },
+  {
+    "version": "SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29",
+    "member": "TRYCOMPILE_COUNTER_AUDIT.md",
+    "bytes": 5138,
+    "sha256": "b46cbf3da62c0b019b164325379d864d69ec2d0c96e5e191bc06b3d13e8b31cb",
+    "matches_sealed": true
+  },
+  {
+    "version": "SIM-VT-ROBUST-06K-APPROVAL_20261125T043209Z_e720da",
+    "member": "APPROVAL_STATUS.json",
+    "bytes": 1893,
+    "sha256": "f701d58e7d59960a43c60e68dd005f0f42fa0fade506b6dce75c48347727c9ae",
+    "matches_sealed": true
+  },
+  {
+    "version": "SIM-VT-ROBUST-06K-APPROVAL_20261125T043209Z_e720da",
+    "member": "EXECUTION_LOCK_STATUS.json",
+    "bytes": 1446,
+    "sha256": "e1667b691125f4e8cab587f573f6857e3490e6e934bac044a61982e35c14ce8f",
+    "matches_sealed": true
+  },
+  {
+    "version": "SIM-VT-ROBUST-06K-APPROVAL_20261125T043209Z_e720da",
+    "member": "APPROVAL_RECEIPT_SCHEMA.json",
+    "bytes": 4150,
+    "sha256": "16f6de110b4e04bc5c00290ee4c272d08ae09ed5ac5bdb3f3615db556fdc1fc6",
+    "matches_sealed": true
+  },
+  {
+    "version": "SIM-VT-ROBUST-06K-APPROVAL_20261125T043209Z_e720da",
+    "member": "review/receipt_review.py",
+    "bytes": 5416,
+    "sha256": "8e6f22b4aa85dba3226d627e719896999c852d50c2825b245873bd632dce3a9d",
+    "matches_sealed": true
+  },
+  {
+    "version": "SIM-VT-ROBUST-06K-APPROVAL_20261125T043209Z_e720da",
+    "member": "review/execution_lock.py",
+    "bytes": 463,
+    "sha256": "694ab73b501ace542caadea8a77551b7a70e0acf5b7b0a9fe0d936519f7caee3",
+    "matches_sealed": true
+  }
+]

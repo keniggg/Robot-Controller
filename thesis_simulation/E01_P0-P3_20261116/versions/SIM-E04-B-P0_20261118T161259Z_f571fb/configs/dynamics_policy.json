@@ -1,0 +1,21 @@
+{
+  "schema": "sim-e04b-p0-dynamics/1",
+  "evidence_scope": "offline models and archived public robot samples",
+  "physics_period_s": 0.002,
+  "decision_period_s": 0.01,
+  "archived_public_state_rate_hz": 15,
+  "archived_control_update_hz": 500,
+  "future_bridge_schedule_assumption": {
+    "method": "zero_order_hold_on_latest_independently_permitted_reference",
+    "substeps_per_decision_tick_under_nominal_phase_lock": 5,
+    "permitted_reference_generation_or_dispatch_this_release": false,
+    "interpolation_requires_full_new_path_validation": true,
+    "late_stale_reused_data_cannot_refresh_permission": true,
+    "commands_and_feedback_must_have_independent_receipts": true
+  },
+  "velocity_limits": null,
+  "acceleration_limits": null,
+  "tracking_error_envelope": null,
+  "stop_response_envelope": null,
+  "position_and_rate_config_needs_followup_validation": true
+}

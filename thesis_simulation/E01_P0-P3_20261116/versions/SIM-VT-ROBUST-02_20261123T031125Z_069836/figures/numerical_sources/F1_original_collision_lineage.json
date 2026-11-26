@@ -1,0 +1,51 @@
+{
+  "numerical": {
+    "path": "figures/numerical_sources/F1_original_collision.csv",
+    "bytes": 511042,
+    "sha256": "b490d7bed3c086cdc6e2a697617ed8951fd51d17e719b12a35db445e28834361"
+  },
+  "script": {
+    "path": "source_snapshot/plot_paths.py",
+    "bytes": 5373,
+    "sha256": "69a81e657893f86fbb6cab81aa18fbd86309acfaf3385d0da2fd8ed4fc69ca46"
+  },
+  "style": {
+    "path": "source_snapshot/plot_io.py",
+    "bytes": 1741,
+    "sha256": "0dcb0752f86ac959ab63912b1380822e544b9b2709bc8a9f3804c7f1e3f585d5"
+  },
+  "sources": [
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-01_20261122T120214Z_b6197c/collision_analysis/path_grid2_SMALL_CORRECTION/nominal_each_2ms.npz",
+      "bytes": 1392365,
+      "sha256": "67ac36d93faa6c21bf2da097157dbea3c25e0f263db9a54f7d7f9a861b6a0e4b"
+    },
+    {
+      "path": "collision_analysis/baseline_native_import_r2/replayed.json",
+      "bytes": 17369,
+      "sha256": "78639d14883b681f06a3b499047607f6c2ae9f44d0526529686120812a8a8610"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-01_20261122T120214Z_b6197c/collision_analysis/path_robust_SMALL_CORRECTION/probe_corners.npz",
+      "bytes": 190783,
+      "sha256": "888d1c81ee0dec5fa51911b647c98d9d1e239a841561d308397fcf349866e726"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-01_20261122T120214Z_b6197c/collision_analysis/path_robust_SMALL_CORRECTION/probe_joint_box.npz",
+      "bytes": 65057,
+      "sha256": "f68c686986d1e473463419baefe3b16ddd3126e1c79a5db19db28a63d84fb104"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "figures/thesis_png/F1_original_collision.png",
+      "bytes": 150375,
+      "sha256": "ea57354b30e65b4796d4e350527c4f2ad03c58350754d9db25f1a4936cbb4707"
+    },
+    {
+      "path": "figures/thesis_pdf/F1_original_collision.pdf",
+      "bytes": 29043,
+      "sha256": "e998bcdace6f42ef9a7b5d0bcffb2445a0c1968baef1230617d5f427762a08c7"
+    }
+  ]
+}

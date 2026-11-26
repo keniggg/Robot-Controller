@@ -1,0 +1,40 @@
+[
+  {
+    "figure": "fig01_state_readback",
+    "inputs": [
+      "restored_state/recovery_receipt.json",
+      "restored_state/vectors.npz"
+    ],
+    "numerical_sources": [
+      "fig01_control_fields.csv"
+    ],
+    "files_sha256": {
+      "restored_state/recovery_receipt.json": "55b1c36bb64d6c730964d5542b9c5a3c2319ae7e4de36d7b51a1e71139b10237",
+      "restored_state/vectors.npz": "4118a7257fa6f5b93f7e4eb50a7220a1984332ef996d6057ffa80c0a484e2e94",
+      "source_snapshot/plot_audit.py": "c89bdf6302c3a428defd14e39b72c8d4236d15eb881d4b71aa9fb9021bae4ba8",
+      "figures/thesis_png/fig01_state_readback.png": "39bc468d5ea7891285645418c14f7ca59804a12cbc55f7dd9de2600cacbe9d5d",
+      "figures/thesis_pdf/fig01_state_readback.pdf": "ca3f0102452f5b4e2d22ff715aaa67f8cc3dc3abc99489e3d73291e14c168afa",
+      "figures/numerical_sources/fig01_control_fields.csv": "db82880e5d9fd0dbe4c4232ad0847cedd5653495c0f8176a7aadbca5f0facfde"
+    }
+  },
+  {
+    "figure": "fig02_archived_method_B",
+    "inputs": [
+      "source_snapshot/sealed_inputs/SIM-VT-ROBUST-02_20261123T031125Z_069836/collision_analysis/station_profile_final.csv",
+      "source_snapshot/sealed_inputs/SIM-VT-ROBUST-02_20261123T031125Z_069836/collision_analysis/precision_frontier_B.json"
+    ],
+    "numerical_sources": [
+      "fig02_archived_stations.csv",
+      "fig02_archived_bound.csv"
+    ],
+    "files_sha256": {
+      "source_snapshot/sealed_inputs/SIM-VT-ROBUST-02_20261123T031125Z_069836/collision_analysis/station_profile_final.csv": "17b07b7b182b21b786e679876f8673789115de201db2ed61ae159991c14a973d",
+      "source_snapshot/sealed_inputs/SIM-VT-ROBUST-02_20261123T031125Z_069836/collision_analysis/precision_frontier_B.json": "36a7c65d8199feff4a48a653d46fb76860de17e6631c1260a449d1e9888f4b93",
+      "source_snapshot/plot_audit.py": "c89bdf6302c3a428defd14e39b72c8d4236d15eb881d4b71aa9fb9021bae4ba8",
+      "figures/thesis_png/fig02_archived_method_B.png": "b683d3d462219d54f92dbefc0d2a87b5064a15351048e0428d5ec94e7c812918",
+      "figures/thesis_pdf/fig02_archived_method_B.pdf": "2dc43bbb73a8b05e6319d0f1ff150f2b8704b4189bcfbd6797491c86dc7f613b",
+      "figures/numerical_sources/fig02_archived_stations.csv": "41fdd060ebf28e369b3f539e415f85657a0c16db795ba55f4b8f795d7261a364",
+      "figures/numerical_sources/fig02_archived_bound.csv": "d4a50d50c70570a4be4baac65a6f93ae30d6c87cadb6a14097f47adb89b1b1b0"
+    }
+  }
+]

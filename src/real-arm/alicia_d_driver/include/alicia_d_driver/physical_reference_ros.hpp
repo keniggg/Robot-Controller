@@ -3,6 +3,7 @@
 #include "alicia_d_driver/physical_reference_transport.hpp"
 #include <alicia_d_driver/PhysicalReferenceCommand.h>
 #include <alicia_d_driver/PhysicalReferenceState.h>
+#include <alicia_d_driver/CommittedSdkReference.h>
 #include <alicia_d_driver/SetPhysicalReference.h>
 #include <control_msgs/FollowJointTrajectoryActionGoal.h>
 #include <control_msgs/FollowJointTrajectoryActionResult.h>
@@ -12,6 +13,7 @@
 #include <std_msgs/Bool.h>
 #include <std_msgs/Header.h>
 #include <std_msgs/String.h>
+#include <ros/ros.h>
 #include <ros/serialization.h>
 #include <openssl/sha.h>
 #include <chrono>
@@ -35,9 +37,12 @@ public:
         const std::string base=driver ? "/alicia_d/physical_reference":"/bessica_d_hw_interface/physical_reference";
         publisher_=nh.advertise<PhysicalReferenceState>(base+"_state",10,false);
         service_=nh.advertiseService(base,&PhysicalReferenceRos::service,this);
-        sdk_sub_=nh.subscribe("/alicia_d/sdk_command",40,&PhysicalReferenceRos::sdk,this);
+        if (driver_) {
+            commit_pub_=nh.advertise<CommittedSdkReference>("/alicia_d/committed_sdk_reference",40);
+        } else {
+            commit_sub_=nh.subscribe("/alicia_d/committed_sdk_reference",40,&PhysicalReferenceRos::receive_commit,this);
+        }
         encoder_sub_=nh.subscribe("/alicia_d/accepted_joint_states",40,&PhysicalReferenceRos::encoder,this);
-        reference_sub_=nh.subscribe("/alicia_d/control_reference",40,&PhysicalReferenceRos::reference,this);
         epoch_sub_=nh.subscribe("/alicia_d/control_reference_epoch",5,&PhysicalReferenceRos::epoch,this);
         status_sub_=nh.subscribe("/alicia_d/actuation_status",10,&PhysicalReferenceRos::status,this);
         gui_sub_=nh.subscribe("/gui/joint_direct_mode",5,&PhysicalReferenceRos::manual,this);
@@ -51,6 +56,29 @@ public:
     static ReferenceClock clock() {
         return {ros::Time::now().toNSec(),std::chrono::duration<double>(
             std::chrono::steady_clock::now().time_since_epoch()).count()};
+    }
+    static bool decode_commit(const CommittedSdkReference& commit, ReferenceVector& joints) {
+        const auto& sdk=commit.sdk;
+        const auto& reference=commit.reference;
+        ReferenceVector reference_joints{};
+        const auto& mode=reference.header.frame_id;
+        return !sdk.header.stamp.isZero() && sdk.header.stamp==reference.header.stamp
+            && sdk.header.frame_id=="sdk_transmitted"
+            && (mode=="sdk_manual" || mode=="sdk_tracking" || mode=="sdk_handoff_required"
+                || mode=="sdk_reference_unconfirmed")
+            && ordered(sdk.name,sdk.position,joints)
+            && ordered(reference.name,reference.position,reference_joints,true)
+            && joints==reference_joints;
+    }
+    // The serial writer still owns the mode lock. Install the successful write
+    // in its local history before any watchdog or query can see the new stamp.
+    void record_committed_write_locked(const sensor_msgs::JointState& sdk,
+                                       const sensor_msgs::JointState& reference) {
+        CommittedSdkReference commit;
+        commit.sdk=sdk;
+        commit.reference=reference;
+        accept_commit_locked(commit);
+        commit_pub_.publish(commit);
     }
     template<class T> static std::vector<uint8_t> bytes(const T& msg) {
         std::vector<uint8_t> b(ros::serialization::serializationLength(msg));
@@ -119,14 +147,14 @@ private:
     ReferenceObservedGoals observed_goals_;
     std::deque<Sample> sdk_,encoder_;
     std::string reference_mode_;uint64_t reference_stamp_=0;ReferenceWords reference_words_{};
-    uint64_t epoch_=0,status_stamp_=0,actions_stamp_=0,legacy_barrier_ns_=0;
+    uint64_t epoch_=0,status_stamp_=0,actions_stamp_=0,legacy_barrier_ns_=0,last_commit_stamp_=0;
     bool manual_=true,confirmed_=false,action_idle_=false;
     double goal_stop_duration_=0.;uint32_t action_transport_sequence_=0;
     control_msgs::JointTrajectoryControllerState controller_;
     PhysicalReferenceState driver_state_;
-    ros::Publisher publisher_;
+    ros::Publisher publisher_,commit_pub_;
     ros::ServiceServer service_;
-    ros::Subscriber sdk_sub_,encoder_sub_,reference_sub_,epoch_sub_,status_sub_,gui_sub_,controller_sub_,goals_sub_,results_sub_,actions_sub_,driver_state_sub_;
+    ros::Subscriber commit_sub_,encoder_sub_,epoch_sub_,status_sub_,gui_sub_,controller_sub_,goals_sub_,results_sub_,actions_sub_,driver_state_sub_;
     ros::Timer timer_;
     static bool became_fault(ReferencePhase before,ReferencePhase after) {
         return before!=after && (after==ReferencePhase::FAULT || after==ReferencePhase::MANUAL);
@@ -262,23 +290,35 @@ private:
     template<class T> static std::string caller(const ros::MessageEvent<T const>& event) {
         auto h=event.getConnectionHeaderPtr();if(!h)return {};auto i=h->find("callerid");return i==h->end()?std::string():i->second;
     }
-    void sample(const ros::MessageEvent<sensor_msgs::JointState const>& event,bool is_sdk) {
-        auto msg=event.getMessage();if(!reference_driver_caller(caller(event)))return;
-        ReferenceVector q{};if(msg->header.frame_id!=(is_sdk?"sdk_transmitted":"sdk_measured") || !ordered(msg->name,msg->position,q,!is_sdk))return;
-        guard_([&]{std::lock_guard<std::mutex> lock(data_mutex_);auto& rows=is_sdk?sdk_:encoder_;
-            if(!rows.empty()&&msg->header.stamp.toNSec()<=rows.back().stamp){core_.fault("REFERENCE_SOURCE_STAMP_REPLAY");return;}
-            rows.push_back({msg->header.stamp.toNSec(),q});while(rows.size()>128)rows.pop_front();});
+    void accept_commit_locked(const CommittedSdkReference& commit) {
+        std::lock_guard<std::mutex> lock(data_mutex_);
+        ReferenceVector joints{};
+        const uint64_t stamp=commit.sdk.header.stamp.toNSec();
+        if (!decode_commit(commit,joints) || stamp<=last_commit_stamp_) {
+            sdk_.clear();
+            reference_stamp_=0;
+            reference_mode_.clear();
+            core_.fault(stamp<=last_commit_stamp_ ? "REFERENCE_SOURCE_STAMP_REPLAY"
+                                                 : "REFERENCE_SDK_COMMIT_INVALID");
+            return;
+        }
+        last_commit_stamp_=stamp;
+        sdk_.push_back({stamp,joints});
+        while (sdk_.size()>128) sdk_.pop_front();
+        reference_mode_=commit.reference.header.frame_id;
+        reference_stamp_=stamp;
+        reference_words_=PhysicalReferenceContract::words(joints);
     }
-    void sdk(const ros::MessageEvent<sensor_msgs::JointState const>& e){sample(e,true);}
-    void encoder(const ros::MessageEvent<sensor_msgs::JointState const>& e){sample(e,false);}
-    void reference(const ros::MessageEvent<sensor_msgs::JointState const>& event) {
-        if(!reference_driver_caller(caller(event)))return;auto msg=event.getMessage();ReferenceVector q{};
-        guard_([&]{std::lock_guard<std::mutex> l(data_mutex_);
-            // Every later reference replaces the old manual claim; never filter by mode.
-            reference_mode_=msg->header.frame_id;reference_stamp_=msg->header.stamp.toNSec();
-            if(!ordered(msg->name,msg->position,q,true)){reference_mode_="invalid";return;}
-            reference_words_=PhysicalReferenceContract::words(q);
-        });
+    void receive_commit(const ros::MessageEvent<CommittedSdkReference const>& event) {
+        if (!reference_driver_caller(caller(event))) return;
+        guard_([&]{accept_commit_locked(*event.getMessage());});
+    }
+    void encoder(const ros::MessageEvent<sensor_msgs::JointState const>& event) {
+        auto msg=event.getMessage();if(!reference_driver_caller(caller(event)))return;
+        ReferenceVector q{};if(msg->header.frame_id!="sdk_measured" || !ordered(msg->name,msg->position,q,true))return;
+        guard_([&]{std::lock_guard<std::mutex> lock(data_mutex_);
+            if(!encoder_.empty()&&msg->header.stamp.toNSec()<=encoder_.back().stamp){core_.fault("REFERENCE_SOURCE_STAMP_REPLAY");return;}
+            encoder_.push_back({msg->header.stamp.toNSec(),q});while(encoder_.size()>128)encoder_.pop_front();});
     }
     void epoch(const std_msgs::Header::ConstPtr& e){guard_([&]{std::lock_guard<std::mutex> l(data_mutex_);epoch_=e->stamp.toNSec();});}
     void status(const std_msgs::String::ConstPtr& e){guard_([&]{std::lock_guard<std::mutex> l(data_mutex_);confirmed_=e->data.compare(0,10,"CONFIRMED:")==0;status_stamp_=ros::Time::now().toNSec();});}

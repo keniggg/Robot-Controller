@@ -1,0 +1,28 @@
+{
+  "CHAT_REVIEW": {
+    "file": "CHAT_REVIEW_SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228.zip",
+    "bytes": 798269,
+    "sha256": "448f7ca8288e856eed2222ed6be1e153b587c97714fd14dd23428d5abb70f087",
+    "verified_member_count_including_manifest": 90,
+    "verified_payload_files": 89,
+    "manifest_file": "文件清单.csv",
+    "manifest_sha256": "822bef859375ed718f0d6572217202256b2d1c1b118f934306658342cd428818",
+    "payload_bytes": 1213981,
+    "source_readback_verified": true,
+    "independent_extraction": true,
+    "all_extracted_payloads_sha256_checked": true
+  },
+  "Windows_手动交接": {
+    "file": "Windows_手动交接_SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228.zip",
+    "bytes": 68152756,
+    "sha256": "7ad26261c075beaffdbee8ede17bae1cf63ec3648357146b1830c0e821736aa8",
+    "verified_member_count_including_manifest": 573,
+    "verified_payload_files": 572,
+    "manifest_file": "文件清单.csv",
+    "manifest_sha256": "767ffc8c498fb207b311e4fbe2a5787f6b85df45640380aacbd5f32c3e015f9b",
+    "payload_bytes": 332712387,
+    "source_readback_verified": true,
+    "independent_extraction": true,
+    "all_extracted_payloads_sha256_checked": true
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "status": "PASS_PINNED_LIBM_DIRECTED_SAME_ANGLE",
+  "absolute_sin_cos_error_upper": 1.1105563945973852e-16,
+  "short_sin": 1.4280171289050662e-17,
+  "grid_points": [
+    0,
+    1,
+    7,
+    22,
+    24,
+    84
+  ],
+  "branches": [
+    [
+      0,
+      "sin_table",
+      2.2305224477787774e-18
+    ],
+    [
+      0,
+      "cos_table",
+      1.1104124645213468e-16
+    ],
+    [
+      1,
+      "sin_table",
+      3.0978802703903395e-18
+    ],
+    [
+      1,
+      "cos_table",
+      1.1105563945973852e-16
+    ],
+    [
+      7,
+      "sin_table",
+      8.296197305667587e-18
+    ],
+    [
+      7,
+      "cos_table",
+      1.1099676938465363e-16
+    ],
+    [
+      22,
+      "sin_table",
+      2.1187551310785957e-17
+    ],
+    [
+      22,
+      "cos_table",
+      1.0978545216965399e-16
+    ],
+    [
+      24,
+      "sin_table",
+      2.2888202721408562e-17
+    ],
+    [
+      24,
+      "cos_table",
+      1.0950945235639859e-16
+    ],
+    [
+      84,
+      "sin_table",
+      6.951510547683059e-17
+    ],
+    [
+      84,
+      "cos_table",
+      8.933354586101476e-17
+    ]
+  ],
+  "table_rom_rational_proof": "1751f1c61530509ec73b395a0ee1203344f8ed3bea9d575bfabed2a24f5f1705",
+  "source": "160163de2acd07a73cea2f3e59c7876f7ab813b030e092a7713eb93c992ac7ab",
+  "branch_disassembly": "f7cd64e2f8fa2bbbd2c72306a2786699cf10c9b32ba455b71f0c7d007489357c",
+  "libm_sha256": "a0e70f48f02a399e8dd37f861a99e226c285a9daf50a25d19fff7ccf18b97f9c",
+  "offsets": {
+    "sin": 554336,
+    "cos": 556432
+  },
+  "argument_contract": "half-angle binary64 exact scale, qpos0 zero, six audited domains; no generic claim about libm",
+  "operational_steps": 0
+}

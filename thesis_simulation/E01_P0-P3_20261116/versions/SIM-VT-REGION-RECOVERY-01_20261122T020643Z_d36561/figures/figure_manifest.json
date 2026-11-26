@@ -1,0 +1,230 @@
+{
+  "figure_count": 5,
+  "render_scope": "Simulation-derived / offline replay",
+  "path_base": "figures",
+  "script": {
+    "relative_to_versions_root": "SIM-VT-REGION-RECOVERY-01_20261122T020643Z_d36561/source/make_region_recovery_figures.py",
+    "sha256": "033996c4f6fca5fd0125490dd66b2c706f5aea176cc90aa82ac96f7d94e8b8b6",
+    "bytes": 31012
+  },
+  "configuration": {
+    "relative_to_versions_root": "SIM-VT-REGION-RECOVERY-01_20261122T020643Z_d36561/configs/region_figure_protocol.json",
+    "sha256": "30a3afe92474791608a4fff5ee827b47a8e83d485004e299ea83c80724a125c5",
+    "bytes": 967
+  },
+  "environment": {
+    "python": "3.8.10",
+    "matplotlib": "3.7.5",
+    "numpy": "1.24.4"
+  },
+  "new_mujoco_steps": 0,
+  "new_rgbd_renders": 0,
+  "new_yolo_inference": 0,
+  "figures": [
+    {
+      "figure": "F01_region_source_provenance",
+      "description": "Origin of missing visible pixels and independent classification",
+      "input_refs": [
+        {
+          "relative_to_versions_root": "SIM-VT-MASK-PROP-01_20261121T092955Z_b150a4/results/causal_replay_per_frame.csv",
+          "sha256": "db1cfbefd786470ba571af6ad0dcf21d881d6c8fb3f0c49a7fccb3b68958d162",
+          "bytes": 6255675
+        },
+        {
+          "relative_to_versions_root": "SIM-VT-REGION-RECOVERY-01_20261122T020643Z_d36561/results/region_source_by_frame.csv",
+          "sha256": "2d9de01a55a2e537e785c141e339387986e960e87c1bfa2ea2a6c29e305062b9",
+          "bytes": 2552487
+        },
+        {
+          "relative_to_versions_root": "SIM-VT-REGION-RECOVERY-01_20261122T020643Z_d36561/supervision/region_source_seal.json",
+          "sha256": "d60d8d5c938a4534b303e543fce626456d379800125e5878932f8974f33b67ef",
+          "bytes": 114909
+        },
+        {
+          "relative_to_versions_root": "SIM-VT-REGION-RECOVERY-01_20261122T020643Z_d36561/configs/region_source_audit.json",
+          "sha256": "243328427c525b7f02cadb441e4cf60f846131c418661c5b9ace182e255792d0",
+          "bytes": 3260
+        },
+        {
+          "relative_to_versions_root": "SIM-VT-REGION-RECOVERY-01_20261122T020643Z_d36561/predictions/recovery/CONTACT__nominal/rows.jsonl",
+          "sha256": "c76a15b0f3e7edec709ed1c5d35b2792a9ea2b33edb5be110bf968dc501ccb27",
+          "bytes": 38598105
+        },
+        {
+          "relative_to_versions_root": "SIM-VT-REGION-RECOVERY-01_20261122T020643Z_d36561/results/recovery_scoring_receipt.json",
+          "sha256": "c2ac6073f92a04eb8366ed8f1bc856b704d99d34ef6a9434bb236fe1365fe2ff",
+          "bytes": 4139
+        }
+      ],
+      "artifacts": [
+        {
+          "path": "thesis_png/F01_region_source_provenance.png",
+          "sha256": "fe111f3fdc1cad8682f63a2106239d3b4c95241b5aaf3016da9b2f6cf8786e17",
+          "bytes": 268733
+        },
+        {
+          "path": "thesis_pdf/F01_region_source_provenance.pdf",
+          "sha256": "6d8cad8bd8f649e6aa169acb3911776de48c5ba13bfded2c87c170497ac5d82f",
+          "bytes": 145755
+        },
+        {
+          "path": "numerical_sources/F01_region_source_provenance.json",
+          "sha256": "56f2a17a17f299118f051c3c223ba88b68e0027aeb987752692ca9fdad3f682e",
+          "bytes": 8840
+        }
+      ]
+    },
+    {
+      "figure": "F02_archived_mask_recovery",
+      "description": "Sealed wrist images, base prediction, current recovery support and offline error",
+      "input_refs": [
+        {
+          "relative_to_versions_root": "SIM-VT-MASK-PROP-01_20261121T092955Z_b150a4/results/causal_replay_per_frame.csv",
+          "sha256": "db1cfbefd786470ba571af6ad0dcf21d881d6c8fb3f0c49a7fccb3b68958d162",
+          "bytes": 6255675
+        },
+        {
+          "relative_to_versions_root": "SIM-VT-REGION-RECOVERY-01_20261122T020643Z_d36561/results/recovery_per_frame.csv",
+          "sha256": "8fe31dfde6923e690ed77bbf536e60482dd1d5517e3fdb4ab46e289e5ef4a70c",
+          "bytes": 34119142
+        },
+        {
+          "relative_to_versions_root": "SIM-VT-REGION-RECOVERY-01_20261122T020643Z_d36561/predictions/recovery/CONTACT__nominal/rows.jsonl",
+          "sha256": "c76a15b0f3e7edec709ed1c5d35b2792a9ea2b33edb5be110bf968dc501ccb27",
+          "bytes": 38598105
+        },
+        {
+          "relative_to_versions_root": "SIM-VT-REGION-RECOVERY-01_20261122T020643Z_d36561/results/recovery_scoring_receipt.json",
+          "sha256": "c2ac6073f92a04eb8366ed8f1bc856b704d99d34ef6a9434bb236fe1365fe2ff",
+          "bytes": 4139
+        }
+      ],
+      "artifacts": [
+        {
+          "path": "thesis_png/F02_archived_mask_recovery.png",
+          "sha256": "cc18fb22437cb308315849e805a99e1d84e30b85c5b9df83c9ce2f15bd17df12",
+          "bytes": 537954
+        },
+        {
+          "path": "thesis_pdf/F02_archived_mask_recovery.pdf",
+          "sha256": "238d351e4b76c2dca35eef5533b5ac2f1659945e85ba997e6e3409d44690a700",
+          "bytes": 435634
+        },
+        {
+          "path": "numerical_sources/F02_archived_mask_recovery.json",
+          "sha256": "941c4f233b44169f0e24f52428f0fb7ee40126662ec9ba450b3a95df0f1d44b1",
+          "bytes": 14449
+        }
+      ]
+    },
+    {
+      "figure": "F03_region_recovery_contributions",
+      "description": "Recovery opportunities and recovered pixel occurrences by source",
+      "input_refs": [
+        {
+          "relative_to_versions_root": "SIM-VT-REGION-RECOVERY-01_20261122T020643Z_d36561/results/source_recovery_contributions.csv",
+          "sha256": "8d083339c4210ad924917334bec29d071e92f9f7ef5c79700019577d8976bcc7",
+          "bytes": 7345
+        },
+        {
+          "relative_to_versions_root": "SIM-VT-REGION-RECOVERY-01_20261122T020643Z_d36561/results/region_source_by_frame.csv",
+          "sha256": "2d9de01a55a2e537e785c141e339387986e960e87c1bfa2ea2a6c29e305062b9",
+          "bytes": 2552487
+        },
+        {
+          "relative_to_versions_root": "SIM-VT-REGION-RECOVERY-01_20261122T020643Z_d36561/results/recovery_scoring_receipt.json",
+          "sha256": "c2ac6073f92a04eb8366ed8f1bc856b704d99d34ef6a9434bb236fe1365fe2ff",
+          "bytes": 4139
+        }
+      ],
+      "artifacts": [
+        {
+          "path": "thesis_png/F03_region_recovery_contributions.png",
+          "sha256": "a88dcf0a331e4c8e9b1e9de809b0c5117e2966b0464fc76a2ae7dd7b63626b2d",
+          "bytes": 181223
+        },
+        {
+          "path": "thesis_pdf/F03_region_recovery_contributions.pdf",
+          "sha256": "78ac8a83fbe6a13a3cfcc9da87a13fdb12905bcbade0817e3152802034375040",
+          "bytes": 27792
+        },
+        {
+          "path": "numerical_sources/F03_region_recovery_contributions.json",
+          "sha256": "1f2d78c08ebe31c96f2e4b0d723e5a6d8b9fca6d1729ccc42a1abf9d086b59e6",
+          "bytes": 29124
+        }
+      ]
+    },
+    {
+      "figure": "F04_contact_recovery_timeline",
+      "description": "Contact exposure timeline for IoU, TP, FP and FN",
+      "input_refs": [
+        {
+          "relative_to_versions_root": "SIM-VT-REGION-RECOVERY-01_20261122T020643Z_d36561/results/contact_13_frames_comparison.csv",
+          "sha256": "b31d089eec57626b9ec1db4e5a77ca3d43fcade421c1a49fbb23b21277db2e91",
+          "bytes": 292617
+        },
+        {
+          "relative_to_versions_root": "SIM-VT-REGION-RECOVERY-01_20261122T020643Z_d36561/results/recovery_scoring_receipt.json",
+          "sha256": "c2ac6073f92a04eb8366ed8f1bc856b704d99d34ef6a9434bb236fe1365fe2ff",
+          "bytes": 4139
+        }
+      ],
+      "artifacts": [
+        {
+          "path": "thesis_png/F04_contact_recovery_timeline.png",
+          "sha256": "ca65ac5dcae1caa59527d41245723422f95025a51823b3676f83c84a1527b334",
+          "bytes": 233787
+        },
+        {
+          "path": "thesis_pdf/F04_contact_recovery_timeline.pdf",
+          "sha256": "9bd1d66c13e868b94d51f732018ea57fa6b3325deddd37180b6599c83ffed0a8",
+          "bytes": 28570
+        },
+        {
+          "path": "numerical_sources/F04_contact_recovery_timeline.json",
+          "sha256": "a3193157419687fc0eb04096d86f11f3cc3308e6e6428044fa5588a01335cfbe",
+          "bytes": 649392
+        }
+      ]
+    },
+    {
+      "figure": "F05_gate_delivery_comparison",
+      "description": "Frozen quality gates, IoU qualification and qualified co-observation",
+      "input_refs": [
+        {
+          "relative_to_versions_root": "SIM-VT-REGION-RECOVERY-01_20261122T020643Z_d36561/results/gate_metrics_by_sequence.csv",
+          "sha256": "c3b004a012c704dad46f674e5e3922cdd2fa6f05a3e79976c6cde48b1736ac77",
+          "bytes": 16046
+        },
+        {
+          "relative_to_versions_root": "SIM-VT-REGION-RECOVERY-01_20261122T020643Z_d36561/results/contact_13_frames_comparison.csv",
+          "sha256": "b31d089eec57626b9ec1db4e5a77ca3d43fcade421c1a49fbb23b21277db2e91",
+          "bytes": 292617
+        },
+        {
+          "relative_to_versions_root": "SIM-VT-REGION-RECOVERY-01_20261122T020643Z_d36561/results/recovery_scoring_receipt.json",
+          "sha256": "c2ac6073f92a04eb8366ed8f1bc856b704d99d34ef6a9434bb236fe1365fe2ff",
+          "bytes": 4139
+        }
+      ],
+      "artifacts": [
+        {
+          "path": "thesis_png/F05_gate_delivery_comparison.png",
+          "sha256": "a415b7feffdb0787818608d371c48e3f8dd75c15ba61c9af5864fa9a2ec8eb61",
+          "bytes": 183295
+        },
+        {
+          "path": "thesis_pdf/F05_gate_delivery_comparison.pdf",
+          "sha256": "584949a8ee69a8317fdf18369741e92422b4d7aed9fd0d6c5b8551fe25734d8f",
+          "bytes": 27609
+        },
+        {
+          "path": "numerical_sources/F05_gate_delivery_comparison.json",
+          "sha256": "8908b7d99585a7c7e3c9175ab28e393432a57daf87f5dc3679c456d501ea80c3",
+          "bytes": 11950
+        }
+      ]
+    }
+  ]
+}

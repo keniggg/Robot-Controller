@@ -688,6 +688,53 @@ class MoveItResult:
 
 
 @dataclass(frozen=True)
+class MoveItCheckDiagnostic:
+    """Bounded diagnostic facts, never a substitute for a strict result."""
+
+    kind: str
+    exception_type: str = ''
+    message: str = ''
+    exception_code: str = ''
+    traceback_locations: tuple = ()
+    returned_type: str = ''
+
+
+def _diagnostic_text(value, limit):
+    try:
+        text = str(value)
+    except Exception:
+        text = '<unprintable diagnostic>'
+    return text[:limit]
+
+
+def _moveit_exception_diagnostic(exc):
+    # Do not retain traceback objects/locals or serialize a candidate/payload.
+    locations = []
+    trace = exc.__traceback__
+    while trace is not None:
+        code = trace.tb_frame.f_code
+        locations.append((
+            _diagnostic_text(code.co_filename, 512),
+            _diagnostic_text(code.co_name, 128),
+            int(trace.tb_lineno),
+        ))
+        locations = locations[-8:]
+        trace = trace.tb_next
+    try:
+        exception_code = getattr(exc, 'code', '')
+    except Exception:
+        exception_code = '<unavailable>'
+    return MoveItCheckDiagnostic(
+        kind='exception',
+        exception_type=_diagnostic_text(
+            '%s.%s' % (type(exc).__module__, type(exc).__qualname__), 256),
+        message=_diagnostic_text(exc, 2048),
+        exception_code=_diagnostic_text(exception_code, 128),
+        traceback_locations=tuple(locations),
+    )
+
+
+@dataclass(frozen=True)
 class ScoredStableCandidate:
     """One already-stable physical pose variant awaiting strict MoveIt."""
 
@@ -701,6 +748,7 @@ class ScoredStableCandidate:
     evaluation_context_revision: object
     moveit_result: object = None
     final_score: object = None
+    moveit_check_diagnostic: object = None
 
     def __post_init__(self):
         if not isinstance(self.stable_candidate, StableCandidate):
@@ -733,6 +781,10 @@ class ScoredStableCandidate:
             self.moveit_result, MoveItResult
         ):
             raise TypeError('moveit_result must be MoveItResult or None')
+        if self.moveit_check_diagnostic is not None and not isinstance(
+            self.moveit_check_diagnostic, MoveItCheckDiagnostic
+        ):
+            raise TypeError('moveit_check_diagnostic must be MoveItCheckDiagnostic or None')
         final_score = self.final_score
         if final_score is not None:
             final_score = _required_finite(final_score, 'final_score')
@@ -990,6 +1042,66 @@ def _validated_moveit_result(result):
     )
 
 
+def moveit_check_accounting(selection):
+    """Separate checker invocation from a valid, conclusive check outcome.
+
+    ``checked`` remains the compatibility ledger of attempted candidates.
+    A valid service-error/timeout response is still not reachability evidence.
+    """
+    checked = tuple(getattr(selection, 'checked', ()) or ())
+    counts = dict(attempted_count=len(checked), completed_count=0,
+                  exception_count=0, invalid_result_count=0,
+                  incomplete_result_count=0,
+                  unchecked_count=max(0, int(getattr(selection, 'shortlist_count', 0))
+                                      - len(checked)))
+    incomplete_codes = {
+        'MOVEIT_CHECK_ERROR', 'MOVEIT_TIMEOUT',
+        'OBSERVATION_REFERENCE_UNAVAILABLE', 'OBSERVATION_PLANNING_TIMEOUT',
+        'OBSERVATION_SEARCH_INCOMPLETE',
+    }
+    for candidate in checked:
+        diagnostic = getattr(candidate, 'moveit_check_diagnostic', None)
+        if isinstance(diagnostic, MoveItCheckDiagnostic):
+            if diagnostic.kind == 'exception':
+                counts['exception_count'] += 1
+                continue
+            if diagnostic.kind == 'invalid_result':
+                counts['invalid_result_count'] += 1
+                continue
+        result = getattr(candidate, 'moveit_result', None)
+        validation_input = result
+        if isinstance(result, MoveItResult) and result.failure_code == 'MOVEIT_JOINT_DELTA_LIMIT':
+            # This post-check limit is produced below, after a valid strict
+            # result. Validate its negative result shape without changing it.
+            validation_input = replace(result, failure_code='MOVEIT_UNREACHABLE')
+        validated = _validated_moveit_result(validation_input)
+        if validated is None:
+            counts['invalid_result_count'] += 1
+        elif validated.failure_code in incomplete_codes:
+            counts['incomplete_result_count'] += 1
+        else:
+            counts['completed_count'] += 1
+    return counts
+
+
+def moveit_check_failure_summary(selection):
+    """A bounded first-cause summary for the non-executable terminal."""
+    for candidate in tuple(getattr(selection, 'checked', ()) or ()):
+        diagnostic = getattr(candidate, 'moveit_check_diagnostic', None)
+        if isinstance(diagnostic, MoveItCheckDiagnostic):
+            label = diagnostic.exception_type or diagnostic.kind
+            if diagnostic.exception_code:
+                label += ' [%s]' % diagnostic.exception_code
+            return '%s: %s' % (label, diagnostic.message[:320])
+        result = getattr(candidate, 'moveit_result', None)
+        if isinstance(result, MoveItResult) and result.failure_code in {
+                'MOVEIT_CHECK_ERROR', 'MOVEIT_TIMEOUT',
+                'OBSERVATION_REFERENCE_UNAVAILABLE', 'OBSERVATION_PLANNING_TIMEOUT',
+                'OBSERVATION_SEARCH_INCOMPLETE'}:
+            return '%s: %s' % (result.failure_code, _diagnostic_text(result.reason, 320))
+    return 'checker did not return a valid conclusive MoveItResult'
+
+
 def bounded_moveit_select(
     candidates,
     checker,
@@ -1000,6 +1112,7 @@ def bounded_moveit_select(
     first_reachable_by_rank=False,
     continue_checking=None,
     continuation_stop_reason='MOVEIT_CHECK_BUDGET_EXHAUSTED',
+    cancellation_exceptions=(),
 ):
     """Strictly check ranked, latest-hard-safe variants.
 
@@ -1021,10 +1134,18 @@ def bounded_moveit_select(
     leaves the unchecked tail explicitly unclassified while preserving every
     strict result already obtained.  This lets a caller reserve bounded
     downstream validity time without weakening any per-candidate gate.
+
+    ``cancellation_exceptions`` names the caller's ownership-cancellation
+    types. They propagate to that owner instead of becoming candidate errors;
+    no cancellation is inferred from exception messages.
     """
 
     if not callable(checker):
         raise TypeError('checker must be callable')
+    if (not isinstance(cancellation_exceptions, tuple)
+            or any(not isinstance(kind, type) or not issubclass(kind, Exception)
+                   for kind in cancellation_exceptions)):
+        raise TypeError('cancellation_exceptions must be a tuple of Exception types')
     if ranking_key is not None and not callable(ranking_key):
         raise TypeError('ranking_key must be callable or None')
     if type(exhaustive) is not bool:
@@ -1116,20 +1237,28 @@ def bounded_moveit_select(
                 break
         try:
             raw_result = checker(candidate)
-        except Exception:
+        except cancellation_exceptions:
+            raise
+        except Exception as exc:
             funnel.record_rejection(
                 'MOVEIT_CHECK_ERROR', stage='moveit_reachable'
             )
-            checked.append(candidate)
+            checked.append(replace(candidate, moveit_result=None, final_score=None,
+                moveit_check_diagnostic=_moveit_exception_diagnostic(exc)))
             continue
         result = _validated_moveit_result(raw_result)
         if result is None:
             funnel.record_rejection(
                 'MOVEIT_RESULT_INVALID', stage='moveit_reachable'
             )
-            checked.append(candidate)
+            checked.append(replace(candidate, moveit_result=None, final_score=None,
+                moveit_check_diagnostic=MoveItCheckDiagnostic(
+                    kind='invalid_result',
+                    message='checker returned a result outside the MoveItResult contract',
+                    returned_type=_diagnostic_text('%s.%s' % (
+                        type(raw_result).__module__, type(raw_result).__qualname__), 256))))
             continue
-        evaluated = replace(candidate, moveit_result=result)
+        evaluated = replace(candidate, moveit_result=result, moveit_check_diagnostic=None)
         checked.append(evaluated)
         if not result.reachable:
             funnel.record_rejection(
@@ -1148,7 +1277,8 @@ def bounded_moveit_select(
                 ),
                 failure_code='MOVEIT_JOINT_DELTA_LIMIT',
             )
-            checked[-1] = replace(candidate, moveit_result=limited_result)
+            checked[-1] = replace(candidate, moveit_result=limited_result,
+                                 moveit_check_diagnostic=None)
             funnel.record_rejection(
                 _moveit_failure_code(limited_result),
                 stage='moveit_reachable',

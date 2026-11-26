@@ -1,0 +1,163 @@
+--- candidate/observe_return_remote.py
++++ candidate_one_view/observe_return_remote.py
+@@ -67,7 +67,7 @@
+ 
+ class ObserveReturnRemoteMixin:
+     def _bind_initial_unresolved_side_exploration(self, gaps, uncertainty, ticket, snapshot):
+-        """Acquire a first resolvable side only within the existing multi-view budget.
++        """Acquire a first resolvable side within the configured observation budget.
+ 
+         This does not run after a physical view or turn measured top-edge
+         samples into contact evidence. Missing explicit configuration keeps
+@@ -84,8 +84,8 @@
+         if not isinstance(config, dict) or any(name not in config for name in names):
+             return gaps
+         if (type(config[names[0]]) is not int or config[names[0]] != 2
+-                or type(config[names[1]]) is not int or not 2 <= config[names[1]] <= 3):
+-            return gaps  # Preserve the existing one-view/version-one path.
++                or type(config[names[1]]) is not int or not 1 <= config[names[1]] <= 3):
++            return gaps  # Preserve the existing version-one or invalid-config path.
+         return bind_unresolved_first_side_exploration(gaps,
+             depth_uncertainty_m=uncertainty, source_binding=request_binding(ticket, snapshot),
+             session_version=config[names[0]], max_observations=config[names[1]],
+--- candidate/bilateral_unresolved_observation.py
++++ candidate_one_view/bilateral_unresolved_observation.py
+@@ -103,7 +103,7 @@
+     if (raw['measured_common_height_m'] is not None
+             and raw['measured_common_height_m'] > 0.):
+         return False
+-    if budget['completed_observations'] != 0 or budget['remaining_observations'] < 2:
++    if budget['completed_observations'] != 0 or budget['remaining_observations'] < 1:
+         return False
+     minimum = raw['minimum_points_per_side']
+     for side in ('negative', 'positive'):
+@@ -140,7 +140,7 @@
+         if _eligible(raw, noise, budget):
+             proof = dict(policy=POLICY, source_binding=deepcopy(binding),
+                 depth_uncertainty_m=noise, observation_budget=deepcopy(budget),
+-                required_remaining_observations=2, original_gap_sha256=_digest(raw),
++                required_remaining_observations=1, original_gap_sha256=_digest(raw),
+                 prediction_only=True, measured_registration_required=True,
+                 common_contact_band_predicted=False, contact_or_motion_authorized=False,
+                 reason='both_measured_side_height_spans_unresolved_at_source_resolution')
+@@ -170,7 +170,7 @@
+             or proof['common_contact_band_predicted'] is not False
+             or proof['contact_or_motion_authorized'] is not False
+             or type(proof['required_remaining_observations']) is not int
+-            or proof['required_remaining_observations'] != 2
++            or proof['required_remaining_observations'] != 1
+             or proof['reason'] != 'both_measured_side_height_spans_unresolved_at_source_resolution'):
+         raise ValueError('first-side exploration claim differs')
+     binding = _binding(proof['source_binding'])
+--- candidate/bilateral_unresolved_plan.py
++++ candidate_one_view/bilateral_unresolved_plan.py
+@@ -27,7 +27,7 @@
+     version = grasp_config.get('unknown_observe_return_session_version')
+     limit = grasp_config.get('unknown_observe_return_max_observations')
+     if (type(version) is not int or version != 2 or type(limit) is not int
+-            or not 2 <= limit <= 3):
++            or not 1 <= limit <= 3):
+         raise ValueError('FIRST_SIDE_EXPLORATION_BUDGET_UNAVAILABLE')
+     budget = dict(session_version=version, max_observations=limit,
+         completed_observations=0, remaining_observations=limit)
+--- candidate/test_unresolved_integration.py
++++ candidate_one_view/test_unresolved_integration.py
+@@ -16,7 +16,7 @@
+     metadata = dict(phase='observation_prefix', diagnostic_observation_only=False,
+         target_epoch=binding['target_epoch'], target_track_id=binding['target_track_id'],
+         trigger_evidence=trigger, measured_missing_sides=deepcopy(gaps))
+-    cfg = dict(unknown_observe_return_session_version=2, unknown_observe_return_max_observations=3)
++    cfg = dict(unknown_observe_return_session_version=2, unknown_observe_return_max_observations=1)
+     report = dict(observe_return=metadata, selected=dict(observation_view=dict(
+         observe_return_missing_side_gain=dict(ok=True, depth_uncertainty_m=.003))))
+     return raw, binding, metadata, cfg, report
+@@ -29,13 +29,13 @@
+     assert meta['trigger_evidence']['snapshot_stamp_ns'] == binding['snapshot_stamp_ns']
+ 
+ 
+-@pytest.mark.parametrize('fault', ['one_view','version_one','changed_limit','bad_noise',
++@pytest.mark.parametrize('fault', ['zero_budget','version_one','changed_limit','bad_noise',
+     'missing_gain','selected_invalid','changed_source','lost_gap_marker','wrong_phase',
+     'active_session','reused_session','changed_point_count'])
+ def test_plan_rejects_changed_source_budget_noise_or_reused_session(fault):
+     _, _, meta, cfg, report = data()
+     active = None
+-    if fault == 'one_view': cfg['unknown_observe_return_max_observations'] = 1
++    if fault == 'zero_budget': cfg['unknown_observe_return_max_observations'] = 0
+     elif fault == 'version_one': cfg['unknown_observe_return_session_version'] = 1
+     elif fault == 'changed_limit': cfg['unknown_observe_return_max_observations'] = 2
+     elif fault == 'bad_noise': report['selected']['observation_view']['observe_return_missing_side_gain']['depth_uncertainty_m'] = .002
+@@ -59,7 +59,7 @@
+ 
+ @pytest.mark.parametrize('version,limit,session,phase,expected', [
+     (2,3,None,'initial_contact',True), (2,2,None,'observation_prefix',True),
+-    (1,3,None,'initial_contact',False), (2,1,None,'initial_contact',False),
++    (1,3,None,'initial_contact',False), (2,1,None,'initial_contact',True),
+     (2,3,{'view_index':1},'observation_prefix',False), (2,3,None,'observing_contact',False)])
+ def test_actual_remote_binding_only_initial_budget(version,limit,session,phase,expected):
+     raw,binding,_,_,_ = data()
+@@ -80,7 +80,7 @@
+     _,_,meta,cfg,report=data()
+     c.node._observe_return_report=lambda _:report
+     c.gcfg.update(cfg)
+-    c.gcfg['unknown_observe_return_max_observations']=1
++    c.gcfg['unknown_observe_return_max_observations']=0
+     assert not c.run()
+     assert not any(e[0] in ('prefix','request') for e in c.events)
+     assert not c.messages
+@@ -88,7 +88,25 @@
+ 
+ 
+ def test_actual_begin_rejects_before_origin_capture():
+-    _,_,_,cfg,report=data(); cfg['unknown_observe_return_max_observations']=1
++    _,_,_,cfg,report=data(); cfg['unknown_observe_return_max_observations']=0
+     n=NS(_observe_return_report=lambda _:report, _observe_return_session=None)
+     with pytest.raises(ValueError, match='BUDGET_UNAVAILABLE'):
+         ObserveReturnTask._begin_observe_return(n,object(),cfg)
++
++
++def test_one_view_proof_does_not_change_config_or_grant_second_view():
++    _, _, meta, cfg, report = data()
++    before = deepcopy(cfg)
++    validate_unresolved_first_side_plan(meta, cfg, report=report)
++    assert cfg == before and cfg['unknown_observe_return_max_observations'] == 1
++    proof = meta['measured_missing_sides'][0][FIELD]
++    assert proof['required_remaining_observations'] == 1
++    assert proof['observation_budget']['remaining_observations'] == 1
++    assert proof['contact_or_motion_authorized'] is False
++    # Execute the original remote budget guard with an exhausted one-view
++    # session. Any access to later planning or service attributes would fail.
++    n = NS(_observe_return_session=dict(version=2, phase='observing',
++        view_index=1, max_observations=1),
++        _observe_return_phase='observing_contact',
++        _observe_return_diagnostic_observation_only=False)
++    assert ObserveReturnRemoteMixin._observe_return_prepare_supplement(n, None, 'failure') is False
+--- candidate/test_bilateral_unresolved_observation.py
++++ candidate_one_view/test_bilateral_unresolved_observation.py
+@@ -42,7 +42,7 @@
+ 
+ def bind(gaps, binding, **kw):
+     options = dict(depth_uncertainty_m=.003, source_binding=binding,
+-        session_version=2, max_observations=3, completed_observations=0)
++        session_version=2, max_observations=1, completed_observations=0)
+     options.update(kw)
+     return bind_unresolved_first_side_exploration(gaps, **options)
+ 
+@@ -127,7 +127,7 @@
+     assert bind([g],b)==(g,)
+ 
+ 
+-@pytest.mark.parametrize('max_views,done,expected',[(1,0,False),(2,0,True),(3,0,True),
++@pytest.mark.parametrize('max_views,done,expected',[(1,0,True),(1,1,False),(2,0,True),(3,0,True),
+     (3,1,False),(3,2,False),(3,3,False)])
+ def test_initial_only_budget_requirement(max_views,done,expected):
+     g,b=synthetic(); out=bind([g],b,max_observations=max_views,completed_observations=done)[0]
+@@ -177,7 +177,7 @@
+     g,b=synthetic(); typed=bind([g],b)[0]
+     if fault=='measurement':typed['positive_measured_points']+=1
+     elif fault=='source_binding':typed[FIELD]['source_binding']['request_id']+=1
+-    elif fault=='budget':typed[FIELD]['observation_budget']['max_observations']=1
++    elif fault=='budget':typed[FIELD]['observation_budget']['max_observations']=2
+     elif fault=='noise':typed[FIELD]['depth_uncertainty_m']=.01
+     elif fault=='claim':typed[FIELD]['contact_or_motion_authorized']=True
+     else:typed[FIELD]['evidence_sha256']='0'*64

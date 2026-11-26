@@ -1,0 +1,143 @@
+{
+  "schema": 1,
+  "task": "SIM-VT-OBS-PILOT-02",
+  "version": "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290",
+  "primary_attempt": "physical_attempt_002",
+  "run_id": "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002",
+  "source_group_id": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+  "new_independent_sources": 0,
+  "formal_m0_m6": "HOLD",
+  "physical_runs": 1,
+  "physical_steps": 859,
+  "ctrl_writes": 859,
+  "formal_visual_frames": 26,
+  "qualified_anchors": 0,
+  "archived_initialization_attempts": {
+    "physical": [
+      0,
+      0
+    ],
+    "physical_attempt_002": [
+      859,
+      859
+    ]
+  },
+  "artifacts": [
+    {
+      "path": "reports/SIM-VT-OBS-PILOT-02_总报告.md",
+      "sha256": "d7a1ab862de69a04053583674bb9e961591866eb14259b5565c178d75d3ea830",
+      "bytes": 5412
+    },
+    {
+      "path": "configs/observation_pilot_policy.json",
+      "sha256": "b922a24c856c5b39caa7d23a4e75eec9373c11f9b4fa8d5bb54047d15ad7ed5a",
+      "bytes": 5429
+    },
+    {
+      "path": "configs/observation_vision.json",
+      "sha256": "616b5561150507ea28ad5480ab5836181e50a55d848deebb1f675c2c4d2ddcae",
+      "bytes": 6162
+    },
+    {
+      "path": "evidence/observed_start.json",
+      "sha256": "ebfd21f0bb9df641f6f8080820014ed422e071406f9585381ac15d101138290f",
+      "bytes": 6293
+    },
+    {
+      "path": "evidence/pilot01_failed_observation_result.json",
+      "sha256": "fd80563e612942989c3c193c3af04cfebd4994619730e5444f5c867430a2acc1",
+      "bytes": 18561
+    },
+    {
+      "path": "plans/native_admission.json",
+      "sha256": "dec302dd5d780239ab9057d6c965253cc42e0f3db2b0327da66d0b30a43deed2",
+      "bytes": 1745
+    },
+    {
+      "path": "plans/reference_trajectory.json",
+      "sha256": "a9ea47ddf345f25a30705c15283221d96a8434e398e85a6a27dc2e0324f3e99f",
+      "bytes": 543918
+    },
+    {
+      "path": "figure_manifest.json",
+      "sha256": "7745369782f9cba1949d34ce226952aa0c7ad3cbdc4cdd71b15260ffc672e78d",
+      "bytes": 25730
+    },
+    {
+      "path": "data_lineage.csv",
+      "sha256": "4a13c4d8c58016b92265b53af68baf4ca39206c6014c3341eb4d78f6f6ec2e41",
+      "bytes": 25428
+    },
+    {
+      "path": "results/acceptance.json",
+      "sha256": "1ae151eebfc268d70f0f7f3385aedf17fc9c8ec873cb47d544ea6cf0b7fbfc34",
+      "bytes": 1940
+    },
+    {
+      "path": "results/pilot02_archive_independent_readback.json",
+      "sha256": "9e6d1b86963536c8d53a22ec52cb4c9d578a974833c4b1e84f98b1907ffdcacc",
+      "bytes": 3007
+    },
+    {
+      "path": "results/offline_reconciliation.json",
+      "sha256": "f6a6d9bcf68604bf707db14a26f17446a61a2c6725d98d52f529a752ea71223b",
+      "bytes": 7035
+    },
+    {
+      "path": "raw/physical/observation_result.json",
+      "sha256": "08cbca40be200d419edbadea5ba4f67e64e59dd32eb0be2d411ecaa17f549093",
+      "bytes": 19298
+    },
+    {
+      "path": "raw/physical_attempt_002/combined_bootstrap.json",
+      "sha256": "c0b3fd72ce37d8db4edf2e59b9546bf7d44689f4566dd4d534734d984327630c",
+      "bytes": 6593
+    },
+    {
+      "path": "raw/physical_attempt_002/engine_numeric_binding.json",
+      "sha256": "b944fde1695dfeb0d47573e0c3a622d5971096692c9c9085c0e23c49210ce601",
+      "bytes": 982
+    },
+    {
+      "path": "raw/physical_attempt_002/same_process_preflight.json",
+      "sha256": "1ef796824b2a08b371e40efaaeb7c709e8632049e133e62ebfb5df38873d50fd",
+      "bytes": 9346
+    },
+    {
+      "path": "raw/physical_attempt_002/first_actual_reference_write.json",
+      "sha256": "8dcf342c94ba7b059bff5a7dac6a61ef63cf65b51a741d54147bdeaf49d37dae",
+      "bytes": 1212
+    },
+    {
+      "path": "raw/physical_attempt_002/observation_result.json",
+      "sha256": "ce1b18cc1cbf9bf30f06def6e5ddfd28a86ef3851715149c3dcf9d0587323746",
+      "bytes": 20641
+    },
+    {
+      "path": "raw/physical_attempt_002/trajectory.jsonl",
+      "sha256": "c5c7a3ce6e9a44459a7f9e1cbd86c80ab1ba36871076bf9c968f8c8b51ffc1d2",
+      "bytes": 8401060
+    },
+    {
+      "path": "raw/physical_attempt_002/vision/frames.jsonl",
+      "sha256": "5a3e6d3b4d358762d563d575858b0be8120dfee32b95671075ef45e9da2ce8b7",
+      "bytes": 82487
+    },
+    {
+      "path": "raw/physical_attempt_002/vision/detections.jsonl",
+      "sha256": "d449933ac149aed3fc2a396ccd4db6560afcf15d57b8dd6ed4d100a7da266f90",
+      "bytes": 17517
+    },
+    {
+      "path": "raw/physical_attempt_002/vision/tracking_q1.jsonl",
+      "sha256": "b27698eb033650a48fc3f9f4ff29ccbda0f656d4f7a70854634341dff522f290",
+      "bytes": 139424
+    },
+    {
+      "path": "raw/physical_attempt_002/isolation_result.json",
+      "sha256": "bb62143dc58a3f22b971e0d6a88586ea16aec03ed9097730f8454a88c71968b4",
+      "bytes": 1040
+    }
+  ],
+  "windows_handoff": "handoff/Windows_手动交接_SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290.zip"
+}

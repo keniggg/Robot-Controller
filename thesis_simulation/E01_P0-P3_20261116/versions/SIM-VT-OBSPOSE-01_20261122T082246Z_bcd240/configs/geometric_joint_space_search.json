@@ -1,0 +1,15 @@
+{
+  "stage": "finite original FK workspace search following rigid optical proposals; fixed observable gates unchanged",
+  "seed": 20261122,
+  "source_joint_vectors": "original model named six Joint ranges; nominal arm, late six arm coordinates; previous 96 solved FK residual configurations, joint proposals only",
+  "max_draws": 65536,
+  "draws": [
+    "16384 uniform original joint range",
+    "49152 bounded normal perturbations of residual configurations (sigma 0.20, 0.45 and 0.85 rad)"
+  ],
+  "initial_optical_filters": "support upper side (>0.005 m over target), range 0.14--0.65 m, center camera depth>0.09 m, target horizontal projection within sensor, center elevation slope 0.16..1.22; ranked by target vertical footprint and range compensation",
+  "max_root_seed": 1400,
+  "root_search": "first roots on J5 then J6 then J4 with +/-0.10,0.24,0.48 rad, preregistered 22.1% and 23.9%; cap 3500 solved A, retain noncontact A; near-image-plane B via split rotation and view, per-angle exact Euclidean/axial interval; B IK seeded by A; first feasible pair recorded; reject shape scale/horizontal slip",
+  "no_image_uses": true,
+  "physics_scope": "static FK/forward only; registered finite search, no global nonexistence conclusion"
+}

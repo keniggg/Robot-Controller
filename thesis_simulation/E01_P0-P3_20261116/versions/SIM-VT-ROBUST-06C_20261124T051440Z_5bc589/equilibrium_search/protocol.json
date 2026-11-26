@@ -1,0 +1,14 @@
+{
+  "task": "06C",
+  "time_basis": "new private static initial state t=0",
+  "selection_order": [
+    "keep six arm coordinates at previous geometric center",
+    "use symmetric single finger command; preserve physical mimic as finite impedance",
+    "consider unchanged finger reference then two interior alternatives at 10 or 100 micrometres inward from the old per-side command edge; choose smallest tested strictly interior reference",
+    "compensate arm gravitational torque through position reference only",
+    "preserve all 247 times and Joint1 reference bitwise"
+  ],
+  "point_evaluation": "static native generalized force and qacc residual reported per axis; no dynamic stop criterion",
+  "joint_box": "anchor at selected q, use original complete closed mechanical position rectangle by preserving exact old lower/upper coordinate bounds, recompute all 85 separators from new anchor; diagnostic ±2 mrad rectangle remains separately identified",
+  "forward_allowed": "stateless verification on fresh isolated MjData; no step, dispatch, ROS or rendered output"
+}

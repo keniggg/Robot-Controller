@@ -1,0 +1,8 @@
+{
+  "stage": "terminal_set",
+  "manifest_pin": "0be6126d0f6347f5476994ff03ae56657a40de08cde809eba6018087321f647f",
+  "start_utc": "2026-11-25T05:09:46.936885+00:00",
+  "fixture": true,
+  "motion_permission": false,
+  "real_model_calls": 0
+}

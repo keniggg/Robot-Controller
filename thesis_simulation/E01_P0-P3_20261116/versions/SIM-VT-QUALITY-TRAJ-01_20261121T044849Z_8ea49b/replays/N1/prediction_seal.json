@@ -1,0 +1,84 @@
+{
+  "status": "PASS",
+  "scenario": "N1",
+  "rollout_id": "SIM-VT-QUALITY-TRAJ-01_20261121T044849Z_8ea49b_N1",
+  "trajectory_family_id": "FULL_FOV_NORMAL",
+  "initialization_group_id": "D0_carton_settled_state_228",
+  "parent_snapshot_id": "ebfd21f0bb9df641f6f8080820014ed422e071406f9585381ac15d101138290f",
+  "physical_source_group_id": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+  "object_instance_id": "CARTON_REAL_001_FROZEN_PROXY",
+  "visual_frames": 55,
+  "raw_run_frame_rows": 55,
+  "terminal_exposures_excluded": [],
+  "ordered_online_sources": {
+    "frames.jsonl": {
+      "path": "runs/N1/vision/frames.jsonl",
+      "sha256": "0b35190910ebf65ac245c43252b5dbbe7cbbfa5f5b1f07cc0e7bcf3cd0e0d8b9"
+    },
+    "detections.jsonl": {
+      "path": "runs/N1/vision/detections.jsonl",
+      "sha256": "d94d6533d9b1dbd35444da857f2801382e0a00a15d9e94b644538f400ff21255"
+    },
+    "tracking_q1.jsonl": {
+      "path": "runs/N1/vision/tracking_q1.jsonl",
+      "sha256": "2382d862cbb8624d96b59a42db08259bcfcbd4d239111ccf3f14430ea70e4a62"
+    }
+  },
+  "protocol": {
+    "path": "configs/N1.json",
+    "sha256": "4fd51517bcd3717c3b55e678d5fec97bd131374fd732386f5e6be0d1bbcb5994"
+  },
+  "preregistration": {
+    "path": "configs/experiment_protocol.json",
+    "sha256": "cfa5b2f39356f77d0ab74e8d2cd093a7641fec3ebedd41039ed8175ce9a5936b"
+  },
+  "installed_algorithm_sha256": {
+    "tracker": "f57719e8f9b782c87c7e231afca55f5b72813ec9d6280cd4033471300decfed9",
+    "tracker_config": "ab72b880c00823fed7ff140cdac627da4620d8b8cf1c40ffe4bc41174feaecf0",
+    "quality": "bd01c95b45c6e5dbbcea9b13107f43e614e33f178cc9f70dc366f63956c6d433",
+    "quality_config": "6db34c40b6d1e652c37dd4a863ee57f04b028a17e43cc3933f14fcb5cd78b4a5"
+  },
+  "native_exact_reconciliation": true,
+  "native_differences": [],
+  "branches": {
+    "native": {
+      "candidates": {
+        "path": "replays/N1/branches/native/candidate_rows.jsonl",
+        "sha256": "4f72eac65c8832d1ce6099e05b5fcb4b83ba31d5a93f7434e16e9c7e24aa8191"
+      },
+      "deliveries": {
+        "path": "replays/N1/branches/native/delivery_rows.jsonl",
+        "sha256": "4b4cc122acbb1800df8e93559ffedfae6fa124936fed959e3728100d968266a1"
+      },
+      "frame_count": 55,
+      "tracker_rows": 110,
+      "first_anchor_source_step": 228,
+      "raw_delivery_schedule_preserved": true,
+      "admitted_anchors": 19,
+      "masked_scheduled_messages": 0,
+      "replay_wall_s": 5.015676555
+    },
+    "assumed_detector_delivery_gap": {
+      "candidates": {
+        "path": "replays/N1/branches/assumed_detector_delivery_gap/candidate_rows.jsonl",
+        "sha256": "97cc083af6a666cfd4c120c606913c1db45f5195bd9082e057f9956a3d18a89f"
+      },
+      "deliveries": {
+        "path": "replays/N1/branches/assumed_detector_delivery_gap/delivery_rows.jsonl",
+        "sha256": "a5c2d4fda01962772800cf8ce12d471f7d76b61eadacf23755bf1286c2666e9a"
+      },
+      "frame_count": 55,
+      "tracker_rows": 110,
+      "first_anchor_source_step": 228,
+      "raw_delivery_schedule_preserved": false,
+      "admitted_anchors": 14,
+      "masked_scheduled_messages": 5,
+      "replay_wall_s": 4.98465775
+    }
+  },
+  "start_source_step": 861,
+  "end_source_step_exclusive": 1361,
+  "supervision_loaded": false,
+  "replays_used_new_yolo": 0,
+  "new_mj_steps": 0
+}

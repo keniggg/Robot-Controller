@@ -1,0 +1,1070 @@
+{
+  "TF_authority_evidence": [
+    {
+      "frame_id": "Grasp_base",
+      "md5sum": "b5764a33bfeb3588febc2682852579b0",
+      "publisher_callerid": "/robot_state_publisher",
+      "received_ros_ns": 1792807306251025915,
+      "seq": 0,
+      "serialized": "tf_static_000.rosmsg",
+      "stamp": {
+        "nsecs": 250553306,
+        "secs": 1792807306
+      },
+      "stamp_ns": 1792807306250553306,
+      "topic": "/tf_static",
+      "type": "geometry_msgs/TransformStamped"
+    },
+    {
+      "frame_id": "Link6",
+      "md5sum": "b5764a33bfeb3588febc2682852579b0",
+      "publisher_callerid": "/robot_state_publisher",
+      "received_ros_ns": 1792807306251025915,
+      "seq": 0,
+      "serialized": "tf_static_001.rosmsg",
+      "stamp": {
+        "nsecs": 250564705,
+        "secs": 1792807306
+      },
+      "stamp_ns": 1792807306250564705,
+      "topic": "/tf_static",
+      "type": "geometry_msgs/TransformStamped"
+    },
+    {
+      "frame_id": "tool0",
+      "md5sum": "b5764a33bfeb3588febc2682852579b0",
+      "publisher_callerid": "/handeye_transform",
+      "received_ros_ns": 1792807306828859090,
+      "seq": 0,
+      "serialized": "tf_static_002.rosmsg",
+      "stamp": {
+        "nsecs": 758543968,
+        "secs": 1792807306
+      },
+      "stamp_ns": 1792807306758543968,
+      "topic": "/tf_static",
+      "type": "geometry_msgs/TransformStamped"
+    },
+    {
+      "md5sum": "94810edda583a504dfda3829e70d7eec",
+      "publisher_callerid": "/robot_state_publisher",
+      "received_monotonic_sec": 4823.572730408,
+      "received_ros_ns": 1792807897460640192,
+      "serialized": "tf_dynamic_000.rosmsg",
+      "topic": "/tf",
+      "type": "tf2_msgs/TFMessage"
+    },
+    {
+      "md5sum": "94810edda583a504dfda3829e70d7eec",
+      "publisher_callerid": "/robot_state_publisher",
+      "received_monotonic_sec": 4823.67238505,
+      "received_ros_ns": 1792807897560295820,
+      "serialized": "tf_dynamic_001.rosmsg",
+      "topic": "/tf",
+      "type": "tf2_msgs/TFMessage"
+    },
+    {
+      "md5sum": "94810edda583a504dfda3829e70d7eec",
+      "publisher_callerid": "/robot_state_publisher",
+      "received_monotonic_sec": 4823.774846093,
+      "received_ros_ns": 1792807897662756443,
+      "serialized": "tf_dynamic_002.rosmsg",
+      "topic": "/tf",
+      "type": "tf2_msgs/TFMessage"
+    },
+    {
+      "md5sum": "94810edda583a504dfda3829e70d7eec",
+      "publisher_callerid": "/robot_state_publisher",
+      "received_monotonic_sec": 4823.872477634,
+      "received_ros_ns": 1792807897760389804,
+      "serialized": "tf_dynamic_003.rosmsg",
+      "topic": "/tf",
+      "type": "tf2_msgs/TFMessage"
+    }
+  ],
+  "T_base_from_ROS_header": {
+    "depth": {
+      "T_target_from_source": [
+        [
+          -0.13124883400398213,
+          0.946081024871075,
+          -0.29614935075311494,
+          -0.06507712009782204
+        ],
+        [
+          -0.47951803576939034,
+          -0.32204774750315046,
+          -0.8163012322053746,
+          -0.24124396428431805
+        ],
+        [
+          -0.8676613377029433,
+          0.0348703700445446,
+          0.49593130607826685,
+          0.21730467604729709
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "available": true,
+      "direction": "p_target = T_target_from_source @ p_source",
+      "lookup": "requested image time; interpolation allowed; no latest fallback",
+      "requested_stamp_ns": 1792807897584093093,
+      "returned_stamp_ns": 1792807897584093094,
+      "source_frame": "camera_link",
+      "target_frame": "base_link",
+      "transform": {
+        "child_frame_id": "camera_link",
+        "header": {
+          "frame_id": "base_link",
+          "seq": 0,
+          "stamp": {}
+        },
+        "transform": {
+          "rotation": {
+            "w": -0.5105474328040284,
+            "x": -0.4167935962262682,
+            "y": -0.2798525417173146,
+            "z": 0.6980737582063591
+          },
+          "translation": {
+            "x": -0.06507712009782204,
+            "y": -0.24124396428431805,
+            "z": 0.21730467604729709
+          }
+        }
+      },
+      "translation_unit": "m"
+    },
+    "rgb": {
+      "T_target_from_source": [
+        [
+          -0.13124883400398213,
+          0.946081024871075,
+          -0.29614935075311494,
+          -0.06507712009782204
+        ],
+        [
+          -0.47951803576939034,
+          -0.32204774750315046,
+          -0.8163012322053746,
+          -0.24124396428431805
+        ],
+        [
+          -0.8676613377029433,
+          0.0348703700445446,
+          0.49593130607826685,
+          0.21730467604729709
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "available": true,
+      "direction": "p_target = T_target_from_source @ p_source",
+      "lookup": "requested image time; interpolation allowed; no latest fallback",
+      "requested_stamp_ns": 1792807897584093093,
+      "returned_stamp_ns": 1792807897584093094,
+      "source_frame": "camera_link",
+      "target_frame": "base_link",
+      "transform": {
+        "child_frame_id": "camera_link",
+        "header": {
+          "frame_id": "base_link",
+          "seq": 0,
+          "stamp": {}
+        },
+        "transform": {
+          "rotation": {
+            "w": -0.5105474328040284,
+            "x": -0.4167935962262682,
+            "y": -0.2798525417173146,
+            "z": 0.6980737582063591
+          },
+          "translation": {
+            "x": -0.06507712009782204,
+            "y": -0.24124396428431805,
+            "z": 0.21730467604729709
+          }
+        }
+      },
+      "translation_unit": "m"
+    }
+  },
+  "T_base_from_color_optical": {
+    "depth": {
+      "T_base_from_optical": [
+        [
+          -0.946081024871075,
+          0.29614935075311494,
+          -0.13124883400398213,
+          -0.06507712009782204
+        ],
+        [
+          0.32204774750315046,
+          0.8163012322053746,
+          -0.47951803576939034,
+          -0.24124396428431805
+        ],
+        [
+          -0.0348703700445446,
+          -0.49593130607826685,
+          -0.8676613377029433,
+          0.21730467604729709
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "available": true,
+      "axes": "x right, y down, z forward",
+      "construction": "recorded image-time TF composed with documented fixed axes; no fitted transform",
+      "declared_convention": "ros_camera_link",
+      "direction": "p_base = T_base_from_color_optical @ p_color_optical",
+      "image_stamp_ns": 1792807897584093093
+    },
+    "rgb": {
+      "T_base_from_optical": [
+        [
+          -0.946081024871075,
+          0.29614935075311494,
+          -0.13124883400398213,
+          -0.06507712009782204
+        ],
+        [
+          0.32204774750315046,
+          0.8163012322053746,
+          -0.47951803576939034,
+          -0.24124396428431805
+        ],
+        [
+          -0.0348703700445446,
+          -0.49593130607826685,
+          -0.8676613377029433,
+          0.21730467604729709
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "available": true,
+      "axes": "x right, y down, z forward",
+      "construction": "recorded image-time TF composed with documented fixed axes; no fitted transform",
+      "declared_convention": "ros_camera_link",
+      "direction": "p_base = T_base_from_color_optical @ p_color_optical",
+      "image_stamp_ns": 1792807897584093093
+    }
+  },
+  "acquisition_issues": [],
+  "calibration": {
+    "error": null,
+    "path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/.runtime/candidate_models/expanded_metric_20260929/d405_expanded_metric_candidate_eye_on_hand.yaml",
+    "sha256": "637701accca5eb5042075c213c5e00e9b189d3cd7788d916c8c06bf89f7b1a0c",
+    "validation_status": "not_independently_verified"
+  },
+  "camera_info_messages": {
+    "depth_info": null,
+    "rgb_info": null
+  },
+  "depth_processed": {
+    "array": "depth_processed.npy",
+    "data_sha256": "9534f777ed68f8d01cb786669504b9c7a7d6ba29abd86a924db427ff9c86a7c4",
+    "dtype": "<u2",
+    "encoding": "16UC1",
+    "frame_id": "camera_link",
+    "height": 489,
+    "is_bigendian": 0,
+    "md5sum": "060021388200f6f0f447d0fcd9c64743",
+    "publisher_callerid": "/supervisor_camera",
+    "received_monotonic_sec": 4823.700490561,
+    "received_ros_ns": 1792807897588407754,
+    "seq": 33481,
+    "serialized": "depth_processed.rosmsg",
+    "shape": [
+      489,
+      653
+    ],
+    "stamp": {
+      "nsecs": 584093093,
+      "secs": 1792807897
+    },
+    "stamp_ns": 1792807897584093093,
+    "step": 1306,
+    "topic": "/supervisor/camera/depth/image_raw",
+    "type": "sensor_msgs/Image",
+    "width": 653
+  },
+  "depth_source": {
+    "array": "depth_processed.npy",
+    "before_hole_filling_depth": "depth_rectified_unfiltered.npy",
+    "before_temporal_depth": "depth_rectified_unfiltered.npy",
+    "kind": "SDK_native_and_unfiltered_with_processed_comparison",
+    "native_sdk_depth_available": true,
+    "processed_depth_kind": "processed_live_ROS_output",
+    "raw_sensor_depth_array": "depth_native.npy",
+    "raw_sensor_depth_available": true
+  },
+  "geometry": {
+    "K": [
+      [
+        395.7682800292969,
+        0,
+        324.9961242675781
+      ],
+      [
+        0,
+        395.6027526855469,
+        250.833984375
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "alignment": {
+      "enabled": true,
+      "target_stream": "color"
+    },
+    "alignment_confirmed_from_runtime_profile": true,
+    "before_after_stable": true,
+    "bound_to_saved_images": true,
+    "conversion": "depth_m = saved_value * depth_scale_m_per_unit",
+    "depth_filters": {
+      "applied": [
+        {
+          "name": "spatial",
+          "options": {
+            "filter_magnitude": 2,
+            "filter_smooth_alpha": 0.5,
+            "filter_smooth_delta": 20.0
+          }
+        }
+      ],
+      "range_m": [
+        0.03,
+        2.0
+      ],
+      "requested": {
+        "depth_max_m": 2.0,
+        "depth_min_m": 0.03,
+        "hole_filling_enabled": false,
+        "spatial_enabled": true,
+        "spatial_magnitude": 2,
+        "spatial_smooth_alpha": 0.5,
+        "spatial_smooth_delta": 20,
+        "temporal_enabled": false
+      }
+    },
+    "depth_scale_confirmed": true,
+    "depth_scale_m_per_unit": 9.999999747378752e-05,
+    "depth_scale_source": "sdk_depth_sensor",
+    "geometry_activation_stamp_ns": "1792805369084707498",
+    "intrinsics": {
+      "coeffs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cx": 324.9961242675781,
+      "cy": 250.833984375,
+      "fx": 395.7682800292969,
+      "fy": 395.6027526855469,
+      "height": 489,
+      "model": "none",
+      "width": 653
+    },
+    "publication_clock": {
+      "async_enabled": true,
+      "exposure_clock_calibrated": false,
+      "image_header_clock": "host_read_completion",
+      "max_host_read_to_publication_start_sec": 0.15,
+      "max_pending_pairs": 1,
+      "temporal_status_is_diagnostic_only": true,
+      "temporal_status_max_update_hz": 2.0
+    },
+    "rectification": {
+      "canvas_translation_px": [
+        7,
+        6
+      ],
+      "center_quantization_max_abs_xy_px": [
+        0.4999985248068697,
+        0.4999945195095279
+      ],
+      "current_depth_holes_filled": false,
+      "depth_forward_map_sha256": "ed2b5ec50a22127fe1b6cf1657164b039a460a8c0201595ec9a77f238587c87a",
+      "depth_interpolation": false,
+      "depth_mapping": "forward_nearest_cell; complete_injective_source_map; no_fill",
+      "digest": "fd96e1430e24b16dc1a609e530074db9e128b2b5cf4515f069c4c4fd01e7ea29",
+      "enabled": true,
+      "mapped_source_pixel_count": 307200,
+      "original_depth_units_preserved": true,
+      "output_intrinsics": {
+        "coeffs": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cx": 324.9961242675781,
+        "cy": 250.833984375,
+        "fx": 395.7682800292969,
+        "fy": 395.6027526855469,
+        "height": 489,
+        "model": "none",
+        "width": 653
+      },
+      "physical_camera_axes_changed": false,
+      "proof": "sdk_brown_10_iterations_float32_outward_intervals_v1",
+      "rgb_inverse_map_sha256": "476645a52f56093ab0d3aa2ce0b9191fbe72ac05496c39c4fc8c91c8cdbbb045",
+      "rgb_mapping": "ideal_ray_to_sdk_pixel; linear_resampling; unobserved_padding_zero",
+      "rgb_valid_mask_sha256": "0248eb3205b79a4700e98b9326f3d6e52f8073b65f211edaf769e1c873ea57af",
+      "rgb_valid_mask_zlib_base64": "eNrt1zFOAmEUhdFJKCxdAkthaYRYULIEt6KxoGQLGAvbITSSEMeWgsb4UUjO6+dmbv7zJvMPQzyz6er8MmV58dR8iuerDpy2deD3ok485KU3deB5WSd+5KVhhBFGGGGEEUYYYYQRRhhh7OYzT8wxnvJX3OUbmGM85qWf8w2EEUYYYYQRRv+MLjAuMDDCCCOMMMIII4wwwggjjDDCCCOMMMIII4wwwggjjDDeF8b3vPRjjjEv/ZZjzDdwzM9lnWNcwAgjjDDCCCOMMMIII4wwwggjjDDCCCOMMMIII4wwwggjjDDCCCOMMMIII4wwwggjjDDCCCOMMMIII4wwwggjjDDCCCOMMMIII4wwwggjjDDCCCOMMP4TjK/5ueQYxxzjU34uOcZ9jvEh/0jACCOMMMIII4wwwggjjDDCCOOfMOal93npWY4x38CXHGO+gWO+gSsYYYQRRhhhhBFGGGGE8dYYx+EW8wMRvZG5",
+      "schema": "rgbd_sdk_pair_rectification_v1",
+      "sdk_version": "2.56.5",
+      "source_cell_extra_margin_px": [
+        0.6127971931348385,
+        0.6002286716539241
+      ],
+      "source_intrinsics": {
+        "coeffs": [
+          -0.05372992530465126,
+          0.05834611505270004,
+          0.002122000325471163,
+          0.0007625872385688126,
+          -0.019704923033714294
+        ],
+        "cx": 317.9961242675781,
+        "cy": 244.833984375,
+        "fx": 395.7682800292969,
+        "fy": 395.6027526855469,
+        "height": 480,
+        "model": "inverse_brown_conrady",
+        "width": 640
+      },
+      "source_pixel_count": 307200,
+      "unique_destination_pixel_count": 307200,
+      "unobserved_rgb_pixel_count": 3641
+    },
+    "rgb_and_depth_share_reported_intrinsics": true,
+    "source": "/camera/runtime_profile (parameter snapshot; not a CameraInfo message)",
+    "stationary_temporal_snapshot": {
+      "active": false,
+      "alignment_proven": true,
+      "alpha": 0.4,
+      "delta_depth_units": 100,
+      "enabled": true,
+      "evidence_max_age_sec": 0.25,
+      "filtered_fraction": 0.0,
+      "filtered_pixel_count": 0,
+      "fully_active": false,
+      "history_warming_up": false,
+      "owner_schema": "fixed_center_02_08_01_09_then_four_quadrants_v1",
+      "persistence": 0,
+      "regional_enabled": true,
+      "regional_output_active": false,
+      "regions": [],
+      "scope": "unknown_only; independently qualified regional ownership; legacy full-frame gate not claimed",
+      "stationary_window_sec": 0.35,
+      "visual_max_motion_full_resolution_px": 0.25,
+      "visual_stationarity_required": true,
+      "visual_window_sec": 0.35,
+      "whole_frame_stationarity_qualified": false
+    },
+    "upstream_note": "Exact received depth values. Upstream alignment, filtering, clipping and rectification cannot be undone. This is not unprocessed sensor-native depth."
+  },
+  "geometry_input": {
+    "array": "depth_rectified_unfiltered.npy",
+    "kind": "aligned_rectified_before_host_filters_and_clip",
+    "native_source": "depth_native.npy",
+    "scale_conversion": "saved integer array unchanged; convert to meters once for analysis",
+    "temporal_history_used": false,
+    "valid_mask": "valid_depth_rectified_unfiltered.npy"
+  },
+  "geometry_reference": "depth message time; RGB time/TF recorded separately",
+  "geometry_reference_stamp_ns": 1792807897584093093,
+  "joint_feedback": {
+    "actual_feedback_source_confirmed": true,
+    "frame_id": "sdk_measured",
+    "md5sum": "3066dcd76a6cfaef579bd0f34173e9fd",
+    "publisher_callerid": "/alicia_d_driver_node",
+    "received_monotonic_sec": 4823.670606049,
+    "received_ros_ns": 1792807897558522701,
+    "seq": 5917,
+    "serialized": "joint_feedback.rosmsg",
+    "signed_offset_from_depth_ns": -26080975,
+    "signed_offset_from_rgb_ns": -26080975,
+    "stamp": {
+      "nsecs": 558012118,
+      "secs": 1792807897
+    },
+    "stamp_ns": 1792807897558012118,
+    "topic": "/alicia_d/accepted_joint_states",
+    "type": "sensor_msgs/JointState",
+    "values": {
+      "effort": [],
+      "header": {
+        "frame_id": "sdk_measured",
+        "seq": 5917,
+        "stamp": {
+          "nsecs": 558012118,
+          "secs": 1792807897
+        }
+      },
+      "name": [
+        "Joint1",
+        "Joint2",
+        "Joint3",
+        "Joint4",
+        "Joint5",
+        "Joint6",
+        "right_finger"
+      ],
+      "position": [
+        -1.8607186957052828,
+        0.3390097541227267,
+        -0.11351457830353745,
+        -0.010737865515199488,
+        -0.3712233506683252,
+        -0.006135923151542565,
+        0.04980000000000001
+      ],
+      "velocity": []
+    }
+  },
+  "masks": {
+    "rgb_observed.npy": "published rectification RGB sensor-observability bitmap; NOT semantic/object mask",
+    "valid_depth.npy": "finite AND positive depth in received processed output; NOT object truth, NOT pre-filter validity",
+    "valid_depth_native.npy": "positive finite numerical depth only; not object truth or accuracy certification",
+    "valid_depth_rectified_unfiltered.npy": "positive finite numerical depth only; not object truth or accuracy certification"
+  },
+  "processing_signature": "dc836cde810e1586138bb415ef8cabfb195f9489b13fffd09a51f88a99cf0023",
+  "registration_verified": false,
+  "rgb": {
+    "array": "rgb.npy",
+    "data_sha256": "64eb9351fc33cfd7e081b906b9a33b6f69c2e819bffe3e3898ad25b9bd3cdde6",
+    "dtype": "|u1",
+    "encoding": "bgr8",
+    "frame_id": "camera_link",
+    "height": 489,
+    "is_bigendian": 0,
+    "md5sum": "060021388200f6f0f447d0fcd9c64743",
+    "png": "rgb.png (standard RGB PNG; npy retains original channel order)",
+    "publisher_callerid": "/supervisor_camera",
+    "received_monotonic_sec": 4823.702573862,
+    "received_ros_ns": 1792807897590492486,
+    "seq": 33483,
+    "serialized": "rgb.rosmsg",
+    "shape": [
+      489,
+      653,
+      3
+    ],
+    "stamp": {
+      "nsecs": 584093093,
+      "secs": 1792807897
+    },
+    "stamp_ns": 1792807897584093093,
+    "step": 1959,
+    "topic": "/supervisor/camera/color/image_raw",
+    "type": "sensor_msgs/Image",
+    "width": 653
+  },
+  "robot_description_sha256": "7812d6b69e854ed9f37b4e3cbd813ecd53dab3504065b2d04d287abc6fd852e0",
+  "separate_camera_models": {
+    "RGB_output_intrinsics": {
+      "coeffs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cx": 324.9961242675781,
+      "cy": 250.833984375,
+      "fx": 395.7682800292969,
+      "fy": 395.6027526855469,
+      "height": 489,
+      "model": "none",
+      "width": 653
+    },
+    "SDK_extrinsic_direction": "p_color_optical = R_column_major @ p_native_depth_optical + translation_m",
+    "SDK_native_depth_to_color_extrinsics": {
+      "rotation_column_major": [
+        0.9999755024909973,
+        -0.0032465485855937004,
+        -0.006196357309818268,
+        0.0032532282639294863,
+        0.999994158744812,
+        0.0010682024294510484,
+        0.006192853208631277,
+        -0.0010883343638852239,
+        0.9999802112579346
+      ],
+      "translation_m": [
+        -5.0697817641776055e-05,
+        2.1683623344870284e-05,
+        9.552900883136317e-05
+      ]
+    },
+    "aligned_output_uses_color_optical_axes": true,
+    "depth_output_intrinsics": {
+      "coeffs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cx": 324.9961242675781,
+      "cy": 250.833984375,
+      "fx": 395.7682800292969,
+      "fy": 395.6027526855469,
+      "height": 489,
+      "model": "none",
+      "width": 653
+    },
+    "native_RGB_intrinsics": {
+      "coeffs": [
+        -0.05372992530465126,
+        0.05834611505270004,
+        0.002122000325471163,
+        0.0007625872385688126,
+        -0.019704923033714294
+      ],
+      "cx": 317.9961242675781,
+      "cy": 244.833984375,
+      "fx": 395.7682800292969,
+      "fy": 395.6027526855469,
+      "height": 480,
+      "model": "inverse_brown_conrady",
+      "width": 640
+    },
+    "native_depth_intrinsics": {
+      "coeffs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cx": 321.01190185546875,
+      "cy": 245.62918090820312,
+      "fx": 389.4533996582031,
+      "fy": 389.4533996582031,
+      "height": 480,
+      "model": "brown_conrady",
+      "width": 640
+    }
+  },
+  "source_stamp_age_at_receive_ns": {
+    "depth": 4314661,
+    "rgb": 6399393
+  },
+  "synchronization": {
+    "exact_stamp_matched_device_diagnostic": {
+      "evidence": {
+        "available": true,
+        "failed_stage": null,
+        "host_wait": {
+          "elapsed_sec": 0.04646281900022586,
+          "enter": {
+            "monotonic_sec": 4823.629829032,
+            "thread_cpu_sec": 793.047401106,
+            "wall_time_sec": 1792807897.5177402
+          },
+          "exit": {
+            "monotonic_sec": 4823.676291851,
+            "thread_cpu_sec": 793.047548106,
+            "wall_time_sec": 1792807897.5642068
+          },
+          "thread_cpu_elapsed_sec": 0.0001469999999699212
+        },
+        "pair_timing": {
+          "accepted": true,
+          "max_skew_ms": 33.333333333333336,
+          "policy": "half_slowest_stream_period",
+          "reason": "within_nominal_pair_tolerance",
+          "skew_ms": 0.303955078125,
+          "stream_fps": {
+            "color": 15.0,
+            "depth": 15.0
+          },
+          "timestamp_domains": {
+            "color": "global_time",
+            "depth": "global_time"
+          }
+        },
+        "raw_frames": {
+          "color": {
+            "device_timestamp_ms": 1792807897555.28,
+            "frame_number": 37517,
+            "metadata_raw": {
+              "actual_fps": 14999,
+              "backend_timestamp": 1792807897555,
+              "frame_timestamp": 2297718070,
+              "time_of_arrival": 1792807897563
+            },
+            "present": true,
+            "stream_fps": 15.0,
+            "timestamp_domain": "timestamp_domain.global_time",
+            "unavailable": {
+              "frame_counter": "unsupported",
+              "sensor_timestamp": "unsupported"
+            }
+          },
+          "depth": {
+            "device_timestamp_ms": 1792807897554.976,
+            "frame_number": 37580,
+            "metadata_raw": {
+              "actual_fps": 14999,
+              "backend_timestamp": 1792807897555,
+              "frame_timestamp": 2297717766,
+              "time_of_arrival": 1792807897563
+            },
+            "present": true,
+            "stream_fps": 15.0,
+            "timestamp_domain": "timestamp_domain.global_time",
+            "unavailable": {
+              "frame_counter": "unsupported",
+              "sensor_timestamp": "unsupported"
+            }
+          }
+        },
+        "regional_stationary_evidence": {
+          "active": false,
+          "alpha": 0.4,
+          "changed_pixel_count": 0,
+          "coordinate_domain": "sdk_color_aligned_before_pair_rectification",
+          "current_zero_pixels_preserved": true,
+          "delta_depth_units": 100,
+          "enabled": true,
+          "filtered_fraction": 0.0,
+          "filtered_pixel_count": 0,
+          "fully_active": false,
+          "nested_center_shadow": {
+            "bounds_xyxy": [
+              224,
+              144,
+              416,
+              336
+            ],
+            "coordinate_domain": "sdk_color_aligned_before_pair_rectification",
+            "diagnostic_only": true,
+            "motion_authorized": false,
+            "pixels_changed": false,
+            "qualified": false,
+            "reason": "diagnostic_disabled",
+            "temporal_filter_created": false,
+            "used_for_depth_permission": false,
+            "visual": null
+          },
+          "owner_schema": "fixed_center_02_08_01_09_then_four_quadrants_v1",
+          "persistence": 0,
+          "reason": "encoder_or_mode_inactive",
+          "regions": [],
+          "whole_frame_stationarity_qualified": false
+        },
+        "result": "complete",
+        "schema": 2,
+        "sdk_color_alignment_applied": true,
+        "stages_sec": {
+          "align": 0.0031844009999986156,
+          "color_array": 1.900000006571645e-05,
+          "depth_array_and_clip": 0.00026049999996757833,
+          "depth_filter_0_spatial": 0.008922103999793762,
+          "extract_frames": 1.3900000340072438e-05,
+          "pair_rectification": 0.0023797009998816065,
+          "pair_timing": 1.740100015013013e-05,
+          "raw_frame_diagnostics": 9.819999922910938e-05,
+          "regional_stationary_depth": 0.0001235999998243642,
+          "stationary_evidence": 8.600000001024455e-06,
+          "wait_for_frames": 0.04651082000054885
+        },
+        "stationary_pair_filter_host_monotonic": 4823.689163157,
+        "total_sec": 0.06633422800041444
+      },
+      "exposure_clock_calibrated": false,
+      "frame_id": "camera_link",
+      "geometry_activation_stamp_ns": "1792805369084707498",
+      "geometry_generation": 2,
+      "image_header_clock": "host_read_completion",
+      "publication_outcome_unknown": true,
+      "read_completed_monotonic": 4823.69617666,
+      "source_stamp_ns": 1792807897584093093
+    },
+    "host_stamp_is_not_calibrated_exposure": true,
+    "rgb_depth_budget_sec": 0.03,
+    "source_skew_ns": 0
+  },
+  "upstream": {
+    "T_base_from_native_depth_optical": [
+      [
+        -0.9462060468264772,
+        0.2929296030157598,
+        -0.13742748718042455,
+        -0.0650352723345959
+      ],
+      [
+        0.3223609616108513,
+        0.8168319364853047,
+        -0.47840256096649836,
+        -0.24128839891651163
+      ],
+      [
+        -0.02788311105471815,
+        -0.49696868843923,
+        -0.8673203757770164,
+        0.2172128034837207
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "T_color_optical_from_native_depth_optical": [
+      [
+        0.9999755024909973,
+        0.0032532282639294863,
+        0.006192853208631277,
+        -5.0697817641776055e-05
+      ],
+      [
+        -0.0032465485855937004,
+        0.999994158744812,
+        -0.0010883343638852239,
+        2.1683623344870284e-05
+      ],
+      [
+        -0.006196357309818268,
+        0.0010682024294510484,
+        0.9999802112579346,
+        9.552900883136317e-05
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "capture_id": "8521a69517e3807a98a454f5e0fcf2b607d10b366bb6db3bc5399a82bfc379f8",
+    "complete": true,
+    "depth_scale_m_per_unit": 9.999999747378752e-05,
+    "depth_scale_source": "sdk_depth_sensor",
+    "device_frames": {
+      "color": {
+        "device_timestamp_ms": 1792807897555.28,
+        "frame_number": 37517,
+        "metadata_raw": {
+          "actual_fps": 14999,
+          "backend_timestamp": 1792807897555,
+          "frame_timestamp": 2297718070,
+          "time_of_arrival": 1792807897563
+        },
+        "present": true,
+        "stream_fps": 15.0,
+        "timestamp_domain": "timestamp_domain.global_time",
+        "unavailable": {
+          "frame_counter": "unsupported",
+          "sensor_timestamp": "unsupported"
+        }
+      },
+      "depth": {
+        "device_timestamp_ms": 1792807897554.976,
+        "frame_number": 37580,
+        "metadata_raw": {
+          "actual_fps": 14999,
+          "backend_timestamp": 1792807897555,
+          "frame_timestamp": 2297717766,
+          "time_of_arrival": 1792807897563
+        },
+        "present": true,
+        "stream_fps": 15.0,
+        "timestamp_domain": "timestamp_domain.global_time",
+        "unavailable": {
+          "frame_counter": "unsupported",
+          "sensor_timestamp": "unsupported"
+        }
+      }
+    },
+    "images": {
+      "color_native": {
+        "array": "color_native.npy",
+        "data_sha256": "f155e72bd771c2b66ffd49f3d833cd1aba479c074c3d75526d27c98ef7f59554",
+        "dtype": "|u1",
+        "encoding": "bgr8",
+        "frame_id": "camera_color_optical_frame",
+        "height": 480,
+        "is_bigendian": 0,
+        "md5sum": "060021388200f6f0f447d0fcd9c64743",
+        "publisher_callerid": "/supervisor_camera",
+        "received_monotonic_sec": 4823.709607265,
+        "received_ros_ns": 1792807897597522497,
+        "seq": 33346,
+        "serialized": "color_native.rosmsg",
+        "shape": [
+          480,
+          640,
+          3
+        ],
+        "stamp": {
+          "nsecs": 584093093,
+          "secs": 1792807897
+        },
+        "stamp_ns": 1792807897584093093,
+        "step": 1920,
+        "topic": "/supervisor/camera/diagnostic_upstream/color_native",
+        "type": "sensor_msgs/Image",
+        "width": 640
+      },
+      "depth_aligned_unfiltered": {
+        "array": "depth_aligned_unfiltered.npy",
+        "data_sha256": "a91674aa8caa192709fe038687f3080e9269f7c75ba15951b3356c9a446fcb3b",
+        "dtype": "<u2",
+        "encoding": "16UC1",
+        "frame_id": "camera_color_optical_frame",
+        "height": 480,
+        "is_bigendian": 0,
+        "md5sum": "060021388200f6f0f447d0fcd9c64743",
+        "publisher_callerid": "/supervisor_camera",
+        "received_monotonic_sec": 4823.704821664,
+        "received_ros_ns": 1792807897592739582,
+        "seq": 33346,
+        "serialized": "depth_aligned_unfiltered.rosmsg",
+        "shape": [
+          480,
+          640
+        ],
+        "stamp": {
+          "nsecs": 584093093,
+          "secs": 1792807897
+        },
+        "stamp_ns": 1792807897584093093,
+        "step": 1280,
+        "topic": "/supervisor/camera/diagnostic_upstream/depth_aligned_unfiltered",
+        "type": "sensor_msgs/Image",
+        "width": 640
+      },
+      "depth_native": {
+        "array": "depth_native.npy",
+        "data_sha256": "fcbb97be14d3ed5001602e96749b548246d0035c598b11b73d25a3b6911071e0",
+        "dtype": "<u2",
+        "encoding": "16UC1",
+        "frame_id": "camera_depth_optical_frame",
+        "height": 480,
+        "is_bigendian": 0,
+        "md5sum": "060021388200f6f0f447d0fcd9c64743",
+        "publisher_callerid": "/supervisor_camera",
+        "received_monotonic_sec": 4823.706343264,
+        "received_ros_ns": 1792807897594255208,
+        "seq": 33346,
+        "serialized": "depth_native.rosmsg",
+        "shape": [
+          480,
+          640
+        ],
+        "stamp": {
+          "nsecs": 584093093,
+          "secs": 1792807897
+        },
+        "stamp_ns": 1792807897584093093,
+        "step": 1280,
+        "topic": "/supervisor/camera/diagnostic_upstream/depth_native",
+        "type": "sensor_msgs/Image",
+        "width": 640
+      },
+      "depth_rectified_unfiltered": {
+        "array": "depth_rectified_unfiltered.npy",
+        "data_sha256": "d7cdb8d527d0171e8cd954c040ae298f75e77a4c4e1363890bcf251738dd2426",
+        "dtype": "<u2",
+        "encoding": "16UC1",
+        "frame_id": "camera_color_optical_frame",
+        "height": 489,
+        "is_bigendian": 0,
+        "md5sum": "060021388200f6f0f447d0fcd9c64743",
+        "publisher_callerid": "/supervisor_camera",
+        "received_monotonic_sec": 4823.707503365,
+        "received_ros_ns": 1792807897595415830,
+        "seq": 33346,
+        "serialized": "depth_rectified_unfiltered.rosmsg",
+        "shape": [
+          489,
+          653
+        ],
+        "stamp": {
+          "nsecs": 584093093,
+          "secs": 1792807897
+        },
+        "stamp_ns": 1792807897584093093,
+        "step": 1306,
+        "topic": "/supervisor/camera/diagnostic_upstream/depth_rectified_unfiltered",
+        "type": "sensor_msgs/Image",
+        "width": 653
+      }
+    },
+    "metadata_message": {
+      "md5sum": "992ce8a1687cec8c8bd883ec73ca41d1",
+      "publisher_callerid": "/supervisor_camera",
+      "received_monotonic_sec": 4823.705008364,
+      "received_ros_ns": 1792807897592921018,
+      "serialized": "upstream_metadata.rosmsg",
+      "topic": "/supervisor/camera/diagnostic_upstream/metadata",
+      "type": "std_msgs/String"
+    },
+    "native_RGB_intrinsics": {
+      "coeffs": [
+        -0.05372992530465126,
+        0.05834611505270004,
+        0.002122000325471163,
+        0.0007625872385688126,
+        -0.019704923033714294
+      ],
+      "cx": 317.9961242675781,
+      "cy": 244.833984375,
+      "fx": 395.7682800292969,
+      "fy": 395.6027526855469,
+      "height": 480,
+      "model": "inverse_brown_conrady",
+      "width": 640
+    },
+    "native_depth_intrinsics": {
+      "coeffs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cx": 321.01190185546875,
+      "cy": 245.62918090820312,
+      "fx": 389.4533996582031,
+      "fy": 389.4533996582031,
+      "height": 480,
+      "model": "brown_conrady",
+      "width": 640
+    },
+    "native_depth_transform_direction": "p_base = T_base_from_color_optical @ T_color_optical_from_native_depth_optical @ p_native_depth_optical",
+    "raw_definition": "unaltered SDK Z16 before host processing; device internal processing is not disabled",
+    "required": true
+  }
+}

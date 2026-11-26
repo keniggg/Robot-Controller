@@ -1,0 +1,26 @@
+{
+  "installed": true,
+  "no_new_privs": true,
+  "denied": [
+    "socket",
+    "socketpair",
+    "connect",
+    "bind",
+    "listen",
+    "accept",
+    "accept4",
+    "sendto",
+    "sendmsg",
+    "sendmmsg",
+    "setns",
+    "unshare",
+    "mount",
+    "umount2",
+    "ptrace",
+    "process_vm_writev",
+    "open_by_handle_at",
+    "bpf",
+    "io_uring_setup"
+  ],
+  "network_syscalls_permitted": false
+}

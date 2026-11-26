@@ -1,0 +1,21 @@
+{
+  "schema": "carton03_evaluation_pending_v1",
+  "state": "unavailable_pending_user_confirmed_GT",
+  "phase_B_started": false,
+  "GT_files": 0,
+  "metrics_file": null,
+  "model_weights_sha256": "8aa5ff5112ac9912471323feaba61d3ecc955b91959233d57ba6c41857853ef6",
+  "frozen_parameters": {
+    "conf": 0.5,
+    "iou": 0.45,
+    "device": "cpu",
+    "imgsz": 640,
+    "expected_task": "segment",
+    "require_instance_mask": true,
+    "target_class": "carton"
+  },
+  "historical_predictions": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/datasets/carton_predictions/real/predictions.json",
+  "historical_predictions_sha256": "23efc823435241423c8f4ce5df68cda31a4a68ab3590b12a8137ba594392f4dd",
+  "rule": "Only evaluate after 30 human annotation files and corresponding status records are completed and user confirms.",
+  "config": "evaluation_config.yaml"
+}

@@ -1,0 +1,30 @@
+{
+  "branches": 493,
+  "prefixes": 247,
+  "kinematic_subcases": 986,
+  "frozen_candidate": {
+    "selected": "B_policy_scaled",
+    "invariant": false,
+    "certificate": "a567eca649df90286c768d86c98ef942b550078c940668b45a8cac32fcef2d19",
+    "membership": "9ebd6dcbb8d4c5afa5cc8d9bd5351182e5522f52688e55babcdbee8ad1b82c11",
+    "source": "review of current bounded receipts and complete-set proof status"
+  },
+  "source_clock": "mathematical exact frozen binary64 states; sim times relative to freeze; branch columns are worst among offsets, conservative finite clearance is shared certificate not measured minimum",
+  "diagnostic_pass_branches": 493,
+  "diagnostic_pass_prefixes": 247,
+  "original_hold_end_in_candidate_branches": 493,
+  "original_entire_hold_in_candidate_branches": 493,
+  "finite_terminal_holds_branches": 493,
+  "finite_terminal_holds_prefixes": 247,
+  "branches_requiring_extension": 0,
+  "full_stop_hold_branches": 0,
+  "full_stop_hold_prefixes": 0,
+  "latest_diagnostic_s": 0.402,
+  "latest_terminal_hold_end_if_present_s": 0.402,
+  "latest_finite_entry_if_present_s": 0.064,
+  "qualified_physical_trials": 0,
+  "wall_worst_s": null,
+  "native_integrations": 0,
+  "actual_dynamic_stop_observed": false,
+  "included_feedback": "state graph; after old first HOLD completion the original lock remains latched; for an extra candidate-aligned HOLD interval directly verify all subsequent speed, freshness by source-step in the synchronous graph, original anchor drift and terminal-window span. An extended interval is a finite offline proof and does not create a second owner action."
+}

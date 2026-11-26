@@ -1,0 +1,51 @@
+{
+  "id": "selected_AB",
+  "ordered_pose_vectors": [
+    {
+      "id": "A",
+      "q": [
+        -1.0535128851883628,
+        -1.092452091494431,
+        1.5376550173898542,
+        0.9742667651825978,
+        -1.5536553392921906,
+        1.008675291701613
+      ],
+      "source": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-01_20261122T082246Z_bcd240/plans/geometric_selected_pair.json",
+      "source_sha256": "839e88044a0a47ceff240daf79c76b1dd69fffb72c793a68a0f0b131d7619ad9"
+    },
+    {
+      "id": "B",
+      "q": [
+        -1.055664737910354,
+        -1.0741756704718144,
+        1.5214158940282847,
+        0.9898262836337309,
+        -1.5628111617365952,
+        1.0113992810067594
+      ],
+      "source": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-01_20261122T082246Z_bcd240/plans/geometric_selected_pair.json",
+      "source_sha256": "839e88044a0a47ceff240daf79c76b1dd69fffb72c793a68a0f0b131d7619ad9"
+    }
+  ],
+  "start_q": [
+    -1.8258121106653962,
+    0.3390097541227267,
+    -0.11351457830353745,
+    -0.010737865515199488,
+    -0.3712233506683252,
+    -0.006135923151542565
+  ],
+  "native_config": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-FIXTURE-02_20261119T095348Z_f41a80/plans/native_stationary/native/native_configuration.json",
+  "source_kind": "fresh_zero_step_geometry_query_only",
+  "physics_steps": 0,
+  "formal": false,
+  "limits": {
+    "RRTConnect_budget_s": 5.0,
+    "velocity_scaling": 0.15,
+    "acceleration_scaling": 0.2,
+    "longest_valid_segment_fraction": 0.005,
+    "dense_joint_increment_rad": 0.005
+  },
+  "objective": "prospective native geometry check only"
+}

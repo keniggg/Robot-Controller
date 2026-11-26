@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "pilot": false,
+  "stage": "final",
+  "frozen_utc": "2026-11-18T08:37:08.101460+00:00",
+  "trial_seed_convention": "independent reserved deterministic initialization IDs; simulator and setpoints do not draw random numbers",
+  "physical_model_grade": "assumed",
+  "time_domain": "MuJoCo simulation time in seconds from independent step zero",
+  "near_simultaneous_max_s": 0.02,
+  "release_assessment": "after established bilateral, first return to zero side forces during release followed by positive force during reclose",
+  "step_limit_per_trial": 6000,
+  "simulation_dt_s": 0.002,
+  "regular_camera_nominal_hz": 15,
+  "protections": "frozen joint, collision, object motion, opening and pregrasp guards preserved",
+  "trials": [
+    {
+      "trial_id": "left_01",
+      "condition_id": "left_01",
+      "profile": "contact",
+      "rng_seed": 51901,
+      "object_offset_xyz_m": [
+        0.008,
+        0.0,
+        0.0
+      ],
+      "object_yaw_delta_deg": 0.0,
+      "approach_source_start_index": 7610,
+      "observe_steps": 235,
+      "pregrasp_dwell_steps": 292,
+      "hold_steps": 410,
+      "close_profile": "linear",
+      "close_speed_m_s": 0.017
+    },
+    {
+      "trial_id": "left_02",
+      "condition_id": "left_02",
+      "profile": "contact",
+      "rng_seed": 51902,
+      "object_offset_xyz_m": [
+        0.006,
+        0.0005,
+        0.0
+      ],
+      "object_yaw_delta_deg": 0.5,
+      "approach_source_start_index": 7730,
+      "observe_steps": 200,
+      "pregrasp_dwell_steps": 275,
+      "hold_steps": 410,
+      "close_profile": "linear",
+      "close_speed_m_s": 0.02
+    },
+    {
+      "trial_id": "right_01",
+      "condition_id": "right_01",
+      "profile": "contact",
+      "rng_seed": 51903,
+      "object_offset_xyz_m": [
+        -0.009,
+        0.0,
+        0.0
+      ],
+      "object_yaw_delta_deg": 0.0,
+      "approach_source_start_index": 7900,
+      "observe_steps": 206,
+      "pregrasp_dwell_steps": 235,
+      "hold_steps": 410,
+      "close_profile": "linear",
+      "close_speed_m_s": 0.017
+    },
+    {
+      "trial_id": "right_02",
+      "condition_id": "right_02",
+      "profile": "contact",
+      "rng_seed": 51904,
+      "object_offset_xyz_m": [
+        -0.007,
+        -0.0005,
+        0.0
+      ],
+      "object_yaw_delta_deg": -0.5,
+      "approach_source_start_index": 7650,
+      "observe_steps": 280,
+      "pregrasp_dwell_steps": 260,
+      "hold_steps": 410,
+      "close_profile": "linear",
+      "close_speed_m_s": 0.019
+    },
+    {
+      "trial_id": "near_01",
+      "condition_id": "near_01",
+      "profile": "contact",
+      "rng_seed": 51905,
+      "object_offset_xyz_m": [
+        -0.0018,
+        0.0,
+        0.0
+      ],
+      "object_yaw_delta_deg": 0.0,
+      "approach_source_start_index": 7750,
+      "observe_steps": 150,
+      "pregrasp_dwell_steps": 240,
+      "hold_steps": 410,
+      "close_profile": "frozen"
+    },
+    {
+      "trial_id": "loss_right_01",
+      "condition_id": "loss_right_01",
+      "profile": "contact",
+      "rng_seed": 51906,
+      "object_offset_xyz_m": [
+        -0.004,
+        0.0,
+        0.0
+      ],
+      "object_yaw_delta_deg": 0.0,
+      "approach_source_start_index": 7750,
+      "observe_steps": 150,
+      "pregrasp_dwell_steps": 240,
+      "hold_steps": 410,
+      "close_profile": "linear",
+      "close_speed_m_s": 0.031,
+      "release": {
+        "open_gap_m": 0.038,
+        "open_speed_m_s": 0.028,
+        "dwell_steps": 180,
+        "close_speed_m_s": 0.022,
+        "post_hold_steps": 410
+      }
+    },
+    {
+      "trial_id": "loss_left_01",
+      "condition_id": "loss_left_01",
+      "profile": "contact",
+      "rng_seed": 51907,
+      "object_offset_xyz_m": [
+        0.004,
+        0.0,
+        0.0
+      ],
+      "object_yaw_delta_deg": 0.0,
+      "approach_source_start_index": 7790,
+      "observe_steps": 260,
+      "pregrasp_dwell_steps": 340,
+      "hold_steps": 410,
+      "close_profile": "linear",
+      "close_speed_m_s": 0.026,
+      "release": {
+        "open_gap_m": 0.035,
+        "open_speed_m_s": 0.025,
+        "dwell_steps": 225,
+        "close_speed_m_s": 0.021,
+        "post_hold_steps": 410
+      }
+    }
+  ],
+  "pilot_inputs": [
+    {
+      "relative_path": "results/SIM_E02_B/p1_pilot_coverage.json",
+      "sha256": "a70ba3f5c80c1e3a19791ec99a62511b7996c058c2cb252e6baa14cad04b476d"
+    },
+    {
+      "relative_path": "results/SIM_E02_B/p1_refine_coverage.json",
+      "sha256": "6cb6655e3e27fbf18ba60a80d34d78d2c2a98cd39c3895e1daba00432cd16f45"
+    }
+  ],
+  "choice_rule": "Frozen after bounded guard-screened offsets. Retain pilot deterministic reproductions for the strongest established conditions, plus prespecified nearby independent offsets/speeds, a second release trajectory and two different reopen/reclose schedules. All pilot runs excluded from formal partitions."
+}

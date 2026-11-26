@@ -1,0 +1,25 @@
+{
+  "leg_source": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-02_20261123T031125Z_069836/candidate_paths/legs.json",
+    "sha256": "7e62af7d5c8b85da2f42b6ff0461b2e7285b9adadb09e984bc3deb13eea22d28"
+  },
+  "trajectory_identity": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-02_20261123T031125Z_069836/candidate_paths/B/trajectory.npz",
+    "sha256": "cd6873963546a6f20a8bc1ab1658e129e1de216ec6e506404a0891d24428c1fe"
+  },
+  "reference_times": [
+    4.166,
+    6.372
+  ],
+  "cell_center_budget": 75000,
+  "family": "B",
+  "goal_m": 0.003245505,
+  "limit_evidence": "shared A endpoint 3.345505 mm direct upper bound, minus 0.100000 mm targeted resolution",
+  "result": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-02_20261123T031125Z_069836/continuous_certificates/precision_B/signed_box/result.json",
+    "sha256": "ece3671a3bd6a2b3774c6360e758c03ccb3ba180277c3631870848febe99b8b3"
+  },
+  "whole_domain_positive": false,
+  "derived_lower_m": null,
+  "unresolved": 19200
+}

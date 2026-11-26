@@ -1,0 +1,8 @@
+{
+  "template": "0ffb47395d0e24c6c1dd20328e0312426fef2810f08f89a903bf44ed0cd29ff8",
+  "model": "c0e1b11447212d2443c447140ec3c2bb8055f7bbf515275c374e307430e30c81",
+  "frozen_generator": "d18e07774f646fb889aac2afff298b069ad90ded0bebacf7b757636fdcb70409",
+  "generated": "42a4cb90164b8e8681f7eabee59d9cda824887e3d6ca92675160cf90e6debee5",
+  "binary": "74bbb9cfdce8402b05c209d6b8416421a2d950fa04e48fc9a5597b5cd7b456d0",
+  "scope": "full correlated 24D real model A_R/32; constants outward; binary native model transfer separate"
+}

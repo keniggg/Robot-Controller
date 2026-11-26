@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "object": "r27 component object",
+  "scope": "simulation-derived abstract tactile only",
+  "physics_dt_s": 0.002,
+  "sample_every_steps": 5,
+  "rounds": 1,
+  "round_sim_sec": 8.0,
+  "max_wall_sec": 45.0,
+  "guards": "original unchanged instability, position, support, collision, watchdog",
+  "closure_model_sha256": "8bde742a3ac455140d1aa447b3d757b80fe2740b010fa316bb5083207275f940",
+  "motion_stage_sha256": "5ec7cd2b38e0fbbe0b4d4980488113282ff5d3af228b5031afef6d1527a109e2",
+  "initial_phase_steps": 400,
+  "closing_steps": 400,
+  "hold_source": "retain last guard-accepted actual ctrl for both fingers",
+  "evaluation": {
+    "gap_speed_m_s": 0.0001,
+    "side_speed_m_s": 0.0001,
+    "dwell_s": 0.05,
+    "stop_deadline_s": 1.0,
+    "hold_s": 1.0,
+    "definition": "predeclared engineering observation only; not hardware limits"
+  },
+  "trials": {
+    "G0": {
+      "trigger": "shadow",
+      "delay_steps": 0,
+      "drop_source_ticks": [],
+      "fault_stop": false
+    },
+    "G1": {
+      "trigger": "scheduled",
+      "request_step": 500,
+      "delay_steps": 0,
+      "drop_source_ticks": [],
+      "fault_stop": false,
+      "historical_first_contact_s": 1.390000000000001
+    },
+    "G2": {
+      "trigger": "advice",
+      "delay_steps": 0,
+      "drop_source_ticks": [],
+      "fault_stop": false
+    },
+    "G3": {
+      "trigger": "advice",
+      "delay_steps": 15,
+      "drop_source_ticks": [],
+      "fault_stop": true,
+      "assumed_condition": true
+    },
+    "G4": {
+      "trigger": "advice",
+      "delay_steps": 0,
+      "drop_source_ticks": [
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107
+      ],
+      "fault_stop": true,
+      "assumed_condition": true
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "scope": "synthetic_test",
+  "source_plan": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-CAL-UPDATE_20261118T095138Z_7eaf7a/templates/trial_plan.csv",
+  "source_plan_sha256": "2f629965a8e81efa939de5d784374f13fa0a6683e221c59418f3d749a19c9a4f",
+  "counts": {
+    "sdk_frame": 224,
+    "ui_frame": 224,
+    "reference": 214,
+    "phase": 35
+  },
+  "hardware_opened_by_recorder": false,
+  "host_monotonic_clock_per_trial": true,
+  "files": {
+    "ingested_events.jsonl": "59a8d5826c33e2061741822824473c737eff4cc9f327f8706ae4224faed7174a",
+    "phases.csv": "2e92a94f77a770a90ad86551233f0e7ff6cc99442b474e89cf47f432ca2f075d",
+    "reference.csv": "0f19f55fa6f94335b736af1805558d882b00671695bd148acefaa17623fb0a2a",
+    "sdk_frames.csv": "cb751fa5fad7c621b06e0260e7a29468a3f153c6654f7eacb5fd2d35b6a75a27",
+    "ui_frames.csv": "5924d07258370947885f90698d3e780422e64c6c9ff25248d6c3d64b9a3cc7b4"
+  }
+}

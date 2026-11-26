@@ -1,0 +1,1 @@
+{"kind":"software_fixture","fcl_version":"0.6.1","motion":"rigid_translation","solver":"conservative_advancement","collision":true,"reported_first_contact":0.375,"expected_first_contact":0.375,"native_return":0.375}

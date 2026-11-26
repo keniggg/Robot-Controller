@@ -1,0 +1,242 @@
+{
+  "plots": [
+    {
+      "figure_id": "ANCHOR-01_fixed_detector_contrasts",
+      "caption": "Frozen YOLO on five archived original wrist images · zero simulation steps",
+      "outputs": [
+        {
+          "path": "figures/thesis_png/ANCHOR-01_fixed_detector_contrasts.png",
+          "sha256": "d0a7a2015aa1767c7ae3f781fefe5af742244b43314a72b4e8c0961b10673b95"
+        },
+        {
+          "path": "figures/thesis_pdf/ANCHOR-01_fixed_detector_contrasts.pdf",
+          "sha256": "704d2c9e4dde37d3010c23a9059f4ea55fd130b25f159f7878631128c142acfc"
+        },
+        {
+          "path": "figures/numerical_sources/ANCHOR-01_fixed_detector_contrasts.csv",
+          "sha256": "e8cead140bbe2676f4cf588f36a772656229f60820e57617338765624ea238db"
+        }
+      ],
+      "source_records": [
+        {
+          "contrast_id": "view_a_01_000000",
+          "kind": "hist_positive",
+          "run_id": "SIM_E02_B",
+          "source_group_id": "view_a_01",
+          "frame_id": 0,
+          "source_step": 0,
+          "sim_time_s": 0.0,
+          "result": "qualified_anchor",
+          "confidence": 0.8208868503570557,
+          "rgb_sha256": "d216f482caff8ca14f956bbdd710ca6fb7e411d783e294241a7943fd2faa65f4",
+          "raster": {
+            "path": "evidence/p1_inputs/view_a_01_000000/rgb.png",
+            "sha256": "d216f482caff8ca14f956bbdd710ca6fb7e411d783e294241a7943fd2faa65f4"
+          },
+          "inference": {
+            "path": "raw/p1/view_a_01_000000.json",
+            "sha256": "d3bdc58e50315e6c30a1452eee831091ff443f5c7d9d84a34cc690023ef12a0f"
+          },
+          "configuration": {
+            "path": "configs/p1_contrast_manifest.json",
+            "sha256": "615446586f893e3eda1903a5696955221dac20a61b853c3ee13bf70230e54ebf"
+          }
+        },
+        {
+          "contrast_id": "view_contact_01_000095",
+          "kind": "hist_positive",
+          "run_id": "SIM_E02_B",
+          "source_group_id": "view_contact_01",
+          "frame_id": 95,
+          "source_step": 3000,
+          "sim_time_s": 5.999999999999561,
+          "result": "qualified_anchor",
+          "confidence": 0.8416394591331482,
+          "rgb_sha256": "5191a2e7b56933f1a4b600ea2f7e561d7312217810478ddd9160929c49d0ae76",
+          "raster": {
+            "path": "evidence/p1_inputs/view_contact_01_000095/rgb.png",
+            "sha256": "5191a2e7b56933f1a4b600ea2f7e561d7312217810478ddd9160929c49d0ae76"
+          },
+          "inference": {
+            "path": "raw/p1/view_contact_01_000095.json",
+            "sha256": "31f3cfb4469eab03d563a18c7e97a0b92b6dcc8f4ef2f5443064bbf793efdc7d"
+          },
+          "configuration": {
+            "path": "configs/p1_contrast_manifest.json",
+            "sha256": "615446586f893e3eda1903a5696955221dac20a61b853c3ee13bf70230e54ebf"
+          }
+        },
+        {
+          "contrast_id": "pilot02_000000",
+          "kind": "pilot02_negative",
+          "run_id": "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002",
+          "source_group_id": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+          "frame_id": 0,
+          "source_step": 228,
+          "sim_time_s": 0.45600000000000035,
+          "result": "no_detection",
+          "confidence": null,
+          "rgb_sha256": "d562972dc9656809237a0a64a5b91eeb74d6e15761f61d5cc6b982a9bf771e9e",
+          "raster": {
+            "path": "evidence/p1_inputs/pilot02_000000/rgb.png",
+            "sha256": "d562972dc9656809237a0a64a5b91eeb74d6e15761f61d5cc6b982a9bf771e9e"
+          },
+          "inference": {
+            "path": "raw/p1/pilot02_000000.json",
+            "sha256": "13116f268304be7fc1d148ce7d7f6ceff2bc887393c3be0e1b5bcc05e6b66547"
+          },
+          "configuration": {
+            "path": "configs/p1_contrast_manifest.json",
+            "sha256": "615446586f893e3eda1903a5696955221dac20a61b853c3ee13bf70230e54ebf"
+          }
+        },
+        {
+          "contrast_id": "pilot02_000012",
+          "kind": "pilot02_negative",
+          "run_id": "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002",
+          "source_group_id": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+          "frame_id": 12,
+          "source_step": 628,
+          "sim_time_s": 1.256000000000001,
+          "result": "no_detection",
+          "confidence": null,
+          "rgb_sha256": "a776d5df3b5322c03fa0010ecaa49bc1655075a9382b5ec851aba6435bfeae6e",
+          "raster": {
+            "path": "evidence/p1_inputs/pilot02_000012/rgb.png",
+            "sha256": "a776d5df3b5322c03fa0010ecaa49bc1655075a9382b5ec851aba6435bfeae6e"
+          },
+          "inference": {
+            "path": "raw/p1/pilot02_000012.json",
+            "sha256": "37ce9f40cdcf45e582fc41d255de981747ec5a858ad6624e173921e6c61a8c36"
+          },
+          "configuration": {
+            "path": "configs/p1_contrast_manifest.json",
+            "sha256": "615446586f893e3eda1903a5696955221dac20a61b853c3ee13bf70230e54ebf"
+          }
+        },
+        {
+          "contrast_id": "pilot02_000024",
+          "kind": "pilot02_negative",
+          "run_id": "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002",
+          "source_group_id": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+          "frame_id": 24,
+          "source_step": 1028,
+          "sim_time_s": 2.055999999999995,
+          "result": "no_detection",
+          "confidence": null,
+          "rgb_sha256": "b477f34d839aa761e6f5e6d2f192cc64269f93aac60dc025a37a7f2a14a9cebb",
+          "raster": {
+            "path": "evidence/p1_inputs/pilot02_000024/rgb.png",
+            "sha256": "b477f34d839aa761e6f5e6d2f192cc64269f93aac60dc025a37a7f2a14a9cebb"
+          },
+          "inference": {
+            "path": "raw/p1/pilot02_000024.json",
+            "sha256": "269dddb9a792e0bf8994bd204032a80e35ee9f34fa917d0a8f950c9a6ec4b8d6"
+          },
+          "configuration": {
+            "path": "configs/p1_contrast_manifest.json",
+            "sha256": "615446586f893e3eda1903a5696955221dac20a61b853c3ee13bf70230e54ebf"
+          }
+        }
+      ],
+      "script": {
+        "path": "source/make_anchor_static_figures.py",
+        "sha256": "b0ef3a9082e6f1951c7b3908f7df6f0012b18feb7b306750493cc62521ee75fe"
+      }
+    },
+    {
+      "figure_id": "ANCHOR-01_candidate_static_previews",
+      "caption": "Current-scene static diagnostic previews · simulation-derived · zero integration",
+      "outputs": [
+        {
+          "path": "figures/thesis_png/ANCHOR-01_candidate_static_previews.png",
+          "sha256": "3213846cf4d687125d9625d7d8ada342c5197d7d37abc18879a5974c3e5eb7d0"
+        },
+        {
+          "path": "figures/thesis_pdf/ANCHOR-01_candidate_static_previews.pdf",
+          "sha256": "398dbf4c86b715ea6d0e0d4aa12f91277e3a041007f3be0ef495207e3a538875"
+        },
+        {
+          "path": "figures/numerical_sources/ANCHOR-01_candidate_static_previews.csv",
+          "sha256": "5adc76f92f80ba70389b4a9d0e5e1904a72bec5c135b094e32acc7cd54892e06"
+        }
+      ],
+      "source_records": [
+        {
+          "candidate_id": "candidate_01",
+          "run_id": "ANCHOR-01_candidate_01_static_preview",
+          "source_group_id": "view_a_01",
+          "frame_id": 0,
+          "source_step": 228,
+          "sim_time_s": 0.45600000000000035,
+          "detection_status": "no_detection",
+          "iou": null,
+          "rgb_sha256": "496921cb3d31e1e5626df6886f61edb58311a7924a79619875330239346764b9",
+          "raster": {
+            "path": "raw/p2_candidate_01_preview/vision/raw_rgb/000000.png",
+            "sha256": "496921cb3d31e1e5626df6886f61edb58311a7924a79619875330239346764b9"
+          },
+          "qualification": {
+            "path": "raw/p2_candidate_01_score/candidate_qualification.json",
+            "sha256": "bcef2d99ecadee49cadc3bc9d914a7f2a9d0892c4c93127e350ef19512e18056"
+          },
+          "configuration": {
+            "path": "results/p2_summary.json",
+            "sha256": "d391c17c303450f9df0fff5806d1d5fa7d8c189a8d569eef36b6c46b3e63967f"
+          }
+        },
+        {
+          "candidate_id": "candidate_02",
+          "run_id": "ANCHOR-01_candidate_02_static_preview",
+          "source_group_id": "view_contact_01",
+          "frame_id": 0,
+          "source_step": 228,
+          "sim_time_s": 0.45600000000000035,
+          "detection_status": "no_detection",
+          "iou": null,
+          "rgb_sha256": "97a174e62fe916ad26c91232558bce19003304c2fa1aa09ecc44e7436eefe3c4",
+          "raster": {
+            "path": "raw/p2_candidate_02_preview/vision/raw_rgb/000000.png",
+            "sha256": "97a174e62fe916ad26c91232558bce19003304c2fa1aa09ecc44e7436eefe3c4"
+          },
+          "qualification": {
+            "path": "raw/p2_candidate_02_score/candidate_qualification.json",
+            "sha256": "9fc8786303cf55a6e38c61c3f15565bfda4fe14e8cf16858d039e2b7cec34252"
+          },
+          "configuration": {
+            "path": "results/p2_summary.json",
+            "sha256": "d391c17c303450f9df0fff5806d1d5fa7d8c189a8d569eef36b6c46b3e63967f"
+          }
+        },
+        {
+          "candidate_id": "candidate_03",
+          "run_id": "ANCHOR-01_candidate_03_static_preview",
+          "source_group_id": "view_a_01",
+          "frame_id": 0,
+          "source_step": 228,
+          "sim_time_s": 0.45600000000000035,
+          "detection_status": "no_detection",
+          "iou": null,
+          "rgb_sha256": "c136b90916da6ceeadf48677004c5af41d15ba6b9718452d1dd1a948e935cae8",
+          "raster": {
+            "path": "raw/p2_candidate_03_preview/vision/raw_rgb/000000.png",
+            "sha256": "c136b90916da6ceeadf48677004c5af41d15ba6b9718452d1dd1a948e935cae8"
+          },
+          "qualification": {
+            "path": "raw/p2_candidate_03_score/candidate_qualification.json",
+            "sha256": "99a4e87c295277df77a253d4097978da50dbb5d3bef9e9c3a5ead1de10d76bfc"
+          },
+          "configuration": {
+            "path": "results/p2_summary.json",
+            "sha256": "d391c17c303450f9df0fff5806d1d5fa7d8c189a8d569eef36b6c46b3e63967f"
+          }
+        }
+      ],
+      "script": {
+        "path": "source/make_anchor_static_figures.py",
+        "sha256": "b0ef3a9082e6f1951c7b3908f7df6f0012b18feb7b306750493cc62521ee75fe"
+      }
+    }
+  ],
+  "supervision_not_used_for_prediction": true
+}

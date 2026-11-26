@@ -1,0 +1,262 @@
+[
+  {
+    "id": "F01_joint_error",
+    "title": "三个独立初始化的六轴有符号误差范围",
+    "inputs": [
+      {
+        "path": "tracking_error/joint_phase_stats.csv",
+        "sha256": "37076db5b5704a203691fdc32d2b89e73ac4d3cb15da52fcd31bf2b5101074cb"
+      }
+    ],
+    "script": {
+      "path": "figures/plot_results.py",
+      "sha256": "ca02cf4185f728b0045a9ff3123ce2d6de8611a6f6c8eabd11d5f48f4871ac15"
+    },
+    "outputs": {
+      "numeric": {
+        "path": "figures/numerical_sources/F01_joint_error.csv",
+        "sha256": "1bc54fdfd5a47b4e693ad09d376f76a5568ecadee0d0e0b376be1efa3dca6fcd"
+      },
+      "png": {
+        "path": "figures/thesis_png/F01_joint_error.png",
+        "sha256": "3ea43f7e9862ee101a49461688721919beb984b80d68e93c36a4109e84f30922"
+      },
+      "pdf": {
+        "path": "figures/thesis_pdf/F01_joint_error.pdf",
+        "sha256": "b6297a01b289643c1f49976928204da0543b50ad72600ff26055610ac60dcfa7"
+      }
+    },
+    "interpretation": "每条线分别连接单一试次该轴的最小和最大值。极值可能发生在不同采样步。"
+  },
+  {
+    "id": "F02_finger_error",
+    "title": "夹指误差随参考和接触工况变化",
+    "inputs": [
+      {
+        "path": "finger_error/finger_phase_stats.csv",
+        "sha256": "b184d69031cfcc93ca964315cbfba7a7055628af60628133ed4b93879195f1fd"
+      }
+    ],
+    "script": {
+      "path": "figures/plot_results.py",
+      "sha256": "ca02cf4185f728b0045a9ff3123ce2d6de8611a6f6c8eabd11d5f48f4871ac15"
+    },
+    "outputs": {
+      "numeric": {
+        "path": "figures/numerical_sources/F02_finger_error.csv",
+        "sha256": "2bbd6c79092da087e43ccdbdb820876cf1405ce04e2f43005bf3b7aeed0fdb63"
+      },
+      "png": {
+        "path": "figures/thesis_png/F02_finger_error.png",
+        "sha256": "63f15c9a5bd3d3d3b4948f4b5a04fafecf4b2a9fa3f6725fc8a9bdb4e550d4d5"
+      },
+      "pdf": {
+        "path": "figures/thesis_pdf/F02_finger_error.pdf",
+        "sha256": "c4ebfd8f917ce0118d867b146a67c49dfa6772bb95d107a1c5dce780e1034bea"
+      }
+    },
+    "interpretation": "G0–G4 共用 r27 初态。COOBS 与 M3-ONLINE 的反馈相同，图中仅列 COOBS。纵轴为滑轴量。"
+  },
+  {
+    "id": "F03_stop_response",
+    "title": "八条夹指停闭记录的速度响应与额外闭合",
+    "inputs": [
+      {
+        "path": "stop_response/stop_metrics.csv",
+        "sha256": "8268ed0c22917b76b9d99dc3b078147ad81f9c87ce271653e41c8507cb13c073"
+      }
+    ],
+    "script": {
+      "path": "figures/plot_results.py",
+      "sha256": "ca02cf4185f728b0045a9ff3123ce2d6de8611a6f6c8eabd11d5f48f4871ac15"
+    },
+    "outputs": {
+      "numeric": {
+        "path": "figures/numerical_sources/F03_stop_response.csv",
+        "sha256": "38673e71b8f05ea50ca416ab97e7656ea6afe91f165bb49ae725377aa2640773"
+      },
+      "png": {
+        "path": "figures/thesis_png/F03_stop_response.png",
+        "sha256": "d89a06bb6e4a6615824db0fc49b2d3251e719bf188131e3c63000064c0944aab"
+      },
+      "pdf": {
+        "path": "figures/thesis_pdf/F03_stop_response.pdf",
+        "sha256": "ac7e7e3cf951afb1faaf28f838790a39f01425b63aa8e70824663b9346d7799b"
+      }
+    },
+    "interpretation": "记录来自 4 个来源谱系。夹指速度资格含 50 ms 驻留；图中均未测得运动中八轴的停止距离。"
+  },
+  {
+    "id": "F04_visual_tactile",
+    "title": "M3 在三条历史在线轨迹上的接触期表现",
+    "inputs": [
+      {
+        "path": "thesis_summary/上游文件核验.csv",
+        "sha256": "4eeb752e3ca6184afb411546187cfc5c6982d3e6f9788bfae65bb6519489dd5c"
+      },
+      {
+        "path": "figures/numerical_sources/historical_visual_quality.csv",
+        "sha256": "392d76bc673958392e5b1b58ee610729798450ef622bf642fdb8556ed0c089d7"
+      }
+    ],
+    "script": {
+      "path": "figures/plot_results.py",
+      "sha256": "ca02cf4185f728b0045a9ff3123ce2d6de8611a6f6c8eabd11d5f48f4871ac15"
+    },
+    "outputs": {
+      "numeric": {
+        "path": "figures/numerical_sources/F04_visual_tactile.csv",
+        "sha256": "392d76bc673958392e5b1b58ee610729798450ef622bf642fdb8556ed0c089d7"
+      },
+      "png": {
+        "path": "figures/thesis_png/F04_visual_tactile.png",
+        "sha256": "1f772f3075675fcdb64cbc44220a3b4360c994ab6e35742b6c21a22f45715f39"
+      },
+      "pdf": {
+        "path": "figures/thesis_pdf/F04_visual_tactile.pdf",
+        "sha256": "2b6a9cdf88fd9b5d344623f895dd4338804b3c217dda196d978a1fd9b700d0f3"
+      }
+    },
+    "interpretation": "同一 carton 代理，不同观察与初始化。曝光按 ID 去重，各轨迹分别报告。"
+  },
+  {
+    "id": "F05_static_fcl",
+    "title": "旧轨迹八轴误差映射至方法 B 后的静态 FCL 净距",
+    "inputs": [
+      {
+        "path": "path_clearance/nominal_segment_minima.csv",
+        "sha256": "1044cb00baf31b304af9182a49c11dfe1a0490dcbf5cc197c281e9fbf170b345"
+      },
+      {
+        "path": "path_clearance/primary_paired_exact.csv",
+        "sha256": "defa3225a0f6cffca81d2fc9a388348cea58f9843793dc5e7e5b57d8fa851827"
+      }
+    ],
+    "script": {
+      "path": "figures/plot_results.py",
+      "sha256": "ca02cf4185f728b0045a9ff3123ce2d6de8611a6f6c8eabd11d5f48f4871ac15"
+    },
+    "outputs": {
+      "numeric": {
+        "path": "figures/numerical_sources/F05_static_fcl.csv",
+        "sha256": "1e77f2295aabba68f717daaba58086823ec9aed7296ef4bfb4c640c5a54a4071"
+      },
+      "png": {
+        "path": "figures/thesis_png/F05_static_fcl.png",
+        "sha256": "1d3dff6c29113baabaa701740499607e2152e047d9c7cd97f8daa1a8e012ca05"
+      },
+      "pdf": {
+        "path": "figures/thesis_pdf/F05_static_fcl.pdf",
+        "sha256": "355e3da264b7ed57322752fc592bcb031710b88c4b56aadfff5afd88503166cc"
+      }
+    },
+    "interpretation": "每段用已配对的 OBSPOSE03 历史误差。源至A 只覆盖前 22,835 步；点与点之间无动态量测。"
+  },
+  {
+    "id": "F06_finger_drift",
+    "title": "M3-INDEP 的冻结参考、速度衰减与后续漂移",
+    "inputs": [
+      {
+        "path": "stop_response/historical_stop_samples.csv",
+        "sha256": "21defb8e761ed2a2182ba23be7cdf7f9d67aaa0be47af8ae75537fbe623d853d"
+      },
+      {
+        "path": "stop_response/stop_metrics.csv",
+        "sha256": "8268ed0c22917b76b9d99dc3b078147ad81f9c87ce271653e41c8507cb13c073"
+      }
+    ],
+    "script": {
+      "path": "figures/plot_results.py",
+      "sha256": "ca02cf4185f728b0045a9ff3123ce2d6de8611a6f6c8eabd11d5f48f4871ac15"
+    },
+    "outputs": {
+      "numeric": {
+        "path": "figures/numerical_sources/F06_finger_drift.csv",
+        "sha256": "6aad49ef045633997d8e39d6e6c9726a76deb07d3168cd81ad73211dc1474d4e"
+      },
+      "png": {
+        "path": "figures/thesis_png/F06_finger_drift.png",
+        "sha256": "51290d41781641672af7d703b845f97254c830ad64ba558fb514f2504a66bbbb"
+      },
+      "pdf": {
+        "path": "figures/thesis_pdf/F06_finger_drift.pdf",
+        "sha256": "cf36a4223d38c2fd5a1dede6a1033e48112d536fe3ac3a80cb9a7cf1c7e65106"
+      }
+    },
+    "interpretation": "点线为停止请求，红虚线为历史夹指停稳资格首次确认。此处夹指开口取两滑轴坐标差。"
+  },
+  {
+    "id": "F07_segment_stress",
+    "title": "四段路径的名义几何与八轴离散压力筛查",
+    "inputs": [
+      {
+        "path": "path_clearance/four_segments_summary.csv",
+        "sha256": "3d825c2a428df26cec32d4c76e1ded3e696e9ea4f9ab6d1537d7a00a10e4a72c"
+      },
+      {
+        "path": "path_clearance/original_bound_vs_native_audit.json",
+        "sha256": "00e5fc28f50691253ae782a0919b739b44274c02b902282a2a1e5195e3e68801"
+      }
+    ],
+    "script": {
+      "path": "figures/plot_results.py",
+      "sha256": "ca02cf4185f728b0045a9ff3123ce2d6de8611a6f6c8eabd11d5f48f4871ac15"
+    },
+    "outputs": {
+      "numeric": {
+        "path": "figures/numerical_sources/F07_segment_stress.csv",
+        "sha256": "c7c25fb658acb1314e6d4c2743a56ee419f9327403dbd9506ee0703f0186ff59"
+      },
+      "png": {
+        "path": "figures/thesis_png/F07_segment_stress.png",
+        "sha256": "604268e0265f6eeeec894b9c2b2c3231395ebb789c5ad395b035554aa3886ea5"
+      },
+      "pdf": {
+        "path": "figures/thesis_pdf/F07_segment_stress.pdf",
+        "sha256": "7afbdd85c5d4940ebc89f82a814d91d907d552ed0a39cc5f8a1a1018ae2fec67"
+      }
+    },
+    "interpretation": "误差转移保持同一步八轴关系。竖线是当前证据对离散最小值的范围，未测得方法 B 动态制动净距。"
+  },
+  {
+    "id": "P3_AW_native_finger_diagnostic",
+    "title": "A 至 W 途中 Link8 与 carton 的原生距离读数及独立网格对照",
+    "inputs": [
+      {
+        "path": "path_clearance/native_registered/actual_fcl.npz",
+        "sha256": "e4ae8ce6671cd13bc846f172e55828f236ccb5cc858927ffb13400a17145037c"
+      },
+      {
+        "path": "path_clearance/native_primary_resume01/actual_fcl.npz",
+        "sha256": "ca486dfe8b9ae2692df69775f9156defd72d75baca831bd55b16c9f958086318"
+      },
+      {
+        "path": "path_clearance/nominal_all_nodes.npz",
+        "sha256": "2de0c7b9946248ea7720ea07bc98975873b80ea26dd0f54d5a229470b57bcae9"
+      },
+      {
+        "path": "path_clearance/finger_pair_triangle_audit.csv",
+        "sha256": "d7429981f12898f126430f047092508c9caf31352ec546b725c55d39e8f3e048"
+      }
+    ],
+    "script": {
+      "path": "path_clearance/plot_finger_readback.py",
+      "sha256": "6021d731fd954ea2630ddcdc6e77ff72c6993008c6b3dcf2dac82fc101801228"
+    },
+    "outputs": {
+      "numeric": {
+        "path": "figures/numerical_sources/P3_AW_native_finger_diagnostic.csv",
+        "sha256": "7b6d23c072f2c319ad8ca7eed4ae77b24118912e0008301e313c1d604013decf"
+      },
+      "png": {
+        "path": "figures/thesis_png/P3_AW_native_finger_diagnostic.png",
+        "sha256": "400b5198e638fe286c5d40efed77ebd2cec95de909f32464d58a26e49d29c729"
+      },
+      "pdf": {
+        "path": "figures/thesis_pdf/P3_AW_native_finger_diagnostic.pdf",
+        "sha256": "e67837d90c606a3666c1c16cc9d97d2fbef4a506fcb7567d5d193b7388d786b2"
+      }
+    },
+    "interpretation": "2,083 个 A→W 离散状态。微米级 FCL 读数仅作数值诊断。"
+  }
+]

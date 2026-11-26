@@ -1,0 +1,11 @@
+{
+  "reference_field": "bench_static_inspection_q8",
+  "robot_half_width_rad": 0.015,
+  "finger_actual_half_width_m": 0.0025,
+  "seed": 61024,
+  "interior_count": 24,
+  "fcl_workers": 3,
+  "retained_outside_negative_control": true,
+  "allow_motion": false,
+  "scope": "Joint geometry only; independent actual sliders; command range unchanged."
+}

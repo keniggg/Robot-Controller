@@ -1,0 +1,196 @@
+{
+  "analysis": "frozen bench continuous-energy sufficient condition + native zero-step dynamic operator audit",
+  "state": [
+    "q8",
+    "dq8",
+    "r8",
+    "reference index/lease/queue generation",
+    "stop latch, ack/freeze and independent settle state",
+    "qacc_warmstart and solver memory",
+    "soft mimic residual and velocity"
+  ],
+  "activation_state_count": 0,
+  "dyn_source_file": "zero_step_dynamics.json",
+  "units": {
+    "arm": "rad, rad/s, N*m",
+    "fingers": "m, m/s, N",
+    "work": "J",
+    "step": "integer",
+    "sim_clock": "s",
+    "wall_clock": "monotonic ns"
+  },
+  "force_law": "tau_i=clip(kp_i*(r_i-q_i)-kv_i*dq_i, force limits); r is separately within ctrlrange; joint gearing is 1.",
+  "equations": {
+    "continuous": "M(q) qdd + bias(q,v) = tau + passive + J^T lambda",
+    "frozen_mechanical_energy": "V0(q)=U_g+0.5*(q-q0)^T*K*(q-q0); T=0.5*v^T*M*v",
+    "hessian_bound": "For each rotated link translation t, each pair of ancestor angular derivatives has norm <= |t|. Slide derivatives contribute <=1 per ancestor. Sum |g|*mass*lever for each COM; q1 rotation about world vertical leaves U_g invariant.",
+    "minorant": "V0(q)-V0(q0) >= g0 dot x + beta/2 * x^T K x, beta=1-max row sum of K^(-1/2) C K^(-1/2). Completing square yields per-axis coordinate bound.",
+    "work": "For amplitudes a_i, total variations TV_i, W<=sum K_i[(w_i+a_i)TV_i + w_i*a_i]. Second term returns from moving-reference potential to frozen center metric. Frozen reference adds no subsequent variation.",
+    "velocity": "For revolutes v_i=n dot (omega_child-omega_parent). For sliders v_i=e dot(v_COM_child-v_COM_parent-omega_parent cross deltaCOM). Weighted Cauchy and T bound yield joint velocity envelopes; values are not command limits or actual stopping times.",
+    "saturation": "Within certified rectangle and candidate reference the static spring is unsaturated. clip(-kx-kv*v)-clip(-kx) has sign opposing v. Saturated velocity damping alone still dissipates power in the continuous ideal case."
+  },
+  "ideal_assumptions": [
+    "exact q=q_ref, dq=0 initial state, no energy in hidden modes",
+    "continuous mechanics, or equality has a proved passive storage function with known included initial and terminal energy",
+    "no unmodeled work from constraints, discretization, roundoff or queue disturbance; each reference row belongs to ordered prefix",
+    "no allowed external actuation/contact; fixed gravity and thresholds not altered"
+  ],
+  "hessian_upper_abs": [
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      2.023534280545053,
+      0.8926778051674379,
+      0.5719463103837995,
+      0.26655455219664026,
+      0.15482494364444682,
+      0.25158824100000005,
+      0.25158824100000005
+    ],
+    [
+      0.0,
+      0.8926778051674379,
+      0.8926778051674379,
+      0.5719463103837995,
+      0.26655455219664026,
+      0.15482494364444682,
+      0.25158824100000005,
+      0.25158824100000005
+    ],
+    [
+      0.0,
+      0.5719463103837995,
+      0.5719463103837995,
+      0.5719463103837995,
+      0.26655455219664026,
+      0.15482494364444682,
+      0.25158824100000005,
+      0.25158824100000005
+    ],
+    [
+      0.0,
+      0.26655455219664026,
+      0.26655455219664026,
+      0.26655455219664026,
+      0.26655455219664026,
+      0.15482494364444682,
+      0.25158824100000005,
+      0.25158824100000005
+    ],
+    [
+      0.0,
+      0.15482494364444682,
+      0.15482494364444682,
+      0.15482494364444682,
+      0.15482494364444682,
+      0.15482494364444682,
+      0.25158824100000005,
+      0.25158824100000005
+    ],
+    [
+      0.0,
+      0.25158824100000005,
+      0.25158824100000005,
+      0.25158824100000005,
+      0.25158824100000005,
+      0.25158824100000005,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.25158824100000005,
+      0.25158824100000005,
+      0.25158824100000005,
+      0.25158824100000005,
+      0.25158824100000005,
+      0.0,
+      0.0
+    ]
+  ],
+  "beta_lower_with_rounding_cushion": 0.9508502301637057,
+  "gravity_offset_ellipsoid_J": 0.0032921057210717882,
+  "numerical_design_reserve_J": 1e-09,
+  "barrier_by_axis_J": [
+    0.006335252859335733,
+    0.003978539321868858,
+    0.003914438172765993,
+    0.004187027528342159,
+    0.0032714459826665744,
+    0.0021700320365663174,
+    0.002749159484069735,
+    0.0027491745740897003
+  ],
+  "boundary_J_after_arithmetic_reserve": 0.0021700310365663175,
+  "frozen_path": {
+    "sha256": "0522144d17e17bde57a9116a20d62f8bbd6e83b9f2644fb2f535090c014ebb83",
+    "manifest_sha256": "b6cb0ebe05590fea9425f5d0072525c19d9956acec2379c3187e9ecae7c43663",
+    "rows": 247,
+    "intervals": 246,
+    "reference_span_s": 0.492,
+    "measured_total_variation": [
+      0.000600000000000378,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "path": {
+    "axis": "Joint1",
+    "a_rad": 0.00015,
+    "a_max_ideal_strict_rad": 0.00031615519380749537,
+    "r0_to_waypoint_offsets_rad": [
+      0,
+      0.00015,
+      -0.00015,
+      0
+    ],
+    "max_total_variation_rad": 0.0006,
+    "any_prefix_reference_work_bound_J": 0.0008180999999999999,
+    "recenter_bound_J": 0.00020249999999999996,
+    "combined_budget_including_arithmetic_cushion_J": 0.0010206009999999997,
+    "remaining_budget_for_nonideal_terms_J": 0.0011494310365663177
+  },
+  "zero_delay_not_assumed": true,
+  "delay": {
+    "reference_grid_s": 0.002,
+    "historical_bench_static_wall_request_to_accept_ns": 68729,
+    "historical_bench_static_wall_accept_to_freeze_ns": 48749,
+    "historical_wall_is_worst_case": false,
+    "sim_clock_at_both_static_events_s": 0,
+    "max_queue": "software STOP invalidates old lease; bounded path total variation covers any lawful prefix including last accepted reference. This does not establish the last physically written reference or a native wall-time maximum.",
+    "actual_running_wall_ack_upper_ns": null,
+    "actual_freeze_wall_upper_ns": null,
+    "arm_settle_time_upper_s": null,
+    "finger_settle_time_upper_s": null
+  },
+  "native_implicitfast_evidence": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-03A_20261123T061459Z_9b7d04/api_audit/upstream_3.2.3/src/engine/engine_forward.c",
+    "sha256": "3fd61739f1101588cdc8ffdd5a03e9776c31abe346c7298f81a9232cc01398a6",
+    "landmarks": "mj_fwdConstraint 641-711, mj_advance 726-750, mj_implicitSkip 935-996: smooth + constraint force, bias derivative skipped, modified mass factor/solve, velocity update then position advance",
+    "missing": "No bound established on summed discrete work, velocity-dependent inertia/freezing defect, soft equality storage exchange, solver tolerance and floating error over run + HOLD. Solver residual tolerance is not energy in J. Interval step inclusion must include warmstart, actuator saturation, constraint and terminal condition."
+  },
+  "historical_alternative": {
+    "record": "alternative_historical_state.json",
+    "ideal_energy_change_J": -0.003041145102896511,
+    "actual_velocity_zero": false,
+    "authorized_same_scene_start": false
+  },
+  "instantaneous_nonpassive_power_W": 3.2924368457458986e-05,
+  "full_rate_binding": "Six arm limits in PREP/configs/planning_limit_provenance.json constrain reference motion only; fixed slider commands have zero input rate but permit measured movement.",
+  "physical_steps": 0,
+  "ctrl_writes": 0
+}

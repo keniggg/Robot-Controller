@@ -1,0 +1,23 @@
+	Command being timed: "/usr/bin/python3 -B -s /home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/child_bootstrap.py -m pytest -q -p no:cacheprovider --basetemp /tmp/reuse-stop-fixtures simulation_validation/test_virtual_execution.py::test_actual_original_double_services_and_exact_action_cancellation_without_motion simulation_validation/test_virtual_execution.py::test_spline_sampling_and_noetic_stop_never_need_physics_state simulation_validation/test_virtual_execution.py::test_original_stop_from_moving_desired_preserves_velocity_and_bound"
+	User time (seconds): 8.07
+	System time (seconds): 0.66
+	Percent of CPU this job got: 98%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:08.83
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 330592
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 218662
+	Voluntary context switches: 24
+	Involuntary context switches: 56
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 152
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

@@ -1,0 +1,146 @@
+{
+  "status": "FROZEN_BEFORE_CAUSAL_REPLAY_AND_SUPERVISION",
+  "hypothesis": "single anchor-accumulated affine raster",
+  "float_precision": "numpy.float64, 3x3 homogeneous forward pixel transform",
+  "composition": "H_actual_reference_to_current @ C_anchor_to_actual_reference",
+  "sampling": "cv2.INTER_NEAREST, BORDER_CONSTANT 0, no WARP_INVERSE_MAP, boolean H by W",
+  "v2_scope": "current original dense projection/dilation/depth validation and filtered reference state; accumulated pre-depth warp can change the intersection; a joint representation+history effect",
+  "failure_policy": "original tracker state reset on failure, associated affine chain cleared, only independently archived accepted detector may reseed",
+  "reference_update": "candidate current original configured gates must succeed; Q1 and Q2 do not reset or mutate internal tracking reference",
+  "input_scope": "RGB, axial depth, support, measured camera pose/calibration, schedule and legal delivered anchor, frame timing; fresh track/gate state per branch",
+  "scoring_after_candidate_seal": true,
+  "iou_diagnostic_minimum": 0.5,
+  "outcomes": [
+    "paired IoU FP FN",
+    "paired old good/bad transitions",
+    "Q1/Q2 dispositions and paired errors",
+    "contact qualified candidate/exposure/tactile overlap"
+  ],
+  "source_files": {
+    "source/mask_propagation.py": "654e35e6e1e53bb09fcf91d16427db2cbcc72ae8d878c6f313173c6d50ed7f0f",
+    "source/replay_causal_mask_prop.py": "cf1d15d3213dcb35cd2ebdefa2b58659e525f2398d5b2cdbe14d085005784ebd",
+    "source/prepare_causal_mask_prop.py": "e008db52c4832664b7d6cb9f0cc2803b8245ee998766f63f15e6571d2972dfc4",
+    "source_snapshot/propagation_variant/tracking_with_raster_hook.py": "99e306cffa5579dc52a9ce199e3bc07f6523f95884b4ec4b56e825ee15f5bafe",
+    "source_snapshot/propagation_variant/tracker_raster_hook.patch": "58e58714fdb1dca8cc45274b2aa12756f0037b4d1a65927292708e258959cc90",
+    "source_snapshot/frozen_visual/tracking_algorithms.py": "f57719e8f9b782c87c7e231afca55f5b72813ec9d6280cd4033471300decfed9",
+    "source_snapshot/frozen_visual/quality_gate.py": "bd01c95b45c6e5dbbcea9b13107f43e614e33f178cc9f70dc366f63956c6d433",
+    "source_snapshot/frozen_visual/observation_pilot_vision.py": "364c634a79b2df4d181b933196babb5ca9f8b009a7d9e69bbf123fc9cca751fe",
+    "source_snapshot/frozen_visual/tracking_frozen.json": "ab72b880c00823fed7ff140cdac627da4620d8b8cf1c40ffe4bc41174feaecf0",
+    "source_snapshot/frozen_visual/quality_protocol.json": "6db34c40b6d1e652c37dd4a863ee57f04b028a17e43cc3933f14fcb5cd78b4a5",
+    "source/region_support_q2.py": "c41122c54401576235d832d7d3eb703eabcabd67d1b500e4aeaa86696b567503",
+    "configs/q2_region_support.json": "f69210bcf618f64cd36e2ff16a6598f1c3a4bc3677848d9ee17fb6a31c6bba9a",
+    "source/test_mask_propagation.py": "259b90108029bc0344e293bda9cf9f6765eff7b77cd4cf6f0108e2438b469696",
+    "logs/transform_correctness.json": "8dd5b70d9d9257dce1203ecdf85963af3254a81f39959f5e3f64201551c3f07b"
+  },
+  "inputs": {
+    "CONTACT__nominal": {
+      "path": "configs/candidate_inputs/CONTACT__nominal.json",
+      "sha256": "ddc2865cd0572c19501aa75bd8a3f7589364838441a54c401e4fa09bad9053ca",
+      "archive_schedule": {
+        "path": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508/raw/contact_attempt_001/vision/frames.jsonl",
+        "sha256": "85d736587e5d14272a722010fb8ade533109ac66ddb337d359a8ba3d56b47956"
+      },
+      "original_observation_manifest_sha256": "6dbb788343e640f5b07d37f94315a20113820effc7dd7f745470ecd44731578d",
+      "exposures": 1013
+    },
+    "CONTACT__nominal_prefix805": {
+      "path": "configs/candidate_inputs/CONTACT__nominal_prefix805.json",
+      "sha256": "f5b6eaa355d719c5027b7f9476c2dc39a5b6a5a8cc9bd432f7861ca0a692609f",
+      "archive_schedule": {
+        "path": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508/raw/contact_attempt_001/vision/frames.jsonl",
+        "sha256": "85d736587e5d14272a722010fb8ade533109ac66ddb337d359a8ba3d56b47956"
+      },
+      "original_observation_manifest_sha256": "6dbb788343e640f5b07d37f94315a20113820effc7dd7f745470ecd44731578d",
+      "exposures": 805
+    },
+    "N1__assumed_detector_delivery_gap": {
+      "path": "configs/candidate_inputs/N1__assumed_detector_delivery_gap.json",
+      "sha256": "26a3ea00a0c736b5d2012ed7fa4a5454b36465d7e145884ccc74406c1c165d5f",
+      "archive_schedule": {
+        "path": "SIM-VT-QUALITY-TRAJ-01_20261121T044849Z_8ea49b/replays/N1/branches/assumed_detector_delivery_gap/delivery_rows.jsonl",
+        "sha256": "a5c2d4fda01962772800cf8ce12d471f7d76b61eadacf23755bf1286c2666e9a"
+      },
+      "original_observation_manifest_sha256": "de67871f460f684cb09854366cc1bbcadaf9083b2e969f110064770c5235cd87",
+      "exposures": 55
+    },
+    "N1__native": {
+      "path": "configs/candidate_inputs/N1__native.json",
+      "sha256": "0c62beb71a209540c5c03779b1b885071fbf9ba9eaa381fe0f988c1a3b98bc74",
+      "archive_schedule": {
+        "path": "SIM-VT-QUALITY-TRAJ-01_20261121T044849Z_8ea49b/replays/N1/branches/native/delivery_rows.jsonl",
+        "sha256": "4b4cc122acbb1800df8e93559ffedfae6fa124936fed959e3728100d968266a1"
+      },
+      "original_observation_manifest_sha256": "1749f6e892a180696d4df5bc825c54459fcb500ea72a65a3a512950236222d3b",
+      "exposures": 55
+    },
+    "N2__assumed_detector_delivery_gap": {
+      "path": "configs/candidate_inputs/N2__assumed_detector_delivery_gap.json",
+      "sha256": "a0bef4822f3fb66b9d95bfc0582ab8d60171610839d843b457c007f63d5ffd85",
+      "archive_schedule": {
+        "path": "SIM-VT-QUALITY-TRAJ-01_20261121T044849Z_8ea49b/replays/N2/branches/assumed_detector_delivery_gap/delivery_rows.jsonl",
+        "sha256": "c522d0267a67613234aea1f4a16f99a472d911aff56ff3287bb7bfbcf6e3c982"
+      },
+      "original_observation_manifest_sha256": "40906f9f6c38707257aa5d77a52692dc3894fe7c27533432fae542e0d5d730b8",
+      "exposures": 277
+    },
+    "N2__native": {
+      "path": "configs/candidate_inputs/N2__native.json",
+      "sha256": "0bbd9ebba60fbf7db551839df4f44b434dd97e0eb0762a30aa9c5d662349e348",
+      "archive_schedule": {
+        "path": "SIM-VT-QUALITY-TRAJ-01_20261121T044849Z_8ea49b/replays/N2/branches/native/delivery_rows.jsonl",
+        "sha256": "c80f6830dcc240bee0af332a3cf124de23b3f4f0351684ebd5353562ba5c4eee"
+      },
+      "original_observation_manifest_sha256": "ac286a8f5e632307fff977b0cebee0be7224fde4f0ff84353eebe6743f48ba90",
+      "exposures": 277
+    },
+    "N3__assumed_detector_delivery_gap": {
+      "path": "configs/candidate_inputs/N3__assumed_detector_delivery_gap.json",
+      "sha256": "c7ea16e18142eddb42a6af9142d8305c9ed8d95d466420027d56a4292e2ba373",
+      "archive_schedule": {
+        "path": "SIM-VT-QUALITY-TRAJ-01_20261121T044849Z_8ea49b/replays/N3/branches/assumed_detector_delivery_gap/delivery_rows.jsonl",
+        "sha256": "f9830578be0984a0b220b53564ab209a855c49a2605186480855f42670ed0b37"
+      },
+      "original_observation_manifest_sha256": "420ddfa9afe70fe05e245afc960d453cefad6a740276310e468cfa45fe32f768",
+      "exposures": 143
+    },
+    "N3__native": {
+      "path": "configs/candidate_inputs/N3__native.json",
+      "sha256": "04eadd50b693a3258f39db23bfbfbb10add6974925a4fd45a3595bf7beac3359",
+      "archive_schedule": {
+        "path": "SIM-VT-QUALITY-TRAJ-01_20261121T044849Z_8ea49b/replays/N3/branches/native/delivery_rows.jsonl",
+        "sha256": "a19d5b003b9a0dcf97f2868d7803937bd176bf27146aac1b356d5f3b4b54aa0e"
+      },
+      "original_observation_manifest_sha256": "3d318504a3a25c20fe2aa0ac5ce49069b8e21dba9ac7c8dd6e4d5ac0dee710c1",
+      "exposures": 143
+    },
+    "view_clip_01__nominal_archive": {
+      "path": "configs/candidate_inputs/view_clip_01__nominal_archive.json",
+      "sha256": "dd86f6eac05f9baf5a7a9d07d3dc895a7e39046a966bc9d42b1165c132f70276",
+      "archive_schedule": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/tracker_approved_index/view_clip_01.jsonl",
+        "sha256": "6c0e78a121175d2f9120560c405e9f3d700a69e26368526198270b170e63a4e3"
+      },
+      "original_observation_manifest_sha256": "4eaa1008549f62ee0fe58f2c57d6577c3adf0d31f869c3025f788b642b2dda54",
+      "exposures": 77
+    },
+    "view_contact_01__nominal_archive": {
+      "path": "configs/candidate_inputs/view_contact_01__nominal_archive.json",
+      "sha256": "cdeaa66c6d5ea6afdada1e46513c0791e3abc82b143a9532f48cafa884d5bfeb",
+      "archive_schedule": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/tracker_approved_index/view_contact_01.jsonl",
+        "sha256": "0cef8ec9ed50ad8908c234e18ebb6407b02abb296f0f631bf21485204cf1461a"
+      },
+      "original_observation_manifest_sha256": "52053e5ed396e0479e35bd9014310aae065c4b3a9b1bdfecb56e6e594f05f9a0",
+      "exposures": 176
+    }
+  },
+  "q03_input_seal_ref": {
+    "path": "SIM-VT-QUALITY-03_20261121T081244Z_ccee2e/configs/regression_observations/observation_input_seal.json",
+    "sha256": "b6da2f2f0213367821588a8a842652904c08688ce12f5fa3a4fd2a7bd7cd19b6"
+  },
+  "new_mj_steps": 0,
+  "new_renders": 0,
+  "new_yolo_calls": 0,
+  "new_physical_runs": 0,
+  "new_hardware": 0
+}

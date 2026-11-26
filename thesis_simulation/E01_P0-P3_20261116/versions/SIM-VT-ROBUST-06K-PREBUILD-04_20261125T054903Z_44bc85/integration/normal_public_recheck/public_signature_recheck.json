@@ -1,0 +1,270 @@
+{
+  "result": "PASS_INDEPENDENT_OFFLINE_SIGNATURE_CHECK_FOR_SOFTWARE_FIXTURE",
+  "public_service_pin_sha256": "fb8fa5f635bc17e0d15a682ce4c63e0351b90213127c1e7a700a9c38ccd2aa6f",
+  "service_public_key_fingerprint": "f9d5ea0121500aa0e3398ad42255629645773fd2f81f72102fc38da192f251da",
+  "local_observer_fingerprint": "71614ed6dc8c515141757413c54604ef4393e4bee50738cec9aab5fcb5506a78",
+  "external_events": [
+    {
+      "ordinal": 1,
+      "kind": "CHALLENGE",
+      "signature_verified": true,
+      "request_associated": true,
+      "valid_at_recorded_receipt": true,
+      "signed_response_sha256": "69aa0ee708b4040609968dba917593dd0e7c1bf7f282cb4df5961df6eead5f9a",
+      "client_challenge": "1460c6c18b323252ce567e6dd14cdfdc23b1631d6ca75f92d7bd20d99680559b"
+    },
+    {
+      "ordinal": 2,
+      "kind": "RESERVATION",
+      "signature_verified": true,
+      "request_associated": true,
+      "valid_at_recorded_receipt": true,
+      "signed_response_sha256": "a50db06245174fc0c9d2fa4d65113041f39dbfaa0da55cdb98878bed5eeb2de6",
+      "client_challenge": "1460c6c18b323252ce567e6dd14cdfdc23b1631d6ca75f92d7bd20d99680559b"
+    },
+    {
+      "ordinal": 3,
+      "kind": "HEAD",
+      "signature_verified": true,
+      "request_associated": true,
+      "valid_at_recorded_receipt": true,
+      "signed_response_sha256": "e4f8f4e9a740c5ffb1ae2c15144face54ef0ed710c61b39f2c4bab160985ba88",
+      "client_challenge": "3af9b31193a9461961e9fb3bf197def7361acf08ca17e21c51f759b9f0fc871e"
+    },
+    {
+      "ordinal": 4,
+      "kind": "HEAD",
+      "signature_verified": true,
+      "request_associated": true,
+      "valid_at_recorded_receipt": true,
+      "signed_response_sha256": "bb4f65c83ec3c3323929e914557d00f79cd26f4bd121367bf0af9d75ba6d3a80",
+      "client_challenge": "34a4257f07efe2e8778a1dd3ee495b1dd9ed9bbd68eae51ab3023128990a2507"
+    },
+    {
+      "ordinal": 5,
+      "kind": "HEAD",
+      "signature_verified": true,
+      "request_associated": true,
+      "valid_at_recorded_receipt": true,
+      "signed_response_sha256": "f2fc3da0a3ad9655920d5161ad359b5df6f64f9979ecdbfdc70841e7d65e3513",
+      "client_challenge": "4a12dc3eb1696b7ddba6b9d54393a249ca09179cb96d3052651a7b17e182e936"
+    },
+    {
+      "ordinal": 6,
+      "kind": "HEAD",
+      "signature_verified": true,
+      "request_associated": true,
+      "valid_at_recorded_receipt": true,
+      "signed_response_sha256": "a066ff64c0586a38a77b5313e6c944883997ac64f835139f10e824dff581de1a",
+      "client_challenge": "765b34396911dd830628ae7bb5b57b6d31490775545411779e9cb87eb45f34c3"
+    },
+    {
+      "ordinal": 7,
+      "kind": "HEAD",
+      "signature_verified": true,
+      "request_associated": true,
+      "valid_at_recorded_receipt": true,
+      "signed_response_sha256": "48efbb41de36f119c4d08294843478e9317d78e2d7beaa4f7253fe36f510b3d1",
+      "client_challenge": "b76687abc4ce4ebe159fa8ff0d243b422548a65577ceeb2ba519e867005adc3f"
+    },
+    {
+      "ordinal": 8,
+      "kind": "HEAD",
+      "signature_verified": true,
+      "request_associated": true,
+      "valid_at_recorded_receipt": true,
+      "signed_response_sha256": "02e27864e72baf5199f77e7f1bdf50e998fc573f938c7d4ad5cde5bffdb795ca",
+      "client_challenge": "323010dc65d283ee5f370231c56b9bb669f42fde43fff066a3715b718791ee9c"
+    },
+    {
+      "ordinal": 9,
+      "kind": "HEAD",
+      "signature_verified": true,
+      "request_associated": true,
+      "valid_at_recorded_receipt": true,
+      "signed_response_sha256": "421235edfe6b9d58aa7445e0c536294044607e88894591755bc86a2b5aa6a8b3",
+      "client_challenge": "90a3ebf7878e4269d7f66fd920ee471f710cee63abd7b8e91f9119d357e8fe9d"
+    },
+    {
+      "ordinal": 10,
+      "kind": "HEAD",
+      "signature_verified": true,
+      "request_associated": true,
+      "valid_at_recorded_receipt": true,
+      "signed_response_sha256": "841b47bc073e23220bca43a6d019a2f107be89639708bb526edfcaa5fe02ccf9",
+      "client_challenge": "ea92213d915f5faf7818d8f2e99f1b2b9a8a7b00079fe53093fdefdf0d446a68"
+    },
+    {
+      "ordinal": 11,
+      "kind": "HEAD",
+      "signature_verified": true,
+      "request_associated": true,
+      "valid_at_recorded_receipt": true,
+      "signed_response_sha256": "90997964470f3a4b5e79e95a65214b935bc0fdb06c2693d9907bfda8d5370008",
+      "client_challenge": "fb1c6349403149489879ca6dd89f972ee5b24cd25c6eea0f634bba408374f126"
+    },
+    {
+      "ordinal": 12,
+      "kind": "HEAD",
+      "signature_verified": true,
+      "request_associated": true,
+      "valid_at_recorded_receipt": true,
+      "signed_response_sha256": "2bf5228da4127ead3ea340a473c36d9d1580b70e76c273740ff04421bb65f212",
+      "client_challenge": "c8aff1720788f2b63dc7a7605db7e48c844013898fce6018b73d669fb9ebb52e"
+    },
+    {
+      "ordinal": 13,
+      "kind": "HEAD",
+      "signature_verified": true,
+      "request_associated": true,
+      "valid_at_recorded_receipt": true,
+      "signed_response_sha256": "9e7106e58aef213bedcf2a7a1c6fadbf4dde946382d3febcfe67f622ae562ac0",
+      "client_challenge": "6cdad1c268c7013692a274f5382692886cd50b0df7b3e2386bcad6786b45aba6"
+    },
+    {
+      "ordinal": 14,
+      "kind": "HEAD",
+      "signature_verified": true,
+      "request_associated": true,
+      "valid_at_recorded_receipt": true,
+      "signed_response_sha256": "b940f19f39920c3531a70c12f09c7eb1bddce9e091435568b0eed384d89820b9",
+      "client_challenge": "08f1cec4367b1e7a5d636e757e06d067b0a93e625465c03de70d2ae72a84bc39"
+    },
+    {
+      "ordinal": 15,
+      "kind": "HEAD",
+      "signature_verified": true,
+      "request_associated": true,
+      "valid_at_recorded_receipt": true,
+      "signed_response_sha256": "65536091e3d4db14a62e0df46ca6cc12aebaef0719dbe8ff8def5a31f0c9a0ba",
+      "client_challenge": "7ba61c0446d9cfbb32662c2cdb0a2d3f0f911704ed0a003ffe9270badb8b959b"
+    },
+    {
+      "ordinal": 16,
+      "kind": "HEAD",
+      "signature_verified": true,
+      "request_associated": true,
+      "valid_at_recorded_receipt": true,
+      "signed_response_sha256": "26557cce16246126bd6bd1d953510592d841546a7b0e9082ee7a363d030a4db7",
+      "client_challenge": "db286f67d482918e954bf0cda1b779693c3d194c6e98b53dc8a74b7f1c4fad3d"
+    }
+  ],
+  "local_events": [
+    {
+      "sequence": 1,
+      "kind": "REQUEST",
+      "hash": "805530cff23464faba37cb7d4d73041affa0679d6598bbd3b989ff2a479cd972",
+      "signature_verified": true,
+      "matched_intent": true,
+      "matched_commit": true
+    },
+    {
+      "sequence": 2,
+      "kind": "BUDGET_RESERVED",
+      "hash": "a13e13835745073c350224868fe22f964bbb44dcf81280df1243226eaea6e2b6",
+      "signature_verified": true,
+      "matched_intent": true,
+      "matched_commit": true
+    },
+    {
+      "sequence": 3,
+      "kind": "PREPARED",
+      "hash": "8e5561b377e3822141475d4e55ec4fffbb4220932d3ae17cabfa8e447e8189a6",
+      "signature_verified": true,
+      "matched_intent": true,
+      "matched_commit": true
+    },
+    {
+      "sequence": 4,
+      "kind": "PARENT_ACK",
+      "hash": "87a648a51a18376577b819dbef95710ff0778983bf40f467b7b010fc0ef90937",
+      "signature_verified": true,
+      "matched_intent": true,
+      "matched_commit": true
+    },
+    {
+      "sequence": 5,
+      "kind": "FINAL_CHECK",
+      "hash": "09fc0ba0b5bc1744c64a387d3ad5aece68f5d6b3b0c1a6716b4062289d4b02d4",
+      "signature_verified": true,
+      "matched_intent": true,
+      "matched_commit": true
+    },
+    {
+      "sequence": 6,
+      "kind": "GRANT",
+      "hash": "73dbb2c8068ff95d723861419172161a580441c0fde2400e83dd44cbc9eb306c",
+      "signature_verified": true,
+      "matched_intent": true,
+      "matched_commit": true
+    },
+    {
+      "sequence": 7,
+      "kind": "COUNTER_ARMED",
+      "hash": "368b43ff1e36f6c418c6ead905adfd2038a039fff2c657a4e2ae9d0f9f15e0b2",
+      "signature_verified": true,
+      "matched_intent": true,
+      "matched_commit": true
+    },
+    {
+      "sequence": 8,
+      "kind": "STEP_ENTRY",
+      "hash": "454e2e3e8f59b1d0e6e6f62ede37e1f87277cc211f6e3ec7c82469d95f27b4b4",
+      "signature_verified": true,
+      "matched_intent": true,
+      "matched_commit": true
+    },
+    {
+      "sequence": 9,
+      "kind": "STEP_RETURN",
+      "hash": "1d3fec04fa4df7d0c46904705e43a428dcb0ef05294b3b841ed8a601e81b4218",
+      "signature_verified": true,
+      "matched_intent": true,
+      "matched_commit": true
+    },
+    {
+      "sequence": 10,
+      "kind": "COMPLETED",
+      "hash": "9b3ada54454f3b8468bc9e59f6b09e4c23d7c812e0764a3b1811ba975bd3a3c2",
+      "signature_verified": true,
+      "matched_intent": true,
+      "matched_commit": true
+    },
+    {
+      "sequence": 11,
+      "kind": "EXIT",
+      "hash": "3c646cd97826544bcfad4d6b1ba0c47eac01628171c503d6a22a04c509f6b67a",
+      "signature_verified": true,
+      "matched_intent": true,
+      "matched_commit": true
+    }
+  ],
+  "counts": {
+    "challenge": 1,
+    "reservation": 1,
+    "heads": 14,
+    "local_signatures": 11
+  },
+  "binding": {
+    "build_id": "4da6a5a10ad20793f2fd3377c3a07ebcbc06c2546d88f7b7d838e22e96ab0c6c",
+    "nonce": "2d6c43df914545f58942aee6b2069f95",
+    "process_identity": {
+      "boot_id": "79a8aad2-4d3b-43f3-a45c-4793c0695b68",
+      "exe_sha256": "ce53b1a6326d9886cd750e8b2fee37d83b8950b6f57379b6db817f72080fbd53",
+      "host_pid": 73533,
+      "pid": 73533,
+      "pid_ns_inode": 4026532955,
+      "start_ticks": 1563862
+    },
+    "recipe_sha256": "d28436891d0ddc58f9aacde6da8480ae21de3d621396bfc4f017a732bd11ca32",
+    "request_id": "06K-ba3d6e-build-01",
+    "sdk_sha256": "78f5455cbcbc2b4c1452f09a096aaa1d79893d63bbeb0bad93f610ddde19d264",
+    "snapshot_id": "guest-fixture-62d0890cd3804dbf847ae19d38429da7",
+    "toolchain_sha256": "cf69e14cf386f9bc74ee5d7b34eda40efff12b413bdcb6f2185cd37031da6b99",
+    "trial_id": "62d0890cd3804dbf847ae19d38429da7",
+    "xml_sha256": "c2e4f6d7c16eb34306a412a0b2a035a842cf6f5157fb15730e1181d07724007c"
+  },
+  "current_effective_budget": 0,
+  "off_guest": "UNBOUND",
+  "freshness": "checked using captured per-exchange wall clock, within this single same-host software test"
+}

@@ -1,0 +1,297 @@
+{
+  "schema_version": 1,
+  "pilot": false,
+  "stage": "final_vision",
+  "frozen_utc": "2026-11-18T08:40:11.587045+00:00",
+  "trial_seed_convention": "independent reserved deterministic initialization IDs; simulator and setpoints do not draw random numbers",
+  "physical_model_grade": "assumed",
+  "time_domain": "MuJoCo simulation time in seconds from independent step zero",
+  "near_simultaneous_max_s": 0.02,
+  "release_assessment": "after established bilateral, first return to zero side forces during release followed by positive force during reclose",
+  "step_limit_per_trial": 6000,
+  "simulation_dt_s": 0.002,
+  "regular_camera_nominal_hz": 15,
+  "protections": "frozen joint, collision, object motion, opening and pregrasp guards preserved",
+  "trials": [
+    {
+      "trial_id": "view_a_01",
+      "condition_id": "view_a_01",
+      "profile": "observation",
+      "rng_seed": 51908,
+      "arm_initial_rad": [
+        -1.8607186957052828,
+        0.3390097541227267,
+        -0.11351457830353745,
+        -0.010737865515199488,
+        -0.3712233506683252,
+        -0.006135923151542565
+      ],
+      "object_initial_xyz_m": [
+        -0.10774454,
+        -0.35981311,
+        0.00625
+      ],
+      "object_initial_quat_wxyz": [
+        0.39502887597476455,
+        0.0,
+        0.0,
+        0.9186687036936189
+      ],
+      "observe_steps": 200,
+      "waypoints": [
+        {
+          "delta_rad": [
+            0.06,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "steps": 425,
+          "hold_steps": 40
+        },
+        {
+          "delta_rad": [
+            -0.06,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "steps": 620,
+          "hold_steps": 40
+        },
+        {
+          "delta_rad": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "steps": 415,
+          "hold_steps": 65
+        }
+      ],
+      "pose_source": "CARTON-01 A preserved camera registration; level carton proxy at same XY"
+    },
+    {
+      "trial_id": "view_a_02",
+      "condition_id": "view_a_02",
+      "profile": "observation",
+      "rng_seed": 51909,
+      "arm_initial_rad": [
+        -1.8607186957052828,
+        0.3390097541227267,
+        -0.11351457830353745,
+        -0.010737865515199488,
+        -0.3712233506683252,
+        -0.006135923151542565
+      ],
+      "object_initial_xyz_m": [
+        -0.10774454,
+        -0.35981311,
+        0.00625
+      ],
+      "object_initial_quat_wxyz": [
+        0.39502887597476455,
+        0.0,
+        0.0,
+        0.9186687036936189
+      ],
+      "observe_steps": 200,
+      "waypoints": [
+        {
+          "delta_rad": [
+            0.0,
+            0.035,
+            -0.035,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "steps": 475,
+          "hold_steps": 75
+        },
+        {
+          "delta_rad": [
+            0.0,
+            -0.025,
+            0.025,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "steps": 600,
+          "hold_steps": 75
+        },
+        {
+          "delta_rad": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "steps": 400,
+          "hold_steps": 60
+        }
+      ],
+      "pose_source": "CARTON-01 A preserved camera registration; level carton proxy at same XY"
+    },
+    {
+      "trial_id": "view_clip_01",
+      "condition_id": "view_clip_01",
+      "profile": "observation",
+      "rng_seed": 51910,
+      "arm_initial_rad": [
+        -1.8607186957052828,
+        0.3390097541227267,
+        -0.11351457830353745,
+        -0.010737865515199488,
+        -0.3712233506683252,
+        -0.006135923151542565
+      ],
+      "object_initial_xyz_m": [
+        -0.10774454,
+        -0.35981311,
+        0.00625
+      ],
+      "object_initial_quat_wxyz": [
+        0.39502887597476455,
+        0.0,
+        0.0,
+        0.9186687036936189
+      ],
+      "observe_steps": 200,
+      "waypoints": [
+        {
+          "delta_rad": [
+            0.3,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "steps": 650,
+          "hold_steps": 95
+        },
+        {
+          "delta_rad": [
+            0.47,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "steps": 500,
+          "hold_steps": 100
+        },
+        {
+          "delta_rad": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "steps": 900,
+          "hold_steps": 100
+        }
+      ],
+      "pose_source": "CARTON-01 A preserved camera registration; level carton proxy at same XY"
+    },
+    {
+      "trial_id": "view_contact_01",
+      "condition_id": "view_contact_01",
+      "profile": "contact_view",
+      "rng_seed": 51911,
+      "arm_initial_rad": [
+        -1.8607186957052828,
+        0.3390097541227267,
+        -0.11351457830353745,
+        -0.010737865515199488,
+        -0.3712233506683252,
+        -0.006135923151542565
+      ],
+      "object_initial_xyz_m": [
+        -0.10774454,
+        -0.35981311,
+        0.00625
+      ],
+      "object_initial_quat_wxyz": [
+        0.39502887597476455,
+        0.0,
+        0.0,
+        0.9186687036936189
+      ],
+      "observe_steps": 200,
+      "waypoints": [
+        {
+          "delta_rad": [
+            0.06,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "steps": 425,
+          "hold_steps": 40
+        },
+        {
+          "delta_rad": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "steps": 425,
+          "hold_steps": 70
+        }
+      ],
+      "pose_source": "CARTON-01 A preserved camera registration; level carton proxy at same XY",
+      "approach_arm_high_rad": [
+        -1.8620560790613008,
+        -0.6602720404740067,
+        1.1780053005761593,
+        0.005171954620757767,
+        -1.1583184922458762,
+        1.0105026277656064
+      ],
+      "approach_arm_grasp_rad": [
+        -1.8620476065466467,
+        -0.7155841313736523,
+        1.1558883356860161,
+        0.0048169549607490975,
+        -1.080892927512332,
+        1.011317480570731
+      ],
+      "approach_high_steps": 2725,
+      "approach_descent_steps": 425,
+      "pregrasp_dwell_steps": 335,
+      "close_speed_m_s": 0.019,
+      "hold_steps": 413
+    }
+  ],
+  "pilot_inputs": [
+    {
+      "relative_path": "results/SIM_E02_B/p1_pilot_coverage.json",
+      "sha256": "a70ba3f5c80c1e3a19791ec99a62511b7996c058c2cb252e6baa14cad04b476d"
+    },
+    {
+      "relative_path": "results/SIM_E02_B/p1_refine_coverage.json",
+      "sha256": "6cb6655e3e27fbf18ba60a80d34d78d2c2a98cd39c3895e1daba00432cd16f45"
+    }
+  ],
+  "choice_rule": "Bounded independent A-based wrist sweeps plus one predeclared A-world contact candidate. Original wrist mounting, collision model and grasp guards are unchanged. Arm waypoints were solved and statically checked from the recorded CARTON-01 A pose using target initialization only. Frozen assessments may use an assumed render-only appearance if declared independently before image rendering."
+}

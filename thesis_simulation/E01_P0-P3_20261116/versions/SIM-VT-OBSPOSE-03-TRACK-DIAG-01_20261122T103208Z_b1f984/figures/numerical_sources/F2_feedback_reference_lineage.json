@@ -1,0 +1,28 @@
+{
+  "figure": "F2_feedback_reference",
+  "title": "Planned joint positions and actual feedback",
+  "script": {
+    "path": "source_snapshot/thesis_figures.py",
+    "sha256": "915b9aea56afa4412cc9266224d6424781458a51aeb9ea342bb330da192fbca0"
+  },
+  "numeric": {
+    "path": "figures/numerical_sources/F2_feedback_reference.csv",
+    "sha256": "227e0f6b8d4837287c6390feba7ba665b829c4a1ad4aa6c5eb314924327b9e96"
+  },
+  "sources": [
+    {
+      "path": "tracking/joint_feedback.npz",
+      "sha256": "bc319194fcb1c0f88104234bdf13a2b15a2b4b7e013ee5516161f74ffb819c99"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "figures/thesis_png/F2_feedback_reference.png",
+      "sha256": "ca2098a3eb7cb68aa8092c47d97ced2a8bfcac424294d4ab8d8e062c2d7a8ccd"
+    },
+    {
+      "path": "figures/thesis_pdf/F2_feedback_reference.pdf",
+      "sha256": "b2c7c7aa7d15e59a69a01cf9a8d4a92ba7b8661c6cb89ac28db8ff1afba2f94b"
+    }
+  ]
+}

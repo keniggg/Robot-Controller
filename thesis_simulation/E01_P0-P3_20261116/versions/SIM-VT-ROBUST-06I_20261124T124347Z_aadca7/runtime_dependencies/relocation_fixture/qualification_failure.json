@@ -1,0 +1,7 @@
+{
+  "result": "FIXTURE_UNQUALIFIED",
+  "control_exit": -11,
+  "guarded_exit": -11,
+  "cause": "The canary invoked _exit through a PLT entry during early relocation, before that slot was ready. No candidate, MuJoCo or FCL was loaded.",
+  "candidate_processes": 0
+}

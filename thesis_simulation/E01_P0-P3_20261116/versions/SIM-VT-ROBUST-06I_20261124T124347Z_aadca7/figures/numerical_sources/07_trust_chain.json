@@ -1,0 +1,66 @@
+{
+  "kind": "matrix",
+  "title": "Release evidence and production trust roles",
+  "subtitle": "Role enrollment, a deployed witness and a trial-bound authorization are separate requirements.",
+  "labels": [
+    "Release signature",
+    "Local qualification fixtures",
+    "Independent issuer",
+    "Off-guest witness",
+    "Production ticket"
+  ],
+  "columns": [
+    "Result",
+    "Scope"
+  ],
+  "cell_text": [
+    [
+      "verified",
+      "76 signed members"
+    ],
+    [
+      "39 / 39",
+      "software only"
+    ],
+    [
+      "UNBOUND",
+      "no independent enrollment"
+    ],
+    [
+      "not deployed",
+      "configured path absent"
+    ],
+    [
+      "0 issued / used",
+      "effective steps: 0"
+    ]
+  ],
+  "values": [
+    [
+      3,
+      3
+    ],
+    [
+      3,
+      2
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "footnote": "Local fixture receipts do not protect a real host against a VM rollback after grant.",
+  "input_file_sha256": {
+    "off_guest_witness/deployment_status.json": "e1acef4a25ef722c6fe7b87d8a0a328953879eadb81a0455a7862df8894c8f7c",
+    "trust_anchor/qualification_receipt.json": "f1def3fa2a9de7ddb072bd2ebe2e1ed15fdce5306fea8dcd87fa460b8a36a25b",
+    "audit/input_identity.json": "11a1c9bbd35aa535cf5bc3501b7aaf44fbdc954b418367d070db4ad86d17ee98"
+  }
+}

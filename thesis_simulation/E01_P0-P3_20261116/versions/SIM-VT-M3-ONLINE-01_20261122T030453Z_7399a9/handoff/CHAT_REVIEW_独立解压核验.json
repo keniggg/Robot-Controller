@@ -1,0 +1,26 @@
+{
+  "status": "INDEPENDENT_EXTRACTION_AND_READBACK_PASS",
+  "file": "CHAT_REVIEW_SIM-VT-M3-ONLINE-01_20261122T030453Z_7399a9.zip",
+  "bytes": 1847632,
+  "sha256": "04a2ee193b71dcfd1350db15ff04b2fd0aa34cee754cd7d45873f0b1420b9cff",
+  "payload_files": 55,
+  "total_members": 56,
+  "package_member_manifest_sha256": "1de9abf691224e315a1481c00543980893a01a7c11375b4c45f5ca0f70e82470",
+  "readonly_recount": {
+    "status": "READBACK_PASS",
+    "mode": "chat",
+    "trial_count": 1,
+    "science": {
+      "summary_status": "PASS",
+      "formal_exposures": 1013,
+      "method_rows": 2026,
+      "contact_method_rows": 26,
+      "candidate_pair_rows": 1728,
+      "timestamp_recount": "integer monotonic intervals and aggregated medians",
+      "qualification_recount": "online decisions, QoS predicates, held intervals, mask counts and causal tactile samples"
+    },
+    "no_real_hardware": true,
+    "external_parent_data_required_to_execute_the_simulation_again": true
+  },
+  "frozen_parent_dependencies_required_to_run_simulation": true
+}

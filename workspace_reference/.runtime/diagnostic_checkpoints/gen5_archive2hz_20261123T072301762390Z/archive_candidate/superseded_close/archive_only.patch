@@ -1,0 +1,183 @@
+--- original/bounded_board_centering.py
++++ candidate/bounded_board_centering.py
+@@ -16,6 +16,7 @@
+ import bounded_wrist_response_diagnostic as wrist
+ import bounded_motor_centering as motor
+ from bounded_async_bag_writer import BoundedAsyncBagWriter
++from continuous_rgb_retention import RGB as CONTINUOUS_RGB, PROVENANCE as CONTINUOUS_PROVENANCE
+ from bootstrap_mixed_geometry import certify_joint_box_geometry,projection_corner_box_batch
+ from coupled_joint23_geometry import words
+ 
+@@ -139,7 +140,12 @@
+     class Diagnostic(parent):
+         # These exact reviewed methods do not contain super() or motor semantics.
+         write_bag=reviewed_motor.write_bag
+-        close=reviewed_motor.close
++        def close(self):
++            reviewed_motor.close(self)
++            retained = self.rgb_retention.summary(self.writer_summary['archive_complete'])
++            base.write_json(self.out/'continuous_rgb_retention.json',retained)
++            if self.writer_summary['archive_complete'] and not retained['complete']:
++                raise RuntimeError('continuous RGB retention evidence is incomplete')
+         def __init__(self,args,directory):
+             self.depth=OrderedDict();self.receipts=OrderedDict();self.receive_active=0;self.writer_summary=None
+             self.frozen_observation_x=None;self.frozen_observation_camera=None
+@@ -148,7 +154,12 @@
+                     self.fault='board-centering archive: '+str(reason);self.pair_changed.notify_all()
+             def write_raw(metadata,payload,pytype):
+                 ns=metadata['stamp_ns'];stamp=base.rospy.Time(ns//10**9,ns%10**9)
+-                self.bag.write(metadata['topic'],(metadata['datatype'],payload,metadata['md5sum'],pytype),stamp,raw=True)
++                topic = metadata['topic']
++                raw = (metadata['datatype'],payload,metadata['md5sum'],pytype)
++                if topic in (CONTINUOUS_RGB,CONTINUOUS_PROVENANCE):
++                    self.rgb_retention.write_pair_member(topic,payload,lambda:self.bag.write(topic,raw,stamp,raw=True))
++                else:
++                    self.bag.write(topic,raw,stamp,raw=True)
+             self.archive_writer=BoundedAsyncBagWriter(write_raw,archive_failure)
+             super().__init__(args,directory);self.deadline=time.monotonic()+180.
+             self.archived_urdf_sha256=hashlib.sha256((directory/'robot_description.urdf').read_bytes()).hexdigest()
+--- original/bounded_wrist_response_diagnostic.py
++++ candidate/bounded_wrist_response_diagnostic.py
+@@ -26,6 +26,7 @@
+ ROOT = HERE.parent
+ sys.path.insert(0, str(HERE))
+ from coupled_joint23_geometry import words, rotation_angle
++from continuous_rgb_retention import ContinuousRgbRetention
+ 
+ LABELS = ('outbound', 'return_original_sdk')
+ ABSOLUTE_RAD = math.radians(4.8)
+@@ -272,7 +273,8 @@
+     class Diagnostic(base.Diagnostic):
+         def __init__(self, args, directory):
+             self.contract = None
+-            self.saved_rgb = set()
++            self.rgb_retention = ContinuousRgbRetention()
++            self.saved_rgb = self.rgb_retention.selected
+             self.publish_count = 0
+             self.geometry_batches = {}
+             self.path_sequence = 0
+@@ -298,15 +300,14 @@
+                         for stamp, quality in self.quality.items():
+                             key = (stamp, quality.get('board_frame'))
+                             if (quality.get('pose_ok') is True and stamp in self.rgb
+-                                    and key in self.board and stamp not in self.saved_rgb):
+-                                self.saved_rgb.add(stamp)
++                                    and key in self.board and stamp not in self.rgb_retention.seen
++                                    and self.rgb_retention.choose(stamp,time.monotonic_ns())):
+                                 pairs.append((stamp, self.rgb[stamp], quality))
+                 except Exception as error:
+                     self.fault = 'wrist callback: '+str(error)
+                     self.pair_changed.notify_all()
+-            # State cache is never locked during external bag writes. All pose_ok
+-            # exact RGB tuples are retained, including diagnostic-only older rows;
+-            # execution snapshots still enforce the unchanged 350 ms source age.
++            # All tuples reach the original control caches and checks. Only the
++            # continuous RGB and its provenance follow the archive retention rule.
+             for stamp, rgb, quality in pairs:
+                 now = base.rospy.Time.now()
+                 try:
+--- /dev/null
++++ candidate/continuous_rgb_retention.py
+@@ -0,0 +1,70 @@
++"""Retention of the optional continuous RGB archive. No camera or control dependencies."""
++import json
++import struct
++
++RGB = '/bounded_wrist/paired_rgb'
++PROVENANCE = '/bounded_wrist/pair_provenance'
++INTERVAL_NS = 500_000_000
++
++
++class ContinuousRgbRetention:
++    def __init__(self):
++        self.seen = set()
++        self.selected = set()
++        self.last_source = self.last_admitted = None
++        self.skipped_source = self.skipped_clock = 0
++        self.written_rgb = self.written_provenance = 0
++        self.pending_provenance = set()
++
++    def choose(self, source_ns, monotonic_ns):
++        # Caller holds the original short pair-cache lock; each exact source is
++        # counted once whichever of RGB / TF / quality arrived last.
++        if source_ns in self.seen:
++            return False
++        self.seen.add(source_ns)
++        if self.last_source is not None and source_ns-self.last_source < INTERVAL_NS:
++            self.skipped_source += 1
++            return False
++        if self.last_admitted is not None and monotonic_ns-self.last_admitted < INTERVAL_NS:
++            self.skipped_clock += 1
++            return False
++        self.selected.add(source_ns)
++        self.last_source, self.last_admitted = source_ns, monotonic_ns
++        return True
++
++    def write_pair_member(self, topic, payload, write):
++        # Only the existing single async writer uses this method. Match the
++        # source inside the actual serialized Image/Header and String/JSON.
++        if topic == RGB:
++            secs,nsecs = struct.unpack_from('<II',payload,4)
++            ns = 1_000_000_000*secs+nsecs
++            if ns in self.pending_provenance:
++                raise RuntimeError('duplicate pending RGB source')
++            write()
++            self.pending_provenance.add(ns)
++            self.written_rgb += 1
++        elif topic == PROVENANCE:
++            size, = struct.unpack_from('<I',payload)
++            if size != len(payload)-4:
++                raise ValueError('invalid serialized pair provenance length')
++            ns = json.loads(payload[4:])['source_stamp_ns']
++            if ns not in self.pending_provenance:
++                raise RuntimeError('pair provenance lacks successfully written matching RGB')
++            write()
++            self.pending_provenance.remove(ns)
++            self.written_provenance += 1
++        else:
++            raise ValueError('unexpected continuous archive topic')
++
++    def summary(self, writer_complete):
++        n = len(self.selected)
++        return dict(policy='first unique pose_ok exact RGB/quality/TF tuple, then >=500000000 ns in both source and host monotonic admission; no backfill',
++                    applies_to=[RGB,PROVENANCE],full_continuous_rgb_saved=False,
++                    eligible_unique=len(self.seen),selected=n,
++                    skipped_insufficient_source_spacing_or_late=self.skipped_source,
++                    skipped_insufficient_monotonic_spacing=self.skipped_clock,
++                    written_rgb=self.written_rgb,written_provenance=self.written_provenance,
++                    rgb_without_successful_provenance=sorted(self.pending_provenance),
++                    archive_writer_complete=writer_complete,
++                    complete=bool(writer_complete and len(self.seen)==n+self.skipped_source+self.skipped_clock
++                                  and self.written_rgb==self.written_provenance==n and not self.pending_provenance))
+--- original/source_binding.json
++++ candidate/source_binding.json
+@@ -12,7 +12,7 @@
+   "bounded_board_centering.py": {
+     "original_path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/.runtime/bounded_board_centering.py",
+     "original_sha256": "6b257600a08d39638a575dde066285d86ae13391919674a284be0f586657dbc3",
+-    "candidate_sha256": "ff0362fed995f589cfc0ee76a97168ade1efeda11639b7bd117f97688530dc6d"
++    "candidate_sha256": "fab1f9a11143c449f6f38a4a6f1e6637c846c52a4a22f2684eb71e025943690d"
+   },
+   "bounded_joint_response_diagnostic.py": {
+     "original_path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/.runtime/bounded_joint_response_diagnostic.py",
+@@ -27,7 +27,7 @@
+   "bounded_wrist_response_diagnostic.py": {
+     "original_path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/.runtime/bounded_wrist_response_diagnostic.py",
+     "original_sha256": "3131042c4e7004f4ec9384bf7716b02379057398c59679f30e80ab60f9ed6a5c",
+-    "candidate_sha256": "8c51aa8ef0ae5f3b828a89f888f490d2826b7662fa80f7422fa53fce38687f21"
++    "candidate_sha256": "83004bcb2a2b301761ac49304b095b1a685cd09c0c5b87740b0a95e583e0ce40"
+   },
+   "coupled_joint23_geometry.py": {
+     "original_path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/.runtime/coupled_joint23_geometry.py",
+@@ -48,5 +48,11 @@
+     "original_path": "/home/zhuyupei/ssd_data/\u5b9e\u9a8c\u8bb0\u5f55/Robot-Controller/maintenance/gen36_calibration_batch_20261121_c37_c48/wider_board_step.py",
+     "original_sha256": "bbfbf0b71972edb6138fe70c404506fef612a619abe3476fe1ff357b8d135fcb",
+     "candidate_sha256": "72b7a3303ccdcd575e6464be95b14997df7409a06971f0a2d8ef4abcb471f16e"
++  },
++  "continuous_rgb_retention.py": {
++    "original_path": "/tmp/gen5_continuous_rgb2hz_iqFFwnRY/reviewed_new_source/continuous_rgb_retention.py",
++    "original_sha256": "df9867ec73536648ebbf4fab26b6a6727a06464a92f3b199551285514a142b1b",
++    "candidate_sha256": "df9867ec73536648ebbf4fab26b6a6727a06464a92f3b199551285514a142b1b",
++    "source_role": "new isolated retention helper, frozen peer copy; no historical production original"
+   }
+ }

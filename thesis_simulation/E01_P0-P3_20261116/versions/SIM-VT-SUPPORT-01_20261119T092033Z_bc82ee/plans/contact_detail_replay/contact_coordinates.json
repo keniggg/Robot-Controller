@@ -1,0 +1,183 @@
+{
+    "schema": "1",
+    "ros_connections": "0",
+    "state_count": "1",
+    "scope": "actual MoveIt RobotModel\/PlanningScene\/FCL evaluation, no planning or execution",
+    "diagnostic_only": "true",
+    "contact_normal_convention": "raw FCL direction from fcl_body_name_1 to fcl_body_name_2",
+    "planning_frame": "base_link",
+    "fcl_header_version": "0.6.1",
+    "support_shape_in_planning_frame_row_major": [
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1"
+    ],
+    "base_link_collision_scale": "1",
+    "base_link_collision_padding_m": "0",
+    "base_link_factory_node_type": "5",
+    "support_factory_node_type": "16",
+    "support_factory_plane": "true",
+    "base_link_factory_bvh_obbrss_double": "true",
+    "base_link_factory_vertex_count": "47889",
+    "base_link_factory_triangle_count": "95998",
+    "states": [
+        {
+            "collision": "true",
+            "bounds": "true",
+            "contacts": [
+                {
+                    "first": "base_link",
+                    "second": "observed_support",
+                    "depth_m": "1.4901160860780749e-10",
+                    "fcl_body_name_1": "base_link",
+                    "fcl_body_name_2": "observed_support",
+                    "position_in_planning_frame_m": [
+                        "-0.061249999370839886",
+                        "-0.074665065843696823",
+                        "0"
+                    ],
+                    "normal_in_planning_frame": [
+                        "-0",
+                        "-0",
+                        "-1"
+                    ]
+                },
+                {
+                    "first": "base_link",
+                    "second": "observed_support",
+                    "depth_m": "1.4901160860780749e-10",
+                    "fcl_body_name_1": "base_link",
+                    "fcl_body_name_2": "observed_support",
+                    "position_in_planning_frame_m": [
+                        "-0.063415061712763759",
+                        "-0.073415063291289231",
+                        "0"
+                    ],
+                    "normal_in_planning_frame": [
+                        "-0",
+                        "-0",
+                        "-1"
+                    ]
+                },
+                {
+                    "first": "base_link",
+                    "second": "observed_support",
+                    "depth_m": "1.4901160860780749e-10",
+                    "fcl_body_name_1": "base_link",
+                    "fcl_body_name_2": "observed_support",
+                    "position_in_planning_frame_m": [
+                        "-0.0646650605014608",
+                        "-0.071249999064538244",
+                        "0"
+                    ],
+                    "normal_in_planning_frame": [
+                        "-0",
+                        "-0",
+                        "-1"
+                    ]
+                },
+                {
+                    "first": "base_link",
+                    "second": "observed_support",
+                    "depth_m": "1.4901160860780749e-10",
+                    "fcl_body_name_1": "base_link",
+                    "fcl_body_name_2": "observed_support",
+                    "position_in_planning_frame_m": [
+                        "-0.064999997615814209",
+                        "-0.070000000116660452",
+                        "0"
+                    ],
+                    "normal_in_planning_frame": [
+                        "-0",
+                        "-0",
+                        "-1"
+                    ]
+                },
+                {
+                    "first": "base_link",
+                    "second": "observed_support",
+                    "depth_m": "1.4901160860780749e-10",
+                    "fcl_body_name_1": "base_link",
+                    "fcl_body_name_2": "observed_support",
+                    "position_in_planning_frame_m": [
+                        "-0.064999997615814209",
+                        "-0.069999999611785713",
+                        "0"
+                    ],
+                    "normal_in_planning_frame": [
+                        "-0",
+                        "-0",
+                        "-1"
+                    ]
+                }
+            ],
+            "base_link_in_planning_frame_row_major": [
+                "1",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1"
+            ],
+            "base_collision_in_planning_frame_row_major": [
+                "1",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1"
+            ],
+            "tool0_transform_row_major": [
+                "0.2818924001993714",
+                "0.95150928894368991",
+                "-0.12315335059880687",
+                "-0.063525423745086573",
+                "0.8410896864122569",
+                "-0.30683342514044687",
+                "-0.44544515782250294",
+                "-0.21857858196013691",
+                "-0.46163276976485285",
+                "0.021984591660003553",
+                "-0.88679866013023123",
+                "0.083548801215239638",
+                "0",
+                "0",
+                "0",
+                "1"
+            ]
+        }
+    ]
+}

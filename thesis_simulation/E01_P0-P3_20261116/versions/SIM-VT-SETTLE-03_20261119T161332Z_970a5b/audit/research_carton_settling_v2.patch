@@ -1,0 +1,178 @@
+--- SETTLE-01/research_carton_settling.py
++++ SETTLE-03/research_carton_settling.py
+@@ -14,13 +14,25 @@
+ def add_arguments(parser):
+     parser.add_argument('--research-carton-settling-policy', type=Path)
+     parser.add_argument('--research-carton-settled-initial', type=Path)
++    parser.add_argument('--research-carton-characterization-profile', type=Path)
++    parser.add_argument('--research-carton-characterization-check-only', action='store_true')
+ 
+ 
+ def validate_scope(args):
+     settle = args.research_carton_settling_policy
+     restore = args.research_carton_settled_initial
++    characterize = args.research_carton_characterization_profile
++    if (characterize and not (settle or restore)) or (args.research_carton_characterization_check_only and not (characterize and settle)):
++        raise ValueError('CHARACTERIZATION_SCOPE_INPUTS_REQUIRED')
+     if not settle and not restore:
+         return
++    if characterize and (args.rounds != 1 or args.opening_m != .05 or any(getattr(args, name, None) for name in (
++            'production_graph_config','native_moveit_build','virtual_execution','initial_checkpoint',
++            'trajectory_component','motion_stage','world_object','render_session',
++            'pipelined_rgbd','process_rgbd','mimic_solver_contrast',
++            'render_state_baseline','observation_task_study','complete_task_study','closure_phase_study',
++            'closure_phase_qualification','twin_qualification'))):
++        raise ValueError('CHARACTERIZATION_FIXED_REFERENCE_AUDIT_ONLY')
+     if (bool(settle) == bool(restore) or not args.audit_only or not args.headless
+             or not args.research_fixed_fixture_contract or not args.research_carton_scene
+             or args.research_carton_admission):
+@@ -129,15 +141,15 @@
+                 warning_counts=[int(w.number) for w in data.warning])
+ 
+ 
+-def _check_step(context,data,r,duration,previous,initial,policy,motion_contact_failure):
++def _check_platform(context,data,r,duration,previous,initial,policy,motion_contact_failure):
+     m,np=context['model'],context['np']
+     limits=policy['robot_limits']; eps=limits['limit_numeric_tolerance']
+     q=np.asarray(r['robot_qpos']); command=context['targets']
+     if any(r['warning_counts']):
+         return 'MUJOCO_NUMERICAL_INSTABILITY'
+-    if abs((r['simulated_seconds']-previous)-policy['dt_s'])>1e-12:
++    if previous is not None and abs((r['simulated_seconds']-previous)-policy['dt_s'])>1e-12:
+         return 'SIMULATION_CLOCK_RESET'
+-    if duration>policy['individual_step_wall_limit_s']:
++    if duration is not None and duration>policy['individual_step_wall_limit_s']:
+         return 'STEP_WATCHDOG'
+     if not 0.<=r['opening_m']<=limits['max_aperture_m']+eps:
+         return 'PHYSICAL_APERTURE_LIMIT'
+@@ -164,6 +176,13 @@
+         return collision
+     if len(r['support_contacts'])!=sum(bool(p['target_support']) for p in r['all_pairs']):
+         return 'SETTLING_SUPPORT_GEOM_IDENTITY_MISMATCH'
++    return None
++
++
++def _check_step(context,data,r,duration,previous,initial,policy,motion_contact_failure):
++    failure=_check_platform(context,data,r,duration,previous,initial,policy,motion_contact_failure)
++    if failure:
++        return failure
+     if r['support_penetration_m']>policy['maximum_support_penetration_m']:
+         return 'SETTLING_EXCESS_SUPPORT_PENETRATION'
+     if (r['position_displacement_m']>policy['maximum_position_displacement_m']
+@@ -192,6 +211,14 @@
+         raise ValueError('SETTLING_NOT_NEEDED_OR_ORIGINAL_PRECONDITION_CHANGED')
+     fixture=research_fixed_fixture.validate_static_geometry(context,data)
+     roles=_audit_pair(context,data)
++    characterization=None
++    if args.research_carton_characterization_profile:
++        from . import research_carton_characterization
++        characterization=research_carton_characterization.Capture(
++            context,data,roles,policy,args.research_carton_characterization_profile)
++        write_new(output/'characterization_preflight.json',characterization.preflight(fixture,before['reason']))
++        if args.research_carton_characterization_check_only:
++            return 0
+     write_new(output/'support_pair_before_integration.json',dict(model=policy['model'],roles=roles,
+         static_fixture=fixture,initial_support_records=0,guard=before['reason'],physics_steps=0))
+     initial=dict(pos=data.xpos[context['target_id']].copy(),quat=data.xquat[context['target_id']].copy(),
+@@ -203,9 +230,13 @@
+     last_progress=start
+     steps=0; streak=0; first=None; active_steps=0; maximum_penetration=0.
+     termination='STEP_BUDGET';failure=None
++    if characterization:
++        policy = dict(policy, force_upward_min_n=characterization.limits['force_up_min_n'])
+     rows=output/'trajectory.jsonl'
+     with rows.open('x',encoding='utf-8',buffering=1) as trace:
+         r=_row(context,data,contacts(),roles,up,aperture,initial,policy,0)
++        if characterization:
++            characterization.annotate(r,data)
+         trace.write(json.dumps(dict(r,stable_sample=False,stable_streak=0,model_sha256=policy['model']['sha256'],
+             run_id=args.run_id,source_group_id=policy['source_group_id']),allow_nan=False)+'\n')
+         while steps<policy['max_steps']:
+@@ -233,10 +264,14 @@
+                     np.savez(output/'nonfinite_step.npz',qpos=data.qpos,qvel=data.qvel,qacc=data.qacc,ctrl=data.ctrl)
+                     raise RuntimeError('NONFINITE_STATE')
+                 r=_row(context,data,contacts(),roles,up,aperture,initial,policy,steps)
+-                failure=_check_step(context,data,r,elapsed,prior_t,initial,policy,motion_contact_failure)
+-                stable=bool(r['active_support'] and not failure
+-                    and r['linear_speed_m_s']<=policy['terminal_linear_speed_max_m_s']
+-                    and r['angular_speed_rad_s']<=policy['terminal_angular_speed_max_rad_s'])
++                if characterization:
++                    failure=_check_platform(context,data,r,elapsed,prior_t,initial,policy,motion_contact_failure)
++                    failure,stable=characterization.observe(r,data,failure)
++                else:
++                    failure=_check_step(context,data,r,elapsed,prior_t,initial,policy,motion_contact_failure)
++                    stable=bool(r['active_support'] and not failure
++                        and r['linear_speed_m_s']<=policy['terminal_linear_speed_max_m_s']
++                        and r['angular_speed_rad_s']<=policy['terminal_angular_speed_max_rad_s'])
+                 streak=streak+1 if stable else 0
+                 if r['active_support']:
+                     active_steps+=1
+@@ -249,10 +284,25 @@
+                 if failure:
+                     raise RuntimeError(failure)
+                 check_stop_deadline(output,args.run_id,deadline)
++                if characterization and streak>=policy['stationary_required_samples']:
++                    termination='STATIONARY_WINDOW_COMPLETE'
++                    break
+             except Exception as exc:
+                 termination='GUARD_STOP';failure=str(exc)
+                 break
+-    passed=(not failure and steps==policy['max_steps'] and streak>=policy['stationary_required_samples'])
++    passed=(not failure and (steps==policy['max_steps'] or termination=='STATIONARY_WINDOW_COMPLETE')
++            and streak>=policy['stationary_required_samples'])
++    if characterization:
++        status=('CHARACTERIZATION_GUARD_STOP' if failure else 'CHARACTERIZATION_PASS' if passed
++                else 'SETTLING_NOT_STATIONARY_WITHIN_BUDGET')
++        extra=dict(mode='SETTLING_CHARACTERIZATION',
++            characterization_profile=reference(args.research_carton_characterization_profile),
++            characterization_completed=not bool(failure), motion_permission=False,
++            stationarity_scope='simulation diagnostic for audit-only state restoration',
++            window=characterization.window_summary() if passed else None)
++    else:
++        status='SETTLING_SUPPORT_PASS' if passed else 'SETTLING_BLOCKED'
++        extra={}
+     t=float(data.time)
+     state=np.empty(mj.mj_stateSize(m,context['spec']))
+     mj.mj_getState(m,data,state,context['spec'])
+@@ -266,21 +316,36 @@
+                  state_spec=int(context['spec']), state=state.tolist(), qpos=data.qpos.tolist(), qvel=data.qvel.tolist(),
+                  ctrl=data.ctrl.tolist(), stable_window_step_start=steps-streak+1 if passed else None,
+                  stable_window_step_end=steps if passed else None,
+-                 scope='settling evidence for reconstruction only, no completed motion stage or execution permit'))
++                 scope='settling evidence for reconstruction only, no completed motion stage or execution permit',**extra))
+     receipt=write_new(output/'settling_result.json',dict(schema=1,passed=passed,
+-        status='SETTLING_SUPPORT_PASS' if passed else 'SETTLING_BLOCKED',steps=steps,simulated_seconds=t,
++        status=status,steps=steps,simulated_seconds=t,
+         active_support_steps=active_steps,first_active_step=first,terminal_stable_samples=streak,
+         stable_window_step_start=steps-streak+1 if passed else None,stable_window_step_end=steps if passed else None,
+         policy=reference(path), model=policy['model'], fixture=policy['fixture'], original_start_guard=before['reason'],
+         load_n=float(m.body_mass[context['target_id']]*np.linalg.norm(m.opt.gravity)),
+         maximum_penetration_m=maximum_penetration,termination=termination,guard_failure=failure,
+         terminal_observation=r, trajectory=reference(rows),snapshot=snapshot,wall_s=time.monotonic()-start,
+-        original_worker_formal_trial=False, real_motion_authorized=False,support_force_time_scope='mj_forward solve at post-step state'))
+-    print(json.dumps(dict(status='SETTLING_SUPPORT_PASS' if passed else 'SETTLING_BLOCKED',steps=steps,receipt=receipt)))
+-    return 0 if passed else 1
++        original_worker_formal_trial=False, real_motion_authorized=False,support_force_time_scope='mj_forward solve at post-step state',**extra))
++    print(json.dumps(dict(status=status,steps=steps,receipt=receipt)))
++    return 0 if passed or (characterization and not failure) else 1
+ 
+ 
+ def reconstruct(context,args,contacts,aperture,motion_contact_failure,data):
++    if args.research_carton_characterization_profile:
++        from . import research_carton_post_settle
++        from .research_carton_characterization import Capture
++        metadata=json.loads(args.research_carton_settled_initial.read_text())
++        policy=_policy(args,context,checked_path(metadata['policy']))
++        capture=Capture(context,data,_audit_pair(context,data),policy,args.research_carton_characterization_profile)
++        def audit_sample(c,d,row,_elapsed,_previous,baseline,p,guard):
++            # Audit reload performs no physical step. Source timing is confirmed
++            # separately against actual archived physical rows, not resynthesized.
++            code=_check_platform(c,d,row,None,None,baseline,p,guard)
++            capture.annotate(row,d)
++            return code or capture.static_failure(row,d,support_required=True)
++        return research_carton_post_settle.reconstruct(
++            context,args,contacts,aperture,motion_contact_failure,data,
++            load_policy=_policy,recheck_characterization_sample=audit_sample)
+     from .motion_stage_component import MotionStage
+     from . import research_carton_scene,research_fixed_fixture
+     source=args.research_carton_settled_initial

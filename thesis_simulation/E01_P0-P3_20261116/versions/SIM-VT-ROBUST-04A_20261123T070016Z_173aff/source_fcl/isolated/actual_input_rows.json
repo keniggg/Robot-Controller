@@ -1,0 +1,156 @@
+[
+  {
+    "id": "source_actual",
+    "pose": "source",
+    "condition": "S",
+    "q8": [
+      -1.825812095499217,
+      0.3349661807422812,
+      -0.11920352649293574,
+      -0.010730818460017506,
+      -0.37276890309543714,
+      -0.006152439222218725,
+      -0.02499954624715729,
+      0.02500044422391421
+    ],
+    "q8_sha256_le": "73aeb14710df3e1a7a8dfedd2ef71871558fbc7c47435710b1e10eee87d54d83",
+    "source_receipt": {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-04A_20261123T070016Z_173aff/restored_state/restore_receipt.json",
+      "sha256": "4c67dd7d64cb125851ec59d0c3990b445711f3d886c48d34895499f184dc110d"
+    },
+    "native_elapsed_s": 0.25600000000000017,
+    "index": null
+  },
+  {
+    "id": "A_N",
+    "pose": "A",
+    "condition": "N",
+    "q8": [
+      -1.8678489631620538,
+      -0.7184910818629797,
+      1.1629687400341,
+      -0.0039191293003760065,
+      -1.0832037373917442,
+      1.021244328232758,
+      -0.025,
+      0.025
+    ],
+    "q8_sha256_le": "056e54a39425cb5bb8f229f4a9ca1e4cf2a14d596109be505cc4caae4f6e8be0",
+    "six_axis_source_sha256": "cd6873963546a6f20a8bc1ab1658e129e1de216ec6e506404a0891d24428c1fe",
+    "finger_source": "frozen_trajectory_B",
+    "finger_source_sha256": "cd6873963546a6f20a8bc1ab1658e129e1de216ec6e506404a0891d24428c1fe",
+    "elapsed_time_source": "planned offline path",
+    "native_elapsed_s": 63.362,
+    "index": 31681
+  },
+  {
+    "id": "A_S",
+    "pose": "A",
+    "condition": "S",
+    "q8": [
+      -1.8678489631620538,
+      -0.7184910818629797,
+      1.1629687400341,
+      -0.0039191293003760065,
+      -1.0832037373917442,
+      1.021244328232758,
+      -0.02499954624715729,
+      0.02500044422391421
+    ],
+    "q8_sha256_le": "d5e62e209324bf124a35387cbafbd7e35d3eb47ae2ba3e154494d8f11ef40022",
+    "six_axis_source_sha256": "cd6873963546a6f20a8bc1ab1658e129e1de216ec6e506404a0891d24428c1fe",
+    "finger_source": "current_full_restore_q8",
+    "finger_source_sha256": "4c67dd7d64cb125851ec59d0c3990b445711f3d886c48d34895499f184dc110d",
+    "elapsed_time_source": "planned offline path",
+    "native_elapsed_s": 63.362,
+    "index": 31681
+  },
+  {
+    "id": "W_N",
+    "pose": "W",
+    "condition": "N",
+    "q8": [
+      -1.8809623137890863,
+      -0.5623303320122925,
+      1.1685326538333014,
+      0.04805467966212107,
+      -1.108858972894792,
+      1.0087877649736696,
+      -0.025,
+      0.025
+    ],
+    "q8_sha256_le": "1d77ff3c0f04491555f9e49fc78a15eb863a29d157143fe9c00fdb6cdf37cc21",
+    "six_axis_source_sha256": "cd6873963546a6f20a8bc1ab1658e129e1de216ec6e506404a0891d24428c1fe",
+    "finger_source": "frozen_trajectory_B",
+    "finger_source_sha256": "cd6873963546a6f20a8bc1ab1658e129e1de216ec6e506404a0891d24428c1fe",
+    "elapsed_time_source": "planned offline path",
+    "native_elapsed_s": 67.528,
+    "index": 33764
+  },
+  {
+    "id": "W_S",
+    "pose": "W",
+    "condition": "S",
+    "q8": [
+      -1.8809623137890863,
+      -0.5623303320122925,
+      1.1685326538333014,
+      0.04805467966212107,
+      -1.108858972894792,
+      1.0087877649736696,
+      -0.02499954624715729,
+      0.02500044422391421
+    ],
+    "q8_sha256_le": "0b27d9283c567da677236daaf7c22eadae4eebd4a3458f6cd56ca77668790578",
+    "six_axis_source_sha256": "cd6873963546a6f20a8bc1ab1658e129e1de216ec6e506404a0891d24428c1fe",
+    "finger_source": "current_full_restore_q8",
+    "finger_source_sha256": "4c67dd7d64cb125851ec59d0c3990b445711f3d886c48d34895499f184dc110d",
+    "elapsed_time_source": "planned offline path",
+    "native_elapsed_s": 67.528,
+    "index": 33764
+  },
+  {
+    "id": "B_N",
+    "pose": "B",
+    "condition": "N",
+    "q8": [
+      -1.8748377716001374,
+      -0.6682871643416028,
+      1.1179555910262458,
+      0.18328125005569168,
+      -1.2294125218572143,
+      0.9255590990958695,
+      -0.025,
+      0.025
+    ],
+    "q8_sha256_le": "2051213bfaad5876133d1a089b9bf6d959ae55abd7af5336ecbb4ce16f829ef1",
+    "six_axis_source_sha256": "cd6873963546a6f20a8bc1ab1658e129e1de216ec6e506404a0891d24428c1fe",
+    "finger_source": "frozen_trajectory_B",
+    "finger_source_sha256": "cd6873963546a6f20a8bc1ab1658e129e1de216ec6e506404a0891d24428c1fe",
+    "elapsed_time_source": "planned offline path",
+    "native_elapsed_s": 73.9,
+    "index": 36950
+  },
+  {
+    "id": "B_S",
+    "pose": "B",
+    "condition": "S",
+    "q8": [
+      -1.8748377716001374,
+      -0.6682871643416028,
+      1.1179555910262458,
+      0.18328125005569168,
+      -1.2294125218572143,
+      0.9255590990958695,
+      -0.02499954624715729,
+      0.02500044422391421
+    ],
+    "q8_sha256_le": "c01d86fa64d53ca05877480c84b631f066e9d6e18281a71d4d8eabdfb4587c2e",
+    "six_axis_source_sha256": "cd6873963546a6f20a8bc1ab1658e129e1de216ec6e506404a0891d24428c1fe",
+    "finger_source": "current_full_restore_q8",
+    "finger_source_sha256": "4c67dd7d64cb125851ec59d0c3990b445711f3d886c48d34895499f184dc110d",
+    "elapsed_time_source": "planned offline path",
+    "native_elapsed_s": 73.9,
+    "index": 36950
+  }
+]

@@ -1,0 +1,28 @@
+{
+  "figure": "F1_joint_errors",
+  "title": "Six-axis tracking error through the physical guard stop",
+  "script": {
+    "path": "source_snapshot/thesis_figures.py",
+    "sha256": "915b9aea56afa4412cc9266224d6424781458a51aeb9ea342bb330da192fbca0"
+  },
+  "numeric": {
+    "path": "figures/numerical_sources/F1_joint_errors.csv",
+    "sha256": "382c6d828f42ef8e4bf0dbc3cfafd9d1dad690b41dcdae72de6677e2b956a8a4"
+  },
+  "sources": [
+    {
+      "path": "tracking/joint_feedback.npz",
+      "sha256": "bc319194fcb1c0f88104234bdf13a2b15a2b4b7e013ee5516161f74ffb819c99"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "figures/thesis_png/F1_joint_errors.png",
+      "sha256": "d70b5f633c9aac305aee7b89603b88509766979e2905fddcf18e3ee6ae6faa2b"
+    },
+    {
+      "path": "figures/thesis_pdf/F1_joint_errors.pdf",
+      "sha256": "ab0a52a235aef0d11a99c974757d6f40bd65e76ecfc53513d5071c0e7ca1b7b3"
+    }
+  ]
+}

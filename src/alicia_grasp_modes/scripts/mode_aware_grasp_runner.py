@@ -5,6 +5,7 @@ from copy import deepcopy
 import importlib.util
 import json
 import math
+import re
 from pathlib import Path
 import sys
 import time
@@ -35,6 +36,85 @@ def _load_original():
 original = _load_original()
 
 
+def observation_wait_diagnostic(report):
+    """Summarize the immutable negative audit. The summary grants no authority."""
+    try:
+        observed = report['observe_return']
+        details = report['observation_failure_diagnostics']
+        search = details['observation_orientation_search']
+        source = details['source']
+        fk = details['joint_space_fk_search']['audit']
+        model = fk['model_sha256']
+        binding = {key: report[key] for key in ('request_id', 'generation', 'target_epoch', 'snapshot_stamp_ns')}
+        binding['target_track_id'] = observed['target_track_id']
+        if (report['plan_id'] or report['selected'] is not None or report['observation_motion_performed'] is not False
+                or report['outcome']['valid_plan'] is not False or report['outcome']['preview_valid'] is not False
+                or observed['phase'] != 'observation_prefix' or observed['target_epoch'] != binding['target_epoch']
+                or observed['origin_snapshot_stamp_ns'] != binding['snapshot_stamp_ns']
+                or not isinstance(binding['target_track_id'], str) or not binding['target_track_id']
+                or any(type(binding[key]) is not int or binding[key] <= 0
+                       for key in ('request_id', 'generation', 'target_epoch', 'snapshot_stamp_ns'))
+                or details['execution_authority'] is not False or source['binding_matches_current_request'] is not True
+                or source['expected_binding'] != binding or source['captured_binding'] != binding or fk['binding'] != binding
+                or not isinstance(model, str) or not re.fullmatch(r'[0-9a-f]{64}', model)):
+            return None
+        rows = search['variant_results']
+        total = search['configured_variant_count']
+        if (type(total) is not int or total <= 0 or not isinstance(rows, list) or not 0 < len(rows) <= total
+                or not all(isinstance(row, dict) for row in rows)):
+            return None
+        # Rows are in scheduler order; candidates are in generator order.
+        # Only uniquely associated entries may count as a whole-batch witness.
+        def view_key(view):
+            return tuple(view[k] for k in ('search_family', 'camera_roll_offset_deg',
+                'camera_tilt_offset_deg', 'camera_target_distance_m'))
+        candidates = details['observation_candidates']
+        view_positions = {}
+        if (isinstance(candidates, list) and len(candidates) == total
+                and all(type(c.get('candidate_index')) is int for c in candidates)
+                and {c['candidate_index'] for c in candidates} == set(range(total))):
+            for c in candidates:
+                if c['source_stamp_ns'] != binding['snapshot_stamp_ns'] or c['frame_id'] != 'base_link':
+                    continue
+                view = view_key(c)
+                view_positions[view] = None if view in view_positions else tuple(
+                    c['base_from_tool'][i][3] for i in range(3))
+        identified = set()
+        excluded = []
+        timeouts = 0
+        for row in rows:
+            if row.get('checked') is not True or row.get('reachable') is not False:
+                continue
+            if row.get('failure_code') in ('OBSERVATION_PLANNING_TIMEOUT', 'MOVEIT_TIMEOUT'):
+                timeouts += 1
+            if row.get('failure_code') != 'MOVEIT_UNREACHABLE':
+                continue
+            reason = row.get('reason', '')
+            match = re.fullmatch(
+                r'move_to_pose exception: OBSERVATION_MODEL_REACH_EXCLUDED: model_sha256=([0-9a-f]{64}) '
+                r'wrist_distance_m=([0-9]+\.[0-9]{9}) radius_m=([0-9]+\.[0-9]{9}) '
+                r'allowed_slack_m=([0-9]+\.[0-9]{9}); target xyz=\((-?[0-9]+\.[0-9]{3}), '
+                r'(-?[0-9]+\.[0-9]{3}), (-?[0-9]+\.[0-9]{3})\)(?: [^\r\n]+)?', reason)
+            if match and match[1] == model:
+                distance, radius, slack = map(float, match.groups()[1:4])
+                if all(map(math.isfinite, (distance, radius, slack))) and distance > radius + slack:
+                    excluded.append(reason)
+                    view = view_key(row)
+                    xyz = view_positions.get(view)
+                    if xyz and all(format(p, '.3f') == q for p, q in zip(xyz, match.groups()[4:])):
+                        identified.add(view)
+        return dict(binding, configured_views=total, checked_rows=sum(row.get('checked') is True for row in rows),
+                    model_reach_excluded=len(excluded), planning_timeouts=timeouts, model_sha256=model,
+                    sample_original_reason=excluded[-1] if excluded else '',
+                    producer_search_complete=search.get('search_complete') is True,
+                    whole_batch_identified=(len(identified) == len(rows) == total
+                        and search.get('search_complete') is True
+                        and search.get('pending_variant_count') == search.get('unchecked_variant_count') == 0
+                        and search.get('attempted_variant_count') == search.get('checked_variant_count') == total))
+    except (AttributeError, IndexError, KeyError, TypeError, ValueError, OverflowError):
+        return None
+
+
 class ModeAwareGraspRunner(original.FreshPreviewRunner):
     def __init__(self, expected_mode=None, expected_strategy=None, expected_selection=None):
         super().__init__()
@@ -47,6 +127,8 @@ class ModeAwareGraspRunner(original.FreshPreviewRunner):
         self.execution_inflight = False
         self.selection_changed = False
         self.terminal_reason = ''
+        self.last_observation_wait = None
+        self.reported_full_observation_exclusion = False
         self.preview_candidates = {}
 
     def selection_current(self):
@@ -139,6 +221,31 @@ class ModeAwareGraspRunner(original.FreshPreviewRunner):
         error = selection_audit_error(report, self.selection, self.minimum_stamp_ns)
         if error:
             return error
+        if (self.selection['mode'] == 'unknown' and self.selection['strategy'] == 'observe_return'
+                and not report.get('plan_id')):
+            summary = observation_wait_diagnostic(report)
+            if summary is not None:
+                try:
+                    age = (rospy.Time.now().to_nsec() - summary['snapshot_stamp_ns']) / 1e9
+                    summary['fresh_at_receipt'] = 0. <= age <= self.plan_validity_sec
+                except rospy.ROSException:
+                    summary['fresh_at_receipt'] = False
+                announce = False
+                with self.condition:
+                    previous = self.last_observation_wait
+                    if (previous is None or (summary['snapshot_stamp_ns'] > previous['snapshot_stamp_ns']
+                            and summary['request_id'] > previous['request_id'])):
+                        self.last_observation_wait = summary
+                        if (summary['whole_batch_identified'] and summary['fresh_at_receipt']
+                                and not self.execution_inflight and not self.selection_changed
+                                and not self.reported_full_observation_exclusion):
+                            self.reported_full_observation_exclusion = True
+                            announce = True
+                if announce:
+                    print('OBSERVATION_SEARCH_PROGRESS 本批补视位姿超出运动学范围，等待原流程复核 '
+                          'request_id=%s model_sha256=%s excluded=%s/%s' % (
+                              summary['request_id'], summary['model_sha256'], summary['model_reach_excluded'],
+                              summary['configured_views']), flush=True)
         if self.selection['strategy'] == 'direct':
             return direct_audit_error(report)
         if self.selection['strategy'] == 'observe_return':
@@ -316,8 +423,16 @@ class ModeAwareGraspRunner(original.FreshPreviewRunner):
             return 2
         preview = self.wait_for_preview(300.)
         if preview is None:
+            reason = self.terminal_reason
+            if not reason and not self.selection_changed:
+                reason = ('ROS_SHUTDOWN_DURING_PREVIEW_WAIT' if rospy.is_shutdown()
+                          else 'PREVIEW_WAIT_EXPIRED')
+                with self.condition:
+                    if self.last_observation_wait is not None:
+                        reason += ' last_verified_observation_search=' + json.dumps(
+                            self.last_observation_wait, sort_keys=True, separators=(',', ':'))
             print('NO_FRESH_MODE_PREVIEW selection_changed=%s terminal=%s' % (
-                self.selection_changed, self.terminal_reason), flush=True)
+                self.selection_changed, reason), flush=True)
             self.stop_candidate_computation()
             return 7 if self.selection_changed else 3
         plan_id = preview.plan_id

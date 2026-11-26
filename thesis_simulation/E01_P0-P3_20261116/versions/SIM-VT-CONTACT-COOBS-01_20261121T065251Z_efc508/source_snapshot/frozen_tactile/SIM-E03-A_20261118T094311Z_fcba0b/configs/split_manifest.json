@@ -1,0 +1,211 @@
+{
+  "schema_version": 1,
+  "policy": "Rotate the three sealed balanced grasp role partitions, attach one pure no-contact trajectory to each role in trial-name order, outer tests disjoint",
+  "class_order": [
+    "no_contact",
+    "left_only_contact",
+    "right_only_contact",
+    "bilateral_contact"
+  ],
+  "trial_to_source_group": {
+    "left_01": "525957d1ce80af971772a459d4c555b0111511be887531071dc28cdbfd06de3e",
+    "left_02": "8e6a13689fd80709cb751f1c7d0df7ac146ccd7b2f4c0ae555511711a12c3de4",
+    "loss_left_01": "4c2245ce2d5784a3f9bc9d88f07cb817e2765ad491b552921f56617cfbadbb18",
+    "loss_right_01": "e55ec8328f019bee969a05d534486017d2c70e87bb6eabac4c8ea187525a1eba",
+    "near_01": "6dc8a18b2537e978e1c8674e2ff45e4955105570bf497ee0024a8c2d89097c46",
+    "right_01": "30d33906e7b8d8bff3acc28dc07552bcafdc7dbebd9075cc8736bb8c98b3f2b0",
+    "right_02": "5394cb53bfa29422b755e6748eb0073f32779c31880c939d6f43930f1278538a",
+    "view_a_01": "e1b14fcb304f85afb875711024fa36eac65ac13f98373976ad097a54866701d3",
+    "view_a_02": "a732dc315365d735591c89c842e4f444445dbb0990b1804da919335d2d8326a8",
+    "view_clip_01": "686f822fb65933afa20c75f1fb6810689c7e59087500953dd5d783ac43850ce2",
+    "view_contact_01": "47bfcdc3a08a8740af8188203d4c0801755fba1802df66f61676fa4eb1f85bb1"
+  },
+  "folds": [
+    {
+      "fold_id": "fold_0",
+      "train": [
+        "left_02",
+        "loss_right_01",
+        "near_01",
+        "right_02",
+        "view_a_01"
+      ],
+      "validation": [
+        "left_01",
+        "view_a_02",
+        "view_contact_01"
+      ],
+      "test": [
+        "loss_left_01",
+        "right_01",
+        "view_clip_01"
+      ],
+      "source_groups": {
+        "train": [
+          "5394cb53bfa29422b755e6748eb0073f32779c31880c939d6f43930f1278538a",
+          "6dc8a18b2537e978e1c8674e2ff45e4955105570bf497ee0024a8c2d89097c46",
+          "8e6a13689fd80709cb751f1c7d0df7ac146ccd7b2f4c0ae555511711a12c3de4",
+          "e1b14fcb304f85afb875711024fa36eac65ac13f98373976ad097a54866701d3",
+          "e55ec8328f019bee969a05d534486017d2c70e87bb6eabac4c8ea187525a1eba"
+        ],
+        "validation": [
+          "47bfcdc3a08a8740af8188203d4c0801755fba1802df66f61676fa4eb1f85bb1",
+          "525957d1ce80af971772a459d4c555b0111511be887531071dc28cdbfd06de3e",
+          "a732dc315365d735591c89c842e4f444445dbb0990b1804da919335d2d8326a8"
+        ],
+        "test": [
+          "30d33906e7b8d8bff3acc28dc07552bcafdc7dbebd9075cc8736bb8c98b3f2b0",
+          "4c2245ce2d5784a3f9bc9d88f07cb817e2765ad491b552921f56617cfbadbb18",
+          "686f822fb65933afa20c75f1fb6810689c7e59087500953dd5d783ac43850ce2"
+        ]
+      },
+      "support": {
+        "train": {
+          "no_contact": 2159,
+          "left_only_contact": 85,
+          "right_only_contact": 82,
+          "bilateral_contact": 556
+        },
+        "validation": {
+          "no_contact": 1788,
+          "left_only_contact": 122,
+          "right_only_contact": 69,
+          "bilateral_contact": 223
+        },
+        "test": {
+          "no_contact": 1429,
+          "left_only_contact": 50,
+          "right_only_contact": 93,
+          "bilateral_contact": 344
+        }
+      }
+    },
+    {
+      "fold_id": "fold_1",
+      "train": [
+        "left_01",
+        "view_a_02",
+        "view_contact_01"
+      ],
+      "validation": [
+        "loss_left_01",
+        "right_01",
+        "view_clip_01"
+      ],
+      "test": [
+        "left_02",
+        "loss_right_01",
+        "near_01",
+        "right_02",
+        "view_a_01"
+      ],
+      "source_groups": {
+        "train": [
+          "47bfcdc3a08a8740af8188203d4c0801755fba1802df66f61676fa4eb1f85bb1",
+          "525957d1ce80af971772a459d4c555b0111511be887531071dc28cdbfd06de3e",
+          "a732dc315365d735591c89c842e4f444445dbb0990b1804da919335d2d8326a8"
+        ],
+        "validation": [
+          "30d33906e7b8d8bff3acc28dc07552bcafdc7dbebd9075cc8736bb8c98b3f2b0",
+          "4c2245ce2d5784a3f9bc9d88f07cb817e2765ad491b552921f56617cfbadbb18",
+          "686f822fb65933afa20c75f1fb6810689c7e59087500953dd5d783ac43850ce2"
+        ],
+        "test": [
+          "5394cb53bfa29422b755e6748eb0073f32779c31880c939d6f43930f1278538a",
+          "6dc8a18b2537e978e1c8674e2ff45e4955105570bf497ee0024a8c2d89097c46",
+          "8e6a13689fd80709cb751f1c7d0df7ac146ccd7b2f4c0ae555511711a12c3de4",
+          "e1b14fcb304f85afb875711024fa36eac65ac13f98373976ad097a54866701d3",
+          "e55ec8328f019bee969a05d534486017d2c70e87bb6eabac4c8ea187525a1eba"
+        ]
+      },
+      "support": {
+        "train": {
+          "no_contact": 1788,
+          "left_only_contact": 122,
+          "right_only_contact": 69,
+          "bilateral_contact": 223
+        },
+        "validation": {
+          "no_contact": 1429,
+          "left_only_contact": 50,
+          "right_only_contact": 93,
+          "bilateral_contact": 344
+        },
+        "test": {
+          "no_contact": 2159,
+          "left_only_contact": 85,
+          "right_only_contact": 82,
+          "bilateral_contact": 556
+        }
+      }
+    },
+    {
+      "fold_id": "fold_2",
+      "train": [
+        "loss_left_01",
+        "right_01",
+        "view_clip_01"
+      ],
+      "validation": [
+        "left_02",
+        "loss_right_01",
+        "near_01",
+        "right_02",
+        "view_a_01"
+      ],
+      "test": [
+        "left_01",
+        "view_a_02",
+        "view_contact_01"
+      ],
+      "source_groups": {
+        "train": [
+          "30d33906e7b8d8bff3acc28dc07552bcafdc7dbebd9075cc8736bb8c98b3f2b0",
+          "4c2245ce2d5784a3f9bc9d88f07cb817e2765ad491b552921f56617cfbadbb18",
+          "686f822fb65933afa20c75f1fb6810689c7e59087500953dd5d783ac43850ce2"
+        ],
+        "validation": [
+          "5394cb53bfa29422b755e6748eb0073f32779c31880c939d6f43930f1278538a",
+          "6dc8a18b2537e978e1c8674e2ff45e4955105570bf497ee0024a8c2d89097c46",
+          "8e6a13689fd80709cb751f1c7d0df7ac146ccd7b2f4c0ae555511711a12c3de4",
+          "e1b14fcb304f85afb875711024fa36eac65ac13f98373976ad097a54866701d3",
+          "e55ec8328f019bee969a05d534486017d2c70e87bb6eabac4c8ea187525a1eba"
+        ],
+        "test": [
+          "47bfcdc3a08a8740af8188203d4c0801755fba1802df66f61676fa4eb1f85bb1",
+          "525957d1ce80af971772a459d4c555b0111511be887531071dc28cdbfd06de3e",
+          "a732dc315365d735591c89c842e4f444445dbb0990b1804da919335d2d8326a8"
+        ]
+      },
+      "support": {
+        "train": {
+          "no_contact": 1429,
+          "left_only_contact": 50,
+          "right_only_contact": 93,
+          "bilateral_contact": 344
+        },
+        "validation": {
+          "no_contact": 2159,
+          "left_only_contact": 85,
+          "right_only_contact": 82,
+          "bilateral_contact": 556
+        },
+        "test": {
+          "no_contact": 1788,
+          "left_only_contact": 122,
+          "right_only_contact": 69,
+          "bilateral_contact": 223
+        }
+      }
+    }
+  ],
+  "historical_excluded": {
+    "legacy_frozen_nominal_duplicated": [
+      "nominal_01",
+      "nominal_02"
+    ]
+  },
+  "derivative_inherits_source_group": true,
+  "eligible_unique_sources": 11,
+  "same_object_only": true
+}

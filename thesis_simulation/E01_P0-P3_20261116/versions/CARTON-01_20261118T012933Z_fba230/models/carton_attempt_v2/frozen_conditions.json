@@ -1,0 +1,100 @@
+[
+  {
+    "sample_id": "B_static_A_texture",
+    "group": "B_static",
+    "view": "A",
+    "texture": true,
+    "light": 1.0,
+    "rgba": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "faces": "0 2 1 0 3 2"
+  },
+  {
+    "sample_id": "C_light_low_A",
+    "group": "C_light",
+    "view": "A",
+    "texture": true,
+    "light": 0.5,
+    "rgba": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "faces": "0 2 1 0 3 2"
+  },
+  {
+    "sample_id": "C_light_high_A",
+    "group": "C_light",
+    "view": "A",
+    "texture": true,
+    "light": 1.5,
+    "rgba": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "faces": "0 2 1 0 3 2"
+  },
+  {
+    "sample_id": "D_uniform_gray_A",
+    "group": "D_texture",
+    "view": "A",
+    "texture": false,
+    "light": 1.0,
+    "rgba": [
+      0.55,
+      0.55,
+      0.55,
+      1
+    ],
+    "faces": "0 2 1 0 3 2"
+  },
+  {
+    "sample_id": "D_uniform_green_A",
+    "group": "D_texture",
+    "view": "A",
+    "texture": false,
+    "light": 1.0,
+    "rgba": [
+      0.24,
+      0.55,
+      0.24,
+      1
+    ],
+    "faces": "0 2 1 0 3 2"
+  },
+  {
+    "sample_id": "E_recorded_B_texture",
+    "group": "E_view",
+    "view": "B",
+    "texture": true,
+    "light": 1.0,
+    "rgba": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "faces": "0 2 1 0 3 2"
+  },
+  {
+    "sample_id": "E_recorded_repeat_texture",
+    "group": "E_view",
+    "view": "repeat",
+    "texture": true,
+    "light": 1.0,
+    "rgba": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "faces": "0 2 1 0 3 2"
+  }
+]

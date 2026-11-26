@@ -1,0 +1,273 @@
+{
+  "mode": "ELF_LOADER_PREINIT_ONLY",
+  "phdr": [
+    {
+      "base": "55fcaf9e8000",
+      "segments": 13,
+      "path": ""
+    },
+    {
+      "base": "7ffe3e7f4000",
+      "segments": 4,
+      "path": "linux-vdso.so.1"
+    },
+    {
+      "base": "7f33fcdc0000",
+      "segments": 11,
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06I_20261124T124347Z_aadca7/runtime_dependencies/probes/fixture_dso.so"
+    },
+    {
+      "base": "7f33fcdba000",
+      "segments": 11,
+      "path": "/usr/lib/x86_64-linux-gnu/libdl-2.31.so"
+    },
+    {
+      "base": "7f33fcbc6000",
+      "segments": 14,
+      "path": "/usr/lib/x86_64-linux-gnu/libc-2.31.so"
+    },
+    {
+      "base": "7f33fcfc0000",
+      "segments": 11,
+      "path": "/usr/lib/x86_64-linux-gnu/ld-2.31.so"
+    }
+  ],
+  "maps": [
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06I_20261124T124347Z_aadca7/runtime_dependencies/probes/list_fixture",
+      "perms": "r--p",
+      "device": "08:11",
+      "inode": 23866525,
+      "range": "55fcaf9e8000-55fcaf9e9000"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06I_20261124T124347Z_aadca7/runtime_dependencies/probes/list_fixture",
+      "perms": "r-xp",
+      "device": "08:11",
+      "inode": 23866525,
+      "range": "55fcaf9e9000-55fcaf9ea000"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06I_20261124T124347Z_aadca7/runtime_dependencies/probes/list_fixture",
+      "perms": "r--p",
+      "device": "08:11",
+      "inode": 23866525,
+      "range": "55fcaf9ea000-55fcaf9eb000"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06I_20261124T124347Z_aadca7/runtime_dependencies/probes/list_fixture",
+      "perms": "r--p",
+      "device": "08:11",
+      "inode": 23866525,
+      "range": "55fcaf9eb000-55fcaf9ec000"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06I_20261124T124347Z_aadca7/runtime_dependencies/probes/list_fixture",
+      "perms": "rw-p",
+      "device": "08:11",
+      "inode": 23866525,
+      "range": "55fcaf9ec000-55fcaf9ed000"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libc-2.31.so",
+      "perms": "r--p",
+      "device": "08:05",
+      "inode": 1181871,
+      "range": "7f33fcbc6000-7f33fcbe8000"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libc-2.31.so",
+      "perms": "r-xp",
+      "device": "08:05",
+      "inode": 1181871,
+      "range": "7f33fcbe8000-7f33fcd60000"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libc-2.31.so",
+      "perms": "r--p",
+      "device": "08:05",
+      "inode": 1181871,
+      "range": "7f33fcd60000-7f33fcdae000"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libc-2.31.so",
+      "perms": "r--p",
+      "device": "08:05",
+      "inode": 1181871,
+      "range": "7f33fcdae000-7f33fcdb2000"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libc-2.31.so",
+      "perms": "rw-p",
+      "device": "08:05",
+      "inode": 1181871,
+      "range": "7f33fcdb2000-7f33fcdb4000"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libdl-2.31.so",
+      "perms": "r--p",
+      "device": "08:05",
+      "inode": 1181873,
+      "range": "7f33fcdba000-7f33fcdbb000"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libdl-2.31.so",
+      "perms": "r-xp",
+      "device": "08:05",
+      "inode": 1181873,
+      "range": "7f33fcdbb000-7f33fcdbd000"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libdl-2.31.so",
+      "perms": "r--p",
+      "device": "08:05",
+      "inode": 1181873,
+      "range": "7f33fcdbd000-7f33fcdbe000"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libdl-2.31.so",
+      "perms": "r--p",
+      "device": "08:05",
+      "inode": 1181873,
+      "range": "7f33fcdbe000-7f33fcdbf000"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libdl-2.31.so",
+      "perms": "rw-p",
+      "device": "08:05",
+      "inode": 1181873,
+      "range": "7f33fcdbf000-7f33fcdc0000"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06I_20261124T124347Z_aadca7/runtime_dependencies/probes/fixture_dso.so",
+      "perms": "r--p",
+      "device": "08:11",
+      "inode": 23866524,
+      "range": "7f33fcdc0000-7f33fcdc3000"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06I_20261124T124347Z_aadca7/runtime_dependencies/probes/fixture_dso.so",
+      "perms": "r--p",
+      "device": "08:11",
+      "inode": 23866524,
+      "range": "7f33fcdc3000-7f33fcdc4000"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06I_20261124T124347Z_aadca7/runtime_dependencies/probes/fixture_dso.so",
+      "perms": "rw-p",
+      "device": "08:11",
+      "inode": 23866524,
+      "range": "7f33fcdc4000-7f33fcdc5000"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libc-2.31.so",
+      "perms": "r--p",
+      "device": "08:05",
+      "inode": 1181871,
+      "range": "7f33fcdc5000-7f33fcde7000"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libc-2.31.so",
+      "perms": "r-xp",
+      "device": "08:05",
+      "inode": 1181871,
+      "range": "7f33fcde7000-7f33fcf5f000"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libc-2.31.so",
+      "perms": "r--p",
+      "device": "08:05",
+      "inode": 1181871,
+      "range": "7f33fcf5f000-7f33fcfad000"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libc-2.31.so",
+      "perms": "r--p",
+      "device": "08:05",
+      "inode": 1181871,
+      "range": "7f33fcfad000-7f33fcfb1000"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libc-2.31.so",
+      "perms": "rw-p",
+      "device": "08:05",
+      "inode": 1181871,
+      "range": "7f33fcfb1000-7f33fcfb3000"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06I_20261124T124347Z_aadca7/runtime_dependencies/probes/audit_nonexec.so",
+      "perms": "r--p",
+      "device": "08:11",
+      "inode": 23866523,
+      "range": "7f33fcfb9000-7f33fcfba000"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06I_20261124T124347Z_aadca7/runtime_dependencies/probes/audit_nonexec.so",
+      "perms": "r-xp",
+      "device": "08:11",
+      "inode": 23866523,
+      "range": "7f33fcfba000-7f33fcfbb000"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06I_20261124T124347Z_aadca7/runtime_dependencies/probes/audit_nonexec.so",
+      "perms": "r--p",
+      "device": "08:11",
+      "inode": 23866523,
+      "range": "7f33fcfbb000-7f33fcfbc000"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06I_20261124T124347Z_aadca7/runtime_dependencies/probes/audit_nonexec.so",
+      "perms": "r--p",
+      "device": "08:11",
+      "inode": 23866523,
+      "range": "7f33fcfbc000-7f33fcfbd000"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06I_20261124T124347Z_aadca7/runtime_dependencies/probes/audit_nonexec.so",
+      "perms": "rw-p",
+      "device": "08:11",
+      "inode": 23866523,
+      "range": "7f33fcfbd000-7f33fcfbe000"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/ld-2.31.so",
+      "perms": "r--p",
+      "device": "08:05",
+      "inode": 1181857,
+      "range": "7f33fcfc0000-7f33fcfc1000"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/ld-2.31.so",
+      "perms": "r-xp",
+      "device": "08:05",
+      "inode": 1181857,
+      "range": "7f33fcfc1000-7f33fcfe4000"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/ld-2.31.so",
+      "perms": "r--p",
+      "device": "08:05",
+      "inode": 1181857,
+      "range": "7f33fcfe4000-7f33fcfec000"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/ld-2.31.so",
+      "perms": "r--p",
+      "device": "08:05",
+      "inode": 1181857,
+      "range": "7f33fcfed000-7f33fcfee000"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/ld-2.31.so",
+      "perms": "rw-p",
+      "device": "08:05",
+      "inode": 1181857,
+      "range": "7f33fcfee000-7f33fcfef000"
+    }
+  ],
+  "nonexecutable_paths": [
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06I_20261124T124347Z_aadca7/runtime_dependencies/probes/fixture_dso.so"
+  ],
+  "final_worker_launched": false,
+  "source_or_model_loaded": false
+}

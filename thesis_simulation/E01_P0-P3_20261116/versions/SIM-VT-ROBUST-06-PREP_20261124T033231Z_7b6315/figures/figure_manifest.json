@@ -1,0 +1,62 @@
+[
+  {
+    "figure": 1,
+    "title": "八路位置参考由同一所有者冻结",
+    "files": {
+      "figures/thesis_png/F01.png": "f10cfeb09398ba4529ea5c44215ae9032682109c10bdb136d6944f8faf796a33",
+      "figures/thesis_pdf/F01.pdf": "5038975a361575145df114ea6a2048cf6e73a1118f71f2ee1509d2a0e96054a3",
+      "figures/numerical_sources/F1.json": "bff7044793786c769af19658402fdf2fb0ccdf041e1119b8ccfee4169d129941",
+      "figures/plot_figures.py": "84ef624520d6b6057ad537037a6f81ba7ad5781de3a42d425d2ae0dd6061289c"
+    }
+  },
+  {
+    "figure": 2,
+    "title": "STOP/HOLD 状态机在四种软件用例中的转移",
+    "files": {
+      "figures/thesis_png/F02.png": "185a720b9a6682933a39d0cdecb9b02c94f243210bd5b00375163dc5c5c1bb6f",
+      "figures/thesis_pdf/F02.pdf": "76aeae50537f2bc82d77a81a64be040448337a9795d6e33a67568f363f534e1e",
+      "figures/numerical_sources/F2.json": "3cafa66f39ce4c48502bdb75ff0d9ddbebadd83fc9cac6c365d262a92f90bc4c",
+      "figures/plot_figures.py": "84ef624520d6b6057ad537037a6f81ba7ad5781de3a42d425d2ae0dd6061289c"
+    }
+  },
+  {
+    "figure": 3,
+    "title": "同一停止事件下的六轴与双指参考",
+    "files": {
+      "figures/thesis_png/F03.png": "14e260bd6cbdef3ec0d2508bbdf8ff89e459555650636a5903b99d2607cbac95",
+      "figures/thesis_pdf/F03.pdf": "db0b2a0de98e5c2d7ff12027c4b443e2b22f6a7ee7f8d8e56cb57d29096f6c7f",
+      "figures/numerical_sources/F3.json": "620475aa8f20944f4a04e5013187f86cbe1a6a3ba43ff1d2cf747155f75801d4",
+      "figures/plot_figures.py": "84ef624520d6b6057ad537037a6f81ba7ad5781de3a42d425d2ae0dd6061289c"
+    }
+  },
+  {
+    "figure": 4,
+    "title": "停止区间的角位移、表面位移和净距各自计量",
+    "files": {
+      "figures/thesis_png/F04.png": "d1d6ffb47908504fef74d653938bc4fad962c4a86fe37f5a116f3f510c6fa112",
+      "figures/thesis_pdf/F04.pdf": "f53f6a9462640ec2f293ae67d9767229d20c79f8cab7a69df3b289c2eea6ea23",
+      "figures/numerical_sources/F4.json": "1966bb7336688dfb1c727f6f76f02ba7b67a48686380c9f477699a64c8ee6957",
+      "figures/plot_figures.py": "84ef624520d6b6057ad537037a6f81ba7ad5781de3a42d425d2ae0dd6061289c"
+    }
+  },
+  {
+    "figure": 5,
+    "title": "外围边界与机器人内部碰撞分别核验",
+    "files": {
+      "figures/thesis_png/F05.png": "9dd30fc07f87dae79c24735968065539f04caed2f91a78830215f5d9275a6d3a",
+      "figures/thesis_pdf/F05.pdf": "0c8e2e6f5b67021faaeaa91ce1e55ffaf3b21c745076356f1a9edc8bbdf3549c",
+      "figures/numerical_sources/F5.json": "df1b2381f7272758ef885d284c8e6a0ccdb8c97d5612b66816d64ba6c29be33c",
+      "figures/plot_figures.py": "84ef624520d6b6057ad537037a6f81ba7ad5781de3a42d425d2ae0dd6061289c"
+    }
+  },
+  {
+    "figure": 6,
+    "title": "八路停止所有者的软件故障注入结果",
+    "files": {
+      "figures/thesis_png/F06.png": "a7c70ce1bae34d9dfb403347ec948c0e8baa95609e4eca48a58031b5ae5afa7c",
+      "figures/thesis_pdf/F06.pdf": "33d8442ccd10093613776c6fca5a4e1955e25efac8d7ed47fb242c1c1cbc0c94",
+      "figures/numerical_sources/F6.json": "c74b7446e000bd3449a96e710ebbd4abe5fe6e6ff3ece7b6952f4ffde3f3f84d",
+      "figures/plot_figures.py": "84ef624520d6b6057ad537037a6f81ba7ad5781de3a42d425d2ae0dd6061289c"
+    }
+  }
+]

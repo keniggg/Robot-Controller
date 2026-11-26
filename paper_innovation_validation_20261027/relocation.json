@@ -1,0 +1,54 @@
+{
+  "schema": "paper_validation_destination_correction_v2",
+  "current_root": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027",
+  "mappings": [
+    {
+      "original_path": "/home/zhuyupei/alicia_ws_full/paper_innovation_validation_20261027",
+      "new_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027",
+      "kind": "destination_correction"
+    },
+    {
+      "kind": "source",
+      "original_path": "/home/zhuyupei/alicia_wa_full/tools/experiments/rgbd_recorder_prep_20261027T030256Z",
+      "new_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/sources/rgbd_recorder_prep_20261027T030256Z",
+      "files": 42,
+      "bytes": 312003,
+      "all_file_sha256_preserved": true,
+      "old_path_absent": true,
+      "no_symlink_or_alias_left": true
+    },
+    {
+      "kind": "source",
+      "original_path": "/home/zhuyupei/alicia_wa_full/tools/experiments/rgbd_passive_wiring_20261027T062204Z",
+      "new_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/sources/rgbd_passive_wiring_20261027T062204Z",
+      "files": 173,
+      "bytes": 2179267,
+      "all_file_sha256_preserved": true,
+      "old_path_absent": true,
+      "no_symlink_or_alias_left": true
+    },
+    {
+      "kind": "run_record",
+      "original_path": "/media/zhuyupei/SanStand/实验记录/Robot-Controller/maintenance/rgbd_recorder_prep_20261027T030256Z",
+      "new_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/run_records/rgbd_recorder_prep_20261027T030256Z",
+      "files": 788,
+      "bytes": 150453132,
+      "all_file_sha256_preserved": true,
+      "old_path_absent": true,
+      "no_symlink_or_alias_left": true
+    },
+    {
+      "kind": "run_record",
+      "original_path": "/media/zhuyupei/SanStand/实验记录/Robot-Controller/maintenance/rgbd_passive_wiring_20261027T062204Z",
+      "new_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/run_records/rgbd_passive_wiring_20261027T062204Z",
+      "files": 679,
+      "bytes": 3508014,
+      "all_file_sha256_preserved": true,
+      "old_path_absent": true,
+      "no_symlink_or_alias_left": true
+    }
+  ],
+  "original_sealed_data_unchanged": true,
+  "historical_outer_metadata": "migration_to_wa_20261027/previous_root_metadata",
+  "current_policy": "Formal grasp must not use the research method; file migration and explicitly requested read-only file commands are allowed"
+}

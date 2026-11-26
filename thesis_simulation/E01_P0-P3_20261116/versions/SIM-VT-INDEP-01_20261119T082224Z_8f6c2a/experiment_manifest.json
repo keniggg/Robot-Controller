@@ -1,0 +1,97 @@
+{
+  "name": "SIM-VT-INDEP-01_20261119T082224Z_8f6c2a",
+  "scope": "Carton scene admission P0",
+  "time_utc": "2026-11-19T08:22:37.378600+00:00",
+  "statuses": {
+    "P0": "BLOCKED",
+    "P1": "NOT_RUN",
+    "P2": "NOT_ENTERED",
+    "P3": "NOT_RUN",
+    "P4": "NOT_EVALUATED",
+    "P5_formal_M0_M6": "HOLD",
+    "new_trials": 0,
+    "new_independent_source_groups": 0,
+    "mj_step_calls": 0,
+    "rgbd_frames": 0,
+    "rgbd_renders": 0,
+    "yolo_inferences": 0,
+    "tracking_evaluations": 0,
+    "quality_gate_evaluations": 0,
+    "hardware_connections": 0,
+    "new_native_plan_executions": 0,
+    "training_jobs": 0,
+    "C0_C4_experiments": 0,
+    "historical_gate_1": "BLOCKED_AT_GATE_1",
+    "current_carton_motion_admitted": false
+  },
+  "blockers": [
+    "冻结 source1562 无此 carton 的独立场景装配入口及模型绑定",
+    "缺同一 carton 初态/规划场景/原生轨迹的 NativeMoveIt/FCL、仿真连续碰撞和限位守卫结果",
+    "需要闭合组件时尚无合法前序原 worker 运动写出的同模型检查点及对应接触证明"
+  ],
+  "input_count": 146,
+  "source_lineage": "source/input_hashes.csv",
+  "evidence_ledger": "audit/decision_log.jsonl",
+  "artifacts": [
+    {
+      "path": "audit/decision_log.jsonl",
+      "sha256": "6e57a2f1ab89d7c66c55ab906bc2c03a8fc36571610c43ccb7ea53d1bca52e95"
+    },
+    {
+      "path": "audit/p0_zero_step_receipt.json",
+      "sha256": "32b06b940acb2f6b02a7a39bc31be3d85ca816cb231402142db20bfa814ac8cb"
+    },
+    {
+      "path": "configs/frozen_inputs.json",
+      "sha256": "1369fd8a476b3e3f79c09774fe503e259e2bc7d7e69283a67b89e3b19313a251"
+    },
+    {
+      "path": "figures/figure_manifest.json",
+      "sha256": "4f2ad2c6c671ef3df5a06a6bd40c532a9ab50c31cc0a027b86470f680f7905cf"
+    },
+    {
+      "path": "models/carton_binding_candidate.json",
+      "sha256": "4e4f3a8f822f9e23c5e75b13a86af909a512513c34cf3515b6dd148d246acc3b"
+    },
+    {
+      "path": "reports/SIM-VT-INDEP-01_先导在线采集验收报告.md",
+      "sha256": "8d12089a8a165f573b853e94e5e923ee2e0c72721f2ecbcad90f742bb33f8b3d"
+    },
+    {
+      "path": "reports/SIM-VT-INDEP-01_原平台carton场景准入报告.md",
+      "sha256": "935ab1b36a9bf90c920338b5fc395ead67695a5d41f1bb89d465bbdd599fba5d"
+    },
+    {
+      "path": "reports/SIM-VT-INDEP-01_未见源组视觉质量评价报告.md",
+      "sha256": "19819554f567372d202bdef000512a82405401de7c522b07a2e4cc94fb44db68"
+    },
+    {
+      "path": "reports/SIM-VT-INDEP-01_正式融合研究准入判断.md",
+      "sha256": "a74939ad725e35c4d6f332e00968ad032fd502a015e264776b931e3800b95cfd"
+    },
+    {
+      "path": "reports/SIM-VT-INDEP-01_视触觉共观测与交付时序报告.md",
+      "sha256": "0eec8f3fa9414a8963c3be587d16304c86d1ca4a90f4785adda70be94c78797d"
+    },
+    {
+      "path": "reports/复现说明.md",
+      "sha256": "2e931257ccfb07f1a230cf8e8c4e66ce746dedcb56326dbdbd1d2da1b9f7b991"
+    },
+    {
+      "path": "runs/coverage_status.csv",
+      "sha256": "1e746ee88e62c0eef6c257e4af9fed64e4d34a1f8daa90e09214d2957a2c3a7c"
+    },
+    {
+      "path": "source/input_hashes.csv",
+      "sha256": "3f502588a58b993e4375eb979b64a94a7af25e014f95adae28dd028f840c1ae0"
+    },
+    {
+      "path": "source/package_p0.py",
+      "sha256": "bc1f1456d2bf90725a8c78452d023d82a1eea5fc7ca525b42e085dc10eb036fa"
+    },
+    {
+      "path": "source/verify_p0.py",
+      "sha256": "49de300a1d7c82d82d0c63b056eb4ea69454b20279d73f167e8b414b6b7fba92"
+    }
+  ]
+}

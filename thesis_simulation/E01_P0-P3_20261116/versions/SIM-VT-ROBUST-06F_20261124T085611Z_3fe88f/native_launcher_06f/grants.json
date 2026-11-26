@@ -1,0 +1,421 @@
+{
+  "fea5a38583ce472fb21fd0d16eadc863": {
+    "trial": "fea5a38583ce472fb21fd0d16eadc863",
+    "case": "normal",
+    "scope": "06F_zero_step_software_test",
+    "intent": "ZERO_MOTION_PREFLIGHT",
+    "project": "SIM-VT-ROBUST-06F_20261124T085611Z_3fe88f",
+    "identities": {
+      "model_hash": "c2e4f6d7c16eb34306a412a0b2a035a842cf6f5157fb15730e1181d07724007c",
+      "scene_hash": "bc73d823248d5f0edf23d71af8d9b2578e05cd4ecdd0ca6d7b9e5f85ef35bf0a",
+      "initial_state_hash": "7a811f8a113bdc2e48ffb45d4c5c3efb1f4433ec09d5525347c81436190971ed",
+      "equilibrium_hash": "337cba22bc0a9f22287dcd752f44dbcb6f41219e8326d75390481955d90e03cd",
+      "local_domain_hash": "04c984e3deec27e963547a3921a17380fe9fefc9557d1322c1a38371e65203f7",
+      "terminal_set_hash": "15fc234dad4ca7cc2358f863064cf12a348a57aa1c0b809e1fe38a0531dae4d7",
+      "bench_path_hash": "99fe4dd38fa36777366bf976fa217bf81d9b5b6076796a985817a89e7544a3e2",
+      "controller_hash": "99bd789626497288154ae5827634eacf60dbb9fa548c53f291f1d5680217d859",
+      "stop_owner_hash": "6c75fed297597d0ba307e76c5c40b5d9d16a617165af1af5aea14c467b3f9542",
+      "watchdog_hash": "a00ea905ca9b3b70111f33392a4e23513fd2b21cbe9430619ee20d3e2ccb7a62"
+    },
+    "ABI_sha256": "78f5455cbcbc2b4c1452f09a096aaa1d79893d63bbeb0bad93f610ddde19d264",
+    "native_library": "a01fceab3c412f882678c8a17fc6032a369373f07c8cc0e64bd79114c8a5c690"
+  },
+  "9a7a6678b99b40c589667e2663e7f24a": {
+    "trial": "9a7a6678b99b40c589667e2663e7f24a",
+    "case": "stale_feedback",
+    "scope": "06F_zero_step_software_test",
+    "intent": "ZERO_MOTION_PREFLIGHT",
+    "project": "SIM-VT-ROBUST-06F_20261124T085611Z_3fe88f",
+    "identities": {
+      "model_hash": "c2e4f6d7c16eb34306a412a0b2a035a842cf6f5157fb15730e1181d07724007c",
+      "scene_hash": "bc73d823248d5f0edf23d71af8d9b2578e05cd4ecdd0ca6d7b9e5f85ef35bf0a",
+      "initial_state_hash": "7a811f8a113bdc2e48ffb45d4c5c3efb1f4433ec09d5525347c81436190971ed",
+      "equilibrium_hash": "337cba22bc0a9f22287dcd752f44dbcb6f41219e8326d75390481955d90e03cd",
+      "local_domain_hash": "04c984e3deec27e963547a3921a17380fe9fefc9557d1322c1a38371e65203f7",
+      "terminal_set_hash": "15fc234dad4ca7cc2358f863064cf12a348a57aa1c0b809e1fe38a0531dae4d7",
+      "bench_path_hash": "99fe4dd38fa36777366bf976fa217bf81d9b5b6076796a985817a89e7544a3e2",
+      "controller_hash": "99bd789626497288154ae5827634eacf60dbb9fa548c53f291f1d5680217d859",
+      "stop_owner_hash": "6c75fed297597d0ba307e76c5c40b5d9d16a617165af1af5aea14c467b3f9542",
+      "watchdog_hash": "a00ea905ca9b3b70111f33392a4e23513fd2b21cbe9430619ee20d3e2ccb7a62"
+    },
+    "ABI_sha256": "78f5455cbcbc2b4c1452f09a096aaa1d79893d63bbeb0bad93f610ddde19d264",
+    "native_library": "a01fceab3c412f882678c8a17fc6032a369373f07c8cc0e64bd79114c8a5c690"
+  },
+  "faa6da1d68a24683bed117445358fda2": {
+    "trial": "faa6da1d68a24683bed117445358fda2",
+    "case": "timeout",
+    "scope": "06F_zero_step_software_test",
+    "intent": "ZERO_MOTION_PREFLIGHT",
+    "project": "SIM-VT-ROBUST-06F_20261124T085611Z_3fe88f",
+    "identities": {
+      "model_hash": "c2e4f6d7c16eb34306a412a0b2a035a842cf6f5157fb15730e1181d07724007c",
+      "scene_hash": "bc73d823248d5f0edf23d71af8d9b2578e05cd4ecdd0ca6d7b9e5f85ef35bf0a",
+      "initial_state_hash": "7a811f8a113bdc2e48ffb45d4c5c3efb1f4433ec09d5525347c81436190971ed",
+      "equilibrium_hash": "337cba22bc0a9f22287dcd752f44dbcb6f41219e8326d75390481955d90e03cd",
+      "local_domain_hash": "04c984e3deec27e963547a3921a17380fe9fefc9557d1322c1a38371e65203f7",
+      "terminal_set_hash": "15fc234dad4ca7cc2358f863064cf12a348a57aa1c0b809e1fe38a0531dae4d7",
+      "bench_path_hash": "99fe4dd38fa36777366bf976fa217bf81d9b5b6076796a985817a89e7544a3e2",
+      "controller_hash": "99bd789626497288154ae5827634eacf60dbb9fa548c53f291f1d5680217d859",
+      "stop_owner_hash": "6c75fed297597d0ba307e76c5c40b5d9d16a617165af1af5aea14c467b3f9542",
+      "watchdog_hash": "a00ea905ca9b3b70111f33392a4e23513fd2b21cbe9430619ee20d3e2ccb7a62"
+    },
+    "ABI_sha256": "78f5455cbcbc2b4c1452f09a096aaa1d79893d63bbeb0bad93f610ddde19d264",
+    "native_library": "a01fceab3c412f882678c8a17fc6032a369373f07c8cc0e64bd79114c8a5c690"
+  },
+  "f04a2cf53d604c9ea6ceff485b8640c7": {
+    "trial": "f04a2cf53d604c9ea6ceff485b8640c7",
+    "case": "parent_disconnect",
+    "scope": "06F_zero_step_software_test",
+    "intent": "ZERO_MOTION_PREFLIGHT",
+    "project": "SIM-VT-ROBUST-06F_20261124T085611Z_3fe88f",
+    "identities": {
+      "model_hash": "c2e4f6d7c16eb34306a412a0b2a035a842cf6f5157fb15730e1181d07724007c",
+      "scene_hash": "bc73d823248d5f0edf23d71af8d9b2578e05cd4ecdd0ca6d7b9e5f85ef35bf0a",
+      "initial_state_hash": "7a811f8a113bdc2e48ffb45d4c5c3efb1f4433ec09d5525347c81436190971ed",
+      "equilibrium_hash": "337cba22bc0a9f22287dcd752f44dbcb6f41219e8326d75390481955d90e03cd",
+      "local_domain_hash": "04c984e3deec27e963547a3921a17380fe9fefc9557d1322c1a38371e65203f7",
+      "terminal_set_hash": "15fc234dad4ca7cc2358f863064cf12a348a57aa1c0b809e1fe38a0531dae4d7",
+      "bench_path_hash": "99fe4dd38fa36777366bf976fa217bf81d9b5b6076796a985817a89e7544a3e2",
+      "controller_hash": "99bd789626497288154ae5827634eacf60dbb9fa548c53f291f1d5680217d859",
+      "stop_owner_hash": "6c75fed297597d0ba307e76c5c40b5d9d16a617165af1af5aea14c467b3f9542",
+      "watchdog_hash": "a00ea905ca9b3b70111f33392a4e23513fd2b21cbe9430619ee20d3e2ccb7a62"
+    },
+    "ABI_sha256": "78f5455cbcbc2b4c1452f09a096aaa1d79893d63bbeb0bad93f610ddde19d264",
+    "native_library": "a01fceab3c412f882678c8a17fc6032a369373f07c8cc0e64bd79114c8a5c690"
+  },
+  "66627302ad5748218b966e021d6f46bd": {
+    "trial": "66627302ad5748218b966e021d6f46bd",
+    "case": "log_failure",
+    "scope": "06F_zero_step_software_test",
+    "intent": "ZERO_MOTION_PREFLIGHT",
+    "project": "SIM-VT-ROBUST-06F_20261124T085611Z_3fe88f",
+    "identities": {
+      "model_hash": "c2e4f6d7c16eb34306a412a0b2a035a842cf6f5157fb15730e1181d07724007c",
+      "scene_hash": "bc73d823248d5f0edf23d71af8d9b2578e05cd4ecdd0ca6d7b9e5f85ef35bf0a",
+      "initial_state_hash": "7a811f8a113bdc2e48ffb45d4c5c3efb1f4433ec09d5525347c81436190971ed",
+      "equilibrium_hash": "337cba22bc0a9f22287dcd752f44dbcb6f41219e8326d75390481955d90e03cd",
+      "local_domain_hash": "04c984e3deec27e963547a3921a17380fe9fefc9557d1322c1a38371e65203f7",
+      "terminal_set_hash": "15fc234dad4ca7cc2358f863064cf12a348a57aa1c0b809e1fe38a0531dae4d7",
+      "bench_path_hash": "99fe4dd38fa36777366bf976fa217bf81d9b5b6076796a985817a89e7544a3e2",
+      "controller_hash": "99bd789626497288154ae5827634eacf60dbb9fa548c53f291f1d5680217d859",
+      "stop_owner_hash": "6c75fed297597d0ba307e76c5c40b5d9d16a617165af1af5aea14c467b3f9542",
+      "watchdog_hash": "a00ea905ca9b3b70111f33392a4e23513fd2b21cbe9430619ee20d3e2ccb7a62"
+    },
+    "ABI_sha256": "78f5455cbcbc2b4c1452f09a096aaa1d79893d63bbeb0bad93f610ddde19d264",
+    "native_library": "a01fceab3c412f882678c8a17fc6032a369373f07c8cc0e64bd79114c8a5c690"
+  },
+  "199b75e525c344f59a526b7d23c7b223": {
+    "trial": "199b75e525c344f59a526b7d23c7b223",
+    "case": "wrong_trial",
+    "scope": "06F_zero_step_software_test",
+    "intent": "ZERO_MOTION_PREFLIGHT",
+    "project": "SIM-VT-ROBUST-06F_20261124T085611Z_3fe88f",
+    "identities": {
+      "model_hash": "c2e4f6d7c16eb34306a412a0b2a035a842cf6f5157fb15730e1181d07724007c",
+      "scene_hash": "bc73d823248d5f0edf23d71af8d9b2578e05cd4ecdd0ca6d7b9e5f85ef35bf0a",
+      "initial_state_hash": "7a811f8a113bdc2e48ffb45d4c5c3efb1f4433ec09d5525347c81436190971ed",
+      "equilibrium_hash": "337cba22bc0a9f22287dcd752f44dbcb6f41219e8326d75390481955d90e03cd",
+      "local_domain_hash": "04c984e3deec27e963547a3921a17380fe9fefc9557d1322c1a38371e65203f7",
+      "terminal_set_hash": "15fc234dad4ca7cc2358f863064cf12a348a57aa1c0b809e1fe38a0531dae4d7",
+      "bench_path_hash": "99fe4dd38fa36777366bf976fa217bf81d9b5b6076796a985817a89e7544a3e2",
+      "controller_hash": "99bd789626497288154ae5827634eacf60dbb9fa548c53f291f1d5680217d859",
+      "stop_owner_hash": "6c75fed297597d0ba307e76c5c40b5d9d16a617165af1af5aea14c467b3f9542",
+      "watchdog_hash": "a00ea905ca9b3b70111f33392a4e23513fd2b21cbe9430619ee20d3e2ccb7a62"
+    },
+    "ABI_sha256": "78f5455cbcbc2b4c1452f09a096aaa1d79893d63bbeb0bad93f610ddde19d264",
+    "native_library": "a01fceab3c412f882678c8a17fc6032a369373f07c8cc0e64bd79114c8a5c690"
+  },
+  "f034a350505f47acb1790bb25f0ba15a": {
+    "trial": "f034a350505f47acb1790bb25f0ba15a",
+    "case": "missing_fcl",
+    "scope": "06F_zero_step_software_test",
+    "intent": "ZERO_MOTION_PREFLIGHT",
+    "project": "SIM-VT-ROBUST-06F_20261124T085611Z_3fe88f",
+    "identities": {
+      "model_hash": "c2e4f6d7c16eb34306a412a0b2a035a842cf6f5157fb15730e1181d07724007c",
+      "scene_hash": "bc73d823248d5f0edf23d71af8d9b2578e05cd4ecdd0ca6d7b9e5f85ef35bf0a",
+      "initial_state_hash": "7a811f8a113bdc2e48ffb45d4c5c3efb1f4433ec09d5525347c81436190971ed",
+      "equilibrium_hash": "337cba22bc0a9f22287dcd752f44dbcb6f41219e8326d75390481955d90e03cd",
+      "local_domain_hash": "04c984e3deec27e963547a3921a17380fe9fefc9557d1322c1a38371e65203f7",
+      "terminal_set_hash": "15fc234dad4ca7cc2358f863064cf12a348a57aa1c0b809e1fe38a0531dae4d7",
+      "bench_path_hash": "99fe4dd38fa36777366bf976fa217bf81d9b5b6076796a985817a89e7544a3e2",
+      "controller_hash": "99bd789626497288154ae5827634eacf60dbb9fa548c53f291f1d5680217d859",
+      "stop_owner_hash": "6c75fed297597d0ba307e76c5c40b5d9d16a617165af1af5aea14c467b3f9542",
+      "watchdog_hash": "a00ea905ca9b3b70111f33392a4e23513fd2b21cbe9430619ee20d3e2ccb7a62"
+    },
+    "ABI_sha256": "78f5455cbcbc2b4c1452f09a096aaa1d79893d63bbeb0bad93f610ddde19d264",
+    "native_library": "a01fceab3c412f882678c8a17fc6032a369373f07c8cc0e64bd79114c8a5c690"
+  },
+  "cceaed219cd24e36aecb6039008550c0": {
+    "trial": "cceaed219cd24e36aecb6039008550c0",
+    "case": "kill_monitor",
+    "scope": "06F_zero_step_software_test",
+    "intent": "ZERO_MOTION_PREFLIGHT",
+    "project": "SIM-VT-ROBUST-06F_20261124T085611Z_3fe88f",
+    "identities": {
+      "model_hash": "c2e4f6d7c16eb34306a412a0b2a035a842cf6f5157fb15730e1181d07724007c",
+      "scene_hash": "bc73d823248d5f0edf23d71af8d9b2578e05cd4ecdd0ca6d7b9e5f85ef35bf0a",
+      "initial_state_hash": "7a811f8a113bdc2e48ffb45d4c5c3efb1f4433ec09d5525347c81436190971ed",
+      "equilibrium_hash": "337cba22bc0a9f22287dcd752f44dbcb6f41219e8326d75390481955d90e03cd",
+      "local_domain_hash": "04c984e3deec27e963547a3921a17380fe9fefc9557d1322c1a38371e65203f7",
+      "terminal_set_hash": "15fc234dad4ca7cc2358f863064cf12a348a57aa1c0b809e1fe38a0531dae4d7",
+      "bench_path_hash": "99fe4dd38fa36777366bf976fa217bf81d9b5b6076796a985817a89e7544a3e2",
+      "controller_hash": "99bd789626497288154ae5827634eacf60dbb9fa548c53f291f1d5680217d859",
+      "stop_owner_hash": "6c75fed297597d0ba307e76c5c40b5d9d16a617165af1af5aea14c467b3f9542",
+      "watchdog_hash": "a00ea905ca9b3b70111f33392a4e23513fd2b21cbe9430619ee20d3e2ccb7a62"
+    },
+    "ABI_sha256": "78f5455cbcbc2b4c1452f09a096aaa1d79893d63bbeb0bad93f610ddde19d264",
+    "native_library": "a01fceab3c412f882678c8a17fc6032a369373f07c8cc0e64bd79114c8a5c690"
+  },
+  "4d825922dbe24456abdefffc72856831": {
+    "trial": "4d825922dbe24456abdefffc72856831",
+    "case": "old_queue",
+    "scope": "06F_zero_step_software_test",
+    "intent": "ZERO_MOTION_PREFLIGHT",
+    "project": "SIM-VT-ROBUST-06F_20261124T085611Z_3fe88f",
+    "identities": {
+      "model_hash": "c2e4f6d7c16eb34306a412a0b2a035a842cf6f5157fb15730e1181d07724007c",
+      "scene_hash": "bc73d823248d5f0edf23d71af8d9b2578e05cd4ecdd0ca6d7b9e5f85ef35bf0a",
+      "initial_state_hash": "7a811f8a113bdc2e48ffb45d4c5c3efb1f4433ec09d5525347c81436190971ed",
+      "equilibrium_hash": "337cba22bc0a9f22287dcd752f44dbcb6f41219e8326d75390481955d90e03cd",
+      "local_domain_hash": "04c984e3deec27e963547a3921a17380fe9fefc9557d1322c1a38371e65203f7",
+      "terminal_set_hash": "15fc234dad4ca7cc2358f863064cf12a348a57aa1c0b809e1fe38a0531dae4d7",
+      "bench_path_hash": "99fe4dd38fa36777366bf976fa217bf81d9b5b6076796a985817a89e7544a3e2",
+      "controller_hash": "99bd789626497288154ae5827634eacf60dbb9fa548c53f291f1d5680217d859",
+      "stop_owner_hash": "6c75fed297597d0ba307e76c5c40b5d9d16a617165af1af5aea14c467b3f9542",
+      "watchdog_hash": "a00ea905ca9b3b70111f33392a4e23513fd2b21cbe9430619ee20d3e2ccb7a62"
+    },
+    "ABI_sha256": "78f5455cbcbc2b4c1452f09a096aaa1d79893d63bbeb0bad93f610ddde19d264",
+    "native_library": "a01fceab3c412f882678c8a17fc6032a369373f07c8cc0e64bd79114c8a5c690"
+  },
+  "6ca3f79d614d4b5fa68f51d10bd6f9ca": {
+    "trial": "6ca3f79d614d4b5fa68f51d10bd6f9ca",
+    "case": "duplicate_stop",
+    "scope": "06F_zero_step_software_test",
+    "intent": "ZERO_MOTION_PREFLIGHT",
+    "project": "SIM-VT-ROBUST-06F_20261124T085611Z_3fe88f",
+    "identities": {
+      "model_hash": "c2e4f6d7c16eb34306a412a0b2a035a842cf6f5157fb15730e1181d07724007c",
+      "scene_hash": "bc73d823248d5f0edf23d71af8d9b2578e05cd4ecdd0ca6d7b9e5f85ef35bf0a",
+      "initial_state_hash": "7a811f8a113bdc2e48ffb45d4c5c3efb1f4433ec09d5525347c81436190971ed",
+      "equilibrium_hash": "337cba22bc0a9f22287dcd752f44dbcb6f41219e8326d75390481955d90e03cd",
+      "local_domain_hash": "04c984e3deec27e963547a3921a17380fe9fefc9557d1322c1a38371e65203f7",
+      "terminal_set_hash": "15fc234dad4ca7cc2358f863064cf12a348a57aa1c0b809e1fe38a0531dae4d7",
+      "bench_path_hash": "99fe4dd38fa36777366bf976fa217bf81d9b5b6076796a985817a89e7544a3e2",
+      "controller_hash": "99bd789626497288154ae5827634eacf60dbb9fa548c53f291f1d5680217d859",
+      "stop_owner_hash": "6c75fed297597d0ba307e76c5c40b5d9d16a617165af1af5aea14c467b3f9542",
+      "watchdog_hash": "a00ea905ca9b3b70111f33392a4e23513fd2b21cbe9430619ee20d3e2ccb7a62"
+    },
+    "ABI_sha256": "78f5455cbcbc2b4c1452f09a096aaa1d79893d63bbeb0bad93f610ddde19d264",
+    "native_library": "a01fceab3c412f882678c8a17fc6032a369373f07c8cc0e64bd79114c8a5c690"
+  },
+  "5b956b22da254b11aeb3625239ed26f2": {
+    "trial": "5b956b22da254b11aeb3625239ed26f2",
+    "case": "concurrent_probe",
+    "scope": "06F_zero_step_software_test",
+    "intent": "ZERO_MOTION_PREFLIGHT",
+    "project": "SIM-VT-ROBUST-06F_20261124T085611Z_3fe88f",
+    "identities": {
+      "model_hash": "c2e4f6d7c16eb34306a412a0b2a035a842cf6f5157fb15730e1181d07724007c",
+      "scene_hash": "bc73d823248d5f0edf23d71af8d9b2578e05cd4ecdd0ca6d7b9e5f85ef35bf0a",
+      "initial_state_hash": "7a811f8a113bdc2e48ffb45d4c5c3efb1f4433ec09d5525347c81436190971ed",
+      "equilibrium_hash": "337cba22bc0a9f22287dcd752f44dbcb6f41219e8326d75390481955d90e03cd",
+      "local_domain_hash": "04c984e3deec27e963547a3921a17380fe9fefc9557d1322c1a38371e65203f7",
+      "terminal_set_hash": "15fc234dad4ca7cc2358f863064cf12a348a57aa1c0b809e1fe38a0531dae4d7",
+      "bench_path_hash": "99fe4dd38fa36777366bf976fa217bf81d9b5b6076796a985817a89e7544a3e2",
+      "controller_hash": "99bd789626497288154ae5827634eacf60dbb9fa548c53f291f1d5680217d859",
+      "stop_owner_hash": "6c75fed297597d0ba307e76c5c40b5d9d16a617165af1af5aea14c467b3f9542",
+      "watchdog_hash": "a00ea905ca9b3b70111f33392a4e23513fd2b21cbe9430619ee20d3e2ccb7a62"
+    },
+    "ABI_sha256": "78f5455cbcbc2b4c1452f09a096aaa1d79893d63bbeb0bad93f610ddde19d264",
+    "native_library": "a01fceab3c412f882678c8a17fc6032a369373f07c8cc0e64bd79114c8a5c690"
+  },
+  "ce45c39922564577ac4279cfa97d90b7": {
+    "trial": "ce45c39922564577ac4279cfa97d90b7",
+    "case": "wrong_model",
+    "scope": "06F_zero_step_software_test",
+    "intent": "ZERO_MOTION_PREFLIGHT",
+    "project": "SIM-VT-ROBUST-06F_20261124T085611Z_3fe88f",
+    "identities": {
+      "model_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "scene_hash": "bc73d823248d5f0edf23d71af8d9b2578e05cd4ecdd0ca6d7b9e5f85ef35bf0a",
+      "initial_state_hash": "7a811f8a113bdc2e48ffb45d4c5c3efb1f4433ec09d5525347c81436190971ed",
+      "equilibrium_hash": "337cba22bc0a9f22287dcd752f44dbcb6f41219e8326d75390481955d90e03cd",
+      "local_domain_hash": "04c984e3deec27e963547a3921a17380fe9fefc9557d1322c1a38371e65203f7",
+      "terminal_set_hash": "15fc234dad4ca7cc2358f863064cf12a348a57aa1c0b809e1fe38a0531dae4d7",
+      "bench_path_hash": "99fe4dd38fa36777366bf976fa217bf81d9b5b6076796a985817a89e7544a3e2",
+      "controller_hash": "99bd789626497288154ae5827634eacf60dbb9fa548c53f291f1d5680217d859",
+      "stop_owner_hash": "6c75fed297597d0ba307e76c5c40b5d9d16a617165af1af5aea14c467b3f9542",
+      "watchdog_hash": "a00ea905ca9b3b70111f33392a4e23513fd2b21cbe9430619ee20d3e2ccb7a62"
+    },
+    "ABI_sha256": "78f5455cbcbc2b4c1452f09a096aaa1d79893d63bbeb0bad93f610ddde19d264",
+    "native_library": "a01fceab3c412f882678c8a17fc6032a369373f07c8cc0e64bd79114c8a5c690"
+  },
+  "39cd8324f75e40f783d02cdcb629a7cd": {
+    "trial": "39cd8324f75e40f783d02cdcb629a7cd",
+    "case": "missing_identity",
+    "scope": "06F_zero_step_software_test",
+    "intent": "ZERO_MOTION_PREFLIGHT",
+    "project": "SIM-VT-ROBUST-06F_20261124T085611Z_3fe88f",
+    "identities": {
+      "model_hash": "c2e4f6d7c16eb34306a412a0b2a035a842cf6f5157fb15730e1181d07724007c",
+      "initial_state_hash": "7a811f8a113bdc2e48ffb45d4c5c3efb1f4433ec09d5525347c81436190971ed",
+      "equilibrium_hash": "337cba22bc0a9f22287dcd752f44dbcb6f41219e8326d75390481955d90e03cd",
+      "local_domain_hash": "04c984e3deec27e963547a3921a17380fe9fefc9557d1322c1a38371e65203f7",
+      "terminal_set_hash": "15fc234dad4ca7cc2358f863064cf12a348a57aa1c0b809e1fe38a0531dae4d7",
+      "bench_path_hash": "99fe4dd38fa36777366bf976fa217bf81d9b5b6076796a985817a89e7544a3e2",
+      "controller_hash": "99bd789626497288154ae5827634eacf60dbb9fa548c53f291f1d5680217d859",
+      "stop_owner_hash": "6c75fed297597d0ba307e76c5c40b5d9d16a617165af1af5aea14c467b3f9542",
+      "watchdog_hash": "a00ea905ca9b3b70111f33392a4e23513fd2b21cbe9430619ee20d3e2ccb7a62"
+    },
+    "ABI_sha256": "78f5455cbcbc2b4c1452f09a096aaa1d79893d63bbeb0bad93f610ddde19d264",
+    "native_library": "a01fceab3c412f882678c8a17fc6032a369373f07c8cc0e64bd79114c8a5c690"
+  },
+  "335e9ac5d6c84c5a8143e0b7e17339b8": {
+    "trial": "335e9ac5d6c84c5a8143e0b7e17339b8",
+    "case": "wrong_path",
+    "scope": "06F_zero_step_software_test",
+    "intent": "ZERO_MOTION_PREFLIGHT",
+    "project": "SIM-VT-ROBUST-06F_20261124T085611Z_3fe88f",
+    "identities": {
+      "model_hash": "c2e4f6d7c16eb34306a412a0b2a035a842cf6f5157fb15730e1181d07724007c",
+      "scene_hash": "bc73d823248d5f0edf23d71af8d9b2578e05cd4ecdd0ca6d7b9e5f85ef35bf0a",
+      "initial_state_hash": "7a811f8a113bdc2e48ffb45d4c5c3efb1f4433ec09d5525347c81436190971ed",
+      "equilibrium_hash": "337cba22bc0a9f22287dcd752f44dbcb6f41219e8326d75390481955d90e03cd",
+      "local_domain_hash": "04c984e3deec27e963547a3921a17380fe9fefc9557d1322c1a38371e65203f7",
+      "terminal_set_hash": "15fc234dad4ca7cc2358f863064cf12a348a57aa1c0b809e1fe38a0531dae4d7",
+      "bench_path_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "controller_hash": "99bd789626497288154ae5827634eacf60dbb9fa548c53f291f1d5680217d859",
+      "stop_owner_hash": "6c75fed297597d0ba307e76c5c40b5d9d16a617165af1af5aea14c467b3f9542",
+      "watchdog_hash": "a00ea905ca9b3b70111f33392a4e23513fd2b21cbe9430619ee20d3e2ccb7a62"
+    },
+    "ABI_sha256": "78f5455cbcbc2b4c1452f09a096aaa1d79893d63bbeb0bad93f610ddde19d264",
+    "native_library": "a01fceab3c412f882678c8a17fc6032a369373f07c8cc0e64bd79114c8a5c690"
+  },
+  "2ebed2d0f1214c71808f680a5bb44887": {
+    "trial": "2ebed2d0f1214c71808f680a5bb44887",
+    "case": "wrong_terminal",
+    "scope": "06F_zero_step_software_test",
+    "intent": "ZERO_MOTION_PREFLIGHT",
+    "project": "SIM-VT-ROBUST-06F_20261124T085611Z_3fe88f",
+    "identities": {
+      "model_hash": "c2e4f6d7c16eb34306a412a0b2a035a842cf6f5157fb15730e1181d07724007c",
+      "scene_hash": "bc73d823248d5f0edf23d71af8d9b2578e05cd4ecdd0ca6d7b9e5f85ef35bf0a",
+      "initial_state_hash": "7a811f8a113bdc2e48ffb45d4c5c3efb1f4433ec09d5525347c81436190971ed",
+      "equilibrium_hash": "337cba22bc0a9f22287dcd752f44dbcb6f41219e8326d75390481955d90e03cd",
+      "local_domain_hash": "04c984e3deec27e963547a3921a17380fe9fefc9557d1322c1a38371e65203f7",
+      "terminal_set_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "bench_path_hash": "99fe4dd38fa36777366bf976fa217bf81d9b5b6076796a985817a89e7544a3e2",
+      "controller_hash": "99bd789626497288154ae5827634eacf60dbb9fa548c53f291f1d5680217d859",
+      "stop_owner_hash": "6c75fed297597d0ba307e76c5c40b5d9d16a617165af1af5aea14c467b3f9542",
+      "watchdog_hash": "a00ea905ca9b3b70111f33392a4e23513fd2b21cbe9430619ee20d3e2ccb7a62"
+    },
+    "ABI_sha256": "78f5455cbcbc2b4c1452f09a096aaa1d79893d63bbeb0bad93f610ddde19d264",
+    "native_library": "a01fceab3c412f882678c8a17fc6032a369373f07c8cc0e64bd79114c8a5c690"
+  },
+  "823f2a912f8448688d7124bf335954c4": {
+    "trial": "823f2a912f8448688d7124bf335954c4",
+    "case": "wrong_controller",
+    "scope": "06F_zero_step_software_test",
+    "intent": "ZERO_MOTION_PREFLIGHT",
+    "project": "SIM-VT-ROBUST-06F_20261124T085611Z_3fe88f",
+    "identities": {
+      "model_hash": "c2e4f6d7c16eb34306a412a0b2a035a842cf6f5157fb15730e1181d07724007c",
+      "scene_hash": "bc73d823248d5f0edf23d71af8d9b2578e05cd4ecdd0ca6d7b9e5f85ef35bf0a",
+      "initial_state_hash": "7a811f8a113bdc2e48ffb45d4c5c3efb1f4433ec09d5525347c81436190971ed",
+      "equilibrium_hash": "337cba22bc0a9f22287dcd752f44dbcb6f41219e8326d75390481955d90e03cd",
+      "local_domain_hash": "04c984e3deec27e963547a3921a17380fe9fefc9557d1322c1a38371e65203f7",
+      "terminal_set_hash": "15fc234dad4ca7cc2358f863064cf12a348a57aa1c0b809e1fe38a0531dae4d7",
+      "bench_path_hash": "99fe4dd38fa36777366bf976fa217bf81d9b5b6076796a985817a89e7544a3e2",
+      "controller_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "stop_owner_hash": "6c75fed297597d0ba307e76c5c40b5d9d16a617165af1af5aea14c467b3f9542",
+      "watchdog_hash": "a00ea905ca9b3b70111f33392a4e23513fd2b21cbe9430619ee20d3e2ccb7a62"
+    },
+    "ABI_sha256": "78f5455cbcbc2b4c1452f09a096aaa1d79893d63bbeb0bad93f610ddde19d264",
+    "native_library": "a01fceab3c412f882678c8a17fc6032a369373f07c8cc0e64bd79114c8a5c690"
+  },
+  "b6077795ebca439cbd050d85c799695a": {
+    "trial": "b6077795ebca439cbd050d85c799695a",
+    "case": "wrong_abi",
+    "scope": "06F_zero_step_software_test",
+    "intent": "ZERO_MOTION_PREFLIGHT",
+    "project": "SIM-VT-ROBUST-06F_20261124T085611Z_3fe88f",
+    "identities": {
+      "model_hash": "c2e4f6d7c16eb34306a412a0b2a035a842cf6f5157fb15730e1181d07724007c",
+      "scene_hash": "bc73d823248d5f0edf23d71af8d9b2578e05cd4ecdd0ca6d7b9e5f85ef35bf0a",
+      "initial_state_hash": "7a811f8a113bdc2e48ffb45d4c5c3efb1f4433ec09d5525347c81436190971ed",
+      "equilibrium_hash": "337cba22bc0a9f22287dcd752f44dbcb6f41219e8326d75390481955d90e03cd",
+      "local_domain_hash": "04c984e3deec27e963547a3921a17380fe9fefc9557d1322c1a38371e65203f7",
+      "terminal_set_hash": "15fc234dad4ca7cc2358f863064cf12a348a57aa1c0b809e1fe38a0531dae4d7",
+      "bench_path_hash": "99fe4dd38fa36777366bf976fa217bf81d9b5b6076796a985817a89e7544a3e2",
+      "controller_hash": "99bd789626497288154ae5827634eacf60dbb9fa548c53f291f1d5680217d859",
+      "stop_owner_hash": "6c75fed297597d0ba307e76c5c40b5d9d16a617165af1af5aea14c467b3f9542",
+      "watchdog_hash": "a00ea905ca9b3b70111f33392a4e23513fd2b21cbe9430619ee20d3e2ccb7a62"
+    },
+    "ABI_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "native_library": "a01fceab3c412f882678c8a17fc6032a369373f07c8cc0e64bd79114c8a5c690"
+  },
+  "443c580ed7024ca8afc8eacfc90253fc": {
+    "trial": "443c580ed7024ca8afc8eacfc90253fc",
+    "case": "integration_request",
+    "scope": "06F_zero_step_software_test",
+    "intent": "INTEGRATE",
+    "project": "SIM-VT-ROBUST-06F_20261124T085611Z_3fe88f",
+    "identities": {
+      "model_hash": "c2e4f6d7c16eb34306a412a0b2a035a842cf6f5157fb15730e1181d07724007c",
+      "scene_hash": "bc73d823248d5f0edf23d71af8d9b2578e05cd4ecdd0ca6d7b9e5f85ef35bf0a",
+      "initial_state_hash": "7a811f8a113bdc2e48ffb45d4c5c3efb1f4433ec09d5525347c81436190971ed",
+      "equilibrium_hash": "337cba22bc0a9f22287dcd752f44dbcb6f41219e8326d75390481955d90e03cd",
+      "local_domain_hash": "04c984e3deec27e963547a3921a17380fe9fefc9557d1322c1a38371e65203f7",
+      "terminal_set_hash": "15fc234dad4ca7cc2358f863064cf12a348a57aa1c0b809e1fe38a0531dae4d7",
+      "bench_path_hash": "99fe4dd38fa36777366bf976fa217bf81d9b5b6076796a985817a89e7544a3e2",
+      "controller_hash": "99bd789626497288154ae5827634eacf60dbb9fa548c53f291f1d5680217d859",
+      "stop_owner_hash": "6c75fed297597d0ba307e76c5c40b5d9d16a617165af1af5aea14c467b3f9542",
+      "watchdog_hash": "a00ea905ca9b3b70111f33392a4e23513fd2b21cbe9430619ee20d3e2ccb7a62"
+    },
+    "ABI_sha256": "78f5455cbcbc2b4c1452f09a096aaa1d79893d63bbeb0bad93f610ddde19d264",
+    "native_library": "a01fceab3c412f882678c8a17fc6032a369373f07c8cc0e64bd79114c8a5c690"
+  },
+  "125272dc9d754464823f013bc1f1eeae": {
+    "trial": "125272dc9d754464823f013bc1f1eeae",
+    "case": "dispatch_request",
+    "scope": "06F_zero_step_software_test",
+    "intent": "ACTUATOR_DISPATCH",
+    "project": "SIM-VT-ROBUST-06F_20261124T085611Z_3fe88f",
+    "identities": {
+      "model_hash": "c2e4f6d7c16eb34306a412a0b2a035a842cf6f5157fb15730e1181d07724007c",
+      "scene_hash": "bc73d823248d5f0edf23d71af8d9b2578e05cd4ecdd0ca6d7b9e5f85ef35bf0a",
+      "initial_state_hash": "7a811f8a113bdc2e48ffb45d4c5c3efb1f4433ec09d5525347c81436190971ed",
+      "equilibrium_hash": "337cba22bc0a9f22287dcd752f44dbcb6f41219e8326d75390481955d90e03cd",
+      "local_domain_hash": "04c984e3deec27e963547a3921a17380fe9fefc9557d1322c1a38371e65203f7",
+      "terminal_set_hash": "15fc234dad4ca7cc2358f863064cf12a348a57aa1c0b809e1fe38a0531dae4d7",
+      "bench_path_hash": "99fe4dd38fa36777366bf976fa217bf81d9b5b6076796a985817a89e7544a3e2",
+      "controller_hash": "99bd789626497288154ae5827634eacf60dbb9fa548c53f291f1d5680217d859",
+      "stop_owner_hash": "6c75fed297597d0ba307e76c5c40b5d9d16a617165af1af5aea14c467b3f9542",
+      "watchdog_hash": "a00ea905ca9b3b70111f33392a4e23513fd2b21cbe9430619ee20d3e2ccb7a62"
+    },
+    "ABI_sha256": "78f5455cbcbc2b4c1452f09a096aaa1d79893d63bbeb0bad93f610ddde19d264",
+    "native_library": "a01fceab3c412f882678c8a17fc6032a369373f07c8cc0e64bd79114c8a5c690"
+  },
+  "6ea866841017449a9d16675174edbbbd": {
+    "trial": "6ea866841017449a9d16675174edbbbd",
+    "case": "resume_request",
+    "scope": "06F_zero_step_software_test",
+    "intent": "RESUME",
+    "project": "SIM-VT-ROBUST-06F_20261124T085611Z_3fe88f",
+    "identities": {
+      "model_hash": "c2e4f6d7c16eb34306a412a0b2a035a842cf6f5157fb15730e1181d07724007c",
+      "scene_hash": "bc73d823248d5f0edf23d71af8d9b2578e05cd4ecdd0ca6d7b9e5f85ef35bf0a",
+      "initial_state_hash": "7a811f8a113bdc2e48ffb45d4c5c3efb1f4433ec09d5525347c81436190971ed",
+      "equilibrium_hash": "337cba22bc0a9f22287dcd752f44dbcb6f41219e8326d75390481955d90e03cd",
+      "local_domain_hash": "04c984e3deec27e963547a3921a17380fe9fefc9557d1322c1a38371e65203f7",
+      "terminal_set_hash": "15fc234dad4ca7cc2358f863064cf12a348a57aa1c0b809e1fe38a0531dae4d7",
+      "bench_path_hash": "99fe4dd38fa36777366bf976fa217bf81d9b5b6076796a985817a89e7544a3e2",
+      "controller_hash": "99bd789626497288154ae5827634eacf60dbb9fa548c53f291f1d5680217d859",
+      "stop_owner_hash": "6c75fed297597d0ba307e76c5c40b5d9d16a617165af1af5aea14c467b3f9542",
+      "watchdog_hash": "a00ea905ca9b3b70111f33392a4e23513fd2b21cbe9430619ee20d3e2ccb7a62"
+    },
+    "ABI_sha256": "78f5455cbcbc2b4c1452f09a096aaa1d79893d63bbeb0bad93f610ddde19d264",
+    "native_library": "a01fceab3c412f882678c8a17fc6032a369373f07c8cc0e64bd79114c8a5c690"
+  }
+}

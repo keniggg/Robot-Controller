@@ -1,0 +1,10 @@
+{
+  "A_O": 15,
+  "requested_fault_categories": 25,
+  "historical_categories_reused": 20,
+  "sha256_references_rechecked": 101,
+  "distinct_sources_in_new_matrixes": 29,
+  "eligible": false,
+  "permitted_native_steps": 0,
+  "result": "PASS"
+}

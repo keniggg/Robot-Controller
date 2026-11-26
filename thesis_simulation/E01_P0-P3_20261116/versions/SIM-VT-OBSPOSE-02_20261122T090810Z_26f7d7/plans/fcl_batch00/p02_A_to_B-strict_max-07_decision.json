@@ -1,0 +1,27 @@
+{
+  "begin": "A",
+  "end": "B-strict_max-07",
+  "accepted": true,
+  "native_receipt": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/plans/fcl_batch00/p02_A_to_B-strict_max-07_result.json",
+    "sha256": "dd8ca75f793dce6b1c76c1b645f871c53754a71afd708d0357dc3eaec67d6f2d"
+  },
+  "original_start": "true",
+  "original_goal": "true",
+  "original_solved": "true",
+  "waypoints": 2,
+  "IPTP_duration_s": 0.470058587,
+  "dense_postcheck_count": 5,
+  "bounded_linear_geodesics": [
+    {
+      "qualified": true,
+      "intervals": 12,
+      "sample_count": 13,
+      "sample_min_world_m": 0.0030791696990603076,
+      "sample_min_self_m": 0.19538205867824737,
+      "point_motion_upper_m": 0.0009257763752011462,
+      "continuous_world_lower_m": 0.0021533833238591613,
+      "continuous_self_lower_m": 0.19353049592784508
+    }
+  ]
+}

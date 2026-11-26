@@ -1,0 +1,169 @@
+--- /home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/.runtime/simulation_resume_r1017/staging_resume_r1618/full_review/review_prepare_delivery_full_r1629_owner_path_fix.py
++++ /home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/.runtime/simulation_resume_r1017/staging_resume_r1618/loader_history_provenance/review_prepare_delivery_full_r1629_loader_history_candidate.py
+@@ -1633,6 +1633,78 @@
+         production_candidate_or_runtime_code_changed=False)
+ 
+ 
++def verify_historical_loader_import(source, manifest_ref, *, reference, checked_path,
++                                    revision_archive_sources):
++    """Require recorded SHA == expected SHA == own frozen manifest == byte SHA.
++
++    The current file is only one possible byte witness. On a later authorized
++    revision, consult the reviewer's explicitly declared archive resolver. That
++    resolver has to validate the source transition and exact predecessor SHA;
++    arbitrary caller-supplied alternate paths or replacement hashes are absent
++    from this interface. Its archive is rehashed here before being accepted.
++    """
++    if not isinstance(source, dict) or source.get('category') != 'project':
++        raise ValueError('historical loader verifier accepts project imports only')
++    path = source.get('path')
++    expected = source.get('sha256')
++    if (not isinstance(path, str) or not path
++            or not isinstance(expected, str) or len(expected) != 64
++            or any(character not in '0123456789abcdef' for character in expected)
++            or source.get('expected_sha256') != expected):
++        raise ValueError('historical loader recorded/expected source identity differs')
++    original_path = Path(path)
++    if not original_path.is_absolute() or original_path.resolve() != original_path:
++        raise ValueError('historical loader original import path is not canonical')
++    manifest_path = checked_path(manifest_ref)
++    manifest_raw = manifest_path.read_bytes()
++    if hashlib.sha256(manifest_raw).hexdigest() != manifest_ref['sha256']:
++        raise ValueError('historical loader execution manifest changed during read')
++    manifest = json.loads(manifest_raw)
++    frozen = manifest.get('canonical_source_sha256')
++    if not isinstance(frozen, dict) or frozen.get(path) != expected:
++        raise ValueError('historical loader import is not frozen by its own execution manifest: ' + path)
++
++    try:
++        current = reference(original_path)
++    except FileNotFoundError:
++        current = None
++    if current is not None and current['sha256'] == expected:
++        checked_path(current)
++        checked_path(manifest_ref)
++        return dict(original_import_path=path, execution_manifest=manifest_ref,
++            recorded_sha256=expected, expected_sha256=expected,
++            verified_bytes=current, archived=False, current_source=current,
++            byte_evidence_basis='current file equals exact historical execution SHA',
++            original_import_path_changed=False, historical_test_reexecuted=False,
++            current_code_equivalence_claimed=False)
++
++    # Never weaken the expected SHA to match the new file. The resolver must
++    # return a predecessor archive for this exact execution manifest/path pair.
++    archives = revision_archive_sources(manifest_path, reference=reference,
++        checked_path=checked_path)
++    archive = archives.get(path)
++    if archive is None:
++        raise ValueError('historical loader bytes changed without a declared exact archive: ' + path)
++    archive = Path(archive)
++    if (not archive.is_absolute() or archive.resolve(strict=True) != archive
++            or archive == original_path):
++        raise ValueError('historical loader archive is not a separate canonical byte witness')
++    archived = reference(archive)
++    if archived['sha256'] != expected:
++        raise ValueError('historical loader archive differs from original execution manifest/import SHA: ' + path)
++    # Check both the selected archive and the manifest again after resolution;
++    # a resolver cannot silently swap the frozen manifest or mutate the witness.
++    checked_path(manifest_ref)
++    checked_path(archived)
++    return dict(original_import_path=path, execution_manifest=manifest_ref,
++        recorded_sha256=expected, expected_sha256=expected,
++        verified_bytes=archived, archived=True, current_source=current,
++        byte_evidence_basis='declared predecessor archive matches exact historical execution SHA',
++        original_import_path_changed=False, historical_test_reexecuted=False,
++        current_code_equivalence_claimed=False)
++
++
++
+ def verify_loader_checks(binding):
+     """Require all actual collection, execution, default-off and probe evidence."""
+     root=LOADER_CHECKS.parent
+@@ -1659,7 +1731,20 @@
+     names=['test_production_candidate_loader.py','test_a_twin_evaluator.py','test_graph_process.py',
+         'test_twin_boundary.py','test_closure_phase.py','test_qualification_scan_cache.py',
+         'test_simulation_parameter_record.py','test_graph_ipc_wall_budget.py','test_direct_graph_pipe.py']
+-    files=[reference(W/'simulation_validation'/name) for name in names]
++    historical_executable_byte_proofs={}
++    def historical_executable_ref(path):
++        path=str(path);expected=active['canonical_source_sha256'].get(path)
++        proof=verify_historical_loader_import(dict(path=path,sha256=expected,
++            expected_sha256=expected,category='project'),active_ref,
++            reference=reference,checked_path=checked_path,
++            revision_archive_sources=revision_archive_sources)
++        historical_executable_byte_proofs[path]=proof
++        # This is the original historical logical source ref, not a claim
++        # that the live path still stores those bytes. Proof gives custody.
++        return dict(path=path,sha256=expected)
++    files=[historical_executable_ref(W/'simulation_validation'/name) for name in names]
++    historical_runner_ref=historical_executable_ref(LOADER_CHECK_RUNNER)
++    historical_probe_ref=historical_executable_ref(LOADER_REAL_PROBE)
+     _require_review(summary.get('all_passed') is True
+         and summary.get('criteria')==criterion_ref and summary.get('collection_complete') is True
+         and summary.get('exact_collected_test_coverage') is True
+@@ -1675,7 +1760,7 @@
+         and criterion.get('old_441_reexecuted') is False and criterion.get('automatic_retry') is False
+         and criterion.get('physical_steps')==0 and criterion.get('hardware_connected') is False,
+         'loader checks failed, incomplete, changed their finite scope or omitted declared consumers')
+-    for ref in [*files,reference(LOADER_CHECK_RUNNER),reference(LOADER_REAL_PROBE)]:
++    for ref in [*files,historical_runner_ref,historical_probe_ref]:
+         _require_review(active['canonical_source_sha256'].get(ref['path'])==ref['sha256'],
+             'loader check actual executable was not frozen under the active source: '+ref['path'])
+ 
+@@ -1709,25 +1794,33 @@
+         audits=sorted(output.glob('imports.*.json'))
+         _require_review(audits and len(audits)==iso.get('imported_source_audits'),
+             'actual loader import audits absent or count differs')
+-        verified={}
++        verified={};historical_source_proofs={}
+         for path in audits:
+             audit=load_inside(reference(path),path)
+             _require_review(audit.get('complete') is True and not audit.get('violations'),
+                 'actual loader import audit incomplete')
+             for source in audit.get('sources',[]):
+                 p=source['path'];sha=source.get('sha256')
+-                _require_review(sha==source.get('expected_sha256') and reference(p)['sha256']==sha,
+-                    'loader check actually imported different source bytes: '+p)
+                 if source.get('category')=='project':
++                    proof=verify_historical_loader_import(source,manifest_ref,
++                        reference=reference,checked_path=checked_path,
++                        revision_archive_sources=revision_archive_sources)
+                     _require_review(active['canonical_source_sha256'].get(p)==sha,
+                         'loader check actual project import was not frozen: '+p)
+-                    verified[p]=reference(p)
++                    verified[p]=proof['verified_bytes']
++                    historical_source_proofs[p]=proof
+                 else:
++                    # Bootstrap copies are owned by the actual old execution;
++                    # keep their original direct byte check and root boundary.
++                    _require_review(sha==source.get('expected_sha256') and reference(p)['sha256']==sha,
++                        'loader bootstrap actually imported different source bytes: '+p)
+                     _require_review(source.get('category')=='runner_bootstrap'
+                         and output/'bootstrap' in Path(p).parents,
+                         'unknown loader check import source category/root')
+         return dict(isolation=iso_ref,command=command_ref,imports=[reference(p) for p in audits],
+-            actual_project_sources=verified)
++            actual_project_sources=verified,historical_project_source_proofs=historical_source_proofs,
++            historical_execution_manifest=manifest_ref,historical_checks_reexecuted=False,
++            archived_bytes_do_not_qualify_changed_runtime_code=True)
+ 
+     def inventory(ref,output,name):
+         data=load_inside(ref,output/'test_inventory.json')
+@@ -1804,7 +1897,7 @@
+         and result.get('provider_rejection_preserved') is True and result.get('actual_candidate_sources') is True
+         and all(result.get(k)==0 for k in ('physical_steps','typed_submissions'))
+         and all(result.get(k) is False for k in ('live_provider_authority_claimed','hardware_connected','complete_task_passed'))
+-        and result.get('helper')==reference(LOADER_REAL_PROBE),
++        and result.get('helper')==historical_probe_ref,
+         'actual import/helper probe did not preserve its explicitly constructed/no-motion scope')
+     processes,rows=verify_candidate_process_imports(probe_output,binding,require_calls=True)
+     _require_review(len(processes)==1 and len(rows)==3
+@@ -1826,6 +1919,8 @@
+         new_loader_cases=group_proofs[0]['cases'],retained_consumer_cases=sum(p['cases'] for p in group_proofs[1:]),
+         defaultoff_changes_only_explicit_selection=True,groups=group_proofs,
+         actual_import_probe=dict(result=result_ref,isolation=probe_iso,processes=processes,calls=rows),
++        historical_executable_byte_proofs=historical_executable_byte_proofs,
++        historical_executable_records_are_not_live_path_claims=True,
+         unit_or_constructed_probe_is_not_world_success=True)
+ 
+ 

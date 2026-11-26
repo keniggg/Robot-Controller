@@ -1,0 +1,15 @@
+{
+  "native_query_count": 474,
+  "labelled_configurations": 478,
+  "all_pair_rows": 40290,
+  "pairs": 85,
+  "local_hit_count": 0,
+  "external_positive_control_hits": 6,
+  "checker_sha256": "39e6ce60d9c72c1d9353ba715b79e3910e775d4667fa17117e5d045c36079e0d",
+  "min_local_sampled_clearance_m": 0.10490000077442659,
+  "runtime_s": 9.579782909000642,
+  "workers": 3,
+  "integrations": 0,
+  "controls_written": 0,
+  "rendering": 0
+}

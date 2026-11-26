@@ -1,0 +1,109 @@
+{
+  "status": "PASS",
+  "scenario": "N2",
+  "source_sha256": "ebfd21f0bb9df641f6f8080820014ed422e071406f9585381ac15d101138290f",
+  "model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+  "source_step": 228,
+  "source_time_s": 0.45600000000000035,
+  "physics_steps": 0,
+  "control_writes": 0,
+  "frozen_stimulus_sha256": "34e747424fbc329c3b2fddb2e8858fbc555fc2245cdb0e827b4f293aa2df3d13",
+  "geometry_protocol_sha256": "a0a6809e89c38ceb093fb302e783b44dc1bde4fe941a9a640023a09fceac6f92",
+  "selected_goal_rad": [
+    -1.5487186864904408,
+    0.2864446628442415,
+    -0.16792654101238266,
+    -0.010729787277758125,
+    -0.516989932631185,
+    -0.006155182969231294
+  ],
+  "selected_delta_rad": [
+    0.312,
+    -0.048,
+    -0.048,
+    0,
+    -0.144,
+    0
+  ],
+  "selection_did_not_use_inference": true,
+  "native_binary_sha256": "bae3dffaf58710f327dbd8eaf08c30824e85f166c53b6103328c6b3c31bfd3dc",
+  "sealed_original_native_routes": true,
+  "new_native_solver_calls": 0,
+  "original_native_receipt_sha256": "d6c57709d7408ab90861840ccf466839e0c260648d03c1469f6c519f1d57e1ed",
+  "reference_storage_cap_amendment_sha256": "b73788572d34ee8e5d0365c03d8866f309090b11bcd11b82cdd6f2233e548fd3",
+  "reference_sha256": "00b1483e2c86bfae27a59098ddf6932722a24743c8639283bcc0c75a3eb745be",
+  "scenario_plan_sha256": "5f601deaa7d304bfe7806386ae3d14c8ba4ca8970703da44a9f46c3858dbe852",
+  "path_sha256": "9f258cfec6247e6aab18b3ea7ac89e961b162567c1322541bfa470b479a1a033",
+  "reference_camera_fk_sha256": "10269314e85cccf605e7b3eb32ab1045c2b7ef50b58c7a7b0280c9dbd0a94f4f",
+  "checked_reference_count": 9221,
+  "original_native_planned": true,
+  "original_native_retimed": true,
+  "post_transition_dense_fcl_pass": true,
+  "all_reference_fcl_valid": true,
+  "native_trajectory_duration_s": 16.64,
+  "budget_steps": 9220,
+  "duration_s": 18.44,
+  "min_world_distance_m": 0.05123083869866018,
+  "min_self_distance_m": 0.08079540699162159,
+  "original_native_dense_rad": 0.005,
+  "exact_reference_grid_s": 0.002,
+  "collision_scope": "discrete checks, no continuous collision claim",
+  "fixed_fixture_scope": "only original exact base_link / observed_support pair",
+  "branch_phase_evidence": {
+    "reference_reveal_marker_method": "nominal static FK; no detector, tracking or Q1 used",
+    "return_begin_source_step": 4888,
+    "planned_boundary_hold_begin_source_step": 4738,
+    "nominal_first_full_reveal_source_step": 5697,
+    "delivery_gap_source_step_start": 5447,
+    "delivery_gap_source_step_end_exclusive": 5947,
+    "delivery_gap_marker_source_step": 5697,
+    "delivery_gap_steps": 500,
+    "detector_delivery_gap_branch": "assumed_detector_delivery_gap",
+    "interval": "left-inclusive, right-exclusive; discard covered detector results; no backfill"
+  },
+  "references_verified_batches": [
+    {
+      "name": "verify_exact_reference_01",
+      "first_reference_step": 0,
+      "last_reference_step": 3999,
+      "rows": 4000,
+      "request_sha256": "ffa8e20d532a9b0af5a100b54752c5f00018a4df67c239ba82081634ce5e5b59",
+      "result_sha256": "958026236e1685d6045f4594b4c817935edc08613455f31350f0a25e05035025",
+      "min_world_distance_m": 0.0514534446972553,
+      "min_self_distance_m": 0.08135657914318689
+    },
+    {
+      "name": "verify_exact_reference_02",
+      "first_reference_step": 3999,
+      "last_reference_step": 7998,
+      "rows": 4000,
+      "request_sha256": "3894aea3af12101c0acb67c72a3ca58576abe09c8d8244bf61d83d0e7d06bd7c",
+      "result_sha256": "5e9606d8319083c69ff35f2e03a94a0754af9754982ec0b535d3ef670267a1cb",
+      "min_world_distance_m": 0.05123083869866018,
+      "min_self_distance_m": 0.08079540699162159
+    },
+    {
+      "name": "verify_exact_reference_03",
+      "first_reference_step": 7998,
+      "last_reference_step": 9220,
+      "rows": 1223,
+      "request_sha256": "133eb181e5b13d852427d046cc96095e7ef8a54673a71a97bfa6b5c7bc6bcbf5",
+      "result_sha256": "e4a7448d446e865ff6d409ef3db8fc9f8ccce923eb81952db030cd86175ed449",
+      "min_world_distance_m": 0.07567741584444931,
+      "min_self_distance_m": 0.11065874033513091
+    }
+  ],
+  "source_and_segment_result_sha256": {
+    "actual_source": "13b7cf16defdf47244831e3a34d34bfc858677af1f027659c790934af0860c8e",
+    "outbound": "cc02609e1cc54fdecc959388c00708ffddae0b9dea5c3609c6a6b5fd33a4c4ec",
+    "return": "cb33c921352efba91f63e53437ac661ad2e7222c50f815de4d86b07370dfc18b"
+  },
+  "actual_observed_finger_positions_m": [
+    -0.024999533422128625,
+    0.02500045704747647
+  ],
+  "control_finger_reference_m": [
+    -0.025,
+    0.025
+  ]
+}

@@ -1,0 +1,132 @@
+[
+  {
+    "file": "SIM-VT-ROBUST-06B_20261124T045009Z_1f3921/native_discrete_model/upstream_3.2.3/src/engine/engine_core_constraint.c",
+    "sha256": "4b771eb665610cd7029f7c7a3f4b6dcdafd4b27d4d744c288b9e0615f9dbb4fb",
+    "parent_manifest_sha256": "a71fc3317a613e8601225c37d1253e6a29c99eb03d83d0b697b300ee594ef4ec"
+  },
+  {
+    "file": "SIM-VT-ROBUST-06B_20261124T045009Z_1f3921/native_discrete_model/upstream_3.2.3/src/engine/engine_core_smooth.c",
+    "sha256": "b3448a95c7edb43f743d35cd932481f8880212e90b96868da58d1a20fc53fe86",
+    "parent_manifest_sha256": "a71fc3317a613e8601225c37d1253e6a29c99eb03d83d0b697b300ee594ef4ec"
+  },
+  {
+    "file": "SIM-VT-ROBUST-06B_20261124T045009Z_1f3921/native_discrete_model/upstream_3.2.3/src/engine/engine_derivative.c",
+    "sha256": "bf156d9cbb7e946cb92c458667363fc0ef16fd4a54184ae68d0cf5b9d01d4fc2",
+    "parent_manifest_sha256": "a71fc3317a613e8601225c37d1253e6a29c99eb03d83d0b697b300ee594ef4ec"
+  },
+  {
+    "file": "SIM-VT-ROBUST-06B_20261124T045009Z_1f3921/native_discrete_model/upstream_3.2.3/src/engine/engine_forward.c",
+    "sha256": "3fd61739f1101588cdc8ffdd5a03e9776c31abe346c7298f81a9232cc01398a6",
+    "parent_manifest_sha256": "a71fc3317a613e8601225c37d1253e6a29c99eb03d83d0b697b300ee594ef4ec"
+  },
+  {
+    "file": "SIM-VT-ROBUST-06B_20261124T045009Z_1f3921/native_discrete_model/upstream_3.2.3/src/engine/engine_solver.c",
+    "sha256": "ab3470b34a341bc9749fe53442d5698560f3c72af1570000d4f8f9f12bc856d7",
+    "parent_manifest_sha256": "a71fc3317a613e8601225c37d1253e6a29c99eb03d83d0b697b300ee594ef4ec"
+  },
+  {
+    "file": "SIM-VT-ROBUST-06B_20261124T045009Z_1f3921/native_discrete_model/upstream_3.2.3/src/engine/engine_support.c",
+    "sha256": "b7506c5cad3a3c3c5f25ee65d0bf022d488ea3291894f04b84b743e64ac8252a",
+    "parent_manifest_sha256": "a71fc3317a613e8601225c37d1253e6a29c99eb03d83d0b697b300ee594ef4ec"
+  },
+  {
+    "file": "SIM-VT-ROBUST-06B_20261124T045009Z_1f3921/native_discrete_model/upstream_3.2.3/src/engine/engine_util_solve.c",
+    "sha256": "0bd485ffa75418fa34eca21e91176869218a7fd30b77f01959e02075d96eeafe",
+    "parent_manifest_sha256": "a71fc3317a613e8601225c37d1253e6a29c99eb03d83d0b697b300ee594ef4ec"
+  },
+  {
+    "file": "SIM-VT-ROBUST-06D_20261124T054956Z_b5ca3c/admission/equality_submap_certificate.json",
+    "sha256": "623c631115b875ee6841d513cc91f2e8f39cfcad2845c9a706fdd58db8972ca4",
+    "parent_manifest_sha256": "f655e9e94e1353e4455d13401ac6faab11909cb9ce1170624bef8cdf6c402cad"
+  },
+  {
+    "file": "SIM-VT-ROBUST-06E_20261124T065303Z_32d678/interval_branch_bound/branch_summary.json",
+    "sha256": "663bcba40e2c6f926004a5e88e8ffae814bf4dcbfd6bc4fbbc5c44bf9b670f50",
+    "parent_manifest_sha256": "a230d10de9d70c80b5ed73b5985c9bdc3baa928fca9939040b7c732cc2a0a7df"
+  },
+  {
+    "file": "SIM-VT-ROBUST-06E_20261124T065303Z_32d678/interval_branch_bound/generators.json",
+    "sha256": "d18e07774f646fb889aac2afff298b069ad90ded0bebacf7b757636fdcb70409",
+    "parent_manifest_sha256": "a230d10de9d70c80b5ed73b5985c9bdc3baa928fca9939040b7c732cc2a0a7df"
+  },
+  {
+    "file": "SIM-VT-ROBUST-06E_20261124T065303Z_32d678/interval_branch_bound/model_A.dat",
+    "sha256": "c0e1b11447212d2443c447140ec3c2bb8055f7bbf515275c374e307430e30c81",
+    "parent_manifest_sha256": "a230d10de9d70c80b5ed73b5985c9bdc3baa928fca9939040b7c732cc2a0a7df"
+  },
+  {
+    "file": "SIM-VT-ROBUST-06E_20261124T065303Z_32d678/interval_branch_bound/setup_model.py",
+    "sha256": "42133be6aa5a133dfbe85c1ffe4f51545584dacf538bf1382b0290ddd98b32d0",
+    "parent_manifest_sha256": "a230d10de9d70c80b5ed73b5985c9bdc3baa928fca9939040b7c732cc2a0a7df"
+  },
+  {
+    "file": "SIM-VT-ROBUST-06E_20261124T065303Z_32d678/interval_branch_bound/taylor.cpp",
+    "sha256": "0ffb47395d0e24c6c1dd20328e0312426fef2810f08f89a903bf44ed0cd29ff8",
+    "parent_manifest_sha256": "a230d10de9d70c80b5ed73b5985c9bdc3baa928fca9939040b7c732cc2a0a7df"
+  },
+  {
+    "file": "SIM-VT-ROBUST-06E_20261124T065303Z_32d678/nonlinear_invariance/compiled.json",
+    "sha256": "e6f754d8c6fecf624cc9017067e261710f6e2b2f70660e97ccd26c5387dcc741",
+    "parent_manifest_sha256": "a230d10de9d70c80b5ed73b5985c9bdc3baa928fca9939040b7c732cc2a0a7df"
+  },
+  {
+    "file": "SIM-VT-ROBUST-06E_20261124T065303Z_32d678/nonlinear_invariance/native_newton_allwarm.py",
+    "sha256": "d3d64bc8fdcf7df53dd3bab81a1561aec9b79038cce4394ce57dbb53eb8cef4e",
+    "parent_manifest_sha256": "a230d10de9d70c80b5ed73b5985c9bdc3baa928fca9939040b7c732cc2a0a7df"
+  },
+  {
+    "file": "SIM-VT-ROBUST-06E_20261124T065303Z_32d678/nonlinear_invariance/native_newton_complement.json",
+    "sha256": "cbb6075ea0e8ecb5c54d8b123449b0ca25991285586f9118c804d741358d8bcf",
+    "parent_manifest_sha256": "a230d10de9d70c80b5ed73b5985c9bdc3baa928fca9939040b7c732cc2a0a7df"
+  },
+  {
+    "file": "SIM-VT-ROBUST-06E_20261124T065303Z_32d678/nonlinear_invariance/native_newton_complement.py",
+    "sha256": "901852c52b2de75ad6185374aa982797125d96ee46546264f187fb151dedfb04",
+    "parent_manifest_sha256": "a230d10de9d70c80b5ed73b5985c9bdc3baa928fca9939040b7c732cc2a0a7df"
+  },
+  {
+    "file": "SIM-VT-ROBUST-06E_20261124T065303Z_32d678/nonlinear_invariance/native_newton_derivation.md",
+    "sha256": "2257adc1c12e5f401acf02ad71008450bb29302f27b702d8cb49737b1fc98add",
+    "parent_manifest_sha256": "a230d10de9d70c80b5ed73b5985c9bdc3baa928fca9939040b7c732cc2a0a7df"
+  },
+  {
+    "file": "SIM-VT-ROBUST-06E_20261124T065303Z_32d678/nonlinear_invariance/native_newton_transfer.json",
+    "sha256": "45a9acabf6ea0c7bc6b3967ad142eef9975677a1f43a0e6cf185980ed6e2d753",
+    "parent_manifest_sha256": "a230d10de9d70c80b5ed73b5985c9bdc3baa928fca9939040b7c732cc2a0a7df"
+  },
+  {
+    "file": "SIM-VT-ROBUST-06E_20261124T065303Z_32d678/nonlinear_invariance/native_newton_transfer.py",
+    "sha256": "be7de2741ec3f8ab73b0e36fba1c2943ecd3e20ad4f51616ac364095af8d7487",
+    "parent_manifest_sha256": "a230d10de9d70c80b5ed73b5985c9bdc3baa928fca9939040b7c732cc2a0a7df"
+  },
+  {
+    "file": "SIM-VT-ROBUST-06E_20261124T065303Z_32d678/terminal_candidates/component_support.csv",
+    "sha256": "a65e1c6755d21e52438a199e0005344020ec95364af9456479c8f3a525b6cc88",
+    "parent_manifest_sha256": "a230d10de9d70c80b5ed73b5985c9bdc3baa928fca9939040b7c732cc2a0a7df"
+  },
+  {
+    "file": "SIM-VT-ROBUST-06E_20261124T065303Z_32d678/terminal_candidates/selected_shape_definition.json",
+    "sha256": "15fc234dad4ca7cc2358f863064cf12a348a57aa1c0b809e1fe38a0531dae4d7",
+    "parent_manifest_sha256": "a230d10de9d70c80b5ed73b5985c9bdc3baa928fca9939040b7c732cc2a0a7df"
+  },
+  {
+    "file": "SIM-VT-ROBUST-06E_20261124T065303Z_32d678/terminal_candidates/shapes.npz",
+    "sha256": "f31a50f45352eef2970a1bad3afa0f31fee349acd279c8632fd7637554ff9497",
+    "parent_manifest_sha256": "a230d10de9d70c80b5ed73b5985c9bdc3baa928fca9939040b7c732cc2a0a7df"
+  },
+  {
+    "file": "SIM-VT-ROBUST-06E_20261124T065303Z_32d678/terminal_candidates/warm_model_coefficients.csv",
+    "sha256": "04895f02b525fd4140e3404210c92aedf0950515130d74ce7949974fb92190cb",
+    "parent_manifest_sha256": "a230d10de9d70c80b5ed73b5985c9bdc3baa928fca9939040b7c732cc2a0a7df"
+  },
+  {
+    "file": "SIM-VT-ROBUST-06E_20261124T065303Z_32d678/terminal_candidates/warm_selector_conditional.json",
+    "sha256": "d9cebce10e7c9138ad9ee07da8916deedafbf94514f50b3d8310c48c3ed8b8a5",
+    "parent_manifest_sha256": "a230d10de9d70c80b5ed73b5985c9bdc3baa928fca9939040b7c732cc2a0a7df"
+  },
+  {
+    "file": "SIM-VT-ROBUST-06E_20261124T065303Z_32d678/terminal_candidates/warm_selector_transfer.csv",
+    "sha256": "e0d6237d04a0de5b55eff04c7cb0fe453ef6fd4e4686c089195c00a7f5b12c0c",
+    "parent_manifest_sha256": "a230d10de9d70c80b5ed73b5985c9bdc3baa928fca9939040b7c732cc2a0a7df"
+  }
+]

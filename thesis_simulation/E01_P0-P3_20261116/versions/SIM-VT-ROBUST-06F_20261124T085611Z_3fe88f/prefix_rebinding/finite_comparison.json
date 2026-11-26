@@ -1,0 +1,76 @@
+{
+  "candidate32_identity": "15fc234dad4ca7cc2358f863064cf12a348a57aa1c0b809e1fe38a0531dae4d7",
+  "source_reference_sha256": "99fe4dd38fa36777366bf976fa217bf81d9b5b6076796a985817a89e7544a3e2",
+  "policy_sha256": "c4d41b65ed1392d051f2bcd85d2be57fc4e1c80fc50d85afbaba18c0d570733d",
+  "historical_index_hashes_verified": 247,
+  "rows": [
+    {
+      "denominator": 32,
+      "raw_rows_at_freeze": 9,
+      "prefixes": 247,
+      "branches": 493,
+      "subcases": 986,
+      "unique_reference_rows": 247,
+      "latest_entry_s": 0.534,
+      "latest_end_s": 0.734,
+      "original_hold_entirely_in": 120
+    },
+    {
+      "denominator": 40,
+      "raw_rows_at_freeze": 8,
+      "prefixes": 247,
+      "branches": 493,
+      "subcases": 986,
+      "unique_reference_rows": 247,
+      "latest_entry_s": 0.5640000000000001,
+      "latest_end_s": 0.764,
+      "original_hold_entirely_in": 114
+    },
+    {
+      "denominator": 48,
+      "raw_rows_at_freeze": 8,
+      "prefixes": 247,
+      "branches": 493,
+      "subcases": 986,
+      "unique_reference_rows": 247,
+      "latest_entry_s": 0.588,
+      "latest_end_s": 0.788,
+      "original_hold_entirely_in": 94
+    }
+  ],
+  "old_finite_R32_reproduced": true,
+  "geometry_pairs": 85,
+  "geometry_lower_m": 0.04348810025886266,
+  "finite_interval_s": 0.2,
+  "limits": [
+    0.002,
+    0.002,
+    0.002,
+    0.002,
+    0.002,
+    0.002,
+    5e-05,
+    5e-05
+  ],
+  "source_hashes": {
+    "SIM-VT-ROBUST-06E_20261124T065303Z_32d678/controller_integration/source06e.py": "d900e6b56bca9b5d39ed2fbad64386b6e1af733fcc4f604bfbe997f816dd7211",
+    "SIM-VT-ROBUST-06E_20261124T065303Z_32d678/prefix_final_audit/boundary_criteria.py": "ecaf7df55d9ddd4f6726b82f88ba3a881119a711dcf43818a2acf4759bd31f14",
+    "SIM-VT-ROBUST-06C_20261124T051440Z_5bc589/interval_transition/finite_states.npz": "d4e67cb7f4e552bd2df59ad0e116456c3da20745d1781fce4e62bc207ca440b4",
+    "SIM-VT-ROBUST-06C_20261124T051440Z_5bc589/interval_transition/finite_enclosures.npz": "361a4dccd3f203484e7e1e692530e90810cb56c5b02fe967c6e7349dcdadb133",
+    "SIM-VT-ROBUST-06C_20261124T051440Z_5bc589/interval_transition/inflight_extra.npz": "b641c854aaad688f0c712a43283be623e0f2ff563dbd591235d4728eafe2ba1f",
+    "SIM-VT-ROBUST-06C_20261124T051440Z_5bc589/geometry_binding/binding.json": "82bd5b626c577c5382f8b7a66430b9d099b249a4dc7922921415f6587d301c20",
+    "SIM-VT-ROBUST-06C_20261124T051440Z_5bc589/geometry_binding/local_safe_domain.json": "04c984e3deec27e963547a3921a17380fe9fefc9557d1322c1a38371e65203f7",
+    "SIM-VT-ROBUST-06D_20261124T054956Z_b5ca3c/nonlinear_invariance/extended_graph.npz": "b15da53b94edff94a2c5c043b0b380cf1ffba9244b1e3312ecd7b20bb01a6679",
+    "SIM-VT-ROBUST-06D_20261124T054956Z_b5ca3c/settling_criteria/policy.json": "c4d41b65ed1392d051f2bcd85d2be57fc4e1c80fc50d85afbaba18c0d570733d",
+    "SIM-VT-ROBUST-06E_20261124T065303Z_32d678/terminal_candidates/selected_membership.npz": "2a9c5b46e0b748450dcd4ecb20ec4f961d39d167fe71a7f03c7bde71682d7629",
+    "SIM-VT-ROBUST-06E_20261124T065303Z_32d678/terminal_candidates/shapes.npz": "f31a50f45352eef2970a1bad3afa0f31fee349acd279c8632fd7637554ff9497",
+    "SIM-VT-ROBUST-06E_20261124T065303Z_32d678/terminal_candidates/selected_shape_definition.json": "15fc234dad4ca7cc2358f863064cf12a348a57aa1c0b809e1fe38a0531dae4d7",
+    "SIM-VT-ROBUST-06E_20261124T065303Z_32d678/prefix_final_audit/247_prefixes.csv": "50534384375179070b3e67769eb6a95f0188eb41a77d8deaf07827854ec32492",
+    "SIM-VT-ROBUST-06E_20261124T065303Z_32d678/prefix_final_audit/owner_events.csv": "59982d10bb49e4636c3ff3828b27e0cc332b785bc61f1013648d2fb59d6627a0",
+    "SIM-VT-ROBUST-06E_20261124T065303Z_32d678/prefix_final_audit/986_subcases.csv": "8365c61a1cae09d5fbdd0f7b7e28c474c6378128ebd60784272a8ad3852a79c1",
+    "SIM-VT-ROBUST-06E_20261124T065303Z_32d678/terminal_candidates/membership_A_R32.npz": "93348388f720a46c7e8d9557c58fe0c9c25eeb2476c014194b96550571b9c40a",
+    "SIM-VT-ROBUST-06E_20261124T065303Z_32d678/bench_single_axis/preflight_receipt.json": "5f4ac62017b0049caa1c35d9bd322c07844138b2c9d64b698f47f3615205c865"
+  },
+  "physical_edges_executed": 0,
+  "continuous_invariance": "See separate current proof decision; this file covers finite graph only."
+}

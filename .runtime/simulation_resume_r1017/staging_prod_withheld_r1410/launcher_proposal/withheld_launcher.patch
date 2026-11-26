@@ -1,0 +1,411 @@
+--- actual_root_final/prepare_production_chain_r1406.py
++++ proposed/prepare_production_withheld_r1410.py
+@@ -1,4 +1,4 @@
+-"""Freeze one new ordinary-production-candidate full-chain trial; no activation."""
++"""Freeze one withheld y+10mm ordinary-production-candidate trial; no activation."""
+ import copy
+ from datetime import datetime
+ import hashlib
+@@ -18,17 +18,17 @@
+ PAUSE_REQUEST=reference(C/'deadline_r1405/request.json')
+ assert PAUSE_REQUEST['sha256']=='f5f487daac951636ad450bdf27021103bcdbac1cdd97258c5197aaea99c917d8'
+ B=W/'.runtime/simulation_resume_r1017'
+-OUT=C/'production_full_chain_plan_r1406'
++OUT=C/'production_withheld_plan_r1410'
+ SOURCE=C/'source_manifest_r1403.json'
+ CHECKS=C/'production_loader_checks_r1404/results.json'
+ QROOT=C/'production_candidate_requalification_r1400'
+-LAUNCHER=B/'launch_production_chain_r1391.py'
+-REVIEWER=B/'review_production_chain_r1406.py'
+-PAUSE_TEMPLATE=B/'manual_pause_production_template_r1406.py'
+-PAUSE=B/'manual_pause_production_r1406.py'
+-SAMPLER=B/'load_production_chain_r1396.py'
++LAUNCHER=B/'launch_production_withheld_r1411.py'
++REVIEWER=B/'review_production_withheld_r1415.py'
++PAUSE_TEMPLATE=B/'manual_pause_production_withheld_template_r1410.py'
++PAUSE=B/'manual_pause_production_withheld_r1410.py'
++SAMPLER=B/'load_production_withheld_r1416.py'
+ RESUME=reference(C/'resume_r1384/authorization.json')
+-FACTOR='ordinary source-bound production-candidate modules replace isolated contact-baseline AST derivative; scene/fault/model/speed unchanged'
++FACTOR='target initial world-y translation +0.010m versus source1403 A1394; exact same production candidate, model, speed, input fault and all checks'
+ 
+ assert not OUT.exists() and not PAUSE.exists()
+ control=json.loads((C/'checkpoint/PAUSED.json').read_bytes())
+@@ -51,58 +51,74 @@
+ actual_refs=[record_ref,reference(W/'simulation_validation/production_candidate_loader.py'),*record['modules'].values()]
+ assert q['qualified'] is True
+ assert all(q['binding']['sources'].get(r['path'])==r['sha256'] for r in actual_refs)
+-previous=reference(C/'runtime_review_r1365/results.json')
++previous=reference(C/'runtime_review_r1395/results.json')
+ previous_doc=json.loads(checked_path(previous).read_bytes())
+ assert previous_doc['cleanup_complete'] is True and previous_doc.get('review_error') is None
+-baseline=reference(C/'runtime_review_r1349/results.json')
++assert previous_doc['source_manifest']==reference(SOURCE) and previous_doc['simulation_phase_success'] is True
++assert len(previous_doc['checks'])==29 and all(previous_doc['checks'].values())
++baseline=reference(C/'runtime_review_r1357/results.json')
+ baseline_doc=json.loads(checked_path(baseline).read_bytes())
+ assert baseline_doc['simulation_phase_success'] is True and baseline_doc['cleanup_complete'] is True
+ assert baseline_doc['source_manifest']==reference(C/'source_manifest_r1341.json')
+ assert len(baseline_doc['checks'])==29 and all(baseline_doc['checks'].values())
+ for path in (LAUNCHER,REVIEWER,PAUSE_TEMPLATE,SAMPLER):assert path.is_file(),path
+ storage,binding=_storage(OUT,'ssd');OUT.mkdir()
+-master=copy.deepcopy(json.loads((C/'complete_batch_plan_r1344/criteria.json').read_bytes()))
+-case=copy.deepcopy(master['cases'][0])
+-case.update(launch_root=str(C/'production_full_chain_r1391'),link_root=str(C/'link_r1392'),
+-    render_root=str(C/'render_task_r1393'),task_name='production_full_chain_r1394',
+-    task_unit='simulation-production-full-chain-r1394.service',render_unit='simulation-render-data-r1393.service',
+-    review_output=str(C/'runtime_review_r1395'),runtime_plan=str(OUT/'runtime_criteria.json'),
++master=copy.deepcopy(json.loads((C/'production_full_chain_plan_r1406/criteria.json').read_bytes()))
++old_cases=json.loads((C/'complete_batch_plan_r1344/criteria.json').read_bytes())['cases']
++case=copy.deepcopy(next(x for x in old_cases if x['case_id']=='B'))
++case.update(launch_root=str(C/'production_withheld_r1411'),link_root=str(C/'link_r1412'),
++    render_root=str(C/'render_task_r1413'),task_name='production_withheld_r1414',
++    task_unit='simulation-production-withheld-r1414.service',render_unit='simulation-render-data-r1413.service',
++    review_output=str(C/'runtime_review_r1415'),runtime_plan=str(OUT/'runtime_criteria.json'),
+     review_helper=str(REVIEWER),previous_review=previous['path'],only_new_factor=FACTOR)
+-assert case['case_id']=='A' and case['initial_scene']==reference(C/'rectangular_box_r873/box/catalog/centered_004/results.json')
+-assert case['world_object']==reference(C/'rectangular_box_r873/box/world.json') and case['geometry_preflight'] is None
++assert case['case_id']=='B' and case['initial_scene']==reference(C/'initial_pose_preflight_r1302/B/results.json')
++assert case['world_object']==reference(C/'rectangular_box_r873/box/world.json')
++assert case['geometry_preflight']==reference(C/'initial_pose_preflight_r1302/B/geometric_acceptance.json')
++geometry=json.loads(checked_path(case['geometry_preflight']).read_bytes())
++assert geometry['passed'] is True and geometry['initial_scene']==case['initial_scene']
++assert geometry['world_object']==case['world_object'] and geometry['real_mj_step_calls']==0
+ master.update(cases=[case],source_manifest=reference(SOURCE),user_resume=RESUME,
+     maximum_complete_task_entries=1,maximum_correction_repeat_entries=0,
+     automatic_retry=False,manual_case_launch_only=True,stop_on_infrastructure_failure=True,
+     continue_on_declared_algorithm_rejection=False,new_user_deadline=DEADLINE,user_pause_deadline=DEADLINE,
+-    timed_pause_request=PAUSE_REQUEST,baseline_review=baseline,previous_review=previous,
++    timed_pause_request=PAUSE_REQUEST,baseline_review=baseline,previous_review=previous,paired_control_review=previous,
++    retained_original_a_review=reference(C/'runtime_review_r1349/results.json'),
++    paired_control_plan=reference(C/'production_full_chain_plan_r1406/criteria.json'),
+     production_candidate_record=record_ref,production_candidate_loader_plan=reference(C/'production_loader_plan_r1386/criteria.json'),
+     production_candidate_loader_checks=reference(CHECKS),production_candidate_requalification=reference(QROOT/'results.json'),
+     production_candidate_test_correction=reference(C/'production_loader_test_correction_r1398/criteria.json'),
+     production_candidate_probe_correction=reference(C/'production_loader_probe_correction_r1401/criteria.json'),
+     production_candidate_worker_fixture_correction=reference(C/'worker_prefix_test_correction_r1403/criteria.json'),
+     actual_candidate_sources=actual_refs,qualification=qref,phase_qualification=seal,
+-    fresh_qualification_case_count=7,historical_model_reference_count=31,all_38_fresh=False,
++    fresh_qualification_case_count=0,retained_qualification_case_count=7,qualification_reexecuted=False,
++    qualification_sources_unchanged=True,loader_checks_reexecuted=False,
++    deadline_owner_binding=reference(C/'deadline_r1418/binding.json'),
++    historical_model_reference_count=31,all_38_fresh=False,
+     contact_geometry_baseline_candidate=False,
+-    only_new_factor=FACTOR,selection='one retained A initialization; no scene search or replacement',
++    only_new_factor=FACTOR,selection='one predeclared withheld B initialization with world-y +10mm; no scene search or replacement',
+     plan_helper=reference(__file__),launch_helper=reference(LAUNCHER),review_helper=reference(REVIEWER),
+     load_helper=reference(SAMPLER),pause_template=reference(PAUSE_TEMPLATE),
+     storage_binding=binding,hardware_connected=False,lift_tested=False,real_time_performance_accepted=False)
+ master['retained_original_batch_plan']=reference(C/'complete_batch_plan_r1344/criteria.json')
+-master['historical_completion_failed_repeat']=master.pop('previous_failed_repeat')
+-master['historical_completion_failed_review']=master.pop('previous_failed_review')
++master['retained_production_a_plan']=reference(C/'production_full_chain_plan_r1406/criteria.json')
++master['retained_original_b_review']=baseline
+ # Historical source/check references remain under their actual original sources.
+ # Their old maximum_correction_repeat_entries does not license a new retry.
+ write_new(OUT/'criteria.json',master)
+ master_ref=reference(OUT/'criteria.json')
+-runtime=copy.deepcopy(json.loads((C/'runtime_plan_r1350/criteria.json').read_bytes()))
++runtime=copy.deepcopy(json.loads((C/'production_full_chain_plan_r1406/runtime_criteria.json').read_bytes()))
+ runtime.update(created_utc_ns=time.time_ns(),source_manifest=reference(SOURCE),user_resume=RESUME,
+-    batch_plan=master_ref,case_id='A',batch_declared_task_entries=1,previous_run=previous,baseline_review=baseline,
+-    historical_quiesce_diagnosis=runtime['diagnosis'],diagnosis=reference(C/'production_candidate_checks_r1383/results.json'),
+-    historical_gripper_baseline=runtime['expected_baseline'],expected_baseline=baseline,
+-    historical_previous_performance=runtime['latest_actual_performance'],latest_actual_performance=reference(C/'realtime_assessment_r1376/report/results.json'),
+-    qualification=qref,phase_qualification=seal,qualification_reexecuted=True,
+-    qualification_sources_unchanged=False,actual_qualification_source_count=len(q['binding']['sources']),
+-    fresh_qualification_case_count=7,historical_model_reference_count=31,all_38_fresh=False,
++    batch_plan=master_ref,case_id='B',batch_declared_task_entries=1,previous_run=previous,baseline_review=baseline,
++    paired_control_review=previous,retained_original_a_review=reference(C/'runtime_review_r1349/results.json'),
++    paired_control_plan=reference(C/'production_full_chain_plan_r1406/criteria.json'),
++    historical_quiesce_diagnosis=runtime['historical_quiesce_diagnosis'],diagnosis=reference(C/'production_candidate_checks_r1383/results.json'),
++    historical_gripper_baseline=runtime['historical_gripper_baseline'],expected_baseline=baseline,
++    historical_previous_performance=runtime['historical_previous_performance'],latest_actual_performance=reference(C/'realtime_assessment_r1376/report/results.json'),
++    qualification=qref,phase_qualification=seal,qualification_reexecuted=False,
++    qualification_sources_unchanged=True,actual_qualification_source_count=len(q['binding']['sources']),
++    fresh_qualification_case_count=0,retained_qualification_case_count=7,loader_checks_reexecuted=False,
++    deadline_owner_binding=reference(C/'deadline_r1418/binding.json'),
++    historical_model_reference_count=31,all_38_fresh=False,
+     maximum_complete_task_entries=1,maximum_fresh_complete_task_entries=1,
+     maximum_correction_repeat_entries=0,automatic_retry=False,no_scene_search=True,stop_on_first_failure=True,
+     only_new_factor=FACTOR,purpose='ordinary production-candidate supplemental-view through bilateral loaded closure and bounded no-lift terminal delivery',
+@@ -112,7 +128,8 @@
+     production_candidate_probe_correction=reference(C/'production_loader_probe_correction_r1401/criteria.json'),
+     production_candidate_worker_fixture_correction=reference(C/'worker_prefix_test_correction_r1403/criteria.json'),
+     actual_candidate_sources=actual_refs,contact_geometry_baseline_candidate=False,
+-    declared_initial_scene=case['initial_scene'],declared_world_object=case['world_object'],geometry_preflight=None,
++    declared_initial_scene=case['initial_scene'],declared_world_object=case['world_object'],geometry_preflight=case['geometry_preflight'],
++    scene_case=case['scene_case'],
+     launch_helper=reference(LAUNCHER),review_helper=reference(REVIEWER),storage_binding=binding,
+     source_message_bytes_and_timestamps_unchanged=True,original_deadlines_and_starts_unchanged=True,
+     simulated_horizon_sec=360,outer_wall_sec=1700,closing_reserve_sec=60,
+@@ -129,6 +146,7 @@
+ write_new(OUT/'owner_binding.json',dict(schema=1,batch_plan=master_ref,source_manifest=reference(SOURCE),
+     registry_path=str(OUT/'owned_registry.json'),pause_helper=reference(PAUSE),pause_template=reference(PAUSE_TEMPLATE),
+     runtime_plan=reference(OUT/'runtime_criteria.json'),maximum_task_entries=1,
++    deadline_owner_binding=reference(C/'deadline_r1418/binding.json'),
+     new_user_deadline=DEADLINE,user_pause_deadline=DEADLINE,timed_pause_request=PAUSE_REQUEST,
+     no_services_started=True,hardware_connected=False,lift_tested=False))
+ storage.validate(OUT,expected=binding)
+--- actual_root_final/launch_production_chain_r1391.py
++++ proposed/launch_production_withheld_r1411.py
+@@ -25,7 +25,7 @@
+ PAUSE_REQUEST=reference(C/'deadline_r1405/request.json')
+ assert PAUSE_REQUEST['sha256']=='f5f487daac951636ad450bdf27021103bcdbac1cdd97258c5197aaea99c917d8'
+ B=W/'.runtime/simulation_resume_r1017'
+-MASTER=C/'production_full_chain_plan_r1406/criteria.json'
++MASTER=C/'production_withheld_plan_r1410/criteria.json'
+ MANIFEST=C/'source_manifest_r1403.json'
+ QROOT=C/'production_candidate_requalification_r1400'
+ CHECKS=C/'production_loader_checks_r1404/results.json'
+@@ -34,12 +34,12 @@
+ resume_ref=reference(C/'resume_r1384/authorization.json')
+ assert master['source_manifest']==reference(MANIFEST) and master['user_resume']==resume_ref
+ assert master['maximum_complete_task_entries']==1 and master['automatic_retry'] is False
+-assert master['manual_case_launch_only'] is True and [x['case_id'] for x in master['cases']]==['A']
++assert master['manual_case_launch_only'] is True and [x['case_id'] for x in master['cases']]==['B']
+ case=master['cases'][0]
+-expected=dict(launch_root=str(C/'production_full_chain_r1391'),link_root=str(C/'link_r1392'),
+-    render_root=str(C/'render_task_r1393'),task_name='production_full_chain_r1394',
+-    task_unit='simulation-production-full-chain-r1394.service',render_unit='simulation-render-data-r1393.service',
+-    review_output=str(C/'runtime_review_r1395'),runtime_plan=str(MASTER.parent/'runtime_criteria.json'))
++expected=dict(launch_root=str(C/'production_withheld_r1411'),link_root=str(C/'link_r1412'),
++    render_root=str(C/'render_task_r1413'),task_name='production_withheld_r1414',
++    task_unit='simulation-production-withheld-r1414.service',render_unit='simulation-render-data-r1413.service',
++    review_output=str(C/'runtime_review_r1415'),runtime_plan=str(MASTER.parent/'runtime_criteria.json'))
+ assert all(case[k]==v for k,v in expected.items())
+ root=Path(case['launch_root']);link=Path(case['link_root']);render=Path(case['render_root'])
+ unit=case['task_unit'];render_unit=case['render_unit'];name=case['task_name']
+@@ -63,6 +63,10 @@
+     assert doc['production_candidate_loader_checks']==reference(CHECKS)
+     assert doc['production_candidate_requalification']==reference(QROOT/'results.json')
+     assert doc['contact_geometry_baseline_candidate'] is False
++    assert doc['qualification_reexecuted'] is False and doc['qualification_sources_unchanged'] is True
++    assert doc['fresh_qualification_case_count']==0 and doc['retained_qualification_case_count']==7
++    assert doc['paired_control_review']==reference(C/'runtime_review_r1395/results.json')
++    assert doc['retained_original_a_review']==reference(C/'runtime_review_r1349/results.json')
+ checks=json.loads(CHECKS.read_bytes())
+ assert checks['all_passed'] is True and checks['exact_collected_test_coverage'] is True
+ assert checks['source_manifest']==reference(MANIFEST) and checks['production_candidate_record']==record_ref
+@@ -75,17 +79,23 @@
+ assert runtime['qualification']==qreview['qualification'] and runtime['phase_qualification']==reference(qualification)
+ actual_refs=[record_ref,reference(W/'simulation_validation/production_candidate_loader.py'),*record['modules'].values()]
+ assert all(q['binding']['sources'].get(r['path'])==r['sha256'] for r in actual_refs)
+-previous_ref=reference(C/'runtime_review_r1365/results.json')
++previous_ref=reference(C/'runtime_review_r1395/results.json')
+ previous=json.loads(checked_path(previous_ref).read_bytes())
+ assert case['previous_review']==previous_ref['path'] and runtime['previous_run']==previous_ref
+ assert previous['cleanup_complete'] is True and previous.get('review_error') is None
+-assert master['baseline_review']==runtime['baseline_review']==reference(C/'runtime_review_r1349/results.json')
++assert previous['source_manifest']==reference(MANIFEST) and previous['simulation_phase_success'] is True
++assert len(previous['checks'])==29 and all(previous['checks'].values())
++assert master['baseline_review']==runtime['baseline_review']==reference(C/'runtime_review_r1357/results.json')
+ initial=checked_path(case['initial_scene']);world=checked_path(case['world_object'])
+-assert initial==C/'rectangular_box_r873/box/catalog/centered_004/results.json'
++assert initial==C/'initial_pose_preflight_r1302/B/results.json'
+ assert world==C/'rectangular_box_r873/box/world.json'
+ initial_doc=json.loads(initial.read_bytes())
+ assert initial_doc['center_and_visibility_preflight_passed'] is True and initial_doc['grasp_executed'] is False
+ assert initial_doc['real_mj_step_calls']==0 and initial_doc['world_object_configuration']==case['world_object']
++assert case['geometry_preflight']==reference(C/'initial_pose_preflight_r1302/B/geometric_acceptance.json')
++geometry=json.loads(checked_path(case['geometry_preflight']).read_bytes())
++assert geometry['passed'] is True and geometry['initial_scene']==case['initial_scene']
++assert geometry['world_object']==case['world_object'] and geometry['real_mj_step_calls']==0
+ 
+ def current_control(minimum_remaining_sec=0.):
+     control=json.loads((C/'checkpoint/PAUSED.json').read_bytes())
+@@ -94,16 +104,36 @@
+     assert DEADLINE_SEC-time.time()>minimum_remaining_sec,'user save-and-pause deadline reached or insufficient task budget'
+     return control
+ 
+-current_control(1845.)
++def deadline_coverage():
++    binding_ref=reference(C/'deadline_r1418/binding.json')
++    assert master.get('deadline_owner_binding')==runtime.get('deadline_owner_binding')==owner.get('deadline_owner_binding')==binding_ref
++    binding=json.loads(checked_path(binding_ref).read_bytes())
++    assert binding['original_request']==PAUSE_REQUEST and binding['user_deadline_utc']==DEADLINE
++    assert binding['deadline_extended'] is False
++    checked_path(binding['helper']);path=checked_path(binding['registry']);coverage=json.loads(path.read_bytes())
++    assert path==C/'deadline_r1418/owned_registry.json'
++    assert unit_info('simulation-deadline-pause-r1418.timer').get('ActiveState')=='active'
++    task=dict(unit=unit,output=str(link/'experiments'/name),physics_output=str(link/'experiments'/name/'physics'),
++        review_output=case['review_output'],source_manifest=reference(MANIFEST))
++    renderer=dict(unit=render_unit,session=str(render/'session.json'),output=str(render/'broker'))
++    cuda=dict(session=str(link/'session.json'))
++    assert coverage.get('schema')==1
++    assert task in coverage.get('owned_tasks',[]),'root must extend the fixed deadline registry before activating withheld B'
++    assert renderer in coverage.get('owned_renders',[]) and cuda in coverage.get('owned_cuda',[])
++    return dict(binding=binding_ref,registry=reference(path),task=task,renderer=renderer,cuda=cuda,
++        timer='simulation-deadline-pause-r1418.timer')
++
++current_control(1845.);deadline_guard=deadline_coverage()
+ for u in (unit,render_unit,BROKER,DISPATCH):assert unit_info(u).get('ActiveState') not in LIVE,u
+ resource=resources();assert resource['memory']['MemAvailable']>6*1024**3
+ assert shutil.disk_usage(C).free>7*1024**3
+ storage,binding=_storage(root,'ssd');root.mkdir()
+-old_ref=reference(C/'gpu_render_task_r1345/criteria.json')
++old_ref=reference(C/'production_full_chain_r1391/criteria.json')
+ old=json.loads(checked_path(old_ref).read_bytes());argv=list(old['argv'])
+ assert argv[:5]==['/usr/bin/python3','-B','-m','simulation_validation.a_physics_run','run']
+-assert argv.count('--contact-geometry-baseline-candidate')==1
+-argv.remove('--contact-geometry-baseline-candidate')
++assert '--contact-geometry-baseline-candidate' not in argv
++assert old['source_manifest']==reference(MANIFEST) and old['production_candidate_record']==record_ref
++assert old['phase_qualification']==reference(qualification)
+ for flag,value in (('--output',link/'experiments'/name),('--source-manifest',MANIFEST),
+         ('--gpu-inference-channel',link/'session.json'),('--render-session',render/'session.json'),
+         ('--closure-phase-qualification',qualification),('--initial-scene',initial),('--world-object',world)):
+@@ -120,15 +150,17 @@
+     assert argv.count(flag)==1
+ launch_doc=copy.deepcopy(old)
+ launch_doc.update(argv=argv,source_manifest=reference(MANIFEST),runtime_plan=reference(runtime_path),batch_plan=master_ref,
+-    case_id='A',batch_declared_task_entries=1,maximum_task_entries=1,maximum_correction_repeat_entries=0,
++    case_id='B',batch_declared_task_entries=1,maximum_task_entries=1,maximum_correction_repeat_entries=0,
+     contrast_total_task_entries=1,automatic_retry=False,only_new_factor=case['only_new_factor'],
+-    previous_task=previous_ref,baseline_review=master['baseline_review'],user_resume=resume_ref,
++    previous_task=previous_ref,baseline_review=master['baseline_review'],paired_control_review=previous_ref,
++    retained_original_a_review=reference(C/'runtime_review_r1349/results.json'),user_resume=resume_ref,
+     resume_plan=reference(C/'resume_r1384/authorization.json'),new_user_deadline=DEADLINE,user_pause_deadline=DEADLINE,timed_pause_request=PAUSE_REQUEST,
+-    phase_qualification=reference(qualification),qualification=qreview['qualification'],qualification_reexecuted=True,
++    phase_qualification=reference(qualification),qualification=qreview['qualification'],qualification_reexecuted=False,
++    qualification_sources_unchanged=True,retained_qualification_case_count=7,loader_checks_reexecuted=False,
+     retained_qualification_source_count=len(q['binding']['sources']),actual_qualification_source_count=len(q['binding']['sources']),
+     retained_qualification_manifest_sources=sorted(p for p in q['binding']['sources'] if p in source['canonical_source_sha256']),
+     retained_qualification_external_inputs=sorted(p for p in q['binding']['sources'] if p not in source['canonical_source_sha256']),
+-    fresh_qualification_case_count=7,historical_model_reference_count=31,all_38_fresh=False,
++    fresh_qualification_case_count=0,historical_model_reference_count=31,all_38_fresh=False,
+     production_candidate_record=record_ref,production_candidate_loader_plan=master['production_candidate_loader_plan'],
+     production_candidate_loader_checks=reference(CHECKS),production_candidate_requalification=reference(QROOT/'results.json'),
+     production_candidate_test_correction=reference(C/'production_loader_test_correction_r1398/criteria.json'),
+@@ -136,20 +168,22 @@
+     production_candidate_worker_fixture_correction=reference(C/'worker_prefix_test_correction_r1403/criteria.json'),
+     actual_candidate_sources=actual_refs,contact_geometry_baseline_candidate=False,
+     baseline_checks_retained_as_historical_only=True,old_baseline_ast_derivative_disabled=True,
+-    baseline_launch=old_ref,declared_initial_scene=case['initial_scene'],declared_world_object=case['world_object'],
++    deadline_owner_binding=master['deadline_owner_binding'],baseline_launch=old_ref,declared_initial_scene=case['initial_scene'],declared_world_object=case['world_object'],
++    geometry_preflight=case['geometry_preflight'],
+     scene_case=case['scene_case'],resources=resource,storage_binding=binding,
+     hardware_connected=False,lift_tested=False,full_task_success=None,real_time_performance_accepted=False,
+     owned_pause_helper=owner['pause_helper'])
+ write_new(root/'criteria.json',launch_doc)
++write_new(root/'deadline_ownership_coverage.json',deadline_guard)
+ registry_path=MASTER.parent/'owned_registry.json';registry=json.loads(registry_path.read_bytes())
+ assert registry['batch_plan']==master_ref and not any(registry[k] for k in ('owned_tasks','owned_renders','owned_cuda'))
+ write_new(root/'owned_registry_before.json',registry)
+-registry['owned_tasks'].append(dict(case_id='A',unit=unit,output=str(link/'experiments'/name),
++registry['owned_tasks'].append(dict(case_id='B',unit=unit,output=str(link/'experiments'/name),
+     physics_output=str(link/'experiments'/name/'physics'),source_manifest=reference(MANIFEST),review_output=case['review_output']))
+-registry['owned_renders'].append(dict(case_id='A',unit=render_unit,session=str(render/'session.json'),output=str(render/'broker')))
+-registry['owned_cuda'].append(dict(case_id='A',session=str(link/'session.json')))
++registry['owned_renders'].append(dict(case_id='B',unit=render_unit,session=str(render/'session.json'),output=str(render/'broker')))
++registry['owned_cuda'].append(dict(case_id='B',session=str(link/'session.json')))
+ current_control();atomic_json(registry_path,registry)
+-write_new(root/'ownership_registration.json',dict(batch_plan=master_ref,case_id='A',user_resume=resume_ref,
++write_new(root/'ownership_registration.json',dict(batch_plan=master_ref,case_id='B',user_resume=resume_ref,
+     registry=reference(registry_path),pause_helper=owner['pause_helper'],new_task=unit,
+     new_user_deadline=DEADLINE,user_pause_deadline=DEADLINE,timed_pause_request=PAUSE_REQUEST))
+ shutil.copyfile(__file__,root/'orchestrator_recovery.py')
+@@ -163,7 +197,7 @@
+ session=dict(schema=1,kind='isolated_windows_rgbd_render',purpose='complete_closure_task',task_clock_mode='physics',
+     transport_policy=dict(schema=1,name='source_time_functional_30s_v1',warm_frame_wall_budget_sec=30.),
+     session_id='render-'+uuid.uuid4().hex,cpu_fallback=False,physics_owner='Ubuntu',max_frames=5402,lifetime_sec=1800.,
+-    case_id='A',batch_plan=master_ref,batch_declared_task_entries=1,new_user_deadline=DEADLINE,
++    case_id='B',batch_plan=master_ref,batch_declared_task_entries=1,new_user_deadline=DEADLINE,
+     user_pause_deadline=DEADLINE,timed_pause_request=PAUSE_REQUEST,physics_output=str(link/'experiments'/name/'physics'),
+     worker_files=descriptor['files'],source_manifest=reference(MANIFEST),production_candidate_record=record_ref,
+     completion_source_poll_candidate=True,completion_source_poll_plan=old['completion_source_poll_plan'],
+@@ -177,7 +211,7 @@
+ command=['/usr/bin/python3','-B','-m','simulation_validation.render_broker','run','--session',str(render/'session.json'),
+     '--access',str(ROOT/'access/access.json'),'--bundle',str(kit),'--output',str(render/'broker'),'--http-phase-trace']
+ try:
+-    current_control(1845.);m=C.parent
++    current_control(1845.);deadline_coverage();m=C.parent
+     activation=start(SimpleNamespace(output=link,source_manifest=MANIFEST,
+         base_kit=m/'simulation_full_supplement_20261107T045442Z/wsl_gpu_probe_r210/kit',
+         sensor=m/'simulation_supplement_resume_20261107T023253Z/production_graph_r184/physics/public_sensor_stream/frame_000030',
+@@ -207,7 +241,7 @@
+     result=subprocess.run(plan,capture_output=True,text=True,cwd=W,timeout=60.)
+     write_new(root/'plan.json',dict(argv=plan,returncode=result.returncode,stdout=result.stdout,stderr=result.stderr))
+     assert result.returncode==0,result.stderr
+-    current_control(1750.);storage.validate(root,expected=binding)
++    current_control(1750.);deadline_coverage();storage.validate(root,expected=binding)
+     final_status=status();final_worker=json.loads((render/'broker/worker_status.json').read_bytes())
+     assert final_status['activation']['session_id']==h['activation']['session_id'] and final_status['worker_fresh']
+     assert final_status['activation']['service_deadline_epoch_sec']-time.time()>1700
+@@ -228,7 +262,7 @@
+     helper=B/'render_stop_owned_r1092.py'
+     try:
+         assert reference(helper)['sha256']=='779ffea341645ac1eeeedbae0878f62b11a9d212e69b2ef1180b461286d74e94'
+-        spec=importlib.util.spec_from_file_location('owned_stop1391',helper)
++        spec=importlib.util.spec_from_file_location('owned_stop1411',helper)
+         module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+         render_stop=module.stop_render_owned(render_unit,render/'session.json',render/'broker',timeout_sec=8.)
+     except Exception as cleanup_exc:errors.append(dict(service='render',error=repr(cleanup_exc)))
+--- actual_root_final/manual_pause_production_template_r1406.py
++++ proposed/manual_pause_production_withheld_template_r1410.py
+@@ -26,7 +26,7 @@
+ from simulation_validation.gpu_session_service import BROKER,DISPATCH
+ from experiment_storage import select
+ C=Path('/home/zhuyupei/ssd_data/实验记录/Robot-Controller/maintenance/simulation_supplement_completion_20261109T041430Z')
+-MASTER=C/'production_full_chain_plan_r1406/criteria.json';REGISTRY=MASTER.parent/'owned_registry.json'
++MASTER=C/'production_withheld_plan_r1410/criteria.json';REGISTRY=MASTER.parent/'owned_registry.json'
+ SOURCE=C/'source_manifest_r1403.json';CONTROL=C/'checkpoint/PAUSED.json'
+ SOURCE_SHA='@SOURCE_SHA@'
+ MASTER_SHA='@MASTER_SHA@'
+@@ -94,7 +94,7 @@
+ 
+ def pin_task(row,info,source_ref):
+     unit=row['unit'];output=confined(row['output']);physics=confined(row['physics_output'])
+-    need(re.fullmatch(r'simulation-production-full-chain-r1394\.service',unit),'declared full-task unit required')
++    need(re.fullmatch(r'simulation-production-withheld-r1414\.service',unit),'declared full-task unit required')
+     need(physics==output/'physics' and row.get('source_manifest')==source_ref,'exact source/physics output required')
+     argv=argv_of(info);module='simulation_validation.a_physics_run'
+     prefixes=([ '/usr/bin/python3','-B','-m',module,'run'],['/usr/bin/python3','-B','-s','-m',module,'run'])
+@@ -138,7 +138,7 @@
+ 
+ def main():
+     p=argparse.ArgumentParser(description=__doc__);p.add_argument('operation',choices=('describe','pause'),nargs='?',default='describe')
+-    p.add_argument('--output',type=Path,default=C/'pause_r1390');args=p.parse_args()
++    p.add_argument('--output',type=Path,default=C/'pause_r1410');args=p.parse_args()
+     if args.operation=='describe':
+         print(json.dumps(dict(operation='describe',execution_started=False,output=str(args.output),master=str(MASTER),
+             registry=str(REGISTRY),pause_control=str(CONTROL),total_stop_wait_budget_sec=60,
+@@ -189,7 +189,7 @@
+             # A bad or superseded owner binding cannot unlatch the user pause.
+             need(source_ref['sha256']==SOURCE_SHA and master_ref['sha256']==MASTER_SHA
+                  and master.get('source_manifest')==source_ref and master.get('schema')==1
+-                 and [r['case_id'] for r in master.get('cases',[])]==['A'],
++                 and [r['case_id'] for r in master.get('cases',[])]==['B'],
+                  'current frozen batch/source required')
+             need(old.get('resume')==master.get('user_resume'),'registered batch belongs to another resume')
+             guard();registry,registry_ref=bound_registry(master,master_ref)
+--- actual_root_final/load_production_chain_r1396.py
++++ proposed/load_production_withheld_r1416.py
+@@ -9,14 +9,14 @@
+ from simulation_validation.evidence import checked_path,reference,write_new
+ from simulation_validation.isolation import _storage
+ C=Path('/home/zhuyupei/ssd_data/实验记录/Robot-Controller/maintenance/simulation_supplement_completion_20261109T041430Z')
+-batch_ref=reference(C/'production_full_chain_plan_r1406/criteria.json');batch=json.loads(checked_path(batch_ref).read_bytes())
+-assert [x['case_id'] for x in batch['cases']]==['A'] and batch['maximum_complete_task_entries']==1
++batch_ref=reference(C/'production_withheld_plan_r1410/criteria.json');batch=json.loads(checked_path(batch_ref).read_bytes())
++assert [x['case_id'] for x in batch['cases']]==['B'] and batch['maximum_complete_task_entries']==1
+ case=batch['cases'][0]
+-unit='simulation-production-full-chain-r1394.service';assert case['task_unit']==unit and case['task_name']=='production_full_chain_r1394'
+-P=C/'link_r1392/experiments/production_full_chain_r1394/physics';assert case['link_root']==str(P.parents[2])
++unit='simulation-production-withheld-r1414.service';assert case['task_unit']==unit and case['task_name']=='production_withheld_r1414'
++P=C/'link_r1412/experiments/production_withheld_r1414/physics';assert case['link_root']==str(P.parents[2])
+ assert batch['source_manifest']==reference(C/'source_manifest_r1403.json')
+-out=C/'performance_r1396';storage,binding=_storage(out,'ssd');out.mkdir()
+-write_new(out/'criteria.json',dict(schema=1,batch_plan=batch_ref,case_id='A',unit=unit,physics_output=str(P),samples=850,period_sec=2,initial_worker_wait_sec=60,storage_reserve_bytes=1073741824,storage_stop_file_is_original_shutdown_contract=True,own_unit_only=True,physical_state_modified=False,event_read_policy='incremental bytes,4MiB per sample,action records only',storage_binding=binding,helper=reference(__file__)))
++out=C/'performance_r1416';storage,binding=_storage(out,'ssd');out.mkdir()
++write_new(out/'criteria.json',dict(schema=1,batch_plan=batch_ref,case_id='B',unit=unit,physics_output=str(P),samples=850,period_sec=2,initial_worker_wait_sec=60,storage_reserve_bytes=1073741824,storage_stop_file_is_original_shutdown_contract=True,own_unit_only=True,physical_state_modified=False,event_read_policy='incremental bytes,4MiB per sample,action records only',storage_binding=binding,helper=reference(__file__)))
+ ROLES=['simulation_validation.graph_process','simulation_validation.a_physics_worker','simulation_validation.perception_process','simulation_validation.prediction_process','simulation_validation.sensor_process']
+ 
+ def unit_state():
+@@ -84,5 +84,5 @@
+    if not seen and (P/'stepping_finished.json').exists() and not active:end_reason='task_finished_before_worker_sampling';break
+    if not seen and time.monotonic()-started>=60:end_reason='initial_worker_wait_bound_no_worker_observed';break
+   if i<849:time.sleep(2)
+-write_new(out/'results.json',dict(schema=1,batch_plan=batch_ref,case_id='A',samples=count,owned_worker_seen=seen,end_reason=end_reason,wall_sec=time.monotonic()-started,physical_steps_executed_by_sampler=0,unit_after=unit_state(),helper=reference(__file__)))
++write_new(out/'results.json',dict(schema=1,batch_plan=batch_ref,case_id='B',samples=count,owned_worker_seen=seen,end_reason=end_reason,wall_sec=time.monotonic()-started,physical_steps_executed_by_sampler=0,unit_after=unit_state(),helper=reference(__file__)))
+ (out/'helper.py').write_bytes(Path(__file__).read_bytes());storage.validate(out,expected=binding);print(json.dumps(dict(output=str(out),samples=count,owned_worker_seen=seen,end_reason=end_reason)))

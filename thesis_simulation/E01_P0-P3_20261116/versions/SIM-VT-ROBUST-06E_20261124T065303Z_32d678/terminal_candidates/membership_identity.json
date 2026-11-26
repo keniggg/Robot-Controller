@@ -1,0 +1,11 @@
+{
+  "shape": "f31a50f45352eef2970a1bad3afa0f31fee349acd279c8632fd7637554ff9497",
+  "sources": {
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06C_20261124T051440Z_5bc589/interval_transition/finite_states.npz": "d4e67cb7f4e552bd2df59ad0e116456c3da20745d1781fce4e62bc207ca440b4",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06D_20261124T054956Z_b5ca3c/nonlinear_invariance/extended_graph.npz": "b15da53b94edff94a2c5c043b0b380cf1ffba9244b1e3312ecd7b20bb01a6679"
+  },
+  "selected_membership": "2a9c5b46e0b748450dcd4ecb20ec4f961d39d167fe71a7f03c7bde71682d7629",
+  "shape_247_448": true,
+  "preselected_candidate": "A",
+  "edges": "finite source graph only"
+}

@@ -1,0 +1,48 @@
+--- /home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBS-PILOT-01_20261120T050147Z_7a7d2f/source/native/native_obs.cpp
++++ native_anchor.cpp
+@@ -327,6 +327,12 @@
+             state.getGlobalLinkTransform("base_link").matrix().isIdentity(0.) &&
+             state.getCollisionBodyTransform("base_link",0).matrix().isIdentity(0.),"exact native model state not reconstructible");
+     scene.setCurrentState(state);out.add_child("actual_start_readback",state_json(state));
++    const std::string operation=input.get<std::string>("operation");
++    if(operation=="plan_post_anchor"){
++      start=values(input.get_child("anchor_start"),6);state.setJointGroupPositions(group,start);state.update();
++      out.put("segment_start_is_planned_anchor_state",true);
++    } else require(!input.get_child_optional("anchor_start"),"only explicit post-anchor component may change planning segment start");
++    out.add_child("segment_start_readback",state_json(state));
+     size_t checks=0;auto valid=[&](const moveit::core::RobotState& s){++checks;
+       require(s.getVariablePosition(left)==observed.at(left) && s.getVariablePosition(right)==observed.at(right),
+               "actual independent finger state changed during planning");
+@@ -335,7 +341,7 @@
+       return s.satisfiesBounds(0.)&&!res.collision;};
+     moveit::core::GroupStateValidityCallbackFn validity=[&](moveit::core::RobotState* s,const moveit::core::JointModelGroup* g,const double* q){
+       s->setJointGroupPositions(g,q);s->update();return valid(*s);};
+-    std::string operation=input.get<std::string>("operation");out.put("start_valid",valid(state));
++    out.put("start_valid",valid(state));
+     out.add_child("tool0_transform",transform_json(state.getGlobalLinkTransform("tool0")));
+     const auto timed=[&](const char* name,double maximum){double v=input.get<double>(name);if(!std::isfinite(v)||v<=0||v>maximum)throw std::runtime_error("invalid bounded deadline");return v;};
+     std::vector<moveit::core::RobotStatePtr> states;
+@@ -376,11 +382,12 @@
+       out.put("min_world_distance_m",min_world);out.put("min_self_distance_m",min_self);
+     }
+     else if(operation=="ik"){
++      require(out.get<bool>("start_valid"),"actual start failed before native IK");
+       double timeout=timed("timeout_sec",5.);auto target=transform(input.get_child("target"));
+       solved=state.setFromIK(group,target,"tool0",timeout,validity);state.update();
+       out.put("solved",solved);out.put("valid",solved&&valid(state));
+-      if(solved){std::vector<double> q;state.copyJointGroupPositions(group,q);out.add_child("solution",numbers(q.data(),q.size()));out.add_child("solution_tool0_transform",transform_json(state.getGlobalLinkTransform("tool0")));}
+-    }else if(operation=="plan"){
++      if(solved){std::vector<double> q;state.copyJointGroupPositions(group,q);out.add_child("solution",numbers(q.data(),q.size()));out.add_child("solution_tool0_transform",transform_json(state.getGlobalLinkTransform("tool0")));out.add_child("solution_full_state_readback",state_json(state));}
++    }else if(operation=="plan" || operation=="plan_post_anchor"){
+       double budget=timed("planning_time_sec",5.);moveit::core::RobotState goal(state);
+       if(input.get_child_optional("goal")){auto q=values(input.get_child("goal"),6);goal.setJointGroupPositions(group,q);goal.update();solved=valid(goal);}
+       else {auto target=transform(input.get_child("target"));solved=goal.setFromIK(group,target,"tool0",std::min(budget,input.get<double>("ik_timeout_sec")),validity);goal.update();}
+@@ -436,7 +443,7 @@
+     try {
+       ptree input;std::istringstream in(line);boost::property_tree::read_json(in,input);
+       const auto op=key(input,"operation");
+-      require(op=="check" || op=="plan" || op=="verify_references","unsupported operation in research binary");
++      require(op=="check" || op=="plan" || op=="ik" || op=="plan_post_anchor" || op=="verify_references","unsupported operation in research binary");
+       out=core.query(input);
+     }catch(const std::exception& e){out.put("error",e.what());out.put("solved",false);}
+     std::ostringstream encoded;boost::property_tree::write_json(encoded,out,false);

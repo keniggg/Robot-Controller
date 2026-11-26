@@ -1,0 +1,477 @@
+{
+  "figure_id": "figure_01",
+  "scope": "compiled_model_parameters",
+  "units_as_in_source": true,
+  "sources": [
+    {
+      "path": "results/model_constraint_audit.json",
+      "sha256": "e052aabae35b52a6936d4f342ac7ed817c91c0c9d65cf6176cf8cc68bea149e1"
+    },
+    {
+      "path": "scripts/figures_p0.py",
+      "sha256": "28557c63aac157f74d2cd2a32cf95c6e24f8ed1f6538d7d9fd699c618de6591f"
+    }
+  ],
+  "data": {
+    "joints": [
+      {
+        "acceleration_limit": null,
+        "archived_velocity_observed_range": [
+          -0.47032904430369415,
+          0.40190121037786297
+        ],
+        "axis_local": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "joint_actuator_force_range": [
+          -12.0,
+          12.0
+        ],
+        "joint_name": "Joint1",
+        "joint_type": "mjJNT_HINGE",
+        "limited": true,
+        "position_range": [
+          -2.16,
+          2.16
+        ],
+        "position_unit": "rad",
+        "public": true,
+        "qpos_address": 0,
+        "qvel_address": 0,
+        "velocity_limit": null,
+        "velocity_unit": "rad/s"
+      },
+      {
+        "acceleration_limit": null,
+        "archived_velocity_observed_range": [
+          -0.3462440514547896,
+          0.06199412796095337
+        ],
+        "axis_local": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "joint_actuator_force_range": [
+          -12.0,
+          12.0
+        ],
+        "joint_name": "Joint2",
+        "joint_type": "mjJNT_HINGE",
+        "limited": true,
+        "position_range": [
+          -1.57,
+          1.57
+        ],
+        "position_unit": "rad",
+        "public": true,
+        "qpos_address": 1,
+        "qvel_address": 1,
+        "velocity_limit": null,
+        "velocity_unit": "rad/s"
+      },
+      {
+        "acceleration_limit": null,
+        "archived_velocity_observed_range": [
+          -0.061439461493848845,
+          0.4422267263902842
+        ],
+        "axis_local": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "joint_actuator_force_range": [
+          -12.0,
+          12.0
+        ],
+        "joint_name": "Joint3",
+        "joint_type": "mjJNT_HINGE",
+        "limited": true,
+        "position_range": [
+          -0.5,
+          2.35619
+        ],
+        "position_unit": "rad",
+        "public": true,
+        "qpos_address": 2,
+        "qvel_address": 2,
+        "velocity_limit": null,
+        "velocity_unit": "rad/s"
+      },
+      {
+        "acceleration_limit": null,
+        "archived_velocity_observed_range": [
+          -0.0006639987402969401,
+          0.005599904622861786
+        ],
+        "axis_local": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "joint_actuator_force_range": [
+          -12.0,
+          12.0
+        ],
+        "joint_name": "Joint4",
+        "joint_type": "mjJNT_HINGE",
+        "limited": true,
+        "position_range": [
+          -3.14,
+          3.14
+        ],
+        "position_unit": "rad",
+        "public": true,
+        "qpos_address": 3,
+        "qvel_address": 3,
+        "velocity_limit": null,
+        "velocity_unit": "rad/s"
+      },
+      {
+        "acceleration_limit": null,
+        "archived_velocity_observed_range": [
+          -0.26882002730302845,
+          0.14536914446980773
+        ],
+        "axis_local": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "joint_actuator_force_range": [
+          -12.0,
+          12.0
+        ],
+        "joint_name": "Joint5",
+        "joint_type": "mjJNT_HINGE",
+        "limited": true,
+        "position_range": [
+          -1.57,
+          1.5
+        ],
+        "position_unit": "rad",
+        "public": true,
+        "qpos_address": 4,
+        "qvel_address": 4,
+        "velocity_limit": null,
+        "velocity_unit": "rad/s"
+      },
+      {
+        "acceleration_limit": null,
+        "archived_velocity_observed_range": [
+          -0.0006087262180363502,
+          0.34754872430876943
+        ],
+        "axis_local": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "joint_actuator_force_range": [
+          -12.0,
+          12.0
+        ],
+        "joint_name": "Joint6",
+        "joint_type": "mjJNT_HINGE",
+        "limited": true,
+        "position_range": [
+          -3.14,
+          3.14
+        ],
+        "position_unit": "rad",
+        "public": true,
+        "qpos_address": 5,
+        "qvel_address": 5,
+        "velocity_limit": null,
+        "velocity_unit": "rad/s"
+      },
+      {
+        "acceleration_limit": null,
+        "archived_velocity_observed_range": [
+          -0.013969693674679148,
+          0.032457049868306255
+        ],
+        "axis_local": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "joint_actuator_force_range": [
+          -5.0,
+          5.0
+        ],
+        "joint_name": "left_finger",
+        "joint_type": "mjJNT_SLIDE",
+        "limited": true,
+        "position_range": [
+          -0.05,
+          0.0
+        ],
+        "position_unit": "m",
+        "public": true,
+        "qpos_address": 6,
+        "qvel_address": 6,
+        "velocity_limit": null,
+        "velocity_unit": "m/s"
+      },
+      {
+        "acceleration_limit": null,
+        "archived_velocity_observed_range": [
+          -0.03245705110091124,
+          0.013969695308607243
+        ],
+        "axis_local": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "joint_actuator_force_range": [
+          -5.0,
+          5.0
+        ],
+        "joint_name": "right_finger",
+        "joint_type": "mjJNT_SLIDE",
+        "limited": true,
+        "position_range": [
+          0.0,
+          0.05
+        ],
+        "position_unit": "m",
+        "public": true,
+        "qpos_address": 7,
+        "qvel_address": 7,
+        "velocity_limit": null,
+        "velocity_unit": "m/s"
+      }
+    ],
+    "actuators": [
+      {
+        "command_unit": "rad",
+        "control_limited": true,
+        "control_range": [
+          -2.16,
+          2.16
+        ],
+        "effort_unit": "N·m",
+        "force_limited": true,
+        "force_range": [
+          -12.0,
+          12.0
+        ],
+        "gear": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "joint": "Joint1",
+        "kp": 90.0,
+        "kv": 12.0,
+        "name": "Joint1_act",
+        "unique_sensor_feedback": false,
+        "xml_type": "position"
+      },
+      {
+        "command_unit": "rad",
+        "control_limited": true,
+        "control_range": [
+          -1.57,
+          1.57
+        ],
+        "effort_unit": "N·m",
+        "force_limited": true,
+        "force_range": [
+          -12.0,
+          12.0
+        ],
+        "gear": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "joint": "Joint2",
+        "kp": 90.0,
+        "kv": 12.0,
+        "name": "Joint2_act",
+        "unique_sensor_feedback": false,
+        "xml_type": "position"
+      },
+      {
+        "command_unit": "rad",
+        "control_limited": true,
+        "control_range": [
+          -0.5,
+          2.35619
+        ],
+        "effort_unit": "N·m",
+        "force_limited": true,
+        "force_range": [
+          -12.0,
+          12.0
+        ],
+        "gear": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "joint": "Joint3",
+        "kp": 90.0,
+        "kv": 12.0,
+        "name": "Joint3_act",
+        "unique_sensor_feedback": false,
+        "xml_type": "position"
+      },
+      {
+        "command_unit": "rad",
+        "control_limited": true,
+        "control_range": [
+          -3.14,
+          3.14
+        ],
+        "effort_unit": "N·m",
+        "force_limited": true,
+        "force_range": [
+          -12.0,
+          12.0
+        ],
+        "gear": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "joint": "Joint4",
+        "kp": 70.0,
+        "kv": 10.0,
+        "name": "Joint4_act",
+        "unique_sensor_feedback": false,
+        "xml_type": "position"
+      },
+      {
+        "command_unit": "rad",
+        "control_limited": true,
+        "control_range": [
+          -1.57,
+          1.5
+        ],
+        "effort_unit": "N·m",
+        "force_limited": true,
+        "force_range": [
+          -12.0,
+          12.0
+        ],
+        "gear": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "joint": "Joint5",
+        "kp": 70.0,
+        "kv": 10.0,
+        "name": "Joint5_act",
+        "unique_sensor_feedback": false,
+        "xml_type": "position"
+      },
+      {
+        "command_unit": "rad",
+        "control_limited": true,
+        "control_range": [
+          -3.14,
+          3.14
+        ],
+        "effort_unit": "N·m",
+        "force_limited": true,
+        "force_range": [
+          -12.0,
+          12.0
+        ],
+        "gear": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "joint": "Joint6",
+        "kp": 45.0,
+        "kv": 7.0,
+        "name": "Joint6_act",
+        "unique_sensor_feedback": false,
+        "xml_type": "position"
+      },
+      {
+        "command_unit": "m",
+        "control_limited": true,
+        "control_range": [
+          -0.025,
+          0.0
+        ],
+        "effort_unit": "N",
+        "force_limited": true,
+        "force_range": [
+          -5.0,
+          5.0
+        ],
+        "gear": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "joint": "left_finger",
+        "kp": 200.0,
+        "kv": 7.0,
+        "name": "left_finger_act",
+        "unique_sensor_feedback": false,
+        "xml_type": "position"
+      },
+      {
+        "command_unit": "m",
+        "control_limited": true,
+        "control_range": [
+          0.0,
+          0.025
+        ],
+        "effort_unit": "N",
+        "force_limited": true,
+        "force_range": [
+          -5.0,
+          5.0
+        ],
+        "gear": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "joint": "right_finger",
+        "kp": 200.0,
+        "kv": 7.0,
+        "name": "right_finger_act",
+        "unique_sensor_feedback": false,
+        "xml_type": "position"
+      }
+    ]
+  }
+}

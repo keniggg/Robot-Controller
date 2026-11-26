@@ -1,0 +1,19 @@
+{
+  "root": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d",
+  "mount": {
+    "target": "/home/zhuyupei/ssd_data",
+    "source": "/dev/sdb1",
+    "fstype": "ext4",
+    "uuid": "32eb02e3-31f1-42c4-9b1a-6af81f5751e3",
+    "options": "rw,relatime"
+  },
+  "selected_backend": "ssd",
+  "utc": "2026-11-18T04:37:32.399974+00:00",
+  "free_bytes": 19163004928,
+  "CPU_affinity_count": 12,
+  "load_avg": [
+    0.63,
+    0.57,
+    0.39
+  ]
+}

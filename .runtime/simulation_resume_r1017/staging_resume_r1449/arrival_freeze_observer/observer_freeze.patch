@@ -1,0 +1,415 @@
+--- a/arrival_input_capture.py
++++ b/arrival_input_capture.py
+@@ -31,6 +31,8 @@
+ MAX_PENDING_BYTES=64*1024**2
+ MAX_RECORD_BYTES=32*1024**2
+ MAX_TOTAL_BYTES=512*1024**2
++MAX_FREEZE_CALLS=16
++CLOSE_WAIT_BUDGET_NS=2_000_000_000
+ 
+ 
+ class _Copy:
+@@ -81,6 +83,39 @@
+     return result
+ 
+ 
++def _callable_reference(value):
++    """Describe the actual callable; never invoke a clock/check/cache."""
++    try:path=inspect.getsourcefile(value)
++    except (TypeError,OSError):path=None
++    code=getattr(value,'__code__',None)
++    return dict(callable=callable(value),module=getattr(value,'__module__',None),
++        qualname=getattr(value,'__qualname__',None),builtin=inspect.isbuiltin(value),
++        first_line=getattr(code,'co_firstlineno',None),source=reference(path) if path else None)
++
++
++def _measured_source(value):
++    # FrozenMeasuredFaceSource is not a dataclass. Its stored raw depth is
++    # observed directly; metric_depth(), features and transforms are not run.
++    names=('raw_depth','encoding','depth_scale','intrinsics','transform','plane',
++        'config_json','source_ns','source_id','rgb_sha256','whole_mask_sha256',
++        'depth_sha256','binding_sha256')
++    return dict(type=type(value).__name__,fields={name:getattr(value,name,None) for name in names},
++        metric_depth_not_invoked=True)
++
++
++def _measured_face_return(value,source):
++    # The common-face algorithm remains outside this recorder's replay scope.
++    # Observe already-created source/reference identities and its own audit;
++    # never construct the optional dense/affine/training features ourselves.
++    face_source=getattr(value,'source',None);dense=getattr(value,'reference',None)
++    return dict(returned_none=value is None,type=type(value).__name__,
++        source_is_actual_input=face_source is source,
++        source_binding_sha256=getattr(face_source,'binding_sha256',None),
++        reference_digest=getattr(dense,'digest',None),
++        reference_source_stamp_ns=getattr(dense,'source_stamp_ns',None),
++        audit_json=getattr(value,'audit_json',None),complete_common_face_replay_claimed=False)
++
++
+ class ArrivalCapture:
+     def __init__(self,module,output):
+         if os.environ.get('INTEGRATED_SANDBOX')!='1':raise ValueError('arrival capture requires kernel isolation')
+@@ -96,6 +131,7 @@
+         self.copy_ns=0;self.copy_cpu_ns=0;self.write_ns=0;self.errors=[];self.receipts=[]
+         self.durable_bytes=0;self.array_cache={};self.array_reuses=0
+         self.patches=[];self.pairs={};self.leases=set();self.closed=False
++        self.freeze_calls=0;self.freeze_inflight=0
+         self.module=module
+         self.thread=threading.Thread(target=self._writer,name='arrival-evidence-writer',daemon=True)
+         write_new(self.output/'configuration.json',dict(schema=1,kind='exact_arrival_input_observer',
+@@ -103,17 +139,20 @@
+             maximum_leases=MAX_LEASES,maximum_appearance_calls_per_frame=MAX_APPEARANCE_CALLS,
+             maximum_pending_bytes=MAX_PENDING_BYTES,maximum_record_bytes=MAX_RECORD_BYTES,
+             maximum_total_array_bytes=MAX_TOTAL_BYTES,default_enabled=False,
++            maximum_freeze_calls=MAX_FREEZE_CALLS,
++            observer_close_wait_budget_sec=CLOSE_WAIT_BUDGET_NS/1e9,
++            premotion_freeze_hook_available=hasattr(module,'freeze_measured_face'),
+             observer_source=reference(__file__),original_node_source=reference(inspect.getsourcefile(module.UnknownTabletopPerception)),
+             clock=dict(name=_WALL_NS.__name__,module=_WALL_NS.__module__,builtin=inspect.isbuiltin(_WALL_NS),domain='actual host perf_counter_ns'),
+-            capture_scope='actual post-arrival requalifying sources and calls; no extra TF/feedback/features',
++            capture_scope='actual premotion measured-face freeze and post-arrival requalifying calls; no extra TF/feedback/features',
+             complete_common_measured_face_replay_supported=False,world_truth_used=False,
+             acceptance_or_timestamp_changed=False,motion_authorized=False,hardware_connected=False))
+         self.thread.start()
+         try:self._install()
+-        except BaseException:
+-            for owner,name,original,wrapper in reversed(self.patches):
+-                if getattr(owner,name) is wrapper:setattr(owner,name,original)
+-            self.queue.put(None,timeout=6.);self.thread.join(6.)
++        except BaseException as exc:
++            self.error('install',exc)
++            try:self.close()
++            except BaseException as close_error:self.error('install_close',close_error)
+             raise
+ 
+     def error(self,stage,exc):
+@@ -247,14 +286,63 @@
+                 entered=_WALL_NS()
+                 capture.diagnostic('request_ingress',lambda:capture.enqueue('request_callback',dict(
+                     raw_request=_message(message),entered_wall_ns=entered)))
++                previous=getattr(capture.local,'request',None)
++                capture.local.request=dict(node=node,entered_wall_ns=entered)
+                 exception=None
+                 try:return original(node,message,*args,**kwargs)
+                 except BaseException as exc:exception=exc;raise
+-                finally:capture.diagnostic('request_return',lambda:capture.enqueue('request_callback_return',dict(
+-                    entered_wall_ns=entered,returned_wall_ns=_WALL_NS(),original_exception=None if exception is None else dict(
+-                        type=type(exception).__name__,message=str(exception)))))
++                finally:
++                    capture.diagnostic('request_return',lambda:capture.enqueue('request_callback_return',dict(
++                        entered_wall_ns=entered,returned_wall_ns=_WALL_NS(),original_exception=None if exception is None else dict(
++                            type=type(exception).__name__,message=str(exception)))))
++                    capture.local.request=previous
+             return call
+         self.patch(cls,'_observation_measurement_request_cb',request_wrapper)
++
++        if hasattr(self.module,'freeze_measured_face'):
++            def freeze_wrapper(original):
++                signature=inspect.signature(original);original_ref=_callable_reference(original)
++                @functools.wraps(original)
++                def call(*args,**kwargs):
++                    context=None;source=None;entered=_WALL_NS()
++                    def begin():
++                        nonlocal context,source
++                        request=getattr(capture.local,'request',None)
++                        with capture.lock:
++                            if capture.freeze_calls>=MAX_FREEZE_CALLS:
++                                capture.dropped+=1;raise ValueError('capture freeze call limit')
++                            capture.freeze_calls+=1;capture.freeze_inflight+=1
++                            context=dict(freeze_call_index=capture.freeze_calls,entered_wall_ns=entered,
++                                request_callback_entered_wall_ns=request['entered_wall_ns'] if request else None)
++                        # Binding only observes arguments. It neither calls a
++                        # supplied validator/clock nor replaces any original arg.
++                        bound=signature.bind(*args,**kwargs).arguments;source=bound.get('source')
++                        clock=bound.get('clock',signature.parameters['clock'].default)
++                        capture.enqueue('freeze_measured_face_input',dict(**context,original_function=original_ref,
++                            positional_argument_count=len(args),keyword_argument_names=tuple(kwargs),
++                            source=_measured_source(source),bgr=bound.get('bgr'),whole_mask=bound.get('whole_mask'),
++                            rgb_valid=bound.get('rgb_valid'),deadline_monotonic=bound.get('deadline_monotonic'),
++                            check_current=_callable_reference(bound.get('check_current')),
++                            clock=_callable_reference(clock),clock_explicitly_supplied='clock' in bound,
++                            features_tf_depth_conversion_not_invoked=True))
++                    capture.diagnostic('freeze_measured_face_input',begin)
++                    exception=None;returned=None;original_started=_WALL_NS()
++                    try:
++                        returned=original(*args,**kwargs);return returned
++                    except BaseException as exc:exception=exc;raise
++                    finally:
++                        if context is not None:
++                            def finish():
++                                capture.enqueue('freeze_measured_face_return',dict(**context,
++                                    original_function=original_ref,original_started_wall_ns=original_started,
++                                    returned_wall_ns=_WALL_NS(),original_called_once=True,
++                                    actual_return=_measured_face_return(returned,source) if exception is None else None,
++                                    actual_exception=None if exception is None else dict(
++                                        type=type(exception).__name__,message=str(exception))))
++                            capture.diagnostic('freeze_measured_face_return',finish)
++                            with capture.lock:capture.freeze_inflight-=1
++                return call
++            self.patch(self.module,'freeze_measured_face',freeze_wrapper)
+ 
+         def feedback_wrapper(original):
+             @functools.wraps(original)
+@@ -350,21 +438,33 @@
+ 
+     def close(self):
+         if self.closed:return self.final_result
++        close_began=_WALL_NS();deadline=close_began+CLOSE_WAIT_BUDGET_NS
+         for owner,name,original,wrapper in reversed(self.patches):
+             if getattr(owner,name) is wrapper:setattr(owner,name,original)
+             else:self.error('restore',ValueError('observed function owner changed'))
+-        # A finite owner close is not an algorithm deadline or renewed lease.
+-        try:self.queue.put(None,timeout=6.);self.thread.join(6.)
++        # One total observer-owned budget includes sentinel enqueue and join.
++        # The perception parent's original six-second deadline is unchanged.
++        try:self.queue.put(None,timeout=max(0.,(deadline-_WALL_NS())/1e9))
+         except BaseException as exc:self.error('close_writer',exc)
++        try:self.thread.join(max(0.,(deadline-_WALL_NS())/1e9))
++        except BaseException as exc:self.error('close_writer_join',exc)
+         with self.lock:
+             self.closed=True
+-            if self.thread.is_alive():self.error('close',ValueError('capture writer not sealed'))
+-            complete=not self.errors and not self.dropped and self.inflight==0 and self.records==self.written and self.pending==0
++            thread_alive=self.thread.is_alive()
++            if thread_alive:self.error('close',ValueError('capture writer not sealed'))
++            complete=not self.errors and not self.dropped and self.inflight==0 and self.freeze_inflight==0 and self.records==self.written and self.pending==0
+             result=dict(schema=1,processed_arrival_frames=self.frames,
++                processed_arrival_calls=self.frames,unique_source_frames=None,
++                source_counter_semantics='processing calls including repeated source stamps; legacy processed_arrival_frames is the same call counter',
+                 enqueued_records=self.records,durable_records=self.written,inflight_frames=self.inflight,
+                 dropped_records=self.dropped,pending_bytes=self.pending,maximum_pending_bytes=self.max_pending,
+                 encoded_bytes=self.total,copy_wall_ns=self.copy_ns,copy_thread_cpu_ns=self.copy_cpu_ns,
+                 distinct_leases=len(self.leases),
++                observed_freeze_calls=self.freeze_calls,inflight_freeze_calls=self.freeze_inflight,
++                writer_thread_alive_at_seal=thread_alive,unsealed_records=max(0,self.records-self.written),
++                observer_close_wait_budget_sec=CLOSE_WAIT_BUDGET_NS/1e9,
++                observer_close_wait_wall_ns=_WALL_NS()-close_began,
++                summary_is_frozen_snapshot=True,
+                 writer_wall_ns=self.write_ns,errors=list(self.errors),complete=complete,receipts=list(self.receipts),
+                 durable_bytes=self.durable_bytes,unique_arrays=len(self.array_cache),array_reuses=self.array_reuses,
+                 clock_domain='actual host perf_counter_ns/thread_time_ns',
+--- a/test_arrival_freeze_observer.py
++++ b/test_arrival_freeze_observer.py
+@@ -0,0 +1,222 @@
++"""Constructed freeze-call observation; no common-face/physical acceptance."""
++import hashlib
++import json
++from pathlib import Path
++import types
++import threading
++
++import numpy as np
++import pytest
++
++from simulation_validation import arrival_input_capture as m
++from test_arrival_input_capture import api, Message, records
++
++
++@pytest.fixture
++def freeze_api(api,monkeypatch,tmp_path):
++    # The existing 12-case fixture has no freeze alias. Preserve that scope,
++    # restore it, then install this extension around an explicit fixture call.
++    api.capture.close()
++    api.freeze_calls=api.check_calls=api.clock_calls=api.swallowed=0
++    api.freeze_error=None;api.mutate_rgb=False
++    class MeasuredFaceUnavailable(ValueError):pass
++    api.unavailable_type=MeasuredFaceUnavailable
++    raw=np.arange(64,dtype=np.uint16).reshape(8,8)
++    api.measured_source=types.SimpleNamespace(raw_depth=raw,encoding='16UC1',depth_scale=.0001,
++        intrinsics=np.array([100.,100.,4.,4.]),transform=np.eye(4),plane=np.array([0.,0.,1.,0.]),
++        config_json='{"explicit_fixture_only":true}',source_ns=10,source_id='fixture-source',
++        rgb_sha256='a'*64,whole_mask_sha256='b'*64,depth_sha256='c'*64,binding_sha256='d'*64)
++    def forbidden_depth():raise AssertionError('observer must not invoke metric_depth')
++    api.measured_source.metric_depth=forbidden_depth
++    def check():api.check_calls+=1
++    def clock():api.clock_calls+=1;return 25.
++    api.check=check;api.clock=clock
++    api.freeze_result=types.SimpleNamespace(source=api.measured_source,
++        reference=types.SimpleNamespace(digest='fixture-dense-reference',source_stamp_ns=10),
++        audit_json='{"geometry_authority":false}')
++    def original(source,bgr,whole_mask,rgb_valid,*,check_current,deadline_monotonic,clock=clock):
++        api.freeze_calls+=1
++        assert source is api.measured_source and bgr is api.rgb and whole_mask is api.mask and rgb_valid is api.valid
++        assert check_current is api.check and clock is api.clock and deadline_monotonic==100.
++        check_current();clock()
++        if api.mutate_rgb:bgr[0,0,0]=255
++        if api.freeze_error is not None:raise api.freeze_error
++        return api.freeze_result
++    api.original_freeze=original
++    monkeypatch.setattr(api.module,'freeze_measured_face',original,raising=False)
++    def request(node,message):
++        api.calls['request']+=1
++        try:
++            return api.module.freeze_measured_face(api.measured_source,api.rgb,api.mask,api.valid,
++                check_current=api.check,deadline_monotonic=100.,clock=api.clock)
++        except MeasuredFaceUnavailable:
++            # Same outer-catch contract as production: optional failure is
++            # consumed here; the observer cannot turn it into an outer error.
++            api.swallowed+=1;return message
++    monkeypatch.setattr(api.module.UnknownTabletopPerception,'_observation_measurement_request_cb',request)
++    api.capture=m.install(api.module,tmp_path/'freeze_capture',enabled=True)
++    yield api
++    api.capture.close()
++
++
++def direct(api,*,explicit_clock=True):
++    kwargs=dict(check_current=api.check,deadline_monotonic=100.)
++    if explicit_clock:kwargs['clock']=api.clock
++    return api.module.freeze_measured_face(api.measured_source,api.rgb,api.mask,api.valid,**kwargs)
++
++
++def kind(api,name):return next(row for row in records(api) if row['kind']==name)
++
++
++def restored_array(row,value):return np.load(row['arrays'][value['array']]['path'],allow_pickle=False)
++
++
++def test_premotion_swallowed_unavailable_is_captured_without_changing_outer_catch(freeze_api):
++    api=freeze_api;error=api.unavailable_type('measured_face_complete_core_required');api.freeze_error=error
++    message=Message(20,b'exact fixture executing request')
++    assert api.node._observation_measurement_request_cb(message) is message
++    summary=api.capture.close()
++    assert summary['complete'] and summary['observed_freeze_calls']==1 and summary['processed_arrival_frames']==0
++    assert api.freeze_calls==api.check_calls==api.clock_calls==api.swallowed==api.calls['request']==1
++    row=kind(api,'freeze_measured_face_return')['structure']
++    assert row['actual_exception']==dict(type='MeasuredFaceUnavailable',message=str(error))
++    assert row['actual_return'] is None
++    request_return=kind(api,'request_callback_return')['structure']
++    assert request_return['original_exception'] is None
++    assert row['request_callback_entered_wall_ns']==request_return['entered_wall_ns']
++
++
++def test_uncaught_original_exception_identity_and_single_call_are_preserved(freeze_api):
++    api=freeze_api;error=ValueError('observation_appearance_deadline_exceeded');api.freeze_error=error
++    with pytest.raises(ValueError) as caught:direct(api)
++    assert caught.value is error and api.freeze_calls==api.check_calls==api.clock_calls==1
++    assert api.capture.close()['complete']
++    row=kind(api,'freeze_measured_face_return')['structure']
++    assert row['actual_exception']==dict(type='ValueError',message=str(error))
++
++
++def test_success_preserves_exact_result_and_does_not_create_optional_features(freeze_api):
++    api=freeze_api
++    assert direct(api) is api.freeze_result
++    assert api.capture.close()['complete']
++    assert api.freeze_calls==api.check_calls==api.clock_calls==1 and api.reference._features is None
++    row=kind(api,'freeze_measured_face_return')['structure']['actual_return']
++    assert row['source_is_actual_input'] and row['source_binding_sha256']=='d'*64
++    assert row['reference_digest']=='fixture-dense-reference' and not row['complete_common_face_replay_claimed']
++
++
++def test_default_clock_is_described_without_invocation_by_observer(freeze_api):
++    api=freeze_api;assert direct(api,explicit_clock=False) is api.freeze_result
++    api.capture.close();row=kind(api,'freeze_measured_face_input')['structure']
++    assert row['clock_explicitly_supplied'] is False and row['clock']['callable']
++    assert api.clock_calls==api.check_calls==1
++
++
++def test_all_premotion_original_arrays_and_source_fields_are_losslessly_saved(freeze_api):
++    api=freeze_api;direct(api);assert api.capture.close()['complete']
++    row=kind(api,'freeze_measured_face_input');value=row['structure'];source=value['source']['fields']
++    for name,expected in [('bgr',api.rgb),('whole_mask',api.mask),('rgb_valid',api.valid)]:
++        actual=restored_array(row,value[name]);assert actual.dtype==expected.dtype and actual.shape==expected.shape
++        assert actual.tobytes()==expected.tobytes()
++    for name in ['raw_depth','intrinsics','transform','plane']:
++        expected=getattr(api.measured_source,name);actual=restored_array(row,source[name])
++        assert actual.dtype==expected.dtype and actual.shape==expected.shape and actual.tobytes()==expected.tobytes()
++    for name in ['encoding','depth_scale','config_json','source_ns','source_id','rgb_sha256',
++                 'whole_mask_sha256','depth_sha256','binding_sha256']:
++        assert source[name]==getattr(api.measured_source,name)
++    assert value['source']['metric_depth_not_invoked'] and value['features_tf_depth_conversion_not_invoked']
++
++
++def test_actual_freeze_function_source_and_forwarded_callable_references_are_recorded(freeze_api):
++    api=freeze_api;direct(api);api.capture.close();row=kind(api,'freeze_measured_face_input')['structure']
++    ref=row['original_function']['source'];path=Path(ref['path'])
++    assert hashlib.sha256(path.read_bytes()).hexdigest()==ref['sha256']
++    assert row['original_function']['qualname']==api.original_freeze.__qualname__
++    assert row['check_current']['qualname']==api.check.__qualname__ and row['clock']['qualname']==api.clock.__qualname__
++    assert row['positional_argument_count']==4 and row['keyword_argument_names']['tuple']==['check_current','deadline_monotonic','clock']
++
++
++def test_observer_snapshot_precedes_original_mutation(freeze_api):
++    api=freeze_api;before=api.rgb.copy();api.mutate_rgb=True
++    assert direct(api) is api.freeze_result
++    api.capture.close();row=kind(api,'freeze_measured_face_input')
++    assert restored_array(row,row['structure']['bgr']).tobytes()==before.tobytes()
++    assert api.rgb[0,0,0]==255
++
++
++def test_capture_input_failure_invalidates_dataset_and_keeps_original_result(freeze_api,monkeypatch):
++    api=freeze_api
++    def reject(value):raise RuntimeError('declared freeze observer source-copy failure')
++    monkeypatch.setattr(m,'_measured_source',reject)
++    assert direct(api) is api.freeze_result and api.freeze_calls==1
++    summary=api.capture.close();assert not summary['complete'] and summary['inflight_freeze_calls']==0
++    assert any(x['message']=='declared freeze observer source-copy failure' for x in summary['errors'])
++
++
++def test_eight_item_queue_overflow_never_suppresses_original_freeze(freeze_api,monkeypatch):
++    api=freeze_api;assert api.capture.queue.maxsize==8
++    monkeypatch.setattr(api.capture.queue,'full',lambda:True)
++    assert direct(api) is api.freeze_result and api.freeze_calls==1
++    summary=api.capture.close();assert not summary['complete'] and summary['dropped_records']>=2
++
++
++def test_freeze_call_bound_is_evidence_incomplete_and_original_still_runs(freeze_api):
++    api=freeze_api;api.capture.freeze_calls=m.MAX_FREEZE_CALLS
++    assert direct(api) is api.freeze_result and api.freeze_calls==1
++    summary=api.capture.close();assert not summary['complete']
++    assert any('freeze call limit' in row['message'] for row in summary['errors'])
++
++
++def test_request_freeze_ack_prelude_needs_no_writer_scheduling_assumption(freeze_api):
++    api=freeze_api
++    assert api.node._observation_measurement_request_cb(Message(20,b'exact request')) is api.freeze_result
++    api.capture.observe_publication('/fixture/measurement_ack',b'exact ACK',dict(type='fixture/String'))
++    # Four request+freeze rows and one ACK fit the unchanged eight-item queue
++    # even if the writer has not run. No production drain or lease extension.
++    summary=api.capture.close();assert summary['complete'] and summary['enqueued_records']==5
++    assert {'request_callback','request_callback_return','freeze_measured_face_input',
++        'freeze_measured_face_return','ack_publication'}=={row['kind'] for row in records(api)}
++
++
++def test_close_restores_only_original_alias_and_keeps_later_original_calls(freeze_api):
++    api=freeze_api;assert api.module.freeze_measured_face is not api.original_freeze
++    direct(api);summary=api.capture.close()
++    assert summary['complete'] and api.module.freeze_measured_face is api.original_freeze
++    assert direct(api) is api.freeze_result and api.freeze_calls==2
++    assert api.capture.close() is summary
++
++
++@pytest.mark.parametrize('queue_full',[False,True])
++def test_one_total_close_budget_preserves_exception_and_seals_immutable_incomplete_snapshot(
++        freeze_api,monkeypatch,tmp_path,queue_full):
++    api=freeze_api;api.capture.close();started=threading.Event();release=threading.Event()
++    def stalled_writer(capture):
++        started.set();release.wait(8.)
++        # A delayed diagnostic worker may finish after the bounded seal. It
++        # must not mutate either returned summary or its persisted snapshot.
++        with capture.lock:
++            capture.written+=1
++            capture.receipts.append(dict(path='constructed-late-write',sha256='e'*64))
++            capture.errors.append(dict(stage='constructed_late',type='ValueError',message='after seal'))
++    monkeypatch.setattr(m.ArrivalCapture,'_writer',stalled_writer)
++    api.capture=m.install(api.module,tmp_path/'stalled_capture',enabled=True)
++    assert started.wait(1.)
++    error=ValueError('retained original freeze failure');api.freeze_error=error
++    with pytest.raises(ValueError) as caught:direct(api)
++    assert caught.value is error and api.freeze_calls==1
++    if queue_full:
++        for i in range(6):api.capture.enqueue('constructed_queue_fill',dict(index=i))
++        assert api.capture.queue.full()
++    began=m._WALL_NS()
++    try:
++        summary=api.capture.close();elapsed=(m._WALL_NS()-began)/1e9
++        assert elapsed<3. and summary['observer_close_wait_budget_sec']==2.
++        assert not summary['complete'] and summary['writer_thread_alive_at_seal']
++        assert summary['unsealed_records']>0 and summary['summary_is_frozen_snapshot']
++        frozen=json.dumps(summary,sort_keys=True);raw=(api.capture.output/'results.json').read_bytes()
++    finally:
++        release.set();api.capture.thread.join(2.)
++    assert not api.capture.thread.is_alive()
++    assert json.dumps(summary,sort_keys=True)==frozen
++    assert (api.capture.output/'results.json').read_bytes()==raw
++    assert api.capture.close() is summary

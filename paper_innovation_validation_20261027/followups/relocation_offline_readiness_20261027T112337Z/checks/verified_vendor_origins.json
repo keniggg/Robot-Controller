@@ -1,0 +1,56 @@
+[
+  {
+    "variant": "prep",
+    "id": "collector_legacy",
+    "historical_identity": "/home/zhuyupei/alicia_wa_full/tools/experiments/rgbd_recorder_prep_20261027T030256Z/vendor/legacy_capture.py",
+    "actual_current_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/prep/vendor/legacy_capture.py",
+    "original_sha256": "88aa0f5b5ea1ca753362bd4f7f11ffff566bccc7c26c5a98902c7ef9508bd8a0",
+    "current_sha256": "88aa0f5b5ea1ca753362bd4f7f11ffff566bccc7c26c5a98902c7ef9508bd8a0",
+    "seen_in_actual_read_trace": true
+  },
+  {
+    "variant": "prep",
+    "id": "upstream_depth",
+    "historical_identity": "/home/zhuyupei/alicia_wa_full/tools/experiments/rgbd_recorder_prep_20261027T030256Z/vendor/upstream_depth.py",
+    "actual_current_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/prep/vendor/upstream_depth.py",
+    "original_sha256": "ee917a1896caf36afa80fcbe94f0a7c1a59f02028405c8e297ba50c520ebdf71",
+    "current_sha256": "ee917a1896caf36afa80fcbe94f0a7c1a59f02028405c8e297ba50c520ebdf71",
+    "seen_in_actual_read_trace": true
+  },
+  {
+    "variant": "prep",
+    "id": "geometry_bitmap",
+    "historical_identity": "/home/zhuyupei/alicia_wa_full/tools/experiments/rgbd_recorder_prep_20261027T030256Z/vendor/geometry_helpers.py",
+    "actual_current_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/prep/vendor/geometry_helpers.py",
+    "original_sha256": "c6e11c4a4abf5ae99d954f9d99c0479b18d5f799444f5593e8c16a2e471cf15e",
+    "current_sha256": "c6e11c4a4abf5ae99d954f9d99c0479b18d5f799444f5593e8c16a2e471cf15e",
+    "seen_in_actual_read_trace": true
+  },
+  {
+    "variant": "passive",
+    "id": "collector_legacy",
+    "historical_identity": "/home/zhuyupei/alicia_wa_full/tools/experiments/rgbd_passive_wiring_20261027T062204Z/vendor/legacy_capture.py",
+    "actual_current_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/passive/vendor/legacy_capture.py",
+    "original_sha256": "88aa0f5b5ea1ca753362bd4f7f11ffff566bccc7c26c5a98902c7ef9508bd8a0",
+    "current_sha256": "88aa0f5b5ea1ca753362bd4f7f11ffff566bccc7c26c5a98902c7ef9508bd8a0",
+    "seen_in_actual_read_trace": true
+  },
+  {
+    "variant": "passive",
+    "id": "upstream_depth",
+    "historical_identity": "/home/zhuyupei/alicia_wa_full/tools/experiments/rgbd_passive_wiring_20261027T062204Z/vendor/upstream_depth.py",
+    "actual_current_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/passive/vendor/upstream_depth.py",
+    "original_sha256": "ee917a1896caf36afa80fcbe94f0a7c1a59f02028405c8e297ba50c520ebdf71",
+    "current_sha256": "ee917a1896caf36afa80fcbe94f0a7c1a59f02028405c8e297ba50c520ebdf71",
+    "seen_in_actual_read_trace": true
+  },
+  {
+    "variant": "passive",
+    "id": "geometry_bitmap",
+    "historical_identity": "/home/zhuyupei/alicia_wa_full/tools/experiments/rgbd_passive_wiring_20261027T062204Z/vendor/geometry_helpers.py",
+    "actual_current_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/passive/vendor/geometry_helpers.py",
+    "original_sha256": "c6e11c4a4abf5ae99d954f9d99c0479b18d5f799444f5593e8c16a2e471cf15e",
+    "current_sha256": "c6e11c4a4abf5ae99d954f9d99c0479b18d5f799444f5593e8c16a2e471cf15e",
+    "seen_in_actual_read_trace": true
+  }
+]

@@ -1,0 +1,382 @@
+"""One bounded joint placement hint, never a path or execution certificate.
+
+The caller supplies geometry freshly frozen from the same signed contact plan.
+Both failed endpoint transforms are translated rigidly only to choose a hint.
+Fresh following, IK, registered contact evidence and both complete curves must
+be evaluated for that new family. The measured target and CAD never move.
+"""
+from copy import deepcopy
+import math
+import time
+
+import numpy as np
+
+from .contact_height_margin import (
+    _contact_translation_intervals, evaluate_contact_height_margin,
+)
+from .gripper_geometry import (
+    ANALYTICAL_FINGER_PAIR_CENTER_TOOL_XYZ_M, GripperGeometry,
+    _box_corners, _stage_boxes,
+)
+from alicia_flexible_grasp.robot.finger_cad_separation import (
+    _PADDING_M, _full_axis_features,
+)
+from alicia_flexible_grasp.robot.observation_path_guard import (
+    FrozenObservationScene, SerialUrdfFk, gripper_target_overlap,
+)
+from alicia_flexible_grasp.robot.pregrasp_compensation import pose_matrix
+from alicia_flexible_grasp.robot.stationary_following import ARM_NAMES
+
+
+JOINT_PLACEMENT_POLICY = 'bounded_joint_frozen_cad_contact_placement_v1'
+MAXIMUM_EVALUATIONS = 256
+MAXIMUM_ITERATIONS = 48
+MAXIMUM_SECONDS = 2.0
+
+
+class _OriginalRequestUnavailable(Exception):
+    """The caller returned a value other than the required exact True."""
+
+
+class _CallerDeadlineError(Exception):
+    """Carry an application exception past local input/optimizer handlers."""
+    def __init__(self, error):
+        self.error = error
+        self.original_traceback = error.__traceback__
+
+
+def joint_placement_policy_parameters():
+    """Include this value in request-local selected-recipe parameter binding."""
+    return dict(policy=JOINT_PLACEMENT_POLICY,
+                maximum_evaluations=MAXIMUM_EVALUATIONS,
+                maximum_iterations=MAXIMUM_ITERATIONS,
+                maximum_seconds=MAXIMUM_SECONDS,
+                solver='SLSQP_fixed_rigid_projection_maximum_minimum_margin',
+                objective_tolerance_mm=1e-7,
+                finite_difference_step_mm=.0001,
+                displacement_round_decimals=12)
+
+
+def _finite(value, name):
+    if (isinstance(value, (bool, np.bool_))
+            or not isinstance(value, (int, float, np.number))
+            or not math.isfinite(float(value))):
+        raise ValueError('finite numeric '+name+' required')
+    return float(value)
+
+
+def _array(value, shape, name):
+    result = np.asarray(value)
+    if (result.shape != shape or result.dtype.kind not in 'fiu'
+            or any(isinstance(v, (bool, np.bool_))
+                   for v in np.asarray(value, dtype=object).flat)
+            or not np.all(np.isfinite(result))):
+        raise ValueError('finite numeric '+name+' required')
+    return np.array(result, dtype=float, copy=True)
+
+
+def _rotation(value, name):
+    result = _array(value, (3, 3), name)
+    if (not np.allclose(result.T @ result, np.eye(3), rtol=0., atol=1e-8)
+            or abs(float(np.linalg.det(result))-1.) > 1e-8):
+        raise ValueError('proper '+name+' required')
+    return result
+
+
+def _unit(value, name):
+    result = _array(value, (3,), name)
+    if abs(float(np.linalg.norm(result))-1.) > 1e-6:
+        raise ValueError('unit '+name+' required')
+    return result
+
+
+def _failure_seed(failure, plan_id, source_stamp_ns, goal_pose, normal, model_xml):
+    """Validate the terminal contract independently of whether a seed exists."""
+    if (not isinstance(failure, dict) or failure.get('success') is not False
+            or failure.get('plan_id') != plan_id
+            or failure.get('scope') != 'read_only_candidate_constant_bias_prediction'
+            or failure.get('execution_authorized') is not False
+            or failure.get('failed_stage') != 'grasp'
+            or failure.get('failure_code') != 'CONTACT_SEQUENCE_PRECHECK_FAILED'
+            or not str(failure.get('reason', '')).startswith(
+                'predicted_command continuous geometry: target OBB collision at ')):
+        raise ValueError('bound compensated endpoint failure unavailable')
+    endpoint = failure.get('contact_terminal_failure', {})
+    if (not isinstance(endpoint, dict) or type(endpoint.get('schema_version')) is not int
+            or endpoint['schema_version'] != 1 or endpoint.get('plan_id') != plan_id
+            or type(source_stamp_ns) is not int or source_stamp_ns <= 0
+            or endpoint.get('source_stamp_ns') != source_stamp_ns
+            or endpoint.get('curve') != 'predicted_command'
+            or endpoint.get('stage') != 'grasp'
+            or endpoint.get('endpoint_screen_only') is not True
+            or endpoint.get('execution_authorized') is not False):
+        raise ValueError('same-source terminal diagnostic unavailable')
+    fk = SerialUrdfFk(model_xml, ARM_NAMES)
+    sample = failure.get('source_sample', {})
+    epoch = failure.get('epoch_ns')
+    if (endpoint.get('model_sha256') != fk.model_sha256
+            or failure.get('model_sha256') != fk.model_sha256
+            or sample.get('model_sha256') != fk.model_sha256
+            or tuple(sample.get('joint_names', ())) != ARM_NAMES
+            or type(epoch) is not int or epoch <= 0
+            or type(sample.get('epoch_ns')) is not int or sample.get('epoch_ns') != epoch
+            or any(sample.get(key, 0) < epoch for key in ('sdk_stamp_ns', 'accepted_stamp_ns'))):
+        raise ValueError('model or measured-bias epoch changed')
+    bias = (_array(sample.get('sdk_positions_rad'), (6,), 'SDK joints')
+            - _array(sample.get('accepted_positions_rad'), (6,), 'accepted joints'))
+    if np.max(np.abs(bias)) > .035:
+        raise ValueError('following outside original contact contract')
+    q = _array(endpoint.get('command_endpoint_rad'), (6,), 'command endpoint')
+    command, nominal = fk(q), fk(q-bias)
+    values = _array(goal_pose, (7,), 'goal pose')
+    if abs(float(np.linalg.norm(values[3:]))-1.) > 1e-6:
+        raise ValueError('goal quaternion is not unit length')
+    goal = pose_matrix(values)
+    angle = math.acos(float(np.clip((np.trace(goal[:3, :3].T @ nominal[:3, :3])-1.)/2., -1., 1.)))
+    if np.linalg.norm(goal[:3, 3]-nominal[:3, 3]) > .0005 or angle > .005:
+        raise ValueError('nominal endpoint does not describe this fixed goal')
+    residual = command[:3, 3]-nominal[:3, 3]
+    seed = -.5*(residual-normal*float(normal @ residual))
+    return fk, command, seed
+
+
+def contact_joint_placement(*, failure, plan_id, source_stamp_ns, goal_pose,
+        support_normal_base, model_xml, maximum_translation_m, scene,
+        contact_geometry, translation_evidence_limit_m, deadline_check):
+    """Suggest at most one replacement for the existing lateral retry slot.
+
+    ``scene`` must come from ``FrozenObservationScene.from_contact_plan`` and
+    ``contact_geometry`` from ``frozen_contact_geometry`` for that same plan.
+    ``deadline_check`` checks the original request deadline/owner; it returns
+    exactly True while available. No local clock may extend that deadline.
+    Missing optimizers/models or an unsuccessful bounded solve return no hint.
+    """
+    started = time.monotonic()
+    audit = dict(policy=JOINT_PLACEMENT_POLICY, proposed=False,
+        fallback_allowed=False, execution_authorized=False, motion_authorized=False,
+        path_verified=False, future_following_verified=False,
+        target_relocated=False, joint_ik_recomputed=False,
+        command_transform_is_rigid_proposal_only=True, evaluation_count=0,
+        parameters=joint_placement_policy_parameters())
+
+    def check():
+        try:
+            available = deadline_check()
+        except Exception as error:
+            # Application cancellation/contract errors can inherit the same
+            # builtins used by numpy/scipy. They must never become a failed
+            # optional proposal or unlock fallback to another family.
+            raise _CallerDeadlineError(error) from error
+        if available is not True:
+            raise _OriginalRequestUnavailable('original request deadline or owner unavailable')
+        if time.monotonic()-started > MAXIMUM_SECONDS:
+            raise TimeoutError('joint placement computation budget exhausted')
+
+    try:
+        if not callable(deadline_check):
+            raise ValueError('original request deadline check required')
+        check()
+        if (not isinstance(scene, FrozenObservationScene)
+                or scene.plan_id != plan_id or scene.source_ns != source_stamp_ns
+                or type(scene.source_ns) is not int or scene.source_ns <= 0
+                or not scene.digest or not scene.geometry_digest or not scene.track_id):
+            raise ValueError('same signed contact source/scene binding required')
+        normal = _unit(support_normal_base, 'support normal')
+        scene_normal = _unit(scene.normal, 'scene normal')
+        target_center = _array(scene.center, (3,), 'target center')
+        target_rotation = _rotation(scene.rotation, 'target rotation')
+        target_size = _array(scene.size, (3,), 'target size')
+        if np.any(target_size <= 0.):
+            raise ValueError('positive target dimensions required')
+        _finite(scene.offset, 'support offset')
+        bound = _finite(maximum_translation_m, 'remaining displacement')
+        limit = _finite(translation_evidence_limit_m, 'translation evidence')
+        if bound <= 0. or limit <= 0.:
+            raise ValueError('positive original displacement and evidence required')
+        if not isinstance(contact_geometry, dict):
+            raise ValueError('frozen contact geometry required')
+        geometry = deepcopy(contact_geometry)
+        gripper = geometry.get('gripper')
+        if not isinstance(gripper, GripperGeometry):
+            raise ValueError('frozen validated gripper required')
+        goal = pose_matrix(goal_pose)
+        if not np.array_equal(goal, np.asarray(geometry.get('planned_T_base_tool0'))):
+            # A quaternion round trip need not reproduce identical matrix bits.
+            if not np.allclose(goal, geometry.get('planned_T_base_tool0'), rtol=0., atol=1e-12):
+                raise ValueError('proposal goal differs from frozen contact geometry')
+        geometry_normal = _unit(geometry.get('support_normal_base'), 'contact normal')
+        geometry_offset = _finite(geometry.get('support_offset_m'), 'contact support offset')
+        if (not np.allclose(normal, geometry_normal, rtol=0., atol=1e-12)
+                or not np.allclose(normal/np.linalg.norm(normal), scene_normal,
+                                   rtol=0., atol=1e-12)
+                or abs(geometry_offset/np.linalg.norm(normal)-scene.offset) > 1e-12):
+            raise ValueError('contact and collision support planes differ')
+        sample = failure.get('source_sample', {}) if isinstance(failure, dict) else {}
+        if (sample.get('measurement_kind') != 'stationary_sdk_following_not_executed_endpoint'
+                or sample.get('certifies_command_response_or_calibration') is not False):
+            raise ValueError('original measured following source required')
+        now = _finite(sample.get('stamp_sec'), 'following sample clock')
+        for key in ('sdk_stamp_ns', 'accepted_stamp_ns'):
+            stamp = sample.get(key)
+            if (type(stamp) is not int or stamp <= 0
+                    or not 0. <= now-stamp*1e-9 <= .5):
+                raise ValueError('following source sample was stale or invalid')
+        opening = _finite(sample.get('accepted_gripper_opening_m'), 'measured opening')
+        if (not 0. < opening <= gripper.max_inner_gap_m
+                or _finite(failure.get('opening_m'), 'failed opening') != opening
+                or sample.get('opening_stamp_ns') != sample.get('accepted_stamp_ns')):
+            raise ValueError('same measured opening source required')
+        fk, command, seed = _failure_seed(failure, plan_id, source_stamp_ns,
+                                        goal_pose, normal, model_xml)
+        baseline_height = evaluate_contact_height_margin(
+            translation_evidence_limit_m=limit, actual_T_base_tool0=goal, **geometry)
+        if baseline_height.get('ok') is not True:
+            raise ValueError('original full contact evidence interval is invalid')
+        audit.update(fallback_allowed=True, input_valid=True)
+        seed_distance = float(np.linalg.norm(seed))
+        if not 1e-9 < seed_distance <= bound:
+            audit.update(seed_available=False,
+                reason='valid terminal input has no bounded nonzero tangent seed',
+                elapsed_sec=time.monotonic()-started)
+            return None, audit
+        audit['seed_available'] = True
+        check()
+        if fk.finger_cad_model is None:
+            raise ValueError('validated full finger CAD unavailable')
+        # Use the exact frozen nominal goal. The bound helper has separately
+        # checked that FK(command-bias) represents this same endpoint.
+        transforms = (goal, command)
+        affine, supports = [], []
+        features = {body: _full_axis_features(fk.finger_cad_model, body, opening)
+                    for body in ('left_finger', 'right_finger')}
+        for transform in transforms:
+            rotation = transform[:3, :3]
+            for body, center, size in _stage_boxes(transform, gripper, opening, 'y', 'z'):
+                supports.append(float(np.min(_box_corners(center, rotation, size)
+                    @ scene_normal+scene.offset)-gripper.support_clearance_m))
+                if body != 'palm':
+                    vertices, faces, edges = features[body]
+                    target_local = rotation.T @ target_rotation
+                    axes = np.concatenate((faces, target_local.T,
+                        np.cross(edges[:, None, :], target_local.T[None, :, :]).reshape(-1, 3)))
+                    lengths = np.linalg.norm(axes, axis=1)
+                    axes = axes[lengths > 1e-12]/lengths[lengths > 1e-12, None]
+                    projection = vertices @ axes.T
+                    padding = _PADDING_M*np.abs(axes).sum(axis=1)
+                    lo, hi = projection.min(axis=0)-padding, projection.max(axis=0)+padding
+                    middle = axes @ (rotation.T @ (target_center-transform[:3, 3]))
+                    radius = np.abs(axes @ target_local) @ (target_size/2.)
+                    world_axes = axes @ rotation.T
+                    affine.append((np.r_[middle-radius-hi, lo-middle-radius],
+                                   np.vstack((-world_axes, world_axes))))
+                else:
+                    axes = np.concatenate((rotation.T, target_rotation.T,
+                        np.cross(rotation.T[:, None, :], target_rotation.T[None, :, :]).reshape(-1, 3)))
+                    lengths = np.linalg.norm(axes, axis=1)
+                    axes = axes[lengths > 1e-12]/lengths[lengths > 1e-12, None]
+                    middle = axes @ (center-target_center)
+                    radius = np.abs(axes @ rotation) @ (size/2.)+np.abs(axes @ target_rotation) @ (target_size/2.)
+                    affine.append((np.r_[middle-radius, -middle-radius], np.vstack((axes, -axes))))
+        check()
+        from scipy.optimize import minimize
+        cache = {}
+        # The exact production contact-interval kernel needs only this 2-D
+        # point to change under translation. Do not rebuild three diagnostic
+        # measured-contact reports for every optimizer finite difference.
+        projection = goal[:3, :3].T[[0, 2], :]
+        contact_point = (projection @ (np.asarray(geometry['contact_center_base'])
+            - goal[:3, 3])-ANALYTICAL_FINGER_PAIR_CENTER_TOOL_XYZ_M[[0, 2]])
+        height_direction = projection @ np.asarray(geometry['contact_height_axis_base'])
+        normal_direction = projection @ geometry_normal
+        band_lo, band_hi = geometry['contact_height_bounds_m']
+        minimum_overlap = geometry['minimum_contact_overlap_m']
+        original_support = baseline_height['nominal']['minimum_support_clearance_m']
+
+        def evaluate(displacement_mm):
+            check()
+            key = tuple(float(v) for v in displacement_mm)
+            if key not in cache:
+                if len(cache) >= MAXIMUM_EVALUATIONS:
+                    raise TimeoutError('joint placement evaluation limit exhausted')
+                displacement = np.asarray(key)/1000.
+                intervals = _contact_translation_intervals(
+                    contact_point-projection @ displacement, height_direction,
+                    normal_direction, band_lo, band_hi, minimum_overlap)
+                support_lower = (gripper.support_clearance_m-original_support
+                                 -float(geometry_normal @ displacement))
+                slack = max([min(-max(lo, support_lower)-limit, hi-limit)
+                             for lo, hi in intervals] or [-bound-limit])
+                margins = [float(np.max(b+a @ displacement)) for b, a in affine]
+                margins.extend(np.asarray(supports)+float(scene_normal @ displacement))
+                margins.append(slack)
+                cache[key] = np.asarray(margins)
+                audit['evaluation_count'] = len(cache)
+            return cache[key]
+
+        seed = seed*1000.
+        initial = np.r_[seed, float(evaluate(seed).min()*1000.)]
+        bound_mm = bound*1000.
+        optimized = minimize(lambda x: -x[3], initial,
+            jac=lambda x: np.asarray([0., 0., 0., -1.]),
+            method='SLSQP', bounds=[(-bound_mm, bound_mm)]*3+[(None, None)],
+            constraints=[dict(type='ineq', fun=lambda x: evaluate(x[:3])*1000.-x[3]),
+                         dict(type='ineq', fun=lambda x: bound_mm**2-float(x[:3] @ x[:3]))],
+            options=dict(maxiter=MAXIMUM_ITERATIONS, ftol=1e-7, eps=.0001))
+        check()
+        audit.update(optimizer_success=bool(optimized.success),
+                     optimizer_message=str(optimized.message))
+        if not optimized.success:
+            raise ValueError('bounded joint placement optimizer did not converge')
+        displacement = np.round(np.asarray(optimized.x[:3])/1000., decimals=12)
+        distance = float(np.linalg.norm(displacement))
+        margins = evaluate(displacement*1000.)
+        proposed = goal.copy()
+        proposed[:3, 3] += displacement
+        height = evaluate_contact_height_margin(
+            translation_evidence_limit_m=limit, actual_T_base_tool0=proposed,
+            **dict(geometry, planned_T_base_tool0=proposed))
+        if (not 1e-9 < distance <= bound or float(margins.min()) <= 1e-9
+                or height.get('ok') is not True):
+            raise ValueError('joint hint does not satisfy original endpoint/evidence gates')
+        # Independent unchanged production endpoint kernel checks all original
+        # CAD vertices; optimizer projections never become a collision waiver.
+        for transform in transforms:
+            translated = transform.copy()
+            translated[:3, 3] += displacement
+            for body, center, size in _stage_boxes(translated, gripper, opening, 'y', 'z'):
+                check()
+                collision, _ = gripper_target_overlap(fk, gripper, opening,
+                    body, translated, center, size, scene)
+                clearance = float(np.min(_box_corners(center, translated[:3, :3], size)
+                                         @ scene_normal+scene.offset))
+                if collision or clearance < gripper.support_clearance_m:
+                    raise ValueError('original endpoint kernel rejected joint hint')
+        proposed = goal.copy()
+        proposed[:3, 3] += displacement
+        audit.update(proposed=True, plan_id=str(plan_id), source_stamp_ns=source_stamp_ns,
+            model_sha256=fk.model_sha256, epoch_ns=failure['epoch_ns'],
+            scene_digest=scene.digest, geometry_digest=scene.geometry_digest,
+            normal_translation_m=float(scene_normal @ displacement),
+            translation_base_m=displacement.tolist(), translation_distance_m=distance,
+            maximum_translation_m=bound, opening_m=opening,
+            minimum_rigid_proposal_margin_m=float(margins.min()),
+            contact_height_margin=height,
+            seed_policy='balance_failed_contact_tool_origins_in_support_plane',
+            reason='joint hint only; fresh registered evidence, IK and complete paths required')
+        audit['elapsed_sec'] = time.monotonic()-started
+        return proposed, audit
+    except _CallerDeadlineError as wrapper:
+        raise wrapper.error.with_traceback(wrapper.original_traceback)
+    except _OriginalRequestUnavailable as exc:
+        audit.update(fallback_allowed=False, reason=str(exc),
+                     elapsed_sec=time.monotonic()-started)
+        return None, audit
+    except (ImportError, AttributeError, KeyError, TypeError, ValueError,
+            RuntimeError, OverflowError, np.linalg.LinAlgError) as exc:
+        # These errors originate inside input validation or the optimizer.
+        # External callback exceptions were handled separately above.
+        audit.update(reason=str(exc), elapsed_sec=time.monotonic()-started)
+        return None, audit
+    except TimeoutError as exc:
+        audit.update(reason=str(exc), elapsed_sec=time.monotonic()-started)
+        return None, audit

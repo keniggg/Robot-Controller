@@ -1,0 +1,35 @@
+{
+  "status": "N2_STORAGE_ONLY_REFERENCE_CAP_AMENDMENT",
+  "original_output_path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-QUALITY-TRAJ-01_20261121T044849Z_8ea49b/plans/N2",
+  "sealed_original_output_path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-QUALITY-TRAJ-01_20261121T044849Z_8ea49b/audit/n2_original_caps_block/N2",
+  "old_steps_ceiling": 9000,
+  "new_steps_ceiling": 9500,
+  "expected_steps": 9220,
+  "original_protocol_sha256": "a0a6809e89c38ceb093fb302e783b44dc1bde4fe941a9a640023a09fceac6f92",
+  "stimulus_sha256": "34e747424fbc329c3b2fddb2e8858fbc555fc2245cdb0e827b4f293aa2df3d13",
+  "model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+  "source_sha256": "ebfd21f0bb9df641f6f8080820014ed422e071406f9585381ac15d101138290f",
+  "initial_receipt_sha256": "d6c57709d7408ab90861840ccf466839e0c260648d03c1469f6c519f1d57e1ed",
+  "initial_isolation_sha256": "f2f43ddde24df3e85b13b10316c4e1ae9118be1afe6d3ffd313091cd52776477",
+  "native_planning_requests_allowed": 0,
+  "original_control_speed_and_commands_preserved": true,
+  "physics_started_before_amendment": false,
+  "total_reference_duration_s": 18.44,
+  "operational_basis": "The real frozen MoveIt IPTP results each require 8.32 s. With unchanged C2 bridge (.5 s), initial hold (.2 s), boundary hold (.3 s), terminal hold (.8 s) the derived reference needs 9220 steps; the obsolete 9000 allocation cap prevents exact-reference certification.",
+  "protection_boundary": "Former allocation ceiling only. No original velocity, acceleration, collision, feedback, geometry, integration time step, physical watchdog or stops relaxed.",
+  "preserved_solver_inputs": "No goal, planning input, hold interval or solver attempt may be modified. Reuse exact outbound and return waypoint byte receipts after hashes; native FCL is freshly queried only for the final exact 2 ms reference.",
+  "sealed_query_sha256": {
+    "actual_source": {
+      "request_sha256": "f37f07a069cfa7b64bce8783bcb7c1cb3ab714da801fb8cf0b4162255cc7521f",
+      "result_sha256": "13b7cf16defdf47244831e3a34d34bfc858677af1f027659c790934af0860c8e"
+    },
+    "outbound": {
+      "request_sha256": "3e04458c570b0187c2db92cb9d6d375592e342fa89c3d3bdcf6b9508c3c1ed53",
+      "result_sha256": "cc02609e1cc54fdecc959388c00708ffddae0b9dea5c3609c6a6b5fd33a4c4ec"
+    },
+    "return": {
+      "request_sha256": "8dd8bf0f2dcae0fdb24e91eff75b1f0f434632c8a3d6dc43dc87ae355766f4ae",
+      "result_sha256": "cb33c921352efba91f63e53437ac661ad2e7222c50f815de4d86b07370dfc18b"
+    }
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "task": "SIM-VT-REGION-RECOVERY-01",
+  "version": "SIM-VT-REGION-RECOVERY-01_20261122T020643Z_d36561",
+  "artifacts": [
+    {
+      "path": "raw_references/region_source_inputs.csv",
+      "sha256": "c45d0400e241617d066fd249cd0ed9b8a7b56996a578ae2b432fe8ed817e85f2"
+    },
+    {
+      "path": "reports/P0_可见目标漏覆盖来源审计.md",
+      "sha256": "3b2e3135ebf9ef335eb2dc38db25ee7f2bb45e6a2b065eb5d8341c5c6f33d4f9"
+    },
+    {
+      "path": "reports/P1-P4_恢复器冻结实现与因果边界.md",
+      "sha256": "18f18f09287c51dec0c42dda0a08bc813066b0f0edccaf17dfcbbd73a03c1f5e"
+    },
+    {
+      "path": "raw_references/parent_dependencies.json",
+      "sha256": "b3753908895f2c9cf72566087ca1e11d5eb5b45a8010080009e93fb67b233883"
+    },
+    {
+      "path": "audit/immutable_recovery_sources.json",
+      "sha256": "51db6f385b4de7d676b14814aaa353b2feed3fbcf4bd27c24edfda578e9eb7f0"
+    },
+    {
+      "path": "audit/stop_decision.json",
+      "sha256": "bb4e952e4d6ac863dbd787873a28f43b7c2ddbc31e57338d2e8c0efbd721dc85"
+    },
+    {
+      "path": "configs/recovery_evaluation_protocol.json",
+      "sha256": "0b7916243d4c859c2b36da40d6dd4ade90bad30f8deeb69382543bbe002f123c"
+    },
+    {
+      "path": "configs/region_recovery_protocol.json",
+      "sha256": "bfa66b78e6f9dbc778af328ff6a1c6e1fe3838e01977630e600198404a4ff3a3"
+    },
+    {
+      "path": "configs/region_source_audit.json",
+      "sha256": "243328427c525b7f02cadb441e4cf60f846131c418661c5b9ace182e255792d0"
+    },
+    {
+      "path": "results/baseline_reproduction.json",
+      "sha256": "6241005a5dd55d3bb5dfeac8f744eb6ff7eb2e7cb33ae7cf73020caa14f813a7"
+    },
+    {
+      "path": "results/region_source_summary.json",
+      "sha256": "be5aa82a198301c8dbeeb8a58bd91daf970952a9e27ead89a4ac424d4582bcb9"
+    },
+    {
+      "path": "results/region_source_by_frame.csv",
+      "sha256": "2d9de01a55a2e537e785c141e339387986e960e87c1bfa2ea2a6c29e305062b9"
+    },
+    {
+      "path": "supervision/region_source_seal.json",
+      "sha256": "d60d8d5c938a4534b303e543fce626456d379800125e5878932f8974f33b67ef"
+    },
+    {
+      "path": "audit/region_source_map_readback.json",
+      "sha256": "91d3980e367cfe40ebd6c1acd86c424f1f74bba173bc322a38be52f7e9d4fb67"
+    },
+    {
+      "path": "results/recovery_prefix_check.json",
+      "sha256": "70a5ff2def816ee515d5969a99bf208f51842dccd63d5bd1d1d780dc35880f43"
+    },
+    {
+      "path": "results/recovery_runtime_audit.json",
+      "sha256": "2886235ef6bca08ca55770cf1e691be149d741bdcf864fc178080a25c5d604e2"
+    },
+    {
+      "path": "results/recovery_scoring_receipt.json",
+      "sha256": "c2ac6073f92a04eb8366ed8f1bc856b704d99d34ef6a9434bb236fe1365fe2ff"
+    },
+    {
+      "path": "results/recovery_per_frame.csv",
+      "sha256": "8fe31dfde6923e690ed77bbf536e60482dd1d5517e3fdb4ab46e289e5ef4a70c"
+    },
+    {
+      "path": "results/review_per_frame.csv",
+      "sha256": "6cd5ea8f1e0f60852bba63d8d37c3dd472dd83b95eda925c8b339171f5fc2ea9"
+    },
+    {
+      "path": "audit/review_table_lineage.json",
+      "sha256": "c4062269053b4180fa36a8996feb100b96944540d1bb99b3b21760a7c7586d19"
+    },
+    {
+      "path": "results/contact_13_frames_comparison.csv",
+      "sha256": "b31d089eec57626b9ec1db4e5a77ca3d43fcade421c1a49fbb23b21277db2e91"
+    },
+    {
+      "path": "results/good964_bad49_transition.csv",
+      "sha256": "9a830064a23c1d14a508e2eec3fd403308b8441131c8cc874588237899fba197"
+    },
+    {
+      "path": "results/gate_metrics_by_sequence.csv",
+      "sha256": "c3b004a012c704dad46f674e5e3922cdd2fa6f05a3e79976c6cde48b1736ac77"
+    },
+    {
+      "path": "results/source_recovery_contributions.csv",
+      "sha256": "8d083339c4210ad924917334bec29d071e92f9f7ef5c79700019577d8976bcc7"
+    },
+    {
+      "path": "results/coobservation_summary.json",
+      "sha256": "d0324b39c6cd7e78d31b37fcf0cd6bd6978bea40bf599b4fa38dfda2eb745641"
+    },
+    {
+      "path": "results/acceptance.json",
+      "sha256": "e311996d7876567cfbe604bf1cafe26db62d12f6936f3f21f843be5ab9c6936f"
+    },
+    {
+      "path": "figures/figure_manifest.json",
+      "sha256": "d5adca3c33687721c47e9a427a9a2ec0443051163ea60823bdfec00190ad16aa"
+    },
+    {
+      "path": "audit/figure_rebuild.json",
+      "sha256": "4928d6373241f6142f40bbb4c3a3e43d7a8db8c90f2e319fff25df2a21414dd6"
+    },
+    {
+      "path": "reports/SIM-VT-REGION-RECOVERY-01_总报告.md",
+      "sha256": "0ef8e5c3226045faf66b2f1be0142a2f2e06ee2fca82951cf780d2a013096a93"
+    }
+  ],
+  "scope": "seen-condition archived replay",
+  "new_activity": {
+    "physical_trials": 0,
+    "mujoco_steps": 0,
+    "rgbd_renders": 0,
+    "yolo_calls": 0,
+    "planning": 0,
+    "training": 0,
+    "hardware_operations": 0
+  }
+}

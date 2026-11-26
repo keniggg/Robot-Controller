@@ -1,0 +1,39 @@
+{
+  "version": "SIM-VT-SETTLE-02_20261119T154958Z_412fbb",
+  "status": "SETTLING_BLOCKED",
+  "scope": "sealed historical forensics and constructed software regression only",
+  "parent": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-SETTLE-01_20261119T104528Z_adc61f",
+  "parent_archive_files_verified": 78,
+  "archived_physics_steps": 17,
+  "new_physics_steps": 0,
+  "runtime_receipt": "runs/execution_receipt.json",
+  "phased_policy": "configs/staged_settling_protocol.json",
+  "acceptance": "evaluation/acceptance.json",
+  "sources": "audit/source_hashes.json",
+  "figures": "figure_manifest.json",
+  "lineage": "data_lineage.csv",
+  "checksums": "SHA256SUMS",
+  "software_regression": {
+    "passed": 23,
+    "total": 23,
+    "staged": 17,
+    "original": 6,
+    "log": "tests/software_guard_test_log.txt"
+  },
+  "reports": [
+    "reports/P0_原始17步沉降运动与接触分解.md",
+    "reports/SIM-VT-SETTLE-02_分阶段沉降及稳定资格结果.md",
+    "reports/SIM-VT-SETTLE-02_原初态守卫语义核查.md",
+    "reports/SIM-VT-SETTLE-02_合格初态恢复与静止先导.md",
+    "reports/SIM-VT-SETTLE-02_后续独立Q1实验准入.md",
+    "reports/SIM-VT-SETTLE-02_沉降瞬态与失稳风险分解.md"
+  ],
+  "online_trials": {
+    "settling": 0,
+    "static_hold": 0,
+    "T1_T6": 0,
+    "hardware": 0
+  },
+  "formal_M0_M6": "HOLD",
+  "C0_C4": "NOT_RUN"
+}

@@ -1,0 +1,254 @@
+[
+  {
+    "version": "SIM-VT-ROBUST-04A_20261123T070016Z_173aff",
+    "file": "results/decision.json",
+    "sha256": "6d1548f29c13e365b2d1babdf7fd113ffcb2b3d93d887e2c324b157f68cf7a69",
+    "manifest_sha256": "3e044b53c4376c20047ed252178b892d45752b5c2ddc072a11dc9f46a3388227",
+    "readback": {
+      "task": "SIM-VT-ROBUST-04A",
+      "version": "SIM-VT-ROBUST-04A_20261123T070016Z_173aff",
+      "zero_motion_result": "ZERO_MOTION_RESTORE_AND_STATIC_POSE_CHECK_PASS",
+      "required_first_six_static_items_passed": true,
+      "ready_to_submit_dynamic_validation_design": true,
+      "dynamic_motion_admission": "BLOCKED",
+      "formal_M0_M6": "HOLD",
+      "physical_trials": 0,
+      "authorization_to_run_next_motion": false
+    }
+  },
+  {
+    "version": "SIM-VT-ROBUST-04_20261123T063323Z_79d93a",
+    "file": "results/decision.json",
+    "sha256": "95c42af66fc3bb97134eb9fffbd7e9aa7223205e4a27f89b40ba5231f822353a",
+    "manifest_sha256": "33d898661498cf73878434ca32751bb8a6dec9b8a1a4aa8908bee025ab83faf9",
+    "readback": {
+      "zero_motion_restore_and_static_pose_check": "BLOCKED_AT_P2",
+      "code": "PYBIND_REQUIRES_WRITABLE_INPUT_ARRAY",
+      "isolation": "PASS",
+      "full_state_import": "BLOCKED",
+      "source_fcl": "NOT_RUN",
+      "A_W_B_fcl": "NOT_RUN",
+      "archived_continuous_certificate_binding": "PASS",
+      "actual_finger_scope": "PARTIAL",
+      "dynamic_motion_admission": "BLOCKED",
+      "formal_M0_M6": "HOLD",
+      "same_version_retries_remaining": 0
+    }
+  },
+  {
+    "version": "SIM-VT-ROBUST-03A_20261123T061459Z_9b7d04",
+    "file": "results/decision.json",
+    "sha256": "d2316565accb5e4677f07d92a2cdcde44a52bc66b802d1a453c52842cd31712e",
+    "manifest_sha256": "0a433be79c92897421c992faa6c4fda347085645c3119beaf5929fbdf1175902",
+    "readback": {
+      "result": "SPECIAL_AUDIT_COMPLETE",
+      "old_admission": "BLOCKED_AT_P1",
+      "state_semantics": "PASS",
+      "historical_full_restore": "VERIFIED_FROM_ARCHIVE",
+      "new_146_restore": "NOT_RUN",
+      "current_zero_ctrl_strict_admission": "BLOCKED",
+      "method_B_actual_finger_certificate": "PARTIAL",
+      "frozen_reference_certificate": "VERIFIED_BOUND_TO_NOMINAL_SLIDES",
+      "conditional_fixed_source_offset_lower_mm": 2.705715559,
+      "whole_trajectory_actual_finger_envelope": "UNKNOWN",
+      "proposed_next_preflight": "P4-C using P2-A, conditional on separate approval",
+      "current_authorization_to_write_ctrl": false,
+      "formal_motion_permission": false,
+      "formal_M0_M6": "HOLD"
+    }
+  },
+  {
+    "version": "SIM-VT-ROBUST-03_20261123T054621Z_30d457",
+    "file": "results/decision.json",
+    "sha256": "29a12687af1d5930342915fec5398ffe7070dc74df551a9f734dcdbe75f8b156",
+    "manifest_sha256": "b070419ffb40c69c6e8cb1a532f1977f540a5c1aeb83dc0116c9a28d20a3a963",
+    "readback": {
+      "task": "SIM-VT-ROBUST-03",
+      "result": "BLOCKED",
+      "stopped_at": "P1 SOURCE_STATE_RESTORATION",
+      "cause": "FULL_INTEGRATION_STATE_CONTAINS_NONZERO_CTRL",
+      "zero_motion_admission_pass": false,
+      "new_motion_permission": false,
+      "formal_M0_M6": "HOLD",
+      "path_archive_identity": "PASS",
+      "certificate_on_frozen_reference": "PASS"
+    }
+  },
+  {
+    "version": "SIM-VT-ROBUST-02_20261123T031125Z_069836",
+    "file": "results/decision.json",
+    "sha256": "1af1352d5968d8754d0ab9ebd89df51a169fe4df584ba785aacc70a3c3be1873",
+    "manifest_sha256": "fa39580e4772432b14d86cd5436f8d657322e246b1788e1d0faf12930a8d5683",
+    "readback": {
+      "preferred_candidate": "B",
+      "physical_permission": false,
+      "classification": "OFFLINE_ROBUST_GEOMETRY_PASS",
+      "source_physical_groups": 1,
+      "M0_M6": "HOLD",
+      "frozen_signed_box_evidence": "Historical marginal extrema combined for a deterministic engineering stress domain.",
+      "positive_threshold_m": 0,
+      "ranking_protocol_sha256": "2599ffb1499707035a28011fe933c51b0b66c9c6cea94bf035791d464accfb45"
+    }
+  },
+  {
+    "version": "SIM-VT-OBSPOSE-03-TRACK-DIAG-01_20261122T103208Z_b1f984",
+    "file": "results/decision.json",
+    "sha256": "7e734dcc21f69e83f5c0e007c92165b7386f77b04333acf5ec80bbf46be6faca",
+    "manifest_sha256": "d56b3bedb96ca85e687042fb892c5bda62128d758e480839fa9abe049464b826",
+    "readback": {
+      "motion_admission": "BLOCKED",
+      "development_candidate": "VIA_PITCH",
+      "formal_observation": "NOT_AUTHORIZED",
+      "M0_M6": "HOLD",
+      "fixed_endpoint_A_counterexample": "Apply the archived eight-axis error at formal local step 22835 to frozen A; both original engines report fingers against the table.",
+      "independent_physical_sources": 1
+    }
+  },
+  {
+    "version": "SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228",
+    "file": "results/physical_exposure_readback.json",
+    "sha256": "3a5292914faddcbb8969829fd60e4515ea8baf5e17f762c9fb26b1a7d9777ed7",
+    "manifest_sha256": "82a668ed4b97e24facc4b3eaed4e34a81811c3da09545f828f5f898f77398c2d",
+    "readback": {
+      "physical_trace_rows": 22836,
+      "formal_integrations": 22835,
+      "worker_reported_integrations": 22835,
+      "settling_integrations": 128,
+      "formal_attempts": 1,
+      "formal_status": "ABORTED",
+      "formal_reason": "PREGRASP_UNEXPECTED_PHYSICAL_CONTACT",
+      "new_physical_source_groups": 1,
+      "formal_exposures": 0,
+      "unique_frame_uid": 0,
+      "support_active_rows": 22836,
+      "robot_target_contact_rows": 1,
+      "first_sim_time_s": 0.25600000000000017,
+      "last_sim_time_s": 45.92600000001016,
+      "formal_calls": 0,
+      "formal_forwards": 0,
+      "historical_warmup_forwards": 1,
+      "trace_sha256": "e96b3ba08ceb81408eb5e60ee60017b6730355559ddb9aa0d4d8ac742c574baa",
+      "evidence_scope": "physics, raw frames, ordered clocks and prediction seal verified; no inference, no dynamics"
+    }
+  },
+  {
+    "version": "SIM-VT-M3-ONLINE-01_20261122T030453Z_7399a9",
+    "file": "results/acceptance.json",
+    "sha256": "043ce380569d5ceae45fc12c181f3976954d3003471da5a96b44b1d2f2808f0f",
+    "manifest_sha256": "ef859db2acd029cf36a5c7fc29cd9f3114b9c97fd379bdbd660783e3e38eafdd",
+    "readback": {
+      "task": "SIM-VT-M3-ONLINE-01",
+      "version": "SIM-VT-M3-ONLINE-01_20261122T030453Z_7399a9",
+      "formal_M0_M6": "HOLD",
+      "physical_trials": 1,
+      "mj_steps": 33736,
+      "ctrl_writes": 33736,
+      "hardware_connected": false,
+      "new_independent_initializations": 0,
+      "formal_exposures": 1013,
+      "legal_anchors": 164,
+      "formal_run_id": "SIM-VT-M3-ONLINE-01_20261122T030453Z_7399a9_formal",
+      "parent_snapshot_id": "ebfd21f0bb9df641f6f8080820014ed422e071406f9585381ac15d101138290f",
+      "physical_source_group_id": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+      "prior_offline_max_contiguous_s": 0.804,
+      "terminal_status": "POST_STOP_OBSERVATION_TARGET_REACHED",
+      "current_source_group_is_seen": true
+    }
+  },
+  {
+    "version": "SIM-VT-M3-INDEP-01_20261122T042025Z_e2d526",
+    "file": "results/acceptance.json",
+    "sha256": "952736b02f45a2e65bcd4f651a099525a108867f2b5dc0a13f8dfd15b6aa54ba",
+    "manifest_sha256": "23b5af448f67b40e62113094ca20c3a784a282febf029bba4ce4103bc9672991",
+    "readback": {
+      "task": "SIM-VT-M3-INDEP-01",
+      "version": "SIM-VT-M3-INDEP-01_20261122T042025Z_e2d526",
+      "formal_M0_M6": "HOLD",
+      "physical_trials": 1,
+      "actual_formal_dispatches": 1,
+      "mj_steps": 33709,
+      "ctrl_writes": 33709,
+      "new_independent_initializations": 1,
+      "new_object_instances": 0,
+      "hardware_connected": false,
+      "parent_snapshot_id": "d27866333cd473eee3c3f2f782751512d306d2180fd396556809ab628f5c3777",
+      "initialization_group_id": "SIM-VT-M3-INDEP-01_20261122T042025Z_e2d526_fresh_init_01",
+      "physical_source_group_id": "SIM-VT-M3-INDEP-01_20261122T042025Z_e2d526_physical_source_01",
+      "object_instance_id": "CARTON_REAL_001_FROZEN_PROXY",
+      "rollout_id": "SIM-VT-M3-INDEP-01_20261122T042025Z_e2d526_formal",
+      "camera_condition_id": "joint1_yaw_plus_1deg",
+      "terminal_status": "POST_STOP_OBSERVATION_TARGET_REACHED",
+      "online_figure_count": 4,
+      "camera_figure_count": 2,
+      "formal_exposures": 1012
+    }
+  },
+  {
+    "version": "SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877",
+    "file": "results/acceptance.json",
+    "sha256": "7677833ae0a0e41d31cbd8ae65a4d7fa077b4647f09ffae6288edbf6df5bfdf9",
+    "manifest_sha256": "fcfe1bd4a545a2d6e686ce15d5319c7a364f464a27385a9813ad013a95725cf9",
+    "readback": {
+      "task": "SIM-VT-M3-REAPPEAR-01",
+      "version": "SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877",
+      "physical_trials": 1,
+      "actual_formal_dispatches": 1,
+      "mj_steps": 47451,
+      "ctrl_writes": 47451,
+      "new_independent_initializations": 1,
+      "new_object_instances": 0,
+      "hardware_connected": false,
+      "formal_M0_M6": "HOLD",
+      "online_figure_count": 6,
+      "formal_exposures": 1424,
+      "terminal_status": "POST_STOP_OBSERVATION_TARGET_REACHED",
+      "parent_snapshot_id": "00b5668d081d51312229c7e9213335aa89ac4907482dfadd5e62a7bc14af50f2",
+      "initialization_group_id": "SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877_fresh_init_01",
+      "physical_source_group_id": "SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877_physical_source_01",
+      "object_instance_id": "CARTON_REAL_001_FROZEN_PROXY",
+      "rollout_id": "SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877_formal",
+      "camera_condition_id": "joint1_yaw_plus_2deg"
+    }
+  },
+  {
+    "version": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508",
+    "file": "results/contact_full_archive_readback.json",
+    "sha256": "17770145c305027faa82b3b42827121bbac654df902fc3030e44e5a0e7d40ce0",
+    "manifest_sha256": "f4e859ac00b0f461024c7b25371d6012842281253e4abc1094142d7609e35e1d",
+    "readback": {
+      "status": "CONTACT_FULL_ARCHIVE_READBACK_PASS",
+      "worker_status": "POST_STOP_OBSERVATION_TARGET_REACHED",
+      "actual_physical_trials": 1,
+      "new_mj_steps": 33736,
+      "control_writes": 33736,
+      "observed_physics_boundaries": 33737,
+      "terminal_source_step": 33964,
+      "formal_exposures": 1013,
+      "tactile_deliveries": 6747,
+      "nonzero_tactile": 87,
+      "contact_sampled_exposures": 13,
+      "coobservation_status": "NO_QUALIFIED_COOBSERVATION",
+      "native_plan_status": "PASS",
+      "new_independent_initializations": 0,
+      "exposure_rows": 2026,
+      "segment_rows": 30,
+      "formal_m0_m6": "HOLD",
+      "experiment_rerun": false
+    }
+  },
+  {
+    "version": "SIM-VT-CONTROL-HANDOFF-01_20261120T042421Z_0b18bf",
+    "file": "results/acceptance.json",
+    "sha256": "a3d2a3a547c0740f5ffa857ec11f464ebd9581815120342f6401f61990913bf2",
+    "manifest_sha256": "5468cbe602be68f7a47acfae42b537733ca4e52e2664a1bbf165b6c924e53ee7",
+    "readback": {
+      "task_id": "SIM-VT-CONTROL-HANDOFF-01",
+      "status": "FIXED_REFERENCE_HOLD_PASS",
+      "formal_m0_m6": "HOLD",
+      "t1_t6_started": false,
+      "c0_c4_started": false,
+      "hardware_connected": false,
+      "q1_frozen": true
+    }
+  }
+]

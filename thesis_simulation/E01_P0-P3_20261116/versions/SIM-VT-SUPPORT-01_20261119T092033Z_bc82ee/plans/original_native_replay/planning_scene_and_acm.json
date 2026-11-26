@@ -1,0 +1,206 @@
+{
+  "acm": {
+    "default_entry_names": [],
+    "default_entry_values": [],
+    "entry_names": [
+      "Grasp_base",
+      "Link1",
+      "Link2",
+      "Link3",
+      "Link4",
+      "Link5",
+      "Link6",
+      "Link7",
+      "Link8",
+      "base_link"
+    ],
+    "entry_values": [
+      [
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      [
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      [
+        false,
+        true,
+        false,
+        true,
+        true,
+        false,
+        true,
+        false,
+        false,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        false,
+        true,
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      [
+        true,
+        false,
+        false,
+        true,
+        true,
+        false,
+        true,
+        true,
+        true,
+        false
+      ],
+      [
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      [
+        true,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        false,
+        true,
+        false
+      ],
+      [
+        true,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      [
+        false,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    ]
+  },
+  "diagnostic_only": true,
+  "execution_authority": false,
+  "fixed_frame_transforms": 1,
+  "joint_feedback": {
+    "names": [
+      "Joint1",
+      "Joint2",
+      "Joint3",
+      "Joint4",
+      "Joint5",
+      "Joint6",
+      "left_finger",
+      "right_finger"
+    ],
+    "position": [
+      -1.8607186957052828,
+      0.3390097541227267,
+      -0.11351457830353745,
+      -0.010737865515199488,
+      -0.3712233506683252,
+      -0.006135923151542565,
+      -0.025,
+      0.025
+    ]
+  },
+  "ros_response_start_valid": false,
+  "schema": 1,
+  "serialized": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-SUPPORT-01_20261119T092033Z_bc82ee/plans/original_native_replay/explicit_planning_scene.ros",
+    "sha256": "aef8ffb47a32578637c9268cfe467dd600ad10efaaf642d6fd13c5a2b2b37bf8"
+  },
+  "world_objects": [
+    {
+      "frame_id": "base_link",
+      "id": "detected_support",
+      "plane_poses": [
+        {
+          "position": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "quaternion_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      ],
+      "planes": [
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ]
+      ]
+    },
+    {
+      "frame_id": "base_link",
+      "id": "diagnostic_target",
+      "plane_poses": [],
+      "planes": []
+    }
+  ]
+}

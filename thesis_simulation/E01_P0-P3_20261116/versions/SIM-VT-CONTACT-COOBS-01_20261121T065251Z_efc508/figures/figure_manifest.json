@@ -1,0 +1,481 @@
+{
+  "schema": 1,
+  "experiment": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508",
+  "raw": "contact_attempt_001",
+  "generator": {
+    "path": "source/make_contact_coobs_figures.py",
+    "sha256": "d8aee1d3c73b0181842d5a5f9770cf3641ec610ff8b24f308c4c327f04b512ec"
+  },
+  "plot_command": "python3 -B source/make_contact_coobs_figures.py --root . --plot-only",
+  "outputs": [
+    {
+      "figure_id": "F01_contact_stages",
+      "title": "Contact acquisition stages",
+      "numeric_source": {
+        "path": "figures/numerical_sources/F01_contact_stages.json",
+        "sha256": "1413ab100d39077fbcaf62e4a93e16503029294757305f5ec9395ffae9071fc0"
+      },
+      "artifacts": [
+        {
+          "path": "figures/thesis_png/F01_contact_stages.png",
+          "sha256": "b4223764503ea82b659c901ea39030f8e3c5c365976cde31d2c2aa895bf753aa"
+        },
+        {
+          "path": "figures/thesis_pdf/F01_contact_stages.pdf",
+          "sha256": "b8b25e1ee35c10e66b85d915e9f2cb68127da301dad229df4c4736425b16eb75"
+        }
+      ],
+      "sources": [
+        {
+          "path": "raw/contact_attempt_001/observation_result.json",
+          "sha256": "e6a9b6221698492d946d214db37f918fe39d9c10d4a1affb4bb60614e29abffe"
+        },
+        {
+          "path": "raw/contact_attempt_001/trajectory.jsonl",
+          "sha256": "3b7d7339a9dccc5cd4bfe0d74d72f7ab99a61decaed8b2c38483d666109c5db0"
+        },
+        {
+          "path": "raw/contact_attempt_001/vision/frames.jsonl",
+          "sha256": "85d736587e5d14272a722010fb8ade533109ac66ddb337d359a8ba3d56b47956"
+        },
+        {
+          "path": "raw/contact_attempt_001/vision/tracking_q1.jsonl",
+          "sha256": "08910949dc25fd5fd54f4275985749fa4ecc48178db52fb517afaabe6eb4da30"
+        },
+        {
+          "path": "audit/contact_figure_selection.json",
+          "sha256": "799ca13a04d0de119cfe3a1489ecccfbaee4d3441069f8d15f92f8fab4dd15a1"
+        },
+        {
+          "path": "raw/contact_attempt_001/vision/raw_rgb/000000.png",
+          "sha256": "84b9a567aecd50c72b26dcf6c0a6cfb4d08225f0e380024cb938d5be6d1f5e3b"
+        },
+        {
+          "path": "raw/contact_attempt_001/vision/capture_states/000000.npy",
+          "sha256": "c258b9237545e11b5b09fa4056e52162c3d5ce53d4dd75c4ded0443333d6dcc0"
+        },
+        {
+          "path": "raw/contact_attempt_001/vision/track_masks/000000_V1.npy",
+          "sha256": "c6527a92993ee7bea33ce72fd453a7703a22fc0865b847125e694281c55a7b1d"
+        },
+        {
+          "path": "supervision/visibility_001_00/visible/000000.npy",
+          "sha256": "30d3a490ce160f4a3915f5771545577006b91cbf46dcfaa33c3e45bc0903bdf7"
+        },
+        {
+          "path": "supervision/visibility_001_00/frames.jsonl",
+          "sha256": "355ac1f5cc477833f0fc1f6216f746d7f3e5233707bb9aa24cc98ce6c83e5da0"
+        },
+        {
+          "path": "supervision/external_views/observation_external_raw.png",
+          "sha256": "9435d64e7483852e8b06aa8bdb3ad5dd588586f42f2f387e8dea101058417c02"
+        },
+        {
+          "path": "raw/contact_attempt_001/vision/raw_rgb/000989.png",
+          "sha256": "8cb534cd615581b9ad311b9c47be78e60467f48deba8343041f2896835cdaaea"
+        },
+        {
+          "path": "raw/contact_attempt_001/vision/capture_states/000989.npy",
+          "sha256": "0bcfda4987f220217afc1a42362b5cbc6a43141a475a5b4aa064dc239e2ce741"
+        },
+        {
+          "path": "raw/contact_attempt_001/vision/track_masks/000989_V1.npy",
+          "sha256": "5ccd9190f688d59735a6569095fb38641a993d269a257fed91d379ce6c77a9cf"
+        },
+        {
+          "path": "supervision/visibility_001_01/visible/000989.npy",
+          "sha256": "b6dba49b564eac70706a65d44cf212f55e235f38ccd4d23ea2ce5bb6cdda90a5"
+        },
+        {
+          "path": "supervision/visibility_001_01/frames.jsonl",
+          "sha256": "333f1ee33f3c02aefb25c212efa416bdabed547c04598cbf6c05cc83078c38f4"
+        },
+        {
+          "path": "supervision/external_views/arrival_external_raw.png",
+          "sha256": "09cd924c3658d2e9492603475de767fe8757a4fb94ccd39e1559a80d4971e7f7"
+        },
+        {
+          "path": "raw/contact_attempt_001/vision/raw_rgb/001000.png",
+          "sha256": "a620954c87a999dc05775265ea61324c56d6ef33999c51614a4e9380ea043c17"
+        },
+        {
+          "path": "raw/contact_attempt_001/vision/capture_states/001000.npy",
+          "sha256": "fa771eab8b2ecc2eb54e8987287586d4cd5bdf4af9b39ae87836a2ef2ee41dd7"
+        },
+        {
+          "path": "raw/contact_attempt_001/vision/track_masks/001000_V1.npy",
+          "sha256": "9fb3ddf79e39bc7e66df6f33890bb78d1b6e63d7c70af75064cbfce7c60fd52a"
+        },
+        {
+          "path": "supervision/visibility_001_00/visible/001000.npy",
+          "sha256": "7fcf629a55774cc41304d773513c5f283a1053ad37f44a8d433211da7ca96043"
+        },
+        {
+          "path": "supervision/visibility_001_00/frames.jsonl",
+          "sha256": "355ac1f5cc477833f0fc1f6216f746d7f3e5233707bb9aa24cc98ce6c83e5da0"
+        },
+        {
+          "path": "supervision/external_views/contact_external_raw.png",
+          "sha256": "5490e9539360e8d4a49506697fa605b8aa2386f31c1aab8ad61df8cc0d189726"
+        },
+        {
+          "path": "raw/contact_attempt_001/vision/raw_rgb/001012.png",
+          "sha256": "01c0df27647d99809fb8d0f4d348921c75ca01037355f77f7eb7718461348a6a"
+        },
+        {
+          "path": "raw/contact_attempt_001/vision/capture_states/001012.npy",
+          "sha256": "f8664ffc92f73ba51984fcae4ddd71b15d86cf46eda2496cc937b6f56720bdab"
+        },
+        {
+          "path": "raw/contact_attempt_001/vision/track_masks/001012_V1.npy",
+          "sha256": "9fb3ddf79e39bc7e66df6f33890bb78d1b6e63d7c70af75064cbfce7c60fd52a"
+        },
+        {
+          "path": "supervision/visibility_001_00/visible/001012.npy",
+          "sha256": "a4b8bda99b084a681d18c0649aa2ae8189f40fae54febb4a1428e0722fb7cd7d"
+        },
+        {
+          "path": "supervision/visibility_001_00/frames.jsonl",
+          "sha256": "355ac1f5cc477833f0fc1f6216f746d7f3e5233707bb9aa24cc98ce6c83e5da0"
+        },
+        {
+          "path": "supervision/external_views/hold_external_raw.png",
+          "sha256": "3eb70f436e164c5e9634439c5d058ddf349ddf5885d9799905e3de29da1f0d04"
+        },
+        {
+          "path": "supervision/external_views/external_render_receipt.json",
+          "sha256": "b9d4cddf728a868a687d9aed890eb389de957e0dfe6a4f481d8f8d7229dfc270"
+        }
+      ],
+      "generator": {
+        "path": "source/make_contact_coobs_figures.py",
+        "sha256": "d8aee1d3c73b0181842d5a5f9770cf3641ec610ff8b24f308c4c327f04b512ec"
+      },
+      "domain": "Simulation-derived · single carton proxy · abstract tactile",
+      "trial_id": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508_formal",
+      "model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+      "physical_source_group_id": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+      "parameters": {
+        "raster_dpi": 220,
+        "contact_window_s": [
+          66.84000000002511,
+          67.92800000002309
+        ]
+      }
+    },
+    {
+      "figure_id": "F02_tactile_stop_sync",
+      "title": "Contact, abstract tactile and stop feedback",
+      "numeric_source": {
+        "path": "figures/numerical_sources/F02_tactile_stop_sync.json",
+        "sha256": "07d4f8e723406821c5638349dd31def3459970cbaa849c99549c9af3303687fa"
+      },
+      "artifacts": [
+        {
+          "path": "figures/thesis_png/F02_tactile_stop_sync.png",
+          "sha256": "38ae66914f28e4a25c1465bd1b9d04521d2dbb5b1dbba668e101b98851eda8fd"
+        },
+        {
+          "path": "figures/thesis_pdf/F02_tactile_stop_sync.pdf",
+          "sha256": "b9d486c5bb08a91b1c5c21007c0c250e6922717bdb0fbcd6dd6845a28103996b"
+        }
+      ],
+      "sources": [
+        {
+          "path": "raw/contact_attempt_001/observation_result.json",
+          "sha256": "e6a9b6221698492d946d214db37f918fe39d9c10d4a1affb4bb60614e29abffe"
+        },
+        {
+          "path": "raw/contact_attempt_001/trajectory.jsonl",
+          "sha256": "3b7d7339a9dccc5cd4bfe0d74d72f7ab99a61decaed8b2c38483d666109c5db0"
+        },
+        {
+          "path": "raw/contact_attempt_001/decisions/stop_receipts.jsonl",
+          "sha256": "679e266a688d7ab5db5ad1d42bcabc754f1525a8a9843f75428381704c797d2a"
+        },
+        {
+          "path": "raw/contact_attempt_001/decisions/coobservation_candidate.jsonl",
+          "sha256": "95f1be14d00e9cb40092e18e0192513845b2dc66ee5fea79484db6071c9aef4f"
+        },
+        {
+          "path": "raw/contact_attempt_001/tactile/abstract_deliveries.jsonl",
+          "sha256": "d6f020a628fa5b731eecf95558841d28005d252c8af95422213dab71e427c149"
+        },
+        {
+          "path": "raw/contact_attempt_001/tactile/r0_decisions.jsonl",
+          "sha256": "4a6add3b0c845d1b586b4c1a3042b500e0212f808bbfcf3ee09bd6cc874a88d7"
+        }
+      ],
+      "generator": {
+        "path": "source/make_contact_coobs_figures.py",
+        "sha256": "d8aee1d3c73b0181842d5a5f9770cf3641ec610ff8b24f308c4c327f04b512ec"
+      },
+      "domain": "Simulation-derived · single carton proxy · abstract tactile",
+      "trial_id": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508_formal",
+      "model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+      "physical_source_group_id": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+      "parameters": {
+        "raster_dpi": 220,
+        "contact_window_s": [
+          66.84000000002511,
+          67.92800000002309
+        ]
+      }
+    },
+    {
+      "figure_id": "F03_visual_q1_coobservation",
+      "title": "Vision quality, age and contact co-observation",
+      "numeric_source": {
+        "path": "figures/numerical_sources/F03_visual_q1_coobservation.json",
+        "sha256": "286bc80ded9a067fd6273d70e5f0485758358c617ecec39250920e949f1c6f10"
+      },
+      "artifacts": [
+        {
+          "path": "figures/thesis_png/F03_visual_q1_coobservation.png",
+          "sha256": "7f415669f6e0fa46d1963006d4f8ab30014583267dc5da02d7bfe209119f619a"
+        },
+        {
+          "path": "figures/thesis_pdf/F03_visual_q1_coobservation.pdf",
+          "sha256": "5efc33d79be1404f7da4e89c93c0a5d463d72305d7ffc60d86d3a2b96c4ccb30"
+        }
+      ],
+      "sources": [
+        {
+          "path": "raw/contact_attempt_001/observation_result.json",
+          "sha256": "e6a9b6221698492d946d214db37f918fe39d9c10d4a1affb4bb60614e29abffe"
+        },
+        {
+          "path": "raw/contact_attempt_001/vision/frames.jsonl",
+          "sha256": "85d736587e5d14272a722010fb8ade533109ac66ddb337d359a8ba3d56b47956"
+        },
+        {
+          "path": "raw/contact_attempt_001/vision/tracking_q1.jsonl",
+          "sha256": "08910949dc25fd5fd54f4275985749fa4ecc48178db52fb517afaabe6eb4da30"
+        },
+        {
+          "path": "raw/contact_attempt_001/decisions/coobservation_candidate.jsonl",
+          "sha256": "95f1be14d00e9cb40092e18e0192513845b2dc66ee5fea79484db6071c9aef4f"
+        },
+        {
+          "path": "results/coobs/exposure_evaluation.csv",
+          "sha256": "da801cddae20b4d599db3f062234e8e4a19dff128420705662b596a5b562631d"
+        },
+        {
+          "path": "results/coobs/coobservation_segments.csv",
+          "sha256": "c036d122ecc1fb150a98f849c062c914a77afe2be3c1ceb03a9420ec5168ee5a"
+        },
+        {
+          "path": "results/coobs/coobservation_summary.json",
+          "sha256": "a312639b20ace6274b5c47703d6f350623d48c29cdae807962f76488a452062a"
+        }
+      ],
+      "generator": {
+        "path": "source/make_contact_coobs_figures.py",
+        "sha256": "d8aee1d3c73b0181842d5a5f9770cf3641ec610ff8b24f308c4c327f04b512ec"
+      },
+      "domain": "Simulation-derived · single carton proxy · abstract tactile",
+      "trial_id": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508_formal",
+      "model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+      "physical_source_group_id": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+      "parameters": {
+        "raster_dpi": 220,
+        "contact_window_s": [
+          66.84000000002511,
+          67.92800000002309
+        ]
+      }
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "observation",
+      "label": "Observation seed",
+      "frame_id": 0,
+      "frame_uid": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508_formal:RUN:0",
+      "trial_id": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508_formal",
+      "source_step": 228,
+      "simulation_time_s": 0.45600000000000035,
+      "phase": "initial_observe",
+      "state": {
+        "path": "raw/contact_attempt_001/vision/capture_states/000000.npy",
+        "sha256": "c258b9237545e11b5b09fa4056e52162c3d5ce53d4dd75c4ded0443333d6dcc0"
+      },
+      "rgb": {
+        "path": "raw/contact_attempt_001/vision/raw_rgb/000000.png",
+        "sha256": "84b9a567aecd50c72b26dcf6c0a6cfb4d08225f0e380024cb938d5be6d1f5e3b"
+      },
+      "sources": {
+        "rgb": {
+          "path": "raw/contact_attempt_001/vision/raw_rgb/000000.png",
+          "sha256": "84b9a567aecd50c72b26dcf6c0a6cfb4d08225f0e380024cb938d5be6d1f5e3b"
+        },
+        "state": {
+          "path": "raw/contact_attempt_001/vision/capture_states/000000.npy",
+          "sha256": "c258b9237545e11b5b09fa4056e52162c3d5ce53d4dd75c4ded0443333d6dcc0"
+        }
+      },
+      "artifacts": [
+        {
+          "path": "figures/screenshots/observation_wrist_raw.png",
+          "sha256": "84b9a567aecd50c72b26dcf6c0a6cfb4d08225f0e380024cb938d5be6d1f5e3b"
+        },
+        {
+          "path": "figures/screenshots/observation_wrist_prediction_v1.png",
+          "sha256": "f22fbafe4836e2ec40afdc5f04818ee106754c8054086742679f0dfc819d3fa0"
+        },
+        {
+          "path": "figures/screenshots/observation_wrist_offline_supervision.png",
+          "sha256": "289d16887d1bca23f629426eae96ef7516204b6ba1b051e8cef0ce0d06b06284"
+        },
+        {
+          "path": "figures/screenshots/observation_external_raw.png",
+          "sha256": "9435d64e7483852e8b06aa8bdb3ad5dd588586f42f2f387e8dea101058417c02"
+        }
+      ],
+      "external_present": true
+    },
+    {
+      "name": "arrival",
+      "label": "Arrival-near exposure",
+      "frame_id": 989,
+      "frame_uid": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508_formal:RUN:989",
+      "trial_id": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508_formal",
+      "source_step": 33195,
+      "simulation_time_s": 66.39000000002667,
+      "phase": "terminal_hold",
+      "state": {
+        "path": "raw/contact_attempt_001/vision/capture_states/000989.npy",
+        "sha256": "0bcfda4987f220217afc1a42362b5cbc6a43141a475a5b4aa064dc239e2ce741"
+      },
+      "rgb": {
+        "path": "raw/contact_attempt_001/vision/raw_rgb/000989.png",
+        "sha256": "8cb534cd615581b9ad311b9c47be78e60467f48deba8343041f2896835cdaaea"
+      },
+      "sources": {
+        "rgb": {
+          "path": "raw/contact_attempt_001/vision/raw_rgb/000989.png",
+          "sha256": "8cb534cd615581b9ad311b9c47be78e60467f48deba8343041f2896835cdaaea"
+        },
+        "state": {
+          "path": "raw/contact_attempt_001/vision/capture_states/000989.npy",
+          "sha256": "0bcfda4987f220217afc1a42362b5cbc6a43141a475a5b4aa064dc239e2ce741"
+        }
+      },
+      "artifacts": [
+        {
+          "path": "figures/screenshots/arrival_wrist_raw.png",
+          "sha256": "8cb534cd615581b9ad311b9c47be78e60467f48deba8343041f2896835cdaaea"
+        },
+        {
+          "path": "figures/screenshots/arrival_wrist_prediction_v1.png",
+          "sha256": "8aa4a04884dd428fa9cefe3e320b06debf59404e5ce1711edc80b1267a52ff91"
+        },
+        {
+          "path": "figures/screenshots/arrival_wrist_offline_supervision.png",
+          "sha256": "3b41bf7fd6ade830f03b3c52d7293d502f4bb7e7cd5bdc75ecdd86f9ba14da5a"
+        },
+        {
+          "path": "figures/screenshots/arrival_external_raw.png",
+          "sha256": "09cd924c3658d2e9492603475de767fe8757a4fb94ccd39e1559a80d4971e7f7"
+        }
+      ],
+      "external_present": true
+    },
+    {
+      "name": "contact",
+      "label": "First contact-period exposure",
+      "frame_id": 1000,
+      "frame_uid": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508_formal:RUN:1000",
+      "trial_id": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508_formal",
+      "source_step": 33562,
+      "simulation_time_s": 67.12400000002496,
+      "phase": "post_stop_observe",
+      "state": {
+        "path": "raw/contact_attempt_001/vision/capture_states/001000.npy",
+        "sha256": "fa771eab8b2ecc2eb54e8987287586d4cd5bdf4af9b39ae87836a2ef2ee41dd7"
+      },
+      "rgb": {
+        "path": "raw/contact_attempt_001/vision/raw_rgb/001000.png",
+        "sha256": "a620954c87a999dc05775265ea61324c56d6ef33999c51614a4e9380ea043c17"
+      },
+      "sources": {
+        "rgb": {
+          "path": "raw/contact_attempt_001/vision/raw_rgb/001000.png",
+          "sha256": "a620954c87a999dc05775265ea61324c56d6ef33999c51614a4e9380ea043c17"
+        },
+        "state": {
+          "path": "raw/contact_attempt_001/vision/capture_states/001000.npy",
+          "sha256": "fa771eab8b2ecc2eb54e8987287586d4cd5bdf4af9b39ae87836a2ef2ee41dd7"
+        }
+      },
+      "artifacts": [
+        {
+          "path": "figures/screenshots/contact_wrist_raw.png",
+          "sha256": "a620954c87a999dc05775265ea61324c56d6ef33999c51614a4e9380ea043c17"
+        },
+        {
+          "path": "figures/screenshots/contact_wrist_prediction_v1.png",
+          "sha256": "7e0e50e148f5658e04b0be33de9784d4f730b5d148c7ad650259b4c5116bed00"
+        },
+        {
+          "path": "figures/screenshots/contact_wrist_offline_supervision.png",
+          "sha256": "8f9f15f225c108cfe54c1bc8888196e45626259b16416e31e2c50e0bc9b2c60e"
+        },
+        {
+          "path": "figures/screenshots/contact_external_raw.png",
+          "sha256": "5490e9539360e8d4a49506697fa605b8aa2386f31c1aab8ad61df8cc0d189726"
+        }
+      ],
+      "external_present": true
+    },
+    {
+      "name": "hold",
+      "label": "Post-stop observation",
+      "frame_id": 1012,
+      "frame_uid": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508_formal:RUN:1012",
+      "trial_id": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508_formal",
+      "source_step": 33962,
+      "simulation_time_s": 67.9240000000231,
+      "phase": "post_stop_observe",
+      "state": {
+        "path": "raw/contact_attempt_001/vision/capture_states/001012.npy",
+        "sha256": "f8664ffc92f73ba51984fcae4ddd71b15d86cf46eda2496cc937b6f56720bdab"
+      },
+      "rgb": {
+        "path": "raw/contact_attempt_001/vision/raw_rgb/001012.png",
+        "sha256": "01c0df27647d99809fb8d0f4d348921c75ca01037355f77f7eb7718461348a6a"
+      },
+      "sources": {
+        "rgb": {
+          "path": "raw/contact_attempt_001/vision/raw_rgb/001012.png",
+          "sha256": "01c0df27647d99809fb8d0f4d348921c75ca01037355f77f7eb7718461348a6a"
+        },
+        "state": {
+          "path": "raw/contact_attempt_001/vision/capture_states/001012.npy",
+          "sha256": "f8664ffc92f73ba51984fcae4ddd71b15d86cf46eda2496cc937b6f56720bdab"
+        }
+      },
+      "artifacts": [
+        {
+          "path": "figures/screenshots/hold_wrist_raw.png",
+          "sha256": "01c0df27647d99809fb8d0f4d348921c75ca01037355f77f7eb7718461348a6a"
+        },
+        {
+          "path": "figures/screenshots/hold_wrist_prediction_v1.png",
+          "sha256": "09b76ed747609391192f7c2a37b82d8fa441eac93be0a145dd2504a7dbefbfae"
+        },
+        {
+          "path": "figures/screenshots/hold_wrist_offline_supervision.png",
+          "sha256": "112085ff3260f70277ad6c4d8378aac49d6002fa8831f8a1fa8e949c2e9bb1ed"
+        },
+        {
+          "path": "figures/screenshots/hold_external_raw.png",
+          "sha256": "3eb70f436e164c5e9634439c5d058ddf349ddf5885d9799905e3de29da1f0d04"
+        }
+      ],
+      "external_present": true
+    }
+  ],
+  "new_mj_steps": 0,
+  "scope": "Simulation-derived · single carton proxy · abstract tactile"
+}

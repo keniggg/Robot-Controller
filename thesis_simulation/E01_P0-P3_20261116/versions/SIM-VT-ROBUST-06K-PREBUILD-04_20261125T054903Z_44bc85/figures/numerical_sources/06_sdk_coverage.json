@@ -1,0 +1,409 @@
+{
+  "id": "06_sdk_coverage",
+  "title": "冻结 SDK 的积分相关入口覆盖",
+  "subtitle": "31 个函数、指针槽或内部调用位置。颜色表示是否具有 PREBUILD-03 的停点注册记录。",
+  "kind": "bars",
+  "footnote": "停点注册与命中分别记账。历史注册未触发；本轮静态审计未加载 SDK、未触发真实编译或积分。",
+  "sources": [
+    {
+      "path": "sdk_coverage/INTEGRATOR_ENTRYPOINT_AUDIT.csv",
+      "bytes": 1736,
+      "sha256": "85fed96eace703855ca11116259faf4fad1fbe807c1f44922df7028cdbe5f330"
+    },
+    {
+      "path": "sdk_coverage/static_evidence.json",
+      "bytes": 20923,
+      "sha256": "cc332bbe97acb3be761a40639bfea3f62533d371e0bffc4b7157c0bf55b33b87"
+    }
+  ],
+  "rows": [
+    {
+      "name": "公开步进入口与积分核",
+      "values": [
+        10,
+        0
+      ],
+      "members": [
+        "mj_Euler",
+        "mj_EulerSkip",
+        "mj_RungeKutta",
+        "mj_advance",
+        "mj_implicit",
+        "mj_implicitSkip",
+        "mj_step",
+        "mj_step1",
+        "mj_step2",
+        "mj_stepSkip"
+      ]
+    },
+    {
+      "name": "编译、装载与对象生命周期",
+      "values": [
+        7,
+        0
+      ],
+      "members": [
+        "TryCompile_entry",
+        "mj_compile",
+        "mj_deleteData",
+        "mj_loadModel",
+        "mj_loadXML",
+        "mj_makeRawData",
+        "mj_parseXML"
+      ]
+    },
+    {
+      "name": "向量、解析与回调分派",
+      "values": [
+        0,
+        3
+      ],
+      "members": [
+        "mj_forwardSkip",
+        "mj_integratePos",
+        "mj_parseXMLString"
+      ]
+    },
+    {
+      "name": "插件与回调指针槽",
+      "values": [
+        0,
+        5
+      ],
+      "members": [
+        "mj_initPlugin",
+        "mj_loadAllPluginLibraries",
+        "mj_loadPluginLibrary",
+        "mjcb_control",
+        "mjcb_passive"
+      ]
+    },
+    {
+      "name": "TryCompile 内部调用位置",
+      "values": [
+        6,
+        0
+      ],
+      "members": [
+        "alloc_call",
+        "alloc_return",
+        "free_call",
+        "free_return",
+        "step_call",
+        "step_return"
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "name": "历史已注册",
+      "color": "#146c80"
+    },
+    {
+      "name": "仅静态定位",
+      "color": "#96601a"
+    }
+  ],
+  "unit": "位置数",
+  "full_records": [
+    {
+      "name": "mj_step",
+      "category": "top_level",
+      "relative_pc": "0x184d20",
+      "bytes": "1229",
+      "registered_03": "True",
+      "direct_calls": "23",
+      "indirect_calls": "3"
+    },
+    {
+      "name": "mj_step1",
+      "category": "split_phase_without_normal_time_advance",
+      "relative_pc": "0x1851f0",
+      "bytes": "735",
+      "registered_03": "True",
+      "direct_calls": "12",
+      "indirect_calls": "3"
+    },
+    {
+      "name": "mj_step2",
+      "category": "split_phase_integrator",
+      "relative_pc": "0x1854d0",
+      "bytes": "1756",
+      "registered_03": "True",
+      "direct_calls": "13",
+      "indirect_calls": "2"
+    },
+    {
+      "name": "mj_stepSkip",
+      "category": "alternate_step",
+      "relative_pc": "0x174b10",
+      "bytes": "501",
+      "registered_03": "True",
+      "direct_calls": "16",
+      "indirect_calls": "3"
+    },
+    {
+      "name": "mj_Euler",
+      "category": "Euler",
+      "relative_pc": "0x182c30",
+      "bytes": "7",
+      "registered_03": "True",
+      "direct_calls": "1",
+      "indirect_calls": "0"
+    },
+    {
+      "name": "mj_EulerSkip",
+      "category": "Euler_skip",
+      "relative_pc": "0x182020",
+      "bytes": "1220",
+      "registered_03": "True",
+      "direct_calls": "18",
+      "indirect_calls": "2"
+    },
+    {
+      "name": "mj_RungeKutta",
+      "category": "Runge_Kutta",
+      "relative_pc": "0x182c40",
+      "bytes": "4455",
+      "registered_03": "True",
+      "direct_calls": "38",
+      "indirect_calls": "4"
+    },
+    {
+      "name": "mj_implicit",
+      "category": "implicit",
+      "relative_pc": "0x184d10",
+      "bytes": "7",
+      "registered_03": "True",
+      "direct_calls": "1",
+      "indirect_calls": "0"
+    },
+    {
+      "name": "mj_implicitSkip",
+      "category": "implicit_skip",
+      "relative_pc": "0x1843f0",
+      "bytes": "2327",
+      "registered_03": "True",
+      "direct_calls": "28",
+      "indirect_calls": "3"
+    },
+    {
+      "name": "mj_advance",
+      "category": "state_and_clock_advancement",
+      "relative_pc": "0x1824f0",
+      "bytes": "1852",
+      "registered_03": "True",
+      "direct_calls": "12",
+      "indirect_calls": "2"
+    },
+    {
+      "name": "mj_makeRawData",
+      "category": "allocation",
+      "relative_pc": "0x1ae9d0",
+      "bytes": "11168",
+      "registered_03": "True",
+      "direct_calls": "123",
+      "indirect_calls": "106"
+    },
+    {
+      "name": "mj_deleteData",
+      "category": "release",
+      "relative_pc": "0x1b67d0",
+      "bytes": "474",
+      "registered_03": "True",
+      "direct_calls": "4",
+      "indirect_calls": "4"
+    },
+    {
+      "name": "mj_loadXML",
+      "category": "XML_loader",
+      "relative_pc": "0x313a50",
+      "bytes": "613",
+      "registered_03": "True",
+      "direct_calls": "3",
+      "indirect_calls": "2"
+    },
+    {
+      "name": "mj_compile",
+      "category": "compiler",
+      "relative_pc": "0x229670",
+      "bytes": "10",
+      "registered_03": "True",
+      "direct_calls": "0",
+      "indirect_calls": "0"
+    },
+    {
+      "name": "mj_loadModel",
+      "category": "MJB_loader",
+      "relative_pc": "0x3146e0",
+      "bytes": "469",
+      "registered_03": "True",
+      "direct_calls": "5",
+      "indirect_calls": "4"
+    },
+    {
+      "name": "mj_parseXML",
+      "category": "parser",
+      "relative_pc": "0x3148c0",
+      "bytes": "5",
+      "registered_03": "True",
+      "direct_calls": "0",
+      "indirect_calls": "0"
+    },
+    {
+      "name": "TryCompile_entry",
+      "category": "compiler_try",
+      "relative_pc": "0x2bc9d0",
+      "bytes": "81512",
+      "registered_03": "True",
+      "direct_calls": "126",
+      "indirect_calls": "18"
+    },
+    {
+      "name": "mj_integratePos",
+      "category": "position_vector_helper_no_clock_or_full_step",
+      "relative_pc": "0x1f48b0",
+      "bytes": "251",
+      "registered_03": "False",
+      "direct_calls": "1",
+      "indirect_calls": "0"
+    },
+    {
+      "name": "mj_parseXMLString",
+      "category": "string_parser",
+      "relative_pc": "0x3148d0",
+      "bytes": "39",
+      "registered_03": "False",
+      "direct_calls": "1",
+      "indirect_calls": "0"
+    },
+    {
+      "name": "mj_forwardSkip",
+      "category": "control_callback_dispatch",
+      "relative_pc": "0x183db0",
+      "bytes": "1600",
+      "registered_03": "False",
+      "direct_calls": "12",
+      "indirect_calls": "3"
+    },
+    {
+      "name": "mj_loadPluginLibrary",
+      "category": "dynamic_plugin_loading",
+      "relative_pc": "0x1bbd20",
+      "bytes": "10",
+      "registered_03": "False",
+      "direct_calls": "1",
+      "indirect_calls": "0"
+    },
+    {
+      "name": "mj_loadAllPluginLibraries",
+      "category": "dynamic_plugin_loading",
+      "relative_pc": "0x1bbd30",
+      "bytes": "1994",
+      "registered_03": "False",
+      "direct_calls": "17",
+      "indirect_calls": "1"
+    },
+    {
+      "name": "mj_initPlugin",
+      "category": "plugin_initialization",
+      "relative_pc": "0x1ae700",
+      "bytes": "719",
+      "registered_03": "False",
+      "direct_calls": "12",
+      "indirect_calls": "5"
+    },
+    {
+      "name": "mjcb_control",
+      "category": "callback_pointer_slot",
+      "relative_pc": "0x41b6b8",
+      "bytes": "8",
+      "registered_03": "False",
+      "direct_calls": "0",
+      "indirect_calls": "0"
+    },
+    {
+      "name": "mjcb_passive",
+      "category": "callback_pointer_slot",
+      "relative_pc": "0x41b6b0",
+      "bytes": "8",
+      "registered_03": "False",
+      "direct_calls": "0",
+      "indirect_calls": "0"
+    },
+    {
+      "name": "alloc_call",
+      "category": "inside_TryCompile",
+      "relative_pc": "0x2cf526",
+      "bytes": "",
+      "registered_03": "True",
+      "direct_calls": "",
+      "indirect_calls": ""
+    },
+    {
+      "name": "alloc_return",
+      "category": "inside_TryCompile",
+      "relative_pc": "0x2cf52b",
+      "bytes": "",
+      "registered_03": "True",
+      "direct_calls": "",
+      "indirect_calls": ""
+    },
+    {
+      "name": "step_call",
+      "category": "inside_TryCompile",
+      "relative_pc": "0x2cf55f",
+      "bytes": "",
+      "registered_03": "True",
+      "direct_calls": "",
+      "indirect_calls": ""
+    },
+    {
+      "name": "step_return",
+      "category": "inside_TryCompile",
+      "relative_pc": "0x2cf564",
+      "bytes": "",
+      "registered_03": "True",
+      "direct_calls": "",
+      "indirect_calls": ""
+    },
+    {
+      "name": "free_call",
+      "category": "inside_TryCompile",
+      "relative_pc": "0x2cf568",
+      "bytes": "",
+      "registered_03": "True",
+      "direct_calls": "",
+      "indirect_calls": ""
+    },
+    {
+      "name": "free_return",
+      "category": "inside_TryCompile",
+      "relative_pc": "0x2cf56d",
+      "bytes": "",
+      "registered_03": "True",
+      "direct_calls": "",
+      "indirect_calls": ""
+    }
+  ],
+  "static_inputs": [
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/libmujoco.so.3.2.3",
+      "sha256": "78f5455cbcbc2b4c1452f09a096aaa1d79893d63bbeb0bad93f610ddde19d264"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-PREBUILD-03_20261125T052512Z_20c997/counter_integration/sdk_zero_only/receipt.json",
+      "sha256": "c0b07bd8673bcafd8d436320ed35c17649e4791a8aa81eb728eb47f1c1772f3a"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-PREBUILD-03_20261125T052512Z_20c997/counter_integration/consumed_inputs.json",
+      "sha256": "57ff51a8a500a87a9167c388f513aa3e1b4a164cbde73b0c7be6711640162b64"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06B_20261124T045009Z_1f3921/native_discrete_model/upstream_3.2.3/src/engine/engine_forward.c",
+      "sha256": "3fd61739f1101588cdc8ffdd5a03e9776c31abe346c7298f81a9232cc01398a6"
+    }
+  ],
+  "dynamic_hits_03": [],
+  "current_dso_load": 0
+}

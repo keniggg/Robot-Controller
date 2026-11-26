@@ -1,0 +1,21 @@
+handeye:
+  mode: eye_on_hand
+  base_frame: base_link
+  parent_frame: tool0
+  camera_frame: camera_link
+  child_frame: camera_link
+  calibration_file: /home/zhuyupei/alicia_wa_full/.runtime/nov24_observe_return_replay.MSbCr67I/manual30_pair_candidate/handeye_30_candidate.yaml
+  translation_xyz:
+  - -0.0824734406519475
+  - 0.01111977241524379
+  - -0.1078823784832591
+  rotation_xyzw:
+  - -0.016004420450369646
+  - -0.7211597436803182
+  - -0.004466941684354438
+  - 0.6925695120729571
+  publish_static_tf: true
+  use_tf: true
+  tf_lookup_latest: true
+  allow_static_fallback: false
+  tf_timeout_sec: 0.2

@@ -1,0 +1,32 @@
+{
+  "figure": "F3_pair_distance",
+  "title": "Link8 approached the carton faster than its reference",
+  "script": {
+    "path": "source_snapshot/collision_figures.py",
+    "sha256": "59ea832a5bae4ee666e07174da073e7ac2732ef9817dc434342bc67e57fad22a"
+  },
+  "numeric": {
+    "path": "figures/numerical_sources/F3_pair_distance.csv",
+    "sha256": "5ee4b3a68d41b15d63446bd031d44d2b24e66b002cdaf415ac4f84ed47eb10bb"
+  },
+  "sources": [
+    {
+      "path": "collision_analysis/pair_distance_timeline.csv",
+      "sha256": "92168db8fdcf04b301565b62cbcca152f03ec741ca21fcca0ad3616765a62927"
+    },
+    {
+      "path": "collision_analysis/reference_native_minima.csv",
+      "sha256": "cbf126cd0ac85bfbf8bcdb6092db63b553f859e4359a2354fee8185acd0aa476"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "figures/thesis_png/F3_pair_distance.png",
+      "sha256": "e9943da78f213c006c7d00064920129ebe8ea399499da4cbf2435bae9f58641e"
+    },
+    {
+      "path": "figures/thesis_pdf/F3_pair_distance.pdf",
+      "sha256": "39f9ca3760bf05af3cfd90bc4808075c59ebaf348ea5be0411c815937c058b37"
+    }
+  ]
+}

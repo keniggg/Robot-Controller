@@ -1,0 +1,13 @@
+000000000000da10 T ng_bind_prepared
+000000000000cd20 T ng_budget
+000000000000d120 T ng_close
+0000000000010080 T ng_commit
+000000000000cfb0 T ng_diagnostics
+000000000000cca0 T ng_distances
+000000000000fbd0 T ng_environment
+000000000000cbf0 T ng_error
+000000000000cc00 T ng_read
+000000000000fb50 T ng_restore
+000000000000cf10 T ng_status
+000000000000ce80 T ng_stop
+000000000000cd30 T ng_times

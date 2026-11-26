@@ -1,0 +1,167 @@
+{
+  "status": "PARTIAL",
+  "archive_conditions": "verified conditional lower bound",
+  "source_same_q6_nominal_and_measured_historical_verified": true,
+  "method": "B",
+  "method_ref_sha256": "cd6873963546a6f20a8bc1ab1658e129e1de216ec6e506404a0891d24428c1fe",
+  "model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+  "model_bodies": [
+    {
+      "link": "Link7",
+      "joint": "left_finger",
+      "urdf_parent": "Grasp_base",
+      "unit_axis_joint": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "prismatic_terminal_urdf": true,
+      "prismatic_terminal_mjcf": true,
+      "active_mjcf_geometry": "Link7",
+      "fcl_mesh": "package://alicia_d_descriptions/meshes/Link7.STL",
+      "rotation_affected_world": false,
+      "local_origin_urdf": {
+        "xyz": "-0.0002 0.000502 0.131180183660255",
+        "rpy": "-1.5708 0 0"
+      }
+    },
+    {
+      "link": "Link8",
+      "joint": "right_finger",
+      "urdf_parent": "Grasp_base",
+      "unit_axis_joint": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "prismatic_terminal_urdf": true,
+      "prismatic_terminal_mjcf": true,
+      "active_mjcf_geometry": "Link8",
+      "fcl_mesh": "package://alicia_d_descriptions/meshes/Link8.STL",
+      "rotation_affected_world": false,
+      "local_origin_urdf": {
+        "xyz": "-0.0002 -0.000498 0.131180183660255",
+        "rpy": "1.5708 0 0"
+      }
+    }
+  ],
+  "world_objects_fixed_in_planning_scene": [
+    "carton_work_support",
+    "diagnostic_target",
+    "observed_support"
+  ],
+  "static_carton_assumption": "PlanningScene frozen transform; MuJoCo carton has a free joint, physical motion is outside this transfer",
+  "physical_source_state": {
+    "q8": [
+      -1.825812095499217,
+      0.3349661807422812,
+      -0.11920352649293574,
+      -0.010730818460017506,
+      -0.37276890309543714,
+      -0.006152439222218725,
+      -0.02499954624715729,
+      0.02500044422391421
+    ],
+    "step": 128,
+    "sim_t_s": 0.25600000000000017
+  },
+  "fixed_nominal_fingers_m": [
+    -0.025,
+    0.025
+  ],
+  "source_signed_offsets_um": [
+    0.45375284271273464,
+    0.4442239142088411
+  ],
+  "unit_axis_displacement_norm_bounds_um": [
+    0.4537528427127347,
+    0.44422391420884116
+  ],
+  "generic_two_moving_bodies_sum_um": 0.897976756921576,
+  "active_world_self_max_microns": [
+    0.4537528427127348,
+    0.4537528427127348
+  ],
+  "scope": "exact frozen delta / coordinatewise envelope only; no evidence that future route holds this finger bound",
+  "conditional_box_m": [
+    [
+      -4.537528427127347e-07,
+      4.537528427127347e-07
+    ],
+    [
+      -4.4422391420884116e-07,
+      4.4422391420884116e-07
+    ]
+  ],
+  "hypothetical_mechanical_only_max_deviation_mm": [
+    25.0,
+    25.0
+  ],
+  "mechanical_domain_world_bound_mm": -22.293830687796678,
+  "source_pairs": {
+    "world_active": 29,
+    "self_active": 16,
+    "self_original_exempt": 29,
+    "fixture_exempt": 1,
+    "world_world_not_requested": 3
+  },
+  "signed_box_transferred_full_path_mm": {
+    "world": 2.7057155593606104,
+    "self": 76.67179037440526,
+    "Link7_table": 4.8741819611138695,
+    "Link7_carton": 3.2549016437455087,
+    "Link8_table": 2.7057250882891144,
+    "Link8_carton": 3.246900585732228
+  },
+  "lowest_all_separate_sets_mm": 1.2725293602945602,
+  "nominal_full_trajectory_rows": 37617,
+  "inherited_prefix": 31681,
+  "inherited_suffix": 667,
+  "legs": [
+    {
+      "leg": 0,
+      "begin_index": 31681,
+      "end_index_inclusive": 33764,
+      "position_samples_including_shared_end": 2084,
+      "endpoint_derivatives": {
+        "velocity": 0,
+        "acceleration": 0
+      }
+    },
+    {
+      "leg": 1,
+      "begin_index": 33764,
+      "end_index_inclusive": 36950,
+      "position_samples_including_shared_end": 3187,
+      "endpoint_derivatives": {
+        "velocity": 0,
+        "acceleration": 0
+      }
+    }
+  ],
+  "signed_box_corners": 64,
+  "old_arm_empirical_n": 22835,
+  "original_per_leg_1ms_m": [
+    7.101642758445241e-05,
+    6.32467036600594e-05
+  ],
+  "old_numerical_reserve_m": 1e-08,
+  "coarse_positive_unresolved": 0,
+  "precision_target_unmet": 19200,
+  "previous_dynamic_source_finger_error_min_um": [
+    -1.8016591458447362,
+    -1.8026958187589148
+  ],
+  "previous_dynamic_source_finger_error_max_um": [
+    0.4917028634983389,
+    0.48218731384108704
+  ],
+  "previous_source_groups": 1,
+  "source_bound_encloses_previous_dynamic_samples": false,
+  "verified_full_method_B_dynamic_finger_samples": 0,
+  "full_joint_finger_path_certificate": false,
+  "proposed_static_fcl_plan": "finger_certificate/planned_native_queries.json",
+  "new_fcl_queries": 0,
+  "new_integration": 0,
+  "new_control_writes": 0
+}

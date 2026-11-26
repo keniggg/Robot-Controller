@@ -1,0 +1,15 @@
+{
+  "process_instance": "fb3b465c48f629a6de5f9ce33d07f4d5814e9099be2b575b20847371e17ffa31",
+  "model_object": "0x5597a3a04580",
+  "data_object": "0x5597a3a39500",
+  "state_before_sha256": "7a811f8a113bdc2e48ffb45d4c5c3efb1f4433ec09d5525347c81436190971ed",
+  "state_after_sha256": "7a811f8a113bdc2e48ffb45d4c5c3efb1f4433ec09d5525347c81436190971ed",
+  "model_sha256": "d552981ff54d2c32d0db776b0d26658778e6f424652b55d996681e5da097f645",
+  "state_size": 108,
+  "state_spec": 8191,
+  "time_before": 0.0,
+  "time_after": 0,
+  "private_ctrl_entries_written": 8,
+  "external_dispatched": 0,
+  "build_id": "SIM-VT-ROBUST-06K-REQUAL-01_20261125T065041Z_f96247"
+}

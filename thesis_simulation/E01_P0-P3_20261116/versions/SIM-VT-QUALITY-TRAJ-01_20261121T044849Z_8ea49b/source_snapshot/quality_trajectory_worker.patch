@@ -1,0 +1,135 @@
+--- APPEARANCE-01/research_observation_pilot.py
++++ QUALITY-TRAJ-01/research_observation_pilot.py
+@@ -22,8 +22,10 @@
+ DT = .002
+ PHASES = ('initial_observe', 'transition', 'motion', 'terminal_hold')
+ CAMERA = 'unknown_rgbd'
+-REFERENCE_SHA = 'a9ea47ddf345f25a30705c15283221d96a8434e398e85a6a27dc2e0324f3e99f'
+-NATIVE_ADMISSION_SHA = 'dec302dd5d780239ab9057d6c965253cc42e0f3db2b0327da66d0b30a43deed2'
++APPEARANCE_BASELINE_REFERENCE = 'a9ea47ddf345f25a30705c15283221d96a8434e398e85a6a27dc2e0324f3e99f'
++APPEARANCE_BASELINE_ADMISSION = 'dec302dd5d780239ab9057d6c965253cc42e0f3db2b0327da66d0b30a43deed2'
++MAX_PROTOCOL_STEPS = 9500
++TRAJECTORIES = ('N1','N2','N3')
+ APPEARANCE_REFERENCE = [0, 0, 0, 1]
+ PREFLIGHT_STATUSES = {'no_detection', 'qualified_anchor', 'accepted_mask_quality_failed'}
+ 
+@@ -50,7 +52,7 @@
+          admission['native_trajectory_duration_s'] > 0,
+          'OBS_NATIVE_ADMISSION_MISMATCH')
+     samples = trajectory['samples']
+-    need(5 <= len(samples) <= 5001 and admission['checked_reference_count'] == len(samples) and
++    need(5 <= len(samples) <= MAX_PROTOCOL_STEPS + 1 and admission['checked_reference_count'] == len(samples) and
+          trajectory['dt_s'] == DT and tuple(trajectory['joint_names']) == NAMES[:6] and
+          tuple(trajectory['fixed_finger_ctrl_m']) == (-.025, .025) and
+          trajectory['source_group_id'] == GROUP and trajectory['continuation_of'] == PARENT_RUN,
+@@ -96,7 +98,7 @@
+     need(transition in (motion_start-1, motion_start) and
+          b64_equal(np, pos[transition], source_arm) and
+          motion_start <= checkpoints['motion_mid'] <= motion_end and
+-         np.max(np.abs(pos[-1]-pos[transition])) > 1e-6,
++         np.max(np.abs(pos[motion_start:motion_end+1]-pos[transition])) > 1e-6,
+          'OBS_NATIVE_ACTUAL_START_OR_NONZERO_MOTION_MISMATCH')
+     full.flags.writeable = False
+     return samples, full, checkpoints
+@@ -197,21 +199,38 @@
+     root = cfg.parent.parent
+     out = Path(os.environ['SIMULATION_VALIDATION_OUTPUT']).resolve(strict=True)
+     phase_name = 'preflight' if opts.research_observation_pilot_check_only else 'physical'
+-    output_matches=(out.name=='preflight' if phase_name=='preflight' else
+-                    re.fullmatch(r'physical(?:_attempt_[0-9]{3})?',out.name) is not None)
+-    need(os.environ.get('INTEGRATED_SANDBOX')=='1' and cfg.parent==root/'configs' and
+-         out.parent==root/'raw' and output_matches, 'OBS_REQUIRES_ORIGINAL_ISOLATION_IN_NEW_VERSION')
++    scenario = cfg.stem
++    need(os.environ.get('INTEGRATED_SANDBOX')=='1' and phase_name=='physical' and
++         cfg.parent==root/'configs' and scenario in TRAJECTORIES and
++         out.parent==root/'runs' and out.name==scenario, 'OBS_REQUIRES_ORIGINAL_ISOLATION_IN_NEW_VERSION')
+     run_id = opts.observation_run_id
+     p = json.loads(cfg.read_bytes())
++    combined_protocol = root/'configs/experiment_protocol.json'
++    freeze = json.loads(combined_protocol.read_bytes())
++    registered = freeze['scenarios'][scenario]
++    need(freeze['status']=='FROZEN_BEFORE_ANY_NEW_TRACKER_OR_DETECTOR_OUTPUT' and
++         tuple(freeze['scenarios'])==TRAJECTORIES and registered['status']=='ADMITTED' and
++         registered['policy']['path']==cfg.relative_to(root).as_posix() and
++         registered['policy']['sha256']==sha256_file(cfg) and registered['run_id']==run_id and
++         p['rollout_id']==run_id and p['scenario']==scenario and
++         registered['source_snapshot_sha256']==PARENT_SNAPSHOT_SHA and
++         p['reference_trajectory']['sha256']==registered['reference_trajectory_sha256'] and
++         p['native_admission']['sha256']==registered['native_admission_sha256'] and
++         p['reference_trajectory']['sha256']!=APPEARANCE_BASELINE_REFERENCE and
++         p['native_admission']['sha256']!=APPEARANCE_BASELINE_ADMISSION and
++         p['delivery_gap']['end_source_step_exclusive']-p['delivery_gap']['start_source_step']==500,
++         'QUALITY_TRAJ_PROTOCOL_OR_SCENARIO_IDENTITY_MISMATCH')
+     need(p['kind'] == 'source1562_noncontact_observation_pilot' and p['source_step'] == STEP and
+          p['initial_simulation_time_s'] == START_TIME and p['source_group_id'] == GROUP and
+          p['continuation_of'] == PARENT_RUN and p['hardware_connected'] is False and
+          p['trial_count_max'] == 1 and p['target_continuation'] == SUPPORT and
+          p['camera_name']==CAMERA and not p['production_motion_authority'] and
+-         p['protocol']=='APPEARANCE_01_SAME_PROCESS' and p['reference_trajectory']['sha256']==REFERENCE_SHA,
++         p['protocol']=='QUALITY_TRAJ_01_SAME_PROCESS',
+          'OBS_POLICY_SCOPE')
+     budget = p['budget']
+-    need(budget['dt_s']==DT and budget['max_steps']==859 and
++    need(budget['dt_s']==DT and 0 < budget['max_steps'] <= MAX_PROTOCOL_STEPS and
++         budget['max_steps']==registered['expected_steps'] and
++         budget['wall_limit_s']==registered['wall_limit_s'] and
+          math.isfinite(budget['wall_limit_s']) and budget['wall_limit_s'] > 0,
+          'OBS_BUDGET_INVALID')
+     bootstrap_receipt=None
+@@ -259,8 +278,13 @@
+     appearance_sha = p['appearance_config']['sha256']
+     appearance_gate = read(p['appearance_admission'])
+     renderer_sha = json.loads(vcfg.read_bytes())['dependencies']['renderer']['sha256']
+-    need(p['native_admission']['sha256'] == NATIVE_ADMISSION_SHA and
+-         appearance['scope'] == 'renderer_only' and appearance['geom_name'] == 'carton_work_support_geom' and
++    for proof in p['native_artifacts']:
++        locked(proof)
++    need(admission['scenario']==scenario and admission['checked_reference_count']==budget['max_steps']+1 and
++         admission['reference_sha256']==p['reference_trajectory']['sha256'] and
++         admission['physics_steps']==0 and read(p['native_isolation'])['passed'] is True,
++         'QUALITY_TRAJ_WRONG_NATIVE_RECEIPT')
++    need(appearance['scope'] == 'renderer_only' and appearance['geom_name'] == 'carton_work_support_geom' and
+          appearance['model_sha256'] == COLLISION_MODEL and appearance['renderer_sha256'] == renderer_sha and
+          appearance['rgba'] == APPEARANCE_REFERENCE,
+          'APPEARANCE_REFERENCE_CONTRACT')
+@@ -268,7 +292,7 @@
+          appearance_gate['state_id'] == 'D0' and appearance_gate['rgba'] == APPEARANCE_REFERENCE and
+          appearance_gate['qualified_anchor'] is True and appearance_gate['baseline_reproduced'] is True and
+          appearance_gate['matrix_complete'] is True and appearance_gate['source_sha256'] == PARENT_SNAPSHOT_SHA and
+-         appearance_gate['model_sha256'] == COLLISION_MODEL and appearance_gate['reference_sha256'] == REFERENCE_SHA and
++         appearance_gate['model_sha256'] == COLLISION_MODEL and appearance_gate['reference_sha256'] == APPEARANCE_BASELINE_REFERENCE and
+          appearance_gate['appearance_config_sha256'] == appearance_sha,
+          'APPEARANCE_STATIC_D0_GATE_NOT_MET')
+     need(p['model']['sha256'] == COLLISION_MODEL and p['source_snapshot']['sha256'] == PARENT_SNAPSHOT_SHA and
+@@ -532,7 +556,11 @@
+         source_snapshot=p['source_snapshot'],native_admission=p['native_admission'],reference_trajectory=p['reference_trajectory'],
+         initial_actual_snapshot=reference(start_snapshot),recovered_full_state_bit_exact=True,
+         appearance_config=p['appearance_config'],static_d0_appearance_admission=p['appearance_admission'],
+-        first_formal_anchor_gates_execution_only=True,
++        first_formal_anchor_gates_execution_only=True, scenario=scenario, rollout_id=run_id,
++        trajectory_family_id=p['trajectory_family_id'], initialization_group_id=p['initialization_group_id'],
++        parent_snapshot_id=p['parent_snapshot_id'], physical_source_group_id=p['physical_source_group_id'],
++        object_instance_id=p['object_instance_id'], observation_branch_id='nominal_online',
++        quality_trajectory_protocol=reference(combined_protocol), replay_delivery_gap=p['delivery_gap'],
+         restore_verification=reference(out/'restore_verification.json'),actuator_command_owner='original a_physics_worker backend',
+         ref0_bit_exact=True,fixed_finger_ctrl_m=crop(source_ctrl[-2:]),visual_preview=reference(preview),
+         normal_trajectory_planner_invocations_inside_worker=0,hardware_connected=False,production_motion_authority=False)
+--- APPEARANCE-01/bootstrap_quality_trajectory.py
++++ QUALITY-TRAJ-01/bootstrap_quality_trajectory.py
+@@ -56,14 +56,14 @@
+     require(os.environ.get('INTEGRATED_SANDBOX') == '1', 'BOOTSTRAP_REQUIRES_ORIGINAL_ISOLATION')
+     output = Path(os.environ['SIMULATION_VALIDATION_OUTPUT']).resolve(strict=True)
+     root = policy_path.parent.parent
+-    require(output.parent == root / 'raw', 'BOOTSTRAP_OUTPUT_OUTSIDE_VERSION')
++    require(output.parent == root / 'runs' and output.name == policy_path.stem, 'BOOTSTRAP_OUTPUT_OUTSIDE_VERSION')
+     worker_dispatched = False
+     try:
+         preloaded = sorted(key for key in sys.modules if key in EXPECTED or
+                            key == 'simulation_validation.a_physics_worker')
+         require(not preloaded, 'BOOTSTRAP_PROCESS_ALREADY_HAS_NUMERICAL_OR_WORKER_MODULES:' + str(preloaded))
+         policy = load(policy_path)
+-        require(policy['protocol'] == 'APPEARANCE_01_SAME_PROCESS', 'BOOTSTRAP_WRONG_PROTOCOL')
++        require(policy['protocol'] == 'QUALITY_TRAJ_01_SAME_PROCESS', 'BOOTSTRAP_WRONG_PROTOCOL')
+         config_path = locked(root, policy['vision_config'])
+         cfg = load(config_path)
+         for name in ('weights', 'numpy_init', 'opencv_init', 'torch_init', 'ultralytics_init'):

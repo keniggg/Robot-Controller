@@ -1,0 +1,34 @@
+{
+  "archives": [
+    {
+      "scope": "complete",
+      "file": "Windows_手动交接_SIM-VT-ROBUST-05_20261123T073404Z_744712.zip",
+      "bytes": 161815283,
+      "sha256": "562ac1210e1f798f031656c5782c7c22201d4ed424f6e74cd45896c21393110a",
+      "payload_files": 475,
+      "archive_members": 476,
+      "unique_extraction": true,
+      "exact_extracted_paths": true,
+      "all_payload_sha256_equal_to_local": true,
+      "internal_manifest_bytes_verified": true,
+      "crc_errors": 0,
+      "below_5000000_bytes": false
+    },
+    {
+      "scope": "review",
+      "file": "CHAT_REVIEW_SIM-VT-ROBUST-05_20261123T073404Z_744712.zip",
+      "bytes": 1443289,
+      "sha256": "14f1933bceab1fdd0997c2bc6284cff82ac7da99fc35fa5329fbdcec30e0e4bb",
+      "payload_files": 104,
+      "archive_members": 105,
+      "unique_extraction": true,
+      "exact_extracted_paths": true,
+      "all_payload_sha256_equal_to_local": true,
+      "internal_manifest_bytes_verified": true,
+      "crc_errors": 0,
+      "below_5000000_bytes": true
+    }
+  ],
+  "status": "PASS",
+  "same_directory_sha256_list": "HANDOFF_SHA256SUMS"
+}

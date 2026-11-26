@@ -1,0 +1,16 @@
+{
+  "source_group_id": "SIM-VT-CARTON-BIND-01_pilot_stationary_01",
+  "rounds": 1,
+  "simulation_seconds": 4.0,
+  "dt_seconds": 0.002,
+  "maximum_steps": 2000,
+  "wall_seconds": 45,
+  "physical_progress_watchdog_seconds": 5,
+  "source_budget": "SIM-REUSE-01 uses 45s wall, worker stability uses minimum 4 simulated seconds",
+  "stage": "stationary original gravity/servo observation",
+  "reference_motion": false,
+  "record_sensor_stream": true,
+  "original_diagnostic_camera_hz": 5,
+  "allowed_new_dynamic_trials": 1,
+  "automatic_retry": false
+}

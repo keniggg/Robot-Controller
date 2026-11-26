@@ -1,0 +1,62 @@
+[
+  {
+    "id": "F01",
+    "title": "静态参考补偿与局部碰撞几何",
+    "files": {
+      "figures/plot.py": "a2716a7cd290c7df0a18dcb0f52d045ae832a97b1d724031568b3328fd384d2f",
+      "figures/numerical_sources/F01.json": "59b7d176e525cc056d86f0e9c634ecd1efa2981a1a472ef9153b471f7e767b26",
+      "figures/thesis_png/F01.png": "455b0d44520e88555a05908f845424891956baed6e99a7891122dd1ffaafacdc",
+      "figures/thesis_pdf/F01.pdf": "43bfc0b6951a90d2ca4c7f99ff4517de4287a82d240e55d4269366111d026ab8"
+    }
+  },
+  {
+    "id": "F02",
+    "title": "所有冻结位置在有限窗口内的最小关节余量",
+    "files": {
+      "figures/plot.py": "a2716a7cd290c7df0a18dcb0f52d045ae832a97b1d724031568b3328fd384d2f",
+      "figures/numerical_sources/F02.json": "efde795bb6b736266ed279e9a3112e93aec80f773ef33ee1a8c05cc11ff73d15",
+      "figures/thesis_png/F02.png": "dd747a58ed36374f905d0abc203da34696e0b9c3c62a8a87b8645f3b09a9eeff",
+      "figures/thesis_pdf/F02.pdf": "91f3cc924f02ff2de943ea38363d4c93f54ee2f822e7f69d25016de36d8086b8"
+    }
+  },
+  {
+    "id": "F03",
+    "title": "参考冻结后 0.492 s 的八轴速度",
+    "files": {
+      "figures/plot.py": "a2716a7cd290c7df0a18dcb0f52d045ae832a97b1d724031568b3328fd384d2f",
+      "figures/numerical_sources/F03.json": "58e7f2f0a488554b7e8c07a7601c96759403bde3e346379e30ad24b16c76dfe4",
+      "figures/thesis_png/F03.png": "e28db3267d25f21aeb36a36bf95637a1118451dac90cb12cce2f7e606083ddc1",
+      "figures/thesis_pdf/F03.pdf": "2b642cbaa53bf04b6f661686fa33c974ac14129231aba7bab148f58ecfe9ecca"
+    }
+  },
+  {
+    "id": "F04",
+    "title": "第一阶段三个物理来源的接触期共观测",
+    "files": {
+      "figures/plot.py": "a2716a7cd290c7df0a18dcb0f52d045ae832a97b1d724031568b3328fd384d2f",
+      "figures/numerical_sources/F04.json": "454a930c78b22477957be2cc151c88568d7e5173dc6d75fe7b2c5172fe354dc4",
+      "figures/thesis_png/F04.png": "370e959e2f69a14df1ca972cd48026a257c80043284aa486031a673cc16b8ce9",
+      "figures/thesis_pdf/F04.pdf": "5492268ab92cb69ec21c080d104084d6030f954233de2e579d62dbbdfe2709df"
+    }
+  },
+  {
+    "id": "F05",
+    "title": "终端椭球的充分判据与实际后继",
+    "files": {
+      "figures/thesis_png/F05.png": "149154d220d0f3c43c4fc7fb3f541874ab7674e1b769e24477bd9340107b32b1",
+      "figures/thesis_pdf/F05.pdf": "b49b6813e11e2e822c198e89c749233c9da0a9bc7280a798f55b6c1e353e8194",
+      "figures/numerical_sources/F05.json": "2423ddd0cfa5df49981bb82584237853afb686c60286a407cc4b8bf9e4a9200b",
+      "figures/terminal_figure.py": "e48f22610a3745d1458e707069eefe53a9d9130236f8b136df05edda20c0ac36"
+    }
+  },
+  {
+    "id": "F06",
+    "title": "逐前缀有限能量与入集时间",
+    "files": {
+      "figures/energy_entry_figure.py": "64aab2d20867cbfa1dbca53de0a21e29c798d23b660b5ce57eb93455a902c5ad",
+      "figures/thesis_png/F06.png": "ddcdfb6c6fd5d9603f6532fb2527aa46309897c6bcc26d2b0221cdc09ace55c4",
+      "figures/thesis_pdf/F06.pdf": "e82075ec3a991b90eb7b72dce70fec46939ce5e7ecb21cb69f0516fbd2fa70eb",
+      "figures/numerical_sources/F06.json": "886aaa23764bd07a5310357f3e40dfba930ed617c695a831b7153d686aaf2eff"
+    }
+  }
+]

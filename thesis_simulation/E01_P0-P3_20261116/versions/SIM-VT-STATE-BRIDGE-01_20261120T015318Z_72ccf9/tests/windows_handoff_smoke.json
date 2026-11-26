@@ -1,0 +1,11 @@
+{
+  "file": "Windows_手动交接_example.zip",
+  "bytes": 3881,
+  "sha256": "4b893e444dc6668719c66b45ce2251ab7b73008959774012ecabd7481724c3a7",
+  "verified_member_count_including_manifest": 3,
+  "verified_payload_files": 2,
+  "manifest_file": "文件清单.csv",
+  "manifest_sha256": "3198b9b7eb241406fec94a849f80229efb3989847486f79e9bc2d2f17ad40e36",
+  "payload_bytes": 9276,
+  "source_readback_verified": true
+}

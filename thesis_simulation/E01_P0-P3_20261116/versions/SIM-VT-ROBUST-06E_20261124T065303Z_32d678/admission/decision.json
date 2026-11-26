@@ -1,0 +1,66 @@
+{
+  "status": "BLOCKED",
+  "first_integration_application": "NOT_ISSUED",
+  "allow_application": false,
+  "allow_execution": false,
+  "first_integration_budget_steps": 0,
+  "next_nonzero_J1_amplitude": null,
+  "permitted_native_steps": 0,
+  "physical_trials": 0,
+  "motion_dispatches": 0,
+  "pending": {
+    "D": "原生离散更新",
+    "E": "终端全域非线性不变性",
+    "F": "停止可达集",
+    "G": "完整前缀",
+    "H": "参考在途时序",
+    "I": "原生边界在途组合"
+  },
+  "counts": {
+    "PASS": 9,
+    "PARTIAL": 5,
+    "BLOCKED": 1
+  },
+  "source_binding": [
+    {
+      "path": "admission/matrix.csv",
+      "sha256": "bafc0a9d025b7461ff0d222bfb4a3db39603a36e500de034d4e409d412530ac4"
+    },
+    {
+      "path": "admission/historical_J_K_N.csv",
+      "sha256": "d8d86d5a4d670d62f460a74a72f9e24fd10407df19e02dd9ed883b9794103647"
+    },
+    {
+      "path": "tests/combined_faults.csv",
+      "sha256": "b36e61a3763c44debef16c36effb7dba51684ebcb9ce5acf632c90ada168cea7"
+    },
+    {
+      "path": "nonlinear_invariance/native_inclusion.json",
+      "sha256": "1f34893245f0bab0f3ac17514cfc6e1bb6edbee6f7a195c54777b540b0fa0aa2"
+    },
+    {
+      "path": "prefix_final_audit/final_coverage.json",
+      "sha256": "adbdce76a92fcdb8b0edd145566950b7393cf50512e5ba7a9e9639d8f419e8a7"
+    },
+    {
+      "path": "bench_single_axis/preflight_receipt.json",
+      "sha256": "5f4ac62017b0049caa1c35d9bd322c07844138b2c9d64b698f47f3615205c865"
+    },
+    {
+      "path": "wallclock_watchdog/receipt.json",
+      "sha256": "7f4e23658808892af00da2362c59402b81d38931c8387c79ae47d504c359eb3f"
+    }
+  ],
+  "software_fault_categories": {
+    "passed": 25,
+    "total": 25,
+    "historical_06D_reused": 20,
+    "source": {
+      "path": "../SIM-VT-ROBUST-06D_20261124T054956Z_b5ca3c/tests/20项回归覆盖.csv",
+      "sha256": "b3a906041969b0f569cf1c398b4d505f18424f049ee494861d773b513aa93b70"
+    }
+  },
+  "operating_system_worst_latency_s": null,
+  "formal_M0_M6": "HOLD",
+  "minimal_proof": "Bound a full native 2ms update on the one remaining joint 24-dimensional cell, including finite Newton, float rounding and warmstart; recompute prefix binding from that proof; independently request any future run."
+}

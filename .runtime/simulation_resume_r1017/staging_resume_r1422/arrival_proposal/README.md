@@ -1,0 +1,19 @@
+# 补视到位诊断与精确输入观察候选
+
+仅为独立准备稿。当前正式源码、SV运行接线和source1403均未修改；未运行本观察器的测试、服务、物理或写SSD。Root已另行验证诊断子稿20项通过；该事实的最终来源以root的1427/1428回执为准，不由本文件制造。
+
+`diagnostic_subdraft/`是普通共用源码的两行诊断候选。真实定义在arrival_dense_identity.py，None proposal仍拒绝，仅码改为HOMOGRAPHY_PROPOSAL_UNAVAILABLE；真实错source/digest继续原码。20项配对构造测试、原recorded missing预期修改、全消费者审计和精确SHA均在该子目录。它不改变接受条件，也不能证明case07的图像身份错误已修复。消费者审计确认唯一特殊code路由只比较SAME_STATION_COMPLETE_OUTLINE_MISMATCH，旧/新None均同一路径。
+
+`arrival_input_capture.py`是未接线的默认关闭SV观察器。调用`install(original_perception_module, bound_output, enabled=True)`要求私有kernel网络namespace和真实SIMULATION_VALIDATION_OUTPUT子目录。安装必须在原节点实例构造前，关闭必须在原callback线程停止后。默认关闭返回None，不接触module/output。
+
+它以真实`_process_observation_measurement(self, source)`为线程内上下文，只记录post-arrival requalifying的实际源；观察实际Confirmation.observe及confirmation/fragment两个matcher alias。RGB-D原ROS字节、真正用于算法的decoded RGB/metric depth/K/T、Segmentation/Candidate、当前mask、原冻结reference和真实原函数返回分别保存。反馈、TF只观察原函数本次调用的真实返回，不额外查询；`RgbdIngressTiming.pair`只复制原调用已经生成的回执，绝不在处理时重建一个伪造的callback时刻。appearance的features只读取原算法自己已创建的lazy缓存，绝不额外调用features。实际lazy cache未创建时明确not_invoked。
+
+原request callback字节与真实host进入/返回时间会记录。若后续接线，在现有perception_process publisher已经完成原消息serialize的位置调用`observer.observe_publication(topic, raw, description)`，即可保存原ACK字节；当前没有此接线，不能宣称已有ACK录制。原measurement分支在`process()`调用`_begin_frame_timing`之前运行，不能复用后者伪称arrival处理计时。观察器定义于SV模块，TaskClock选中prefix只针对原生产模块；保存并核验builtin time.perf_counter_ns计时，不使用原模块替换后的source clock。
+
+限制为2个lease、96个实际处理源、每帧64个appearance调用、2048条记录、8项/64MiB待写队列、单条数组32MiB、512MiB实际落盘总量。writer使用NPY内容SHA去重，不重复写同源/reference数组；每次复用仍SHA核验，首次保存逐数组读回核对。每条metadata以SHA引用这些无损数组。复制/队列/写盘耗时单独计入host指标；任何溢出、丢回执、无法编码、复制/IO/关闭错误均将dataset置incomplete，不能覆盖原结果或原异常，不能新增运动许可。副作用耗时仍可能耗用原真实预算；不能凭透明参数/调用契约声称实际调度完全不受影响。
+
+本最小版记录common measured-face实际reference digest/source binding，但不保存该派生对象全部内部证据，明确`complete_common_measured_face_replay_supported=false`。因此即使数组记录complete，也不能称全common-face分支逐步重演。未获得的历史23组RGB/depth/mask不会由本候选补出；新采集只属于新仿真源。
+
+`test_arrival_input_capture.py`预计12项明确Mock边界的契约检查：默认关闭、显式bool、原返回对象与调用次数/输入不变、同异常对象、两个alias恢复、lazy features不调用、原pair时间不重建、缺pair不伪造、frame overflow仍原调用、copy错误、writer错误、无损数组复用及request/ACK观察tap。当前仅AST/compile通过，尚未执行pytest。原算法/几何/物理通过不能由这些Mock检查推断。CAPTURE_PLAN.json和PREPARATION.json绑定精确当前源SHA和作用域。
+
+接线候选只能在另一轮独立单因素诊断实验中启用。本轮root的primaryI/O优化物理对照不启用观察器或诊断分类候选。

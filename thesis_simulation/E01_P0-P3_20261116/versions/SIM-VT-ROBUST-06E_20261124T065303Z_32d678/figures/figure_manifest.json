@@ -1,0 +1,262 @@
+[
+  {
+    "figure": "F01",
+    "title": "终端集合的冻结时覆盖与持续入集时间",
+    "files": {
+      "figures/numerical_sources/F01.json": "e4d48527699e3fab01efc897586d1c82d8024d48474c100949edab47dc70800e",
+      "figures/thesis_png/F01.png": "c3cffcdd8e98b60cd78bcdcac96dfbd07aea0d3e3507d3173fd02e5430e0d15c",
+      "figures/thesis_pdf/F01.pdf": "04dfd355ff11955e858f3a9ab28554af96b404d5925f48d40779937f3ed6dae0",
+      "figures/plot_technical.py": "213cb458f5264887ba5d8f1d5bc01938ee1f278bfd8c4a5a541a022d7ff6bb56",
+      "figures/collect_technical.py": "fc36c89ada1c1c8d018402390b84134eddf8f8cf061a685f9985b60aaceaabfe",
+      "figures/collect_terminal.py": "e498c14d8f7e553573d912437fbf8c2cb9c11b566f8055850df8f859e9085b72"
+    },
+    "source_bindings": [
+      {
+        "path": "terminal_candidates/terminal_candidate_comparison.csv",
+        "sha256": "98d04a3da089a038c06d73e983c7f2779fe8225b78b080ab86000af8b3cf1e34"
+      },
+      {
+        "path": "terminal_candidates/membership_summary.csv",
+        "sha256": "8ad44edbd68a6052a95d862d5e6ce2525b0ed038d5b170d169d9b0e87bef9390"
+      },
+      {
+        "path": "terminal_candidates/terminal_candidate_certificates/A_linear.json",
+        "sha256": "00b388654b7bfec5baaddbad5dcb0ca88c459ec4136a0a0b82fe2bfaa7f30559"
+      },
+      {
+        "path": "terminal_candidates/terminal_candidate_certificates/B_linear.json",
+        "sha256": "981e97db1a10b3f71f651ecdc2eca5912933e86ee9465299b0b63669484d4a1b"
+      },
+      {
+        "path": "terminal_candidates/terminal_candidate_certificates/C_linear.json",
+        "sha256": "43d9c0c0a82fa5d509e070cc2bf09c1ac37d7b736186f82d8dff09577a7b558d"
+      },
+      {
+        "path": "terminal_candidates/terminal_candidate_certificates/D_linear.json",
+        "sha256": "60bcca3e4de6d3891c625e4421da20f49389f316eb334afbe230289df9695eb0"
+      },
+      {
+        "path": "terminal_candidates/A_R32_finite.json",
+        "sha256": "4e1b231072fa34a899231f03f1910303bf3a06a91438d0c767946afb7df0bd3e"
+      }
+    ],
+    "render_command": "python3 -B figures/plot_technical.py F01"
+  },
+  {
+    "figure": "F02",
+    "title": "八个双指共模区间的细分记录",
+    "files": {
+      "figures/numerical_sources/F02.json": "6d07fbf0826258e5fdca0d8134bcc91cf6b1bc26b8d60ba757ef9463b9b6a7f2",
+      "figures/thesis_png/F02.png": "59222bb651e46ea1a6e94f9ce6ea53d9fbfc675ac34cfc72244afd51a07a840d",
+      "figures/thesis_pdf/F02.pdf": "1c378d923b0ebbd964eec19ecd9f93cc4fc42b34abc60d040f432a94123f338c",
+      "figures/plot_technical.py": "213cb458f5264887ba5d8f1d5bc01938ee1f278bfd8c4a5a541a022d7ff6bb56",
+      "figures/collect_technical.py": "fc36c89ada1c1c8d018402390b84134eddf8f8cf061a685f9985b60aaceaabfe",
+      "figures/collect_terminal.py": "e498c14d8f7e553573d912437fbf8c2cb9c11b566f8055850df8f859e9085b72"
+    },
+    "source_bindings": [
+      {
+        "path": "interval_branch_bound/cells.csv",
+        "sha256": "15955195c49fe67f5a6386c94821719e2c2b2e4ba295549f33ed8a68830f21ac"
+      },
+      {
+        "path": "terminal_candidates/unresolved_8_strips.csv",
+        "sha256": "cd5b59e09f13dc79235fbc475ed7e33661198bad73ac401389129cf75428d758"
+      }
+    ],
+    "render_command": "python3 -B figures/plot_technical.py F02"
+  },
+  {
+    "figure": "F03",
+    "title": "条件余项上界与原生整步余项的可核验性",
+    "files": {
+      "figures/numerical_sources/F03.json": "b9e8863d590753180df34284f84c7b63faea5b5964f9ad219a583fd878cc4282",
+      "figures/thesis_png/F03.png": "2c1334f0d9d1ceb4ecfeaebbc7e0cac61e41a7e33538980bae320302b383295c",
+      "figures/thesis_pdf/F03.pdf": "5de9a092c2b0301b1dbf267eb9e406bb1cbe2f2071506f650bafbc4e07efc1f4",
+      "figures/plot_technical.py": "213cb458f5264887ba5d8f1d5bc01938ee1f278bfd8c4a5a541a022d7ff6bb56",
+      "figures/collect_technical.py": "fc36c89ada1c1c8d018402390b84134eddf8f8cf061a685f9985b60aaceaabfe",
+      "figures/collect_terminal.py": "e498c14d8f7e553573d912437fbf8c2cb9c11b566f8055850df8f859e9085b72"
+    },
+    "source_bindings": [
+      {
+        "path": "interval_branch_bound/cells.csv",
+        "sha256": "15955195c49fe67f5a6386c94821719e2c2b2e4ba295549f33ed8a68830f21ac"
+      },
+      {
+        "path": "interval_branch_bound/protocol.json",
+        "sha256": "9c03826a28b1d44108c9c808e173a4c89dabdcef4e96e518a6970766fc5a2a67"
+      }
+    ],
+    "render_command": "python3 -B figures/plot_technical.py F03"
+  },
+  {
+    "figure": "F04",
+    "title": "247 个停止前缀进入终端候选的时间",
+    "files": {
+      "figures/numerical_sources/F04.json": "cdf7cb49533770c56a1b8b60b9bc22c3c77c1323dc19bd129efe77f2dd1c6db7",
+      "figures/thesis_png/F04.png": "ada0f04106e5578e42c84358a86ee7684e68c3f2aa2e446152c74314cd6c1ebe",
+      "figures/thesis_pdf/F04.pdf": "5ccbe80c47c5c0453788ffbc3512f08f56c3e4a2ca2368872068f1acfa791863",
+      "figures/plot_technical.py": "213cb458f5264887ba5d8f1d5bc01938ee1f278bfd8c4a5a541a022d7ff6bb56",
+      "figures/collect_technical.py": "fc36c89ada1c1c8d018402390b84134eddf8f8cf061a685f9985b60aaceaabfe"
+    },
+    "source_bindings": [
+      {
+        "path": "prefix_final_audit/247_prefixes.csv",
+        "sha256": "50534384375179070b3e67769eb6a95f0188eb41a77d8deaf07827854ec32492"
+      },
+      {
+        "path": "prefix_final_audit/final_coverage.json",
+        "sha256": "adbdce76a92fcdb8b0edd145566950b7393cf50512e5ba7a9e9639d8f419e8a7"
+      }
+    ],
+    "render_command": "python3 -B figures/plot_technical.py F04"
+  },
+  {
+    "figure": "F05",
+    "title": "493 条时序分支的八路停稳诊断",
+    "files": {
+      "figures/numerical_sources/F05.json": "e67ba5636fb8466a3ffefcafcd9a3ff439ffbbc9a3d0f78dfc29611878efda67",
+      "figures/thesis_png/F05.png": "e876e63526d67446d01a7ad291faeb3a9a933a9ee5da3e24c165b195a69825e3",
+      "figures/thesis_pdf/F05.pdf": "ede9e6898a9f43f53f1772ffcfad0e108ac26b0d7e38d856ead215ab711a9864",
+      "figures/plot_technical.py": "213cb458f5264887ba5d8f1d5bc01938ee1f278bfd8c4a5a541a022d7ff6bb56",
+      "figures/collect_technical.py": "fc36c89ada1c1c8d018402390b84134eddf8f8cf061a685f9985b60aaceaabfe"
+    },
+    "source_bindings": [
+      {
+        "path": "prefix_final_audit/493_branches.csv",
+        "sha256": "46ce3e17a6411c712115217734e51d160e535655f71af8e4778c414c54b29c6c"
+      },
+      {
+        "path": "prefix_final_audit/final_coverage.json",
+        "sha256": "adbdce76a92fcdb8b0edd145566950b7393cf50512e5ba7a9e9639d8f419e8a7"
+      }
+    ],
+    "render_command": "python3 -B figures/plot_technical.py F05"
+  },
+  {
+    "figure": "F06",
+    "title": "986 个在途子情况的有限覆盖与完整性",
+    "files": {
+      "figures/numerical_sources/F06.json": "5e65a8a5fb9f339b0f2162d7faafde90cafd73d6a5be7179bde41defcef8d792",
+      "figures/thesis_png/F06.png": "0e6fe7c70a35d87eb747d675525106f53e50a974de645a219c4fbd9458dc9962",
+      "figures/thesis_pdf/F06.pdf": "b5add1ef6e637f947e53be7a1395eff33cda23abf98e4bc4dac6659aa4885343",
+      "figures/plot_technical.py": "213cb458f5264887ba5d8f1d5bc01938ee1f278bfd8c4a5a541a022d7ff6bb56",
+      "figures/collect_technical.py": "fc36c89ada1c1c8d018402390b84134eddf8f8cf061a685f9985b60aaceaabfe"
+    },
+    "source_bindings": [
+      {
+        "path": "prefix_final_audit/986_subcases.csv",
+        "sha256": "8365c61a1cae09d5fbdd0f7b7e28c474c6378128ebd60784272a8ad3852a79c1"
+      },
+      {
+        "path": "prefix_final_audit/final_coverage.json",
+        "sha256": "adbdce76a92fcdb8b0edd145566950b7393cf50512e5ba7a9e9639d8f419e8a7"
+      }
+    ],
+    "render_command": "python3 -B figures/plot_technical.py F06"
+  },
+  {
+    "figure": "F07",
+    "title": "软件 STOP 发布到冻结及落盘确认的墙钟分布",
+    "files": {
+      "figures/numerical_sources/F07.json": "c291226a4aa20995549e63badd10dfc0ed1df825c29e849bad0d11c6bf08b040",
+      "figures/thesis_png/F07.png": "46df3d51d02328ba063745b11fc1ae0f37a70317f813ed3e2ea7eb54af4383b7",
+      "figures/thesis_pdf/F07.pdf": "29121ec5250ae3e1fb35b203afd8eb3fc6f73032d337c85e559b348104dcfdab",
+      "figures/plot_technical.py": "213cb458f5264887ba5d8f1d5bc01938ee1f278bfd8c4a5a541a022d7ff6bb56",
+      "figures/collect_technical.py": "fc36c89ada1c1c8d018402390b84134eddf8f8cf061a685f9985b60aaceaabfe",
+      "figures/collect_terminal.py": "e498c14d8f7e553573d912437fbf8c2cb9c11b566f8055850df8f859e9085b72"
+    },
+    "source_bindings": [
+      {
+        "path": "wallclock_watchdog/historical_latency.csv",
+        "sha256": "2e9e8e47815e00e4abcc015b58d253e0d5cafc8dc75cb6810e8d20e70cb2f31a"
+      },
+      {
+        "path": "wallclock_watchdog/latency_summary.json",
+        "sha256": "56c01646a1a16d9e44c057dc50a49b1097524d7df93334caa41c2715fa16dfc9"
+      },
+      {
+        "path": "wallclock_watchdog/sessions/41bd54ce6e9645f391191a040f582404.result",
+        "sha256": "996ba214e3e07ccda8d8396985cca534fb002c0dd635d7c06ed37e95f39fe250"
+      },
+      {
+        "path": "wallclock_watchdog/sessions/6e9c6c0f8c23430cbe9ba6048f7432a8.result",
+        "sha256": "3f45b163994043873591c8eaadbe192191dcff959522904058e8be8cc08678b5"
+      },
+      {
+        "path": "wallclock_watchdog/sessions/bee147ca9ba44ce9949aab9ebe27ff93.result",
+        "sha256": "70869ad54616f796ff910215b9da9a09e6b3b61f5f60ae457c9b0105d5155eee"
+      },
+      {
+        "path": "wallclock_watchdog/sessions/f8b94337287b45bf9a6254ec7c539e1c.result",
+        "sha256": "b1ffc7d7b42721c53819c71fdc5653e8f7b8278ad8cc156c4f3dd2acf8f89ba1"
+      }
+    ],
+    "render_command": "python3 -B figures/plot_technical.py F07"
+  },
+  {
+    "figure": "F08",
+    "title": "Joint1 单轴参考与离散映射的预测状态",
+    "files": {
+      "figures/numerical_sources/F08.json": "6b7b681b9edc6daf666c6527585da34b491681abc1579a701fc94fb492553a39",
+      "figures/thesis_png/F08.png": "2c427f5883a32ff88370049c9a2d296e514289481212ff253ca3433cb4bc8f6b",
+      "figures/thesis_pdf/F08.pdf": "3b31037287aa3c1d41eef5e6f57a88727b43cbf52aeefd169c4931d7b84c653e",
+      "figures/plot_technical.py": "213cb458f5264887ba5d8f1d5bc01938ee1f278bfd8c4a5a541a022d7ff6bb56",
+      "figures/collect_technical.py": "fc36c89ada1c1c8d018402390b84134eddf8f8cf061a685f9985b60aaceaabfe"
+    },
+    "source_bindings": [
+      {
+        "path": "bench_single_axis/single_axis_trajectory.csv",
+        "sha256": "b8c9f12abde74f3563b18f4e6b24168d022de81d3eaad4a3074fd65806ae7e09"
+      },
+      {
+        "path": "bench_single_axis/trajectory_design.json",
+        "sha256": "ddf836e570b955b043fd1be81ddb463b54c7b93909c174046eb213341df4c994"
+      }
+    ],
+    "render_command": "python3 -B figures/plot_technical.py F08"
+  },
+  {
+    "figure": "F09",
+    "title": "各停止源行的 Joint1 有限停止范围",
+    "files": {
+      "figures/numerical_sources/F09.json": "8dd3ab1d941cf776a396552c69f7ff6950abfdb9ac57c89344bd2e33e1126606",
+      "figures/thesis_png/F09.png": "5a58a585229293af5c748b8ecfbeac2b5040e1ff7cb264f8ff9248970685c114",
+      "figures/thesis_pdf/F09.pdf": "5ef4fbc30cd695f37d406a977e0976f9cbb36e4460dd20b7f4589f5243fcf9d6",
+      "figures/plot_technical.py": "213cb458f5264887ba5d8f1d5bc01938ee1f278bfd8c4a5a541a022d7ff6bb56",
+      "figures/collect_technical.py": "fc36c89ada1c1c8d018402390b84134eddf8f8cf061a685f9985b60aaceaabfe"
+    },
+    "source_bindings": [
+      {
+        "path": "bench_single_axis/stop_envelope_by_reference.csv",
+        "sha256": "f1a97bd33be6160d50062e7f63e5e4acc16c31aad7a74632127680ff6b0f8917"
+      },
+      {
+        "path": "bench_single_axis/trajectory_design.json",
+        "sha256": "ddf836e570b955b043fd1be81ddb463b54c7b93909c174046eb213341df4c994"
+      }
+    ],
+    "render_command": "python3 -B figures/plot_technical.py F09"
+  },
+  {
+    "figure": "F10",
+    "title": "第二阶段封存观测的字段完整性",
+    "files": {
+      "figures/numerical_sources/F10.json": "750c537dcc961a549ab36d82d485ac8f3570a1f74fb9aa0db071228822e21f46",
+      "figures/thesis_png/F10.png": "66d25cb9a8a7887e8134b8a38e156e72c5c7700db465ea414fc736fee73b9060",
+      "figures/thesis_pdf/F10.pdf": "ad080e4d3e77bdf9f089db49be48795d280821cb0a4587301f56786bf6323949",
+      "figures/plot_technical.py": "213cb458f5264887ba5d8f1d5bc01938ee1f278bfd8c4a5a541a022d7ff6bb56",
+      "figures/collect_technical.py": "fc36c89ada1c1c8d018402390b84134eddf8f8cf061a685f9985b60aaceaabfe"
+    },
+    "source_bindings": [
+      {
+        "path": "phase2_data_preparation/coverage.json",
+        "sha256": "405aa7454dfe910f4106baa160079203f3a27696a5e3744ae0d58a9fa8c3c07b"
+      },
+      {
+        "path": "phase2_data_preparation/missing_and_join_audit.json",
+        "sha256": "273436f62833c226f7528be153218900ce1854759e4150664d9872fc686abdf4"
+      }
+    ],
+    "render_command": "python3 -B figures/plot_technical.py F10"
+  }
+]

@@ -1,0 +1,486 @@
+--- frozen/observation_pilot_vision.py
++++ research/observation_pilot_vision.py
+@@ -108,7 +108,7 @@
+ 
+ class InferenceConsumer:
+     """Per-run detector and sequential estimators. Accepts only a sensor payload."""
+-    def __init__(self, cfg, version):
++    def __init__(self, cfg, version, m3_root=None, m3_binding=None):
+         for k in ('weights','detector_wrapper','tracker_config','quality_config',
+                   'numpy_init','opencv_init','torch_init','ultralytics_init'):
+             source = cfg['dependencies'][k]
+@@ -143,12 +143,42 @@
+         self.track_config = read(cfg['dependencies']['tracker_config']['path'])
+         self.gate_config = read(cfg['dependencies']['quality_config']['path'])
+         self.tracker_type, self.gate_type = tracker.TrackerSuite, quality.Gate
++        self.m3 = None
++        if m3_binding is not None:
++            from .m3_online_vision import M3Stage
++            cfg_path=(m3_root/m3_binding['path']).resolve(strict=True)
++            checked(m3_root in cfg_path.parents and sha(cfg_path)==m3_binding['sha256'],'M3_BINDING_IDENTITY')
++            bundle=read(cfg_path)
++            checked(bundle['status']=='FROZEN_M3_ONLINE_INPUTS','M3_BINDING_STATUS')
++            refs={}
++            for key, ref in bundle['dependencies'].items():
++                if 'path' in ref:
++                    actual=(m3_root/ref['path']).resolve(strict=True)
++                    checked(m3_root in actual.parents and sha(actual)==ref['sha256'],'M3_HASH_MISMATCH:'+key)
++                    refs[key]={**ref,'path':str(actual)}
++            for old,new in (('tracker','original_tracker'),('quality','original_q1'),
++                            ('tracker_config','tracker_config'),('quality_config','q1_config')):
++                checked(cfg['dependencies'][old]['sha256']==refs[new]['sha256'],'M3_PARENT_VISUAL_SOURCE_MISMATCH:'+old)
++            checked(cfg['dependencies']['weights']==bundle['weights'],'M3_WEIGHT_IDENTITY')
++            checked(cfg['dependencies']['renderer']['sha256']==bundle['dependencies']['camera_intrinsics_source']['sha256'],
++                    'M3_CALIBRATION_SOURCE_IDENTITY')
++            accumulator=load_frozen('m3_frozen_accumulator',refs['accumulator'])
++            tracker_hook=load_frozen('m3_frozen_tracker_hook',refs['tracker_raster_hook'])
++            q2_type=load_frozen('region_support_q2',refs['q2']).RegionSupportQ2
++            recovery=load_frozen('m3_frozen_region_recovery',refs['region'])
++            frozen=read(refs['recovery_config']['path'])
++            checked(frozen['status']=='FROZEN_BEFORE_RECOVERY_CANDIDATE_REPLAY_AND_SCORING','M3_CONFIG_PARENT_STATUS')
++            self.tracker_type=accumulator.causal_tracker(tracker_hook)
++            self.m3=M3Stage(np,self.gate_type,self.gate_config,recovery,q2_type,read(refs['q2_config']['path']),
++                            frozen['parameters'])
+         self.reset_sequence(0)
+ 
+     def reset_sequence(self, first_frame_id):
+         self.tracker = self.tracker_type(self.track_config)
+         self.gate = self.gate_type(self.gate_config)
+         self.last_received_frame = first_frame_id - 1
++        if getattr(self,'m3',None) is not None:
++            self.m3.reset()
+         checked(self.tracker.last_detector is None and all(v is None for v in self.tracker.state.values())
+                 and all(v is None for v in self.tracker.last_evidence.values())
+                 and all(not ep.pending and not ep.seen_edges and ep.previous_meta is None
+@@ -191,6 +221,8 @@
+         checked(frame['frame_id'] == self.last_received_frame + 1, 'NON_SEQUENTIAL_ESTIMATOR_DELIVERY')
+         checked(frame['source_step'] <= frame['delivery_step'], 'FUTURE_ESTIMATOR_SAMPLE')
+         self.last_received_frame = frame['frame_id']
++        if getattr(self,'m3',None) is not None:
++            return self.m3.consume(self.tracker,packet)
+         outputs = self.tracker.step(frame, rgb_bgr, depth, support, accepted)
+         result = {}
+         for method in ('V1', 'V2'):
+@@ -207,7 +239,8 @@
+ 
+ class ObservationVision:
+     """Uses only copied integration states and publishes no commands."""
+-    def __init__(self, output_dir, run_id, model_path, vision_config_path, mj, *, preflight_dir=None, appearance_config=None):
++    def __init__(self, output_dir, run_id, model_path, vision_config_path, mj, *, preflight_dir=None,
++                 appearance_config=None, m3_required=False):
+         t0 = time.monotonic_ns()
+         self.cfg = prepare_vision_runtime(vision_config_path)
+         self.mj, self.run_id = mj, run_id
+@@ -223,7 +256,10 @@
+         cfg = self.cfg
+         checked(mj.__version__ == cfg['mujoco_version'] and sha(self.model_path) == cfg['model_sha256'],
+                 'VISION_MODEL_IDENTITY')
+-        self.c = InferenceConsumer(cfg, self.model_path.parents[2])
++        m3_ref=cfg.get('m3_online_dependencies') if m3_required else None
++        checked(not m3_required or m3_ref is not None,'CONTACT_M3_FROZEN_CONFIGURATION_REQUIRED')
++        self.c = InferenceConsumer(cfg,self.model_path.parents[2],self.cfg_path.parent.parent,m3_ref)
++        self.result_consumer = None
+         self.np, self.cv2 = self.c.np, self.c.cv2
+         self.renderer_method = load_frozen('obspilot_frozen_e02b_acquisition', cfg['dependencies']['renderer'])
+         self.model = mj.MjModel.from_xml_path(str(self.model_path))
+@@ -272,6 +308,7 @@
+         self.first_source_step = None
+         self.rows, self.rows_track = [], []
+         self.inference_bus, self.bus = deque(), deque()
++        self.result_bus=deque()
+         self.c.reset_sequence(first_frame_id)
+         for name in ('raw_rgb','raw_depth','capture_states','detection_masks',
+                      'track_masks','rejected_proposals','outside_support'):
+@@ -283,7 +320,17 @@
+         self.predictions = (self.out / 'detections.jsonl').open('x', encoding='utf-8')
+         self.tracks = (self.out / 'tracking_q1.jsonl').open('x', encoding='utf-8')
+         self.events = (self.out / 'events.jsonl').open('x', encoding='utf-8')
++        self.result_log=None
++        if self.c.m3 is not None:
++            for name in ('base_masks','recovery_support'):
++                (self.out/name).mkdir()
++            self.result_log=(self.out/'result_delivery.jsonl').open('x',encoding='utf-8')
+         self.capture_every_steps = 1_000_000 / (self.cfg['camera_fps'] * self.cfg['physics_step_us'])
++
++    def bind_result_consumer(self, receive):
++        checked(self.c.m3 is not None and callable(receive) and self.result_consumer is None,
++                'M3_RESULT_RECEIPT_OWNER')
++        self.result_consumer=receive
+ 
+     def frame_uid(self, phase, frame_id):
+         return f'{self.run_id}:{phase}:{frame_id}'
+@@ -410,12 +457,16 @@
+                 and row['frame_id'] == -1 and row['sequence_phase'] == 'PREFLIGHT'
+                 and row['capture_state_sha256'] == self.warmup_result['integration_state_sha256'],
+                 'VISUAL_PREFLIGHT_NOT_READY')
++        if self.c.m3 is not None:
++            checked(row['accepted_detector_anchor'] and row['m3_calibration_passed']
++                    and row['m3_result_consumer_completed'] and all(row['m3_result_available'].values())
++                    and self.c.m3.appearance.target is not None,'M3_PREFLIGHT_ANCHOR_AND_CONSUMPTION_REQUIRED')
+         self.preflight_completed = True
+         return row
+ 
+     def begin_run(self):
+         checked(not self.closed and self.sequence_phase == 'PREFLIGHT' and self.preflight_completed
+-                and not self.bus and not self.inference_bus and len(self.rows) == 1,
++                and not self.bus and not self.inference_bus and not self.result_bus and len(self.rows) == 1,
+                 'VISUAL_RUN_BEFORE_END_TO_END_PREFLIGHT')
+         checked(self.resource_identity['process_pid'] == os.getpid()
+                 and self.resource_identity['detector_id'] == id(self.c.detector)
+@@ -535,11 +586,14 @@
+         if scheduled:
+             checked(row['enqueue_ns'] <= row['inference_started_ns'] <= row['inference_complete_ns'] <= pub,
+                     'NON_MONOTONE_INFERENCE_TIMESTAMPS')
+-        for stage in ('capture_started_ns','capture_complete_ns','enqueue_ns','inference_started_ns',
+-                      'inference_complete_ns','published_ns','received_ns','used_ns','processing_completed_ns'):
++        for stage in ('capture_started_ns','capture_complete_ns','enqueue_ns',
++                      'inference_started_ns','inference_complete_ns','published_ns',
++                      'received_ns','used_ns','processing_completed_ns'):
+             self.event(stage,row.get(stage),row)
+-        append(self.index,row)
+-        for method, (record, region, reject, outside) in outputs.items():
++        result_rows=[]
++        public_masks={}
++        for method, values in outputs.items():
++            record, region, reject, outside = values[:4]
+             label = pref + '_' + method
+             record.update(run_id=self.run_id,phase=phase,received_ns=receive,used_ns=use,
+                           sequence_phase=self.sequence_phase,frame_uid=row['frame_uid'],
+@@ -547,15 +601,65 @@
+                           mask=self.mask_asset('track_masks',label,region),
+                           rejected_proposal=self.mask_asset('rejected_proposals',label,reject),
+                           outside_support=self.mask_asset('outside_support',label,outside if outside.any() else None))
++            if self.c.m3 is not None:
++                base,layers=values[4:]
++                filename=self.out/'recovery_support'/(label+'.npz')
++                with filename.open('xb') as stream:
++                    self.np.savez_compressed(stream,**{key:layers[key] for key in
++                                                       ('appearance','geometry','joint','unknown','search')})
++                record.update(base_mask=self.mask_asset('base_masks',label,base),m3_mask=record['mask'],
++                              available_mask=record['mask'] if record['available_for_use'] else None,
++                              m3_support=dict(path=self.ref(filename),sha256=sha(filename),
++                                              support_px={k:int(v.sum()) for k,v in layers.items() if k!='base'}))
++                record['m0_shadow']['mask']=record['base_mask']
++                public_masks[method]=region.copy() if record['available_for_use'] else None
++            result_rows.append(record)
++        if self.c.m3 is not None:
++            self._deliver_m3(row,result_rows,public_masks)
++        append(self.index,row)
++        for record in result_rows:
+             append(self.tracks,record)
+             self.rows_track.append(record)
+         self.rows.append(row)
+         self.sequence += 1
+         return row
+ 
++    def _deliver_m3(self,row,result_rows,masks):
++        checked(self.result_consumer is not None and not self.result_bus,'M3_RESULT_CONSUMER_OR_QUEUE_MISSING')
++        row.update(capture_start_ns=row['capture_started_ns'],capture_end_ns=row['capture_complete_ns'],
++                   detector_start_ns=row['inference_started_ns'],detector_end_ns=row['inference_complete_ns'],
++                   m3_calibration_passed=True,**self.c.m3.times)
++        row['publish_ns']=time.monotonic_ns()
++        self.result_bus.append((row['frame_uid'],result_rows,masks))
++        received_uid,received,received_masks=self.result_bus.popleft()
++        row['receive_ns']=time.monotonic_ns()
++        checked(received_uid==row['frame_uid'],'M3_RESULT_DELIVERY_FRAME_ID')
++        row['consume_ns']=time.monotonic_ns()
++        outcome=self.result_consumer(row,received,received_masks)
++        row['consume_end_ns']=time.monotonic_ns()
++        checked(tuple(outcome)==('V1','V2'),'M3_RESULT_CONSUMPTION_INCOMPLETE')
++        row.update(m3_result_consumer_completed=True,m3_result_available={m:x['available'] for m,x in outcome.items()},
++                   camera_step_wait_wall_ns=row['consume_end_ns']-row['capture_start_ns'])
++        order=[row[k] for k in ('capture_start_ns','capture_end_ns','detector_start_ns','detector_end_ns',
++                'tracker_start_ns','tracker_end_ns','M3_start_ns','M3_end_ns','Q1_start_ns','Q1_end_ns',
++                'Q2_start_ns','Q2_end_ns','publish_ns','receive_ns','consume_ns','consume_end_ns') if row[k] is not None]
++        checked(order==sorted(order),'M3_NON_MONOTONE_RESULT_CLOCK')
++        for record in result_rows:
++            record.update({key:row[key] for key in ('publish_ns','receive_ns','consume_ns','consume_end_ns')})
++        append(self.result_log,dict(frame_uid=received_uid,frame_id=row['frame_id'],run_id=self.run_id,
++                 sequence_phase=self.sequence_phase,clock_domain=CLOCK,source_step=row['source_step'],
++                 delivery_step=row['delivery_step'],source_time_s=row['source_time_s'],
++                 delivery_time_s=row['delivery_time_s'],publish_ns=row['publish_ns'],
++                 receive_ns=row['receive_ns'],consume_ns=row['consume_ns'],consume_end_ns=row['consume_end_ns'],
++                 consumer='ContactRuntime.accept_m3_result',methods=outcome))
++        for stage in ('tracker_start_ns','tracker_end_ns','M3_start_ns','M3_end_ns','Q1_start_ns','Q1_end_ns',
++                      'Q2_start_ns','Q2_end_ns','publish_ns','receive_ns','consume_ns','consume_end_ns'):
++            self.event(stage,row[stage],row)
++
+     def _seal_sequence(self):
+-        for stream in (self.index,self.predictions,self.tracks,self.events):
+-            stream.close()
++        for stream in (self.index,self.predictions,self.tracks,self.events,self.result_log):
++            if stream is not None:
++                stream.close()
+         rows = self.rows
+         completed = [x for x in rows if x['consumer_completed']]
+         scheduled = [x for x in rows if x['detection_scheduled'] and x['inference_complete_ns'] is not None]
+@@ -586,6 +690,8 @@
+                        resource_identity=self.resource_identity, nominal_camera_fps=self.cfg['camera_fps'],
+                        nominal_yolo_hz=self.cfg['camera_fps']/self.cfg['detection_stride_regular_frames'],
+                        tracker_and_q1='each causally received frame, two methods, diagnostic only',
++                       m3_in_same_process=self.c.m3 is not None,
++                       m3_result_delivery='post-Q2 FIFO to ContactRuntime' if self.c.m3 is not None else None,
+                        camera_name=self.cam_name, camera_numeric_id=int(self.camera.cam_id),
+                        acquisition_source=self.cfg['dependencies']['renderer'],
+                        implemented_display_groups=self.cfg['render_group_ids'],
+@@ -608,6 +714,11 @@
+                        v2_updates=sum(x['method']=='V2' and x['tracker_valid'] for x in self.rows_track),
+                        q1_counts={method:{s:sum(x['method']==method and x['q1_state']==s for x in self.rows_track)
+                                          for s in ('VALID','UNCERTAIN','REJECTED')} for method in ('V1','V2')},
++                       q2_counts={method:{state:sum(rec['method']==method and rec.get('q2_state')==state
++                                         for rec in self.rows_track) for state in ('VALID','UNKNOWN','REJECTED')}
++                                  for method in ('V1','V2')} if self.c.m3 is not None else None,
++                       m3_updates={method:sum(rec['method']==method and rec['m3_update'] for rec in self.rows_track)
++                                   for method in ('V1','V2')} if self.c.m3 is not None else None,
+                        state_scope='acquisition MjData is separate; no physics integration or actuation')
+         write(self.out/'vision_summary.json',summary)
+         return summary
+--- frozen/research_contact_runtime.py
++++ research/research_contact_runtime.py
+@@ -1,4 +1,6 @@
+ """Causal research records and phase-local command selection for the carton pilot."""
++import hashlib
++from io import BytesIO
+ import json
+ import math
+ from pathlib import Path
+@@ -181,6 +183,46 @@
+                 last_detector_frame_id=row['last_detector_frame_id'],
+                 last_detector_success_time_s=row['last_detector_success_time_s'])
+ 
++    def accept_m3_result(self,frame,rows,masks):
++        """Receive actual post-Q2 rasters. Only current, consumable M3 enters the cache."""
++        need(tuple(r['method'] for r in rows)==VISION_METHODS and tuple(masks)==VISION_METHODS and
++             frame['consumer_completed'],'CONTACT_M3_RESULT_RECEIPT_ROSTER')
++        need(frame['publish_ns']<=frame['receive_ns']<=frame['consume_ns'] and
++             frame['source_step']==frame['delivery_step'] and frame['source_time_s']==frame['delivery_time_s'],
++             'CONTACT_M3_RESULT_NONCAUSAL')
++        consumed={}
++        for row in rows:
++            method=row['method']
++            mask=masks[method]
++            available=(row['q1_state']=='VALID' and row['q2_state']=='VALID'
++                       and row['visual_valid'] and row['is_new_observation']
++                       and row['evidence_frame_id']==frame['frame_id']
++                       and row['evidence_source_step']==frame['source_step']
++                       and row['evidence_delivery_step']==frame['delivery_step']
++                       and row['last_detector_frame_id'] is not None and row['available_mask'] is not None)
++            need(row['frame_uid']==frame['frame_uid'] and bool(mask is not None)==available and
++                 available==row['available_for_use'],'CONTACT_M3_RESULT_AVAILABILITY')
++            taken=None
++            if available:
++                need(mask.ndim==2 and mask.dtype==self.np.bool_ and mask.shape==
++                     (frame['camera_intrinsics']['height'],frame['camera_intrinsics']['width']),
++                     'CONTACT_M3_RESULT_RASTER_FORMAT')
++                buffer=BytesIO()
++                self.np.save(buffer,mask,allow_pickle=False)
++                taken=dict(sha256=hashlib.sha256(buffer.getbuffer()).hexdigest(),area_px=int(mask.sum()))
++                need(all(taken[k]==row['available_mask'][k] for k in taken),'CONTACT_M3_RASTER_CONSUMPTION_HASH')
++            consumed[method]=dict(available=available,consumed_mask=taken,q1_state=row['q1_state'],
++                  q1_reason=row['q1_reason'],q2_state=row['q2_state'],q2_reason=row['q2_reason'],
++                  evidence_kind=row['evidence_kind'],m3_update=row['m3_update'])
++            if frame['sequence_phase']=='RUN':
++                self.vision[method]=dict(**consumed[method],frame_uid=frame['frame_uid'],frame_id=frame['frame_id'],
++                    source_step=frame['source_step'],sample_sim_s=frame['source_time_s'],delivery_step=frame['delivery_step'],
++                    delivery_sim_s=frame['delivery_time_s'],used_ns=frame['consume_ns'],
++                    processing_completed_ns=frame['Q2_end_ns'],publish_ns=frame['publish_ns'],receive_ns=frame['receive_ns'],
++                    consume_ns=frame['consume_ns'],last_detector_frame_id=row['last_detector_frame_id'],
++                    last_detector_success_time_s=row['last_detector_success_time_s'])
++        return consumed
++
+     def feedback_and_tactile(self,row):
+         self.last_row=row
+         now=row['simulation_time_s']
+--- frozen/research_contact_coobs.py
++++ research/research_contact_coobs.py
+@@ -647,7 +647,8 @@
+             try:
+                 # One resource instance. Cameras render private copied MjData only.
+                 vision=ObservationVision(out,run_id,model_path,vcfg,mj,preflight_dir=out/'vision_preflight',
+-                                         appearance_config=appearance_path)
++                                         appearance_config=appearance_path,m3_required=True)
++                vision.bind_result_consumer(runtime.accept_m3_result)
+             finally:
+                 vision_init_s=time.monotonic()-began
+             stop_check()
+@@ -717,8 +718,10 @@
+                 before_any_reference_or_step=True, launch_conditioned_on_fresh_seed=True,
+                 reference_values_conditioned_on_detector=False, **counters))
+             need(accepted,'APPEARANCE_FORMAL_FIRST_FRAME_NO_QUALIFIED_ANCHOR')
++            need(formal_before_motion['m3_calibration_passed'] and
++                 formal_before_motion['m3_result_consumer_completed'] and
++                 all(formal_before_motion['m3_result_available'].values()),'CONTACT_FORMAL_M3_FIRST_RESULT_REJECTED')
+             runtime_anchor = formal_before_motion
+-            runtime.consume_visual(formal_before_motion, vision.rows_track)
+             runtime.feedback_and_tactile(first)
+             runtime.after_step(first, formal_before_motion)
+             held_arm = packet[-1][:6]
+@@ -806,8 +809,6 @@
+                     saved[label]=reference(filename)
+                 runtime.feedback_and_tactile(current)
+                 observation=acquire()
+-                if observation is not None:
+-                    runtime.consume_visual(observation,vision.rows_track)
+                 runtime.after_step(current,observation)
+                 if runtime.done:
+                     break
+--- frozen/m3_online_vision.py
++++ research/m3_online_vision.py
+@@ -0,0 +1,157 @@
++"""Frozen M3 post-tracker vision stage for the isolated contact worker."""
++import time
++
++
++METHODS = ('V1', 'V2')
++ARMS = ('M0', 'M3')
++
++
++def _check(value, message):
++    if not value:
++        raise RuntimeError(message)
++
++
++def _current_evidence(raw, frame):
++    return (raw['visual_valid'] and raw['is_new_observation']
++            and raw['evidence_frame_id'] == frame['frame_id']
++            and raw['evidence_source_step'] == frame['source_step']
++            and raw['evidence_delivery_step'] == frame['delivery_step'])
++
++
++def _refreshed(np, raw, mask, valid, support):
++    """Retain tracker freshness while recomputing mask-linked frozen diagnostics."""
++    record = raw.copy()
++    diag = raw['diagnostics'].copy()
++    if mask is None:
++        record['mask_bbox_xywh'] = record['mask_center_uv'] = None
++    else:
++        v, u = np.nonzero(mask)
++        pixels = len(v)
++        n_support = int(np.count_nonzero(mask & support))
++        n_valid = int(np.count_nonzero(mask & valid))
++        diag.update(predicted_mask_pixels=pixels, predicted_support_pixels=n_support,
++                    predicted_valid_depth_pixels=n_valid,
++                    predicted_depth_valid_fraction=n_valid/n_support if n_support else None,
++                    predicted_depth_coverage_of_mask=n_valid/pixels)
++        record['mask_bbox_xywh'] = [int(u.min()), int(v.min()), int(u.max())+1-int(u.min()),
++                                    int(v.max())+1-int(v.min())]
++        record['mask_center_uv'] = [float(u.mean()), float(v.mean())]
++    record['diagnostics'] = diag
++    return record
++
++
++class M3Stage:
++    """The tracker owns temporal propagation. Recovery owns only a separate result."""
++    def __init__(self, np, gate_type, gate_config, frozen_recovery, q2_type, q2_config,
++                 recovery_settings):
++        self.np = np
++        self.gate_type, self.gate_config = gate_type, gate_config
++        self.region = frozen_recovery
++        self.q2_type, self.q2_config = q2_type, q2_config
++        self.settings = recovery_settings
++        self.reset()
++
++    def reset(self):
++        self.appearance = self.q2_type(self.q2_config)
++        self.anchor = None
++        self.q1 = {arm: self.gate_type(self.gate_config) for arm in ARMS}
++        self.q2 = {arm: {method: self.q2_type(self.q2_config) for method in METHODS} for arm in ARMS}
++        self.times = None
++
++    def require_calibration(self, rgb, depth, support, frame):
++        shape = depth.shape
++        _check(depth.ndim == 2 and depth.dtype == self.np.float32 and support.dtype == self.np.bool_
++               and support.shape == shape and rgb.shape == (*shape, 3) and rgb.dtype == self.np.uint8
++               and self.region.calibration(frame, shape) is not None, 'M3_REAL_PIXEL_CALIBRATION_REQUIRED')
++        valid = self.region.depth_valid(depth, support, self.settings)
++        _check(bool(valid.any()), 'M3_NO_VALID_METRIC_DEPTH')
++        return valid
++
++    def consume(self, tracker, packet):
++        np = self.np
++        frame = packet['frame']
++        rgb = packet['rgb_bgr']
++        depth = packet['depth_m']
++        support = packet['depth_support']
++        accepted = packet['accepted_detector_mask']
++        valid = self.require_calibration(rgb, depth, support, frame)
++        new_anchor = bool(frame['accepted_detector_anchor'])
++        _check(new_anchor == (accepted is not None), 'M3_ACCEPTED_ANCHOR_PACKET_MISMATCH')
++        stamp = time.monotonic_ns
++        times = {'tracker_start_ns': stamp()}
++        output = tracker.step(frame, rgb, depth, support, accepted)
++        times['tracker_end_ns'] = stamp()
++        times['M3_start_ns'] = stamp()
++        if new_anchor:
++            _check(frame['detection_scheduled'] and packet['prediction_status'] == 'qualified_anchor'
++                   and frame['source_step'] <= frame['delivery_step']
++                   and frame['source_time_s'] <= frame['delivery_time_s'], 'M3_ILLEGAL_ANCHOR')
++            self.anchor = {key: frame[key] for key in ('frame_id','source_step','delivery_step','source_time_s',
++                                                       'delivery_time_s')}
++            self.appearance.anchor(rgb, accepted)
++            for branch in self.q2.values():
++                for gate in branch.values():
++                    gate.anchor(rgb, accepted)
++        method_times, records, layers, branches = {}, {}, {}, {}
++        for method in METHODS:
++            method_times[method] = {'M3_start_ns': stamp()}
++            raw, base = output[method]
++            raw.update(is_new_observation=raw['visual_quality_status'] in ('tracker_update','detector_seed')
++                       and raw['visual_valid'], evidence_kind=('tracker' if raw['tracker_valid'] else
++                       'detector' if raw['detector_valid'] else None))
++            current = _current_evidence(raw, frame)
++            eligible = bool(current and not new_anchor and raw['tracker_valid'] and raw['evidence_kind']=='tracker'
++                            and base is not None and base.any())
++            present = base is not None and base.any()
++            if new_anchor:
++                _check(current and present and raw['evidence_kind']=='detector' and np.array_equal(base,accepted),
++                       'M3_ANCHOR_PASSTHROUGH_NOT_BIT_EXACT')
++            rasters, evidence = self.region.recover(base,rgb,depth,support,frame,self.appearance,self.settings,eligible)
++            layers[method] = rasters
++            picked = None if not present else (base if not eligible else base | rasters['joint'])
++            branches[method] = {'M0': base if present else None,'M3':picked}
++            records[method] = (raw, eligible, evidence, bool(current))
++            method_times[method]['M3_end_ns'] = stamp()
++        times['M3_end_ns'] = stamp()
++        times['Q1_start_ns'] = stamp()
++        q1 = {}
++        outside = {}
++        for method in METHODS:
++            method_times[method]['Q1_start_ns'] = stamp()
++            raw = records[method][0]
++            for arm in ARMS:
++                candidate = branches[method][arm]
++                record = _refreshed(np,raw,candidate,valid,support)
++                decision, out = self.q1[arm].step(method,record,frame,rgb,depth,support,candidate)
++                q1[method,arm] = {**record,**decision}
++                if arm == 'M3':
++                    outside[method] = out
++            method_times[method]['Q1_end_ns'] = stamp()
++        times['Q1_end_ns'] = stamp()
++        times['Q2_start_ns'] = stamp()
++        results = {}
++        for method in METHODS:
++            method_times[method]['Q2_start_ns'] = stamp()
++            raw, eligible, evidence, current = records[method]
++            base, mask = branches[method]['M0'],branches[method]['M3']
++            for arm in ARMS:
++                item = q1[method,arm]
++                item_mask = branches[method][arm]
++                verdict = self.q2[arm][method].evaluate(rgb,item_mask)
++                first = item['q1_state']
++                state = verdict['status'] if first == 'VALID' else ('UNKNOWN' if first == 'UNCERTAIN' else first)
++                item.update(q2_state=state, q2_reason=verdict['reason'] if first=='VALID' else item['q1_reason'],
++                            q2_features=verdict, available_for_use=bool(first=='VALID' and state=='VALID'
++                                                                      and current and item_mask is not None),
++                            original_visual_failure_reason=raw['visual_reject_reason'])
++            method_times[method]['Q2_end_ns'] = stamp()
++            main = q1[method,'M3']
++            main.update(m3_update=eligible, m3_added_pixels=int(layers[method]['joint'].sum()),
++                        current_tracker_evidence=current, recovery_evidence=evidence,
++                        m3_anchor=None if self.anchor is None else dict(self.anchor),
++                        tracker_transform=tracker.transform_events[method],m0_shadow=q1[method,'M0'],
++                        method_timing_ns=method_times[method])
++            results[method] = (main, mask, tracker.rejected_proposals[method], outside[method], base, layers[method])
++        times['Q2_end_ns'] = stamp()
++        self.times = times
++        return results

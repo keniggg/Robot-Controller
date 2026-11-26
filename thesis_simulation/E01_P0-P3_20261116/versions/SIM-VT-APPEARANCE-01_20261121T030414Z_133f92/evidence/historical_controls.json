@@ -1,0 +1,13 @@
+{
+  "anchors_reproduced": 2,
+  "calls_in_this_task": 0,
+  "historical_used_rgba": [
+    0,
+    0,
+    0,
+    1
+  ],
+  "evidence_path": "evidence/anchor01/p1_result.json",
+  "manifest_sha256": "615446586f893e3eda1903a5696955221dac20a61b853c3ee13bf70230e54ebf",
+  "roles": "Archived P1 reproduced frozen detector controls. No current-scene anchor is inferred."
+}

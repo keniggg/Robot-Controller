@@ -1,0 +1,78 @@
+{
+  "model_blob": {
+    "file": "model/new_stop_bench.mjb",
+    "sha256": "d552981ff54d2c32d0db776b0d26658778e6f424652b55d996681e5da097f645"
+  },
+  "native_capture_library": {
+    "file": "validators/static_probe",
+    "sha256": "d1ea516e80ac102bb6cf88bcfc30a5e77a0b2fbc36a8b047a38f232a1151bd1f"
+  },
+  "structure": {
+    "file": "checks/static_01/binding/structure.json",
+    "sha256": "3fa6e60b43f089f7469d0fa1589682e6bb6ccf9f0612b36801d6d051c35b969b"
+  },
+  "equilibrium": {
+    "file": "checks/static_01/binding/equilibrium.json",
+    "sha256": "d63a94d21a810dc8191e1883955d6b9ef70b7181dc1f02c05e4e9e5e9bb2a159"
+  },
+  "state_native": {
+    "file": "checks/static_01/binding/state_native.json",
+    "sha256": "b20fb5fb507940bf9686dcdfe4b1a13b25ea8f710d6ff0ff45b0ae690605f87c"
+  },
+  "fcl": {
+    "file": "checks/static_01/binding/fcl.json",
+    "sha256": "e522a7f38119af6f9715b6ffec62417f6e655f827c9592baef4e2509a8b01dcf"
+  },
+  "state_before": {
+    "file": "qualification/primary/state_before.bin",
+    "sha256": "7a811f8a113bdc2e48ffb45d4c5c3efb1f4433ec09d5525347c81436190971ed"
+  },
+  "state_after": {
+    "file": "qualification/primary/state_after.bin",
+    "sha256": "7a811f8a113bdc2e48ffb45d4c5c3efb1f4433ec09d5525347c81436190971ed"
+  },
+  "mesh_arrays": {
+    "file": "qualification/primary/mesh_arrays.npz",
+    "sha256": "394f895998874c9667b043c3183b92d35870cfd799f9752c2eb5bcbf7bd1a3b8"
+  },
+  "stl_base_link": {
+    "file": "sources/bench/assets/base_link.STL",
+    "sha256": "32310d1b2a556da303235b6bb322cac9854ab942554993df50bc81dfc6e3751f"
+  },
+  "stl_Link1": {
+    "file": "sources/bench/assets/Link1.STL",
+    "sha256": "00ebc589d18069853db01988083deddad2f8f4544df2c4cd10d5fc56da403cc8"
+  },
+  "stl_Link2": {
+    "file": "sources/bench/assets/Link2.STL",
+    "sha256": "52720425532822c71f0c71c4372f3a198e21095b4238f2dac3cc75a4013ec740"
+  },
+  "stl_Link3": {
+    "file": "sources/bench/assets/Link3.STL",
+    "sha256": "ac7a05ab3b75e8f244a28d0ca886338e45acd30e992f5489ae033573f590b62f"
+  },
+  "stl_Link4": {
+    "file": "sources/bench/assets/Link4.STL",
+    "sha256": "d71631f2276387d6f096388edaabf2cf6b6ad081f78768ab72ad02cd31b33d07"
+  },
+  "stl_Link5": {
+    "file": "sources/bench/assets/Link5.STL",
+    "sha256": "d96dc8d494f05feac03b1f22f749f951542dd521b1c8a3234646a2c1035f9f2c"
+  },
+  "stl_Link6": {
+    "file": "sources/bench/assets/Link6.STL",
+    "sha256": "4a27d9c31bce70799bda15268007741ef18b0f929aa3d5e810f90edc51e940ac"
+  },
+  "stl_Grasp_base": {
+    "file": "sources/bench/assets/Grasp_base_measured_camera.STL",
+    "sha256": "07e4d4e1438f859511e38f6978e03347dda50ef204312dd1e5cfb4220f8036e7"
+  },
+  "stl_Link7": {
+    "file": "sources/bench/assets/Link7.STL",
+    "sha256": "ff006151147d25c431d868fc6a0f46b96275690d30526d13c741ffe51ac6fcea"
+  },
+  "stl_Link8": {
+    "file": "sources/bench/assets/Link8.STL",
+    "sha256": "fd49b1a4c9ecf39854d0de1ee3645239aae2427cca6ce7a24b195bf041c6098e"
+  }
+}

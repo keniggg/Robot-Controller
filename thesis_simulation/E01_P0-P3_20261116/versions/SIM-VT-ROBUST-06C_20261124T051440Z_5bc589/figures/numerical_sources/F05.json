@@ -1,0 +1,141 @@
+{
+  "title": "终端椭球的充分判据与实际后继",
+  "threshold": 3.3504680773065615e-08,
+  "radius": 0.007071067811869973,
+  "values": [
+    {
+      "direction": "P_lowest-",
+      "remainder_lower_ratio": 7.099090553330841e-07,
+      "image_upper_ratio": 2.9958782333246323e-12
+    },
+    {
+      "direction": "P_lowest+",
+      "remainder_lower_ratio": 7.146927912444713e-07,
+      "image_upper_ratio": 3.016058387344911e-12
+    },
+    {
+      "direction": "warm_arm3-",
+      "remainder_lower_ratio": 8.882928024991064e-07,
+      "image_upper_ratio": 3.689685428412391e-14
+    },
+    {
+      "direction": "warm_arm3+",
+      "remainder_lower_ratio": 8.96576354445867e-07,
+      "image_upper_ratio": 3.689685428412391e-14
+    },
+    {
+      "direction": "warm_sliders_common-",
+      "remainder_lower_ratio": 2.5271812546280147e-05,
+      "image_upper_ratio": 3.689685428412391e-14
+    },
+    {
+      "direction": "warm_sliders_common+",
+      "remainder_lower_ratio": 2.5279660230128435e-05,
+      "image_upper_ratio": 3.689685428412391e-14
+    },
+    {
+      "direction": "P_highest-",
+      "remainder_lower_ratio": 0.00014902738192025227,
+      "image_upper_ratio": 0.9999935750692212
+    },
+    {
+      "direction": "max_linear_gain+",
+      "remainder_lower_ratio": 0.00014903412306746262,
+      "image_upper_ratio": 0.9999935750694969
+    },
+    {
+      "direction": "max_linear_gain-",
+      "remainder_lower_ratio": 0.00014976409531625474,
+      "image_upper_ratio": 0.9999935751483863
+    },
+    {
+      "direction": "P_highest+",
+      "remainder_lower_ratio": 0.00014977021208559794,
+      "image_upper_ratio": 0.999993575148125
+    },
+    {
+      "direction": "v6-",
+      "remainder_lower_ratio": 0.00034698608134331433,
+      "image_upper_ratio": 0.9999874281068524
+    },
+    {
+      "direction": "v6+",
+      "remainder_lower_ratio": 0.0003474133033913428,
+      "image_upper_ratio": 0.9999874280834709
+    },
+    {
+      "direction": "arm_q2-",
+      "remainder_lower_ratio": 0.0004140393673529995,
+      "image_upper_ratio": 0.9852668042770263
+    },
+    {
+      "direction": "arm_q2+",
+      "remainder_lower_ratio": 0.0004211293729791291,
+      "image_upper_ratio": 0.9852668057796509
+    },
+    {
+      "direction": "sliders_v_difference+",
+      "remainder_lower_ratio": 0.0025918821720573425,
+      "image_upper_ratio": 0.9841613939606635
+    },
+    {
+      "direction": "sliders_v_difference-",
+      "remainder_lower_ratio": 0.002591883072182772,
+      "image_upper_ratio": 0.9841613939606612
+    },
+    {
+      "direction": "sliders_v_common+",
+      "remainder_lower_ratio": 0.005796934957037661,
+      "image_upper_ratio": 0.9834054936664858
+    },
+    {
+      "direction": "sliders_v_common-",
+      "remainder_lower_ratio": 0.00579693614210246,
+      "image_upper_ratio": 0.9834054936665068
+    },
+    {
+      "direction": "arm_q3+",
+      "remainder_lower_ratio": 0.028422444021115174,
+      "image_upper_ratio": 0.9851761141292863
+    },
+    {
+      "direction": "arm_q3-",
+      "remainder_lower_ratio": 0.02842360550369442,
+      "image_upper_ratio": 0.9851761549373034
+    },
+    {
+      "direction": "v1-",
+      "remainder_lower_ratio": 0.03392052585008882,
+      "image_upper_ratio": 0.9996715389598837
+    },
+    {
+      "direction": "v1+",
+      "remainder_lower_ratio": 0.03393184339821183,
+      "image_upper_ratio": 0.9996715436831366
+    },
+    {
+      "direction": "v2v3-",
+      "remainder_lower_ratio": 0.6411898501902544,
+      "image_upper_ratio": 0.9983726000090538
+    },
+    {
+      "direction": "v2v3+",
+      "remainder_lower_ratio": 0.6412293804994743,
+      "image_upper_ratio": 0.9983742745457237
+    },
+    {
+      "direction": "sliders_q_common-",
+      "remainder_lower_ratio": 21.699978971849607,
+      "image_upper_ratio": 0.8834306690593569
+    },
+    {
+      "direction": "sliders_q_common+",
+      "remainder_lower_ratio": 35.36309743492087,
+      "image_upper_ratio": 0.8834397747398209
+    }
+  ],
+  "inputs": {
+    "terminal_invariant/ellipsoid_witness_points.csv": "4e04b68b5670a737425390e8b795b1f827d8cf46e3f4e1a4c0cac653070fa17a",
+    "terminal_invariant/ellipsoid_witness_result.json": "42c41a54cbe9fdb446fc9ea9767a4abc5a5080601c7d26b2469fb47d7d0062ec"
+  }
+}

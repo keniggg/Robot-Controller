@@ -1,0 +1,132 @@
+{
+  "schema": 1,
+  "kind": "source1562_post_settle_fixed_reference_hold",
+  "model": {
+    "path": "models/frozen_scene/model.xml",
+    "sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57"
+  },
+  "model_assets": [
+    {
+      "path": "models/frozen_scene/assets/base_link.STL",
+      "sha256": "32310d1b2a556da303235b6bb322cac9854ab942554993df50bc81dfc6e3751f"
+    },
+    {
+      "path": "models/frozen_scene/assets/Link1.STL",
+      "sha256": "00ebc589d18069853db01988083deddad2f8f4544df2c4cd10d5fc56da403cc8"
+    },
+    {
+      "path": "models/frozen_scene/assets/Link2.STL",
+      "sha256": "52720425532822c71f0c71c4372f3a198e21095b4238f2dac3cc75a4013ec740"
+    },
+    {
+      "path": "models/frozen_scene/assets/Link3.STL",
+      "sha256": "ac7a05ab3b75e8f244a28d0ca886338e45acd30e992f5489ae033573f590b62f"
+    },
+    {
+      "path": "models/frozen_scene/assets/Link4.STL",
+      "sha256": "d71631f2276387d6f096388edaabf2cf6b6ad081f78768ab72ad02cd31b33d07"
+    },
+    {
+      "path": "models/frozen_scene/assets/Link5.STL",
+      "sha256": "d96dc8d494f05feac03b1f22f749f951542dd521b1c8a3234646a2c1035f9f2c"
+    },
+    {
+      "path": "models/frozen_scene/assets/Link6.STL",
+      "sha256": "4a27d9c31bce70799bda15268007741ef18b0f929aa3d5e810f90edc51e940ac"
+    },
+    {
+      "path": "models/frozen_scene/assets/Grasp_base_measured_camera.STL",
+      "sha256": "07e4d4e1438f859511e38f6978e03347dda50ef204312dd1e5cfb4220f8036e7"
+    },
+    {
+      "path": "models/frozen_scene/assets/Link7.STL",
+      "sha256": "ff006151147d25c431d868fc6a0f46b96275690d30526d13c741ffe51ac6fcea"
+    },
+    {
+      "path": "models/frozen_scene/assets/Link8.STL",
+      "sha256": "fd49b1a4c9ecf39854d0de1ee3645239aae2427cca6ce7a24b195bf041c6098e"
+    },
+    {
+      "path": "models/frozen_scene/source_rgb_texture.png",
+      "sha256": "ee26edc2818d59c889f1acd0efae2e7f7f16925573f973209c2a345a84cca1fd"
+    }
+  ],
+  "source_snapshot": {
+    "path": "evidence/settled_snapshot.json",
+    "sha256": "842f4a92b8be32bf86d3b13a89c1d37fd0b4742e0a0ba429d48b5a97977a090f"
+  },
+  "source_reconstruction": {
+    "path": "evidence/settle03_restore_independent_link.json",
+    "sha256": "2e2e642e1fe5832dbf600dfe07b668fa7eb9405864c11601579802a5fc7c95ac"
+  },
+  "historical_fixture": {
+    "path": "evidence/historical_fixture_contract.json",
+    "sha256": "fdbcce44300b443f5b23293dc5218bf2914850c80388d558842f826b4752c9eb"
+  },
+  "source_initial_configuration": {
+    "path": "evidence/historical_nominal_carton_pose.json",
+    "sha256": "4cc89fca247f0ceea9a0e99bd9711d3be1acaf23447564df0af79212a67c7f8d"
+  },
+  "carton_geometry_profile": {
+    "path": "evidence/geometry_envelope.json",
+    "sha256": "3c44847a94d9c0c82692d1f331afa914eb8b2dcc107e24d6808cf1a8e8526125"
+  },
+  "settling_policy": {
+    "path": "evidence/settling_policy.json",
+    "sha256": "c8149766db8c0e370e1d57971fa59e55206fb72a7b6f17f3826d0157c7f079ab"
+  },
+  "source_native_fcl": {
+    "path": "evidence/align_fcl_prior_verdict.json",
+    "sha256": "f865a27c55c96d7fe2e58d0e06177cd2a971605d0d1b904239499afdfd22fbbb"
+  },
+  "fcl_config": {
+    "path": "configs/fcl_handoff.json",
+    "sha256": "a6c10f9649d44b298514543d6f5f29c171002ae81f51e6ea99a1d28daf36f756"
+  },
+  "source_trace": {
+    "path": "evidence/settle03_trajectory.jsonl",
+    "sha256": "d41ee1ea50f78ba8eb3fcd429ab3d8db5e52d2bf343b51974fe789edf00e5a5f"
+  },
+  "source_group_id": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+  "continuation_of": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_physical",
+  "source_step": 128,
+  "initial_simulation_time_s": 0.25600000000000017,
+  "budget": {
+    "dt_s": 0.002,
+    "max_steps": 1000,
+    "midpoint_step": 500,
+    "wall_limit_s": 45.0,
+    "step_wall_limit_s": 2.0,
+    "progress_watchdog_s": 5.0
+  },
+  "stationarity": {
+    "duration_s": 0.2,
+    "samples": 101,
+    "arm_speed_rad_s": 0.01,
+    "arm_window_drift_rad": 0.002,
+    "finger_speed_m_s": 0.00025,
+    "finger_window_drift_m": 5e-05
+  },
+  "target_continuation": {
+    "travel_m": 0.00025,
+    "orientation_rad": 0.006060058168834897,
+    "target_stationary_linear_m_s": 0.00125,
+    "target_stationary_angular_rad_s": 0.03030029084417448
+  },
+  "preflight": {
+    "required": true,
+    "result": "raw/preflight/hold_preflight.json"
+  },
+  "motion_authority": false,
+  "hardware_connected": false,
+  "threshold_basis": {
+    "limits": "Frozen SETTLE-03 original worker _check_platform + strict compiled ranges; same <=0.05 m CAD aperture legacy 1e-9 numerical comparison unchanged",
+    "arm_speed": "Original a_physics_worker.py engineering_stability_criteria final_arm_speed_rad_s 0.01",
+    "arm_window_drift": "0.01 rad/s * 0.200 s, verify measured span in all 6 dimensions, not just inferred from rates",
+    "finger_speed": "Independent simulation-only low-motion criterion, 0.05 mm/.200 s; distinct from hard tracking guard",
+    "finger_window_drift": "0.05 mm is 5% of original 1 mm tracking guard; deliberately stricter engineering diagnosis, not real hardware calibration",
+    "target": "Frozen SETTLE-03 geometry stopping envelope retained, original absolute vertical/orientation and penetration checked. Source-end additional travel 0.25 mm = inherited 2% 12.5-mm thickness; diagnostics only. Source-end orientation 0.006060058 rad is historical static displacement bound.",
+    "timing": "Original 2 ms; max 1000 new real steps or 2 s, 45 s wall, 2 s individual, 5 s no-progress. Stop early if independent whole-robot and carton criteria span full 0.2 s.",
+    "collisions": "Original collision/constraint checks every actual step; native static FCL at start and end, and at exact new step 500 only if reached. No continuous FCL claim."
+  }
+}

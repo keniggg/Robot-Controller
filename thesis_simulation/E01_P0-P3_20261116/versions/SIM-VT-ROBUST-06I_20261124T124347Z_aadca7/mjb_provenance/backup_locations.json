@@ -1,0 +1,161 @@
+{
+  "time": "2026-11-25T02:15:06.597327+00:00",
+  "method": "Targeted filename and backup index searches outside thesis SSD; no model or ELF loaded.",
+  "locations": [
+    {
+      "path": "/home/zhuyupei/Desktop",
+      "exists": true,
+      "searched_directories": 1,
+      "names_inspected": 3,
+      "matched": [],
+      "exceptions": []
+    },
+    {
+      "path": "/home/zhuyupei/Documents",
+      "exists": true,
+      "searched_directories": 1,
+      "names_inspected": 19,
+      "matched": [],
+      "exceptions": []
+    },
+    {
+      "path": "/home/zhuyupei/Downloads",
+      "exists": true,
+      "searched_directories": 1,
+      "names_inspected": 4,
+      "matched": [],
+      "exceptions": []
+    },
+    {
+      "path": "/home/zhuyupei/Library",
+      "exists": true,
+      "searched_directories": 18,
+      "names_inspected": 2,
+      "matched": [],
+      "exceptions": []
+    },
+    {
+      "path": "/home/zhuyupei/.local/share/Trash/files",
+      "exists": true,
+      "searched_directories": 1,
+      "names_inspected": 0,
+      "matched": [],
+      "exceptions": []
+    },
+    {
+      "path": "/home/zhuyupei/.codex/attachments",
+      "exists": true,
+      "searched_directories": 96,
+      "names_inspected": 91,
+      "matched": [],
+      "exceptions": []
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/实验记录/Robot-Controller/maintenance",
+      "exists": true,
+      "searched_directories": 1,
+      "names_inspected": 2,
+      "matched": [],
+      "exceptions": []
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/实验记录/Robot-Controller/文档",
+      "exists": true,
+      "searched_directories": 1,
+      "names_inspected": 6,
+      "matched": [],
+      "exceptions": []
+    },
+    {
+      "path": "/mnt",
+      "exists": true,
+      "searched_directories": 1,
+      "names_inspected": 0,
+      "matched": [],
+      "exceptions": []
+    },
+    {
+      "path": "/media/zhuyupei",
+      "exists": true,
+      "searched_directories": 1,
+      "names_inspected": 0,
+      "matched": [],
+      "exceptions": []
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/backup",
+      "exists": false,
+      "searched_directories": 0,
+      "names_inspected": 0,
+      "matched": [],
+      "exceptions": []
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/backups",
+      "exists": false,
+      "searched_directories": 0,
+      "names_inspected": 0,
+      "matched": [],
+      "exceptions": []
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/备份",
+      "exists": false,
+      "searched_directories": 0,
+      "names_inspected": 0,
+      "matched": [],
+      "exceptions": []
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/backup",
+      "exists": false,
+      "searched_directories": 0,
+      "names_inspected": 0,
+      "matched": [],
+      "exceptions": []
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/backups",
+      "exists": false,
+      "searched_directories": 0,
+      "names_inspected": 0,
+      "matched": [],
+      "exceptions": []
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/备份",
+      "exists": false,
+      "searched_directories": 0,
+      "names_inspected": 0,
+      "matched": [],
+      "exceptions": []
+    },
+    {
+      "path": "/home/zhuyupei/backup",
+      "exists": false,
+      "searched_directories": 0,
+      "names_inspected": 0,
+      "matched": [],
+      "exceptions": []
+    },
+    {
+      "path": "/home/zhuyupei/backups",
+      "exists": false,
+      "searched_directories": 0,
+      "names_inspected": 0,
+      "matched": [],
+      "exceptions": []
+    },
+    {
+      "path": "/home/zhuyupei/备份",
+      "exists": false,
+      "searched_directories": 0,
+      "names_inspected": 0,
+      "matched": [],
+      "exceptions": []
+    }
+  ],
+  "candidate_files": [],
+  "unreadable": [],
+  "off_guest": "No off-guest Windows filesystem was exposed under /mnt or /media/zhuyupei at verification time. Off-machine storage cannot be ruled out."
+}

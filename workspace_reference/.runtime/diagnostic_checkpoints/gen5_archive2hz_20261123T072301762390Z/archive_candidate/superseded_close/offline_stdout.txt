@@ -1,0 +1,22 @@
+{"event": "synthetic_event", "wall_time": 1795418228.0245378, "ros_stamp_ns": 1101000000, "key": "only"}
+{
+  "cases": {
+    "all_control_and_observation_caches_received_every_input": true,
+    "all_quality_tf_joint_sdk_and_event_records_preserved": true,
+    "snapshot_original_rgb_and_z16_bytes_preserved": true,
+    "actual_serialized_rgb_provenance_one_to_one": true,
+    "source_and_monotonic_spacing_duplicates_and_out_of_order_counted": true,
+    "incomplete_paired_rgb": true,
+    "failed_image_cannot_emit_orphan_provenance": true,
+    "incomplete_pair_provenance": true,
+    "failed_provenance_explicit_unpaired_image": true,
+    "exact_500ms_boundary": true,
+    "negative_age_and_duplicate_never_backfill": true,
+    "unchanged_guards_and_motion_logic_bounded_wrist_response_diagnostic.py": true,
+    "unchanged_guards_and_motion_logic_bounded_board_centering.py": true
+  },
+  "passed": 13,
+  "physical_commands": 0,
+  "ros_nodes_started": 0,
+  "device_handles_opened": 0
+}

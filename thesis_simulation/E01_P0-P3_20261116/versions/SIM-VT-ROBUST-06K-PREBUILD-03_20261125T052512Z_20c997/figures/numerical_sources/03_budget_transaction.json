@@ -1,0 +1,126 @@
+{
+  "figure": "03_budget_transaction",
+  "scope": "事务预算按持久化见证顺序累计；正式预算为零",
+  "sources_sha256": {
+    "observer/protocol.py": "2533c580f5e1e415a5e1bab080e49da21d2f54d20c0dfa2141b42593473e75ed",
+    "tests/acceptance/0/case.json": "61bdb3469def8bef9989d9734146c3abaf5d3809f44b42a780b98576ad0c8845",
+    "tests/acceptance/0/counter/edge_journal.jsonl": "2ef6ee8e1a2cd180eddb741c922bb1515c1bf12c16586381f4f5d3fa688f222c",
+    "tests/acceptance/0/counter/native_events.jsonl": "8ae0791a61ffa1de1faeb516cedb8aea947d063aa21b9f29ae3c3b68ea99d58b",
+    "tests/acceptance/0/counter/protocol.jsonl": "afd6c7d78fb43013c6379f7d429046e042ae18f8ada71855ef6429c43b7f23b4",
+    "tests/acceptance/0/ledger/4b3074b0b8c4ada6a67a3d3d7550f225b12d8f46aa8528e748799fa8c0869a6e/0001.committed.json": "a6927395b66fb77b1188ec3a6b13a4c60b71a1af524882fc99c8deec436aa116",
+    "tests/acceptance/0/ledger/4b3074b0b8c4ada6a67a3d3d7550f225b12d8f46aa8528e748799fa8c0869a6e/0002.committed.json": "7f21da0fec6bf615a8c813c666d9a51bda1922dd8837cd8e4ce9bcbeef2c029d",
+    "tests/acceptance/0/ledger/4b3074b0b8c4ada6a67a3d3d7550f225b12d8f46aa8528e748799fa8c0869a6e/0003.committed.json": "8989a213b21181e69025e7af151d13baf4dcf4b43e1bb4a94f420f633578df7a",
+    "tests/acceptance/0/ledger/4b3074b0b8c4ada6a67a3d3d7550f225b12d8f46aa8528e748799fa8c0869a6e/0004.committed.json": "40379ef789076237f77e12a65f20f8a323763e4c99b403663effb7d043404f0f",
+    "tests/acceptance/0/ledger/4b3074b0b8c4ada6a67a3d3d7550f225b12d8f46aa8528e748799fa8c0869a6e/0005.committed.json": "bab37f08f4f00381a1a03bffb6ee98c01895576dc909bd4f884a477de1598582",
+    "tests/acceptance/0/ledger/4b3074b0b8c4ada6a67a3d3d7550f225b12d8f46aa8528e748799fa8c0869a6e/0006.committed.json": "1c2ec3ebc6fa920852b228d30c8493710fd2449f6af91b4894c1fd5cd22d480c",
+    "tests/acceptance/0/ledger/4b3074b0b8c4ada6a67a3d3d7550f225b12d8f46aa8528e748799fa8c0869a6e/0007.committed.json": "4c09b3c961898d11c1610ce4865fb800153fef07fd433a3fb7455d904e3f57f9",
+    "tests/acceptance/0/ledger/4b3074b0b8c4ada6a67a3d3d7550f225b12d8f46aa8528e748799fa8c0869a6e/0008.committed.json": "52046df03ecf2c33019e7b128040c63c9f0327e69fe01a8e14e31adc10c64f72",
+    "tests/acceptance/0/ledger/4b3074b0b8c4ada6a67a3d3d7550f225b12d8f46aa8528e748799fa8c0869a6e/0009.committed.json": "123de247078c865813b63337a0e8c7c76d2f76aa546d951afb28b37fb8ef493b",
+    "tests/acceptance/0/ledger/4b3074b0b8c4ada6a67a3d3d7550f225b12d8f46aa8528e748799fa8c0869a6e/0010.committed.json": "207d3e54b5b50baae7a24d5c70ab9322249f12f9418a7abcb150e9760ebd00e5",
+    "tests/acceptance/0/ledger/4b3074b0b8c4ada6a67a3d3d7550f225b12d8f46aa8528e748799fa8c0869a6e/0011.committed.json": "3a7847812b157f04a9ebd89c810d092dfe0b70fbb430e2dfa0cabae471438406",
+    "tests/acceptance/0/parent_result.json": "9b15d6b37772f6f12a071a7e2d5b8de4bb93024746fb815c4286373d1a78f570"
+  },
+  "rows": [
+    {
+      "kind": "REQUEST",
+      "mono_ns": 14067204420416,
+      "t_ms": 0.0,
+      "build_reserved": 0,
+      "step_reserved": 0,
+      "step_returned": 0,
+      "formal_grant": 0
+    },
+    {
+      "kind": "BUDGET_RESERVED",
+      "mono_ns": 14067209519026,
+      "t_ms": 5.09861,
+      "build_reserved": 1,
+      "step_reserved": 0,
+      "step_returned": 0,
+      "formal_grant": 0
+    },
+    {
+      "kind": "PREPARED",
+      "mono_ns": 14067213074879,
+      "t_ms": 8.654463,
+      "build_reserved": 1,
+      "step_reserved": 0,
+      "step_returned": 0,
+      "formal_grant": 0
+    },
+    {
+      "kind": "PARENT_ACK",
+      "mono_ns": 14067218176186,
+      "t_ms": 13.75577,
+      "build_reserved": 1,
+      "step_reserved": 0,
+      "step_returned": 0,
+      "formal_grant": 0
+    },
+    {
+      "kind": "FINAL_CHECK",
+      "mono_ns": 14067344780756,
+      "t_ms": 140.36033999999998,
+      "build_reserved": 1,
+      "step_reserved": 0,
+      "step_returned": 0,
+      "formal_grant": 0
+    },
+    {
+      "kind": "GRANT",
+      "mono_ns": 14067350815722,
+      "t_ms": 146.395306,
+      "build_reserved": 1,
+      "step_reserved": 0,
+      "step_returned": 0,
+      "formal_grant": 0
+    },
+    {
+      "kind": "COUNTER_ARMED",
+      "mono_ns": 14067355761485,
+      "t_ms": 151.341069,
+      "build_reserved": 1,
+      "step_reserved": 0,
+      "step_returned": 0,
+      "formal_grant": 0
+    },
+    {
+      "kind": "STEP_ENTRY",
+      "mono_ns": 14067447418984,
+      "t_ms": 242.99856799999998,
+      "build_reserved": 1,
+      "step_reserved": 1,
+      "step_returned": 0,
+      "formal_grant": 0
+    },
+    {
+      "kind": "STEP_RETURN",
+      "mono_ns": 14067460984557,
+      "t_ms": 256.564141,
+      "build_reserved": 1,
+      "step_reserved": 1,
+      "step_returned": 1,
+      "formal_grant": 0
+    },
+    {
+      "kind": "COMPLETED",
+      "mono_ns": 14067482692613,
+      "t_ms": 278.272197,
+      "build_reserved": 1,
+      "step_reserved": 1,
+      "step_returned": 1,
+      "formal_grant": 0
+    },
+    {
+      "kind": "EXIT",
+      "mono_ns": 14067488696678,
+      "t_ms": 284.276262,
+      "build_reserved": 1,
+      "step_reserved": 1,
+      "step_returned": 1,
+      "formal_grant": 0
+    }
+  ],
+  "trial_id": "91d8beb5-edf9-4594-b8db-1a71d60a8a5e",
+  "step_reservation": "f61656ccb9d44dc98111a7bb355ad0c6"
+}

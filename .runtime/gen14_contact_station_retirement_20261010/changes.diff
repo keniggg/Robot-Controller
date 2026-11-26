@@ -1,0 +1,953 @@
+--- before/src/alicia_grasp_modes/scripts/unknown_tabletop_perception.py
++++ after/src/alicia_grasp_modes/scripts/unknown_tabletop_perception.py
+@@ -25,6 +25,7 @@
+ from alicia_flexible_grasp_supervisor.msg import ObjectPose, NearFieldPlanningPhase, GraspState
+ from alicia_grasp_modes.station_compute_wait_producer import (
+     StationComputeWaitProducerMixin, StationComputeDeadline, StationComputeRetired)
++from alicia_grasp_modes.contact_station_producer import ContactStationProducerMixin
+ from alicia_grasp_modes.tabletop import (
+     Candidate, Config, TargetTracker, segment_with_support_fallback, _validate_support_plane_update,
+     _matching_candidates, _support_offset_diagnostics)
+@@ -168,7 +169,7 @@
+                     scope='subscriber_filter_arrival_before_exact_synchronizer_not_socket_or_exposure')
+ 
+ 
+-class UnknownTabletopPerception(StationComputeWaitProducerMixin):
++class UnknownTabletopPerception(ContactStationProducerMixin, StationComputeWaitProducerMixin):
+     def __init__(self):
+         cfg = rospy.get_param('/unknown_perception', {})
+         camera = rospy.get_param('/camera', {})
+@@ -215,6 +216,7 @@
+                 String, queue_size=2, latch=True),
+         }
+         self._observation_measurement = None
++        self._setup_contact_station_io()
+         self._observation_measurement_status = None
+         self._observation_measurement_seen = deque(maxlen=32)
+         self._observation_measurement_ack_pub = rospy.Publisher(MEASUREMENT_ACK_TOPIC, String,
+@@ -279,6 +281,8 @@
+             self._metric_ambiguity_status = None
+             self._observation_measurement = None
+             self._observation_measurement_status = None
++            self._contact_station_prepared = None
++            self._contact_station_status = None
+             self.tracker.reset()
+             self.acquisition.reset()
+             self._clear_rgb_acquisition('selection_changed')
+@@ -1424,6 +1428,8 @@
+         if ambiguity is not None:
+             payload['metric_ambiguity_hold'] = deepcopy(ambiguity)
+         measurement = getattr(self, '_observation_measurement_status', None)
++        if getattr(self, '_contact_station_status', None) is not None:
++            payload['contact_station_retirement'] = deepcopy(self._contact_station_status)
+         if measurement is not None:
+             payload['observation_measurement'] = deepcopy(measurement)
+         reference = getattr(self, '_locked_rgb_hold_reference', None)
+@@ -2953,6 +2959,7 @@
+                 self._locked_source_status = None
+                 self._metric_ambiguity_status = None
+                 generation = self.generation
++                contact_station_version = getattr(self, '_contact_station_version', 0)
+                 receive_wall = self.last_receive_wall
+                 if source is not None:
+                     self.last_consumed_ns = source[0].header.stamp.to_nsec()
+@@ -3061,6 +3068,8 @@
+             # model. Existing metric ambiguity holds keep their original
+             # segmentation until a genuinely unique frame recovers them.
+             with self._segmentation_timed_lock(), self._segmentation_timing_component('station_qualification'):
++                if self._contact_station_frame_retired(contact_station_version):
++                    return
+                 arrival_retry_reference = self._observation_arrival_retry_reference(source, camera)
+                 initial_station_reference = (self._initial_station_support_reference(source)
+                     if arrival_retry_reference is None else None)
+@@ -3099,6 +3108,8 @@
+                 self._arrival_frame_completion = None
+             with self.lock:
+                 if generation != self.generation or self.mode != 'unknown':
++                    return
++                if self._contact_station_frame_retired(contact_station_version):
+                     return
+                 # A task freeze may have arrived while this frame was fitting.
+                 # Never publish that in-flight pre-motion measurement afterward.
+@@ -3450,6 +3461,8 @@
+                 self._frame_timing_stage('failure_publish')
+             with self.lock:
+                 if generation == self.generation and self.mode == 'unknown':
++                    if self._contact_station_frame_retired(contact_station_version):
++                        return
+                     if self._station_compute_retired_frame(source, exc):
+                         return
+                     if self._station_compute_timeout(source, exc):
+--- before/src/alicia_grasp_modes/scripts/mode_aware_remote_grasp6d.py
++++ after/src/alicia_grasp_modes/scripts/mode_aware_remote_grasp6d.py
+@@ -36,6 +36,7 @@
+ from alicia_grasp_modes.observe_return_remote import ObserveReturnRemoteMixin
+ from alicia_grasp_modes.unknown_pending_identity import UnknownPendingIdentityMixin
+ from alicia_grasp_modes.observe_return_measurement_remote import ObserveReturnMeasurementRemoteMixin
++from alicia_grasp_modes.contact_station_remote import ContactStationRemoteMixin
+ from alicia_grasp_modes.station_compute_wait_remote import StationComputeWaitRemoteMixin
+ from alicia_grasp_modes.initial_preflight_remote import InitialPreflightRemoteMixin
+ from alicia_grasp_modes.silhouette_observation_planning import SilhouetteObservationPlanningMixin
+@@ -66,7 +67,7 @@
+ original = _load_original()
+ 
+ 
+-class ModeAwareRemoteGrasp6DNode(InitialPreflightRemoteMixin, StationComputeWaitRemoteMixin, ObserveReturnMeasurementRemoteMixin, UnknownPendingIdentityMixin, SilhouetteObservationPlanningMixin, ObserveReturnRemoteMixin, original.RemoteGrasp6DNode):
++class ModeAwareRemoteGrasp6DNode(ContactStationRemoteMixin, InitialPreflightRemoteMixin, StationComputeWaitRemoteMixin, ObserveReturnMeasurementRemoteMixin, UnknownPendingIdentityMixin, SilhouetteObservationPlanningMixin, ObserveReturnRemoteMixin, original.RemoteGrasp6DNode):
+     _observe_return_original = original
+     def __init__(self):
+         self._initialize_mode_boundary()
+@@ -74,6 +75,7 @@
+         self._setup_observe_return_io()
+         self._setup_observation_measurement_remote_io()
+         self._setup_station_compute_io()
++        self._setup_contact_station_io()
+         self._setup_initial_preflight_remote_io()
+         self._silhouette_status_sub = rospy.Subscriber(
+             '/perception/unknown/detector_status', String,
+--- before/src/alicia_grasp_modes/src/alicia_grasp_modes/observe_return_task.py
++++ after/src/alicia_grasp_modes/src/alicia_grasp_modes/observe_return_task.py
+@@ -14,6 +14,7 @@
+ from alicia_flexible_grasp.grasp.grasp_state_machine import GraspStages
+ from alicia_flexible_grasp.robot.observation_path_guard import committed_plan_digest
+ from alicia_grasp_modes.selection import parse_selection
++from alicia_grasp_modes.contact_station_task import ContactStationTaskMixin
+ from alicia_grasp_modes.observe_return_session import exact_ns, parse_session, VIEW_FIELDS
+ from alicia_grasp_modes.active_observation_policy import observation_budget, evidence_digest, information_gain_valid
+ from alicia_grasp_modes.observe_return_measurement import (
+@@ -38,7 +39,7 @@
+     return value
+ 
+ 
+-class ObserveReturnTask:
++class ObserveReturnTask(ContactStationTaskMixin):
+     def _initialize_observe_return_state(self):
+         self._observe_return_condition = threading.Condition(threading.RLock())
+         self._observe_return_reports = {}
+@@ -52,6 +53,7 @@
+     def _clear_observe_return_attempt(self):
+         """Retire one finished attempt without discarding a fresh plan audit."""
+         self._observation_measurement_revoke('task attempt finished')
++        self._contact_station_retired_measurement = None
+         with self._observe_return_condition:
+             self._observe_return_session = None
+             self._observe_return_entry_phase = None
+@@ -67,6 +69,7 @@
+             self._observation_measurement_request = None
+ 
+     def _setup_observe_return_io(self):
++        self._setup_contact_station_io()
+         self._observe_return_pub = rospy.Publisher(
+             '/grasp_mode/observe_return_session', String, queue_size=4, latch=True)
+         self._observe_return_ack_sub = rospy.Subscriber(
+@@ -225,8 +228,16 @@
+                               execute_pose=None, allow_post_failure_observation_validation=False):
+         """Wrap only the already validated strict submission of an ordinary view."""
+         scoped = self._observation_measurement_scope(execution_plan)
++        contact_station = self._contact_station_scope(execution_plan, stage)
+         submitted = [False]
+         original_execute = execute_pose
++        if contact_station:
++            if not callable(original_execute):
++                self.set_state(GraspStages.FAILED, 'CONTACT_STATION_STRICT_EXECUTOR_MISSING')
++                return False
++            def execute_pose(*args, **kwargs):
++                self._contact_station_before_submit(execution_plan, gcfg or {})
++                return original_execute(*args, **kwargs)
+         if scoped:
+             if not callable(original_execute):
+                 self.set_state(GraspStages.FAILED, 'OBSERVATION_MEASUREMENT_STRICT_EXECUTOR_MISSING')
+@@ -255,6 +266,9 @@
+                     self._observation_measurement_finish(execution_plan, gcfg or {})
+             return result
+         except Exception as exc:
++            if contact_station:
++                self.set_state(GraspStages.FAILED, 'CONTACT_STATION_HANDOFF_FAILED: ' + str(exc))
++                return False
+             if not scoped:
+                 raise
+             self._observation_measurement_revoke(str(exc))
+--- before/src/alicia_grasp_modes/src/alicia_grasp_modes/station_compute_wait_remote.py
++++ after/src/alicia_grasp_modes/src/alicia_grasp_modes/station_compute_wait_remote.py
+@@ -18,6 +18,7 @@
+ from .station_compute_reacquisition import (
+     validate_contract, validate_registration, validate_recovery_parent)
+ from .unknown_pending_identity import reference_binding
++from .observe_return_measurement import measurement_digest
+ from .rgb_observation_source import bracket_feedback
+ 
+ 
+@@ -26,6 +27,8 @@
+ 
+ class StationComputeWaitRemoteMixin:
+     def _reset_station_compute_wait(self):
++        self._contact_station_prepared = None
++        self._contact_station_retired_measurement = None
+         self._station_compute_reference = None
+         self._station_compute_pending = False
+         self._station_compute_soft_wait = False
+@@ -65,6 +68,7 @@
+             and not getattr(self, '_observe_return_diagnostic_observation_only', True)
+             and self._station_compute_task_state == 'PLAN_PREGRASP'
+             and request.get('state') == 'qualified'
++            and getattr(self, '_contact_station_retired_measurement', None) != measurement_digest(request)
+             and request.get('motion_kind') == 'observation'
+             and phase is not None and phase.active
+             and phase.planning_stage == 'contact_replan'
+--- before/src/alicia_grasp_modes/src/alicia_grasp_modes/contact_station_retirement.py
++++ after/src/alicia_grasp_modes/src/alicia_grasp_modes/contact_station_retirement.py
+@@ -0,0 +1,97 @@
++"""Retire a qualified observation station at a strict contact submission.
++
++This removes stationary-only privileges. It does not hold a missing target,
++publish geometry, authorize motion, or certify that a controller moved.
++"""
++from copy import deepcopy
++import json
++import re
++import time
++
++from .selection import parse_selection
++from .observe_return_measurement import measurement_digest
++
++REQUEST_TOPIC = '/grasp_mode/contact_station_retirement_request'
++ACK_TOPIC = '/grasp_mode/contact_station_retirement_ack'
++PARTICIPANTS = ('unknown', 'remote')
++
++
++def parse_request(value, selection, now_ns, previous=None):
++    value = json.loads(value) if isinstance(value, str) else deepcopy(value)
++    if not isinstance(value, dict) or type(value.get('version')) is not int or value['version'] != 1:
++        raise ValueError('CONTACT_STATION_VERSION_INVALID')
++    if (parse_selection(value.get('selection')) != parse_selection(selection)
++            or selection['mode'] != 'unknown' or selection['strategy'] != 'observe_return'):
++        raise ValueError('CONTACT_STATION_SELECTION_CHANGED')
++    if value.get('state') not in ('prepare', 'retire') or value.get('stage') != 'MOVE_PREGRASP':
++        raise ValueError('CONTACT_STATION_STAGE_INVALID')
++    for key in ('request_id', 'session_id', 'target_track_id', 'plan_id'):
++        if not isinstance(value.get(key), str) or not value[key] or any(c.isspace() for c in value[key]):
++            raise ValueError('CONTACT_STATION_BINDING_INVALID: ' + key)
++    for key in ('measurement_sha256', 'plan_sha256'):
++        if not isinstance(value.get(key), str) or not re.fullmatch('[0-9a-f]{64}', value[key]):
++            raise ValueError('CONTACT_STATION_DIGEST_INVALID')
++    for key in ('target_epoch', 'control_epoch_ns', 'plan_source_ns', 'phase_id',
++                'phase_started_ns', 'stamp_ns', 'deadline_ns'):
++        if type(value.get(key)) is not int or value[key] < (0 if key == 'target_epoch' else 1):
++            raise ValueError('CONTACT_STATION_EXACT_BINDING_REQUIRED: ' + key)
++    if (not selection['stamp_ns'] < value['plan_source_ns'] <= value['stamp_ns'] <= now_ns < value['deadline_ns']
++            or not value['control_epoch_ns'] < value['stamp_ns']
++            or not value['phase_started_ns'] <= value['stamp_ns']
++            or value['deadline_ns'] - value['stamp_ns'] > 800_000_000):
++        raise ValueError('CONTACT_STATION_TIME_INVALID')
++    if (value.get('metric_geometry_authority') is not False or value.get('motion_authorized') is not False
++            or value.get('controller_motion_confirmed') is not False):
++        raise ValueError('CONTACT_STATION_AUTHORITY_FORBIDDEN')
++    if previous is None:
++        if value['state'] != 'prepare':
++            raise ValueError('CONTACT_STATION_PREPARATION_REQUIRED')
++    else:
++        if (previous['state'] != 'prepare' or value['state'] != 'retire'
++                or value['stamp_ns'] < previous['stamp_ns']
++                or any(value.get(k) != v for k, v in previous.items() if k not in ('state', 'stamp_ns'))):
++            raise ValueError('CONTACT_STATION_PREPARATION_CHANGED')
++        receipts = value.get('prepared_acks', {})
++        for participant in PARTICIPANTS:
++            validate_ack(receipts.get(participant), previous, participant)
++    measurement_digest(value)  # Extra fields must be finite JSON, too.
++    return value
++
++
++def ack(request, participant, accepted=True, reason='OK'):
++    return dict(version=1, request_id=request['request_id'], state=request['state'],
++        participant=participant, request_sha256=measurement_digest(request), accepted=bool(accepted),
++        reason=str(reason), metric_geometry_authority=False, motion_authorized=False,
++        controller_motion_confirmed=False)
++
++
++def validate_ack(value, request, participant):
++    if (not isinstance(value, dict) or value.get('version') != 1
++            or value.get('participant') != participant or participant not in PARTICIPANTS
++            or value.get('request_id') != request['request_id'] or value.get('state') != request['state']
++            or value.get('request_sha256') != measurement_digest(request) or value.get('accepted') is not True
++            or any(value.get(k) is not False for k in (
++                'metric_geometry_authority', 'motion_authorized', 'controller_motion_confirmed'))):
++        raise ValueError('CONTACT_STATION_ACK_REJECTED: ' + str((value or {}).get('reason', 'missing receipt')))
++    return value
++
++
++def wait_for_pregrasp_state(request, read_state, still_current, now_ns):
++    """Join independently delivered task-state and prepare messages, unlocked.
++
++    Only the active preceding planning state may await its active motion state;
++    cancellation, manual ownership and other stages are never pending here.
++    The request's original short deadline is not renewed.
++    """
++    if request['state'] != 'prepare':
++        return
++    cutoff = time.monotonic() + max(0., (request['deadline_ns']-now_ns())*1e-9)
++    while True:
++        if not still_current() or now_ns() >= request['deadline_ns'] or time.monotonic() >= cutoff:
++            raise ValueError('CONTACT_STATION_PREPARE_OWNER_OR_DEADLINE_CHANGED')
++        state, active = read_state()
++        if active is True and state == 'MOVE_PREGRASP':
++            return
++        if active is not True or state != 'PLAN_PREGRASP':
++            raise ValueError('CONTACT_STATION_PREPARE_STAGE_CHANGED')
++        time.sleep(.005)
+--- before/src/alicia_grasp_modes/src/alicia_grasp_modes/contact_station_task.py
++++ after/src/alicia_grasp_modes/src/alicia_grasp_modes/contact_station_task.py
+@@ -0,0 +1,123 @@
++"""Task-side station retirement immediately before strict contact submission."""
++from copy import deepcopy
++import json
++import math
++import time
++
++import rospy
++from std_msgs.msg import String
++
++from alicia_flexible_grasp.robot.observation_path_guard import committed_plan_digest
++from alicia_flexible_grasp.grasp.grasp_state_machine import GraspStages
++from .contact_station_retirement import REQUEST_TOPIC, ACK_TOPIC, PARTICIPANTS, parse_request, validate_ack
++from .observe_return_measurement import measurement_digest
++from .rgb_observation_source import JOINT_NAMES
++
++
++class ContactStationTaskMixin:
++    def _setup_contact_station_io(self):
++        self._contact_station_acks = {}
++        self._contact_station_pub = rospy.Publisher(REQUEST_TOPIC, String, queue_size=4)
++        self._contact_station_sub = rospy.Subscriber(ACK_TOPIC, String, self._contact_station_ack_cb, queue_size=8)
++
++    def _contact_station_ack_cb(self, message):
++        try:
++            value = json.loads(message.data)
++            key = (value['request_id'], value['state'], value['participant'])
++            with self._observe_return_condition:
++                self._contact_station_acks[key] = value
++                while len(self._contact_station_acks) > 16:
++                    del self._contact_station_acks[next(iter(self._contact_station_acks))]
++                self._observe_return_condition.notify_all()
++        except (ValueError, KeyError, TypeError):
++            return
++
++    def _contact_station_scope(self, plan, stage):
++        measurement = getattr(self, '_observation_measurement_request', None) or {}
++        return bool(stage == GraspStages.MOVE_PREGRASP and getattr(plan, 'diagnostic', '') == 'CONTACT_EXECUTION_PLAN'
++            and getattr(plan, 'model_choice', '') == 'unknown_tabletop'
++            and measurement.get('state') == 'qualified'
++            and measurement.get('motion_kind') == 'observation'
++            and getattr(self, '_contact_station_retired_measurement', None) != measurement_digest(measurement))
++
++    def _contact_station_feedback(self, epoch, since=None, reference=None):
++        with self._following_evidence_lock:
++            if self._following_epoch_ns != epoch:
++                raise ValueError('CONTACT_STATION_CONTROL_EPOCH_CHANGED')
++            rows = deepcopy(list(self._following_accepted_history))
++        now = rospy.Time.now().to_nsec()
++        rows = [row for row in rows if row.header.frame_id == 'sdk_measured'
++                and row.header.stamp.to_nsec() >= epoch]
++        if not rows or not 0 <= now - rows[-1].header.stamp.to_nsec() <= 800_000_000:
++            raise ValueError('CONTACT_STATION_FRESH_FEEDBACK_REQUIRED')
++        values = []
++        for row in rows:
++            if since is not None and row.header.stamp.to_nsec() < since:
++                continue
++            q = dict(zip(row.name, row.position))
++            if len(row.name) != len(row.position) or len(q) != len(row.name) or any(k not in q for k in JOINT_NAMES):
++                raise ValueError('CONTACT_STATION_FEEDBACK_INVALID')
++            vector = [float(q[k]) for k in JOINT_NAMES]
++            if not all(math.isfinite(v) for v in vector):
++                raise ValueError('CONTACT_STATION_FEEDBACK_INVALID')
++            if reference is not None and max(abs(a-b) for a, b in zip(vector, reference)) > .004:
++                raise ValueError('CONTACT_STATION_MOVED_BEFORE_SUBMISSION')
++            values.append(vector)
++        if not values:
++            raise ValueError('CONTACT_STATION_FRESH_FEEDBACK_REQUIRED')
++        return rows[-1].header.stamp.to_nsec(), values[-1]
++
++    def _contact_station_live(self, plan, request, gcfg, start_ns, q):
++        self._observe_return_live()
++        if (measurement_digest(self._observation_measurement_request) != request['measurement_sha256']
++                or committed_plan_digest(plan) != request['plan_sha256']
++                or rospy.Time.now().to_nsec() >= request['deadline_ns']):
++            raise ValueError('CONTACT_STATION_SUBMISSION_CHANGED')
++        self._contact_station_feedback(request['control_epoch_ns'], start_ns, q)
++        validation = self._validate_bound_plan_locked(plan, gcfg)
++        if not validation.ok:
++            raise ValueError(validation.code + ': ' + validation.reason)
++
++    def _contact_station_publish(self, request, plan, gcfg, start_ns, q):
++        self._contact_station_pub.publish(String(data=json.dumps(request, allow_nan=False)))
++        cutoff = time.monotonic() + max(0., (request['deadline_ns'] - rospy.Time.now().to_nsec())*1e-9)
++        while time.monotonic() < cutoff:
++            self._contact_station_live(plan, request, gcfg, start_ns, q)
++            with self._observe_return_condition:
++                values = {p: deepcopy(self._contact_station_acks.get((request['request_id'], request['state'], p)))
++                          for p in PARTICIPANTS}
++                for p, value in values.items():
++                    if value is not None:
++                        validate_ack(value, request, p)
++                if all(values.values()):
++                    return values
++                self._observe_return_condition.wait(.01)
++        raise ValueError('CONTACT_STATION_ACK_TIMEOUT')
++
++    def _contact_station_before_submit(self, plan, gcfg):
++        measurement = self._observation_measurement_request
++        self._observation_measurement_live(measurement)
++        phase = getattr(self, '_published_near_field_phase', None)
++        if (phase is None or not phase.active or phase.planning_stage != 'contact_replan'
++                or phase.reference_target_track_id != plan.target_track_id):
++            raise ValueError('CONTACT_STATION_CONTACT_PHASE_REQUIRED')
++        now = rospy.Time.now().to_nsec()
++        start_ns, q = self._contact_station_feedback(measurement['control_epoch_ns'])
++        request = dict(version=1, state='prepare', request_id='%s:contact:%d' % (measurement['lease_id'], now),
++            selection=deepcopy(self._mode_bound_selection), session_id=measurement['session_id'],
++            target_track_id=plan.target_track_id, target_epoch=measurement['target_epoch'],
++            control_epoch_ns=measurement['control_epoch_ns'], measurement_sha256=measurement_digest(measurement),
++            plan_id=plan.plan_id, plan_sha256=committed_plan_digest(plan), plan_source_ns=plan.header.stamp.to_nsec(),
++            phase_id=int(phase.phase_id), phase_started_ns=phase.header.stamp.to_nsec(), stage='MOVE_PREGRASP',
++            stamp_ns=now, deadline_ns=min(now+800_000_000, measurement['deadline_ns'], phase.deadline.to_nsec()),
++            metric_geometry_authority=False, motion_authorized=False, controller_motion_confirmed=False)
++        request = parse_request(request, self._mode_bound_selection, now)
++        receipts = self._contact_station_publish(request, plan, gcfg, start_ns, q)
++        retire = dict(request, state='retire', stamp_ns=rospy.Time.now().to_nsec(), prepared_acks=receipts)
++        retire = parse_request(retire, self._mode_bound_selection, rospy.Time.now().to_nsec(), request)
++        self._contact_station_publish(retire, plan, gcfg, start_ns, q)
++        # Both owners have retired stationary privileges. Check again after
++        # asynchronous ACKs, immediately before calling the unchanged executor.
++        self._contact_station_live(plan, retire, gcfg, start_ns, q)
++        self._contact_station_retired_measurement = request['measurement_sha256']
++        rospy.loginfo('Contact station retired at strict submission boundary: %s', json.dumps(retire, allow_nan=False))
+--- before/src/alicia_grasp_modes/src/alicia_grasp_modes/contact_station_producer.py
++++ after/src/alicia_grasp_modes/src/alicia_grasp_modes/contact_station_producer.py
+@@ -0,0 +1,125 @@
++"""Remove only stationary privileges after a source-bound contact handoff."""
++from copy import deepcopy
++from dataclasses import asdict
++import json
++import time
++
++import numpy as np
++import rospy
++from std_msgs.msg import String
++
++from .contact_station_retirement import REQUEST_TOPIC, ACK_TOPIC, parse_request, ack, wait_for_pregrasp_state
++from .observe_return_measurement import measurement_digest
++from .rgb_observation_handoff import _candidate_fingerprint
++from .rgb_observation_source import digest, require_fresh_source
++from .selection import parse_selection
++from alicia_flexible_grasp.robot.observation_view_gateway import _camera_configuration_contract
++
++
++class ContactStationProducerMixin:
++    def _setup_contact_station_io(self):
++        self._contact_station_prepared = None
++        self._contact_station_version = 0
++        self._contact_station_status = None
++        self._contact_station_ack_pub = rospy.Publisher(ACK_TOPIC, String, queue_size=4)
++        self._contact_station_sub = rospy.Subscriber(REQUEST_TOPIC, String, self._contact_station_request_cb, queue_size=4)
++
++    def _contact_station_context(self, request):
++        reference = getattr(self, '_locked_rgb_hold_reference', None)
++        marker = (reference or {}).get('observation_arrival_retry')
++        completed = getattr(self, '_observation_measurement_status', None) or {}
++        measurement = completed.get('request') or {}
++        phase = getattr(self, '_station_compute_phase', None)
++        state = getattr(self, '_station_compute_task_state', None)
++        now = rospy.Time.now().to_nsec()
++        if (marker is None or marker.get('invalidated_reason') or reference['pose_invalidated']
++                or completed.get('state') != 'completed' or measurement.get('state') != 'qualified'
++                or measurement_digest(measurement) != request['measurement_sha256']
++                or any(measurement.get(k) != request[k] for k in
++                       ('selection', 'session_id', 'target_track_id', 'target_epoch', 'control_epoch_ns'))
++                or self.mode != 'unknown' or self.generation != request['selection']['generation']
++                or self.selection_ns != request['selection']['stamp_ns']
++                or self._rgb_interest_epoch != request['control_epoch_ns']
++                or self.first_loss is not None or self.tracker.lost
++                or self.last_good_source_stamp_ns != reference['source_stamp_ns']
++                or not measurement['source_stamps_ns'][-1] <= request['plan_source_ns'] <= self.last_good_source_stamp_ns
++                or getattr(self, '_observation_measurement', None) is not None
++                or getattr(self, '_locked_source_pending', None) is not None
++                or getattr(self, '_metric_ambiguity_pending', None) is not None
++                or phase is None or not phase.active or phase.planning_stage != 'contact_replan'
++                or phase.phase_id != request['phase_id'] or phase.header.stamp.to_nsec() != request['phase_started_ns']
++                or phase.reference_target_track_id != request['target_track_id']
++                or state is None or not state.active or state.state != request['stage']
++                or rospy.get_param_cached('/gui/joint_direct_mode', False) is True
++                or now >= min(request['deadline_ns'], marker['session_deadline_ns'], phase.deadline.to_nsec())
++                or time.monotonic() >= marker['session_deadline_monotonic']
++                or digest(asdict(self.config)) != marker['config_sha256']
++                or _candidate_fingerprint(self.tracker.anchor) != marker['anchor_fingerprint']
++                or _candidate_fingerprint(self.tracker.last) != reference['last_fingerprint']
++                or not np.array_equal(self.tracker.plane_base, marker['reference_plane'])
++                or digest(_camera_configuration_contract(rospy.get_param_cached('/camera'))) != marker['camera_configuration_sha256']):
++            raise ValueError('CONTACT_STATION_PRODUCER_CONTEXT_CHANGED')
++        require_fresh_source(reference['source_stamp_ns'], now, min(self.max_age, .8))
++        stamp = rospy.Time(reference['source_stamp_ns']//10**9, reference['source_stamp_ns']%10**9)
++        if digest(self._rgb_interest_source_context(stamp)) != marker['source_id']:
++            raise ValueError('CONTACT_STATION_SOURCE_CHANGED')
++        rows = [(ns, q) for ns, q in self._rgb_interest_feedback if ns >= marker['qualified_source_ns']]
++        if not rows or any(np.max(np.abs(q-marker['arrival_q'])) > .004 for ns, q in rows):
++            raise ValueError('CONTACT_STATION_MOVED_BEFORE_SUBMISSION')
++        require_fresh_source(rows[-1][0], now, min(self.max_age, .8))
++        return reference, marker
++
++    def _contact_station_request_cb(self, message):
++        request = None
++        try:
++            if len(message.data) > 32768:
++                raise ValueError('CONTACT_STATION_REQUEST_TOO_LARGE')
++            raw = json.loads(message.data)
++            if raw.get('state') == 'prepare':
++                request = parse_request(raw, rospy.get_param_cached('/grasp_mode/selection'), rospy.Time.now().to_nsec())
++                def state():
++                    value = getattr(self, '_station_compute_task_state', None)
++                    return getattr(value, 'state', ''), getattr(value, 'active', False)
++                wait_for_pregrasp_state(request, state,
++                    lambda: self._rgb_interest_epoch == request['control_epoch_ns']
++                        and parse_selection(rospy.get_param_cached('/grasp_mode/selection')) == request['selection']
++                        and rospy.get_param_cached('/gui/joint_direct_mode', False) is False,
++                    lambda: rospy.Time.now().to_nsec())
++        except (ValueError, KeyError, TypeError, AttributeError) as exc:
++            if request is not None:
++                self._contact_station_ack_pub.publish(String(data=json.dumps(ack(request, 'unknown', False, str(exc)))))
++            return
++        with self.lock, self.input_lock:
++            try:
++                if len(message.data) > 32768:
++                    raise ValueError('CONTACT_STATION_REQUEST_TOO_LARGE')
++                raw = json.loads(message.data)
++                previous = getattr(self, '_contact_station_prepared', None)
++                request = parse_request(raw, rospy.get_param_cached('/grasp_mode/selection'),
++                    rospy.Time.now().to_nsec(), previous if raw.get('state') == 'retire' else None)
++                if request['state'] == 'prepare' and previous is not None:
++                    raise ValueError('CONTACT_STATION_REPLAY_OR_ALREADY_PREPARED')
++                reference, marker = self._contact_station_context(request)
++                if request['state'] == 'prepare':
++                    self._contact_station_prepared = deepcopy(request)
++                else:
++                    # No geometry or lost-target status changes here. Frames
++                    # already computing at the old station cannot commit later.
++                    reference.pop('observation_arrival_retry')
++                    self._arrival_frame_completion = None
++                    self._station_compute_registration = None
++                    self._station_compute_frame = None
++                    self._contact_station_version = getattr(self, '_contact_station_version', 0) + 1
++                    self._contact_station_status = deepcopy(request)
++                    self._contact_station_prepared = None
++                self._contact_station_ack_pub.publish(String(data=json.dumps(ack(request, 'unknown'))))
++            except (ValueError, KeyError, TypeError, AttributeError) as exc:
++                if request is not None:
++                    self._contact_station_ack_pub.publish(String(data=json.dumps(ack(request, 'unknown', False, str(exc)))))
++                else:
++                    rospy.logwarn('Contact station request rejected: %s', exc)
++
++    def _contact_station_frame_retired(self, version):
++        # Only a successful exact handoff increments this counter. Arbitrary
++        # movement, manual control or failed measurements never gain this exit.
++        return version != getattr(self, '_contact_station_version', 0)
+--- before/src/alicia_grasp_modes/src/alicia_grasp_modes/contact_station_remote.py
++++ after/src/alicia_grasp_modes/src/alicia_grasp_modes/contact_station_remote.py
+@@ -0,0 +1,101 @@
++"""Planner attestation for retiring an observation station, never motion authority."""
++from copy import deepcopy
++import json
++
++import rospy
++from std_msgs.msg import String
++
++from alicia_flexible_grasp.robot.observation_path_guard import committed_plan_digest
++from .contact_station_retirement import REQUEST_TOPIC, ACK_TOPIC, parse_request, ack, wait_for_pregrasp_state
++from .observe_return_measurement import measurement_digest
++
++
++class ContactStationRemoteMixin:
++    def _setup_contact_station_io(self):
++        self._contact_station_prepared = None
++        self._contact_station_retired_measurement = None
++        self._contact_station_ack_pub = rospy.Publisher(ACK_TOPIC, String, queue_size=4)
++        self._contact_station_sub = rospy.Subscriber(REQUEST_TOPIC, String, self._contact_station_request_cb, queue_size=4)
++
++    def _contact_station_context(self, request):
++        measurement = getattr(self, '_measurement_remote_request', None) or {}
++        session = self._observe_return_session or {}
++        phase = getattr(self, '_station_compute_phase', None)
++        identity = self._current_stream_target_identity()
++        if (not self._selection_is_current() or request['selection'] != self._mode_selection
++                or self._observe_return_phase != 'observing_contact'
++                or self._observe_return_diagnostic_observation_only
++                or session.get('phase') != 'observing' or session.get('session_id') != request['session_id']
++                or measurement.get('state') != 'qualified' or measurement.get('motion_kind') != 'observation'
++                or measurement_digest(measurement) != request['measurement_sha256']
++                or getattr(self, '_contact_station_retired_measurement', None) == request['measurement_sha256']
++                or any(measurement.get(k) != request[k] for k in
++                       ('selection', 'session_id', 'target_track_id', 'target_epoch', 'control_epoch_ns'))
++                or identity.epoch != request['target_epoch'] or identity.track_id != request['target_track_id']
++                or self._measurement_remote_epoch_ns != request['control_epoch_ns']
++                or self._unknown_identity_pending is not None
++                or self._unknown_identity_retired_selection == self._mode_selection
++                or self._station_compute_pending or self._station_compute_retired
++                or self._station_compute_task_state != 'MOVE_PREGRASP'
++                or phase is None or not phase.active or phase.planning_stage != 'contact_replan'
++                or phase.phase_id != request['phase_id'] or phase.header.stamp.to_nsec() != request['phase_started_ns']
++                or phase.reference_target_track_id != request['target_track_id']
++                or rospy.get_param('/gui/joint_direct_mode', False) is not False
++                or int(self._ros_source_clock_ns()) >= min(request['deadline_ns'], phase.deadline.to_nsec(), session['deadline_ns'])):
++            raise ValueError('CONTACT_STATION_REMOTE_CONTEXT_CHANGED')
++        plans = [getattr(self, key, None) for key in ('latest_rich_plan', 'latest_preview_rich_plan')]
++        if not any(plan is not None and plan.valid and plan.plan_id == request['plan_id']
++                and plan.model_choice == 'unknown_tabletop' and plan.diagnostic == 'CONTACT_EXECUTION_PLAN'
++                and plan.target_track_id == request['target_track_id'] and len(plan.poses) == 4
++                and plan.header.stamp.to_nsec() == request['plan_source_ns']
++                and committed_plan_digest(plan) == request['plan_sha256'] for plan in plans):
++            raise ValueError('CONTACT_STATION_PUBLISHED_CONTACT_PLAN_REQUIRED')
++
++    def _contact_station_request_cb(self, message):
++        request = None
++        try:
++            if len(message.data) > 32768:
++                raise ValueError('CONTACT_STATION_REQUEST_TOO_LARGE')
++            raw = json.loads(message.data)
++            if raw.get('state') == 'prepare':
++                request = parse_request(raw, self._mode_selection, int(self._ros_source_clock_ns()))
++                wait_for_pregrasp_state(request,
++                    lambda: (self._station_compute_task_state, bool(getattr(self, 'robot_execution_active', False))),
++                    lambda: self._selection_is_current()
++                        and self._measurement_remote_epoch_ns == request['control_epoch_ns']
++                        and rospy.get_param('/gui/joint_direct_mode', False) is False,
++                    lambda: int(self._ros_source_clock_ns()))
++        except (ValueError, KeyError, TypeError, AttributeError) as exc:
++            if request is not None:
++                self._contact_station_ack_pub.publish(String(data=json.dumps(ack(request, 'remote', False, str(exc)))))
++            return
++        with self._mode_control_lock, self._stream_condition, self._geometry_state_guard():
++            try:
++                if len(message.data) > 32768:
++                    raise ValueError('CONTACT_STATION_REQUEST_TOO_LARGE')
++                raw = json.loads(message.data)
++                previous = getattr(self, '_contact_station_prepared', None)
++                request = parse_request(raw, self._mode_selection, int(self._ros_source_clock_ns()),
++                    previous if raw.get('state') == 'retire' else None)
++                if request['state'] == 'prepare' and previous is not None:
++                    raise ValueError('CONTACT_STATION_REPLAY_OR_ALREADY_PREPARED')
++                self._contact_station_context(request)
++                if request['state'] == 'prepare':
++                    self._contact_station_prepared = deepcopy(request)
++                else:
++                    self._contact_station_prepared = None
++                    self._contact_station_retired_measurement = request['measurement_sha256']
++                    # Retiring a computation contract is not retiring identity.
++                    # Do not invoke _station_compute_retire(), which means loss.
++                    self._station_compute_reference = None
++                    self._station_compute_work.clear()
++                    self._station_compute_ready_history.clear()
++                    self._station_compute_objects.clear()
++                    self._station_compute_masks.clear()
++                    self._station_compute_status.clear()
++                self._contact_station_ack_pub.publish(String(data=json.dumps(ack(request, 'remote'))))
++            except (ValueError, KeyError, TypeError, AttributeError) as exc:
++                if request is not None:
++                    self._contact_station_ack_pub.publish(String(data=json.dumps(ack(request, 'remote', False, str(exc)))))
++                else:
++                    rospy.logwarn('Contact station planner receipt rejected: %s', exc)
+--- before/src/alicia_grasp_modes/tests/test_contact_station_retirement.py
++++ after/src/alicia_grasp_modes/tests/test_contact_station_retirement.py
+@@ -0,0 +1,296 @@
++"""Exact contact handoff removes stationary privilege, never visual checks."""
++from copy import deepcopy
++from types import SimpleNamespace as NS
++from unittest.mock import Mock
++import json
++
++import pytest
++from std_msgs.msg import String
++from sensor_msgs.msg import JointState
++from geometry_msgs.msg import Pose
++
++from alicia_grasp_modes.contact_station_retirement import parse_request, ack, validate_ack
++from alicia_grasp_modes.observe_return_measurement import measurement_digest
++from alicia_flexible_grasp.robot.observation_path_guard import committed_plan_digest
++from alicia_flexible_grasp.grasp.grasp_state_machine import GraspStages
++from test_observation_arrival_station import completed
++from test_observation_measurement_unknown import next_frame
++from test_locked_rgb_hold import module, latest_status
++
++
++def producer_context(monkeypatch):
++    node, clock, feed, joint, params, marker = completed(monkeypatch)
++    measurement = node._observation_measurement_status['request']
++    phase = NS(active=True, planning_stage='contact_replan', phase_id=1,
++        header=NS(stamp=module.rospy.Time.from_sec(clock[0]-.1)),
++        deadline=module.rospy.Time.from_sec(clock[0]+10), reference_target_track_id=measurement['target_track_id'])
++    node._station_compute_phase = phase
++    node._station_compute_task_state = NS(state='MOVE_PREGRASP', active=True)
++    node._contact_station_ack_pub = Mock()
++    now = module.rospy.Time.now().to_nsec()
++    req = dict(version=1, state='prepare', request_id='contact:1', selection=measurement['selection'],
++        session_id=measurement['session_id'], target_track_id=measurement['target_track_id'],
++        target_epoch=measurement['target_epoch'], control_epoch_ns=measurement['control_epoch_ns'],
++        measurement_sha256=measurement_digest(measurement), plan_id='contact-plan', plan_sha256='b'*64,
++        plan_source_ns=node.last_good_source_stamp_ns, phase_id=1, phase_started_ns=phase.header.stamp.to_nsec(),
++        stage='MOVE_PREGRASP', stamp_ns=now, deadline_ns=now+800_000_000,
++        metric_geometry_authority=False, motion_authorized=False, controller_motion_confirmed=False)
++    return NS(node=node, clock=clock, feed=feed, joint=joint, params=params, marker=marker, req=req, phase=phase)
++
++
++def send(node, req):
++    node._contact_station_request_cb(String(data=json.dumps(req)))
++    return json.loads(node._contact_station_ack_pub.publish.call_args[0][0].data)
++
++
++def retirement(req):
++    return dict(req, state='retire', prepared_acks={p:ack(req, p) for p in ('unknown', 'remote')})
++
++
++def test_exact_two_owner_handshake_only_retires_station_then_fresh_rgbd_tracks(monkeypatch):
++    c = producer_context(monkeypatch)
++    anchor, source = c.node.tracker.anchor, c.node.last_good_source_stamp_ns
++    count = c.node.pubs['object'].publish.call_count
++    assert send(c.node, c.req)['accepted']
++    assert c.node._locked_rgb_hold_reference['observation_arrival_retry'] is c.marker
++    assert send(c.node, retirement(c.req))['accepted']
++    assert 'observation_arrival_retry' not in c.node._locked_rgb_hold_reference
++    assert c.node.pubs['object'].publish.call_count == count
++    assert c.node.last_good_source_stamp_ns == source
++    next_frame(c.node, c.clock, c.joint, q=[.006, 0., 0., 0., 0., 0.])
++    assert latest_status(c.node)['state'] == 'ready', latest_status(c.node)
++    assert c.node.tracker.anchor is anchor and not c.node.tracker.lost
++    assert c.node.last_good_source_stamp_ns > source
++    assert 'observation_arrival_retry' not in (c.node._locked_rgb_hold_reference or {})
++
++
++@pytest.mark.parametrize('fault', ['manual', 'epoch', 'selection', 'track', 'plan_source', 'phase',
++    'stage', 'lost', 'config', 'camera', 'movement', 'out_and_back', 'stale'])
++def test_preparation_never_hides_real_station_fault(monkeypatch, fault):
++    c = producer_context(monkeypatch)
++    if fault == 'manual': c.params['/gui/joint_direct_mode'] = True
++    elif fault == 'epoch': c.node._rgb_interest_epoch += 1
++    elif fault == 'selection': c.params['/grasp_mode/selection']['generation'] += 1
++    elif fault == 'track': c.req['target_track_id'] = 'wrong'
++    elif fault == 'plan_source': c.req['plan_source_ns'] -= 1_000_000_000
++    elif fault == 'phase': c.phase.phase_id += 1
++    elif fault == 'stage': c.node._station_compute_task_state.state = 'APPROACH_TARGET'
++    elif fault == 'lost': c.node.tracker.lost = True
++    elif fault == 'config': c.node.config.support_threshold_m += .001
++    elif fault == 'camera': c.params['/camera']['fx'] += 1
++    elif fault in ('movement', 'out_and_back'):
++        c.joint(c.clock[0], [.005, 0., 0., 0., 0., 0.])
++        if fault == 'out_and_back': c.joint(c.clock[0], [0.] * 6)
++    else: c.clock[0] += .81
++    before = c.node._contact_station_ack_pub.publish.call_count
++    c.node._contact_station_request_cb(String(data=json.dumps(c.req)))
++    if c.node._contact_station_ack_pub.publish.call_count > before:
++        assert not json.loads(c.node._contact_station_ack_pub.publish.call_args[0][0].data)['accepted']
++    assert getattr(c.node, '_contact_station_version', 0) == 0
++
++
++@pytest.mark.parametrize('fault', ['ack', 'plan', 'epoch', 'q', 'manual', 'replay'])
++def test_commit_rechecks_binding_after_prepare(monkeypatch, fault):
++    c = producer_context(monkeypatch)
++    assert send(c.node, c.req)['accepted']
++    req = retirement(c.req)
++    if fault == 'ack': req['prepared_acks']['remote']['accepted'] = False
++    elif fault == 'plan': req['plan_sha256'] = 'c'*64
++    elif fault == 'epoch': c.node._rgb_interest_epoch += 1
++    elif fault == 'q': c.joint(c.clock[0], [.006, 0., 0., 0., 0., 0.])
++    elif fault == 'manual': c.params['/gui/joint_direct_mode'] = True
++    else:
++        assert send(c.node, req)['accepted']
++        before = getattr(c.node, '_contact_station_version', 0)
++        c.node._contact_station_request_cb(String(data=json.dumps(req)))
++        assert c.node._contact_station_version == before
++        return
++    before = c.node._contact_station_ack_pub.publish.call_count
++    c.node._contact_station_request_cb(String(data=json.dumps(req)))
++    if c.node._contact_station_ack_pub.publish.call_count > before:
++        assert not json.loads(c.node._contact_station_ack_pub.publish.call_args[0][0].data)['accepted']
++    assert getattr(c.node, '_contact_station_version', 0) == 0
++
++
++@pytest.mark.parametrize('retire', [False, True])
++def test_gen14_tf_window_joint_callback_race_requires_exact_handoff(monkeypatch, retire):
++    from test_observation_arrival_frame_completion_guards import pending_source
++    c = producer_context(monkeypatch)
++    pending_source(c.node, c.clock, c.joint)
++    original = c.node.buffer.lookup_transform
++    count, source = c.node.pubs['object'].publish.call_count, c.node.last_good_source_stamp_ns
++    injected = [False]
++    def during_tf(*args, **kwargs):
++        result = original(*args, **kwargs)
++        if injected[0]:
++            return result
++        injected[0] = True
++        assert c.node._arrival_frame_completion is not None
++        if retire:
++            assert send(c.node, c.req)['accepted']
++            assert send(c.node, retirement(c.req))['accepted']
++        c.joint(c.clock[0], [.005, 0., 0., 0., 0., 0.])
++        return result
++    monkeypatch.setattr(c.node.buffer, 'lookup_transform', during_tf)
++    c.node.process(None)
++    if retire:
++        assert not c.node.tracker.lost and c.node.first_loss is None
++        assert c.node.pubs['object'].publish.call_count == count
++        assert c.node.last_good_source_stamp_ns == source
++    else:
++        assert c.node.tracker.lost
++        assert 'station_frame_completion_qualification_failed' in c.node.first_loss['reason']
++
++
++def test_retirement_does_not_hide_later_missing_target(monkeypatch):
++    c = producer_context(monkeypatch)
++    assert send(c.node, c.req)['accepted'] and send(c.node, retirement(c.req))['accepted']
++    c.clock[0] += .2
++    c.feed(target_depth=0.)
++    assert not c.node.pubs['object'].publish.call_args[0][0].detected
++
++
++def test_unknown_one_shot_is_outside_handoff_scope():
++    from alicia_grasp_modes.contact_station_task import ContactStationTaskMixin
++    node = ContactStationTaskMixin()
++    plan = NS(diagnostic='CONTACT_EXECUTION_PLAN', model_choice='unknown_tabletop')
++    assert not node._contact_station_scope(plan, GraspStages.MOVE_PREGRASP)
++
++
++def remote_context(c):
++    from test_unknown_pending_identity import consumer_for, publication, deliver
++    from test_remote_modes import base
++    node = consumer_for(c.node, c.clock, c.params)
++    node._ros_source_clock_ns = lambda: module.rospy.Time.now().to_nsec()
++    deliver(node, publication(c.node))
++    identity = node._current_stream_target_identity()
++    measurement = deepcopy(c.node._observation_measurement_status['request'])
++    measurement.update(target_epoch=identity.epoch, target_track_id=identity.track_id)
++    req = dict(c.req, target_epoch=identity.epoch, target_track_id=identity.track_id,
++               measurement_sha256=measurement_digest(measurement))
++    node._measurement_remote_request = measurement
++    node._measurement_remote_epoch_ns = req['control_epoch_ns']
++    node._observe_return_session = dict(phase='observing', session_id=req['session_id'],
++        deadline_ns=measurement['deadline_ns'])
++    node._observe_return_phase = 'observing_contact'
++    node._observe_return_diagnostic_observation_only = False
++    node._station_compute_task_state = 'MOVE_PREGRASP'
++    node.robot_execution_active = True
++    node._station_compute_phase = deepcopy(c.phase)
++    node._station_compute_phase.reference_target_track_id = identity.track_id
++    node._contact_station_ack_pub = Mock()
++    plan = base.Grasp6DPlan()
++    plan.valid, plan.plan_id, plan.diagnostic = True, req['plan_id'], 'CONTACT_EXECUTION_PLAN'
++    plan.model_choice, plan.target_track_id = 'unknown_tabletop', identity.track_id
++    plan.header.stamp = module.rospy.Time(req['plan_source_ns']//10**9, req['plan_source_ns']%10**9)
++    plan.header.frame_id = 'base_link'
++    plan.poses = [Pose() for _ in range(4)]
++    node.latest_rich_plan = plan
++    req['plan_sha256'] = committed_plan_digest(plan)
++    return node, req, plan
++
++
++@pytest.mark.parametrize('fault', [None, 'plan_digest', 'plan_source', 'track', 'phase', 'manual', 'epoch',
++                                  'pending', 'lost', 'state', 'measurement', 'retired'])
++def test_remote_requires_actual_published_plan_and_qualified_identity(monkeypatch, fault):
++    c = producer_context(monkeypatch)
++    node, req, plan = remote_context(c)
++    if fault == 'plan_digest': plan.poses[0].position.x += .01
++    elif fault == 'plan_source': plan.header.stamp = module.rospy.Time(2)
++    elif fault == 'track': plan.target_track_id = 'wrong'
++    elif fault == 'phase': node._station_compute_phase.phase_id += 1
++    elif fault == 'manual': c.params['/gui/joint_direct_mode'] = True
++    elif fault == 'epoch': node._measurement_remote_epoch_ns += 1
++    elif fault == 'pending': node._station_compute_pending = True
++    elif fault == 'lost': node._unknown_identity_retired_selection = node._mode_selection
++    elif fault == 'state': node._station_compute_task_state = 'APPROACH_TARGET'
++    elif fault == 'measurement': node._measurement_remote_request['state'] = 'requalifying'
++    elif fault == 'retired': node._contact_station_retired_measurement = req['measurement_sha256']
++    response = send(node, req)
++    assert response['accepted'] is (fault is None), response
++    if fault is None:
++        assert send(node, retirement(req))['accepted']
++        assert node._contact_station_retired_measurement == req['measurement_sha256']
++        assert not node._station_compute_retired
++        assert node._unknown_identity_retired_selection is None
++        assert node._station_compute_reference is None
++
++
++@pytest.mark.parametrize('fault', [None, 'q_prepare', 'q_retire', 'epoch', 'cancel', 'rejected_ack', 'execute_failed'])
++def test_actual_task_wrapper_never_submits_after_failed_handoff(monkeypatch, fault):
++    import threading
++    from alicia_grasp_modes.observe_return_task import ObserveReturnTask
++    from alicia_grasp_modes.rgb_observation_source import JOINT_NAMES
++    c = producer_context(monkeypatch)
++    _, req, plan = remote_context(c)
++    calls = []
++    class Backend:
++        def _plan_and_execute_pose(self, *args, **kwargs):
++            calls.append('preflight')
++            return kwargs['execute_pose'](args[2], True).success
++    class Task(ObserveReturnTask, Backend):
++        pass
++    node = Task()
++    node._observe_return_condition = threading.Condition(threading.RLock())
++    node._contact_station_acks = {}
++    node._observation_measurement_request = deepcopy(c.node._observation_measurement_status['request'])
++    node._observation_measurement_request.update(target_track_id=plan.target_track_id)
++    node._mode_bound_selection = deepcopy(c.req['selection'])
++    node._published_near_field_phase = deepcopy(c.phase)
++    node._published_near_field_phase.reference_target_track_id = plan.target_track_id
++    node._following_evidence_lock = threading.RLock()
++    node._following_epoch_ns = req['control_epoch_ns']
++    row = JointState()
++    row.header.frame_id, row.header.stamp = 'sdk_measured', module.rospy.Time.now()
++    row.name, row.position = list(JOINT_NAMES), [0.] * 6
++    node._following_accepted_history = [row]
++    node._observe_return_live = lambda: None
++    node._observation_measurement_live = lambda value: None
++    node._observation_measurement_scope = lambda value: False
++    node._validate_bound_plan_locked = lambda *a: NS(ok='cancel' not in calls, code='CANCELLED', reason='cancel')
++    node.set_state = lambda *a: calls.append(('state', a))
++    def publish(message):
++        request = json.loads(message.data)
++        calls.append(request['state'])
++        if ((fault == 'q_prepare' and request['state'] == 'prepare')
++                or (fault == 'q_retire' and request['state'] == 'retire')):
++            node._following_accepted_history[-1].position[0] += .006
++        if request['state'] == 'retire' and fault == 'epoch': node._following_epoch_ns += 1
++        if request['state'] == 'retire' and fault == 'cancel': calls.append('cancel')
++        for p in ('unknown', 'remote'):
++            response = ack(request, p, accepted=not (fault == 'rejected_ack' and p == 'remote'))
++            node._contact_station_ack_cb(String(data=json.dumps(response)))
++    node._contact_station_pub = NS(publish=publish)
++    def execute(*args):
++        calls.append('strict_submit')
++        return NS(success=fault != 'execute_failed')
++    result = node._plan_and_execute_pose(GraspStages.MOVE_PREGRASP, 'contact', NS(), None, 'settle',
++        execution_plan=plan, gcfg={}, execute_pose=execute)
++    assert ('strict_submit' in calls) is (fault in (None, 'execute_failed')), calls
++    assert result is (fault is None), calls
++    if fault is None:
++        assert calls[:4] == ['preflight', 'prepare', 'retire', 'strict_submit']
++
++
++@pytest.mark.parametrize('participant', ['unknown', 'remote'])
++@pytest.mark.parametrize('later', ['MOVE_PREGRASP', 'FAILED', 'timeout'])
++def test_prepare_may_precede_active_motion_state_without_retiring_early(monkeypatch, participant, later):
++    import alicia_grasp_modes.contact_station_retirement as contract
++    c = producer_context(monkeypatch)
++    if participant == 'remote':
++        node, req, _ = remote_context(c)
++        node._station_compute_task_state = 'PLAN_PREGRASP'
++    else:
++        node, req = c.node, c.req
++        node._station_compute_task_state.state = 'PLAN_PREGRASP'
++    before = getattr(node, '_contact_station_version', 0)
++    def sleep(_duration):
++        assert getattr(node, '_contact_station_version', 0) == before
++        assert node._contact_station_ack_pub.publish.call_count == 0
++        if later == 'timeout': c.clock[0] += .81
++        elif participant == 'remote': node._station_compute_task_state = later
++        else: node._station_compute_task_state.state = later
++    monkeypatch.setattr(contract.time, 'sleep', sleep)
++    response = send(node, req)
++    assert response['accepted'] is (later == 'MOVE_PREGRASP'), response
++    assert getattr(node, '_contact_station_version', 0) == before

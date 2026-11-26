@@ -1,0 +1,11 @@
+{
+  "file": "Windows_手动交接_SIM-VT-REGION-RECOVERY-01_20261122T020643Z_d36561.zip",
+  "bytes": 48408819,
+  "sha256": "f3bd6d0f91c4ecf0de7e8ef6ed4a4fc980b2e0e32b2f3176aaae6c9c81d70a6c",
+  "verified_member_count_including_manifest": 10194,
+  "verified_payload_files": 10193,
+  "manifest_file": "文件清单.csv",
+  "manifest_sha256": "0b919905b7c0037cd30de56747bd6108008003d6d178269056b818d975433875",
+  "payload_bytes": 923045511,
+  "source_readback_verified": true
+}

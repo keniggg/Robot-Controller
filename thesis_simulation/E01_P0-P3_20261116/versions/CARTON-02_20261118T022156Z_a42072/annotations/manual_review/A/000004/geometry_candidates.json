@@ -1,0 +1,25 @@
+{
+  "status": "pending_review",
+  "semantics": "candidate visible top only",
+  "candidate_source": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/results/geometry/geometry_config.json A first frame; candidate reused within static burst",
+  "corner_order": "cyclic top polygon",
+  "points_original_rectified_xy_px": [
+    [
+      292.0,
+      183.0
+    ],
+    [
+      412.0,
+      239.0
+    ],
+    [
+      393.0,
+      273.0
+    ],
+    [
+      271.0,
+      215.0
+    ]
+  ],
+  "image_path": "rgb.png"
+}

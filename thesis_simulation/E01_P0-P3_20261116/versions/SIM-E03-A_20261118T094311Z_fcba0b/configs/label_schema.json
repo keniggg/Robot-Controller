@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "classes": {
+    "0": "no_contact",
+    "1": "left_only_contact",
+    "2": "right_only_contact",
+    "3": "bilateral_contact"
+  },
+  "truth_label_field": "contact_state",
+  "label_definition": "MuJoCo positive normal contact force, left and right geometry",
+  "positive_normal_force_threshold_N": 1e-06,
+  "bilateral_hold": "bilateral_contact",
+  "stable_grasp_training_label": false,
+  "stability": {
+    "value": null,
+    "valid": false
+  },
+  "slip": {
+    "value": null,
+    "valid": false
+  },
+  "histories_do_not_cross_trials": true
+}

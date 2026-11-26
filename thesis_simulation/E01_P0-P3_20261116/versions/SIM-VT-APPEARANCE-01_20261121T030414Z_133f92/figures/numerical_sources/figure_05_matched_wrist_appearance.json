@@ -1,0 +1,128 @@
+{
+  "identities": {
+    "run_id": "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical",
+    "physical_source_group_id": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+    "physical_model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+    "appearance_config_sha256": {
+      "black": "149dc951c059921aec66a1fc1410a800fc3aefb7bdae0f325200902b2f9ebe25",
+      "gray_not_parameterized": null
+    },
+    "exposure_ids": [
+      "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002:RUN:0",
+      "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:0",
+      "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002:RUN:11",
+      "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:11"
+    ],
+    "gray_effective_render_sha256": "ddce9a5d2461d1c6e2b72508f56aaa214191c3f3d7807fa78e079ff760342c03"
+  },
+  "pairs": [
+    {
+      "source_step": 228,
+      "time_s": 0.45600000000000035,
+      "phase": "initial_observe",
+      "exposure_ids": [
+        "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002:RUN:0",
+        "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:0"
+      ],
+      "status": [
+        "YOLO scheduled, no detection",
+        "Frozen YOLO anchor   ·   offline IoU 0.904"
+      ],
+      "track_source": "YOLO detector",
+      "mask_IoU": 0.904387482308539,
+      "physical_pair_receipt": {
+        "source_step": "228",
+        "black_frame": "0",
+        "gray_frame": "0",
+        "capture_state_sha_equal": "True",
+        "depth_npy_sha_equal": "True",
+        "rgb_png_sha_equal": "False",
+        "time_equal_bitwise": "True",
+        "camera_pose_equal": "True",
+        "black_detection_status": "qualified_anchor",
+        "gray_detection_status": "no_detection",
+        "same_state_appearance_pair": "True"
+      },
+      "raw_rgb": [
+        {
+          "path": "evidence/pilot02/matched_samples/raw_rgb/000000.png",
+          "sha256": "d562972dc9656809237a0a64a5b91eeb74d6e15761f61d5cc6b982a9bf771e9e"
+        },
+        {
+          "path": "raw/physical/vision/raw_rgb/000000.png",
+          "sha256": "84b9a567aecd50c72b26dcf6c0a6cfb4d08225f0e380024cb938d5be6d1f5e3b"
+        }
+      ],
+      "depth": [
+        {
+          "path": "evidence/pilot02/matched_samples/raw_depth/000000.npy",
+          "sha256": "007f69c888df38d7d73ca62f6a6f4d686a9fd01c672fab91ce658f907593874a"
+        },
+        {
+          "path": "raw/physical/vision/raw_depth/000000.npy",
+          "sha256": "007f69c888df38d7d73ca62f6a6f4d686a9fd01c672fab91ce658f907593874a"
+        }
+      ],
+      "mask": [
+        {
+          "path": "raw/physical/vision/detection_masks/000000.npy",
+          "sha256": "c6527a92993ee7bea33ce72fd453a7703a22fc0865b847125e694281c55a7b1d"
+        }
+      ]
+    },
+    {
+      "source_step": 595,
+      "time_s": 1.1900000000000008,
+      "phase": "motion",
+      "exposure_ids": [
+        "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002:RUN:11",
+        "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:11"
+      ],
+      "status": [
+        "YOLO not scheduled",
+        "V1 tracker update   ·   offline IoU 0.901"
+      ],
+      "track_source": "V1 tracker",
+      "mask_IoU": 0.9014694508894044,
+      "physical_pair_receipt": {
+        "source_step": "595",
+        "black_frame": "11",
+        "gray_frame": "11",
+        "capture_state_sha_equal": "True",
+        "depth_npy_sha_equal": "True",
+        "rgb_png_sha_equal": "False",
+        "time_equal_bitwise": "True",
+        "camera_pose_equal": "True",
+        "black_detection_status": "not_scheduled",
+        "gray_detection_status": "not_scheduled",
+        "same_state_appearance_pair": "True"
+      },
+      "raw_rgb": [
+        {
+          "path": "evidence/pilot02/matched_samples/raw_rgb/000011.png",
+          "sha256": "21f8a6fd6131f755da752c09edaf404883bd3a5141d7fe025ef39356a98fe043"
+        },
+        {
+          "path": "raw/physical/vision/raw_rgb/000011.png",
+          "sha256": "451b126898e2a7c100e4253e1bc819b915490b8ccb80fdc1821d50a5eee8b24c"
+        }
+      ],
+      "depth": [
+        {
+          "path": "evidence/pilot02/matched_samples/raw_depth/000011.npy",
+          "sha256": "a29702858b3546feadca2d9aa1394597b85f3f00ce2ff91740a89460b33e5093"
+        },
+        {
+          "path": "raw/physical/vision/raw_depth/000011.npy",
+          "sha256": "a29702858b3546feadca2d9aa1394597b85f3f00ce2ff91740a89460b33e5093"
+        }
+      ],
+      "mask": [
+        {
+          "path": "raw/physical/vision/track_masks/000011_V1.npy",
+          "sha256": "fd3dc1156cbea3f35bfea0d40c235661e003c277d89d9f96ec46de84b212f23e"
+        }
+      ]
+    }
+  ]
+}

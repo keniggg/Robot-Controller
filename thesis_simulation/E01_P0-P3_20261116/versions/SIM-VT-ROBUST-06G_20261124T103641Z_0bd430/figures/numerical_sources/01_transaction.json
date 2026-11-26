@@ -1,0 +1,314 @@
+{
+  "number": 1,
+  "title": "从源状态到单步退出",
+  "caption": "同一软件替身事务。墙钟含日志落盘时间；相邻事件间隔只描述这次软件重放。",
+  "input_sha256": {
+    "tests/runtime_normal/ledger/by_trial/NORMAL/events.jsonl": "d1e6970c61e9bbd6f74fb31e53a8676c4171ce6a2e401e031a30d50d920f8786",
+    "pre_step_transaction/PRE_STEP_ATOMIC_TRANSACTION.json": "49795dc18125e41a1a38a09a0709fc4716284189e78d19c85f44eb3f767c31f8"
+  },
+  "events": [
+    {
+      "event": "SOURCE_LOADED",
+      "mode": "SOFTWARE_SUBSTITUTE",
+      "monotonic_ns": 1481420189605,
+      "previous_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "seq": 0,
+      "sha256": "81e637377d9cef5a5575c15af8724f1f8d660f8027e77075a7633816b2b0fefd",
+      "trial_id": "NORMAL"
+    },
+    {
+      "event": "STATE_108_VERIFIED",
+      "mode": "SOFTWARE_SUBSTITUTE",
+      "monotonic_ns": 1481420740765,
+      "previous_sha256": "81e637377d9cef5a5575c15af8724f1f8d660f8027e77075a7633816b2b0fefd",
+      "seq": 1,
+      "sha256": "b6b4aadb4e027fbc026e1873d72578a9e92d4813a7e8e093141a4e7fcbd50aa9",
+      "state_sha256": "7a811f8a113bdc2e48ffb45d4c5c3efb1f4433ec09d5525347c81436190971ed",
+      "trial_id": "NORMAL"
+    },
+    {
+      "event": "CTRL_READ",
+      "mode": "SOFTWARE_SUBSTITUTE",
+      "monotonic_ns": 1481421348263,
+      "previous_sha256": "b6b4aadb4e027fbc026e1873d72578a9e92d4813a7e8e093141a4e7fcbd50aa9",
+      "seq": 2,
+      "sha256": "fb0d6287f5e8a10c78702605333403cef58607874ae63b12cc2f243616355782",
+      "trial_id": "NORMAL"
+    },
+    {
+      "event": "ROW0_VERIFIED",
+      "mode": "SOFTWARE_SUBSTITUTE",
+      "monotonic_ns": 1481421889873,
+      "previous_sha256": "fb0d6287f5e8a10c78702605333403cef58607874ae63b12cc2f243616355782",
+      "reference_index": 0,
+      "seq": 3,
+      "sha256": "c61f1044f0a596248117dbb5f0494d90aa87185865e96d5a4a24ba4e27c4fa61",
+      "trial_id": "NORMAL"
+    },
+    {
+      "event": "FINGERS_VERIFIED",
+      "mode": "SOFTWARE_SUBSTITUTE",
+      "monotonic_ns": 1481422470021,
+      "previous_sha256": "c61f1044f0a596248117dbb5f0494d90aa87185865e96d5a4a24ba4e27c4fa61",
+      "seq": 4,
+      "sha256": "b38f53b44d7e944f8b26ffd5f6a75ba82cc246652e90f93f26717223cff00a20",
+      "trial_id": "NORMAL"
+    },
+    {
+      "event": "QUEUE_EMPTY",
+      "mode": "SOFTWARE_SUBSTITUTE",
+      "monotonic_ns": 1481422959381,
+      "previous_sha256": "b38f53b44d7e944f8b26ffd5f6a75ba82cc246652e90f93f26717223cff00a20",
+      "seq": 5,
+      "sha256": "ef9d9c59e70766f33b9e9a5c923e441ef1b5b4cf8803043e5a23a7a519665c59",
+      "trial_id": "NORMAL"
+    },
+    {
+      "event": "SINGLE_OWNER",
+      "mode": "SOFTWARE_SUBSTITUTE",
+      "monotonic_ns": 1481423451466,
+      "previous_sha256": "ef9d9c59e70766f33b9e9a5c923e441ef1b5b4cf8803043e5a23a7a519665c59",
+      "seq": 6,
+      "sha256": "c6914a3c74f2699c5f983223bb1bba02ef12eaba7e041f26ad6a735a1b5c5600",
+      "trial_id": "NORMAL"
+    },
+    {
+      "event": "FP_PRE_VERIFIED",
+      "mode": "SOFTWARE_SUBSTITUTE",
+      "monotonic_ns": 1481424618712,
+      "previous_sha256": "c6914a3c74f2699c5f983223bb1bba02ef12eaba7e041f26ad6a735a1b5c5600",
+      "seq": 7,
+      "sha256": "6a6282955d87089afa3422d1cbb7ee7280e8f3ef3a541ee8b7a75b75cee5529c",
+      "trial_id": "NORMAL"
+    },
+    {
+      "event": "TIME_ZERO",
+      "mode": "SOFTWARE_SUBSTITUTE",
+      "monotonic_ns": 1481425117338,
+      "previous_sha256": "6a6282955d87089afa3422d1cbb7ee7280e8f3ef3a541ee8b7a75b75cee5529c",
+      "seq": 8,
+      "sha256": "47fe5c4a213caa5161e674f0e9a4e773c3b776c8ae2c4740bf9e90c183c4f14e",
+      "trial_id": "NORMAL"
+    },
+    {
+      "event": "PRE_SAVED",
+      "mode": "SOFTWARE_SUBSTITUTE",
+      "monotonic_ns": 1481426384474,
+      "previous_sha256": "47fe5c4a213caa5161e674f0e9a4e773c3b776c8ae2c4740bf9e90c183c4f14e",
+      "seq": 9,
+      "sha256": "73fe50443a6170ca96116cf7c8d3edc8d4277dc43a3ca8802e85d3ebadf9ec02",
+      "state_sha256": "7a811f8a113bdc2e48ffb45d4c5c3efb1f4433ec09d5525347c81436190971ed",
+      "trial_id": "NORMAL"
+    },
+    {
+      "collisions": 0,
+      "event": "PRE_FCL",
+      "mode": "SOFTWARE_SUBSTITUTE",
+      "monotonic_ns": 1481427781039,
+      "pairs": 85,
+      "previous_sha256": "73fe50443a6170ca96116cf7c8d3edc8d4277dc43a3ca8802e85d3ebadf9ec02",
+      "seq": 10,
+      "sha256": "d21023a3a76e7f2966c5b1084caf6eeb579887c318c1d5352f054f5ea88cd5aa",
+      "state_sha256": "7a811f8a113bdc2e48ffb45d4c5c3efb1f4433ec09d5525347c81436190971ed",
+      "trial_id": "NORMAL"
+    },
+    {
+      "event": "PRE_REREAD_EQUAL",
+      "mode": "SOFTWARE_SUBSTITUTE",
+      "monotonic_ns": 1481428345415,
+      "previous_sha256": "d21023a3a76e7f2966c5b1084caf6eeb579887c318c1d5352f054f5ea88cd5aa",
+      "seq": 11,
+      "sha256": "2df37c3092484a854e7e676df12529aa579d5e48d15f673a7bf93d22c105775c",
+      "trial_id": "NORMAL"
+    },
+    {
+      "event": "PRE_LOCKED",
+      "mode": "SOFTWARE_SUBSTITUTE",
+      "monotonic_ns": 1481429426487,
+      "previous_sha256": "2df37c3092484a854e7e676df12529aa579d5e48d15f673a7bf93d22c105775c",
+      "seq": 12,
+      "sha256": "9c6a31ed8be3726fc20889049a55b71b3674daa47de77a7ae0a5b641c9519530",
+      "state_sha256": "7a811f8a113bdc2e48ffb45d4c5c3efb1f4433ec09d5525347c81436190971ed",
+      "trial_id": "NORMAL"
+    },
+    {
+      "event": "CONSUMED",
+      "mode": "SOFTWARE_SUBSTITUTE",
+      "monotonic_ns": 1481432366479,
+      "previous_sha256": "9c6a31ed8be3726fc20889049a55b71b3674daa47de77a7ae0a5b641c9519530",
+      "receipt_sha256": "5ba0bf773445d22bcf7e0f38096842d9bba4698d3e6fa6c6de03d967c0da5c79",
+      "seq": 13,
+      "sha256": "daf4a202e7ce3f8ad828a8e7009b82d2ef4d95182b84433f97f0bd9cf52368b1",
+      "trial_id": "NORMAL"
+    },
+    {
+      "event": "BUDGET_RESERVED",
+      "mode": "SOFTWARE_SUBSTITUTE",
+      "monotonic_ns": 1481434603167,
+      "previous_sha256": "daf4a202e7ce3f8ad828a8e7009b82d2ef4d95182b84433f97f0bd9cf52368b1",
+      "remaining": 0,
+      "seq": 14,
+      "sha256": "dc00312f5d9c66db26ef076f9aa7f550d805376c269331455b4813dfba3f39c7",
+      "trial_id": "NORMAL"
+    },
+    {
+      "event": "STEP_ENTER",
+      "mode": "SOFTWARE_SUBSTITUTE",
+      "monotonic_ns": 1481436255055,
+      "previous_sha256": "dc00312f5d9c66db26ef076f9aa7f550d805376c269331455b4813dfba3f39c7",
+      "seq": 15,
+      "sequence": 1,
+      "sha256": "3b4632cc7d9db0d946887134d8c931927f75b0f4fe67f1d1bd3ca2001b98e19b",
+      "state_sha256": "7a811f8a113bdc2e48ffb45d4c5c3efb1f4433ec09d5525347c81436190971ed",
+      "trial_id": "NORMAL"
+    },
+    {
+      "call_return_ns": 1481438112686,
+      "event": "STEP_RETURN",
+      "mode": "SOFTWARE_SUBSTITUTE",
+      "monotonic_ns": 1481438118556,
+      "previous_sha256": "3b4632cc7d9db0d946887134d8c931927f75b0f4fe67f1d1bd3ca2001b98e19b",
+      "seq": 16,
+      "sequence": 1,
+      "sha256": "69e2c543a104ed4f9d06943f7a9059ec29fbb6eec7b13011ce19f3d4a2d73afa",
+      "trial_id": "NORMAL"
+    },
+    {
+      "actual_latch_ns": 1481438114084,
+      "event": "STOP_LATCHED",
+      "mode": "SOFTWARE_SUBSTITUTE",
+      "monotonic_ns": 1481439157920,
+      "previous_sha256": "69e2c543a104ed4f9d06943f7a9059ec29fbb6eec7b13011ce19f3d4a2d73afa",
+      "queue_depth": 0,
+      "seq": 17,
+      "sha256": "1a03f77a24065bff95541c0c831a7cfd1638eec13f3e931721c053bc14f056b3",
+      "trial_id": "NORMAL"
+    },
+    {
+      "event": "POST_SAVED",
+      "mode": "SOFTWARE_SUBSTITUTE",
+      "monotonic_ns": 1481440741737,
+      "previous_sha256": "1a03f77a24065bff95541c0c831a7cfd1638eec13f3e931721c053bc14f056b3",
+      "seq": 18,
+      "sha256": "71a3c4fae81abdcad6a718016be3fba429854deeea8dd7cf280cdeb716589ca5",
+      "state_sha256": "d1a70bcb29239f09770bb247eec606f24eb81bd29ecf3ed7daf2ba81dad50360",
+      "trial_id": "NORMAL"
+    },
+    {
+      "collisions": 0,
+      "event": "POST_FCL",
+      "mode": "SOFTWARE_SUBSTITUTE",
+      "monotonic_ns": 1481442708674,
+      "pairs": 85,
+      "previous_sha256": "71a3c4fae81abdcad6a718016be3fba429854deeea8dd7cf280cdeb716589ca5",
+      "seq": 19,
+      "sha256": "103084e860f9ea7acbc26890bfeb3421f82edeb851cf4aa2e790bdd3d0afbb2f",
+      "state_sha256": "d1a70bcb29239f09770bb247eec606f24eb81bd29ecf3ed7daf2ba81dad50360",
+      "trial_id": "NORMAL"
+    },
+    {
+      "event": "AUDIT_PASS",
+      "mode": "SOFTWARE_SUBSTITUTE",
+      "monotonic_ns": 1481451707968,
+      "previous_sha256": "103084e860f9ea7acbc26890bfeb3421f82edeb851cf4aa2e790bdd3d0afbb2f",
+      "seq": 20,
+      "sha256": "fd6db8de850f770aba4a55ed286889bb5f4baea3091f0504ad55d1d15e715eb7",
+      "trial_id": "NORMAL"
+    },
+    {
+      "event": "EXIT",
+      "mode": "SOFTWARE_SUBSTITUTE",
+      "monotonic_ns": 1481452461011,
+      "previous_sha256": "fd6db8de850f770aba4a55ed286889bb5f4baea3091f0504ad55d1d15e715eb7",
+      "seq": 21,
+      "sha256": "1b72d7288e8e1ecb6f7a29f8fbcc3e6cc77015ab1df138ed89fd932fa344568c",
+      "trial_id": "NORMAL"
+    }
+  ],
+  "stages": [
+    [
+      "SOURCE_LOADED",
+      "恢复唯一主状态"
+    ],
+    [
+      "STATE_108_VERIFIED",
+      "逐位复核 108 槽"
+    ],
+    [
+      "CTRL_READ",
+      "读回八路控制参考"
+    ],
+    [
+      "ROW0_VERIFIED",
+      "核对冻结第 0 行"
+    ],
+    [
+      "FINGERS_VERIFIED",
+      "核对双指"
+    ],
+    [
+      "QUEUE_EMPTY",
+      "核查队列"
+    ],
+    [
+      "SINGLE_OWNER",
+      "确认唯一写入者"
+    ],
+    [
+      "FP_PRE_VERIFIED",
+      "核对浮点运行环境"
+    ],
+    [
+      "TIME_ZERO",
+      "核对初始时钟"
+    ],
+    [
+      "PRE_SAVED",
+      "持久化步前状态"
+    ],
+    [
+      "PRE_FCL",
+      "核对 85 对净距"
+    ],
+    [
+      "PRE_REREAD_EQUAL",
+      "主状态逐位回读"
+    ],
+    [
+      "PRE_LOCKED",
+      "锁定步前状态摘要"
+    ],
+    [
+      "CONSUMED",
+      "持久化替身销票记录"
+    ],
+    [
+      "BUDGET_RESERVED",
+      "占用唯一调用预算"
+    ],
+    [
+      "STEP_ENTER",
+      "进入软件替身"
+    ],
+    [
+      "STOP_LATCHED",
+      "返回后冻结参考"
+    ],
+    [
+      "POST_SAVED",
+      "读取完整步后状态"
+    ],
+    [
+      "POST_FCL",
+      "核对步后净距字段"
+    ],
+    [
+      "AUDIT_PASS",
+      "检查终端集合"
+    ],
+    [
+      "EXIT",
+      "封存并退出"
+    ]
+  ]
+}

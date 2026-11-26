@@ -1,0 +1,607 @@
+[
+  {
+    "event": "Full projection in frame",
+    "identity": {
+      "version": "SIM-VT-QUALITY-TRAJ-01_20261121T044849Z_8ea49b",
+      "scenario": "N1",
+      "physical_source_group_id": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+      "rollout_id": "SIM-VT-QUALITY-TRAJ-01_20261121T044849Z_8ea49b_N1",
+      "observation_branch_id": "native",
+      "method": "V1",
+      "exposure_uid": "SIM-VT-QUALITY-TRAJ-01_20261121T044849Z_8ea49b_N1:RUN:0",
+      "source_step": 228,
+      "sim_time_s": 0.45600000000000035,
+      "model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+      "appearance_config_sha256": "149dc951c059921aec66a1fc1410a800fc3aefb7bdae0f325200902b2f9ebe25",
+      "raw_rgb_sha256": "84b9a567aecd50c72b26dcf6c0a6cfb4d08225f0e380024cb938d5be6d1f5e3b"
+    },
+    "candidate_iou": 0.904387482308539,
+    "q1_state": "VALID",
+    "source_files": [
+      {
+        "path": "replays/N1/branches/native/masks/000000_V1.npy",
+        "sha256": "c6527a92993ee7bea33ce72fd453a7703a22fc0865b847125e694281c55a7b1d"
+      },
+      {
+        "path": "results/quality_assessment/quality_per_exposure.csv",
+        "sha256": "4c00383eefd68687ccd1e70379cb8c99dcb38fe79dba028ab910f9ced23fee39"
+      },
+      {
+        "path": "runs/N1/vision/frames.jsonl",
+        "sha256": "0b35190910ebf65ac245c43252b5dbbe7cbbfa5f5b1f07cc0e7bcf3cd0e0d8b9"
+      },
+      {
+        "path": "runs/N1/vision/raw_rgb/000000.png",
+        "sha256": "84b9a567aecd50c72b26dcf6c0a6cfb4d08225f0e380024cb938d5be6d1f5e3b"
+      },
+      {
+        "path": "supervision/N1/supervision/frames.jsonl",
+        "sha256": "96225ebb1575eb04937c0d77d5336e1bf4de060245a3cf4251f93d103bf40624"
+      },
+      {
+        "path": "supervision/N1/supervision/visible/000000.npy",
+        "sha256": "30d3a490ce160f4a3915f5771545577006b91cbf46dcfaa33c3e45bc0903bdf7"
+      }
+    ],
+    "artifacts": [
+      {
+        "path": "figures/screenshots/N1/01_frame0000_raw.png",
+        "sha256": "84b9a567aecd50c72b26dcf6c0a6cfb4d08225f0e380024cb938d5be6d1f5e3b"
+      },
+      {
+        "path": "figures/screenshots/N1/01_frame0000_overlay.png",
+        "sha256": "2a9a9ecb5fc651701f4468c4a7f25e74f01e51cfc65eb4063369c23a53bc041b"
+      }
+    ]
+  },
+  {
+    "event": "Full projection in frame",
+    "identity": {
+      "version": "SIM-VT-QUALITY-TRAJ-01_20261121T044849Z_8ea49b",
+      "scenario": "N2",
+      "physical_source_group_id": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+      "rollout_id": "SIM-VT-QUALITY-TRAJ-01_20261121T044849Z_8ea49b_N2",
+      "observation_branch_id": "native",
+      "method": "V1",
+      "exposure_uid": "SIM-VT-QUALITY-TRAJ-01_20261121T044849Z_8ea49b_N2:RUN:0",
+      "source_step": 228,
+      "sim_time_s": 0.45600000000000035,
+      "model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+      "appearance_config_sha256": "149dc951c059921aec66a1fc1410a800fc3aefb7bdae0f325200902b2f9ebe25",
+      "raw_rgb_sha256": "84b9a567aecd50c72b26dcf6c0a6cfb4d08225f0e380024cb938d5be6d1f5e3b"
+    },
+    "candidate_iou": 0.904387482308539,
+    "q1_state": "VALID",
+    "source_files": [
+      {
+        "path": "replays/N2/branches/native/masks/000000_V1.npy",
+        "sha256": "c6527a92993ee7bea33ce72fd453a7703a22fc0865b847125e694281c55a7b1d"
+      },
+      {
+        "path": "results/quality_assessment/quality_per_exposure.csv",
+        "sha256": "4c00383eefd68687ccd1e70379cb8c99dcb38fe79dba028ab910f9ced23fee39"
+      },
+      {
+        "path": "runs/N2/vision/frames.jsonl",
+        "sha256": "53680fc2fd2201e2ecd9855e0110c1df477738d743c312a31d52b114f11c1418"
+      },
+      {
+        "path": "runs/N2/vision/raw_rgb/000000.png",
+        "sha256": "84b9a567aecd50c72b26dcf6c0a6cfb4d08225f0e380024cb938d5be6d1f5e3b"
+      },
+      {
+        "path": "supervision/N2/supervision/frames.jsonl",
+        "sha256": "cee7e4ece8fba2ed4112e3a282db8a5d461c9b019b422c12aa2f15f52d795d22"
+      },
+      {
+        "path": "supervision/N2/supervision/visible/000000.npy",
+        "sha256": "30d3a490ce160f4a3915f5771545577006b91cbf46dcfaa33c3e45bc0903bdf7"
+      }
+    ],
+    "artifacts": [
+      {
+        "path": "figures/screenshots/N2/01_frame0000_raw.png",
+        "sha256": "84b9a567aecd50c72b26dcf6c0a6cfb4d08225f0e380024cb938d5be6d1f5e3b"
+      },
+      {
+        "path": "figures/screenshots/N2/01_frame0000_overlay.png",
+        "sha256": "2a9a9ecb5fc651701f4468c4a7f25e74f01e51cfc65eb4063369c23a53bc041b"
+      }
+    ]
+  },
+  {
+    "event": "Partial frame exit",
+    "identity": {
+      "version": "SIM-VT-QUALITY-TRAJ-01_20261121T044849Z_8ea49b",
+      "scenario": "N2",
+      "physical_source_group_id": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+      "rollout_id": "SIM-VT-QUALITY-TRAJ-01_20261121T044849Z_8ea49b_N2",
+      "observation_branch_id": "native",
+      "method": "V1",
+      "exposure_uid": "SIM-VT-QUALITY-TRAJ-01_20261121T044849Z_8ea49b_N2:RUN:112",
+      "source_step": 3962,
+      "sim_time_s": 7.923999999999349,
+      "model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+      "appearance_config_sha256": "149dc951c059921aec66a1fc1410a800fc3aefb7bdae0f325200902b2f9ebe25",
+      "raw_rgb_sha256": "96aeffdcd11e34eefb2b3265a985758462333d26d52b8b8e776c4e3ecb04fe1a"
+    },
+    "candidate_iou": 0.7773105484477051,
+    "q1_state": "VALID",
+    "source_files": [
+      {
+        "path": "replays/N2/branches/native/masks/000112_V1.npy",
+        "sha256": "6f3824e6a90dd957035011d07085eecdd7456f38f891f584f192e6a978bf875e"
+      },
+      {
+        "path": "results/quality_assessment/quality_per_exposure.csv",
+        "sha256": "4c00383eefd68687ccd1e70379cb8c99dcb38fe79dba028ab910f9ced23fee39"
+      },
+      {
+        "path": "runs/N2/vision/frames.jsonl",
+        "sha256": "53680fc2fd2201e2ecd9855e0110c1df477738d743c312a31d52b114f11c1418"
+      },
+      {
+        "path": "runs/N2/vision/raw_rgb/000112.png",
+        "sha256": "96aeffdcd11e34eefb2b3265a985758462333d26d52b8b8e776c4e3ecb04fe1a"
+      },
+      {
+        "path": "supervision/N2/supervision/frames.jsonl",
+        "sha256": "cee7e4ece8fba2ed4112e3a282db8a5d461c9b019b422c12aa2f15f52d795d22"
+      },
+      {
+        "path": "supervision/N2/supervision/visible/000112.npy",
+        "sha256": "c0d824e879689861e8af9065b24105c098e0760ce4519800d364fc0348dd4345"
+      }
+    ],
+    "artifacts": [
+      {
+        "path": "figures/screenshots/N2/02_frame0112_raw.png",
+        "sha256": "96aeffdcd11e34eefb2b3265a985758462333d26d52b8b8e776c4e3ecb04fe1a"
+      },
+      {
+        "path": "figures/screenshots/N2/02_frame0112_overlay.png",
+        "sha256": "4a0fd8f1c7c16ce5638d892d93fdb535276f3085aa7a1349b4ad6cd133d8d969"
+      }
+    ]
+  },
+  {
+    "event": "Full projection returns",
+    "identity": {
+      "version": "SIM-VT-QUALITY-TRAJ-01_20261121T044849Z_8ea49b",
+      "scenario": "N2",
+      "physical_source_group_id": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+      "rollout_id": "SIM-VT-QUALITY-TRAJ-01_20261121T044849Z_8ea49b_N2",
+      "observation_branch_id": "native",
+      "method": "V1",
+      "exposure_uid": "SIM-VT-QUALITY-TRAJ-01_20261121T044849Z_8ea49b_N2:RUN:169",
+      "source_step": 5862,
+      "sim_time_s": 11.724000000000585,
+      "model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+      "appearance_config_sha256": "149dc951c059921aec66a1fc1410a800fc3aefb7bdae0f325200902b2f9ebe25",
+      "raw_rgb_sha256": "71025c5762af3d3f1d57989aa6bed2f259924908a6562227eb2865cc767948f8"
+    },
+    "candidate_iou": 0.7763807813201616,
+    "q1_state": "VALID",
+    "source_files": [
+      {
+        "path": "replays/N2/branches/native/masks/000169_V1.npy",
+        "sha256": "341e543e3511203493319acdf6dccd0eae47362dca4b689c6397d4a9da64a0db"
+      },
+      {
+        "path": "results/quality_assessment/quality_per_exposure.csv",
+        "sha256": "4c00383eefd68687ccd1e70379cb8c99dcb38fe79dba028ab910f9ced23fee39"
+      },
+      {
+        "path": "runs/N2/vision/frames.jsonl",
+        "sha256": "53680fc2fd2201e2ecd9855e0110c1df477738d743c312a31d52b114f11c1418"
+      },
+      {
+        "path": "runs/N2/vision/raw_rgb/000169.png",
+        "sha256": "71025c5762af3d3f1d57989aa6bed2f259924908a6562227eb2865cc767948f8"
+      },
+      {
+        "path": "supervision/N2/supervision/frames.jsonl",
+        "sha256": "cee7e4ece8fba2ed4112e3a282db8a5d461c9b019b422c12aa2f15f52d795d22"
+      },
+      {
+        "path": "supervision/N2/supervision/visible/000169.npy",
+        "sha256": "50074bd8c2b36b1946fa76780281bb9e0cd2e84f9fadd358d26352a01250a334"
+      }
+    ],
+    "artifacts": [
+      {
+        "path": "figures/screenshots/N2/03_frame0169_raw.png",
+        "sha256": "71025c5762af3d3f1d57989aa6bed2f259924908a6562227eb2865cc767948f8"
+      },
+      {
+        "path": "figures/screenshots/N2/03_frame0169_overlay.png",
+        "sha256": "f269d996a7256c0ebade4ea10f25213c7f728ef35e6663a27f6d220a07f41f3c"
+      }
+    ]
+  },
+  {
+    "event": "Q1 withholds",
+    "identity": {
+      "version": "SIM-VT-QUALITY-TRAJ-01_20261121T044849Z_8ea49b",
+      "scenario": "N2",
+      "physical_source_group_id": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+      "rollout_id": "SIM-VT-QUALITY-TRAJ-01_20261121T044849Z_8ea49b_N2",
+      "observation_branch_id": "assumed_detector_delivery_gap",
+      "method": "V1",
+      "exposure_uid": "SIM-VT-QUALITY-TRAJ-01_20261121T044849Z_8ea49b_N2:RUN:168",
+      "source_step": 5828,
+      "sim_time_s": 11.656000000000562,
+      "model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+      "appearance_config_sha256": "149dc951c059921aec66a1fc1410a800fc3aefb7bdae0f325200902b2f9ebe25",
+      "raw_rgb_sha256": "33c1e808af38109176aef0adf8271ce3f83c75c7d0ba5615f7fb48cc5b15fe22"
+    },
+    "candidate_iou": 0.8739034116083296,
+    "q1_state": "REJECTED",
+    "source_files": [
+      {
+        "path": "replays/N2/branches/assumed_detector_delivery_gap/masks/000168_V1.npy",
+        "sha256": "62154c10fb1505ba56204ce526bab1ca12a60ec3c431e609f37df25613c698ef"
+      },
+      {
+        "path": "results/quality_assessment/quality_per_exposure.csv",
+        "sha256": "4c00383eefd68687ccd1e70379cb8c99dcb38fe79dba028ab910f9ced23fee39"
+      },
+      {
+        "path": "runs/N2/vision/frames.jsonl",
+        "sha256": "53680fc2fd2201e2ecd9855e0110c1df477738d743c312a31d52b114f11c1418"
+      },
+      {
+        "path": "runs/N2/vision/raw_rgb/000168.png",
+        "sha256": "33c1e808af38109176aef0adf8271ce3f83c75c7d0ba5615f7fb48cc5b15fe22"
+      },
+      {
+        "path": "supervision/N2/supervision/frames.jsonl",
+        "sha256": "cee7e4ece8fba2ed4112e3a282db8a5d461c9b019b422c12aa2f15f52d795d22"
+      },
+      {
+        "path": "supervision/N2/supervision/visible/000168.npy",
+        "sha256": "cde1dc15c2f5c4fc7d6ff5e3ad38a3d437f262b8c75a573cc5ca742c876f036e"
+      }
+    ],
+    "artifacts": [
+      {
+        "path": "figures/screenshots/N2/04_frame0168_raw.png",
+        "sha256": "33c1e808af38109176aef0adf8271ce3f83c75c7d0ba5615f7fb48cc5b15fe22"
+      },
+      {
+        "path": "figures/screenshots/N2/04_frame0168_overlay.png",
+        "sha256": "c1dc645a6bbe62d1bcc0fb716942efa2dd1258e770bbbf84d9be891fe8b01f0b"
+      }
+    ]
+  },
+  {
+    "event": "Qualified output recovers",
+    "identity": {
+      "version": "SIM-VT-QUALITY-TRAJ-01_20261121T044849Z_8ea49b",
+      "scenario": "N2",
+      "physical_source_group_id": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+      "rollout_id": "SIM-VT-QUALITY-TRAJ-01_20261121T044849Z_8ea49b_N2",
+      "observation_branch_id": "assumed_detector_delivery_gap",
+      "method": "V1",
+      "exposure_uid": "SIM-VT-QUALITY-TRAJ-01_20261121T044849Z_8ea49b_N2:RUN:174",
+      "source_step": 6028,
+      "sim_time_s": 12.056000000000695,
+      "model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+      "appearance_config_sha256": "149dc951c059921aec66a1fc1410a800fc3aefb7bdae0f325200902b2f9ebe25",
+      "raw_rgb_sha256": "a330714749fde0633ad958c9191dab380a26795497808286219e676ca4bc3516"
+    },
+    "candidate_iou": 0.9194805194805195,
+    "q1_state": "VALID",
+    "source_files": [
+      {
+        "path": "replays/N2/branches/assumed_detector_delivery_gap/masks/000174_V1.npy",
+        "sha256": "bc43986690332cdcc20ead15c8af48e57c4001b3d66708203298df1ede4e0d6e"
+      },
+      {
+        "path": "results/quality_assessment/quality_per_exposure.csv",
+        "sha256": "4c00383eefd68687ccd1e70379cb8c99dcb38fe79dba028ab910f9ced23fee39"
+      },
+      {
+        "path": "runs/N2/vision/frames.jsonl",
+        "sha256": "53680fc2fd2201e2ecd9855e0110c1df477738d743c312a31d52b114f11c1418"
+      },
+      {
+        "path": "runs/N2/vision/raw_rgb/000174.png",
+        "sha256": "a330714749fde0633ad958c9191dab380a26795497808286219e676ca4bc3516"
+      },
+      {
+        "path": "supervision/N2/supervision/frames.jsonl",
+        "sha256": "cee7e4ece8fba2ed4112e3a282db8a5d461c9b019b422c12aa2f15f52d795d22"
+      },
+      {
+        "path": "supervision/N2/supervision/visible/000174.npy",
+        "sha256": "d8c3b1fed776fec012647a27bba4582739c2e8e8bed0f887ff841aecfd71899d"
+      }
+    ],
+    "artifacts": [
+      {
+        "path": "figures/screenshots/N2/05_frame0174_raw.png",
+        "sha256": "a330714749fde0633ad958c9191dab380a26795497808286219e676ca4bc3516"
+      },
+      {
+        "path": "figures/screenshots/N2/05_frame0174_overlay.png",
+        "sha256": "14e98dcc42dcf1c75a295a7f27bd2010dbc37811df8949b44ede7d4858d930ce"
+      }
+    ]
+  },
+  {
+    "event": "Full projection in frame",
+    "identity": {
+      "version": "SIM-VT-QUALITY-TRAJ-01_20261121T044849Z_8ea49b",
+      "scenario": "N3",
+      "physical_source_group_id": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+      "rollout_id": "SIM-VT-QUALITY-TRAJ-01_20261121T044849Z_8ea49b_N3",
+      "observation_branch_id": "native",
+      "method": "V1",
+      "exposure_uid": "SIM-VT-QUALITY-TRAJ-01_20261121T044849Z_8ea49b_N3:RUN:0",
+      "source_step": 228,
+      "sim_time_s": 0.45600000000000035,
+      "model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+      "appearance_config_sha256": "149dc951c059921aec66a1fc1410a800fc3aefb7bdae0f325200902b2f9ebe25",
+      "raw_rgb_sha256": "84b9a567aecd50c72b26dcf6c0a6cfb4d08225f0e380024cb938d5be6d1f5e3b"
+    },
+    "candidate_iou": 0.904387482308539,
+    "q1_state": "VALID",
+    "source_files": [
+      {
+        "path": "replays/N3/branches/native/masks/000000_V1.npy",
+        "sha256": "c6527a92993ee7bea33ce72fd453a7703a22fc0865b847125e694281c55a7b1d"
+      },
+      {
+        "path": "results/quality_assessment/quality_per_exposure.csv",
+        "sha256": "4c00383eefd68687ccd1e70379cb8c99dcb38fe79dba028ab910f9ced23fee39"
+      },
+      {
+        "path": "runs/N3/vision/frames.jsonl",
+        "sha256": "9a5d8ff3a7296535c9e79e5559c35b28aabafbff93ecd6b9b9fc2fe1e2fbc7ca"
+      },
+      {
+        "path": "runs/N3/vision/raw_rgb/000000.png",
+        "sha256": "84b9a567aecd50c72b26dcf6c0a6cfb4d08225f0e380024cb938d5be6d1f5e3b"
+      },
+      {
+        "path": "supervision/N3/supervision/frames.jsonl",
+        "sha256": "d9919ac934eb7455e892459b9d25134b117c8e19881724dc90b463c3c80c11db"
+      },
+      {
+        "path": "supervision/N3/supervision/visible/000000.npy",
+        "sha256": "30d3a490ce160f4a3915f5771545577006b91cbf46dcfaa33c3e45bc0903bdf7"
+      }
+    ],
+    "artifacts": [
+      {
+        "path": "figures/screenshots/N3/01_frame0000_raw.png",
+        "sha256": "84b9a567aecd50c72b26dcf6c0a6cfb4d08225f0e380024cb938d5be6d1f5e3b"
+      },
+      {
+        "path": "figures/screenshots/N3/01_frame0000_overlay.png",
+        "sha256": "2a9a9ecb5fc651701f4468c4a7f25e74f01e51cfc65eb4063369c23a53bc041b"
+      }
+    ]
+  },
+  {
+    "event": "Partial frame exit",
+    "identity": {
+      "version": "SIM-VT-QUALITY-TRAJ-01_20261121T044849Z_8ea49b",
+      "scenario": "N3",
+      "physical_source_group_id": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+      "rollout_id": "SIM-VT-QUALITY-TRAJ-01_20261121T044849Z_8ea49b_N3",
+      "observation_branch_id": "native",
+      "method": "V1",
+      "exposure_uid": "SIM-VT-QUALITY-TRAJ-01_20261121T044849Z_8ea49b_N3:RUN:64",
+      "source_step": 2362,
+      "sim_time_s": 4.723999999999702,
+      "model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+      "appearance_config_sha256": "149dc951c059921aec66a1fc1410a800fc3aefb7bdae0f325200902b2f9ebe25",
+      "raw_rgb_sha256": "9e666a28a1a7fa1c7f92ffdbf64e7e1930ffbcbc0fef2acd678167b22f46a9f9"
+    },
+    "candidate_iou": 0.9126653379235369,
+    "q1_state": "VALID",
+    "source_files": [
+      {
+        "path": "replays/N3/branches/native/masks/000064_V1.npy",
+        "sha256": "10ffdb51a407378d5f227485244175525f929ed620c84ef267024e452ea9b637"
+      },
+      {
+        "path": "results/quality_assessment/quality_per_exposure.csv",
+        "sha256": "4c00383eefd68687ccd1e70379cb8c99dcb38fe79dba028ab910f9ced23fee39"
+      },
+      {
+        "path": "runs/N3/vision/frames.jsonl",
+        "sha256": "9a5d8ff3a7296535c9e79e5559c35b28aabafbff93ecd6b9b9fc2fe1e2fbc7ca"
+      },
+      {
+        "path": "runs/N3/vision/raw_rgb/000064.png",
+        "sha256": "9e666a28a1a7fa1c7f92ffdbf64e7e1930ffbcbc0fef2acd678167b22f46a9f9"
+      },
+      {
+        "path": "supervision/N3/supervision/frames.jsonl",
+        "sha256": "d9919ac934eb7455e892459b9d25134b117c8e19881724dc90b463c3c80c11db"
+      },
+      {
+        "path": "supervision/N3/supervision/visible/000064.npy",
+        "sha256": "0e43d5ef2f8108548897cffda4674e9587601eb4e4ed1e7195b30a93e565db9f"
+      }
+    ],
+    "artifacts": [
+      {
+        "path": "figures/screenshots/N3/02_frame0064_raw.png",
+        "sha256": "9e666a28a1a7fa1c7f92ffdbf64e7e1930ffbcbc0fef2acd678167b22f46a9f9"
+      },
+      {
+        "path": "figures/screenshots/N3/02_frame0064_overlay.png",
+        "sha256": "e5438e7e90f0b6427d29c9489b34042c9dac464a20b50e90b55bd659b6ddc1fb"
+      }
+    ]
+  },
+  {
+    "event": "Full projection returns",
+    "identity": {
+      "version": "SIM-VT-QUALITY-TRAJ-01_20261121T044849Z_8ea49b",
+      "scenario": "N3",
+      "physical_source_group_id": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+      "rollout_id": "SIM-VT-QUALITY-TRAJ-01_20261121T044849Z_8ea49b_N3",
+      "observation_branch_id": "native",
+      "method": "V1",
+      "exposure_uid": "SIM-VT-QUALITY-TRAJ-01_20261121T044849Z_8ea49b_N3:RUN:83",
+      "source_step": 2995,
+      "sim_time_s": 5.989999999999562,
+      "model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+      "appearance_config_sha256": "149dc951c059921aec66a1fc1410a800fc3aefb7bdae0f325200902b2f9ebe25",
+      "raw_rgb_sha256": "a599a97f2b768eaff27281f1f64e83dfedff108089827625da0d1d17008129b5"
+    },
+    "candidate_iou": 0.9159340659340659,
+    "q1_state": "VALID",
+    "source_files": [
+      {
+        "path": "replays/N3/branches/native/masks/000083_V1.npy",
+        "sha256": "16ae057c31300d4c313cb04cffaad47ebd1870aed2dffe22f0a1a72bf7af551b"
+      },
+      {
+        "path": "results/quality_assessment/quality_per_exposure.csv",
+        "sha256": "4c00383eefd68687ccd1e70379cb8c99dcb38fe79dba028ab910f9ced23fee39"
+      },
+      {
+        "path": "runs/N3/vision/frames.jsonl",
+        "sha256": "9a5d8ff3a7296535c9e79e5559c35b28aabafbff93ecd6b9b9fc2fe1e2fbc7ca"
+      },
+      {
+        "path": "runs/N3/vision/raw_rgb/000083.png",
+        "sha256": "a599a97f2b768eaff27281f1f64e83dfedff108089827625da0d1d17008129b5"
+      },
+      {
+        "path": "supervision/N3/supervision/frames.jsonl",
+        "sha256": "d9919ac934eb7455e892459b9d25134b117c8e19881724dc90b463c3c80c11db"
+      },
+      {
+        "path": "supervision/N3/supervision/visible/000083.npy",
+        "sha256": "0b593f62f0de145961e349243d0cb6e5a49f2b69814f2bbd6a9afe54d279427b"
+      }
+    ],
+    "artifacts": [
+      {
+        "path": "figures/screenshots/N3/03_frame0083_raw.png",
+        "sha256": "a599a97f2b768eaff27281f1f64e83dfedff108089827625da0d1d17008129b5"
+      },
+      {
+        "path": "figures/screenshots/N3/03_frame0083_overlay.png",
+        "sha256": "bbb114c33f95def87a1ce01bde00550906118f2a7ae5b8368813b337f78e4927"
+      }
+    ]
+  },
+  {
+    "event": "Q1 withholds",
+    "identity": {
+      "version": "SIM-VT-QUALITY-TRAJ-01_20261121T044849Z_8ea49b",
+      "scenario": "N3",
+      "physical_source_group_id": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+      "rollout_id": "SIM-VT-QUALITY-TRAJ-01_20261121T044849Z_8ea49b_N3",
+      "observation_branch_id": "assumed_detector_delivery_gap",
+      "method": "V1",
+      "exposure_uid": "SIM-VT-QUALITY-TRAJ-01_20261121T044849Z_8ea49b_N3:RUN:84",
+      "source_step": 3028,
+      "sim_time_s": 6.055999999999555,
+      "model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+      "appearance_config_sha256": "149dc951c059921aec66a1fc1410a800fc3aefb7bdae0f325200902b2f9ebe25",
+      "raw_rgb_sha256": "d411e984ab53a09e8ab7989efe258ba41c270eed20b5d4169a711f6208db5a8d"
+    },
+    "candidate_iou": 0.92143906020558,
+    "q1_state": "REJECTED",
+    "source_files": [
+      {
+        "path": "replays/N3/branches/assumed_detector_delivery_gap/masks/000084_V1.npy",
+        "sha256": "0fb4ba182d76dd32cf31e6d56fc7bd3eded34da563934f4e739260aaa8c591e6"
+      },
+      {
+        "path": "results/quality_assessment/quality_per_exposure.csv",
+        "sha256": "4c00383eefd68687ccd1e70379cb8c99dcb38fe79dba028ab910f9ced23fee39"
+      },
+      {
+        "path": "runs/N3/vision/frames.jsonl",
+        "sha256": "9a5d8ff3a7296535c9e79e5559c35b28aabafbff93ecd6b9b9fc2fe1e2fbc7ca"
+      },
+      {
+        "path": "runs/N3/vision/raw_rgb/000084.png",
+        "sha256": "d411e984ab53a09e8ab7989efe258ba41c270eed20b5d4169a711f6208db5a8d"
+      },
+      {
+        "path": "supervision/N3/supervision/frames.jsonl",
+        "sha256": "d9919ac934eb7455e892459b9d25134b117c8e19881724dc90b463c3c80c11db"
+      },
+      {
+        "path": "supervision/N3/supervision/visible/000084.npy",
+        "sha256": "99f6160db42d2b007d4b1b12d0870b29cba2e2d882136a70ce0eaac986f6ef0c"
+      }
+    ],
+    "artifacts": [
+      {
+        "path": "figures/screenshots/N3/04_frame0084_raw.png",
+        "sha256": "d411e984ab53a09e8ab7989efe258ba41c270eed20b5d4169a711f6208db5a8d"
+      },
+      {
+        "path": "figures/screenshots/N3/04_frame0084_overlay.png",
+        "sha256": "35460d6f6c855533f354ff31e703f6be5b421997f32f4cd3ebc17d13d1915db8"
+      }
+    ]
+  },
+  {
+    "event": "Qualified output recovers",
+    "identity": {
+      "version": "SIM-VT-QUALITY-TRAJ-01_20261121T044849Z_8ea49b",
+      "scenario": "N3",
+      "physical_source_group_id": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+      "rollout_id": "SIM-VT-QUALITY-TRAJ-01_20261121T044849Z_8ea49b_N3",
+      "observation_branch_id": "assumed_detector_delivery_gap",
+      "method": "V1",
+      "exposure_uid": "SIM-VT-QUALITY-TRAJ-01_20261121T044849Z_8ea49b_N3:RUN:93",
+      "source_step": 3328,
+      "sim_time_s": 6.655999999999489,
+      "model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+      "appearance_config_sha256": "149dc951c059921aec66a1fc1410a800fc3aefb7bdae0f325200902b2f9ebe25",
+      "raw_rgb_sha256": "cbf4163c42bb86484ae06314cef6c888c4f5794845eb3354ed90aa8a45d8c698"
+    },
+    "candidate_iou": 0.9125338142470695,
+    "q1_state": "VALID",
+    "source_files": [
+      {
+        "path": "replays/N3/branches/assumed_detector_delivery_gap/masks/000093_V1.npy",
+        "sha256": "2c8e03e110319bf47031c28f2f8185b068b28cb3fa529473f3337c2b83d627cc"
+      },
+      {
+        "path": "results/quality_assessment/quality_per_exposure.csv",
+        "sha256": "4c00383eefd68687ccd1e70379cb8c99dcb38fe79dba028ab910f9ced23fee39"
+      },
+      {
+        "path": "runs/N3/vision/frames.jsonl",
+        "sha256": "9a5d8ff3a7296535c9e79e5559c35b28aabafbff93ecd6b9b9fc2fe1e2fbc7ca"
+      },
+      {
+        "path": "runs/N3/vision/raw_rgb/000093.png",
+        "sha256": "cbf4163c42bb86484ae06314cef6c888c4f5794845eb3354ed90aa8a45d8c698"
+      },
+      {
+        "path": "supervision/N3/supervision/frames.jsonl",
+        "sha256": "d9919ac934eb7455e892459b9d25134b117c8e19881724dc90b463c3c80c11db"
+      },
+      {
+        "path": "supervision/N3/supervision/visible/000093.npy",
+        "sha256": "9c1513dbd237c326e45a953088648c0e5d9069113384387dfd779815aeccd05b"
+      }
+    ],
+    "artifacts": [
+      {
+        "path": "figures/screenshots/N3/05_frame0093_raw.png",
+        "sha256": "cbf4163c42bb86484ae06314cef6c888c4f5794845eb3354ed90aa8a45d8c698"
+      },
+      {
+        "path": "figures/screenshots/N3/05_frame0093_overlay.png",
+        "sha256": "c0d54c2dbb30b9003beba4446bf067501366714cfbf48d6deca8607b1178ed0b"
+      }
+    ]
+  }
+]

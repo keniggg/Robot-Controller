@@ -1,0 +1,395 @@
+{
+  "schema": 1,
+  "purpose": "exact physical snapshot replay",
+  "replay_model": {
+    "path": "models/SIM_E02_B/carton_proxy/model.xml",
+    "sha256": "e2821dfa90f275170b9acef6eb8cd2cf41e436f9d12b4a1df5171b83af205dc0"
+  },
+  "trial_summaries": {
+    "left_01": "29b669f0482217c40f48d1f2abc80e67c267166a20186b7105df61b862cfb1d2",
+    "loss_left_01": "96d28ae5955119bdc8c9e903da4ee6cbd56bf7dde49e400a85c54627bdea53ee",
+    "near_01": "066f7ee551f6ca5696d7c9dee83d1d4b173a5a8f7363b232f43d06d27f23b31b",
+    "right_01": "04b9ee8834f8865a873e832a1655f7aee181b2721e0bc25434caf014de54a267",
+    "view_contact_01": "b41856e3b72649a70419a989edc61f3b0916c4a028abccb7b7b5bfb36bdf32b4"
+  },
+  "presets": {
+    "left_only": {
+      "trial_id": "left_01",
+      "physics_step": 2400,
+      "frame_id": 77,
+      "timestamp_sim": 4.799999999999693,
+      "camera": "free"
+    },
+    "right_only": {
+      "trial_id": "right_01",
+      "physics_step": 2067,
+      "frame_id": 67,
+      "timestamp_sim": 4.133999999999767,
+      "camera": "free"
+    },
+    "near_bilateral": {
+      "trial_id": "near_01",
+      "physics_step": 2024,
+      "frame_id": 66,
+      "timestamp_sim": 4.047999999999776,
+      "camera": "free"
+    },
+    "release_loss": {
+      "trial_id": "loss_left_01",
+      "physics_step": 2959,
+      "frame_id": 99,
+      "timestamp_sim": 5.91799999999957,
+      "camera": "free"
+    },
+    "release_recontact": {
+      "trial_id": "loss_left_01",
+      "physics_step": 3608,
+      "frame_id": 122,
+      "timestamp_sim": 7.215999999999427,
+      "camera": "free"
+    },
+    "dynamic_yolo_positive": {
+      "trial_id": "view_contact_01",
+      "physics_step": 3000,
+      "frame_id": 95,
+      "timestamp_sim": 5.999999999999561,
+      "camera": "wrist"
+    },
+    "later_contact_yolo_unavailable": {
+      "trial_id": "view_contact_01",
+      "physics_step": 5100,
+      "frame_id": 162,
+      "timestamp_sim": 10.200000000000076,
+      "camera": "wrist"
+    }
+  },
+  "selection_evidence": {
+    "status": "verified_original_saved_states",
+    "replay_model": {
+      "path": "models/SIM_E02_B/carton_proxy/model.xml",
+      "sha256": "e2821dfa90f275170b9acef6eb8cd2cf41e436f9d12b4a1df5171b83af205dc0"
+    },
+    "platform_scope": "case selection and source provenance only; no native GUI capture or physical replay performed",
+    "cases": [
+      {
+        "id": "left_only",
+        "trial": "left_01",
+        "frame_id": 77,
+        "step": 2400,
+        "time_s": 4.799999999999693,
+        "regular_sample": true,
+        "contact_state_gt": "left_only",
+        "events": [],
+        "left_contact_force_gt_N": 0.05124935077639017,
+        "right_contact_force_gt_N": 0,
+        "offline_detector": {
+          "detection_status": "no_detection",
+          "tracking_status": "lost",
+          "visible_px": 7236,
+          "confidence": null,
+          "prediction_visible_iou": null,
+          "arm_speed_norm_rad_s": 0.0007085622933508103,
+          "target_geometry_state": "partial_occlusion"
+        },
+        "sources": {
+          "bank": {
+            "path": "datasets/SIM_E02_B/physics_truth/left_01/sample_states.npz",
+            "sha256": "b176bd44ed7b66f49445b413a870cebc1f7221043f24699aa7afcb0167436026"
+          },
+          "source_sample": {
+            "path": "datasets/SIM_E02_B/physics_truth/left_01/sampled_steps.jsonl",
+            "sha256": "87e26f7237395922ff46bb2c39b5b12f4e78d1e6f551a09c2d62969dfb07b64b"
+          },
+          "render_index": {
+            "path": "datasets/SIM_E02_B/annotations/left_01/frames.jsonl",
+            "sha256": "30b521fbded80ca338c58972548ea193aa54c4a516f331f56ab82bd9253d55b6"
+          },
+          "frozen_detector": {
+            "path": "results/SIM_E02_B/vision/left_01_frames.jsonl",
+            "sha256": "665d3a4358b28e7e1057975364265a9337f2d191d00253b1dc2d1dee57725803"
+          },
+          "wrist_rgb": {
+            "path": "datasets/SIM_E02_B/raw_rgb/left_01/000077.png",
+            "sha256": "d37185a276f8b3b43901381d72efb3a9b2361067e3479053c1055fee0dfee37b"
+          }
+        }
+      },
+      {
+        "id": "right_only",
+        "trial": "right_01",
+        "frame_id": 67,
+        "step": 2067,
+        "time_s": 4.133999999999767,
+        "regular_sample": true,
+        "contact_state_gt": "right_only",
+        "events": [],
+        "left_contact_force_gt_N": 0,
+        "right_contact_force_gt_N": 0.03651842199759981,
+        "offline_detector": {
+          "detection_status": "not_scheduled",
+          "tracking_status": "lost",
+          "visible_px": 7257,
+          "confidence": null,
+          "prediction_visible_iou": null,
+          "arm_speed_norm_rad_s": 0.0001130474848364762,
+          "target_geometry_state": "partial_occlusion"
+        },
+        "sources": {
+          "bank": {
+            "path": "datasets/SIM_E02_B/physics_truth/right_01/sample_states.npz",
+            "sha256": "6aee0aabaf2ad545e843b77c0e6fa13a102426205e125b8f935db04a9d597d59"
+          },
+          "source_sample": {
+            "path": "datasets/SIM_E02_B/physics_truth/right_01/sampled_steps.jsonl",
+            "sha256": "720529193ac7500ad92be83f4676e3a5af5ec1d258900c5c947d0c7c6b92cac9"
+          },
+          "render_index": {
+            "path": "datasets/SIM_E02_B/annotations/right_01/frames.jsonl",
+            "sha256": "acbc7e2dad8ca802b2c5ed494ac2f63848894d34d7063a2024c3e77f1e35fd76"
+          },
+          "frozen_detector": {
+            "path": "results/SIM_E02_B/vision/right_01_frames.jsonl",
+            "sha256": "e5a132cea0fcb7ec5dddc2994e492f0cb4188a38876d86c944840a37fa5af3fa"
+          },
+          "wrist_rgb": {
+            "path": "datasets/SIM_E02_B/raw_rgb/right_01/000067.png",
+            "sha256": "c1f0a2d718c2935d28e0cbb8f5a38b9d42aad0414d3c93291c38f743e3acb012"
+          }
+        }
+      },
+      {
+        "id": "near_bilateral",
+        "trial": "near_01",
+        "frame_id": 66,
+        "step": 2024,
+        "time_s": 4.047999999999776,
+        "regular_sample": false,
+        "contact_state_gt": "bilateral",
+        "events": [
+          "state_bilateral",
+          "left_first_contact",
+          "bilateral_first_contact"
+        ],
+        "left_contact_force_gt_N": 0.022774559960841833,
+        "right_contact_force_gt_N": 0.04071546643304777,
+        "offline_detector": {
+          "detection_status": "not_scheduled",
+          "tracking_status": "lost",
+          "visible_px": 7237,
+          "confidence": null,
+          "prediction_visible_iou": null,
+          "arm_speed_norm_rad_s": 0.0010931841983363615,
+          "target_geometry_state": "partial_occlusion"
+        },
+        "sources": {
+          "bank": {
+            "path": "datasets/SIM_E02_B/physics_truth/near_01/sample_states.npz",
+            "sha256": "d44ec2fedde1098d14def8aeb28e08bed1ce9dd047c7fb613d1ea4ce2cacb5d9"
+          },
+          "source_sample": {
+            "path": "datasets/SIM_E02_B/physics_truth/near_01/sampled_steps.jsonl",
+            "sha256": "4218cd9511ed298db19e0bd7b23ea4b09fe96616c49b2cfee289f2ae2499676f"
+          },
+          "render_index": {
+            "path": "datasets/SIM_E02_B/annotations/near_01/frames.jsonl",
+            "sha256": "975c29ab717d408b919373c6a33cc733c4aa48eba54a7462228aca67dab2774c"
+          },
+          "frozen_detector": {
+            "path": "results/SIM_E02_B/vision/near_01_frames.jsonl",
+            "sha256": "ddb69ca1b949d064f0d74918cf65fe381f205ed18cb4008cefbd65543d3aa324"
+          },
+          "wrist_rgb": {
+            "path": "datasets/SIM_E02_B/raw_rgb/near_01/000066.png",
+            "sha256": "341ebe06d7f96c70f702ed5042d612105d11b2b73d2b4966d784c2733a6cf025"
+          }
+        }
+      },
+      {
+        "id": "release_loss",
+        "trial": "loss_left_01",
+        "frame_id": 99,
+        "step": 2959,
+        "time_s": 5.91799999999957,
+        "regular_sample": false,
+        "contact_state_gt": "none",
+        "events": [
+          "state_none",
+          "contact_loss"
+        ],
+        "left_contact_force_gt_N": 0,
+        "right_contact_force_gt_N": 0,
+        "offline_detector": {
+          "detection_status": "not_scheduled",
+          "tracking_status": "lost",
+          "visible_px": 7272,
+          "confidence": null,
+          "prediction_visible_iou": null,
+          "arm_speed_norm_rad_s": 1.6156259527939886e-05,
+          "target_geometry_state": "partial_occlusion"
+        },
+        "sources": {
+          "bank": {
+            "path": "datasets/SIM_E02_B/physics_truth/loss_left_01/sample_states.npz",
+            "sha256": "fad8a20d525e1673379633d5d2da39c80542d0917a03c81c6dc56f3cce270443"
+          },
+          "source_sample": {
+            "path": "datasets/SIM_E02_B/physics_truth/loss_left_01/sampled_steps.jsonl",
+            "sha256": "7f2915d298592642b3a77d25a5966b26e6ff82b891f9784593ff86bba9660bd8"
+          },
+          "render_index": {
+            "path": "datasets/SIM_E02_B/annotations/loss_left_01/frames.jsonl",
+            "sha256": "6f2bf7978ed3d359dad7b36e756a12a85eb68737299895cf44d145032971585d"
+          },
+          "frozen_detector": {
+            "path": "results/SIM_E02_B/vision/loss_left_01_frames.jsonl",
+            "sha256": "d60d76ada457225079ff17fcbfcca595304ef7fca79030e9ddd54db61f0ef2d3"
+          },
+          "wrist_rgb": {
+            "path": "datasets/SIM_E02_B/raw_rgb/loss_left_01/000099.png",
+            "sha256": "77087abba26795e5c00c070b4f71407d61a3bf67839db7b8020c644bcfa182bd"
+          }
+        }
+      },
+      {
+        "id": "release_recontact",
+        "trial": "loss_left_01",
+        "frame_id": 122,
+        "step": 3608,
+        "time_s": 7.215999999999427,
+        "regular_sample": false,
+        "contact_state_gt": "right_only",
+        "events": [
+          "state_right_only",
+          "contact_recovery"
+        ],
+        "left_contact_force_gt_N": 0,
+        "right_contact_force_gt_N": 0.011988136871183285,
+        "offline_detector": {
+          "detection_status": "not_scheduled",
+          "tracking_status": "lost",
+          "visible_px": 7273,
+          "confidence": null,
+          "prediction_visible_iou": null,
+          "arm_speed_norm_rad_s": 6.106565581163266e-10,
+          "target_geometry_state": "partial_occlusion"
+        },
+        "sources": {
+          "bank": {
+            "path": "datasets/SIM_E02_B/physics_truth/loss_left_01/sample_states.npz",
+            "sha256": "fad8a20d525e1673379633d5d2da39c80542d0917a03c81c6dc56f3cce270443"
+          },
+          "source_sample": {
+            "path": "datasets/SIM_E02_B/physics_truth/loss_left_01/sampled_steps.jsonl",
+            "sha256": "7f2915d298592642b3a77d25a5966b26e6ff82b891f9784593ff86bba9660bd8"
+          },
+          "render_index": {
+            "path": "datasets/SIM_E02_B/annotations/loss_left_01/frames.jsonl",
+            "sha256": "6f2bf7978ed3d359dad7b36e756a12a85eb68737299895cf44d145032971585d"
+          },
+          "frozen_detector": {
+            "path": "results/SIM_E02_B/vision/loss_left_01_frames.jsonl",
+            "sha256": "d60d76ada457225079ff17fcbfcca595304ef7fca79030e9ddd54db61f0ef2d3"
+          },
+          "wrist_rgb": {
+            "path": "datasets/SIM_E02_B/raw_rgb/loss_left_01/000122.png",
+            "sha256": "38d6eb88e054e4a826150c1cb559b55650d935dd0535c45c3483a91e964dd3d2"
+          }
+        }
+      },
+      {
+        "id": "dynamic_yolo_positive",
+        "trial": "view_contact_01",
+        "frame_id": 95,
+        "step": 3000,
+        "time_s": 5.999999999999561,
+        "regular_sample": true,
+        "contact_state_gt": "none",
+        "events": [],
+        "left_contact_force_gt_N": 0,
+        "right_contact_force_gt_N": 0,
+        "offline_detector": {
+          "detection_status": "detected",
+          "tracking_status": "observed",
+          "visible_px": 11075,
+          "confidence": 0.8416394591331482,
+          "prediction_visible_iou": 0.9052369077306733,
+          "arm_speed_norm_rad_s": 0.5909799039537637,
+          "target_geometry_state": "partial_occlusion"
+        },
+        "sources": {
+          "bank": {
+            "path": "datasets/SIM_E02_B/physics_truth/view_contact_01/sample_states.npz",
+            "sha256": "c4b3039a053f54948560d18a627a38e507943da5d8ff168f0095b9e2ea724c00"
+          },
+          "source_sample": {
+            "path": "datasets/SIM_E02_B/physics_truth/view_contact_01/sampled_steps.jsonl",
+            "sha256": "c5d61e1c32fdf6d4c10d3f8eab411c90262a1c8183bd825f4733a06e0283f1fa"
+          },
+          "render_index": {
+            "path": "datasets/SIM_E02_B/annotations/view_contact_01/frames.jsonl",
+            "sha256": "705fa98afee8f24975c8a957c7e645696cf37dd898d5572b3dda0a0d9a9da145"
+          },
+          "frozen_detector": {
+            "path": "results/SIM_E02_B/vision/view_contact_01_frames.jsonl",
+            "sha256": "e7b1e7aebcd511422af70bd8014ee04c42b47a0bbf65a5e95fea1508b7f45b7f"
+          },
+          "wrist_rgb": {
+            "path": "datasets/SIM_E02_B/raw_rgb/view_contact_01/000095.png",
+            "sha256": "5191a2e7b56933f1a4b600ea2f7e561d7312217810478ddd9160929c49d0ae76"
+          },
+          "appearance": {
+            "path": "datasets/SIM_E02_B/annotations/view_contact_01/appearance_manifest.json",
+            "sha256": "3993372d504ae6f341c9afa25bfe977ababa60fe857567b11c5de507cca08bc3"
+          }
+        }
+      },
+      {
+        "id": "later_contact_yolo_unavailable",
+        "trial": "view_contact_01",
+        "frame_id": 162,
+        "step": 5100,
+        "time_s": 10.200000000000076,
+        "regular_sample": true,
+        "contact_state_gt": "right_only",
+        "events": [],
+        "left_contact_force_gt_N": 0,
+        "right_contact_force_gt_N": 0.038519748293742995,
+        "offline_detector": {
+          "detection_status": "no_detection",
+          "tracking_status": "lost",
+          "visible_px": 8056,
+          "confidence": null,
+          "prediction_visible_iou": null,
+          "arm_speed_norm_rad_s": 0.00018438915918025844,
+          "target_geometry_state": "partial_occlusion"
+        },
+        "sources": {
+          "bank": {
+            "path": "datasets/SIM_E02_B/physics_truth/view_contact_01/sample_states.npz",
+            "sha256": "c4b3039a053f54948560d18a627a38e507943da5d8ff168f0095b9e2ea724c00"
+          },
+          "source_sample": {
+            "path": "datasets/SIM_E02_B/physics_truth/view_contact_01/sampled_steps.jsonl",
+            "sha256": "c5d61e1c32fdf6d4c10d3f8eab411c90262a1c8183bd825f4733a06e0283f1fa"
+          },
+          "render_index": {
+            "path": "datasets/SIM_E02_B/annotations/view_contact_01/frames.jsonl",
+            "sha256": "705fa98afee8f24975c8a957c7e645696cf37dd898d5572b3dda0a0d9a9da145"
+          },
+          "frozen_detector": {
+            "path": "results/SIM_E02_B/vision/view_contact_01_frames.jsonl",
+            "sha256": "e7b1e7aebcd511422af70bd8014ee04c42b47a0bbf65a5e95fea1508b7f45b7f"
+          },
+          "wrist_rgb": {
+            "path": "datasets/SIM_E02_B/raw_rgb/view_contact_01/000162.png",
+            "sha256": "8aa884940bd6406cf0f294579389d9fa75de642e8dce246c42611d776105490a"
+          },
+          "appearance": {
+            "path": "datasets/SIM_E02_B/annotations/view_contact_01/appearance_manifest.json",
+            "sha256": "3993372d504ae6f341c9afa25bfe977ababa60fe857567b11c5de507cca08bc3"
+          }
+        }
+      }
+    ]
+  }
+}

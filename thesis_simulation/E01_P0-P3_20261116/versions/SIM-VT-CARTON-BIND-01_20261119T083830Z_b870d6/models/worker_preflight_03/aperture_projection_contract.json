@@ -1,0 +1,14 @@
+{
+  "fallback": "original full mesh vertices when relative rotations are possible",
+  "method": "exact_mesh_support_projection",
+  "model": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-CARTON-BIND-01_20261119T083830Z_b870d6/models/worker_preflight_03/scene/model.xml",
+    "sha256": "e2821dfa90f275170b9acef6eb8cd2cf41e436f9d12b4a1df5171b83af205dc0"
+  },
+  "physical_geometry_changed": false,
+  "prismatic_cache": true,
+  "source": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/cad_aperture.py",
+    "sha256": "725851ca61c6e88b78ffb6911c7eaea92fe0583e371f6ba4e9a9e7f3acc47b6e"
+  }
+}

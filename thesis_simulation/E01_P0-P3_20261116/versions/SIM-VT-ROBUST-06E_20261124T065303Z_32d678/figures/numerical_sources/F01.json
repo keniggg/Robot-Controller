@@ -1,0 +1,278 @@
+{
+ "number": 1,
+ "title": "终端集合的冻结时覆盖与持续入集时间",
+ "caption": "四种集合族及 A 的三个缩小半径子方案均保留 24 维。持续入集时间取自有限图上的末段。\n原生全域包含条件须独立证明，详见终端候选表。",
+ "data": {
+  "names": [
+   "A 方向椭球",
+   "B 耦合分块",
+   "C 分层集合",
+   "D 多区域",
+   "A 半径 1/8",
+   "A 半径 1/16",
+   "A 半径 1/32"
+  ],
+  "at_freeze": [
+   151,
+   151,
+   109,
+   176,
+   16,
+   12,
+   9
+  ],
+  "latest_ms": [
+   78,
+   78,
+   128,
+   64,
+   352,
+   442,
+   534
+  ],
+  "proof_criteria": [
+   "positive_form",
+   "linear_contraction",
+   "finite_suffix",
+   "native_invariance"
+  ],
+  "proof_status_family": [
+   [
+    2,
+    2,
+    2,
+    1
+   ],
+   [
+    2,
+    2,
+    2,
+    1
+   ],
+   [
+    2,
+    2,
+    2,
+    1
+   ],
+   [
+    2,
+    2,
+    2,
+    1
+   ]
+  ],
+  "comparison": [
+   {
+    "candidate": "A",
+    "family": "A",
+    "radius_scale": "1.0",
+    "freeze_rows": "151",
+    "finite_sustained_prefixes": "247",
+    "latest_finite_suffix": "39",
+    "full_linear_contraction_or_conditional_transition": "True",
+    "global_real_status": "UNKNOWN",
+    "real_cost_upper": "1.5195045224878116",
+    "real_sufficient_budget": "0.007485937500000061",
+    "real_norm_reserve": "-1.1461605291469275",
+    "native_full_domain": "UNKNOWN",
+    "directional_points": "699",
+    "known_native_set_exit": "",
+    "role": "COMPARISON"
+   },
+   {
+    "candidate": "B",
+    "family": "B",
+    "radius_scale": "1.0",
+    "freeze_rows": "151",
+    "finite_sustained_prefixes": "247",
+    "latest_finite_suffix": "39",
+    "full_linear_contraction_or_conditional_transition": "True",
+    "global_real_status": "UNKNOWN",
+    "real_cost_upper": "",
+    "real_sufficient_budget": "",
+    "real_norm_reserve": "",
+    "native_full_domain": "UNKNOWN",
+    "directional_points": "699",
+    "known_native_set_exit": "",
+    "role": "COMPARISON"
+   },
+   {
+    "candidate": "C",
+    "family": "C",
+    "radius_scale": "1.0",
+    "freeze_rows": "109",
+    "finite_sustained_prefixes": "247",
+    "latest_finite_suffix": "64",
+    "full_linear_contraction_or_conditional_transition": "True",
+    "global_real_status": "UNKNOWN",
+    "real_cost_upper": "",
+    "real_sufficient_budget": "",
+    "real_norm_reserve": "",
+    "native_full_domain": "UNKNOWN",
+    "directional_points": "699",
+    "known_native_set_exit": "",
+    "role": "COMPARISON"
+   },
+   {
+    "candidate": "D",
+    "family": "D",
+    "radius_scale": "1.0",
+    "freeze_rows": "176",
+    "finite_sustained_prefixes": "247",
+    "latest_finite_suffix": "32",
+    "full_linear_contraction_or_conditional_transition": "True",
+    "global_real_status": "UNKNOWN",
+    "real_cost_upper": "240.12181956666024",
+    "real_sufficient_budget": "0.007485937500000061",
+    "real_norm_reserve": "-15.409343283244738",
+    "native_full_domain": "UNKNOWN",
+    "directional_points": "699",
+    "known_native_set_exit": "",
+    "role": "COMPARISON"
+   },
+   {
+    "candidate": "A_R8",
+    "family": "A",
+    "radius_scale": "0.125",
+    "freeze_rows": "16",
+    "finite_sustained_prefixes": "247",
+    "latest_finite_suffix": "176",
+    "full_linear_contraction_or_conditional_transition": "True",
+    "global_real_status": "UNKNOWN",
+    "real_cost_upper": "0.00036925151793712",
+    "real_sufficient_budget": "0.00011696777343750095",
+    "real_norm_reserve": "-0.008400754297062465",
+    "native_full_domain": "UNKNOWN",
+    "directional_points": "",
+    "known_native_set_exit": "",
+    "role": "COMPARISON"
+   },
+   {
+    "candidate": "A_R16",
+    "family": "A",
+    "radius_scale": "0.0625",
+    "freeze_rows": "12",
+    "finite_sustained_prefixes": "247",
+    "latest_finite_suffix": "221",
+    "full_linear_contraction_or_conditional_transition": "True",
+    "global_real_status": "PASS",
+    "real_cost_upper": "2.6579946241276334e-05",
+    "real_sufficient_budget": "2.924194335937524e-05",
+    "real_norm_reserve": "0.0002520077369977331",
+    "native_full_domain": "UNKNOWN",
+    "directional_points": "",
+    "known_native_set_exit": "",
+    "role": "COMPARISON"
+   },
+   {
+    "candidate": "A_R32",
+    "family": "A",
+    "radius_scale": "0.03125",
+    "freeze_rows": "9",
+    "finite_sustained_prefixes": "247",
+    "latest_finite_suffix": "267",
+    "full_linear_contraction_or_conditional_transition": "True",
+    "global_real_status": "PASS",
+    "real_cost_upper": "1.8466656328951242e-06",
+    "real_sufficient_budget": "7.31048583984381e-06",
+    "real_norm_reserve": "0.0013448702522605993",
+    "native_full_domain": "UNKNOWN",
+    "directional_points": "",
+    "known_native_set_exit": "",
+    "role": "PRIMARY_CONDITIONAL"
+   }
+  ],
+  "membership": [
+   {
+    "candidate": "A",
+    "at_freeze": "151",
+    "prefix_ever": "247",
+    "prefix_sustained_finite": "247",
+    "latest_entry": "39",
+    "latest_suffix": "39",
+    "finite_reexit_prefixes": "0",
+    "phase_schedule_violations": "",
+    "D_overlap_states": ""
+   },
+   {
+    "candidate": "B",
+    "at_freeze": "151",
+    "prefix_ever": "247",
+    "prefix_sustained_finite": "247",
+    "latest_entry": "39",
+    "latest_suffix": "39",
+    "finite_reexit_prefixes": "0",
+    "phase_schedule_violations": "",
+    "D_overlap_states": ""
+   },
+   {
+    "candidate": "C",
+    "at_freeze": "109",
+    "prefix_ever": "247",
+    "prefix_sustained_finite": "247",
+    "latest_entry": "64",
+    "latest_suffix": "64",
+    "finite_reexit_prefixes": "0",
+    "phase_schedule_violations": "0",
+    "D_overlap_states": ""
+   },
+   {
+    "candidate": "D",
+    "at_freeze": "176",
+    "prefix_ever": "247",
+    "prefix_sustained_finite": "247",
+    "latest_entry": "32",
+    "latest_suffix": "32",
+    "finite_reexit_prefixes": "0",
+    "phase_schedule_violations": "",
+    "D_overlap_states": "109142"
+   }
+  ],
+  "reduced": {
+   "r": 0.03125,
+   "at_freeze": 9,
+   "finite_entry": 247,
+   "finite_final_suffix": 247,
+   "latest_entry": 267,
+   "latest_suffix": 267,
+   "last_boundary": 447,
+   "finite_candidate_residence_200ms": 247,
+   "source_shape": "f31a50f45352eef2970a1bad3afa0f31fee349acd279c8632fd7637554ff9497",
+   "source_directed_quadratics": "2a9c5b46e0b748450dcd4ecb20ec4f961d39d167fe71a7f03c7bde71682d7629",
+   "reduced_membership": "93348388f720a46c7e8d9557c58fe0c9c25eeb2476c014194b96550571b9c40a",
+   "interval_threshold_exact": 0.0009765625,
+   "global_native_membership": "separate independent branch certificate required"
+  }
+ },
+ "inputs": [
+  {
+   "path": "terminal_candidates/terminal_candidate_comparison.csv",
+   "sha256": "98d04a3da089a038c06d73e983c7f2779fe8225b78b080ab86000af8b3cf1e34"
+  },
+  {
+   "path": "terminal_candidates/membership_summary.csv",
+   "sha256": "8ad44edbd68a6052a95d862d5e6ce2525b0ed038d5b170d169d9b0e87bef9390"
+  },
+  {
+   "path": "terminal_candidates/terminal_candidate_certificates/A_linear.json",
+   "sha256": "00b388654b7bfec5baaddbad5dcb0ca88c459ec4136a0a0b82fe2bfaa7f30559"
+  },
+  {
+   "path": "terminal_candidates/terminal_candidate_certificates/B_linear.json",
+   "sha256": "981e97db1a10b3f71f651ecdc2eca5912933e86ee9465299b0b63669484d4a1b"
+  },
+  {
+   "path": "terminal_candidates/terminal_candidate_certificates/C_linear.json",
+   "sha256": "43d9c0c0a82fa5d509e070cc2bf09c1ac37d7b736186f82d8dff09577a7b558d"
+  },
+  {
+   "path": "terminal_candidates/terminal_candidate_certificates/D_linear.json",
+   "sha256": "60bcca3e4de6d3891c625e4421da20f49389f316eb334afbe230289df9695eb0"
+  },
+  {
+   "path": "terminal_candidates/A_R32_finite.json",
+   "sha256": "4e1b231072fa34a899231f03f1910303bf3a06a91438d0c767946afb7df0bd3e"
+  }
+ ]
+}

@@ -1,0 +1,615 @@
+{
+  "trial_id": "G4",
+  "verdict": "PASS",
+  "run_id": "mujoco-98553fa395164b579977ce7b967f58f1",
+  "model_sha256": "8bde742a3ac455140d1aa447b3d757b80fe2740b010fa316bb5083207275f940",
+  "physical_steps": 4000,
+  "time_range_s": [
+    0.002,
+    7.999999999999341
+  ],
+  "qualification_scope": "r27 component object; simulation-derived; abstract tactile",
+  "frozen_policy": {
+    "gap_speed_m_s": 0.0001,
+    "side_speed_m_s": 0.0001,
+    "dwell_s": 0.05,
+    "stop_deadline_s": 1.0,
+    "hold_s": 1.0,
+    "definition": "predeclared engineering observation only; not hardware limits"
+  },
+  "trial_settings": {
+    "trigger": "advice",
+    "delay_steps": 0,
+    "drop_source_ticks": [
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107
+    ],
+    "fault_stop": true,
+    "assumed_condition": true
+  },
+  "original_guard_and_bounds": {
+    "guarded_numeric_limits_completed": true,
+    "original_termination": "completed",
+    "original_error": null,
+    "original_stage_component_passed": false,
+    "original_qpos_write_after_reset": false,
+    "native_isolation_passed": true,
+    "arm_target_unchanged": true,
+    "arm_joint_range_during_run_rad": [
+      1.454392162258955e-13,
+      5.917710765857009e-12,
+      3.2965852270194773e-12,
+      1.3241664709173762e-13,
+      1.794120407794253e-13,
+      2.517985819849855e-13
+    ],
+    "physical_opening_limits_respected": true,
+    "command_gap_limits_respected": true,
+    "first_finger_contact_step_offline_only": null,
+    "first_bilateral_step_offline_only": null,
+    "raw_finger_contact_steps_offline_only": 0,
+    "cad_minus_joint_gap_range_m": [
+      -5.060037860590838e-07,
+      -5.060037845464049e-07
+    ],
+    "display_rgbd_frame_count": 41
+  },
+  "receipts": {
+    "request": {
+      "event": "stop_sent",
+      "step": 445,
+      "time_s": 0.8900000000000007,
+      "wall_ns": 4497491194099,
+      "trial_id": "G4",
+      "run_id": "mujoco-98553fa395164b579977ce7b967f58f1",
+      "curve_id": "5ec7cd2b38e0fbbe0b4d4980488113282ff5d3af228b5031afef6d1527a109e2",
+      "receipt_seq": 1,
+      "request_id": "G4-445",
+      "requested_run_id": "mujoco-98553fa395164b579977ce7b967f58f1",
+      "requested_curve_id": "5ec7cd2b38e0fbbe0b4d4980488113282ff5d3af228b5031afef6d1527a109e2",
+      "requested_step": 445,
+      "requested_time_s": 0.8900000000000007,
+      "trigger_reason": "supervisory_tactile_expired",
+      "phase": "finger_closing"
+    },
+    "accepted": {
+      "event": "stop_adjudicated",
+      "step": 445,
+      "time_s": 0.8900000000000007,
+      "wall_ns": 4497491242624,
+      "trial_id": "G4",
+      "run_id": "mujoco-98553fa395164b579977ce7b967f58f1",
+      "curve_id": "5ec7cd2b38e0fbbe0b4d4980488113282ff5d3af228b5031afef6d1527a109e2",
+      "receipt_seq": 3,
+      "accepted": true,
+      "reason": "ACCEPTED_HOLD_LAST_WRITTEN",
+      "latched": true,
+      "request_id": "G4-445",
+      "requested_run_id": "mujoco-98553fa395164b579977ce7b967f58f1",
+      "requested_curve_id": "5ec7cd2b38e0fbbe0b4d4980488113282ff5d3af228b5031afef6d1527a109e2",
+      "requested_step": 445,
+      "requested_time_s": 0.8900000000000007,
+      "trigger_reason": "supervisory_tactile_expired",
+      "phase": "finger_closing"
+    },
+    "first_reference_change": {
+      "event": "hold_reference_selected",
+      "step": 445,
+      "time_s": 0.8900000000000007,
+      "wall_ns": 4497491367926,
+      "trial_id": "G4",
+      "run_id": "mujoco-98553fa395164b579977ce7b967f58f1",
+      "curve_id": "5ec7cd2b38e0fbbe0b4d4980488113282ff5d3af228b5031afef6d1527a109e2",
+      "receipt_seq": 4,
+      "request_id": "G4-445",
+      "reference": [
+        -1.9828302047587534,
+        -0.3902132484560647,
+        0.5923973012857365,
+        0.014882787224008995,
+        -0.8096691931095594,
+        -0.7133565878225044,
+        -0.024932489874413648,
+        0.024932489874413648
+      ],
+      "next_integration_step": 446,
+      "reference_source": "last_already_written_fixed_close_reference",
+      "overrides_original_curve": true,
+      "numeric_change_from_last_write": false
+    },
+    "first_write": {
+      "event": "hold_reference_written",
+      "step": 445,
+      "time_s": 0.8900000000000007,
+      "wall_ns": 4497491488064,
+      "trial_id": "G4",
+      "run_id": "mujoco-98553fa395164b579977ce7b967f58f1",
+      "curve_id": "5ec7cd2b38e0fbbe0b4d4980488113282ff5d3af228b5031afef6d1527a109e2",
+      "receipt_seq": 5,
+      "request_id": "G4-445",
+      "reference": [
+        -1.9828302047587534,
+        -0.3902132484560647,
+        0.5923973012857365,
+        0.014882787224008995,
+        -0.8096691931095594,
+        -0.7133565878225044,
+        -0.024932489874413648,
+        0.024932489874413648
+      ],
+      "next_integration_step": 446
+    },
+    "first_feedback_confirmation": {
+      "event": "hold_feedback_confirmed",
+      "step": 446,
+      "time_s": 0.8920000000000007,
+      "wall_ns": 4497492201991,
+      "trial_id": "G4",
+      "run_id": "mujoco-98553fa395164b579977ce7b967f58f1",
+      "curve_id": "5ec7cd2b38e0fbbe0b4d4980488113282ff5d3af228b5031afef6d1527a109e2",
+      "receipt_seq": 6,
+      "request_id": "G4-445",
+      "effective_write_step": 445,
+      "joint_qpos": [
+        -1.9828302047588766,
+        -0.4026277838090018,
+        0.5869162906012522,
+        0.014629959963803249,
+        -0.8102410292731308,
+        -0.7133565773536542,
+        -0.024970047610928196,
+        0.024970038054535994
+      ],
+      "joint_qvel": [
+        -1.4510995551041273e-12,
+        8.080534365954192e-11,
+        4.830394858315781e-11,
+        1.845122695700028e-12,
+        1.014502707834478e-11,
+        3.266063476063787e-13,
+        0.0011061457894961534,
+        -0.0011061458143025217
+      ],
+      "aperture_m": 0.049939579661678724,
+      "signed_opening_m": 0.04994008566546419,
+      "physical_stop_claimed": false
+    }
+  },
+  "receipt_lifecycle_found_and_causal": true,
+  "request_origin": {
+    "event": "request_origin",
+    "step": 445,
+    "time_s": 0.8900000000000007,
+    "wall_ns": 4497491161663,
+    "run_id": "mujoco-98553fa395164b579977ce7b967f58f1",
+    "trial_id": "G4",
+    "cause": "supervisory_tactile_expired",
+    "advice": "ABSTAIN_UNSAFE",
+    "advisory_permitted": false,
+    "clocks": {
+      "decision_step": 445,
+      "decision_time_s": 0.8900000000000007,
+      "source_step": 420,
+      "delivery_step": 420,
+      "source_time_s": 0.8400000000000006,
+      "delivery_time_s": 0.8400000000000006,
+      "r0_produced_monotonic_ns": 4497490936850,
+      "e04_produced_monotonic_ns": 4497491012093
+    }
+  },
+  "online_physical_stop_confirmation": {
+    "event": "physical_stop_confirmed",
+    "step": 520,
+    "time_s": 1.0400000000000007,
+    "wall_ns": 4497755903980,
+    "run_id": "mujoco-98553fa395164b579977ce7b967f58f1",
+    "trial_id": "G4",
+    "qualifying_start_step": 495,
+    "left_m_s": 8.97681835202156e-06,
+    "right_m_s": -8.976822581601304e-06,
+    "dwell_s": 0.05
+  },
+  "online_hold_end": {
+    "event": "hold_window_ended",
+    "step": 1020,
+    "time_s": 2.039999999999997,
+    "wall_ns": 4499095349629,
+    "run_id": "mujoco-98553fa395164b579977ce7b967f58f1",
+    "trial_id": "G4",
+    "stop_confirm_step": 520
+  },
+  "runtime_summary": {
+    "trial_id": "G4",
+    "run_id": "mujoco-98553fa395164b579977ce7b967f58f1",
+    "termination": "completed",
+    "actual_total_steps": 4000,
+    "protocol_sha256": "006f692ed02bdc9d811ad935b1a2965aa3123d26a4a20a8b3145d6b7c1182e31",
+    "case": {
+      "trigger": "advice",
+      "delay_steps": 0,
+      "drop_source_ticks": [
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107
+      ],
+      "fault_stop": true,
+      "assumed_condition": true
+    },
+    "request_step": 445,
+    "stop_confirm_step": 520,
+    "hold_end_step": 1020,
+    "observer_inline_wait_wall_ns": 546907675,
+    "max_single_inline_observer_wall_ns": 1077191,
+    "decisions": 800,
+    "original_arm_only_reference": true,
+    "live_research_realtime_claim": false,
+    "stop_contract": {
+      "run_id": "mujoco-98553fa395164b579977ce7b967f58f1",
+      "trial_id": "G4",
+      "curve_id": "5ec7cd2b38e0fbbe0b4d4980488113282ff5d3af228b5031afef6d1527a109e2",
+      "source_initial_reference": [
+        -1.9828302047587534,
+        -0.3902132484560647,
+        0.5923973012857365,
+        0.014882787224008995,
+        -0.8096691931095594,
+        -0.7133565878225044,
+        -0.025,
+        0.025
+      ],
+      "source_final_reference": [
+        -1.9828302047587534,
+        -0.3902132484560647,
+        0.5923973012857365,
+        0.014882787224008995,
+        -0.8096691931095594,
+        -0.7133565878225044,
+        -0.018977945460576053,
+        0.018977945460576053
+      ],
+      "opening_scope_m": [
+        0.037955890921152105,
+        0.05
+      ],
+      "preparation_steps": 400,
+      "closing_steps": 400,
+      "stop_latched": true,
+      "original_closing_steps": 45,
+      "verified_held_steps": 3555,
+      "last_feedback_step": 4000,
+      "frozen_reference": [
+        -1.9828302047587534,
+        -0.3902132484560647,
+        0.5923973012857365,
+        0.014882787224008995,
+        -0.8096691931095594,
+        -0.7133565878225044,
+        -0.024932489874413648,
+        0.024932489874413648
+      ],
+      "pending_step": null,
+      "old_curve_resumed_count": 0,
+      "blocked_old_curve_attempts": 0,
+      "stop_request": {
+        "event": "stop_adjudicated",
+        "step": 445,
+        "time_s": 0.8900000000000007,
+        "wall_ns": 4497491242624,
+        "trial_id": "G4",
+        "run_id": "mujoco-98553fa395164b579977ce7b967f58f1",
+        "curve_id": "5ec7cd2b38e0fbbe0b4d4980488113282ff5d3af228b5031afef6d1527a109e2",
+        "receipt_seq": 3,
+        "accepted": true,
+        "reason": "ACCEPTED_HOLD_LAST_WRITTEN",
+        "latched": true,
+        "request_id": "G4-445",
+        "requested_run_id": "mujoco-98553fa395164b579977ce7b967f58f1",
+        "requested_curve_id": "5ec7cd2b38e0fbbe0b4d4980488113282ff5d3af228b5031afef6d1527a109e2",
+        "requested_step": 445,
+        "requested_time_s": 0.8900000000000007,
+        "trigger_reason": "supervisory_tactile_expired",
+        "phase": "finger_closing"
+      },
+      "first_hold_reference": {
+        "event": "hold_reference_selected",
+        "step": 445,
+        "time_s": 0.8900000000000007,
+        "wall_ns": 4497491367926,
+        "trial_id": "G4",
+        "run_id": "mujoco-98553fa395164b579977ce7b967f58f1",
+        "curve_id": "5ec7cd2b38e0fbbe0b4d4980488113282ff5d3af228b5031afef6d1527a109e2",
+        "receipt_seq": 4,
+        "request_id": "G4-445",
+        "reference": [
+          -1.9828302047587534,
+          -0.3902132484560647,
+          0.5923973012857365,
+          0.014882787224008995,
+          -0.8096691931095594,
+          -0.7133565878225044,
+          -0.024932489874413648,
+          0.024932489874413648
+        ],
+        "next_integration_step": 446,
+        "reference_source": "last_already_written_fixed_close_reference",
+        "overrides_original_curve": true,
+        "numeric_change_from_last_write": false
+      },
+      "first_hold_write": {
+        "event": "hold_reference_written",
+        "step": 445,
+        "time_s": 0.8900000000000007,
+        "wall_ns": 4497491488064,
+        "trial_id": "G4",
+        "run_id": "mujoco-98553fa395164b579977ce7b967f58f1",
+        "curve_id": "5ec7cd2b38e0fbbe0b4d4980488113282ff5d3af228b5031afef6d1527a109e2",
+        "receipt_seq": 5,
+        "request_id": "G4-445",
+        "reference": [
+          -1.9828302047587534,
+          -0.3902132484560647,
+          0.5923973012857365,
+          0.014882787224008995,
+          -0.8096691931095594,
+          -0.7133565878225044,
+          -0.024932489874413648,
+          0.024932489874413648
+        ],
+        "next_integration_step": 446
+      },
+      "first_hold_feedback": {
+        "event": "hold_feedback_confirmed",
+        "step": 446,
+        "time_s": 0.8920000000000007,
+        "wall_ns": 4497492201991,
+        "trial_id": "G4",
+        "run_id": "mujoco-98553fa395164b579977ce7b967f58f1",
+        "curve_id": "5ec7cd2b38e0fbbe0b4d4980488113282ff5d3af228b5031afef6d1527a109e2",
+        "receipt_seq": 6,
+        "request_id": "G4-445",
+        "effective_write_step": 445,
+        "joint_qpos": [
+          -1.9828302047588766,
+          -0.4026277838090018,
+          0.5869162906012522,
+          0.014629959963803249,
+          -0.8102410292731308,
+          -0.7133565773536542,
+          -0.024970047610928196,
+          0.024970038054535994
+        ],
+        "joint_qvel": [
+          -1.4510995551041273e-12,
+          8.080534365954192e-11,
+          4.830394858315781e-11,
+          1.845122695700028e-12,
+          1.014502707834478e-11,
+          3.266063476063787e-13,
+          0.0011061457894961534,
+          -0.0011061458143025217
+        ],
+        "aperture_m": 0.049939579661678724,
+        "signed_opening_m": 0.04994008566546419,
+        "physical_stop_claimed": false
+      },
+      "physical_stop_claimed_by_interface": false,
+      "reference_selection_scope": "terminate owned fixed closure; retain applied reference"
+    },
+    "independent_full_scene_permit": "BLOCKED",
+    "private_raw_contact_made_available_to_controller": false,
+    "post_step_semantics": "integrated qpos/qvel at n, contacts recalculated by existing mj_forward at n using previous interval ctrl"
+  },
+  "fault_latch_recovery_events": [
+    {
+      "event": "observation_fault",
+      "step": 445,
+      "time_s": 0.8900000000000007,
+      "wall_ns": 4497491126878,
+      "run_id": "mujoco-98553fa395164b579977ce7b967f58f1",
+      "trial_id": "G4",
+      "quality": "expired",
+      "active_closure": true
+    },
+    {
+      "event": "observation_recovered_while_latched",
+      "step": 540,
+      "time_s": 1.0800000000000007,
+      "wall_ns": 4497780364861,
+      "run_id": "mujoco-98553fa395164b579977ce7b967f58f1",
+      "trial_id": "G4",
+      "clock": {
+        "decision_step": 540,
+        "decision_time_s": 1.0800000000000007,
+        "source_step": 540,
+        "delivery_step": 540,
+        "source_time_s": 1.0800000000000007,
+        "delivery_time_s": 1.0800000000000007,
+        "r0_produced_monotonic_ns": 4497780176925,
+        "e04_produced_monotonic_ns": 4497780249324
+      },
+      "original_close_will_not_restart": true
+    }
+  ],
+  "retention_receipts": [],
+  "metrics": {
+    "request_step": 445,
+    "request_time_s": 0.8900000000000007,
+    "first_write_applied_to_step": 446,
+    "first_affected_post_step_time_s": 0.892,
+    "request_aperture_m": 0.049944004244886236,
+    "first_below_stop_limits_step": 495,
+    "first_below_stop_limits_s": 0.99,
+    "stop_confirmed_step": 520,
+    "stop_confirmed_s": 1.04,
+    "request_to_stop_candidate_s": 0.1,
+    "request_to_confirmed_stop_s": 0.15,
+    "dwell_samples": 26,
+    "stop_predicate_met_by_deadline": true,
+    "full_stop_observation_window": true,
+    "stop_observation": {
+      "start_step": 445,
+      "end_step": 945,
+      "start_time_s": 0.89,
+      "end_time_s": 1.8900000000000001,
+      "start_aperture_m": 0.049944004244886236,
+      "end_aperture_m": 0.049864463071053244,
+      "minimum_aperture_m": 0.04986446307105319,
+      "maximum_aperture_m": 0.049944004244886236,
+      "max_abs_opening_drift_m": 7.95411738330476e-05,
+      "aperture_span_m": 7.95411738330476e-05,
+      "max_abs_side_speeds_m_s": [
+        0.0011061457894961534,
+        0.0011061458143025217
+      ],
+      "max_abs_side_tracking_errors_m": [
+        3.9770028093539384e-05,
+        3.97604717509506e-05
+      ],
+      "max_abs_arm_drift_rad": [
+        1.425526363618701e-13,
+        5.6985527407960035e-12,
+        3.1540325906576072e-12,
+        1.3241664709173762e-13,
+        1.3433698597964394e-13,
+        2.517985819849855e-13
+      ]
+    },
+    "maximum_extra_closing_m": 7.95411738330476e-05,
+    "through_terminal_extra_closing_m": 7.95411738330476e-05,
+    "hold_window": {
+      "start_step": 520,
+      "end_step": 1020,
+      "start_time_s": 1.04,
+      "end_time_s": 2.04,
+      "start_aperture_m": 0.04986497476440674,
+      "end_aperture_m": 0.04986446307105319,
+      "minimum_aperture_m": 0.04986446307105319,
+      "maximum_aperture_m": 0.04986497476440674,
+      "max_abs_opening_drift_m": 5.116933535498358e-07,
+      "aperture_span_m": 5.116933535498358e-07,
+      "max_abs_side_speeds_m_s": [
+        8.97681835202156e-06,
+        8.976822581601304e-06
+      ],
+      "max_abs_side_tracking_errors_m": [
+        2.5528736695770715e-07,
+        2.457319971879701e-07
+      ],
+      "max_abs_arm_drift_rad": [
+        1.4432899320127035e-14,
+        9.823808433395698e-13,
+        5.53113110868253e-13,
+        1.8525111999956323e-14,
+        2.3092638912203256e-14,
+        3.319566843629218e-14
+      ]
+    },
+    "held_reference_m": [
+      -0.024932489874413648,
+      0.024932489874413648
+    ],
+    "held_reference_exactly_constant_through_terminal": true,
+    "contact_sides_present_at_request_offline_only": [],
+    "contact_loss_after_request_first_step_offline_only": null,
+    "contact_sides_at_confirmation_offline_only": [],
+    "stop_speed_source": "same post-step public slide qvel; v_right-v_left equals signed gap rate in this A scene",
+    "request_to_effective_write_clock_s": 0.0,
+    "request_to_effective_write_wall_s": 0.000293965,
+    "advice_to_effective_write_s": 0.0,
+    "event_order_consistent": true,
+    "write_receipt_matches_original_trajectory": true,
+    "feedback_confirms_applied_write_step": true,
+    "online_offline_physical_stop_agreement": true,
+    "original_hold_phase_covers_all_written_steps": true
+  },
+  "units": {
+    "time": "s",
+    "aperture": "m",
+    "finger_position": "m",
+    "finger_speed": "m/s",
+    "arm_position": "rad"
+  },
+  "source_files": {
+    "trajectory": {
+      "path": "runs/G4/physics/round_00/trajectory.jsonl",
+      "sha256": "33bf5c5a1cea5a7eb0b95c5b193d5c4566018a7969a852a52cdb15ae97a519f9"
+    },
+    "original_result": {
+      "path": "runs/G4/physics/round_00/results.json",
+      "sha256": "62a9dcda4ecc48214d4a8880f77de427a4394b7c57c742964c9f0b569f16886a"
+    },
+    "isolation": {
+      "path": "runs/G4/physics/isolation_result.json",
+      "sha256": "b9ea26865e3b4c004216434661dd282fc4a48db412ee1c0a9d0570d5492a63dd"
+    },
+    "model": {
+      "path": "runs/G4/physics/scene/model.xml",
+      "sha256": "8bde742a3ac455140d1aa447b3d757b80fe2740b010fa316bb5083207275f940"
+    },
+    "scene": {
+      "path": "runs/G4/physics/scene/manifest.json",
+      "sha256": "25a57458e637e31607f3885dd009df1f2cb64f4adb49f3cfd181a4fb5088c2c8"
+    },
+    "receipts": {
+      "path": "runs/G4/physics/research/grip_receipts.jsonl",
+      "sha256": "b7cfdd823c575f00b6f353759385ca41833cf9972510d0fded2a2389f30cc2ce"
+    },
+    "research_runtime": {
+      "path": "runs/G4/physics/research/grip_summary.json",
+      "sha256": "bff87031bfc26513a8ff86f2dcf7297b2cc5acf166def35c0f4ca6bcf4d1dc9d"
+    },
+    "online_observer": {
+      "path": "runs/G4/physics/research/observer_summary.json",
+      "sha256": "13e5d50d842ad199cce14c4efa7cb34b313790f25adf30948e03343bb3811949"
+    },
+    "online_decisions": {
+      "path": "runs/G4/physics/research/online_decisions.jsonl",
+      "sha256": "02080d21961d9d3704bc48d180404017fc04c35bfb7e8e6ebb7b14a0bf9d960a"
+    },
+    "protocol": {
+      "path": "configs/protocol.json",
+      "sha256": "006f692ed02bdc9d811ad935b1a2965aa3123d26a4a20a8b3145d6b7c1182e31"
+    }
+  }
+}

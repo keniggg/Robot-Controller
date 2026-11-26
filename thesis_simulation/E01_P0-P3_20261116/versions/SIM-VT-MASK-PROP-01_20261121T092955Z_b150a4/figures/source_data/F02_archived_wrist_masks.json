@@ -1,0 +1,327 @@
+{
+  "figure": "F02_archived_wrist_masks",
+  "description": "Recorded wrist images, original/candidate masks and offline visible supervision",
+  "scope": "simulation-derived RGB-D; offline causal replay and fixed-transform controls",
+  "version": "SIM-VT-MASK-PROP-01_20261121T092955Z_b150a4",
+  "quality_parent": "SIM-VT-QUALITY-03_20261121T081244Z_ccee2e",
+  "contact_parent": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508",
+  "inputs": [
+    {
+      "relative_to_versions_root": "SIM-VT-MASK-PROP-01_20261121T092955Z_b150a4/results/causal_replay_per_frame.csv",
+      "sha256": "db1cfbefd786470ba571af6ad0dcf21d881d6c8fb3f0c49a7fccb3b68958d162"
+    },
+    {
+      "relative_to_versions_root": "SIM-VT-MASK-PROP-01_20261121T092955Z_b150a4/predictions/causal/CONTACT__nominal/causal_rows.jsonl",
+      "sha256": "315afca4fe6f635a863f3f6c100ad968d3d6580558ee3fd4fb5a2771ad268020"
+    },
+    {
+      "relative_to_versions_root": "SIM-VT-QUALITY-03_20261121T081244Z_ccee2e/results/diagnosis/pixel_quality_full.csv",
+      "sha256": "e9c3a99864d5f33e0fd635be56c0f17b8fe98a2115513b3d114cc90745fc1e9b"
+    }
+  ],
+  "data": {
+    "method": "V1",
+    "exposures": [
+      {
+        "frame_id": 341,
+        "exposure_uid": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508_formal:RUN:341",
+        "source_step": "11595",
+        "simulation_time_s": 23.189999999998026,
+        "source_group": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+        "stage": "Old early mismatch",
+        "native_shape_hw": [
+          489,
+          653
+        ],
+        "display_roi_xyxy_exclusive": [
+          270,
+          177,
+          488,
+          398
+        ],
+        "display_roi_derived_using_supervision": true,
+        "original_iou": 0.49976074265479953,
+        "new_iou": 0.8279633812864107,
+        "old_fp_px": 2471,
+        "new_fp_px": 433,
+        "old_fn_px": 2756,
+        "new_fn_px": 1014,
+        "archive_refs_relative_to": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508",
+        "archive_refs": {
+          "rgb": {
+            "path": "raw/contact_attempt_001/vision/raw_rgb/000341.png",
+            "sha256": "6c85f47a69f02e0f510f26eb9395d20555a9704596e7e5119a724c77b2ab2659"
+          },
+          "depth": {
+            "path": "raw/contact_attempt_001/vision/raw_depth/000341.npy",
+            "sha256": "13654a16c7a8c468922cc6295e469e0de8981b506a8a6ac60cd8a76e2f60693e"
+          },
+          "original_mask": {
+            "path": "raw/contact_attempt_001/vision/track_masks/000341_V1.npy",
+            "sha256": "4b8410c7e2efd56be35b4cb008b8c2cdcfa61a55ed61572c65e1877ebdea6091"
+          },
+          "visible_truth": {
+            "path": "supervision/visibility_001_01/visible/000341.npy",
+            "sha256": "03375e5d4fbe587f0bb3314b2b2e61a6279e2acdfdaaf91a9eec132227fef5fb"
+          }
+        },
+        "new_mask_relative_to": "SIM-VT-MASK-PROP-01_20261121T092955Z_b150a4",
+        "new_mask": {
+          "area_px": 7397,
+          "path": "predictions/causal/CONTACT__nominal/masks/V1/000341.npy",
+          "sha256": "685c1731b056182a802c64aee146c7629f94046058e1b96e61ae6fed1d39a4b6"
+        }
+      },
+      {
+        "frame_id": 345,
+        "exposure_uid": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508_formal:RUN:345",
+        "source_step": "11728",
+        "simulation_time_s": 23.45599999999788,
+        "source_group": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+        "stage": "New detector anchor",
+        "native_shape_hw": [
+          489,
+          653
+        ],
+        "display_roi_xyxy_exclusive": [
+          287,
+          187,
+          486,
+          380
+        ],
+        "display_roi_derived_using_supervision": true,
+        "original_iou": 0.7570955534531694,
+        "new_iou": 0.7570955534531694,
+        "old_fp_px": 417,
+        "new_fp_px": 417,
+        "old_fn_px": 1637,
+        "new_fn_px": 1637,
+        "archive_refs_relative_to": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508",
+        "archive_refs": {
+          "rgb": {
+            "path": "raw/contact_attempt_001/vision/raw_rgb/000345.png",
+            "sha256": "99038c63db94c73a7f4bde4af32035c9a177fa5b1bf179d531dadf98104614e3"
+          },
+          "depth": {
+            "path": "raw/contact_attempt_001/vision/raw_depth/000345.npy",
+            "sha256": "286b9d2a8ec5983852f895ffcfe26e9f9a5d28aa0a2219007bfadaf7571fee79"
+          },
+          "original_mask": {
+            "path": "raw/contact_attempt_001/vision/track_masks/000345_V1.npy",
+            "sha256": "af182e002ba9c42d34180fb3ae069ba0fbab4e9c7fcec8b039adf4c62d6bc188"
+          },
+          "visible_truth": {
+            "path": "supervision/visibility_001_01/visible/000345.npy",
+            "sha256": "4dfa9292b6c5c22a1c272737febab39f72c740a6ba7ec306d69d18875f2dfbe3"
+          }
+        },
+        "new_mask_relative_to": "SIM-VT-MASK-PROP-01_20261121T092955Z_b150a4",
+        "new_mask": {
+          "area_px": 6819,
+          "path": "predictions/causal/CONTACT__nominal/masks/V1/000345.npy",
+          "sha256": "af182e002ba9c42d34180fb3ae069ba0fbab4e9c7fcec8b039adf4c62d6bc188"
+        }
+      },
+      {
+        "frame_id": 803,
+        "exposure_uid": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508_formal:RUN:803",
+        "source_step": "26995",
+        "simulation_time_s": 53.99000000002002,
+        "source_group": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+        "stage": "Old persistent miss",
+        "native_shape_hw": [
+          489,
+          653
+        ],
+        "display_roi_xyxy_exclusive": [
+          305,
+          315,
+          463,
+          489
+        ],
+        "display_roi_derived_using_supervision": true,
+        "original_iou": 0.4998750936797402,
+        "new_iou": 0.658354366481575,
+        "old_fp_px": 3098,
+        "new_fp_px": 994,
+        "old_fn_px": 2908,
+        "new_fn_px": 2390,
+        "archive_refs_relative_to": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508",
+        "archive_refs": {
+          "rgb": {
+            "path": "raw/contact_attempt_001/vision/raw_rgb/000803.png",
+            "sha256": "7ff27af08dab643e40200c37223c19323f26bd31ee922c9349c7699338d4b9e0"
+          },
+          "depth": {
+            "path": "raw/contact_attempt_001/vision/raw_depth/000803.npy",
+            "sha256": "bf2416a73a0546b9cb241b6817e914649382d9f144c58d2a9f75dd8a54ddbd4e"
+          },
+          "original_mask": {
+            "path": "raw/contact_attempt_001/vision/track_masks/000803_V1.npy",
+            "sha256": "0a26b8d8783186b232c2493724e75704f2d0d8d9849ed11d590ecfbcc82e9f41"
+          },
+          "visible_truth": {
+            "path": "supervision/visibility_001_03/visible/000803.npy",
+            "sha256": "89db8eabd3f376aae7fb71deeb98435f056bf35b74b13dfd97331aa26acf557b"
+          }
+        },
+        "new_mask_relative_to": "SIM-VT-MASK-PROP-01_20261121T092955Z_b150a4",
+        "new_mask": {
+          "area_px": 7515,
+          "path": "predictions/causal/CONTACT__nominal/masks/V1/000803.npy",
+          "sha256": "cdf5b542cf5d8803192dfde2650ff96ff6e660a7e8d15e510c0858320cd3fa15"
+        }
+      },
+      {
+        "frame_id": 815,
+        "exposure_uid": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508_formal:RUN:815",
+        "source_step": "27395",
+        "simulation_time_s": 54.790000000020996,
+        "source_group": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+        "stage": "Control window end",
+        "native_shape_hw": [
+          489,
+          653
+        ],
+        "display_roi_xyxy_exclusive": [
+          305,
+          315,
+          464,
+          489
+        ],
+        "display_roi_derived_using_supervision": true,
+        "original_iou": 0.48958938199917046,
+        "new_iou": 0.6504048582995952,
+        "old_fp_px": 3199,
+        "new_fp_px": 1024,
+        "old_fn_px": 2954,
+        "new_fn_px": 2430,
+        "archive_refs_relative_to": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508",
+        "archive_refs": {
+          "rgb": {
+            "path": "raw/contact_attempt_001/vision/raw_rgb/000815.png",
+            "sha256": "3364ad9daed43982b6d1aa9eb8fb423dca84247a42e6a789293e9cdece8412b3"
+          },
+          "depth": {
+            "path": "raw/contact_attempt_001/vision/raw_depth/000815.npy",
+            "sha256": "909b4002bb137fa2596df381da42616c08dce546695aa5f0d164354a1e76b52a"
+          },
+          "original_mask": {
+            "path": "raw/contact_attempt_001/vision/track_masks/000815_V1.npy",
+            "sha256": "0a26b8d8783186b232c2493724e75704f2d0d8d9849ed11d590ecfbcc82e9f41"
+          },
+          "visible_truth": {
+            "path": "supervision/visibility_001_03/visible/000815.npy",
+            "sha256": "2c660e4fbc96b229c4b90c3e3d9fbd8d97fd89343e0c0abeb692d96d085b6f8e"
+          }
+        },
+        "new_mask_relative_to": "SIM-VT-MASK-PROP-01_20261121T092955Z_b150a4",
+        "new_mask": {
+          "area_px": 7450,
+          "path": "predictions/causal/CONTACT__nominal/masks/V1/000815.npy",
+          "sha256": "b04f3a078243b18fc80619f6e9cb9d9af252ac99f8873d1ae64ff8897a4776ef"
+        }
+      },
+      {
+        "frame_id": 1000,
+        "exposure_uid": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508_formal:RUN:1000",
+        "source_step": "33562",
+        "simulation_time_s": 67.12400000002496,
+        "source_group": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+        "stage": "First contact exposure",
+        "native_shape_hw": [
+          489,
+          653
+        ],
+        "display_roi_xyxy_exclusive": [
+          302,
+          328,
+          492,
+          489
+        ],
+        "display_roi_derived_using_supervision": true,
+        "original_iou": 0.45151375441831876,
+        "new_iou": 0.46298135275295155,
+        "old_fp_px": 4970,
+        "new_fp_px": 1019,
+        "old_fn_px": 2168,
+        "new_fn_px": 3848,
+        "archive_refs_relative_to": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508",
+        "archive_refs": {
+          "rgb": {
+            "path": "raw/contact_attempt_001/vision/raw_rgb/001000.png",
+            "sha256": "a620954c87a999dc05775265ea61324c56d6ef33999c51614a4e9380ea043c17"
+          },
+          "depth": {
+            "path": "raw/contact_attempt_001/vision/raw_depth/001000.npy",
+            "sha256": "a48ae1fe49b17cdc6ee52f0c79708117a1e7869c069ca637061d32ff26b86a2b"
+          },
+          "original_mask": {
+            "path": "raw/contact_attempt_001/vision/track_masks/001000_V1.npy",
+            "sha256": "9fb3ddf79e39bc7e66df6f33890bb78d1b6e63d7c70af75064cbfce7c60fd52a"
+          },
+          "visible_truth": {
+            "path": "supervision/visibility_001_00/visible/001000.npy",
+            "sha256": "7fcf629a55774cc41304d773513c5f283a1053ad37f44a8d433211da7ca96043"
+          }
+        },
+        "new_mask_relative_to": "SIM-VT-MASK-PROP-01_20261121T092955Z_b150a4",
+        "new_mask": {
+          "area_px": 5215,
+          "path": "predictions/causal/CONTACT__nominal/masks/V1/001000.npy",
+          "sha256": "e77c10d69cf8c05885e7807551a426062249a61225bb0f0ada87f0f085dd9ed5"
+        }
+      },
+      {
+        "frame_id": 1012,
+        "exposure_uid": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508_formal:RUN:1012",
+        "source_step": "33962",
+        "simulation_time_s": 67.9240000000231,
+        "source_group": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+        "stage": "Last contact exposure",
+        "native_shape_hw": [
+          489,
+          653
+        ],
+        "display_roi_xyxy_exclusive": [
+          301,
+          328,
+          491,
+          489
+        ],
+        "display_roi_derived_using_supervision": true,
+        "original_iou": 0.44506503442999235,
+        "new_iou": 0.46374572343008497,
+        "old_fp_px": 5029,
+        "new_fp_px": 1020,
+        "old_fn_px": 2224,
+        "new_fn_px": 3839,
+        "archive_refs_relative_to": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508",
+        "archive_refs": {
+          "rgb": {
+            "path": "raw/contact_attempt_001/vision/raw_rgb/001012.png",
+            "sha256": "01c0df27647d99809fb8d0f4d348921c75ca01037355f77f7eb7718461348a6a"
+          },
+          "depth": {
+            "path": "raw/contact_attempt_001/vision/raw_depth/001012.npy",
+            "sha256": "b4d53ad5ad8d47e8a740949c9b170f7dcae53f84106c480530792f43a86c21e7"
+          },
+          "original_mask": {
+            "path": "raw/contact_attempt_001/vision/track_masks/001012_V1.npy",
+            "sha256": "9fb3ddf79e39bc7e66df6f33890bb78d1b6e63d7c70af75064cbfce7c60fd52a"
+          },
+          "visible_truth": {
+            "path": "supervision/visibility_001_00/visible/001012.npy",
+            "sha256": "a4b8bda99b084a681d18c0649aa2ae8189f40fae54febb4a1428e0722fb7cd7d"
+          }
+        },
+        "new_mask_relative_to": "SIM-VT-MASK-PROP-01_20261121T092955Z_b150a4",
+        "new_mask": {
+          "area_px": 5222,
+          "path": "predictions/causal/CONTACT__nominal/masks/V1/001012.npy",
+          "sha256": "4d831e66ab1948013cdb833c4f0fe5ca15b3dcc4f8e8b353f7cd346650b874b0"
+        }
+      }
+    ]
+  }
+}

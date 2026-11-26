@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "question": "Effect of vertical projected position on the frozen carton detector in a matched no-contact observation pair",
+  "task": "SIM-VT-OBSPOSE-01",
+  "ordering": [
+    "preregister comparisons without detector",
+    "verify native FK, static guards, continuous path, matching",
+    "only then independent initialization and at most one formal dispatch",
+    "freeze predictions",
+    "offline supervision and evaluation"
+  ],
+  "response_blinding": "Archived designated controls only for baseline. No new detector scores or renders used in geometry design.",
+  "same_conditions": [
+    "frozen research scene, same carton transform, target appearance, worktop appearance, directional light, wrist mount, camera intrinsics and size",
+    "unchanged original collision semantics and servo limits; open gripper, no closing, no robot-target contact"
+  ],
+  "formal_trial_budget": 1,
+  "failed_trial_replacement": false,
+  "exposures_per_pose": 3,
+  "exposure_schedule": "Three different regularly sampled simulation steps per stationary hold, same frozen nominal camera schedule per arm. Repeated exposure IDs prohibited. A then B in one physical source.",
+  "inference": "Same process and CPU frozen model. Explicit warm-up on separate archived control only after motion admission. One full original RGB prediction per formal exposure. No warm-up in metrics.",
+  "geometrical_preregistration": "Separate configs/geometric* with source-derived matching budget, calibrated rotation and target-relative viewing ray tracked separately.",
+  "detector": {
+    "task": "segment",
+    "class_id": 0,
+    "class": "carton",
+    "imgsz": 640,
+    "conf_strict_gt": 0.5,
+    "nms_iou": 0.45,
+    "processing": "Full original field with original mask recovery and original predicted-domain depth rule"
+  },
+  "score": {
+    "matching": "Visible target mask half-open tight box and decoded box in original coordinates; highest class score among bbox IoU >=0.50, unavailable when none.",
+    "mask_quality": "Pixel precision TP/(TP+FP), recall TP/(TP+FN), visible-mask IoU TP/(TP+FP+FN) evaluated after seal. Adequate independent IoU >=0.50. Missing accepted mask is N/A for conditional mask quality; separately count zero end-to-end instance recovery.",
+    "coverage": "Geometric area of full projected physical/appearance envelope intersect image divided by complete positive-depth projection area, original half-pixel border.",
+    "summary": "Per exposure group, n, median, range and paired directions. No independent-trial significance from repeat exposures. Three repeat outcomes alongside confidence-pass exposure rate and candidate-level valve counts.",
+    "rates": [
+      "exposures with any confidence-pass / raw exposures; passing decoded candidates / finite decoded candidates",
+      "after NMS / before NMS, unavailable for zero denominator",
+      "exposures with valid instance / exposures; exposures with legal anchor / exposures"
+    ],
+    "latency": "monotonic durations in one process for load, warmup, decode, preprocessing, forward, NMS, mask, total; report n/median/P95/P99/max, timing scope. Null for unsampled stages."
+  },
+  "decisions": {
+    "none": "P2 failure stops formal run; n=0 and all formal response metrics NA; no A/B/C scientific outcome.",
+    "A": "Repeated legal B anchor and adequate masks relative to A under all matched conditions.",
+    "B": "Near-complete B remains low score.",
+    "C": "B scores improve while accepted instance quality fails."
+  },
+  "formal_M0_M6": "HOLD"
+}

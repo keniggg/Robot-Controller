@@ -1,0 +1,86 @@
+{
+  "task": "SIM-VT-CONTACT-COOBS-01",
+  "version": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508",
+  "scope": "simulation-derived single carton proxy, abstract tactile",
+  "records": [
+    {
+      "role": "protocol",
+      "path": "configs/protocol.json",
+      "sha256": "415a0d5e85eaec2cd68373e4091dfedece68153d8a141b2105a8641d28266047"
+    },
+    {
+      "role": "native_approach",
+      "path": "plans/approach/native_admission.json",
+      "sha256": "9945a38145ebda442de13596d7a905cac6f9bfce623ee3b64f18d3778a3e96ec"
+    },
+    {
+      "role": "closed_geometry",
+      "path": "plans/approach/closure_admission.json",
+      "sha256": "3fc22d8f0fa068f5b8495bb528ab6b329ad9350b2e6399f773de7b1e48e85b52"
+    },
+    {
+      "role": "runtime_reference",
+      "path": "audit/contact_runtime_reference_readback.json",
+      "sha256": "01d53525fc12eef0e597c110526956fe1325add71f48c8301fba950baa02fb47"
+    },
+    {
+      "role": "tactile_stop",
+      "path": "audit/tactile_stop_runtime_readback.json",
+      "sha256": "0c74a37e2df519979ed71a9b5ee2c8d3f6290bcd4bdbb2d09a747bec1377889c"
+    },
+    {
+      "role": "stop_dwell",
+      "path": "audit/held_reference_feedback_readback.json",
+      "sha256": "159167a6b428c20d594cc2b843e7e1dc70a40990935b52d6425a356f623af350"
+    },
+    {
+      "role": "acceptance",
+      "path": "results/acceptance.json",
+      "sha256": "6eba4d415bcc9719cff4b80ece1b205f7d807fe618bb8f452009191924404ebc"
+    },
+    {
+      "role": "p4_visibility",
+      "path": "supervision/visibility_summary.json",
+      "sha256": "1607c66fd30f23ae58284548bfaca696bc5fc7fe4ea5071223611ca6ad366148"
+    },
+    {
+      "role": "scientific_coobs",
+      "path": "results/coobs/coobservation_summary.json",
+      "sha256": "a312639b20ace6274b5c47703d6f350623d48c29cdae807962f76488a452062a"
+    },
+    {
+      "role": "actual_timeline",
+      "path": "results/coobs/events_timeline.json",
+      "sha256": "366316e3da45f1ba20f4d5f9afa3c6613351c1f070b7528e9f2688addc006900"
+    },
+    {
+      "role": "per_exposure",
+      "path": "results/coobs/exposure_evaluation.csv",
+      "sha256": "da801cddae20b4d599db3f062234e8e4a19dff128420705662b596a5b562631d"
+    },
+    {
+      "role": "segments",
+      "path": "results/coobs/coobservation_segments.csv",
+      "sha256": "c036d122ecc1fb150a98f849c062c914a77afe2be3c1ceb03a9420ec5168ee5a"
+    },
+    {
+      "role": "clock",
+      "path": "results/clock_accounting.json",
+      "sha256": "388793e375664e55d2900087016d7e6648fa284dd3d9f127db327cc5eaa74d87"
+    },
+    {
+      "role": "report",
+      "path": "reports/SIM-VT-CONTACT-COOBS-01_验收报告.md",
+      "sha256": "bb4db5d560799a914f5eb2c758219477e7446400a7e5d1081bc2089106fa5059"
+    },
+    {
+      "role": "stop_decision",
+      "path": "audit/stop_decision.json",
+      "sha256": "a999070e79d22a031a0159138dd4f2854402ebf3f88e43ed2061ec977111babd"
+    }
+  ],
+  "figures_relative_index": "figures/figure_manifest.json",
+  "initialization_new": 0,
+  "formal_m0_m6": "HOLD",
+  "no_automatic_followup_trial": true
+}

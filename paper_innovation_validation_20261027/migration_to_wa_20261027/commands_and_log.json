@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "-I",
+    "-B",
+    "/home/zhuyupei/alicia_ws_full/paper_innovation_validation_20261027/migration_to_wa_20261027/relocate_to_wa.py"
+  ],
+  "operations": [
+    {
+      "operation": "same_filesystem_atomic_directory_rename",
+      "original_path": "/home/zhuyupei/alicia_ws_full/paper_innovation_validation_20261027",
+      "new_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027",
+      "original_files": 1705,
+      "all_original_file_sha256_and_identity_preserved": true
+    },
+    {
+      "operation": "current_scope_documents_updated",
+      "formal_grasp_use": "forbidden",
+      "file_migration_and_explicit_read_only_commands": "allowed",
+      "production_35_sha_unchanged": true
+    }
+  ]
+}

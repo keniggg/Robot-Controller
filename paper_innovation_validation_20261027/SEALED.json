@@ -1,0 +1,11 @@
+{
+  "status": "sealed_corrected_destination",
+  "manifest_sha256": "bf3acd3a77616f395d46890b56a437475a59989ace73dd65c12ce92a33961803",
+  "files_readback_verified": 1722,
+  "historical_original_files_preserved": 1705,
+  "original_code_bytes_preserved": true,
+  "production_35_sha_unchanged": true,
+  "formal_grasp_use": "forbidden",
+  "file_migration_and_explicit_read_only_commands": "allowed",
+  "device_operations": 0
+}

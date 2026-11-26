@@ -1,0 +1,51 @@
+{
+  "all_source_error_members_at_every_reference": 22835,
+  "empirical_complete_continuous_pass": true,
+  "raw_proven_collision_witness": [],
+  "new_substep_queries": 3386,
+  "initial_residual_cells": 1693,
+  "initial_residual_times": 29,
+  "remaining_residual_cells": 0,
+  "remaining_uncertain_time_rows": 0,
+  "remaining_time_index": [],
+  "new_native_budget": 50000,
+  "levels": [
+    {
+      "subdivision": 2,
+      "checked_nodes": 3386,
+      "remaining": 0,
+      "collision_count": 0
+    }
+  ],
+  "min_lower_m": [
+    1.9632753973989844e-09,
+    0.08074674980119095,
+    0.004934234331601405,
+    0.006782896428649687,
+    0.0027226812829031395,
+    1.9632753973989844e-09
+  ],
+  "fields": [
+    "world",
+    "self",
+    "Link7_table",
+    "Link7_carton",
+    "Link8_table",
+    "Link8_carton"
+  ],
+  "limiting_ref": [
+    34356,
+    350,
+    32640,
+    29747,
+    32768,
+    34356
+  ],
+  "whole_route_error_time_combinations": 839368930,
+  "collection": "actual historical six-axis vectors; frozen nominal fingers and settled target",
+  "previous_stage": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-01_20261122T120214Z_b6197c/collision_analysis/path_refined_SMALL_CORRECTION/refinement.json",
+    "sha256": "d7e85ea1c1ec54f3221492f484cf1273e5299502ce5f8ba8da5dd009638b3abf"
+  },
+  "fractional_positions_are_offline_static": true
+}

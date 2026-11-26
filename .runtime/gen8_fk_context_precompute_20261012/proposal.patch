@@ -1,0 +1,118 @@
+--- a/src/alicia_grasp_modes/src/alicia_grasp_modes/reachable_observation_views.py
++++ b/src/alicia_grasp_modes/src/alicia_grasp_modes/reachable_observation_views.py
+@@ -25,6 +25,7 @@
+     validate_observation_support_projection)
+ from .observe_return_visual import missing_side_view_gain
+ from .observation_arrival_projection import validate_arrival_projection
++from .observation_endpoint_precompute import PreparedEndpointSupportBound
+ 
+ 
+ class _BudgetExpired(Exception):
+@@ -265,6 +266,13 @@
+         except (ImportError, AttributeError, RuntimeError) as exc:
+             report.update(status='backend_unavailable', reason=str(exc))
+             return (), report
++        # Immutable proposal terms belong to this request and consume its
++        # original wall-clock budget. Complete endpoint admission below still
++        # recomputes the original independent support bound without this cache.
++        remaining()
++        prepared_support_bound = PreparedEndpointSupportBound(
++            fk, errors, normal, offset, gripper, opening_width_m)
++        remaining()
+         tiers = (1., 2.) if depth_uncertainty_m > 0. else (1.,)
+         report.update(status='complete', available_directions=len(unique),
+                       exposure_target_noise_multipliers=list(tiers),
+@@ -355,7 +363,7 @@
+                 delta = cam[:3, 3]-gc
+                 physical_corners = np.concatenate([_box_corners(c, tool[:3, :3], s)
+                     for _, c, s in _stage_boxes(tool, gripper, opening_width_m, 'y', 'z')])
+-                robust = observation_endpoint_support_bound(fk, q, errors, normal, offset, gripper, opening_width_m)
++                robust = prepared_support_bound(q)
+                 side = _optical_side_evidence(cam, normal, rotation, size, side_uncertainty)
+                 values = np.r_[x-near-.0001, far-.0001-x,
+                     ((cx-margin-proposal_image_reserve_px)*x-fx*y)/fx, ((width-1.-margin-proposal_image_reserve_px-cx)*x+fx*y)/fx,
+--- /dev/null
++++ b/src/alicia_grasp_modes/src/alicia_grasp_modes/observation_endpoint_precompute.py
+@@ -0,0 +1,82 @@
++"""Request-local immutable terms of the original endpoint support bound.
++
++This accelerates proposal constraints only. The original complete endpoint
++gate must still recompute its independent bound before admitting a proposal.
++No sample, margin, first-order term or Taylor remainder is removed.
++"""
++from copy import deepcopy
++import math
++
++import numpy as np
++
++from alicia_flexible_grasp.grasp.gripper_geometry import (
++    GripperGeometry, _box_corners, _stage_boxes)
++from alicia_flexible_grasp.robot.observation_path_guard import (
++    ObservationPathError, SerialUrdfFk, _array, _axis_rotation)
++
++
++class PreparedEndpointSupportBound:
++    """One request's fixed model, CAD, opening, plane and error-box snapshot."""
++
++    def __init__(self, fk, errors, normal, offset, gripper, opening):
++        if not isinstance(fk, SerialUrdfFk) or not isinstance(gripper, GripperGeometry):
++            raise ObservationPathError('endpoint bound requires the exact URDF/CAD model')
++        epsilon = _array(errors, len(fk.names), 'endpoint error bounds')
++        n = _array(normal, 3, 'endpoint support normal')
++        d = float(offset)
++        if (np.any(epsilon < 0.) or np.any(epsilon > math.pi)
++                or not math.isfinite(d) or abs(np.linalg.norm(n)-1.) > 1e-6
++                or not math.isfinite(opening) or not 0. <= opening <= gripper.max_inner_gap_m
++                or gripper.support_clearance_m < .003):
++            raise ObservationPathError('invalid endpoint error box or physical support contract')
++        length = float(np.linalg.norm(n))
++        n, d = n/length, d/length
++        # Never retain mutable caller arrays or reuse this snapshot across
++        # requests. A later source/model/contract requires a fresh instance.
++        self._fk = deepcopy(fk)
++        self._gripper = deepcopy(gripper)
++        identity = np.eye(4)
++        local = np.concatenate([
++            _box_corners(center, identity[:3, :3], size)
++            for _, center, size in _stage_boxes(identity, self._gripper, opening, 'y', 'z')
++        ])
++        radii = self._fk.point_motion_radii(float(np.max(np.linalg.norm(local, axis=1))))
++        self._remainder = .5 * float(epsilon @ np.minimum.outer(radii, radii) @ epsilon)
++        self._epsilon = np.array(epsilon, dtype=float, copy=True)
++        self._normal = np.array(n, dtype=float, copy=True)
++        self._offset = d
++        self._local = local
++        for value in (self._epsilon, self._normal, self._local):
++            value.setflags(write=False)
++
++    def __call__(self, goal):
++        fk, epsilon, n = self._fk, self._epsilon, self._normal
++        q = _array(goal, len(fk.names), 'endpoint goal')
++        transform = fk(q)  # The original finite/shape and URDF-limit checks.
++        chain_pose = np.eye(4)
++        origins, axes = np.zeros((len(q), 3)), np.zeros((len(q), 3))
++        for origin, index, axis in fk.chain:
++            chain_pose = chain_pose @ origin
++            if index is not None:
++                origins[index] = chain_pose[:3, 3]
++                axes[index] = chain_pose[:3, :3] @ axis
++                chain_pose[:3, :3] = chain_pose[:3, :3] @ _axis_rotation(axis, q[index])
++        points = self._local @ transform[:3, :3].T + transform[:3, 3]
++        gradients = np.cross(axes[None, :, :], points[:, None, :]-origins[None, :, :]) @ n
++        nominal = points @ n + self._offset
++        linear = np.abs(gradients) @ epsilon
++        lower = nominal-linear-self._remainder-1e-12
++        return {
++            'kind': 'conditional_endpoint_joint_error_box_support_bound',
++            'robot_description_sha256': fk.model_sha256,
++            'joint_names': list(fk.names),
++            'goal_joint_positions_rad': q.tolist(),
++            'joint_error_bounds_rad': epsilon.tolist(),
++            'nominal_minimum_support_clearance_m': float(np.min(nominal)),
++            'maximum_first_order_allowance_m': float(np.max(linear)),
++            'second_order_allowance_m': self._remainder,
++            'minimum_support_clearance_lower_bound_m': float(np.min(lower)),
++            'required_support_clearance_m': float(self._gripper.support_clearance_m),
++            'ok': bool(np.min(lower) >= self._gripper.support_clearance_m),
++            'certifies_transient_tracking_or_calibration': False,
++        }

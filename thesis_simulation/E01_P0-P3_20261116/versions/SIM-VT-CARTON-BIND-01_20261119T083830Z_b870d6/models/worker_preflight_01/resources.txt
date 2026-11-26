@@ -1,0 +1,24 @@
+Command exited with non-zero status 1
+	Command being timed: "/usr/bin/python3 -B -s /home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-CARTON-BIND-01_20261119T083830Z_b870d6/source/worktree/simulation_validation/child_bootstrap.py -m simulation_validation.a_physics_worker --audit-only --headless --run-id mujoco-carton-bind-preflight-01 --static-scene /home/zhuyupei/ssd_data/实验记录/Robot-Controller/maintenance/simulation_automation_20261104_r1/static_A_display_r1/capture/scene --static-zip /home/zhuyupei/ssd_data/实验记录/Robot-Controller/maintenance/simulation_automation_20261104_r1/static_A_display_r1/package_r2/viewer.zip --profile mimic_adjacent_implicit --rounds 1 --round-sim-sec 4 --max-wall-sec 45 --opening-m .05 --qualify-stability --telemetry-rgbd --record-sensor-stream --mimic-solver-contrast --nominal-camera-registration /home/zhuyupei/ssd_data/实验记录/Robot-Controller/maintenance/simulation_task_loop_20261105T094923Z/official_cad_registration_r1/results.json --measured-camera-configuration /home/zhuyupei/ssd_data/实验记录/Robot-Controller/ros_log/full_latest_r29_contact_wire_manual_20261104_r1/startup_configuration.json --initial-scene /home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-CARTON-BIND-01_20261119T083830Z_b870d6/configs/initial_scene.json --research-carton-scene /home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-CARTON-BIND-01_20261119T083830Z_b870d6/configs/research_scene.json"
+	User time (seconds): 0.77
+	System time (seconds): 0.08
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.85
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 42788
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 20374
+	Voluntary context switches: 5
+	Involuntary context switches: 2
+	Swaps: 0
+	File system inputs: 24
+	File system outputs: 80
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1

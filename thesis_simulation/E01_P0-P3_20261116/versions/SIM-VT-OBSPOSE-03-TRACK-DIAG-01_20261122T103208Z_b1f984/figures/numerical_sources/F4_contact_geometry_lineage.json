@@ -1,0 +1,32 @@
+{
+  "figure": "F4_contact_geometry",
+  "title": "Measured and planned Link8 at the last two physical steps",
+  "script": {
+    "path": "source_snapshot/collision_figures.py",
+    "sha256": "59ea832a5bae4ee666e07174da073e7ac2732ef9817dc434342bc67e57fad22a"
+  },
+  "numeric": {
+    "path": "figures/numerical_sources/F4_contact_geometry.csv",
+    "sha256": "48481d248d313f41e32e3381bf4e15ac271c5278d35eac78a4b0b4e069fff279"
+  },
+  "sources": [
+    {
+      "path": "collision_analysis/terminal_geometry.npz",
+      "sha256": "d84bcdb9e5968c44217d79e68c4120b2735e1be588de003911878a01ff975804"
+    },
+    {
+      "path": "collision_analysis/pair_distance_timeline.csv",
+      "sha256": "92168db8fdcf04b301565b62cbcca152f03ec741ca21fcca0ad3616765a62927"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "figures/thesis_png/F4_contact_geometry.png",
+      "sha256": "0df92ab09a44cb1032fabd686c00617521df51d92be5875c0aca8263be810ec0"
+    },
+    {
+      "path": "figures/thesis_pdf/F4_contact_geometry.pdf",
+      "sha256": "fd7230e7fd2eed4590aff294a63486bdd3943088964416b174409c11e522e893"
+    }
+  ]
+}

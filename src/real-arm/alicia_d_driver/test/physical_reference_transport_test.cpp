@@ -2,7 +2,38 @@
 #include <fstream>
 #include <regex>
 #include "alicia_d_driver/physical_reference_transport.hpp"
+#include "alicia_d_driver/physical_reference_ros.hpp"
 using namespace alicia_d_driver;
+TEST(PhysicalReferenceTransport, CommitRequiresOneWriteAndPreservesOwnership) {
+    CommittedSdkReference original;
+    original.sdk.header.stamp=ros::Time(10,37);
+    original.sdk.header.frame_id="sdk_transmitted";
+    original.sdk.name={"Joint1","Joint2","Joint3","Joint4","Joint5","Joint6"};
+    original.sdk.position={.1,.2,-.3,-.4,.5,.6};
+    original.reference=original.sdk;
+    original.reference.name.push_back("right_finger");
+    original.reference.position.push_back(.04);
+    ReferenceVector q{};
+    for (const auto mode : {"sdk_manual","sdk_tracking","sdk_handoff_required","sdk_reference_unconfirmed"}) {
+        original.reference.header.frame_id=mode;
+        EXPECT_TRUE(PhysicalReferenceRos::decode_commit(original,q));
+        EXPECT_DOUBLE_EQ(q[2],-.3);
+    }
+    for (int fault=0;fault<8;++fault) {
+        auto bad=original;
+        switch (fault) {
+            case 0: ++bad.reference.header.stamp.nsec; break;
+            case 1: bad.sdk.header.frame_id="sdk_measured"; break;
+            case 2: bad.reference.header.frame_id=""; break;
+            case 3: bad.reference.position[2]+=.01; break;
+            case 4: bad.reference.position.pop_back(); break;
+            case 5: bad.sdk.name[3]="Joint5"; break;
+            case 6: bad.reference.position.back()=NAN; break;
+            case 7: bad.sdk.header.stamp=bad.reference.header.stamp=ros::Time(0); break;
+        }
+        EXPECT_FALSE(PhysicalReferenceRos::decode_commit(bad,q)) << fault;
+    }
+}
 namespace {
 struct Fixture {
     SetPhysicalReference::Request request;ReferenceVector bias{};

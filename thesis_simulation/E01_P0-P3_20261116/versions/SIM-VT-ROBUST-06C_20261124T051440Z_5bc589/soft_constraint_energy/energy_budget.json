@@ -1,0 +1,136 @@
+{
+  "schema": "06C.energy/1",
+  "binding": {
+    "model_sha256": "c2e4f6d7c16eb34306a412a0b2a035a842cf6f5157fb15730e1181d07724007c",
+    "scene_sha256": "bc73d823248d5f0edf23d71af8d9b2578e05cd4ecdd0ca6d7b9e5f85ef35bf0a",
+    "path_sha256": "99fe4dd38fa36777366bf976fa217bf81d9b5b6076796a985817a89e7544a3e2",
+    "state_vector_sha256": "7a811f8a113bdc2e48ffb45d4c5c3efb1f4433ec09d5525347c81436190971ed"
+  },
+  "geometry_file": "geometry_binding/local_safe_domain.json",
+  "geometry_sha256": "04c984e3deec27e963547a3921a17380fe9fefc9557d1322c1a38371e65203f7",
+  "prior_storage_proof_sha256": "3c506aa4cbcd1fb9abca8931bfb0b0ab9fa204e5341af1c876b2cadcbc5bc96e",
+  "source_eq_sha256": "337cba22bc0a9f22287dcd752f44dbcb6f41219e8326d75390481955d90e03cd",
+  "method": "directed 70-digit intervals on gravity FK and Hessian, exact rational frozen reference changes",
+  "model_SI": "hinge radians, sliders metres, all work joules",
+  "delta_e_scope": "position part in exact scalar equality; finite Newton, roundoff and free-motion cross work separate",
+  "gravity_gradient_at_design_SI": [
+    [
+      -5e-324,
+      5e-324
+    ],
+    [
+      0.4248537183061681,
+      0.4248537183061682
+    ],
+    [
+      0.6009351157266922,
+      0.6009351157266924
+    ],
+    [
+      -0.0005874812640559097,
+      -0.0005874812640559095
+    ],
+    [
+      0.1302150470443633,
+      0.13021504704436335
+    ],
+    [
+      0.0009232048229595623,
+      0.0009232048229595625
+    ],
+    [
+      -0.00553209160407437,
+      -0.005532091604074368
+    ],
+    [
+      -0.005530198468787702,
+      -0.0055301984687877006
+    ]
+  ],
+  "potential_gradient_at_design_SI": [
+    [
+      -5e-324,
+      5e-324
+    ],
+    [
+      -3.1842531882601694e-16,
+      -3.1842531882601684e-16
+    ],
+    [
+      1.1813071185439288e-15,
+      1.1813071185439292e-15
+    ],
+    [
+      -1.0183840824649357e-17,
+      -1.0183840824649354e-17
+    ],
+    [
+      8.507523747864489e-16,
+      8.507523747864491e-16
+    ],
+    [
+      1.007623363317052e-17,
+      1.0076233633170523e-17
+    ],
+    [
+      -0.005436872445719755,
+      -0.005436872445719753
+    ],
+    [
+      -0.005436872445719817,
+      -0.005436872445719815
+    ]
+  ],
+  "scaled_gravity_curvature_beta_lower": 0.9508502302637057,
+  "gravity_square_completion_offset_upper_J": 1.5543763386810706e-07,
+  "stiffness_bounds_N_m": [
+    187.09821938786777,
+    791.6546561606078
+  ],
+  "domain_abs_e_upper_m": 0.016000000000000004,
+  "domain_position_storage_strict_upper_J": 0.10133179598855781,
+  "at_2p5mm_position_storage_J": [
+    0.0005846819355870866,
+    0.0024739208005018997
+  ],
+  "equilibrium_storage_J": [
+    8.314010007367707e-11,
+    3.517844667486627e-10
+  ],
+  "equilibrium_load": {
+    "residual_m": 9.427259071125016e-07,
+    "residual_velocity_m_s": 0.0,
+    "effective_inverse_mass_per_kg": 167.04932656597356,
+    "R_per_kg": 10.807161886601786,
+    "k_position_N_m": 350.4335236966519,
+    "b_common_Ns_m": 2.9592161301105637,
+    "position_lambda_N": -0.0003303627615095565,
+    "damping_lambda_N": -0.0,
+    "free_lambda_N": -0.005106509684209721,
+    "free_gravity_bias_N": 0.000343821916230252,
+    "free_servo_N": -0.005450331600439973,
+    "free_J2_gravity_N": -7.84062798099473e-05,
+    "free_J3_gravity_N": 0.002319597676608588,
+    "scalar_analytic_N": -0.005436872445719278,
+    "native_solver_N": -0.005436872445719279,
+    "native_constraint_power_W": -0.0,
+    "cross_power_W": -0.0,
+    "servo_power_W": 0.0,
+    "instantaneous_kinetic_J": 0.0
+  },
+  "unchanged_reference_after_freeze_work_J": 0.0,
+  "absolute_barrier_lower_including_S0_J": 0.005476741536900609,
+  "minimizing_axis": 5,
+  "every_prefix_reference_and_recenter_upper_J": 0.0008100000000005051,
+  "conditional_remaining_positive_defect_budget_J": 0.004666741536900103,
+  "equation": "safe first-exit test requires all native positive defects (including solver errors and clamp effects) below the remaining budget, plus proof of the intermediate boundary domain; endpoint energy alone does not certify a jumping step",
+  "conditional_kinetic_upper_J_if_total_positive_defect_at_most_D": "D + work_upper + square_completion_offset_upper + S0_upper; Q0 = candidate static state, V recentered at its reference",
+  "kinetic_upper_in_geometry_box_with_unrestricted_velocity_J": null,
+  "whole_stop_reachable_kinetic_upper_J": null,
+  "whole_horizon_positive_defect_upper_J": null,
+  "worst_complete_stop_prefix": null,
+  "frame": "06C B: new state and compensated frozen reference, no instantaneous transfer from the original 06B state",
+  "native_static_forward_calls": 1,
+  "physical_integrations": 0,
+  "target_dispatches": 0
+}

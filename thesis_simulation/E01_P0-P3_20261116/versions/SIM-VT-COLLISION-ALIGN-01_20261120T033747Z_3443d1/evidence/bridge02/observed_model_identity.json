@@ -1,0 +1,35 @@
+{
+  "model": {
+    "path": "models/research/observed_state_only.urdf",
+    "sha256": "a3a127d285fcc527950fd609c8eff5d605b4a470d689d81c42a150296d2941e0"
+  },
+  "original": {
+    "path": "evidence/mapping_inputs/native_model.urdf",
+    "sha256": "7812d6b69e854ed9f37b4e3cbd813ecd53dab3504065b2d04d287abc6fd852e0"
+  },
+  "srdf": {
+    "path": "evidence/source_excerpt/native_srdf__alicia_d_descriptions.srdf",
+    "sha256": "ac14d9a4de083d30444b3c8e762bc166a61382ec334ac455a93ac792ae6a42c2"
+  },
+  "actual_original_probe": {
+    "path": "runs/original_state_v3/native_stdout.json",
+    "sha256": "e153069aa93aec45852f0a46962e3d2f686cd38eba1b617b3bf047a2ed77dadc"
+  },
+  "difference": "one mimic element removed from left_finger",
+  "source_bytes_restorable_by_single_insert": true,
+  "all_other_urdf_elements_retained": true,
+  "mechanical_limits_m": {
+    "left_finger": [
+      -0.05,
+      0.0
+    ],
+    "right_finger": [
+      0.0,
+      0.05
+    ]
+  },
+  "mesh_edits": 0,
+  "status": "OBSERVED_STATE_ONLY",
+  "motion_authority": false,
+  "planning_authority": false
+}

@@ -1,0 +1,11 @@
+{
+  "added": [
+    [
+      "base_link",
+      "observed_support"
+    ]
+  ],
+  "defaults_equal": true,
+  "removed": [],
+  "semantic_pair_limit": "base_link versus observed_support only"
+}

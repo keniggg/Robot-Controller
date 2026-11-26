@@ -1,0 +1,9 @@
+{
+  "allowed_physics_steps": 0,
+  "runtime_isolation_timeout_s": 60,
+  "cpu_affinity": [
+    0,
+    1
+  ],
+  "cold_start_call_allowed": false
+}

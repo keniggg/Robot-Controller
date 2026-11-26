@@ -1,0 +1,34 @@
+{
+  "by_endpoint": {
+    "ORIGINAL_A": {
+      "rows_checked": 23260,
+      "independent_physical_sources": 1,
+      "duplicate25": 25,
+      "all_q8_bit_exact": true,
+      "file_sha256": "0d792c0efc180d15da309a2fe880dfe119137b7c13bbf2d161e886ec76ff1082"
+    },
+    "STRICT_LOCAL": {
+      "rows_checked": 23260,
+      "independent_physical_sources": 1,
+      "duplicate25": 25,
+      "all_q8_bit_exact": true,
+      "file_sha256": "13275590f3125efef86c588061423f881157b9258934279149e2fb5ce03400ee"
+    },
+    "SMALL_CORRECTION": {
+      "rows_checked": 23260,
+      "independent_physical_sources": 1,
+      "duplicate25": 25,
+      "all_q8_bit_exact": true,
+      "file_sha256": "66246bb69d5051a1ef76eea82f387e8160a417f0f4fed98c4ddce3ed973c5fe5"
+    },
+    "MAX_MARGIN": {
+      "rows_checked": 23260,
+      "independent_physical_sources": 1,
+      "duplicate25": 25,
+      "all_q8_bit_exact": true,
+      "file_sha256": "ed3a773590b1136541b1880f21f71c67445ce0c58e392c9214e12b5752f89c01"
+    }
+  },
+  "zero_new_motion": true,
+  "source_digest": "7552e74270e04d5059bf2a3f563534a02c96bb43fbd9d165135cc75b242b9051"
+}

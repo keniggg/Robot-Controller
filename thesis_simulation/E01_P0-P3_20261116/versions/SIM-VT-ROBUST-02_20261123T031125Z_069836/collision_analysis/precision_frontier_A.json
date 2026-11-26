@@ -1,0 +1,24 @@
+{
+  "method": "A",
+  "target_m": 0.003245505,
+  "first_precision_unresolved": 27584,
+  "new_fcl_queries": 0,
+  "lower_m": [
+    0.0025980098494060772,
+    0.13409981419904263,
+    0.004855239002129879,
+    0.003800297571259381,
+    0.0025980098494060772,
+    0.003256596708088884
+  ],
+  "whole_domain_positive": true,
+  "all_cells_at_target": false,
+  "cells_below_precision_target": 27584,
+  "reused_observed_fcl_centres": 25035,
+  "nearest_centres_per_cell": 96,
+  "proof": "For each unresolved entire space-time cell, bound from independently queried original global FCL distance minus weighted angular distance to its centre minus full cell radii, time reserve and numerical reserve. Also apply full coarse certificate if stronger. Other certified fine leaves retained.",
+  "algorithm": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-02_20261123T031125Z_069836/source_snapshot/cert_frontier.py",
+    "sha256": "eb1f9fddd6f1502932c7b654bd1eb9bdd9a346deb3d3c99a46ebeb8c24830e98"
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "figure_count": 6,
+  "figures": [
+    {
+      "figure": "F00_independent_camera_condition",
+      "artifacts": [
+        {
+          "path": "thesis_png/F00_independent_camera_condition.png",
+          "sha256": "dd347886fac41c1774343394709bf5b7ac9ab45fc44793ce1fcae6916dcec748"
+        },
+        {
+          "path": "thesis_pdf/F00_independent_camera_condition.pdf",
+          "sha256": "744ae42ccfed5f1fa29f0dfaed13e93a986681f2ae9adcc7a6f29a7c25fb4e71"
+        },
+        {
+          "path": "numerical_sources/F00_independent_camera_condition.json",
+          "sha256": "988d583b9de1066455c64793d8b847d212d2064809909d0f9bd1f070304ee72c"
+        }
+      ],
+      "source_manifest": {
+        "path": "figures/camera_figure_manifest.json",
+        "sha256": "5ad5a3354b9a945ce5c5f829b686173701102cf9918089e51194bf813253e8d4"
+      }
+    },
+    {
+      "figure": "F01_online_flow",
+      "artifacts": [
+        {
+          "path": "thesis_png/F01_online_flow.png",
+          "sha256": "f5ac8ba1c83178f78204fb4ccfe016411d076c48130af826f436769d6eab3d51"
+        },
+        {
+          "path": "thesis_pdf/F01_online_flow.pdf",
+          "sha256": "dd553109c4a2e0a5c07a05599ab83ce5ba474979614dcff6d86813b2d93226d2"
+        },
+        {
+          "path": "numerical_sources/F01_online_flow.json",
+          "sha256": "7a2f35e3735c075134ab9446eadc602c1f1b8974420202007e482b8ea172ee1a"
+        }
+      ],
+      "source_manifest": {
+        "path": "figures/figure_manifest.json",
+        "sha256": "1662c148b1fa76d3bb02dd963873ad774bfbd5543c96118f84fd155aa9dd9e70"
+      }
+    },
+    {
+      "figure": "F02_contact_raster_comparison",
+      "artifacts": [
+        {
+          "path": "thesis_png/F02_contact_raster_comparison.png",
+          "sha256": "39c0c103f95beebb118308f2c4b057af7f1ca6fd8bf7346d4b3bdb7552ed50e1"
+        },
+        {
+          "path": "thesis_pdf/F02_contact_raster_comparison.pdf",
+          "sha256": "6d3bcbd55d81913d0ad358df8e240b902e42ad02780d00be4ed1c863dc28138a"
+        },
+        {
+          "path": "numerical_sources/F02_contact_raster_comparison.json",
+          "sha256": "b8a9118955b853e2f23409f204d9365426b1a8a92d50e559f8742b49eb5d0e96"
+        }
+      ],
+      "source_manifest": {
+        "path": "figures/figure_manifest.json",
+        "sha256": "1662c148b1fa76d3bb02dd963873ad774bfbd5543c96118f84fd155aa9dd9e70"
+      }
+    },
+    {
+      "figure": "F03_mask_quality_latency",
+      "artifacts": [
+        {
+          "path": "thesis_png/F03_mask_quality_latency.png",
+          "sha256": "b8eba4195e6a4618b4fa023fb6aa369ef709af47819df08ffd17e2d561bcd67a"
+        },
+        {
+          "path": "thesis_pdf/F03_mask_quality_latency.pdf",
+          "sha256": "b5616ea65e6732195767ba95d6388891798ead68a15b7a08032d26013d60906f"
+        },
+        {
+          "path": "numerical_sources/F03_mask_quality_latency.json",
+          "sha256": "4ec1f9afccde2deebdd2ec0e24e5ee0bf8934645907c8f13747971b891ed6ad3"
+        }
+      ],
+      "source_manifest": {
+        "path": "figures/figure_manifest.json",
+        "sha256": "1662c148b1fa76d3bb02dd963873ad774bfbd5543c96118f84fd155aa9dd9e70"
+      }
+    },
+    {
+      "figure": "F04_visual_tactile_stop_timeline",
+      "artifacts": [
+        {
+          "path": "thesis_png/F04_visual_tactile_stop_timeline.png",
+          "sha256": "ed9901b811d0b2479580ec1a8f7d635332756bf34a2e11721eecd8972970e56c"
+        },
+        {
+          "path": "thesis_pdf/F04_visual_tactile_stop_timeline.pdf",
+          "sha256": "f4b156f61e01935bab21604cb0b1989875e73d6f85e8f1c708e0ea03c9010dd3"
+        },
+        {
+          "path": "numerical_sources/F04_visual_tactile_stop_timeline.json",
+          "sha256": "73e4fce245d9792a2268cd5516f86a239fa51458617c8cf4e463496f3f208fd1"
+        }
+      ],
+      "source_manifest": {
+        "path": "figures/figure_manifest.json",
+        "sha256": "1662c148b1fa76d3bb02dd963873ad774bfbd5543c96118f84fd155aa9dd9e70"
+      }
+    },
+    {
+      "figure": "F05_first_formal_yolo_anchor",
+      "artifacts": [
+        {
+          "path": "thesis_png/F05_first_formal_yolo_anchor.png",
+          "sha256": "af7059ade6d4943951e25b489eef5f3932251f1007c4bf8d1c54c789e35ce3b4"
+        },
+        {
+          "path": "thesis_pdf/F05_first_formal_yolo_anchor.pdf",
+          "sha256": "a44e93666e2fbdde036f1072cdaa2ea78343117048f5c4b36a6fe7641ec207b0"
+        },
+        {
+          "path": "numerical_sources/F05_first_formal_yolo_anchor.json",
+          "sha256": "e2dad68616002fb36fe4a1a9e9b178d74f2a809ead644ca9e91b1e89f70a37b3"
+        }
+      ],
+      "source_manifest": {
+        "path": "figures/camera_figure_manifest.json",
+        "sha256": "5ad5a3354b9a945ce5c5f829b686173701102cf9918089e51194bf813253e8d4"
+      }
+    }
+  ],
+  "reproducibility": [
+    {
+      "path": "audit/camera_figure_rebuild.json",
+      "sha256": "723a31658efd0f9e70bb10574ce6195543019a86272402dad24cbebfd9c7e776"
+    },
+    {
+      "path": "audit/m3_online_figure_rebuild.json",
+      "sha256": "638d3bb9e3761c29de2f6110da8a2c58e729f3a0988abe0675c2f0cb1ca42dee"
+    }
+  ]
+}

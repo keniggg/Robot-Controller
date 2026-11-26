@@ -1,0 +1,10 @@
+{
+  "all": true,
+  "linear_functionals": 20,
+  "radius": "1/32",
+  "fibers": 247,
+  "policy": "c4d41b65ed1392d051f2bcd85d2be57fc4e1c80fc50d85afbaba18c0d570733d",
+  "local_domain": "04c984e3deec27e963547a3921a17380fe9fefc9557d1322c1a38371e65203f7",
+  "quantifier": "arbitrary points in the same fixed-reference ellipsoid, conservative width compared to drift limit; when latched fixed reference is unchanged",
+  "implementation": "rational positive definite LDL and directed endpoints"
+}

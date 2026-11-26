@@ -1,0 +1,93 @@
+{
+  "status": "BLOCKED",
+  "route": "A discrete energy",
+  "uniform_position_storage_in_actual_geometry": "PASS_REAL_ARITHMETIC",
+  "reference_work_all_247_prefixes": "PASS_CONDITIONAL_ON_REMAINING_IN_BOX_UNTIL_FIRST_EXIT",
+  "max_signed_work_plus_recenter_J": 0.0008100000000005052,
+  "reference_work_positive_total_distinct_from_native_positive_defect": true,
+  "arithmetic_source": "exact Fractions of stored binary64 controls and geometric endpoints; final upward-rounded",
+  "old_native_target_J": 0.0011494310365663177,
+  "recomputed_conditional_target_J": 0.0013600310365658123,
+  "old_face_barrier_including_reserve_J": 0.0021700310365663175,
+  "assumed_native_positive_defect_J": null,
+  "positive_defect_0_to_last_reference_J": null,
+  "cumulative_until_actual_settle_and_finite_hold_J": null,
+  "first_reference_fixed_mathematical_image": {
+    "input": "actual_defined_start_reference",
+    "q8": [
+      -1.8258121106653962,
+      0.3390097541227267,
+      -0.11351457830353745,
+      -0.010737865515199488,
+      -0.3712233506683252,
+      -0.006135923151542565,
+      -0.025,
+      0.025
+    ],
+    "v8": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "e_m": 0.0,
+    "e_image_m": 3.3616525599994285e-07,
+    "algebraic_q_image": [
+      -1.825812078597807,
+      0.3389798895244657,
+      -0.11355810315115712,
+      -0.010737873967222578,
+      -0.37123003113778114,
+      -0.0061360054815834,
+      -0.024999831845092656,
+      0.025000168010348656
+    ],
+    "algebraic_v_image": [
+      1.6033794637981573e-05,
+      -0.014932299130497855,
+      -0.021762423809835757,
+      -4.226011545316005e-06,
+      -0.0033402347279747223,
+      -4.116502041771689e-05,
+      8.407745367348532e-05,
+      8.400517432783737e-05
+    ],
+    "kinetic_delta_J": 1.1386907289278935e-05,
+    "gravity_delta_J": -3.971445037675991e-05,
+    "spring_delta_J": 1.2695165169804005e-07,
+    "mechanical_delta_J": -2.820059143578294e-05,
+    "storage_delta_lower_J": 1.0571711661509738e-11,
+    "storage_delta_upper_J": 4.473129026990767e-11,
+    "extended_defect_lower_diagnostic_J": -2.820058086407128e-05,
+    "extended_defect_upper_diagnostic_J": -2.8200546704492672e-05,
+    "solver_lambda_mathematical_N": 0.0003439308549174074,
+    "algebraic_linear_residual_N": 1.3552527156068805e-18,
+    "native_roundoff_and_iterate_error_bound_J": null
+  },
+  "numerical_diagnostic_lower_min_J": -0.0007242299521134975,
+  "numerical_diagnostic_upper_max_J": 0.0006797003584825674,
+  "candidate_violation": "no actual reachable trajectory counterexample. Samples are not initial-state reachable evidence.",
+  "unresolved": [
+    "float64 + warmstart Newton scalar primal residual and M and modified-mass factor/solve residual on the reachable set",
+    "sum of positive cross work from -J a_free/(A+R) and derivative of S along arm/opening coordinate",
+    "discrete storage secant/velocity ordering, varying M and gravity curvature along the step; saturation and velocity bounds",
+    "validated finite arm and finger settling and hold horizon, and wall deadline"
+  ],
+  "sources": {
+    "engine_core_constraint.c": "4b771eb665610cd7029f7c7a3f4b6dcdafd4b27d4d744c288b9e0615f9dbb4fb",
+    "engine_forward.c": "3fd61739f1101588cdc8ffdd5a03e9776c31abe346c7298f81a9232cc01398a6",
+    "engine_derivative.c": "bf156d9cbb7e946cb92c458667363fc0ef16fd4a54184ae68d0cf5b9d01d4fc2",
+    "engine_solver.c": "ab3470b34a341bc9749fe53442d5698560f3c72af1570000d4f8f9f12bc856d7"
+  },
+  "readbacks": {
+    "storage_sha256": "3026e71a7003721fa8fde25ac8e2acd7184e8a5e8f52b9b2af8db2ad8181aef7",
+    "reference_csv_sha256": "93ed2353419dd2e04b3e88ab30b74c7d44f8a071cd5429ca18be9897486a00da",
+    "static_images_sha256": "5506f3223c19c4498994047570ce19b409015cabddc499b9cdd6badb8d21ebb7"
+  },
+  "physical_steps": 0,
+  "control_dispatches": 0
+}

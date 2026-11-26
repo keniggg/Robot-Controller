@@ -1,0 +1,198 @@
+{
+  "parent_root": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116",
+  "old_files": [
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/experiment_manifest.json",
+      "size_bytes": 120534,
+      "sha256": "8dfc374b3852c3b319ce20804750dbb03b5e55f83f83fd1efd5782762421b80e"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/figure_manifest.json",
+      "size_bytes": 2993698,
+      "sha256": "76f7d270e42852c129dcdd9f7848dc444e12bd6d5ff2e63127f4bf09871b3f4a"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/data_lineage.csv",
+      "size_bytes": 5855277,
+      "sha256": "f5b703c5eb6461bf4348ec6a8314e02cb84133462a3adfd863c9eca07ac58266"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/final_delivery_manifest.json",
+      "size_bytes": 16539,
+      "sha256": "230d88a7a6a070f45e0f081de93702ea42f9420ede9231f12251b528105d9cbf"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/reports/毕业设计_E01_P0-P3阶段总报告.md",
+      "size_bytes": 5993,
+      "sha256": "650ba5ed85d29957932b82b19aba62f9eb239e258b9256a59d2de0b13914bb32"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/reports/P3_数据采集和论文追溯系统验收报告.md",
+      "size_bytes": 3828,
+      "sha256": "75b7547d210dfd9fe8facc8ae1a6330d19732319beaccd4d326602de08c13033"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/reports/毕业设计_E01仿真任务执行清单.md",
+      "size_bytes": 1553,
+      "sha256": "e6d7a6492302da8e45836f4a289fdddcb0517e0adb08fda31a6e1f697a903418"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/documentation/复现实验说明.md",
+      "size_bytes": 2298,
+      "sha256": "dcb6da1f2fb7d8386138490795a271f2811d2b7bc3c86d8b93f0599e81e6adbb"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/reports/D405历史数据充分性结论.md",
+      "size_bytes": 7855,
+      "sha256": "1f2990e0ff80d8e247343e39fb4a81b1d8a842314993b45d36a6937f95dfa3c2"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/reports/isolated_contract_tests.json",
+      "size_bytes": 1323,
+      "sha256": "81548785670c79affc0fd9e612767c90fca39383056fd92d611994480f408189"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/reports/figure_rebuild_validation.json",
+      "size_bytes": 14021,
+      "sha256": "2c929e2e5d7c26d3a26e510f5bac934c513617f6b5a07d4736e36f1aab3b8605"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/reports/source_and_history_integrity.json",
+      "size_bytes": 20469,
+      "sha256": "a7b450a83a5fc8a0992bc7f021b57d313433dd411ac482b8d89f6df109f78be9"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/reports/source_and_history_integrity_resolution.json",
+      "size_bytes": 19883,
+      "sha256": "6668972904ba9957a44498ce0f4e6f2e3df323bb4d9b84884842d2be44ef49a4"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/logs/E01/incidental_log_relocation_receipt.json",
+      "size_bytes": 630,
+      "sha256": "f16190cdee743860e7c37059f6ee61c74614fbf6f0c7f2bb7c33bd6fec9b8bcc"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/logs/E01/mujoco_warning_log_from_initial_cwd.txt",
+      "size_bytes": 384,
+      "sha256": "e6af613ebe780ac5371ad7047870903535157529dccf74ca2456fff23d80f7bc"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/figures/thesis_png/figure_01_simulation_platform.png",
+      "size_bytes": 109035,
+      "sha256": "013bbb4ab0f1c6f306602d2fd13b3467e1742c3105f720958cf1aed3f2a6a373"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/figures/thesis_png/figure_05_valid_depth_curve.png",
+      "size_bytes": 102749,
+      "sha256": "4efba5d934d283860b170e715aa3a76616dcb88149cf47941b045b16aafc7b2f"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/figures/thesis_png/figure_08_visibility_heatmap.png",
+      "size_bytes": 102574,
+      "sha256": "50810577e4151fb352767a6fad30173006389bc51e296853ffd0c84d58b18a48"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/figures/thesis_png/figure_D405_history_evidence.png",
+      "size_bytes": 244595,
+      "sha256": "518eeb0568ecd977b9b2e86a6b0d35a647733506e6fe284a05df68c70b8b21bd"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/figures/thesis_png/figure_06_tracking_performance.png",
+      "size_bytes": 77884,
+      "sha256": "0ffbbf03911e019e73bd847cd6e7d096521118896ba8192c0e37bda832efe698"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/figures/thesis_png/figure_09_degradation_comparison.png",
+      "size_bytes": 147072,
+      "sha256": "0060e3a73affd941547c38b280ab7db7402a85f854d6e845ba9f667894b37871"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/figures/thesis_png/figure_10_failure_cases.png",
+      "size_bytes": 183148,
+      "sha256": "5d525b2dd73b10a8bd0867fa38016416db315cfb30b84b54645db0ba72d7b3c3"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/figures/thesis_png/figure_02_camera_view.png",
+      "size_bytes": 440551,
+      "sha256": "eb8bf423abe6ade5ad39a8bc18038d357264e7f3745045f51997ed9e68de34c0"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/figures/thesis_png/figure_07_pose_error.png",
+      "size_bytes": 77851,
+      "sha256": "20285b6095aa50c5cfd52c3f93e2ce1ea0e7ac2b5a5d3cabc191bf1f786e5b90"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/figures/thesis_png/figure_04_visibility_curve.png",
+      "size_bytes": 116880,
+      "sha256": "98b36c793cf34c752669f854ab7c6aad8e90a8c0889bae782c1aa00e0f8edca1"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/figures/thesis_png/figure_03_rgbd_visibility_stages.png",
+      "size_bytes": 193876,
+      "sha256": "a612143af49a17b6188ac20398176033bdb7f36d11ebfc103a4b407c28aa7f46"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/figures/thesis_pdf/figure_10_failure_cases.pdf",
+      "size_bytes": 56806,
+      "sha256": "165681e3bd69eee1f45ce5199cebb737923390776f8167aa28019ebb5797f9cd"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/figures/thesis_pdf/figure_06_tracking_performance.pdf",
+      "size_bytes": 12512,
+      "sha256": "2a8b9c7890a3a3f693675ddb1435ae38bc292b562817d695f8c020958e1c6fed"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/figures/thesis_pdf/figure_09_degradation_comparison.pdf",
+      "size_bytes": 15159,
+      "sha256": "90b06920d7cde4f6ac3e02f45b207a258b6424cee1d52da7201d81df9cfeea10"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/figures/thesis_pdf/figure_D405_history_evidence.pdf",
+      "size_bytes": 20890,
+      "sha256": "bc41f0a6870ce309fb917b2610a1a822f6547a915a986fb687f25d3dfc8e385b"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/figures/thesis_pdf/figure_07_pose_error.pdf",
+      "size_bytes": 12175,
+      "sha256": "abbbbf80d0f8ecff308c40ceff9a34dccc1fd5def3dc7402c66a3b5a3eb8884f"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/figures/thesis_pdf/figure_08_visibility_heatmap.pdf",
+      "size_bytes": 18501,
+      "sha256": "79164f5c4f0581b83696e795384bcbb98be3fdb44fb9b5eee21ea13130e1cf69"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/figures/thesis_pdf/figure_01_simulation_platform.pdf",
+      "size_bytes": 48256,
+      "sha256": "7a1def3013bf6e3706b5e57c00131d5295731995725391dab6bf4d3089c7b8b2"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/figures/thesis_pdf/figure_04_visibility_curve.pdf",
+      "size_bytes": 16773,
+      "sha256": "9c239eb3427a91d473dbbdde6fdcba792e144a0b78f5834aa8a1ee977c5d7801"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/figures/thesis_pdf/figure_02_camera_view.pdf",
+      "size_bytes": 104443,
+      "sha256": "11c4f03ba103070f135a26f0fc4dcf75114931bd3bc2e72ed45ba75d0391af47"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/figures/thesis_pdf/figure_05_valid_depth_curve.pdf",
+      "size_bytes": 16146,
+      "sha256": "f0b82aa7704da73722bc9b6f5ac8e95d7659f41f3d3a660a59d681806007fc53"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/figures/thesis_pdf/figure_03_rgbd_visibility_stages.pdf",
+      "size_bytes": 31057,
+      "sha256": "7cb9b1527e2de5ba7104d74816086d40d15a6713c04e96f437b1ed4a12f8bb62"
+    }
+  ],
+  "old_checks_reused_not_rerun": {
+    "frames": 63,
+    "contract_tests": 43,
+    "figures": 11,
+    "png_pdf": 22
+  },
+  "original_repo_git_status": " M .vscode/settings.json\n M build/CMakeFiles/CMakeRuleHashes.txt\n M build/CMakeFiles/Makefile.cmake\n M build/alicia_flexible_grasp_supervisor/CMakeFiles/_alicia_flexible_grasp_supervisor_generate_messages_check_deps_Grasp6DPlan.dir/build.make\n M build/alicia_flexible_grasp_supervisor/CMakeFiles/_alicia_flexible_grasp_supervisor_generate_messages_check_deps_ObjectGeometry.dir/build.make\n M build/alicia_flexible_grasp_supervisor/CMakeFiles/_alicia_flexible_grasp_supervisor_generate_messages_check_deps_ObjectPose.dir/build.make\n M build/alicia_flexible_grasp_supervisor/CMakeFiles/_alicia_flexible_grasp_supervisor_generate_messages_check_deps_SetTargetPose.dir/build.make\n M build/alicia_flexible_grasp_supervisor/CMakeFiles/alicia_flexible_grasp_supervisor_generate_messages_cpp.dir/build.make\n M build/alicia_flexible_grasp_supervisor/CMakeFiles/alicia_flexible_grasp_supervisor_generate_messages_eus.dir/build.make\n M build/alicia_flexible_grasp_supervisor/CMakeFiles/alicia_flexible_grasp_supervisor_generate_messages_lisp.dir/build.make\n M build/alicia_flexible_grasp_supervisor/CMakeFiles/alicia_flexible_grasp_supervisor_generate_messages_nodejs.dir/build.make\n M build/alicia_flexible_grasp_supervisor/CMakeFiles/alicia_flexible_grasp_supervisor_generate_messages_py.dir/build.make\n M build/alicia_flexible_grasp_supervisor/catkin_generated/installspace/alicia_flexible_grasp_supervisorConfig.cmake\n M build/alicia_flexible_grasp_supervisor/cmake/alicia_flexible_grasp_supervisor-genmsg.cmake\n M build/catkin_generated/generate_cached_setup.py\n M build/catkin_generated/installspace/_setup_util.py\n M build/catkin_generated/order_packages.py\n M build/catkin_generated/setup_cached.sh\n M build/catkin_generated/stamps/Project/_setup_util.py.stamp\n M build/easy_handeye/easy_handeye/catkin_generated/installspace/easy_handeyeConfig.cmake\n M build/easy_handeye/easy_handeye_msgs/CMakeFiles/_easy_handeye_msgs_generate_messages_check_deps_CheckStartingPose.dir/build.make\n M build/easy_handeye/easy_handeye_msgs/CMakeFiles/_easy_handeye_msgs_generate_messages_check_deps_ComputeCalibration.dir/build.make\n M build/easy_handeye/easy_handeye_msgs/CMakeFiles/_easy_handeye_msgs_generate_messages_check_deps_EnumerateTargetPoses.dir/build.make\n M build/easy_handeye/easy_handeye_msgs/CMakeFiles/_easy_handeye_msgs_generate_messages_check_deps_HandeyeCalibration.dir/build.make\n M build/easy_handeye/easy_handeye_msgs/CMakeFiles/_easy_handeye_msgs_generate_messages_check_deps_RemoveSample.dir/build.make\n M build/easy_handeye/easy_handeye_msgs/CMakeFiles/_easy_handeye_msgs_generate_messages_check_deps_SampleList.dir/build.make\n M build/easy_handeye/easy_handeye_msgs/CMakeFiles/_easy_handeye_msgs_generate_messages_check_deps_SelectTargetPose.dir/build.make\n M build/easy_handeye/easy_handeye_msgs/CMakeFiles/_easy_handeye_msgs_generate_messages_check_deps_TakeSample.dir/build.make\n M build/easy_handeye/easy_handeye_msgs/CMakeFiles/_easy_handeye_msgs_generate_messages_check_deps_TargetPoseList.dir/build.make\n M build/easy_handeye/easy_handeye_msgs/CMakeFiles/easy_handeye_msgs_generate_messages_cpp.dir/build.make\n M build/easy_handeye/easy_handeye_msgs/CMakeFiles/easy_handeye_msgs_generate_messages_eus.dir/build.make\n M build/easy_handeye/easy_handeye_msgs/CMakeFiles/easy_handeye_msgs_generate_messages_lisp.dir/build.make\n M build/easy_handeye/easy_handeye_msgs/CMakeFiles/easy_handeye_msgs_generate_messages_nodejs.dir/build.make\n M build/easy_handeye/easy_handeye_msgs/CMakeFiles/easy_handeye_msgs_generate_messages_py.dir/build.make\n M build/easy_handeye/easy_handeye_msgs/catkin_generated/installspace/easy_handeye_msgsConfig.cmake\n M build/easy_handeye/easy_handeye_msgs/cmake/easy_handeye_msgs-genmsg.cmake\n M build/easy_handeye/rqt_easy_handeye/catkin_generated/installspace/rqt_easy_handeyeConfig.cmake\n M build/real-arm/alicia_d_calibration/catkin_generated/installspace/alicia_d_calibrationConfig.cmake\n M build/real-arm/alicia_d_descriptions/catkin_generated/installspace/alicia_d_descriptionsConfig.cmake\n M build/real-arm/alicia_d_drag_teaching/catkin_generated/installspace/alicia_d_drag_teachingConfig.cmake\n M build/real-arm/alicia_d_driver/catkin_generated/installspace/alicia_d_driverConfig.cmake\n M build/real-arm/alicia_d_moveit/catkin_generated/installspace/alicia_d_moveitConfig.cmake\n M build/real-arm/alicia_d_object_sort/catkin_generated/installspace/alicia_d_object_sortConfig.cmake\n M devel/_setup_util.py\n M devel/share/alicia_d_calibration/cmake/alicia_d_calibrationConfig.cmake\n M devel/share/alicia_d_descriptions/cmake/alicia_d_descriptionsConfig.cmake\n M devel/share/alicia_d_drag_teaching/cmake/alicia_d_drag_teachingConfig.cmake\n M devel/share/alicia_d_driver/cmake/alicia_d_driverConfig.cmake\n M devel/share/alicia_d_moveit/cmake/alicia_d_moveitConfig.cmake\n M devel/share/alicia_d_object_sort/cmake/alicia_d_object_sortConfig.cmake\n M devel/share/alicia_flexible_grasp_supervisor/cmake/alicia_flexible_grasp_supervisorConfig.cmake\n M devel/share/easy_handeye/cmake/easy_handeyeConfig.cmake\n M devel/share/easy_handeye_msgs/cmake/easy_handeye_msgsConfig.cmake\n M devel/share/rqt_easy_handeye/cmake/rqt_easy_handeyeConfig.cmake\n M src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/robot/__pycache__/moveit_planner.cpython-38.pyc\n?? .ros_log/\n?? .runtime/\n?? AGENTS.md\n?? build/atomic_configure/.rosinstall.MrXVu\n?? build/atomic_configure/_setup_util.py.gfOn9\n?? build/atomic_configure/calibrate.py.gjB5l\n?? build/atomic_configure/camera_node.py.PCbgN\n?? build/atomic_configure/check_grasp6d_runtime.py.0ZZNe\n?? build/atomic_configure/check_remote_grasp6d_server.py.Dj5kt\n?? build/atomic_configure/compliant_gripper_controller.py.W2HNi\n?? build/atomic_configure/data_logger_node.py.i6rvM\n?? build/atomic_configure/env.sh.4pSJx\n?? build/atomic_configure/grasp6d_node.py.Hw4c9\n?? build/atomic_configure/grasp_task_node.py.RoXRX\n?? build/atomic_configure/handeye_calibration_commander.py.f4He6\n?? build/atomic_configure/handeye_transform_node.py.5VMOA\n?? build/atomic_configure/local_setup.bash.7Cbfs\n?? build/atomic_configure/local_setup.fish.cKGL4\n?? build/atomic_configure/local_setup.sh.RKKeg\n?? build/atomic_configure/local_setup.zsh.QeNeZ\n?? build/atomic_configure/main_gui.py.7yDTf\n?? build/atomic_configure/motion_gateway_node.py.Nug2n\n?? build/atomic_configure/perception_node.py.zF9SO\n?? build/atomic_configure/publish.py.nsl55\n?? build/atomic_configure/remote_grasp6d_node.py.vc8z3\n?? build/atomic_configure/robot.py.wTORD\n?? build/atomic_configure/rqt_calibration_evaluator.ajFN9\n?? build/atomic_configure/rqt_calibrationmovements.IGrlQ\n?? build/atomic_configure/rqt_easy_handeye.pUJ7W\n?? build/atomic_configure/safety_monitor_node.py.lnUo7\n?? build/atomic_configure/setup.bash.lBAIN\n?? build/atomic_configure/setup.fish.pcUX2\n?? build/atomic_configure/setup.sh.c06eR\n?? build/atomic_configure/setup.zsh.PjWoG\n?? build/atomic_configure/system_bringup_check.py.We0vb\n?? build/atomic_configure/tactile_skin_node.py.996OE\n?? build/atomic_configure/tcp_calibration_node.py.eXfVg\n?? calibration_results/fixtures/preview_tactile_load_adapter_20261105/\n?? docs/operations/\n?? docs/superpowers/plans/2026-09-21-carton-and-unknown-grasp-modes.md\n?? paper_innovation_validation_20261027/\n?? picture/\n?? tools/__pycache__/live_stream_supervisor.cpython-38.pyc\n?? tools/__pycache__/record_and_execute_6d_grasp.cpython-38.pyc\n?? tools/dual_view_rgbd_capture.py\n?? tools/tests/\n?? \"\\344\\272\\244\\346\\216\\245\\346\\214\\207\\344\\273\\244/\"\n?? \"\\346\\226\\260\\345\\256\\236\\351\\252\\214\\350\\256\\260\\345\\275\\225/\"\n?? \"\\347\\216\\204\\351\\233\\205\\345\\244\\271\\347\\210\\252\\346\\250\\241\\347\\273\\204\\346\\265\\213\\350\\257\\225\\351\\205\\215\\345\\257\\271\\346\\225\\260\\346\\215\\256-\\346\\225\\264\\351\\235\\242\\346\\265\\213\\350\\257\\22520260812.xls\"\n?? \"\\350\\241\\245\\345\\205\\205\\350\\265\\204\\346\\226\\231/\"\n",
+  "old_experiment_manifest_sha256": "8dfc374b3852c3b319ce20804750dbb03b5e55f83f83fd1efd5782762421b80e"
+}

@@ -1,0 +1,139 @@
+{
+  "status": "PASS",
+  "evidence": "private zero-integration inspection",
+  "runtime": "3.2.3",
+  "model_path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06-PREP_20261124T033231Z_7b6315/models/stop_bench/model.xml",
+  "model_sha256": "c2e4f6d7c16eb34306a412a0b2a035a842cf6f5157fb15730e1181d07724007c",
+  "inputs_sha256": {
+    "runtime_configuration": "0fd4d5cb46756887a16a7221d19d90e9ed8b0538e4b58c72ec56c270bea120dd",
+    "runtime___init__.py": "2e7b930b5a75907bfe5fee8a38f51d6ade236bad1ae8898f47f889be1dcfab32",
+    "runtime_libmujoco.so.3.2.3": "78f5455cbcbc2b4c1452f09a096aaa1d79893d63bbeb0bad93f610ddde19d264"
+  },
+  "seccomp_source_sha256": "bdc98c4467dcd76af6c54ecf89c0fca839aabe7b1ca97def0b62f3b3c8be8a6c",
+  "state_spec": 8191,
+  "state_length": 108,
+  "state_sha256_before": "86a28cc2716d3bf07ae2aa837a61f36f395df12ce7cca0ef7b3d0e5269e8fc88",
+  "state_sha256_after": "86a28cc2716d3bf07ae2aa837a61f36f395df12ce7cca0ef7b3d0e5269e8fc88",
+  "ctrl_sha256": "f5a5fd42d16a20302798ef6ed309979b43003d2320d9f0e8ea9831a92759fb4b",
+  "independent_data_blocks": 2,
+  "shared_mutable_arrays": false,
+  "source_step": 0,
+  "sim_time_s": 0.0,
+  "static_fk_calls": 1,
+  "devices": [
+    "core",
+    "fd",
+    "full",
+    "null",
+    "ptmx",
+    "pts",
+    "random",
+    "shm",
+    "stderr",
+    "stdin",
+    "stdout",
+    "tty",
+    "urandom",
+    "zero"
+  ],
+  "namespaces": {
+    "net": [
+      "net:[4026531840]",
+      "net:[4026533076]"
+    ],
+    "pid": [
+      "pid:[4026531836]",
+      "pid:[4026533074]"
+    ],
+    "mnt": [
+      "mnt:[4026531841]",
+      "mnt:[4026533071]"
+    ]
+  },
+  "callbacks_all_null": [
+    "control",
+    "passive",
+    "act_dyn",
+    "act_gain",
+    "act_bias",
+    "sensor",
+    "contactfilter",
+    "time"
+  ],
+  "axes": [
+    {
+      "actuator_id": 0,
+      "name": "Joint1_act",
+      "joint": "Joint1",
+      "q": 0.0,
+      "dq": 0.0,
+      "ctrl": 0.0
+    },
+    {
+      "actuator_id": 1,
+      "name": "Joint2_act",
+      "joint": "Joint2",
+      "q": 0.0,
+      "dq": 0.0,
+      "ctrl": 0.0
+    },
+    {
+      "actuator_id": 2,
+      "name": "Joint3_act",
+      "joint": "Joint3",
+      "q": 0.0,
+      "dq": 0.0,
+      "ctrl": 0.0
+    },
+    {
+      "actuator_id": 3,
+      "name": "Joint4_act",
+      "joint": "Joint4",
+      "q": 0.0,
+      "dq": 0.0,
+      "ctrl": 0.0
+    },
+    {
+      "actuator_id": 4,
+      "name": "Joint5_act",
+      "joint": "Joint5",
+      "q": 0.0,
+      "dq": 0.0,
+      "ctrl": 0.0
+    },
+    {
+      "actuator_id": 5,
+      "name": "Joint6_act",
+      "joint": "Joint6",
+      "q": 0.0,
+      "dq": 0.0,
+      "ctrl": 0.0
+    },
+    {
+      "actuator_id": 6,
+      "name": "left_finger_act",
+      "joint": "left_finger",
+      "q": 0.0,
+      "dq": 0.0,
+      "ctrl": 0.0
+    },
+    {
+      "actuator_id": 7,
+      "name": "right_finger_act",
+      "joint": "right_finger",
+      "q": 0.0,
+      "dq": 0.0,
+      "ctrl": 0.0
+    }
+  ],
+  "xml_readonly": true,
+  "forbidden_attempts": [],
+  "seccomp": "2",
+  "mj_steps": 0,
+  "physical_trials": 0,
+  "actuator_dispatch": 0,
+  "ctrl_writes": 0,
+  "hardware": 0,
+  "RGBD": 0,
+  "YOLO": 0
+}

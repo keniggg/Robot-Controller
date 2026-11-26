@@ -1,0 +1,75 @@
+{
+  "rows": [
+    {
+      "reference_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/sources/callpoints/realsense_manager.py",
+      "line": 462,
+      "reference_sha256": "486c517cd3078f9eeed7a6dc8c1c5f0dbd460db4af86a11fb0ae5daf91cca718",
+      "target": "OwnerBinding.read / MeasurementBridge.begin_read,end_read",
+      "meaning": "唯一原 read；每次纳入/终态；保留返回及异常"
+    },
+    {
+      "reference_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/sources/callpoints/realsense_manager.py",
+      "line": 322,
+      "reference_sha256": "486c517cd3078f9eeed7a6dc8c1c5f0dbd460db4af86a11fb0ae5daf91cca718",
+      "target": "OwnerBinding.install.stage / PhaseJournal.stage",
+      "meaning": "原各 stage enter/complete/error 和错误发生时历史状态"
+    },
+    {
+      "reference_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/sources/callpoints/realsense_manager.py",
+      "line": 359,
+      "reference_sha256": "486c517cd3078f9eeed7a6dc8c1c5f0dbd460db4af86a11fb0ae5daf91cca718",
+      "target": "OwnerBinding.install.raw / MeasurementBridge.raw_frames",
+      "meaning": "SDK帧号/时间域/原生两平面，不再SDK read"
+    },
+    {
+      "reference_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/sources/callpoints/realsense_manager.py",
+      "line": 593,
+      "reference_sha256": "486c517cd3078f9eeed7a6dc8c1c5f0dbd460db4af86a11fb0ae5daf91cca718",
+      "target": "OwnerBinding.install.gate / encoder_evidence",
+      "meaning": "消费原 provider 单次结果，门限不变"
+    },
+    {
+      "reference_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/sources/callpoints/realsense_manager.py",
+      "line": 676,
+      "reference_sha256": "486c517cd3078f9eeed7a6dc8c1c5f0dbd460db4af86a11fb0ae5daf91cca718",
+      "target": "OwnerBinding.bind_regional",
+      "meaning": "原 regional._passive_process 阶段与 reset，不新增filter"
+    },
+    {
+      "reference_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/sources/callpoints/realsense_manager.py",
+      "line": 170,
+      "reference_sha256": "486c517cd3078f9eeed7a6dc8c1c5f0dbd460db4af86a11fb0ae5daf91cca718",
+      "target": "OwnerBinding.install.reset / history_reset",
+      "meaning": "原 epoch/reset 事件；记录器不主动重置"
+    },
+    {
+      "reference_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/sources/callpoints/upstream_capture.py",
+      "line": 83,
+      "reference_sha256": "201e94fdf218d969bc1c93fe81382892440c1b17ce7d70ee368138ad0351d1c4",
+      "target": "owner_descriptor.descriptor / MeasurementBridge._complete_pair",
+      "meaning": "原同读payload+原返回；六平面与身份/hash核对"
+    },
+    {
+      "reference_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/sources/callpoints/camera_node.py",
+      "line": 759,
+      "reference_sha256": "590aa22cb339498901afb9788c867df7059bbffe53cf4005659eae53a4e00d58",
+      "target": "ResearchHost.call_publisher,publish_returned / bridge.publication",
+      "meaning": "独立caller的实际publish组件与所有终态；不导入生产CameraNode"
+    },
+    {
+      "reference_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/sources/callpoints/camera_node.py",
+      "line": 770,
+      "reference_sha256": "590aa22cb339498901afb9788c867df7059bbffe53cf4005659eae53a4e00d58",
+      "target": "ResearchHost.observe_context",
+      "meaning": "原连续命令与accepted完整消息；不调用控制或资格provider"
+    },
+    {
+      "reference_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/sources/callpoints/camera_node.py",
+      "line": 776,
+      "reference_sha256": "590aa22cb339498901afb9788c867df7059bbffe53cf4005659eae53a4e00d58",
+      "target": "ResearchHost.observe_context / context_from_tape.derive",
+      "meaning": "未来已有回调传TF/TF_static原bytes/definition；本host不创建订阅"
+    }
+  ],
+  "scope": "frozen candidate reference, never proof of currently running production owner"
+}

@@ -1,0 +1,11 @@
+{
+  "raw_replay_sha256": "024f9159920e3a1718c0fee73c2cf141dc446be7be05914189594e999cc010e5",
+  "subcases_compared": 986,
+  "owner_receipt": "current emitted feedback event; source step and both clocks, bound trial, all eight q/dq and echo, all three cursors, lock, original lease",
+  "geometry": "identity-bound 85-pair full-domain positive certificate and current q inside domain, 425 original FCL rows; no per-frame FCL query",
+  "replay_script_sha256": "1733f1e689f5a7f5e8d88a41f1d914b567c7320073a238f340e1393b6d72ef20",
+  "validator_sha256": "09720f4f863e41e124ecc3f5fdee83628bbc932577e4cf79d89b8e94b74584e5",
+  "all_results_byte_equivalent": true,
+  "integrations": 0,
+  "dispatches": 0
+}

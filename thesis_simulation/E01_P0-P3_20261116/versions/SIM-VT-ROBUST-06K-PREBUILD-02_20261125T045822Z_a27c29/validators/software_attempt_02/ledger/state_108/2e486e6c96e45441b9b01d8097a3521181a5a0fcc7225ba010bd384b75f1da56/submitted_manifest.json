@@ -1,0 +1,99 @@
+{
+  "build_id": "synthetic-postbuild-interface",
+  "model_sha256": "97a48c9e391622cbe5ff114c12e9ec1968f2ade36cf88d79a7ebd677c617ac48",
+  "schema": "06K-PREBUILD/post-build/v1",
+  "mode": "synthetic",
+  "mujoco_version": "3.2.3",
+  "xml_sha256": "c2e4f6d7c16eb34306a412a0b2a035a842cf6f5157fb15730e1181d07724007c",
+  "source_recipe_sha256": "d28436891d0ddc58f9aacde6da8480ae21de3d621396bfc4f017a732bd11ca32",
+  "files": {
+    "model_blob": {
+      "path": "inputs/model_blob.txt",
+      "sha256": "97a48c9e391622cbe5ff114c12e9ec1968f2ade36cf88d79a7ebd677c617ac48"
+    },
+    "origin": {
+      "path": "inputs/origin.json",
+      "sha256": "ab1ae4142d4c29a63f28f5ef5f2c83b847501f1b4ee71f52e7b65ff571930119"
+    },
+    "raw_model_structure": {
+      "path": "inputs/raw_model_structure.json",
+      "sha256": "4adcd36a03ec8f643df387113dcdbf143a506198024c630d88e1b605a2be17c4"
+    },
+    "raw_state_108": {
+      "path": "inputs/raw_state_108.json",
+      "sha256": "5ceb935c2f7efe78d63b001e2ab6a52602f09b49d1c8db54292af6e20087d978"
+    },
+    "raw_fcl_85": {
+      "path": "inputs/raw_fcl_85.json",
+      "sha256": "9eceb2df7ab6da9b505effc42e79e174394bba588958038367446402db8b725e"
+    },
+    "raw_geometry_136": {
+      "path": "inputs/raw_geometry_136.json",
+      "sha256": "f649875353f36efc6765bc4a196cc027d7f16ecb93a5f984daaf2ebd85165c34"
+    },
+    "raw_terminal_set": {
+      "path": "inputs/raw_terminal_set.json",
+      "sha256": "3b92dfd3dacdf1b20e7f7d4e24fb4e5c68def8967afc0737584423645ec9ba94"
+    },
+    "raw_prefix_247": {
+      "path": "inputs/raw_prefix_247.json",
+      "sha256": "ee5c64d5eecd5cf03d7f496217b7e4eebd738e6bb2bdd71de44a2c54a9ca5977"
+    },
+    "raw_timing_493": {
+      "path": "inputs/raw_timing_493.json",
+      "sha256": "c2fda977d8eccd121481f740361a7e0f18c9c155d39b661bc808e035422accc0"
+    },
+    "raw_inflight_986": {
+      "path": "inputs/raw_inflight_986.json",
+      "sha256": "d712c4df833aa150df867a3df695b1807f2e2193dff31e8a1950ea2a41a69a4d"
+    },
+    "structure": {
+      "path": "inputs/structure.json",
+      "sha256": "0934feea433d198a0d8a513521d7ac96da69e8365324b629fcbb660358360579"
+    },
+    "equilibrium": {
+      "path": "inputs/mutation_ACTUAL_FINGER_RANGE",
+      "sha256": "5f80ecbb5b74c4c0ac595aac66652a6717a6d242a5d625b1178209ff0eb2c79b"
+    },
+    "state_before": {
+      "path": "inputs/state_before.bin",
+      "sha256": "b258e1cd0cb33c9ff255d898053056a7f83480f5f36fba584705d216b1de7dc6"
+    },
+    "state_after": {
+      "path": "inputs/state_after.bin",
+      "sha256": "b258e1cd0cb33c9ff255d898053056a7f83480f5f36fba584705d216b1de7dc6"
+    },
+    "state_native": {
+      "path": "inputs/state_native.json",
+      "sha256": "76dac32790ae2cff2fcf55db9480350d4db64c7ccadbd47b836d3ec43ccd1cf4"
+    },
+    "fcl": {
+      "path": "inputs/fcl.json",
+      "sha256": "9a586c836b642b19607420cf6004c070701fac29f5e6ef4f8880c6d57817a519"
+    },
+    "terminal_shape": {
+      "path": "inputs/terminal_shape.json",
+      "sha256": "585f49ef47d36c77131c8cffc0fd24b56de5cf83505167774e0ceca5ae025f7a"
+    },
+    "terminal_kernel": {
+      "path": "inputs/terminal_kernel.json",
+      "sha256": "82813d28d406b55d2f2f66b81f726aeea973cfd71652542ddd2d95a5eb21f387"
+    },
+    "terminal": {
+      "path": "inputs/terminal.json",
+      "sha256": "8dce1c4b2ed0b0958d8025ca79c56da4225714941fb960b6f84195f80ae05fa7"
+    },
+    "local_geometry": {
+      "path": "inputs/local_geometry.json",
+      "sha256": "61aaa626d55cbe5939486e97db70152fa9dd0c41f1041013de992a5448d3ad13"
+    },
+    "graph": {
+      "path": "inputs/graph.npz",
+      "sha256": "22bcd93dff01b00563972c011cf499dd50fe1ca25ca4cbaaa8ead1356b22b353"
+    },
+    "graph_meta": {
+      "path": "inputs/graph_meta.json",
+      "sha256": "a9763b69bdfccbce046b22d8d29c178d0956efecf0a6d0e6b92a8ca9fab1e0b5"
+    }
+  }
+}

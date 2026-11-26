@@ -1,0 +1,104 @@
+{
+  "task": "SIM-VT-ROBUST-06A",
+  "version": "SIM-VT-ROBUST-06A_20261124T040129Z_2b6c20",
+  "scope": "offline local bench geometry, zero-step native derivatives and collision, synthetic software STOP tests",
+  "source_group_count_new_physical": 0,
+  "physical_steps_new": 0,
+  "actuator_dispatches_new": 0,
+  "parent_versions": {
+    "SIM-VT-ROBUST-06-PREP_20261124T033231Z_7b6315": 39,
+    "SIM-VT-ROBUST-05_20261123T073404Z_744712": 5,
+    "SIM-VT-ROBUST-04A_20261123T070016Z_173aff": 2,
+    "SIM-VT-ROBUST-02_20261123T031125Z_069836": 3,
+    "SIM-VT-M3-INDEP-01_20261122T042025Z_e2d526": 2,
+    "SIM-VT-M3-ONLINE-01_20261122T030453Z_7399a9": 2
+  },
+  "source_lineage": "audit/source_lineage.json",
+  "original_writer": {
+    "source": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/tools/mujoco_digital_twin_server.py",
+    "source_sha256": "47b5cccd1ee6620f2bee1aad6137e49d601998eb3b1742bab7c3ac67cc8dc24d",
+    "module": "MujocoDigitalTwinBackend",
+    "method": "_command_arm_joint_positions",
+    "from_line": 2384,
+    "to_line": 2402,
+    "excerpt_sha256": "48c6a0656e7fa34ecfcfd6c720c29a15574e6a6bbc6f11029779b3a24e914928"
+  },
+  "model_and_other_identities": {
+    "model_hash": "c2e4f6d7c16eb34306a412a0b2a035a842cf6f5157fb15730e1181d07724007c",
+    "scene_hash": "bc73d823248d5f0edf23d71af8d9b2578e05cd4ecdd0ca6d7b9e5f85ef35bf0a",
+    "path_hash": "0522144d17e17bde57a9116a20d62f8bbd6e83b9f2644fb2f535090c014ebb83",
+    "source_state_hash": "4726805ea5c0015349a5de63e800414118ce784242769af51835e2758083bdf3"
+  },
+  "phase_evidence_sha256": {
+    "P0": {
+      "audit/frozen_identity.json": "f2b7bfa5f3a335e7567ff3c14c86e708d0b122bfdf064743d644c40adf92adb5",
+      "audit/source_lineage.json": "58dcad2bd2921c3ed98191d05e86c62cf07ba9caceb651dfb3d080e4cd61b3b7",
+      "admission/start_87z9c4y_/local_start.json": "15172df61b1d2ee819b2ac7b2241367629314bcf052f2922efa66300dd072d6f",
+      "audit/原写入函数只读摘录.txt": "48c6a0656e7fa34ecfcfd6c720c29a15574e6a6bbc6f11029779b3a24e914928"
+    },
+    "P1": {
+      "local_safe_domain/local_safe_domain.json": "f74e0867e6d0ad361720bace44c0785f261049466709bd323049e90afc2386a6",
+      "local_safe_domain/local_safe_domain_cells.csv": "4a07d4761fab5549b2311a70b269fa056a40efa3ae810f78b1a6f3647a79b645",
+      "local_safe_domain/local_safe_domain_certificate.json": "104f4d400f88885ceb99e91e77b98d435bc68149f6eb2e60949ac8b96d549a09",
+      "local_safe_domain/all_native_pairs.csv": "db925f983438cbe935842614f55ad6fe7056e9f9444ad48b0a30e5b96be44690",
+      "local_safe_domain/local_collision_counterexamples.csv": "e2c15d52208e4397c2729551bccb3bfd0101528c3b34afcbf6e0b5e33626900d"
+    },
+    "P2": {
+      "reachable_sets/reachable_set_model.json": "3ecece2b7c1db74a058281b6c983a756783b98063d4a4f26fe6f93d0e3b696fd",
+      "reachable_sets/stop_reachable_set.csv": "d0d67684580e58a8b6861c8a72532ccd331ae946bfedf4e3efe99ee20e79429c",
+      "reachable_sets/stop_reachable_set_certificate.json": "3bf74640a93d9347d891bb092a081336750ce38067e4fa7075989bc98f56f011",
+      "reachable_sets/clearance_over_reachable_set.csv": "e003585416c7efa3bc485e8004902b443e3458450add14415e85494d87594993",
+      "reachable_sets/stop_margin_report.md": "120bf83a8f4b6e3420f5af6a037740c5f00ec6119c6d10ddd8ac28d52eb5f5bc",
+      "reachable_sets/native_error_budget_target.json": "83657f94f3993dcd2f2249fec46eefdb4d134e4269c867e15bb562d939cdd3e3"
+    },
+    "P3": {
+      "bench_trajectory/bench_path.npz": "0522144d17e17bde57a9116a20d62f8bbd6e83b9f2644fb2f535090c014ebb83",
+      "bench_trajectory/bench_path.csv": "77cc447b94a2b75e9cd6ff9ee3f74b9ca997bda5f528e2756b39fb13f27908a1",
+      "bench_trajectory/bench_path_manifest.json": "b6cb0ebe05590fea9425f5d0072525c19d9956acec2379c3187e9ecae7c43663",
+      "bench_trajectory/bench_path_clearance_certificate.json": "30b9ca4e657aa33630ceadaa9c308fb4f41e6b6c2e9f89aff22b6af6effbdc9a"
+    },
+    "P4_P5": {
+      "controller_integration/preflight_index.json": "ab0786276226498c4123b93889c072e7e55ec960c574ef919175306554bb0d49",
+      "controller_integration/native_port.py": "772ea66a588f0eb711590a0579322c779a0d62b5fac72ad876b2bb61936f252a",
+      "controller_integration/boundary.py": "34ac77b021d298f57cc42eddf506ca5440fa0bcac4d69c645c3dfc821713a654",
+      "measurement/native_sample.py": "c62a49681c9b3bcc8ff73520f9b7407cce19f5b0a1ddd849fcccea1f1ac1a879",
+      "controller_integration/static_uy14kcao/result.json": "c66bdd461b39a5a85957169b4d5224564c96ae2fc012979060648a1a991e917f"
+    },
+    "P6": {
+      "tests/legacy_replay/result.json": "619d275038f902a295252a16de40e8b9f2acca700d205b99c273aa7c99f91dad",
+      "tests/current_local_cases/summary.json": "38fe07648860d97752b37706df3fbd663f6aa863ebec81002fbbce9f46ceb357",
+      "tests/current_local_cases/cases.csv": "d422afb59cceebb5ff06b3ccca5fb4d072b28409ca27e17f5960a8a33831c41b",
+      "tests/hold_protocol.json": "eaa7d7116e6d4c98212e41de0d1c4e3519fe8846034eea8a0f9106d82b322fa4",
+      "tests/step0_capability.json": "828d3f2a7af96d67b24973a7d785f062cd66b22510d9b57f6c12c96b98e1605e"
+    },
+    "P7": {
+      "admission/first_integration.json": "ccfa63e015e22ef7673d40e73bc4965214a4e2396324fd1827d3f68559345ec9",
+      "admission/首次积分准入矩阵.csv": "44755537f389dc37938807e00e9dca6032ad3fdcb7abdd7b380dcd7cb6e917ca",
+      "admission/native_denial.json": "6fbd6603e675193c699784aa2e9b691bbe4a0f4235d4b7bcaa0ba5b76db31236",
+      "admission/试验预算与停机条件.json": "908b0faea0865c5f6040453d26b4f7f86ef7dd3328dd4c0d310dfbc0988c7e18",
+      "admission/watchdog_software_receipt.json": "4f066f0b6886a583cb1bff72cbf8d94e0af1077151d06f3cbfd78e72492132b1"
+    },
+    "PHASE_C": {
+      "dynamic_trials/未启动回执.json": "6bbf457ee195403e36dc51b4e852020106768cb8933d6205b56ec41a8d59bd92"
+    },
+    "thesis": {
+      "thesis_summary/第一阶段论文进度.md": "f148dc3229045061e4cd17b38357642d4099be2a66e2f8e7df4faf3703cca32b",
+      "thesis_summary/历史静止参考来源.json": "2381cef9e2fcb89069e3cd913ffb0e74768ad5f72d96cdcdda08ca6c7b5823ea",
+      "figures/figure_manifest.json": "ca9e50ec6a24f1d1d2ca806681d20ed6bee3deae8f4b42e89ecaaa5e8bde9d5f",
+      "audit/final_readback.json": "2aa69b48a3af833b52cf36322b2763fa117711f0d68c301820ed9de155bfbdf9"
+    },
+    "reports": {
+      "reports/P1_局部八轴连续几何核验.md": "061bd2281a68425f0dc84ee48841cef4115fdea220981e98d83bcf42b0c4185e",
+      "reports/P2_原生停止可达集与误差预算.md": "6cab1b49e827e16c7fa8916206230bd7b41e5abde5a90bc1599096776a8547e3",
+      "reports/P3_局部八路轨迹与适用范围.md": "0494aaea2ff6851acf2308edcfdcdf8f604c5d842b2608babfa192a5c7866ea4",
+      "reports/P4-P5_独占写端、时钟与全对测量.md": "c78df9556f39b25c6ca275bb4720e1dd5a07316812d06899d38e70819976ceb5",
+      "reports/P6_旧新回归与首次积分边界.md": "66c94806d6d5ddccc9d0003185be583ccfa6bf4e391ecca741e8c99b7a7ba587",
+      "reports/SIM-VT-ROBUST-06A_总报告.md": "0b7f3e68ab63dffa40d6f63670abd782e438eaca152a8c82409142daa6654fcf",
+      "reports/复现与交接.md": "95103de7f65565123c44f65bd99783ed908ccce099fd7c32851b68416f41d71a"
+    }
+  },
+  "decision": "BLOCKED",
+  "new_robot_motion": "NONE",
+  "formal_M0_M6": "HOLD",
+  "integrity": "SHA256SUMS across non-handoff contents, each ZIP contains its own PACKAGE_SHA256SUMS."
+}

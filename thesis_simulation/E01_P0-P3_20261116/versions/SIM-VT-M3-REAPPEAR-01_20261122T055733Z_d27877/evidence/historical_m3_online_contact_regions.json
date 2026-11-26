@@ -1,0 +1,352 @@
+{
+  "schema": "carton_finite_pad_contact_regions_v1",
+  "scope": "simulation-derived finite CAD pads used solely for contact guarding",
+  "model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+  "source_snapshot_sha256": "ebfd21f0bb9df641f6f8080820014ed422e071406f9585381ac15d101138290f",
+  "source_step": 228,
+  "source_time_s": 0.45600000000000035,
+  "geometry_sources": {
+    "finite_pad_correspondence": {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-B-VT-01-JAW-GEOM_20261119T070250Z_a1ac89/pad_subpatch_correspondence.json",
+      "sha256": "a9b058957a897b5f4fa5264b2f079524d21a062a8bdf12f96752f5a313b7faf9"
+    },
+    "engine_contact_bounds": {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/tools/mujoco_digital_twin_server.py",
+      "sha256": "47b5cccd1ee6620f2bee1aad6137e49d601998eb3b1742bab7c3ac67cc8dc24d"
+    },
+    "inherited_support_envelope": {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508/evidence/geometry_envelope.json",
+      "sha256": "3c44847a94d9c0c82692d1f331afa914eb8b2dcc107e24d6808cf1a8e8526125"
+    }
+  },
+  "allowed_phases": [
+    "finite_closure",
+    "post_stop_observe"
+  ],
+  "geom_identity": {
+    "target_obb": 21,
+    "carton_work_support_geom": 23,
+    "fixed_base_mount_geom": 24
+  },
+  "pads": {
+    "left": {
+      "body_name": "Link7",
+      "body_id": 7,
+      "geom_id": 18,
+      "geom_name": null,
+      "joint_name": "left_finger",
+      "stl_sha256": "ff006151147d25c431d868fc6a0f46b96275690d30526d13c741ffe51ac6fcea",
+      "compiled_patch_triangles": 24,
+      "plane_z_body_m": -0.0005000000237487257,
+      "ordered_polygon_body_m": [
+        [
+          -0.02110328525,
+          0.05751862004,
+          -0.00050000002
+        ],
+        [
+          -0.02092385851,
+          0.05805565044,
+          -0.00050000002
+        ],
+        [
+          -0.02062818408,
+          0.05853853002,
+          -0.00050000002
+        ],
+        [
+          -0.02023143321,
+          0.05894249305,
+          -0.00050000002
+        ],
+        [
+          -0.01975395344,
+          0.05924681202,
+          -0.00050000002
+        ],
+        [
+          -0.01922024041,
+          0.05943588167,
+          -0.00050000002
+        ],
+        [
+          -0.01865767129,
+          0.05950000137,
+          -0.00050000002
+        ],
+        [
+          -0.00499999989,
+          0.05950000137,
+          -0.00050000002
+        ],
+        [
+          -0.00499999989,
+          0.0549999997,
+          -0.00050000002
+        ],
+        [
+          0.00499999989,
+          0.0549999997,
+          -0.00050000002
+        ],
+        [
+          0.00499999989,
+          0.05950000137,
+          -0.00050000002
+        ],
+        [
+          0.01865767129,
+          0.05950000137,
+          -0.00050000002
+        ],
+        [
+          0.01922024041,
+          0.05943588167,
+          -0.00050000002
+        ],
+        [
+          0.01975395344,
+          0.05924681202,
+          -0.00050000002
+        ],
+        [
+          0.02023143321,
+          0.05894249305,
+          -0.00050000002
+        ],
+        [
+          0.02062818408,
+          0.05853853002,
+          -0.00050000002
+        ],
+        [
+          0.02092385851,
+          0.05805565044,
+          -0.00050000002
+        ],
+        [
+          0.02110328712,
+          0.05751862004,
+          -0.00050000002
+        ],
+        [
+          0.02115726657,
+          0.05695498735,
+          -0.00050000002
+        ],
+        [
+          0.02108302712,
+          0.0563936606,
+          -0.00050000002
+        ],
+        [
+          0.00754173473,
+          0.00222848961,
+          -0.00050000002
+        ],
+        [
+          0.00532792509,
+          0.00049999956,
+          -0.00050000002
+        ],
+        [
+          -0.00532792462,
+          0.00049999956,
+          -0.00050000002
+        ],
+        [
+          -0.00754173426,
+          0.00222848961,
+          -0.00050000002
+        ],
+        [
+          -0.02108302712,
+          0.0563936606,
+          -0.00050000002
+        ],
+        [
+          -0.02115726471,
+          0.05695498735,
+          -0.00050000002
+        ]
+      ],
+      "outward_normal_body": [
+        0.0,
+        0.0,
+        -1.0
+      ]
+    },
+    "right": {
+      "body_name": "Link8",
+      "body_id": 8,
+      "geom_id": 20,
+      "geom_name": null,
+      "joint_name": "right_finger",
+      "stl_sha256": "fd49b1a4c9ecf39854d0de1ee3645239aae2427cca6ce7a24b195bf041c6098e",
+      "compiled_patch_triangles": 24,
+      "plane_z_body_m": -0.0005000000237487257,
+      "ordered_polygon_body_m": [
+        [
+          -0.02110328712,
+          -0.05751862004,
+          -0.00050000002
+        ],
+        [
+          -0.02092385851,
+          -0.05805565044,
+          -0.00050000002
+        ],
+        [
+          -0.02062818408,
+          -0.05853853002,
+          -0.00050000002
+        ],
+        [
+          -0.02023143321,
+          -0.05894249305,
+          -0.00050000002
+        ],
+        [
+          -0.01975395344,
+          -0.05924681202,
+          -0.00050000002
+        ],
+        [
+          -0.01922024041,
+          -0.05943588167,
+          -0.00050000002
+        ],
+        [
+          -0.01865767129,
+          -0.05950000137,
+          -0.00050000002
+        ],
+        [
+          -0.00499999989,
+          -0.05950000137,
+          -0.00050000002
+        ],
+        [
+          -0.00499999989,
+          -0.0549999997,
+          -0.00050000002
+        ],
+        [
+          0.00499999989,
+          -0.0549999997,
+          -0.00050000002
+        ],
+        [
+          0.00499999989,
+          -0.05950000137,
+          -0.00050000002
+        ],
+        [
+          0.01865767129,
+          -0.05950000137,
+          -0.00050000002
+        ],
+        [
+          0.01922024041,
+          -0.05943588167,
+          -0.00050000002
+        ],
+        [
+          0.01975395344,
+          -0.05924681202,
+          -0.00050000002
+        ],
+        [
+          0.02023143321,
+          -0.05894249305,
+          -0.00050000002
+        ],
+        [
+          0.02062818408,
+          -0.05853853002,
+          -0.00050000002
+        ],
+        [
+          0.02092385851,
+          -0.05805565044,
+          -0.00050000002
+        ],
+        [
+          0.02110328525,
+          -0.05751862004,
+          -0.00050000002
+        ],
+        [
+          0.02115726471,
+          -0.05695498735,
+          -0.00050000002
+        ],
+        [
+          0.02108302712,
+          -0.0563936606,
+          -0.00050000002
+        ],
+        [
+          0.00754173426,
+          -0.00222848961,
+          -0.00050000002
+        ],
+        [
+          0.00532792462,
+          -0.00049999956,
+          -0.00050000002
+        ],
+        [
+          -0.00532792509,
+          -0.00049999956,
+          -0.00050000002
+        ],
+        [
+          -0.00754173473,
+          -0.00222848961,
+          -0.00050000002
+        ],
+        [
+          -0.02108302712,
+          -0.0563936606,
+          -0.00050000002
+        ],
+        [
+          -0.02115726657,
+          -0.05695498735,
+          -0.00050000002
+        ]
+      ],
+      "outward_normal_body": [
+        0.0,
+        0.0,
+        -1.0
+      ]
+    }
+  },
+  "bounds": {
+    "max_normal_deviation_deg": 30.0,
+    "max_contact_depth_m": 0.001,
+    "max_normal_force_per_side_n": 5.0,
+    "max_witness_plane_error_m": 5e-05,
+    "point_xy_numeric_tolerance_m": 1e-10,
+    "compiled_vertex_match_tolerance_m": 1e-07,
+    "max_closure_horizontal_target_drift_m": 0.002
+  },
+  "bounds_basis": {
+    "max_normal_deviation_deg": "original MAX_OPPOSED_CONTACT_NORMAL_ANGLE_DEG, applied to each local outward pad normal",
+    "max_contact_depth_m": "frozen compiled solimp[2] shared by link7/link8 and target; stop at initial impedance span",
+    "max_normal_force_per_side_n": "conservative per-side solved normal force cap equal to the unchanged 5 N model actuator effort limit",
+    "max_witness_plane_error_m": "simulation witness-assignment precision; based on nearby zero-step static contact residuals; deliberately fail closed on a nearer but unverified side witness; no polygon dilation",
+    "point_xy_numeric_tolerance_m": "arithmetic-only allowance for archived vertex coordinates, under two last stored polygon digits",
+    "compiled_vertex_match_tolerance_m": "frozen rounded-coordinate agreement bound in independent JAW-GEOM study",
+    "max_closure_horizontal_target_drift_m": "original MAX_SINGLE_FINGER_OBJECT_MOTION_M, applied to planar and full COM displacement after arrival"
+  },
+  "lateral_and_vertical_conditions": "retain exact compiled support checks from Capture, no active lift, original motion collision callback processes all contacts except finite pad matches in the two specified phases",
+  "geom_contact_position_convention": "finger witness = world contact midpoint - signed distance * (normal pointing finger to target) / 2, then transform to finger body frame",
+  "force_observed_convention": "normal_force_n > 0 and distance_m <= 0 and active solver EFC; no use of true side or force by estimator before sensor conversion",
+  "electronic_skin_physical_map": null,
+  "gripper_gap_scope": "signed joint coordinates and CAD full-mesh projected separation are distinct; no physical net gap mapping",
+  "mj_steps": 0,
+  "hardware_connected": false
+}

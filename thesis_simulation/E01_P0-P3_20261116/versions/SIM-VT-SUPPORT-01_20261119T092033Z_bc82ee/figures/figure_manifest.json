@@ -1,0 +1,30 @@
+{
+  "artifacts": {
+    "SIM-VT-SUPPORT-01_evidence.png": "c92f5f4cdad426353f5c7b1f554c64042c4e6e4b0870ce2da5c7d2941a2c7a74",
+    "SIM-VT-SUPPORT-01_evidence.pdf": "ef13d4b555e6bec575bd21a4a9e2a9dcefeadf91670d78d3dc7754b0581e9195",
+    "support_evidence_measurements.csv": "ea1e9769ae229446a55864672952a55f6f7d76ccfde99379ce9d4c9d2dbaf78b"
+  },
+  "sources": [
+    {
+      "path": "plans/contact_detail_replay/contact_coordinates.json",
+      "sha256": "1e6be159cebd00b1e9a393c07387f1f19cafcee3b260b1b6ec4a2d12d520354e"
+    },
+    {
+      "path": "plans/original_native_replay/exact_replay.json",
+      "sha256": "13b831a3344469b12019225a4f26c6ef6d8f9a8d99ab530e70b254ca32d0241d"
+    },
+    {
+      "path": "plans/original_native_replay/plane_sensitivity.json",
+      "sha256": "0b0421082b08d05cd5c0546790b19a3c67c2c6d1c2049f2bd964c1253a361b85"
+    }
+  ],
+  "geometry_source": {
+    "path": "results/support_geometry.json",
+    "sha256": "02e7b26afd53642bf964862d9d10aa9c7130fd8bc4c18b571e7860e4a211cb5a"
+  },
+  "script": {
+    "path": "source/plot_support_evidence.py",
+    "sha256": "2934ed3a3e2174fee0fb9e35c03298c01537ecf99daf4e82b49b9b9837018224"
+  },
+  "scope": "source-bound stationary collision evidence; no permit and no MuJoCo integration"
+}

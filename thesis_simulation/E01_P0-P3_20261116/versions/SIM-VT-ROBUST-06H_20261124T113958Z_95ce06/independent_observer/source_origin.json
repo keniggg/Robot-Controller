@@ -1,0 +1,6 @@
+{
+  "source": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06G_20261124T103641Z_0bd430/post_step_audit/check.py",
+  "source_sha256": "0411746a94ef59f7321c0cb3e6fcd130bc47fa94d1fd285b699420051add5a3b",
+  "extraction": "unchanged prefix before def verify_log",
+  "snapshot_sha256": "394351b1e86adba4e86a284958fffce3a27ec0b4361acf27e4bf91f2c3b02b86"
+}

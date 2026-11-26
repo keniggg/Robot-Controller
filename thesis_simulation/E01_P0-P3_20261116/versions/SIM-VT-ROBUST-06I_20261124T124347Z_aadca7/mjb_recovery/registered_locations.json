@@ -1,0 +1,111 @@
+{
+  "focused_groups": [
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06-PREP_20261124T033231Z_7b6315",
+      "files": 153,
+      "members": 253,
+      "directory_present": true,
+      "canonical_or_alias_containers": 2
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06A_20261124T040129Z_2b6c20",
+      "files": 272,
+      "members": 426,
+      "directory_present": true,
+      "canonical_or_alias_containers": 7
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06B_20261124T045009Z_1f3921",
+      "files": 155,
+      "members": 260,
+      "directory_present": true,
+      "canonical_or_alias_containers": 7
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06C_20261124T051440Z_5bc589",
+      "files": 219,
+      "members": 410,
+      "directory_present": true,
+      "canonical_or_alias_containers": 36
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06D_20261124T054956Z_b5ca3c",
+      "files": 241,
+      "members": 482,
+      "directory_present": true,
+      "canonical_or_alias_containers": 36
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06E_20261124T065303Z_32d678",
+      "files": 727,
+      "members": 1167,
+      "directory_present": true,
+      "canonical_or_alias_containers": 67
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06F_20261124T085611Z_3fe88f",
+      "files": 920,
+      "members": 1120,
+      "directory_present": true,
+      "canonical_or_alias_containers": 74
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06G_20261124T103641Z_0bd430",
+      "files": 1509,
+      "members": 1698,
+      "directory_present": true,
+      "canonical_or_alias_containers": 10
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06H_20261124T113958Z_95ce06",
+      "files": 3455,
+      "members": 3672,
+      "directory_present": true,
+      "canonical_or_alias_containers": 16
+    }
+  ],
+  "registered_model_and_runtime_locations": [
+    {
+      "role": "06-PREP工作台和资源",
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06-PREP_20261124T033231Z_7b6315/models/stop_bench",
+      "exists": true,
+      "scope": "resumed/ and repaired/"
+    },
+    {
+      "role": "06-PREP登记的母模型",
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877/models/frozen_scene",
+      "exists": true,
+      "scope": "resumed/ and repaired/"
+    },
+    {
+      "role": "06A内存序列化和回执",
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06A_20261124T040129Z_2b6c20/controller_integration",
+      "exists": true,
+      "scope": "resumed/ and repaired/"
+    },
+    {
+      "role": "06H冻结输入",
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06H_20261124T113958Z_95ce06/inputs",
+      "exists": true,
+      "scope": "resumed/ and repaired/"
+    },
+    {
+      "role": "06H原生发布",
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06H_20261124T113958Z_95ce06/release_candidate/native",
+      "exists": true,
+      "scope": "resumed/ and repaired/"
+    },
+    {
+      "role": "06H冻结运行库",
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco",
+      "exists": true,
+      "scope": "resumed/ and repaired/"
+    },
+    {
+      "role": "项目外对应运行时",
+      "path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3",
+      "exists": true,
+      "scope": "registered_runtime/"
+    }
+  ]
+}

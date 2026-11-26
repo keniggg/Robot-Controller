@@ -1,0 +1,89 @@
+{
+  "matched_actual_current_static_states": 7,
+  "matched_physical_source_groups": 1,
+  "tested_pairs_per_state": 6,
+  "pair_comparisons": 42,
+  "max_abs_mesh_minus_native_um": 3.126388037344441e-10,
+  "old_physics_sign_patterns": {
+    "--": 16165,
+    "-0": 0,
+    "-+": 0,
+    "0-": 0,
+    "00": 0,
+    "0+": 0,
+    "+-": 63,
+    "+0": 0,
+    "++": 6607
+  },
+  "old_physics_left_right_pearson": 0.9999993484830462,
+  "old_physics_mode_stats_um": [
+    {
+      "coordinate": "left",
+      "n": 22835,
+      "minimum_um": -1.8016591458447362,
+      "maximum_um": 0.4917028634983389,
+      "median_um": -0.678868998234966,
+      "p95_abs_um": 1.7876524910486609,
+      "largest_abs_um": 1.8016591458447362,
+      "worst_local_step": 14401,
+      "worst_source_step": 14529,
+      "worst_simulation_s": 29.057999999994774
+    },
+    {
+      "coordinate": "right",
+      "n": 22835,
+      "minimum_um": -1.8026958187589148,
+      "maximum_um": 0.48218731384108704,
+      "median_um": -0.684010262229362,
+      "p95_abs_um": 1.7887390475080505,
+      "largest_abs_um": 1.8026958187589148,
+      "worst_local_step": 14397,
+      "worst_source_step": 14525,
+      "worst_simulation_s": 29.049999999994778
+    },
+    {
+      "coordinate": "common_coordinate",
+      "n": 22835,
+      "minimum_um": -1.8021773135999675,
+      "maximum_um": 0.486945088669713,
+      "median_um": -0.6814408415080353,
+      "p95_abs_um": 1.7881956567000061,
+      "largest_abs_um": 1.8021773135999675,
+      "worst_local_step": 14399,
+      "worst_source_step": 14527,
+      "worst_simulation_s": 29.053999999994776
+    },
+    {
+      "coordinate": "differential_coordinate",
+      "n": 22835,
+      "minimum_um": -0.004792113209722837,
+      "maximum_um": -0.00042484141378473783,
+      "median_um": -0.00257058597845361,
+      "p95_abs_um": 0.004790314543819119,
+      "largest_abs_um": 0.004792113209722837,
+      "worst_local_step": 397,
+      "worst_source_step": 525,
+      "worst_simulation_s": 1.0500000000000007
+    }
+  ],
+  "boundaries": "signed coordinates in prismatic joints; common and differential describe those archived offsets only; N/S static queries known to this reader: 7; no added queries",
+  "sha256": {
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-04A_20261123T070016Z_173aff/source_fcl/isolated/source_actual_receipt.json": "d6e095d3d1eb6bc36a5fdd55e0b79d7e0fbac5e9c44a5e8d0930805b83e5c847",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-04A_20261123T070016Z_173aff/source_fcl/isolated/source_actual_pairs.csv": "a6905094ae3cb1941700fd009c772bd751d93e9afd4c34fedc70f9e058c839c7",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-04A_20261123T070016Z_173aff/source_fcl/isolated/A_N_receipt.json": "222f2e0ab7a95cda795ae9f3b15fbcde82c9cf28b890b784af79bc008dbb7dc1",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-04A_20261123T070016Z_173aff/source_fcl/isolated/A_N_pairs.csv": "f57d01530bbf0c51d5489e6d54587ed317926200fb13c6b93d323b537d25fca4",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-04A_20261123T070016Z_173aff/source_fcl/isolated/A_S_receipt.json": "6057b0552605a66ab2be533e4ac2f8004df3af55e4795425a7d0fe5ae7326d0b",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-04A_20261123T070016Z_173aff/source_fcl/isolated/A_S_pairs.csv": "f69c52a1fa07c78e2257654191c6d6096a3e2d41ff93ecc95a0a8de3f39f6d42",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-04A_20261123T070016Z_173aff/source_fcl/isolated/W_N_receipt.json": "36b755c38648fbe94b2eee17402b0169b96bb0e45ae94e23f410d7edf099acf7",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-04A_20261123T070016Z_173aff/source_fcl/isolated/W_N_pairs.csv": "3366c752f670747f276db1dbb81085bafebf35138f0af55d1f616d5c8bb2b436",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-04A_20261123T070016Z_173aff/source_fcl/isolated/W_S_receipt.json": "c912223258d61f59a685f39471df6b48ce38f0e1ab1042a9db4444cbfa4170e6",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-04A_20261123T070016Z_173aff/source_fcl/isolated/W_S_pairs.csv": "3835fe8d9b0cf43688890ada527747087f75709fc264d5bbceac44cd87f63799",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-04A_20261123T070016Z_173aff/source_fcl/isolated/B_N_receipt.json": "6e2345de0e4933ab3da34807ded09effcee245ad76b4771eb1470a02639653eb",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-04A_20261123T070016Z_173aff/source_fcl/isolated/B_N_pairs.csv": "6d21e60d4008a23d8d277d589f5f8955719945f22cd4420728b8f98c7604aa52",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-04A_20261123T070016Z_173aff/source_fcl/isolated/B_S_receipt.json": "4ae6e6b9213a53c279b9612b783b84a7e04b40256457fb08e1c6c6ef42753bd8",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-04A_20261123T070016Z_173aff/source_fcl/isolated/B_S_pairs.csv": "188d3885b10e4476efff21c91fc5932d7f8d071a5e533227971208327f6f46d1",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/raw/physics/formal_001/physics_trace.jsonl": "e96b3ba08ceb81408eb5e60ee60017b6730355559ddb9aa0d4d8ac742c574baa"
+  },
+  "this_script_native_queries": 0,
+  "this_script_physics_calls": 0
+}

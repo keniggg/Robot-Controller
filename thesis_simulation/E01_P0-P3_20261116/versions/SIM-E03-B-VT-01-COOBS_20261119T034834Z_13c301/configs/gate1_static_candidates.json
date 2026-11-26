@@ -1,0 +1,15 @@
+{
+  "scope": "Conditional zero-step render of neighboring simulated right-contact wrist poses from a different originally guarded E02-B source",
+  "trial": "right_02",
+  "candidate_frames": [
+    {"frame_id": 73, "step": 2281, "time_s": 4.562, "role": "candidate"},
+    {"frame_id": 74, "step": 2300, "time_s": 4.600, "role": "existing_scheduled_negative_control"},
+    {"frame_id": 75, "step": 2334, "time_s": 4.668, "role": "candidate"}
+  ],
+  "selection_rule": "Alternate pure closing source (no release/regrasp); highest visible-pixel support at first right contact across native non-view no-lift carton trials, with its next two native adjacent image samples in the same continuous right contact. No inference was made by this branch when selecting.",
+  "model_path": "models/SIM_E02_B/carton_proxy/model.xml",
+  "expected_model_sha256": "e2821dfa90f275170b9acef6eb8cd2cf41e436f9d12b4a1df5171b83af205dc0",
+  "appearance": "original native appearance for right_02, no changes to scene, camera, support, texture or lights",
+  "run_new_episode": false,
+  "max_mj_step_calls": 0
+}

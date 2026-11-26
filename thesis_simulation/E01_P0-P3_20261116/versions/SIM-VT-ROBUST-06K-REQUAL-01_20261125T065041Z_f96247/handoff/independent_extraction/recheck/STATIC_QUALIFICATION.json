@@ -1,0 +1,56 @@
+{
+  "status": "PASS",
+  "model_sha256": "d552981ff54d2c32d0db776b0d26658778e6f424652b55d996681e5da097f645",
+  "state_sha256": "7a811f8a113bdc2e48ffb45d4c5c3efb1f4433ec09d5525347c81436190971ed",
+  "actual_slots": 108,
+  "main_time_s": 0,
+  "restoration_exact": true,
+  "sibling_changed_slots": [
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24
+  ],
+  "coupled_constraints": 1,
+  "equilibrium_accel_inf": 6.213755172398503e-13,
+  "all136": 136,
+  "classes": {
+    "archived_SRDF_disable_collisions": 29,
+    "must_check": 85,
+    "fixed_base_to_its_mount": 1,
+    "stationary_environment_pair": 21
+  },
+  "fcl_pairs": 85,
+  "collisions": 0,
+  "minimum_m": 0.10490000077442663,
+  "closest_pair": [
+    "Link1",
+    "fixed_base_mount_geom"
+  ],
+  "same_binary64_as_06F": 85,
+  "total_compared_fields": 248,
+  "actual_only_fields": 230,
+  "mismatched_fields": [],
+  "real_counts": {
+    "mj_loadModel": 1,
+    "mj_loadModelBuffer": 1,
+    "mj_makeData": 2,
+    "mj_makeRawData": 2,
+    "mj_setState": 1,
+    "mj_getState": 4,
+    "mj_copyData": 1,
+    "mj_forward": 1,
+    "mj_forwardSkip": 1,
+    "mj_fwdPosition": 1,
+    "mj_kinematics": 2,
+    "mj_fullM": 1,
+    "fcl_collide": 85,
+    "fcl_distance": 85,
+    "mj_deleteData": 2,
+    "mj_deleteModel": 1
+  }
+}

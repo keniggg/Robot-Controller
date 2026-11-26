@@ -1,0 +1,31 @@
+--- CARTON-BIND/a_physics_run.py
++++ FIXTURE-02/a_physics_run.py
+@@ -173,8 +173,11 @@
+         help='explicit derived sensor contrast within observation task study; requires --sensor-fault')
+     from . import research_carton_scene
+     research_carton_scene.add_arguments(parser)
++    from . import research_fixed_fixture
++    research_fixed_fixture.add_arguments(parser)
+     args=parser.parse_args()
+     research_carton_scene.validate_scope(args)
++    fixture_reference=research_fixed_fixture.plan_ref(args)
+     from .closure_finger_tracking import validate_scope as validate_closure_finger_tracking
+     finger_tracking_policy=validate_closure_finger_tracking(args)
+     from .closure_endpoint_handoff import validate_scope as validate_closure_endpoint_handoff
+@@ -396,6 +399,7 @@
+         observation_sensor_stress=args.observation_sensor_stress,
+         world_object=reference(args.world_object) if args.world_object else None,
+         **research_carton_scene.plan_refs(args),
++        **fixture_reference,
+         nominal_camera_registration=reference(args.nominal_camera_registration) if args.nominal_camera_registration else None,
+         measured_camera_configuration=reference(args.measured_camera_configuration) if args.measured_camera_configuration else None,
+         private_initial_scene=reference(args.initial_scene) if args.initial_scene else None,
+@@ -495,6 +499,8 @@
+     if args.research_carton_scene:
+         command+=['--research-carton-scene',str(args.research_carton_scene),
+                   '--research-carton-admission',str(args.research_carton_admission)]
++    if args.research_fixed_fixture_contract:
++        command+=['--research-fixed-fixture-contract',str(args.research_fixed_fixture_contract)]
+     if args.initial_checkpoint:command+=['--initial-checkpoint',str(args.initial_checkpoint)]
+     if args.production_graph_config:command+=['--production-graph-config',str(args.production_graph_config)]
+     if args.gpu_inference_channel:command+=['--gpu-inference-channel',str(args.gpu_inference_channel)]

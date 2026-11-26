@@ -1,0 +1,71 @@
+{
+  "scenario": "N1",
+  "source_sha256": "ebfd21f0bb9df641f6f8080820014ed422e071406f9585381ac15d101138290f",
+  "model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+  "source_step": 228,
+  "source_time_s": 0.45600000000000035,
+  "physics_steps": 0,
+  "control_writes": 0,
+  "frozen_stimulus_sha256": "8916136f2e3df05353e1b93724faad78cb6b409f9d643bff9365c50cd4faac82",
+  "geometry_protocol_sha256": "2ea13396e00edfb51afda0c2f18a528396e187c1f0f7d32943daec6231a184ce",
+  "selected_goal_rad": [
+    -1.8607186864904408,
+    0.3344446628442415,
+    -0.11992654101238266,
+    -0.010729787277758125,
+    -0.292989932631185,
+    -0.006155182969231294
+  ],
+  "selected_delta_rad": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.08,
+    0.0
+  ],
+  "selection_did_not_use_inference": true,
+  "native_binary_sha256": "bae3dffaf58710f327dbd8eaf08c30824e85f166c53b6103328c6b3c31bfd3dc",
+  "reference_reveal_marker_method": "nominal static FK; no detector, tracking or Q1 used",
+  "return_begin_source_step": null,
+  "planned_boundary_hold_begin_source_step": null,
+  "nominal_first_full_reveal_source_step": null,
+  "delivery_gap_source_step_start": 861,
+  "delivery_gap_source_step_end_exclusive": 1361,
+  "delivery_gap_marker_source_step": 1111,
+  "delivery_gap_steps": 500,
+  "detector_delivery_gap_branch": "assumed_detector_delivery_gap",
+  "interval": "left-inclusive, right-exclusive; discard covered detector results; no backfill",
+  "reference_sha256": "541fa8e3c26bf79b20332886ebe3319da03f6cdef6e66984866894c67e38a50b",
+  "planned_steps": 1817,
+  "phase_intervals": {
+    "initial_observe": {
+      "start_step": 0,
+      "end_exclusive_step": 100,
+      "scaled_duration_s": 0.2
+    },
+    "bridge": {
+      "start_step": 100,
+      "end_exclusive_step": 350,
+      "unscaled_duration_s": 0.5,
+      "scaled_duration_s": 0.5,
+      "time_scale": 1.0
+    },
+    "outbound": {
+      "start_step": 350,
+      "end_exclusive_step": 1417,
+      "unscaled_duration_s": 2.133333333,
+      "scaled_duration_s": 2.134,
+      "time_scale": 1.000312500156299
+    },
+    "terminal_hold": {
+      "start_step": 1417,
+      "end_exclusive_step": 1817,
+      "scaled_duration_s": 0.8
+    }
+  },
+  "planned_travel_cap_m": 0.015,
+  "terminal_hold_s": 0.8,
+  "retimed_duration_s": 3.634,
+  "used_for_online_vision": false
+}

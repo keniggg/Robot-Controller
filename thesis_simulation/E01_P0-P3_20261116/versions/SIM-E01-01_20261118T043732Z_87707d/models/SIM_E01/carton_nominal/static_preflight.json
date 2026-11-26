@@ -1,0 +1,55 @@
+{
+  "static_forward_checks": 236,
+  "forbidden_contacts": [],
+  "finger_target_preclose_overlaps": [],
+  "initial_center_projection_xy_px": [
+    338.3352134911292,
+    509.17648859518755
+  ],
+  "initial_center_optical_z_m": 0.13616308644112188,
+  "initial_center_distance_m": 0.16269015433438896,
+  "initial_center_in_image": false,
+  "initial_nominal_box_proj_bounds_xyxy_px": [
+    293.57759003121714,
+    386.23402499480676,
+    385.83443655688967,
+    647.2788686897459
+  ],
+  "initial_projected_extent_may_intersect_image": true,
+  "initial_cropping_requires_pixel_render_confirmation": true,
+  "verified_group3_skin_id": 0,
+  "fingers_body_separation_m_at_command_50_20_0_mm": [
+    0.05099999999955,
+    0.020999999999819996,
+    0.0010000000000000265
+  ],
+  "fingers_opening_definition": "q_right-q_left (opening command gauge; mesh gap differs)",
+  "gripper_joint_ranges": [
+    [
+      -0.05,
+      0.0
+    ],
+    [
+      0.0,
+      0.05
+    ]
+  ],
+  "gripper_ctrl_ranges": [
+    [
+      -0.025,
+      0.0
+    ],
+    [
+      0.0,
+      0.025
+    ]
+  ],
+  "reference_exact_wrist_A": true,
+  "calibrated_real_handeye_claimed": false,
+  "mj_step_calls": 0,
+  "passed": true,
+  "model_physics_controls_unchanged_from_first_freeze": true,
+  "prior_static_checker_failure": "initial center below image; center gate too strict for target footprint",
+  "cause_and_correction": "Use 8-corner nominal box footprint intersection as static guard; measured mask/crop checked with independent render",
+  "physics_config_sha256": "0d8d3768da66ec639590944e7bb7deb0d145dab432273ab91fb1722bf01dea53"
+}

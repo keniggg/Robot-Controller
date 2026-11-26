@@ -1,0 +1,311 @@
+{
+  "version": "SIM-VT-SETTLE-02_20261119T154958Z_412fbb",
+  "figures": [
+    {
+      "id": "SETTLE-02_parent_motion_components",
+      "title": "Historical vertical/planar displacement and support region",
+      "scope": "archived SETTLE-01 physical run, no new samples",
+      "trial_source_group": "SIM-VT-SETTLE-01_pre_admission_carton_01",
+      "source": [
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-SETTLE-01_20261119T104528Z_adc61f/settling/preparation/trajectory.jsonl",
+          "sha256": "2f21c544b8d15fb5560dcdbc779e9333e8d4bce100a3e1b7fa8313b76e1b6d7f"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-SETTLE-01_20261119T104528Z_adc61f/settling/preparation/settling_result.json",
+          "sha256": "11c4d488312a03dccc6e4c35a8df81467dab47ecdfd4f997b957b89fcb4f4f0f"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-SETTLE-01_20261119T104528Z_adc61f/configs/settling_policy.json",
+          "sha256": "565863c5b7c2a6d087a7e75c59f9ed442cc4382813805840e9b18b3e3872bf2a"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-SETTLE-01_20261119T104528Z_adc61f/settling/preparation/scene/model.xml",
+          "sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-SETTLE-01_20261119T104528Z_adc61f/settling/preparation/support_pair_before_integration.json",
+          "sha256": "19d70d1de1b790e0fbbab7e5f83c9a8f53edd76789a184ffc7998551a7bd994d"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-SETTLE-01_20261119T104528Z_adc61f/settling/preparation/research_carton_initial.json",
+          "sha256": "12ee1ca6dc9880d5d4d0eef9b1c344ff73c187ca1dd2aaa70775614ce9b8f301"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-SETTLE-01_20261119T104528Z_adc61f/source/worktree/simulation_validation/research_carton_settling.py",
+          "sha256": "67b4fbbe1d6fb6eb6b875f9a0a162cce60fa41e1b3600b6a415ed0cbe2e48a2b"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-SETTLE-01_20261119T104528Z_adc61f/audit/decision_log.jsonl",
+          "sha256": "19389ba7abae4e039a8337d19e38464ea953ba6179c008a5327cad047961d27a"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "figures/thesis_png/SETTLE-02_parent_motion_components.png",
+          "sha256": "be7b7110b4b3725f0e2bf4da7c41aca94f9401895c549b4d72338f21b4848b6a"
+        },
+        {
+          "path": "figures/thesis_pdf/SETTLE-02_parent_motion_components.pdf",
+          "sha256": "1ffc9645698bf61be1aec864219ba958ee9e4eab248ce8a9f1f1a4edeeadafd4"
+        }
+      ],
+      "numerical_source": [
+        {
+          "path": "figures/numerical_sources/SETTLE-02_parent_motion.csv",
+          "sha256": "6aa20bc3a1566fa8884603bfe4a7a540404157348f79541d55de7e0bd9d8c4ee"
+        },
+        {
+          "path": "figures/numerical_sources/SETTLE-02_parent_support_points.csv",
+          "sha256": "15974a3771db61eba316a807478041d60142a2941544ff1c4515324185d06374"
+        }
+      ],
+      "generator": {
+        "path": "source/audit_parent_17steps.py",
+        "sha256": "0c6ffde2e45796859a8317ebd399b112230aabb03d610d38b421a5d22f8c0fff"
+      },
+      "number": 1,
+      "rebuild": "python3 -B source/audit_parent_17steps.py --parent /home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-SETTLE-01_20261119T104528Z_adc61f --output SCRATCH"
+    },
+    {
+      "id": "SETTLE-02_parent_contact_transient",
+      "title": "Historical linear speed, upward force, and distinct depth measures",
+      "scope": "archived SETTLE-01 physical run, no new samples",
+      "trial_source_group": "SIM-VT-SETTLE-01_pre_admission_carton_01",
+      "source": [
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-SETTLE-01_20261119T104528Z_adc61f/settling/preparation/trajectory.jsonl",
+          "sha256": "2f21c544b8d15fb5560dcdbc779e9333e8d4bce100a3e1b7fa8313b76e1b6d7f"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-SETTLE-01_20261119T104528Z_adc61f/settling/preparation/settling_result.json",
+          "sha256": "11c4d488312a03dccc6e4c35a8df81467dab47ecdfd4f997b957b89fcb4f4f0f"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-SETTLE-01_20261119T104528Z_adc61f/configs/settling_policy.json",
+          "sha256": "565863c5b7c2a6d087a7e75c59f9ed442cc4382813805840e9b18b3e3872bf2a"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-SETTLE-01_20261119T104528Z_adc61f/settling/preparation/scene/model.xml",
+          "sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-SETTLE-01_20261119T104528Z_adc61f/settling/preparation/support_pair_before_integration.json",
+          "sha256": "19d70d1de1b790e0fbbab7e5f83c9a8f53edd76789a184ffc7998551a7bd994d"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-SETTLE-01_20261119T104528Z_adc61f/settling/preparation/research_carton_initial.json",
+          "sha256": "12ee1ca6dc9880d5d4d0eef9b1c344ff73c187ca1dd2aaa70775614ce9b8f301"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-SETTLE-01_20261119T104528Z_adc61f/source/worktree/simulation_validation/research_carton_settling.py",
+          "sha256": "67b4fbbe1d6fb6eb6b875f9a0a162cce60fa41e1b3600b6a415ed0cbe2e48a2b"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-SETTLE-01_20261119T104528Z_adc61f/audit/decision_log.jsonl",
+          "sha256": "19389ba7abae4e039a8337d19e38464ea953ba6179c008a5327cad047961d27a"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "figures/thesis_png/SETTLE-02_parent_contact_transient.png",
+          "sha256": "59becc78ae41713ef4eb790d92df8c9ed70cad83d26801b1312c9181909cdee6"
+        },
+        {
+          "path": "figures/thesis_pdf/SETTLE-02_parent_contact_transient.pdf",
+          "sha256": "3b7ff56e05dd86743bb25e4032b50834810634262bca9c01ff75fb35725a6e85"
+        }
+      ],
+      "numerical_source": [
+        {
+          "path": "figures/numerical_sources/SETTLE-02_parent_motion.csv",
+          "sha256": "6aa20bc3a1566fa8884603bfe4a7a540404157348f79541d55de7e0bd9d8c4ee"
+        }
+      ],
+      "generator": {
+        "path": "source/audit_parent_17steps.py",
+        "sha256": "0c6ffde2e45796859a8317ebd399b112230aabb03d610d38b421a5d22f8c0fff"
+      },
+      "number": 2,
+      "rebuild": "python3 -B source/audit_parent_17steps.py --parent /home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-SETTLE-01_20261119T104528Z_adc61f --output SCRATCH"
+    },
+    {
+      "id": "SETTLE-02_parent_guard_timeline",
+      "title": "Historical activity, speed, qualification, and original stop",
+      "scope": "archived SETTLE-01 physical run, no new samples",
+      "trial_source_group": "SIM-VT-SETTLE-01_pre_admission_carton_01",
+      "source": [
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-SETTLE-01_20261119T104528Z_adc61f/settling/preparation/trajectory.jsonl",
+          "sha256": "2f21c544b8d15fb5560dcdbc779e9333e8d4bce100a3e1b7fa8313b76e1b6d7f"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-SETTLE-01_20261119T104528Z_adc61f/settling/preparation/settling_result.json",
+          "sha256": "11c4d488312a03dccc6e4c35a8df81467dab47ecdfd4f997b957b89fcb4f4f0f"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-SETTLE-01_20261119T104528Z_adc61f/configs/settling_policy.json",
+          "sha256": "565863c5b7c2a6d087a7e75c59f9ed442cc4382813805840e9b18b3e3872bf2a"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-SETTLE-01_20261119T104528Z_adc61f/settling/preparation/scene/model.xml",
+          "sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-SETTLE-01_20261119T104528Z_adc61f/settling/preparation/support_pair_before_integration.json",
+          "sha256": "19d70d1de1b790e0fbbab7e5f83c9a8f53edd76789a184ffc7998551a7bd994d"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-SETTLE-01_20261119T104528Z_adc61f/settling/preparation/research_carton_initial.json",
+          "sha256": "12ee1ca6dc9880d5d4d0eef9b1c344ff73c187ca1dd2aaa70775614ce9b8f301"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-SETTLE-01_20261119T104528Z_adc61f/source/worktree/simulation_validation/research_carton_settling.py",
+          "sha256": "67b4fbbe1d6fb6eb6b875f9a0a162cce60fa41e1b3600b6a415ed0cbe2e48a2b"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-SETTLE-01_20261119T104528Z_adc61f/audit/decision_log.jsonl",
+          "sha256": "19389ba7abae4e039a8337d19e38464ea953ba6179c008a5327cad047961d27a"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "figures/thesis_png/SETTLE-02_parent_guard_timeline.png",
+          "sha256": "a1fa781359c0205770239e29d3cbde1bb05b996e7aef483b0fe4ff1bfdcac988"
+        },
+        {
+          "path": "figures/thesis_pdf/SETTLE-02_parent_guard_timeline.pdf",
+          "sha256": "b5fa51355c17387902584e708f3765a0b128617b82a8a26b39bd062fc3c89861"
+        }
+      ],
+      "numerical_source": [
+        {
+          "path": "figures/numerical_sources/SETTLE-02_parent_motion.csv",
+          "sha256": "6aa20bc3a1566fa8884603bfe4a7a540404157348f79541d55de7e0bd9d8c4ee"
+        }
+      ],
+      "generator": {
+        "path": "source/audit_parent_17steps.py",
+        "sha256": "0c6ffde2e45796859a8317ebd399b112230aabb03d610d38b421a5d22f8c0fff"
+      },
+      "number": 3,
+      "rebuild": "python3 -B source/audit_parent_17steps.py --parent /home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-SETTLE-01_20261119T104528Z_adc61f --output SCRATCH"
+    },
+    {
+      "id": "SETTLE-02_execution_comparison",
+      "title": "Archived physical steps vs recorded absence of new execution",
+      "scope": "new execution audit; no new physics",
+      "trial_source_group": "SETTLE-02 no new trial",
+      "source": [
+        {
+          "path": "audit/SETTLE-02_parent_trace_verification.json",
+          "sha256": "a42d11d6b34c4f969feb63f02298e8427d23ba5c48e5d99da88f22d9954ffcba"
+        },
+        {
+          "path": "figures/numerical_sources/SETTLE-02_parent_motion.csv",
+          "sha256": "6aa20bc3a1566fa8884603bfe4a7a540404157348f79541d55de7e0bd9d8c4ee"
+        },
+        {
+          "path": "runs/execution_receipt.json",
+          "sha256": "423f6653f296a0660c263ee62fec722fbb5e9add7cedfe4bc9479a01badd9011"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-SETTLE-01_20261119T104528Z_adc61f/settling/preparation/trajectory.jsonl",
+          "sha256": "2f21c544b8d15fb5560dcdbc779e9333e8d4bce100a3e1b7fa8313b76e1b6d7f"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-SETTLE-01_20261119T104528Z_adc61f/settling/preparation/settling_result.json",
+          "sha256": "11c4d488312a03dccc6e4c35a8df81467dab47ecdfd4f997b957b89fcb4f4f0f"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-SETTLE-01_20261119T104528Z_adc61f/configs/settling_policy.json",
+          "sha256": "565863c5b7c2a6d087a7e75c59f9ed442cc4382813805840e9b18b3e3872bf2a"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-SETTLE-01_20261119T104528Z_adc61f/settling/preparation/scene/model.xml",
+          "sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-SETTLE-01_20261119T104528Z_adc61f/settling/preparation/support_pair_before_integration.json",
+          "sha256": "19d70d1de1b790e0fbbab7e5f83c9a8f53edd76789a184ffc7998551a7bd994d"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-SETTLE-01_20261119T104528Z_adc61f/settling/preparation/research_carton_initial.json",
+          "sha256": "12ee1ca6dc9880d5d4d0eef9b1c344ff73c187ca1dd2aaa70775614ce9b8f301"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-SETTLE-01_20261119T104528Z_adc61f/source/worktree/simulation_validation/research_carton_settling.py",
+          "sha256": "67b4fbbe1d6fb6eb6b875f9a0a162cce60fa41e1b3600b6a415ed0cbe2e48a2b"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-SETTLE-01_20261119T104528Z_adc61f/audit/decision_log.jsonl",
+          "sha256": "19389ba7abae4e039a8337d19e38464ea953ba6179c008a5327cad047961d27a"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "figures/thesis_png/SETTLE-02_execution_comparison.png",
+          "sha256": "59326a8733a6351c726db3a7793588198019974c86645bf119129483211639e4"
+        },
+        {
+          "path": "figures/thesis_pdf/SETTLE-02_execution_comparison.pdf",
+          "sha256": "9675c045347981bc85d2f129fd14fd207b315d9c5b5bbb8ee3098a3e477726ed"
+        }
+      ],
+      "numerical_source": [
+        {
+          "path": "figures/numerical_sources/SETTLE-02_execution_comparison.csv",
+          "sha256": "78901ca216d0c8305e3940d1e1d97bb5a1ef0dfec974a901ea810690e60256a1"
+        },
+        {
+          "path": "figures/numerical_sources/SETTLE-02_parent_motion.csv",
+          "sha256": "6aa20bc3a1566fa8884603bfe4a7a540404157348f79541d55de7e0bd9d8c4ee"
+        }
+      ],
+      "generator": {
+        "path": "source/plot_execution_scope.py",
+        "sha256": "363da4a37af3fdab6ae25e795917ed2f452b1c356f16e6576d7e0ae180293ddc"
+      },
+      "number": 4,
+      "rebuild": "python3 -B source/plot_execution_scope.py --root . --output SCRATCH"
+    },
+    {
+      "id": "SETTLE-02_admission_chain",
+      "title": "Restoration, original guards and new native FCL: stages not executed",
+      "scope": "new execution audit; no new physics",
+      "trial_source_group": "SETTLE-02 no new trial",
+      "source": [
+        {
+          "path": "evaluation/acceptance.json",
+          "sha256": "e937a2312e845e6110ccf1fe9988115cde7ffdffbb6260e308c35586c9520293"
+        },
+        {
+          "path": "runs/execution_receipt.json",
+          "sha256": "423f6653f296a0660c263ee62fec722fbb5e9add7cedfe4bc9479a01badd9011"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "figures/thesis_png/SETTLE-02_admission_chain.png",
+          "sha256": "b41e42ae3f4553840cb49215bb26118fc0dfec58e325b1042570f0c3d3a4184d"
+        },
+        {
+          "path": "figures/thesis_pdf/SETTLE-02_admission_chain.pdf",
+          "sha256": "e51f330d35a40fe1d4b22f0e8e3f1f5ba9b02da0ee37d2b15ad0d1962b61486b"
+        }
+      ],
+      "numerical_source": [
+        {
+          "path": "figures/numerical_sources/SETTLE-02_admission_chain.csv",
+          "sha256": "a9ed9d6ccb440ed957ff78d22949d7df885607042b060ea31c6611e42ab7daa8"
+        }
+      ],
+      "generator": {
+        "path": "source/plot_execution_scope.py",
+        "sha256": "363da4a37af3fdab6ae25e795917ed2f452b1c356f16e6576d7e0ae180293ddc"
+      },
+      "number": 5,
+      "rebuild": "python3 -B source/plot_execution_scope.py --root . --output SCRATCH"
+    }
+  ]
+}

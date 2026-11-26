@@ -1,0 +1,11 @@
+{
+  "file": "Windows_手动交接_SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508.zip",
+  "bytes": 787841772,
+  "sha256": "ad0483708a7840978bd86a5f0c91a1dabdb49a9a89e9ba2f377d5d987a430ff2",
+  "verified_member_count_including_manifest": 9705,
+  "verified_payload_files": 9704,
+  "manifest_file": "文件清单.csv",
+  "manifest_sha256": "6126e553a8302cd0149eb25bee2fe63adcfb37854f25e86b90388edec308d413",
+  "payload_bytes": 4065918932,
+  "source_readback_verified": true
+}

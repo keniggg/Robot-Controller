@@ -1,0 +1,27 @@
+{
+  "bytes": 67004005,
+  "sha256": "d552981ff54d2c32d0db776b0d26658778e6f424652b55d996681e5da097f645",
+  "independent_readback_sha256": "d552981ff54d2c32d0db776b0d26658778e6f424652b55d996681e5da097f645",
+  "MJB_closed_fsync": true,
+  "new_rebuild_only": true,
+  "historical_expected_sha256": "d552981ff54d2c32d0db776b0d26658778e6f424652b55d996681e5da097f645",
+  "model": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-REQUAL-01_20261125T065041Z_f96247/model/new_stop_bench.mjb",
+  "isolated_compiler_sha256": "966d1a13d25cb9e8e6c7a5ddc5330d5eeb9a943b777f353b4fda42b19f60c4df",
+  "source_recipe_sha256": "d28436891d0ddc58f9aacde6da8480ae21de3d621396bfc4f017a732bd11ca32",
+  "sdk_sha256": "78f5455cbcbc2b4c1452f09a096aaa1d79893d63bbeb0bad93f610ddde19d264",
+  "source_mapping": {
+    "model.xml": "c2e4f6d7c16eb34306a412a0b2a035a842cf6f5157fb15730e1181d07724007c",
+    "assets/base_link.STL": "32310d1b2a556da303235b6bb322cac9854ab942554993df50bc81dfc6e3751f",
+    "assets/Link1.STL": "00ebc589d18069853db01988083deddad2f8f4544df2c4cd10d5fc56da403cc8",
+    "assets/Link2.STL": "52720425532822c71f0c71c4372f3a198e21095b4238f2dac3cc75a4013ec740",
+    "assets/Link3.STL": "ac7a05ab3b75e8f244a28d0ca886338e45acd30e992f5489ae033573f590b62f",
+    "assets/Link4.STL": "d71631f2276387d6f096388edaabf2cf6b6ad081f78768ab72ad02cd31b33d07",
+    "assets/Link5.STL": "d96dc8d494f05feac03b1f22f749f951542dd521b1c8a3234646a2c1035f9f2c",
+    "assets/Link6.STL": "4a27d9c31bce70799bda15268007741ef18b0f929aa3d5e810f90edc51e940ac",
+    "assets/Grasp_base_measured_camera.STL": "07e4d4e1438f859511e38f6978e03347dda50ef204312dd1e5cfb4220f8036e7",
+    "assets/Link7.STL": "ff006151147d25c431d868fc6a0f46b96275690d30526d13c741ffe51ac6fcea",
+    "assets/Link8.STL": "fd49b1a4c9ecf39854d0de1ee3645239aae2427cca6ce7a24b195bf041c6098e"
+  },
+  "real_build_receipt": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-REQUAL-01_20261125T065041Z_f96247/build/compile_20261125T065749201227Z/receipt.json",
+  "build_wall_ms": 716.879607
+}

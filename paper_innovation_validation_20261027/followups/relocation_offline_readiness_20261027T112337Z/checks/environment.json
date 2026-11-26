@@ -1,0 +1,21 @@
+{
+  "python": "3.8.10 (default, Mar 18 2025, 20:04:55) \n[GCC 9.4.0]",
+  "executable": "/usr/bin/python3",
+  "prefix": "/usr",
+  "kernel": {
+    "sysname": "Linux",
+    "nodename": "ubuntu",
+    "release": "5.15.0-139-generic",
+    "version": "#149~20.04.1-Ubuntu SMP Wed Apr 16 08:29:56 UTC 2025",
+    "machine": "x86_64"
+  },
+  "uid": 1000,
+  "distributions": {
+    "numpy": "1.17.4",
+    "opencv-python": "distribution_metadata_not_available; no install attempted",
+    "opencv-contrib-python": "distribution_metadata_not_available; no install attempted"
+  },
+  "source_and_run_root": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z",
+  "imports_in_workers": "isolated -I -B with per-worker temp/cache mapping",
+  "no_dependency_install_or_download": true
+}

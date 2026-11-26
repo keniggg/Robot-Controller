@@ -1,0 +1,100 @@
+{
+  "scope": "FILE_BYTES_ONLY",
+  "final_elf": {
+    "native_zero": {
+      "path": "inputs/06H/zero_budget_build/native_zero.so",
+      "bytes": 185216,
+      "sha256": "b57f897231db08679ae3a5c7a4dd58ae159b6660defdce6deccd417ce5f53a62",
+      "direct_dynamic_needs": [
+        "libmujoco.so.3.2.3",
+        "libfcl.so.0.6",
+        "libcrypto.so.1.1",
+        "libjson-c.so.4",
+        "libdl.so.2",
+        "libstdc++.so.6",
+        "libm.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6"
+      ],
+      "loadModel_import": true,
+      "loadXML_import": false,
+      "step_import": false,
+      "step_plt_call_sites": [],
+      "artifacts": [
+        "final_elf_preflight/native_zero_dynsym.txt",
+        "final_elf_preflight/native_zero_reloc.txt",
+        "final_elf_preflight/native_zero_dynamic.txt"
+      ]
+    },
+    "native_one": {
+      "path": "inputs/06H/one_shot_build/native_one.so",
+      "bytes": 206704,
+      "sha256": "ffb5fbafa44aaa2e7140a22721111b72fbea19a29076bb1ef3e7a3100be838fc",
+      "direct_dynamic_needs": [
+        "libmujoco.so.3.2.3",
+        "libfcl.so.0.6",
+        "libcrypto.so.1.1",
+        "libjson-c.so.4",
+        "libdl.so.2",
+        "libstdc++.so.6",
+        "libm.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6"
+      ],
+      "loadModel_import": true,
+      "loadXML_import": false,
+      "step_import": true,
+      "step_plt_call_sites": [
+        "fefe:\te8 7d 6e ff ff       \tcallq  6d80 <mj_step@plt>"
+      ],
+      "artifacts": [
+        "final_elf_preflight/native_one_dynsym.txt",
+        "final_elf_preflight/native_one_reloc.txt",
+        "final_elf_preflight/native_one_dynamic.txt"
+      ]
+    }
+  },
+  "signed_manifest": "inputs/06H/release_candidate/RELEASE_CANDIDATE_MANIFEST.json",
+  "inputs_hashes": {
+    "inputs/06H/inputs/initial.bin": "7a811f8a113bdc2e48ffb45d4c5c3efb1f4433ec09d5525347c81436190971ed",
+    "inputs/06H/inputs/freeze.json": "5848e7b02202d76f9d3acd95696a55d009919b4c9067abcab8f8a631e8d90833",
+    "inputs/06H/atomic_preflight/one_shot_static/state108.csv": "b40f18f02b8d30c48a60988c5d844154e7c0db5ced75183b457bdfd413faa01d",
+    "inputs/06H/atomic_preflight/one_shot_static/fcl85.csv": "c3db56623e570fb5f8fd948cfdb146bb316dd1087846d346117d21b36df2186c",
+    "inputs/06H/release_candidate/native/native.cpp": "94906902376e3407739b58143afec6b526be8a1364662c923eaaf7126e5b4554",
+    "inputs/06H/release_candidate/native/geometry.cpp": "11fd3f8f5ba89be01599b95ee7fd7b57ecbfe08d199a503625f48066194d3ef4"
+  },
+  "source_state_sha": "7a811f8a113bdc2e48ffb45d4c5c3efb1f4433ec09d5525347c81436190971ed",
+  "reference": [
+    -1.8258121106653962,
+    0.34373035099279525,
+    -0.10683752146212977,
+    -0.010746258104686001,
+    -0.3693631357105486,
+    -0.00611540748881013,
+    -0.02499,
+    0.02499
+  ],
+  "source_qpos": [
+    -1.8258121106653962,
+    0.3390097541227267,
+    -0.11351457830353745,
+    -0.010737865515199488,
+    -0.3712233506683252,
+    -0.006135923151542565,
+    -0.024989523904208225,
+    0.024990466630115338
+  ],
+  "source_slots": 108,
+  "pair_reference_count": 85,
+  "min_reference_pair": {
+    "index": 18,
+    "body_a": "Link1",
+    "body_b": "fixed_base_mount_geom",
+    "signed_reference_m": 0.10490000077442663,
+    "historical_xml_observation_m": 0.10490000077442663,
+    "final_zero_observation_m": null,
+    "final_one_observation_m": null
+  },
+  "expected_mjb": "d552981ff54d2c32d0db776b0d26658778e6f424652b55d996681e5da097f645",
+  "queue_and_owner_evidence": "source contract; no final worker observations in this static audit"
+}

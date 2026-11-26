@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "trial_id": "P3R_dynamic_20261117T162413Z_bc4c25bf_A_cylinder",
+  "run_id": "P3R_dynamic_20261117T162413Z_bc4c25bf",
+  "object": {
+    "object_id": "A_cylinder",
+    "primitive": "cylinder",
+    "dimensions_m": [
+      0.02,
+      0.02,
+      0.0125
+    ],
+    "reference": false
+  },
+  "seed": 17,
+  "scope": "true MuJoCo dynamics under historical actuator command replay, not production closed-loop grasp",
+  "model_derivation": {
+    "source_model_sha256": "2f7b9f6f3d5226adaa7f3b6eb83c9042592a870ecafd141da13bc647f7a808ea",
+    "derived_model_sha256": "e12f02aa4363600c22dc64007ca55311840a8814e8380ed34154c5ea1d854b31",
+    "geometry_source": "exact analytic synthetic primitive in MuJoCo; not measured carton CAD",
+    "model_precision": "simulation-analytic only; hardware geometry/material not validated",
+    "object": {
+      "object_id": "A_cylinder",
+      "primitive": "cylinder",
+      "dimensions_m": [
+        0.02,
+        0.02,
+        0.0125
+      ],
+      "reference": false
+    },
+    "reference_density_kg_m3": 208.33333333333334,
+    "vertical_extent_m": 0.0125,
+    "robot_physical_parameters_modified": false,
+    "solver_or_collision_parameters_modified": false,
+    "object_physics_modified": true,
+    "yolo_trained_category_claimed": false,
+    "preserved_physics_contract": {
+      "checked_fields": [
+        "body_mass",
+        "body_inertia",
+        "body_pos",
+        "body_quat",
+        "body_ipos",
+        "body_iquat",
+        "geom_type",
+        "geom_pos",
+        "geom_quat",
+        "geom_size",
+        "geom_friction",
+        "geom_solref",
+        "geom_solimp",
+        "geom_contype",
+        "geom_conaffinity",
+        "geom_rgba",
+        "jnt_range",
+        "jnt_axis",
+        "jnt_pos",
+        "jnt_stiffness",
+        "actuator_ctrlrange",
+        "actuator_forcerange",
+        "actuator_gainprm",
+        "actuator_biasprm",
+        "eq_data",
+        "exclude_signature",
+        "dof_damping",
+        "dof_armature",
+        "dof_frictionloss"
+      ],
+      "physics_options_unchanged": true
+    }
+  },
+  "camera": {
+    "width": 653,
+    "height": 489,
+    "fx": 395.7682800292969,
+    "fy": 395.6027526855469,
+    "cx": 324.9961242675781,
+    "cy": 250.833984375,
+    "depth_unit": "m",
+    "depth_dtype": "float32"
+  },
+  "camera_support": "ideal full pinhole output raster; not a claimed measured D405 support map",
+  "render_fps": 15.0,
+  "physics_dt_s": 0.002,
+  "source_initialization_time": 230.0000000003701,
+  "initial_state_restore_calls": 1,
+  "input_manifest": "inputs/dynamic_controls/input_manifest.json",
+  "actuator_input_sha256": "d5ab62d0bc5d38a0d41a3d8715f8e921a3da51f582b365658f3164b7ae6f5293",
+  "max_hold_extension_s": 1.0,
+  "hold_minimum_s": 0.5,
+  "force_presence_tolerance_n": 1e-06,
+  "force_presence_tolerance_source": "numerical positivity evaluation tolerance, not calibrated skin threshold",
+  "source_commit": "57e019f89b1f0e44a9aea496f4d03411aa001565",
+  "safety_policy": "unchanged physical solver/collision/actuator model; stop on numerical warnings/nonfinite/range violation or unexpected robot contact; record no-contact failure; no automatic tuning/retry"
+}

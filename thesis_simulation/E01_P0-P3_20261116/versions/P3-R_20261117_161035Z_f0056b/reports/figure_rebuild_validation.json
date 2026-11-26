@@ -1,0 +1,237 @@
+{
+  "status": "PASS",
+  "figure_count": 10,
+  "file_count": 20,
+  "source_figure_manifest_sha256": "c9b56556bd4c68d272366f8b3763565ec82caf48ff2a7cb586bc24b72ad6ccec",
+  "engine_sha256": "0d6f32a741f87b30b4ec9fcab06d2a7b58f2bc3c056a116b9d9a1388ac6369b6",
+  "validator_sha256": "c2be8ec7c8e981cb4e12a8b07deed0cd3f5b564f6c95f881c9cfcbbe247d0e72",
+  "comparisons": [
+    {
+      "canonical": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/figures/thesis_png/p3r_figure_01_platform.png",
+      "regenerated": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/results/figure_rebuild_validation_20261117T163611Z_3bdca135/regenerated/thesis_png/p3r_figure_01_platform.png",
+      "expected_sha256": "4ad4984a75d6723534dd8276d3102443eee0e3c6a1abda00bbfe245dbf202164",
+      "actual_sha256": "4ad4984a75d6723534dd8276d3102443eee0e3c6a1abda00bbfe245dbf202164",
+      "equal": true
+    },
+    {
+      "canonical": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/figures/thesis_pdf/p3r_figure_01_platform.pdf",
+      "regenerated": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/results/figure_rebuild_validation_20261117T163611Z_3bdca135/regenerated/thesis_pdf/p3r_figure_01_platform.pdf",
+      "expected_sha256": "82208c5dc3cb4722fc558ba36f016a024c9203f6e2d1661951eb65016a0ef31d",
+      "actual_sha256": "82208c5dc3cb4722fc558ba36f016a024c9203f6e2d1661951eb65016a0ef31d",
+      "equal": true
+    },
+    {
+      "canonical": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/figures/thesis_png/p3r_figure_02_observed_stages.png",
+      "regenerated": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/results/figure_rebuild_validation_20261117T163611Z_3bdca135/regenerated/thesis_png/p3r_figure_02_observed_stages.png",
+      "expected_sha256": "d14fd673f0c2f69df73124dc60642d984a23889a4357c5b5d075e759c0f08b90",
+      "actual_sha256": "d14fd673f0c2f69df73124dc60642d984a23889a4357c5b5d075e759c0f08b90",
+      "equal": true
+    },
+    {
+      "canonical": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/figures/thesis_pdf/p3r_figure_02_observed_stages.pdf",
+      "regenerated": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/results/figure_rebuild_validation_20261117T163611Z_3bdca135/regenerated/thesis_pdf/p3r_figure_02_observed_stages.pdf",
+      "expected_sha256": "0ef5495ec962e65a48f42f34b46e186dc0e6d7592cdd9c0ecbea2a1bc7cebac6",
+      "actual_sha256": "0ef5495ec962e65a48f42f34b46e186dc0e6d7592cdd9c0ecbea2a1bc7cebac6",
+      "equal": true
+    },
+    {
+      "canonical": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/figures/thesis_png/p3r_figure_03_dynamics_contact.png",
+      "regenerated": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/results/figure_rebuild_validation_20261117T163611Z_3bdca135/regenerated/thesis_png/p3r_figure_03_dynamics_contact.png",
+      "expected_sha256": "3a424cd552c3a5745fed972a71c8b95d49c4d47622648283c9cef2c4f2409143",
+      "actual_sha256": "3a424cd552c3a5745fed972a71c8b95d49c4d47622648283c9cef2c4f2409143",
+      "equal": true
+    },
+    {
+      "canonical": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/figures/thesis_pdf/p3r_figure_03_dynamics_contact.pdf",
+      "regenerated": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/results/figure_rebuild_validation_20261117T163611Z_3bdca135/regenerated/thesis_pdf/p3r_figure_03_dynamics_contact.pdf",
+      "expected_sha256": "5974265a3d5831cbdd5115aada9f5a6173dcd9e32122f268152967204da787f9",
+      "actual_sha256": "5974265a3d5831cbdd5115aada9f5a6173dcd9e32122f268152967204da787f9",
+      "equal": true
+    },
+    {
+      "canonical": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/figures/thesis_png/p3r_figure_04_visibility_fov.png",
+      "regenerated": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/results/figure_rebuild_validation_20261117T163611Z_3bdca135/regenerated/thesis_png/p3r_figure_04_visibility_fov.png",
+      "expected_sha256": "d0b80b3b1781f09814a60525b14e84fa2de2284b136f2218983f91dd14da714a",
+      "actual_sha256": "d0b80b3b1781f09814a60525b14e84fa2de2284b136f2218983f91dd14da714a",
+      "equal": true
+    },
+    {
+      "canonical": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/figures/thesis_pdf/p3r_figure_04_visibility_fov.pdf",
+      "regenerated": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/results/figure_rebuild_validation_20261117T163611Z_3bdca135/regenerated/thesis_pdf/p3r_figure_04_visibility_fov.pdf",
+      "expected_sha256": "66cb7bfcf74effbf75c0bea91a46b82d3189531f603803988988d963afd5d438",
+      "actual_sha256": "66cb7bfcf74effbf75c0bea91a46b82d3189531f603803988988d963afd5d438",
+      "equal": true
+    },
+    {
+      "canonical": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/figures/thesis_png/p3r_figure_05_depth_quality.png",
+      "regenerated": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/results/figure_rebuild_validation_20261117T163611Z_3bdca135/regenerated/thesis_png/p3r_figure_05_depth_quality.png",
+      "expected_sha256": "9debfbbe00ee4312f7ab09c811a03efbe04a614d0f7276c9a944d520174e9a21",
+      "actual_sha256": "9debfbbe00ee4312f7ab09c811a03efbe04a614d0f7276c9a944d520174e9a21",
+      "equal": true
+    },
+    {
+      "canonical": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/figures/thesis_pdf/p3r_figure_05_depth_quality.pdf",
+      "regenerated": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/results/figure_rebuild_validation_20261117T163611Z_3bdca135/regenerated/thesis_pdf/p3r_figure_05_depth_quality.pdf",
+      "expected_sha256": "182ecdddc731087c35c8804ef2b75c37a72b06e3f3cbd4502cb4515960569d2c",
+      "actual_sha256": "182ecdddc731087c35c8804ef2b75c37a72b06e3f3cbd4502cb4515960569d2c",
+      "equal": true
+    },
+    {
+      "canonical": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/figures/thesis_png/p3r_figure_06_predicted_masks.png",
+      "regenerated": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/results/figure_rebuild_validation_20261117T163611Z_3bdca135/regenerated/thesis_png/p3r_figure_06_predicted_masks.png",
+      "expected_sha256": "efe420a950f51c487e8ff36c4a43893abc49e4dd9cd93967983b8e05b205a7a0",
+      "actual_sha256": "efe420a950f51c487e8ff36c4a43893abc49e4dd9cd93967983b8e05b205a7a0",
+      "equal": true
+    },
+    {
+      "canonical": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/figures/thesis_pdf/p3r_figure_06_predicted_masks.pdf",
+      "regenerated": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/results/figure_rebuild_validation_20261117T163611Z_3bdca135/regenerated/thesis_pdf/p3r_figure_06_predicted_masks.pdf",
+      "expected_sha256": "3b7f28ea57454fabad78d398bf822ef3b5b6b11ce9f1278e9f4d959e25aab895",
+      "actual_sha256": "3b7f28ea57454fabad78d398bf822ef3b5b6b11ce9f1278e9f4d959e25aab895",
+      "equal": true
+    },
+    {
+      "canonical": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/figures/thesis_png/p3r_figure_07_segmentation_pose.png",
+      "regenerated": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/results/figure_rebuild_validation_20261117T163611Z_3bdca135/regenerated/thesis_png/p3r_figure_07_segmentation_pose.png",
+      "expected_sha256": "09f3a0870173b7694c9bdeddaec8e36b668ac0c5de66bb07e608b0670502d9ff",
+      "actual_sha256": "09f3a0870173b7694c9bdeddaec8e36b668ac0c5de66bb07e608b0670502d9ff",
+      "equal": true
+    },
+    {
+      "canonical": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/figures/thesis_pdf/p3r_figure_07_segmentation_pose.pdf",
+      "regenerated": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/results/figure_rebuild_validation_20261117T163611Z_3bdca135/regenerated/thesis_pdf/p3r_figure_07_segmentation_pose.pdf",
+      "expected_sha256": "10bed0fbe563f3e71eb2c7af06733e2d94481829a1ecbc9482a64dc407194185",
+      "actual_sha256": "10bed0fbe563f3e71eb2c7af06733e2d94481829a1ecbc9482a64dc407194185",
+      "equal": true
+    },
+    {
+      "canonical": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/figures/thesis_png/p3r_figure_08_age_loss.png",
+      "regenerated": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/results/figure_rebuild_validation_20261117T163611Z_3bdca135/regenerated/thesis_png/p3r_figure_08_age_loss.png",
+      "expected_sha256": "36d32e89d4383d8ecc5d4c3949c696e06e9122f1ceddc25065a94b565f67653d",
+      "actual_sha256": "36d32e89d4383d8ecc5d4c3949c696e06e9122f1ceddc25065a94b565f67653d",
+      "equal": true
+    },
+    {
+      "canonical": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/figures/thesis_pdf/p3r_figure_08_age_loss.pdf",
+      "regenerated": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/results/figure_rebuild_validation_20261117T163611Z_3bdca135/regenerated/thesis_pdf/p3r_figure_08_age_loss.pdf",
+      "expected_sha256": "27b020bdad545a5f1e683705221e8788abb6769c8e6fa7497da1686c3282f59d",
+      "actual_sha256": "27b020bdad545a5f1e683705221e8788abb6769c8e6fa7497da1686c3282f59d",
+      "equal": true
+    },
+    {
+      "canonical": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/figures/thesis_png/p3r_figure_09_degradation_scope.png",
+      "regenerated": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/results/figure_rebuild_validation_20261117T163611Z_3bdca135/regenerated/thesis_png/p3r_figure_09_degradation_scope.png",
+      "expected_sha256": "bf3819126b8d3c30d82bae58188650b34dcd8d5887de56647d59f8eb86f5d04d",
+      "actual_sha256": "bf3819126b8d3c30d82bae58188650b34dcd8d5887de56647d59f8eb86f5d04d",
+      "equal": true
+    },
+    {
+      "canonical": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/figures/thesis_pdf/p3r_figure_09_degradation_scope.pdf",
+      "regenerated": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/results/figure_rebuild_validation_20261117T163611Z_3bdca135/regenerated/thesis_pdf/p3r_figure_09_degradation_scope.pdf",
+      "expected_sha256": "76a6cf8673dbb56154e9fe8e0fa39a2670c5ac11972c916df20b6bb3fd141399",
+      "actual_sha256": "76a6cf8673dbb56154e9fe8e0fa39a2670c5ac11972c916df20b6bb3fd141399",
+      "equal": true
+    },
+    {
+      "canonical": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/figures/thesis_png/p3r_figure_10_phase_coverage.png",
+      "regenerated": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/results/figure_rebuild_validation_20261117T163611Z_3bdca135/regenerated/thesis_png/p3r_figure_10_phase_coverage.png",
+      "expected_sha256": "83e04c8ed05235c7325fbd030470c41e72be10c3f7feee89e968b6f57cd77e10",
+      "actual_sha256": "83e04c8ed05235c7325fbd030470c41e72be10c3f7feee89e968b6f57cd77e10",
+      "equal": true
+    },
+    {
+      "canonical": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/figures/thesis_pdf/p3r_figure_10_phase_coverage.pdf",
+      "regenerated": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/results/figure_rebuild_validation_20261117T163611Z_3bdca135/regenerated/thesis_pdf/p3r_figure_10_phase_coverage.pdf",
+      "expected_sha256": "f412aea3308d31bf0983359d7efaf1ef89dac0d03b3a4133c0cef6a21e1d7541",
+      "actual_sha256": "f412aea3308d31bf0983359d7efaf1ef89dac0d03b3a4133c0cef6a21e1d7541",
+      "equal": true
+    }
+  ],
+  "canonical_figures_and_manifest_unchanged": true,
+  "deleted_only_owned_derived_test_copies": [
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/results/figure_rebuild_validation_20261117T163611Z_3bdca135/owned_test_copies/png/p3r_figure_01_platform.png",
+      "sha256_before_delete": "4ad4984a75d6723534dd8276d3102443eee0e3c6a1abda00bbfe245dbf202164"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/results/figure_rebuild_validation_20261117T163611Z_3bdca135/owned_test_copies/pdf/p3r_figure_01_platform.pdf",
+      "sha256_before_delete": "82208c5dc3cb4722fc558ba36f016a024c9203f6e2d1661951eb65016a0ef31d"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/results/figure_rebuild_validation_20261117T163611Z_3bdca135/owned_test_copies/png/p3r_figure_02_observed_stages.png",
+      "sha256_before_delete": "d14fd673f0c2f69df73124dc60642d984a23889a4357c5b5d075e759c0f08b90"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/results/figure_rebuild_validation_20261117T163611Z_3bdca135/owned_test_copies/pdf/p3r_figure_02_observed_stages.pdf",
+      "sha256_before_delete": "0ef5495ec962e65a48f42f34b46e186dc0e6d7592cdd9c0ecbea2a1bc7cebac6"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/results/figure_rebuild_validation_20261117T163611Z_3bdca135/owned_test_copies/png/p3r_figure_03_dynamics_contact.png",
+      "sha256_before_delete": "3a424cd552c3a5745fed972a71c8b95d49c4d47622648283c9cef2c4f2409143"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/results/figure_rebuild_validation_20261117T163611Z_3bdca135/owned_test_copies/pdf/p3r_figure_03_dynamics_contact.pdf",
+      "sha256_before_delete": "5974265a3d5831cbdd5115aada9f5a6173dcd9e32122f268152967204da787f9"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/results/figure_rebuild_validation_20261117T163611Z_3bdca135/owned_test_copies/png/p3r_figure_04_visibility_fov.png",
+      "sha256_before_delete": "d0b80b3b1781f09814a60525b14e84fa2de2284b136f2218983f91dd14da714a"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/results/figure_rebuild_validation_20261117T163611Z_3bdca135/owned_test_copies/pdf/p3r_figure_04_visibility_fov.pdf",
+      "sha256_before_delete": "66cb7bfcf74effbf75c0bea91a46b82d3189531f603803988988d963afd5d438"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/results/figure_rebuild_validation_20261117T163611Z_3bdca135/owned_test_copies/png/p3r_figure_05_depth_quality.png",
+      "sha256_before_delete": "9debfbbe00ee4312f7ab09c811a03efbe04a614d0f7276c9a944d520174e9a21"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/results/figure_rebuild_validation_20261117T163611Z_3bdca135/owned_test_copies/pdf/p3r_figure_05_depth_quality.pdf",
+      "sha256_before_delete": "182ecdddc731087c35c8804ef2b75c37a72b06e3f3cbd4502cb4515960569d2c"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/results/figure_rebuild_validation_20261117T163611Z_3bdca135/owned_test_copies/png/p3r_figure_06_predicted_masks.png",
+      "sha256_before_delete": "efe420a950f51c487e8ff36c4a43893abc49e4dd9cd93967983b8e05b205a7a0"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/results/figure_rebuild_validation_20261117T163611Z_3bdca135/owned_test_copies/pdf/p3r_figure_06_predicted_masks.pdf",
+      "sha256_before_delete": "3b7f28ea57454fabad78d398bf822ef3b5b6b11ce9f1278e9f4d959e25aab895"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/results/figure_rebuild_validation_20261117T163611Z_3bdca135/owned_test_copies/png/p3r_figure_07_segmentation_pose.png",
+      "sha256_before_delete": "09f3a0870173b7694c9bdeddaec8e36b668ac0c5de66bb07e608b0670502d9ff"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/results/figure_rebuild_validation_20261117T163611Z_3bdca135/owned_test_copies/pdf/p3r_figure_07_segmentation_pose.pdf",
+      "sha256_before_delete": "10bed0fbe563f3e71eb2c7af06733e2d94481829a1ecbc9482a64dc407194185"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/results/figure_rebuild_validation_20261117T163611Z_3bdca135/owned_test_copies/png/p3r_figure_08_age_loss.png",
+      "sha256_before_delete": "36d32e89d4383d8ecc5d4c3949c696e06e9122f1ceddc25065a94b565f67653d"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/results/figure_rebuild_validation_20261117T163611Z_3bdca135/owned_test_copies/pdf/p3r_figure_08_age_loss.pdf",
+      "sha256_before_delete": "27b020bdad545a5f1e683705221e8788abb6769c8e6fa7497da1686c3282f59d"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/results/figure_rebuild_validation_20261117T163611Z_3bdca135/owned_test_copies/png/p3r_figure_09_degradation_scope.png",
+      "sha256_before_delete": "bf3819126b8d3c30d82bae58188650b34dcd8d5887de56647d59f8eb86f5d04d"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/results/figure_rebuild_validation_20261117T163611Z_3bdca135/owned_test_copies/pdf/p3r_figure_09_degradation_scope.pdf",
+      "sha256_before_delete": "76a6cf8673dbb56154e9fe8e0fa39a2670c5ac11972c916df20b6bb3fd141399"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/results/figure_rebuild_validation_20261117T163611Z_3bdca135/owned_test_copies/png/p3r_figure_10_phase_coverage.png",
+      "sha256_before_delete": "83e04c8ed05235c7325fbd030470c41e72be10c3f7feee89e968b6f57cd77e10"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/results/figure_rebuild_validation_20261117T163611Z_3bdca135/owned_test_copies/pdf/p3r_figure_10_phase_coverage.pdf",
+      "sha256_before_delete": "f412aea3308d31bf0983359d7efaf1ef89dac0d03b3a4133c0cef6a21e1d7541"
+    }
+  ],
+  "raw_data_deleted": false,
+  "old_parent_outputs_modified": false,
+  "wall_seconds": 13.256997365999268,
+  "scope": "New P3-R saved-data figure reconstruction; not physics or vision re-execution"
+}

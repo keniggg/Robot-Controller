@@ -1,0 +1,97 @@
+{
+  "status": "PASS_ARCHIVED_CERTIFICATE_BINDING_FIXED_FINGERS",
+  "path_sha256": "cd6873963546a6f20a8bc1ab1658e129e1de216ec6e506404a0891d24428c1fe",
+  "model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+  "scene_roster_count": 58,
+  "sha256sums_of_robust02": "fa39580e4772432b14d86cd5436f8d657322e246b1788e1d0faf12930a8d5683",
+  "source_measured_arm_error_sign": "q_actual - q_reference",
+  "observed_physical_groups": 1,
+  "empirical_rows": 22835,
+  "single_axes": 12,
+  "corners": 64,
+  "signed_box_lower_rad": [
+    -1.9435319131844153e-08,
+    -0.01295869586213183,
+    -0.011698929114996759,
+    1.2222916973211873e-06,
+    -0.0018034637687665,
+    -0.0048463585891169725
+  ],
+  "signed_box_upper_rad": [
+    0.00014973514796179366,
+    -0.003188084299889593,
+    -0.004460832355113797,
+    0.00034418303810716117,
+    0.00206482876964309,
+    -1.3316357714614202e-05
+  ],
+  "fixed_finger_pair_m": [
+    -0.025,
+    0.025
+  ],
+  "covers_general_finger_offsets": false,
+  "base_proof_queries_reexecuted": 0,
+  "signed_box_tree_nodes": 45695,
+  "checked_two_legs_space_time_partition": true,
+  "audit_mass_by_leg": [
+    1.0,
+    1.0
+  ],
+  "numerical_reserve_m": 1e-08,
+  "radius_m_per_rad": [
+    0.7714111439213568,
+    0.7285411147634474,
+    0.5037330469277934,
+    0.4051102701467678,
+    0.28236017849710754,
+    0.22492991643954768
+  ],
+  "leg_final_one_ms_additive_m": [
+    7.101642758445241e-05,
+    6.32467036600594e-05
+  ],
+  "leg_preliminary_one_ms_additive_m": [
+    8.039522753174693e-05,
+    6.32467036600594e-05
+  ],
+  "self_pair_halfstep_multiplier": 2,
+  "preliminary_complete_leaves": 55,
+  "preliminary_positive_unresolved": 0,
+  "precision_direct_leaves": 20964,
+  "precision_frontier_cells": 19200,
+  "optional_target_mm": 3.245505,
+  "optional_target_unmet_cells": 19200,
+  "positive_unresolved_cells": 0,
+  "per_cell_direct_lower_formula_max_abs_m": 0.0,
+  "per_cell_frontier_transfer_formula_max_abs_m": 4.336808689942018e-19,
+  "field_order": [
+    "world",
+    "self",
+    "Link7_table",
+    "Link7_carton",
+    "Link8_table",
+    "Link8_carton"
+  ],
+  "transfer_signed_box_lower_mm": [
+    2.7061693122033237,
+    128.294791875675,
+    4.874635713956583,
+    3.255355396588222,
+    2.7061693122033237,
+    3.2473448096464375
+  ],
+  "whole_signed_box_lower_mm": [
+    2.7061693122033237,
+    76.67224412724799,
+    4.874635713956583,
+    3.255355396588222,
+    2.7061693122033237,
+    3.2473448096464375
+  ],
+  "other_link_environment_lower_mm": 34.56195873108201,
+  "weakest_separate_bounds_mm": 1.272983113137273,
+  "new_fcl": 0,
+  "new_steps": 0,
+  "new_trajectory_created": false,
+  "scope": "archived continuously interpolated q6 plus frozen signed error box at fixed nominal slides; no transfer to arbitrary independent measured finger states, dynamics or current motion authorization"
+}

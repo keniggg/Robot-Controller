@@ -1,0 +1,60 @@
+{
+  "appearance": {
+    "adapter_sha256": "b9ca3e4fef767abf2ceb6eac76e5596a931d80fdd88d61eda7c6e7e3c7f83076",
+    "capture_init_model_worktop_rgba": [
+      0.6499999761581421,
+      0.6499999761581421,
+      0.6499999761581421,
+      0.3499999940395355
+    ],
+    "condition_id": "D",
+    "config_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-APPEARANCE-01_20261121T030414Z_133f92/configs/appearances/D.json",
+    "config_sha256": "149dc951c059921aec66a1fc1410a800fc3aefb7bdae0f325200902b2f9ebe25",
+    "geom_bodyid": 10,
+    "geom_group": 0,
+    "geom_matid": -1,
+    "model_worktop_rgba": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "physical_model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+    "renderer_sha256": "4ddd520cb54c097c882c2cacd463cafde7e2213b6068a9e098e28550172566f3",
+    "requested_rgba": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "scene_worktop_category": 2,
+    "scene_worktop_matid": -1,
+    "scene_worktop_rgba": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "scene_worktop_texid": null,
+    "scene_worktop_transparent": false,
+    "scope": "renderer_only",
+    "support_geom_id": 23,
+    "support_geom_name": "carton_work_support_geom",
+    "visual_model_source_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57"
+  },
+  "before_any_reference_or_step": true,
+  "ctrl_write_calls": 0,
+  "detection_status": "qualified_anchor",
+  "frame_id": 0,
+  "frame_uid": "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:0",
+  "launch_conditioned_on_fresh_seed": true,
+  "model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+  "pid": 3,
+  "real_mj_step_calls": 0,
+  "reference_values_conditioned_on_detector": false,
+  "run_id": "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical",
+  "source_snapshot_sha256": "ebfd21f0bb9df641f6f8080820014ed422e071406f9585381ac15d101138290f",
+  "source_step": 228,
+  "source_time_s": 0.45600000000000035,
+  "status": "PASS"
+}

@@ -1,0 +1,9 @@
+[
+  {
+    "stop_id": "static-stop",
+    "request_to_all_settled_sim_ns": null,
+    "request_to_all_settled_wall_ns": null,
+    "validity": "UNKNOWN_missing_event",
+    "wall_domain": "native owner receipt; use the separate async publication stamp when applicable"
+  }
+]

@@ -1,0 +1,36 @@
+{
+  "reference": [],
+  "source_actual_geometry_only": [],
+  "counterexample": [
+    {
+      "geom1": "base_link",
+      "geom2": "Grasp_base",
+      "signed_dist_m": -0.0273512192042236
+    },
+    {
+      "geom1": "base_link",
+      "geom2": "Link7",
+      "signed_dist_m": -0.03146947298597864
+    },
+    {
+      "geom1": "Link1",
+      "geom2": "Grasp_base",
+      "signed_dist_m": -0.05870591964120639
+    },
+    {
+      "geom1": "Link1",
+      "geom2": "Link7",
+      "signed_dist_m": -0.025633710889505033
+    },
+    {
+      "geom1": "Link1",
+      "geom2": "Link8",
+      "signed_dist_m": -0.004047951346896178
+    },
+    {
+      "geom1": "Link2",
+      "geom2": "Grasp_base",
+      "signed_dist_m": -0.04383283163412145
+    }
+  ]
+}

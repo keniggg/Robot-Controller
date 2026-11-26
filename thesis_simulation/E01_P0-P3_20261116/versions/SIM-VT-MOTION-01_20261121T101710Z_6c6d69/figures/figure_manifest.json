@@ -1,0 +1,171 @@
+{
+  "figure_count": 4,
+  "render_scope": "Simulation-derived / offline replay",
+  "path_base": "figures",
+  "script": {
+    "relative_to_versions_root": "SIM-VT-MOTION-01_20261121T101710Z_6c6d69/source/make_motion_figures.py",
+    "sha256": "304f046669fc220698356104b7c643ce3dab1b10595d89df8ca481022efdeda0"
+  },
+  "configuration": {
+    "relative_to_versions_root": "SIM-VT-MOTION-01_20261121T101710Z_6c6d69/configs/motion_figure_protocol.json",
+    "sha256": "8df13660111abac7e3240a161b6a344189cc44b23f0fd11368f1b218f3cc076b"
+  },
+  "environment": {
+    "python": "3.8.10",
+    "matplotlib": "3.7.5",
+    "numpy": "1.24.4"
+  },
+  "new_mujoco_steps": 0,
+  "new_rgbd_renders": 0,
+  "new_yolo_inference": 0,
+  "figures": [
+    {
+      "figure": "F01_anchor_to_contact_motion",
+      "description": "Anchor-to-contact IoU, coverage, correspondence support and cumulative motion",
+      "input_refs": [
+        {
+          "relative_to_versions_root": "SIM-VT-MOTION-01_20261121T101710Z_6c6d69/results/causal_replay_per_frame.csv",
+          "sha256": "5652a2639715d1b3189ee9772eae499cb3f624f808aebfca99cb58769d31670e"
+        },
+        {
+          "relative_to_versions_root": "SIM-VT-MOTION-01_20261121T101710Z_6c6d69/results/fixed_pool_motion_comparison.csv",
+          "sha256": "6555716003d25df1795aadf8a4d1e877bfec4bb2df5b7f150d49cd2eeb6ede3c"
+        },
+        {
+          "relative_to_versions_root": "SIM-VT-MOTION-01_20261121T101710Z_6c6d69/predictions/motion_baseline/CONTACT__nominal/motion_matches.jsonl",
+          "sha256": "f28319ffc8a4efa31bf2e121ffec20e3a3e5ad4a557150acdc61e913c09207f5"
+        },
+        {
+          "relative_to_versions_root": "SIM-VT-MOTION-01_20261121T101710Z_6c6d69/predictions/causal/CONTACT__nominal/motion_matches.jsonl",
+          "sha256": "a33d7c9768168376fcb7e494c97595aeaf9a7fc90568f8b62978691bdabf48ff"
+        }
+      ],
+      "artifacts": [
+        {
+          "path": "thesis_png/F01_anchor_to_contact_motion.png",
+          "sha256": "f55f93a0bd8acf53462e3ba33b0382919fac1b4c64ffd2dfa5acb3e0eb881da3",
+          "bytes": 283520
+        },
+        {
+          "path": "thesis_pdf/F01_anchor_to_contact_motion.pdf",
+          "sha256": "26360fd6f28f0ae52dbddd00de9e2890e28e211a715dd7c23414f55b1a6b0f08",
+          "bytes": 53404
+        },
+        {
+          "path": "source_data/F01_anchor_to_contact_motion.json",
+          "sha256": "47a7d9aedd521187d9bae2fcaf999e471231bc4f4581a02f133fb7d46bd0e2d2",
+          "bytes": 1949250
+        }
+      ]
+    },
+    {
+      "figure": "F02_fixed_pool_correspondences",
+      "description": "Archived image pairs, retained and removed points, and both original-model fits",
+      "input_refs": [
+        {
+          "relative_to_versions_root": "SIM-VT-MOTION-01_20261121T101710Z_6c6d69/results/causal_replay_per_frame.csv",
+          "sha256": "5652a2639715d1b3189ee9772eae499cb3f624f808aebfca99cb58769d31670e"
+        },
+        {
+          "relative_to_versions_root": "SIM-VT-MOTION-01_20261121T101710Z_6c6d69/results/context_veto_by_match.csv",
+          "sha256": "307ad62a70adcf58ad8476d389b19bd79c7e5d182ca1defdae726b9952873765"
+        },
+        {
+          "relative_to_versions_root": "SIM-VT-MOTION-01_20261121T101710Z_6c6d69/results/fixed_pool_motion_comparison.csv",
+          "sha256": "6555716003d25df1795aadf8a4d1e877bfec4bb2df5b7f150d49cd2eeb6ede3c"
+        }
+      ],
+      "artifacts": [
+        {
+          "path": "thesis_png/F02_fixed_pool_correspondences.png",
+          "sha256": "e56d5812973455c31af9b522ee9c934648176f4e0031c47725558b2d47a6cad0",
+          "bytes": 344774
+        },
+        {
+          "path": "thesis_pdf/F02_fixed_pool_correspondences.pdf",
+          "sha256": "f6d20f205f199c5dfaee9362d9108fbc06786d5d94301a7ca925175ba3b51257",
+          "bytes": 175672
+        },
+        {
+          "path": "source_data/F02_fixed_pool_correspondences.json",
+          "sha256": "f94f99db92ee29de4aba0d39ff782650b921380dbe7fa65b0371996815bbaba0",
+          "bytes": 150475
+        }
+      ]
+    },
+    {
+      "figure": "F03_residual_and_contact_quality",
+      "description": "Paired 49-exposure residual cohort, 13 contact exposures, FP and FN",
+      "input_refs": [
+        {
+          "relative_to_versions_root": "SIM-VT-MOTION-01_20261121T101710Z_6c6d69/results/causal_replay_per_frame.csv",
+          "sha256": "5652a2639715d1b3189ee9772eae499cb3f624f808aebfca99cb58769d31670e"
+        },
+        {
+          "relative_to_versions_root": "SIM-VT-MOTION-01_20261121T101710Z_6c6d69/results/contact_13_frames_comparison.csv",
+          "sha256": "168401a24cc17c7994948e7d47f30046b02899b72562ea599ed23ff9ec9718d8"
+        },
+        {
+          "relative_to_versions_root": "SIM-VT-MOTION-01_20261121T101710Z_6c6d69/results/fixed_pool_motion_comparison.csv",
+          "sha256": "6555716003d25df1795aadf8a4d1e877bfec4bb2df5b7f150d49cd2eeb6ede3c"
+        }
+      ],
+      "artifacts": [
+        {
+          "path": "thesis_png/F03_residual_and_contact_quality.png",
+          "sha256": "b62de7057f727d734f7a862cbe4ed7a4a070f4c736eafd0f7f001f1282ba51be",
+          "bytes": 139671
+        },
+        {
+          "path": "thesis_pdf/F03_residual_and_contact_quality.pdf",
+          "sha256": "10efa0d47b704feb01c2931ff738bb261f26bd9cf9deb0de0e1251ac498aa169",
+          "bytes": 30362
+        },
+        {
+          "path": "source_data/F03_residual_and_contact_quality.json",
+          "sha256": "e382f7f7eff40a5682943c49b32a384940297704b1fa7fe5500c71972e092673",
+          "bytes": 315917
+        }
+      ]
+    },
+    {
+      "figure": "F04_cohort_and_quality_delivery",
+      "description": "Baseline 964/49 cohort transitions and frozen gate delivery",
+      "input_refs": [
+        {
+          "relative_to_versions_root": "SIM-VT-MOTION-01_20261121T101710Z_6c6d69/results/causal_replay_per_frame.csv",
+          "sha256": "5652a2639715d1b3189ee9772eae499cb3f624f808aebfca99cb58769d31670e"
+        },
+        {
+          "relative_to_versions_root": "SIM-VT-MOTION-01_20261121T101710Z_6c6d69/results/contact_13_frames_comparison.csv",
+          "sha256": "168401a24cc17c7994948e7d47f30046b02899b72562ea599ed23ff9ec9718d8"
+        },
+        {
+          "relative_to_versions_root": "SIM-VT-MOTION-01_20261121T101710Z_6c6d69/results/good964_bad49_transition.csv",
+          "sha256": "cda1ff82a450a4406608f14c80d72afa78fd27971530a9fe4e37cdfbe07b769b"
+        },
+        {
+          "relative_to_versions_root": "SIM-VT-MOTION-01_20261121T101710Z_6c6d69/results/gate_metrics_by_sequence.csv",
+          "sha256": "30f43c2e5e98f42a27aed24490cc555fd9042204c3b07acc03134f106f084116"
+        }
+      ],
+      "artifacts": [
+        {
+          "path": "thesis_png/F04_cohort_and_quality_delivery.png",
+          "sha256": "8b9e9933dc89e69f18ca285e22fec478ce2904e6620d59b5405f90683c8338f1",
+          "bytes": 159388
+        },
+        {
+          "path": "thesis_pdf/F04_cohort_and_quality_delivery.pdf",
+          "sha256": "38fc3d34b3c1a4e72deebe95306763db4d62aeab7b786cc506b48f0f398d5bde",
+          "bytes": 26335
+        },
+        {
+          "path": "source_data/F04_cohort_and_quality_delivery.json",
+          "sha256": "e4fe5d217509ddf78d441f4caaf54216e8e979aafb0cd7b4ffbb6a915101c47f",
+          "bytes": 2481898
+        }
+      ]
+    }
+  ]
+}

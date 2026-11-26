@@ -1,0 +1,53 @@
+{
+  "prefix_index": 0,
+  "reference_index": 0,
+  "mechanical_components": [
+    "q8",
+    "v8",
+    "warmstart8"
+  ],
+  "other_components": "eq enabled; same reference8, applied forces, actuation flags and other integration slots; sim time is a label in this autonomous model",
+  "forward_source_file_sha256": "3fd61739f1101588cdc8ffdd5a03e9776c31abe346c7298f81a9232cc01398a6",
+  "map_implementation_sha256": "a73139326e556826d8ba0781608d54bbb61a6f159cc177a694236cda2ad654e3",
+  "model_sha256": "c2e4f6d7c16eb34306a412a0b2a035a842cf6f5157fb15730e1181d07724007c",
+  "path_sha256": "99fe4dd38fa36777366bf976fa217bf81d9b5b6076796a985817a89e7544a3e2",
+  "source_state_sha256": "7a811f8a113bdc2e48ffb45d4c5c3efb1f4433ec09d5525347c81436190971ed",
+  "mathematical_edges_checked": 4096,
+  "distinct_vertices": 4097,
+  "max_budget_edges": 4096,
+  "repeated_mechanical_state": false,
+  "cycle_start": null,
+  "cycle_period": null,
+  "identical_successors_rechecked": [],
+  "max_abs_angular_speed_rad_s": [
+    3.7299202322768475e-17,
+    1.7563217684224818e-16,
+    1.67942540036461e-16,
+    7.566811041808313e-18,
+    2.0086913797992412e-16,
+    5.6706614642260236e-18
+  ],
+  "max_abs_slider_speed_m_s": [
+    1.490565832777047e-16,
+    1.0978733825980104e-16
+  ],
+  "max_abs_q_change": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "finite_vertex_set_with_exact_images_closed": false,
+  "open_neighborhood_invariant_proved": false,
+  "all_stop_branches_included": false,
+  "software_physical_policy_bound": false,
+  "source_control_latch": "fixed sequence, no control/scheduling callbacks",
+  "actual_integrations": 0,
+  "dispatches": 0,
+  "isolated_static_queries": 4096,
+  "vertices_sha256": "029b74142eed20a29e69867f2c65b7d851536720d39747fb477a4d78acbb2de1"
+}

@@ -1,0 +1,162 @@
+{
+  "drawn": [
+    {
+      "id": "F1_pose_projection",
+      "source": {
+        "path": "figures/numerical_sources/F1_pose_projection.json",
+        "sha256": "14a573efa4311e35cc6f02d2278df7b1db79e0723f3d369ddd95c19011ec6008"
+      },
+      "outputs": [
+        {
+          "path": "figures/thesis_png/F1_pose_projection.png",
+          "sha256": "729a68255c218202c9bb05dc3cd7c60a0feb164fcb9f9e4aae3c85e11720aa91"
+        },
+        {
+          "path": "figures/thesis_pdf/F1_pose_projection.pdf",
+          "sha256": "0a8d76488190626274cdd73b212f0b967b28f337e9037d37ac8ef60bf0d02d8d"
+        }
+      ],
+      "script": {
+        "path": "source_snapshot/observation_figures.py",
+        "sha256": "dc75adcdad3b17abb6efc77d7b090ddd111f9348349a6663c1cdf965ac6448bb"
+      },
+      "actual_exposures": 0
+    }
+  ],
+  "requested_groups": 6,
+  "actual_frames": 0,
+  "unavailable": [
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "guard_stop_diagnostics": [
+    {
+      "id": "D1_settling",
+      "inputs": {
+        "path": "figures/numerical_sources/D1_settling_inputs.json",
+        "sha256": "0a3c4177ba100b7f0cff97608b343883df6914b76b6e7ce34e9bda133bd553ac"
+      },
+      "numeric": {
+        "path": "figures/numerical_sources/D1_settling.csv",
+        "sha256": "016852754d23b6880b1073ca7577225ceeab3b39c10f31f2876debad477d6776"
+      },
+      "outputs": [
+        {
+          "path": "figures/thesis_png/D1_settling.png",
+          "sha256": "61cf6269c8efd6805a25cf843f1bad84a173b9ce5f70063535b1a1073f80a779"
+        },
+        {
+          "path": "figures/thesis_pdf/D1_settling.pdf",
+          "sha256": "7fa051d9ac7fa9f1346600d5e61163d1d41e3aa9b183be0eeea19928068c1cd4"
+        }
+      ],
+      "script": {
+        "path": "source_snapshot/guard_stop_figures.py",
+        "sha256": "40b5e3f201a8e53497709d5d7c5d1fd0d951a90fe466789cb95dc5ae6999b905"
+      }
+    },
+    {
+      "id": "D2_reference_clearance",
+      "inputs": {
+        "path": "figures/numerical_sources/D2_reference_clearance_inputs.json",
+        "sha256": "b098249402e7dc66fa42ec663486761c02f6e69471d6b77099d635969a4107b1"
+      },
+      "numeric": {
+        "path": "figures/numerical_sources/D2_reference_clearance.csv",
+        "sha256": "3eb771a6ad849b5e324985c10374aa8ab6e464494580f77272a6719c3f532731"
+      },
+      "outputs": [
+        {
+          "path": "figures/thesis_png/D2_reference_clearance.png",
+          "sha256": "c6e529d33347f1337ba503617fd0cc52d00c69b1b59712e4841dd31d7a1594ed"
+        },
+        {
+          "path": "figures/thesis_pdf/D2_reference_clearance.pdf",
+          "sha256": "6ae7659fe70a2502455414318cc06aa2fc7c5be3bf950a98562026e659f5d333"
+        }
+      ],
+      "script": {
+        "path": "source_snapshot/guard_stop_figures.py",
+        "sha256": "40b5e3f201a8e53497709d5d7c5d1fd0d951a90fe466789cb95dc5ae6999b905"
+      }
+    },
+    {
+      "id": "D3_feedback",
+      "inputs": {
+        "path": "figures/numerical_sources/D3_feedback_inputs.json",
+        "sha256": "bd3b0b658adcf990f87dff3d5fb3c39a1300e44c5312c01c1a4e4b8ce867eded"
+      },
+      "numeric": {
+        "path": "figures/numerical_sources/D3_feedback.csv",
+        "sha256": "bf01504095fe7b0574850751f5851b9de5330240ec65c55b826fdbafff383896"
+      },
+      "outputs": [
+        {
+          "path": "figures/thesis_png/D3_feedback.png",
+          "sha256": "c0ff2fcdb86926cf829544d689078f5dfd0e13f58099a0474055274a65e76e9a"
+        },
+        {
+          "path": "figures/thesis_pdf/D3_feedback.pdf",
+          "sha256": "11958cfc47deb94c80bc399c0952c49c4c8d02b442f83a30003424a34a818f41"
+        }
+      ],
+      "script": {
+        "path": "source_snapshot/guard_stop_figures.py",
+        "sha256": "40b5e3f201a8e53497709d5d7c5d1fd0d951a90fe466789cb95dc5ae6999b905"
+      }
+    },
+    {
+      "id": "D4_guard_contact",
+      "inputs": {
+        "path": "figures/numerical_sources/D4_guard_contact_inputs.json",
+        "sha256": "0e0b9f48a8886e74cd196faad47dedc2884f958c36ac8c63abed3dea84fca224"
+      },
+      "numeric": {
+        "path": "figures/numerical_sources/D4_guard_contact.csv",
+        "sha256": "2ec933e62db3c2e95a233b0e0fbb95b8cdaa7102d49209df84fc04f96b9712e8"
+      },
+      "outputs": [
+        {
+          "path": "figures/thesis_png/D4_guard_contact.png",
+          "sha256": "8708c2e532240d61ccbb6bd33b8416879504770455e3a1cbed29f3b599586058"
+        },
+        {
+          "path": "figures/thesis_pdf/D4_guard_contact.pdf",
+          "sha256": "83f967db9c3568a9def0675c33593a15a831b1b2af0f3f4fbf2ae67e5ec42d4a"
+        }
+      ],
+      "script": {
+        "path": "source_snapshot/guard_stop_figures.py",
+        "sha256": "40b5e3f201a8e53497709d5d7c5d1fd0d951a90fe466789cb95dc5ae6999b905"
+      }
+    },
+    {
+      "id": "D5_exposure_timeline",
+      "inputs": {
+        "path": "figures/numerical_sources/D5_exposure_timeline_inputs.json",
+        "sha256": "419a0ffe78e9dfc7711d6a209d5fb2f26ea36e1c3033cecd7ea272ba759861ce"
+      },
+      "numeric": {
+        "path": "figures/numerical_sources/D5_exposure_timeline.csv",
+        "sha256": "74074b788a3647c25082ecadab121c82615fcb7a7aff6bf036f53e7e965edc8b"
+      },
+      "outputs": [
+        {
+          "path": "figures/thesis_png/D5_exposure_timeline.png",
+          "sha256": "561882431a2339bb8b27b4ca9256cbdcce55925bd724b6abae9741d0781abed5"
+        },
+        {
+          "path": "figures/thesis_pdf/D5_exposure_timeline.pdf",
+          "sha256": "9d78d46ddb10ac3c367ffac312abf25e469872cf813c044592f8288cc4e429b5"
+        }
+      ],
+      "script": {
+        "path": "source_snapshot/guard_stop_figures.py",
+        "sha256": "40b5e3f201a8e53497709d5d7c5d1fd0d951a90fe466789cb95dc5ae6999b905"
+      }
+    }
+  ]
+}

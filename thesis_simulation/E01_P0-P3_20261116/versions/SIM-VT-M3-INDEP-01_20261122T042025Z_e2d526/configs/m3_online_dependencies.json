@@ -1,0 +1,132 @@
+{
+  "status": "FROZEN_M3_ONLINE_INPUTS",
+  "dependencies": {
+    "region": {
+      "path": "source_snapshot/m3_frozen/region_recovery.py",
+      "sha256": "d4d73896e2762b5ae2217246b345b6c91898a10ce2b37e62f99a789aca38e318",
+      "source_version": "SIM-VT-REGION-RECOVERY-01_20261122T020643Z_d36561",
+      "source_relpath": "source/region_recovery.py"
+    },
+    "q2": {
+      "path": "source_snapshot/m3_frozen/region_support_q2.py",
+      "sha256": "c41122c54401576235d832d7d3eb703eabcabd67d1b500e4aeaa86696b567503",
+      "source_version": "SIM-VT-REGION-RECOVERY-01_20261122T020643Z_d36561",
+      "source_relpath": "source/region_support_q2.py"
+    },
+    "replay_reference": {
+      "path": "source_snapshot/m3_frozen/replay_region_recovery.py",
+      "sha256": "194685fc62deee4919ecae86fadef7835df3276fed72c806470c2baaca406e50",
+      "source_version": "SIM-VT-REGION-RECOVERY-01_20261122T020643Z_d36561",
+      "source_relpath": "source/replay_region_recovery.py"
+    },
+    "accumulator": {
+      "path": "source_snapshot/m3_frozen/mask_propagation.py",
+      "sha256": "654e35e6e1e53bb09fcf91d16427db2cbcc72ae8d878c6f313173c6d50ed7f0f",
+      "source_version": "SIM-VT-REGION-RECOVERY-01_20261122T020643Z_d36561",
+      "source_relpath": "source/mask_propagation.py"
+    },
+    "tracker_raster_hook": {
+      "path": "source_snapshot/m3_frozen/tracking_with_raster_hook.py",
+      "sha256": "99e306cffa5579dc52a9ce199e3bc07f6523f95884b4ec4b56e825ee15f5bafe",
+      "source_version": "SIM-VT-REGION-RECOVERY-01_20261122T020643Z_d36561",
+      "source_relpath": "source_snapshot/propagation_variant/tracking_with_raster_hook.py"
+    },
+    "tracker_raster_patch": {
+      "path": "source_snapshot/m3_frozen/tracker_raster_hook.patch",
+      "sha256": "58e58714fdb1dca8cc45274b2aa12756f0037b4d1a65927292708e258959cc90",
+      "source_version": "SIM-VT-REGION-RECOVERY-01_20261122T020643Z_d36561",
+      "source_relpath": "source_snapshot/propagation_variant/tracker_raster_hook.patch"
+    },
+    "recovery_config": {
+      "path": "source_snapshot/m3_frozen/region_recovery_protocol.json",
+      "sha256": "bfa66b78e6f9dbc778af328ff6a1c6e1fe3838e01977630e600198404a4ff3a3",
+      "source_version": "SIM-VT-REGION-RECOVERY-01_20261122T020643Z_d36561",
+      "source_relpath": "configs/region_recovery_protocol.json"
+    },
+    "q2_config": {
+      "path": "source_snapshot/m3_frozen/q2_region_support.json",
+      "sha256": "f69210bcf618f64cd36e2ff16a6598f1c3a4bc3677848d9ee17fb6a31c6bba9a",
+      "source_version": "SIM-VT-REGION-RECOVERY-01_20261122T020643Z_d36561",
+      "source_relpath": "configs/q2_region_support.json"
+    },
+    "original_tracker": {
+      "path": "source_snapshot/frozen_visual/tracking_algorithms.py",
+      "sha256": "f57719e8f9b782c87c7e231afca55f5b72813ec9d6280cd4033471300decfed9",
+      "source_version": "SIM-VT-REGION-RECOVERY-01_20261122T020643Z_d36561",
+      "source_relpath": "source_snapshot/frozen_visual/tracking_algorithms.py"
+    },
+    "original_q1": {
+      "path": "source_snapshot/frozen_visual/quality_gate.py",
+      "sha256": "bd01c95b45c6e5dbbcea9b13107f43e614e33f178cc9f70dc366f63956c6d433",
+      "source_version": "SIM-VT-REGION-RECOVERY-01_20261122T020643Z_d36561",
+      "source_relpath": "source_snapshot/frozen_visual/quality_gate.py"
+    },
+    "tracker_config": {
+      "path": "source_snapshot/frozen_visual/tracking_frozen.json",
+      "sha256": "ab72b880c00823fed7ff140cdac627da4620d8b8cf1c40ffe4bc41174feaecf0",
+      "source_version": "SIM-VT-REGION-RECOVERY-01_20261122T020643Z_d36561",
+      "source_relpath": "source_snapshot/frozen_visual/tracking_frozen.json"
+    },
+    "q1_config": {
+      "path": "source_snapshot/frozen_visual/quality_protocol.json",
+      "sha256": "6db34c40b6d1e652c37dd4a863ee57f04b028a17e43cc3933f14fcb5cd78b4a5",
+      "source_version": "SIM-VT-REGION-RECOVERY-01_20261122T020643Z_d36561",
+      "source_relpath": "source_snapshot/frozen_visual/quality_protocol.json"
+    },
+    "frozen_observation": {
+      "path": "source_snapshot/frozen_visual/observation_pilot_vision.py",
+      "sha256": "364c634a79b2df4d181b933196babb5ca9f8b009a7d9e69bbf123fc9cca751fe",
+      "source_version": "SIM-VT-REGION-RECOVERY-01_20261122T020643Z_d36561",
+      "source_relpath": "source_snapshot/frozen_visual/observation_pilot_vision.py"
+    },
+    "contact_observation_pilot_vision.py": {
+      "path": "source_snapshot/contact_original_vision/observation_pilot_vision.py",
+      "sha256": "364c634a79b2df4d181b933196babb5ca9f8b009a7d9e69bbf123fc9cca751fe",
+      "source_version": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508",
+      "source_relpath": "source/worktree/simulation_validation/observation_pilot_vision.py"
+    },
+    "contact_research_contact_coobs.py": {
+      "path": "source_snapshot/contact_original_vision/research_contact_coobs.py",
+      "sha256": "6e4e31a075c3727c75a94e73761951a405a76d783af7517f609991480d3bfa4c",
+      "source_version": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508",
+      "source_relpath": "source/worktree/simulation_validation/research_contact_coobs.py"
+    },
+    "contact_research_contact_runtime.py": {
+      "path": "source_snapshot/contact_original_vision/research_contact_runtime.py",
+      "sha256": "d62ffd0b9e803b1c4b0c2ee37d3728576d3f773ab89d7a0daa9b952c5b89b95b",
+      "source_version": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508",
+      "source_relpath": "source/worktree/simulation_validation/research_contact_runtime.py"
+    },
+    "contact_research_contact_tactile.py": {
+      "path": "source_snapshot/contact_original_vision/research_contact_tactile.py",
+      "sha256": "ace86ac0b60ef924a3b485ce9d444c1dcdb7edc12f0c4d5fc1fc405610d3f17c",
+      "source_version": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508",
+      "source_relpath": "source/worktree/simulation_validation/research_contact_tactile.py"
+    },
+    "contact_research_carton_contact_regions.py": {
+      "path": "source_snapshot/contact_original_vision/research_carton_contact_regions.py",
+      "sha256": "efe72a58db1520e3369583ecbc1cf867b583f06e7ffab27b73eef5b1fa57253b",
+      "source_version": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508",
+      "source_relpath": "source/worktree/simulation_validation/research_carton_contact_regions.py"
+    },
+    "contact_a_physics_worker.py": {
+      "path": "source_snapshot/contact_original_vision/a_physics_worker.py",
+      "sha256": "3c96d2e9e45e22ead242571bfca5b8c11dcd7ff4dcb73e8a3a69c78a80a83869",
+      "source_version": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508",
+      "source_relpath": "source/worktree/simulation_validation/a_physics_worker.py"
+    },
+    "camera_intrinsics_source": {
+      "source_version": "SIM-E02-B_20261118T082354Z_1ba6ab",
+      "source_relpath": "SIM-E02-B_20261118T082354Z_1ba6ab/scripts/render_scene_b.py",
+      "sha256": "4ddd520cb54c097c882c2cacd463cafde7e2213b6068a9e098e28550172566f3",
+      "call": "camera_intrinsics(scene_camera,w,h)"
+    }
+  },
+  "recovery_frozen_configuration_unchanged": true,
+  "weights": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/source_snapshot/active_worktree/carton_segment_model/best.pt",
+    "sha256": "8aa5ff5112ac9912471323feaba61d3ecc955b91959233d57ba6c41857853ef6"
+  },
+  "region_recovery_parent_sha256sums": "8b284240da6a637843e26d7f67bf8df7cf87a76512d120f0343cccd6cff2b548",
+  "contact_parent_sha256sums": "f4e859ac00b0f461024c7b25371d6012842281253e4abc1094142d7609e35e1d"
+}

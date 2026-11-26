@@ -1,0 +1,15 @@
+{
+  "label": "VIA_YAW",
+  "first_grid_status": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03-TRACK-DIAG-01_20261122T103208Z_b1f984/candidate_trajectories/nominal/VIA_YAW/nominal_status.json",
+    "sha256": "14dbb14a4121c629031b46651e01be45cac22bf6aabeadc36fd2f6663724a554"
+  },
+  "qualified": true,
+  "coarse_grid_positive_intervals": 4461,
+  "critical_intervals": 16,
+  "exact_2ms_points_checked": 129,
+  "nominal_global_world_lower": 4.427856324009708e-05,
+  "nominal_global_self_lower": 0.1096867003643222,
+  "halfstep_refined_seconds": 0.001,
+  "sampled_world_min": 0.0001454517018603026
+}

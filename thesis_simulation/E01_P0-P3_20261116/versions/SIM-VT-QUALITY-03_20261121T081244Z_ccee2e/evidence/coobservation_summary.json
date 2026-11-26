@@ -1,0 +1,76 @@
+{
+  "status": "NO_QUALIFIED_COOBSERVATION",
+  "trial_id": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508_formal",
+  "suggested_diagnostic_targets": {
+    "minimum_consecutive_contact_exposure_count": 5,
+    "minimum_first_last_exposure_span_s": 0.25,
+    "mask_iou_minimum": 0.5
+  },
+  "scope": "simulation-derived single carton proxy",
+  "new_independent_initializations": 0,
+  "raw_physical_boundary_count": 33737,
+  "causally_logged_decision_count": 33737,
+  "formal_exposure_count": 1013,
+  "contact_sampled_exposure_count": 13,
+  "supervision_missing_or_raster_unmatched_exposure_count": 0,
+  "nominal_delivered_abstract_samples": 6747,
+  "nonzero_delivered_abstract_samples": 87,
+  "guarded_active_force_steps": 435,
+  "guarded_contact_side_boundary_counts": {
+    "right_only": 435
+  },
+  "per_method": {
+    "V1": {
+      "goal_met": false,
+      "online_exposures": 14,
+      "verified_exposures_any_source": 0,
+      "verified_contact_sampled_exposures": 0,
+      "first_last_qualified_exposure_span_s": 0,
+      "longest_consecutive_qualified_exposures": 0,
+      "online_total_s": 0.861999999998,
+      "longest_online_s": 0.861999999998,
+      "offline_verified_total_s": 0,
+      "longest_offline_verified_s": 0.0,
+      "longest_interruption_within_contact_span_s": 0.867999999998,
+      "verified_tactile_samples": 0,
+      "unique_verified_contact_exposure_modes": {},
+      "verified_contact_exposure_evidence": {},
+      "q1_all_exposure_counts": {
+        "GOOD_ACCEPT": 799,
+        "BAD_ACCEPT": 214
+      },
+      "q1_bad_denominator": 214,
+      "q1_good_denominator": 799,
+      "q1_false_accept_rate": 1.0,
+      "q1_false_reject_rate": 0.0
+    },
+    "V2": {
+      "goal_met": false,
+      "online_exposures": 14,
+      "verified_exposures_any_source": 0,
+      "verified_contact_sampled_exposures": 0,
+      "first_last_qualified_exposure_span_s": 0,
+      "longest_consecutive_qualified_exposures": 0,
+      "online_total_s": 0.861999999998,
+      "longest_online_s": 0.861999999998,
+      "offline_verified_total_s": 0,
+      "longest_offline_verified_s": 0.0,
+      "longest_interruption_within_contact_span_s": 0.867999999998,
+      "verified_tactile_samples": 0,
+      "unique_verified_contact_exposure_modes": {},
+      "verified_contact_exposure_evidence": {},
+      "q1_all_exposure_counts": {
+        "GOOD_ACCEPT": 799,
+        "BAD_ACCEPT": 214
+      },
+      "q1_bad_denominator": 214,
+      "q1_good_denominator": 799,
+      "q1_false_accept_rate": 1.0,
+      "q1_false_reject_rate": 0.0
+    }
+  },
+  "formal_m0_m6": "HOLD",
+  "online_unchanged_by_offline_supervision": true,
+  "exposure_window_convention": "contact-sampled unique actual exposure ID; eligible current decisions can reference pre-contact exposure, reported separately",
+  "duration_convention": "left-hold each observed decision only to next contiguous actual 2ms physical boundary; atomic intervals split at new exposure, expiry, rejection or tactile loss; final boundary has zero extra duration"
+}

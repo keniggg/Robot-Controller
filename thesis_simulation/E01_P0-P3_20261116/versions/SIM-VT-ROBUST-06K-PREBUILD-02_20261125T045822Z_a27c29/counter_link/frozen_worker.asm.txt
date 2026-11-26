@@ -1,0 +1,176 @@
+
+/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K_20261125T033326Z_ba3d6e/build_isolation/prospective_worker.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+00000000000000a7 <build_under_observation>:
+  a7:	55                   	push   %rbp	24: R_X86_64_PC32	.rodata-0x4
+	62: R_X86_64_PLT32	prctl-0x4
+	7c: R_X86_64_PLT32	prctl-0x4
+	99: R_X86_64_PLT32	__stack_chk_fail-0x4
+  a8:	48 89 e5             	mov    %rsp,%rbp
+  ab:	41 57                	push   %r15
+  ad:	41 56                	push   %r14
+  af:	41 55                	push   %r13
+  b1:	41 54                	push   %r12
+  b3:	53                   	push   %rbx
+  b4:	48 81 ec 28 02 00 00 	sub    $0x228,%rsp
+  bb:	49 89 fc             	mov    %rdi,%r12
+  be:	64 48 8b 04 25 28 00 00 00 	mov    %fs:0x28,%rax
+  c7:	48 89 45 c8          	mov    %rax,-0x38(%rbp)
+  cb:	31 c0                	xor    %eax,%eax
+  cd:	48 8d 35 00 00 00 00 	lea    0x0(%rip),%rsi        # d4 <build_under_observation+0x2d>	d0: R_X86_64_PC32	.LC1-0x4
+  d4:	e8 00 00 00 00       	callq  d9 <build_under_observation+0x32>	d5: R_X86_64_PLT32	dlsym-0x4
+  d9:	49 89 c6             	mov    %rax,%r14
+  dc:	48 8d 35 00 00 00 00 	lea    0x0(%rip),%rsi        # e3 <build_under_observation+0x3c>	df: R_X86_64_PC32	.LC2-0x4
+  e3:	4c 89 e7             	mov    %r12,%rdi
+  e6:	e8 00 00 00 00       	callq  eb <build_under_observation+0x44>	e7: R_X86_64_PLT32	dlsym-0x4
+  eb:	49 89 c5             	mov    %rax,%r13
+  ee:	48 8d 35 00 00 00 00 	lea    0x0(%rip),%rsi        # f5 <build_under_observation+0x4e>	f1: R_X86_64_PC32	.LC3-0x4
+  f5:	4c 89 e7             	mov    %r12,%rdi
+  f8:	e8 00 00 00 00       	callq  fd <build_under_observation+0x56>	f9: R_X86_64_PLT32	dlsym-0x4
+  fd:	48 89 c3             	mov    %rax,%rbx
+ 100:	48 8d 35 00 00 00 00 	lea    0x0(%rip),%rsi        # 107 <build_under_observation+0x60>	103: R_X86_64_PC32	.LC4-0x4
+ 107:	4c 89 e7             	mov    %r12,%rdi
+ 10a:	e8 00 00 00 00       	callq  10f <build_under_observation+0x68>	10b: R_X86_64_PLT32	dlsym-0x4
+ 10f:	4d 85 f6             	test   %r14,%r14
+ 112:	0f 84 fa 01 00 00    	je     312 <build_under_observation+0x26b>
+ 118:	49 89 c4             	mov    %rax,%r12
+ 11b:	4d 85 ed             	test   %r13,%r13
+ 11e:	0f 84 ee 01 00 00    	je     312 <build_under_observation+0x26b>
+ 124:	48 85 db             	test   %rbx,%rbx
+ 127:	0f 84 ec 01 00 00    	je     319 <build_under_observation+0x272>
+ 12d:	48 85 c0             	test   %rax,%rax
+ 130:	0f 84 e3 01 00 00    	je     319 <build_under_observation+0x272>
+ 136:	e8 00 00 00 00       	callq  13b <build_under_observation+0x94>	137: R_X86_64_PLT32	k06_verified_parent_build_grant_and_live_counter-0x4
+ 13b:	85 c0                	test   %eax,%eax
+ 13d:	0f 84 fe 01 00 00    	je     341 <build_under_observation+0x29a>
+ 143:	48 c7 85 c0 fd ff ff 00 00 00 00 	movq   $0x0,-0x240(%rbp)
+ 14e:	48 c7 85 c8 fd ff ff 00 00 00 00 	movq   $0x0,-0x238(%rbp)
+ 159:	48 8d bd d0 fd ff ff 	lea    -0x230(%rbp),%rdi
+ 160:	b9 3e 00 00 00       	mov    $0x3e,%ecx
+ 165:	b8 00 00 00 00       	mov    $0x0,%eax
+ 16a:	f3 48 ab             	rep stos %rax,%es:(%rdi)
+ 16d:	e8 00 00 00 00       	callq  172 <build_under_observation+0xcb>	16e: R_X86_64_PLT32	k06_compile_begin-0x4
+ 172:	48 8d 95 c0 fd ff ff 	lea    -0x240(%rbp),%rdx
+ 179:	b9 00 02 00 00       	mov    $0x200,%ecx
+ 17e:	be 00 00 00 00       	mov    $0x0,%esi
+ 183:	48 8d 3d 00 00 00 00 	lea    0x0(%rip),%rdi        # 18a <build_under_observation+0xe3>	186: R_X86_64_PC32	.LC5-0x4
+ 18a:	41 ff d6             	callq  *%r14
+ 18d:	49 89 c7             	mov    %rax,%r15
+ 190:	48 89 85 b8 fd ff ff 	mov    %rax,-0x248(%rbp)
+ 197:	e8 00 00 00 00       	callq  19c <build_under_observation+0xf5>	198: R_X86_64_PLT32	k06_compile_end-0x4
+ 19c:	4c 89 f8             	mov    %r15,%rax
+ 19f:	4d 85 ff             	test   %r15,%r15
+ 1a2:	74 6e                	je     212 <build_under_observation+0x16b>
+ 1a4:	48 8b bd b8 fd ff ff 	mov    -0x248(%rbp),%rdi
+ 1ab:	41 ff d5             	callq  *%r13
+ 1ae:	41 89 c7             	mov    %eax,%r15d
+ 1b1:	85 c0                	test   %eax,%eax
+ 1b3:	0f 8e 82 00 00 00    	jle    23b <build_under_observation+0x194>
+ 1b9:	4c 63 e8             	movslq %eax,%r13
+ 1bc:	4c 89 ee             	mov    %r13,%rsi
+ 1bf:	bf 01 00 00 00       	mov    $0x1,%edi
+ 1c4:	e8 00 00 00 00       	callq  1c9 <build_under_observation+0x122>	1c5: R_X86_64_PLT32	calloc-0x4
+ 1c9:	49 89 c6             	mov    %rax,%r14
+ 1cc:	48 85 c0             	test   %rax,%rax
+ 1cf:	74 7e                	je     24f <build_under_observation+0x1a8>
+ 1d1:	44 89 f9             	mov    %r15d,%ecx
+ 1d4:	48 89 c2             	mov    %rax,%rdx
+ 1d7:	be 00 00 00 00       	mov    $0x0,%esi
+ 1dc:	48 8b bd b8 fd ff ff 	mov    -0x248(%rbp),%rdi
+ 1e3:	ff d3                	callq  *%rbx
+ 1e5:	ba 80 01 00 00       	mov    $0x180,%edx
+ 1ea:	be c1 00 0a 00       	mov    $0xa00c1,%esi
+ 1ef:	48 8d 3d 00 00 00 00 	lea    0x0(%rip),%rdi        # 1f6 <build_under_observation+0x14f>	1f2: R_X86_64_PC32	.LC7-0x4
+ 1f6:	b8 00 00 00 00       	mov    $0x0,%eax
+ 1fb:	e8 00 00 00 00       	callq  200 <build_under_observation+0x159>	1fc: R_X86_64_PLT32	open-0x4
+ 200:	41 89 c7             	mov    %eax,%r15d
+ 203:	85 c0                	test   %eax,%eax
+ 205:	0f 88 8b 00 00 00    	js     296 <build_under_observation+0x1ef>
+ 20b:	bb 00 00 00 00       	mov    $0x0,%ebx
+ 210:	eb 5b                	jmp    26d <build_under_observation+0x1c6>
+ 212:	48 8d 8d c0 fd ff ff 	lea    -0x240(%rbp),%rcx
+ 219:	48 8d 15 00 00 00 00 	lea    0x0(%rip),%rdx        # 220 <build_under_observation+0x179>	21c: R_X86_64_PC32	.LC6-0x4
+ 220:	be 01 00 00 00       	mov    $0x1,%esi
+ 225:	48 8b 3d 00 00 00 00 	mov    0x0(%rip),%rdi        # 22c <build_under_observation+0x185>	228: R_X86_64_PC32	stderr-0x4
+ 22c:	e8 00 00 00 00       	callq  231 <build_under_observation+0x18a>	22d: R_X86_64_PLT32	__fprintf_chk-0x4
+ 231:	bb 4f 00 00 00       	mov    $0x4f,%ebx
+ 236:	e9 e3 00 00 00       	jmpq   31e <build_under_observation+0x277>
+ 23b:	48 8b bd b8 fd ff ff 	mov    -0x248(%rbp),%rdi
+ 242:	41 ff d4             	callq  *%r12
+ 245:	bb 50 00 00 00       	mov    $0x50,%ebx
+ 24a:	e9 cf 00 00 00       	jmpq   31e <build_under_observation+0x277>
+ 24f:	48 8b bd b8 fd ff ff 	mov    -0x248(%rbp),%rdi
+ 256:	41 ff d4             	callq  *%r12
+ 259:	bb 51 00 00 00       	mov    $0x51,%ebx
+ 25e:	e9 bb 00 00 00       	jmpq   31e <build_under_observation+0x277>
+ 263:	74 29                	je     28e <build_under_observation+0x1e7>
+ 265:	48 01 c3             	add    %rax,%rbx
+ 268:	49 39 dd             	cmp    %rbx,%r13
+ 26b:	76 42                	jbe    2af <build_under_observation+0x208>
+ 26d:	4c 89 ea             	mov    %r13,%rdx
+ 270:	48 29 da             	sub    %rbx,%rdx
+ 273:	49 8d 34 1e          	lea    (%r14,%rbx,1),%rsi
+ 277:	44 89 ff             	mov    %r15d,%edi
+ 27a:	e8 00 00 00 00       	callq  27f <build_under_observation+0x1d8>	27b: R_X86_64_PLT32	write-0x4
+ 27f:	48 85 c0             	test   %rax,%rax
+ 282:	79 df                	jns    263 <build_under_observation+0x1bc>
+ 284:	e8 00 00 00 00       	callq  289 <build_under_observation+0x1e2>	285: R_X86_64_PLT32	__errno_location-0x4
+ 289:	83 38 04             	cmpl   $0x4,(%rax)
+ 28c:	74 da                	je     268 <build_under_observation+0x1c1>
+ 28e:	44 89 ff             	mov    %r15d,%edi
+ 291:	e8 00 00 00 00       	callq  296 <build_under_observation+0x1ef>	292: R_X86_64_PLT32	close-0x4
+ 296:	4c 89 f7             	mov    %r14,%rdi
+ 299:	e8 00 00 00 00       	callq  29e <build_under_observation+0x1f7>	29a: R_X86_64_PLT32	free-0x4
+ 29e:	48 8b bd b8 fd ff ff 	mov    -0x248(%rbp),%rdi
+ 2a5:	41 ff d4             	callq  *%r12
+ 2a8:	bb 52 00 00 00       	mov    $0x52,%ebx
+ 2ad:	eb 6f                	jmp    31e <build_under_observation+0x277>
+ 2af:	44 89 ff             	mov    %r15d,%edi
+ 2b2:	e8 00 00 00 00       	callq  2b7 <build_under_observation+0x210>	2b3: R_X86_64_PLT32	fsync-0x4
+ 2b7:	89 c3                	mov    %eax,%ebx
+ 2b9:	44 89 ff             	mov    %r15d,%edi
+ 2bc:	e8 00 00 00 00       	callq  2c1 <build_under_observation+0x21a>	2bd: R_X86_64_PLT32	close-0x4
+ 2c1:	09 c3                	or     %eax,%ebx
+ 2c3:	75 d1                	jne    296 <build_under_observation+0x1ef>
+ 2c5:	be 00 00 09 00       	mov    $0x90000,%esi
+ 2ca:	48 8d 3d 00 00 00 00 	lea    0x0(%rip),%rdi        # 2d1 <build_under_observation+0x22a>	2cd: R_X86_64_PC32	.LC8-0x4
+ 2d1:	b8 00 00 00 00       	mov    $0x0,%eax
+ 2d6:	e8 00 00 00 00       	callq  2db <build_under_observation+0x234>	2d7: R_X86_64_PLT32	open-0x4
+ 2db:	41 89 c5             	mov    %eax,%r13d
+ 2de:	85 c0                	test   %eax,%eax
+ 2e0:	78 b4                	js     296 <build_under_observation+0x1ef>
+ 2e2:	89 c7                	mov    %eax,%edi
+ 2e4:	e8 00 00 00 00       	callq  2e9 <build_under_observation+0x242>	2e5: R_X86_64_PLT32	fsync-0x4
+ 2e9:	89 c3                	mov    %eax,%ebx
+ 2eb:	44 89 ef             	mov    %r13d,%edi
+ 2ee:	e8 00 00 00 00       	callq  2f3 <build_under_observation+0x24c>	2ef: R_X86_64_PLT32	close-0x4
+ 2f3:	09 c3                	or     %eax,%ebx
+ 2f5:	4c 89 f7             	mov    %r14,%rdi
+ 2f8:	e8 00 00 00 00       	callq  2fd <build_under_observation+0x256>	2f9: R_X86_64_PLT32	free-0x4
+ 2fd:	48 8b bd b8 fd ff ff 	mov    -0x248(%rbp),%rdi
+ 304:	41 ff d4             	callq  *%r12
+ 307:	85 db                	test   %ebx,%ebx
+ 309:	74 13                	je     31e <build_under_observation+0x277>
+ 30b:	bb 52 00 00 00       	mov    $0x52,%ebx
+ 310:	eb 0c                	jmp    31e <build_under_observation+0x277>
+ 312:	bb 4e 00 00 00       	mov    $0x4e,%ebx
+ 317:	eb 05                	jmp    31e <build_under_observation+0x277>
+ 319:	bb 4e 00 00 00       	mov    $0x4e,%ebx
+ 31e:	48 8b 45 c8          	mov    -0x38(%rbp),%rax
+ 322:	64 48 33 04 25 28 00 00 00 	xor    %fs:0x28,%rax
+ 32b:	75 1b                	jne    348 <build_under_observation+0x2a1>
+ 32d:	89 d8                	mov    %ebx,%eax
+ 32f:	48 81 c4 28 02 00 00 	add    $0x228,%rsp
+ 336:	5b                   	pop    %rbx
+ 337:	41 5c                	pop    %r12
+ 339:	41 5d                	pop    %r13
+ 33b:	41 5e                	pop    %r14
+ 33d:	41 5f                	pop    %r15
+ 33f:	5d                   	pop    %rbp
+ 340:	c3                   	retq   
+ 341:	bb 4e 00 00 00       	mov    $0x4e,%ebx
+ 346:	eb d6                	jmp    31e <build_under_observation+0x277>
+ 348:	e8 00 00 00 00       	callq  34d <main>	349: R_X86_64_PLT32	__stack_chk_fail-0x4

@@ -1,0 +1,9 @@
+### 2026-10-12 GEN12／GEN13 实际联合通过，三个计算节点部署完成
+
+上述运行中的实际137文件联合现已完成：**3621项通过、0失败、0错误、0跳过**，890份来源前后SHA256一致。结果 `verification/gen13_actual_integrated/result.json` SHA256为 `a2c2c23653ef2643f8f4dc3ab430994f5b11812166094a16f875b908ddec6f8c`。统一发布 `verification/gen13_station_identity_release_manifest.json` SHA256为 `eb3b44a65fd997896097a173688af29a69df012f3097de8d7e0329b4ac3730d6`，绑定GEN12／GEN13实际安装、完整组合回归与此前交付证据；隔离487项及其中独立范围不与这3621项重复相加。此前运行中记录与全部失败历史保持，不回写为当时已经通过。
+
+部署前重新通过GUI自身回传确认手动模式及任务／动作空闲，证据为 `gen13_before_deployment_manual/result.json`；它是部署前的历史状态，不充当后续抓取时的现场或空闲核验。主代理仅重载感知 `/unknown_tabletop_perception`、远端 `/remote_grasp6d_node` 和任务 `/grasp_task_node` 三个计算节点，运行单元 `alicia-observation-measurement-1791859419588515677`，新PID分别为28859／28860／28861，均与原PID及start_ticks不同。驱动、硬件接口、MoveIt、运动网关、相机、柔顺夹爪、模式路由和上位机GUI八个进程的PID／start_ticks／parent_pid前后完全保持；本次不重复冷启动硬件和GUI。
+
+重载回执 `gen13_compute_reload/result.json` SHA256为 `43a580350d9c7b6ba87ceb630d8b8569d6c58fd977d5dd08b8ea6c3bcd9e3a19`。统一部署 `gen13_deployment.json` SHA256为 `c5b5d66eb0e3c439fa1ea491baf227f4c99e6daa68b20e9352ce0a0a09178f9a`，记录deployment_passed、whole_patch_deployed、compute_reloaded及hardware_processes_preserved均为true，890份来源与统一发布一致。因此此前“已安装尚未重载”状态已完成转换；阶段归属、固定第三合格帧外观和typed超时传播的组合修复现在已加载到在线计算节点。部署没有发送运动、温度查询或关节失能命令。
+
+**软件回归与运行部署完成不等于实物抓取成功。** 重启后首轮仍是封口失败；本段未将新的录制、规划或运动过程判定为成功。主代理负责随后按当前selection、现场及真实反馈管理下一轮，独立文档任务只同步已封部署证据和元数据。原0.8秒几何新鲜度、固定站位身份期限、碰撞／执行门禁、不自动抬升、local_only及失败记录保留规则继续生效。

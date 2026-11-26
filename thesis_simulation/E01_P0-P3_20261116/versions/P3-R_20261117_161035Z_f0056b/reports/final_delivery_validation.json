@@ -1,0 +1,48 @@
+{
+  "status": "P3R_DELIVERED_FULL_P3_PARTIAL",
+  "old_parent_anchors_verified": 37,
+  "old_robot_git_status_matches_start": true,
+  "new_dynamics_steps": 29472,
+  "new_frames": 895,
+  "full_P3_accepted": false,
+  "new_figure_files_verified": 20,
+  "owned_processes": [
+    {
+      "label": "figure_rebuild_check_01",
+      "registered_finished": false,
+      "actual_owned_child_still_alive": false
+    },
+    {
+      "label": "dynamic_batch_01",
+      "registered_finished": true,
+      "actual_owned_child_still_alive": false
+    },
+    {
+      "label": "conditions_01",
+      "registered_finished": true,
+      "actual_owned_child_still_alive": false
+    },
+    {
+      "label": "vision_dynamic_01",
+      "registered_finished": true,
+      "actual_owned_child_still_alive": false
+    },
+    {
+      "label": "new_figures_01",
+      "registered_finished": true,
+      "actual_owned_child_still_alive": false
+    },
+    {
+      "label": "dynamic_batch_02",
+      "registered_finished": true,
+      "actual_owned_child_still_alive": false
+    }
+  ],
+  "no_running_experiment": true,
+  "old_incident_records_retained": true,
+  "formal_E01_started": false,
+  "E02_started": false,
+  "network_training_started": false,
+  "real_hardware_connected": false,
+  "at_utc": "2026-11-17T16:49:13.839672+00:00"
+}

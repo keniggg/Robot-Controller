@@ -1,0 +1,23 @@
+{
+  "name": "continuous_bound_nonpositive",
+  "mode": "lower",
+  "status": "FAILED_CLOSED",
+  "returncode": 3,
+  "observed": "LOCAL_CONTINUOUS_LOWER_BOUND",
+  "expected": "LOCAL_CONTINUOUS_LOWER_BOUND",
+  "completed": 5,
+  "reserved_stages": [
+    "input_identity",
+    "model_structure",
+    "state_108",
+    "geometry_136",
+    "fcl_85",
+    "local_continuous_geometry"
+  ],
+  "actual_validator_child_returns": 4,
+  "chain_verified": true,
+  "real_model_calls": 0,
+  "xml_loads": 0,
+  "formal_grants": 0,
+  "pass": true
+}

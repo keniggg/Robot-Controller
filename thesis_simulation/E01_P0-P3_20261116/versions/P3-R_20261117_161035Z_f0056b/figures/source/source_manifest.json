@@ -1,0 +1,16 @@
+{
+  "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/project/visualization/p3r_figures.py": "0d6f32a741f87b30b4ec9fcab06d2a7b58f2bc3c056a116b9d9a1388ac6369b6",
+  "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/project/visualization/figure_01_platform.py": "60d0ccb4291c37dce3e14bfd7f042ef76d4079cf89eb987616d4f4ccb023b84a",
+  "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/project/visualization/figure_02_observed_stages.py": "b146bec71fbe9a7f394ed03290c479823e0be1c08e12d2fbb26d5587d5f397f9",
+  "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/project/visualization/figure_03_dynamics_contact.py": "adca64023a37ee1f2b94dd778627a2c64f5864a5fab2c1ec4193749b7b218ec9",
+  "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/project/visualization/figure_04_visibility_fov.py": "d16cf5d80524256cd8d22bc8edc4b8d0dd879a3d6650b865e2c6254730d6be05",
+  "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/project/visualization/figure_05_depth_quality.py": "bef3be63a064bbac1e43878df7558138093eddb0a41ac2777d87ab333b501baa",
+  "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/project/visualization/figure_06_predicted_masks.py": "b330a50e3f703eee01ad7a5d3912c3818c929deaa4fe1c9d04934b90fc7d0d44",
+  "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/project/visualization/figure_07_segmentation_pose.py": "182619b5b00d5c21248cda93fcb9ba472e9c022a5bb4a0d573400f5c284d3484",
+  "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/project/visualization/figure_08_age_loss.py": "1af6237ca27629945f0cbf589277a0cca4d2764ac2f9c2b1048fe9c10ef5f05b",
+  "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/project/visualization/figure_09_degradation_scope.py": "33083dbec0e975f98eef62d686f2a10e3841c3f5191d267cee1f68d48f4af691",
+  "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/project/visualization/figure_10_phase_coverage.py": "59ed9afedb3a0cec1403ed7bf1319aabfc34761fd1e225df62a52828c8d54a47",
+  "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/scripts/rebuild_all_figures.py": "765c865788263800dd348f1949fef937619fe59dc5127e7f86c331612b8cbf85",
+  "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/project/scripts/storage_guard.py": "b8860519f67ba0cbe90adfdcf6fdaffd2decc5ec4f3e27b88e568dcd70a6c3f7",
+  "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/project/scripts/deadline_guard.py": "fe468a0e2d7e04df45c1a2687946d36732a5ec60d137440aeb54794d9e3e6bbd"
+}

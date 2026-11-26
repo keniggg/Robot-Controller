@@ -1,0 +1,107 @@
+{
+  "task": "SIM-VT-OBSPOSE-03",
+  "trial_state": "ABORTED_AT_MOVE_A_GUARD",
+  "physical_source_group_id": "SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228_physical_source_01",
+  "formal_run_id": "SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228_formal_001",
+  "formal_motion_attempts": 1,
+  "settling_steps": 128,
+  "formal_motion_steps": 22835,
+  "whole_task_integration_steps": 22963,
+  "formal_RGBD_exposures": {
+    "A": 0,
+    "B": 0
+  },
+  "formal_forwards": 0,
+  "archived_warmup_forwards": 1,
+  "dynamic_contact_rows": 1,
+  "actual_supplied_comparison": false,
+  "planned_schemes": {
+    "A": "A-J10-J30-ROOT5",
+    "B": "B-OP-compromise-925-0"
+  },
+  "model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+  "no_hardware": true,
+  "M0_M6": "HOLD",
+  "registered_figures": 6,
+  "requested_image_dependent_groups_unavailable": [
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "receipts": [
+    {
+      "path": "audit/stop_decision.json",
+      "sha256": "c1939afd4ae7fe68294eb5df9932ae576bf1484b74b6bf2cf2e34307a792d4f8"
+    },
+    {
+      "path": "results/acceptance.csv",
+      "sha256": "60002899a8a78f3ec541f4df5306c5bd44e7692aceb1849a807b7e62158da62f"
+    },
+    {
+      "path": "audit/parent_geometry_camera.json",
+      "sha256": "a64d561507fabc1801735366bcc4319b9508a6552736dca315390a040a982fde"
+    },
+    {
+      "path": "audit/detector_camera_identity.json",
+      "sha256": "8e823ef75c22783b8ab0f447c19638e8d305f2e33933f649815da36f183e525e"
+    },
+    {
+      "path": "audit/formal_dispatch_once.json",
+      "sha256": "d4b4ed6e50df9e1a07fd54009d14f437b03a5edb3974ee2713e1cfc7ac565ec0"
+    },
+    {
+      "path": "results/physical_exposure_readback.json",
+      "sha256": "3a5292914faddcbb8969829fd60e4515ea8baf5e17f762c9fb26b1a7d9777ed7"
+    },
+    {
+      "path": "results/formal_stop_geometry.json",
+      "sha256": "5e09fc0357ff2afdbb6ace728f1624b01b198cdbfb5b02cb213e0350f56edc14"
+    },
+    {
+      "path": "results/final_two_feedback_rows.jsonl",
+      "sha256": "341425cf1b2b8c37400629a4c5521cd90ee199df6cd1efc90a0e1e39eafb7d48"
+    },
+    {
+      "path": "raw/independent_settled/trajectory.jsonl",
+      "sha256": "a7dd563453d14743dff7de1eab2d5ea0cbf54fa198f499883d36f3d71d307ef4"
+    },
+    {
+      "path": "plans/native_reference_admission.json",
+      "sha256": "f89a6c901c079df985f548587544fe54c303fa20ceace98a089314827ae4b077"
+    },
+    {
+      "path": "raw/physics/formal_001/physics_trace.jsonl",
+      "sha256": "e96b3ba08ceb81408eb5e60ee60017b6730355559ddb9aa0d4d8ac742c574baa"
+    },
+    {
+      "path": "raw/physics/formal_001/isolation_result.json",
+      "sha256": "e93823d70ea687c35688d4bf85df577200b572ae068dab2a490f5a66fb9d4dda"
+    },
+    {
+      "path": "raw/physics/formal_001/predictions/seal.json",
+      "sha256": "b090e4cbde8213f056d447bbd9bd885bd7c2afa68d6857ccd646c2784805f1a5"
+    },
+    {
+      "path": "raw/physics/formal_001/predictions/warmup.json",
+      "sha256": "98a5c701efdf7f8fcb6f84deec6c7e588eb8821279b9d5284f44b09fc929f81f"
+    },
+    {
+      "path": "results/formal_geometric_admission.json",
+      "sha256": "d2a58a540ab24d32019a238e6706e332e1e9b3e2a53f7a2a3ff41c9efc1f3039"
+    },
+    {
+      "path": "results/formal_visual_group_metrics.csv",
+      "sha256": "1dce7743639d3c96972238dbc2ef74ecf8f39503ece2fa8018cad14fd80583ec"
+    },
+    {
+      "path": "results/formal_latency.csv",
+      "sha256": "4a0892d4b34cce38ed0ac705f33b571ac456c51564a051b2b05b1cad85e11f3b"
+    },
+    {
+      "path": "figures/figure_manifest.json",
+      "sha256": "9ca2a5f10491b906458c568005f4fa9442f48ce548671e95ff07bdf192645ff7"
+    }
+  ]
+}

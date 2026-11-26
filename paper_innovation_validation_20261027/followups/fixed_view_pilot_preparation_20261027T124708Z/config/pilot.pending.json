@@ -1,0 +1,25 @@
+{
+  "schema": "fixed_view_pilot_plan_v1",
+  "purpose": "record_integrity_latency_loss_only",
+  "confirmation": "pending",
+  "thirty_plus_150_status": "pending",
+  "real_enabled": false,
+  "external_access_allowed": false,
+  "motion_commands": false,
+  "brake_commands": false,
+  "future_output": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/runs/FUTURE_REQUIRES_NEW_AUTHORIZATION",
+  "proposal": {
+    "source_read_attempts": 60,
+    "max_duration_sec": 8.0,
+    "warmup_attempts": 0,
+    "analysis_attempts": 60,
+    "filter_reset": false,
+    "basis": "Engineering diagnostic proposal only: at historical configured 15fps, 60 reads nominally ~4s; 8s is a proposed wall limit, not a latency acceptance threshold; retain every failure and history event; not independent samples"
+  },
+  "budget_bound_source": "sealed passive_runtime.py: source count 1..2000; max duration >0..600; retained unchanged",
+  "drain_timeout_sec": null,
+  "queue_budget": null,
+  "storage_budget_bytes": null,
+  "configured_rate_hz_reference": 15,
+  "actual_rate_hz": null
+}

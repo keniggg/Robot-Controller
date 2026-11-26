@@ -1,0 +1,112 @@
+{
+  "status": "CONTACT_PROTOCOL_FROZEN",
+  "task": "SIM-VT-M3-REAPPEAR-01",
+  "version": "SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877",
+  "run_id": "SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877_formal",
+  "policy_sha256": "906999d4be60c76b5ba1667c52a539f4737b655dfbfd5bc60b753558efd2a1c5",
+  "sources": {
+    "native_admission": {
+      "path": "plans/approach/native_admission.json",
+      "sha256": "0e50959b4a8132578c088a86a2623a263382273f3d6a588e0fad51f58c143659"
+    },
+    "closure_admission": {
+      "path": "plans/approach/closure_admission.json",
+      "sha256": "866706754cb2469fa30ce46dbbbfd55a07714db379e5a20abaec6ae8722acca0"
+    },
+    "native_isolation": {
+      "path": "plans/approach/isolation_result.json",
+      "sha256": "b0b9d196b4993024bedab64e60ea0ae1cee66cf217555a262ca16e16a61094c3"
+    },
+    "reference_trajectory": {
+      "path": "plans/approach/reference_trajectory.json",
+      "sha256": "28e22b1211a2a7c6c7a00cd6371aedccba7c86cdff931624f63d8fdbfcc2eccf"
+    },
+    "settling_fixed_fixture": {
+      "path": "audit/init/independent_fixture_rebind/configs/fixed_fixture_contract.json",
+      "sha256": "4b8bf8008a707e273aca0eb79052ad297097eb2dc750e96aa87676508e7fbeb9"
+    },
+    "reappearance_gate": {
+      "path": "plans/approach/reappearance_gate.json",
+      "sha256": "5a09fef4ae39babd1be0e1bc416d525068bd10111496da54372b29885e7c4f35"
+    },
+    "contact_regions": {
+      "path": "configs/contact_regions.json",
+      "sha256": "d79a1f0c48f2bf10f58ee38496ff07d51eb6f9781a774b252661e68b19ab35ee"
+    },
+    "region_validation": {
+      "path": "plans/approach/closure_admission.json",
+      "sha256": "866706754cb2469fa30ce46dbbbfd55a07714db379e5a20abaec6ae8722acca0"
+    },
+    "contact_limits": {
+      "path": "configs/contact_limits.json",
+      "sha256": "2382047f3e0cbd8ae5a9156822abbb8c78d1332eafe288c93cbbab12bbc76415"
+    },
+    "tactile_protocol": {
+      "path": "configs/tactile_contact_protocol.json",
+      "sha256": "71c1dc41256ea3a3e0ea0b490b441225e0ba563ca327908c9b420eaf4e7d77aa"
+    },
+    "vision_config": {
+      "path": "configs/observation_vision.json",
+      "sha256": "0fd4d5cb46756887a16a7221d19d90e9ed8b0538e4b58c72ec56c270bea120dd"
+    },
+    "m3_online_dependencies": {
+      "path": "configs/m3_online_dependencies.json",
+      "sha256": "1e61a1700c50666e60673e45066d3472fd076002127930db9a481b4385296f12"
+    },
+    "appearance_config": {
+      "path": "configs/appearances/D.json",
+      "sha256": "149dc951c059921aec66a1fc1410a800fc3aefb7bdae0f325200902b2f9ebe25"
+    },
+    "independent_source_contract": {
+      "path": "configs/independent_source_contract.json",
+      "sha256": "c8a921687dc44fe9d5d1d91c176adc33c7225d3b5ad06cc40017090b248b5573"
+    },
+    "settling_receipt": {
+      "path": "raw/independent_settled/settling_result.json",
+      "sha256": "db46f18559ceadd650b106780fbefe946e56e7e1bb47d6fcd97ed42cce49740e"
+    },
+    "camera_selection_receipt": {
+      "path": "audit/init/independent_camera_settled/camera_settled_receipt.json",
+      "sha256": "14eac64dcb280a9731ed8d481cfeff396276b892ba995c502c38522c9869a47d"
+    },
+    "settling_isolation": {
+      "path": "raw/independent_settled/isolation_result.json",
+      "sha256": "eb4b5b1f334956f4f691fbc0ed903bcfafa9f9a5b3b5309fb9d8799f12da305c"
+    },
+    "source_snapshot": {
+      "path": "evidence/observed_start.json",
+      "sha256": "00b5668d081d51312229c7e9213335aa89ac4907482dfadd5e62a7bc14af50f2"
+    },
+    "camera_registration": {
+      "path": "configs/independent_camera_registration.json",
+      "sha256": "c433bb8ffb85f78b42e3284f685628e98288fa21769597c0ae42754112a65fa0"
+    },
+    "initialization_ids": {
+      "path": "results/init/independent_initialization.json",
+      "sha256": "409f8f1c535bb2b8fbb3243b8ba3110439e2b3a91bbda811f60aef4042d2c562"
+    }
+  },
+  "isolator_wall_limit_s": 1224,
+  "source_snapshot_id": "00b5668d081d51312229c7e9213335aa89ac4907482dfadd5e62a7bc14af50f2",
+  "independent_initializations_new": 1,
+  "stage_scope": "observation / original no-contact approach / guarded arrival / bounded closure / original hold reference",
+  "formal_trial_with_steps_max": 1,
+  "diagnostic_iou_min": 0.5,
+  "minimum_consecutive_unique_exposures": 5,
+  "minimum_exposure_span_s": 0.25,
+  "post_stop_target_s": 0.5,
+  "post_stop_cap_s": 1.0,
+  "applies_only_to": "this simulation-derived single carton proxy",
+  "hardware_connected": false,
+  "echo_original_quality_trajectory_acceptance": {
+    "path": "evidence/quality_trajectory_acceptance.json",
+    "sha256": "cdfe4a8a8cf66c1e6bb7e46099fa8e59253a769910736ea7fbdd5617878d8089"
+  },
+  "online_modalities": "lockstep RGB-D with frozen M3/Q1/Q2 and nominal 100 Hz abstract tactile with frozen R0",
+  "parent_contact_trajectory_unchanged": false,
+  "native_requalified_in_this_version": true,
+  "historical_weights_frozen": true,
+  "stimulus_truth_sensors_separated": true,
+  "formal_m0_m6": "HOLD",
+  "new_approach_same_nominal_grasp": true
+}

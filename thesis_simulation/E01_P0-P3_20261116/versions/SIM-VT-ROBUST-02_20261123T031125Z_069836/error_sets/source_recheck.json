@@ -1,0 +1,57 @@
+{
+  "n": 22835,
+  "physical_sources": 1,
+  "boundary_row_excluded": 0,
+  "all_6joint_values_bit_exact": true,
+  "fingers_m": [
+    -0.025,
+    0.025
+  ],
+  "lo_rad": [
+    -1.9435319131844153e-08,
+    -0.01295869586213183,
+    -0.011698929114996759,
+    1.2222916973211873e-06,
+    -0.0018034637687665,
+    -0.0048463585891169725
+  ],
+  "hi_rad": [
+    0.00014973514796179366,
+    -0.003188084299889593,
+    -0.004460832355113797,
+    0.00034418303810716117,
+    0.00206482876964309,
+    -1.3316357714614202e-05
+  ],
+  "empirical_combinations_on_any_marginal_corner": 0,
+  "registered_source_indices": [
+    1,
+    200,
+    246,
+    270,
+    274,
+    694,
+    1903,
+    3806,
+    4748,
+    5709,
+    7612,
+    9515,
+    11418,
+    13320,
+    14397,
+    14401,
+    15059,
+    15223,
+    15316,
+    15355,
+    17111,
+    17126,
+    19029,
+    20932,
+    22835
+  ],
+  "limits_on_composition": "synchronized rows are samples; box product and interiors are synthetic geometric stress conditions",
+  "source_trace_sha256": "e96b3ba08ceb81408eb5e60ee60017b6730355559ddb9aa0d4d8ac742c574baa",
+  "sets_npz_sha256": "7552e74270e04d5059bf2a3f563534a02c96bb43fbd9d165135cc75b242b9051"
+}

@@ -1,0 +1,20 @@
+--- a/src/alicia_flexible_grasp_supervisor/scripts/remote_grasp6d_node.py
++++ b/src/alicia_flexible_grasp_supervisor/scripts/remote_grasp6d_node.py
+@@ -9327,13 +9327,13 @@
+                 estimate.failure_code,
+                 estimate.failure_reason,
+             )
+-        estimate = self._prepare_regular_box_snapshot(snapshot, estimate, transform)
+-        # Bind this source's enclosure before candidate generation or remote
+-        # latency can clear/replace the latest diagnostic cache. Missing or
+-        # mismatched diagnostics must never borrow another request's evidence.
++        # Bind the measured enclosure before box qualification can expand the
++        # planning OBB. Keep the strict source/geometry checks and carry this
++        # request's copy across later qualification and remote latency.
+         with self._geometry_state_guard():
+             fused_scene_audit = _snapshot_fused_scene_evidence(
+                 snapshot, estimate, getattr(self, '_latest_fused_scene_audit', None))
++        estimate = self._prepare_regular_box_snapshot(snapshot, estimate, transform)
+         geometry_prepared_at = time.perf_counter()
+         tabletop_candidates, tabletop_diagnostics = (
+             self._generate_tabletop_candidates(

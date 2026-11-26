@@ -1,0 +1,161 @@
+{
+  "status": "PASS_STATIC_MATRIX_READBACK",
+  "p2_receipt_sha256": "4c67dd7d64cb125851ec59d0c3990b445711f3d886c48d34895499f184dc110d",
+  "rows": 7,
+  "joint_positions_checked": 56,
+  "all_q8_within_mechanical_bounds": true,
+  "model_joint_ranges_verified_both_models": true,
+  "query_rows_outside_servo_input_if_misused": 4,
+  "parents": {
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/audit/init/independent_camera_settled/observed_start.json": "e7793bc1944ade79ccf794d042c3d4a45ca386ce7d719cebb5747a10f98898cf",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-02_20261123T031125Z_069836/candidate_paths/B/trajectory.npz": "cd6873963546a6f20a8bc1ab1658e129e1de216ec6e506404a0891d24428c1fe",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-02_20261123T031125Z_069836/candidate_paths/legs.json": "7e62af7d5c8b85da2f42b6ff0461b2e7285b9adadb09e984bc3deb13eea22d28",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-04_20261123T063323Z_79d93a/source_snapshot/geometry_matrices.py": "65ef45bd9c07f3ad6d2952ee40c0065920949cfeff58e6d6eca600dc97fb809f",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877/models/frozen_scene/model.xml": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877/models/research/observed_state_measured_camera_collision.urdf": "9fd279d45fffdebc7314fa76a311290c0a7ffe29ff1abce3f020684389fa34ec",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-01_20261122T120214Z_b6197c/geometry/pose_geometry_inputs.json": "cc258594d4917b6c4bc0c4636acce59a8350c79d9b741128f9219e320abcdcc8",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877/source_snapshot/native/reappear_geometry.py": "c04eb7883f5dbdd8aa287a2117a66359f2a2a6097801ce669c3f970e843854ab",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-03_20261123T054621Z_30d457/path_binding/historical_stations.csv": "a2c7b4e2fd44beacc8e61d27895717f44ddd9b32a57bd764e1e03fabc632ebe6"
+  },
+  "stage_pairs": [
+    {
+      "role": "A",
+      "trajectory_index": 31681,
+      "nominal_sha256": "056e54a39425cb5bb8f229f4a9ca1e4cf2a14d596109be505cc4caae4f6e8be0",
+      "source_finger_sha256": "d5e62e209324bf124a35387cbafbd7e35d3eb47ae2ba3e154494d8f11ef40022",
+      "camera_elementwise_equal": true,
+      "projection_equal": true,
+      "frame_translation_delta": {
+        "tool0": {
+          "world_delta_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "norm_um": 0.0
+        },
+        "Grasp_base": {
+          "world_delta_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "norm_um": 0.0
+        },
+        "Link7": {
+          "world_delta_m": [
+            -3.423873631697161e-07,
+            -2.976315788272288e-07,
+            -8.830577980650789e-09
+          ],
+          "norm_um": 0.45375284272494903
+        },
+        "Link8": {
+          "world_delta_m": [
+            -3.3519721204244846e-07,
+            -2.9138126533823083e-07,
+            -8.6413649742767e-09
+          ],
+          "norm_um": 0.44422391419165774
+        }
+      },
+      "archived_projection_abs_diff": 2.220446049250313e-16
+    },
+    {
+      "role": "W",
+      "trajectory_index": 33764,
+      "nominal_sha256": "1d77ff3c0f04491555f9e49fc78a15eb863a29d157143fe9c00fdb6cdf37cc21",
+      "source_finger_sha256": "0b27d9283c567da677236daaf7c22eadae4eebd4a3458f6cd56ca77668790578",
+      "camera_elementwise_equal": true,
+      "projection_equal": true,
+      "frame_translation_delta": {
+        "tool0": {
+          "world_delta_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "norm_um": 0.0
+        },
+        "Grasp_base": {
+          "world_delta_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "norm_um": 0.0
+        },
+        "Link7": {
+          "world_delta_m": [
+            -3.418408229260983e-07,
+            -2.9331886958194886e-07,
+            5.4777137589723246e-08
+          ],
+          "norm_um": 0.453752842717429
+        },
+        "Link8": {
+          "world_delta_m": [
+            -3.346618266675261e-07,
+            -2.871586889940936e-07,
+            5.363054232654374e-08
+          ],
+          "norm_um": 0.44422391421837143
+        }
+      },
+      "archived_projection_abs_diff": 3.3306690738754696e-16
+    },
+    {
+      "role": "B",
+      "trajectory_index": 36950,
+      "nominal_sha256": "2051213bfaad5876133d1a089b9bf6d959ae55abd7af5336ecbb4ce16f829ef1",
+      "source_finger_sha256": "c01d86fa64d53ca05877480c84b631f066e9d6e18281a71d4d8eabdfb4587c2e",
+      "camera_elementwise_equal": true,
+      "projection_equal": true,
+      "frame_translation_delta": {
+        "tool0": {
+          "world_delta_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "norm_um": 0.0
+        },
+        "Grasp_base": {
+          "world_delta_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "norm_um": 0.0
+        },
+        "Link7": {
+          "world_delta_m": [
+            -3.5100471476590123e-07,
+            -2.8707486710022323e-07,
+            -1.659376817550462e-08
+          ],
+          "norm_um": 0.45375284269166277
+        },
+        "Link8": {
+          "world_delta_m": [
+            -3.436331194595077e-07,
+            -2.8104692689767674e-07,
+            -1.6241614404083338e-08
+          ],
+          "norm_um": 0.44422391419930474
+        }
+      },
+      "archived_projection_abs_diff": 1.1102230246251565e-15
+    }
+  ],
+  "q8_sha256_convention": "SHA-256 over 8 contiguous IEEE-754 binary64 little-endian values",
+  "source_target": "ROBUST04A restore_receipt.carton_free_qpos verified against sealed observed_start.carton_free_qpos",
+  "matrix_units": "m; joint revolute rad, slider m",
+  "new_physics": 0,
+  "new_mjdata": 0,
+  "new_forward": 0,
+  "new_fcl": 0,
+  "new_rgbd": 0,
+  "new_render": 0,
+  "hardware": 0
+}

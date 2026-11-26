@@ -1,0 +1,18 @@
+{
+  "inputs": [
+    {
+      "path": "raw/physics/formal_001/physics_trace.jsonl",
+      "sha256": "e96b3ba08ceb81408eb5e60ee60017b6730355559ddb9aa0d4d8ac742c574baa"
+    },
+    {
+      "path": "raw/physics/formal_001/trial_receipt.json",
+      "sha256": "ab3327dd56c97eb0d39ce876e6d8cf59cf411edad1dca52ffbbc9497d561caec"
+    }
+  ],
+  "csv": {
+    "path": "figures/numerical_sources/D3_feedback.csv",
+    "sha256": "bf01504095fe7b0574850751f5851b9de5330240ec65c55b826fdbafff383896"
+  },
+  "trial": "SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228",
+  "formal_exposures": 0
+}

@@ -1,0 +1,22 @@
+{
+  "quantities": [
+    "projected_area_in_frame_over_full_area",
+    "bottom_only",
+    "full_projected_area_px2",
+    "range_m"
+  ],
+  "target": "fixed at archived settled source",
+  "fingers_m": [
+    -0.025,
+    0.025
+  ],
+  "projection": "sealed analytic box plus printed face, same intrinsics and extrinsics; no occlusion, inference or exposure measurement",
+  "sets_source": "7552e74270e04d5059bf2a3f563534a02c96bb43fbd9d165135cc75b242b9051",
+  "shortlist_source": "a8bb7a4a6467785b156c28bdf56a8d5a2cab24f439b7a9700403cf0b217109bd",
+  "selection": "post-search corroboration; all shortlisted poses and unchanged B reported",
+  "A_nominal_band": [
+    0.2,
+    0.24
+  ],
+  "B_nominal_lower": 0.9
+}

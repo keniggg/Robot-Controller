@@ -1,0 +1,221 @@
+{
+  "figure": "F00_independent_camera_condition",
+  "scope": "Simulation-derived · online-in-loop MuJoCo · same carton instance · new independent initialization · full out-of-frame and reappearance",
+  "receipt": {
+    "path": "audit/init/independent_camera_settled/camera_settled_receipt.json",
+    "sha256": "14eac64dcb280a9731ed8d481cfeff396276b892ba995c502c38522c9869a47d"
+  },
+  "status": "PASS",
+  "previous": {
+    "camera_pose": {
+      "position_m": [
+        -0.06061310660705178,
+        -0.2414823829606078,
+        0.21454168787641467
+      ],
+      "rotation_to_base_optical": [
+        [
+          -0.9514574265501871,
+          0.28334481883481194,
+          -0.12018518669937159
+        ],
+        [
+          0.30584446259360215,
+          0.8266805209512076,
+          -0.4722906742469839
+        ],
+        [
+          -0.03446636278062817,
+          -0.48612244334046906,
+          -0.8732107648886187
+        ]
+      ],
+      "convention": "T_base_from_color_optical, camera optical axes x right y down z forward"
+    },
+    "camera_intrinsics": {
+      "fx": 395.7682863998875,
+      "fy": 395.6027697899764,
+      "cx": 324.99611179130596,
+      "cy": 250.83398266135788,
+      "width": 653,
+      "height": 489,
+      "near_m": 0.0193610992282629,
+      "far_m": 96.80549621582031,
+      "depth_unit": "m",
+      "pixel_convention": "integer coordinates at pixel centers, x right and y down",
+      "method": "actual MuJoCo GL perspective frustum",
+      "nominal_camera_intrinsics": {
+        "fx": 395.7682800292969,
+        "fy": 395.6027526855469,
+        "cx": 324.9961242675781,
+        "cy": 250.833984375,
+        "width": 653,
+        "height": 489
+      },
+      "nominal_minus_rendered_px": {
+        "fx": -6.370590597271075e-06,
+        "fy": -1.7104429502978746e-05,
+        "cx": 1.247627216116598e-05,
+        "cy": 1.7136421206487285e-06
+      }
+    },
+    "projected_area_px": 5958,
+    "visible_area_px": 5929,
+    "full_projection_area_px": 5958,
+    "fov_coverage_ratio": 1.0
+  },
+  "selected": {
+    "camera_condition_id": "joint1_yaw_plus_2deg",
+    "camera_displacement_m": [
+      0.004223680364594556,
+      -0.001021065635361501,
+      8.326672684688674e-17
+    ],
+    "camera_translation_m": 0.004345348185586259,
+    "rotation_difference_deg": 1.0000000000006293,
+    "fov_crop_fraction": 0.0,
+    "assets": {
+      "projected": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877/audit/init/independent_camera_settled/settled_projected.npy",
+        "sha256": "ef2abcdfee8a15d0ac1f6755012d174bbb50ad0583bcd1b454b4ea861146f281"
+      },
+      "visible": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877/audit/init/independent_camera_settled/settled_visible.npy",
+        "sha256": "be8a544e6d70394c92376b9742f5b47d9096ca94dc90508b708d59f6d46e99f2"
+      },
+      "depth": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877/audit/init/independent_camera_settled/settled_depth.npy",
+        "sha256": "57f14a349aa54ee164bd9c549d442e210d82f3dfddb22e84f88ce8c8296c39ed"
+      },
+      "rgb": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877/audit/init/independent_camera_settled/settled_RGB.png",
+        "sha256": "379d72ceac47a708b95064f20eaddbac7ad7e17baeb616474497ee488042f619"
+      }
+    },
+    "camera_id": "unknown_rgbd",
+    "camera_intrinsics": {
+      "fx": 395.7682863998875,
+      "fy": 395.6027697899764,
+      "cx": 324.99611179130596,
+      "cy": 250.83398266135788,
+      "width": 653,
+      "height": 489,
+      "near_m": 0.0193610992282629,
+      "far_m": 96.80549621582031,
+      "depth_unit": "m",
+      "pixel_convention": "integer coordinates at pixel centers, x right and y down",
+      "method": "actual MuJoCo GL perspective frustum",
+      "nominal_camera_intrinsics": {
+        "fx": 395.7682800292969,
+        "fy": 395.6027526855469,
+        "cx": 324.9961242675781,
+        "cy": 250.833984375,
+        "width": 653,
+        "height": 489
+      },
+      "nominal_minus_rendered_px": {
+        "fx": -6.370590597271075e-06,
+        "fy": -1.7104429502978746e-05,
+        "cx": 1.247627216116598e-05,
+        "cy": 1.7136421206487285e-06
+      }
+    },
+    "camera_pose": {
+      "position_m": [
+        -0.05638942624245722,
+        -0.2425034485959693,
+        0.21454168787641476
+      ],
+      "rotation_to_base_optical": [
+        [
+          -0.9566502368434119,
+          0.2688740996010668,
+          -0.11192427310981043
+        ],
+        [
+          0.2891926592846332,
+          0.8314996624439531,
+          -0.47431626281572303
+        ],
+        [
+          -0.03446636278062829,
+          -0.48612244334046906,
+          -0.8732107648886187
+        ]
+      ],
+      "convention": "T_base_from_color_optical, camera optical axes x right y down z forward"
+    },
+    "camera_object_distance_m": 0.2448187001955685,
+    "optical_axis_depth_m": 0.2435903566369651,
+    "camera_target_distance_m": 0.2448187001955685,
+    "projected_area_px": 5987,
+    "visible_area_px": 5958,
+    "projected_bbox_xywh": [
+      296,
+      190,
+      136,
+      94
+    ],
+    "printed_top_visible_pixels": 4580,
+    "printed_top_projected_pixels": 4580,
+    "fov_coverage": 1.0,
+    "bbox_width_px": 136,
+    "bbox_height_px": 94,
+    "visible_bbox_xywh": [
+      296,
+      190,
+      136,
+      94
+    ],
+    "visibility_ratio": 0.9951561717053616,
+    "occlusion_ratio": 0.004843828294638364,
+    "geometric_visibility": 0.9951561717053616,
+    "visibility_state": "partial_occlusion",
+    "occlusion_sources": {
+      "left_finger": 0,
+      "right_finger": 0,
+      "arm": 0,
+      "support": 29,
+      "other_scene": 0,
+      "unidentified": 0
+    },
+    "occluding_front_surfaces": [
+      {
+        "objid": 23,
+        "objtype": 5,
+        "geom_name": "carton_work_support_geom",
+        "body_name": "detected_support",
+        "attribution": "support",
+        "pixel_count": 29
+      }
+    ],
+    "occlusion_attribution_method": "first visible segmentation ID in actual raster, within isolated projection minus visible target",
+    "scene_near_plane": {
+      "before_m": 0.01936109956724569,
+      "after_m": 0.01936109956724569,
+      "rule": "same renderer optical-window clipping policy as CARTON-01",
+      "changes_physics_or_camera_mount": false
+    },
+    "omitted_nonphysical_tcp_display_geom_ids": [
+      16
+    ],
+    "fov_coverage_ratio": 1.0,
+    "fov_truncated": false,
+    "full_projection_area_px": 5987,
+    "frustum_depth_clipped": false,
+    "target_touches_image_border": false,
+    "projected_vertex_bounds_xyxy": [
+      295.39005479627883,
+      189.71214465409824,
+      431.93983503835784,
+      283.6528908786285
+    ],
+    "fov_method": "all target visual vertices inside native raster",
+    "frame_render_wall_seconds": 0.6128059180009586
+  },
+  "geometry_only": true,
+  "normalized_display_m": [
+    0.2266109973192215,
+    0.24871427714824676
+  ]
+}

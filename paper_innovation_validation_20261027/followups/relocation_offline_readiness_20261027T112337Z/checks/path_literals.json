@@ -1,0 +1,338 @@
+[
+  {
+    "file": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/prep/check_contract_fixture.py",
+    "line": 19,
+    "value": "/media/zhuyupei/SanStand",
+    "note": "literal alone is not evidence of runtime read/write; actual I/O is separately traced"
+  },
+  {
+    "file": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/prep/check_contract_fixture.py",
+    "line": 19,
+    "value": "SanStand missing; no fallback",
+    "note": "literal alone is not evidence of runtime read/write; actual I/O is separately traced"
+  },
+  {
+    "file": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/prep/check_existing_samples.py",
+    "line": 37,
+    "value": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be",
+    "note": "literal alone is not evidence of runtime read/write; actual I/O is separately traced"
+  },
+  {
+    "file": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/prep/check_existing_samples.py",
+    "line": 88,
+    "value": "/home/zhuyupei/alicia_wa_full/picture/rgbd_diagnostics_tool/sessions/scene_20261023T024247Z_40205936/A_20261023T025623Z_43db5d52/frames/000000",
+    "note": "literal alone is not evidence of runtime read/write; actual I/O is separately traced"
+  },
+  {
+    "file": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/prep/check_existing_samples.py",
+    "line": 27,
+    "value": "/media/zhuyupei/SanStand",
+    "note": "literal alone is not evidence of runtime read/write; actual I/O is separately traced"
+  },
+  {
+    "file": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/prep/check_existing_samples.py",
+    "line": 27,
+    "value": "SanStand unavailable; no fallback",
+    "note": "literal alone is not evidence of runtime read/write; actual I/O is separately traced"
+  },
+  {
+    "file": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/prep/finish_preparation.py",
+    "line": 27,
+    "value": "SanStand unavailable; no fallback",
+    "note": "literal alone is not evidence of runtime read/write; actual I/O is separately traced"
+  },
+  {
+    "file": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/prep/finish_preparation.py",
+    "line": 27,
+    "value": "/media/zhuyupei/SanStand",
+    "note": "literal alone is not evidence of runtime read/write; actual I/O is separately traced"
+  },
+  {
+    "file": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/prep/finish_preparation.py",
+    "line": 82,
+    "value": "# 未来单次实际采集命令：本次不执行\n\n前提：用户另行授权ROS订阅/实际采集，确认预算，并补齐UNFINISHED.md中的生产侧证据与伴随流接线。当前入口是待验收原型；既有节点必须由用户既定流程准备，命令不启动相机或机械臂、不切预设。来源模式不同只记录差异，不改设置。\n\n将确认后的整数预算另存为capture_plan.confirmed.json，字段至少包含confirmation=\"confirmed\"、warmup_pairs、analysis_pairs、target_mode和target_preset。不要直接将建议30/150写成已确认。准备全新场景父目录和SanStand日志目录；这些准备步骤本次也不执行。\n\n```bash\nOPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 /usr/bin/python3 -I -B \"CODE/live_once.py\" \\\n  --plan \"CODE/capture_plan.confirmed.json\" \\\n  --output \"/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_NEW_CONFIRMED_ID/view_A\" \\\n  --log-root \"/media/zhuyupei/SanStand/实验记录/Robot-Controller/maintenance/NEW_CONFIRMED_CAPTURE/ros_log\" \\\n  --allow-existing-ros-subscription --timeout-sec 60\n```\n\n代码中的pending计划会在任何ROS导入前返回NOT_STARTED；不自动取180帧。确认后按首批收到的RGB事件固定边界，保留预热和分析全部输入，未完整匹配不挑后续容易帧替代。原生/处理后分开，实际source counters和初始状态缺失时unknown。失败停止，不自动改条件再试。不声称帧或相邻像素独立。\n",
+    "note": "literal alone is not evidence of runtime read/write; actual I/O is separately traced"
+  },
+  {
+    "file": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/prep/finish_preparation.py",
+    "line": 100,
+    "value": "# unknown + high_accuracy 统一采集：离线记录器准备\n\n2026-10-26（America/Los_Angeles）。任务来自用户明确要求执行的NEXT_CODEX_zh.txt；采用项目新独立目录，不改旧分支或生产入口。原完整审查包SHA为{archive_sha}，564个成员均按原562项SHA及两个原校验文件读回；既有审查和协议未改写。\n\n源码目录：{code}\n\n实验、命令、日志及验收目录：{run}\n\n已先输出实现前字段清单，再实现记录适配器。复用现有dual_view_rgbd_capture.py的Writer/精度保留解析和upstream_depth.validate/save_array；仅调用既有geometry_helpers的有效性/画布位图函数。原staged采集器以文本留档，其2..30等原约束没有被修改。没有导入执行ROS/SDK节点入口、生产控制、拟合/感知或评价服务。\n\n新增字段和流程：同一capture_id的四个上游平面及实际processed RGB/深度、逐平面模型/畸变/单位/坐标与有效域、原SDK帧号/时钟、配置与实际读回分列、可选且严格绑定的原字节高级JSON、owner/epoch/资格/reset记录，以及观察端和生产者端分离的计数。缺完整证据保留unknown。私有owner标记不被写成硬件精度依据。\n\n当前完整离线适配器回归：8文件、8个独立worker、{cases}/{cases}项通过；用例无遗漏、无重复、无跳过。实测总耗时{wall:.6f}s，worker进程CPU总计{cpu:.6f}s，逐worker VmHWM为{memory}。每进程BLAS/OMP1线程，nice10；启动前核验CPU配额、内存、IO压力及既有在线节点负载并预留4个可用CPU。这不是8核占满、提速倍数或整仓库回归/现场反馈时效结论。\n\n有限真实旧资料验收：按原索引预声明first/middle/last，共三段9帧；324个原文件身份保持不变，原帧manifest锚定于审查清单并逐文件核验。六个平面逐字节/原ROS消息/NPY一致，零值和dtype原样保留。实测离线耗时{saved_wall:.6f}s、进程CPU{saved_cpu:.6f}s。原模式carton + saved_baseli",
+    "note": "literal alone is not evidence of runtime read/write; actual I/O is separately traced"
+  },
+  {
+    "file": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/prep/finish_preparation.py",
+    "line": 127,
+    "value": "# 离线RGB-D记录适配器（未部署）\n\n本目录独立于生产入口，仅准备/验证记录字段。实验结果见[准备报告](REPORT)。\n\n- [实现前字段](FIELDS_BEFORE.md) / [实现后字段](FIELDS_AFTER.md)\n- [六平面/模型/同读证据绑定](frames.py) / [冻结的原采集器工具](frozen_helpers.py)\n- [计数、排他写入和封口](recorder.py) / [接受与拒绝事件日志边界](producer_events.py)\n- [owner与高级参数字段输入](evidence.py) / [有界同戳组帧](transport.py)\n- [明确标注的模拟夹具](fixtures.py) / [8文件离线回归](tests/)\n- [待确认采集预算](capture_plan.json) / [未来单次命令，仅计划](FUTURE_SINGLE_CAPTURE.md)\n- [未完成项](UNFINISHED.md) / [源码SHA清单](SOURCE_SHA256SUMS)\n\n复用的旧采集器未修改；原生、对齐未滤波、未滤波校正与实际处理后输入分开。缺owner/epoch/高级参数或源端总计数时保留unknown，绝不反推或填零。30预热+150分析仍待确认。未来live_once.py入口未运行，其生产侧证据及伴随流仍待接线/实际验收；当前不能据离线通过认定现场协议已完成。\n\n离线复查只使用run_offline_suite.py或check_existing_samples.py，输出新名称且日志直接SanStand。worker内禁止ROS/SDK/模型导入、网络及子进程，文件写入仅限独立外盘worker目录。保存的历史源码/参考入口不执行。模拟不是实物数据、滤波回放或精度验收。\n",
+    "note": "literal alone is not evidence of runtime read/write; actual I/O is separately traced"
+  },
+  {
+    "file": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/prep/live_once.py",
+    "line": 48,
+    "value": "/media/zhuyupei/SanStand",
+    "note": "literal alone is not evidence of runtime read/write; actual I/O is separately traced"
+  },
+  {
+    "file": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/prep/live_once.py",
+    "line": 47,
+    "value": "new output path, mounted SanStand log-root and finite timeout required",
+    "note": "literal alone is not evidence of runtime read/write; actual I/O is separately traced"
+  },
+  {
+    "file": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/prep/live_once.py",
+    "line": 50,
+    "value": "SanStand logs unavailable; no fallback",
+    "note": "literal alone is not evidence of runtime read/write; actual I/O is separately traced"
+  },
+  {
+    "file": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/prep/research_paths.py",
+    "line": 7,
+    "value": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z",
+    "note": "literal alone is not evidence of runtime read/write; actual I/O is separately traced"
+  },
+  {
+    "file": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/prep/tests/test_relocation_paths.py",
+    "line": 89,
+    "value": "/tmp/RELOCATION_MUST_NOT_CREATE",
+    "note": "literal alone is not evidence of runtime read/write; actual I/O is separately traced"
+  },
+  {
+    "file": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/prep/tests/test_relocation_paths.py",
+    "line": 90,
+    "value": "/tmp/RELOCATION_MUST_NOT_CREATE",
+    "note": "literal alone is not evidence of runtime read/write; actual I/O is separately traced"
+  },
+  {
+    "file": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/passive/baseline/check_contract_fixture.py",
+    "line": 18,
+    "value": "/media/zhuyupei/SanStand",
+    "note": "literal alone is not evidence of runtime read/write; actual I/O is separately traced"
+  },
+  {
+    "file": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/passive/baseline/check_contract_fixture.py",
+    "line": 18,
+    "value": "SanStand missing; no fallback",
+    "note": "literal alone is not evidence of runtime read/write; actual I/O is separately traced"
+  },
+  {
+    "file": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/passive/baseline/check_existing_samples.py",
+    "line": 36,
+    "value": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be",
+    "note": "literal alone is not evidence of runtime read/write; actual I/O is separately traced"
+  },
+  {
+    "file": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/passive/baseline/check_existing_samples.py",
+    "line": 87,
+    "value": "/home/zhuyupei/alicia_wa_full/picture/rgbd_diagnostics_tool/sessions/scene_20261023T024247Z_40205936/A_20261023T025623Z_43db5d52/frames/000000",
+    "note": "literal alone is not evidence of runtime read/write; actual I/O is separately traced"
+  },
+  {
+    "file": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/passive/baseline/check_existing_samples.py",
+    "line": 26,
+    "value": "/media/zhuyupei/SanStand",
+    "note": "literal alone is not evidence of runtime read/write; actual I/O is separately traced"
+  },
+  {
+    "file": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/passive/baseline/check_existing_samples.py",
+    "line": 26,
+    "value": "SanStand unavailable; no fallback",
+    "note": "literal alone is not evidence of runtime read/write; actual I/O is separately traced"
+  },
+  {
+    "file": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/passive/baseline/finish_preparation.py",
+    "line": 26,
+    "value": "SanStand unavailable; no fallback",
+    "note": "literal alone is not evidence of runtime read/write; actual I/O is separately traced"
+  },
+  {
+    "file": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/passive/baseline/finish_preparation.py",
+    "line": 26,
+    "value": "/media/zhuyupei/SanStand",
+    "note": "literal alone is not evidence of runtime read/write; actual I/O is separately traced"
+  },
+  {
+    "file": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/passive/baseline/finish_preparation.py",
+    "line": 81,
+    "value": "# 未来单次实际采集命令：本次不执行\n\n前提：用户另行授权ROS订阅/实际采集，确认预算，并补齐UNFINISHED.md中的生产侧证据与伴随流接线。当前入口是待验收原型；既有节点必须由用户既定流程准备，命令不启动相机或机械臂、不切预设。来源模式不同只记录差异，不改设置。\n\n将确认后的整数预算另存为capture_plan.confirmed.json，字段至少包含confirmation=\"confirmed\"、warmup_pairs、analysis_pairs、target_mode和target_preset。不要直接将建议30/150写成已确认。准备全新场景父目录和SanStand日志目录；这些准备步骤本次也不执行。\n\n```bash\nOPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 /usr/bin/python3 -I -B \"CODE/live_once.py\" \\\n  --plan \"CODE/capture_plan.confirmed.json\" \\\n  --output \"/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_NEW_CONFIRMED_ID/view_A\" \\\n  --log-root \"/media/zhuyupei/SanStand/实验记录/Robot-Controller/maintenance/NEW_CONFIRMED_CAPTURE/ros_log\" \\\n  --allow-existing-ros-subscription --timeout-sec 60\n```\n\n代码中的pending计划会在任何ROS导入前返回NOT_STARTED；不自动取180帧。确认后按首批收到的RGB事件固定边界，保留预热和分析全部输入，未完整匹配不挑后续容易帧替代。原生/处理后分开，实际source counters和初始状态缺失时unknown。失败停止，不自动改条件再试。不声称帧或相邻像素独立。\n",
+    "note": "literal alone is not evidence of runtime read/write; actual I/O is separately traced"
+  },
+  {
+    "file": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/passive/baseline/finish_preparation.py",
+    "line": 99,
+    "value": "# unknown + high_accuracy 统一采集：离线记录器准备\n\n2026-10-26（America/Los_Angeles）。任务来自用户明确要求执行的NEXT_CODEX_zh.txt；采用项目新独立目录，不改旧分支或生产入口。原完整审查包SHA为{archive_sha}，564个成员均按原562项SHA及两个原校验文件读回；既有审查和协议未改写。\n\n源码目录：{code}\n\n实验、命令、日志及验收目录：{run}\n\n已先输出实现前字段清单，再实现记录适配器。复用现有dual_view_rgbd_capture.py的Writer/精度保留解析和upstream_depth.validate/save_array；仅调用既有geometry_helpers的有效性/画布位图函数。原staged采集器以文本留档，其2..30等原约束没有被修改。没有导入执行ROS/SDK节点入口、生产控制、拟合/感知或评价服务。\n\n新增字段和流程：同一capture_id的四个上游平面及实际processed RGB/深度、逐平面模型/畸变/单位/坐标与有效域、原SDK帧号/时钟、配置与实际读回分列、可选且严格绑定的原字节高级JSON、owner/epoch/资格/reset记录，以及观察端和生产者端分离的计数。缺完整证据保留unknown。私有owner标记不被写成硬件精度依据。\n\n当前完整离线适配器回归：8文件、8个独立worker、{cases}/{cases}项通过；用例无遗漏、无重复、无跳过。实测总耗时{wall:.6f}s，worker进程CPU总计{cpu:.6f}s，逐worker VmHWM为{memory}。每进程BLAS/OMP1线程，nice10；启动前核验CPU配额、内存、IO压力及既有在线节点负载并预留4个可用CPU。这不是8核占满、提速倍数或整仓库回归/现场反馈时效结论。\n\n有限真实旧资料验收：按原索引预声明first/middle/last，共三段9帧；324个原文件身份保持不变，原帧manifest锚定于审查清单并逐文件核验。六个平面逐字节/原ROS消息/NPY一致，零值和dtype原样保留。实测离线耗时{saved_wall:.6f}s、进程CPU{saved_cpu:.6f}s。原模式carton + saved_baseli",
+    "note": "literal alone is not evidence of runtime read/write; actual I/O is separately traced"
+  },
+  {
+    "file": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/passive/baseline/finish_preparation.py",
+    "line": 126,
+    "value": "# 离线RGB-D记录适配器（未部署）\n\n本目录独立于生产入口，仅准备/验证记录字段。实验结果见[准备报告](REPORT)。\n\n- [实现前字段](FIELDS_BEFORE.md) / [实现后字段](FIELDS_AFTER.md)\n- [六平面/模型/同读证据绑定](frames.py) / [冻结的原采集器工具](frozen_helpers.py)\n- [计数、排他写入和封口](recorder.py) / [接受与拒绝事件日志边界](producer_events.py)\n- [owner与高级参数字段输入](evidence.py) / [有界同戳组帧](transport.py)\n- [明确标注的模拟夹具](fixtures.py) / [8文件离线回归](tests/)\n- [待确认采集预算](capture_plan.json) / [未来单次命令，仅计划](FUTURE_SINGLE_CAPTURE.md)\n- [未完成项](UNFINISHED.md) / [源码SHA清单](SOURCE_SHA256SUMS)\n\n复用的旧采集器未修改；原生、对齐未滤波、未滤波校正与实际处理后输入分开。缺owner/epoch/高级参数或源端总计数时保留unknown，绝不反推或填零。30预热+150分析仍待确认。未来live_once.py入口未运行，其生产侧证据及伴随流仍待接线/实际验收；当前不能据离线通过认定现场协议已完成。\n\n离线复查只使用run_offline_suite.py或check_existing_samples.py，输出新名称且日志直接SanStand。worker内禁止ROS/SDK/模型导入、网络及子进程，文件写入仅限独立外盘worker目录。保存的历史源码/参考入口不执行。模拟不是实物数据、滤波回放或精度验收。\n",
+    "note": "literal alone is not evidence of runtime read/write; actual I/O is separately traced"
+  },
+  {
+    "file": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/passive/baseline/live_once.py",
+    "line": 47,
+    "value": "/media/zhuyupei/SanStand",
+    "note": "literal alone is not evidence of runtime read/write; actual I/O is separately traced"
+  },
+  {
+    "file": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/passive/baseline/live_once.py",
+    "line": 46,
+    "value": "new output path, mounted SanStand log-root and finite timeout required",
+    "note": "literal alone is not evidence of runtime read/write; actual I/O is separately traced"
+  },
+  {
+    "file": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/passive/baseline/live_once.py",
+    "line": 49,
+    "value": "SanStand logs unavailable; no fallback",
+    "note": "literal alone is not evidence of runtime read/write; actual I/O is separately traced"
+  },
+  {
+    "file": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/passive/baseline/recorder.py",
+    "line": 12,
+    "value": "/media/zhuyupei/SanStand",
+    "note": "literal alone is not evidence of runtime read/write; actual I/O is separately traced"
+  },
+  {
+    "file": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/passive/baseline/recorder.py",
+    "line": 14,
+    "value": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions",
+    "note": "literal alone is not evidence of runtime read/write; actual I/O is separately traced"
+  },
+  {
+    "file": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/passive/baseline/recorder.py",
+    "line": 39,
+    "value": "SanStand unavailable; no system disk fallback",
+    "note": "literal alone is not evidence of runtime read/write; actual I/O is separately traced"
+  },
+  {
+    "file": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/passive/baseline/run_offline_suite.py",
+    "line": 51,
+    "value": "/media/zhuyupei/SanStand",
+    "note": "literal alone is not evidence of runtime read/write; actual I/O is separately traced"
+  },
+  {
+    "file": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/passive/baseline/run_offline_suite.py",
+    "line": 51,
+    "value": "SanStand absent; no fallback",
+    "note": "literal alone is not evidence of runtime read/write; actual I/O is separately traced"
+  },
+  {
+    "file": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/passive/baseline/worker_runner.py",
+    "line": 23,
+    "value": "/media/zhuyupei/SanStand",
+    "note": "literal alone is not evidence of runtime read/write; actual I/O is separately traced"
+  },
+  {
+    "file": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/passive/baseline/worker_runner.py",
+    "line": 24,
+    "value": "SanStand unavailable, no fallback",
+    "note": "literal alone is not evidence of runtime read/write; actual I/O is separately traced"
+  },
+  {
+    "file": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/passive/check_contract_fixture.py",
+    "line": 19,
+    "value": "/media/zhuyupei/SanStand",
+    "note": "literal alone is not evidence of runtime read/write; actual I/O is separately traced"
+  },
+  {
+    "file": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/passive/check_contract_fixture.py",
+    "line": 19,
+    "value": "SanStand missing; no fallback",
+    "note": "literal alone is not evidence of runtime read/write; actual I/O is separately traced"
+  },
+  {
+    "file": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/passive/check_existing_samples.py",
+    "line": 37,
+    "value": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be",
+    "note": "literal alone is not evidence of runtime read/write; actual I/O is separately traced"
+  },
+  {
+    "file": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/passive/check_existing_samples.py",
+    "line": 88,
+    "value": "/home/zhuyupei/alicia_wa_full/picture/rgbd_diagnostics_tool/sessions/scene_20261023T024247Z_40205936/A_20261023T025623Z_43db5d52/frames/000000",
+    "note": "literal alone is not evidence of runtime read/write; actual I/O is separately traced"
+  },
+  {
+    "file": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/passive/check_existing_samples.py",
+    "line": 27,
+    "value": "/media/zhuyupei/SanStand",
+    "note": "literal alone is not evidence of runtime read/write; actual I/O is separately traced"
+  },
+  {
+    "file": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/passive/check_existing_samples.py",
+    "line": 27,
+    "value": "SanStand unavailable; no fallback",
+    "note": "literal alone is not evidence of runtime read/write; actual I/O is separately traced"
+  },
+  {
+    "file": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/passive/export_passive_examples.py",
+    "line": 22,
+    "value": "/media/zhuyupei/SanStand",
+    "note": "literal alone is not evidence of runtime read/write; actual I/O is separately traced"
+  },
+  {
+    "file": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/passive/export_passive_examples.py",
+    "line": 22,
+    "value": "SanStand absent; no fallback",
+    "note": "literal alone is not evidence of runtime read/write; actual I/O is separately traced"
+  },
+  {
+    "file": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/passive/finish_delivery.py",
+    "line": 130,
+    "value": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade",
+    "note": "literal alone is not evidence of runtime read/write; actual I/O is separately traced"
+  },
+  {
+    "file": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/passive/finish_delivery.py",
+    "line": 260,
+    "value": "/media/zhuyupei/SanStand",
+    "note": "literal alone is not evidence of runtime read/write; actual I/O is separately traced"
+  },
+  {
+    "file": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/passive/finish_delivery.py",
+    "line": 64,
+    "value": "/media/zhuyupei/SanStand",
+    "note": "literal alone is not evidence of runtime read/write; actual I/O is separately traced"
+  },
+  {
+    "file": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/passive/finish_delivery.py",
+    "line": 64,
+    "value": "SanStand absent; no fallback",
+    "note": "literal alone is not evidence of runtime read/write; actual I/O is separately traced"
+  },
+  {
+    "file": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/passive/live_once.py",
+    "line": 48,
+    "value": "/media/zhuyupei/SanStand",
+    "note": "literal alone is not evidence of runtime read/write; actual I/O is separately traced"
+  },
+  {
+    "file": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/passive/live_once.py",
+    "line": 47,
+    "value": "new output path, mounted SanStand log-root and finite timeout required",
+    "note": "literal alone is not evidence of runtime read/write; actual I/O is separately traced"
+  },
+  {
+    "file": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/passive/live_once.py",
+    "line": 50,
+    "value": "SanStand logs unavailable; no fallback",
+    "note": "literal alone is not evidence of runtime read/write; actual I/O is separately traced"
+  },
+  {
+    "file": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/passive/research_paths.py",
+    "line": 7,
+    "value": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z",
+    "note": "literal alone is not evidence of runtime read/write; actual I/O is separately traced"
+  },
+  {
+    "file": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/passive/tests/test_relocation_paths.py",
+    "line": 89,
+    "value": "/tmp/RELOCATION_MUST_NOT_CREATE",
+    "note": "literal alone is not evidence of runtime read/write; actual I/O is separately traced"
+  },
+  {
+    "file": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/passive/tests/test_relocation_paths.py",
+    "line": 90,
+    "value": "/tmp/RELOCATION_MUST_NOT_CREATE",
+    "note": "literal alone is not evidence of runtime read/write; actual I/O is separately traced"
+  }
+]

@@ -1,0 +1,193 @@
+{
+  "status": "PASS",
+  "anchors": [
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/experiment_manifest.json",
+      "sha256": "8dfc374b3852c3b319ce20804750dbb03b5e55f83f83fd1efd5782762421b80e",
+      "unchanged": true
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/figure_manifest.json",
+      "sha256": "76f7d270e42852c129dcdd9f7848dc444e12bd6d5ff2e63127f4bf09871b3f4a",
+      "unchanged": true
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/data_lineage.csv",
+      "sha256": "f5b703c5eb6461bf4348ec6a8314e02cb84133462a3adfd863c9eca07ac58266",
+      "unchanged": true
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/final_delivery_manifest.json",
+      "sha256": "230d88a7a6a070f45e0f081de93702ea42f9420ede9231f12251b528105d9cbf",
+      "unchanged": true
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/reports/毕业设计_E01_P0-P3阶段总报告.md",
+      "sha256": "650ba5ed85d29957932b82b19aba62f9eb239e258b9256a59d2de0b13914bb32",
+      "unchanged": true
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/reports/P3_数据采集和论文追溯系统验收报告.md",
+      "sha256": "75b7547d210dfd9fe8facc8ae1a6330d19732319beaccd4d326602de08c13033",
+      "unchanged": true
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/reports/毕业设计_E01仿真任务执行清单.md",
+      "sha256": "e6d7a6492302da8e45836f4a289fdddcb0517e0adb08fda31a6e1f697a903418",
+      "unchanged": true
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/documentation/复现实验说明.md",
+      "sha256": "dcb6da1f2fb7d8386138490795a271f2811d2b7bc3c86d8b93f0599e81e6adbb",
+      "unchanged": true
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/reports/D405历史数据充分性结论.md",
+      "sha256": "1f2990e0ff80d8e247343e39fb4a81b1d8a842314993b45d36a6937f95dfa3c2",
+      "unchanged": true
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/reports/isolated_contract_tests.json",
+      "sha256": "81548785670c79affc0fd9e612767c90fca39383056fd92d611994480f408189",
+      "unchanged": true
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/reports/figure_rebuild_validation.json",
+      "sha256": "2c929e2e5d7c26d3a26e510f5bac934c513617f6b5a07d4736e36f1aab3b8605",
+      "unchanged": true
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/reports/source_and_history_integrity.json",
+      "sha256": "a7b450a83a5fc8a0992bc7f021b57d313433dd411ac482b8d89f6df109f78be9",
+      "unchanged": true
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/reports/source_and_history_integrity_resolution.json",
+      "sha256": "6668972904ba9957a44498ce0f4e6f2e3df323bb4d9b84884842d2be44ef49a4",
+      "unchanged": true
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/logs/E01/incidental_log_relocation_receipt.json",
+      "sha256": "f16190cdee743860e7c37059f6ee61c74614fbf6f0c7f2bb7c33bd6fec9b8bcc",
+      "unchanged": true
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/logs/E01/mujoco_warning_log_from_initial_cwd.txt",
+      "sha256": "e6af613ebe780ac5371ad7047870903535157529dccf74ca2456fff23d80f7bc",
+      "unchanged": true
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/figures/thesis_png/figure_01_simulation_platform.png",
+      "sha256": "013bbb4ab0f1c6f306602d2fd13b3467e1742c3105f720958cf1aed3f2a6a373",
+      "unchanged": true
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/figures/thesis_png/figure_05_valid_depth_curve.png",
+      "sha256": "4efba5d934d283860b170e715aa3a76616dcb88149cf47941b045b16aafc7b2f",
+      "unchanged": true
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/figures/thesis_png/figure_08_visibility_heatmap.png",
+      "sha256": "50810577e4151fb352767a6fad30173006389bc51e296853ffd0c84d58b18a48",
+      "unchanged": true
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/figures/thesis_png/figure_D405_history_evidence.png",
+      "sha256": "518eeb0568ecd977b9b2e86a6b0d35a647733506e6fe284a05df68c70b8b21bd",
+      "unchanged": true
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/figures/thesis_png/figure_06_tracking_performance.png",
+      "sha256": "0ffbbf03911e019e73bd847cd6e7d096521118896ba8192c0e37bda832efe698",
+      "unchanged": true
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/figures/thesis_png/figure_09_degradation_comparison.png",
+      "sha256": "0060e3a73affd941547c38b280ab7db7402a85f854d6e845ba9f667894b37871",
+      "unchanged": true
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/figures/thesis_png/figure_10_failure_cases.png",
+      "sha256": "5d525b2dd73b10a8bd0867fa38016416db315cfb30b84b54645db0ba72d7b3c3",
+      "unchanged": true
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/figures/thesis_png/figure_02_camera_view.png",
+      "sha256": "eb8bf423abe6ade5ad39a8bc18038d357264e7f3745045f51997ed9e68de34c0",
+      "unchanged": true
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/figures/thesis_png/figure_07_pose_error.png",
+      "sha256": "20285b6095aa50c5cfd52c3f93e2ce1ea0e7ac2b5a5d3cabc191bf1f786e5b90",
+      "unchanged": true
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/figures/thesis_png/figure_04_visibility_curve.png",
+      "sha256": "98b36c793cf34c752669f854ab7c6aad8e90a8c0889bae782c1aa00e0f8edca1",
+      "unchanged": true
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/figures/thesis_png/figure_03_rgbd_visibility_stages.png",
+      "sha256": "a612143af49a17b6188ac20398176033bdb7f36d11ebfc103a4b407c28aa7f46",
+      "unchanged": true
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/figures/thesis_pdf/figure_10_failure_cases.pdf",
+      "sha256": "165681e3bd69eee1f45ce5199cebb737923390776f8167aa28019ebb5797f9cd",
+      "unchanged": true
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/figures/thesis_pdf/figure_06_tracking_performance.pdf",
+      "sha256": "2a8b9c7890a3a3f693675ddb1435ae38bc292b562817d695f8c020958e1c6fed",
+      "unchanged": true
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/figures/thesis_pdf/figure_09_degradation_comparison.pdf",
+      "sha256": "90b06920d7cde4f6ac3e02f45b207a258b6424cee1d52da7201d81df9cfeea10",
+      "unchanged": true
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/figures/thesis_pdf/figure_D405_history_evidence.pdf",
+      "sha256": "bc41f0a6870ce309fb917b2610a1a822f6547a915a986fb687f25d3dfc8e385b",
+      "unchanged": true
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/figures/thesis_pdf/figure_07_pose_error.pdf",
+      "sha256": "abbbbf80d0f8ecff308c40ceff9a34dccc1fd5def3dc7402c66a3b5a3eb8884f",
+      "unchanged": true
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/figures/thesis_pdf/figure_08_visibility_heatmap.pdf",
+      "sha256": "79164f5c4f0581b83696e795384bcbb98be3fdb44fb9b5eee21ea13130e1cf69",
+      "unchanged": true
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/figures/thesis_pdf/figure_01_simulation_platform.pdf",
+      "sha256": "7a1def3013bf6e3706b5e57c00131d5295731995725391dab6bf4d3089c7b8b2",
+      "unchanged": true
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/figures/thesis_pdf/figure_04_visibility_curve.pdf",
+      "sha256": "9c239eb3427a91d473dbbdde6fdcba792e144a0b78f5834aa8a1ee977c5d7801",
+      "unchanged": true
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/figures/thesis_pdf/figure_02_camera_view.pdf",
+      "sha256": "11c4f03ba103070f135a26f0fc4dcf75114931bd3bc2e72ed45ba75d0391af47",
+      "unchanged": true
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/figures/thesis_pdf/figure_05_valid_depth_curve.pdf",
+      "sha256": "f0b82aa7704da73722bc9b6f5ac8e95d7659f41f3d3a660a59d681806007fc53",
+      "unchanged": true
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/figures/thesis_pdf/figure_03_rgbd_visibility_stages.pdf",
+      "sha256": "7cb9b1527e2de5ba7104d74816086d40d15a6713c04e96f437b1ed4a12f8bb62",
+      "unchanged": true
+    }
+  ],
+  "old_tests_rerun": false,
+  "old_trials_rerun": false,
+  "old_incident_receipts_preserved": true
+}

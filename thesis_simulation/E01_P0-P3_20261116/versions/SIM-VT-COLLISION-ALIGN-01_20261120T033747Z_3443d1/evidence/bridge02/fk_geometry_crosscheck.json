@@ -1,0 +1,1269 @@
+{
+  "status": "BLOCKED",
+  "stop_code": "FROZEN_WRIST_COLLISION_GEOMETRY_MISMATCH",
+  "original_urdf_mimic_removed_only": true,
+  "removed_mimic": {
+    "joint": "right_finger",
+    "multiplier": "-1",
+    "offset": "0"
+  },
+  "source_run_id": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_physical",
+  "source_step": 128,
+  "simulation_time": 0.25600000000000017,
+  "original_mechanical_qpos_preserved": true,
+  "materialized_exact_native_RobotState": true,
+  "zero_step_fk_from_mujoco": true,
+  "collision_check_executed": false,
+  "nonzero_motion_authority": false,
+  "no_equivalence_threshold_used": true,
+  "note": "Link frame deltas are reported, not accepted via a hidden tolerance. Unmodified URDF preserves its own CAD but does not preserve the measured-camera MuJoCo wrist collision surface.",
+  "sources": [
+    {
+      "path": "runs/mujoco_kinematics/mujoco_kinematics.json",
+      "sha256": "f31635a9b22917b75b730f489a221d373c402562949a3fa8e433d1048460f828",
+      "bytes": 32121
+    },
+    {
+      "path": "runs/observed_state/native_stdout.json",
+      "sha256": "5d81ed7d43211987f974a16b6cf1f36f9acb8d68bbb233da172830a0472ca07d",
+      "bytes": 21907520
+    },
+    {
+      "path": "evidence/mapping_inputs/native_model.urdf",
+      "sha256": "7812d6b69e854ed9f37b4e3cbd813ecd53dab3504065b2d04d287abc6fd852e0",
+      "bytes": 13864
+    },
+    {
+      "path": "models/research/observed_state_only.urdf",
+      "sha256": "a3a127d285fcc527950fd609c8eff5d605b4a470d689d81c42a150296d2941e0",
+      "bytes": 13803
+    },
+    {
+      "path": "evidence/geometry_source/measured_camera_audit.json",
+      "sha256": "c6b12f43ba1d80a3eb4007423470d79c09eefa7a3ac91a22d55c56ea45cda972",
+      "bytes": 7317
+    }
+  ],
+  "compiled_state_readback": {
+    "base_link": {
+      "mujoco_mesh": {
+        "path": "models/frozen_scene/assets/base_link.STL",
+        "sha256": "32310d1b2a556da303235b6bb322cac9854ab942554993df50bc81dfc6e3751f",
+        "bytes": 4799984
+      },
+      "moveit_mesh": {
+        "path": "models/frozen_scene/assets/base_link.STL",
+        "sha256": "32310d1b2a556da303235b6bb322cac9854ab942554993df50bc81dfc6e3751f",
+        "bytes": 4799984
+      },
+      "exact_same_mesh_source": true,
+      "native_instantiated_mesh_exact_triangles_as_source": true,
+      "scale_mujoco": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_native": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "mujoco_triangles": 95998,
+      "native_instantiated_triangles": 95998,
+      "native_source_triangles": 95998,
+      "mj_geom_id": 1,
+      "mj_geom_owner": "world",
+      "mj_contype": 1,
+      "mj_conaffinity": 1,
+      "mujoco_local_mesh_bounds": {
+        "min_m": [
+          -0.07750000059604645,
+          -0.07750000059604645,
+          -1.490116086078075e-10
+        ],
+        "max_m": [
+          0.07750000059604645,
+          0.07750000059604645,
+          0.11749999970197678
+        ]
+      },
+      "native_source_local_mesh_bounds": {
+        "min_m": [
+          -0.07750000059604645,
+          -0.07750000059604645,
+          -1.490116086078075e-10
+        ],
+        "max_m": [
+          0.07750000059604645,
+          0.07750000059604645,
+          0.11749999970197678
+        ]
+      },
+      "mujoco_world_mesh_bounds": {
+        "min_m": [
+          -0.07750000059604645,
+          -0.07750000059604643,
+          -1.490116086078075e-10
+        ],
+        "max_m": [
+          0.07750000059604645,
+          0.07750000059604643,
+          0.11749999970197678
+        ]
+      },
+      "native_source_world_mesh_bounds": {
+        "min_m": [
+          -0.07750000059604645,
+          -0.07750000059604645,
+          -1.490116086078075e-10
+        ],
+        "max_m": [
+          0.07750000059604645,
+          0.07750000059604645,
+          0.11749999970197678
+        ]
+      },
+      "max_matching_source_vertex_world_displacement_m": 3.1031676915590914e-17,
+      "link_fk_difference": {
+        "translation_vector_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "translation_norm_m": 0.0,
+        "rotation_rad": 0.0,
+        "matrix_max_abs_diff": 0.0
+      },
+      "raw_mesh_fk_difference": {
+        "translation_vector_m": [
+          -3.7947076036992655e-19,
+          -9.75781955236954e-19,
+          0.0
+        ],
+        "translation_norm_m": 1.0469710990002461e-18,
+        "rotation_rad": 5.658496737247252e-17,
+        "matrix_max_abs_diff": 1.1102230246251565e-16
+      },
+      "native_vs_analytical_URDF_fk_difference": {
+        "translation_vector_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "translation_norm_m": 0.0,
+        "rotation_rad": 0.0,
+        "matrix_max_abs_diff": 0.0
+      },
+      "mujoco_decentered_mesh_vs_own_body": {
+        "translation_vector_m": [
+          3.7947076036992655e-19,
+          9.75781955236954e-19,
+          0.0
+        ],
+        "translation_norm_m": 1.0469710990002461e-18,
+        "rotation_rad": 5.658496737247252e-17,
+        "matrix_max_abs_diff": 1.1102230246251565e-16
+      }
+    },
+    "Link1": {
+      "mujoco_mesh": {
+        "path": "models/frozen_scene/assets/Link1.STL",
+        "sha256": "00ebc589d18069853db01988083deddad2f8f4544df2c4cd10d5fc56da403cc8",
+        "bytes": 3776084
+      },
+      "moveit_mesh": {
+        "path": "models/frozen_scene/assets/Link1.STL",
+        "sha256": "00ebc589d18069853db01988083deddad2f8f4544df2c4cd10d5fc56da403cc8",
+        "bytes": 3776084
+      },
+      "exact_same_mesh_source": true,
+      "native_instantiated_mesh_exact_triangles_as_source": true,
+      "scale_mujoco": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_native": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "mujoco_triangles": 75520,
+      "native_instantiated_triangles": 75520,
+      "native_source_triangles": 75520,
+      "mj_geom_id": 3,
+      "mj_geom_owner": "Link1",
+      "mj_contype": 1,
+      "mj_conaffinity": 1,
+      "mujoco_local_mesh_bounds": {
+        "min_m": [
+          -0.06300000101327896,
+          -0.05998648330569267,
+          -0.02459999918937683
+        ],
+        "max_m": [
+          0.059878382831811905,
+          0.059878382831811905,
+          0.05886999890208244
+        ]
+      },
+      "native_source_local_mesh_bounds": {
+        "min_m": [
+          -0.06300000101327896,
+          -0.05998648330569267,
+          -0.02459999918937683
+        ],
+        "max_m": [
+          0.059878382831811905,
+          0.059878382831811905,
+          0.05886999890208244
+        ]
+      },
+      "mujoco_world_mesh_bounds": {
+        "min_m": [
+          -0.05999931806284144,
+          -0.05999414407685068,
+          0.10490000081062316
+        ],
+        "max_m": [
+          0.05999931806284144,
+          0.0612283970777576,
+          0.18836999890208245
+        ]
+      },
+      "native_source_world_mesh_bounds": {
+        "min_m": [
+          -0.05999931806284146,
+          -0.059994144076850685,
+          0.10490000081062317
+        ],
+        "max_m": [
+          0.05999931806284146,
+          0.0612283970777576,
+          0.18836999890208245
+        ]
+      },
+      "max_matching_source_vertex_world_displacement_m": 3.254629732262919e-17,
+      "link_fk_difference": {
+        "translation_vector_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "translation_norm_m": 0.0,
+        "rotation_rad": 5.551115123125783e-17,
+        "matrix_max_abs_diff": 5.551115123125783e-17
+      },
+      "raw_mesh_fk_difference": {
+        "translation_vector_m": [
+          7.047314121155779e-19,
+          -1.4094628242311558e-18,
+          0.0
+        ],
+        "translation_norm_m": 1.5758273433698511e-18,
+        "rotation_rad": 2.359566084090072e-16,
+        "matrix_max_abs_diff": 2.220446049250313e-16
+      },
+      "native_vs_analytical_URDF_fk_difference": {
+        "translation_vector_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "translation_norm_m": 0.0,
+        "rotation_rad": 0.0,
+        "matrix_max_abs_diff": 0.0
+      },
+      "mujoco_decentered_mesh_vs_own_body": {
+        "translation_vector_m": [
+          -7.047314121155779e-19,
+          1.4094628242311558e-18,
+          0.0
+        ],
+        "translation_norm_m": 1.5758273433698511e-18,
+        "rotation_rad": 2.006690845565995e-16,
+        "matrix_max_abs_diff": 2.220446049250313e-16
+      }
+    },
+    "Link2": {
+      "mujoco_mesh": {
+        "path": "models/frozen_scene/assets/Link2.STL",
+        "sha256": "52720425532822c71f0c71c4372f3a198e21095b4238f2dac3cc75a4013ec740",
+        "bytes": 3835384
+      },
+      "moveit_mesh": {
+        "path": "models/frozen_scene/assets/Link2.STL",
+        "sha256": "52720425532822c71f0c71c4372f3a198e21095b4238f2dac3cc75a4013ec740",
+        "bytes": 3835384
+      },
+      "exact_same_mesh_source": true,
+      "native_instantiated_mesh_exact_triangles_as_source": true,
+      "scale_mujoco": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_native": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "mujoco_triangles": 76706,
+      "native_instantiated_triangles": 76706,
+      "native_source_triangles": 76706,
+      "mj_geom_id": 5,
+      "mj_geom_owner": "Link2",
+      "mj_contype": 1,
+      "mj_conaffinity": 1,
+      "mujoco_local_mesh_bounds": {
+        "min_m": [
+          -0.010999999940395355,
+          -0.03857453912496567,
+          -0.05999999865889549
+        ],
+        "max_m": [
+          0.23965422809123993,
+          0.019999999552965164,
+          0.05999999865889549
+        ]
+      },
+      "native_source_local_mesh_bounds": {
+        "min_m": [
+          -0.010999999940395355,
+          -0.03857453912496567,
+          -0.05999999865889549
+        ],
+        "max_m": [
+          0.23965422809123993,
+          0.019999999552965164,
+          0.05999999865889549
+        ]
+      },
+      "mujoco_world_mesh_bounds": {
+        "min_m": [
+          -0.05187941662080844,
+          -0.01613413645659444,
+          0.15932639729777381
+        ],
+        "max_m": [
+          0.07411987672867612,
+          0.0778636363570234,
+          0.41135105096132213
+        ]
+      },
+      "native_source_world_mesh_bounds": {
+        "min_m": [
+          -0.051879630019852185,
+          -0.01613413192072519,
+          0.15932640811664855
+        ],
+        "max_m": [
+          0.07411967072414787,
+          0.07786359240731086,
+          0.41135104309912385
+        ]
+      },
+      "max_matching_source_vertex_world_displacement_m": 2.5140799385666617e-07,
+      "link_fk_difference": {
+        "translation_vector_m": [
+          0.0,
+          -3.3881317890172014e-21,
+          0.0
+        ],
+        "translation_norm_m": 3.3881317890172014e-21,
+        "rotation_rad": 1.1069675667942844e-06,
+        "matrix_max_abs_diff": 1.0179206103855254e-06
+      },
+      "raw_mesh_fk_difference": {
+        "translation_vector_m": [
+          1.0570971181733668e-17,
+          -9.80525339741578e-18,
+          -2.7755575615628914e-17
+        ],
+        "translation_norm_m": 3.127715466067001e-17,
+        "rotation_rad": 1.1069675668399173e-06,
+        "matrix_max_abs_diff": 1.0179206104271588e-06
+      },
+      "native_vs_analytical_URDF_fk_difference": {
+        "translation_vector_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "translation_norm_m": 0.0,
+        "rotation_rad": 6.398036237242483e-17,
+        "matrix_max_abs_diff": 1.6653345369377348e-16
+      },
+      "mujoco_decentered_mesh_vs_own_body": {
+        "translation_vector_m": [
+          -1.0570971181733668e-17,
+          9.801865265626764e-18,
+          2.7755575615628914e-17
+        ],
+        "translation_norm_m": 3.127609266141534e-17,
+        "rotation_rad": 6.69176010611334e-17,
+        "matrix_max_abs_diff": 2.220446049250313e-16
+      }
+    },
+    "Link3": {
+      "mujoco_mesh": {
+        "path": "models/frozen_scene/assets/Link3.STL",
+        "sha256": "ac7a05ab3b75e8f244a28d0ca886338e45acd30e992f5489ae033573f590b62f",
+        "bytes": 2303684
+      },
+      "moveit_mesh": {
+        "path": "models/frozen_scene/assets/Link3.STL",
+        "sha256": "ac7a05ab3b75e8f244a28d0ca886338e45acd30e992f5489ae033573f590b62f",
+        "bytes": 2303684
+      },
+      "exact_same_mesh_source": true,
+      "native_instantiated_mesh_exact_triangles_as_source": true,
+      "scale_mujoco": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_native": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "mujoco_triangles": 46072,
+      "native_instantiated_triangles": 46072,
+      "native_source_triangles": 46072,
+      "mj_geom_id": 7,
+      "mj_geom_owner": "Link3",
+      "mj_contype": 1,
+      "mj_conaffinity": 1,
+      "mujoco_local_mesh_bounds": {
+        "min_m": [
+          -0.010999999940395355,
+          -0.019999999552965164,
+          -0.025800000876188278
+        ],
+        "max_m": [
+          0.10840000212192535,
+          0.036000002175569534,
+          0.026200000196695328
+        ]
+      },
+      "native_source_local_mesh_bounds": {
+        "min_m": [
+          -0.010999999940395355,
+          -0.019999999552965164,
+          -0.025800000876188278
+        ],
+        "max_m": [
+          0.10840000212192535,
+          0.036000002175569534,
+          0.026200000196695328
+        ]
+      },
+      "mujoco_world_mesh_bounds": {
+        "min_m": [
+          -0.036151029768034,
+          -0.07139392144050898,
+          0.30979831051014284
+        ],
+        "max_m": [
+          0.027988567444945135,
+          0.04479605723737974,
+          0.4110476728352405
+        ]
+      },
+      "native_source_world_mesh_bounds": {
+        "min_m": [
+          -0.03615114716714051,
+          -0.07139392887847518,
+          0.30979827791470294
+        ],
+        "max_m": [
+          0.027988344760384046,
+          0.04479603314034748,
+          0.41104767500916406
+        ]
+      },
+      "max_matching_source_vertex_world_displacement_m": 2.4036896027835076e-07,
+      "link_fk_difference": {
+        "translation_vector_m": [
+          -2.1912359119032054e-07,
+          -2.1458586220435283e-08,
+          1.049415399023701e-08
+        ],
+        "translation_norm_m": 2.2042174667371952e-07,
+        "rotation_rad": 1.352534803536067e-06,
+        "matrix_max_abs_diff": 1.1406120376256101e-06
+      },
+      "raw_mesh_fk_difference": {
+        "translation_vector_m": [
+          -2.1912359118164693e-07,
+          -2.1458586220435283e-08,
+          1.049415399023701e-08
+        ],
+        "translation_norm_m": 2.2042174666509699e-07,
+        "rotation_rad": 1.3525348035189757e-06,
+        "matrix_max_abs_diff": 1.1406120375145878e-06
+      },
+      "native_vs_analytical_URDF_fk_difference": {
+        "translation_vector_m": [
+          3.469446951953614e-18,
+          -1.3877787807814457e-17,
+          0.0
+        ],
+        "translation_norm_m": 1.4304896245381992e-17,
+        "rotation_rad": 9.953266836744855e-17,
+        "matrix_max_abs_diff": 2.220446049250313e-16
+      },
+      "mujoco_decentered_mesh_vs_own_body": {
+        "translation_vector_m": [
+          -8.673617379884035e-18,
+          0.0,
+          0.0
+        ],
+        "translation_norm_m": 8.673617379884035e-18,
+        "rotation_rad": 8.996882822601495e-17,
+        "matrix_max_abs_diff": 1.1102230246251565e-16
+      }
+    },
+    "Link4": {
+      "mujoco_mesh": {
+        "path": "models/frozen_scene/assets/Link4.STL",
+        "sha256": "d71631f2276387d6f096388edaabf2cf6b6ad081f78768ab72ad02cd31b33d07",
+        "bytes": 2095984
+      },
+      "moveit_mesh": {
+        "path": "models/frozen_scene/assets/Link4.STL",
+        "sha256": "d71631f2276387d6f096388edaabf2cf6b6ad081f78768ab72ad02cd31b33d07",
+        "bytes": 2095984
+      },
+      "exact_same_mesh_source": true,
+      "native_instantiated_mesh_exact_triangles_as_source": true,
+      "scale_mujoco": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_native": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "mujoco_triangles": 41918,
+      "native_instantiated_triangles": 41918,
+      "native_source_triangles": 41918,
+      "mj_geom_id": 9,
+      "mj_geom_owner": "Link4",
+      "mj_contype": 1,
+      "mj_conaffinity": 1,
+      "mujoco_local_mesh_bounds": {
+        "min_m": [
+          -0.016499999910593033,
+          -0.026000000536441803,
+          0.00039999972796067595
+        ],
+        "max_m": [
+          0.020500000566244125,
+          0.0215000007301569,
+          0.13286004960536957
+        ]
+      },
+      "native_source_local_mesh_bounds": {
+        "min_m": [
+          -0.016499999910593033,
+          -0.026000000536441803,
+          0.00039999972796067595
+        ],
+        "max_m": [
+          0.020500000566244125,
+          0.0215000007301569,
+          0.13286004960536957
+        ]
+      },
+      "mujoco_world_mesh_bounds": {
+        "min_m": [
+          -0.06207461525028095,
+          -0.14808518756365058,
+          0.23290873284698282
+        ],
+        "max_m": [
+          0.0013844684824863285,
+          -0.036290198415345636,
+          0.3353305750611662
+        ]
+      },
+      "native_source_world_mesh_bounds": {
+        "min_m": [
+          -0.06207464727760271,
+          -0.14808516067372535,
+          0.23290861917372646
+        ],
+        "max_m": [
+          0.0013843769538115103,
+          -0.03629019216025634,
+          0.3353305186428225
+        ]
+      },
+      "max_matching_source_vertex_world_displacement_m": 1.2858706640042902e-07,
+      "link_fk_difference": {
+        "translation_vector_m": [
+          -1.0587303106261714e-07,
+          4.755777147091855e-09,
+          -5.218650700467009e-08
+        ],
+        "translation_norm_m": 1.1813190778112057e-07,
+        "rotation_rad": 9.603041329831667e-07,
+        "matrix_max_abs_diff": 7.433054959871122e-07
+      },
+      "raw_mesh_fk_difference": {
+        "translation_vector_m": [
+          -1.0587303105567825e-07,
+          4.755777147091855e-09,
+          -5.218650700467009e-08
+        ],
+        "translation_norm_m": 1.1813190777490175e-07,
+        "rotation_rad": 9.603041330271235e-07,
+        "matrix_max_abs_diff": 7.433054958760899e-07
+      },
+      "native_vs_analytical_URDF_fk_difference": {
+        "translation_vector_m": [
+          1.0408340855860843e-17,
+          0.0,
+          0.0
+        ],
+        "translation_norm_m": 1.0408340855860843e-17,
+        "rotation_rad": 4.531655891258179e-16,
+        "matrix_max_abs_diff": 5.551115123125783e-16
+      },
+      "mujoco_decentered_mesh_vs_own_body": {
+        "translation_vector_m": [
+          -6.938893903907228e-18,
+          0.0,
+          0.0
+        ],
+        "translation_norm_m": 6.938893903907228e-18,
+        "rotation_rad": 2.3207721689343906e-16,
+        "matrix_max_abs_diff": 2.7755575615628914e-16
+      }
+    },
+    "Link5": {
+      "mujoco_mesh": {
+        "path": "models/frozen_scene/assets/Link5.STL",
+        "sha256": "d96dc8d494f05feac03b1f22f749f951542dd521b1c8a3234646a2c1035f9f2c",
+        "bytes": 650084
+      },
+      "moveit_mesh": {
+        "path": "models/frozen_scene/assets/Link5.STL",
+        "sha256": "d96dc8d494f05feac03b1f22f749f951542dd521b1c8a3234646a2c1035f9f2c",
+        "bytes": 650084
+      },
+      "exact_same_mesh_source": true,
+      "native_instantiated_mesh_exact_triangles_as_source": true,
+      "scale_mujoco": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_native": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "mujoco_triangles": 13000,
+      "native_instantiated_triangles": 13000,
+      "native_source_triangles": 13000,
+      "mj_geom_id": 11,
+      "mj_geom_owner": "Link5",
+      "mj_contype": 1,
+      "mj_conaffinity": 1,
+      "mujoco_local_mesh_bounds": {
+        "min_m": [
+          -0.041999999433755875,
+          -0.009999999776482582,
+          -0.029850000515580177
+        ],
+        "max_m": [
+          0.012079745531082153,
+          0.062199998646974564,
+          0.029850000515580177
+        ]
+      },
+      "native_source_local_mesh_bounds": {
+        "min_m": [
+          -0.041999999433755875,
+          -0.009999999776482582,
+          -0.029850000515580177
+        ],
+        "max_m": [
+          0.012079745531082153,
+          0.062199998646974564,
+          0.029850000515580177
+        ]
+      },
+      "mujoco_world_mesh_bounds": {
+        "min_m": [
+          -0.07288431883851396,
+          -0.19750613445334347,
+          0.18637171954671722
+        ],
+        "max_m": [
+          -0.007892845037143707,
+          -0.11242970778115727,
+          0.2578605270935067
+        ]
+      },
+      "native_source_world_mesh_bounds": {
+        "min_m": [
+          -0.07288433121517997,
+          -0.1975060883192583,
+          0.18637160528913813
+        ],
+        "max_m": [
+          -0.007892859663071884,
+          -0.11242967168609055,
+          0.2578604278723902
+        ]
+      },
+      "max_matching_source_vertex_world_displacement_m": 1.5791281555067738e-07,
+      "link_fk_difference": {
+        "translation_vector_m": [
+          -1.4624293512288666e-08,
+          2.543235128049659e-08,
+          -1.0402472191972656e-07
+        ],
+        "translation_norm_m": 1.0808245566633182e-07,
+        "rotation_rad": 7.394132902814831e-07,
+        "matrix_max_abs_diff": 5.285038375824058e-07
+      },
+      "raw_mesh_fk_difference": {
+        "translation_vector_m": [
+          -1.4624293512288666e-08,
+          2.543235128049659e-08,
+          -1.0402472191972656e-07
+        ],
+        "translation_norm_m": 1.0808245566633182e-07,
+        "rotation_rad": 7.394132903340658e-07,
+        "matrix_max_abs_diff": 5.285038375824058e-07
+      },
+      "native_vs_analytical_URDF_fk_difference": {
+        "translation_vector_m": [
+          3.469446951953614e-17,
+          0.0,
+          -8.326672684688674e-17
+        ],
+        "translation_norm_m": 9.020562075079397e-17,
+        "rotation_rad": 4.2491253932028345e-16,
+        "matrix_max_abs_diff": 7.771561172376096e-16
+      },
+      "mujoco_decentered_mesh_vs_own_body": {
+        "translation_vector_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "translation_norm_m": 0.0,
+        "rotation_rad": 1.1037327219319809e-16,
+        "matrix_max_abs_diff": 1.491862189340054e-16
+      }
+    },
+    "Link6": {
+      "mujoco_mesh": {
+        "path": "models/frozen_scene/assets/Link6.STL",
+        "sha256": "4a27d9c31bce70799bda15268007741ef18b0f929aa3d5e810f90edc51e940ac",
+        "bytes": 301784
+      },
+      "moveit_mesh": {
+        "path": "models/frozen_scene/assets/Link6.STL",
+        "sha256": "4a27d9c31bce70799bda15268007741ef18b0f929aa3d5e810f90edc51e940ac",
+        "bytes": 301784
+      },
+      "exact_same_mesh_source": true,
+      "native_instantiated_mesh_exact_triangles_as_source": true,
+      "scale_mujoco": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_native": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "mujoco_triangles": 6034,
+      "native_instantiated_triangles": 6034,
+      "native_source_triangles": 6034,
+      "mj_geom_id": 13,
+      "mj_geom_owner": "Link6",
+      "mj_contype": 1,
+      "mj_conaffinity": 1,
+      "mujoco_local_mesh_bounds": {
+        "min_m": [
+          -0.010000000707805157,
+          -0.009999999776482582,
+          -0.004499999340623617
+        ],
+        "max_m": [
+          0.009999998845160007,
+          0.00999188981950283,
+          -1.5368462058518162e-09
+        ]
+      },
+      "native_source_local_mesh_bounds": {
+        "min_m": [
+          -0.010000000707805157,
+          -0.009999999776482582,
+          -0.004499999340623617
+        ],
+        "max_m": [
+          0.009999998845160007,
+          0.00999188981950283,
+          -1.5368462058518162e-09
+        ]
+      },
+      "mujoco_world_mesh_bounds": {
+        "min_m": [
+          -0.05660684059580614,
+          -0.16789475202918547,
+          0.19358331417360125
+        ],
+        "max_m": [
+          -0.03652405702137149,
+          -0.14907225632535556,
+          0.2045798893115485
+        ]
+      },
+      "native_source_world_mesh_bounds": {
+        "min_m": [
+          -0.05660684887933851,
+          -0.16789470168247006,
+          0.19358319840744628
+        ],
+        "max_m": [
+          -0.03652406559957974,
+          -0.14907220102148097,
+          0.20457976353298482
+        ]
+      },
+      "max_matching_source_vertex_world_displacement_m": 1.3749298553284301e-07,
+      "link_fk_difference": {
+        "translation_vector_m": [
+          -8.942154766655719e-09,
+          5.366898755965188e-08,
+          -1.211156893665688e-07
+        ],
+        "translation_norm_m": 1.3277549686703523e-07,
+        "rotation_rad": 9.510249884774676e-07,
+        "matrix_max_abs_diff": 6.749537037054054e-07
+      },
+      "raw_mesh_fk_difference": {
+        "translation_vector_m": [
+          -8.942154766655719e-09,
+          5.366898755965188e-08,
+          -1.211156893665688e-07
+        ],
+        "translation_norm_m": 1.3277549686703523e-07,
+        "rotation_rad": 9.510249883786163e-07,
+        "matrix_max_abs_diff": 6.74953703538872e-07
+      },
+      "native_vs_analytical_URDF_fk_difference": {
+        "translation_vector_m": [
+          5.551115123125783e-17,
+          0.0,
+          -1.1102230246251565e-16
+        ],
+        "translation_norm_m": 1.2412670766236366e-16,
+        "rotation_rad": 6.272530771383627e-16,
+        "matrix_max_abs_diff": 1.1102230246251565e-15
+      },
+      "mujoco_decentered_mesh_vs_own_body": {
+        "translation_vector_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "translation_norm_m": 0.0,
+        "rotation_rad": 1.4164577529503274e-16,
+        "matrix_max_abs_diff": 1.6653345369377348e-16
+      }
+    },
+    "Link7": {
+      "mujoco_mesh": {
+        "path": "models/frozen_scene/assets/Link7.STL",
+        "sha256": "ff006151147d25c431d868fc6a0f46b96275690d30526d13c741ffe51ac6fcea",
+        "bytes": 132584
+      },
+      "moveit_mesh": {
+        "path": "models/frozen_scene/assets/Link7.STL",
+        "sha256": "ff006151147d25c431d868fc6a0f46b96275690d30526d13c741ffe51ac6fcea",
+        "bytes": 132584
+      },
+      "exact_same_mesh_source": true,
+      "native_instantiated_mesh_exact_triangles_as_source": true,
+      "scale_mujoco": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_native": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "mujoco_triangles": 2650,
+      "native_instantiated_triangles": 2650,
+      "native_source_triangles": 2650,
+      "mj_geom_id": 18,
+      "mj_geom_owner": "Link7",
+      "mj_contype": 1,
+      "mj_conaffinity": 1,
+      "mujoco_local_mesh_bounds": {
+        "min_m": [
+          -0.02165718376636505,
+          -1.4603137588053983e-09,
+          -0.0005000000237487257
+        ],
+        "max_m": [
+          0.02165718376636505,
+          0.06000000238418579,
+          0.02805631421506405
+        ]
+      },
+      "native_source_local_mesh_bounds": {
+        "min_m": [
+          -0.02165718376636505,
+          -1.4603137588053983e-09,
+          -0.0005000000237487257
+        ],
+        "max_m": [
+          0.02165718376636505,
+          0.06000000238418579,
+          0.02805631421506405
+        ]
+      },
+      "mujoco_world_mesh_bounds": {
+        "min_m": [
+          -0.040653824748864476,
+          -0.23166783589410606,
+          0.07912190169904798
+        ],
+        "max_m": [
+          0.0012798248337634113,
+          -0.1807077748534727,
+          0.14447047717642697
+        ]
+      },
+      "native_source_world_mesh_bounds": {
+        "min_m": [
+          -0.0406539181031038,
+          -0.23166780366817688,
+          0.07912156235624553
+        ],
+        "max_m": [
+          0.001279791589813277,
+          -0.18070778226739406,
+          0.14447011845440416
+        ]
+      },
+      "max_matching_source_vertex_world_displacement_m": 3.697600419397814e-07,
+      "link_fk_difference": {
+        "translation_vector_m": [
+          -9.1624518472333e-08,
+          3.944414150858222e-08,
+          -3.4223838470126555e-07
+        ],
+        "translation_norm_m": 3.564800199836835e-07,
+        "rotation_rad": 1.3837462713038384e-06,
+        "matrix_max_abs_diff": 9.508166845806354e-07
+      },
+      "raw_mesh_fk_difference": {
+        "translation_vector_m": [
+          -9.1624518472333e-08,
+          3.944414150858222e-08,
+          -3.4223838471514334e-07
+        ],
+        "translation_norm_m": 3.5648001999700684e-07,
+        "rotation_rad": 1.383746271251522e-06,
+        "matrix_max_abs_diff": 9.508166845806354e-07
+      },
+      "native_vs_analytical_URDF_fk_difference": {
+        "translation_vector_m": [
+          1.6653345369377348e-16,
+          -5.551115123125783e-17,
+          -1.942890293094024e-16
+        ],
+        "translation_norm_m": 2.618455766672135e-16,
+        "rotation_rad": 8.524083256010592e-16,
+        "matrix_max_abs_diff": 1.3322676295501878e-15
+      },
+      "mujoco_decentered_mesh_vs_own_body": {
+        "translation_vector_m": [
+          0.0,
+          0.0,
+          1.3877787807814457e-17
+        ],
+        "translation_norm_m": 1.3877787807814457e-17,
+        "rotation_rad": 1.4950860984252484e-16,
+        "matrix_max_abs_diff": 4.440892098500626e-16
+      }
+    },
+    "Link8": {
+      "mujoco_mesh": {
+        "path": "models/frozen_scene/assets/Link8.STL",
+        "sha256": "fd49b1a4c9ecf39854d0de1ee3645239aae2427cca6ce7a24b195bf041c6098e",
+        "bytes": 132584
+      },
+      "moveit_mesh": {
+        "path": "models/frozen_scene/assets/Link8.STL",
+        "sha256": "fd49b1a4c9ecf39854d0de1ee3645239aae2427cca6ce7a24b195bf041c6098e",
+        "bytes": 132584
+      },
+      "exact_same_mesh_source": true,
+      "native_instantiated_mesh_exact_triangles_as_source": true,
+      "scale_mujoco": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_native": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "mujoco_triangles": 2650,
+      "native_instantiated_triangles": 2650,
+      "native_source_triangles": 2650,
+      "mj_geom_id": 20,
+      "mj_geom_owner": "Link8",
+      "mj_contype": 1,
+      "mj_conaffinity": 1,
+      "mujoco_local_mesh_bounds": {
+        "min_m": [
+          -0.02165718376636505,
+          -0.06000000238418579,
+          -0.0005000000237487257
+        ],
+        "max_m": [
+          0.02165718376636505,
+          1.4602929976348378e-09,
+          0.02805631421506405
+        ]
+      },
+      "native_source_local_mesh_bounds": {
+        "min_m": [
+          -0.02165718376636505,
+          -0.06000000238418579,
+          -0.0005000000237487257
+        ],
+        "max_m": [
+          0.02165718376636505,
+          1.4602929976348378e-09,
+          0.02805631421506405
+        ]
+      },
+      "mujoco_world_mesh_bounds": {
+        "min_m": [
+          -0.1133095131335455,
+          -0.21447268930540833,
+          0.07790328264624352
+        ],
+        "max_m": [
+          -0.07340809255787825,
+          -0.15660441428076846,
+          0.142761962341162
+        ]
+      },
+      "native_source_world_mesh_bounds": {
+        "min_m": [
+          -0.11330960556286271,
+          -0.21447261883760002,
+          0.0779029593709689
+        ],
+        "max_m": [
+          -0.07340817109605535,
+          -0.15660435751545107,
+          0.14276164218899823
+        ]
+      },
+      "max_matching_source_vertex_world_displacement_m": 3.482880272230439e-07,
+      "link_fk_difference": {
+        "translation_vector_m": [
+          -8.136894417976048e-08,
+          7.242400454354758e-08,
+          -3.252934932251872e-07
+        ],
+        "translation_norm_m": 3.430480990265034e-07,
+        "rotation_rad": 7.366552274152951e-07,
+        "matrix_max_abs_diff": 5.264695939755093e-07
+      },
+      "raw_mesh_fk_difference": {
+        "translation_vector_m": [
+          -8.136894417976048e-08,
+          7.242400457130316e-08,
+          -3.252934932251872e-07
+        ],
+        "translation_norm_m": 3.4304809903236315e-07,
+        "rotation_rad": 7.366552276011598e-07,
+        "matrix_max_abs_diff": 5.264695940310204e-07
+      },
+      "native_vs_analytical_URDF_fk_difference": {
+        "translation_vector_m": [
+          8.326672684688674e-17,
+          -5.551115123125783e-17,
+          -1.942890293094024e-16
+        ],
+        "translation_norm_m": 2.1854762094519229e-16,
+        "rotation_rad": 4.684299469952855e-16,
+        "matrix_max_abs_diff": 1.3322676295501878e-15
+      },
+      "mujoco_decentered_mesh_vs_own_body": {
+        "translation_vector_m": [
+          0.0,
+          -2.7755575615628914e-17,
+          0.0
+        ],
+        "translation_norm_m": 2.7755575615628914e-17,
+        "rotation_rad": 1.1339904744179908e-16,
+        "matrix_max_abs_diff": 2.220446049250313e-16
+      }
+    },
+    "Grasp_base": {
+      "mujoco_mesh": {
+        "path": "models/frozen_scene/assets/Grasp_base_measured_camera.STL",
+        "sha256": "07e4d4e1438f859511e38f6978e03347dda50ef204312dd1e5cfb4220f8036e7",
+        "bytes": 878284
+      },
+      "moveit_mesh": {
+        "path": "models/frozen_scene/assets/Grasp_base.STL",
+        "sha256": "ac32d9d5aada7ef2d49a76fefa06fc0c5262567488192020260bbce6475cff48",
+        "bytes": 878284
+      },
+      "exact_same_mesh_source": false,
+      "native_instantiated_mesh_exact_triangles_as_source": true,
+      "scale_mujoco": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_native": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "mujoco_triangles": 17564,
+      "native_instantiated_triangles": 17564,
+      "native_source_triangles": 17564,
+      "mj_geom_id": 15,
+      "mj_geom_owner": "Link6",
+      "mj_contype": 1,
+      "mj_conaffinity": 1,
+      "mujoco_local_mesh_bounds": {
+        "min_m": [
+          -0.10266974568367004,
+          -0.08000000566244125,
+          -0.00047671908396296203
+        ],
+        "max_m": [
+          0.01369378063827753,
+          0.07499999552965164,
+          0.07567965984344482
+        ]
+      },
+      "native_source_local_mesh_bounds": {
+        "min_m": [
+          -0.10373317450284958,
+          -0.08000000566244125,
+          -0.0016295664245262742
+        ],
+        "max_m": [
+          0.01369378063827753,
+          0.07499999552965164,
+          0.07567965984344482
+        ]
+      },
+      "mujoco_world_mesh_bounds": {
+        "min_m": [
+          -0.13295594272645722,
+          -0.26141287293782167,
+          0.1273189485981316
+        ],
+        "max_m": [
+          0.017173925247205034,
+          -0.14315214398875006,
+          0.24060668304501082
+        ]
+      },
+      "native_source_world_mesh_bounds": {
+        "min_m": [
+          -0.13295596832435322,
+          -0.2589759729923462,
+          0.12731883495766905
+        ],
+        "max_m": [
+          0.017173874309602495,
+          -0.14315206674075484,
+          0.24093356007330752
+        ]
+      },
+      "max_matching_source_vertex_world_displacement_m": null,
+      "link_fk_difference": {
+        "translation_vector_m": [
+          -8.942154766655719e-09,
+          5.366898755965188e-08,
+          -1.211156893665688e-07
+        ],
+        "translation_norm_m": 1.3277549686703523e-07,
+        "rotation_rad": 9.510249884774676e-07,
+        "matrix_max_abs_diff": 6.749537037054054e-07
+      },
+      "raw_mesh_fk_difference": {
+        "translation_vector_m": [
+          -8.942154766655719e-09,
+          5.366898755965188e-08,
+          -1.2111568939432438e-07
+        ],
+        "translation_norm_m": 1.3277549689235341e-07,
+        "rotation_rad": 9.510249884276196e-07,
+        "matrix_max_abs_diff": 6.749537035943831e-07
+      },
+      "native_vs_analytical_URDF_fk_difference": {
+        "translation_vector_m": [
+          5.551115123125783e-17,
+          0.0,
+          -1.1102230246251565e-16
+        ],
+        "translation_norm_m": 1.2412670766236366e-16,
+        "rotation_rad": 6.272530771383627e-16,
+        "matrix_max_abs_diff": 1.1102230246251565e-15
+      },
+      "mujoco_decentered_mesh_vs_own_body": {
+        "translation_vector_m": [
+          0.0,
+          0.0,
+          2.7755575615628914e-17
+        ],
+        "translation_norm_m": 2.7755575615628914e-17,
+        "rotation_rad": 1.1467558764409743e-16,
+        "matrix_max_abs_diff": 2.220446049250313e-16
+      },
+      "triangles_with_changed_local_vertex_coordinates": 3804,
+      "max_same_record_local_vertex_displacement_m": 0.015042755792784704,
+      "local_axis_minimum_differences_m": [
+        0.001063428819179535,
+        0.0,
+        0.0011528473405633122
+      ],
+      "binary_records_changed": 3804
+    }
+  },
+  "wrist_camera_archive": {
+    "camera_triangles_moved": 3804,
+    "forward_angle_change_deg": 29.921228488836125,
+    "mount_source": "actual recorded startup configuration and its paired measured calibration; user requested applying to simulation",
+    "limitations": [
+      "camera housing follows registered optical-to-mechanical transform; not fresh installation metrology",
+      "original lumped Link6 mass/inertia retained; separate camera inertia unavailable",
+      "ideal optical plate and pinhole; lens/stereo noise not calibrated",
+      "MuJoCo collision mesh hull changes with the explicitly requested camera installation correction",
+      "production planner still has its original CAD; this derivative is not full planning/collision validation"
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "shape": "A_R/32",
+  "mask_sha256": "93348388f720a46c7e8d9557c58fe0c9c25eeb2476c014194b96550571b9c40a",
+  "registered_actual_rows": 247,
+  "at_freeze_reference_rows": 9,
+  "admissible_orderings": 493,
+  "kinematic_subcases": 986,
+  "latest_entry_s": 0.534,
+  "original_0p202_to_0p402_entire_candidate_branches": 59,
+  "original_end_in_candidate_branches": 229,
+  "extended_finite_200ms_candidate_window_branches": 493,
+  "extended_finite_200ms_candidate_window_prefixes": 247,
+  "extended_finite_200ms_candidate_window_subcases": 986,
+  "latest_extended_window_end_relative_to_freeze_s": 0.734,
+  "checked_steps_per_final_row": 447,
+  "native_whole_set_proof": "see independent P2/P3; finite occupancy does not prove invariance",
+  "physical_steps": 0
+}

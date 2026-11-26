@@ -1,0 +1,25 @@
+{
+  "version": "PREBUILD-02/1",
+  "scope": "Specification for future restricted model-builder. This file conveys no budget.",
+  "formal_grant_symbol": {
+    "c": "int k06_verified_parent_build_grant_and_live_counter(void)",
+    "caller": "strict_worker/strict_prospective_worker.o (ET_REL only)",
+    "return_exact_success": 1,
+    "other_values": "refusal before compiling",
+    "inputs": "parent-bound channel; independent receipt verification; registered subject/process/runtime hashes; in-band counter readiness; separate durable budget; no grant through CLI/environment/self-asserted flags",
+    "request_id": "06K-ba3d6e-build-01",
+    "xml_sha256": "c2e4f6d7c16eb34306a412a0b2a035a842cf6f5157fb15730e1181d07724007c",
+    "recipe_sha256": "d28436891d0ddc58f9aacde6da8480ae21de3d621396bfc4f017a732bd11ca32",
+    "formal_status": "NOT_FOUND",
+    "effective_budget_all_domains": 0
+  },
+  "future_budget": {
+    "build": "latch one attempt, persist journal, directory and independently attest before granting XML entry",
+    "step": "when stopped before first body instruction of the identified temp, fsync reservation before resume; require matched return separately",
+    "unresolved": "latch OUTCOME_UNKNOWN on disconnect, error, ledger mismatch or exit after commitment without a matched return; never retry",
+    "watchdog": "kill on missing supervisor; receipt consumption is externally exclusive and monotonic"
+  },
+  "model_binding": "XML/recipe, SDK build id/bytes, process and image mapping, eventual MJB output; prior to build MJB hash unknown",
+  "synthetic_scope": "local witness fixture only. No private production key, external receipt or true XML build",
+  "empty_default": "all real entry points unavailable; positive SDK-capable ELF count zero"
+}

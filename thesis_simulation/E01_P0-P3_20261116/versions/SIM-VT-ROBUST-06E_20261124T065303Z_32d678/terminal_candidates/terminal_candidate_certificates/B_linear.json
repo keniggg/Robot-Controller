@@ -1,0 +1,60 @@
+{
+  "forms": {
+    "A": {
+      "pivot_P": 35098.93713021235,
+      "pivot_loss": 580.9195514977748,
+      "pivot_48": 580.9195514977748,
+      "radius": 1.0000000000000002,
+      "defect_budget": 0.00748593750000006,
+      "qvwarmsize": 24,
+      "shape_sha256": "f31a50f45352eef2970a1bad3afa0f31fee349acd279c8632fd7637554ff9497"
+    },
+    "B_arm": {
+      "pivot_P": 2197.265624999971,
+      "pivot_loss": 407.46021119606655,
+      "pivot_48": 97.23877863562345,
+      "radius": 0.9000000000000001,
+      "defect_budget": 0.006063609375000049,
+      "qvwarmsize": 24,
+      "shape_sha256": "f31a50f45352eef2970a1bad3afa0f31fee349acd279c8632fd7637554ff9497"
+    },
+    "B_common": {
+      "pivot_P": 140.4371286936785,
+      "pivot_loss": 2.2940728105609987,
+      "pivot_48": 2.2940728105609987,
+      "radius": 0.9000000000000001,
+      "defect_budget": 0.006063609375000049,
+      "qvwarmsize": 24,
+      "shape_sha256": "f31a50f45352eef2970a1bad3afa0f31fee349acd279c8632fd7637554ff9497"
+    },
+    "B_diff": {
+      "pivot_P": 137.10522330899434,
+      "pivot_loss": 2.2692169991128672,
+      "pivot_48": 2.2692169991128672,
+      "radius": 0.9000000000000001,
+      "defect_budget": 0.006063609375000049,
+      "qvwarmsize": 24,
+      "shape_sha256": "f31a50f45352eef2970a1bad3afa0f31fee349acd279c8632fd7637554ff9497"
+    },
+    "B_warm": {
+      "pivot_P": 1074.116539807049,
+      "pivot_loss": 9.25727424560036,
+      "pivot_48": 9.25727424560036,
+      "radius": 0.9000000000000001,
+      "defect_budget": 0.006063609375000049,
+      "qvwarmsize": 24,
+      "shape_sha256": "f31a50f45352eef2970a1bad3afa0f31fee349acd279c8632fd7637554ff9497"
+    },
+    "B_constraint": {
+      "pivot_P": 144.97270573343533,
+      "pivot_loss": 2.3278998881988326,
+      "pivot_48": 2.3278998881988326,
+      "radius": 0.9000000000000001,
+      "defect_budget": 0.006063609375000049,
+      "qvwarmsize": 24,
+      "shape_sha256": "f31a50f45352eef2970a1bad3afa0f31fee349acd279c8632fd7637554ff9497"
+    }
+  },
+  "obligation": "every coupled quadratic Schur condition must hold on simultaneous intersection",
+  "full_matrices": true
+}

@@ -1,0 +1,33 @@
+{
+  "positive_reference_ids": [
+    303,
+    304,
+    411,
+    975
+  ],
+  "negative_reference_ids": [
+    1391,
+    1392,
+    1395,
+    1398,
+    1401,
+    1404,
+    1407,
+    1411,
+    1412,
+    1413,
+    1414,
+    1415,
+    1416,
+    1417,
+    1418,
+    1419,
+    1420,
+    1421,
+    1422,
+    1423
+  ],
+  "analysis": "original RGB only, one diagnostic call per valid exposure",
+  "store": "pass original output and thresholds unchanged; offline supervision after predictions sealed",
+  "mount": "/dev/sdb1 ext4   /home/zhuyupei/ssd_data rw,relatime"
+}

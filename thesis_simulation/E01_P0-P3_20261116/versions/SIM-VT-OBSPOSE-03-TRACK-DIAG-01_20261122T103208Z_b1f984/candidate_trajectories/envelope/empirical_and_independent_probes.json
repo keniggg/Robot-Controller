@@ -1,0 +1,700 @@
+{
+  "A": {
+    "nominal": {
+      "count": 1,
+      "collision_counterexamples": 0,
+      "out_of_bounds": 0,
+      "first_counterexample": null,
+      "terminal_history_error_22835": null
+    },
+    "empirical": {
+      "count": 25,
+      "collision_counterexamples": 20,
+      "out_of_bounds": 0,
+      "first_counterexample": {
+        "test": "empirical",
+        "original_step_or_index": 694,
+        "q8": [
+          -1.8620474007095122,
+          -0.7363794249541213,
+          1.1431026951905652,
+          0.005247837352841635,
+          -1.082334815458064,
+          1.0112576408755445,
+          -0.024999539856592094,
+          0.025000450560583164
+        ],
+        "mechanical_bounds_pass": true,
+        "collision": true,
+        "contacts": [
+          {
+            "a": "Link8",
+            "b": "carton_work_support",
+            "depth_m": 0.0002286440689101873
+          }
+        ],
+        "world_m": null,
+        "self_m": null
+      },
+      "terminal_history_error_22835": {
+        "test": "empirical",
+        "original_step_or_index": 22835,
+        "q8": [
+          -1.8619644590758475,
+          -0.7446555469577755,
+          1.1404996190104761,
+          0.005583735096794795,
+          -1.079271625861684,
+          1.0085397674267238,
+          -0.024999713360423146,
+          0.02500027922432938
+        ],
+        "mechanical_bounds_pass": true,
+        "collision": true,
+        "contacts": [
+          {
+            "a": "Link7",
+            "b": "carton_work_support",
+            "depth_m": 0.001018483064552403
+          },
+          {
+            "a": "Link8",
+            "b": "carton_work_support",
+            "depth_m": 0.0017973129743969235
+          }
+        ],
+        "world_m": null,
+        "self_m": null
+      }
+    },
+    "single_axis": {
+      "count": 16,
+      "collision_counterexamples": 1,
+      "out_of_bounds": 0,
+      "first_counterexample": {
+        "test": "single_axis",
+        "original_step_or_index": 9,
+        "q8": [
+          -1.8620476160152943,
+          -0.7446555469577755,
+          1.149646004213198,
+          0.0052395520586876335,
+          -1.0805313516892976,
+          1.0112842983012489,
+          -0.025,
+          0.025
+        ],
+        "mechanical_bounds_pass": true,
+        "collision": true,
+        "contacts": [
+          {
+            "a": "Link8",
+            "b": "carton_work_support",
+            "depth_m": 0.0013117583242041003
+          }
+        ],
+        "world_m": null,
+        "self_m": null
+      },
+      "terminal_history_error_22835": null
+    },
+    "joint_box_corner": {
+      "count": 256,
+      "collision_counterexamples": 64,
+      "out_of_bounds": 0,
+      "first_counterexample": {
+        "test": "joint_box_corner",
+        "original_step_or_index": 0,
+        "q8": [
+          -1.8621973511632561,
+          -0.7446555469577755,
+          1.1379470750982013,
+          0.004895369020580472,
+          -1.0825961804589408,
+          1.006437939712132,
+          -0.025001801659145846,
+          0.024998197304181242
+        ],
+        "mechanical_bounds_pass": true,
+        "collision": true,
+        "contacts": [
+          {
+            "a": "Link7",
+            "b": "carton_work_support",
+            "depth_m": 0.0013361105241537028
+          },
+          {
+            "a": "Link8",
+            "b": "carton_work_support",
+            "depth_m": 0.0023874512540410196
+          }
+        ],
+        "world_m": null,
+        "self_m": null
+      },
+      "terminal_history_error_22835": null
+    }
+  },
+  "B": {
+    "nominal": {
+      "count": 1,
+      "collision_counterexamples": 0,
+      "out_of_bounds": 0,
+      "first_counterexample": null,
+      "terminal_history_error_22835": null
+    },
+    "empirical": {
+      "count": 25,
+      "collision_counterexamples": 0,
+      "out_of_bounds": 0,
+      "first_counterexample": null,
+      "terminal_history_error_22835": {
+        "test": "empirical",
+        "original_step_or_index": 22835,
+        "q8": [
+          -1.8747546146606906,
+          -0.6812458602037347,
+          1.108809205823524,
+          0.18362543309379883,
+          -1.2281527960296006,
+          0.9228145682213446,
+          -0.024999713360423146,
+          0.02500027922432938
+        ],
+        "mechanical_bounds_pass": true,
+        "collision": false,
+        "contacts": [],
+        "world_m": 0.006256959918060567,
+        "self_m": 0.1953992835525251
+      }
+    },
+    "single_axis": {
+      "count": 16,
+      "collision_counterexamples": 0,
+      "out_of_bounds": 0,
+      "first_counterexample": null,
+      "terminal_history_error_22835": null
+    },
+    "joint_box_corner": {
+      "count": 256,
+      "collision_counterexamples": 0,
+      "out_of_bounds": 0,
+      "first_counterexample": null,
+      "terminal_history_error_22835": null
+    }
+  },
+  "ORIG": {
+    "nominal": {
+      "count": 1,
+      "collision_counterexamples": 0,
+      "out_of_bounds": 0,
+      "first_counterexample": null,
+      "terminal_history_error_22835": null
+    },
+    "empirical": {
+      "count": 25,
+      "collision_counterexamples": 25,
+      "out_of_bounds": 0,
+      "first_counterexample": {
+        "test": "empirical",
+        "original_step_or_index": 1,
+        "q8": [
+          -1.8599737832236332,
+          -0.6747037499739642,
+          1.0713245625420595,
+          0.004332608326952002,
+          -1.041574695332933,
+          0.953038178614335,
+          -0.024999546006347666,
+          0.02500044446456939
+        ],
+        "mechanical_bounds_pass": true,
+        "collision": true,
+        "contacts": [
+          {
+            "a": "Link8",
+            "b": "diagnostic_target",
+            "depth_m": 0.0003962064098893269
+          }
+        ],
+        "world_m": null,
+        "self_m": null
+      },
+      "terminal_history_error_22835": {
+        "test": "empirical",
+        "original_step_or_index": 22835,
+        "q8": [
+          -1.8598906414830019,
+          -0.683608692115902,
+          1.0678813030051602,
+          0.004669724897016496,
+          -1.0387652333345243,
+          0.9503102132259352,
+          -0.024999713360423146,
+          0.02500027922432938
+        ],
+        "mechanical_bounds_pass": true,
+        "collision": true,
+        "contacts": [
+          {
+            "a": "Link8",
+            "b": "diagnostic_target",
+            "depth_m": 0.0013648877510552483
+          }
+        ],
+        "world_m": null,
+        "self_m": null
+      }
+    },
+    "single_axis": {
+      "count": 16,
+      "collision_counterexamples": 2,
+      "out_of_bounds": 0,
+      "first_counterexample": {
+        "test": "single_axis",
+        "original_step_or_index": 9,
+        "q8": [
+          -1.8599737984224487,
+          -0.683608692115902,
+          1.077027688207882,
+          0.004325541858909335,
+          -1.040024959162138,
+          0.9530547441004602,
+          -0.025,
+          0.025
+        ],
+        "mechanical_bounds_pass": true,
+        "collision": true,
+        "contacts": [
+          {
+            "a": "Link8",
+            "b": "diagnostic_target",
+            "depth_m": 0.0006749891358309544
+          }
+        ],
+        "world_m": null,
+        "self_m": null
+      },
+      "terminal_history_error_22835": null
+    },
+    "joint_box_corner": {
+      "count": 256,
+      "collision_counterexamples": 64,
+      "out_of_bounds": 0,
+      "first_counterexample": {
+        "test": "joint_box_corner",
+        "original_step_or_index": 0,
+        "q8": [
+          -1.8601235335704105,
+          -0.683608692115902,
+          1.0653287590928853,
+          0.003981358820802174,
+          -1.042089787931781,
+          0.9482083855113432,
+          -0.025001801659145846,
+          0.024998197304181242
+        ],
+        "mechanical_bounds_pass": true,
+        "collision": true,
+        "contacts": [
+          {
+            "a": "Link8",
+            "b": "diagnostic_target",
+            "depth_m": 0.00515534110850059
+          }
+        ],
+        "world_m": null,
+        "self_m": null
+      },
+      "terminal_history_error_22835": null
+    }
+  },
+  "VIA_PITCH": {
+    "nominal": {
+      "count": 1,
+      "collision_counterexamples": 0,
+      "out_of_bounds": 0,
+      "first_counterexample": null,
+      "terminal_history_error_22835": null
+    },
+    "empirical": {
+      "count": 25,
+      "collision_counterexamples": 20,
+      "out_of_bounds": 0,
+      "first_counterexample": {
+        "test": "empirical",
+        "original_step_or_index": 694,
+        "q8": [
+          -1.8620474007095122,
+          -0.7363794249541213,
+          1.1431026951905652,
+          0.005247837352841635,
+          -1.082334815458064,
+          1.0112576408755445,
+          -0.024999539856592094,
+          0.025000450560583164
+        ],
+        "mechanical_bounds_pass": true,
+        "collision": true,
+        "contacts": [
+          {
+            "a": "Link8",
+            "b": "carton_work_support",
+            "depth_m": 0.0002286440689101873
+          }
+        ],
+        "world_m": null,
+        "self_m": null
+      },
+      "terminal_history_error_22835": {
+        "test": "empirical",
+        "original_step_or_index": 22835,
+        "q8": [
+          -1.8619644590758475,
+          -0.7446555469577755,
+          1.1404996190104761,
+          0.005583735096794795,
+          -1.079271625861684,
+          1.0085397674267238,
+          -0.024999713360423146,
+          0.02500027922432938
+        ],
+        "mechanical_bounds_pass": true,
+        "collision": true,
+        "contacts": [
+          {
+            "a": "Link7",
+            "b": "carton_work_support",
+            "depth_m": 0.001018483064552403
+          },
+          {
+            "a": "Link8",
+            "b": "carton_work_support",
+            "depth_m": 0.0017973129743969235
+          }
+        ],
+        "world_m": null,
+        "self_m": null
+      }
+    },
+    "single_axis": {
+      "count": 16,
+      "collision_counterexamples": 1,
+      "out_of_bounds": 0,
+      "first_counterexample": {
+        "test": "single_axis",
+        "original_step_or_index": 9,
+        "q8": [
+          -1.8620476160152943,
+          -0.7446555469577755,
+          1.149646004213198,
+          0.0052395520586876335,
+          -1.0805313516892976,
+          1.0112842983012489,
+          -0.025,
+          0.025
+        ],
+        "mechanical_bounds_pass": true,
+        "collision": true,
+        "contacts": [
+          {
+            "a": "Link8",
+            "b": "carton_work_support",
+            "depth_m": 0.0013117583242041003
+          }
+        ],
+        "world_m": null,
+        "self_m": null
+      },
+      "terminal_history_error_22835": null
+    },
+    "joint_box_corner": {
+      "count": 256,
+      "collision_counterexamples": 64,
+      "out_of_bounds": 0,
+      "first_counterexample": {
+        "test": "joint_box_corner",
+        "original_step_or_index": 0,
+        "q8": [
+          -1.8621973511632561,
+          -0.7446555469577755,
+          1.1379470750982013,
+          0.004895369020580472,
+          -1.0825961804589408,
+          1.006437939712132,
+          -0.025001801659145846,
+          0.024998197304181242
+        ],
+        "mechanical_bounds_pass": true,
+        "collision": true,
+        "contacts": [
+          {
+            "a": "Link7",
+            "b": "carton_work_support",
+            "depth_m": 0.0013361105241537028
+          },
+          {
+            "a": "Link8",
+            "b": "carton_work_support",
+            "depth_m": 0.0023874512540410196
+          }
+        ],
+        "world_m": null,
+        "self_m": null
+      },
+      "terminal_history_error_22835": null
+    }
+  },
+  "VIA_YAW": {
+    "nominal": {
+      "count": 1,
+      "collision_counterexamples": 0,
+      "out_of_bounds": 0,
+      "first_counterexample": null,
+      "terminal_history_error_22835": null
+    },
+    "empirical": {
+      "count": 25,
+      "collision_counterexamples": 25,
+      "out_of_bounds": 0,
+      "first_counterexample": {
+        "test": "empirical",
+        "original_step_or_index": 1,
+        "q8": [
+          -1.8303868835927304,
+          -0.697856727700341,
+          1.1132524063670068,
+          0.004860332997789978,
+          -1.0649619864905306,
+          0.9866583420776172,
+          -0.024999546006347666,
+          0.02500044446456939
+        ],
+        "mechanical_bounds_pass": true,
+        "collision": true,
+        "contacts": [
+          {
+            "a": "Link8",
+            "b": "diagnostic_target",
+            "depth_m": 0.0010489613249524338
+          }
+        ],
+        "world_m": null,
+        "self_m": null
+      },
+      "terminal_history_error_22835": {
+        "test": "empirical",
+        "original_step_or_index": 22835,
+        "q8": [
+          -1.830303741852099,
+          -0.7067616698422788,
+          1.1098091468301075,
+          0.005197449567854472,
+          -1.062152524492122,
+          0.9839303766892173,
+          -0.024999713360423146,
+          0.02500027922432938
+        ],
+        "mechanical_bounds_pass": true,
+        "collision": true,
+        "contacts": [
+          {
+            "a": "Link8",
+            "b": "diagnostic_target",
+            "depth_m": 0.005205451739635767
+          }
+        ],
+        "world_m": null,
+        "self_m": null
+      }
+    },
+    "single_axis": {
+      "count": 16,
+      "collision_counterexamples": 3,
+      "out_of_bounds": 0,
+      "first_counterexample": {
+        "test": "single_axis",
+        "original_step_or_index": 9,
+        "q8": [
+          -1.830386898791546,
+          -0.7067616698422788,
+          1.1189555320328293,
+          0.00485326652974731,
+          -1.0634122503197356,
+          0.9866749075637423,
+          -0.025,
+          0.025
+        ],
+        "mechanical_bounds_pass": true,
+        "collision": true,
+        "contacts": [
+          {
+            "a": "Link8",
+            "b": "diagnostic_target",
+            "depth_m": 0.0031529049056927133
+          }
+        ],
+        "world_m": null,
+        "self_m": null
+      },
+      "terminal_history_error_22835": null
+    },
+    "joint_box_corner": {
+      "count": 256,
+      "collision_counterexamples": 64,
+      "out_of_bounds": 0,
+      "first_counterexample": {
+        "test": "joint_box_corner",
+        "original_step_or_index": 0,
+        "q8": [
+          -1.8305366339395077,
+          -0.7067616698422788,
+          1.1072566029178326,
+          0.004509083491640149,
+          -1.0654770790893786,
+          0.9818285489746253,
+          -0.025001801659145846,
+          0.024998197304181242
+        ],
+        "mechanical_bounds_pass": true,
+        "collision": true,
+        "contacts": [
+          {
+            "a": "Link8",
+            "b": "diagnostic_target",
+            "depth_m": 0.005824250867333931
+          }
+        ],
+        "world_m": null,
+        "self_m": null
+      },
+      "terminal_history_error_22835": null
+    }
+  },
+  "SLOW": {
+    "nominal": {
+      "count": 1,
+      "collision_counterexamples": 0,
+      "out_of_bounds": 0,
+      "first_counterexample": null,
+      "terminal_history_error_22835": null
+    },
+    "empirical": {
+      "count": 25,
+      "collision_counterexamples": 25,
+      "out_of_bounds": 0,
+      "first_counterexample": {
+        "test": "empirical",
+        "original_step_or_index": 1,
+        "q8": [
+          -1.8599728346913829,
+          -0.6746758280821202,
+          1.071291348041972,
+          0.004332190272753963,
+          -1.0415561683324164,
+          0.9530115453124434,
+          -0.024999546006347666,
+          0.02500044446456939
+        ],
+        "mechanical_bounds_pass": true,
+        "collision": true,
+        "contacts": [
+          {
+            "a": "Link8",
+            "b": "diagnostic_target",
+            "depth_m": 0.00039212931953512195
+          }
+        ],
+        "world_m": null,
+        "self_m": null
+      },
+      "terminal_history_error_22835": {
+        "test": "empirical",
+        "original_step_or_index": 22835,
+        "q8": [
+          -1.8598896929507516,
+          -0.683580770224058,
+          1.0678480885050725,
+          0.004669306842818457,
+          -1.0387467063340077,
+          0.9502835799240436,
+          -0.024999713360423146,
+          0.02500027922432938
+        ],
+        "mechanical_bounds_pass": true,
+        "collision": true,
+        "contacts": [
+          {
+            "a": "Link8",
+            "b": "diagnostic_target",
+            "depth_m": 0.0013667577551539222
+          }
+        ],
+        "world_m": null,
+        "self_m": null
+      }
+    },
+    "single_axis": {
+      "count": 16,
+      "collision_counterexamples": 2,
+      "out_of_bounds": 0,
+      "first_counterexample": {
+        "test": "single_axis",
+        "original_step_or_index": 9,
+        "q8": [
+          -1.8599728498901984,
+          -0.683580770224058,
+          1.0769944737077943,
+          0.004325123804711296,
+          -1.0400064321616214,
+          0.9530281107985685,
+          -0.025,
+          0.025
+        ],
+        "mechanical_bounds_pass": true,
+        "collision": true,
+        "contacts": [
+          {
+            "a": "Link8",
+            "b": "diagnostic_target",
+            "depth_m": 0.0006772780116915549
+          }
+        ],
+        "world_m": null,
+        "self_m": null
+      },
+      "terminal_history_error_22835": null
+    },
+    "joint_box_corner": {
+      "count": 256,
+      "collision_counterexamples": 64,
+      "out_of_bounds": 0,
+      "first_counterexample": {
+        "test": "joint_box_corner",
+        "original_step_or_index": 0,
+        "q8": [
+          -1.8601225850381602,
+          -0.683580770224058,
+          1.0652955445927976,
+          0.003980940766604135,
+          -1.0420712609312646,
+          0.9481817522094516,
+          -0.025001801659145846,
+          0.024998197304181242
+        ],
+        "mechanical_bounds_pass": true,
+        "collision": true,
+        "contacts": [
+          {
+            "a": "Link8",
+            "b": "diagnostic_target",
+            "depth_m": 0.005151139359731428
+          }
+        ],
+        "world_m": null,
+        "self_m": null
+      },
+      "terminal_history_error_22835": null
+    }
+  }
+}

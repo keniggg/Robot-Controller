@@ -1,0 +1,26 @@
+{
+  "policy.json": {
+    "sha256": "c4d41b65ed1392d051f2bcd85d2be57fc4e1c80fc50d85afbaba18c0d570733d",
+    "archived_path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06D_20261124T054956Z_b5ca3c/settling_criteria/policy.json"
+  },
+  "finite_hold.py": {
+    "sha256": "aed45b666cbdceb4ddf29de7f56e5b86844864131cc5a3a4d1206eaa25f03aaa",
+    "archived_path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06D_20261124T054956Z_b5ca3c/supervisor_integration/finite_hold.py"
+  },
+  "stop_owner.py": {
+    "sha256": "6c75fed297597d0ba307e76c5c40b5d9d16a617165af1af5aea14c467b3f9542",
+    "archived_path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06F_20261124T085611Z_3fe88f/audit/originals/SIM-VT-ROBUST-06-PREP_20261124T033231Z_7b6315/source/stop_owner.py"
+  },
+  "stop_owner_adapter.py": {
+    "sha256": "6719cf3390407d3678fffed3fe536593e9e9908e934ae8c35445e48feb8ec56a",
+    "archived_path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06F_20261124T085611Z_3fe88f/audit/originals/SIM-VT-ROBUST-06-PREP_20261124T033231Z_7b6315/source/stop_owner_adapter.py"
+  },
+  "local_safe_domain.json": {
+    "sha256": "04c984e3deec27e963547a3921a17380fe9fefc9557d1322c1a38371e65203f7",
+    "archived_path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06F_20261124T085611Z_3fe88f/audit/originals/SIM-VT-ROBUST-06C_20261124T051440Z_5bc589/geometry_binding/local_safe_domain.json"
+  },
+  "bench_path.npz": {
+    "sha256": "99fe4dd38fa36777366bf976fa217bf81d9b5b6076796a985817a89e7544a3e2",
+    "archived_path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06F_20261124T085611Z_3fe88f/audit/originals/SIM-VT-ROBUST-06E_20261124T065303Z_32d678/bench_single_axis/bench_path.npz"
+  }
+}

@@ -1,0 +1,1921 @@
+{
+  "camera_nominal": [
+    {
+      "frame_id": 91,
+      "source_step": 2867,
+      "source_time_s": 5.7339999999995905,
+      "delivery_step": 2867,
+      "delivery_time_s": 5.7339999999995905,
+      "delivery_scope": "archived_nominal_offline_release_schedule",
+      "real_online_inference_delivery_time_s": null,
+      "native_camera": "unknown_rgbd",
+      "regular_sample": true,
+      "camera_pose": {
+        "position_m": [
+          -0.053718816841488104,
+          -0.38298505414584716,
+          0.17637855743227127
+        ],
+        "quaternion_wxyz": [
+          -0.017447546430346954,
+          -0.18152224477353981,
+          0.9802599285333332,
+          -0.07639195172111161
+        ],
+        "R_world_from_optical": [
+          [
+            -0.9334905155518723,
+            -0.35854366962695855,
+            -0.0064725841156917305
+          ],
+          [
+            -0.3532122611287229,
+            0.9224278887292293,
+            -0.1561021738569717
+          ],
+          [
+            0.061939938351883946,
+            -0.14343370268166314,
+            -0.9877197056716008
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": "datasets/raw/E02B/datasets/SIM_E02_B/raw_rgb/view_contact_01/000091.png",
+      "depth": "datasets/raw/E02B/datasets/SIM_E02_B/raw_depth/view_contact_01/000091.npy",
+      "support_mask": "datasets/raw/E02B/datasets/SIM_E02_B/depth_support/view_contact_01/support.npy",
+      "rgbd_available": true,
+      "full_depth_positive_finite_fraction": 1.0,
+      "raster_shape_hw": [
+        489,
+        653
+      ],
+      "detection_scheduled": false,
+      "detection_status": "not_scheduled",
+      "prediction_valid": false,
+      "prediction_mask": null,
+      "bbox_xywh": null,
+      "confidence": null,
+      "predicted_mask_pixels": null,
+      "predicted_support_depth_valid_ratio": null,
+      "surface_centroid_camera_optical_m": null,
+      "bbox_iou_to_previous_delivered_prediction": null,
+      "tracking_status": "coasting",
+      "tracking_age_s": 0.13399999999998524,
+      "inference_elapsed_wall_s": null
+    },
+    {
+      "frame_id": 92,
+      "source_step": 2900,
+      "source_time_s": 5.799999999999583,
+      "delivery_step": 2900,
+      "delivery_time_s": 5.799999999999583,
+      "delivery_scope": "archived_nominal_offline_release_schedule",
+      "real_online_inference_delivery_time_s": null,
+      "native_camera": "unknown_rgbd",
+      "regular_sample": true,
+      "camera_pose": {
+        "position_m": [
+          -0.0532948140191421,
+          -0.3858126906767591,
+          0.17404962457227
+        ],
+        "quaternion_wxyz": [
+          -0.015499356101933794,
+          -0.1919629030673514,
+          0.9786738586552951,
+          -0.07146672086457909
+        ],
+        "R_world_from_optical": [
+          [
+            -0.9258200276127603,
+            -0.3779535264394296,
+            -0.00289971086616677
+          ],
+          [
+            -0.37352277381495913,
+            0.916085503309638,
+            -0.14583582573396076
+          ],
+          [
+            0.05777554770564139,
+            -0.13393462016195323,
+            -0.9893045555385797
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": "datasets/raw/E02B/datasets/SIM_E02_B/raw_rgb/view_contact_01/000092.png",
+      "depth": "datasets/raw/E02B/datasets/SIM_E02_B/raw_depth/view_contact_01/000092.npy",
+      "support_mask": "datasets/raw/E02B/datasets/SIM_E02_B/depth_support/view_contact_01/support.npy",
+      "rgbd_available": true,
+      "full_depth_positive_finite_fraction": 1.0,
+      "raster_shape_hw": [
+        489,
+        653
+      ],
+      "detection_scheduled": true,
+      "detection_status": "detected",
+      "prediction_valid": true,
+      "prediction_mask": "datasets/raw/E02B/datasets/SIM_E02_B/yolo_predictions/view_contact_01/masks/000092.npy",
+      "bbox_xywh": [
+        341,
+        313,
+        114,
+        176
+      ],
+      "confidence": 0.6552737951278687,
+      "predicted_mask_pixels": 11528,
+      "predicted_support_depth_valid_ratio": 1.0,
+      "surface_centroid_camera_optical_m": [
+        0.029413295669149037,
+        0.060983472275573,
+        0.1570832249860355
+      ],
+      "bbox_iou_to_previous_delivered_prediction": 0.739144345918274,
+      "tracking_status": "observed",
+      "tracking_age_s": 0.0,
+      "inference_elapsed_wall_s": 0.12440956000136794
+    },
+    {
+      "frame_id": 93,
+      "source_step": 2934,
+      "source_time_s": 5.867999999999576,
+      "delivery_step": 2934,
+      "delivery_time_s": 5.867999999999576,
+      "delivery_scope": "archived_nominal_offline_release_schedule",
+      "real_online_inference_delivery_time_s": null,
+      "native_camera": "unknown_rgbd",
+      "regular_sample": true,
+      "camera_pose": {
+        "position_m": [
+          -0.05286603030286846,
+          -0.388555777711478,
+          0.1716591660929986
+        ],
+        "quaternion_wxyz": [
+          -0.013440578562072765,
+          -0.2024515984603496,
+          0.9769360724245068,
+          -0.06654781382243252
+        ],
+        "R_world_from_optical": [
+          [
+            -0.9176654022575323,
+            -0.3973534211514637,
+            0.0006842505016976391
+          ],
+          [
+            -0.3937756566722053,
+            0.9091694775126086,
+            -0.13546805295649614
+          ],
+          [
+            0.053206594627875206,
+            -0.12458378650000199,
+            -0.9907814786467433
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": "datasets/raw/E02B/datasets/SIM_E02_B/raw_rgb/view_contact_01/000093.png",
+      "depth": "datasets/raw/E02B/datasets/SIM_E02_B/raw_depth/view_contact_01/000093.npy",
+      "support_mask": "datasets/raw/E02B/datasets/SIM_E02_B/depth_support/view_contact_01/support.npy",
+      "rgbd_available": true,
+      "full_depth_positive_finite_fraction": 1.0,
+      "raster_shape_hw": [
+        489,
+        653
+      ],
+      "detection_scheduled": false,
+      "detection_status": "not_scheduled",
+      "prediction_valid": false,
+      "prediction_mask": null,
+      "bbox_xywh": null,
+      "confidence": null,
+      "predicted_mask_pixels": null,
+      "predicted_support_depth_valid_ratio": null,
+      "surface_centroid_camera_optical_m": null,
+      "bbox_iou_to_previous_delivered_prediction": null,
+      "tracking_status": "coasting",
+      "tracking_age_s": 0.06799999999999251,
+      "inference_elapsed_wall_s": null
+    },
+    {
+      "frame_id": 94,
+      "source_step": 2967,
+      "source_time_s": 5.9339999999995685,
+      "delivery_step": 2967,
+      "delivery_time_s": 5.9339999999995685,
+      "delivery_scope": "archived_nominal_offline_release_schedule",
+      "real_online_inference_delivery_time_s": null,
+      "native_camera": "unknown_rgbd",
+      "regular_sample": true,
+      "camera_pose": {
+        "position_m": [
+          -0.05245899590434882,
+          -0.39105343491970324,
+          0.16935831557689185
+        ],
+        "quaternion_wxyz": [
+          -0.011404285941908674,
+          -0.21234848162440323,
+          0.9751626739247478,
+          -0.06193402940146539
+        ],
+        "R_world_from_optical": [
+          [
+            -0.9095561292279312,
+            -0.4155612530510842,
+            0.004061126261936502
+          ],
+          [
+            -0.4127359995277687,
+            0.9021445967078177,
+            -0.12563487304368354
+          ],
+          [
+            0.048545262155192795,
+            -0.1159481418285842,
+            -0.9920682365285071
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": "datasets/raw/E02B/datasets/SIM_E02_B/raw_rgb/view_contact_01/000094.png",
+      "depth": "datasets/raw/E02B/datasets/SIM_E02_B/raw_depth/view_contact_01/000094.npy",
+      "support_mask": "datasets/raw/E02B/datasets/SIM_E02_B/depth_support/view_contact_01/support.npy",
+      "rgbd_available": true,
+      "full_depth_positive_finite_fraction": 1.0,
+      "raster_shape_hw": [
+        489,
+        653
+      ],
+      "detection_scheduled": false,
+      "detection_status": "not_scheduled",
+      "prediction_valid": false,
+      "prediction_mask": null,
+      "bbox_xywh": null,
+      "confidence": null,
+      "predicted_mask_pixels": null,
+      "predicted_support_depth_valid_ratio": null,
+      "surface_centroid_camera_optical_m": null,
+      "bbox_iou_to_previous_delivered_prediction": null,
+      "tracking_status": "coasting",
+      "tracking_age_s": 0.13399999999998524,
+      "inference_elapsed_wall_s": null
+    },
+    {
+      "frame_id": 95,
+      "source_step": 3000,
+      "source_time_s": 5.999999999999561,
+      "delivery_step": 3000,
+      "delivery_time_s": 5.999999999999561,
+      "delivery_scope": "archived_nominal_offline_release_schedule",
+      "real_online_inference_delivery_time_s": null,
+      "native_camera": "unknown_rgbd",
+      "regular_sample": true,
+      "camera_pose": {
+        "position_m": [
+          -0.05206217695712326,
+          -0.39339033149778047,
+          0.16708658583195432
+        ],
+        "quaternion_wxyz": [
+          -0.009342607891056016,
+          -0.22194518508018496,
+          0.9733182091304573,
+          -0.05748664429757282
+        ],
+        "R_world_from_optical": [
+          [
+            -0.9013061009950327,
+            -0.4331207304880367,
+            0.007331107054265672
+          ],
+          [
+            -0.43097242978145733,
+            0.8948712410942534,
+            -0.11605268902829043
+          ],
+          [
+            0.043704428578788555,
+            -0.10775850167824234,
+            -0.9932160028103965
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": "datasets/raw/E02B/datasets/SIM_E02_B/raw_rgb/view_contact_01/000095.png",
+      "depth": "datasets/raw/E02B/datasets/SIM_E02_B/raw_depth/view_contact_01/000095.npy",
+      "support_mask": "datasets/raw/E02B/datasets/SIM_E02_B/depth_support/view_contact_01/support.npy",
+      "rgbd_available": true,
+      "full_depth_positive_finite_fraction": 1.0,
+      "raster_shape_hw": [
+        489,
+        653
+      ],
+      "detection_scheduled": true,
+      "detection_status": "detected",
+      "prediction_valid": true,
+      "prediction_mask": "datasets/raw/E02B/datasets/SIM_E02_B/yolo_predictions/view_contact_01/masks/000095.npy",
+      "bbox_xywh": [
+        341,
+        343,
+        107,
+        145
+      ],
+      "confidence": 0.8416394591331482,
+      "predicted_mask_pixels": 10317,
+      "predicted_support_depth_valid_ratio": 1.0,
+      "surface_centroid_camera_optical_m": [
+        0.026426696274948237,
+        0.06292512619055762,
+        0.15026863924440423
+      ],
+      "bbox_iou_to_previous_delivered_prediction": 0.7732755183413078,
+      "tracking_status": "observed",
+      "tracking_age_s": 0.0,
+      "inference_elapsed_wall_s": 0.12455155399948126
+    },
+    {
+      "frame_id": 96,
+      "source_step": 3034,
+      "source_time_s": 6.067999999999554,
+      "delivery_step": 3034,
+      "delivery_time_s": 6.067999999999554,
+      "delivery_scope": "archived_nominal_offline_release_schedule",
+      "real_online_inference_delivery_time_s": null,
+      "native_camera": "unknown_rgbd",
+      "regular_sample": true,
+      "camera_pose": {
+        "position_m": [
+          -0.05166519998106249,
+          -0.39563252991031317,
+          0.16478668452781603
+        ],
+        "quaternion_wxyz": [
+          -0.0072047786819462705,
+          -0.23149828684697332,
+          0.9713590928546677,
+          -0.05308622306792349
+        ],
+        "R_world_from_optical": [
+          [
+            -0.8927132687021206,
+            -0.45050088079470096,
+            0.010581884821373176
+          ],
+          [
+            -0.4489709828416417,
+            0.8871807922145977,
+            -0.1064673588086417
+          ],
+          [
+            0.03857559396022909,
+            -0.09979578312071308,
+            -0.9942598881690531
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": "datasets/raw/E02B/datasets/SIM_E02_B/raw_rgb/view_contact_01/000096.png",
+      "depth": "datasets/raw/E02B/datasets/SIM_E02_B/raw_depth/view_contact_01/000096.npy",
+      "support_mask": "datasets/raw/E02B/datasets/SIM_E02_B/depth_support/view_contact_01/support.npy",
+      "rgbd_available": true,
+      "full_depth_positive_finite_fraction": 1.0,
+      "raster_shape_hw": [
+        489,
+        653
+      ],
+      "detection_scheduled": false,
+      "detection_status": "not_scheduled",
+      "prediction_valid": false,
+      "prediction_mask": null,
+      "bbox_xywh": null,
+      "confidence": null,
+      "predicted_mask_pixels": null,
+      "predicted_support_depth_valid_ratio": null,
+      "surface_centroid_camera_optical_m": null,
+      "bbox_iou_to_previous_delivered_prediction": null,
+      "tracking_status": "coasting",
+      "tracking_age_s": 0.06799999999999251,
+      "inference_elapsed_wall_s": null
+    },
+    {
+      "frame_id": 97,
+      "source_step": 3067,
+      "source_time_s": 6.1339999999995465,
+      "delivery_step": 3067,
+      "delivery_time_s": 6.1339999999995465,
+      "delivery_scope": "archived_nominal_offline_release_schedule",
+      "real_online_inference_delivery_time_s": null,
+      "native_camera": "unknown_rgbd",
+      "regular_sample": true,
+      "camera_pose": {
+        "position_m": [
+          -0.05129247284907144,
+          -0.3976515808358202,
+          0.16260337810002556
+        ],
+        "quaternion_wxyz": [
+          -0.005129112708381366,
+          -0.2404276168450855,
+          0.9694160312584474,
+          -0.048998077514712864
+        ],
+        "R_world_from_optical": [
+          [
+            -0.8843365065220344,
+            -0.4666514055779128,
+            0.013616493842433706
+          ],
+          [
+            -0.46564613892964496,
+            0.8795874989161093,
+            -0.09746540437722538
+          ],
+          [
+            0.03350547018497903,
+            -0.09253268299720148,
+            -0.9951457612053732
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": "datasets/raw/E02B/datasets/SIM_E02_B/raw_rgb/view_contact_01/000097.png",
+      "depth": "datasets/raw/E02B/datasets/SIM_E02_B/raw_depth/view_contact_01/000097.npy",
+      "support_mask": "datasets/raw/E02B/datasets/SIM_E02_B/depth_support/view_contact_01/support.npy",
+      "rgbd_available": true,
+      "full_depth_positive_finite_fraction": 1.0,
+      "raster_shape_hw": [
+        489,
+        653
+      ],
+      "detection_scheduled": false,
+      "detection_status": "not_scheduled",
+      "prediction_valid": false,
+      "prediction_mask": null,
+      "bbox_xywh": null,
+      "confidence": null,
+      "predicted_mask_pixels": null,
+      "predicted_support_depth_valid_ratio": null,
+      "surface_centroid_camera_optical_m": null,
+      "bbox_iou_to_previous_delivered_prediction": null,
+      "tracking_status": "coasting",
+      "tracking_age_s": 0.13399999999998524,
+      "inference_elapsed_wall_s": null
+    },
+    {
+      "frame_id": 98,
+      "source_step": 3100,
+      "source_time_s": 6.199999999999539,
+      "delivery_step": 3100,
+      "delivery_time_s": 6.199999999999539,
+      "delivery_scope": "archived_nominal_offline_release_schedule",
+      "real_online_inference_delivery_time_s": null,
+      "native_camera": "unknown_rgbd",
+      "regular_sample": true,
+      "camera_pose": {
+        "position_m": [
+          -0.05093307703793314,
+          -0.39951995071230184,
+          0.1604771280436902
+        ],
+        "quaternion_wxyz": [
+          -0.0030650468625899106,
+          -0.24900297998604717,
+          0.967447426635288,
+          -0.04509543372179108
+        ],
+        "R_world_from_optical": [
+          [
+            -0.8759762428915956,
+            -0.48207102365933113,
+            0.016527251361520185
+          ],
+          [
+            -0.48151814518874675,
+            0.8719278356310224,
+            -0.0887813342194615
+          ],
+          [
+            0.028388338160436875,
+            -0.0857285110091344,
+            -0.9959140146903463
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": "datasets/raw/E02B/datasets/SIM_E02_B/raw_rgb/view_contact_01/000098.png",
+      "depth": "datasets/raw/E02B/datasets/SIM_E02_B/raw_depth/view_contact_01/000098.npy",
+      "support_mask": "datasets/raw/E02B/datasets/SIM_E02_B/depth_support/view_contact_01/support.npy",
+      "rgbd_available": true,
+      "full_depth_positive_finite_fraction": 1.0,
+      "raster_shape_hw": [
+        489,
+        653
+      ],
+      "detection_scheduled": true,
+      "detection_status": "no_detection",
+      "prediction_valid": false,
+      "prediction_mask": null,
+      "bbox_xywh": null,
+      "confidence": null,
+      "predicted_mask_pixels": null,
+      "predicted_support_depth_valid_ratio": null,
+      "surface_centroid_camera_optical_m": null,
+      "bbox_iou_to_previous_delivered_prediction": null,
+      "tracking_status": "coasting",
+      "tracking_age_s": 0.19999999999997797,
+      "inference_elapsed_wall_s": 0.12835915300092893
+    }
+  ],
+  "camera_delayed": [
+    {
+      "frame_id": 91,
+      "source_step": 2867,
+      "source_time_s": 5.7339999999995905,
+      "delivery_step": 2897,
+      "delivery_time_s": 5.793999999999584,
+      "delivery_scope": "archived_assumed_60ms_schedule",
+      "real_online_inference_delivery_time_s": null,
+      "native_camera": "unknown_rgbd",
+      "regular_sample": true,
+      "camera_pose": {
+        "position_m": [
+          -0.053718816841488104,
+          -0.38298505414584716,
+          0.17637855743227127
+        ],
+        "quaternion_wxyz": [
+          -0.017447546430346954,
+          -0.18152224477353981,
+          0.9802599285333332,
+          -0.07639195172111161
+        ],
+        "R_world_from_optical": [
+          [
+            -0.9334905155518723,
+            -0.35854366962695855,
+            -0.0064725841156917305
+          ],
+          [
+            -0.3532122611287229,
+            0.9224278887292293,
+            -0.1561021738569717
+          ],
+          [
+            0.061939938351883946,
+            -0.14343370268166314,
+            -0.9877197056716008
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": "datasets/raw/E02B/datasets/SIM_E02_B/raw_rgb/view_contact_01/000091.png",
+      "depth": "datasets/raw/E02B/datasets/SIM_E02_B/raw_depth/view_contact_01/000091.npy",
+      "support_mask": "datasets/raw/E02B/datasets/SIM_E02_B/depth_support/view_contact_01/support.npy",
+      "rgbd_available": true,
+      "full_depth_positive_finite_fraction": 1.0,
+      "raster_shape_hw": [
+        489,
+        653
+      ],
+      "detection_scheduled": false,
+      "detection_status": "not_scheduled",
+      "prediction_valid": false,
+      "prediction_mask": null,
+      "bbox_xywh": null,
+      "confidence": null,
+      "predicted_mask_pixels": null,
+      "predicted_support_depth_valid_ratio": null,
+      "surface_centroid_camera_optical_m": null,
+      "bbox_iou_to_previous_delivered_prediction": null,
+      "tracking_status": "coasting",
+      "tracking_age_s": 0.19999999999998525,
+      "inference_elapsed_wall_s": null
+    },
+    {
+      "frame_id": 92,
+      "source_step": 2900,
+      "source_time_s": 5.799999999999583,
+      "delivery_step": 2930,
+      "delivery_time_s": 5.859999999999577,
+      "delivery_scope": "archived_assumed_60ms_schedule",
+      "real_online_inference_delivery_time_s": null,
+      "native_camera": "unknown_rgbd",
+      "regular_sample": true,
+      "camera_pose": {
+        "position_m": [
+          -0.0532948140191421,
+          -0.3858126906767591,
+          0.17404962457227
+        ],
+        "quaternion_wxyz": [
+          -0.015499356101933794,
+          -0.1919629030673514,
+          0.9786738586552951,
+          -0.07146672086457909
+        ],
+        "R_world_from_optical": [
+          [
+            -0.9258200276127603,
+            -0.3779535264394296,
+            -0.00289971086616677
+          ],
+          [
+            -0.37352277381495913,
+            0.916085503309638,
+            -0.14583582573396076
+          ],
+          [
+            0.05777554770564139,
+            -0.13393462016195323,
+            -0.9893045555385797
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": "datasets/raw/E02B/datasets/SIM_E02_B/raw_rgb/view_contact_01/000092.png",
+      "depth": "datasets/raw/E02B/datasets/SIM_E02_B/raw_depth/view_contact_01/000092.npy",
+      "support_mask": "datasets/raw/E02B/datasets/SIM_E02_B/depth_support/view_contact_01/support.npy",
+      "rgbd_available": true,
+      "full_depth_positive_finite_fraction": 1.0,
+      "raster_shape_hw": [
+        489,
+        653
+      ],
+      "detection_scheduled": true,
+      "detection_status": "detected",
+      "prediction_valid": true,
+      "prediction_mask": "datasets/raw/E02B/datasets/SIM_E02_B/yolo_predictions/view_contact_01/masks/000092.npy",
+      "bbox_xywh": [
+        341,
+        313,
+        114,
+        176
+      ],
+      "confidence": 0.6552737951278687,
+      "predicted_mask_pixels": 11528,
+      "predicted_support_depth_valid_ratio": 1.0,
+      "surface_centroid_camera_optical_m": [
+        0.029413295669149037,
+        0.060983472275573,
+        0.1570832249860355
+      ],
+      "bbox_iou_to_previous_delivered_prediction": 0.739144345918274,
+      "tracking_status": "observed",
+      "tracking_age_s": 0.068,
+      "inference_elapsed_wall_s": 0.12440956000136794
+    },
+    {
+      "frame_id": 93,
+      "source_step": 2934,
+      "source_time_s": 5.867999999999576,
+      "delivery_step": 2964,
+      "delivery_time_s": 5.927999999999569,
+      "delivery_scope": "archived_assumed_60ms_schedule",
+      "real_online_inference_delivery_time_s": null,
+      "native_camera": "unknown_rgbd",
+      "regular_sample": true,
+      "camera_pose": {
+        "position_m": [
+          -0.05286603030286846,
+          -0.388555777711478,
+          0.1716591660929986
+        ],
+        "quaternion_wxyz": [
+          -0.013440578562072765,
+          -0.2024515984603496,
+          0.9769360724245068,
+          -0.06654781382243252
+        ],
+        "R_world_from_optical": [
+          [
+            -0.9176654022575323,
+            -0.3973534211514637,
+            0.0006842505016976391
+          ],
+          [
+            -0.3937756566722053,
+            0.9091694775126086,
+            -0.13546805295649614
+          ],
+          [
+            0.053206594627875206,
+            -0.12458378650000199,
+            -0.9907814786467433
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": "datasets/raw/E02B/datasets/SIM_E02_B/raw_rgb/view_contact_01/000093.png",
+      "depth": "datasets/raw/E02B/datasets/SIM_E02_B/raw_depth/view_contact_01/000093.npy",
+      "support_mask": "datasets/raw/E02B/datasets/SIM_E02_B/depth_support/view_contact_01/support.npy",
+      "rgbd_available": true,
+      "full_depth_positive_finite_fraction": 1.0,
+      "raster_shape_hw": [
+        489,
+        653
+      ],
+      "detection_scheduled": false,
+      "detection_status": "not_scheduled",
+      "prediction_valid": false,
+      "prediction_mask": null,
+      "bbox_xywh": null,
+      "confidence": null,
+      "predicted_mask_pixels": null,
+      "predicted_support_depth_valid_ratio": null,
+      "surface_centroid_camera_optical_m": null,
+      "bbox_iou_to_previous_delivered_prediction": null,
+      "tracking_status": "coasting",
+      "tracking_age_s": 0.13399999999999251,
+      "inference_elapsed_wall_s": null
+    },
+    {
+      "frame_id": 94,
+      "source_step": 2967,
+      "source_time_s": 5.9339999999995685,
+      "delivery_step": 2997,
+      "delivery_time_s": 5.993999999999562,
+      "delivery_scope": "archived_assumed_60ms_schedule",
+      "real_online_inference_delivery_time_s": null,
+      "native_camera": "unknown_rgbd",
+      "regular_sample": true,
+      "camera_pose": {
+        "position_m": [
+          -0.05245899590434882,
+          -0.39105343491970324,
+          0.16935831557689185
+        ],
+        "quaternion_wxyz": [
+          -0.011404285941908674,
+          -0.21234848162440323,
+          0.9751626739247478,
+          -0.06193402940146539
+        ],
+        "R_world_from_optical": [
+          [
+            -0.9095561292279312,
+            -0.4155612530510842,
+            0.004061126261936502
+          ],
+          [
+            -0.4127359995277687,
+            0.9021445967078177,
+            -0.12563487304368354
+          ],
+          [
+            0.048545262155192795,
+            -0.1159481418285842,
+            -0.9920682365285071
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": "datasets/raw/E02B/datasets/SIM_E02_B/raw_rgb/view_contact_01/000094.png",
+      "depth": "datasets/raw/E02B/datasets/SIM_E02_B/raw_depth/view_contact_01/000094.npy",
+      "support_mask": "datasets/raw/E02B/datasets/SIM_E02_B/depth_support/view_contact_01/support.npy",
+      "rgbd_available": true,
+      "full_depth_positive_finite_fraction": 1.0,
+      "raster_shape_hw": [
+        489,
+        653
+      ],
+      "detection_scheduled": false,
+      "detection_status": "not_scheduled",
+      "prediction_valid": false,
+      "prediction_mask": null,
+      "bbox_xywh": null,
+      "confidence": null,
+      "predicted_mask_pixels": null,
+      "predicted_support_depth_valid_ratio": null,
+      "surface_centroid_camera_optical_m": null,
+      "bbox_iou_to_previous_delivered_prediction": null,
+      "tracking_status": "coasting",
+      "tracking_age_s": 0.19999999999998525,
+      "inference_elapsed_wall_s": null
+    },
+    {
+      "frame_id": 95,
+      "source_step": 3000,
+      "source_time_s": 5.999999999999561,
+      "delivery_step": 3030,
+      "delivery_time_s": 6.059999999999555,
+      "delivery_scope": "archived_assumed_60ms_schedule",
+      "real_online_inference_delivery_time_s": null,
+      "native_camera": "unknown_rgbd",
+      "regular_sample": true,
+      "camera_pose": {
+        "position_m": [
+          -0.05206217695712326,
+          -0.39339033149778047,
+          0.16708658583195432
+        ],
+        "quaternion_wxyz": [
+          -0.009342607891056016,
+          -0.22194518508018496,
+          0.9733182091304573,
+          -0.05748664429757282
+        ],
+        "R_world_from_optical": [
+          [
+            -0.9013061009950327,
+            -0.4331207304880367,
+            0.007331107054265672
+          ],
+          [
+            -0.43097242978145733,
+            0.8948712410942534,
+            -0.11605268902829043
+          ],
+          [
+            0.043704428578788555,
+            -0.10775850167824234,
+            -0.9932160028103965
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": "datasets/raw/E02B/datasets/SIM_E02_B/raw_rgb/view_contact_01/000095.png",
+      "depth": "datasets/raw/E02B/datasets/SIM_E02_B/raw_depth/view_contact_01/000095.npy",
+      "support_mask": "datasets/raw/E02B/datasets/SIM_E02_B/depth_support/view_contact_01/support.npy",
+      "rgbd_available": true,
+      "full_depth_positive_finite_fraction": 1.0,
+      "raster_shape_hw": [
+        489,
+        653
+      ],
+      "detection_scheduled": true,
+      "detection_status": "detected",
+      "prediction_valid": true,
+      "prediction_mask": "datasets/raw/E02B/datasets/SIM_E02_B/yolo_predictions/view_contact_01/masks/000095.npy",
+      "bbox_xywh": [
+        341,
+        343,
+        107,
+        145
+      ],
+      "confidence": 0.8416394591331482,
+      "predicted_mask_pixels": 10317,
+      "predicted_support_depth_valid_ratio": 1.0,
+      "surface_centroid_camera_optical_m": [
+        0.026426696274948237,
+        0.06292512619055762,
+        0.15026863924440423
+      ],
+      "bbox_iou_to_previous_delivered_prediction": 0.7732755183413078,
+      "tracking_status": "observed",
+      "tracking_age_s": 0.068,
+      "inference_elapsed_wall_s": 0.12455155399948126
+    },
+    {
+      "frame_id": 96,
+      "source_step": 3034,
+      "source_time_s": 6.067999999999554,
+      "delivery_step": 3064,
+      "delivery_time_s": 6.127999999999547,
+      "delivery_scope": "archived_assumed_60ms_schedule",
+      "real_online_inference_delivery_time_s": null,
+      "native_camera": "unknown_rgbd",
+      "regular_sample": true,
+      "camera_pose": {
+        "position_m": [
+          -0.05166519998106249,
+          -0.39563252991031317,
+          0.16478668452781603
+        ],
+        "quaternion_wxyz": [
+          -0.0072047786819462705,
+          -0.23149828684697332,
+          0.9713590928546677,
+          -0.05308622306792349
+        ],
+        "R_world_from_optical": [
+          [
+            -0.8927132687021206,
+            -0.45050088079470096,
+            0.010581884821373176
+          ],
+          [
+            -0.4489709828416417,
+            0.8871807922145977,
+            -0.1064673588086417
+          ],
+          [
+            0.03857559396022909,
+            -0.09979578312071308,
+            -0.9942598881690531
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": "datasets/raw/E02B/datasets/SIM_E02_B/raw_rgb/view_contact_01/000096.png",
+      "depth": "datasets/raw/E02B/datasets/SIM_E02_B/raw_depth/view_contact_01/000096.npy",
+      "support_mask": "datasets/raw/E02B/datasets/SIM_E02_B/depth_support/view_contact_01/support.npy",
+      "rgbd_available": true,
+      "full_depth_positive_finite_fraction": 1.0,
+      "raster_shape_hw": [
+        489,
+        653
+      ],
+      "detection_scheduled": false,
+      "detection_status": "not_scheduled",
+      "prediction_valid": false,
+      "prediction_mask": null,
+      "bbox_xywh": null,
+      "confidence": null,
+      "predicted_mask_pixels": null,
+      "predicted_support_depth_valid_ratio": null,
+      "surface_centroid_camera_optical_m": null,
+      "bbox_iou_to_previous_delivered_prediction": null,
+      "tracking_status": "coasting",
+      "tracking_age_s": 0.13399999999999251,
+      "inference_elapsed_wall_s": null
+    },
+    {
+      "frame_id": 97,
+      "source_step": 3067,
+      "source_time_s": 6.1339999999995465,
+      "delivery_step": 3097,
+      "delivery_time_s": 6.19399999999954,
+      "delivery_scope": "archived_assumed_60ms_schedule",
+      "real_online_inference_delivery_time_s": null,
+      "native_camera": "unknown_rgbd",
+      "regular_sample": true,
+      "camera_pose": {
+        "position_m": [
+          -0.05129247284907144,
+          -0.3976515808358202,
+          0.16260337810002556
+        ],
+        "quaternion_wxyz": [
+          -0.005129112708381366,
+          -0.2404276168450855,
+          0.9694160312584474,
+          -0.048998077514712864
+        ],
+        "R_world_from_optical": [
+          [
+            -0.8843365065220344,
+            -0.4666514055779128,
+            0.013616493842433706
+          ],
+          [
+            -0.46564613892964496,
+            0.8795874989161093,
+            -0.09746540437722538
+          ],
+          [
+            0.03350547018497903,
+            -0.09253268299720148,
+            -0.9951457612053732
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": "datasets/raw/E02B/datasets/SIM_E02_B/raw_rgb/view_contact_01/000097.png",
+      "depth": "datasets/raw/E02B/datasets/SIM_E02_B/raw_depth/view_contact_01/000097.npy",
+      "support_mask": "datasets/raw/E02B/datasets/SIM_E02_B/depth_support/view_contact_01/support.npy",
+      "rgbd_available": true,
+      "full_depth_positive_finite_fraction": 1.0,
+      "raster_shape_hw": [
+        489,
+        653
+      ],
+      "detection_scheduled": false,
+      "detection_status": "not_scheduled",
+      "prediction_valid": false,
+      "prediction_mask": null,
+      "bbox_xywh": null,
+      "confidence": null,
+      "predicted_mask_pixels": null,
+      "predicted_support_depth_valid_ratio": null,
+      "surface_centroid_camera_optical_m": null,
+      "bbox_iou_to_previous_delivered_prediction": null,
+      "tracking_status": "coasting",
+      "tracking_age_s": 0.19999999999998525,
+      "inference_elapsed_wall_s": null
+    }
+  ],
+  "tactile_observations": [
+    {
+      "source_step": 2865,
+      "source_time_s": 5.729999999999591,
+      "delivery_step": 2865,
+      "delivery_time_s": 5.729999999999591,
+      "left": 0.0,
+      "right": 0.0,
+      "valid_left": true,
+      "valid_right": true,
+      "saturated": false,
+      "calibration_valid": false,
+      "abstract_left_right_mapping": true,
+      "timestamp_scope": "archived synthetic tactile scheduler"
+    },
+    {
+      "source_step": 2870,
+      "source_time_s": 5.73999999999959,
+      "delivery_step": 2870,
+      "delivery_time_s": 5.73999999999959,
+      "left": 0.0,
+      "right": 0.0,
+      "valid_left": true,
+      "valid_right": true,
+      "saturated": false,
+      "calibration_valid": false,
+      "abstract_left_right_mapping": true,
+      "timestamp_scope": "archived synthetic tactile scheduler"
+    },
+    {
+      "source_step": 2875,
+      "source_time_s": 5.749999999999589,
+      "delivery_step": 2875,
+      "delivery_time_s": 5.749999999999589,
+      "left": 0.0,
+      "right": 0.0,
+      "valid_left": true,
+      "valid_right": true,
+      "saturated": false,
+      "calibration_valid": false,
+      "abstract_left_right_mapping": true,
+      "timestamp_scope": "archived synthetic tactile scheduler"
+    },
+    {
+      "source_step": 2880,
+      "source_time_s": 5.759999999999588,
+      "delivery_step": 2880,
+      "delivery_time_s": 5.759999999999588,
+      "left": 0.0,
+      "right": 0.0,
+      "valid_left": true,
+      "valid_right": true,
+      "saturated": false,
+      "calibration_valid": false,
+      "abstract_left_right_mapping": true,
+      "timestamp_scope": "archived synthetic tactile scheduler"
+    },
+    {
+      "source_step": 2885,
+      "source_time_s": 5.769999999999587,
+      "delivery_step": 2885,
+      "delivery_time_s": 5.769999999999587,
+      "left": 0.0,
+      "right": 0.0,
+      "valid_left": true,
+      "valid_right": true,
+      "saturated": false,
+      "calibration_valid": false,
+      "abstract_left_right_mapping": true,
+      "timestamp_scope": "archived synthetic tactile scheduler"
+    },
+    {
+      "source_step": 2890,
+      "source_time_s": 5.7799999999995855,
+      "delivery_step": 2890,
+      "delivery_time_s": 5.7799999999995855,
+      "left": 0.0,
+      "right": 0.0,
+      "valid_left": true,
+      "valid_right": true,
+      "saturated": false,
+      "calibration_valid": false,
+      "abstract_left_right_mapping": true,
+      "timestamp_scope": "archived synthetic tactile scheduler"
+    },
+    {
+      "source_step": 2895,
+      "source_time_s": 5.789999999999584,
+      "delivery_step": 2895,
+      "delivery_time_s": 5.789999999999584,
+      "left": 0.0,
+      "right": 0.0,
+      "valid_left": true,
+      "valid_right": true,
+      "saturated": false,
+      "calibration_valid": false,
+      "abstract_left_right_mapping": true,
+      "timestamp_scope": "archived synthetic tactile scheduler"
+    },
+    {
+      "source_step": 2900,
+      "source_time_s": 5.799999999999583,
+      "delivery_step": 2900,
+      "delivery_time_s": 5.799999999999583,
+      "left": 0.0,
+      "right": 0.0,
+      "valid_left": true,
+      "valid_right": true,
+      "saturated": false,
+      "calibration_valid": false,
+      "abstract_left_right_mapping": true,
+      "timestamp_scope": "archived synthetic tactile scheduler"
+    },
+    {
+      "source_step": 2905,
+      "source_time_s": 5.809999999999582,
+      "delivery_step": 2905,
+      "delivery_time_s": 5.809999999999582,
+      "left": 0.0,
+      "right": 0.0,
+      "valid_left": true,
+      "valid_right": true,
+      "saturated": false,
+      "calibration_valid": false,
+      "abstract_left_right_mapping": true,
+      "timestamp_scope": "archived synthetic tactile scheduler"
+    },
+    {
+      "source_step": 2910,
+      "source_time_s": 5.819999999999581,
+      "delivery_step": 2910,
+      "delivery_time_s": 5.819999999999581,
+      "left": 0.0,
+      "right": 0.0,
+      "valid_left": true,
+      "valid_right": true,
+      "saturated": false,
+      "calibration_valid": false,
+      "abstract_left_right_mapping": true,
+      "timestamp_scope": "archived synthetic tactile scheduler"
+    },
+    {
+      "source_step": 2915,
+      "source_time_s": 5.82999999999958,
+      "delivery_step": 2915,
+      "delivery_time_s": 5.82999999999958,
+      "left": 0.0,
+      "right": 0.0,
+      "valid_left": true,
+      "valid_right": true,
+      "saturated": false,
+      "calibration_valid": false,
+      "abstract_left_right_mapping": true,
+      "timestamp_scope": "archived synthetic tactile scheduler"
+    },
+    {
+      "source_step": 2920,
+      "source_time_s": 5.839999999999579,
+      "delivery_step": 2920,
+      "delivery_time_s": 5.839999999999579,
+      "left": 0.0,
+      "right": 0.0,
+      "valid_left": true,
+      "valid_right": true,
+      "saturated": false,
+      "calibration_valid": false,
+      "abstract_left_right_mapping": true,
+      "timestamp_scope": "archived synthetic tactile scheduler"
+    },
+    {
+      "source_step": 2925,
+      "source_time_s": 5.849999999999578,
+      "delivery_step": 2925,
+      "delivery_time_s": 5.849999999999578,
+      "left": 0.0,
+      "right": 0.0,
+      "valid_left": true,
+      "valid_right": true,
+      "saturated": false,
+      "calibration_valid": false,
+      "abstract_left_right_mapping": true,
+      "timestamp_scope": "archived synthetic tactile scheduler"
+    },
+    {
+      "source_step": 2930,
+      "source_time_s": 5.859999999999577,
+      "delivery_step": 2930,
+      "delivery_time_s": 5.859999999999577,
+      "left": 0.0,
+      "right": 0.0,
+      "valid_left": true,
+      "valid_right": true,
+      "saturated": false,
+      "calibration_valid": false,
+      "abstract_left_right_mapping": true,
+      "timestamp_scope": "archived synthetic tactile scheduler"
+    },
+    {
+      "source_step": 2935,
+      "source_time_s": 5.869999999999576,
+      "delivery_step": 2935,
+      "delivery_time_s": 5.869999999999576,
+      "left": 0.0,
+      "right": 0.0,
+      "valid_left": true,
+      "valid_right": true,
+      "saturated": false,
+      "calibration_valid": false,
+      "abstract_left_right_mapping": true,
+      "timestamp_scope": "archived synthetic tactile scheduler"
+    },
+    {
+      "source_step": 2940,
+      "source_time_s": 5.8799999999995745,
+      "delivery_step": 2940,
+      "delivery_time_s": 5.8799999999995745,
+      "left": 0.0,
+      "right": 0.0,
+      "valid_left": true,
+      "valid_right": true,
+      "saturated": false,
+      "calibration_valid": false,
+      "abstract_left_right_mapping": true,
+      "timestamp_scope": "archived synthetic tactile scheduler"
+    },
+    {
+      "source_step": 2945,
+      "source_time_s": 5.889999999999573,
+      "delivery_step": 2945,
+      "delivery_time_s": 5.889999999999573,
+      "left": 0.0,
+      "right": 0.0,
+      "valid_left": true,
+      "valid_right": true,
+      "saturated": false,
+      "calibration_valid": false,
+      "abstract_left_right_mapping": true,
+      "timestamp_scope": "archived synthetic tactile scheduler"
+    },
+    {
+      "source_step": 2950,
+      "source_time_s": 5.899999999999572,
+      "delivery_step": 2950,
+      "delivery_time_s": 5.899999999999572,
+      "left": 0.0,
+      "right": 0.0,
+      "valid_left": true,
+      "valid_right": true,
+      "saturated": false,
+      "calibration_valid": false,
+      "abstract_left_right_mapping": true,
+      "timestamp_scope": "archived synthetic tactile scheduler"
+    },
+    {
+      "source_step": 2955,
+      "source_time_s": 5.909999999999571,
+      "delivery_step": 2955,
+      "delivery_time_s": 5.909999999999571,
+      "left": 0.0,
+      "right": 0.0,
+      "valid_left": true,
+      "valid_right": true,
+      "saturated": false,
+      "calibration_valid": false,
+      "abstract_left_right_mapping": true,
+      "timestamp_scope": "archived synthetic tactile scheduler"
+    },
+    {
+      "source_step": 2960,
+      "source_time_s": 5.91999999999957,
+      "delivery_step": 2960,
+      "delivery_time_s": 5.91999999999957,
+      "left": 0.0,
+      "right": 0.0,
+      "valid_left": true,
+      "valid_right": true,
+      "saturated": false,
+      "calibration_valid": false,
+      "abstract_left_right_mapping": true,
+      "timestamp_scope": "archived synthetic tactile scheduler"
+    },
+    {
+      "source_step": 2965,
+      "source_time_s": 5.929999999999569,
+      "delivery_step": 2965,
+      "delivery_time_s": 5.929999999999569,
+      "left": 0.0,
+      "right": 0.0,
+      "valid_left": true,
+      "valid_right": true,
+      "saturated": false,
+      "calibration_valid": false,
+      "abstract_left_right_mapping": true,
+      "timestamp_scope": "archived synthetic tactile scheduler"
+    },
+    {
+      "source_step": 2970,
+      "source_time_s": 5.939999999999568,
+      "delivery_step": 2970,
+      "delivery_time_s": 5.939999999999568,
+      "left": 0.0,
+      "right": 0.0,
+      "valid_left": true,
+      "valid_right": true,
+      "saturated": false,
+      "calibration_valid": false,
+      "abstract_left_right_mapping": true,
+      "timestamp_scope": "archived synthetic tactile scheduler"
+    },
+    {
+      "source_step": 2975,
+      "source_time_s": 5.949999999999567,
+      "delivery_step": 2975,
+      "delivery_time_s": 5.949999999999567,
+      "left": 0.0,
+      "right": 0.0,
+      "valid_left": true,
+      "valid_right": true,
+      "saturated": false,
+      "calibration_valid": false,
+      "abstract_left_right_mapping": true,
+      "timestamp_scope": "archived synthetic tactile scheduler"
+    },
+    {
+      "source_step": 2980,
+      "source_time_s": 5.959999999999566,
+      "delivery_step": 2980,
+      "delivery_time_s": 5.959999999999566,
+      "left": 0.0,
+      "right": 0.0,
+      "valid_left": true,
+      "valid_right": true,
+      "saturated": false,
+      "calibration_valid": false,
+      "abstract_left_right_mapping": true,
+      "timestamp_scope": "archived synthetic tactile scheduler"
+    },
+    {
+      "source_step": 2985,
+      "source_time_s": 5.9699999999995645,
+      "delivery_step": 2985,
+      "delivery_time_s": 5.9699999999995645,
+      "left": 0.0,
+      "right": 0.0,
+      "valid_left": true,
+      "valid_right": true,
+      "saturated": false,
+      "calibration_valid": false,
+      "abstract_left_right_mapping": true,
+      "timestamp_scope": "archived synthetic tactile scheduler"
+    },
+    {
+      "source_step": 2990,
+      "source_time_s": 5.979999999999563,
+      "delivery_step": 2990,
+      "delivery_time_s": 5.979999999999563,
+      "left": 0.0,
+      "right": 0.0,
+      "valid_left": true,
+      "valid_right": true,
+      "saturated": false,
+      "calibration_valid": false,
+      "abstract_left_right_mapping": true,
+      "timestamp_scope": "archived synthetic tactile scheduler"
+    },
+    {
+      "source_step": 2995,
+      "source_time_s": 5.989999999999562,
+      "delivery_step": 2995,
+      "delivery_time_s": 5.989999999999562,
+      "left": 0.0,
+      "right": 0.0,
+      "valid_left": true,
+      "valid_right": true,
+      "saturated": false,
+      "calibration_valid": false,
+      "abstract_left_right_mapping": true,
+      "timestamp_scope": "archived synthetic tactile scheduler"
+    },
+    {
+      "source_step": 3000,
+      "source_time_s": 5.999999999999561,
+      "delivery_step": 3000,
+      "delivery_time_s": 5.999999999999561,
+      "left": 0.0,
+      "right": 0.0,
+      "valid_left": true,
+      "valid_right": true,
+      "saturated": false,
+      "calibration_valid": false,
+      "abstract_left_right_mapping": true,
+      "timestamp_scope": "archived synthetic tactile scheduler"
+    },
+    {
+      "source_step": 3005,
+      "source_time_s": 6.00999999999956,
+      "delivery_step": 3005,
+      "delivery_time_s": 6.00999999999956,
+      "left": 0.0,
+      "right": 0.0,
+      "valid_left": true,
+      "valid_right": true,
+      "saturated": false,
+      "calibration_valid": false,
+      "abstract_left_right_mapping": true,
+      "timestamp_scope": "archived synthetic tactile scheduler"
+    },
+    {
+      "source_step": 3010,
+      "source_time_s": 6.019999999999559,
+      "delivery_step": 3010,
+      "delivery_time_s": 6.019999999999559,
+      "left": 0.0,
+      "right": 0.0,
+      "valid_left": true,
+      "valid_right": true,
+      "saturated": false,
+      "calibration_valid": false,
+      "abstract_left_right_mapping": true,
+      "timestamp_scope": "archived synthetic tactile scheduler"
+    },
+    {
+      "source_step": 3015,
+      "source_time_s": 6.029999999999558,
+      "delivery_step": 3015,
+      "delivery_time_s": 6.029999999999558,
+      "left": 0.0,
+      "right": 0.0,
+      "valid_left": true,
+      "valid_right": true,
+      "saturated": false,
+      "calibration_valid": false,
+      "abstract_left_right_mapping": true,
+      "timestamp_scope": "archived synthetic tactile scheduler"
+    },
+    {
+      "source_step": 3020,
+      "source_time_s": 6.039999999999557,
+      "delivery_step": 3020,
+      "delivery_time_s": 6.039999999999557,
+      "left": 0.0,
+      "right": 0.0,
+      "valid_left": true,
+      "valid_right": true,
+      "saturated": false,
+      "calibration_valid": false,
+      "abstract_left_right_mapping": true,
+      "timestamp_scope": "archived synthetic tactile scheduler"
+    },
+    {
+      "source_step": 3025,
+      "source_time_s": 6.049999999999556,
+      "delivery_step": 3025,
+      "delivery_time_s": 6.049999999999556,
+      "left": 0.0,
+      "right": 0.0,
+      "valid_left": true,
+      "valid_right": true,
+      "saturated": false,
+      "calibration_valid": false,
+      "abstract_left_right_mapping": true,
+      "timestamp_scope": "archived synthetic tactile scheduler"
+    },
+    {
+      "source_step": 3030,
+      "source_time_s": 6.059999999999555,
+      "delivery_step": 3030,
+      "delivery_time_s": 6.059999999999555,
+      "left": 0.0,
+      "right": 0.0,
+      "valid_left": true,
+      "valid_right": true,
+      "saturated": false,
+      "calibration_valid": false,
+      "abstract_left_right_mapping": true,
+      "timestamp_scope": "archived synthetic tactile scheduler"
+    },
+    {
+      "source_step": 3035,
+      "source_time_s": 6.0699999999995535,
+      "delivery_step": 3035,
+      "delivery_time_s": 6.0699999999995535,
+      "left": 0.0,
+      "right": 0.0,
+      "valid_left": true,
+      "valid_right": true,
+      "saturated": false,
+      "calibration_valid": false,
+      "abstract_left_right_mapping": true,
+      "timestamp_scope": "archived synthetic tactile scheduler"
+    },
+    {
+      "source_step": 3040,
+      "source_time_s": 6.079999999999552,
+      "delivery_step": 3040,
+      "delivery_time_s": 6.079999999999552,
+      "left": 0.0,
+      "right": 0.0,
+      "valid_left": true,
+      "valid_right": true,
+      "saturated": false,
+      "calibration_valid": false,
+      "abstract_left_right_mapping": true,
+      "timestamp_scope": "archived synthetic tactile scheduler"
+    },
+    {
+      "source_step": 3045,
+      "source_time_s": 6.089999999999551,
+      "delivery_step": 3045,
+      "delivery_time_s": 6.089999999999551,
+      "left": 0.0,
+      "right": 0.0,
+      "valid_left": true,
+      "valid_right": true,
+      "saturated": false,
+      "calibration_valid": false,
+      "abstract_left_right_mapping": true,
+      "timestamp_scope": "archived synthetic tactile scheduler"
+    },
+    {
+      "source_step": 3050,
+      "source_time_s": 6.09999999999955,
+      "delivery_step": 3050,
+      "delivery_time_s": 6.09999999999955,
+      "left": 0.0,
+      "right": 0.0,
+      "valid_left": true,
+      "valid_right": true,
+      "saturated": false,
+      "calibration_valid": false,
+      "abstract_left_right_mapping": true,
+      "timestamp_scope": "archived synthetic tactile scheduler"
+    },
+    {
+      "source_step": 3055,
+      "source_time_s": 6.109999999999549,
+      "delivery_step": 3055,
+      "delivery_time_s": 6.109999999999549,
+      "left": 0.0,
+      "right": 0.0,
+      "valid_left": true,
+      "valid_right": true,
+      "saturated": false,
+      "calibration_valid": false,
+      "abstract_left_right_mapping": true,
+      "timestamp_scope": "archived synthetic tactile scheduler"
+    },
+    {
+      "source_step": 3060,
+      "source_time_s": 6.119999999999548,
+      "delivery_step": 3060,
+      "delivery_time_s": 6.119999999999548,
+      "left": 0.0,
+      "right": 0.0,
+      "valid_left": true,
+      "valid_right": true,
+      "saturated": false,
+      "calibration_valid": false,
+      "abstract_left_right_mapping": true,
+      "timestamp_scope": "archived synthetic tactile scheduler"
+    },
+    {
+      "source_step": 3065,
+      "source_time_s": 6.129999999999547,
+      "delivery_step": 3065,
+      "delivery_time_s": 6.129999999999547,
+      "left": 0.0,
+      "right": 0.0,
+      "valid_left": true,
+      "valid_right": true,
+      "saturated": false,
+      "calibration_valid": false,
+      "abstract_left_right_mapping": true,
+      "timestamp_scope": "archived synthetic tactile scheduler"
+    },
+    {
+      "source_step": 3070,
+      "source_time_s": 6.139999999999546,
+      "delivery_step": 3070,
+      "delivery_time_s": 6.139999999999546,
+      "left": 0.0,
+      "right": 0.0,
+      "valid_left": true,
+      "valid_right": true,
+      "saturated": false,
+      "calibration_valid": false,
+      "abstract_left_right_mapping": true,
+      "timestamp_scope": "archived synthetic tactile scheduler"
+    },
+    {
+      "source_step": 3075,
+      "source_time_s": 6.149999999999545,
+      "delivery_step": 3075,
+      "delivery_time_s": 6.149999999999545,
+      "left": 0.0,
+      "right": 0.0,
+      "valid_left": true,
+      "valid_right": true,
+      "saturated": false,
+      "calibration_valid": false,
+      "abstract_left_right_mapping": true,
+      "timestamp_scope": "archived synthetic tactile scheduler"
+    },
+    {
+      "source_step": 3080,
+      "source_time_s": 6.159999999999544,
+      "delivery_step": 3080,
+      "delivery_time_s": 6.159999999999544,
+      "left": 0.0,
+      "right": 0.0,
+      "valid_left": true,
+      "valid_right": true,
+      "saturated": false,
+      "calibration_valid": false,
+      "abstract_left_right_mapping": true,
+      "timestamp_scope": "archived synthetic tactile scheduler"
+    },
+    {
+      "source_step": 3085,
+      "source_time_s": 6.1699999999995425,
+      "delivery_step": 3085,
+      "delivery_time_s": 6.1699999999995425,
+      "left": 0.0,
+      "right": 0.0,
+      "valid_left": true,
+      "valid_right": true,
+      "saturated": false,
+      "calibration_valid": false,
+      "abstract_left_right_mapping": true,
+      "timestamp_scope": "archived synthetic tactile scheduler"
+    },
+    {
+      "source_step": 3090,
+      "source_time_s": 6.179999999999541,
+      "delivery_step": 3090,
+      "delivery_time_s": 6.179999999999541,
+      "left": 0.0,
+      "right": 0.0,
+      "valid_left": true,
+      "valid_right": true,
+      "saturated": false,
+      "calibration_valid": false,
+      "abstract_left_right_mapping": true,
+      "timestamp_scope": "archived synthetic tactile scheduler"
+    },
+    {
+      "source_step": 3095,
+      "source_time_s": 6.18999999999954,
+      "delivery_step": 3095,
+      "delivery_time_s": 6.18999999999954,
+      "left": 0.0,
+      "right": 0.0,
+      "valid_left": true,
+      "valid_right": true,
+      "saturated": false,
+      "calibration_valid": false,
+      "abstract_left_right_mapping": true,
+      "timestamp_scope": "archived synthetic tactile scheduler"
+    },
+    {
+      "source_step": 3100,
+      "source_time_s": 6.199999999999539,
+      "delivery_step": 3100,
+      "delivery_time_s": 6.199999999999539,
+      "left": 0.0,
+      "right": 0.0,
+      "valid_left": true,
+      "valid_right": true,
+      "saturated": false,
+      "calibration_valid": false,
+      "abstract_left_right_mapping": true,
+      "timestamp_scope": "archived synthetic tactile scheduler"
+    },
+    {
+      "source_step": 3105,
+      "source_time_s": 6.209999999999538,
+      "delivery_step": 3105,
+      "delivery_time_s": 6.209999999999538,
+      "left": 0.0,
+      "right": 0.0,
+      "valid_left": true,
+      "valid_right": true,
+      "saturated": false,
+      "calibration_valid": false,
+      "abstract_left_right_mapping": true,
+      "timestamp_scope": "archived synthetic tactile scheduler"
+    },
+    {
+      "source_step": 3110,
+      "source_time_s": 6.219999999999537,
+      "delivery_step": 3110,
+      "delivery_time_s": 6.219999999999537,
+      "left": 0.0,
+      "right": 0.0,
+      "valid_left": true,
+      "valid_right": true,
+      "saturated": false,
+      "calibration_valid": false,
+      "abstract_left_right_mapping": true,
+      "timestamp_scope": "archived synthetic tactile scheduler"
+    },
+    {
+      "source_step": 3115,
+      "source_time_s": 6.229999999999536,
+      "delivery_step": 3115,
+      "delivery_time_s": 6.229999999999536,
+      "left": 0.0,
+      "right": 0.0,
+      "valid_left": true,
+      "valid_right": true,
+      "saturated": false,
+      "calibration_valid": false,
+      "abstract_left_right_mapping": true,
+      "timestamp_scope": "archived synthetic tactile scheduler"
+    },
+    {
+      "source_step": 3120,
+      "source_time_s": 6.239999999999535,
+      "delivery_step": 3120,
+      "delivery_time_s": 6.239999999999535,
+      "left": 0.0,
+      "right": 0.0,
+      "valid_left": true,
+      "valid_right": true,
+      "saturated": false,
+      "calibration_valid": false,
+      "abstract_left_right_mapping": true,
+      "timestamp_scope": "archived synthetic tactile scheduler"
+    }
+  ],
+  "decision_grid": [
+    5.729999999999591,
+    5.73999999999959,
+    5.749999999999589,
+    5.759999999999588,
+    5.769999999999587,
+    5.7799999999995855,
+    5.789999999999584,
+    5.799999999999583,
+    5.809999999999582,
+    5.819999999999581,
+    5.82999999999958,
+    5.839999999999579,
+    5.849999999999578,
+    5.859999999999577,
+    5.869999999999576,
+    5.8799999999995745,
+    5.889999999999573,
+    5.899999999999572,
+    5.909999999999571,
+    5.91999999999957,
+    5.929999999999569,
+    5.939999999999568,
+    5.949999999999567,
+    5.959999999999566,
+    5.9699999999995645,
+    5.979999999999563,
+    5.989999999999562,
+    5.999999999999561,
+    6.00999999999956,
+    6.019999999999559,
+    6.029999999999558,
+    6.039999999999557,
+    6.049999999999556,
+    6.059999999999555,
+    6.0699999999995535,
+    6.079999999999552,
+    6.089999999999551,
+    6.09999999999955,
+    6.109999999999549,
+    6.119999999999548,
+    6.129999999999547,
+    6.139999999999546,
+    6.149999999999545,
+    6.159999999999544,
+    6.1699999999995425,
+    6.179999999999541,
+    6.18999999999954,
+    6.199999999999539,
+    6.209999999999538,
+    6.219999999999537,
+    6.229999999999536,
+    6.239999999999535
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "actual_got": {
+    "abi_basis_sha256": "5ec19167165ee3e7cebd9f52f8da743cc9782d8270c162eaf4530bac4ecf15c3",
+    "fegetround": 0,
+    "got": {
+      "cos": {
+        "libm_image_offset": 556432,
+        "libm_sha256": "a0e70f48f02a399e8dd37f861a99e226c285a9daf50a25d19fff7ccf18b97f9c",
+        "sdk_got_offset": 4218248
+      },
+      "sin": {
+        "libm_image_offset": 554336,
+        "libm_sha256": "a0e70f48f02a399e8dd37f861a99e226c285a9daf50a25d19fff7ccf18b97f9c",
+        "sdk_got_offset": 4218256
+      }
+    },
+    "mxcsr": 8096,
+    "runtime_sha256": "901d71e5595ee32f95099ac2d65cb3215245f8a2608a6624acde769c5b9cc6a9",
+    "x87_control": 895
+  },
+  "finite": {
+    "dt_ns": 2000000,
+    "inflight": 986,
+    "latest_entry_ns": 534000000,
+    "latest_hold_end_ns": 734000000,
+    "prefixes": 247,
+    "reference_sha256": "3253c432c779cf42c609059c00d7c77757ec2c7bc472a7e3a6f7daaf36044900",
+    "reference_timings": 493,
+    "time_basis": "offline original 2 ms clock; no physical trial",
+    "unresolved_memberships": 0
+  },
+  "model_bytes": 67004005,
+  "model_sha256": "d552981ff54d2c32d0db776b0d26658778e6f424652b55d996681e5da097f645",
+  "process_accounting": {
+    "MJB_only_static_children": {
+      "P4_initial": {
+        "fcl_collide": 85,
+        "fcl_distance": 85,
+        "mj_forward": 1,
+        "mj_forwardSkip": 1,
+        "mj_loadModel": 1,
+        "mj_loadXML": 0,
+        "mj_setState": 1,
+        "mj_step": 0
+      },
+      "P5_operator": {
+        "fcl_collide": 85,
+        "fcl_distance": 85,
+        "mj_forward": 1,
+        "mj_forwardSkip": 1,
+        "mj_loadModel": 1,
+        "mj_loadXML": 0,
+        "mj_setState": 1,
+        "mj_step": 0
+      },
+      "P7_extraction": {
+        "fcl_collide": 85,
+        "fcl_distance": 85,
+        "mj_forward": 1,
+        "mj_forwardSkip": 1,
+        "mj_loadModel": 1,
+        "mj_loadXML": 0,
+        "mj_setState": 1,
+        "mj_step": 0
+      }
+    },
+    "external_dispatch": 0,
+    "formal_steps": 0,
+    "nested_forwardskip_is_not_an_additional_timestep": true,
+    "observed_compiler": {
+      "CxxCompile": 1,
+      "TryCompile": 1,
+      "TryCompile_return": 1,
+      "alloc_call": 1,
+      "alloc_return": 1,
+      "free_call": 1,
+      "free_return": 1,
+      "mj_advance": 1,
+      "mj_deleteData": 2,
+      "mj_forwardSkip": 1,
+      "mj_fwdPosition": 1,
+      "mj_implicitSkip": 1,
+      "mj_kinematics": 3,
+      "mj_loadXML": 1,
+      "mj_makeRawData": 2,
+      "mj_saveModel": 1,
+      "mj_setLengthRange": 8,
+      "mj_step": 1,
+      "step_call": 1,
+      "step_return": 1
+    },
+    "precompile_same_ELF_no_model_probe": "see sealed probe receipt",
+    "software_only_crash_fixture": 1,
+    "temporary_mj_step": 1,
+    "total_classified_native_entries": {
+      "fcl_collide": 255,
+      "fcl_distance": 255,
+      "mj_forward": 3,
+      "mj_forwardSkip": 4,
+      "mj_loadModel": 3,
+      "mj_loadXML": 1,
+      "mj_setState": 3,
+      "mj_step": 1
+    }
+  },
+  "static": {
+    "actual_new_worker_stops": {
+      "fcl_collide": 85,
+      "fcl_distance": 85,
+      "mj_forward": 1,
+      "mj_loadModel": 1,
+      "mj_loadXML": 0,
+      "mj_makeData": 2,
+      "mj_setState": 1,
+      "mj_step": 0,
+      "mj_step1": 0,
+      "mj_step2": 0
+    },
+    "all_native_fcl_rows_reproduced": true,
+    "closest_indices": [
+      1,
+      10
+    ],
+    "collisions": 0,
+    "fcl_pairs": 85,
+    "minimum_clearance_m": 0.10490000077442663,
+    "source_slots": 108,
+    "source_state_sha256": "7a811f8a113bdc2e48ffb45d4c5c3efb1f4433ec09d5525347c81436190971ed",
+    "state_files": {
+      "restored.bin": "7a811f8a113bdc2e48ffb45d4c5c3efb1f4433ec09d5525347c81436190971ed",
+      "state_after.bin": "7a811f8a113bdc2e48ffb45d4c5c3efb1f4433ec09d5525347c81436190971ed",
+      "state_before.bin": "7a811f8a113bdc2e48ffb45d4c5c3efb1f4433ec09d5525347c81436190971ed"
+    }
+  },
+  "status": "PASS",
+  "terminal": {
+    "floating_point_conditions": [
+      "pinned libm/CPU and RN-nearest x86 ABI with no underflow flushing of relevant normal operations",
+      "06D equality transfer plus 06E A subset nesting",
+      "immutable single bilateral equality, no contact, no actuator saturation or other supplied force",
+      "acceleration bounds taken from the same ideal Taylor kernel; separate P2 output checks this premise"
+    ],
+    "frozen_xml_sha256": "c2e4f6d7c16eb34306a412a0b2a035a842cf6f5157fb15730e1181d07724007c",
+    "leaves": 32,
+    "nodes": 63,
+    "oracle_rows": 63,
+    "radius_den": 32,
+    "sdk_sha256": "78f5455cbcbc2b4c1452f09a096aaa1d79893d63bbeb0bad93f610ddde19d264",
+    "strict_slack": 0.00011520301500462028
+  }
+}

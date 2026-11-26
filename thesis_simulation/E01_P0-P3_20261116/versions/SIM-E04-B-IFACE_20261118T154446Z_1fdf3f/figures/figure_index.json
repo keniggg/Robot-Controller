@@ -1,0 +1,583 @@
+{
+  "figure_count": 7,
+  "entries": [
+    {
+      "figure_id": "SIM-E04-B-IFACE-F01",
+      "title": "估计器到 MuJoCo 公开反馈桥接",
+      "caption": "结构图来自本版本实现。公开状态由静态计算读取，反向执行通路未开放。",
+      "scopes": [],
+      "sources": [
+        {
+          "path": "audit/design_freeze.json",
+          "sha256": "2847698b4b560a5e4b0ff1db79dc6247aedfbfee7440b1d084444622fde124e9",
+          "roles": [
+            "冻结时刻与程序哈希"
+          ]
+        },
+        {
+          "path": "bridge/__init__.py",
+          "sha256": "35ea01fa667d4dc2053c4fb40a68e86f1c2eded2da46443652f554947f928837",
+          "roles": [
+            "实际桥接实现"
+          ]
+        },
+        {
+          "path": "bridge/adapters.py",
+          "sha256": "1934767bfbbe64b61e912cfb67c6bdab336897b7a9e68c540a3ecb478697019c",
+          "roles": [
+            "实际桥接实现"
+          ]
+        },
+        {
+          "path": "bridge/certificate.py",
+          "sha256": "63600123fc9d5b6d7bd54d48f0e67310a5cf05999dcdc869073161726d338ea4",
+          "roles": [
+            "实际桥接实现"
+          ]
+        },
+        {
+          "path": "bridge/contracts.py",
+          "sha256": "0f5452dcf52a5952be33189f1f053b5b7c51184303dd47457deac6c627474c6a",
+          "roles": [
+            "实际桥接实现"
+          ]
+        },
+        {
+          "path": "bridge/feedback.py",
+          "sha256": "e1b06c2cd0adb59d5577543bdcec69a9659a7ec847c41ff90641b91465d059bd",
+          "roles": [
+            "实际桥接实现"
+          ]
+        },
+        {
+          "path": "bridge/state_adapter.py",
+          "sha256": "823ef558ff868de1c18de276efb3cb31dac4960761252c127c6f30e7ba07bdee",
+          "roles": [
+            "实际桥接实现"
+          ]
+        },
+        {
+          "path": "bridge/supervisor.py",
+          "sha256": "54ea2d5b341e46c52dbcc8225312b7fec0b611b31900c524a19a41615b9c6cc2",
+          "roles": [
+            "实际桥接实现"
+          ]
+        },
+        {
+          "path": "configs/interface_protocol.json",
+          "sha256": "568641b5672d354779082ece5ab1703358b1c8e9762b00c208b2f71d510b72bd",
+          "roles": [
+            "冻结无运动模式与输入约束"
+          ]
+        },
+        {
+          "path": "results/archived_replay/replay_summary.json",
+          "sha256": "c5e0d2f2b4c2c81e00ffdbaeff907d87ee88c9069b0b061bf305fa24b0bd07f7",
+          "roles": [
+            "存档回放模型、分组、转换和反馈统计"
+          ]
+        },
+        {
+          "path": "scripts/figures_iface.py",
+          "sha256": "02b3d606376fcb608d72c4aeb53f55c836267f6a4a501861ddaac0e99ed5da12",
+          "roles": [
+            "绘图脚本"
+          ]
+        }
+      ],
+      "numerical": {
+        "path": "figures/numerical_sources/figure_01.json",
+        "sha256": "b5564c256bc7f0c1388e2dbf00cd11e969b0651a3f99cb044366956169fbb2fa"
+      },
+      "outputs": [
+        {
+          "path": "figures/thesis_png/figure_01.png",
+          "sha256": "6992589c9aad0484d152ba834a41ba3c06a9a8640781cb0acba49b5020f0e0a7"
+        },
+        {
+          "path": "figures/thesis_pdf/figure_01.pdf",
+          "sha256": "53d7dcb97394606efb1fcb6688eeab3484f10f6dcf2c19d716d35f7b22a2d595"
+        }
+      ]
+    },
+    {
+      "figure_id": "SIM-E04-B-IFACE-F02",
+      "title": "状态、决策、监督与建议接口",
+      "caption": "证书生成保持 unavailable。输入异常时桥接给出拒绝或故障锁存。",
+      "scopes": [],
+      "sources": [
+        {
+          "path": "audit/design_freeze.json",
+          "sha256": "2847698b4b560a5e4b0ff1db79dc6247aedfbfee7440b1d084444622fde124e9",
+          "roles": [
+            "冻结时刻与程序哈希"
+          ]
+        },
+        {
+          "path": "bridge/__init__.py",
+          "sha256": "35ea01fa667d4dc2053c4fb40a68e86f1c2eded2da46443652f554947f928837",
+          "roles": [
+            "实际桥接实现"
+          ]
+        },
+        {
+          "path": "bridge/adapters.py",
+          "sha256": "1934767bfbbe64b61e912cfb67c6bdab336897b7a9e68c540a3ecb478697019c",
+          "roles": [
+            "实际桥接实现"
+          ]
+        },
+        {
+          "path": "bridge/certificate.py",
+          "sha256": "63600123fc9d5b6d7bd54d48f0e67310a5cf05999dcdc869073161726d338ea4",
+          "roles": [
+            "实际桥接实现"
+          ]
+        },
+        {
+          "path": "bridge/contracts.py",
+          "sha256": "0f5452dcf52a5952be33189f1f053b5b7c51184303dd47457deac6c627474c6a",
+          "roles": [
+            "实际桥接实现"
+          ]
+        },
+        {
+          "path": "bridge/feedback.py",
+          "sha256": "e1b06c2cd0adb59d5577543bdcec69a9659a7ec847c41ff90641b91465d059bd",
+          "roles": [
+            "实际桥接实现"
+          ]
+        },
+        {
+          "path": "bridge/state_adapter.py",
+          "sha256": "823ef558ff868de1c18de276efb3cb31dac4960761252c127c6f30e7ba07bdee",
+          "roles": [
+            "实际桥接实现"
+          ]
+        },
+        {
+          "path": "bridge/supervisor.py",
+          "sha256": "54ea2d5b341e46c52dbcc8225312b7fec0b611b31900c524a19a41615b9c6cc2",
+          "roles": [
+            "实际桥接实现"
+          ]
+        },
+        {
+          "path": "configs/interface_protocol.json",
+          "sha256": "568641b5672d354779082ece5ab1703358b1c8e9762b00c208b2f71d510b72bd",
+          "roles": [
+            "冻结无运动模式与输入约束"
+          ]
+        },
+        {
+          "path": "scripts/figures_iface.py",
+          "sha256": "02b3d606376fcb608d72c4aeb53f55c836267f6a4a501861ddaac0e99ed5da12",
+          "roles": [
+            "绘图脚本"
+          ]
+        }
+      ],
+      "numerical": {
+        "path": "figures/numerical_sources/figure_02.json",
+        "sha256": "dc4701a82fbe8f5423a7110f1d350f6b6d75d1d6163f8b49c1fd12e683c898d0"
+      },
+      "outputs": [
+        {
+          "path": "figures/thesis_png/figure_02.png",
+          "sha256": "d07fed2a692654fe98d9ebf2ab2f3ac0afc91e4553abb66d394618921ae9a046"
+        },
+        {
+          "path": "figures/thesis_pdf/figure_02.pdf",
+          "sha256": "629801f1a85991f61a1cf24804fa91058902ee3f761c9e68a9a05e13c1f0fa44"
+        }
+      ]
+    },
+    {
+      "figure_id": "SIM-E04-B-IFACE-F03",
+      "title": "命令建议和反馈状态机",
+      "caption": "影子接受与执行器接受分别建模。软件 Mock 回执具备独立来源标签。",
+      "scopes": [],
+      "sources": [
+        {
+          "path": "audit/design_freeze.json",
+          "sha256": "2847698b4b560a5e4b0ff1db79dc6247aedfbfee7440b1d084444622fde124e9",
+          "roles": [
+            "冻结时刻与程序哈希"
+          ]
+        },
+        {
+          "path": "bridge/__init__.py",
+          "sha256": "35ea01fa667d4dc2053c4fb40a68e86f1c2eded2da46443652f554947f928837",
+          "roles": [
+            "实际桥接实现"
+          ]
+        },
+        {
+          "path": "bridge/adapters.py",
+          "sha256": "1934767bfbbe64b61e912cfb67c6bdab336897b7a9e68c540a3ecb478697019c",
+          "roles": [
+            "实际桥接实现"
+          ]
+        },
+        {
+          "path": "bridge/certificate.py",
+          "sha256": "63600123fc9d5b6d7bd54d48f0e67310a5cf05999dcdc869073161726d338ea4",
+          "roles": [
+            "实际桥接实现"
+          ]
+        },
+        {
+          "path": "bridge/contracts.py",
+          "sha256": "0f5452dcf52a5952be33189f1f053b5b7c51184303dd47457deac6c627474c6a",
+          "roles": [
+            "实际桥接实现"
+          ]
+        },
+        {
+          "path": "bridge/feedback.py",
+          "sha256": "e1b06c2cd0adb59d5577543bdcec69a9659a7ec847c41ff90641b91465d059bd",
+          "roles": [
+            "实际桥接实现"
+          ]
+        },
+        {
+          "path": "bridge/state_adapter.py",
+          "sha256": "823ef558ff868de1c18de276efb3cb31dac4960761252c127c6f30e7ba07bdee",
+          "roles": [
+            "实际桥接实现"
+          ]
+        },
+        {
+          "path": "bridge/supervisor.py",
+          "sha256": "54ea2d5b341e46c52dbcc8225312b7fec0b611b31900c524a19a41615b9c6cc2",
+          "roles": [
+            "实际桥接实现"
+          ]
+        },
+        {
+          "path": "configs/interface_protocol.json",
+          "sha256": "568641b5672d354779082ece5ab1703358b1c8e9762b00c208b2f71d510b72bd",
+          "roles": [
+            "冻结无运动模式与输入约束"
+          ]
+        },
+        {
+          "path": "results/software_tests.json",
+          "sha256": "86ff2e9294d708ce1ed330dd41e2d9edfa5a4b90b2d998e72be74b9c8d4c7817",
+          "roles": [
+            "反馈阶段和异常的软件合同测试"
+          ]
+        },
+        {
+          "path": "scripts/figures_iface.py",
+          "sha256": "02b3d606376fcb608d72c4aeb53f55c836267f6a4a501861ddaac0e99ed5da12",
+          "roles": [
+            "绘图脚本"
+          ]
+        }
+      ],
+      "numerical": {
+        "path": "figures/numerical_sources/figure_03.json",
+        "sha256": "e2ecae28b407a03633830f6d7ab4af31b47f0b70e825949d95865c83c8d3ea62"
+      },
+      "outputs": [
+        {
+          "path": "figures/thesis_png/figure_03.png",
+          "sha256": "f1663392d6fe26c6fbeeaba87b3cc76516e99707b3105edceb6ea3247f8b2286"
+        },
+        {
+          "path": "figures/thesis_pdf/figure_03.pdf",
+          "sha256": "becc3a765ad9572a24bb9dba5b9f5b24eb3a1326052a64e28355eaec7d1de817"
+        }
+      ]
+    },
+    {
+      "figure_id": "SIM-E04-B-IFACE-F04",
+      "title": "STOP、HOLD、拒绝和异常的独立软件测试",
+      "caption": "柱各代表一项软件合同测试。测试构造数据与物理试次分开保存。",
+      "scopes": [
+        {
+          "scope": "software_fixture",
+          "source_file": "results/software_tests.json",
+          "trial_id": null,
+          "source_group_id": null,
+          "range_s": null,
+          "estimator": null
+        }
+      ],
+      "sources": [
+        {
+          "path": "audit/design_freeze.json",
+          "sha256": "2847698b4b560a5e4b0ff1db79dc6247aedfbfee7440b1d084444622fde124e9",
+          "roles": [
+            "冻结时刻与程序哈希"
+          ]
+        },
+        {
+          "path": "configs/interface_protocol.json",
+          "sha256": "568641b5672d354779082ece5ab1703358b1c8e9762b00c208b2f71d510b72bd",
+          "roles": [
+            "冻结无运动模式与输入约束"
+          ]
+        },
+        {
+          "path": "results/software_tests.json",
+          "sha256": "86ff2e9294d708ce1ed330dd41e2d9edfa5a4b90b2d998e72be74b9c8d4c7817",
+          "roles": [
+            "人工构造的软件边界测试"
+          ]
+        },
+        {
+          "path": "scripts/figures_iface.py",
+          "sha256": "02b3d606376fcb608d72c4aeb53f55c836267f6a4a501861ddaac0e99ed5da12",
+          "roles": [
+            "绘图脚本"
+          ]
+        }
+      ],
+      "numerical": {
+        "path": "figures/numerical_sources/figure_04.json",
+        "sha256": "bd83f9292087d25658dd2f84e6e430b4e3c161b5b928efb61a12d366523fa9b6"
+      },
+      "outputs": [
+        {
+          "path": "figures/thesis_png/figure_04.png",
+          "sha256": "b39136f5ba9cea80a376d4c4e6ca53beafb36a27d7f30923ba48af69462bdd5a"
+        },
+        {
+          "path": "figures/thesis_pdf/figure_04.pdf",
+          "sha256": "e961d4cd50e0a3d6aae1911b046e9fd19a7d16611691d6121b5865f2202c5733"
+        }
+      ]
+    },
+    {
+      "figure_id": "SIM-E04-B-IFACE-F05",
+      "title": "独立运动许可证书字段",
+      "caption": "字段直接读取证书数据结构。仅有软件构造的验证用例，真实运动许可未生成。",
+      "scopes": [
+        {
+          "scope": "schema_only",
+          "source_file": null,
+          "trial_id": null,
+          "source_group_id": null,
+          "range_s": null,
+          "estimator": null
+        }
+      ],
+      "sources": [
+        {
+          "path": "audit/design_freeze.json",
+          "sha256": "2847698b4b560a5e4b0ff1db79dc6247aedfbfee7440b1d084444622fde124e9",
+          "roles": [
+            "冻结时刻与程序哈希"
+          ]
+        },
+        {
+          "path": "bridge/certificate.py",
+          "sha256": "63600123fc9d5b6d7bd54d48f0e67310a5cf05999dcdc869073161726d338ea4",
+          "roles": [
+            "实际证书字段定义"
+          ]
+        },
+        {
+          "path": "configs/interface_protocol.json",
+          "sha256": "568641b5672d354779082ece5ab1703358b1c8e9762b00c208b2f71d510b72bd",
+          "roles": [
+            "冻结无运动模式与输入约束"
+          ]
+        },
+        {
+          "path": "scripts/figures_iface.py",
+          "sha256": "02b3d606376fcb608d72c4aeb53f55c836267f6a4a501861ddaac0e99ed5da12",
+          "roles": [
+            "绘图脚本"
+          ]
+        }
+      ],
+      "numerical": {
+        "path": "figures/numerical_sources/figure_05.json",
+        "sha256": "8a6bce6d3a34200985f6c638544ca698bd724f2845d31ad59611eec2da175bb0"
+      },
+      "outputs": [
+        {
+          "path": "figures/thesis_png/figure_05.png",
+          "sha256": "7685ddf08bd67a8e7fd4b16c4941b298e864438c510bf04ea0a1a629a84f2bd6"
+        },
+        {
+          "path": "figures/thesis_pdf/figure_05.pdf",
+          "sha256": "ca62189135b3fcc475b6f773f5cf813398c166fa98ced55c98a2a75a107542aa"
+        }
+      ]
+    },
+    {
+      "figure_id": "SIM-E04-B-IFACE-F06",
+      "title": "静态采样、影子回执与物理反馈的时间字段",
+      "caption": "时间点取自真实历史回放显示路径。日志时钟及静态状态不产生实际执行回执。",
+      "scopes": [
+        {
+          "scope": "archived_replay",
+          "source_file": "results/archived_replay/streams/fold_2/nominal/left_01.jsonl",
+          "trial_id": "left_01",
+          "source_group_id": "525957d1ce80af971772a459d4c555b0111511be887531071dc28cdbfd06de3e",
+          "range_s": [
+            5.369999999999631,
+            5.46999999999962
+          ],
+          "estimator": "R0_quality / M0_prototype / M1_prototype",
+          "condition": "nominal",
+          "fold_id": "fold_2"
+        }
+      ],
+      "sources": [
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E04-A_20261118T101611Z_abd829/datasets/SIM_E04_A/replay/fold_2/nominal/left_01.jsonl",
+          "sha256": "8619bcfe0dfc7b0f11ae5b1f617a13206d10c25aa6b2944e3b9575be9d3adb13",
+          "roles": [
+            "前序完整封存建议"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E04-A_20261118T101611Z_abd829/results/SIM_E04_A/event_decision_audit.csv",
+          "sha256": "70df6fe6cdf978e0fc12be62015977348464b3a9bc173fce3f429513b83edd5a",
+          "roles": [
+            "物理事件仅供独立图注"
+          ]
+        },
+        {
+          "path": "audit/design_freeze.json",
+          "sha256": "2847698b4b560a5e4b0ff1db79dc6247aedfbfee7440b1d084444622fde124e9",
+          "roles": [
+            "冻结时刻与程序哈希"
+          ]
+        },
+        {
+          "path": "configs/interface_protocol.json",
+          "sha256": "568641b5672d354779082ece5ab1703358b1c8e9762b00c208b2f71d510b72bd",
+          "roles": [
+            "冻结无运动模式与输入约束"
+          ]
+        },
+        {
+          "path": "results/archived_replay/streams/fold_2/nominal/left_01.jsonl",
+          "sha256": "7931a9dc7a11b20e3eb42f49efad09718eebdb0bcce9f3e1d328cf5cd8409028",
+          "roles": [
+            "历史估计、原建议与影子命令并行记录"
+          ]
+        },
+        {
+          "path": "results/mujoco_static_public_states.jsonl",
+          "sha256": "af1ee187b2f96dcd957d44b1d0964063a0d547ddb1a0a372014a70dd581b6d37",
+          "roles": [
+            "仿真公开状态静态读回"
+          ]
+        },
+        {
+          "path": "scripts/figures_iface.py",
+          "sha256": "02b3d606376fcb608d72c4aeb53f55c836267f6a4a501861ddaac0e99ed5da12",
+          "roles": [
+            "绘图脚本"
+          ]
+        }
+      ],
+      "numerical": {
+        "path": "figures/numerical_sources/figure_06.json",
+        "sha256": "b8e856c8ea2796a37609e6338e94787b9929a8708aaa3d81b8c02f255f9b9da3"
+      },
+      "outputs": [
+        {
+          "path": "figures/thesis_png/figure_06.png",
+          "sha256": "1e8a624789ad87666e2914f4ce941ce0720c18b2357f11a3994feff7f3152f47"
+        },
+        {
+          "path": "figures/thesis_pdf/figure_06.pdf",
+          "sha256": "c721621e864a9e87f0601d2ea68d6d6af572769f9d090f8e536800e53fd66dca"
+        }
+      ]
+    },
+    {
+      "figure_id": "SIM-E04-B-IFACE-F07",
+      "title": "失接触与接口故障锁存",
+      "caption": "竖线是独立物理事件。保留 M0 的原始判断和新停闭缺口，桥接日志无执行反馈。",
+      "scopes": [
+        {
+          "scope": "archived_replay",
+          "source_file": "results/archived_replay/streams/fold_1/nominal/loss_right_01.jsonl",
+          "trial_id": "loss_right_01",
+          "source_group_id": "e55ec8328f019bee969a05d534486017d2c70e87bb6eabac4c8ea187525a1eba",
+          "range_s": [
+            5.159999999999654,
+            5.719999999999592
+          ],
+          "estimator": "R0_quality / M0_prototype / M1_prototype",
+          "condition": "nominal",
+          "fold_id": "fold_1"
+        }
+      ],
+      "sources": [
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E04-A_20261118T101611Z_abd829/datasets/SIM_E04_A/replay/fold_1/nominal/loss_right_01.jsonl",
+          "sha256": "642db690287067d0b9ac110e78c29369c8a40f7c8c2f4e8d756a703b993f973b",
+          "roles": [
+            "前序完整封存建议"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E04-A_20261118T101611Z_abd829/results/SIM_E04_A/event_decision_audit.csv",
+          "sha256": "70df6fe6cdf978e0fc12be62015977348464b3a9bc173fce3f429513b83edd5a",
+          "roles": [
+            "物理事件仅供独立图注"
+          ]
+        },
+        {
+          "path": "audit/design_freeze.json",
+          "sha256": "2847698b4b560a5e4b0ff1db79dc6247aedfbfee7440b1d084444622fde124e9",
+          "roles": [
+            "冻结时刻与程序哈希"
+          ]
+        },
+        {
+          "path": "configs/interface_protocol.json",
+          "sha256": "568641b5672d354779082ece5ab1703358b1c8e9762b00c208b2f71d510b72bd",
+          "roles": [
+            "冻结无运动模式与输入约束"
+          ]
+        },
+        {
+          "path": "results/archived_replay/streams/fold_1/nominal/loss_right_01.jsonl",
+          "sha256": "c4bc107ec2567427fd9812b14e1bca951b09f1673fb1c3ae16f8eb8beab17e09",
+          "roles": [
+            "历史估计、原建议与影子命令并行记录"
+          ]
+        },
+        {
+          "path": "results/mujoco_static_public_states.jsonl",
+          "sha256": "af1ee187b2f96dcd957d44b1d0964063a0d547ddb1a0a372014a70dd581b6d37",
+          "roles": [
+            "仿真公开状态静态读回"
+          ]
+        },
+        {
+          "path": "scripts/figures_iface.py",
+          "sha256": "02b3d606376fcb608d72c4aeb53f55c836267f6a4a501861ddaac0e99ed5da12",
+          "roles": [
+            "绘图脚本"
+          ]
+        }
+      ],
+      "numerical": {
+        "path": "figures/numerical_sources/figure_07.json",
+        "sha256": "ef7d5c8d8f4ea7295c5e8ff2ff99c6a9ddb19d8e002fdfcbf52a9804d3678354"
+      },
+      "outputs": [
+        {
+          "path": "figures/thesis_png/figure_07.png",
+          "sha256": "252f73036204d52cccb42aa05f70de048d6cebed840c661425cd91afa747b9bb"
+        },
+        {
+          "path": "figures/thesis_pdf/figure_07.pdf",
+          "sha256": "45eac4ba086acc55e92e49112278690e6f0d02bed0a0dd396e3707f705e1c32e"
+        }
+      ]
+    }
+  ]
+}

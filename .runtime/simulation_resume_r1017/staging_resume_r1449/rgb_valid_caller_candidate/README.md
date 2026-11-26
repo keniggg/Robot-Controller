@@ -1,0 +1,11 @@
+# 完整caller候选的最小离线验证接线
+
+仅staging冻结稿：未收集/运行测试，未改actualSV或生产，未运行物理。保留当前1471真实任务。
+
+完整候选scripts/unknown_tabletop_perception.py为原脚本全部字节加已审阅两行，SHA e24ce1…；没有提取或镜像两行逻辑。原4测试和原helper全部留原路径、原字节。
+
+runner在pytest前临时包装spec_from_file_location，只有(name=unknown_stream_test, path=原unknown_tabletop_perception.py)允许一次映射到完整候选。预加载原test_unknown_stream后在finally立即恢复spec函数，其余spec调用照原函数；任何重复/错name/错path目标直接失败。记录原请求路径、真实candidate.__file__/回调co_filename/SHA，并核对所有已加载原helper的module均为同一candidate对象。导入审计仍由新manifest/原kernel守卫执行。
+
+新增5例通过真实完整_observation_measurement_request_cb：1个None域由caller形成bool(H,W)并以同一对象交给freeze与原FrozenObservationAppearance构造器（freezer采用显式可选失败spy，不称face几何通过）；4个False覆盖whole/错误shape/uint8/float64负例实际调用原freeze，保留source_inputs_invalid及原构造器拒绝。没有用伪实现替代被验证caller；数组/flags不变和未qualified均有断言。原4文件继续覆盖源摘要/所有权/两时钟/SDK来回变化及真实finalinput_lock竞争。
+
+后续1495计划/1496manifest需以1471为基线，加本目录完整candidate、runner、新test及实际所用计划引用；原src脚本条目仍绑定原字节，不能把同一路径改绑候选。COLLECT_PLAN.json列出实际run_isolated argv，必须在新SSD输出先收集全部5个文件，冻结真实caseID/预期JUnitID再执行同一清单。旧测试不手数，不以AST或本准备替代实际收集。资源/并发在原物理结束后另核；不执行本稿中的命令。

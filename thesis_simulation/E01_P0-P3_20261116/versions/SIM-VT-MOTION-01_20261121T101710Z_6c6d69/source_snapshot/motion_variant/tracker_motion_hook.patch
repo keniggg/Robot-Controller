@@ -1,0 +1,40 @@
+--- source_snapshot/propagation_variant/tracking_with_raster_hook.py
++++ source_snapshot/motion_variant/tracker_motion_hook.py
+@@ -185,6 +185,12 @@
+         height, width = current.gray.shape
+         return cv2.warpAffine(previous.mask.astype(np.uint8), affine,
+                               (width, height), flags=cv2.INTER_NEAREST).astype(bool)
++
++    def _select_motion_pool(self, previous, current, old_xy, new_xy, fb_errors):
++        return old_xy, new_xy
++
++    def _capture_motion_fit(self, affine, inliers, residual, hit):
++        pass
+ 
+     def _flow(self, previous, current, diagnostics):
+         c = self.cfg
+@@ -223,9 +229,14 @@
+         diagnostics["forward_backward_error_median_px"] = float(np.median(fb_err[comparable])) if comparable.any() else None
+         keep_fb = comparable & (fb_err <= c["forward_backward_error_max_px"])
+         diagnostics["features_forward_backward"] = int(keep_fb.sum())
+-        if keep_fb.sum() < c["min_inliers"]:
++        old_xy, new_xy = old_uv[keep_fb].reshape(-1, 2), new_uv[keep_fb].reshape(-1, 2)
++        old_xy, new_xy = self._select_motion_pool(previous, current, old_xy, new_xy, fb_err[keep_fb])
++        if len(old_xy) < c["min_inliers"]:
+             raise Reject("too_few_forward_backward_consistent_features")
+-        old_xy, new_xy = old_uv[keep_fb].reshape(-1, 2), new_uv[keep_fb].reshape(-1, 2)
++        return self._fit_pool(previous, current, old_xy, new_xy, diagnostics)
++
++    def _fit_pool(self, previous, current, old_xy, new_xy, diagnostics):
++        c, pmask = self.cfg, previous.mask
+         affine, inliers = cv2.estimateAffinePartial2D(
+             old_xy, new_xy, method=cv2.RANSAC, ransacReprojThreshold=c["ransac_reprojection_max_px"],
+             maxIters=c["ransac_iteration_count"], confidence=c["ransac_confidence"], refineIters=5,
+@@ -235,6 +246,7 @@
+         self._observe_affine(affine)
+         model_residual = np.linalg.norm(old_xy @ affine[:, :2].T + affine[:, 2] - new_xy, axis=1)
+         hit = inliers.reshape(-1).astype(bool) & (model_residual <= c["ransac_reprojection_max_px"])
++        self._capture_motion_fit(affine, inliers, model_residual, hit)
+         n_hit = int(hit.sum())
+         frac = float(n_hit / len(hit))
+         diagnostics["features_inlier_count"] = n_hit

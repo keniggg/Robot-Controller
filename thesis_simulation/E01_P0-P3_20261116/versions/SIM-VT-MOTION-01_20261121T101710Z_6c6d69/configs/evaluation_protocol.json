@@ -1,0 +1,92 @@
+{
+  "status": "FROZEN_BEFORE_NEW_CANDIDATE_SCORING",
+  "iou_min": 0.5,
+  "label": "visible in-image GT raster, offline only",
+  "compare": [
+    "original_Q1",
+    "original_Q2",
+    "causal_Q1",
+    "causal_Q2"
+  ],
+  "keeping_nominal_candidate_denominators": [
+    799,
+    214
+  ],
+  "no_candidate_is_repair": false,
+  "measurement_references": [
+    {
+      "version": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508",
+      "path": "configs/contact_policy.json",
+      "sha256": "5e4739441293b3716b85632a2fec131c87d3a867bc7aa4029b7184bb73dd79e5"
+    },
+    {
+      "version": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508",
+      "path": "configs/tactile_contact_protocol.json",
+      "sha256": "71c1dc41256ea3a3e0ea0b490b441225e0ba563ca327908c9b420eaf4e7d77aa"
+    },
+    {
+      "version": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508",
+      "path": "source/worktree/simulation_validation/research_contact_runtime.py",
+      "sha256": "d62ffd0b9e803b1c4b0c2ee37d3728576d3f773ab89d7a0daa9b952c5b89b95b"
+    },
+    {
+      "version": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508",
+      "path": "source/worktree/simulation_validation/research_contact_tactile.py",
+      "sha256": "ace86ac0b60ef924a3b485ce9d444c1dcdb7edc12f0c4d5fc1fc405610d3f17c"
+    },
+    {
+      "version": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508",
+      "path": "raw/contact_attempt_001/decisions/coobservation_candidate.jsonl",
+      "sha256": "95f1be14d00e9cb40092e18e0192513845b2dc66ee5fea79484db6071c9aef4f"
+    },
+    {
+      "version": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508",
+      "path": "raw/contact_attempt_001/tactile/abstract_deliveries.jsonl",
+      "sha256": "d6f020a628fa5b731eecf95558841d28005d252c8af95422213dab71e427c149"
+    },
+    {
+      "version": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508",
+      "path": "results/coobs/exposure_evaluation.csv",
+      "sha256": "da801cddae20b4d599db3f062234e8e4a19dff128420705662b596a5b562631d"
+    },
+    {
+      "version": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508",
+      "path": "results/coobs/coobservation_summary.json",
+      "sha256": "a312639b20ace6274b5c47703d6f350623d48c29cdae807962f76488a452062a"
+    },
+    {
+      "version": "SIM-VT-QUALITY-03_20261121T081244Z_ccee2e",
+      "path": "results/diagnosis/pixel_quality_full.csv",
+      "sha256": "e9c3a99864d5f33e0fd635be56c0f17b8fe98a2115513b3d114cc90745fc1e9b"
+    }
+  ],
+  "independent_legacy_masks": {
+    "version": "SIM-E03-B-VT-01_20261119T024013Z_06829a",
+    "parent_SHA256SUMS_sha256": "ece3b5237d2fedcf2931cdba30a3dad4dbe4856c0583598dcd509a19f015bc8c"
+  },
+  "source_count_policy": "raster methods and detector-gap branches share physical source identity",
+  "analysis_windows": {
+    "early": [
+      341,
+      344
+    ],
+    "anchor_recovery": [
+      345,
+      345
+    ],
+    "late": [
+      803,
+      1012
+    ],
+    "contact": [
+      1000,
+      1012
+    ]
+  },
+  "gate_duration": "exposure delivery left hold, cap at 0.20s from evidence sampling, close at actual terminal time; invalid or newer evidence interrupts",
+  "contact_evaluation": "archived decision boundaries; latest delivered exposure must be fresh new visual evidence with matching source and delivery IDs, VALID gate, visibility IoU>=0.50 and contact at sampling; independently joined archived usable nonzero sample; 0.20s visual and 0.040s tactile retained",
+  "after_history": "no simulated runtime deadline or offline completion timestamps assigned to new online delivery",
+  "new_physics": 0,
+  "new_yolo": 0,
+  "new_hardware": 0
+}

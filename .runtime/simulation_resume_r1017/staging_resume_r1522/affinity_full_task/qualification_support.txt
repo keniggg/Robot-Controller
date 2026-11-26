@@ -1,0 +1,43 @@
+def qualification_dependencies_current():
+    """Fresh1523 keeps its actual1521 execution and exact47 binding; old1400 is history."""
+    source=read(reference(SOURCE));plan=read(reference(AFFINITY_PLAN))
+    report_ref=reference(QROOT/'results.json');report=read(report_ref)
+    qref=report['qualification'];q=read(qref);seal=read(report['accepted_qualification'])
+    criteria=read(report['criteria']);expected=plan['expected_new_qualification_binding']
+    need(report.get('accepted') is True and report.get('fresh_case_count')==7
+         and report.get('source_manifest')==reference(SOURCE) and q.get('qualified') is True
+         and q['binding']==expected and len(expected['sources'])==47
+         and report['plan']==criteria['plan']==reference(AFFINITY_PLAN)
+         and report['affinity_checks']==criteria['affinity_checks']==reference(AFFINITY_CHECKS)
+         and report['process_affinity_record']==criteria['process_affinity_record']==source['process_affinity_record']
+         and criteria['source_manifest']==reference(SOURCE) and criteria['cpus']==[8,9]
+         and criteria['actual_role_policy_exercised'] is False
+         and report['actual_role_policy_exercised'] is False,
+        'fresh seven-case qualification execution/source/role scope differs')
+    old=read(reference(C/'production_candidate_requalification_r1400/qualification/qualification.json'))
+    expected_old=dict(expected);expected_old['sources']=dict(expected['sources'])
+    path=str(W/'simulation_validation/process_affinity.py')
+    expected_old['sources'][path]=read(reference(CALLER_SOURCE))['canonical_source_sha256'][path]
+    need(old['binding']==expected_old,'47 qualification bindings changed beyond one affinity source')
+    need(all(reference(p)['sha256']==h for p,h in expected['sources'].items()),'actual qualified dependency bytes changed')
+    iso_ref=seal['isolation_result'];iso=read(iso_ref);command=read(seal['command'])
+    need(seal['qualification']==qref and iso.get('passed') is True and iso.get('returncode')==0
+         and iso.get('source_manifest_sha256')==reference(SOURCE)['sha256']
+         and not iso.get('source_changed') and not iso.get('import_violations') and not iso.get('boundary_attempts')
+         and command.get('manifest')==str(SOURCE) and command['cpus']==[8,9],
+        'fresh qualification isolation provenance differs')
+    audits=sorted(checked_path(iso_ref).parent.glob('imports.*.json'));dependencies={}
+    need(audits and len(audits)==iso['imported_source_audits'],'fresh qualification import audit missing')
+    for audit_path in audits:
+        audit=read(reference(audit_path));need(audit.get('complete') is True and not audit.get('violations'),'qualification import audit incomplete')
+        for item in audit['sources']:
+            p=item['path'];h=item['sha256']
+            need(h==item['expected_sha256']==reference(p)['sha256'],'qualification actual import changed: '+p)
+            if item['category']=='project':need(source['canonical_source_sha256'].get(p)==h,'qualification project import not current')
+            dependencies[p]=h
+    return dict(review=report_ref,qualification=qref,accepted_qualification=report['accepted_qualification'],
+        qualification_execution_manifest=reference(SOURCE),qualification_reexecuted=True,
+        fresh_qualification_case_count=7,retained_qualification_case_count=0,
+        bound_source_count=47,actual_import_dependency_count=len(dependencies),
+        import_audits=[reference(p) for p in audits],all_actual_dependencies_current=True,
+        role_policy_exercised_by_qualification=False,retained1400_qualification=reference(C/'production_candidate_requalification_r1400/results.json'))

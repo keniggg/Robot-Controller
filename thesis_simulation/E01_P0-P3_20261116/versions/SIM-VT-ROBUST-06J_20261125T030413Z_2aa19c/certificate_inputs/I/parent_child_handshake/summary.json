@@ -1,0 +1,26 @@
+{
+  "P6": "PARTIAL",
+  "historical_substitute_handshake": "PASS",
+  "new_software_trials": 0,
+  "unique_cases": 52,
+  "first_batch": {
+    "pass_at_target": 49,
+    "total": 52
+  },
+  "targeted_batch": {
+    "pass_at_target": 3,
+    "total": 3
+  },
+  "earlier_closures_retained": 3,
+  "verified_receipt_files": 55,
+  "final_native_worker_launches": 0,
+  "final_mjb_bound": false,
+  "actual_native_timing": "NOT_MEASURED",
+  "production_crash_and_replay_closure": "UNVERIFIED_WITHOUT_OFF_GUEST_DURABILITY",
+  "physical_steps": 0,
+  "authorizations_consumed": 0,
+  "permission": "BLOCKED",
+  "earliest_entry_guard": "release_candidate/driver_native.py:approved/NATIVE_ADMISSION_BLOCKED_XML_COMPILER_NO_QUALIFIED_MJB",
+  "event_table_sha256": "d6382f897df2fcd972c9800d425699303f94eb0e06bb8333553362642cd2d292",
+  "timing_sha256": "fd5ea4dc44229db737eacfc1e66ffd157bb908cb8a55a707d89bbd9be2d75ca3"
+}

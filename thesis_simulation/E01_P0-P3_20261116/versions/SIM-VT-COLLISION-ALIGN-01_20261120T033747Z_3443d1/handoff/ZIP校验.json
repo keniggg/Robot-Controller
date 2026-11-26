@@ -1,0 +1,11 @@
+{
+  "file": "Windows_手动交接_SIM-VT-COLLISION-ALIGN-01_20261120T033747Z_3443d1.zip",
+  "bytes": 23550273,
+  "sha256": "2f5bf3571e51064a11ed693dab67fd2fba9a1ec9231ffdbc3a84884b7e33e146",
+  "verified_member_count_including_manifest": 167,
+  "verified_payload_files": 166,
+  "manifest_file": "文件清单.csv",
+  "manifest_sha256": "44f520bd0f1429126ff7b7e7c62e09b611bd8107a1c8b49df3c8be0555e9a18d",
+  "payload_bytes": 70743590,
+  "source_readback_verified": true
+}

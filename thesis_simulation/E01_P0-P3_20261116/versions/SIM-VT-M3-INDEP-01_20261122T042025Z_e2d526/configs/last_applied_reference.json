@@ -1,0 +1,22 @@
+{
+  "source_step": 128,
+  "simulation_time_s": 0.25600000000000017,
+  "source_group_id": "SIM-VT-M3-INDEP-01_20261122T042025Z_e2d526_physical_source_01",
+  "control_reference": [
+    -1.8432654031853395,
+    0.3390097541227267,
+    -0.11351457830353745,
+    -0.010737865515199488,
+    -0.3712233506683252,
+    -0.006135923151542565,
+    -0.025,
+    0.025
+  ],
+  "source_snapshot_sha256": "d27866333cd473eee3c3f2f782751512d306d2180fd396556809ab628f5c3777",
+  "control_reference_f64le_sha256": "df40fd2315bc5420e1faad6b9ba9bb40d9dfafa66708917fea0d34d41da74c25",
+  "source_snapshot": {
+    "path": "evidence/observed_start.json",
+    "sha256": "d27866333cd473eee3c3f2f782751512d306d2180fd396556809ab628f5c3777"
+  },
+  "scope": "same freshly settled actual applied references"
+}

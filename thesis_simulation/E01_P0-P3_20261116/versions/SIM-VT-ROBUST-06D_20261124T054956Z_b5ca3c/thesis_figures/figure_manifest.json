@@ -1,0 +1,123 @@
+[
+  {
+    "id": "F01",
+    "title": "腕部视觉与抽象触觉如何到达决策端",
+    "caption": "M3-ONLINE 的一次历史运行。曝光、锚点、触觉交付和决策使用各自的分母。",
+    "files": {
+      "plot.py": "a41c30004984606119216cf9bf8428ccd4035c2bd0e8fced45e54a63f0dfbe25",
+      "extract.py": "10a2dcfa4ca3cc7dbb4ea0fbc5b723597267b46b411d44953d70975c3b2f8c47",
+      "numerical_sources/F01.json": "4e91bea05ca0b33afe4ea74110beb26fee3235fd8785e5b1b366d8d4e3b9a6a2",
+      "png/F01.png": "8a4d8e66d8a0ee6f0ccdfbc3b1081c545b1e89ee2c3ecfa466c95cddde2d86ee",
+      "pdf/F01.pdf": "b85640f69e2e51d9f04586eef1d91bdb220d78f8c387da3fa625cce045b2e6ee"
+    }
+  },
+  {
+    "id": "F02",
+    "title": "同一接触曝光中两种支持的空间分工",
+    "caption": "M3-ONLINE / V1 / f1000。独立监督只用于评分。该帧新覆盖 1,441 个目标像素，新增误覆盖 0。",
+    "files": {
+      "plot.py": "a41c30004984606119216cf9bf8428ccd4035c2bd0e8fced45e54a63f0dfbe25",
+      "extract.py": "10a2dcfa4ca3cc7dbb4ea0fbc5b723597267b46b411d44953d70975c3b2f8c47",
+      "numerical_sources/F02.json": "fdc06ba8b3652c373fdd9b94f4decfc02894c97c194c9140a76d16b59aa952ab",
+      "numerical_sources/F02_crop.npz": "94d2e03a62848350b1c7d9cf6b0149c7e98a557ce6befda171522dcbcea81e89",
+      "png/F02.png": "34698ecaba2bcad336ffa7785659f200d5190da72b55baa7f33c8dd396a9f076",
+      "pdf/F02.pdf": "4d75d2ffb8393bf15d8f72ba8ebfdf7852f902f8f9de6b1756c9d1aebc201d62"
+    }
+  },
+  {
+    "id": "F03",
+    "title": "重新入画工况中实际发生的 Q2 状态转移",
+    "caption": "M3-REAPPEAR 的 V1/M3，1,424 个原曝光、1,423 个相邻转移。箭头标记观察次数。",
+    "files": {
+      "plot.py": "a41c30004984606119216cf9bf8428ccd4035c2bd0e8fced45e54a63f0dfbe25",
+      "extract.py": "10a2dcfa4ca3cc7dbb4ea0fbc5b723597267b46b411d44953d70975c3b2f8c47",
+      "numerical_sources/F03.json": "b67be74e065fa9dbc1910067476c9da0dc47a9579a5da0829f917a562fd89908",
+      "png/F03.png": "36fcde32160ad7ca7845db76ee72c557bd4f9c3133e358fc0bfd7bb0ab7a9e84",
+      "pdf/F03.pdf": "76a2140ed5e3f81b9fd2ba790e0fa304004ff6ac5c03db9a3b112aaef7d56aa5"
+    }
+  },
+  {
+    "id": "F04",
+    "title": "接触曝光、非零触觉与实际消费的共观测区间",
+    "caption": "圆点为合格曝光，叉号为未合格，短竖线为有效非零触觉交付；粗线只表示合格决策的连续区间。",
+    "files": {
+      "plot.py": "a41c30004984606119216cf9bf8428ccd4035c2bd0e8fced45e54a63f0dfbe25",
+      "extract.py": "10a2dcfa4ca3cc7dbb4ea0fbc5b723597267b46b411d44953d70975c3b2f8c47",
+      "numerical_sources/F04.json": "e54893903ec8bd1c8f0b28a283555590cbc1a274286071397e3872e005e82b43",
+      "png/F04.png": "107f5ec8536a3458b220d8e45d50375bfd55a80b2e2c64df0b2d39a1698f3111",
+      "pdf/F04.pdf": "fb945c55ae386a55d03981158abe32309c6a6a6bfec4eecbc2b5f2a753dc7f53"
+    }
+  },
+  {
+    "id": "F05",
+    "title": "方法 B 的三观察构型及六轴过渡轨迹",
+    "caption": "原 37,617 行冻结参考中的 A—W—B 段。每 25 行显示一个参考，并保留三处精确节点；未执行该轨迹。",
+    "files": {
+      "plot.py": "a41c30004984606119216cf9bf8428ccd4035c2bd0e8fced45e54a63f0dfbe25",
+      "extract.py": "10a2dcfa4ca3cc7dbb4ea0fbc5b723597267b46b411d44953d70975c3b2f8c47",
+      "numerical_sources/F05.json": "1b415d02a61d727d8972ddd8e7a408b8dac8841251aa3dd944bc89275dccc621",
+      "png/F05.png": "f0f25a9e8c1c851ba8c0e663efa22f5cb6c1648ba82ae41aa9622ef19e9fd630",
+      "pdf/F05.pdf": "f8c4453b177df98a537beaa299dcb930559f08ca999be8d572c8609d716d1b25"
+    }
+  },
+  {
+    "id": "F06",
+    "title": "局部台架的八维联合位置域",
+    "caption": "06C 中 85 个配对的连续净距下界为 43.488100 mm。两侧滑轨使用独立坐标；长度单位单列。",
+    "files": {
+      "plot.py": "a41c30004984606119216cf9bf8428ccd4035c2bd0e8fced45e54a63f0dfbe25",
+      "extract.py": "10a2dcfa4ca3cc7dbb4ea0fbc5b723597267b46b411d44953d70975c3b2f8c47",
+      "numerical_sources/F06.json": "f29d29fe9e8837ab2516552804f99e8569070e4484d140f437b4d4b1b1ce2e24",
+      "png/F06.png": "a0e02263bd29bc99180ee90efa7e02987fe33d9c43209d27f19e06357039e95a",
+      "pdf/F06.pdf": "d6cca04a532e848348daa69035a89c0a52366f45a5ccf941b33fdd5eec264f56"
+    }
+  },
+  {
+    "id": "F07",
+    "title": "终端候选的方向性检验与五种设计的有限入集",
+    "caption": "前两图为 06C 的 26 个见证；右图为 06D 的 247 个真实参考行。入集与全集合后继包含分开核验。",
+    "files": {
+      "plot.py": "a41c30004984606119216cf9bf8428ccd4035c2bd0e8fced45e54a63f0dfbe25",
+      "extract.py": "10a2dcfa4ca3cc7dbb4ea0fbc5b723597267b46b411d44953d70975c3b2f8c47",
+      "numerical_sources/F07.json": "235b7db65c231cd168c7a8cfb3eedf46fa1c0f4ec4d69dd45c54910cdc39d99c",
+      "png/F07.png": "4b8afcccd8fee701d6c778d40c8be2f098192ca2e05c6e6e25e1c3bded579fd4",
+      "pdf/F07.pdf": "ab9fc3a81b20b3483e38695d66e47a11a81c1e077826c7b430abf0e6e59f3267"
+    }
+  },
+  {
+    "id": "F08",
+    "title": "247 个停止前缀到达两种候选椭球的时间",
+    "caption": "冻结时已入集为 39 行（06C）与 176 行（06D），最迟时间为 284 ms 和 64 ms。横轴为同一路径的相关前缀。",
+    "files": {
+      "plot.py": "a41c30004984606119216cf9bf8428ccd4035c2bd0e8fced45e54a63f0dfbe25",
+      "extract.py": "10a2dcfa4ca3cc7dbb4ea0fbc5b723597267b46b411d44953d70975c3b2f8c47",
+      "numerical_sources/F08.json": "89ab585b208fa6f8c4f813f33e5a3a5407e70cfb3c03d18811729ab8aed1fca5",
+      "png/F08.png": "06775f00de21a8062bb6adf5a77ca2868ddd25792df48902fc9fb6f9ac8e01c2",
+      "pdf/F08.pdf": "78639459cd26a163063ea1a50eb95ded06ef791d869a9f16ffb6fbab0eef15f4"
+    }
+  },
+  {
+    "id": "F09",
+    "title": "八路唯一参考所有者的停止状态机",
+    "caption": "06C 空策略的 493 个顺序均进入故障。06D 按 200 ms 驻留及附加 200 ms 保持，986 个数学子情况满足有限诊断。",
+    "files": {
+      "plot.py": "a41c30004984606119216cf9bf8428ccd4035c2bd0e8fced45e54a63f0dfbe25",
+      "extract.py": "10a2dcfa4ca3cc7dbb4ea0fbc5b723597267b46b411d44953d70975c3b2f8c47",
+      "numerical_sources/F09.json": "1e0bc63be376f80ab5b6275e802b4b270fa7840291d8612829c1c3f523350cae",
+      "png/F09.png": "0e6f406cd14371d8e63ac5f48a512f5b07770ff4aa9e9cab07defe77de6a1c0c",
+      "pdf/F09.pdf": "bfac5cf37e443b4cf07ae75abdb95a45fdaeb9d235f4cfc60f4e19618edc64db"
+    }
+  },
+  {
+    "id": "F10",
+    "title": "第一阶段证据地图与不可合并的分母",
+    "caption": "左图的 CONTACT 与 ONLINE 共享初始化谱系。06D 含终端不变性的完整覆盖为 0/247 前缀；I 与墙钟最坏界 N 仍阻断，积分预算 0 步。",
+    "files": {
+      "plot.py": "a41c30004984606119216cf9bf8428ccd4035c2bd0e8fced45e54a63f0dfbe25",
+      "extract.py": "10a2dcfa4ca3cc7dbb4ea0fbc5b723597267b46b411d44953d70975c3b2f8c47",
+      "numerical_sources/F10.json": "0395a6f70e4128ac5345157dff9986bf76482cb021c0fe1fd336202fd4756f73",
+      "png/F10.png": "80523f53fb5e8e94b9107cf7e00c59eb32f618a0e20da9b1908c67584b44fd9b",
+      "pdf/F10.pdf": "09941a376db2ebe5dadde8fd12c196868aabb210245c717d9a6724cfca5df32d"
+    }
+  }
+]

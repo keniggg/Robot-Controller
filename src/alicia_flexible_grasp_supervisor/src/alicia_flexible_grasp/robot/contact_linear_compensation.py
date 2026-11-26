@@ -29,6 +29,7 @@ from .pregrasp_compensation import pose_matrix
 from .following_model import (
     following_offset, following_evidence, validate_source_bias_model, FollowingModelError)
 from .mapped_contact_execution import MappedContactEpisode, following_options
+from .contact_geometry_baseline import geometry_baseline
 
 
 def compensate_cartesian_path(nominal, fk, sample, goal, *, following_model=None):
@@ -468,7 +469,8 @@ class ContactLinearCompensationGateway:
                         raise ObservationPathError('CONTACT_LINEAR_RETIMING_CHANGED_NOMINAL_PATH')
                     stage('nominal_continuous_geometry', nominal)
                     validate_observation_trajectory(nominal, context['scene'], fk, g,
-                        opening, nominal.joint_trajectory.points[0])
+                        opening, geometry_baseline(self, context, nominal, sample, 'physical')
+                        if mapped is not None else nominal.joint_trajectory.points[0])
                     stage('compensated_retiming', shifted)
                     shifted_before_retime = deepcopy(shifted)
                     shifted = planner._retime_cartesian_plan(shifted)
@@ -477,7 +479,8 @@ class ContactLinearCompensationGateway:
                         raise ObservationPathError('CONTACT_LINEAR_RETIMING_CHANGED_COMMAND_PATH')
                     stage('compensated_continuous_geometry', shifted)
                     validate_observation_trajectory(shifted, context['scene'], fk, g,
-                        opening, shifted.joint_trajectory.points[0])
+                        opening, geometry_baseline(self, context, shifted, sample, 'wire')
+                        if mapped is not None else shifted.joint_trajectory.points[0])
                     stage('planned_context_authority', shifted)
                     validate()
                     evidence.update(code='CONTACT_LINEAR_PLANNED', plan_id=req.plan.plan_id,

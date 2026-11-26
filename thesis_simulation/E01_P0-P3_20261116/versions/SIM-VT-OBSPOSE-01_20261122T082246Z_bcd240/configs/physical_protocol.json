@@ -1,0 +1,34 @@
+{
+  "freeze": "After nominal geometric and native path selection, before independent motion or new exposure",
+  "attempts_max": 1,
+  "no_replacement": true,
+  "source": "Freshly settled same-source carton only",
+  "allowed_controls": "Two preselected arm-only native segments and transition from current ctrl. Gripper commanded exactly [-0.025,0.025] m throughout. Original worker-owned write and integration.",
+  "reference_phase_order": [
+    "initial_observe",
+    "transition",
+    "to_A",
+    "hold_A",
+    "to_B",
+    "hold_B"
+  ],
+  "dt_s": 0.002,
+  "max_reference_samples": 52001,
+  "wall_limit_s": 240,
+  "step_watchdog_s": 2,
+  "progress_watchdog_s": 5,
+  "hold_steps_per_pose": 600,
+  "exposure_local_steps_from_first_hold": [
+    400,
+    434,
+    467
+  ],
+  "frame_schedule": "15Hz clock local to each hold; first sample after 0.80 s, plus ceil(1/15/0.002), ceil(2/15/0.002). Three acquisitions with identical schedule regardless of score.",
+  "stationarity": "Original handoff 101-sample, 0.2 s window: arm velocity <=0.01 rad/s, drift <=0.002 rad, finger velocity<=0.00025m/s, drift<=0.00005m; support-active, target velocity and omega within original handoff stationary thresholds. Ineligible shutter logs failure, no re-timing or new trial.",
+  "eligibility": "Both original FCL plans and applied trajectory reference receipt bound to actual independent settled source; preserve original platform contact, numeric, reference and limit guards. Any non-support target contact aborts; RGB-D from read-only state copy. Gate matching at settled target configuration and recheck actual exposures after collection. Cadence identical for two holds. No changes to selected robot poses.",
+  "selection_policy": "one pair only. Data taken under realized mismatches retained with validity flagged.",
+  "formal_mode": "offline detection; images sampled during prescribed hold in physical worker, dedicated original camera model. No detection influences action.",
+  "max_total_independent_trials": 1,
+  "hardware": false,
+  "formal_M0_M6": "HOLD"
+}

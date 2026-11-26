@@ -1,0 +1,72 @@
+{
+  "historical_table_sha256": "19fe898253799589ef4c430369f0bdeda16c19370c5f866009879237e7b88157",
+  "physical_source_groups": 1,
+  "formal_ab_evidence": false,
+  "group_definitions": {
+    "early": [
+      303,
+      304,
+      411,
+      975
+    ],
+    "late": [
+      1391,
+      1411,
+      1412,
+      1413,
+      1414,
+      1415,
+      1416,
+      1417,
+      1418,
+      1419,
+      1420,
+      1421,
+      1422,
+      1423
+    ]
+  },
+  "levels": [
+    "Decoded",
+    "Confidence",
+    "NMS",
+    "Instance mask",
+    "Legal anchor"
+  ],
+  "groups": {
+    "early": {
+      "exposures": 4,
+      "rows": [
+        25200,
+        17,
+        4,
+        4,
+        4
+      ],
+      "exposures_with_any": [
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    "late": {
+      "exposures": 14,
+      "rows": [
+        88200,
+        0,
+        0,
+        0,
+        0
+      ],
+      "exposures_with_any": [
+        14,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  }
+}

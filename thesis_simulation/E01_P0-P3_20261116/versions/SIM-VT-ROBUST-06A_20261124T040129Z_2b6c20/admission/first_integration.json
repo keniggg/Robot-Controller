@@ -1,0 +1,153 @@
+{
+  "task": "SIM-VT-ROBUST-06A",
+  "scope": "local_stop_bench_only",
+  "phase_A": "PARTIAL",
+  "phase_B": "PREFLIGHT_COMPLETED_FIRST_INTEGRATION_BLOCKED",
+  "phase_C": "NOT_STARTED",
+  "first_integration": "BLOCKED",
+  "matrix": [
+    {
+      "id": "A",
+      "gate": "局部连续无碰撞域",
+      "status": "PASS",
+      "reason": "八维闭域连续下界正，所有85对均覆盖。",
+      "evidence": "local_safe_domain/local_safe_domain_certificate.json"
+    },
+    {
+      "id": "B",
+      "gate": "运行参考完整覆盖",
+      "status": "PASS",
+      "reason": "247个参考点和246个区间均在域内，实际状态归门C。",
+      "evidence": "bench_trajectory/bench_path_clearance_certificate.json"
+    },
+    {
+      "id": "C",
+      "gate": "原生八路停止可达集",
+      "status": "BLOCKED",
+      "reason": "理想被动模型通过；原生软约束和2 ms离散步的累计剩余能量、实际停稳与保持上界待证明。",
+      "evidence": "reachable_sets/stop_reachable_set_certificate.json"
+    },
+    {
+      "id": "D",
+      "gate": "速度与加速度来源",
+      "status": "PARTIAL",
+      "reason": "参考速度、加速度、加加速度有冻结依据，八轴实际全阶段加速度与停稳上界缺失。",
+      "evidence": "reachable_sets/reachable_set_model.json"
+    },
+    {
+      "id": "E",
+      "gate": "唯一八路参考所有者",
+      "status": "PASS",
+      "reason": "原模型写入函数绑定、试次与运行时身份检查及软件镜像预验；本轮无原生控制提交。",
+      "evidence": "controller_integration/static_uy14kcao/result.json"
+    },
+    {
+      "id": "F",
+      "gate": "八路同步冻结",
+      "status": "PASS",
+      "reason": "六个臂轴与两滑轨共享参考、提交及冻结。",
+      "evidence": "tests/current_local_cases/cases.csv"
+    },
+    {
+      "id": "G",
+      "gate": "STOP锁存与旧命令失效",
+      "status": "PASS",
+      "reason": "源请求发布到消费的在途边界独立登记，已锁存的旧命令在软件回放中被拒。",
+      "evidence": "tests/current_local_cases/summary.json"
+    },
+    {
+      "id": "H",
+      "gate": "反馈与双时钟",
+      "status": "PASS",
+      "reason": "零步边界已有真实同进程单调墙钟、采样步与仿真时间。动态响应延迟无观测。",
+      "evidence": "controller_integration/static_uy14kcao/native_sample/boundary.jsonl"
+    },
+    {
+      "id": "I",
+      "gate": "85对全配对",
+      "status": "PASS",
+      "reason": "原生静态FCL、同姿态/时钟配对回填及错步/缺对负对照。",
+      "evidence": "controller_integration/static_uy14kcao/native_sample/fcl_00000000.json"
+    },
+    {
+      "id": "J",
+      "gate": "故障后不可自动恢复",
+      "status": "PASS",
+      "reason": "故障锁存；看门狗只终止其专属子进程，从未重跑。",
+      "evidence": "tests/current_local_cases/cases.csv"
+    },
+    {
+      "id": "K",
+      "gate": "隔离进程与独立MjData",
+      "status": "PASS",
+      "reason": "私有内核命名空间、无设备或运动节点；独立状态与测量副本。",
+      "evidence": "controller_integration/static_uy14kcao/probe.json"
+    },
+    {
+      "id": "L",
+      "gate": "模型、场景、路径及初态身份",
+      "status": "PASS",
+      "reason": "固定同一模型/场景/轨迹；参考姿态作实测静态FCL。完整非零CTRL初态为离线定义，尚未实际恢复运行。",
+      "evidence": "admission/start_87z9c4y_/local_start.json"
+    },
+    {
+      "id": "M",
+      "gate": "数据记录完整性",
+      "status": "PASS",
+      "reason": "静态实测和规定软件回放覆盖字段通路。未发生动态试次，动态值无观测。",
+      "evidence": "controller_integration/static_uy14kcao/native_sample/boundary.jsonl"
+    },
+    {
+      "id": "N",
+      "gate": "可证明的首次积分预算",
+      "status": "BLOCKED",
+      "reason": "没有原生停稳时间和累计缺陷上界，无法从246个名义区间导出包含制动和保持的正预算。",
+      "evidence": "reachable_sets/native_error_budget_target.json"
+    },
+    {
+      "id": "O",
+      "gate": "墙钟看门狗与异常退出",
+      "status": "PARTIAL",
+      "reason": "真实独立软件进程覆核正常、异常与超时终止。物理试次的最坏响应和可批准墙钟预算仍空缺。",
+      "evidence": "admission/watchdog_software_receipt.json"
+    }
+  ],
+  "scope_of_permission": "user conditionally authorizes at most one isolated bench run when every prerequisite is satisfied",
+  "conditional_instruction_present": true,
+  "explicit_authorization": false,
+  "authorization_note": "本轮条件授权存在；门 C、D、N、O 未全通过，未签发本次试次的执行许可。",
+  "trial_id": null,
+  "trial_id_instantiated": false,
+  "hashes": {
+    "model_hash": "c2e4f6d7c16eb34306a412a0b2a035a842cf6f5157fb15730e1181d07724007c",
+    "scene_hash": "bc73d823248d5f0edf23d71af8d9b2578e05cd4ecdd0ca6d7b9e5f85ef35bf0a",
+    "path_hash": "0522144d17e17bde57a9116a20d62f8bbd6e83b9f2644fb2f535090c014ebb83",
+    "source_state_hash": "4726805ea5c0015349a5de63e800414118ce784242769af51835e2758083bdf3"
+  },
+  "evidence_digests": {
+    "local_certificate": "104f4d400f88885ceb99e91e77b98d435bc68149f6eb2e60949ac8b96d549a09",
+    "stop_certificate": "3bf74640a93d9347d891bb092a081336750ce38067e4fa7075989bc98f56f011",
+    "path_certificate": "30b9ca4e657aa33630ceadaa9c308fb4f41e6b6c2e9f89aff22b6af6effbdc9a"
+  },
+  "local_start_evidence": "admission/start_87z9c4y_/local_start.json",
+  "native_sample_evidence": "controller_integration/static_uy14kcao/result.json",
+  "geometric_candidate_intervals": 246,
+  "geometric_reference_seconds": 0.492,
+  "max_steps": 0,
+  "max_sim_time_s": 0,
+  "wall_timeout_s": null,
+  "hold_time_limit_s": null,
+  "physical_settle_tolerance": null,
+  "data_budget_for_positive_trial_bytes": null,
+  "executed_steps": 0,
+  "native_actuator_dispatches": 0,
+  "actual_robot_motion": 0,
+  "contact_carton": false,
+  "hardware": 0,
+  "RGBD": 0,
+  "YOLO": 0,
+  "formal_trials": 0,
+  "physical_groups_added": 0,
+  "formal_method_B": "NOT_STARTED",
+  "M0_M6": "HOLD"
+}

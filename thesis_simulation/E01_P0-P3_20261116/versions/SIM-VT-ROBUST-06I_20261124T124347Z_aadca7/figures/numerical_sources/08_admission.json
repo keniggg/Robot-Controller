@@ -1,0 +1,126 @@
+{
+  "kind": "matrix",
+  "title": "First 2 ms admission review",
+  "subtitle": "Final disposition: BLOCKED. Each row has a separate evidence scope in the technical matrix.",
+  "labels": [
+    "01 MJB exact bytes",
+    "02 MJB zero-step load",
+    "03 Final ELF identities",
+    "04 Final state: 108 slots",
+    "05 Same-state FCL: 85 pairs",
+    "06 Worker dependencies",
+    "07 A_R/32 floating-point",
+    "08 247 / 493 / 986",
+    "09 Production issuer",
+    "10 Off-guest witness",
+    "11 Parent-child handshake",
+    "12 Final deadline",
+    "13 Single-use budget",
+    "14 Crash and no retry",
+    "15 Post-step audit"
+  ],
+  "columns": [
+    "Technical status"
+  ],
+  "cell_text": [
+    [
+      "BLOCKED"
+    ],
+    [
+      "NOT_RUN"
+    ],
+    [
+      "PASS"
+    ],
+    [
+      "NOT_RUN"
+    ],
+    [
+      "NOT_RUN"
+    ],
+    [
+      "PARTIAL"
+    ],
+    [
+      "PARTIAL"
+    ],
+    [
+      "PASS"
+    ],
+    [
+      "BLOCKED"
+    ],
+    [
+      "BLOCKED"
+    ],
+    [
+      "PARTIAL"
+    ],
+    [
+      "PARTIAL"
+    ],
+    [
+      "PARTIAL"
+    ],
+    [
+      "PARTIAL"
+    ],
+    [
+      "PARTIAL"
+    ]
+  ],
+  "values": [
+    [
+      1
+    ],
+    [
+      0
+    ],
+    [
+      3
+    ],
+    [
+      0
+    ],
+    [
+      0
+    ],
+    [
+      2
+    ],
+    [
+      2
+    ],
+    [
+      3
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ],
+    [
+      2
+    ],
+    [
+      2
+    ],
+    [
+      2
+    ],
+    [
+      2
+    ],
+    [
+      2
+    ]
+  ],
+  "height": 8,
+  "left": 0.43,
+  "footnote": "PARTIAL designates narrower evidence. No production authorization was consumed.",
+  "input_file_sha256": {
+    "admission/matrix.csv": "54febc8f20827e1d745ffbeb3fee6804d60c00f9c5c803ddbc1b2bb4882206c3",
+    "admission/decision.json": "d17666bc7d62b7cab1c699c6a4e4ac6231f2329fe39743925152839aad09e51b"
+  }
+}

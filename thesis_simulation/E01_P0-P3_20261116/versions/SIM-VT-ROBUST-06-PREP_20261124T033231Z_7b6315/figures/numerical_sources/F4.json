@@ -1,0 +1,200 @@
+{
+  "data": {
+    "evidence": "fabricated triangle and deterministic motion to test metric definitions",
+    "stopping_metrics": {
+      "stop_id": "S",
+      "event_stamps": {
+        "stop_request": {
+          "source_step": 0,
+          "sim_ns": 0,
+          "wall_ns": 100
+        },
+        "stop_accept": {
+          "source_step": 0,
+          "sim_ns": 0,
+          "wall_ns": 200
+        },
+        "reference_freeze": {
+          "source_step": 0,
+          "sim_ns": 0,
+          "wall_ns": 350
+        },
+        "arm_settled": {
+          "source_step": 1,
+          "sim_ns": 2000000,
+          "wall_ns": 4000700
+        },
+        "finger_settled": {
+          "source_step": 2,
+          "sim_ns": 4000000,
+          "wall_ns": 8000700
+        },
+        "all_settled": {
+          "source_step": 2,
+          "sim_ns": 4000000,
+          "wall_ns": 8000701
+        },
+        "hold_start": {
+          "source_step": 2,
+          "sim_ns": 4000000,
+          "wall_ns": 8000702
+        },
+        "hold_end": {
+          "source_step": 3,
+          "sim_ns": 6000000,
+          "wall_ns": 12000700
+        }
+      },
+      "fault_observed": false,
+      "intervals": {
+        "request_to_accept": {
+          "status": "OBSERVED",
+          "wall_ns": 100,
+          "sim_ns": 0
+        },
+        "accept_to_freeze": {
+          "status": "OBSERVED",
+          "wall_ns": 150,
+          "sim_ns": 0
+        },
+        "freeze_to_arm_settled": {
+          "status": "OBSERVED",
+          "wall_ns": 4000350,
+          "sim_ns": 2000000
+        },
+        "freeze_to_finger_settled": {
+          "status": "OBSERVED",
+          "wall_ns": 8000350,
+          "sim_ns": 4000000
+        },
+        "freeze_to_all_settled": {
+          "status": "OBSERVED",
+          "wall_ns": 8000351,
+          "sim_ns": 4000000
+        },
+        "hold_duration": {
+          "status": "OBSERVED",
+          "wall_ns": 3999998,
+          "sim_ns": 2000000
+        }
+      },
+      "request_to_settled_travel": {
+        "status": "OBSERVED_AT_SAMPLES",
+        "first_step": 0,
+        "last_step": 2,
+        "rows": 3,
+        "arm_max_abs_rad": [
+          0.002,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_extra_left_closure_m": 0.0001999999999999988,
+        "max_extra_right_closure_m": 9.99999999999994e-05,
+        "max_simultaneous_joint_aperture_shrink_m": 0.0002999999999999982,
+        "final_joint_aperture_m": 0.0497,
+        "pad_net_gap_m": null,
+        "pad_reason": "unbound_opposed_surfaces_and_cross_section",
+        "ee_max_from_start_m": 0.002,
+        "link8_surface_max_from_start_m": 0.2,
+        "minimum_clearance_m": 0.016,
+        "surface_vertex_index": 1,
+        "surface_peak_step": 2,
+        "mesh_vertices_sha256": "ab75c439c1f9ca52f01e8a1b3c47e85a154f067211a7a9666a24d97b492ff3e1",
+        "ee_point": "Link6 body origin",
+        "closest_collision_pair": [
+          "Link8",
+          "synthetic_wall"
+        ],
+        "clearance_step": 2,
+        "required_set_sha256": "91683bb53d8bbf29f4022f5c63c5760f9942062cad6d834438c89c467d80f580"
+      },
+      "freeze_to_settled_travel": {
+        "status": "OBSERVED_AT_SAMPLES",
+        "first_step": 0,
+        "last_step": 2,
+        "rows": 3,
+        "arm_max_abs_rad": [
+          0.002,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_extra_left_closure_m": 0.0001999999999999988,
+        "max_extra_right_closure_m": 9.99999999999994e-05,
+        "max_simultaneous_joint_aperture_shrink_m": 0.0002999999999999982,
+        "final_joint_aperture_m": 0.0497,
+        "pad_net_gap_m": null,
+        "pad_reason": "unbound_opposed_surfaces_and_cross_section",
+        "ee_max_from_start_m": 0.002,
+        "link8_surface_max_from_start_m": 0.2,
+        "minimum_clearance_m": 0.016,
+        "surface_vertex_index": 1,
+        "surface_peak_step": 2,
+        "mesh_vertices_sha256": "ab75c439c1f9ca52f01e8a1b3c47e85a154f067211a7a9666a24d97b492ff3e1",
+        "ee_point": "Link6 body origin",
+        "closest_collision_pair": [
+          "Link8",
+          "synthetic_wall"
+        ],
+        "clearance_step": 2,
+        "required_set_sha256": "91683bb53d8bbf29f4022f5c63c5760f9942062cad6d834438c89c467d80f580"
+      },
+      "hold_drift": {
+        "status": "OBSERVED_AT_SAMPLES",
+        "first_step": 2,
+        "last_step": 3,
+        "rows": 2,
+        "arm_max_abs_rad": [
+          0.001,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_extra_left_closure_m": 0.0,
+        "max_extra_right_closure_m": 0.0,
+        "max_simultaneous_joint_aperture_shrink_m": 0.0,
+        "final_joint_aperture_m": 0.04970000000000001,
+        "pad_net_gap_m": null,
+        "pad_reason": "unbound_opposed_surfaces_and_cross_section",
+        "ee_max_from_start_m": 0.001,
+        "link8_surface_max_from_start_m": 0.14142135623730953,
+        "minimum_clearance_m": 0.014,
+        "surface_vertex_index": 1,
+        "surface_peak_step": 3,
+        "mesh_vertices_sha256": "ab75c439c1f9ca52f01e8a1b3c47e85a154f067211a7a9666a24d97b492ff3e1",
+        "ee_point": "Link6 body origin",
+        "closest_collision_pair": [
+          "Link8",
+          "synthetic_wall"
+        ],
+        "clearance_step": 3,
+        "required_set_sha256": "91683bb53d8bbf29f4022f5c63c5760f9942062cad6d834438c89c467d80f580"
+      }
+    },
+    "labels": [
+      "末端参考点",
+      "材料表面点",
+      "两指坐标差缩小",
+      "最小外障碍净距"
+    ],
+    "values_m": [
+      0.002,
+      0.2,
+      0.0002999999999999947,
+      0.016
+    ],
+    "pad_gap_m": null
+  },
+  "parents": {
+    "tests/measurement_cases.py": "19a1689e8c18e79d5205f1b237734ab748a894d8699a4d1642318bba19b1e952",
+    "source/measurement_geometry.py": "f1106cf7b9076a1f0b209a12f66831adc8854c7c18a6ad018292a4f751459252",
+    "source/measurement.py": "6472931e64f6f6bc43bbcce69205f3a6d99214fcd42923dc5a513599f0c2c5f3"
+  }
+}

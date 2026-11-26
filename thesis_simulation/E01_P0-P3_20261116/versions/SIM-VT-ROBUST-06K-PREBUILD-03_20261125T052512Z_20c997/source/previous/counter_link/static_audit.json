@@ -1,0 +1,190 @@
+{
+  "sdk_sha256": "78f5455cbcbc2b4c1452f09a096aaa1d79893d63bbeb0bad93f610ddde19d264",
+  "sources": {
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/libmujoco.so.3.2.3": "78f5455cbcbc2b4c1452f09a096aaa1d79893d63bbeb0bad93f610ddde19d264",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06H_20261124T113958Z_95ce06/atomic_preflight/incident_xml_compiler/TryCompile_objdump.txt": "336d0993f2a53324fee920b287bff6ce4789486d5684aa374a01c7cf379bba5b",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06B_20261124T045009Z_1f3921/native_discrete_model/upstream_3.2.3/src/engine/engine_forward.c": "3fd61739f1101588cdc8ffdd5a03e9776c31abe346c7298f81a9232cc01398a6",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06B_20261124T045009Z_1f3921/native_discrete_model/upstream_3.2.3/src/engine/engine_io.c": "b13cfa3283b4b6f3f9881c5aa141e5ea918fc69254588fd4a64a03d0aa13ee7d",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/include/mujoco/mjdata.h": "23be87e89875567a7be755a3cbe1048dae721ac602998388f27a8e0ff24c7807",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K_20261125T033326Z_ba3d6e/compiler_step_accounting/observe.py": "45080d79392e14921b3536b79480ab326d18b0defae603572d419ffc49eaadd7",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K_20261125T033326Z_ba3d6e/compiler_step_accounting/frozen_profile.json": "6cc700d0b1cf6d5b845afb60683323dfb4575765364023df735b32ab40622b86",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K_20261125T033326Z_ba3d6e/compiler_step_accounting/frozen_time_layout.json": "eceab58be6bd5310804bc8cd869a3555334a44f6ce5efb8ed7ffe96d6a158f42",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K_20261125T033326Z_ba3d6e/build_isolation/build_only_worker.c": "6f76d2793104372bda7c193b30adec26ed5461416bf42191c6a525a65e89ae29",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K_20261125T033326Z_ba3d6e/build_isolation/prospective_worker.o": "7156efed72eff08ba804f0ac673cec5c007984b15416549341ab89502eda0318",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29/counter_link/edge_machine.py": "70cb689eedc4750686d39379fb7bbb858d79794d479e1eeca5eed5205da31efc",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29/counter_link/frozen_events.py": "2a211f3756f954671a5f5d9156f857ff2cc4ca619c943452c8e4332ad7d0a5e2"
+  },
+  "engine_line_numbers": {
+    "step_start": 1065,
+    "step_forward": 1071,
+    "step_integrator_switch": 1080,
+    "time_advance": 748,
+    "allocator": 1271,
+    "delete_data": 1910
+  },
+  "SDK_function_extent": {
+    "mj_step": {
+      "start": 1592608,
+      "size": 1229
+    },
+    "mj_step1": {
+      "start": 1593840,
+      "size": 735
+    },
+    "mj_step2": {
+      "start": 1594576,
+      "size": 1756
+    },
+    "mj_stepSkip": {
+      "start": 1526544,
+      "size": 501
+    },
+    "mj_Euler": {
+      "start": 1584176,
+      "size": 7
+    },
+    "mj_EulerSkip": {
+      "start": 1581088,
+      "size": 1220
+    },
+    "mj_RungeKutta": {
+      "start": 1584192,
+      "size": 4455
+    },
+    "mj_implicit": {
+      "start": 1592592,
+      "size": 7
+    },
+    "mj_implicitSkip": {
+      "start": 1590256,
+      "size": 2327
+    },
+    "mj_advance": {
+      "start": 1582320,
+      "size": 1852
+    },
+    "mj_makeRawData": {
+      "start": 1763792,
+      "size": 11168
+    },
+    "mj_deleteData": {
+      "start": 1796048,
+      "size": 474
+    },
+    "mj_loadXML": {
+      "start": 3226192,
+      "size": 613
+    }
+  },
+  "trycompile_call_offsets": {
+    "alloc_call": 2946342,
+    "alloc_return": 2946347,
+    "step_return": 2946404,
+    "free_call": 2946408,
+    "free_return": 2946413
+  },
+  "time_layout": {
+    "mjData_time_offset_bytes": 161616,
+    "mjtNum_bytes": 8,
+    "mjData_bytes": 162760,
+    "fixture_time_offset_bytes": 0
+  },
+  "archived_observations": {
+    "ok": {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K_20261125T033326Z_ba3d6e/tests/counter/attempt_3/ok/events.jsonl",
+      "sha256": "98c57856d29878e8e3d95230f2290a761cebd8b77e34a47486d754697ca75d48",
+      "records": 11,
+      "final": {
+        "seq": 11,
+        "kind": "FINAL",
+        "monotonic_ns": 7244228173710,
+        "wall_ns": 1795578088000208183,
+        "pid": 40003,
+        "tid": null,
+        "process_instance": "79a8aad2-4d3b-43f3-a45c-4793c0695b68/40003/724409",
+        "phase": "finished",
+        "budget": 1,
+        "counts": {
+          "step_body_requests": 1,
+          "admitted_entries": 1,
+          "normal_returns": 1,
+          "temporary_entries": 1,
+          "main_entries": 0,
+          "compiler_phase_entries": 1,
+          "formal_trial_entries": 0,
+          "integrator_calls": 1
+        },
+        "mode": "no_plant_fixture",
+        "result": "CLOSED",
+        "reason": null,
+        "unmatched_entries": 0
+      }
+    },
+    "fixed_dso_no_model": {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K_20261125T033326Z_ba3d6e/tests/counter/attempt_3/fixed_dso_no_model/events.jsonl",
+      "sha256": "57ad6f7747488aa937e5d3f689caf0ad3447ccccb8120fd6e3bdd7b153938baf",
+      "records": 3,
+      "final": {
+        "seq": 3,
+        "kind": "FINAL",
+        "monotonic_ns": 7246292613936,
+        "wall_ns": 1795578090064648481,
+        "pid": 40074,
+        "tid": null,
+        "process_instance": "79a8aad2-4d3b-43f3-a45c-4793c0695b68/40074/724609",
+        "phase": "startup",
+        "budget": 0,
+        "counts": {
+          "step_body_requests": 0,
+          "admitted_entries": 0,
+          "normal_returns": 0,
+          "temporary_entries": 0,
+          "main_entries": 0,
+          "compiler_phase_entries": 0,
+          "formal_trial_entries": 0,
+          "integrator_calls": 0
+        },
+        "mode": "load_only_frozen_dso",
+        "result": "CLOSED",
+        "reason": null,
+        "unmatched_entries": 0
+      }
+    },
+    "crash": {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K_20261125T033326Z_ba3d6e/tests/counter/attempt_3/crash/events.jsonl",
+      "sha256": "4a08d62131d6aae98078ca03c967dc349d0d0758ee83a3a824a9abe2aee717bf",
+      "records": 6,
+      "final": {
+        "seq": 6,
+        "kind": "FINAL",
+        "monotonic_ns": 7245866491185,
+        "wall_ns": 1795578089638525804,
+        "pid": 40062,
+        "tid": null,
+        "process_instance": "79a8aad2-4d3b-43f3-a45c-4793c0695b68/40062/724573",
+        "phase": "compiler",
+        "budget": 1,
+        "counts": {
+          "step_body_requests": 1,
+          "admitted_entries": 1,
+          "normal_returns": 0,
+          "temporary_entries": 1,
+          "main_entries": 0,
+          "compiler_phase_entries": 1,
+          "formal_trial_entries": 0,
+          "integrator_calls": 0
+        },
+        "mode": "no_plant_fixture",
+        "result": "BLOCKED",
+        "reason": "Denied('signal or premature termination before normal return: 50\\t../sysdeps/unix/sysv/linux/raise.c: No such file or directory.')",
+        "unmatched_entries": 1
+      },
+      "postmortem_verdict": "OUTCOME_UNKNOWN"
+    }
+  },
+  "actual_K02_model_calls": 0,
+  "real_positive_body_returns_observed_in_K02": 0,
+  "real_pinned_runtime_binding": "06K historical load-only 13 function and 3 site sentinels; no model, no positive flow",
+  "original_build_abi": "int k06_verified_parent_build_grant_and_live_counter(void), strong unresolved C symbol",
+  "actual_formal_build_worker_linked": false
+}

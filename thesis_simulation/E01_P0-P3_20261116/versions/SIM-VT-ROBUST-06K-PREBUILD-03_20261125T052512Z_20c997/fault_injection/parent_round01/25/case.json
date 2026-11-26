@@ -1,0 +1,9 @@
+{
+  "case": 25,
+  "fixture_authority_domain": "PREBUILD03/NO_MODEL_ONLY/1",
+  "trial": "48f3ec64-db4c-441d-a57d-822e52cf3c8f",
+  "real_grants": 0,
+  "raw_result": "fault_injection/parent_round01/25/parent_result.json",
+  "outcome": "PERMANENTLY_CLOSED",
+  "observation": "ValueError:EVENT_ORDER"
+}

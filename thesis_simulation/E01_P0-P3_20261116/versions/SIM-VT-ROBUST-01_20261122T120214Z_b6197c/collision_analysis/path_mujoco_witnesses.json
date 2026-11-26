@@ -1,0 +1,270 @@
+{
+  "source": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/audit/init/independent_camera_settled/observed_start.json",
+    "sha256": "e7793bc1944ade79ccf794d042c3d4a45ca386ce7d719cebb5747a10f98898cf"
+  },
+  "cases": [
+    {
+      "path": "original_r2",
+      "group": "empirical",
+      "ref_index": 30611,
+      "error_id": 22835,
+      "q8": [
+        -1.8618015875911145,
+        -0.734549069433872,
+        1.1364308651904447,
+        0.00551195144580611,
+        -1.0760903738967873,
+        1.0039665908943505,
+        -0.025,
+        0.025
+      ],
+      "fcl_contact": [
+        [
+          "Link8",
+          "carton_work_support",
+          0.0007743164495883423
+        ]
+      ],
+      "mujoco_non_support_contacts": [
+        {
+          "a": {
+            "geom": 23,
+            "geom_name": "carton_work_support_geom",
+            "body": "detected_support"
+          },
+          "b": {
+            "geom": 20,
+            "geom_name": null,
+            "body": "Link8"
+          },
+          "dist_m": -0.000773904207400658,
+          "efc": 1
+        }
+      ],
+      "mujoco_link8_carton_signed_hull_m": 0.0025860504748168225
+    },
+    {
+      "path": "original_r2",
+      "group": "single",
+      "ref_index": 30739,
+      "error_id": 2,
+      "q8": [
+        -1.8619654501188867,
+        -0.7395570007841665,
+        1.1475933870504513,
+        0.0052033384265679945,
+        -1.078926464131338,
+        1.0089772084516724,
+        -0.025,
+        0.025
+      ],
+      "fcl_contact": [
+        [
+          "Link8",
+          "carton_work_support",
+          0.00044706954498433026
+        ]
+      ],
+      "mujoco_non_support_contacts": [
+        {
+          "a": {
+            "geom": 23,
+            "geom_name": "carton_work_support_geom",
+            "body": "detected_support"
+          },
+          "b": {
+            "geom": 20,
+            "geom_name": null,
+            "body": "Link8"
+          },
+          "dist_m": -0.0004466560400441105,
+          "efc": 1
+        }
+      ],
+      "mujoco_link8_carton_signed_hull_m": 0.004350785782607305
+    },
+    {
+      "path": "original_r2",
+      "group": "corners",
+      "ref_index": 30547,
+      "error_id": 0,
+      "q8": [
+        -1.8618318890868009,
+        -0.7312680851788885,
+        1.1325574340363636,
+        0.005145686731411177,
+        -1.0781207963808601,
+        1.000380119280587,
+        -0.025,
+        0.025
+      ],
+      "fcl_contact": [
+        [
+          "Link8",
+          "carton_work_support",
+          0.0003523500429583534
+        ]
+      ],
+      "mujoco_non_support_contacts": [
+        {
+          "a": {
+            "geom": 23,
+            "geom_name": "carton_work_support_geom",
+            "body": "detected_support"
+          },
+          "b": {
+            "geom": 20,
+            "geom_name": null,
+            "body": "Link8"
+          },
+          "dist_m": -0.00035193836319744737,
+          "efc": 1
+        }
+      ],
+      "mujoco_link8_carton_signed_hull_m": 0.0016676132041962036
+    },
+    {
+      "path": "original_r2",
+      "group": "joint_box",
+      "ref_index": 30611,
+      "error_id": 0,
+      "q8": [
+        -1.8618098866742399,
+        -0.7333277429885917,
+        1.1347830833731551,
+        0.00534047107260119,
+        -1.0772194172239626,
+        1.0042812842954598,
+        -0.025,
+        0.025
+      ],
+      "fcl_contact": [
+        [
+          "Link8",
+          "carton_work_support",
+          0.000670507482905255
+        ]
+      ],
+      "mujoco_non_support_contacts": [
+        {
+          "a": {
+            "geom": 23,
+            "geom_name": "carton_work_support_geom",
+            "body": "detected_support"
+          },
+          "b": {
+            "geom": 20,
+            "geom_name": null,
+            "body": "Link8"
+          },
+          "dist_m": -0.0006700955170250433,
+          "efc": 1
+        }
+      ],
+      "mujoco_link8_carton_signed_hull_m": 0.0021403564500271114
+    },
+    {
+      "path": "SMALL_CORRECTION",
+      "group": "corners",
+      "ref_index": 33952,
+      "error_id": 0,
+      "q8": [
+        -1.8715393842347219,
+        -0.7049398767793906,
+        1.12750086657437,
+        0.09493221781709066,
+        -1.1622119410480598,
+        0.9658719136778404,
+        -0.025,
+        0.025
+      ],
+      "fcl_contact": [
+        [
+          "Link8",
+          "diagnostic_target",
+          0.00025703880584645897
+        ]
+      ],
+      "mujoco_non_support_contacts": [
+        {
+          "a": {
+            "geom": 21,
+            "geom_name": "target_obb",
+            "body": "diagnostic_target"
+          },
+          "b": {
+            "geom": 20,
+            "geom_name": null,
+            "body": "Link8"
+          },
+          "dist_m": -0.00012828093176481186,
+          "efc": 1
+        }
+      ],
+      "mujoco_link8_carton_signed_hull_m": -0.00012828093176480638
+    },
+    {
+      "path": "SMALL_CORRECTION",
+      "group": "joint_box",
+      "ref_index": 34208,
+      "error_id": 0,
+      "q8": [
+        -1.8722117950084844,
+        -0.6983504266070718,
+        1.1235925350872678,
+        0.11512035919496798,
+        -1.175911372470404,
+        0.9580571585462619,
+        -0.025,
+        0.025
+      ],
+      "fcl_contact": [
+        [
+          "Link8",
+          "diagnostic_target",
+          0.00010385247681161613
+        ]
+      ],
+      "mujoco_non_support_contacts": [
+        {
+          "a": {
+            "geom": 21,
+            "geom_name": "target_obb",
+            "body": "diagnostic_target"
+          },
+          "b": {
+            "geom": 20,
+            "geom_name": null,
+            "body": "Link8"
+          },
+          "dist_m": -0.00010352302133067954,
+          "efc": 1
+        }
+      ],
+      "mujoco_link8_carton_signed_hull_m": -0.00010352302133067481
+    },
+    {
+      "path": "SMALL_CORRECTION",
+      "group": "exact_empirical_weakest_at_section",
+      "ref_index": 34336,
+      "error_id": 22835,
+      "q8": [
+        -1.8725606913806074,
+        -0.6970058491027467,
+        1.1229397112441675,
+        0.1248595828135646,
+        -1.1822550068952626,
+        0.9528520279146976,
+        -0.025,
+        0.025
+      ],
+      "fcl_contact": null,
+      "mujoco_non_support_contacts": [],
+      "mujoco_link8_carton_signed_hull_m": 6.908423361446529e-05
+    }
+  ],
+  "steps": 0,
+  "formal_trials": 0,
+  "semantics": "static constraint construction only; active indices do not establish a dynamic impact or force"
+}

@@ -1,0 +1,151 @@
+{
+  "scope": "synthetic only",
+  "cases": [
+    {
+      "id": "POS_model_structure",
+      "stage": "model_structure",
+      "expected": "FIXTURE_CONSISTENT",
+      "observed": "FIXTURE_CONSISTENT",
+      "pass": true,
+      "exit_code": 0,
+      "raw_result": "validators/software_final/ledger/model_structure/a14ba730c9ba7c96a6cc4898fee9a29125d5ffc7b23dd80b4ef10a8b84851473/result.json"
+    },
+    {
+      "id": "POS_state_108",
+      "stage": "state_108",
+      "expected": "FIXTURE_CONSISTENT",
+      "observed": "FIXTURE_CONSISTENT",
+      "pass": true,
+      "exit_code": 0,
+      "raw_result": "validators/software_final/ledger/state_108/a14ba730c9ba7c96a6cc4898fee9a29125d5ffc7b23dd80b4ef10a8b84851473/result.json"
+    },
+    {
+      "id": "POS_fcl_85",
+      "stage": "fcl_85",
+      "expected": "FIXTURE_CONSISTENT",
+      "observed": "FIXTURE_CONSISTENT",
+      "pass": true,
+      "exit_code": 0,
+      "raw_result": "validators/software_final/ledger/fcl_85/a14ba730c9ba7c96a6cc4898fee9a29125d5ffc7b23dd80b4ef10a8b84851473/result.json"
+    },
+    {
+      "id": "POS_geometry_136",
+      "stage": "geometry_136",
+      "expected": "FIXTURE_CONSISTENT",
+      "observed": "FIXTURE_CONSISTENT",
+      "pass": true,
+      "exit_code": 0,
+      "raw_result": "validators/software_final/ledger/geometry_136/a14ba730c9ba7c96a6cc4898fee9a29125d5ffc7b23dd80b4ef10a8b84851473/result.json"
+    },
+    {
+      "id": "POS_terminal_set",
+      "stage": "terminal_set",
+      "expected": "FIXTURE_CONSISTENT",
+      "observed": "FIXTURE_CONSISTENT",
+      "pass": true,
+      "exit_code": 0,
+      "raw_result": "validators/software_final/ledger/terminal_set/a14ba730c9ba7c96a6cc4898fee9a29125d5ffc7b23dd80b4ef10a8b84851473/result.json"
+    },
+    {
+      "id": "POS_prefix_247",
+      "stage": "prefix_247",
+      "expected": "FIXTURE_CONSISTENT",
+      "observed": "FIXTURE_CONSISTENT",
+      "pass": true,
+      "exit_code": 0,
+      "raw_result": "validators/software_final/ledger/prefix_247/a14ba730c9ba7c96a6cc4898fee9a29125d5ffc7b23dd80b4ef10a8b84851473/result.json"
+    },
+    {
+      "id": "POS_timing_493",
+      "stage": "timing_493",
+      "expected": "FIXTURE_CONSISTENT",
+      "observed": "FIXTURE_CONSISTENT",
+      "pass": true,
+      "exit_code": 0,
+      "raw_result": "validators/software_final/ledger/timing_493/a14ba730c9ba7c96a6cc4898fee9a29125d5ffc7b23dd80b4ef10a8b84851473/result.json"
+    },
+    {
+      "id": "POS_inflight_986",
+      "stage": "inflight_986",
+      "expected": "FIXTURE_CONSISTENT",
+      "observed": "FIXTURE_CONSISTENT",
+      "pass": true,
+      "exit_code": 0,
+      "raw_result": "validators/software_final/ledger/inflight_986/a14ba730c9ba7c96a6cc4898fee9a29125d5ffc7b23dd80b4ef10a8b84851473/result.json"
+    },
+    {
+      "id": 15,
+      "stage": "state_108",
+      "expected": "STATE_108_LENGTH",
+      "observed": "STATE_108_LENGTH",
+      "pass": true,
+      "exit_code": 1,
+      "raw_result": "validators/software_final/ledger/state_108/da58b47136cedb12e262358f5aa416a5050dfe7f83be575763ebda3337472913/result.json"
+    },
+    {
+      "id": 16,
+      "stage": "fcl_85",
+      "expected": "MISSING_FCL",
+      "observed": "MISSING_FCL",
+      "pass": true,
+      "exit_code": 1,
+      "raw_result": "validators/software_final/ledger/fcl_85/c558359a863d13c8b73e1eacdf37a36f594ee8b95acc9e03e0d3d506256947cb/result.json"
+    },
+    {
+      "id": 17,
+      "stage": "fcl_85",
+      "expected": "FCL_85_COUNT",
+      "observed": "FCL_85_COUNT",
+      "pass": true,
+      "exit_code": 1,
+      "raw_result": "validators/software_final/ledger/fcl_85/1f1c6eab4baa90088cb943d3b70d59cef748ad3c24571a52ea06de585d885e4d/result.json"
+    },
+    {
+      "id": 18,
+      "stage": "terminal_set",
+      "expected": "TERMINAL_PIN",
+      "observed": "TERMINAL_PIN",
+      "pass": true,
+      "exit_code": 1,
+      "raw_result": "validators/software_final/ledger/terminal_set/0be6126d0f6347f5476994ff03ae56657a40de08cde809eba6018087321f647f/result.json"
+    },
+    {
+      "id": "REPEAT",
+      "stage": "state_108",
+      "expected": "ATTEMPT_ALREADY_RESERVED_NO_RETRY",
+      "observed": "ATTEMPT_ALREADY_RESERVED_NO_RETRY",
+      "pass": true,
+      "exit_code": 3,
+      "raw_result": "validators/software_final/ledger/state_108/a14ba730c9ba7c96a6cc4898fee9a29125d5ffc7b23dd80b4ef10a8b84851473/result.json"
+    },
+    {
+      "id": "DOMAIN",
+      "stage": "state_108",
+      "expected": "EVIDENCE_DOMAIN",
+      "observed": "EVIDENCE_DOMAIN",
+      "pass": true,
+      "exit_code": 1,
+      "raw_result": "validators/software_final/ledger/state_108/e2c087851d7e0c248c9f7518c37dfe2204aae3bea396619bd74eaed75b26e15c/result.json"
+    },
+    {
+      "id": "ACTUAL_FINGER_RANGE",
+      "stage": "state_108",
+      "expected": "ACTUAL_AXIS_RANGE",
+      "observed": "ACTUAL_AXIS_RANGE",
+      "pass": true,
+      "exit_code": 1,
+      "raw_result": "validators/software_final/ledger/state_108/2e486e6c96e45441b9b01d8097a3521181a5a0fcc7225ba010bd384b75f1da56/result.json"
+    },
+    {
+      "id": "EQUILIBRIUM_RESIDUAL",
+      "stage": "state_108",
+      "expected": "EQUILIBRIUM_RESIDUAL",
+      "observed": "EQUILIBRIUM_RESIDUAL",
+      "pass": true,
+      "exit_code": 1,
+      "raw_result": "validators/software_final/ledger/state_108/c7084fa37e60adf0d60a2a4ed3b4377cd81b0325d07fdc94416877aba3e0b13c/result.json"
+    }
+  ],
+  "passed": 16,
+  "total": 16
+}

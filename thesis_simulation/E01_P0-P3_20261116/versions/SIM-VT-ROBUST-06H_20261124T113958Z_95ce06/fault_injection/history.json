@@ -1,0 +1,821 @@
+{
+  "06G_software": 153,
+  "06F_numerical": 20,
+  "06F_replay_on_sealed_outcomes": 25,
+  "cases_06G": [
+    {
+      "suite": "tests/runtime_results.json",
+      "id": 1,
+      "passed": true
+    },
+    {
+      "suite": "tests/runtime_results.json",
+      "id": 2,
+      "passed": true
+    },
+    {
+      "suite": "tests/runtime_results.json",
+      "id": 3,
+      "passed": true
+    },
+    {
+      "suite": "tests/runtime_results.json",
+      "id": 4,
+      "passed": true
+    },
+    {
+      "suite": "tests/runtime_results.json",
+      "id": 5,
+      "passed": true
+    },
+    {
+      "suite": "tests/runtime_results.json",
+      "id": 6,
+      "passed": true
+    },
+    {
+      "suite": "tests/runtime_results.json",
+      "id": 7,
+      "passed": true
+    },
+    {
+      "suite": "tests/runtime_results.json",
+      "id": 8,
+      "passed": true
+    },
+    {
+      "suite": "tests/runtime_results.json",
+      "id": 9,
+      "passed": true
+    },
+    {
+      "suite": "tests/runtime_results.json",
+      "id": 10,
+      "passed": true
+    },
+    {
+      "suite": "tests/runtime_results.json",
+      "id": 11,
+      "passed": true
+    },
+    {
+      "suite": "tests/runtime_results.json",
+      "id": 12,
+      "passed": true
+    },
+    {
+      "suite": "tests/runtime_results.json",
+      "id": 13,
+      "passed": true
+    },
+    {
+      "suite": "tests/runtime_results.json",
+      "id": 14,
+      "passed": true
+    },
+    {
+      "suite": "tests/runtime_results.json",
+      "id": 15,
+      "passed": true
+    },
+    {
+      "suite": "tests/runtime_results.json",
+      "id": 16,
+      "passed": true
+    },
+    {
+      "suite": "tests/runtime_results.json",
+      "id": 17,
+      "passed": true
+    },
+    {
+      "suite": "tests/runtime_results.json",
+      "id": 18,
+      "passed": true
+    },
+    {
+      "suite": "tests/runtime_results.json",
+      "id": 19,
+      "passed": true
+    },
+    {
+      "suite": "tests/runtime_results.json",
+      "id": 20,
+      "passed": true
+    },
+    {
+      "suite": "tests/runtime_results.json",
+      "id": 21,
+      "passed": true
+    },
+    {
+      "suite": "tests/runtime_results.json",
+      "id": 22,
+      "passed": true
+    },
+    {
+      "suite": "tests/runtime_results.json",
+      "id": 23,
+      "passed": true
+    },
+    {
+      "suite": "tests/runtime_results.json",
+      "id": 24,
+      "passed": true
+    },
+    {
+      "suite": "tests/runtime_results.json",
+      "id": 25,
+      "passed": true
+    },
+    {
+      "suite": "tests/runtime_results.json",
+      "id": 26,
+      "passed": true
+    },
+    {
+      "suite": "tests/runtime_results.json",
+      "id": 27,
+      "passed": true
+    },
+    {
+      "suite": "tests/runtime_results.json",
+      "id": 28,
+      "passed": true
+    },
+    {
+      "suite": "tests/runtime_results.json",
+      "id": 29,
+      "passed": true
+    },
+    {
+      "suite": "tests/runtime_results.json",
+      "id": 30,
+      "passed": true
+    },
+    {
+      "suite": "tests/runtime_results.json",
+      "id": 31,
+      "passed": true
+    },
+    {
+      "suite": "tests/runtime_results.json",
+      "id": 32,
+      "passed": true
+    },
+    {
+      "suite": "tests/runtime_results.json",
+      "id": 33,
+      "passed": true
+    },
+    {
+      "suite": "tests/runtime_results.json",
+      "id": 34,
+      "passed": true
+    },
+    {
+      "suite": "tests/runtime_results.json",
+      "id": 35,
+      "passed": true
+    },
+    {
+      "suite": "tests/runtime_results.json",
+      "id": 36,
+      "passed": true
+    },
+    {
+      "suite": "tests/runtime_results.json",
+      "id": 37,
+      "passed": true
+    },
+    {
+      "suite": "tests/runtime_results.json",
+      "id": 38,
+      "passed": true
+    },
+    {
+      "suite": "tests/runtime_results.json",
+      "id": 39,
+      "passed": true
+    },
+    {
+      "suite": "tests/runtime_results.json",
+      "id": 40,
+      "passed": true
+    },
+    {
+      "suite": "tests/runtime_results.json",
+      "id": 41,
+      "passed": true
+    },
+    {
+      "suite": "tests/runtime_results.json",
+      "id": 42,
+      "passed": true
+    },
+    {
+      "suite": "tests/runtime_results.json",
+      "id": 43,
+      "passed": true
+    },
+    {
+      "suite": "tests/runtime_results.json",
+      "id": 44,
+      "passed": true
+    },
+    {
+      "suite": "tests/runtime_results.json",
+      "id": 45,
+      "passed": true
+    },
+    {
+      "suite": "tests/runtime_results.json",
+      "id": 46,
+      "passed": true
+    },
+    {
+      "suite": "tests/runtime_results.json",
+      "id": 47,
+      "passed": true
+    },
+    {
+      "suite": "tests/runtime_results.json",
+      "id": 48,
+      "passed": true
+    },
+    {
+      "suite": "tests/runtime_results.json",
+      "id": 49,
+      "passed": true
+    },
+    {
+      "suite": "tests/runtime_results.json",
+      "id": 50,
+      "passed": true
+    },
+    {
+      "suite": "tests/runtime_results.json",
+      "id": 51,
+      "passed": true
+    },
+    {
+      "suite": "tests/runtime_results.json",
+      "id": 52,
+      "passed": true
+    },
+    {
+      "suite": "tests/runtime_results.json",
+      "id": 53,
+      "passed": true
+    },
+    {
+      "suite": "tests/runtime_results.json",
+      "id": 54,
+      "passed": true
+    },
+    {
+      "suite": "tests/runtime_results.json",
+      "id": 55,
+      "passed": true
+    },
+    {
+      "suite": "tests/observer_results.json",
+      "id": "OBS-001",
+      "passed": true
+    },
+    {
+      "suite": "tests/observer_results.json",
+      "id": "OBS-002",
+      "passed": true
+    },
+    {
+      "suite": "tests/observer_results.json",
+      "id": "OBS-003",
+      "passed": true
+    },
+    {
+      "suite": "tests/observer_results.json",
+      "id": "OBS-004",
+      "passed": true
+    },
+    {
+      "suite": "tests/observer_results.json",
+      "id": "OBS-005",
+      "passed": true
+    },
+    {
+      "suite": "tests/observer_results.json",
+      "id": "OBS-006",
+      "passed": true
+    },
+    {
+      "suite": "tests/observer_results.json",
+      "id": "OBS-007",
+      "passed": true
+    },
+    {
+      "suite": "tests/observer_results.json",
+      "id": "OBS-008",
+      "passed": true
+    },
+    {
+      "suite": "tests/observer_results.json",
+      "id": "OBS-009",
+      "passed": true
+    },
+    {
+      "suite": "tests/observer_results.json",
+      "id": "OBS-010",
+      "passed": true
+    },
+    {
+      "suite": "tests/observer_results.json",
+      "id": "OBS-011",
+      "passed": true
+    },
+    {
+      "suite": "tests/observer_results.json",
+      "id": "OBS-012",
+      "passed": true
+    },
+    {
+      "suite": "tests/observer_results.json",
+      "id": "OBS-013",
+      "passed": true
+    },
+    {
+      "suite": "tests/observer_results.json",
+      "id": "OBS-014",
+      "passed": true
+    },
+    {
+      "suite": "tests/observer_results.json",
+      "id": "OBS-015",
+      "passed": true
+    },
+    {
+      "suite": "tests/observer_results.json",
+      "id": "OBS-016",
+      "passed": true
+    },
+    {
+      "suite": "tests/observer_results.json",
+      "id": "OBS-017",
+      "passed": true
+    },
+    {
+      "suite": "tests/observer_results.json",
+      "id": "OBS-018",
+      "passed": true
+    },
+    {
+      "suite": "tests/observer_results.json",
+      "id": "OBS-019",
+      "passed": true
+    },
+    {
+      "suite": "tests/observer_results.json",
+      "id": "OBS-020",
+      "passed": true
+    },
+    {
+      "suite": "tests/observer_results.json",
+      "id": "OBS-021",
+      "passed": true
+    },
+    {
+      "suite": "tests/observer_results.json",
+      "id": "OBS-022",
+      "passed": true
+    },
+    {
+      "suite": "tests/observer_results.json",
+      "id": "OBS-023",
+      "passed": true
+    },
+    {
+      "suite": "tests/observer_results.json",
+      "id": "OBS-024",
+      "passed": true
+    },
+    {
+      "suite": "tests/observer_results.json",
+      "id": "OBS-025",
+      "passed": true
+    },
+    {
+      "suite": "tests/observer_results.json",
+      "id": "OBS-026",
+      "passed": true
+    },
+    {
+      "suite": "tests/observer_results.json",
+      "id": "OBS-027",
+      "passed": true
+    },
+    {
+      "suite": "tests/observer_results.json",
+      "id": "OBS-028",
+      "passed": true
+    },
+    {
+      "suite": "tests/observer_results.json",
+      "id": "OBS-029",
+      "passed": true
+    },
+    {
+      "suite": "tests/observer_results.json",
+      "id": "OBS-030",
+      "passed": true
+    },
+    {
+      "suite": "tests/observer_results.json",
+      "id": "OBS-031",
+      "passed": true
+    },
+    {
+      "suite": "tests/observer_results.json",
+      "id": "OBS-032",
+      "passed": true
+    },
+    {
+      "suite": "tests/observer_results.json",
+      "id": "OBS-033",
+      "passed": true
+    },
+    {
+      "suite": "tests/observer_results.json",
+      "id": "OBS-034",
+      "passed": true
+    },
+    {
+      "suite": "tests/observer_results.json",
+      "id": "OBS-035",
+      "passed": true
+    },
+    {
+      "suite": "tests/observer_results.json",
+      "id": "OBS-036",
+      "passed": true
+    },
+    {
+      "suite": "tests/observer_results.json",
+      "id": "OBS-037",
+      "passed": true
+    },
+    {
+      "suite": "tests/observer_results.json",
+      "id": "OBS-038",
+      "passed": true
+    },
+    {
+      "suite": "tests/observer_results.json",
+      "id": "OBS-039",
+      "passed": true
+    },
+    {
+      "suite": "tests/observer_results.json",
+      "id": "OBS-040",
+      "passed": true
+    },
+    {
+      "suite": "tests/observer_results.json",
+      "id": "OBS-041",
+      "passed": true
+    },
+    {
+      "suite": "tests/observer_results.json",
+      "id": "OBS-042",
+      "passed": true
+    },
+    {
+      "suite": "tests/observer_results.json",
+      "id": "OBS-043",
+      "passed": true
+    },
+    {
+      "suite": "tests/observer_results.json",
+      "id": "OBS-044",
+      "passed": true
+    },
+    {
+      "suite": "tests/observer_results.json",
+      "id": "OBS-045",
+      "passed": true
+    },
+    {
+      "suite": "tests/observer_results.json",
+      "id": "OBS-046",
+      "passed": true
+    },
+    {
+      "suite": "tests/observer_results.json",
+      "id": "OBS-047",
+      "passed": true
+    },
+    {
+      "suite": "tests/observer_results.json",
+      "id": "OBS-048",
+      "passed": true
+    },
+    {
+      "suite": "tests/observer_results.json",
+      "id": "OBS-049",
+      "passed": true
+    },
+    {
+      "suite": "tests/observer_results.json",
+      "id": "OBS-050",
+      "passed": true
+    },
+    {
+      "suite": "tests/observer_results.json",
+      "id": "OBS-051",
+      "passed": true
+    },
+    {
+      "suite": "tests/observer_results.json",
+      "id": "OBS-052",
+      "passed": true
+    },
+    {
+      "suite": "tests/observer_results.json",
+      "id": "OBS-053",
+      "passed": true
+    },
+    {
+      "suite": "tests/observer_results.json",
+      "id": "OBS-054",
+      "passed": true
+    },
+    {
+      "suite": "tests/observer_results.json",
+      "id": "OBS-055",
+      "passed": true
+    },
+    {
+      "suite": "tests/observer_results.json",
+      "id": "OBS-056",
+      "passed": true
+    },
+    {
+      "suite": "tests/observer_results.json",
+      "id": "OBS-057",
+      "passed": true
+    },
+    {
+      "suite": "tests/observer_results.json",
+      "id": "OBS-058",
+      "passed": true
+    },
+    {
+      "suite": "tests/observer_results.json",
+      "id": "OBS-059",
+      "passed": true
+    },
+    {
+      "suite": "tests/observer_results.json",
+      "id": "OBS-060",
+      "passed": true
+    },
+    {
+      "suite": "tests/observer_results.json",
+      "id": "OBS-061",
+      "passed": true
+    },
+    {
+      "suite": "tests/observer_results.json",
+      "id": "OBS-062",
+      "passed": true
+    },
+    {
+      "suite": "tests/observer_results.json",
+      "id": "OBS-063",
+      "passed": true
+    },
+    {
+      "suite": "tests/observer_results.json",
+      "id": "OBS-064",
+      "passed": true
+    },
+    {
+      "suite": "tests/observer_results.json",
+      "id": "OBS-065",
+      "passed": true
+    },
+    {
+      "suite": "tests/observer_results.json",
+      "id": "OBS-066",
+      "passed": true
+    },
+    {
+      "suite": "tests/observer_results.json",
+      "id": "OBS-067",
+      "passed": true
+    },
+    {
+      "suite": "tests/observer_results.json",
+      "id": "OBS-068",
+      "passed": true
+    },
+    {
+      "suite": "tests/observer_results.json",
+      "id": "OBS-069",
+      "passed": true
+    },
+    {
+      "suite": "tests/observer_results.json",
+      "id": "OBS-070",
+      "passed": true
+    },
+    {
+      "suite": "tests/observer_results.json",
+      "id": "OBS-071",
+      "passed": true
+    },
+    {
+      "suite": "tests/observer_results.json",
+      "id": "OBS-072",
+      "passed": true
+    },
+    {
+      "suite": "tests/observer_results.json",
+      "id": "OBS-073",
+      "passed": true
+    },
+    {
+      "suite": "tests/observer_results.json",
+      "id": "OBS-074",
+      "passed": true
+    },
+    {
+      "suite": "tests/observer_results.json",
+      "id": "OBS-075",
+      "passed": true
+    },
+    {
+      "suite": "tests/observer_results.json",
+      "id": "OBS-076",
+      "passed": true
+    },
+    {
+      "suite": "tests/observer_results.json",
+      "id": "OBS-077",
+      "passed": true
+    },
+    {
+      "suite": "tests/observer_results.json",
+      "id": "OBS-078",
+      "passed": true
+    },
+    {
+      "suite": "tests/observer_results.json",
+      "id": "OBS-079",
+      "passed": true
+    },
+    {
+      "suite": "tests/parent_watch_results.json",
+      "id": "normal",
+      "passed": true
+    },
+    {
+      "suite": "tests/parent_watch_results.json",
+      "id": "closed",
+      "passed": true
+    },
+    {
+      "suite": "tests/parent_watch_results.json",
+      "id": "late",
+      "passed": true
+    },
+    {
+      "suite": "tests/parent_watch_results.json",
+      "id": "hang",
+      "passed": true
+    },
+    {
+      "suite": "tests/parent_watch_results.json",
+      "id": "ignore_term",
+      "passed": true
+    },
+    {
+      "suite": "tests/parent_watch_results.json",
+      "id": "nonzero",
+      "passed": true
+    },
+    {
+      "suite": "tests/parent_watch_results.json",
+      "id": "invalid_message",
+      "passed": true
+    },
+    {
+      "suite": "tests/parent_watch_results.json",
+      "id": "no_grant",
+      "passed": true
+    },
+    {
+      "suite": "tests/parent_watch_results.json",
+      "id": "ticket_present_zero_budget",
+      "passed": true
+    },
+    {
+      "suite": "one_shot_executor/native/lock_fixture_receipt.json",
+      "id": "N01_first_call",
+      "passed": true
+    },
+    {
+      "suite": "one_shot_executor/native/lock_fixture_receipt.json",
+      "id": "N02_second_call_denied",
+      "passed": true
+    },
+    {
+      "suite": "one_shot_executor/native/lock_fixture_receipt.json",
+      "id": "N03_repeated_stop_keeps_lock",
+      "passed": true
+    },
+    {
+      "suite": "one_shot_executor/native/lock_fixture_receipt.json",
+      "id": "N04_zero_budget",
+      "passed": true
+    },
+    {
+      "suite": "one_shot_executor/native/lock_fixture_receipt.json",
+      "id": "N05_overbudget",
+      "passed": true
+    },
+    {
+      "suite": "one_shot_executor/native/lock_fixture_receipt.json",
+      "id": "N06_throw_burns_budget",
+      "passed": true
+    },
+    {
+      "suite": "one_shot_executor/native/lock_fixture_receipt.json",
+      "id": "N07_retry_after_throw_denied",
+      "passed": true
+    },
+    {
+      "suite": "one_shot_executor/native/lock_fixture_receipt.json",
+      "id": "N08_closed_before_first",
+      "passed": true
+    },
+    {
+      "suite": "one_shot_executor/native/lock_fixture_receipt.json",
+      "id": "N09_reentrant_call_denied",
+      "passed": true
+    },
+    {
+      "suite": "one_shot_executor/native/lock_fixture_receipt.json",
+      "id": "N10_reserved_before_call",
+      "passed": true
+    }
+  ],
+  "cases_06F": [
+    "both sides of certified common-sum support",
+    "strict interior point within strip 5 and ellipsoid",
+    "common opposite signs crossing exact quadratic in scaled coordinates",
+    "differential opposite signs crossing exact quadratic in scaled coordinates",
+    "warm opposite signs crossing exact quadratic in scaled coordinates",
+    "mass transfer exceeds inherited Newton input hypothesis",
+    "only bias differs, all other generalized force errors zero",
+    "drop zero-direction branch despite measured zero-iteration witnesses",
+    "unproven quotient line search with unchanged Newton tolerance",
+    "nonpositive binary factorization pivot",
+    "qvel error alone exceeds full available Schur reserve",
+    "qpos error alone exceeds full available Schur reserve",
+    "warmstart error alone exceeds full available Schur reserve",
+    "synthetic successor outside exact A_R/32 set",
+    "missing prefix",
+    "lost middle reference timing",
+    "duplicate offset hides missing in-flight ordering",
+    "published residual absent",
+    "nonfinite input",
+    "Newton gradient exactly at strict tolerance",
+    "wrong_model",
+    "missing_identity",
+    "wrong_path",
+    "wrong_terminal",
+    "wrong_controller",
+    "wrong_abi",
+    "integration_request",
+    "dispatch_request",
+    "resume_request",
+    "stale_feedback",
+    "timeout",
+    "parent_disconnect",
+    "log_failure",
+    "wrong_trial",
+    "missing_fcl",
+    "same_process_second_owner",
+    "duplicate_stop",
+    "old_queue",
+    "exclusive_interprocess_owner",
+    "normal_same_trial_replay",
+    "log_failure_same_trial_replay",
+    "timeout_same_trial_replay",
+    "unknown_trial_id",
+    "actual_parent_death",
+    "monitor_death_restart_refusal"
+  ],
+  "real_steps": 0,
+  "historical_native_children_relaunched": 0
+}

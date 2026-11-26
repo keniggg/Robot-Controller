@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "scene_source": "frozen_model_scenario_config",
+  "model_package_hash": "8ca4b71d7babe06a29414deaabdc3388550678127aafec7ab1cdf30aadff4b73",
+  "candidate_interpolation": "piecewise_affine_joint_coordinates",
+  "target_proxy": {
+    "geometry": "target_obb",
+    "source": "scenario_config_target",
+    "pose_certain_for_scope": true,
+    "position_m": [0.31373939961093616, 0.00050413658465588141, 0.00625],
+    "quaternion_wxyz": [0.69021369565260737, 1.1314792769568503e-17, 1.2849629021669956e-17, 0.72360559307786576]
+  },
+  "tabletop_proxy": {
+    "geometry": "detected_support_plane",
+    "source": "frozen_model_support_plane",
+    "position_m": [0.0, 0.0, 0.0],
+    "quaternion_wxyz": [1.0, 0.0, 0.0, 0.0]
+  },
+  "sweep_policy": {
+    "uncertainty_margin_m": 0.001,
+    "numerical_allowance_m": 0.0000001,
+    "margin_provenance": "engineering_assumption_for_software_preacceptance",
+    "max_subdivision_depth": 10,
+    "max_queries": 1500,
+    "timeout_s": 6.0
+  }
+}

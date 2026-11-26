@@ -1,0 +1,24 @@
+{
+  "model_grade": "G0",
+  "visible_surface_geometry_evidence": "C; conditional G1 scale evidence for visible plane",
+  "collision_geometry": null,
+  "mass": null,
+  "inertia": null,
+  "friction": null,
+  "fixed_reference_A_sha256": "2f7b9f6f3d5226adaa7f3b6eb83c9042592a870ecafd141da13bc647f7a808ea",
+  "asset_files": {
+    "models/carton/surface_evidence.npz": "0f8cf5fd646ada572471f0d8de954110888183e2eac4a0ac33b74a4d312fd347",
+    "models/carton/static_reference_scene.xml": "5b552ebc63e9154565126b03faea1f9678cc15bc84c15f22155c0dfbb07debf6",
+    "models/carton/provenance.json": "0ac7d454628d92514bc85cf8d099bc82e010caf708e1248719e0c17a9d6b0fbc",
+    "models/carton/visible_surface.obj": "3c752b2016a922ecda7f15ced331367db703b9a4b51a531d447f097823cca791",
+    "models/carton/frozen_conditions.json": "2aeb4069126f0c5be8ad97d7173adb0de118f7711e4f951a552a52db6a6d403d",
+    "models/carton/source_rgb_texture.png": "ee26edc2818d59c889f1acd0efae2e7f7f16925573f973209c2a345a84cca1fd"
+  },
+  "zero_mj_steps": true,
+  "source_scope": "static visual only",
+  "coordinate_frame": "base frame of frozen A reference; optical axes and corner arrays in surface_evidence.npz",
+  "origin_and_scale": "world-bound vertex coordinates in metres; no added scaling or rigid object frame",
+  "model_scene_origin": "datasets/carton_sim_v3/B_static_A_texture/model.xml",
+  "provenance": "project/carton_static_render_v3/provenance.json",
+  "simulation_index": "datasets/carton_sim_v3/index.json"
+}

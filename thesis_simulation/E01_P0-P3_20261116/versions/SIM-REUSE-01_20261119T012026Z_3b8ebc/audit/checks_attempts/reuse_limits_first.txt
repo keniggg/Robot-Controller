@@ -1,0 +1,1 @@
+First raw JPEG audit rejected its one-hash hypothesis. The complete census found 40 identical files and one alternate byte stream. No physical experiment was rerun.

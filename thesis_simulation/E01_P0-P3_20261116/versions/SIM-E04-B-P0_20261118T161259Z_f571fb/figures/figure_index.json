@@ -1,0 +1,325 @@
+{
+  "count": 8,
+  "entries": [
+    {
+      "figure_id": "figure_01",
+      "scope": "compiled_model_parameters",
+      "source_files": [
+        {
+          "path": "results/model_constraint_audit.json",
+          "sha256": "e052aabae35b52a6936d4f342ac7ed817c91c0c9d65cf6176cf8cc68bea149e1"
+        },
+        {
+          "path": "scripts/figures_p0.py",
+          "sha256": "28557c63aac157f74d2cd2a32cf95c6e24f8ed1f6538d7d9fd699c618de6591f"
+        }
+      ],
+      "script": "scripts/figures_p0.py",
+      "plot_settings": {
+        "font.family": "DejaVu Sans",
+        "font.size": 10,
+        "figure.dpi": 130,
+        "savefig.dpi": 210,
+        "pdf.fonttype": 42,
+        "axes.titleweight": "semibold"
+      },
+      "outputs": {
+        "png": {
+          "path": "figures/thesis_png/figure_01.png",
+          "sha256": "b13fb2ff6163a874708e158a4891abd101d2a02c492290c666bff69a2dd91667"
+        },
+        "pdf": {
+          "path": "figures/thesis_pdf/figure_01.pdf",
+          "sha256": "61f458b0de4c678b55b393c5eedb2dc1884a10989e124669aa56f87ee892393d"
+        }
+      },
+      "numeric_source": {
+        "path": "figures/source/figure_01.json",
+        "sha256": "1cc7da16257905c7116dc7428726d8a0ca0422c665c426ac7d63cc55223f22c9"
+      }
+    },
+    {
+      "figure_id": "figure_02",
+      "scope": "static_mesh_probes_and_historical_configuration",
+      "source_files": [
+        {
+          "path": "results/model_constraint_audit.json",
+          "sha256": "e052aabae35b52a6936d4f342ac7ed817c91c0c9d65cf6176cf8cc68bea149e1"
+        },
+        {
+          "path": "scripts/figures_p0.py",
+          "sha256": "28557c63aac157f74d2cd2a32cf95c6e24f8ed1f6538d7d9fd699c618de6591f"
+        }
+      ],
+      "script": "scripts/figures_p0.py",
+      "plot_settings": {
+        "font.family": "DejaVu Sans",
+        "font.size": 10,
+        "figure.dpi": 130,
+        "savefig.dpi": 210,
+        "pdf.fonttype": 42,
+        "axes.titleweight": "semibold"
+      },
+      "outputs": {
+        "png": {
+          "path": "figures/thesis_png/figure_02.png",
+          "sha256": "3fa5950876f4af2d368f3508ada39cd6c3e9091aa794b5795696bcc33ad47e77"
+        },
+        "pdf": {
+          "path": "figures/thesis_pdf/figure_02.pdf",
+          "sha256": "5a0828f2f26370a58f889139cd456dc13003be23ed45f65eb53250d18bdd1244"
+        }
+      },
+      "numeric_source": {
+        "path": "figures/source/figure_02.json",
+        "sha256": "44d5c3da18eaa593fc0c9209938bae31ad91cebeb0ed44f2a868111c2d0399a8"
+      }
+    },
+    {
+      "figure_id": "figure_03",
+      "scope": "static_fk_samples",
+      "source_files": [
+        {
+          "path": "kinematics/workspace_samples.json",
+          "sha256": "e12932cb728f053cf9e1849c6367a7b73f7163f4f71dcc363b1e1201b61b6d40"
+        },
+        {
+          "path": "results/model_constraint_audit.json",
+          "sha256": "e052aabae35b52a6936d4f342ac7ed817c91c0c9d65cf6176cf8cc68bea149e1"
+        },
+        {
+          "path": "scripts/figures_p0.py",
+          "sha256": "28557c63aac157f74d2cd2a32cf95c6e24f8ed1f6538d7d9fd699c618de6591f"
+        }
+      ],
+      "script": "scripts/figures_p0.py",
+      "plot_settings": {
+        "font.family": "DejaVu Sans",
+        "font.size": 10,
+        "figure.dpi": 130,
+        "savefig.dpi": 210,
+        "pdf.fonttype": 42,
+        "axes.titleweight": "semibold"
+      },
+      "outputs": {
+        "png": {
+          "path": "figures/thesis_png/figure_03.png",
+          "sha256": "85797fa45c132458d5df3fff9b79ddb452fb0d30a93283403ed353f1dc92cad8"
+        },
+        "pdf": {
+          "path": "figures/thesis_pdf/figure_03.pdf",
+          "sha256": "edece0e1e8d3473c877ad140c572ecd210373e824aac9ef4b71199280b895751"
+        }
+      },
+      "numeric_source": {
+        "path": "figures/source/figure_03.json",
+        "sha256": "5a721e74fd6821433f258de42d8de5764f746eb9a691079016a07e59ab40f7c5"
+      }
+    },
+    {
+      "figure_id": "figure_04",
+      "scope": "frozen_scene_pair_audit",
+      "source_files": [
+        {
+          "path": "collision/frozen_scene_audit.json",
+          "sha256": "f65b556d90cb69189e3da79deaa3d73a393cf0771e640e9f46000d953e478fcb"
+        },
+        {
+          "path": "configs/collision_scene.json",
+          "sha256": "70eea9823bd3cd3a677f684c6e1f86cf26c7cbfdb48e44a392b47eaeee2189a6"
+        },
+        {
+          "path": "results/model_constraint_audit.json",
+          "sha256": "e052aabae35b52a6936d4f342ac7ed817c91c0c9d65cf6176cf8cc68bea149e1"
+        },
+        {
+          "path": "scripts/figures_p0.py",
+          "sha256": "28557c63aac157f74d2cd2a32cf95c6e24f8ed1f6538d7d9fd699c618de6591f"
+        }
+      ],
+      "script": "scripts/figures_p0.py",
+      "plot_settings": {
+        "font.family": "DejaVu Sans",
+        "font.size": 10,
+        "figure.dpi": 130,
+        "savefig.dpi": 210,
+        "pdf.fonttype": 42,
+        "axes.titleweight": "semibold"
+      },
+      "outputs": {
+        "png": {
+          "path": "figures/thesis_png/figure_04.png",
+          "sha256": "6694f520e0eccc58d6fbd666d8739c32c94fe1ba8835fe795510dd07a7e4b288"
+        },
+        "pdf": {
+          "path": "figures/thesis_pdf/figure_04.pdf",
+          "sha256": "f40a498cb262b9896a804ae79d4d3e5929264f952af31d60d0e01abf970a5f20"
+        }
+      },
+      "numeric_source": {
+        "path": "figures/source/figure_04.json",
+        "sha256": "cd0dff6c7c3b842b139a04a32621490c3af1f1962edce0691cac58d38baf49e6"
+      }
+    },
+    {
+      "figure_id": "figure_05",
+      "scope": "software_fixture",
+      "source_files": [
+        {
+          "path": "collision/software_fixture_traces.json",
+          "sha256": "38165092d96fe0c28640f72197fc699f19ec47c37bb30d4a58f24a107a176852"
+        },
+        {
+          "path": "scripts/figures_p0.py",
+          "sha256": "28557c63aac157f74d2cd2a32cf95c6e24f8ed1f6538d7d9fd699c618de6591f"
+        }
+      ],
+      "script": "scripts/figures_p0.py",
+      "plot_settings": {
+        "font.family": "DejaVu Sans",
+        "font.size": 10,
+        "figure.dpi": 130,
+        "savefig.dpi": 210,
+        "pdf.fonttype": 42,
+        "axes.titleweight": "semibold"
+      },
+      "outputs": {
+        "png": {
+          "path": "figures/thesis_png/figure_05.png",
+          "sha256": "719312ee060f576a5e1855fe4e8f40d308c0c4256c57a5018b3524ee11b5ace1"
+        },
+        "pdf": {
+          "path": "figures/thesis_pdf/figure_05.pdf",
+          "sha256": "fadb539aa45d0876d675adcfa1daf421b5b513f4bfcbfe5ca29585437da03d77"
+        }
+      },
+      "numeric_source": {
+        "path": "figures/source/figure_05.json",
+        "sha256": "a8ea6cbd43f00dc8a1835d9c8caabccca0acf186407de38b369a6553d80b2f5f"
+      }
+    },
+    {
+      "figure_id": "figure_06",
+      "scope": "implemented_data_structure",
+      "source_files": [
+        {
+          "path": "certificates/preflight_record.json",
+          "sha256": "0b03f188a54ae2e92b2db5a6a0f652a45e3d316ec7810b9fe1d39111d941dad3"
+        },
+        {
+          "path": "certificates/schema.json",
+          "sha256": "e61bf5b1af320866648e2761ca4bec3f7adb89521b70fc86679926216b0334a6"
+        },
+        {
+          "path": "scripts/figures_p0.py",
+          "sha256": "28557c63aac157f74d2cd2a32cf95c6e24f8ed1f6538d7d9fd699c618de6591f"
+        }
+      ],
+      "script": "scripts/figures_p0.py",
+      "plot_settings": {
+        "font.family": "DejaVu Sans",
+        "font.size": 10,
+        "figure.dpi": 130,
+        "savefig.dpi": 210,
+        "pdf.fonttype": 42,
+        "axes.titleweight": "semibold"
+      },
+      "outputs": {
+        "png": {
+          "path": "figures/thesis_png/figure_06.png",
+          "sha256": "c0b9e458e5a4af121fcb73d9c7df23f30029e0624c3a2ac70b44195dfc63573b"
+        },
+        "pdf": {
+          "path": "figures/thesis_pdf/figure_06.pdf",
+          "sha256": "8d8b087fa9bb928eae0f628c070897d27cb514f6be332d88da553173723efbbb"
+        }
+      },
+      "numeric_source": {
+        "path": "figures/source/figure_06.json",
+        "sha256": "6b98a92ddac08ddd7baf67a4fc5bf029854cd4565b4124dc0f15699326454921"
+      }
+    },
+    {
+      "figure_id": "figure_07",
+      "scope": "software_fixture",
+      "source_files": [
+        {
+          "path": "certificates/invalidation_cases.json",
+          "sha256": "84dbd22451a664988354b959b66a29d9a592e59292e02347e8216e6ebc7fedc5"
+        },
+        {
+          "path": "certificates/schema.json",
+          "sha256": "e61bf5b1af320866648e2761ca4bec3f7adb89521b70fc86679926216b0334a6"
+        },
+        {
+          "path": "scripts/figures_p0.py",
+          "sha256": "28557c63aac157f74d2cd2a32cf95c6e24f8ed1f6538d7d9fd699c618de6591f"
+        }
+      ],
+      "script": "scripts/figures_p0.py",
+      "plot_settings": {
+        "font.family": "DejaVu Sans",
+        "font.size": 10,
+        "figure.dpi": 130,
+        "savefig.dpi": 210,
+        "pdf.fonttype": 42,
+        "axes.titleweight": "semibold"
+      },
+      "outputs": {
+        "png": {
+          "path": "figures/thesis_png/figure_07.png",
+          "sha256": "f3c6e23e74dfa27425d967adbf84a063c1b4701b4dc0456d9c2e6caedfdd8a37"
+        },
+        "pdf": {
+          "path": "figures/thesis_pdf/figure_07.pdf",
+          "sha256": "f3ba4411f663e73944ff2e2011affe617af1b122b89a551eb4a97ac1c431168f"
+        }
+      },
+      "numeric_source": {
+        "path": "figures/source/figure_07.json",
+        "sha256": "f77836277791eaf693bc901d1c5396b2b949d0e3145d6514a49c7c4e499fe437"
+      }
+    },
+    {
+      "figure_id": "figure_08",
+      "scope": "architecture_design",
+      "source_files": [
+        {
+          "path": "configs/p1_stop_plan.json",
+          "sha256": "e4c22135c7eee528302b9a876afc353ca9a2db68a4fb52228ebbc3a27b8b7421"
+        },
+        {
+          "path": "results/dynamics_analysis.json",
+          "sha256": "281c398cb41518b24acc1325247afd04d220aed586a32b692722caec80479e82"
+        },
+        {
+          "path": "scripts/figures_p0.py",
+          "sha256": "28557c63aac157f74d2cd2a32cf95c6e24f8ed1f6538d7d9fd699c618de6591f"
+        }
+      ],
+      "script": "scripts/figures_p0.py",
+      "plot_settings": {
+        "font.family": "DejaVu Sans",
+        "font.size": 10,
+        "figure.dpi": 130,
+        "savefig.dpi": 210,
+        "pdf.fonttype": 42,
+        "axes.titleweight": "semibold"
+      },
+      "outputs": {
+        "png": {
+          "path": "figures/thesis_png/figure_08.png",
+          "sha256": "ee5622d6d575d97cdf44ab0510d67b91ab3a1bf24344e0e002e5d8a8912935c0"
+        },
+        "pdf": {
+          "path": "figures/thesis_pdf/figure_08.pdf",
+          "sha256": "1597d48746c956ee796dea5bac8123d1f9a53affd0a65d1f56880b71d2b301dc"
+        }
+      },
+      "numeric_source": {
+        "path": "figures/source/figure_08.json",
+        "sha256": "21ac6acd7d05a4ec4f7b83a7ec241dd6ba17150eada7c56655fee7cad8d2a4ec"
+      }
+    }
+  ]
+}

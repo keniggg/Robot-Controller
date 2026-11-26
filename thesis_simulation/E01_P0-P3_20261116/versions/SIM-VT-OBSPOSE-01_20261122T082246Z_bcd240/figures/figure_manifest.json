@@ -1,0 +1,124 @@
+{
+  "figures": [
+    {
+      "name": "F01_local_wrist_pose",
+      "scope": "Current near-contact static FK and rejected geometric counterexample",
+      "generator": "source_snapshot/plot_pose_design.py",
+      "generator_sha256": "b9b2d9129c52f4ecabb193e19151d9a1cb13bfefae00ced26222387553787baf",
+      "artifacts": [
+        {
+          "path": "figures/numerical_sources/F01_local_wrist_pose.json",
+          "sha256": "1802b7cb57f0e32ae47260fbd95e43a72f369ec65958c255fcd1007fcfbd9ab8"
+        },
+        {
+          "path": "figures/thesis_pdf/F01_local_wrist_pose.pdf",
+          "sha256": "9b0a057319a28cf9ba84f90ef90a4c8d3cff19cf46595d38e481de769b81b2d9"
+        },
+        {
+          "path": "figures/thesis_png/F01_local_wrist_pose.png",
+          "sha256": "9342fc6c7976d6139f693a2678b41a50545fe59128ab0080b8c6e813c3dcbf54"
+        }
+      ]
+    },
+    {
+      "name": "G01_design_poses_and_projection",
+      "scope": "Selected nominal and settled comparison, static FK endpoints",
+      "generator": "source_snapshot/geometric_figures.py",
+      "generator_sha256": "31e09bfd82412a94771e7c075f0545fcb3175cacd5426774b3deb83b0c9a4e8a",
+      "artifacts": [
+        {
+          "path": "figures/numerical_sources/G01_design_poses_and_projection.csv",
+          "sha256": "2f092f99e0b063bff4d8ac75974503931396830d06cf4d4ee62f3bbb4907fde4"
+        },
+        {
+          "path": "figures/thesis_pdf/G01_design_poses_and_projection.pdf",
+          "sha256": "ee36c2a91cc1428dae8866e96236b010ec270cd869b49496f35202b3cf917f27"
+        },
+        {
+          "path": "figures/thesis_png/G01_design_poses_and_projection.png",
+          "sha256": "f204020beccb40e2e7c18eccbdf1bac7a6d1cf54f08011be783d18b90d28a51e"
+        }
+      ]
+    },
+    {
+      "name": "H02_historical_rgbd_projection",
+      "scope": "Historical frozen exposure controls; one original physical source",
+      "generator": "source_snapshot/detector_history_figures.py",
+      "generator_sha256": "502fc597552859f07b2d8b1eab8f98942ef76c41aee37ff2dcd09063aee325c1",
+      "artifacts": [
+        {
+          "path": "figures/numerical_sources/H02_historical_rgbd_projection.json",
+          "sha256": "352aa8475632fc1da8558b58156d39dea3d340267ec0eeccf64a6e8ba74ed380"
+        },
+        {
+          "path": "figures/thesis_pdf/H02_historical_rgbd_projection.pdf",
+          "sha256": "ea0b6d198b0f4df25e38a403fd6e33d74a4d20823e255b8cac4d621282d36e83"
+        },
+        {
+          "path": "figures/thesis_png/H02_historical_rgbd_projection.png",
+          "sha256": "306a2b142d19e438d5836e6e23c349360ed3093235f7b60ee07afd94b24eeffd"
+        }
+      ]
+    },
+    {
+      "name": "H03_historical_candidate_distributions",
+      "scope": "Historical frozen exposure controls; one original physical source",
+      "generator": "source_snapshot/detector_history_figures.py",
+      "generator_sha256": "502fc597552859f07b2d8b1eab8f98942ef76c41aee37ff2dcd09063aee325c1",
+      "artifacts": [
+        {
+          "path": "figures/numerical_sources/H03_historical_candidate_distributions.json",
+          "sha256": "e744ecdc07246b2f526629d2d3718d29b2c1b6bbcd82a9c6f236397162c574bc"
+        },
+        {
+          "path": "figures/thesis_pdf/H03_historical_candidate_distributions.pdf",
+          "sha256": "f03a9e4bb6677091d0ba0a1dfea04576e5804e9e041bb5e90a10062961eaad18"
+        },
+        {
+          "path": "figures/thesis_png/H03_historical_candidate_distributions.png",
+          "sha256": "3604546766a233bf15d720fe1140327d33571a5254eb35cab01cecabdd2407e8"
+        }
+      ]
+    },
+    {
+      "name": "H04_historical_detection_stages",
+      "scope": "Historical frozen exposure controls; one original physical source",
+      "generator": "source_snapshot/detector_history_figures.py",
+      "generator_sha256": "502fc597552859f07b2d8b1eab8f98942ef76c41aee37ff2dcd09063aee325c1",
+      "artifacts": [
+        {
+          "path": "figures/numerical_sources/H04_historical_detection_stages.json",
+          "sha256": "6d90d33d0fe46e6fd2e6c4d2abc9a3041c14da755e9ecb1f7aa69236f9f40ebc"
+        },
+        {
+          "path": "figures/thesis_pdf/H04_historical_detection_stages.pdf",
+          "sha256": "6fd64e71e8a69cff6f33df6a101021d720b4834c0eda225ff82c671dfd6e30c5"
+        },
+        {
+          "path": "figures/thesis_png/H04_historical_detection_stages.png",
+          "sha256": "c931615cce4aa8f5041374192039c54e40cf245a0fa5d06ebeda3b8a366bb430"
+        }
+      ]
+    },
+    {
+      "name": "H05_historical_visibility_and_matched_score",
+      "scope": "Historical frozen exposure controls; one original physical source",
+      "generator": "source_snapshot/detector_history_figures.py",
+      "generator_sha256": "502fc597552859f07b2d8b1eab8f98942ef76c41aee37ff2dcd09063aee325c1",
+      "artifacts": [
+        {
+          "path": "figures/numerical_sources/H05_historical_visibility_and_matched_score.json",
+          "sha256": "4312d52b37543287e702372982c40d57be8ee87935cda60b93928c28495b36a6"
+        },
+        {
+          "path": "figures/thesis_pdf/H05_historical_visibility_and_matched_score.pdf",
+          "sha256": "2963578453cb70d4b4dde71a22f304d8a832d110a382bd9a3ae453c3a4d8128f"
+        },
+        {
+          "path": "figures/thesis_png/H05_historical_visibility_and_matched_score.png",
+          "sha256": "914d7fbc0b48e1e320668cf8534ee033d45b01a618dc6504ee3a0a49d8212254"
+        }
+      ]
+    }
+  ]
+}

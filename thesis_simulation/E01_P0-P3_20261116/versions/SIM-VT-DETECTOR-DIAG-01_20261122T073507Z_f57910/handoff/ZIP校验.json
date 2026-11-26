@@ -1,0 +1,11 @@
+{
+  "file": "Windows_手动交接_SIM-VT-DETECTOR-DIAG-01_20261122T073507Z_f57910.zip",
+  "bytes": 32362994,
+  "sha256": "9c16d699a7d1b81f874d866b68224e63f2ce1b077b2f5e9397e5999bcba2cfb2",
+  "verified_member_count_including_manifest": 198,
+  "verified_payload_files": 197,
+  "manifest_file": "文件清单.csv",
+  "manifest_sha256": "ad50733791728b2602f04401b05fc28acd44265480acf913e8579295dd2b7d31",
+  "payload_bytes": 46083216,
+  "source_readback_verified": true
+}

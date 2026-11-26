@@ -1,0 +1,1819 @@
+{
+  "domain": "06K-PREBUILD-02/frozen-inputs/v1",
+  "status": "PASS",
+  "actual_source_rows": 54,
+  "unique_byte_identities": 34,
+  "parent_06K_manifest": "8d333c60941704c25f03b2450b0bd0115a0d4a6bb69d4e8ae301d61cd0abda70",
+  "parent_06J_csv_sha256": "323a98faf2c3a69a3233850e1de291c4f2fe99327f3f5c1d21e1499b35b6ad48",
+  "xml_sha256": "c2e4f6d7c16eb34306a412a0b2a035a842cf6f5157fb15730e1181d07724007c",
+  "source_recipe_sha256": "d28436891d0ddc58f9aacde6da8480ae21de3d621396bfc4f017a732bd11ca32",
+  "canonical_source_recipe": {
+    "namespace": "SIM-VT-ROBUST-06J/bench-requalification-source/v1",
+    "bench_inputs": {
+      "model.xml": "c2e4f6d7c16eb34306a412a0b2a035a842cf6f5157fb15730e1181d07724007c",
+      "assets/base_link.STL": "32310d1b2a556da303235b6bb322cac9854ab942554993df50bc81dfc6e3751f",
+      "assets/Link1.STL": "00ebc589d18069853db01988083deddad2f8f4544df2c4cd10d5fc56da403cc8",
+      "assets/Link2.STL": "52720425532822c71f0c71c4372f3a198e21095b4238f2dac3cc75a4013ec740",
+      "assets/Link3.STL": "ac7a05ab3b75e8f244a28d0ca886338e45acd30e992f5489ae033573f590b62f",
+      "assets/Link4.STL": "d71631f2276387d6f096388edaabf2cf6b6ad081f78768ab72ad02cd31b33d07",
+      "assets/Link5.STL": "d96dc8d494f05feac03b1f22f749f951542dd521b1c8a3234646a2c1035f9f2c",
+      "assets/Link6.STL": "4a27d9c31bce70799bda15268007741ef18b0f929aa3d5e810f90edc51e940ac",
+      "assets/Grasp_base_measured_camera.STL": "07e4d4e1438f859511e38f6978e03347dda50ef204312dd1e5cfb4220f8036e7",
+      "assets/Link7.STL": "ff006151147d25c431d868fc6a0f46b96275690d30526d13c741ffe51ac6fcea",
+      "assets/Link8.STL": "fd49b1a4c9ecf39854d0de1ee3645239aae2427cca6ce7a24b195bf041c6098e"
+    },
+    "scene_contract_sha256": "bc73d823248d5f0edf23d71af8d9b2578e05cd4ecdd0ca6d7b9e5f85ef35bf0a",
+    "fcl_policy_sha256": "8357591cd4f024ddd2a5295f6294054b51d30fc73e74db19eda4fdd913926fd5",
+    "observed_urdf_sha256": "9fd279d45fffdebc7314fa76a311290c0a7ffe29ff1abce3f020684389fa34ec",
+    "srdf_sha256": "ac14d9a4de083d30444b3c8e762bc166a61382ec334ac455a93ac792ae6a42c2",
+    "handeye_sha256": "637701accca5eb5042075c213c5e00e9b189d3cd7788d916c8c06bf89f7b1a0c",
+    "basis": "exact static source bytes only"
+  },
+  "mesh_count": 10,
+  "mesh_local_to_body": {
+    "base_link.STL": {
+      "mesh_id": "base_link",
+      "scale": "1 1 1",
+      "geoms": [
+        {
+          "body": "world",
+          "role": "display",
+          "geom_pos": "0 0 0",
+          "geom_quat_wxyz": "1 0 0 0"
+        },
+        {
+          "body": "world",
+          "role": "collision",
+          "geom_pos": "0 0 0",
+          "geom_quat_wxyz": "1 0 0 0"
+        }
+      ]
+    },
+    "Link1.STL": {
+      "mesh_id": "Link1",
+      "scale": "1 1 1",
+      "geoms": [
+        {
+          "body": "Link1",
+          "role": "display",
+          "geom_pos": "0 0 0",
+          "geom_quat_wxyz": "1 0 0 0"
+        },
+        {
+          "body": "Link1",
+          "role": "collision",
+          "geom_pos": "0 0 0",
+          "geom_quat_wxyz": "1 0 0 0"
+        }
+      ]
+    },
+    "Link2.STL": {
+      "mesh_id": "Link2",
+      "scale": "1 1 1",
+      "geoms": [
+        {
+          "body": "Link2",
+          "role": "display",
+          "geom_pos": "0 0 0",
+          "geom_quat_wxyz": "1 0 0 0"
+        },
+        {
+          "body": "Link2",
+          "role": "collision",
+          "geom_pos": "0 0 0",
+          "geom_quat_wxyz": "1 0 0 0"
+        }
+      ]
+    },
+    "Link3.STL": {
+      "mesh_id": "Link3",
+      "scale": "1 1 1",
+      "geoms": [
+        {
+          "body": "Link3",
+          "role": "display",
+          "geom_pos": "0 0 0",
+          "geom_quat_wxyz": "1 0 0 0"
+        },
+        {
+          "body": "Link3",
+          "role": "collision",
+          "geom_pos": "0 0 0",
+          "geom_quat_wxyz": "1 0 0 0"
+        }
+      ]
+    },
+    "Link4.STL": {
+      "mesh_id": "Link4",
+      "scale": "1 1 1",
+      "geoms": [
+        {
+          "body": "Link4",
+          "role": "display",
+          "geom_pos": "0 0 0",
+          "geom_quat_wxyz": "1 0 0 0"
+        },
+        {
+          "body": "Link4",
+          "role": "collision",
+          "geom_pos": "0 0 0",
+          "geom_quat_wxyz": "1 0 0 0"
+        }
+      ]
+    },
+    "Link5.STL": {
+      "mesh_id": "Link5",
+      "scale": "1 1 1",
+      "geoms": [
+        {
+          "body": "Link5",
+          "role": "display",
+          "geom_pos": "0 0 0",
+          "geom_quat_wxyz": "1 0 0 0"
+        },
+        {
+          "body": "Link5",
+          "role": "collision",
+          "geom_pos": "0 0 0",
+          "geom_quat_wxyz": "1 0 0 0"
+        }
+      ]
+    },
+    "Link6.STL": {
+      "mesh_id": "Link6",
+      "scale": "1 1 1",
+      "geoms": [
+        {
+          "body": "Link6",
+          "role": "display",
+          "geom_pos": "0 0 0",
+          "geom_quat_wxyz": "1 0 0 0"
+        },
+        {
+          "body": "Link6",
+          "role": "collision",
+          "geom_pos": "0 0 0",
+          "geom_quat_wxyz": "1 0 0 0"
+        }
+      ]
+    },
+    "Grasp_base_measured_camera.STL": {
+      "mesh_id": "Grasp_base",
+      "scale": "1 1 1",
+      "geoms": [
+        {
+          "body": "Link6",
+          "role": "display",
+          "geom_pos": "0 0 0",
+          "geom_quat_wxyz": "1 0 0 0"
+        },
+        {
+          "body": "Link6",
+          "role": "collision",
+          "geom_pos": "0 0 0",
+          "geom_quat_wxyz": "1 0 0 0"
+        }
+      ]
+    },
+    "Link7.STL": {
+      "mesh_id": "Link7",
+      "scale": "1 1 1",
+      "geoms": [
+        {
+          "body": "Link7",
+          "role": "display",
+          "geom_pos": "0 0 0",
+          "geom_quat_wxyz": "1 0 0 0"
+        },
+        {
+          "body": "Link7",
+          "role": "collision",
+          "geom_pos": "0 0 0",
+          "geom_quat_wxyz": "1 0 0 0"
+        }
+      ]
+    },
+    "Link8.STL": {
+      "mesh_id": "Link8",
+      "scale": "1 1 1",
+      "geoms": [
+        {
+          "body": "Link8",
+          "role": "display",
+          "geom_pos": "0 0 0",
+          "geom_quat_wxyz": "1 0 0 0"
+        },
+        {
+          "body": "Link8",
+          "role": "collision",
+          "geom_pos": "0 0 0",
+          "geom_quat_wxyz": "1 0 0 0"
+        }
+      ]
+    }
+  },
+  "joint_orders": [
+    "Joint1",
+    "Joint2",
+    "Joint3",
+    "Joint4",
+    "Joint5",
+    "Joint6",
+    "left_finger",
+    "right_finger"
+  ],
+  "source_camera_transform": {
+    "roles": [
+      "Link6 to tool0 (paired URDF fixed joints)",
+      "tool0 to camera_link (recorded calibration)",
+      "camera_link to GL camera (frozen convention)"
+    ],
+    "calibration_frames": [
+      "tool0",
+      "camera_link"
+    ],
+    "source_transform": {
+      "qw": 0.692876195503739,
+      "qx": 0.005930378367648055,
+      "qy": -0.7209825458838591,
+      "qz": 0.008460310130839265,
+      "x": -0.08124712569175627,
+      "y": 0.008418611687707862,
+      "z": -0.10832724917416199
+    },
+    "link6_tool0_translation_m": [
+      -0.0002,
+      -0.0003,
+      0.13118
+    ],
+    "conversion_rotation": [
+      [
+        0,
+        0,
+        -1
+      ],
+      [
+        -1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ],
+    "composed_translation_m": [
+      -0.08144712569175627,
+      0.008118611687707862,
+      0.022852750825838
+    ],
+    "composed_rotation": [
+      [
+        0.020275293579598223,
+        -0.9990029411528495,
+        0.03977481663336202
+      ],
+      [
+        -0.9997865075298131,
+        -0.020417507876746316,
+        -0.003172496405352382
+      ],
+      [
+        0.00398143587165168,
+        -0.039702001713509016,
+        -0.9992036325135837
+      ]
+    ],
+    "mjcf_record": {
+      "name": "unknown_rgbd",
+      "mode": "fixed",
+      "pos": "-0.08144712569175624 0.00811861168770786 0.022852750825838028",
+      "quat": "-0.01278820930846443 0.7141247149430427 -0.6997340264445554 0.015318141071655642",
+      "resolution": "653 489",
+      "sensorsize": "1 1",
+      "focal": "0.6060769985134715 0.8090035842240222",
+      "principal": "0.001537328839849732 0.013975428169734152",
+      "ipd": "0"
+    },
+    "max_abs_translation_difference_m": 2.7755575615628914e-17,
+    "max_abs_rotation_matrix_difference": 1.249000902703301e-16,
+    "scope": "static file arithmetic; no camera connection or fresh physical calibration",
+    "comparator_tolerance": 1e-12
+  },
+  "geometry_pair_categories": {
+    "archived_SRDF_disable_collisions": 29,
+    "must_check": 85,
+    "fixed_base_to_its_mount": 1,
+    "stationary_environment_pair": 21
+  },
+  "units_evidence": "Frozen MJCF/compiler angle=radian with default mesh scale 1, URDF and body-local geom offsets; external physical scale calibration not verified. Aggregate ledgers have no single physical unit.",
+  "rows": [
+    {
+      "row_id": 1,
+      "role": "bench scene authority",
+      "parent": "SIM-VT-ROBUST-06-PREP_20261124T033231Z_7b6315",
+      "original_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06-PREP_20261124T033231Z_7b6315/models/stop_bench/scene_contract.json",
+      "packaged_path": "freeze_env/source_bytes/bc73d823248d5f0e_scene_contract.json",
+      "parent_and_current_sha256": "bc73d823248d5f0edf23d71af8d9b2578e05cd4ecdd0ca6d7b9e5f85ef35bf0a",
+      "parent_and_current_size": 3386,
+      "coordinate_frame": "world and fixed_mount",
+      "unit": "m, box half-extents m",
+      "dependencies_or_definition_links": [
+        "bench MJCF source"
+      ],
+      "geometry_mapping": "fixed mount, six wall boxes",
+      "mesh_geometry_record": null,
+      "evidence": "Source bytes, XML text declarations and parent role manifest; historical records retain their original scope."
+    },
+    {
+      "row_id": 2,
+      "role": "bench MJCF source",
+      "parent": "SIM-VT-ROBUST-06-PREP_20261124T033231Z_7b6315",
+      "original_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06-PREP_20261124T033231Z_7b6315/models/stop_bench/model.xml",
+      "packaged_path": "freeze_env/inputs/model.xml",
+      "parent_and_current_sha256": "c2e4f6d7c16eb34306a412a0b2a035a842cf6f5157fb15730e1181d07724007c",
+      "parent_and_current_size": 8648,
+      "coordinate_frame": "world/body tree; camera in Link6",
+      "unit": "m, rad, s, kg and SI model quantities",
+      "dependencies_or_definition_links": [
+        "bench geometry",
+        "bench scene authority"
+      ],
+      "geometry_mapping": "robot, fixed mount, six fixed walls, installed camera",
+      "mesh_geometry_record": null,
+      "evidence": "Source bytes, XML text declarations and parent role manifest; historical records retain their original scope."
+    },
+    {
+      "row_id": 3,
+      "role": "carton scene ancestor",
+      "parent": "SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877",
+      "original_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877/models/frozen_scene/model.xml",
+      "packaged_path": "freeze_env/source_bytes/f2dc05fafac15615_model.xml",
+      "parent_and_current_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+      "parent_and_current_size": 9815,
+      "coordinate_frame": "ancestor world and robot body tree",
+      "unit": "m, rad, kg, s",
+      "dependencies_or_definition_links": [
+        "ancestor scene selection source"
+      ],
+      "geometry_mapping": "historical carton and table; removed from bench",
+      "mesh_geometry_record": null,
+      "evidence": "Source bytes, XML text declarations and parent role manifest; historical records retain their original scope."
+    },
+    {
+      "row_id": 4,
+      "role": "PREP lineage",
+      "parent": "SIM-VT-ROBUST-06-PREP_20261124T033231Z_7b6315",
+      "original_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06-PREP_20261124T033231Z_7b6315/geometry/source_hashes.json",
+      "packaged_path": "freeze_env/source_bytes/dc372155f7a1ac03_source_hashes.json",
+      "parent_and_current_sha256": "dc372155f7a1ac030a87c67a411525e4e85bbf8bfd0d48df914a094f49bd8575",
+      "parent_and_current_size": 4683,
+      "coordinate_frame": "identity ledger; frame not applicable",
+      "unit": "digest and byte count",
+      "dependencies_or_definition_links": [
+        "bench MJCF source",
+        "bench scene authority"
+      ],
+      "geometry_mapping": "provenance of parent geometry and scene",
+      "mesh_geometry_record": null,
+      "evidence": "Source bytes, XML text declarations and parent role manifest; historical records retain their original scope."
+    },
+    {
+      "row_id": 5,
+      "role": "observed-state FCL URDF",
+      "parent": "SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877",
+      "original_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877/models/research/observed_state_measured_camera_collision.urdf",
+      "packaged_path": "freeze_env/source_bytes/9fd279d45fffdebc_observed_state_measured_camera_collision.urdf",
+      "parent_and_current_sha256": "9fd279d45fffdebc7314fa76a311290c0a7ffe29ff1abce3f020684389fa34ec",
+      "parent_and_current_size": 13819,
+      "coordinate_frame": "URDF parent/child link and collision-local coordinates",
+      "unit": "m, rad",
+      "dependencies_or_definition_links": [
+        "URDF revision link",
+        "bench geometry"
+      ],
+      "geometry_mapping": "measured Grasp_base collision mesh; independent observed fingers",
+      "mesh_geometry_record": null,
+      "evidence": "Source bytes, XML text declarations and parent role manifest; historical records retain their original scope."
+    },
+    {
+      "row_id": 6,
+      "role": "robot exclusion source",
+      "parent": "SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877",
+      "original_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877/models/research/alicia_original.srdf",
+      "packaged_path": "freeze_env/source_bytes/ac14d9a4de083d30_alicia_original.srdf",
+      "parent_and_current_sha256": "ac14d9a4de083d30444b3c8e762bc166a61382ec334ac455a93ac792ae6a42c2",
+      "parent_and_current_size": 4567,
+      "coordinate_frame": "named URDF link pairs",
+      "unit": "unitless pair identifiers",
+      "dependencies_or_definition_links": [
+        "observed-state FCL URDF"
+      ],
+      "geometry_mapping": "SRDF disabled link pairs used by 136-pair roster",
+      "mesh_geometry_record": null,
+      "evidence": "Source bytes, XML text declarations and parent role manifest; historical records retain their original scope."
+    },
+    {
+      "row_id": 7,
+      "role": "historic FCL roster implementation",
+      "parent": "SIM-VT-ROBUST-06-PREP_20261124T033231Z_7b6315",
+      "original_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06-PREP_20261124T033231Z_7b6315/geometry/verify_range.py",
+      "packaged_path": "freeze_env/source_bytes/97420d4cbffeb121_verify_range.py",
+      "parent_and_current_sha256": "97420d4cbffeb121c9597aeb9a8eef12c9a4b2e46cff75cda55aa0e903650bcc",
+      "parent_and_current_size": 11144,
+      "coordinate_frame": "robot link and fixed-environment FCL coordinates",
+      "unit": "m, rad",
+      "dependencies_or_definition_links": [
+        "bench pair semantics",
+        "robot exclusion source"
+      ],
+      "geometry_mapping": "semantic classification and historical FCL code",
+      "mesh_geometry_record": null,
+      "evidence": "Source bytes, XML text declarations and parent role manifest; historical records retain their original scope."
+    },
+    {
+      "row_id": 8,
+      "role": "ancestor scene selection source",
+      "parent": "SIM-VT-ROBUST-06-PREP_20261124T033231Z_7b6315",
+      "original_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06-PREP_20261124T033231Z_7b6315/geometry/build_bench.py",
+      "packaged_path": "freeze_env/source_bytes/17b5917169b8c479_build_bench.py",
+      "parent_and_current_sha256": "17b5917169b8c479cf0da1f3fb14e43c2f54b669edc0703877645d85a20019fd",
+      "parent_and_current_size": 4685,
+      "coordinate_frame": "ancestor and bench world",
+      "unit": "m for support and boundary",
+      "dependencies_or_definition_links": [
+        "carton scene ancestor",
+        "bench scene authority"
+      ],
+      "geometry_mapping": "bench generation lineage; source review only",
+      "mesh_geometry_record": null,
+      "evidence": "Source bytes, XML text declarations and parent role manifest; historical records retain their original scope."
+    },
+    {
+      "row_id": 9,
+      "role": "historical compiled semantic evidence",
+      "parent": "SIM-VT-ROBUST-06-PREP_20261124T033231Z_7b6315",
+      "original_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06-PREP_20261124T033231Z_7b6315/geometry/compiled_identity.json",
+      "packaged_path": "freeze_env/source_bytes/6859df2abb5b6a0c_compiled_identity.json",
+      "parent_and_current_sha256": "6859df2abb5b6a0cf1c08f59287cb5bd3298cd435c27ea7b477efca54f335fed",
+      "parent_and_current_size": 1085,
+      "coordinate_frame": "frozen model joint/body indices",
+      "unit": "counts; quantities as reported in historic receipt",
+      "dependencies_or_definition_links": [
+        "bench MJCF source"
+      ],
+      "geometry_mapping": "historical MuJoCo model semantics",
+      "mesh_geometry_record": null,
+      "evidence": "Source bytes, XML text declarations and parent role manifest; historical records retain their original scope."
+    },
+    {
+      "row_id": 10,
+      "role": "planning derivative limits",
+      "parent": "SIM-VT-ROBUST-06-PREP_20261124T033231Z_7b6315",
+      "original_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06-PREP_20261124T033231Z_7b6315/configs/planning_limit_provenance.json",
+      "packaged_path": "freeze_env/source_bytes/1902ecf156fff641_planning_limit_provenance.json",
+      "parent_and_current_sha256": "1902ecf156fff641e263ddf3c0db48a0db23ca10c9216835419eec59eb4e0b7e",
+      "parent_and_current_size": 3605,
+      "coordinate_frame": "joint coordinates",
+      "unit": "rad/s and rad/s² where provided; finger m/s",
+      "dependencies_or_definition_links": [
+        "frozen joint reconciliation"
+      ],
+      "geometry_mapping": "planning limits and source declarations",
+      "mesh_geometry_record": null,
+      "evidence": "Source bytes, XML text declarations and parent role manifest; historical records retain their original scope."
+    },
+    {
+      "row_id": 11,
+      "role": "frozen joint reconciliation",
+      "parent": "SIM-VT-ROBUST-06-PREP_20261124T033231Z_7b6315",
+      "original_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06-PREP_20261124T033231Z_7b6315/geometry/joint_limits.csv",
+      "packaged_path": "freeze_env/source_bytes/6824553f306b34d9_joint_limits.csv",
+      "parent_and_current_sha256": "6824553f306b34d99d5a1941433c494ebc2e2eacf7fecd934396363b316a9ff1",
+      "parent_and_current_size": 687,
+      "coordinate_frame": "Joint1–6, left and right finger joint coordinates",
+      "unit": "hinge rad, slide m; derivatives per CSV headers",
+      "dependencies_or_definition_links": [
+        "observed-state FCL URDF",
+        "bench MJCF source"
+      ],
+      "geometry_mapping": "joint mechanical, control and derivative limits",
+      "mesh_geometry_record": null,
+      "evidence": "Source bytes, XML text declarations and parent role manifest; historical records retain their original scope."
+    },
+    {
+      "row_id": 12,
+      "role": "bench pair semantics",
+      "parent": "SIM-VT-ROBUST-06-PREP_20261124T033231Z_7b6315",
+      "original_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06-PREP_20261124T033231Z_7b6315/geometry/pair_roster.csv",
+      "packaged_path": "freeze_env/source_bytes/8357591cd4f024dd_pair_roster.csv",
+      "parent_and_current_sha256": "8357591cd4f024ddd2a5295f6294054b51d30fc73e74db19eda4fdd913926fd5",
+      "parent_and_current_size": 6210,
+      "coordinate_frame": "named robot geometry and fixed bodies",
+      "unit": "unitless pairs",
+      "dependencies_or_definition_links": [
+        "bench MJCF source",
+        "robot exclusion source",
+        "bench scene authority"
+      ],
+      "geometry_mapping": "17 collision geoms, 136 unordered pairs",
+      "mesh_geometry_record": null,
+      "evidence": "Source bytes, XML text declarations and parent role manifest; historical records retain their original scope."
+    },
+    {
+      "row_id": 13,
+      "role": "06A frozen binding",
+      "parent": "SIM-VT-ROBUST-06A_20261124T040129Z_2b6c20",
+      "original_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06A_20261124T040129Z_2b6c20/audit/frozen_identity.json",
+      "packaged_path": "freeze_env/source_bytes/f2b7bfa5f3a335e7_frozen_identity.json",
+      "parent_and_current_sha256": "f2b7bfa5f3a335e7567ff3c14c86e708d0b122bfdf064743d644c40adf92adb5",
+      "parent_and_current_size": 7737,
+      "coordinate_frame": "model and scene identity registration",
+      "unit": "SHA-256, counts",
+      "dependencies_or_definition_links": [
+        "bench MJCF source",
+        "bench geometry"
+      ],
+      "geometry_mapping": "parent resource identities for bench",
+      "mesh_geometry_record": null,
+      "evidence": "Source bytes, XML text declarations and parent role manifest; historical records retain their original scope."
+    },
+    {
+      "row_id": 14,
+      "role": "historical geometric summary",
+      "parent": "SIM-VT-ROBUST-06-PREP_20261124T033231Z_7b6315",
+      "original_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06-PREP_20261124T033231Z_7b6315/geometry/range_receipt.json",
+      "packaged_path": "freeze_env/source_bytes/d538e438a306217e_range_receipt.json",
+      "parent_and_current_sha256": "d538e438a306217e61f730dc46f5f21a0cee58c2f2022508896c4f92dd594401",
+      "parent_and_current_size": 2997,
+      "coordinate_frame": "bench world / joint coordinates",
+      "unit": "m, rad",
+      "dependencies_or_definition_links": [
+        "bench scene authority",
+        "bench pair semantics"
+      ],
+      "geometry_mapping": "historic local and full-travel geometric analysis",
+      "mesh_geometry_record": null,
+      "evidence": "Source bytes, XML text declarations and parent role manifest; historical records retain their original scope."
+    },
+    {
+      "row_id": 15,
+      "role": "old native triangle/box stream (parent reference only)",
+      "parent": "SIM-VT-ROBUST-06F_20261124T085611Z_3fe88f",
+      "original_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06F_20261124T085611Z_3fe88f/native_launcher_06f/shapes.bin",
+      "packaged_path": "freeze_env/source_bytes/f96192f243790d9b_shapes.bin",
+      "parent_and_current_sha256": "f96192f243790d9b79f443674ef914513b2fe6b5534ace79e0d4be37a9a16270",
+      "parent_and_current_size": 9329392,
+      "coordinate_frame": "archived collision mesh or box local frames",
+      "unit": "m for local vertices and box scales per native contract",
+      "dependencies_or_definition_links": [
+        "bench geometry",
+        "bench pair semantics"
+      ],
+      "geometry_mapping": "historical shape stream; excluded from build inputs",
+      "mesh_geometry_record": null,
+      "evidence": "Source bytes, XML text declarations and parent role manifest; historical records retain their original scope."
+    },
+    {
+      "row_id": 16,
+      "role": "last signed state and planned pair roster",
+      "parent": "SIM-VT-ROBUST-06H_20261124T113958Z_95ce06",
+      "original_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06H_20261124T113958Z_95ce06/inputs/freeze.json",
+      "packaged_path": "freeze_env/source_bytes/5848e7b02202d76f_freeze.json",
+      "parent_and_current_sha256": "5848e7b02202d76f9d3acd95696a55d009919b4c9067abcab8f8a631e8d90833",
+      "parent_and_current_size": 35946,
+      "coordinate_frame": "native joint ordering and local/world geometry mappings",
+      "unit": "SI joint/state components; numerical units depend on field",
+      "dependencies_or_definition_links": [
+        "bench scene authority",
+        "bench pair semantics"
+      ],
+      "geometry_mapping": "historical executor pins and 85-pair list",
+      "mesh_geometry_record": null,
+      "evidence": "Source bytes, XML text declarations and parent role manifest; historical records retain their original scope."
+    },
+    {
+      "row_id": 17,
+      "role": "bench geometry",
+      "parent": "SIM-VT-ROBUST-06-PREP_20261124T033231Z_7b6315",
+      "original_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06-PREP_20261124T033231Z_7b6315/models/stop_bench/assets/base_link.STL",
+      "packaged_path": "freeze_env/inputs/assets/base_link.STL",
+      "parent_and_current_sha256": "32310d1b2a556da303235b6bb322cac9854ab942554993df50bc81dfc6e3751f",
+      "parent_and_current_size": 4799984,
+      "coordinate_frame": "STL mesh local, used by world",
+      "unit": "STL has no embedded unit; XML scale 1 1 1; model treats vertex lengths as m",
+      "dependencies_or_definition_links": [
+        "bench MJCF source",
+        "parent geometry",
+        "06A immutable input copy"
+      ],
+      "geometry_mapping": "base_link",
+      "mesh_geometry_record": {
+        "mesh_id": "base_link",
+        "scale": "1 1 1",
+        "geoms": [
+          {
+            "body": "world",
+            "role": "display",
+            "geom_pos": "0 0 0",
+            "geom_quat_wxyz": "1 0 0 0"
+          },
+          {
+            "body": "world",
+            "role": "collision",
+            "geom_pos": "0 0 0",
+            "geom_quat_wxyz": "1 0 0 0"
+          }
+        ]
+      },
+      "evidence": "Source bytes, XML text declarations and parent role manifest; historical records retain their original scope."
+    },
+    {
+      "row_id": 18,
+      "role": "parent geometry",
+      "parent": "SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877",
+      "original_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877/models/frozen_scene/assets/base_link.STL",
+      "packaged_path": "freeze_env/inputs/assets/base_link.STL",
+      "parent_and_current_sha256": "32310d1b2a556da303235b6bb322cac9854ab942554993df50bc81dfc6e3751f",
+      "parent_and_current_size": 4799984,
+      "coordinate_frame": "STL mesh local, used by world",
+      "unit": "STL has no embedded unit; XML scale 1 1 1; model treats vertex lengths as m",
+      "dependencies_or_definition_links": [
+        "bench MJCF source",
+        "06A immutable input copy",
+        "bench geometry"
+      ],
+      "geometry_mapping": "base_link",
+      "mesh_geometry_record": {
+        "mesh_id": "base_link",
+        "scale": "1 1 1",
+        "geoms": [
+          {
+            "body": "world",
+            "role": "display",
+            "geom_pos": "0 0 0",
+            "geom_quat_wxyz": "1 0 0 0"
+          },
+          {
+            "body": "world",
+            "role": "collision",
+            "geom_pos": "0 0 0",
+            "geom_quat_wxyz": "1 0 0 0"
+          }
+        ]
+      },
+      "evidence": "Source bytes, XML text declarations and parent role manifest; historical records retain their original scope."
+    },
+    {
+      "row_id": 19,
+      "role": "06A immutable input copy",
+      "parent": "SIM-VT-ROBUST-06A_20261124T040129Z_2b6c20",
+      "original_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06A_20261124T040129Z_2b6c20/audit/frozen_parent/models/stop_bench/assets/base_link.STL",
+      "packaged_path": "freeze_env/inputs/assets/base_link.STL",
+      "parent_and_current_sha256": "32310d1b2a556da303235b6bb322cac9854ab942554993df50bc81dfc6e3751f",
+      "parent_and_current_size": 4799984,
+      "coordinate_frame": "STL mesh local, used by world",
+      "unit": "STL has no embedded unit; XML scale 1 1 1; model treats vertex lengths as m",
+      "dependencies_or_definition_links": [
+        "bench MJCF source",
+        "parent geometry",
+        "bench geometry"
+      ],
+      "geometry_mapping": "base_link",
+      "mesh_geometry_record": {
+        "mesh_id": "base_link",
+        "scale": "1 1 1",
+        "geoms": [
+          {
+            "body": "world",
+            "role": "display",
+            "geom_pos": "0 0 0",
+            "geom_quat_wxyz": "1 0 0 0"
+          },
+          {
+            "body": "world",
+            "role": "collision",
+            "geom_pos": "0 0 0",
+            "geom_quat_wxyz": "1 0 0 0"
+          }
+        ]
+      },
+      "evidence": "Source bytes, XML text declarations and parent role manifest; historical records retain their original scope."
+    },
+    {
+      "row_id": 20,
+      "role": "bench geometry",
+      "parent": "SIM-VT-ROBUST-06-PREP_20261124T033231Z_7b6315",
+      "original_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06-PREP_20261124T033231Z_7b6315/models/stop_bench/assets/Link1.STL",
+      "packaged_path": "freeze_env/inputs/assets/Link1.STL",
+      "parent_and_current_sha256": "00ebc589d18069853db01988083deddad2f8f4544df2c4cd10d5fc56da403cc8",
+      "parent_and_current_size": 3776084,
+      "coordinate_frame": "STL mesh local, used by Link1",
+      "unit": "STL has no embedded unit; XML scale 1 1 1; model treats vertex lengths as m",
+      "dependencies_or_definition_links": [
+        "bench MJCF source",
+        "parent geometry",
+        "06A immutable input copy"
+      ],
+      "geometry_mapping": "Link1",
+      "mesh_geometry_record": {
+        "mesh_id": "Link1",
+        "scale": "1 1 1",
+        "geoms": [
+          {
+            "body": "Link1",
+            "role": "display",
+            "geom_pos": "0 0 0",
+            "geom_quat_wxyz": "1 0 0 0"
+          },
+          {
+            "body": "Link1",
+            "role": "collision",
+            "geom_pos": "0 0 0",
+            "geom_quat_wxyz": "1 0 0 0"
+          }
+        ]
+      },
+      "evidence": "Source bytes, XML text declarations and parent role manifest; historical records retain their original scope."
+    },
+    {
+      "row_id": 21,
+      "role": "parent geometry",
+      "parent": "SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877",
+      "original_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877/models/frozen_scene/assets/Link1.STL",
+      "packaged_path": "freeze_env/inputs/assets/Link1.STL",
+      "parent_and_current_sha256": "00ebc589d18069853db01988083deddad2f8f4544df2c4cd10d5fc56da403cc8",
+      "parent_and_current_size": 3776084,
+      "coordinate_frame": "STL mesh local, used by Link1",
+      "unit": "STL has no embedded unit; XML scale 1 1 1; model treats vertex lengths as m",
+      "dependencies_or_definition_links": [
+        "bench MJCF source",
+        "06A immutable input copy",
+        "bench geometry"
+      ],
+      "geometry_mapping": "Link1",
+      "mesh_geometry_record": {
+        "mesh_id": "Link1",
+        "scale": "1 1 1",
+        "geoms": [
+          {
+            "body": "Link1",
+            "role": "display",
+            "geom_pos": "0 0 0",
+            "geom_quat_wxyz": "1 0 0 0"
+          },
+          {
+            "body": "Link1",
+            "role": "collision",
+            "geom_pos": "0 0 0",
+            "geom_quat_wxyz": "1 0 0 0"
+          }
+        ]
+      },
+      "evidence": "Source bytes, XML text declarations and parent role manifest; historical records retain their original scope."
+    },
+    {
+      "row_id": 22,
+      "role": "06A immutable input copy",
+      "parent": "SIM-VT-ROBUST-06A_20261124T040129Z_2b6c20",
+      "original_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06A_20261124T040129Z_2b6c20/audit/frozen_parent/models/stop_bench/assets/Link1.STL",
+      "packaged_path": "freeze_env/inputs/assets/Link1.STL",
+      "parent_and_current_sha256": "00ebc589d18069853db01988083deddad2f8f4544df2c4cd10d5fc56da403cc8",
+      "parent_and_current_size": 3776084,
+      "coordinate_frame": "STL mesh local, used by Link1",
+      "unit": "STL has no embedded unit; XML scale 1 1 1; model treats vertex lengths as m",
+      "dependencies_or_definition_links": [
+        "bench MJCF source",
+        "parent geometry",
+        "bench geometry"
+      ],
+      "geometry_mapping": "Link1",
+      "mesh_geometry_record": {
+        "mesh_id": "Link1",
+        "scale": "1 1 1",
+        "geoms": [
+          {
+            "body": "Link1",
+            "role": "display",
+            "geom_pos": "0 0 0",
+            "geom_quat_wxyz": "1 0 0 0"
+          },
+          {
+            "body": "Link1",
+            "role": "collision",
+            "geom_pos": "0 0 0",
+            "geom_quat_wxyz": "1 0 0 0"
+          }
+        ]
+      },
+      "evidence": "Source bytes, XML text declarations and parent role manifest; historical records retain their original scope."
+    },
+    {
+      "row_id": 23,
+      "role": "bench geometry",
+      "parent": "SIM-VT-ROBUST-06-PREP_20261124T033231Z_7b6315",
+      "original_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06-PREP_20261124T033231Z_7b6315/models/stop_bench/assets/Link2.STL",
+      "packaged_path": "freeze_env/inputs/assets/Link2.STL",
+      "parent_and_current_sha256": "52720425532822c71f0c71c4372f3a198e21095b4238f2dac3cc75a4013ec740",
+      "parent_and_current_size": 3835384,
+      "coordinate_frame": "STL mesh local, used by Link2",
+      "unit": "STL has no embedded unit; XML scale 1 1 1; model treats vertex lengths as m",
+      "dependencies_or_definition_links": [
+        "bench MJCF source",
+        "parent geometry",
+        "06A immutable input copy"
+      ],
+      "geometry_mapping": "Link2",
+      "mesh_geometry_record": {
+        "mesh_id": "Link2",
+        "scale": "1 1 1",
+        "geoms": [
+          {
+            "body": "Link2",
+            "role": "display",
+            "geom_pos": "0 0 0",
+            "geom_quat_wxyz": "1 0 0 0"
+          },
+          {
+            "body": "Link2",
+            "role": "collision",
+            "geom_pos": "0 0 0",
+            "geom_quat_wxyz": "1 0 0 0"
+          }
+        ]
+      },
+      "evidence": "Source bytes, XML text declarations and parent role manifest; historical records retain their original scope."
+    },
+    {
+      "row_id": 24,
+      "role": "parent geometry",
+      "parent": "SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877",
+      "original_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877/models/frozen_scene/assets/Link2.STL",
+      "packaged_path": "freeze_env/inputs/assets/Link2.STL",
+      "parent_and_current_sha256": "52720425532822c71f0c71c4372f3a198e21095b4238f2dac3cc75a4013ec740",
+      "parent_and_current_size": 3835384,
+      "coordinate_frame": "STL mesh local, used by Link2",
+      "unit": "STL has no embedded unit; XML scale 1 1 1; model treats vertex lengths as m",
+      "dependencies_or_definition_links": [
+        "bench MJCF source",
+        "06A immutable input copy",
+        "bench geometry"
+      ],
+      "geometry_mapping": "Link2",
+      "mesh_geometry_record": {
+        "mesh_id": "Link2",
+        "scale": "1 1 1",
+        "geoms": [
+          {
+            "body": "Link2",
+            "role": "display",
+            "geom_pos": "0 0 0",
+            "geom_quat_wxyz": "1 0 0 0"
+          },
+          {
+            "body": "Link2",
+            "role": "collision",
+            "geom_pos": "0 0 0",
+            "geom_quat_wxyz": "1 0 0 0"
+          }
+        ]
+      },
+      "evidence": "Source bytes, XML text declarations and parent role manifest; historical records retain their original scope."
+    },
+    {
+      "row_id": 25,
+      "role": "06A immutable input copy",
+      "parent": "SIM-VT-ROBUST-06A_20261124T040129Z_2b6c20",
+      "original_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06A_20261124T040129Z_2b6c20/audit/frozen_parent/models/stop_bench/assets/Link2.STL",
+      "packaged_path": "freeze_env/inputs/assets/Link2.STL",
+      "parent_and_current_sha256": "52720425532822c71f0c71c4372f3a198e21095b4238f2dac3cc75a4013ec740",
+      "parent_and_current_size": 3835384,
+      "coordinate_frame": "STL mesh local, used by Link2",
+      "unit": "STL has no embedded unit; XML scale 1 1 1; model treats vertex lengths as m",
+      "dependencies_or_definition_links": [
+        "bench MJCF source",
+        "parent geometry",
+        "bench geometry"
+      ],
+      "geometry_mapping": "Link2",
+      "mesh_geometry_record": {
+        "mesh_id": "Link2",
+        "scale": "1 1 1",
+        "geoms": [
+          {
+            "body": "Link2",
+            "role": "display",
+            "geom_pos": "0 0 0",
+            "geom_quat_wxyz": "1 0 0 0"
+          },
+          {
+            "body": "Link2",
+            "role": "collision",
+            "geom_pos": "0 0 0",
+            "geom_quat_wxyz": "1 0 0 0"
+          }
+        ]
+      },
+      "evidence": "Source bytes, XML text declarations and parent role manifest; historical records retain their original scope."
+    },
+    {
+      "row_id": 26,
+      "role": "bench geometry",
+      "parent": "SIM-VT-ROBUST-06-PREP_20261124T033231Z_7b6315",
+      "original_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06-PREP_20261124T033231Z_7b6315/models/stop_bench/assets/Link3.STL",
+      "packaged_path": "freeze_env/inputs/assets/Link3.STL",
+      "parent_and_current_sha256": "ac7a05ab3b75e8f244a28d0ca886338e45acd30e992f5489ae033573f590b62f",
+      "parent_and_current_size": 2303684,
+      "coordinate_frame": "STL mesh local, used by Link3",
+      "unit": "STL has no embedded unit; XML scale 1 1 1; model treats vertex lengths as m",
+      "dependencies_or_definition_links": [
+        "bench MJCF source",
+        "parent geometry",
+        "06A immutable input copy"
+      ],
+      "geometry_mapping": "Link3",
+      "mesh_geometry_record": {
+        "mesh_id": "Link3",
+        "scale": "1 1 1",
+        "geoms": [
+          {
+            "body": "Link3",
+            "role": "display",
+            "geom_pos": "0 0 0",
+            "geom_quat_wxyz": "1 0 0 0"
+          },
+          {
+            "body": "Link3",
+            "role": "collision",
+            "geom_pos": "0 0 0",
+            "geom_quat_wxyz": "1 0 0 0"
+          }
+        ]
+      },
+      "evidence": "Source bytes, XML text declarations and parent role manifest; historical records retain their original scope."
+    },
+    {
+      "row_id": 27,
+      "role": "parent geometry",
+      "parent": "SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877",
+      "original_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877/models/frozen_scene/assets/Link3.STL",
+      "packaged_path": "freeze_env/inputs/assets/Link3.STL",
+      "parent_and_current_sha256": "ac7a05ab3b75e8f244a28d0ca886338e45acd30e992f5489ae033573f590b62f",
+      "parent_and_current_size": 2303684,
+      "coordinate_frame": "STL mesh local, used by Link3",
+      "unit": "STL has no embedded unit; XML scale 1 1 1; model treats vertex lengths as m",
+      "dependencies_or_definition_links": [
+        "bench MJCF source",
+        "06A immutable input copy",
+        "bench geometry"
+      ],
+      "geometry_mapping": "Link3",
+      "mesh_geometry_record": {
+        "mesh_id": "Link3",
+        "scale": "1 1 1",
+        "geoms": [
+          {
+            "body": "Link3",
+            "role": "display",
+            "geom_pos": "0 0 0",
+            "geom_quat_wxyz": "1 0 0 0"
+          },
+          {
+            "body": "Link3",
+            "role": "collision",
+            "geom_pos": "0 0 0",
+            "geom_quat_wxyz": "1 0 0 0"
+          }
+        ]
+      },
+      "evidence": "Source bytes, XML text declarations and parent role manifest; historical records retain their original scope."
+    },
+    {
+      "row_id": 28,
+      "role": "06A immutable input copy",
+      "parent": "SIM-VT-ROBUST-06A_20261124T040129Z_2b6c20",
+      "original_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06A_20261124T040129Z_2b6c20/audit/frozen_parent/models/stop_bench/assets/Link3.STL",
+      "packaged_path": "freeze_env/inputs/assets/Link3.STL",
+      "parent_and_current_sha256": "ac7a05ab3b75e8f244a28d0ca886338e45acd30e992f5489ae033573f590b62f",
+      "parent_and_current_size": 2303684,
+      "coordinate_frame": "STL mesh local, used by Link3",
+      "unit": "STL has no embedded unit; XML scale 1 1 1; model treats vertex lengths as m",
+      "dependencies_or_definition_links": [
+        "bench MJCF source",
+        "parent geometry",
+        "bench geometry"
+      ],
+      "geometry_mapping": "Link3",
+      "mesh_geometry_record": {
+        "mesh_id": "Link3",
+        "scale": "1 1 1",
+        "geoms": [
+          {
+            "body": "Link3",
+            "role": "display",
+            "geom_pos": "0 0 0",
+            "geom_quat_wxyz": "1 0 0 0"
+          },
+          {
+            "body": "Link3",
+            "role": "collision",
+            "geom_pos": "0 0 0",
+            "geom_quat_wxyz": "1 0 0 0"
+          }
+        ]
+      },
+      "evidence": "Source bytes, XML text declarations and parent role manifest; historical records retain their original scope."
+    },
+    {
+      "row_id": 29,
+      "role": "bench geometry",
+      "parent": "SIM-VT-ROBUST-06-PREP_20261124T033231Z_7b6315",
+      "original_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06-PREP_20261124T033231Z_7b6315/models/stop_bench/assets/Link4.STL",
+      "packaged_path": "freeze_env/inputs/assets/Link4.STL",
+      "parent_and_current_sha256": "d71631f2276387d6f096388edaabf2cf6b6ad081f78768ab72ad02cd31b33d07",
+      "parent_and_current_size": 2095984,
+      "coordinate_frame": "STL mesh local, used by Link4",
+      "unit": "STL has no embedded unit; XML scale 1 1 1; model treats vertex lengths as m",
+      "dependencies_or_definition_links": [
+        "bench MJCF source",
+        "parent geometry",
+        "06A immutable input copy"
+      ],
+      "geometry_mapping": "Link4",
+      "mesh_geometry_record": {
+        "mesh_id": "Link4",
+        "scale": "1 1 1",
+        "geoms": [
+          {
+            "body": "Link4",
+            "role": "display",
+            "geom_pos": "0 0 0",
+            "geom_quat_wxyz": "1 0 0 0"
+          },
+          {
+            "body": "Link4",
+            "role": "collision",
+            "geom_pos": "0 0 0",
+            "geom_quat_wxyz": "1 0 0 0"
+          }
+        ]
+      },
+      "evidence": "Source bytes, XML text declarations and parent role manifest; historical records retain their original scope."
+    },
+    {
+      "row_id": 30,
+      "role": "parent geometry",
+      "parent": "SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877",
+      "original_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877/models/frozen_scene/assets/Link4.STL",
+      "packaged_path": "freeze_env/inputs/assets/Link4.STL",
+      "parent_and_current_sha256": "d71631f2276387d6f096388edaabf2cf6b6ad081f78768ab72ad02cd31b33d07",
+      "parent_and_current_size": 2095984,
+      "coordinate_frame": "STL mesh local, used by Link4",
+      "unit": "STL has no embedded unit; XML scale 1 1 1; model treats vertex lengths as m",
+      "dependencies_or_definition_links": [
+        "bench MJCF source",
+        "06A immutable input copy",
+        "bench geometry"
+      ],
+      "geometry_mapping": "Link4",
+      "mesh_geometry_record": {
+        "mesh_id": "Link4",
+        "scale": "1 1 1",
+        "geoms": [
+          {
+            "body": "Link4",
+            "role": "display",
+            "geom_pos": "0 0 0",
+            "geom_quat_wxyz": "1 0 0 0"
+          },
+          {
+            "body": "Link4",
+            "role": "collision",
+            "geom_pos": "0 0 0",
+            "geom_quat_wxyz": "1 0 0 0"
+          }
+        ]
+      },
+      "evidence": "Source bytes, XML text declarations and parent role manifest; historical records retain their original scope."
+    },
+    {
+      "row_id": 31,
+      "role": "06A immutable input copy",
+      "parent": "SIM-VT-ROBUST-06A_20261124T040129Z_2b6c20",
+      "original_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06A_20261124T040129Z_2b6c20/audit/frozen_parent/models/stop_bench/assets/Link4.STL",
+      "packaged_path": "freeze_env/inputs/assets/Link4.STL",
+      "parent_and_current_sha256": "d71631f2276387d6f096388edaabf2cf6b6ad081f78768ab72ad02cd31b33d07",
+      "parent_and_current_size": 2095984,
+      "coordinate_frame": "STL mesh local, used by Link4",
+      "unit": "STL has no embedded unit; XML scale 1 1 1; model treats vertex lengths as m",
+      "dependencies_or_definition_links": [
+        "bench MJCF source",
+        "parent geometry",
+        "bench geometry"
+      ],
+      "geometry_mapping": "Link4",
+      "mesh_geometry_record": {
+        "mesh_id": "Link4",
+        "scale": "1 1 1",
+        "geoms": [
+          {
+            "body": "Link4",
+            "role": "display",
+            "geom_pos": "0 0 0",
+            "geom_quat_wxyz": "1 0 0 0"
+          },
+          {
+            "body": "Link4",
+            "role": "collision",
+            "geom_pos": "0 0 0",
+            "geom_quat_wxyz": "1 0 0 0"
+          }
+        ]
+      },
+      "evidence": "Source bytes, XML text declarations and parent role manifest; historical records retain their original scope."
+    },
+    {
+      "row_id": 32,
+      "role": "bench geometry",
+      "parent": "SIM-VT-ROBUST-06-PREP_20261124T033231Z_7b6315",
+      "original_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06-PREP_20261124T033231Z_7b6315/models/stop_bench/assets/Link5.STL",
+      "packaged_path": "freeze_env/inputs/assets/Link5.STL",
+      "parent_and_current_sha256": "d96dc8d494f05feac03b1f22f749f951542dd521b1c8a3234646a2c1035f9f2c",
+      "parent_and_current_size": 650084,
+      "coordinate_frame": "STL mesh local, used by Link5",
+      "unit": "STL has no embedded unit; XML scale 1 1 1; model treats vertex lengths as m",
+      "dependencies_or_definition_links": [
+        "bench MJCF source",
+        "parent geometry",
+        "06A immutable input copy"
+      ],
+      "geometry_mapping": "Link5",
+      "mesh_geometry_record": {
+        "mesh_id": "Link5",
+        "scale": "1 1 1",
+        "geoms": [
+          {
+            "body": "Link5",
+            "role": "display",
+            "geom_pos": "0 0 0",
+            "geom_quat_wxyz": "1 0 0 0"
+          },
+          {
+            "body": "Link5",
+            "role": "collision",
+            "geom_pos": "0 0 0",
+            "geom_quat_wxyz": "1 0 0 0"
+          }
+        ]
+      },
+      "evidence": "Source bytes, XML text declarations and parent role manifest; historical records retain their original scope."
+    },
+    {
+      "row_id": 33,
+      "role": "parent geometry",
+      "parent": "SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877",
+      "original_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877/models/frozen_scene/assets/Link5.STL",
+      "packaged_path": "freeze_env/inputs/assets/Link5.STL",
+      "parent_and_current_sha256": "d96dc8d494f05feac03b1f22f749f951542dd521b1c8a3234646a2c1035f9f2c",
+      "parent_and_current_size": 650084,
+      "coordinate_frame": "STL mesh local, used by Link5",
+      "unit": "STL has no embedded unit; XML scale 1 1 1; model treats vertex lengths as m",
+      "dependencies_or_definition_links": [
+        "bench MJCF source",
+        "06A immutable input copy",
+        "bench geometry"
+      ],
+      "geometry_mapping": "Link5",
+      "mesh_geometry_record": {
+        "mesh_id": "Link5",
+        "scale": "1 1 1",
+        "geoms": [
+          {
+            "body": "Link5",
+            "role": "display",
+            "geom_pos": "0 0 0",
+            "geom_quat_wxyz": "1 0 0 0"
+          },
+          {
+            "body": "Link5",
+            "role": "collision",
+            "geom_pos": "0 0 0",
+            "geom_quat_wxyz": "1 0 0 0"
+          }
+        ]
+      },
+      "evidence": "Source bytes, XML text declarations and parent role manifest; historical records retain their original scope."
+    },
+    {
+      "row_id": 34,
+      "role": "06A immutable input copy",
+      "parent": "SIM-VT-ROBUST-06A_20261124T040129Z_2b6c20",
+      "original_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06A_20261124T040129Z_2b6c20/audit/frozen_parent/models/stop_bench/assets/Link5.STL",
+      "packaged_path": "freeze_env/inputs/assets/Link5.STL",
+      "parent_and_current_sha256": "d96dc8d494f05feac03b1f22f749f951542dd521b1c8a3234646a2c1035f9f2c",
+      "parent_and_current_size": 650084,
+      "coordinate_frame": "STL mesh local, used by Link5",
+      "unit": "STL has no embedded unit; XML scale 1 1 1; model treats vertex lengths as m",
+      "dependencies_or_definition_links": [
+        "bench MJCF source",
+        "parent geometry",
+        "bench geometry"
+      ],
+      "geometry_mapping": "Link5",
+      "mesh_geometry_record": {
+        "mesh_id": "Link5",
+        "scale": "1 1 1",
+        "geoms": [
+          {
+            "body": "Link5",
+            "role": "display",
+            "geom_pos": "0 0 0",
+            "geom_quat_wxyz": "1 0 0 0"
+          },
+          {
+            "body": "Link5",
+            "role": "collision",
+            "geom_pos": "0 0 0",
+            "geom_quat_wxyz": "1 0 0 0"
+          }
+        ]
+      },
+      "evidence": "Source bytes, XML text declarations and parent role manifest; historical records retain their original scope."
+    },
+    {
+      "row_id": 35,
+      "role": "bench geometry",
+      "parent": "SIM-VT-ROBUST-06-PREP_20261124T033231Z_7b6315",
+      "original_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06-PREP_20261124T033231Z_7b6315/models/stop_bench/assets/Link6.STL",
+      "packaged_path": "freeze_env/inputs/assets/Link6.STL",
+      "parent_and_current_sha256": "4a27d9c31bce70799bda15268007741ef18b0f929aa3d5e810f90edc51e940ac",
+      "parent_and_current_size": 301784,
+      "coordinate_frame": "STL mesh local, used by Link6",
+      "unit": "STL has no embedded unit; XML scale 1 1 1; model treats vertex lengths as m",
+      "dependencies_or_definition_links": [
+        "bench MJCF source",
+        "parent geometry",
+        "06A immutable input copy"
+      ],
+      "geometry_mapping": "Link6",
+      "mesh_geometry_record": {
+        "mesh_id": "Link6",
+        "scale": "1 1 1",
+        "geoms": [
+          {
+            "body": "Link6",
+            "role": "display",
+            "geom_pos": "0 0 0",
+            "geom_quat_wxyz": "1 0 0 0"
+          },
+          {
+            "body": "Link6",
+            "role": "collision",
+            "geom_pos": "0 0 0",
+            "geom_quat_wxyz": "1 0 0 0"
+          }
+        ]
+      },
+      "evidence": "Source bytes, XML text declarations and parent role manifest; historical records retain their original scope."
+    },
+    {
+      "row_id": 36,
+      "role": "parent geometry",
+      "parent": "SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877",
+      "original_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877/models/frozen_scene/assets/Link6.STL",
+      "packaged_path": "freeze_env/inputs/assets/Link6.STL",
+      "parent_and_current_sha256": "4a27d9c31bce70799bda15268007741ef18b0f929aa3d5e810f90edc51e940ac",
+      "parent_and_current_size": 301784,
+      "coordinate_frame": "STL mesh local, used by Link6",
+      "unit": "STL has no embedded unit; XML scale 1 1 1; model treats vertex lengths as m",
+      "dependencies_or_definition_links": [
+        "bench MJCF source",
+        "06A immutable input copy",
+        "bench geometry"
+      ],
+      "geometry_mapping": "Link6",
+      "mesh_geometry_record": {
+        "mesh_id": "Link6",
+        "scale": "1 1 1",
+        "geoms": [
+          {
+            "body": "Link6",
+            "role": "display",
+            "geom_pos": "0 0 0",
+            "geom_quat_wxyz": "1 0 0 0"
+          },
+          {
+            "body": "Link6",
+            "role": "collision",
+            "geom_pos": "0 0 0",
+            "geom_quat_wxyz": "1 0 0 0"
+          }
+        ]
+      },
+      "evidence": "Source bytes, XML text declarations and parent role manifest; historical records retain their original scope."
+    },
+    {
+      "row_id": 37,
+      "role": "06A immutable input copy",
+      "parent": "SIM-VT-ROBUST-06A_20261124T040129Z_2b6c20",
+      "original_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06A_20261124T040129Z_2b6c20/audit/frozen_parent/models/stop_bench/assets/Link6.STL",
+      "packaged_path": "freeze_env/inputs/assets/Link6.STL",
+      "parent_and_current_sha256": "4a27d9c31bce70799bda15268007741ef18b0f929aa3d5e810f90edc51e940ac",
+      "parent_and_current_size": 301784,
+      "coordinate_frame": "STL mesh local, used by Link6",
+      "unit": "STL has no embedded unit; XML scale 1 1 1; model treats vertex lengths as m",
+      "dependencies_or_definition_links": [
+        "bench MJCF source",
+        "parent geometry",
+        "bench geometry"
+      ],
+      "geometry_mapping": "Link6",
+      "mesh_geometry_record": {
+        "mesh_id": "Link6",
+        "scale": "1 1 1",
+        "geoms": [
+          {
+            "body": "Link6",
+            "role": "display",
+            "geom_pos": "0 0 0",
+            "geom_quat_wxyz": "1 0 0 0"
+          },
+          {
+            "body": "Link6",
+            "role": "collision",
+            "geom_pos": "0 0 0",
+            "geom_quat_wxyz": "1 0 0 0"
+          }
+        ]
+      },
+      "evidence": "Source bytes, XML text declarations and parent role manifest; historical records retain their original scope."
+    },
+    {
+      "row_id": 38,
+      "role": "bench geometry",
+      "parent": "SIM-VT-ROBUST-06-PREP_20261124T033231Z_7b6315",
+      "original_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06-PREP_20261124T033231Z_7b6315/models/stop_bench/assets/Grasp_base_measured_camera.STL",
+      "packaged_path": "freeze_env/inputs/assets/Grasp_base_measured_camera.STL",
+      "parent_and_current_sha256": "07e4d4e1438f859511e38f6978e03347dda50ef204312dd1e5cfb4220f8036e7",
+      "parent_and_current_size": 878284,
+      "coordinate_frame": "STL mesh local, used by Link6",
+      "unit": "STL has no embedded unit; XML scale 1 1 1; model treats vertex lengths as m",
+      "dependencies_or_definition_links": [
+        "bench MJCF source",
+        "parent geometry",
+        "06A immutable input copy"
+      ],
+      "geometry_mapping": "Grasp_base",
+      "mesh_geometry_record": {
+        "mesh_id": "Grasp_base",
+        "scale": "1 1 1",
+        "geoms": [
+          {
+            "body": "Link6",
+            "role": "display",
+            "geom_pos": "0 0 0",
+            "geom_quat_wxyz": "1 0 0 0"
+          },
+          {
+            "body": "Link6",
+            "role": "collision",
+            "geom_pos": "0 0 0",
+            "geom_quat_wxyz": "1 0 0 0"
+          }
+        ]
+      },
+      "evidence": "Source bytes, XML text declarations and parent role manifest; historical records retain their original scope."
+    },
+    {
+      "row_id": 39,
+      "role": "parent geometry",
+      "parent": "SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877",
+      "original_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877/models/frozen_scene/assets/Grasp_base_measured_camera.STL",
+      "packaged_path": "freeze_env/inputs/assets/Grasp_base_measured_camera.STL",
+      "parent_and_current_sha256": "07e4d4e1438f859511e38f6978e03347dda50ef204312dd1e5cfb4220f8036e7",
+      "parent_and_current_size": 878284,
+      "coordinate_frame": "STL mesh local, used by Link6",
+      "unit": "STL has no embedded unit; XML scale 1 1 1; model treats vertex lengths as m",
+      "dependencies_or_definition_links": [
+        "bench MJCF source",
+        "06A immutable input copy",
+        "bench geometry"
+      ],
+      "geometry_mapping": "Grasp_base",
+      "mesh_geometry_record": {
+        "mesh_id": "Grasp_base",
+        "scale": "1 1 1",
+        "geoms": [
+          {
+            "body": "Link6",
+            "role": "display",
+            "geom_pos": "0 0 0",
+            "geom_quat_wxyz": "1 0 0 0"
+          },
+          {
+            "body": "Link6",
+            "role": "collision",
+            "geom_pos": "0 0 0",
+            "geom_quat_wxyz": "1 0 0 0"
+          }
+        ]
+      },
+      "evidence": "Source bytes, XML text declarations and parent role manifest; historical records retain their original scope."
+    },
+    {
+      "row_id": 40,
+      "role": "06A immutable input copy",
+      "parent": "SIM-VT-ROBUST-06A_20261124T040129Z_2b6c20",
+      "original_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06A_20261124T040129Z_2b6c20/audit/frozen_parent/models/stop_bench/assets/Grasp_base_measured_camera.STL",
+      "packaged_path": "freeze_env/inputs/assets/Grasp_base_measured_camera.STL",
+      "parent_and_current_sha256": "07e4d4e1438f859511e38f6978e03347dda50ef204312dd1e5cfb4220f8036e7",
+      "parent_and_current_size": 878284,
+      "coordinate_frame": "STL mesh local, used by Link6",
+      "unit": "STL has no embedded unit; XML scale 1 1 1; model treats vertex lengths as m",
+      "dependencies_or_definition_links": [
+        "bench MJCF source",
+        "parent geometry",
+        "bench geometry"
+      ],
+      "geometry_mapping": "Grasp_base",
+      "mesh_geometry_record": {
+        "mesh_id": "Grasp_base",
+        "scale": "1 1 1",
+        "geoms": [
+          {
+            "body": "Link6",
+            "role": "display",
+            "geom_pos": "0 0 0",
+            "geom_quat_wxyz": "1 0 0 0"
+          },
+          {
+            "body": "Link6",
+            "role": "collision",
+            "geom_pos": "0 0 0",
+            "geom_quat_wxyz": "1 0 0 0"
+          }
+        ]
+      },
+      "evidence": "Source bytes, XML text declarations and parent role manifest; historical records retain their original scope."
+    },
+    {
+      "row_id": 41,
+      "role": "bench geometry",
+      "parent": "SIM-VT-ROBUST-06-PREP_20261124T033231Z_7b6315",
+      "original_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06-PREP_20261124T033231Z_7b6315/models/stop_bench/assets/Link7.STL",
+      "packaged_path": "freeze_env/inputs/assets/Link7.STL",
+      "parent_and_current_sha256": "ff006151147d25c431d868fc6a0f46b96275690d30526d13c741ffe51ac6fcea",
+      "parent_and_current_size": 132584,
+      "coordinate_frame": "STL mesh local, used by Link7",
+      "unit": "STL has no embedded unit; XML scale 1 1 1; model treats vertex lengths as m",
+      "dependencies_or_definition_links": [
+        "bench MJCF source",
+        "parent geometry",
+        "06A immutable input copy"
+      ],
+      "geometry_mapping": "Link7",
+      "mesh_geometry_record": {
+        "mesh_id": "Link7",
+        "scale": "1 1 1",
+        "geoms": [
+          {
+            "body": "Link7",
+            "role": "display",
+            "geom_pos": "0 0 0",
+            "geom_quat_wxyz": "1 0 0 0"
+          },
+          {
+            "body": "Link7",
+            "role": "collision",
+            "geom_pos": "0 0 0",
+            "geom_quat_wxyz": "1 0 0 0"
+          }
+        ]
+      },
+      "evidence": "Source bytes, XML text declarations and parent role manifest; historical records retain their original scope."
+    },
+    {
+      "row_id": 42,
+      "role": "parent geometry",
+      "parent": "SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877",
+      "original_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877/models/frozen_scene/assets/Link7.STL",
+      "packaged_path": "freeze_env/inputs/assets/Link7.STL",
+      "parent_and_current_sha256": "ff006151147d25c431d868fc6a0f46b96275690d30526d13c741ffe51ac6fcea",
+      "parent_and_current_size": 132584,
+      "coordinate_frame": "STL mesh local, used by Link7",
+      "unit": "STL has no embedded unit; XML scale 1 1 1; model treats vertex lengths as m",
+      "dependencies_or_definition_links": [
+        "bench MJCF source",
+        "06A immutable input copy",
+        "bench geometry"
+      ],
+      "geometry_mapping": "Link7",
+      "mesh_geometry_record": {
+        "mesh_id": "Link7",
+        "scale": "1 1 1",
+        "geoms": [
+          {
+            "body": "Link7",
+            "role": "display",
+            "geom_pos": "0 0 0",
+            "geom_quat_wxyz": "1 0 0 0"
+          },
+          {
+            "body": "Link7",
+            "role": "collision",
+            "geom_pos": "0 0 0",
+            "geom_quat_wxyz": "1 0 0 0"
+          }
+        ]
+      },
+      "evidence": "Source bytes, XML text declarations and parent role manifest; historical records retain their original scope."
+    },
+    {
+      "row_id": 43,
+      "role": "06A immutable input copy",
+      "parent": "SIM-VT-ROBUST-06A_20261124T040129Z_2b6c20",
+      "original_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06A_20261124T040129Z_2b6c20/audit/frozen_parent/models/stop_bench/assets/Link7.STL",
+      "packaged_path": "freeze_env/inputs/assets/Link7.STL",
+      "parent_and_current_sha256": "ff006151147d25c431d868fc6a0f46b96275690d30526d13c741ffe51ac6fcea",
+      "parent_and_current_size": 132584,
+      "coordinate_frame": "STL mesh local, used by Link7",
+      "unit": "STL has no embedded unit; XML scale 1 1 1; model treats vertex lengths as m",
+      "dependencies_or_definition_links": [
+        "bench MJCF source",
+        "parent geometry",
+        "bench geometry"
+      ],
+      "geometry_mapping": "Link7",
+      "mesh_geometry_record": {
+        "mesh_id": "Link7",
+        "scale": "1 1 1",
+        "geoms": [
+          {
+            "body": "Link7",
+            "role": "display",
+            "geom_pos": "0 0 0",
+            "geom_quat_wxyz": "1 0 0 0"
+          },
+          {
+            "body": "Link7",
+            "role": "collision",
+            "geom_pos": "0 0 0",
+            "geom_quat_wxyz": "1 0 0 0"
+          }
+        ]
+      },
+      "evidence": "Source bytes, XML text declarations and parent role manifest; historical records retain their original scope."
+    },
+    {
+      "row_id": 44,
+      "role": "bench geometry",
+      "parent": "SIM-VT-ROBUST-06-PREP_20261124T033231Z_7b6315",
+      "original_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06-PREP_20261124T033231Z_7b6315/models/stop_bench/assets/Link8.STL",
+      "packaged_path": "freeze_env/inputs/assets/Link8.STL",
+      "parent_and_current_sha256": "fd49b1a4c9ecf39854d0de1ee3645239aae2427cca6ce7a24b195bf041c6098e",
+      "parent_and_current_size": 132584,
+      "coordinate_frame": "STL mesh local, used by Link8",
+      "unit": "STL has no embedded unit; XML scale 1 1 1; model treats vertex lengths as m",
+      "dependencies_or_definition_links": [
+        "bench MJCF source",
+        "parent geometry",
+        "06A immutable input copy"
+      ],
+      "geometry_mapping": "Link8",
+      "mesh_geometry_record": {
+        "mesh_id": "Link8",
+        "scale": "1 1 1",
+        "geoms": [
+          {
+            "body": "Link8",
+            "role": "display",
+            "geom_pos": "0 0 0",
+            "geom_quat_wxyz": "1 0 0 0"
+          },
+          {
+            "body": "Link8",
+            "role": "collision",
+            "geom_pos": "0 0 0",
+            "geom_quat_wxyz": "1 0 0 0"
+          }
+        ]
+      },
+      "evidence": "Source bytes, XML text declarations and parent role manifest; historical records retain their original scope."
+    },
+    {
+      "row_id": 45,
+      "role": "parent geometry",
+      "parent": "SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877",
+      "original_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877/models/frozen_scene/assets/Link8.STL",
+      "packaged_path": "freeze_env/inputs/assets/Link8.STL",
+      "parent_and_current_sha256": "fd49b1a4c9ecf39854d0de1ee3645239aae2427cca6ce7a24b195bf041c6098e",
+      "parent_and_current_size": 132584,
+      "coordinate_frame": "STL mesh local, used by Link8",
+      "unit": "STL has no embedded unit; XML scale 1 1 1; model treats vertex lengths as m",
+      "dependencies_or_definition_links": [
+        "bench MJCF source",
+        "06A immutable input copy",
+        "bench geometry"
+      ],
+      "geometry_mapping": "Link8",
+      "mesh_geometry_record": {
+        "mesh_id": "Link8",
+        "scale": "1 1 1",
+        "geoms": [
+          {
+            "body": "Link8",
+            "role": "display",
+            "geom_pos": "0 0 0",
+            "geom_quat_wxyz": "1 0 0 0"
+          },
+          {
+            "body": "Link8",
+            "role": "collision",
+            "geom_pos": "0 0 0",
+            "geom_quat_wxyz": "1 0 0 0"
+          }
+        ]
+      },
+      "evidence": "Source bytes, XML text declarations and parent role manifest; historical records retain their original scope."
+    },
+    {
+      "row_id": 46,
+      "role": "06A immutable input copy",
+      "parent": "SIM-VT-ROBUST-06A_20261124T040129Z_2b6c20",
+      "original_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06A_20261124T040129Z_2b6c20/audit/frozen_parent/models/stop_bench/assets/Link8.STL",
+      "packaged_path": "freeze_env/inputs/assets/Link8.STL",
+      "parent_and_current_sha256": "fd49b1a4c9ecf39854d0de1ee3645239aae2427cca6ce7a24b195bf041c6098e",
+      "parent_and_current_size": 132584,
+      "coordinate_frame": "STL mesh local, used by Link8",
+      "unit": "STL has no embedded unit; XML scale 1 1 1; model treats vertex lengths as m",
+      "dependencies_or_definition_links": [
+        "bench MJCF source",
+        "parent geometry",
+        "bench geometry"
+      ],
+      "geometry_mapping": "Link8",
+      "mesh_geometry_record": {
+        "mesh_id": "Link8",
+        "scale": "1 1 1",
+        "geoms": [
+          {
+            "body": "Link8",
+            "role": "display",
+            "geom_pos": "0 0 0",
+            "geom_quat_wxyz": "1 0 0 0"
+          },
+          {
+            "body": "Link8",
+            "role": "collision",
+            "geom_pos": "0 0 0",
+            "geom_quat_wxyz": "1 0 0 0"
+          }
+        ]
+      },
+      "evidence": "Source bytes, XML text declarations and parent role manifest; historical records retain their original scope."
+    },
+    {
+      "row_id": 47,
+      "role": "URDF revision link",
+      "parent": "SIM-VT-COLLISION-ALIGN-01_20261120T033747Z_3443d1",
+      "original_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-COLLISION-ALIGN-01_20261120T033747Z_3443d1/audit/research_triangle_urdf_build.json",
+      "packaged_path": "freeze_env/source_bytes/ca9966af5c3e0adc_research_triangle_urdf_build.json",
+      "parent_and_current_sha256": "ca9966af5c3e0adc66360b6027a513088512b8b4651729f399cbffe961ad0a82",
+      "parent_and_current_size": 3028,
+      "coordinate_frame": "FCL link and mesh-local coordinates",
+      "unit": "m; local URDF rotations rad",
+      "dependencies_or_definition_links": [
+        "observed-state FCL URDF",
+        "paired command URDF"
+      ],
+      "geometry_mapping": "derivation and measured collision mesh",
+      "mesh_geometry_record": null,
+      "evidence": "Source bytes, XML text declarations and parent role manifest; historical records retain their original scope."
+    },
+    {
+      "row_id": 48,
+      "role": "hand-eye source registration",
+      "parent": "SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7",
+      "original_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/audit/camera_reuse.json",
+      "packaged_path": "freeze_env/source_bytes/c4615fa5f6d5a2bb_camera_reuse.json",
+      "parent_and_current_sha256": "c4615fa5f6d5a2bba6efe43313920e5dd0fe2227b3afea11a0ce501ca3c09cf7",
+      "parent_and_current_size": 3546,
+      "coordinate_frame": "Link6, tool0, camera_link, camera GL",
+      "unit": "m, rotations unitless; image size px",
+      "dependencies_or_definition_links": [
+        "recorded hand-eye calibration",
+        "camera coordinate conversion code"
+      ],
+      "geometry_mapping": "registration of D405 model and projection source",
+      "mesh_geometry_record": null,
+      "evidence": "Source bytes, XML text declarations and parent role manifest; historical records retain their original scope."
+    },
+    {
+      "row_id": 49,
+      "role": "recorded hand-eye calibration",
+      "parent": "20260929 calibration/OBSPOSE-02 pin",
+      "original_path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/.runtime/candidate_models/expanded_metric_20260929/d405_expanded_metric_candidate_eye_on_hand.yaml",
+      "packaged_path": "freeze_env/source_bytes/637701accca5eb50_d405_expanded_metric_candidate_eye_on_hand.yaml",
+      "parent_and_current_sha256": "637701accca5eb5042075c213c5e00e9b189d3cd7788d916c8c06bf89f7b1a0c",
+      "parent_and_current_size": 597,
+      "coordinate_frame": "tool0 to camera_link",
+      "unit": "m; unit quaternion (named qw,qx,qy,qz)",
+      "dependencies_or_definition_links": [
+        "paired command URDF",
+        "hand-eye source registration"
+      ],
+      "geometry_mapping": "historical hand-eye calibration identity",
+      "mesh_geometry_record": null,
+      "evidence": "Source bytes, XML text declarations and parent role manifest; historical records retain their original scope."
+    },
+    {
+      "row_id": 50,
+      "role": "paired command URDF",
+      "parent": "SIM-VT-STATE-BRIDGE-02_20261120T021941Z_afe7f6",
+      "original_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-STATE-BRIDGE-02_20261120T021941Z_afe7f6/evidence/mapping_inputs/native_model.urdf",
+      "packaged_path": "freeze_env/source_bytes/7812d6b69e854ed9_native_model.urdf",
+      "parent_and_current_sha256": "7812d6b69e854ed9f37b4e3cbd813ecd53dab3504065b2d04d287abc6fd852e0",
+      "parent_and_current_size": 13864,
+      "coordinate_frame": "URDF parent→child joints / tool0",
+      "unit": "m, rad",
+      "dependencies_or_definition_links": [
+        "URDF revision link",
+        "recorded hand-eye calibration"
+      ],
+      "geometry_mapping": "paired command model and tool transform",
+      "mesh_geometry_record": null,
+      "evidence": "Source bytes, XML text declarations and parent role manifest; historical records retain their original scope."
+    },
+    {
+      "row_id": 51,
+      "role": "camera coordinate conversion code",
+      "parent": "SIM-REUSE-01_20261119T012026Z_3b8ebc",
+      "original_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/measured_camera.py",
+      "packaged_path": "freeze_env/source_bytes/304aebadc77d75e9_measured_camera.py",
+      "parent_and_current_sha256": "304aebadc77d75e9e35b5232a0651180b93a94f78bbe569b923aac965c61f483",
+      "parent_and_current_size": 9487,
+      "coordinate_frame": "Link6/tool0/camera_link/camera GL",
+      "unit": "m; rotations unitless",
+      "dependencies_or_definition_links": [
+        "recorded hand-eye calibration",
+        "paired command URDF"
+      ],
+      "geometry_mapping": "compose historical hand-eye and body transform",
+      "mesh_geometry_record": null,
+      "evidence": "Source bytes, XML text declarations and parent role manifest; historical records retain their original scope."
+    },
+    {
+      "row_id": 52,
+      "role": "3.2.3 frozen default option definition",
+      "parent": "SIM-VT-ROBUST-06B_20261124T045009Z_1f3921",
+      "original_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06B_20261124T045009Z_1f3921/native_discrete_model/upstream_3.2.3/src/engine/engine_io.c",
+      "packaged_path": "freeze_env/source_bytes/b13cfa3283b4b6f3_engine_io.c",
+      "parent_and_current_sha256": "b13cfa3283b4b6f3f9881c5aa141e5ea918fc69254588fd4a64a03d0aa13ee7d",
+      "parent_and_current_size": 74872,
+      "coordinate_frame": "world gravity; solver and contact conventions",
+      "unit": "s, m/s² and dimensionless coefficients as defined",
+      "dependencies_or_definition_links": [
+        "bench MJCF source"
+      ],
+      "geometry_mapping": "default option and contact parameters for unset fields",
+      "mesh_geometry_record": null,
+      "evidence": "Source bytes, XML text declarations and parent role manifest; historical records retain their original scope."
+    },
+    {
+      "row_id": 53,
+      "role": "original task carton registration",
+      "parent": "SIM-VT-CARTON-BIND-01_20261119T083830Z_b870d6",
+      "original_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-CARTON-BIND-01_20261119T083830Z_b870d6/configs/research_scene.json",
+      "packaged_path": "freeze_env/source_bytes/806e248095b7cf3c_research_scene.json",
+      "parent_and_current_sha256": "806e248095b7cf3cbe0b2d17f904f1d21b6a11d1ed5a04ef5c4690325e622ada",
+      "parent_and_current_size": 2102,
+      "coordinate_frame": "parent task scene, carton local frame and world",
+      "unit": "m for geometry, kg where present",
+      "dependencies_or_definition_links": [
+        "carton scene ancestor",
+        "upstream carton physics reference"
+      ],
+      "geometry_mapping": "upstream carton only; absent from stop bench",
+      "mesh_geometry_record": null,
+      "evidence": "Source bytes, XML text declarations and parent role manifest; historical records retain their original scope."
+    },
+    {
+      "row_id": 54,
+      "role": "upstream carton physics reference",
+      "parent": "SIM-E02-B_20261118T082354Z_1ba6ab",
+      "original_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/models/SIM_E02_B/carton_proxy/physics_config.json",
+      "packaged_path": "freeze_env/source_bytes/0d8d3768da66ec63_physics_config.json",
+      "parent_and_current_sha256": "0d8d3768da66ec639590944e7bb7deb0d145dab432273ab91fb1722bf01dea53",
+      "parent_and_current_size": 9760,
+      "coordinate_frame": "parent carton and camera task configuration",
+      "unit": "dt s, fps Hz; other units by field",
+      "dependencies_or_definition_links": [
+        "carton scene ancestor"
+      ],
+      "geometry_mapping": "ancestor motion, sensor and contact assumptions; excluded from build",
+      "mesh_geometry_record": null,
+      "evidence": "Source bytes, XML text declarations and parent role manifest; historical records retain their original scope."
+    }
+  ]
+}

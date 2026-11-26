@@ -1,0 +1,607 @@
+{
+  "caption": "同一源姿态的原生 FCL 实查与封存的全局部域连续下界。",
+  "series": [
+    {
+      "pair": [
+        "Link1",
+        "fixed_base_mount_geom"
+      ],
+      "m": 0.10490000077442663
+    },
+    {
+      "pair": [
+        "Link1",
+        "Link4"
+      ],
+      "m": 0.11238264708346435
+    },
+    {
+      "pair": [
+        "Link1",
+        "Link5"
+      ],
+      "m": 0.11440404685110343
+    },
+    {
+      "pair": [
+        "Link1",
+        "Grasp_base"
+      ],
+      "m": 0.11580679534366578
+    },
+    {
+      "pair": [
+        "base_link",
+        "Link8"
+      ],
+      "m": 0.12047583098942195
+    },
+    {
+      "pair": [
+        "Link1",
+        "Link6"
+      ],
+      "m": 0.1210011685978742
+    },
+    {
+      "pair": [
+        "base_link",
+        "Link7"
+      ],
+      "m": 0.12236779587110073
+    },
+    {
+      "pair": [
+        "base_link",
+        "Grasp_base"
+      ],
+      "m": 0.12274844902257996
+    },
+    {
+      "pair": [
+        "Link1",
+        "Link8"
+      ],
+      "m": 0.12288225713206558
+    },
+    {
+      "pair": [
+        "Link1",
+        "Link7"
+      ],
+      "m": 0.12446136670763405
+    },
+    {
+      "pair": [
+        "base_link",
+        "Link5"
+      ],
+      "m": 0.1258583431276937
+    },
+    {
+      "pair": [
+        "Link2",
+        "Link5"
+      ],
+      "m": 0.12639465177838516
+    },
+    {
+      "pair": [
+        "base_link",
+        "Link6"
+      ],
+      "m": 0.1330969949978714
+    },
+    {
+      "pair": [
+        "Link2",
+        "Grasp_base"
+      ],
+      "m": 0.14596310430394238
+    },
+    {
+      "pair": [
+        "base_link",
+        "Link4"
+      ],
+      "m": 0.14657026506335105
+    },
+    {
+      "pair": [
+        "Link8",
+        "fixed_base_mount_geom"
+      ],
+      "m": 0.14755808558781083
+    },
+    {
+      "pair": [
+        "Link2",
+        "fixed_base_mount_geom"
+      ],
+      "m": 0.15929299548703946
+    },
+    {
+      "pair": [
+        "Link7",
+        "fixed_base_mount_geom"
+      ],
+      "m": 0.16167107871252784
+    },
+    {
+      "pair": [
+        "Grasp_base",
+        "fixed_base_mount_geom"
+      ],
+      "m": 0.16583488803647708
+    },
+    {
+      "pair": [
+        "Link2",
+        "Link8"
+      ],
+      "m": 0.17256980321490348
+    },
+    {
+      "pair": [
+        "Link2",
+        "Link7"
+      ],
+      "m": 0.17377628640685708
+    },
+    {
+      "pair": [
+        "Link5",
+        "fixed_base_mount_geom"
+      ],
+      "m": 0.20149702492451282
+    },
+    {
+      "pair": [
+        "Link6",
+        "fixed_base_mount_geom"
+      ],
+      "m": 0.20943789549416628
+    },
+    {
+      "pair": [
+        "Link4",
+        "fixed_base_mount_geom"
+      ],
+      "m": 0.2394790530591715
+    },
+    {
+      "pair": [
+        "Link3",
+        "fixed_base_mount_geom"
+      ],
+      "m": 0.3103364135671661
+    },
+    {
+      "pair": [
+        "Link2",
+        "boundary_z_pos"
+      ],
+      "m": 1.58877031164132
+    },
+    {
+      "pair": [
+        "Link3",
+        "boundary_z_pos"
+      ],
+      "m": 1.5890694850359652
+    },
+    {
+      "pair": [
+        "Link4",
+        "boundary_z_pos"
+      ],
+      "m": 1.6640066154862723
+    },
+    {
+      "pair": [
+        "Grasp_base",
+        "boundary_y_neg"
+      ],
+      "m": 1.735706198440742
+    },
+    {
+      "pair": [
+        "Link5",
+        "boundary_z_pos"
+      ],
+      "m": 1.7406363616485074
+    },
+    {
+      "pair": [
+        "Grasp_base",
+        "boundary_z_pos"
+      ],
+      "m": 1.7565395521202118
+    },
+    {
+      "pair": [
+        "Link7",
+        "boundary_y_neg"
+      ],
+      "m": 1.7649855737684919
+    },
+    {
+      "pair": [
+        "Link8",
+        "boundary_y_neg"
+      ],
+      "m": 1.7802926900183635
+    },
+    {
+      "pair": [
+        "Link6",
+        "boundary_z_pos"
+      ],
+      "m": 1.793509082369908
+    },
+    {
+      "pair": [
+        "Link5",
+        "boundary_y_neg"
+      ],
+      "m": 1.8001551430523002
+    },
+    {
+      "pair": [
+        "Link1",
+        "boundary_z_pos"
+      ],
+      "m": 1.8116299976830545
+    },
+    {
+      "pair": [
+        "Link6",
+        "boundary_y_neg"
+      ],
+      "m": 1.8295897269489636
+    },
+    {
+      "pair": [
+        "Link4",
+        "boundary_y_neg"
+      ],
+      "m": 1.8504495016506315
+    },
+    {
+      "pair": [
+        "Link7",
+        "boundary_z_pos"
+      ],
+      "m": 1.853120468068176
+    },
+    {
+      "pair": [
+        "Link8",
+        "boundary_z_pos"
+      ],
+      "m": 1.8548459346968522
+    },
+    {
+      "pair": [
+        "Grasp_base",
+        "boundary_x_neg"
+      ],
+      "m": 1.872605735128927
+    },
+    {
+      "pair": [
+        "base_link",
+        "boundary_z_pos"
+      ],
+      "m": 1.8824999941634213
+    },
+    {
+      "pair": [
+        "Link8",
+        "boundary_x_neg"
+      ],
+      "m": 1.8931399901600185
+    },
+    {
+      "pair": [
+        "Link2",
+        "boundary_y_pos"
+      ],
+      "m": 1.9224307474815099
+    },
+    {
+      "pair": [
+        "base_link",
+        "boundary_y_pos"
+      ],
+      "m": 1.922499994830003
+    },
+    {
+      "pair": [
+        "base_link",
+        "boundary_x_pos"
+      ],
+      "m": 1.9224999955613935
+    },
+    {
+      "pair": [
+        "base_link",
+        "boundary_y_neg"
+      ],
+      "m": 1.9224999975940884
+    },
+    {
+      "pair": [
+        "base_link",
+        "boundary_x_neg"
+      ],
+      "m": 1.9224999977755153
+    },
+    {
+      "pair": [
+        "Link2",
+        "boundary_x_pos"
+      ],
+      "m": 1.92710839896492
+    },
+    {
+      "pair": [
+        "Link3",
+        "boundary_y_neg"
+      ],
+      "m": 1.9289102438541312
+    },
+    {
+      "pair": [
+        "Link5",
+        "boundary_x_neg"
+      ],
+      "m": 1.9318591503802467
+    },
+    {
+      "pair": [
+        "Link1",
+        "boundary_y_pos"
+      ],
+      "m": 1.9382806820345346
+    },
+    {
+      "pair": [
+        "Link1",
+        "boundary_y_neg"
+      ],
+      "m": 1.9400131455479466
+    },
+    {
+      "pair": [
+        "Link1",
+        "boundary_x_pos"
+      ],
+      "m": 1.940013888136567
+    },
+    {
+      "pair": [
+        "Link1",
+        "boundary_x_neg"
+      ],
+      "m": 1.9400472092819079
+    },
+    {
+      "pair": [
+        "Link4",
+        "boundary_x_neg"
+      ],
+      "m": 1.942251055128819
+    },
+    {
+      "pair": [
+        "Link2",
+        "boundary_x_neg"
+      ],
+      "m": 1.9471435148125684
+    },
+    {
+      "pair": [
+        "Link6",
+        "boundary_x_neg"
+      ],
+      "m": 1.9486800722852633
+    },
+    {
+      "pair": [
+        "Link3",
+        "boundary_y_pos"
+      ],
+      "m": 1.9543061044230403
+    },
+    {
+      "pair": [
+        "Link3",
+        "boundary_x_neg"
+      ],
+      "m": 1.9649759951492978
+    },
+    {
+      "pair": [
+        "Link7",
+        "boundary_x_neg"
+      ],
+      "m": 1.9667812003350291
+    },
+    {
+      "pair": [
+        "Link3",
+        "boundary_x_pos"
+      ],
+      "m": 1.97286894739166
+    },
+    {
+      "pair": [
+        "Grasp_base",
+        "boundary_x_pos"
+      ],
+      "m": 1.9759723756625296
+    },
+    {
+      "pair": [
+        "Link2",
+        "boundary_y_neg"
+      ],
+      "m": 1.9840557114668704
+    },
+    {
+      "pair": [
+        "Link7",
+        "boundary_x_pos"
+      ],
+      "m": 1.99260315395811
+    },
+    {
+      "pair": [
+        "Link4",
+        "boundary_x_pos"
+      ],
+      "m": 1.9969573601471167
+    },
+    {
+      "pair": [
+        "base_link",
+        "boundary_z_neg"
+      ],
+      "m": 1.9999999971920632
+    },
+    {
+      "pair": [
+        "Link5",
+        "boundary_x_pos"
+      ],
+      "m": 2.0034637539376563
+    },
+    {
+      "pair": [
+        "Link6",
+        "boundary_x_pos"
+      ],
+      "m": 2.0312379449196354
+    },
+    {
+      "pair": [
+        "Link4",
+        "boundary_y_pos"
+      ],
+      "m": 2.036599419044297
+    },
+    {
+      "pair": [
+        "Link8",
+        "boundary_x_pos"
+      ],
+      "m": 2.0680720457728365
+    },
+    {
+      "pair": [
+        "Link8",
+        "boundary_z_neg"
+      ],
+      "m": 2.0803465068559173
+    },
+    {
+      "pair": [
+        "Link7",
+        "boundary_z_neg"
+      ],
+      "m": 2.081577094645918
+    },
+    {
+      "pair": [
+        "Link1",
+        "boundary_z_neg"
+      ],
+      "m": 2.1049000007744265
+    },
+    {
+      "pair": [
+        "Link5",
+        "boundary_y_pos"
+      ],
+      "m": 2.1151223883137513
+    },
+    {
+      "pair": [
+        "Grasp_base",
+        "boundary_z_neg"
+      ],
+      "m": 2.129486058620803
+    },
+    {
+      "pair": [
+        "Grasp_base",
+        "boundary_y_pos"
+      ],
+      "m": 2.146687293328346
+    },
+    {
+      "pair": [
+        "Link6",
+        "boundary_y_pos"
+      ],
+      "m": 2.1516914978166555
+    },
+    {
+      "pair": [
+        "Link2",
+        "boundary_z_neg"
+      ],
+      "m": 2.1592929954870392
+    },
+    {
+      "pair": [
+        "Link8",
+        "boundary_y_pos"
+      ],
+      "m": 2.1618827539381864
+    },
+    {
+      "pair": [
+        "Link7",
+        "boundary_y_pos"
+      ],
+      "m": 2.18334213438669
+    },
+    {
+      "pair": [
+        "Link5",
+        "boundary_z_neg"
+      ],
+      "m": 2.1880637362528925
+    },
+    {
+      "pair": [
+        "Link6",
+        "boundary_z_neg"
+      ],
+      "m": 2.195312959751136
+    },
+    {
+      "pair": [
+        "Link4",
+        "boundary_z_neg"
+      ],
+      "m": 2.2343824626080844
+    },
+    {
+      "pair": [
+        "Link3",
+        "boundary_z_neg"
+      ],
+      "m": 2.310336413567166
+    },
+    {
+      "local_domain_lower_mm": 43.488100258862666
+    }
+  ],
+  "inputs": {
+    "single_axis_preflight/static_fcl_comparison.csv": "301cb592740b528a3f15d5a12bd06604de230e7ba000f103a265e47a1507d6ed",
+    "single_axis_preflight/receipt.json": "9f8eba86885ddde7088fe0485d32b983a45b2b1a8160a8114e66d99c3d637105"
+  }
+}

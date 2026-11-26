@@ -1,0 +1,111 @@
+{
+  "case": 28,
+  "reason": "MAPPED_DSO_DIGEST_CHANGED",
+  "expected_sha256": "879b26dc43badabd3fb7d778ce9ead2befc73e301dad9bf1c654ee6f3b2de42e",
+  "supplied_sha256": "c0739b0857ed4107d5c682b6e471b98215f193e702d817bbd35615aecd1450a5",
+  "actual_mapped": [
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-PREBUILD-03_20261125T052512Z_20c997/positive_build_link/fixture/runtime/libmarker2.so",
+      "sha256": "c0739b0857ed4107d5c682b6e471b98215f193e702d817bbd35615aecd1450a5",
+      "inode": 24645349,
+      "dev": "08:11"
+    }
+  ],
+  "pid_namespace": 2,
+  "host_pid": 63134,
+  "all_exec_mappings": [
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-PREBUILD-03_20261125T052512Z_20c997/positive_build_link/fixture/runtime/libmarker2.so",
+      "sha256": "c0739b0857ed4107d5c682b6e471b98215f193e702d817bbd35615aecd1450a5",
+      "inode": 24645349,
+      "dev": "08:11"
+    },
+    {
+      "path": "/usr/bin/python3.8",
+      "sha256": "298a9e830ed52f36c299427565485d717d1ce0179c0597cc16560513eb780b06",
+      "inode": 1182088,
+      "dev": "08:05"
+    },
+    {
+      "path": "/usr/lib/python3.8/lib-dynload/_ctypes.cpython-38-x86_64-linux-gnu.so",
+      "sha256": "5a3d778a73935ee7308070b075edebc37a4b92e001bf7763189948f6a5c0a929",
+      "inode": 1327306,
+      "dev": "08:05"
+    },
+    {
+      "path": "/usr/lib/python3.8/lib-dynload/_hashlib.cpython-38-x86_64-linux-gnu.so",
+      "sha256": "23ad74970b21ea1bb1d9ff5c9ac16febe25337788135f2734416ac923508a5a5",
+      "inode": 1327498,
+      "dev": "08:05"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/ld-2.31.so",
+      "sha256": "cfd44e4341767033532d1483c8250d200ad4cdf535d0abc19064ae34cdc51ca0",
+      "inode": 1181857,
+      "dev": "08:05"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libc-2.31.so",
+      "sha256": "53b909551f8e581120ddc2d24cfb5df76c52e3c2e2a5dac0d202b25638b3e902",
+      "inode": 1181871,
+      "dev": "08:05"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libcrypto.so.1.1",
+      "sha256": "bf99926de2ce739d3fdccc4a551d97d64aac6e968589aaad9dc4ac8d143b519a",
+      "inode": 1180175,
+      "dev": "08:05"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libdl-2.31.so",
+      "sha256": "e0d0cace80b627e50ca3f7b621b64917677c27c74077080854d57cf4e548edc6",
+      "inode": 1181873,
+      "dev": "08:05"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libexpat.so.1.6.11",
+      "sha256": "78f843a1bedfa4446d888d3ac0a501bbd27c08d3ef35999cbf6afc2592b357d6",
+      "inode": 1181941,
+      "dev": "08:05"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libffi.so.7.1.0",
+      "sha256": "e49fdd8e80867abe9f0f6062272b0838570467066f8cf270badf1567ca49fba6",
+      "inode": 1187142,
+      "dev": "08:05"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libm-2.31.so",
+      "sha256": "a0e70f48f02a399e8dd37f861a99e226c285a9daf50a25d19fff7ccf18b97f9c",
+      "inode": 1181882,
+      "dev": "08:05"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libnss_files-2.31.so",
+      "sha256": "41b16a7849fd75482a923f2a1d65b52c98c86a552319121283e33d7cad53ee51",
+      "inode": 1181904,
+      "dev": "08:05"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libpthread-2.31.so",
+      "sha256": "af27ed906f6185e0143b9c0d0da287788efa7eb6b2639e44d48fb2939415fdc5",
+      "inode": 1181924,
+      "dev": "08:05"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libutil-2.31.so",
+      "sha256": "bf3fc8a2b1a9c61a720d246159df980be573721210ab1430e90dd13378e55160",
+      "inode": 1181935,
+      "dev": "08:05"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libz.so.1.2.11",
+      "sha256": "ccfda8d7e0d2f77c8a4feb2febbae057edab668d7d7ee6410e2c517724c056c8",
+      "inode": 1188258,
+      "dev": "08:05"
+    }
+  ],
+  "new_real_sdk_loads": 0,
+  "model_calls": 0,
+  "production_file_changes": 0
+}

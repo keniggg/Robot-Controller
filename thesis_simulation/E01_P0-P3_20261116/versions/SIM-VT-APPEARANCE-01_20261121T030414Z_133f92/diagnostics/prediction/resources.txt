@@ -1,0 +1,23 @@
+	Command being timed: "/usr/bin/python3 -B -s /home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-APPEARANCE-01_20261121T030414Z_133f92/source/worktree/simulation_validation/child_bootstrap.py /home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-APPEARANCE-01_20261121T030414Z_133f92/source/run_appearance_matrix.py --stage predict --release /home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-APPEARANCE-01_20261121T030414Z_133f92 --config /home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-APPEARANCE-01_20261121T030414Z_133f92/configs/observation_vision.json --model /home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-APPEARANCE-01_20261121T030414Z_133f92/models/frozen_scene/model.xml --protocol /home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-APPEARANCE-01_20261121T030414Z_133f92/configs/protocol.json --preprocess-recorder /home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-APPEARANCE-01_20261121T030414Z_133f92/source_snapshot/run_anchor_contrasts.py"
+	User time (seconds): 39.47
+	System time (seconds): 51.48
+	Percent of CPU this job got: 98%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:32.73
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1527884
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1358
+	Minor (reclaiming a frame) page faults: 1077523
+	Voluntary context switches: 79275
+	Involuntary context switches: 1835
+	Swaps: 0
+	File system inputs: 337480
+	File system outputs: 43120
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

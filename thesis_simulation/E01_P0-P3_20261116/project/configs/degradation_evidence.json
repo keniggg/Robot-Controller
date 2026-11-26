@@ -1,0 +1,285 @@
+{
+  "verdict": "partially_sufficient_condition_local_only",
+  "full_generalizable_camera_degradation_model_supported": false,
+  "evidence_root": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be",
+  "measured_condition_local": {
+    "device": "Intel RealSense D405, serial 260522277974 (linked baseline/profile)",
+    "native_profile": {
+      "width": 640,
+      "height": 480,
+      "fps": 15,
+      "depth_dtype": "uint16",
+      "scale_m_per_unit": 9.999999747378752e-05,
+      "depth_fx": 389.4533996582031,
+      "depth_fy": 389.4533996582031,
+      "depth_cx": 321.01190185546875,
+      "depth_cy": 245.62918090820312
+    },
+    "rectified_profile": {
+      "width": 653,
+      "height": 489,
+      "fx": 395.7682800292969,
+      "fy": 395.6027526855469,
+      "cx": 324.9961242675781,
+      "cy": 250.833984375,
+      "structural_unmapped_depth_cells": 12117,
+      "mapping_injective_count_conservation_verified_frames": 30
+    },
+    "conditions": [
+      {
+        "condition_id": "A_20261024T021137Z_c8104cea",
+        "source_session": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea",
+        "frames": 10,
+        "independent_scene_count": 1,
+        "duration_s": 0.598216772,
+        "observed_ros_hz": 15.044713590878725,
+        "native_zero_ratio": 0.07610123697916667,
+        "native_apparent_short_burst_std_mm_median": 1.5171610532445736,
+        "aligned_zero_ratio": 0.0607041015625,
+        "rectified_zero_ratio_full_canvas": 0.09634720356260393,
+        "processed_zero_ratio_full_canvas": 0.09644898329872822,
+        "roi": {
+          "object": {
+            "bounds_xyxy": [
+              326,
+              215,
+              355,
+              234
+            ],
+            "zero_ratio_mean": 0.0,
+            "positive_median_m": 0.2289999942149734,
+            "meaning": "operator-declared static interior measurement region; not an object truth mask"
+          },
+          "table": {
+            "bounds_xyxy": [
+              193,
+              69,
+              507,
+              173
+            ],
+            "zero_ratio_mean": 0.031421484566389025,
+            "positive_median_m": 0.29669999250472756,
+            "meaning": "operator-declared static interior measurement region; not an object truth mask"
+          }
+        },
+        "device_frame_deltas": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "applicability": "local condition descriptive only; whole-frame missingness includes background and geometry; not transferable target dropout probability"
+      },
+      {
+        "condition_id": "B_20261024T021643Z_9c020ce9",
+        "source_session": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9",
+        "frames": 10,
+        "independent_scene_count": 1,
+        "duration_s": 0.598479509,
+        "observed_ros_hz": 15.0381088486022,
+        "native_zero_ratio": 0.090419921875,
+        "native_apparent_short_burst_std_mm_median": 0.8563488169444841,
+        "aligned_zero_ratio": 0.0762373046875,
+        "rectified_zero_ratio_full_canvas": 0.1112909741730005,
+        "processed_zero_ratio_full_canvas": 0.11136644776194189,
+        "roi": {
+          "object": {
+            "bounds_xyxy": [
+              337,
+              354,
+              381,
+              386
+            ],
+            "zero_ratio_mean": 0.002840909090909091,
+            "positive_median_m": 0.16129999592521926,
+            "meaning": "operator-declared static interior measurement region; not an object truth mask"
+          },
+          "table": {
+            "bounds_xyxy": [
+              164,
+              95,
+              549,
+              279
+            ],
+            "zero_ratio_mean": 0.023692828910220214,
+            "positive_median_m": 0.18649999528861372,
+            "meaning": "operator-declared static interior measurement region; not an object truth mask"
+          }
+        },
+        "device_frame_deltas": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "applicability": "local condition descriptive only; whole-frame missingness includes background and geometry; not transferable target dropout probability"
+      },
+      {
+        "condition_id": "repeat_20261024T021057Z_01566dd6",
+        "source_session": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6",
+        "frames": 10,
+        "independent_scene_count": 1,
+        "duration_s": 0.5997214310000001,
+        "observed_ros_hz": 15.006967459863876,
+        "native_zero_ratio": 0.07584440104166666,
+        "native_apparent_short_burst_std_mm_median": 1.5643599645152508,
+        "aligned_zero_ratio": 0.06061490885416667,
+        "rectified_zero_ratio_full_canvas": 0.09626139541584068,
+        "processed_zero_ratio_full_canvas": 0.09650785896147089,
+        "roi": {
+          "object": {
+            "bounds_xyxy": [
+              326,
+              215,
+              355,
+              234
+            ],
+            "zero_ratio_mean": 0.0,
+            "positive_median_m": 0.2289999942149734,
+            "meaning": "operator-declared static interior measurement region; not an object truth mask"
+          },
+          "table": {
+            "bounds_xyxy": [
+              193,
+              69,
+              507,
+              173
+            ],
+            "zero_ratio_mean": 0.03214723174914258,
+            "positive_median_m": 0.29599999252241105,
+            "meaning": "operator-declared static interior measurement region; not an object truth mask"
+          }
+        },
+        "device_frame_deltas": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "applicability": "local condition descriptive only; whole-frame missingness includes background and geometry; not transferable target dropout probability"
+      }
+    ],
+    "allowed_uses": [
+      "reproduce known projection/unit/profile",
+      "scene-local spatial block/missing mask replay with fixed camera domain and explicit historical-template scope",
+      "scene-local short-burst fluctuation descriptors; no absolute error or generic Gaussian claim",
+      "processing chain comparison; deterministic mapping support separate from stochastic camera missingness"
+    ],
+    "confidence_unit": "3 correlated short bursts of one scene; not millions of independent pixels"
+  },
+  "assumed": {
+    "sensitivity_parameters": [
+      "Gaussian additive depth standard deviations",
+      "iid or block dropout levels outside local templates",
+      "outlier frequency and amplitude",
+      "occlusion-dependent boundary dropout",
+      "delay and lag distribution",
+      "communication drop/duplicate probabilities",
+      "tracking interruption model"
+    ],
+    "required_label": "hypothesis/sensitivity analysis; not D405 calibrated parameters",
+    "temporal_warning": "27 consecutive within-burst device intervals all +1 demonstrates these captured intervals only; cannot infer zero long-run drop rate"
+  },
+  "not_identifiable": {
+    "absolute_depth_bias_or_rmse": "no independently measured target depth/geometry GT",
+    "distance_noise_function": "two viewpoints change distance, object appearance and background jointly; no distance sweep at fixed surface/angle",
+    "material_or_incidence_conditionals": "no controlled material/angle labels or repeated matrix",
+    "boundary_dropout": "operator interior ROIs are not complete object/edge GT masks",
+    "long_run_temporal_process": "only ~0.6 s per raw burst; no long-run load/device-host time calibration",
+    "handeye_error_vs_sensor_noise": "handeye not_independently_verified; registration_verified=false",
+    "segmentation_error_model": "no paired YOLO predictions and independently labelled masks for these frames",
+    "true_skin_absolute_force": "outside visual data; uncalibrated MuJoCo contact force must not be described as measured skin force"
+  },
+  "integrity": {
+    "checked_files": 1050,
+    "missing": [],
+    "mismatch": [],
+    "data_sha256_checks": 180,
+    "data_sha256_mismatch": [],
+    "capture_ids": [
+      "e70e190506fdac5051a4b1439f3367f338067a0f18ebc56293845d8a5976d44c",
+      "cb6de9e4bdc9b9457c335c1b6548cf7e0d618fed6b4ebfb58ec090306c2255ef",
+      "279c3d3590509bbff85fd2668bf2a3fc1ae95d1f44ce9dc13903b8b996825527",
+      "34c9eedd25cb3dc705bf74812a92e9c9620f72463b6070e16d5cbabb5d7cca4e",
+      "0b285826331828408b5d6afa045c0fe84b031bedf3f76d9479aab71be7c212c5",
+      "2a6c76ea4ee57c788921264eb07217c9db4e1f5f1bf7c09800f28c7bf0ded207",
+      "3f1d418c97a9019803783463b6ef3900b23cbdf2da8118d4e27cb5f3051960fc",
+      "f9fc3f245f1f63c65fa265f92b8245865dad13935c4c81b9b6621d057b04c563",
+      "1149ea6b08fe5870732973204ba38687ec09f179b2f236095d9ac93a1718ae64",
+      "8521a69517e3807a98a454f5e0fcf2b607d10b366bb6db3bc5399a82bfc379f8",
+      "4bf4cc66020a7523eccc2b3069582467ea58f471bd8f9937ae3f35752de428c5",
+      "79a92bf3b50b46e7b1f8cc8f8d6873ddc4533bc7d1e77f1c8c0503a46edc611e",
+      "9a4df26e0ad5a1e65f82ef0d857627b9a98ba0560b995f7f6c408c9426ba89ab",
+      "547ded41ea4ee85608f8e2e2499cf13cf48d45e199a5dfbf9713f2b1d6f8fe2e",
+      "8a4044ee6c8b3c41d36585d7ad07905132dfbc077699e895c83ef932a95d14bc",
+      "870290c5cb86b4d9a139d9a3a927988cb4e3682c7dd571460dfbcad9acef883e",
+      "b076f1de565d160561fe1e42d1fdb2e4ed1216d8ce27f9c448244fd5e48e6d2b",
+      "f47ae045d9cd0eaa89f0d6a028cfa0f0e841599619c06f72089945400c72da2e",
+      "05cfcecd76a81adbf4e7e3d40851f033be075080045e8e43665856875fe094d8",
+      "b4bd57b66ed1fe420f33c630894ef4bbe9f1ef75cd59497388835d2f733fab45",
+      "7a3f5009b2016b0636266f1f49f250f438d442774a9dfe60cb49881cc27d63dd",
+      "2868481bbc2a2ab828b7dad455b9b121998ce5f03d049d66329d55842997bc3f",
+      "79264dbd9ca1c3ce957502c854e6c24aa401a4329a74bfd55538e5a7054ba173",
+      "54f0269c018a305ee4c594fdb85a0443ba8c895a23395a3591c02cba296728dd",
+      "915b3133ffcdc847a322ee03bbf68e76eca918bb4abc285c413f1fecdad61f74",
+      "d5e49a5fb9b6f371250e0bc793c3cd485cfc47ae9ea30a2b92316e296e2b2653",
+      "df67761de019d6fd7af1fc7e388d5401dedf2af64ca86d12abb566f65cd19a3a",
+      "02676b2dc8c408cf9f92bf920144f8df7ef4e05493a99cd42e06c4b07df94d4e",
+      "2857c290dc69ae1bf94b03fc3de0cf99645f47f7b187e151e20c305ee5d2cad3",
+      "05eae66909eb1465face06f66a9572aff92de4286003472067712fdf682231d1"
+    ],
+    "same_pose_checks": [
+      {
+        "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/same_pose_report.json",
+        "status": "no_obvious_same_pose_anomaly",
+        "alerts": [],
+        "temporal_confounding_not_resolved": false,
+        "max_translation_m": 5.551115123125783e-17,
+        "max_rotation_deg": 0.0,
+        "max_joint_change": 0.0
+      },
+      {
+        "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/same_pose_report.json",
+        "status": "no_obvious_same_pose_anomaly",
+        "alerts": [],
+        "temporal_confounding_not_resolved": false,
+        "max_translation_m": 5.551115123125783e-17,
+        "max_rotation_deg": 0.0,
+        "max_joint_change": 0.0
+      },
+      {
+        "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/same_pose_report.json",
+        "status": "no_obvious_same_pose_anomaly",
+        "alerts": [],
+        "temporal_confounding_not_resolved": false,
+        "max_translation_m": 1.4946834900704541e-16,
+        "max_rotation_deg": 0.0,
+        "max_joint_change": 0.0
+      }
+    ],
+    "capture_ids_unique": true,
+    "passed": true
+  },
+  "references": [
+    "sessions.json",
+    "quality_per_frame.json",
+    "camera_profiles.json",
+    "file_hash_inventory.json",
+    "selected_paths.json"
+  ]
+}

@@ -1,0 +1,1734 @@
+{
+  "body_and_inertial_records": [
+    {
+      "tag": "body",
+      "at": {
+        "name": "Link1",
+        "pos": "0 0 0.1295"
+      },
+      "parents": [
+        [
+          "mujoco",
+          ""
+        ],
+        [
+          "worldbody",
+          ""
+        ]
+      ],
+      "line": 21
+    },
+    {
+      "tag": "inertial",
+      "at": {
+        "pos": "-0.000232391 -1.30049e-05 0.00272123",
+        "quat": "0.494444 0.501273 -0.501535 0.502706",
+        "mass": "0.193725",
+        "diaginertia": "0.000339765 0.000258314 0.000149221"
+      },
+      "parents": [
+        [
+          "mujoco",
+          ""
+        ],
+        [
+          "worldbody",
+          ""
+        ],
+        [
+          "body",
+          "Link1"
+        ]
+      ],
+      "line": 22
+    },
+    {
+      "tag": "body",
+      "at": {
+        "name": "Link2",
+        "pos": "0 -5e-05 0.04287",
+        "quat": "0.526456 0.526457 -0.472062 0.472064"
+      },
+      "parents": [
+        [
+          "mujoco",
+          ""
+        ],
+        [
+          "worldbody",
+          ""
+        ],
+        [
+          "body",
+          "Link1"
+        ]
+      ],
+      "line": 26
+    },
+    {
+      "tag": "inertial",
+      "at": {
+        "pos": "0.149948 -0.000737331 -0.000614553",
+        "quat": "0.527603 0.470175 0.472922 0.526226",
+        "mass": "0.216765",
+        "diaginertia": "0.000226233 0.000143401 0.000128092"
+      },
+      "parents": [
+        [
+          "mujoco",
+          ""
+        ],
+        [
+          "worldbody",
+          ""
+        ],
+        [
+          "body",
+          "Link1"
+        ],
+        [
+          "body",
+          "Link2"
+        ]
+      ],
+      "line": 27
+    },
+    {
+      "tag": "body",
+      "at": {
+        "name": "Link3",
+        "pos": "0.22367 -0.022592 0",
+        "quat": "0.361886 0 0 -0.932222"
+      },
+      "parents": [
+        [
+          "mujoco",
+          ""
+        ],
+        [
+          "worldbody",
+          ""
+        ],
+        [
+          "body",
+          "Link1"
+        ],
+        [
+          "body",
+          "Link2"
+        ]
+      ],
+      "line": 31
+    },
+    {
+      "tag": "inertial",
+      "at": {
+        "pos": "0.0557863 0.00248144 0.000269721",
+        "quat": "-0.0276295 0.669803 0.007161 0.74199",
+        "mass": "0.0845576",
+        "diaginertia": "8.09971e-05 7.62965e-05 2.81294e-05"
+      },
+      "parents": [
+        [
+          "mujoco",
+          ""
+        ],
+        [
+          "worldbody",
+          ""
+        ],
+        [
+          "body",
+          "Link1"
+        ],
+        [
+          "body",
+          "Link2"
+        ],
+        [
+          "body",
+          "Link3"
+        ]
+      ],
+      "line": 32
+    },
+    {
+      "tag": "body",
+      "at": {
+        "name": "Link4",
+        "pos": "0.0986 -0.00211 0.0002",
+        "quat": "0.503633 -0.496339 0.503637 -0.496339"
+      },
+      "parents": [
+        [
+          "mujoco",
+          ""
+        ],
+        [
+          "worldbody",
+          ""
+        ],
+        [
+          "body",
+          "Link1"
+        ],
+        [
+          "body",
+          "Link2"
+        ],
+        [
+          "body",
+          "Link3"
+        ]
+      ],
+      "line": 36
+    },
+    {
+      "tag": "inertial",
+      "at": {
+        "pos": "0.000298366 -0.000601369 0.066374",
+        "quat": "0.99997 0.000404214 0.00701296 -0.00329826",
+        "mass": "0.0653696",
+        "diaginertia": "7.0311e-05 6.8747e-05 1.68121e-05"
+      },
+      "parents": [
+        [
+          "mujoco",
+          ""
+        ],
+        [
+          "worldbody",
+          ""
+        ],
+        [
+          "body",
+          "Link1"
+        ],
+        [
+          "body",
+          "Link2"
+        ],
+        [
+          "body",
+          "Link3"
+        ],
+        [
+          "body",
+          "Link4"
+        ]
+      ],
+      "line": 37
+    },
+    {
+      "tag": "body",
+      "at": {
+        "name": "Link5",
+        "pos": "0 0.00015 0.12275",
+        "quat": "0.707103 0.707105 0.00204202 -0.00204202"
+      },
+      "parents": [
+        [
+          "mujoco",
+          ""
+        ],
+        [
+          "worldbody",
+          ""
+        ],
+        [
+          "body",
+          "Link1"
+        ],
+        [
+          "body",
+          "Link2"
+        ],
+        [
+          "body",
+          "Link3"
+        ],
+        [
+          "body",
+          "Link4"
+        ]
+      ],
+      "line": 41
+    },
+    {
+      "tag": "inertial",
+      "at": {
+        "pos": "-0.0110961 0.0308025 -0.000207575",
+        "quat": "0.809364 0.00843495 0.0103138 0.587157",
+        "mass": "0.0463941",
+        "diaginertia": "2.46438e-05 1.77644e-05 1.6394e-05"
+      },
+      "parents": [
+        [
+          "mujoco",
+          ""
+        ],
+        [
+          "worldbody",
+          ""
+        ],
+        [
+          "body",
+          "Link1"
+        ],
+        [
+          "body",
+          "Link2"
+        ],
+        [
+          "body",
+          "Link3"
+        ],
+        [
+          "body",
+          "Link4"
+        ],
+        [
+          "body",
+          "Link5"
+        ]
+      ],
+      "line": 42
+    },
+    {
+      "tag": "body",
+      "at": {
+        "name": "Link6",
+        "pos": "-0.00385 0.0573 -0.00035",
+        "quat": "0.707105 -0.707108 0 0"
+      },
+      "parents": [
+        [
+          "mujoco",
+          ""
+        ],
+        [
+          "worldbody",
+          ""
+        ],
+        [
+          "body",
+          "Link1"
+        ],
+        [
+          "body",
+          "Link2"
+        ],
+        [
+          "body",
+          "Link3"
+        ],
+        [
+          "body",
+          "Link4"
+        ],
+        [
+          "body",
+          "Link5"
+        ]
+      ],
+      "line": 46
+    },
+    {
+      "tag": "inertial",
+      "at": {
+        "pos": "-0.0319074 -0.000167766 0.027366",
+        "quat": "0.322675 0.322765 -0.628921 0.629413",
+        "mass": "0.120575",
+        "diaginertia": "9.08499e-05 7.88777e-05 3.47596e-05"
+      },
+      "parents": [
+        [
+          "mujoco",
+          ""
+        ],
+        [
+          "worldbody",
+          ""
+        ],
+        [
+          "body",
+          "Link1"
+        ],
+        [
+          "body",
+          "Link2"
+        ],
+        [
+          "body",
+          "Link3"
+        ],
+        [
+          "body",
+          "Link4"
+        ],
+        [
+          "body",
+          "Link5"
+        ],
+        [
+          "body",
+          "Link6"
+        ]
+      ],
+      "line": 47
+    },
+    {
+      "tag": "body",
+      "at": {
+        "name": "Link7",
+        "pos": "-0.0002 0.000502 0.13118",
+        "quat": "0.707105 -0.707108 0 0"
+      },
+      "parents": [
+        [
+          "mujoco",
+          ""
+        ],
+        [
+          "worldbody",
+          ""
+        ],
+        [
+          "body",
+          "Link1"
+        ],
+        [
+          "body",
+          "Link2"
+        ],
+        [
+          "body",
+          "Link3"
+        ],
+        [
+          "body",
+          "Link4"
+        ],
+        [
+          "body",
+          "Link5"
+        ],
+        [
+          "body",
+          "Link6"
+        ]
+      ],
+      "line": 54
+    },
+    {
+      "tag": "inertial",
+      "at": {
+        "pos": "2.97088e-08 0.0434088 0.0106597",
+        "quat": "0.402868 0.581114 -0.581113 0.402878",
+        "mass": "0.0256461",
+        "diaginertia": "8.50964e-06 6.4683e-06 4.66071e-06"
+      },
+      "parents": [
+        [
+          "mujoco",
+          ""
+        ],
+        [
+          "worldbody",
+          ""
+        ],
+        [
+          "body",
+          "Link1"
+        ],
+        [
+          "body",
+          "Link2"
+        ],
+        [
+          "body",
+          "Link3"
+        ],
+        [
+          "body",
+          "Link4"
+        ],
+        [
+          "body",
+          "Link5"
+        ],
+        [
+          "body",
+          "Link6"
+        ],
+        [
+          "body",
+          "Link7"
+        ]
+      ],
+      "line": 55
+    },
+    {
+      "tag": "body",
+      "at": {
+        "name": "Link8",
+        "pos": "-0.0002 -0.000498 0.13118",
+        "quat": "0.707105 0.707108 0 0"
+      },
+      "parents": [
+        [
+          "mujoco",
+          ""
+        ],
+        [
+          "worldbody",
+          ""
+        ],
+        [
+          "body",
+          "Link1"
+        ],
+        [
+          "body",
+          "Link2"
+        ],
+        [
+          "body",
+          "Link3"
+        ],
+        [
+          "body",
+          "Link4"
+        ],
+        [
+          "body",
+          "Link5"
+        ],
+        [
+          "body",
+          "Link6"
+        ]
+      ],
+      "line": 60
+    },
+    {
+      "tag": "inertial",
+      "at": {
+        "pos": "-2.97088e-08 -0.0434088 0.0106597",
+        "quat": "0.581113 0.402878 -0.402868 0.581114",
+        "mass": "0.0256461",
+        "diaginertia": "8.50964e-06 6.4683e-06 4.66071e-06"
+      },
+      "parents": [
+        [
+          "mujoco",
+          ""
+        ],
+        [
+          "worldbody",
+          ""
+        ],
+        [
+          "body",
+          "Link1"
+        ],
+        [
+          "body",
+          "Link2"
+        ],
+        [
+          "body",
+          "Link3"
+        ],
+        [
+          "body",
+          "Link4"
+        ],
+        [
+          "body",
+          "Link5"
+        ],
+        [
+          "body",
+          "Link6"
+        ],
+        [
+          "body",
+          "Link8"
+        ]
+      ],
+      "line": 61
+    },
+    {
+      "tag": "body",
+      "at": {
+        "name": "fixed_base_mount",
+        "pos": "0 0 0"
+      },
+      "parents": [
+        [
+          "mujoco",
+          ""
+        ],
+        [
+          "worldbody",
+          ""
+        ]
+      ],
+      "line": 72
+    },
+    {
+      "tag": "body",
+      "at": {
+        "name": "bench_fixed_boundary"
+      },
+      "parents": [
+        [
+          "mujoco",
+          ""
+        ],
+        [
+          "worldbody",
+          ""
+        ]
+      ],
+      "line": 72
+    }
+  ],
+  "geoms": [
+    {
+      "tag": "geom",
+      "at": {
+        "type": "mesh",
+        "contype": "0",
+        "conaffinity": "0",
+        "group": "1",
+        "density": "0",
+        "rgba": "1 1 1 1",
+        "mesh": "base_link"
+      },
+      "parents": [
+        [
+          "mujoco",
+          ""
+        ],
+        [
+          "worldbody",
+          ""
+        ]
+      ],
+      "line": 19
+    },
+    {
+      "tag": "geom",
+      "at": {
+        "type": "mesh",
+        "rgba": "1 1 1 1",
+        "mesh": "base_link"
+      },
+      "parents": [
+        [
+          "mujoco",
+          ""
+        ],
+        [
+          "worldbody",
+          ""
+        ]
+      ],
+      "line": 20
+    },
+    {
+      "tag": "geom",
+      "at": {
+        "type": "mesh",
+        "contype": "0",
+        "conaffinity": "0",
+        "group": "1",
+        "density": "0",
+        "rgba": "1 1 1 1",
+        "mesh": "Link1"
+      },
+      "parents": [
+        [
+          "mujoco",
+          ""
+        ],
+        [
+          "worldbody",
+          ""
+        ],
+        [
+          "body",
+          "Link1"
+        ]
+      ],
+      "line": 24
+    },
+    {
+      "tag": "geom",
+      "at": {
+        "type": "mesh",
+        "rgba": "1 1 1 1",
+        "mesh": "Link1"
+      },
+      "parents": [
+        [
+          "mujoco",
+          ""
+        ],
+        [
+          "worldbody",
+          ""
+        ],
+        [
+          "body",
+          "Link1"
+        ]
+      ],
+      "line": 25
+    },
+    {
+      "tag": "geom",
+      "at": {
+        "type": "mesh",
+        "contype": "0",
+        "conaffinity": "0",
+        "group": "1",
+        "density": "0",
+        "rgba": "1 1 1 1",
+        "mesh": "Link2"
+      },
+      "parents": [
+        [
+          "mujoco",
+          ""
+        ],
+        [
+          "worldbody",
+          ""
+        ],
+        [
+          "body",
+          "Link1"
+        ],
+        [
+          "body",
+          "Link2"
+        ]
+      ],
+      "line": 29
+    },
+    {
+      "tag": "geom",
+      "at": {
+        "type": "mesh",
+        "rgba": "1 1 1 1",
+        "mesh": "Link2"
+      },
+      "parents": [
+        [
+          "mujoco",
+          ""
+        ],
+        [
+          "worldbody",
+          ""
+        ],
+        [
+          "body",
+          "Link1"
+        ],
+        [
+          "body",
+          "Link2"
+        ]
+      ],
+      "line": 30
+    },
+    {
+      "tag": "geom",
+      "at": {
+        "type": "mesh",
+        "contype": "0",
+        "conaffinity": "0",
+        "group": "1",
+        "density": "0",
+        "rgba": "1 1 1 1",
+        "mesh": "Link3"
+      },
+      "parents": [
+        [
+          "mujoco",
+          ""
+        ],
+        [
+          "worldbody",
+          ""
+        ],
+        [
+          "body",
+          "Link1"
+        ],
+        [
+          "body",
+          "Link2"
+        ],
+        [
+          "body",
+          "Link3"
+        ]
+      ],
+      "line": 34
+    },
+    {
+      "tag": "geom",
+      "at": {
+        "type": "mesh",
+        "rgba": "1 1 1 1",
+        "mesh": "Link3"
+      },
+      "parents": [
+        [
+          "mujoco",
+          ""
+        ],
+        [
+          "worldbody",
+          ""
+        ],
+        [
+          "body",
+          "Link1"
+        ],
+        [
+          "body",
+          "Link2"
+        ],
+        [
+          "body",
+          "Link3"
+        ]
+      ],
+      "line": 35
+    },
+    {
+      "tag": "geom",
+      "at": {
+        "type": "mesh",
+        "contype": "0",
+        "conaffinity": "0",
+        "group": "1",
+        "density": "0",
+        "rgba": "1 1 1 1",
+        "mesh": "Link4"
+      },
+      "parents": [
+        [
+          "mujoco",
+          ""
+        ],
+        [
+          "worldbody",
+          ""
+        ],
+        [
+          "body",
+          "Link1"
+        ],
+        [
+          "body",
+          "Link2"
+        ],
+        [
+          "body",
+          "Link3"
+        ],
+        [
+          "body",
+          "Link4"
+        ]
+      ],
+      "line": 39
+    },
+    {
+      "tag": "geom",
+      "at": {
+        "type": "mesh",
+        "rgba": "1 1 1 1",
+        "mesh": "Link4"
+      },
+      "parents": [
+        [
+          "mujoco",
+          ""
+        ],
+        [
+          "worldbody",
+          ""
+        ],
+        [
+          "body",
+          "Link1"
+        ],
+        [
+          "body",
+          "Link2"
+        ],
+        [
+          "body",
+          "Link3"
+        ],
+        [
+          "body",
+          "Link4"
+        ]
+      ],
+      "line": 40
+    },
+    {
+      "tag": "geom",
+      "at": {
+        "type": "mesh",
+        "contype": "0",
+        "conaffinity": "0",
+        "group": "1",
+        "density": "0",
+        "rgba": "1 1 1 1",
+        "mesh": "Link5"
+      },
+      "parents": [
+        [
+          "mujoco",
+          ""
+        ],
+        [
+          "worldbody",
+          ""
+        ],
+        [
+          "body",
+          "Link1"
+        ],
+        [
+          "body",
+          "Link2"
+        ],
+        [
+          "body",
+          "Link3"
+        ],
+        [
+          "body",
+          "Link4"
+        ],
+        [
+          "body",
+          "Link5"
+        ]
+      ],
+      "line": 44
+    },
+    {
+      "tag": "geom",
+      "at": {
+        "type": "mesh",
+        "rgba": "1 1 1 1",
+        "mesh": "Link5"
+      },
+      "parents": [
+        [
+          "mujoco",
+          ""
+        ],
+        [
+          "worldbody",
+          ""
+        ],
+        [
+          "body",
+          "Link1"
+        ],
+        [
+          "body",
+          "Link2"
+        ],
+        [
+          "body",
+          "Link3"
+        ],
+        [
+          "body",
+          "Link4"
+        ],
+        [
+          "body",
+          "Link5"
+        ]
+      ],
+      "line": 45
+    },
+    {
+      "tag": "geom",
+      "at": {
+        "type": "mesh",
+        "contype": "0",
+        "conaffinity": "0",
+        "group": "1",
+        "density": "0",
+        "rgba": "1 1 1 1",
+        "mesh": "Link6"
+      },
+      "parents": [
+        [
+          "mujoco",
+          ""
+        ],
+        [
+          "worldbody",
+          ""
+        ],
+        [
+          "body",
+          "Link1"
+        ],
+        [
+          "body",
+          "Link2"
+        ],
+        [
+          "body",
+          "Link3"
+        ],
+        [
+          "body",
+          "Link4"
+        ],
+        [
+          "body",
+          "Link5"
+        ],
+        [
+          "body",
+          "Link6"
+        ]
+      ],
+      "line": 49
+    },
+    {
+      "tag": "geom",
+      "at": {
+        "type": "mesh",
+        "rgba": "1 1 1 1",
+        "mesh": "Link6"
+      },
+      "parents": [
+        [
+          "mujoco",
+          ""
+        ],
+        [
+          "worldbody",
+          ""
+        ],
+        [
+          "body",
+          "Link1"
+        ],
+        [
+          "body",
+          "Link2"
+        ],
+        [
+          "body",
+          "Link3"
+        ],
+        [
+          "body",
+          "Link4"
+        ],
+        [
+          "body",
+          "Link5"
+        ],
+        [
+          "body",
+          "Link6"
+        ]
+      ],
+      "line": 50
+    },
+    {
+      "tag": "geom",
+      "at": {
+        "type": "mesh",
+        "contype": "0",
+        "conaffinity": "0",
+        "group": "1",
+        "density": "0",
+        "rgba": "1 1 1 1",
+        "mesh": "Grasp_base"
+      },
+      "parents": [
+        [
+          "mujoco",
+          ""
+        ],
+        [
+          "worldbody",
+          ""
+        ],
+        [
+          "body",
+          "Link1"
+        ],
+        [
+          "body",
+          "Link2"
+        ],
+        [
+          "body",
+          "Link3"
+        ],
+        [
+          "body",
+          "Link4"
+        ],
+        [
+          "body",
+          "Link5"
+        ],
+        [
+          "body",
+          "Link6"
+        ]
+      ],
+      "line": 51
+    },
+    {
+      "tag": "geom",
+      "at": {
+        "type": "mesh",
+        "rgba": "1 1 1 1",
+        "mesh": "Grasp_base"
+      },
+      "parents": [
+        [
+          "mujoco",
+          ""
+        ],
+        [
+          "worldbody",
+          ""
+        ],
+        [
+          "body",
+          "Link1"
+        ],
+        [
+          "body",
+          "Link2"
+        ],
+        [
+          "body",
+          "Link3"
+        ],
+        [
+          "body",
+          "Link4"
+        ],
+        [
+          "body",
+          "Link5"
+        ],
+        [
+          "body",
+          "Link6"
+        ]
+      ],
+      "line": 52
+    },
+    {
+      "tag": "geom",
+      "at": {
+        "size": "0.005",
+        "pos": "-0.0002 -0.0003 0.13118",
+        "contype": "0",
+        "conaffinity": "0",
+        "group": "1",
+        "density": "0",
+        "rgba": "0 1 0 1"
+      },
+      "parents": [
+        [
+          "mujoco",
+          ""
+        ],
+        [
+          "worldbody",
+          ""
+        ],
+        [
+          "body",
+          "Link1"
+        ],
+        [
+          "body",
+          "Link2"
+        ],
+        [
+          "body",
+          "Link3"
+        ],
+        [
+          "body",
+          "Link4"
+        ],
+        [
+          "body",
+          "Link5"
+        ],
+        [
+          "body",
+          "Link6"
+        ]
+      ],
+      "line": 53
+    },
+    {
+      "tag": "geom",
+      "at": {
+        "type": "mesh",
+        "contype": "0",
+        "conaffinity": "0",
+        "group": "1",
+        "density": "0",
+        "rgba": "1 1 1 1",
+        "mesh": "Link7"
+      },
+      "parents": [
+        [
+          "mujoco",
+          ""
+        ],
+        [
+          "worldbody",
+          ""
+        ],
+        [
+          "body",
+          "Link1"
+        ],
+        [
+          "body",
+          "Link2"
+        ],
+        [
+          "body",
+          "Link3"
+        ],
+        [
+          "body",
+          "Link4"
+        ],
+        [
+          "body",
+          "Link5"
+        ],
+        [
+          "body",
+          "Link6"
+        ],
+        [
+          "body",
+          "Link7"
+        ]
+      ],
+      "line": 57
+    },
+    {
+      "tag": "geom",
+      "at": {
+        "type": "mesh",
+        "rgba": "1 1 1 1",
+        "mesh": "Link7"
+      },
+      "parents": [
+        [
+          "mujoco",
+          ""
+        ],
+        [
+          "worldbody",
+          ""
+        ],
+        [
+          "body",
+          "Link1"
+        ],
+        [
+          "body",
+          "Link2"
+        ],
+        [
+          "body",
+          "Link3"
+        ],
+        [
+          "body",
+          "Link4"
+        ],
+        [
+          "body",
+          "Link5"
+        ],
+        [
+          "body",
+          "Link6"
+        ],
+        [
+          "body",
+          "Link7"
+        ]
+      ],
+      "line": 58
+    },
+    {
+      "tag": "geom",
+      "at": {
+        "type": "mesh",
+        "contype": "0",
+        "conaffinity": "0",
+        "group": "1",
+        "density": "0",
+        "rgba": "1 1 1 1",
+        "mesh": "Link8"
+      },
+      "parents": [
+        [
+          "mujoco",
+          ""
+        ],
+        [
+          "worldbody",
+          ""
+        ],
+        [
+          "body",
+          "Link1"
+        ],
+        [
+          "body",
+          "Link2"
+        ],
+        [
+          "body",
+          "Link3"
+        ],
+        [
+          "body",
+          "Link4"
+        ],
+        [
+          "body",
+          "Link5"
+        ],
+        [
+          "body",
+          "Link6"
+        ],
+        [
+          "body",
+          "Link8"
+        ]
+      ],
+      "line": 63
+    },
+    {
+      "tag": "geom",
+      "at": {
+        "type": "mesh",
+        "rgba": "1 1 1 1",
+        "mesh": "Link8"
+      },
+      "parents": [
+        [
+          "mujoco",
+          ""
+        ],
+        [
+          "worldbody",
+          ""
+        ],
+        [
+          "body",
+          "Link1"
+        ],
+        [
+          "body",
+          "Link2"
+        ],
+        [
+          "body",
+          "Link3"
+        ],
+        [
+          "body",
+          "Link4"
+        ],
+        [
+          "body",
+          "Link5"
+        ],
+        [
+          "body",
+          "Link6"
+        ],
+        [
+          "body",
+          "Link8"
+        ]
+      ],
+      "line": 64
+    },
+    {
+      "tag": "geom",
+      "at": {
+        "name": "fixed_base_mount_geom",
+        "type": "box",
+        "size": "0.07750000059604645 0.07750000059604645 0.02",
+        "pos": "0.0 0.0 -0.02",
+        "contype": "1",
+        "conaffinity": "1",
+        "mass": "0",
+        "friction": "1.2 0.08 0.02",
+        "rgba": ".35 .35 .37 1"
+      },
+      "parents": [
+        [
+          "mujoco",
+          ""
+        ],
+        [
+          "worldbody",
+          ""
+        ],
+        [
+          "body",
+          "fixed_base_mount"
+        ]
+      ],
+      "line": 72
+    },
+    {
+      "tag": "geom",
+      "at": {
+        "name": "boundary_x_pos",
+        "type": "box",
+        "size": "0.01 2.02 2.02",
+        "pos": "2.01 0.0 0.0",
+        "rgba": "0.5 0.5 0.5 1"
+      },
+      "parents": [
+        [
+          "mujoco",
+          ""
+        ],
+        [
+          "worldbody",
+          ""
+        ],
+        [
+          "body",
+          "bench_fixed_boundary"
+        ]
+      ],
+      "line": 72
+    },
+    {
+      "tag": "geom",
+      "at": {
+        "name": "boundary_x_neg",
+        "type": "box",
+        "size": "0.01 2.02 2.02",
+        "pos": "-2.01 0.0 0.0",
+        "rgba": "0.5 0.5 0.5 1"
+      },
+      "parents": [
+        [
+          "mujoco",
+          ""
+        ],
+        [
+          "worldbody",
+          ""
+        ],
+        [
+          "body",
+          "bench_fixed_boundary"
+        ]
+      ],
+      "line": 72
+    },
+    {
+      "tag": "geom",
+      "at": {
+        "name": "boundary_y_pos",
+        "type": "box",
+        "size": "2.02 0.01 2.02",
+        "pos": "0.0 2.01 0.0",
+        "rgba": "0.5 0.5 0.5 1"
+      },
+      "parents": [
+        [
+          "mujoco",
+          ""
+        ],
+        [
+          "worldbody",
+          ""
+        ],
+        [
+          "body",
+          "bench_fixed_boundary"
+        ]
+      ],
+      "line": 72
+    },
+    {
+      "tag": "geom",
+      "at": {
+        "name": "boundary_y_neg",
+        "type": "box",
+        "size": "2.02 0.01 2.02",
+        "pos": "0.0 -2.01 0.0",
+        "rgba": "0.5 0.5 0.5 1"
+      },
+      "parents": [
+        [
+          "mujoco",
+          ""
+        ],
+        [
+          "worldbody",
+          ""
+        ],
+        [
+          "body",
+          "bench_fixed_boundary"
+        ]
+      ],
+      "line": 72
+    },
+    {
+      "tag": "geom",
+      "at": {
+        "name": "boundary_z_pos",
+        "type": "box",
+        "size": "2.02 2.02 0.01",
+        "pos": "0.0 0.0 2.01",
+        "rgba": "0.5 0.5 0.5 1"
+      },
+      "parents": [
+        [
+          "mujoco",
+          ""
+        ],
+        [
+          "worldbody",
+          ""
+        ],
+        [
+          "body",
+          "bench_fixed_boundary"
+        ]
+      ],
+      "line": 72
+    },
+    {
+      "tag": "geom",
+      "at": {
+        "name": "boundary_z_neg",
+        "type": "box",
+        "size": "2.02 2.02 0.01",
+        "pos": "0.0 0.0 -2.01",
+        "rgba": "0.5 0.5 0.5 1"
+      },
+      "parents": [
+        [
+          "mujoco",
+          ""
+        ],
+        [
+          "worldbody",
+          ""
+        ],
+        [
+          "body",
+          "bench_fixed_boundary"
+        ]
+      ],
+      "line": 72
+    }
+  ],
+  "native_active_geometry_labels": [
+    "base_link",
+    "Link1",
+    "Link2",
+    "Link3",
+    "Link4",
+    "Link5",
+    "Link6",
+    "Grasp_base",
+    "Link7",
+    "Link8",
+    "fixed_base_mount_geom",
+    "boundary_x_pos",
+    "boundary_x_neg",
+    "boundary_y_pos",
+    "boundary_y_neg",
+    "boundary_z_pos",
+    "boundary_z_neg"
+  ],
+  "pair_policy_counts": {
+    "archived_SRDF_disable_collisions": 29,
+    "must_check": 85,
+    "fixed_base_to_its_mount": 1,
+    "stationary_environment_pair": 21
+  },
+  "pair_roster_source_sha256": "8357591cd4f024ddd2a5295f6294054b51d30fc73e74db19eda4fdd913926fd5",
+  "mujoco_explicit_exclusions": [
+    {
+      "tag": "exclude",
+      "at": {
+        "name": "A_srdf_base_adjacent",
+        "body1": "world",
+        "body2": "Link1"
+      },
+      "parents": [
+        [
+          "mujoco",
+          ""
+        ],
+        [
+          "contact",
+          ""
+        ]
+      ],
+      "line": 86
+    }
+  ],
+  "srdf_disable_rows": 29,
+  "equality": {
+    "name": "A_urdf_finger_mimic",
+    "joint1": "left_finger",
+    "joint2": "right_finger",
+    "polycoef": "0 -1 0 0 0",
+    "solref": "0.004 1"
+  },
+  "model_option_tag": {
+    "integrator": "implicitfast"
+  },
+  "engine_defaults_from_3_2_3": {
+    "timestep": "0.002",
+    "gravity[2]": "-9.81",
+    "solver": "mjSOL_NEWTON",
+    "iterations": "100",
+    "cone": "mjCONE_PYRAMIDAL"
+  },
+  "fixed_mount": {
+    "name": "fixed_base_mount_geom",
+    "type": "box",
+    "size": "0.07750000059604645 0.07750000059604645 0.02",
+    "pos": "0.0 0.0 -0.02",
+    "contype": "1",
+    "conaffinity": "1",
+    "mass": "0",
+    "friction": "1.2 0.08 0.02",
+    "rgba": ".35 .35 .37 1"
+  },
+  "boundaries": [
+    {
+      "name": "boundary_x_pos",
+      "type": "box",
+      "size": "0.01 2.02 2.02",
+      "pos": "2.01 0.0 0.0",
+      "rgba": "0.5 0.5 0.5 1"
+    },
+    {
+      "name": "boundary_x_neg",
+      "type": "box",
+      "size": "0.01 2.02 2.02",
+      "pos": "-2.01 0.0 0.0",
+      "rgba": "0.5 0.5 0.5 1"
+    },
+    {
+      "name": "boundary_y_pos",
+      "type": "box",
+      "size": "2.02 0.01 2.02",
+      "pos": "0.0 2.01 0.0",
+      "rgba": "0.5 0.5 0.5 1"
+    },
+    {
+      "name": "boundary_y_neg",
+      "type": "box",
+      "size": "2.02 0.01 2.02",
+      "pos": "0.0 -2.01 0.0",
+      "rgba": "0.5 0.5 0.5 1"
+    },
+    {
+      "name": "boundary_z_pos",
+      "type": "box",
+      "size": "2.02 2.02 0.01",
+      "pos": "0.0 0.0 2.01",
+      "rgba": "0.5 0.5 0.5 1"
+    },
+    {
+      "name": "boundary_z_neg",
+      "type": "box",
+      "size": "2.02 2.02 0.01",
+      "pos": "0.0 0.0 -2.01",
+      "rgba": "0.5 0.5 0.5 1"
+    }
+  ],
+  "excluded_carton_task_workspace": {
+    "ancestor_target": {
+      "name": "target_obb",
+      "type": "box",
+      "size": "0.039199999999999999 0.012855 0.0062500000000000003",
+      "rgba": "0 0 0 0",
+      "friction": "0.10000 0.00500 0.00010",
+      "density": "208.33333333333334",
+      "group": "5"
+    },
+    "ancestor_worktop": {
+      "name": "carton_work_support_geom",
+      "type": "box",
+      "size": "0.16 0.13 0.02",
+      "contype": "1",
+      "conaffinity": "1",
+      "friction": "1.2 0.08 0.02",
+      "rgba": "0.65 0.65 0.65 0.35",
+      "mass": "0",
+      "pos": "-0.07 -0.32 -0.02"
+    },
+    "ancestor_target_body": {
+      "name": "diagnostic_target",
+      "pos": "0.31373939961093616 0.00050413658465588141 0.0062500000000000003",
+      "quat": "0.69021369565260737 1.1314792769568503e-17 1.2849629021669956e-17 0.72360559307786576"
+    },
+    "ancestor_worktop_body": {
+      "name": "detected_support",
+      "mocap": "true",
+      "pos": "0 0 0"
+    },
+    "ancestor_carton_physics_source": {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/models/SIM_E02_B/carton_proxy/physics_config.json",
+      "sha256": "0d8d3768da66ec639590944e7bb7deb0d145dab432273ab91fb1722bf01dea53"
+    },
+    "carton_or_worktop_in_selected_bench": false
+  },
+  "older_shapes_binary_sha256": "f96192f243790d9b79f443674ef914513b2fe6b5534ace79e0d4be37a9a16270",
+  "new_shapes_confirmation": null,
+  "new_compiled_semantics": null
+}

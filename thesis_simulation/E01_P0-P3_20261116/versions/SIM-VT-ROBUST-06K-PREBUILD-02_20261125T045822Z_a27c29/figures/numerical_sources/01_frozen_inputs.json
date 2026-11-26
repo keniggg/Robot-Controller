@@ -1,0 +1,74 @@
+{
+  "scope": "static byte audit, per-parent distinct counts overlap",
+  "values": [
+    {
+      "parent": "SIM-VT-ROBUST-06-PREP_20261124T033231Z_7b6315",
+      "rows": 20,
+      "distinct_within_parent": 20
+    },
+    {
+      "parent": "SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877",
+      "rows": 13,
+      "distinct_within_parent": 13
+    },
+    {
+      "parent": "SIM-VT-ROBUST-06A_20261124T040129Z_2b6c20",
+      "rows": 11,
+      "distinct_within_parent": 11
+    },
+    {
+      "parent": "SIM-VT-ROBUST-06F_20261124T085611Z_3fe88f",
+      "rows": 1,
+      "distinct_within_parent": 1
+    },
+    {
+      "parent": "SIM-VT-ROBUST-06H_20261124T113958Z_95ce06",
+      "rows": 1,
+      "distinct_within_parent": 1
+    },
+    {
+      "parent": "SIM-VT-COLLISION-ALIGN-01_20261120T033747Z_3443d1",
+      "rows": 1,
+      "distinct_within_parent": 1
+    },
+    {
+      "parent": "SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7",
+      "rows": 1,
+      "distinct_within_parent": 1
+    },
+    {
+      "parent": "20260929 calibration/OBSPOSE-02 pin",
+      "rows": 1,
+      "distinct_within_parent": 1
+    },
+    {
+      "parent": "SIM-VT-STATE-BRIDGE-02_20261120T021941Z_afe7f6",
+      "rows": 1,
+      "distinct_within_parent": 1
+    },
+    {
+      "parent": "SIM-REUSE-01_20261119T012026Z_3b8ebc",
+      "rows": 1,
+      "distinct_within_parent": 1
+    },
+    {
+      "parent": "SIM-VT-ROBUST-06B_20261124T045009Z_1f3921",
+      "rows": 1,
+      "distinct_within_parent": 1
+    },
+    {
+      "parent": "SIM-VT-CARTON-BIND-01_20261119T083830Z_b870d6",
+      "rows": 1,
+      "distinct_within_parent": 1
+    },
+    {
+      "parent": "SIM-E02-B_20261118T082354Z_1ba6ab",
+      "rows": 1,
+      "distinct_within_parent": 1
+    }
+  ],
+  "source_sha256": {
+    "SOURCE_FREEZE_FINAL.json": "4e836edd985dbc77cb811c607feceee469ee2a04b2cebea109b635903c519dda"
+  },
+  "plot_script_sha256": "31b491a88a1b5b2c2ef161a2fa17f97fe81f06ac18496abd9a2e678887a6746f"
+}

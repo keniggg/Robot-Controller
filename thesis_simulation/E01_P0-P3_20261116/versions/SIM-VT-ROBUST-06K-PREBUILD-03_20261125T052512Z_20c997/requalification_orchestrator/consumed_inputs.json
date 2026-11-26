@@ -1,0 +1,374 @@
+{
+  "parent_manifest_path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29/SHA256SUMS",
+  "parent_manifest_sha256": "f1f7824c52ec8d536f46a90a96e86e21118f23242b429870f1b4b1f2f4de9b11",
+  "files": [
+    {
+      "source": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29/validators/evidence.py",
+      "relative_source": "validators/evidence.py",
+      "local_path": "frozen_validators/evidence.py",
+      "sha256": "a1b14b3963e3a3c78b6dd4ae7c617128f8d21909dc874a9386fbd8f67a19999c",
+      "size_bytes": 6438,
+      "parent": "SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29"
+    },
+    {
+      "source": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29/validators/evaluate.py",
+      "relative_source": "validators/evaluate.py",
+      "local_path": "frozen_validators/evaluate.py",
+      "sha256": "9a1a879dc822dcabcba9a3a7834d0039ec292a954a27a64ed7eb8cb548d54253",
+      "size_bytes": 12030,
+      "parent": "SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29"
+    },
+    {
+      "source": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29/validators/branches.py",
+      "relative_source": "validators/branches.py",
+      "local_path": "frozen_validators/branches.py",
+      "sha256": "f321072caeb3ec6f3295cf7b8f6c7d365d7b25f023c079b68cb286a379bdacac",
+      "size_bytes": 4668,
+      "parent": "SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29"
+    },
+    {
+      "source": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29/validators/mesh_frames.py",
+      "relative_source": "validators/mesh_frames.py",
+      "local_path": "frozen_validators/mesh_frames.py",
+      "sha256": "b3b686808226d604120b8f7621226d2021e802f887bdb9a147b743e3429126b4",
+      "size_bytes": 3273,
+      "parent": "SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29"
+    },
+    {
+      "source": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29/validators/r32_native_replay.py",
+      "relative_source": "validators/r32_native_replay.py",
+      "local_path": "frozen_validators/r32_native_replay.py",
+      "sha256": "fd331a77a12888b2daffd78c8428e6a757543dffc03322a15309aa344800718d",
+      "size_bytes": 6037,
+      "parent": "SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29"
+    },
+    {
+      "source": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29/validators/model_structure_check.py",
+      "relative_source": "validators/model_structure_check.py",
+      "local_path": "frozen_validators/model_structure_check.py",
+      "sha256": "ade12398c9e314e0b5afdd25313cc80b49bd34eca3d7c123557d54ca235373a1",
+      "size_bytes": 123,
+      "parent": "SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29"
+    },
+    {
+      "source": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29/validators/state_108_check.py",
+      "relative_source": "validators/state_108_check.py",
+      "local_path": "frozen_validators/state_108_check.py",
+      "sha256": "9c3e203296eaa748587b9ff874723b08e9b9582d80aa4b18f4993aceffdb9a6a",
+      "size_bytes": 117,
+      "parent": "SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29"
+    },
+    {
+      "source": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29/validators/geometry_136_check.py",
+      "relative_source": "validators/geometry_136_check.py",
+      "local_path": "frozen_validators/geometry_136_check.py",
+      "sha256": "76a6169fb316056468708443f3cdd7d77a1b7f60cdbe122f815a6f62eea86ea7",
+      "size_bytes": 120,
+      "parent": "SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29"
+    },
+    {
+      "source": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29/validators/fcl_85_check.py",
+      "relative_source": "validators/fcl_85_check.py",
+      "local_path": "frozen_validators/fcl_85_check.py",
+      "sha256": "1399ec29457f83d8b3fbd01e44a0dfd41b282df654106b822024e50f913e6240",
+      "size_bytes": 114,
+      "parent": "SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29"
+    },
+    {
+      "source": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29/validators/terminal_set_check.py",
+      "relative_source": "validators/terminal_set_check.py",
+      "local_path": "frozen_validators/terminal_set_check.py",
+      "sha256": "af110c0c11cd9b09dd35b073d6c40e65eb6300031cff8d9df2c29c9b3da05a39",
+      "size_bytes": 120,
+      "parent": "SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29"
+    },
+    {
+      "source": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29/validators/prefix_247_check.py",
+      "relative_source": "validators/prefix_247_check.py",
+      "local_path": "frozen_validators/prefix_247_check.py",
+      "sha256": "44368fe422f2b1b7b1df82bc681aeabed0a59b4737ab862c626ab95db02c1474",
+      "size_bytes": 118,
+      "parent": "SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29"
+    },
+    {
+      "source": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29/validators/timing_493_check.py",
+      "relative_source": "validators/timing_493_check.py",
+      "local_path": "frozen_validators/timing_493_check.py",
+      "sha256": "1f8d7b67eec81284c78da8dc452493ca2e32f2775a7d210d3ff76b096136007d",
+      "size_bytes": 118,
+      "parent": "SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29"
+    },
+    {
+      "source": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29/validators/inflight_986_check.py",
+      "relative_source": "validators/inflight_986_check.py",
+      "local_path": "frozen_validators/inflight_986_check.py",
+      "sha256": "3357950c34458c2a4a918a2ecf65da5cc0cb6c713dddc8b98e0129d9ead451cf",
+      "size_bytes": 120,
+      "parent": "SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29"
+    },
+    {
+      "source": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29/validators/basis/pins.json",
+      "relative_source": "validators/basis/pins.json",
+      "local_path": "frozen_validators/basis/pins.json",
+      "sha256": "78ddb4fdcb6f1114a878534f9bdbe9a0b8c667bd742a89592cd7672f884f71fe",
+      "size_bytes": 2420,
+      "parent": "SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29"
+    },
+    {
+      "source": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29/validators/basis/structure.json",
+      "relative_source": "validators/basis/structure.json",
+      "local_path": "frozen_validators/basis/structure.json",
+      "sha256": "b8832398361e3f2c240e35b32bd643bca4986df8628fa21bee7d9013b001d80f",
+      "size_bytes": 28326,
+      "parent": "SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29"
+    },
+    {
+      "source": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29/validators/basis/reference.csv",
+      "relative_source": "validators/basis/reference.csv",
+      "local_path": "frozen_validators/basis/reference.csv",
+      "sha256": "3253c432c779cf42c609059c00d7c77757ec2c7bc472a7e3a6f7daaf36044900",
+      "size_bytes": 37903,
+      "parent": "SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29"
+    },
+    {
+      "source": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29/validators/basis/pairs.csv",
+      "relative_source": "validators/basis/pairs.csv",
+      "local_path": "frozen_validators/basis/pairs.csv",
+      "sha256": "81988fb031f0bb2dfdfbcbffec4fb67d4d66992fb590f574cbabfc1e90bf8e96",
+      "size_bytes": 15390,
+      "parent": "SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29"
+    },
+    {
+      "source": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29/validators/basis/meshes.csv",
+      "relative_source": "validators/basis/meshes.csv",
+      "local_path": "frozen_validators/basis/meshes.csv",
+      "sha256": "0f58315349a9b1f6ead2ce18c4b1955153ded41ca1c45874e853fc0350d9e0c7",
+      "size_bytes": 1103,
+      "parent": "SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29"
+    },
+    {
+      "source": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29/validators/basis/same_state.cpp",
+      "relative_source": "validators/basis/same_state.cpp",
+      "local_path": "frozen_validators/basis/same_state.cpp",
+      "sha256": "2f293446447f95e17a0c9ddcd5726568a16426cadbe1430891968c801377bf18",
+      "size_bytes": 5259,
+      "parent": "SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29"
+    },
+    {
+      "source": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29/validators/basis/boundary_criteria.py",
+      "relative_source": "validators/basis/boundary_criteria.py",
+      "local_path": "frozen_validators/basis/boundary_criteria.py",
+      "sha256": "ecaf7df55d9ddd4f6726b82f88ba3a881119a711dcf43818a2acf4759bd31f14",
+      "size_bytes": 2259,
+      "parent": "SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29"
+    },
+    {
+      "source": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29/validators/basis/policy.json",
+      "relative_source": "validators/basis/policy.json",
+      "local_path": "frozen_validators/basis/policy.json",
+      "sha256": "c4d41b65ed1392d051f2bcd85d2be57fc4e1c80fc50d85afbaba18c0d570733d",
+      "size_bytes": 4039,
+      "parent": "SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29"
+    },
+    {
+      "source": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29/validators/basis/structural_frames.json",
+      "relative_source": "validators/basis/structural_frames.json",
+      "local_path": "frozen_validators/basis/structural_frames.json",
+      "sha256": "6f44024e6bfcd3a01fd144c3b0ff35907e11bc91e71b28776a87e4e6e007d898",
+      "size_bytes": 29477,
+      "parent": "SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29"
+    },
+    {
+      "source": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29/quarantine/verify_output.py",
+      "relative_source": "quarantine/verify_output.py",
+      "local_path": "inherited_custody/verify_output.py",
+      "sha256": "bed882cf9aa4db6e10d3fd5da76d2220df97faca34f82d2120041435f23228e1",
+      "size_bytes": 5296,
+      "parent": "SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29"
+    },
+    {
+      "source": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29/validators/software_final/fixture_manifest.json",
+      "relative_source": "validators/software_final/fixture_manifest.json",
+      "local_path": "fixture_inputs/evidence.json",
+      "sha256": "a14ba730c9ba7c96a6cc4898fee9a29125d5ffc7b23dd80b4ef10a8b84851473",
+      "size_bytes": 3797,
+      "parent": "SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29"
+    },
+    {
+      "source": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29/validators/software_final/inputs/model_blob.txt",
+      "relative_source": "validators/software_final/inputs/model_blob.txt",
+      "local_path": "fixture_inputs/inputs/model_blob.txt",
+      "sha256": "97a48c9e391622cbe5ff114c12e9ec1968f2ade36cf88d79a7ebd677c617ac48",
+      "size_bytes": 57,
+      "parent": "SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29"
+    },
+    {
+      "source": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29/validators/software_final/inputs/origin.json",
+      "relative_source": "validators/software_final/inputs/origin.json",
+      "local_path": "fixture_inputs/inputs/origin.json",
+      "sha256": "ab1ae4142d4c29a63f28f5ef5f2c83b847501f1b4ee71f52e7b65ff571930119",
+      "size_bytes": 338,
+      "parent": "SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29"
+    },
+    {
+      "source": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29/validators/software_final/inputs/raw_model_structure.json",
+      "relative_source": "validators/software_final/inputs/raw_model_structure.json",
+      "local_path": "fixture_inputs/inputs/raw_model_structure.json",
+      "sha256": "4adcd36a03ec8f643df387113dcdbf143a506198024c630d88e1b605a2be17c4",
+      "size_bytes": 261,
+      "parent": "SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29"
+    },
+    {
+      "source": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29/validators/software_final/inputs/raw_state_108.json",
+      "relative_source": "validators/software_final/inputs/raw_state_108.json",
+      "local_path": "fixture_inputs/inputs/raw_state_108.json",
+      "sha256": "5ceb935c2f7efe78d63b001e2ab6a52602f09b49d1c8db54292af6e20087d978",
+      "size_bytes": 255,
+      "parent": "SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29"
+    },
+    {
+      "source": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29/validators/software_final/inputs/raw_fcl_85.json",
+      "relative_source": "validators/software_final/inputs/raw_fcl_85.json",
+      "local_path": "fixture_inputs/inputs/raw_fcl_85.json",
+      "sha256": "9eceb2df7ab6da9b505effc42e79e174394bba588958038367446402db8b725e",
+      "size_bytes": 252,
+      "parent": "SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29"
+    },
+    {
+      "source": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29/validators/software_final/inputs/raw_geometry_136.json",
+      "relative_source": "validators/software_final/inputs/raw_geometry_136.json",
+      "local_path": "fixture_inputs/inputs/raw_geometry_136.json",
+      "sha256": "f649875353f36efc6765bc4a196cc027d7f16ecb93a5f984daaf2ebd85165c34",
+      "size_bytes": 258,
+      "parent": "SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29"
+    },
+    {
+      "source": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29/validators/software_final/inputs/raw_terminal_set.json",
+      "relative_source": "validators/software_final/inputs/raw_terminal_set.json",
+      "local_path": "fixture_inputs/inputs/raw_terminal_set.json",
+      "sha256": "3b92dfd3dacdf1b20e7f7d4e24fb4e5c68def8967afc0737584423645ec9ba94",
+      "size_bytes": 258,
+      "parent": "SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29"
+    },
+    {
+      "source": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29/validators/software_final/inputs/raw_prefix_247.json",
+      "relative_source": "validators/software_final/inputs/raw_prefix_247.json",
+      "local_path": "fixture_inputs/inputs/raw_prefix_247.json",
+      "sha256": "ee5c64d5eecd5cf03d7f496217b7e4eebd738e6bb2bdd71de44a2c54a9ca5977",
+      "size_bytes": 256,
+      "parent": "SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29"
+    },
+    {
+      "source": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29/validators/software_final/inputs/raw_timing_493.json",
+      "relative_source": "validators/software_final/inputs/raw_timing_493.json",
+      "local_path": "fixture_inputs/inputs/raw_timing_493.json",
+      "sha256": "c2fda977d8eccd121481f740361a7e0f18c9c155d39b661bc808e035422accc0",
+      "size_bytes": 256,
+      "parent": "SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29"
+    },
+    {
+      "source": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29/validators/software_final/inputs/raw_inflight_986.json",
+      "relative_source": "validators/software_final/inputs/raw_inflight_986.json",
+      "local_path": "fixture_inputs/inputs/raw_inflight_986.json",
+      "sha256": "d712c4df833aa150df867a3df695b1807f2e2193dff31e8a1950ea2a41a69a4d",
+      "size_bytes": 258,
+      "parent": "SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29"
+    },
+    {
+      "source": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29/validators/software_final/inputs/structure.json",
+      "relative_source": "validators/software_final/inputs/structure.json",
+      "local_path": "fixture_inputs/inputs/structure.json",
+      "sha256": "0934feea433d198a0d8a513521d7ac96da69e8365324b629fcbb660358360579",
+      "size_bytes": 20229,
+      "parent": "SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29"
+    },
+    {
+      "source": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29/validators/software_final/inputs/equilibrium.json",
+      "relative_source": "validators/software_final/inputs/equilibrium.json",
+      "local_path": "fixture_inputs/inputs/equilibrium.json",
+      "sha256": "0869f9809a3adb84dde0f6ac601553ec0a1c9ffa9eb6b6e038937215e4232110",
+      "size_bytes": 613,
+      "parent": "SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29"
+    },
+    {
+      "source": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29/validators/software_final/inputs/state_before.bin",
+      "relative_source": "validators/software_final/inputs/state_before.bin",
+      "local_path": "fixture_inputs/inputs/state_before.bin",
+      "sha256": "b258e1cd0cb33c9ff255d898053056a7f83480f5f36fba584705d216b1de7dc6",
+      "size_bytes": 864,
+      "parent": "SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29"
+    },
+    {
+      "source": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29/validators/software_final/inputs/state_after.bin",
+      "relative_source": "validators/software_final/inputs/state_after.bin",
+      "local_path": "fixture_inputs/inputs/state_after.bin",
+      "sha256": "b258e1cd0cb33c9ff255d898053056a7f83480f5f36fba584705d216b1de7dc6",
+      "size_bytes": 864,
+      "parent": "SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29"
+    },
+    {
+      "source": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29/validators/software_final/inputs/state_native.json",
+      "relative_source": "validators/software_final/inputs/state_native.json",
+      "local_path": "fixture_inputs/inputs/state_native.json",
+      "sha256": "76dac32790ae2cff2fcf55db9480350d4db64c7ccadbd47b836d3ec43ccd1cf4",
+      "size_bytes": 499,
+      "parent": "SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29"
+    },
+    {
+      "source": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29/validators/software_final/inputs/fcl.json",
+      "relative_source": "validators/software_final/inputs/fcl.json",
+      "local_path": "fixture_inputs/inputs/fcl.json",
+      "sha256": "9a586c836b642b19607420cf6004c070701fac29f5e6ef4f8880c6d57817a519",
+      "size_bytes": 8408,
+      "parent": "SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29"
+    },
+    {
+      "source": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29/validators/software_final/inputs/terminal_shape.json",
+      "relative_source": "validators/software_final/inputs/terminal_shape.json",
+      "local_path": "fixture_inputs/inputs/terminal_shape.json",
+      "sha256": "585f49ef47d36c77131c8cffc0fd24b56de5cf83505167774e0ceca5ae025f7a",
+      "size_bytes": 177,
+      "parent": "SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29"
+    },
+    {
+      "source": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29/validators/software_final/inputs/terminal_kernel.json",
+      "relative_source": "validators/software_final/inputs/terminal_kernel.json",
+      "local_path": "fixture_inputs/inputs/terminal_kernel.json",
+      "sha256": "82813d28d406b55d2f2f66b81f726aeea973cfd71652542ddd2d95a5eb21f387",
+      "size_bytes": 285,
+      "parent": "SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29"
+    },
+    {
+      "source": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29/validators/software_final/inputs/terminal.json",
+      "relative_source": "validators/software_final/inputs/terminal.json",
+      "local_path": "fixture_inputs/inputs/terminal.json",
+      "sha256": "8dce1c4b2ed0b0958d8025ca79c56da4225714941fb960b6f84195f80ae05fa7",
+      "size_bytes": 19112,
+      "parent": "SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29"
+    },
+    {
+      "source": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29/validators/software_final/inputs/local_geometry.json",
+      "relative_source": "validators/software_final/inputs/local_geometry.json",
+      "local_path": "fixture_inputs/inputs/local_geometry.json",
+      "sha256": "61aaa626d55cbe5939486e97db70152fa9dd0c41f1041013de992a5448d3ad13",
+      "size_bytes": 5704,
+      "parent": "SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29"
+    },
+    {
+      "source": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29/validators/software_final/inputs/graph.npz",
+      "relative_source": "validators/software_final/inputs/graph.npz",
+      "local_path": "fixture_inputs/inputs/graph.npz",
+      "sha256": "22bcd93dff01b00563972c011cf499dd50fe1ca25ca4cbaaa8ead1356b22b353",
+      "size_bytes": 91138,
+      "parent": "SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29"
+    },
+    {
+      "source": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29/validators/software_final/inputs/graph_meta.json",
+      "relative_source": "validators/software_final/inputs/graph_meta.json",
+      "local_path": "fixture_inputs/inputs/graph_meta.json",
+      "sha256": "a9763b69bdfccbce046b22d8d29c178d0956efecf0a6d0e6b92a8ca9fab1e0b5",
+      "size_bytes": 507,
+      "parent": "SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29"
+    }
+  ]
+}

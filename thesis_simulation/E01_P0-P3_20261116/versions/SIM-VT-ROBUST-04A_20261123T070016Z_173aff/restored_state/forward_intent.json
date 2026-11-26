@@ -1,0 +1,12 @@
+{
+  "count": 1,
+  "reason": "derive current contact constraints and actuator forces at restored state",
+  "ctrl_sha256": "5fe9ee9a9eff48fe7554a7af52fe408c47a916934f179f33d306563a886c0bdc",
+  "pre_state_sha256": "83d826086a913604d19cd64fa38e487248c291d40656c9008d514283846281cb",
+  "allowed_warmstart_slice": [
+    30,
+    44
+  ],
+  "allowed_warmstart_writes": 1,
+  "allowed_further_ctrl_writes": 0
+}

@@ -1,0 +1,41 @@
+{
+  "status": "PASS_FIRST_NATIVE_EDGE_ONLY",
+  "scope": "real analytic energy on the certified native binary64 coordinate/velocity image",
+  "image": "interval_transition/first_boundary.json",
+  "image_sha256": "d8150375489b1bcb726b3cd7b752ffbbae4d52438350678069b91ad7b8c3fc97",
+  "model_sha256": "c2e4f6d7c16eb34306a412a0b2a035a842cf6f5157fb15730e1181d07724007c",
+  "source_state_sha256": "4726805ea5c0015349a5de63e800414118ce784242769af51835e2758083bdf3",
+  "path_sha256": "0522144d17e17bde57a9116a20d62f8bbd6e83b9f2644fb2f535090c014ebb83",
+  "storage_bound_sha256": "3026e71a7003721fa8fde25ac8e2acd7184e8a5e8f52b9b2af8db2ad8181aef7",
+  "interval_decimal_digits": 70,
+  "mpmath_version": "1.3.0",
+  "dt_s": 0.002,
+  "native_edge_count": 1,
+  "reference_change_J": 0,
+  "external_work_J": 0,
+  "delta_J": {
+    "kinetic": [
+      1.138690728927886e-05,
+      1.1386907289279036e-05
+    ],
+    "gravity": [
+      -3.971445037670758e-05,
+      -3.9714450375517174e-05
+    ],
+    "spring": [
+      1.2695165169795966e-07,
+      1.2695165169819014e-07
+    ],
+    "soft_position": [
+      1.0571711661509737e-11,
+      4.47312902717543e-11
+    ]
+  },
+  "total_defect_J": [
+    -2.8200580864019096e-05,
+    -2.8200546703249685e-05
+  ],
+  "positive_defect_strict_upper_J": 0.0,
+  "remaining_edges_proved_by_this_energy_check": 0,
+  "executed_mj_steps": 0
+}

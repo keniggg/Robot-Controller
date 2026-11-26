@@ -1,0 +1,81 @@
+{
+  "version": "06D-proposed-phase2-v1",
+  "status": "HOLD",
+  "execution_authorized": false,
+  "scope": "new preregistration for stage two; distinct from M3 region recovery arms",
+  "seed_split": 20601,
+  "fitness": "validation source-macro multiclass macro-F1; per-class denominators and missing classes mandatory",
+  "labels": [
+    "none",
+    "left_only",
+    "right_only",
+    "bilateral",
+    "UNKNOWN"
+  ],
+  "units": {
+    "sim_ns": "simulated nanoseconds since this rollout epoch",
+    "wall_ns": "monotonic ns in declared clock_id",
+    "abstract_tactile": "dimensionless"
+  },
+  "split_unit": "connected physical_source_group or initialization/source ancestor",
+  "models": {
+    "M0": "causal tactile statistics + multinomial linear classifier",
+    "M1": "tactile-only unidirectional GRU",
+    "M2": "visual-only unidirectional GRU",
+    "M3": "unweighted concatenated visual+tactile unidirectional GRU",
+    "M4": "same fused GRU with causal per-modality availability and ages",
+    "M5": "same fused GRU with continuous frozen quality vectors and explicit missingness",
+    "M6": "quality-gated causal cross-modal temporal fusion with the same inputs as M5"
+  },
+  "controls": {
+    "C0": "same bounded closure reference and original physical guards only; no added adaptive advice",
+    "C1": "R0 tactile contact advice",
+    "C2": "full fused estimator advice without learned quality weighting in estimator",
+    "C3": "quality-aware estimator; fixed bounded action table",
+    "C4": "same full estimator as C3; causal quality-adaptive bounded decision rule"
+  },
+  "io": {
+    "allowed_online": [
+      "latest_public_robot",
+      "visual_observation",
+      "abstract_tactile",
+      "online_quality",
+      "delivery_age",
+      "modality_missing"
+    ],
+    "supervision_only": [
+      "contact_ground_truth",
+      "visible_target_mask",
+      "target_true_pose",
+      "ground_truth_IoU"
+    ]
+  },
+  "optimization": {
+    "seeds": [
+      20611,
+      20612,
+      20613
+    ],
+    "history_s": 0.5,
+    "gru_hidden": 16,
+    "optimizer": "Adam",
+    "lr": 0.001,
+    "batch_size": 32,
+    "epoch_cap": 30,
+    "early_stop_patience": 5,
+    "primary_output": "four-way class or UNKNOWN",
+    "objective": "class-weighted cross-entropy; inverse-frequency weights from train only",
+    "loss_unknown": "mask all invalid supervision",
+    "baseline": "R0-quality supplied separately",
+    "tuning": "no test-set selection"
+  },
+  "mapping_status": "PROPOSAL_PENDING_FREEZE",
+  "historical_naming_audit": {
+    "SIM-E03-A_20261118T094311Z_fcba0b/reports/SIM-E03-A_实验协议与分组划分.md": "7e0eda118a81feff9069894814e301677e939b0723190a6dc59388a9aa03f014",
+    "SIM-E03-A_20261118T094311Z_fcba0b/configs/training_protocol.json": "f1117ce20c279e3f8ff74fc6bd887afd6811f01faa2e20590d850aa57e6af077",
+    "SIM-E03-B-VT-01_20261119T024013Z_06829a/reports/SIM-E03-B-VT-01_正式M0-M6数据准入评估.md": "df85bd161b854512f5c3b96274e210dc43b1f057aa18d963d22ac5afbf009f3f",
+    "SIM-E04-A_20261118T101611Z_abd829/configs/control_decision_protocol.json": "70cd93ac8fda64a61c71b46309be6d05d985b5c58f7470854a20b85f5f87e447",
+    "SIM-E04-A_20261118T101611Z_abd829/reports/SIM-E04-A_下一阶段MuJoCo闭环实验设计.md": "7ab4e099369125345792824b353debf66631d4a27c81b4ae0df866e73d59c69c"
+  },
+  "historical_result": "E03-A explicitly defines R0, M0-prototype and M1-prototype; E03-B and E04-A specify fairness, guards and HOLD. No complete numbered seven-model and five-control matrix in these audited sources."
+}

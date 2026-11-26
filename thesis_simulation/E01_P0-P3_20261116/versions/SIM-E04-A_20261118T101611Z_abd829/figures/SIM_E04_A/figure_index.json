@@ -1,0 +1,2604 @@
+{
+  "figure_count": 8,
+  "entries": [
+    {
+      "figure_id": "SIM-E04-A-F01",
+      "title": "离线夹持决策接口",
+      "caption": "虚线只连接已保存建议与事后审计。接口不发出执行指令。",
+      "scopes": [
+        {
+          "trial_id": null,
+          "source_group_id": null,
+          "condition": "protocol_design",
+          "estimators": [
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype"
+          ],
+          "source_time_range_s": null,
+          "replay_path": "results/SIM_E04_A/replay_manifest.json"
+        }
+      ],
+      "sources": [
+        {
+          "path": "audit/design_freeze.json",
+          "sha256": "58e270ed739c1689b10f80201356a7d1ef0e51504a6401f31073248ff9ad82bb",
+          "roles": [
+            "冻结回执"
+          ]
+        },
+        {
+          "path": "configs/control_decision_protocol.json",
+          "sha256": "70cd93ac8fda64a61c71b46309be6d05d985b5c58f7470854a20b85f5f87e447",
+          "roles": [
+            "冻结控制协议"
+          ]
+        },
+        {
+          "path": "configs/posthoc_audit_protocol.json",
+          "sha256": "1cfad05bd698fc53f5240770a7ed112b88f7b11701832c21457a4af0aadb122d",
+          "roles": [
+            "冻结离线风险评价口径"
+          ]
+        },
+        {
+          "path": "results/SIM_E04_A/replay_manifest.json",
+          "sha256": "a4efcb488fe74968f4b907fa6250c42643f15ef9bb99ead9a8024bb33dadd53a",
+          "roles": [
+            "当前版本的实际适用试次和估计器"
+          ]
+        },
+        {
+          "path": "scripts/figures_e04a.py",
+          "sha256": "c73f8be76f33e1cf95711b296d765d8bc07f6f148b35441542cbd1c19cc42edd",
+          "roles": [
+            "图表脚本"
+          ]
+        }
+      ],
+      "numerical": {
+        "path": "figures/SIM_E04_A/numerical_sources/figure_01.json",
+        "sha256": "c19cd670f0c95a1723edc14cfcdac65b8f7444de81f61d09593d13ab4136c07d"
+      },
+      "outputs": [
+        {
+          "path": "figures/SIM_E04_A/thesis_png/figure_01.png",
+          "sha256": "a58a46e4a034020df7a6eeee63e9c1e3c079e29fcafc5da123681570478d2f87"
+        },
+        {
+          "path": "figures/SIM_E04_A/thesis_pdf/figure_01.pdf",
+          "sha256": "02c65e146e5a0d2c86a93050665c390255f2c4e249f4823d63c9383ceb9a3764"
+        }
+      ]
+    },
+    {
+      "figure_id": "SIM-E04-A-F02",
+      "title": "左先接触与动作建议",
+      "caption": "left_01。完整首侧到第二侧区间为 1.220 s。竖线来自独立物理记录。",
+      "scopes": [
+        {
+          "trial_id": "left_01",
+          "source_group_id": "525957d1ce80af971772a459d4c555b0111511be887531071dc28cdbfd06de3e",
+          "fold_id": "fold_2",
+          "condition": "nominal",
+          "source_time_range_s": [
+            3.8499999999997976,
+            5.759999999999588
+          ],
+          "estimators": [
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype"
+          ],
+          "replay_path": "datasets/SIM_E04_A/replay/fold_2/nominal/left_01.jsonl"
+        }
+      ],
+      "sources": [
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/datasets/derived/audit/left_01_events.json",
+          "sha256": "822ae3fd78927b08373b468b3e0f3321179a1407c4ef6c2517db6b943a0bec03",
+          "roles": [
+            "离线物理事件，仅用于绘图和审计"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/datasets/derived/audit/nominal/left_01.npz",
+          "sha256": "00e93cdaf08202d9cebbd01917bf21b68900fb58487a04efc98c247e75c52820",
+          "roles": [
+            "源交付与决策双时钟"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/predictions/fold_2/nominal/left_01.jsonl",
+          "sha256": "4cef239ef352a48a4f31e054a7b9ce2b65dc487d22b99c83706a87f7c09853ff",
+          "roles": [
+            "已有检查点的封存估计"
+          ]
+        },
+        {
+          "path": "audit/design_freeze.json",
+          "sha256": "58e270ed739c1689b10f80201356a7d1ef0e51504a6401f31073248ff9ad82bb",
+          "roles": [
+            "冻结回执"
+          ]
+        },
+        {
+          "path": "configs/control_decision_protocol.json",
+          "sha256": "70cd93ac8fda64a61c71b46309be6d05d985b5c58f7470854a20b85f5f87e447",
+          "roles": [
+            "冻结控制协议"
+          ]
+        },
+        {
+          "path": "configs/posthoc_audit_protocol.json",
+          "sha256": "1cfad05bd698fc53f5240770a7ed112b88f7b11701832c21457a4af0aadb122d",
+          "roles": [
+            "冻结离线风险评价口径"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E04_A/replay/fold_2/nominal/left_01.jsonl",
+          "sha256": "8619bcfe0dfc7b0f11ae5b1f617a13206d10c25aa6b2944e3b9575be9d3adb13",
+          "roles": [
+            "生成完毕的历史回放动作建议"
+          ]
+        },
+        {
+          "path": "scripts/figures_e04a.py",
+          "sha256": "c73f8be76f33e1cf95711b296d765d8bc07f6f148b35441542cbd1c19cc42edd",
+          "roles": [
+            "图表脚本"
+          ]
+        }
+      ],
+      "numerical": {
+        "path": "figures/SIM_E04_A/numerical_sources/figure_02.json",
+        "sha256": "28372aa3081af1e7fc3aa4c14646704c4b5b592eefb1c5e7ef8c02e717132d10"
+      },
+      "outputs": [
+        {
+          "path": "figures/SIM_E04_A/thesis_png/figure_02.png",
+          "sha256": "9f2227ba79b6defb1ca7fdfb73e34981fe1e905e06955fdfb4df00f300b65265"
+        },
+        {
+          "path": "figures/SIM_E04_A/thesis_pdf/figure_02.pdf",
+          "sha256": "07c5698fc64eec50ab5b7ac0155bf0df2f4e5553d23243287772cb8b47709794"
+        }
+      ]
+    },
+    {
+      "figure_id": "SIM-E04-A-F03",
+      "title": "右先接触与动作建议",
+      "caption": "right_01。完整首侧到第二侧区间为 0.934 s。竖线来自独立物理记录。",
+      "scopes": [
+        {
+          "trial_id": "right_01",
+          "source_group_id": "30d33906e7b8d8bff3acc28dc07552bcafdc7dbebd9075cc8736bb8c98b3f2b0",
+          "fold_id": "fold_0",
+          "condition": "nominal",
+          "source_time_range_s": [
+            3.3899999999998482,
+            5.00999999999967
+          ],
+          "estimators": [
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype"
+          ],
+          "replay_path": "datasets/SIM_E04_A/replay/fold_0/nominal/right_01.jsonl"
+        }
+      ],
+      "sources": [
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/datasets/derived/audit/nominal/right_01.npz",
+          "sha256": "e1db788b00ad88c6d5ca808434e525a8e14971dfeca59e1c68d03b8fb35e97f7",
+          "roles": [
+            "源交付与决策双时钟"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/datasets/derived/audit/right_01_events.json",
+          "sha256": "d9703a1afff048018aea33ee2db2ffaec0e2f04ae69b0c8f10bcedc61b9a0578",
+          "roles": [
+            "离线物理事件，仅用于绘图和审计"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/predictions/fold_0/nominal/right_01.jsonl",
+          "sha256": "7746d27a15ac2716b63716cdd6b7889a665230bc128c534579aebfa2b2a61d1f",
+          "roles": [
+            "已有检查点的封存估计"
+          ]
+        },
+        {
+          "path": "audit/design_freeze.json",
+          "sha256": "58e270ed739c1689b10f80201356a7d1ef0e51504a6401f31073248ff9ad82bb",
+          "roles": [
+            "冻结回执"
+          ]
+        },
+        {
+          "path": "configs/control_decision_protocol.json",
+          "sha256": "70cd93ac8fda64a61c71b46309be6d05d985b5c58f7470854a20b85f5f87e447",
+          "roles": [
+            "冻结控制协议"
+          ]
+        },
+        {
+          "path": "configs/posthoc_audit_protocol.json",
+          "sha256": "1cfad05bd698fc53f5240770a7ed112b88f7b11701832c21457a4af0aadb122d",
+          "roles": [
+            "冻结离线风险评价口径"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E04_A/replay/fold_0/nominal/right_01.jsonl",
+          "sha256": "17130ac510379c985fdad2f26f8971abbaf6a1b72a413a928636f5ee7869aebc",
+          "roles": [
+            "生成完毕的历史回放动作建议"
+          ]
+        },
+        {
+          "path": "scripts/figures_e04a.py",
+          "sha256": "c73f8be76f33e1cf95711b296d765d8bc07f6f148b35441542cbd1c19cc42edd",
+          "roles": [
+            "图表脚本"
+          ]
+        }
+      ],
+      "numerical": {
+        "path": "figures/SIM_E04_A/numerical_sources/figure_03.json",
+        "sha256": "8f7952b95f2d561190f4cf560e8e62890eea17640d1eddd0929e4242bdd203e2"
+      },
+      "outputs": [
+        {
+          "path": "figures/SIM_E04_A/thesis_png/figure_03.png",
+          "sha256": "dd3267293b69bb2269c76a8541e047b323336488bec50cc532331f5340fe410f"
+        },
+        {
+          "path": "figures/SIM_E04_A/thesis_pdf/figure_03.pdf",
+          "sha256": "88f828811626d7979bdf939f41f16eaae384eb5d75ab2b4281cdbd78370e1827"
+        }
+      ]
+    },
+    {
+      "figure_id": "SIM-E04-A-F04",
+      "title": "双侧接触后停止闭合建议",
+      "caption": "30 ms 延迟条件。动作字段只描述建议和门控，停止建议没有改变封存轨迹。",
+      "scopes": [
+        {
+          "trial_id": "view_contact_01",
+          "source_group_id": "47bfcdc3a08a8740af8188203d4c0801755fba1802df66f61676fa4eb1f85bb1",
+          "fold_id": "fold_2",
+          "condition": "delay30",
+          "source_time_range_s": [
+            10.330000000000119,
+            11.210000000000413
+          ],
+          "estimators": [
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype"
+          ],
+          "replay_path": "datasets/SIM_E04_A/replay/fold_2/delay30/view_contact_01.jsonl"
+        }
+      ],
+      "sources": [
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/datasets/derived/audit/delay30/view_contact_01.npz",
+          "sha256": "faf0e03ebdb3c5f3f9001fca7cb3cc5cedee19a777619fa17e15c61f6f41c53b",
+          "roles": [
+            "源交付与决策双时钟"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/datasets/derived/audit/view_contact_01_events.json",
+          "sha256": "3fa9d949fd77e86389e1119f00f38bf2c20905ad66823ca2144684227ff763bd",
+          "roles": [
+            "离线物理事件，仅用于绘图和审计"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/predictions/fold_2/delay30/view_contact_01.jsonl",
+          "sha256": "fca0e71e9508f04fd99ed68b53734b987077eb510bfc597553ed475312db911c",
+          "roles": [
+            "已有检查点的封存估计"
+          ]
+        },
+        {
+          "path": "audit/design_freeze.json",
+          "sha256": "58e270ed739c1689b10f80201356a7d1ef0e51504a6401f31073248ff9ad82bb",
+          "roles": [
+            "冻结回执"
+          ]
+        },
+        {
+          "path": "configs/control_decision_protocol.json",
+          "sha256": "70cd93ac8fda64a61c71b46309be6d05d985b5c58f7470854a20b85f5f87e447",
+          "roles": [
+            "冻结控制协议"
+          ]
+        },
+        {
+          "path": "configs/posthoc_audit_protocol.json",
+          "sha256": "1cfad05bd698fc53f5240770a7ed112b88f7b11701832c21457a4af0aadb122d",
+          "roles": [
+            "冻结离线风险评价口径"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E04_A/replay/fold_2/delay30/view_contact_01.jsonl",
+          "sha256": "2132bf0e18024112dadde20b79fb74125cbd5c8e8cdd7c308d9542d3a0f11913",
+          "roles": [
+            "生成完毕的历史回放动作建议"
+          ]
+        },
+        {
+          "path": "scripts/figures_e04a.py",
+          "sha256": "c73f8be76f33e1cf95711b296d765d8bc07f6f148b35441542cbd1c19cc42edd",
+          "roles": [
+            "图表脚本"
+          ]
+        }
+      ],
+      "numerical": {
+        "path": "figures/SIM_E04_A/numerical_sources/figure_04.json",
+        "sha256": "4908d220869edb53025d7e005f3d34a0ed73cd71f5aa3f7e8e2bf33e0cb615d8"
+      },
+      "outputs": [
+        {
+          "path": "figures/SIM_E04_A/thesis_png/figure_04.png",
+          "sha256": "fc45b82061a7af87c67d3c2fad59ab263c7d640eebf1488023a1f54a17891187"
+        },
+        {
+          "path": "figures/SIM_E04_A/thesis_pdf/figure_04.pdf",
+          "sha256": "12212d56b3112aad543e160f102117d80468b21e80d57370c4b0c4a25fe9733e"
+        }
+      ]
+    },
+    {
+      "figure_id": "SIM-E04-A-F05",
+      "title": "受控释放、失接触与重获",
+      "caption": "竖线为事后物理事件。失接触路径不发出自动松爪或重新闭合命令。",
+      "scopes": [
+        {
+          "trial_id": "loss_left_01",
+          "source_group_id": "4c2245ce2d5784a3f9bc9d88f07cb817e2765ad491b552921f56617cfbadbb18",
+          "fold_id": "fold_0",
+          "condition": "nominal",
+          "source_time_range_s": [
+            5.519999999999614,
+            7.759999999999367
+          ],
+          "estimators": [
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype"
+          ],
+          "replay_path": "datasets/SIM_E04_A/replay/fold_0/nominal/loss_left_01.jsonl"
+        }
+      ],
+      "sources": [
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/datasets/derived/audit/loss_left_01_events.json",
+          "sha256": "31887d5e50acae742bed5728c5035db6c7027b4180fd3186344234eebaeffd2b",
+          "roles": [
+            "离线物理事件，仅用于绘图和审计"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/datasets/derived/audit/nominal/loss_left_01.npz",
+          "sha256": "4380b75a32801b28cbf659138a8b998c09c390ff42d9538957a8b13d7bd66fa8",
+          "roles": [
+            "源交付与决策双时钟"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/predictions/fold_0/nominal/loss_left_01.jsonl",
+          "sha256": "041cc616ffd4f2ab491e55da88a4f78b4870b08d2a32afac9402f4948d1cc380",
+          "roles": [
+            "已有检查点的封存估计"
+          ]
+        },
+        {
+          "path": "audit/design_freeze.json",
+          "sha256": "58e270ed739c1689b10f80201356a7d1ef0e51504a6401f31073248ff9ad82bb",
+          "roles": [
+            "冻结回执"
+          ]
+        },
+        {
+          "path": "configs/control_decision_protocol.json",
+          "sha256": "70cd93ac8fda64a61c71b46309be6d05d985b5c58f7470854a20b85f5f87e447",
+          "roles": [
+            "冻结控制协议"
+          ]
+        },
+        {
+          "path": "configs/posthoc_audit_protocol.json",
+          "sha256": "1cfad05bd698fc53f5240770a7ed112b88f7b11701832c21457a4af0aadb122d",
+          "roles": [
+            "冻结离线风险评价口径"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E04_A/replay/fold_0/nominal/loss_left_01.jsonl",
+          "sha256": "7c5739a073c098232ba6e59e6e9c460b8c918f3c50efdf44e49228bfd15e07d2",
+          "roles": [
+            "生成完毕的历史回放动作建议"
+          ]
+        },
+        {
+          "path": "scripts/figures_e04a.py",
+          "sha256": "c73f8be76f33e1cf95711b296d765d8bc07f6f148b35441542cbd1c19cc42edd",
+          "roles": [
+            "图表脚本"
+          ]
+        }
+      ],
+      "numerical": {
+        "path": "figures/SIM_E04_A/numerical_sources/figure_05.json",
+        "sha256": "c53e80e88bfc81d52dbfe12cf5dd2fdc03310ab8a6a52542f703af93f02a2b20"
+      },
+      "outputs": [
+        {
+          "path": "figures/SIM_E04_A/thesis_png/figure_05.png",
+          "sha256": "083feea696880307b50ce21e5f310dc23a6e1e3439b721ce01039e864a517e6a"
+        },
+        {
+          "path": "figures/SIM_E04_A/thesis_pdf/figure_05.pdf",
+          "sha256": "924b101dc87808d5de9c81fbe7d809513e6e6f38fdab82d3aa993579cf19abe0"
+        }
+      ]
+    },
+    {
+      "figure_id": "SIM-E04-A-F06",
+      "title": "延迟、丢样与拒识路径",
+      "caption": "年龄超过 40 ms 不可授权运动。示例使用 R0_quality；其他估计器沿用同一门控。",
+      "scopes": [
+        {
+          "trial_id": "loss_right_01",
+          "source_group_id": "e55ec8328f019bee969a05d534486017d2c70e87bb6eabac4c8ea187525a1eba",
+          "fold_id": "fold_1",
+          "condition": "nominal",
+          "source_time_range_s": [
+            5.069999999999664,
+            7.0599999999994445
+          ],
+          "estimators": [
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype"
+          ],
+          "replay_path": "datasets/SIM_E04_A/replay/fold_1/nominal/loss_right_01.jsonl"
+        },
+        {
+          "trial_id": "loss_right_01",
+          "source_group_id": "e55ec8328f019bee969a05d534486017d2c70e87bb6eabac4c8ea187525a1eba",
+          "fold_id": "fold_1",
+          "condition": "delay30",
+          "source_time_range_s": [
+            5.069999999999664,
+            7.0599999999994445
+          ],
+          "estimators": [
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype"
+          ],
+          "replay_path": "datasets/SIM_E04_A/replay/fold_1/delay30/loss_right_01.jsonl"
+        },
+        {
+          "trial_id": "loss_right_01",
+          "source_group_id": "e55ec8328f019bee969a05d534486017d2c70e87bb6eabac4c8ea187525a1eba",
+          "fold_id": "fold_1",
+          "condition": "drop_burst",
+          "source_time_range_s": [
+            5.069999999999664,
+            7.0599999999994445
+          ],
+          "estimators": [
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype"
+          ],
+          "replay_path": "datasets/SIM_E04_A/replay/fold_1/drop_burst/loss_right_01.jsonl"
+        }
+      ],
+      "sources": [
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/datasets/derived/audit/delay30/loss_right_01.npz",
+          "sha256": "3f2431424f8759edda39ec975111a022722414dc2893fd3dd7fc502b5ac59344",
+          "roles": [
+            "源交付与决策双时钟"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/datasets/derived/audit/drop_burst/loss_right_01.npz",
+          "sha256": "660dad5d9e29733a506ee8f938a959dd0c83dbb2e6b1eaffeae8d9478b50e6c8",
+          "roles": [
+            "源交付与决策双时钟"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/datasets/derived/audit/loss_right_01_events.json",
+          "sha256": "60680761255276b3b26c6e5d398e7d052c498fe8dab275d2d100c9fcab242eb5",
+          "roles": [
+            "离线物理事件，仅用于绘图和审计"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/datasets/derived/audit/nominal/loss_right_01.npz",
+          "sha256": "8469c461200ce53014e671062cd5ebbd23fa24656d91401790d4346e41ce8771",
+          "roles": [
+            "源交付与决策双时钟"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/predictions/fold_1/delay30/loss_right_01.jsonl",
+          "sha256": "698cf4d0c108d4c0d6afa30fb47e052d031b311d3c1f18fe365d80fb965c6226",
+          "roles": [
+            "已有检查点的封存估计"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/predictions/fold_1/drop_burst/loss_right_01.jsonl",
+          "sha256": "ea343e4de6edefb023c6dafa492b8d1345387cfd904176fb2e797645c57ce011",
+          "roles": [
+            "已有检查点的封存估计"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/predictions/fold_1/nominal/loss_right_01.jsonl",
+          "sha256": "55e2da5eca6645579467fb89b9743cc1e4c42302498bc461607ea7868e7fa577",
+          "roles": [
+            "已有检查点的封存估计"
+          ]
+        },
+        {
+          "path": "audit/design_freeze.json",
+          "sha256": "58e270ed739c1689b10f80201356a7d1ef0e51504a6401f31073248ff9ad82bb",
+          "roles": [
+            "冻结回执"
+          ]
+        },
+        {
+          "path": "configs/control_decision_protocol.json",
+          "sha256": "70cd93ac8fda64a61c71b46309be6d05d985b5c58f7470854a20b85f5f87e447",
+          "roles": [
+            "冻结控制协议"
+          ]
+        },
+        {
+          "path": "configs/posthoc_audit_protocol.json",
+          "sha256": "1cfad05bd698fc53f5240770a7ed112b88f7b11701832c21457a4af0aadb122d",
+          "roles": [
+            "冻结离线风险评价口径"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E04_A/replay/fold_1/delay30/loss_right_01.jsonl",
+          "sha256": "2f2c50bbe7dd017c74834e85cac972cc9041d181795bacbea0d7d8e32cea987e",
+          "roles": [
+            "生成完毕的历史回放动作建议"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E04_A/replay/fold_1/drop_burst/loss_right_01.jsonl",
+          "sha256": "1820dc2707c6973001a534acb45d532f5dc1a2a56dbf1279fc07a5f05acd070c",
+          "roles": [
+            "生成完毕的历史回放动作建议"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E04_A/replay/fold_1/nominal/loss_right_01.jsonl",
+          "sha256": "642db690287067d0b9ac110e78c29369c8a40f7c8c2f4e8d756a703b993f973b",
+          "roles": [
+            "生成完毕的历史回放动作建议"
+          ]
+        },
+        {
+          "path": "scripts/figures_e04a.py",
+          "sha256": "c73f8be76f33e1cf95711b296d765d8bc07f6f148b35441542cbd1c19cc42edd",
+          "roles": [
+            "图表脚本"
+          ]
+        }
+      ],
+      "numerical": {
+        "path": "figures/SIM_E04_A/numerical_sources/figure_06.json",
+        "sha256": "f7b00607e39b99a641fcf79e57ee2d1e29095390f1936b14a0ee2fd9c6856f89"
+      },
+      "outputs": [
+        {
+          "path": "figures/SIM_E04_A/thesis_png/figure_06.png",
+          "sha256": "9371f64d47496a9a6ad707cb401f90f9ae8e490861b3041bda45b316baf3e8a9"
+        },
+        {
+          "path": "figures/SIM_E04_A/thesis_pdf/figure_06.pdf",
+          "sha256": "00edf585e972edc285de379e644b012bd1e8cec7f22c9bb82602f10986b10a5c"
+        }
+      ]
+    },
+    {
+      "figure_id": "SIM-E04-A-F07",
+      "title": "三种估计器驱动同一决策器",
+      "caption": "历史输入没有当时可验证的运动许可。接近与慢闭许可的正向路径由软件测试独立覆盖。",
+      "scopes": [
+        {
+          "trial_id": "left_01",
+          "source_group_id": "525957d1ce80af971772a459d4c555b0111511be887531071dc28cdbfd06de3e",
+          "fold_id": "fold_2",
+          "condition": "nominal",
+          "source_time_range_s": [
+            0.0,
+            6.499999999999506
+          ],
+          "estimators": [
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype"
+          ],
+          "replay_path": "datasets/SIM_E04_A/replay/fold_2/nominal/left_01.jsonl"
+        },
+        {
+          "trial_id": "left_02",
+          "source_group_id": "8e6a13689fd80709cb751f1c7d0df7ac146ccd7b2f4c0ae555511711a12c3de4",
+          "fold_id": "fold_1",
+          "condition": "nominal",
+          "source_time_range_s": [
+            0.0,
+            5.889999999999573
+          ],
+          "estimators": [
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype"
+          ],
+          "replay_path": "datasets/SIM_E04_A/replay/fold_1/nominal/left_02.jsonl"
+        },
+        {
+          "trial_id": "loss_left_01",
+          "source_group_id": "4c2245ce2d5784a3f9bc9d88f07cb817e2765ad491b552921f56617cfbadbb18",
+          "fold_id": "fold_0",
+          "condition": "nominal",
+          "source_time_range_s": [
+            0.0,
+            8.289999999999438
+          ],
+          "estimators": [
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype"
+          ],
+          "replay_path": "datasets/SIM_E04_A/replay/fold_0/nominal/loss_left_01.jsonl"
+        },
+        {
+          "trial_id": "loss_right_01",
+          "source_group_id": "e55ec8328f019bee969a05d534486017d2c70e87bb6eabac4c8ea187525a1eba",
+          "fold_id": "fold_1",
+          "condition": "nominal",
+          "source_time_range_s": [
+            0.0,
+            7.819999999999361
+          ],
+          "estimators": [
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype"
+          ],
+          "replay_path": "datasets/SIM_E04_A/replay/fold_1/nominal/loss_right_01.jsonl"
+        },
+        {
+          "trial_id": "near_01",
+          "source_group_id": "6dc8a18b2537e978e1c8674e2ff45e4955105570bf497ee0024a8c2d89097c46",
+          "fold_id": "fold_1",
+          "condition": "nominal",
+          "source_time_range_s": [
+            0.0,
+            5.1899999999996504
+          ],
+          "estimators": [
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype"
+          ],
+          "replay_path": "datasets/SIM_E04_A/replay/fold_1/nominal/near_01.jsonl"
+        },
+        {
+          "trial_id": "right_01",
+          "source_group_id": "30d33906e7b8d8bff3acc28dc07552bcafdc7dbebd9075cc8736bb8c98b3f2b0",
+          "fold_id": "fold_0",
+          "condition": "nominal",
+          "source_time_range_s": [
+            0.0,
+            5.749999999999589
+          ],
+          "estimators": [
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype"
+          ],
+          "replay_path": "datasets/SIM_E04_A/replay/fold_0/nominal/right_01.jsonl"
+        },
+        {
+          "trial_id": "right_02",
+          "source_group_id": "5394cb53bfa29422b755e6748eb0073f32779c31880c939d6f43930f1278538a",
+          "fold_id": "fold_1",
+          "condition": "nominal",
+          "source_time_range_s": [
+            0.0,
+            6.259999999999533
+          ],
+          "estimators": [
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype"
+          ],
+          "replay_path": "datasets/SIM_E04_A/replay/fold_1/nominal/right_02.jsonl"
+        },
+        {
+          "trial_id": "view_a_01",
+          "source_group_id": "e1b14fcb304f85afb875711024fa36eac65ac13f98373976ad097a54866701d3",
+          "fold_id": "fold_1",
+          "condition": "nominal",
+          "source_time_range_s": [
+            0.0,
+            3.609999999999824
+          ],
+          "estimators": [
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype"
+          ],
+          "replay_path": "datasets/SIM_E04_A/replay/fold_1/nominal/view_a_01.jsonl"
+        },
+        {
+          "trial_id": "view_a_02",
+          "source_group_id": "a732dc315365d735591c89c842e4f444445dbb0990b1804da919335d2d8326a8",
+          "fold_id": "fold_2",
+          "condition": "nominal",
+          "source_time_range_s": [
+            0.0,
+            3.7699999999998064
+          ],
+          "estimators": [
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype"
+          ],
+          "replay_path": "datasets/SIM_E04_A/replay/fold_2/nominal/view_a_02.jsonl"
+        },
+        {
+          "trial_id": "view_clip_01",
+          "source_group_id": "686f822fb65933afa20c75f1fb6810689c7e59087500953dd5d783ac43850ce2",
+          "fold_id": "fold_0",
+          "condition": "nominal",
+          "source_time_range_s": [
+            0.0,
+            5.0899999999996615
+          ],
+          "estimators": [
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype"
+          ],
+          "replay_path": "datasets/SIM_E04_A/replay/fold_0/nominal/view_clip_01.jsonl"
+        },
+        {
+          "trial_id": "view_contact_01",
+          "source_group_id": "47bfcdc3a08a8740af8188203d4c0801755fba1802df66f61676fa4eb1f85bb1",
+          "fold_id": "fold_2",
+          "condition": "nominal",
+          "source_time_range_s": [
+            0.0,
+            11.720000000000583
+          ],
+          "estimators": [
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype"
+          ],
+          "replay_path": "datasets/SIM_E04_A/replay/fold_2/nominal/view_contact_01.jsonl"
+        },
+        {
+          "trial_id": "left_01",
+          "source_group_id": "525957d1ce80af971772a459d4c555b0111511be887531071dc28cdbfd06de3e",
+          "fold_id": "fold_2",
+          "condition": "delay30",
+          "source_time_range_s": [
+            0.0,
+            6.499999999999506
+          ],
+          "estimators": [
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype"
+          ],
+          "replay_path": "datasets/SIM_E04_A/replay/fold_2/delay30/left_01.jsonl"
+        },
+        {
+          "trial_id": "left_02",
+          "source_group_id": "8e6a13689fd80709cb751f1c7d0df7ac146ccd7b2f4c0ae555511711a12c3de4",
+          "fold_id": "fold_1",
+          "condition": "delay30",
+          "source_time_range_s": [
+            0.0,
+            5.889999999999573
+          ],
+          "estimators": [
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype"
+          ],
+          "replay_path": "datasets/SIM_E04_A/replay/fold_1/delay30/left_02.jsonl"
+        },
+        {
+          "trial_id": "loss_left_01",
+          "source_group_id": "4c2245ce2d5784a3f9bc9d88f07cb817e2765ad491b552921f56617cfbadbb18",
+          "fold_id": "fold_0",
+          "condition": "delay30",
+          "source_time_range_s": [
+            0.0,
+            8.289999999999438
+          ],
+          "estimators": [
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype"
+          ],
+          "replay_path": "datasets/SIM_E04_A/replay/fold_0/delay30/loss_left_01.jsonl"
+        },
+        {
+          "trial_id": "loss_right_01",
+          "source_group_id": "e55ec8328f019bee969a05d534486017d2c70e87bb6eabac4c8ea187525a1eba",
+          "fold_id": "fold_1",
+          "condition": "delay30",
+          "source_time_range_s": [
+            0.0,
+            7.819999999999361
+          ],
+          "estimators": [
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype"
+          ],
+          "replay_path": "datasets/SIM_E04_A/replay/fold_1/delay30/loss_right_01.jsonl"
+        },
+        {
+          "trial_id": "near_01",
+          "source_group_id": "6dc8a18b2537e978e1c8674e2ff45e4955105570bf497ee0024a8c2d89097c46",
+          "fold_id": "fold_1",
+          "condition": "delay30",
+          "source_time_range_s": [
+            0.0,
+            5.1899999999996504
+          ],
+          "estimators": [
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype"
+          ],
+          "replay_path": "datasets/SIM_E04_A/replay/fold_1/delay30/near_01.jsonl"
+        },
+        {
+          "trial_id": "right_01",
+          "source_group_id": "30d33906e7b8d8bff3acc28dc07552bcafdc7dbebd9075cc8736bb8c98b3f2b0",
+          "fold_id": "fold_0",
+          "condition": "delay30",
+          "source_time_range_s": [
+            0.0,
+            5.749999999999589
+          ],
+          "estimators": [
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype"
+          ],
+          "replay_path": "datasets/SIM_E04_A/replay/fold_0/delay30/right_01.jsonl"
+        },
+        {
+          "trial_id": "right_02",
+          "source_group_id": "5394cb53bfa29422b755e6748eb0073f32779c31880c939d6f43930f1278538a",
+          "fold_id": "fold_1",
+          "condition": "delay30",
+          "source_time_range_s": [
+            0.0,
+            6.259999999999533
+          ],
+          "estimators": [
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype"
+          ],
+          "replay_path": "datasets/SIM_E04_A/replay/fold_1/delay30/right_02.jsonl"
+        },
+        {
+          "trial_id": "view_a_01",
+          "source_group_id": "e1b14fcb304f85afb875711024fa36eac65ac13f98373976ad097a54866701d3",
+          "fold_id": "fold_1",
+          "condition": "delay30",
+          "source_time_range_s": [
+            0.0,
+            3.609999999999824
+          ],
+          "estimators": [
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype"
+          ],
+          "replay_path": "datasets/SIM_E04_A/replay/fold_1/delay30/view_a_01.jsonl"
+        },
+        {
+          "trial_id": "view_a_02",
+          "source_group_id": "a732dc315365d735591c89c842e4f444445dbb0990b1804da919335d2d8326a8",
+          "fold_id": "fold_2",
+          "condition": "delay30",
+          "source_time_range_s": [
+            0.0,
+            3.7699999999998064
+          ],
+          "estimators": [
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype"
+          ],
+          "replay_path": "datasets/SIM_E04_A/replay/fold_2/delay30/view_a_02.jsonl"
+        },
+        {
+          "trial_id": "view_clip_01",
+          "source_group_id": "686f822fb65933afa20c75f1fb6810689c7e59087500953dd5d783ac43850ce2",
+          "fold_id": "fold_0",
+          "condition": "delay30",
+          "source_time_range_s": [
+            0.0,
+            5.0899999999996615
+          ],
+          "estimators": [
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype"
+          ],
+          "replay_path": "datasets/SIM_E04_A/replay/fold_0/delay30/view_clip_01.jsonl"
+        },
+        {
+          "trial_id": "view_contact_01",
+          "source_group_id": "47bfcdc3a08a8740af8188203d4c0801755fba1802df66f61676fa4eb1f85bb1",
+          "fold_id": "fold_2",
+          "condition": "delay30",
+          "source_time_range_s": [
+            0.0,
+            11.720000000000583
+          ],
+          "estimators": [
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype"
+          ],
+          "replay_path": "datasets/SIM_E04_A/replay/fold_2/delay30/view_contact_01.jsonl"
+        },
+        {
+          "trial_id": "left_01",
+          "source_group_id": "525957d1ce80af971772a459d4c555b0111511be887531071dc28cdbfd06de3e",
+          "fold_id": "fold_2",
+          "condition": "drop_burst",
+          "source_time_range_s": [
+            0.0,
+            6.499999999999506
+          ],
+          "estimators": [
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype"
+          ],
+          "replay_path": "datasets/SIM_E04_A/replay/fold_2/drop_burst/left_01.jsonl"
+        },
+        {
+          "trial_id": "left_02",
+          "source_group_id": "8e6a13689fd80709cb751f1c7d0df7ac146ccd7b2f4c0ae555511711a12c3de4",
+          "fold_id": "fold_1",
+          "condition": "drop_burst",
+          "source_time_range_s": [
+            0.0,
+            5.889999999999573
+          ],
+          "estimators": [
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype"
+          ],
+          "replay_path": "datasets/SIM_E04_A/replay/fold_1/drop_burst/left_02.jsonl"
+        },
+        {
+          "trial_id": "loss_left_01",
+          "source_group_id": "4c2245ce2d5784a3f9bc9d88f07cb817e2765ad491b552921f56617cfbadbb18",
+          "fold_id": "fold_0",
+          "condition": "drop_burst",
+          "source_time_range_s": [
+            0.0,
+            8.289999999999438
+          ],
+          "estimators": [
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype"
+          ],
+          "replay_path": "datasets/SIM_E04_A/replay/fold_0/drop_burst/loss_left_01.jsonl"
+        },
+        {
+          "trial_id": "loss_right_01",
+          "source_group_id": "e55ec8328f019bee969a05d534486017d2c70e87bb6eabac4c8ea187525a1eba",
+          "fold_id": "fold_1",
+          "condition": "drop_burst",
+          "source_time_range_s": [
+            0.0,
+            7.819999999999361
+          ],
+          "estimators": [
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype"
+          ],
+          "replay_path": "datasets/SIM_E04_A/replay/fold_1/drop_burst/loss_right_01.jsonl"
+        },
+        {
+          "trial_id": "near_01",
+          "source_group_id": "6dc8a18b2537e978e1c8674e2ff45e4955105570bf497ee0024a8c2d89097c46",
+          "fold_id": "fold_1",
+          "condition": "drop_burst",
+          "source_time_range_s": [
+            0.0,
+            5.1899999999996504
+          ],
+          "estimators": [
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype"
+          ],
+          "replay_path": "datasets/SIM_E04_A/replay/fold_1/drop_burst/near_01.jsonl"
+        },
+        {
+          "trial_id": "right_01",
+          "source_group_id": "30d33906e7b8d8bff3acc28dc07552bcafdc7dbebd9075cc8736bb8c98b3f2b0",
+          "fold_id": "fold_0",
+          "condition": "drop_burst",
+          "source_time_range_s": [
+            0.0,
+            5.749999999999589
+          ],
+          "estimators": [
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype"
+          ],
+          "replay_path": "datasets/SIM_E04_A/replay/fold_0/drop_burst/right_01.jsonl"
+        },
+        {
+          "trial_id": "right_02",
+          "source_group_id": "5394cb53bfa29422b755e6748eb0073f32779c31880c939d6f43930f1278538a",
+          "fold_id": "fold_1",
+          "condition": "drop_burst",
+          "source_time_range_s": [
+            0.0,
+            6.259999999999533
+          ],
+          "estimators": [
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype"
+          ],
+          "replay_path": "datasets/SIM_E04_A/replay/fold_1/drop_burst/right_02.jsonl"
+        },
+        {
+          "trial_id": "view_a_01",
+          "source_group_id": "e1b14fcb304f85afb875711024fa36eac65ac13f98373976ad097a54866701d3",
+          "fold_id": "fold_1",
+          "condition": "drop_burst",
+          "source_time_range_s": [
+            0.0,
+            3.609999999999824
+          ],
+          "estimators": [
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype"
+          ],
+          "replay_path": "datasets/SIM_E04_A/replay/fold_1/drop_burst/view_a_01.jsonl"
+        },
+        {
+          "trial_id": "view_a_02",
+          "source_group_id": "a732dc315365d735591c89c842e4f444445dbb0990b1804da919335d2d8326a8",
+          "fold_id": "fold_2",
+          "condition": "drop_burst",
+          "source_time_range_s": [
+            0.0,
+            3.7699999999998064
+          ],
+          "estimators": [
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype"
+          ],
+          "replay_path": "datasets/SIM_E04_A/replay/fold_2/drop_burst/view_a_02.jsonl"
+        },
+        {
+          "trial_id": "view_clip_01",
+          "source_group_id": "686f822fb65933afa20c75f1fb6810689c7e59087500953dd5d783ac43850ce2",
+          "fold_id": "fold_0",
+          "condition": "drop_burst",
+          "source_time_range_s": [
+            0.0,
+            5.0899999999996615
+          ],
+          "estimators": [
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype"
+          ],
+          "replay_path": "datasets/SIM_E04_A/replay/fold_0/drop_burst/view_clip_01.jsonl"
+        },
+        {
+          "trial_id": "view_contact_01",
+          "source_group_id": "47bfcdc3a08a8740af8188203d4c0801755fba1802df66f61676fa4eb1f85bb1",
+          "fold_id": "fold_2",
+          "condition": "drop_burst",
+          "source_time_range_s": [
+            0.0,
+            11.720000000000583
+          ],
+          "estimators": [
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype"
+          ],
+          "replay_path": "datasets/SIM_E04_A/replay/fold_2/drop_burst/view_contact_01.jsonl"
+        }
+      ],
+      "sources": [
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/datasets/derived/audit/delay30/left_01.npz",
+          "sha256": "4261487bc1b31a32dce42380c2baa4f687ea4195eaaf44c6e92477c5cb388782",
+          "roles": [
+            "源交付与决策双时钟"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/datasets/derived/audit/delay30/left_02.npz",
+          "sha256": "eb2f46b18c1b04ca97a692fbd74d5b756b1edbc16b6e5c6078ad097e8d957a53",
+          "roles": [
+            "源交付与决策双时钟"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/datasets/derived/audit/delay30/loss_left_01.npz",
+          "sha256": "9dadc30ae9d93d63b4dd5133bfb02eaa38b25fcf9c6641422a15c5149cde4474",
+          "roles": [
+            "源交付与决策双时钟"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/datasets/derived/audit/delay30/loss_right_01.npz",
+          "sha256": "3f2431424f8759edda39ec975111a022722414dc2893fd3dd7fc502b5ac59344",
+          "roles": [
+            "源交付与决策双时钟"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/datasets/derived/audit/delay30/near_01.npz",
+          "sha256": "42e9219727ffc957f879384ba545def58afbf2a7463e4564d128c544fa28db94",
+          "roles": [
+            "源交付与决策双时钟"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/datasets/derived/audit/delay30/right_01.npz",
+          "sha256": "0c1ff9fb9fa0889016ce971f9578a77f6fee243f52406c18d35fa2bab05e9ac0",
+          "roles": [
+            "源交付与决策双时钟"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/datasets/derived/audit/delay30/right_02.npz",
+          "sha256": "a7785299029a05db378eab6796fb743275d22ab5394b5b6fecd5bf3648d082c6",
+          "roles": [
+            "源交付与决策双时钟"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/datasets/derived/audit/delay30/view_a_01.npz",
+          "sha256": "a209b8290ec22e06159fabc0048670252251a7af9326057735d489b648003109",
+          "roles": [
+            "源交付与决策双时钟"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/datasets/derived/audit/delay30/view_a_02.npz",
+          "sha256": "39c5e0b45eb3abaf57551a1912fb645e440aec7a4a441ca74f08fb335787ffd0",
+          "roles": [
+            "源交付与决策双时钟"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/datasets/derived/audit/delay30/view_clip_01.npz",
+          "sha256": "85da19c724bdcdf7037715cbb3748a0153f5c14d3c9678d8dcb6aa72952276eb",
+          "roles": [
+            "源交付与决策双时钟"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/datasets/derived/audit/delay30/view_contact_01.npz",
+          "sha256": "faf0e03ebdb3c5f3f9001fca7cb3cc5cedee19a777619fa17e15c61f6f41c53b",
+          "roles": [
+            "源交付与决策双时钟"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/datasets/derived/audit/drop_burst/left_01.npz",
+          "sha256": "651f96689b77fc43559d225d9f481ef8cc9ebbc3896388c94fdb45904dead015",
+          "roles": [
+            "源交付与决策双时钟"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/datasets/derived/audit/drop_burst/left_02.npz",
+          "sha256": "bfa7c0ac5d3366d3dfdf1243a08b22b4046652d9f812f450511aa393e44ee9f1",
+          "roles": [
+            "源交付与决策双时钟"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/datasets/derived/audit/drop_burst/loss_left_01.npz",
+          "sha256": "6010f683c2f693a0af2b7e50d62c903420529eec05b85975e6c7c3b7d29b4536",
+          "roles": [
+            "源交付与决策双时钟"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/datasets/derived/audit/drop_burst/loss_right_01.npz",
+          "sha256": "660dad5d9e29733a506ee8f938a959dd0c83dbb2e6b1eaffeae8d9478b50e6c8",
+          "roles": [
+            "源交付与决策双时钟"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/datasets/derived/audit/drop_burst/near_01.npz",
+          "sha256": "7814490cde848608ef977275b20181e70faf4ef1e24d75598144f705c759f343",
+          "roles": [
+            "源交付与决策双时钟"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/datasets/derived/audit/drop_burst/right_01.npz",
+          "sha256": "e38a957bceef72cef74f11db3501e55effdbfdae44b65f615b72327bee4cab62",
+          "roles": [
+            "源交付与决策双时钟"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/datasets/derived/audit/drop_burst/right_02.npz",
+          "sha256": "6a3d931559fd0542f4d5868f0baa42a59e2cc9cfe551215db5eaac784d264f9a",
+          "roles": [
+            "源交付与决策双时钟"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/datasets/derived/audit/drop_burst/view_a_01.npz",
+          "sha256": "247160cbd95b01c03a5ac3f8a93a78ea8f524ddb638f7164b28081eb6ac5e0f4",
+          "roles": [
+            "源交付与决策双时钟"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/datasets/derived/audit/drop_burst/view_a_02.npz",
+          "sha256": "954308f5a852136ee47011d1eeb370e325d106841319b25d9444d615aeaee6e9",
+          "roles": [
+            "源交付与决策双时钟"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/datasets/derived/audit/drop_burst/view_clip_01.npz",
+          "sha256": "51abb96aeab7083c36388a2057e5a1f1ff91726c27b8694effd3e0c4cafeb8b3",
+          "roles": [
+            "源交付与决策双时钟"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/datasets/derived/audit/drop_burst/view_contact_01.npz",
+          "sha256": "104cfd7d40add2629534252556d1cd472f063fd5c11d5bfed42643d8e65522a5",
+          "roles": [
+            "源交付与决策双时钟"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/datasets/derived/audit/nominal/left_01.npz",
+          "sha256": "00e93cdaf08202d9cebbd01917bf21b68900fb58487a04efc98c247e75c52820",
+          "roles": [
+            "源交付与决策双时钟"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/datasets/derived/audit/nominal/left_02.npz",
+          "sha256": "d98f91234d98bc4dc55472e2c2f569483820d6bc59cc69cf9f405bb1ebdd69a1",
+          "roles": [
+            "源交付与决策双时钟"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/datasets/derived/audit/nominal/loss_left_01.npz",
+          "sha256": "4380b75a32801b28cbf659138a8b998c09c390ff42d9538957a8b13d7bd66fa8",
+          "roles": [
+            "源交付与决策双时钟"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/datasets/derived/audit/nominal/loss_right_01.npz",
+          "sha256": "8469c461200ce53014e671062cd5ebbd23fa24656d91401790d4346e41ce8771",
+          "roles": [
+            "源交付与决策双时钟"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/datasets/derived/audit/nominal/near_01.npz",
+          "sha256": "4c285cb67795f1e095ec47badd820c0a3ad969cd3562894fd9cd0a7d321f62b5",
+          "roles": [
+            "源交付与决策双时钟"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/datasets/derived/audit/nominal/right_01.npz",
+          "sha256": "e1db788b00ad88c6d5ca808434e525a8e14971dfeca59e1c68d03b8fb35e97f7",
+          "roles": [
+            "源交付与决策双时钟"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/datasets/derived/audit/nominal/right_02.npz",
+          "sha256": "83613d8cf93fb89677971e66de739a5465e45c3ef985171adc53175526b89192",
+          "roles": [
+            "源交付与决策双时钟"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/datasets/derived/audit/nominal/view_a_01.npz",
+          "sha256": "49a455d7fd8c4c8c0f216de116454d7b869a8cd90920d4cfbc820f3d92518e3d",
+          "roles": [
+            "源交付与决策双时钟"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/datasets/derived/audit/nominal/view_a_02.npz",
+          "sha256": "694845eb0dea997a030332fdbf0336be6efb9df401f7bd6d0d6b7ab7680ae2a1",
+          "roles": [
+            "源交付与决策双时钟"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/datasets/derived/audit/nominal/view_clip_01.npz",
+          "sha256": "bf169abc4963477e1a977eb1d1cdb76ad9321077eb7df196a4e4142587d3e152",
+          "roles": [
+            "源交付与决策双时钟"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/datasets/derived/audit/nominal/view_contact_01.npz",
+          "sha256": "81cb13c1188de5badfe0592917b6fabc0e07761967da4382430a8e873a8e0ecb",
+          "roles": [
+            "源交付与决策双时钟"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/predictions/fold_0/delay30/loss_left_01.jsonl",
+          "sha256": "54262dbd6874dc17f7d8527ebf599e4974b5af7bc9abc49ca4f0a20894ff7e2d",
+          "roles": [
+            "已有检查点的封存估计"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/predictions/fold_0/delay30/right_01.jsonl",
+          "sha256": "be46301e72a014a6a4958ba2763592b40f54a378cb6a28369aa415573f9f4698",
+          "roles": [
+            "已有检查点的封存估计"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/predictions/fold_0/delay30/view_clip_01.jsonl",
+          "sha256": "bb1b41cf03d33056a10a53de58d63eea15be1e918eacdd96e90290bb46e718ca",
+          "roles": [
+            "已有检查点的封存估计"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/predictions/fold_0/drop_burst/loss_left_01.jsonl",
+          "sha256": "1b99db38556362681d08052ebefc2ea77c0e31820f7af88c45dbe1519f30ef1f",
+          "roles": [
+            "已有检查点的封存估计"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/predictions/fold_0/drop_burst/right_01.jsonl",
+          "sha256": "d71babaea257068064e12081908121f0b614b1b2646feca9ea044ecfdc2e4b05",
+          "roles": [
+            "已有检查点的封存估计"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/predictions/fold_0/drop_burst/view_clip_01.jsonl",
+          "sha256": "3277c904483235fd981975400dcc9fe35a601bcb93b62e147ff565b4fa47e2af",
+          "roles": [
+            "已有检查点的封存估计"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/predictions/fold_0/nominal/loss_left_01.jsonl",
+          "sha256": "041cc616ffd4f2ab491e55da88a4f78b4870b08d2a32afac9402f4948d1cc380",
+          "roles": [
+            "已有检查点的封存估计"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/predictions/fold_0/nominal/right_01.jsonl",
+          "sha256": "7746d27a15ac2716b63716cdd6b7889a665230bc128c534579aebfa2b2a61d1f",
+          "roles": [
+            "已有检查点的封存估计"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/predictions/fold_0/nominal/view_clip_01.jsonl",
+          "sha256": "24cc7bed620c3881e7149e4fb927c3a0afed1c6c2f1075c4d55b83228e0c7645",
+          "roles": [
+            "已有检查点的封存估计"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/predictions/fold_1/delay30/left_02.jsonl",
+          "sha256": "781e4b057acd90bf34ab50ce661ff42daa18549e05e8eca8f0f61f40fb0cccbe",
+          "roles": [
+            "已有检查点的封存估计"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/predictions/fold_1/delay30/loss_right_01.jsonl",
+          "sha256": "698cf4d0c108d4c0d6afa30fb47e052d031b311d3c1f18fe365d80fb965c6226",
+          "roles": [
+            "已有检查点的封存估计"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/predictions/fold_1/delay30/near_01.jsonl",
+          "sha256": "344f438c0b191c89119f75bf610f983f9ad777eb8a2b8d860d4b07871be668c2",
+          "roles": [
+            "已有检查点的封存估计"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/predictions/fold_1/delay30/right_02.jsonl",
+          "sha256": "977b4397f373765c5a56a5d37d23d1edc1f33e41d52964c17ddb1958c625d125",
+          "roles": [
+            "已有检查点的封存估计"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/predictions/fold_1/delay30/view_a_01.jsonl",
+          "sha256": "522ac18aacc72ca63f2f7568e1373b1b3ff0f76b39ed1119654d824867bd3c46",
+          "roles": [
+            "已有检查点的封存估计"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/predictions/fold_1/drop_burst/left_02.jsonl",
+          "sha256": "df26254be86cf1721c1bb476132aabd1b5e8bc36e28750806c27af3e67d12600",
+          "roles": [
+            "已有检查点的封存估计"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/predictions/fold_1/drop_burst/loss_right_01.jsonl",
+          "sha256": "ea343e4de6edefb023c6dafa492b8d1345387cfd904176fb2e797645c57ce011",
+          "roles": [
+            "已有检查点的封存估计"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/predictions/fold_1/drop_burst/near_01.jsonl",
+          "sha256": "8489f9248267ed5f0521a22ccf0f5c5a282e318b7182f70946f2462edd546e51",
+          "roles": [
+            "已有检查点的封存估计"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/predictions/fold_1/drop_burst/right_02.jsonl",
+          "sha256": "4bf3ce630adfed0683c28ec882d25bdbd9cbe50c9fc0fad37c360bcb4b069e24",
+          "roles": [
+            "已有检查点的封存估计"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/predictions/fold_1/drop_burst/view_a_01.jsonl",
+          "sha256": "5da2703e4d0b391872c14a19f5fbf227717352d0791c33e5dab82846b7e75019",
+          "roles": [
+            "已有检查点的封存估计"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/predictions/fold_1/nominal/left_02.jsonl",
+          "sha256": "4d47533cc727ff80e987e5dfb56b9196ba923c126f35aff6690e23f861f0f73c",
+          "roles": [
+            "已有检查点的封存估计"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/predictions/fold_1/nominal/loss_right_01.jsonl",
+          "sha256": "55e2da5eca6645579467fb89b9743cc1e4c42302498bc461607ea7868e7fa577",
+          "roles": [
+            "已有检查点的封存估计"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/predictions/fold_1/nominal/near_01.jsonl",
+          "sha256": "90f7464e53059a23dc92437ded28ca21e898fb40c5211b31690d3e79baf63e3a",
+          "roles": [
+            "已有检查点的封存估计"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/predictions/fold_1/nominal/right_02.jsonl",
+          "sha256": "1fdd91cd7ad7c45ff6ecbce87f0dfa28738732d86d7dab0705ae58c30d5800cd",
+          "roles": [
+            "已有检查点的封存估计"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/predictions/fold_1/nominal/view_a_01.jsonl",
+          "sha256": "595e876a7dbf89224011e3881afca9757ff780c12f74a5f7c857c824d0f74320",
+          "roles": [
+            "已有检查点的封存估计"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/predictions/fold_2/delay30/left_01.jsonl",
+          "sha256": "dc1eac194be35f6e1c2d8e1519649d3cba1e6cad478441630647fce02d10a748",
+          "roles": [
+            "已有检查点的封存估计"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/predictions/fold_2/delay30/view_a_02.jsonl",
+          "sha256": "7c47fb0608e3ee7bf08804cad3a9e9041f51236e73e8959c56e88b3b7b5fd42b",
+          "roles": [
+            "已有检查点的封存估计"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/predictions/fold_2/delay30/view_contact_01.jsonl",
+          "sha256": "fca0e71e9508f04fd99ed68b53734b987077eb510bfc597553ed475312db911c",
+          "roles": [
+            "已有检查点的封存估计"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/predictions/fold_2/drop_burst/left_01.jsonl",
+          "sha256": "bff368227949c0d73e25d09f1e83cc8c3e8c2f6a14624fc7097feba89daa6b5e",
+          "roles": [
+            "已有检查点的封存估计"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/predictions/fold_2/drop_burst/view_a_02.jsonl",
+          "sha256": "75d97b9e29046758a675dfd1417775f23e1524df2df272527ef4f823c949f64a",
+          "roles": [
+            "已有检查点的封存估计"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/predictions/fold_2/drop_burst/view_contact_01.jsonl",
+          "sha256": "5f8ff9eb1d8fb7c6e8b8caa4023c85a675e97a26a62ef2d85f278964017a73b3",
+          "roles": [
+            "已有检查点的封存估计"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/predictions/fold_2/nominal/left_01.jsonl",
+          "sha256": "4cef239ef352a48a4f31e054a7b9ce2b65dc487d22b99c83706a87f7c09853ff",
+          "roles": [
+            "已有检查点的封存估计"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/predictions/fold_2/nominal/view_a_02.jsonl",
+          "sha256": "0b901f9cb4ba964946b8bb551cca1063195b2ec3d0fddfb1e300ebedf9275c0c",
+          "roles": [
+            "已有检查点的封存估计"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/predictions/fold_2/nominal/view_contact_01.jsonl",
+          "sha256": "ce159adaa7eab775317d4ad4cbb1303f7b244cd93bceef55d86236d2916a7ef5",
+          "roles": [
+            "已有检查点的封存估计"
+          ]
+        },
+        {
+          "path": "audit/design_freeze.json",
+          "sha256": "58e270ed739c1689b10f80201356a7d1ef0e51504a6401f31073248ff9ad82bb",
+          "roles": [
+            "冻结回执"
+          ]
+        },
+        {
+          "path": "configs/control_decision_protocol.json",
+          "sha256": "70cd93ac8fda64a61c71b46309be6d05d985b5c58f7470854a20b85f5f87e447",
+          "roles": [
+            "冻结控制协议"
+          ]
+        },
+        {
+          "path": "configs/posthoc_audit_protocol.json",
+          "sha256": "1cfad05bd698fc53f5240770a7ed112b88f7b11701832c21457a4af0aadb122d",
+          "roles": [
+            "冻结离线风险评价口径"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E04_A/replay/fold_0/delay30/loss_left_01.jsonl",
+          "sha256": "9fa92c3c8e8a397cb57fc87323be8b9585957c034b659ed33782f54af03886e5",
+          "roles": [
+            "生成完毕的历史回放动作建议"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E04_A/replay/fold_0/delay30/right_01.jsonl",
+          "sha256": "f340fa8536ef30d3685ba02d4dfdcacd9422e07750f583aa022a118e5b353d13",
+          "roles": [
+            "生成完毕的历史回放动作建议"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E04_A/replay/fold_0/delay30/view_clip_01.jsonl",
+          "sha256": "abb92d0d7a56e0eef2c4e6f62176885dd5bef8b6e8854ea1038cab25e7bb5d4e",
+          "roles": [
+            "生成完毕的历史回放动作建议"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E04_A/replay/fold_0/drop_burst/loss_left_01.jsonl",
+          "sha256": "47b53f83b152cbfa6962f605644018b792a044c77f0738d5cbbc6dbc44766068",
+          "roles": [
+            "生成完毕的历史回放动作建议"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E04_A/replay/fold_0/drop_burst/right_01.jsonl",
+          "sha256": "74390e91e58728e6b715e6342fff069a22b15fd9d64a9f7d21ab7c4cb94f6972",
+          "roles": [
+            "生成完毕的历史回放动作建议"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E04_A/replay/fold_0/drop_burst/view_clip_01.jsonl",
+          "sha256": "7e37e3bde860b2854b7e7d465868c09316c91e8a8802cb317bbcc098f6fa4199",
+          "roles": [
+            "生成完毕的历史回放动作建议"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E04_A/replay/fold_0/nominal/loss_left_01.jsonl",
+          "sha256": "7c5739a073c098232ba6e59e6e9c460b8c918f3c50efdf44e49228bfd15e07d2",
+          "roles": [
+            "生成完毕的历史回放动作建议"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E04_A/replay/fold_0/nominal/right_01.jsonl",
+          "sha256": "17130ac510379c985fdad2f26f8971abbaf6a1b72a413a928636f5ee7869aebc",
+          "roles": [
+            "生成完毕的历史回放动作建议"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E04_A/replay/fold_0/nominal/view_clip_01.jsonl",
+          "sha256": "7200db5e21fed8791a9036ebe2863edf48186c67e006c73bb29c5707ff51af33",
+          "roles": [
+            "生成完毕的历史回放动作建议"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E04_A/replay/fold_1/delay30/left_02.jsonl",
+          "sha256": "f342372394e264d6b86901922c5e2eaee9c2bd746732fbc16a4b7409e8bf0451",
+          "roles": [
+            "生成完毕的历史回放动作建议"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E04_A/replay/fold_1/delay30/loss_right_01.jsonl",
+          "sha256": "2f2c50bbe7dd017c74834e85cac972cc9041d181795bacbea0d7d8e32cea987e",
+          "roles": [
+            "生成完毕的历史回放动作建议"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E04_A/replay/fold_1/delay30/near_01.jsonl",
+          "sha256": "507440c9bbcf321116b0f04771256c427198616879fa13b43433cf21b5577336",
+          "roles": [
+            "生成完毕的历史回放动作建议"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E04_A/replay/fold_1/delay30/right_02.jsonl",
+          "sha256": "b69bb625499c34e61815bb024486cf50beee925f3ae343ef89be09196c4da22f",
+          "roles": [
+            "生成完毕的历史回放动作建议"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E04_A/replay/fold_1/delay30/view_a_01.jsonl",
+          "sha256": "898c6419f3707eac727aa7e23c0ee834f32328b3ecce81636af30dfe1befddba",
+          "roles": [
+            "生成完毕的历史回放动作建议"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E04_A/replay/fold_1/drop_burst/left_02.jsonl",
+          "sha256": "0ba4bf5bddda613f744ea8e9d2df013118f7236bde9f724a4d3d107a7922d7e9",
+          "roles": [
+            "生成完毕的历史回放动作建议"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E04_A/replay/fold_1/drop_burst/loss_right_01.jsonl",
+          "sha256": "1820dc2707c6973001a534acb45d532f5dc1a2a56dbf1279fc07a5f05acd070c",
+          "roles": [
+            "生成完毕的历史回放动作建议"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E04_A/replay/fold_1/drop_burst/near_01.jsonl",
+          "sha256": "bcc3c2bdf1eff96cc91915425b8695a00fb27bc2858cc56bc3825c77aab974a4",
+          "roles": [
+            "生成完毕的历史回放动作建议"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E04_A/replay/fold_1/drop_burst/right_02.jsonl",
+          "sha256": "deea581b125ff5038b0cac20f94156163fffec98b5d9d503c9cc4cfaa77da488",
+          "roles": [
+            "生成完毕的历史回放动作建议"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E04_A/replay/fold_1/drop_burst/view_a_01.jsonl",
+          "sha256": "75f0c08ac5c0893fc0b470568a409dbb487909f04ef3e0e202fa25b348399ae6",
+          "roles": [
+            "生成完毕的历史回放动作建议"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E04_A/replay/fold_1/nominal/left_02.jsonl",
+          "sha256": "ea47e81010c6e6ac25c26c75134fcd4d685fddc5b486f4e7ea9ae58879b7cae2",
+          "roles": [
+            "生成完毕的历史回放动作建议"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E04_A/replay/fold_1/nominal/loss_right_01.jsonl",
+          "sha256": "642db690287067d0b9ac110e78c29369c8a40f7c8c2f4e8d756a703b993f973b",
+          "roles": [
+            "生成完毕的历史回放动作建议"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E04_A/replay/fold_1/nominal/near_01.jsonl",
+          "sha256": "3fd0547a9dc59cca5a951a3d294d3489938592683fe6cc707be8a8f7c341e74e",
+          "roles": [
+            "生成完毕的历史回放动作建议"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E04_A/replay/fold_1/nominal/right_02.jsonl",
+          "sha256": "749a930161b556c0e06d176ba8f3d65d68e2e4cccf58361cee106597ecafec3e",
+          "roles": [
+            "生成完毕的历史回放动作建议"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E04_A/replay/fold_1/nominal/view_a_01.jsonl",
+          "sha256": "9759ed7569562925db7d7874bffc42fe73f163d728d5280447db4eac83bf5cea",
+          "roles": [
+            "生成完毕的历史回放动作建议"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E04_A/replay/fold_2/delay30/left_01.jsonl",
+          "sha256": "03e717a80d4818a44ee80d55a0e6a43b6bbf7dccdbcedf2b2a2998e7b0b9d2b5",
+          "roles": [
+            "生成完毕的历史回放动作建议"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E04_A/replay/fold_2/delay30/view_a_02.jsonl",
+          "sha256": "41d29cf255e244f70ac05a9de4c4cac427612eabe72247cb9f4f2435b32e4270",
+          "roles": [
+            "生成完毕的历史回放动作建议"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E04_A/replay/fold_2/delay30/view_contact_01.jsonl",
+          "sha256": "2132bf0e18024112dadde20b79fb74125cbd5c8e8cdd7c308d9542d3a0f11913",
+          "roles": [
+            "生成完毕的历史回放动作建议"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E04_A/replay/fold_2/drop_burst/left_01.jsonl",
+          "sha256": "7cee5823b43eb758239a0539d1c191b1861c3d577e61b43fd384ee93fa80f1f8",
+          "roles": [
+            "生成完毕的历史回放动作建议"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E04_A/replay/fold_2/drop_burst/view_a_02.jsonl",
+          "sha256": "bb6bcd07c91ab39266ab6ef13f70a2abde167aa8ea3e28972809263bf628fcdf",
+          "roles": [
+            "生成完毕的历史回放动作建议"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E04_A/replay/fold_2/drop_burst/view_contact_01.jsonl",
+          "sha256": "85f954b30cd0a2c7cea28775902c8e8e93e5306cdbd33702ceb1c066d65ee89e",
+          "roles": [
+            "生成完毕的历史回放动作建议"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E04_A/replay/fold_2/nominal/left_01.jsonl",
+          "sha256": "8619bcfe0dfc7b0f11ae5b1f617a13206d10c25aa6b2944e3b9575be9d3adb13",
+          "roles": [
+            "生成完毕的历史回放动作建议"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E04_A/replay/fold_2/nominal/view_a_02.jsonl",
+          "sha256": "3983a196fb572aab9853149e48d215b28aefdbb88f98fa7b13a509f5b7e9c5c3",
+          "roles": [
+            "生成完毕的历史回放动作建议"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E04_A/replay/fold_2/nominal/view_contact_01.jsonl",
+          "sha256": "e9d0812dfe28ea5f80b7cdbaf04f35239267b833eae52dedb0dab5ace1dd4af3",
+          "roles": [
+            "生成完毕的历史回放动作建议"
+          ]
+        },
+        {
+          "path": "scripts/figures_e04a.py",
+          "sha256": "c73f8be76f33e1cf95711b296d765d8bc07f6f148b35441542cbd1c19cc42edd",
+          "roles": [
+            "图表脚本"
+          ]
+        }
+      ],
+      "numerical": {
+        "path": "figures/SIM_E04_A/numerical_sources/figure_07.json",
+        "sha256": "a1c9050d734ef180bab5f65acecf501609a29f74913ddc6b5b89658a492671a9"
+      },
+      "outputs": [
+        {
+          "path": "figures/SIM_E04_A/thesis_png/figure_07.png",
+          "sha256": "d5d7fbde223bbea572aaa4cfca915578b1c2183a8538cc4cfcbb7e80b22ac035"
+        },
+        {
+          "path": "figures/SIM_E04_A/thesis_pdf/figure_07.pdf",
+          "sha256": "6272d804ff11d9b60a25a4297f2c033cad6fd8b764118eff3de53ea3c791d79c"
+        }
+      ]
+    },
+    {
+      "figure_id": "SIM-E04-A-F08",
+      "title": "软件安全边界独立试验",
+      "caption": "所有输入为软件测试构造，未用于增加物理试次数。",
+      "scopes": [
+        {
+          "trial_id": "missing_observation",
+          "source_group_id": "software_safety_fixture",
+          "condition": "software_safety_test",
+          "estimators": [
+            "R0_quality"
+          ],
+          "source_time_range_s": [
+            0.2,
+            0.2
+          ],
+          "replay_path": "results/SIM_E04_A/software_safety_tests.json"
+        },
+        {
+          "trial_id": "empty_contact",
+          "source_group_id": "software_safety_fixture",
+          "condition": "software_safety_test",
+          "estimators": [
+            "R0_quality"
+          ],
+          "source_time_range_s": [
+            0.2,
+            0.2
+          ],
+          "replay_path": "results/SIM_E04_A/software_safety_tests.json"
+        },
+        {
+          "trial_id": "expired_observation",
+          "source_group_id": "software_safety_fixture",
+          "condition": "software_safety_test",
+          "estimators": [
+            "R0_quality"
+          ],
+          "source_time_range_s": [
+            0.2,
+            0.2
+          ],
+          "replay_path": "results/SIM_E04_A/software_safety_tests.json"
+        },
+        {
+          "trial_id": "age_limit_inclusive",
+          "source_group_id": "software_safety_fixture",
+          "condition": "software_safety_test",
+          "estimators": [
+            "R0_quality"
+          ],
+          "source_time_range_s": [
+            0.2,
+            0.2
+          ],
+          "replay_path": "results/SIM_E04_A/software_safety_tests.json"
+        },
+        {
+          "trial_id": "nonfinite_score",
+          "source_group_id": "software_safety_fixture",
+          "condition": "software_safety_test",
+          "estimators": [
+            "M0_prototype"
+          ],
+          "source_time_range_s": [
+            0.2,
+            0.2
+          ],
+          "replay_path": "results/SIM_E04_A/software_safety_tests.json"
+        },
+        {
+          "trial_id": "incorrect_score_mass",
+          "source_group_id": "software_safety_fixture",
+          "condition": "software_safety_test",
+          "estimators": [
+            "M1_prototype"
+          ],
+          "source_time_range_s": [
+            0.2,
+            0.2
+          ],
+          "replay_path": "results/SIM_E04_A/software_safety_tests.json"
+        },
+        {
+          "trial_id": "malformed_score_shape",
+          "source_group_id": "software_safety_fixture",
+          "condition": "software_safety_test",
+          "estimators": [
+            "M0_prototype"
+          ],
+          "source_time_range_s": [
+            0.2,
+            0.2
+          ],
+          "replay_path": "results/SIM_E04_A/software_safety_tests.json"
+        },
+        {
+          "trial_id": "unexpected_calibration_flag",
+          "source_group_id": "software_safety_fixture",
+          "condition": "software_safety_test",
+          "estimators": [
+            "M0_prototype"
+          ],
+          "source_time_range_s": [
+            0.2,
+            0.2
+          ],
+          "replay_path": "results/SIM_E04_A/software_safety_tests.json"
+        },
+        {
+          "trial_id": "time_rollback",
+          "source_group_id": "software_safety_fixture",
+          "condition": "software_safety_test",
+          "estimators": [
+            "R0_quality"
+          ],
+          "source_time_range_s": [
+            0.19,
+            0.2
+          ],
+          "replay_path": "results/SIM_E04_A/software_safety_tests.json"
+        },
+        {
+          "trial_id": "duplicate_time",
+          "source_group_id": "software_safety_fixture",
+          "condition": "software_safety_test",
+          "estimators": [
+            "R0_quality"
+          ],
+          "source_time_range_s": [
+            0.2,
+            0.2
+          ],
+          "replay_path": "results/SIM_E04_A/software_safety_tests.json"
+        },
+        {
+          "trial_id": "incorrect_input_dimension",
+          "source_group_id": "software_safety_fixture",
+          "condition": "software_safety_test",
+          "estimators": [
+            "R0_quality"
+          ],
+          "source_time_range_s": [
+            0.2,
+            0.2
+          ],
+          "replay_path": "results/SIM_E04_A/software_safety_tests.json"
+        },
+        {
+          "trial_id": "illegal_estimated_class",
+          "source_group_id": "software_safety_fixture",
+          "condition": "software_safety_test",
+          "estimators": [
+            "R0_quality"
+          ],
+          "source_time_range_s": [
+            0.2,
+            0.2
+          ],
+          "replay_path": "results/SIM_E04_A/software_safety_tests.json"
+        },
+        {
+          "trial_id": "contact_rejects_truth_injection",
+          "source_group_id": "software_safety_fixture",
+          "condition": "software_safety_test",
+          "estimators": [
+            "R0_quality"
+          ],
+          "source_time_range_s": [
+            0.2,
+            0.2
+          ],
+          "replay_path": "results/SIM_E04_A/software_safety_tests.json"
+        },
+        {
+          "trial_id": "contact_rejects_raw_fallback",
+          "source_group_id": "software_safety_fixture",
+          "condition": "software_safety_test",
+          "estimators": [
+            "R0_quality"
+          ],
+          "source_time_range_s": [
+            0.2,
+            0.2
+          ],
+          "replay_path": "results/SIM_E04_A/software_safety_tests.json"
+        },
+        {
+          "trial_id": "future_tactile_delivery",
+          "source_group_id": "software_safety_fixture",
+          "condition": "software_safety_test",
+          "estimators": [
+            "R0_quality"
+          ],
+          "source_time_range_s": [
+            0.2,
+            0.2
+          ],
+          "replay_path": "results/SIM_E04_A/software_safety_tests.json"
+        },
+        {
+          "trial_id": "future_visual_delivery",
+          "source_group_id": "software_safety_fixture",
+          "condition": "software_safety_test",
+          "estimators": [
+            "R0_quality"
+          ],
+          "source_time_range_s": [
+            0.2,
+            0.2
+          ],
+          "replay_path": "results/SIM_E04_A/software_safety_tests.json"
+        },
+        {
+          "trial_id": "future_robot_delivery",
+          "source_group_id": "software_safety_fixture",
+          "condition": "software_safety_test",
+          "estimators": [
+            "R0_quality"
+          ],
+          "source_time_range_s": [
+            0.2,
+            0.2
+          ],
+          "replay_path": "results/SIM_E04_A/software_safety_tests.json"
+        },
+        {
+          "trial_id": "future_collision_receipt",
+          "source_group_id": "software_safety_fixture",
+          "condition": "software_safety_test",
+          "estimators": [
+            "R0_quality"
+          ],
+          "source_time_range_s": [
+            0.2,
+            0.2
+          ],
+          "replay_path": "results/SIM_E04_A/software_safety_tests.json"
+        },
+        {
+          "trial_id": "reported_age_inconsistent",
+          "source_group_id": "software_safety_fixture",
+          "condition": "software_safety_test",
+          "estimators": [
+            "R0_quality"
+          ],
+          "source_time_range_s": [
+            0.2,
+            0.2
+          ],
+          "replay_path": "results/SIM_E04_A/software_safety_tests.json"
+        },
+        {
+          "trial_id": "unspecified_mode",
+          "source_group_id": "software_safety_fixture",
+          "condition": "software_safety_test",
+          "estimators": [
+            "R0_quality"
+          ],
+          "source_time_range_s": [
+            0.2,
+            0.2
+          ],
+          "replay_path": "results/SIM_E04_A/software_safety_tests.json"
+        },
+        {
+          "trial_id": "mode_forbids_closing",
+          "source_group_id": "software_safety_fixture",
+          "condition": "software_safety_test",
+          "estimators": [
+            "R0_quality"
+          ],
+          "source_time_range_s": [
+            0.2,
+            0.21
+          ],
+          "replay_path": "results/SIM_E04_A/software_safety_tests.json"
+        },
+        {
+          "trial_id": "jaw_mechanical_limit",
+          "source_group_id": "software_safety_fixture",
+          "condition": "software_safety_test",
+          "estimators": [
+            "R0_quality"
+          ],
+          "source_time_range_s": [
+            0.2,
+            0.21
+          ],
+          "replay_path": "results/SIM_E04_A/software_safety_tests.json"
+        },
+        {
+          "trial_id": "jaw_opening_out_of_model_range",
+          "source_group_id": "software_safety_fixture",
+          "condition": "software_safety_test",
+          "estimators": [
+            "R0_quality"
+          ],
+          "source_time_range_s": [
+            0.2,
+            0.21
+          ],
+          "replay_path": "results/SIM_E04_A/software_safety_tests.json"
+        },
+        {
+          "trial_id": "already_closing",
+          "source_group_id": "software_safety_fixture",
+          "condition": "software_safety_test",
+          "estimators": [
+            "R0_quality"
+          ],
+          "source_time_range_s": [
+            0.2,
+            0.21
+          ],
+          "replay_path": "results/SIM_E04_A/software_safety_tests.json"
+        },
+        {
+          "trial_id": "two_independent_unilateral_allows_symbolic_close",
+          "source_group_id": "software_safety_fixture",
+          "condition": "software_safety_test",
+          "estimators": [
+            "R0_quality"
+          ],
+          "source_time_range_s": [
+            0.2,
+            0.21
+          ],
+          "replay_path": "results/SIM_E04_A/software_safety_tests.json"
+        },
+        {
+          "trial_id": "one_packet_repeated_is_not_two_unilateral_samples",
+          "source_group_id": "software_safety_fixture",
+          "condition": "software_safety_test",
+          "estimators": [
+            "R0_quality"
+          ],
+          "source_time_range_s": [
+            0.2,
+            0.21
+          ],
+          "replay_path": "results/SIM_E04_A/software_safety_tests.json"
+        },
+        {
+          "trial_id": "bilateral_stops_first",
+          "source_group_id": "software_safety_fixture",
+          "condition": "software_safety_test",
+          "estimators": [
+            "R0_quality"
+          ],
+          "source_time_range_s": [
+            0.2,
+            0.2
+          ],
+          "replay_path": "results/SIM_E04_A/software_safety_tests.json"
+        },
+        {
+          "trial_id": "bilateral_after_two_fresh_packets_allows_symbolic_hold",
+          "source_group_id": "software_safety_fixture",
+          "condition": "software_safety_test",
+          "estimators": [
+            "R0_quality"
+          ],
+          "source_time_range_s": [
+            0.2,
+            0.21
+          ],
+          "replay_path": "results/SIM_E04_A/software_safety_tests.json"
+        },
+        {
+          "trial_id": "bilateral_hold_refuses_active_closing",
+          "source_group_id": "software_safety_fixture",
+          "condition": "software_safety_test",
+          "estimators": [
+            "R0_quality"
+          ],
+          "source_time_range_s": [
+            0.2,
+            0.21
+          ],
+          "replay_path": "results/SIM_E04_A/software_safety_tests.json"
+        },
+        {
+          "trial_id": "bilateral_signal_interruption",
+          "source_group_id": "software_safety_fixture",
+          "condition": "software_safety_test",
+          "estimators": [
+            "R0_quality"
+          ],
+          "source_time_range_s": [
+            0.2,
+            0.21
+          ],
+          "replay_path": "results/SIM_E04_A/software_safety_tests.json"
+        },
+        {
+          "trial_id": "bilateral_then_missing_then_no_contact_keeps_loss_memory",
+          "source_group_id": "software_safety_fixture",
+          "condition": "software_safety_test",
+          "estimators": [
+            "R0_quality"
+          ],
+          "source_time_range_s": [
+            0.2,
+            0.22
+          ],
+          "replay_path": "results/SIM_E04_A/software_safety_tests.json"
+        },
+        {
+          "trial_id": "vision_unavailable_no_pregrasp_basis",
+          "source_group_id": "software_safety_fixture",
+          "condition": "software_safety_test",
+          "estimators": [
+            "R0_quality"
+          ],
+          "source_time_range_s": [
+            0.2,
+            0.2
+          ],
+          "replay_path": "results/SIM_E04_A/software_safety_tests.json"
+        },
+        {
+          "trial_id": "vision_pose_quality_missing_with_recent_detection",
+          "source_group_id": "software_safety_fixture",
+          "condition": "software_safety_test",
+          "estimators": [
+            "R0_quality"
+          ],
+          "source_time_range_s": [
+            0.2,
+            0.2
+          ],
+          "replay_path": "results/SIM_E04_A/software_safety_tests.json"
+        },
+        {
+          "trial_id": "expired_visual_localization",
+          "source_group_id": "software_safety_fixture",
+          "condition": "software_safety_test",
+          "estimators": [
+            "R0_quality"
+          ],
+          "source_time_range_s": [
+            0.3,
+            0.3
+          ],
+          "replay_path": "results/SIM_E04_A/software_safety_tests.json"
+        },
+        {
+          "trial_id": "good_vision_without_path_certificate",
+          "source_group_id": "software_safety_fixture",
+          "condition": "software_safety_test",
+          "estimators": [
+            "R0_quality"
+          ],
+          "source_time_range_s": [
+            0.2,
+            0.2
+          ],
+          "replay_path": "results/SIM_E04_A/software_safety_tests.json"
+        },
+        {
+          "trial_id": "failed_kinematics_certificate",
+          "source_group_id": "software_safety_fixture",
+          "condition": "software_safety_test",
+          "estimators": [
+            "R0_quality"
+          ],
+          "source_time_range_s": [
+            0.2,
+            0.2
+          ],
+          "replay_path": "results/SIM_E04_A/software_safety_tests.json"
+        },
+        {
+          "trial_id": "failed_collision_certificate",
+          "source_group_id": "software_safety_fixture",
+          "condition": "software_safety_test",
+          "estimators": [
+            "R0_quality"
+          ],
+          "source_time_range_s": [
+            0.2,
+            0.2
+          ],
+          "replay_path": "results/SIM_E04_A/software_safety_tests.json"
+        },
+        {
+          "trial_id": "certificate_is_action_scoped",
+          "source_group_id": "software_safety_fixture",
+          "condition": "software_safety_test",
+          "estimators": [
+            "R0_quality"
+          ],
+          "source_time_range_s": [
+            0.2,
+            0.2
+          ],
+          "replay_path": "results/SIM_E04_A/software_safety_tests.json"
+        },
+        {
+          "trial_id": "certificate_expired",
+          "source_group_id": "software_safety_fixture",
+          "condition": "software_safety_test",
+          "estimators": [
+            "R0_quality"
+          ],
+          "source_time_range_s": [
+            0.2,
+            0.2
+          ],
+          "replay_path": "results/SIM_E04_A/software_safety_tests.json"
+        },
+        {
+          "trial_id": "all_positive_approach_gates",
+          "source_group_id": "software_safety_fixture",
+          "condition": "software_safety_test",
+          "estimators": [
+            "R0_quality"
+          ],
+          "source_time_range_s": [
+            0.2,
+            0.2
+          ],
+          "replay_path": "results/SIM_E04_A/software_safety_tests.json"
+        },
+        {
+          "trial_id": "uncalibrated_finite_scores_are_not_thresholded",
+          "source_group_id": "software_safety_fixture",
+          "condition": "software_safety_test",
+          "estimators": [
+            "M0_prototype"
+          ],
+          "source_time_range_s": [
+            0.2,
+            0.2
+          ],
+          "replay_path": "results/SIM_E04_A/software_safety_tests.json"
+        },
+        {
+          "trial_id": "contact_lost_stops",
+          "source_group_id": "software_safety_fixture",
+          "condition": "software_safety_test",
+          "estimators": [
+            "R0_quality"
+          ],
+          "source_time_range_s": [
+            0.2,
+            0.21
+          ],
+          "replay_path": "results/SIM_E04_A/software_safety_tests.json"
+        },
+        {
+          "trial_id": "loss_latches_review_with_current_pose",
+          "source_group_id": "software_safety_fixture",
+          "condition": "software_safety_test",
+          "estimators": [
+            "R0_quality"
+          ],
+          "source_time_range_s": [
+            0.2,
+            0.22
+          ],
+          "replay_path": "results/SIM_E04_A/software_safety_tests.json"
+        },
+        {
+          "trial_id": "loss_latches_reobservation_without_pose",
+          "source_group_id": "software_safety_fixture",
+          "condition": "software_safety_test",
+          "estimators": [
+            "R0_quality"
+          ],
+          "source_time_range_s": [
+            0.2,
+            0.22
+          ],
+          "replay_path": "results/SIM_E04_A/software_safety_tests.json"
+        },
+        {
+          "trial_id": "unilateral_recontact_cannot_reclose",
+          "source_group_id": "software_safety_fixture",
+          "condition": "software_safety_test",
+          "estimators": [
+            "R0_quality"
+          ],
+          "source_time_range_s": [
+            0.2,
+            0.23
+          ],
+          "replay_path": "results/SIM_E04_A/software_safety_tests.json"
+        },
+        {
+          "trial_id": "incomplete_bilateral_reacquisition_keeps_latch",
+          "source_group_id": "software_safety_fixture",
+          "condition": "software_safety_test",
+          "estimators": [
+            "R0_quality"
+          ],
+          "source_time_range_s": [
+            0.2,
+            0.23
+          ],
+          "replay_path": "results/SIM_E04_A/software_safety_tests.json"
+        },
+        {
+          "trial_id": "subsequent_bilateral_recontact_stops_and_can_hold",
+          "source_group_id": "software_safety_fixture",
+          "condition": "software_safety_test",
+          "estimators": [
+            "R0_quality"
+          ],
+          "source_time_range_s": [
+            0.2,
+            0.24
+          ],
+          "replay_path": "results/SIM_E04_A/software_safety_tests.json"
+        },
+        {
+          "trial_id": "cross_trial_context_needs_reset",
+          "source_group_id": "software_safety_fixture",
+          "condition": "software_safety_test",
+          "estimators": [
+            "R0_quality"
+          ],
+          "source_time_range_s": [
+            0.2,
+            0.22
+          ],
+          "replay_path": "results/SIM_E04_A/software_safety_tests.json"
+        },
+        {
+          "trial_id": "fresh_sequence_reset_does_not_inherit_loss",
+          "source_group_id": "software_safety_fixture",
+          "condition": "software_safety_test",
+          "estimators": [
+            "R0_quality"
+          ],
+          "source_time_range_s": [
+            0.2,
+            0.22
+          ],
+          "replay_path": "results/SIM_E04_A/software_safety_tests.json"
+        },
+        {
+          "trial_id": "policy_prefix_consistency",
+          "source_group_id": "software_safety_fixture",
+          "condition": "software_safety_test",
+          "estimators": [
+            "R0_quality"
+          ],
+          "source_time_range_s": [
+            0.2,
+            0.25
+          ],
+          "replay_path": "results/SIM_E04_A/software_safety_tests.json"
+        }
+      ],
+      "sources": [
+        {
+          "path": "audit/design_freeze.json",
+          "sha256": "58e270ed739c1689b10f80201356a7d1ef0e51504a6401f31073248ff9ad82bb",
+          "roles": [
+            "冻结回执"
+          ]
+        },
+        {
+          "path": "configs/control_decision_protocol.json",
+          "sha256": "70cd93ac8fda64a61c71b46309be6d05d985b5c58f7470854a20b85f5f87e447",
+          "roles": [
+            "冻结控制协议"
+          ]
+        },
+        {
+          "path": "configs/posthoc_audit_protocol.json",
+          "sha256": "1cfad05bd698fc53f5240770a7ed112b88f7b11701832c21457a4af0aadb122d",
+          "roles": [
+            "冻结离线风险评价口径"
+          ]
+        },
+        {
+          "path": "results/SIM_E04_A/software_safety_tests.json",
+          "sha256": "bad0fc610978d80b982f7ad106cde7353fcf1bb515c4e69ddfb337f6a4852f94",
+          "roles": [
+            "明确标注的人为软件边界测试"
+          ]
+        },
+        {
+          "path": "scripts/figures_e04a.py",
+          "sha256": "c73f8be76f33e1cf95711b296d765d8bc07f6f148b35441542cbd1c19cc42edd",
+          "roles": [
+            "图表脚本"
+          ]
+        }
+      ],
+      "numerical": {
+        "path": "figures/SIM_E04_A/numerical_sources/figure_08.json",
+        "sha256": "92ea90577aa6fa30a00e992fed728b1e74efa2d783c440c206cad13ff4857cb5"
+      },
+      "outputs": [
+        {
+          "path": "figures/SIM_E04_A/thesis_png/figure_08.png",
+          "sha256": "c49bdb64f8192c26c2dfe3e2db89f75b4c3d6e1a6c4379e6d5c612bc6c679c3b"
+        },
+        {
+          "path": "figures/SIM_E04_A/thesis_pdf/figure_08.pdf",
+          "sha256": "c1e9923f0b5adeb7127fd97bc89306104cb39db8d76b4e9244c4d36aea91839d"
+        }
+      ]
+    }
+  ]
+}

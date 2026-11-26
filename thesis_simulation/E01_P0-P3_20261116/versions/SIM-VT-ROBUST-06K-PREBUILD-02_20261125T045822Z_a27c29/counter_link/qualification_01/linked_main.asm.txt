@@ -1,0 +1,36 @@
+
+/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29/counter_link/qualification_01/no_plant_link_fixture:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .plt.sec:
+
+Disassembly of section .text:
+
+00000000004014e8 <main>:
+  4014e8:	f3 0f 1e fa          	endbr64 
+  4014ec:	55                   	push   %rbp
+  4014ed:	48 89 e5             	mov    %rsp,%rbp
+  4014f0:	48 83 ec 10          	sub    $0x10,%rsp
+  4014f4:	89 7d fc             	mov    %edi,-0x4(%rbp)
+  4014f7:	48 89 75 f0          	mov    %rsi,-0x10(%rbp)
+  4014fb:	83 7d fc 02          	cmpl   $0x2,-0x4(%rbp)
+  4014ff:	74 07                	je     401508 <main+0x20>
+  401501:	b8 02 00 00 00       	mov    $0x2,%eax
+  401506:	eb 24                	jmp    40152c <main+0x44>
+  401508:	48 8b 45 f0          	mov    -0x10(%rbp),%rax
+  40150c:	48 8b 40 08          	mov    0x8(%rax),%rax
+  401510:	48 89 05 49 2b 00 00 	mov    %rax,0x2b49(%rip)        # 404060 <scenario>
+  401517:	e8 de 01 00 00       	callq  4016fa <k06_verified_parent_build_grant_and_live_counter>
+  40151c:	85 c0                	test   %eax,%eax
+  40151e:	75 07                	jne    401527 <main+0x3f>
+  401520:	b8 4d 00 00 00       	mov    $0x4d,%eax
+  401525:	eb 05                	jmp    40152c <main+0x44>
+  401527:	e8 14 fe ff ff       	callq  401340 <fixture_compile>
+  40152c:	c9                   	leaveq 
+  40152d:	c3                   	retq   
+
+Disassembly of section .fini:

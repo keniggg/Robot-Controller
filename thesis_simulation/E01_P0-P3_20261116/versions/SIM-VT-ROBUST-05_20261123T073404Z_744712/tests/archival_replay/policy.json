@@ -1,0 +1,22 @@
+{
+  "path_sha256": "cd6873963546a6f20a8bc1ab1658e129e1de216ec6e506404a0891d24428c1fe",
+  "reference_count": 37617,
+  "scenario": "ARCHIVED_NON_METHOD_B_INPUTS",
+  "step_ns": 2000000,
+  "arm_abs_rad": null,
+  "finger_abs_m": null,
+  "common_abs_m": null,
+  "differential_abs_m": null,
+  "clearance_budget_m": null,
+  "vision_age_ns": 200000000,
+  "tactile_age_ns": 40000000,
+  "feedback_age_ns": null,
+  "clearance_age_ns": null,
+  "ack_wall_ns": null,
+  "freeze_wall_ns": null,
+  "settle_wall_ns": null,
+  "velocity_band": null,
+  "stop_dwell_sim_ns": null,
+  "max_drift": null,
+  "max_closing_m": null
+}

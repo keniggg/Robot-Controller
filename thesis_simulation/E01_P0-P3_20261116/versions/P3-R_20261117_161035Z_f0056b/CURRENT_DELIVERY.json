@@ -1,0 +1,7 @@
+{
+  "manifest_directory": "manifests/P3R_delivery_v1",
+  "experiment_manifest_sha256": "e55de9dbe0c5269beb1d653fd077b8612fcc51ff27facb953b56bef3c28e0572",
+  "figure_manifest_sha256": "c9b56556bd4c68d272366f8b3763565ec82caf48ff2a7cb586bc24b72ad6ccec",
+  "data_lineage_sha256": "c49bdf9f8d6faf6d1d624be3edddd3f412a5207180922b0cc6a86a3a3f428978",
+  "all_paths_in_manifest_relative_to": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b"
+}

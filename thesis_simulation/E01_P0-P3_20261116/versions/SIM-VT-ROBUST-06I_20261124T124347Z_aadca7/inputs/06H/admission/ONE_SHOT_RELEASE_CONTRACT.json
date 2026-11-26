@@ -1,0 +1,41 @@
+{
+  "schema": "SIM-VT-ROBUST-06H/first-edge-application/v1",
+  "purpose": "independent review only",
+  "scope": "isolated single-axis bench from frozen local-domain initial state",
+  "reference_index": 0,
+  "proposed_steps": 1,
+  "dt_seconds": 0.002,
+  "reference": [
+    -1.8258121106653962,
+    0.34373035099279525,
+    -0.10683752146212977,
+    -0.010746258104686001,
+    -0.3693631357105486,
+    -0.00611540748881013,
+    -0.02499,
+    0.02499
+  ],
+  "reference_units": [
+    "rad",
+    "rad",
+    "rad",
+    "rad",
+    "rad",
+    "rad",
+    "m",
+    "m"
+  ],
+  "source_of_reference": "inputs/freeze.json#reference",
+  "state": "inputs/initial.bin",
+  "version_authorization_budget": 0,
+  "authority_ticket_issued": false,
+  "production_trial_bound": false,
+  "second_step": "requires separate decision",
+  "physical_follow_up": "none",
+  "successor_norm_upper": 0.03113479698499538,
+  "terminal_radius": 0.03125,
+  "geometry_pairs": 85,
+  "stop_protocol": "on return latch STOP/HOLD, audit and exit",
+  "uncertain_outcome": "PERMANENTLY_CLOSED",
+  "formal_M0_M6": "HOLD"
+}

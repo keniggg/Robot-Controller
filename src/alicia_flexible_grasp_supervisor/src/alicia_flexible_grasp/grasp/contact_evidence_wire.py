@@ -6,6 +6,7 @@ Small legacy JSON is returned byte-for-byte; only large schema3 JSON is packed.
 """
 import base64
 import binascii
+import bz2
 import hashlib
 import json
 import math
@@ -18,6 +19,7 @@ DECODED_MAX_BYTES = 4*1024*1024
 _WIRE_FIELDS = frozenset(('wire_schema_version', 'encoding', 'raw_json_sha256',
                           'raw_json_bytes', 'payload_base64'))
 _ENCODING = 'zlib+base64'
+_FALLBACK_ENCODING = 'bz2+base64'
 
 
 def _unique_object(pairs):
@@ -98,6 +100,16 @@ def encode_contact_evidence_wire(canonical_json):
         payload_base64=base64.b64encode(compressed).decode('ascii'))
     encoded = _canonical(envelope)
     if len(encoded) > WIRE_MAX_CHARS:
+        # Preserve every already-admitted v1 wire identity. Larger complete
+        # proofs use a second lossless codec, within the SAME wire/raw bounds;
+        # no geometry field, numeric precision or measured sample is removed.
+        # BZip2's largest block is fixed at 900 KiB, independent of the input
+        # expansion ratio. Its decoder also limits the materialized output.
+        envelope.update(wire_schema_version=2, encoding=_FALLBACK_ENCODING,
+            payload_base64=base64.b64encode(
+                bz2.compress(raw, compresslevel=9)).decode('ascii'))
+        encoded = _canonical(envelope)
+    if len(encoded) > WIRE_MAX_CHARS:
         raise ValueError('compressed contact evidence wire payload is oversized')
     return encoded
 
@@ -121,7 +133,9 @@ def decode_contact_evidence_wire(encoded):
         return encoded
     if set(parsed) != _WIRE_FIELDS:
         raise ValueError('contact evidence wire envelope fields differ')
-    if type(parsed['wire_schema_version']) is not int or parsed['wire_schema_version'] != 1 or parsed['encoding'] != _ENCODING:
+    if (type(parsed['wire_schema_version']) is not int or
+            (parsed['wire_schema_version'], parsed['encoding']) not in
+            ((1, _ENCODING), (2, _FALLBACK_ENCODING))):
         raise ValueError('unsupported contact evidence wire envelope')
     expected_size = parsed['raw_json_bytes']
     digest = parsed['raw_json_sha256']
@@ -138,17 +152,20 @@ def decode_contact_evidence_wire(encoded):
         raise ValueError('contact evidence wire base64 payload is invalid') from exc
     if not compressed or base64.b64encode(compressed).decode('ascii') != payload:
         raise ValueError('contact evidence wire base64 payload is not canonical')
+    codec = 'zlib' if parsed['wire_schema_version'] == 1 else 'bz2'
     try:
-        stream = zlib.decompressobj(zlib.MAX_WBITS)
+        stream = (zlib.decompressobj(zlib.MAX_WBITS) if codec == 'zlib'
+                  else bz2.BZ2Decompressor())
         # No unbounded decompress or flush: at most expected_size+1 bytes can
         # be materialized, independent of the compressed expansion ratio.
         raw = stream.decompress(compressed, expected_size+1)
-    except zlib.error as exc:
-        raise ValueError('contact evidence wire zlib payload is invalid') from exc
+    except (zlib.error, OSError, EOFError) as exc:
+        raise ValueError('contact evidence wire %s payload is invalid' % codec) from exc
     if len(raw) != expected_size:
         raise ValueError('contact evidence wire decoded size differs')
-    if not stream.eof or stream.unconsumed_tail or stream.unused_data:
-        raise ValueError('contact evidence wire zlib stream is incomplete or has trailing data')
+    if (not stream.eof or stream.unused_data or
+            (codec == 'zlib' and stream.unconsumed_tail)):
+        raise ValueError('contact evidence wire %s stream is incomplete or has trailing data' % codec)
     if hashlib.sha256(raw).hexdigest() != digest:
         raise ValueError('contact evidence wire raw JSON digest differs')
     try:

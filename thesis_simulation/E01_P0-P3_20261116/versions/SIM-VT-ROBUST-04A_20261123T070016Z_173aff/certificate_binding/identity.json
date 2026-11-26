@@ -1,0 +1,584 @@
+{
+  "status": "PASS",
+  "passed": true,
+  "P0": "PASS",
+  "P0_pass": true,
+  "scope": "read-only input identity and archived binding, no execution authorization",
+  "hash_comparisons": 201,
+  "unique_paths": 149,
+  "geometry_comparisons": 94,
+  "certificate_source_count": 58,
+  "manifest_sha256": {
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-03_20261123T054621Z_30d457/SHA256SUMS": "b070419ffb40c69c6e8cb1a532f1977f540a5c1aeb83dc0116c9a28d20a3a963",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-03A_20261123T061459Z_9b7d04/SHA256SUMS": "0a433be79c92897421c992faa6c4fda347085645c3119beaf5929fbdf1175902",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-02_20261123T031125Z_069836/SHA256SUMS": "fa39580e4772432b14d86cd5436f8d657322e246b1788e1d0faf12930a8d5683",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/SHA256SUMS": "82a668ed4b97e24facc4b3eaed4e34a81811c3da09545f828f5f898f77398c2d"
+  },
+  "library": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/libmujoco.so.3.2.3",
+    "hash": "78f5455cbcbc2b4c1452f09a096aaa1d79893d63bbeb0bad93f610ddde19d264",
+    "type": "ROBUST03 local ABI or source"
+  },
+  "version": "3.2.3",
+  "official_commit": "476599f8b6175ef5a3040c47ebb3cd99a83c5365",
+  "archived_official_git_blobs_checked": 11,
+  "official_headers_equal_to_installed": {
+    "include/mujoco/mjdata.h": "23be87e89875567a7be755a3cbe1048dae721ac602998388f27a8e0ff24c7807",
+    "include/mujoco/mjmodel.h": "abc66eaf6e8bef07eea34e2698ac712a2660969d0d2e6ae958df352bd945f19c",
+    "include/mujoco/mujoco.h": "68209bfb34cdc0d49e3f74b9316d4ac832b77beed5dc49534b4f5f92ab2850ba"
+  },
+  "model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+  "geometry_contracts": {
+    "active_mjcf_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+    "active_urdf_sha256": "9fd279d45fffdebc7314fa76a311290c0a7ffe29ff1abce3f020684389fa34ec",
+    "active_srdf_sha256": "ac14d9a4de083d30444b3c8e762bc166a61382ec334ac455a93ac792ae6a42c2",
+    "original_FIXTURE02_contract_sha256": "fdbcce44300b443f5b23293dc5218bf2914850c80388d558842f826b4752c9eb",
+    "original_FIXTURE02_scene_sha256": "71ba37dce03b4dc57d86ef98e5728574159c7225a005e98a7ec3efabecd7636d",
+    "actual_OBSPOSE03_settling_contract_sha256": "042fcfa5c8eadfe22c6c66976bc7d2aa405b5d3b244691fa566fb62f014a60be",
+    "actual_OBSPOSE03_initial_scene_sha256": "a40aa2c2efc14e66d86fe6f07644b647c66c60afca33c23595d27895075f45a8",
+    "actual_OBSPOSE03_contract_expired": true,
+    "actual_OBSPOSE03_current_motion_authority": false,
+    "settled_scene_source_sha256": "e7793bc1944ade79ccf794d042c3d4a45ca386ce7d719cebb5747a10f98898cf"
+  },
+  "model_semantics": {
+    "original_A_source1562_r1583": {
+      "static_run_id": "mujoco-52e0885f9ada4c02bc3637370d7edf99",
+      "static_xml_sha256": "cc2cf099ce36a5e02f6e8d43939f3cb8a1d61c92cf8c9cfba7a7007994ea0c3f",
+      "source1562_manifest_sha256": "2c06041f60ee3929c339273933b8458f94bd08c136b1bda12d815ffa1628fbaa",
+      "r1583_run_id": "mujoco-3479c627d310495e97573cf4e10a5e9b",
+      "r1583_xml_sha256": "2f7b9f6f3d5226adaa7f3b6eb83c9042592a870ecafd141da13bc647f7a808ea",
+      "capture": "user-confirmed A CAD, static optical/kinematic inspection only"
+    },
+    "active_frozen_MJCF": {
+      "sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57"
+    },
+    "carton_source_chain": {
+      "carton_parent": "e2821dfa90f275170b9acef6eb8cd2cf41e436f9d12b4a1df5171b83af205dc0",
+      "bound_model_original": "2f7b9f6f3d5226adaa7f3b6eb83c9042592a870ecafd141da13bc647f7a808ea"
+    },
+    "active_mesh_Grasp_base": {
+      "mjcf_mesh_name": "Grasp_base",
+      "active_filename": "Grasp_base_measured_camera.STL",
+      "mujoco_collision_geoms": 1,
+      "urdf_roles": {
+        "visual": [
+          "Grasp_base.STL"
+        ],
+        "collision": [
+          "Grasp_base_measured_camera.STL"
+        ]
+      },
+      "mesh_sha256": "07e4d4e1438f859511e38f6978e03347dda50ef204312dd1e5cfb4220f8036e7"
+    },
+    "active_mesh_Link7": {
+      "mjcf_mesh_name": "Link7",
+      "active_filename": "Link7.STL",
+      "mujoco_collision_geoms": 1,
+      "urdf_roles": {
+        "visual": [
+          "Link7.STL"
+        ],
+        "collision": [
+          "Link7.STL"
+        ]
+      },
+      "mesh_sha256": "ff006151147d25c431d868fc6a0f46b96275690d30526d13c741ffe51ac6fcea"
+    },
+    "active_mesh_Link8": {
+      "mjcf_mesh_name": "Link8",
+      "active_filename": "Link8.STL",
+      "mujoco_collision_geoms": 1,
+      "urdf_roles": {
+        "visual": [
+          "Link8.STL"
+        ],
+        "collision": [
+          "Link8.STL"
+        ]
+      },
+      "mesh_sha256": "fd49b1a4c9ecf39854d0de1ee3645239aae2427cca6ce7a24b195bf041c6098e"
+    },
+    "two_palm_assets": {
+      "total_faces": 17564,
+      "changed_faces": 3804,
+      "unaffected_faces": 13760,
+      "unaffected_triangles_byte_identical": true,
+      "original_sha256": "ac32d9d5aada7ef2d49a76fefa06fc0c5262567488192020260bbce6475cff48",
+      "registered_sha256": "07e4d4e1438f859511e38f6978e03347dda50ef204312dd1e5cfb4220f8036e7"
+    },
+    "carton_geometry_pose_and_render_assets": {
+      "dims_m": [
+        0.0784,
+        0.02571,
+        0.0125
+      ],
+      "nominal_xml_pose": {
+        "name": "diagnostic_target",
+        "pos": "0.31373939961093616 0.00050413658465588141 0.0062500000000000003",
+        "quat": "0.69021369565260737 1.1314792769568503e-17 1.2849629021669956e-17 0.72360559307786576"
+      },
+      "settled_target_qpos": [
+        -0.10774454,
+        -0.35981311,
+        0.00588577111949851,
+        0.39502887597476455,
+        1.796182540388284e-17,
+        4.095025795666686e-17,
+        0.9186687036936189
+      ],
+      "force_geom": {
+        "name": "target_obb",
+        "type": "box",
+        "size": "0.039199999999999999 0.012855 0.0062500000000000003",
+        "rgba": "0 0 0 0",
+        "friction": "0.10000 0.00500 0.00010",
+        "density": "208.33333333333334",
+        "group": "5"
+      },
+      "mass_kg": 0.005249125,
+      "inertia_kg_m2": [
+        3.5748907730520836e-07,
+        2.7570197951041668e-06,
+        2.9778129088677085e-06
+      ],
+      "side_geom": {
+        "name": "carton_side_proxy",
+        "type": "box",
+        "size": "0.039199999999999999 0.012855 0.0061749999999999999",
+        "rgba": ".14 .38 .19 1",
+        "group": "4",
+        "mass": "0",
+        "contype": "0",
+        "conaffinity": "0"
+      },
+      "skin": "carton_top_skin",
+      "physics_param_source": "0d8d3768da66ec639590944e7bb7deb0d145dab432273ab91fb1722bf01dea53",
+      "current_world_objects": [
+        "diagnostic_target",
+        "observed_support",
+        "carton_work_support"
+      ]
+    },
+    "fixture_contract_and_table": {
+      "contract_sha256": "fdbcce44300b443f5b23293dc5218bf2914850c80388d558842f826b4752c9eb",
+      "pre_settle_scene_file_sha256": "71ba37dce03b4dc57d86ef98e5728574159c7225a005e98a7ec3efabecd7636d",
+      "model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+      "objects": {
+        "observed_support": {
+          "role": "permanent base pedestal",
+          "fcl_id": "observed_support",
+          "mj_body": "fixed_base_mount",
+          "geometry": {
+            "id": "observed_support",
+            "type": "box",
+            "size": [
+              0.1550000011920929,
+              0.1550000011920929,
+              0.04
+            ],
+            "transform": [
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              -0.02,
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "simulation_world_fixed": true
+        },
+        "carton_work_support": {
+          "role": "independent finite target worktop",
+          "fcl_id": "carton_work_support",
+          "mj_body": "detected_support",
+          "geometry": {
+            "id": "carton_work_support",
+            "type": "box",
+            "size": [
+              0.32,
+              0.26,
+              0.04
+            ],
+            "transform": [
+              1.0,
+              0.0,
+              0.0,
+              -0.07,
+              0.0,
+              1.0,
+              0.0,
+              -0.32,
+              0.0,
+              0.0,
+              1.0,
+              -0.02,
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "top_z_m": 0.0
+        }
+      },
+      "matching_support_fields": {
+        "observed_support": true,
+        "carton_work_support": true
+      },
+      "settled_world_snapshot_sha256": "e7793bc1944ade79ccf794d042c3d4a45ca386ce7d719cebb5747a10f98898cf"
+    },
+    "URDF_SRDF_original_ACM": {
+      "URDF": "9fd279d45fffdebc7314fa76a311290c0a7ffe29ff1abce3f020684389fa34ec",
+      "SRDF": "ac14d9a4de083d30444b3c8e762bc166a61382ec334ac455a93ac792ae6a42c2",
+      "srdf_explicit_pairs": 29,
+      "effective_pairs": 30,
+      "added_pairs": [
+        [
+          "base_link",
+          "observed_support"
+        ]
+      ],
+      "removed_pairs": [],
+      "native_world_excluded_pairs": [
+        [
+          "base_link",
+          "observed_support"
+        ]
+      ],
+      "mjcf_body_exclusions": [
+        {
+          "name": "A_srdf_base_adjacent",
+          "body1": "world",
+          "body2": "Link1"
+        }
+      ]
+    },
+    "measured_wrist_camera": {
+      "camera": {
+        "name": "unknown_rgbd",
+        "mode": "fixed",
+        "pos": "-0.08144712569175624 0.00811861168770786 0.022852750825838028",
+        "quat": "-0.01278820930846443 0.7141247149430427 -0.6997340264445554 0.015318141071655642",
+        "resolution": "653 489",
+        "sensorsize": "1 1",
+        "focal": "0.6060769985134715 0.8090035842240222",
+        "principal": "0.001537328839849732 0.013975428169734152",
+        "ipd": "0"
+      },
+      "source_registration_sha256": "7f49d9467241b1ec9cd1cf682cc017ee83640648271d74c2d1195124858ae0bd",
+      "calibration_sha256": "637701accca5eb5042075c213c5e00e9b189d3cd7788d916c8c06bf89f7b1a0c",
+      "T_palm_camera_GL": [
+        [
+          0.020275293579598213,
+          -0.9990029411528495,
+          0.03977481663336192,
+          -0.08144712569175624
+        ],
+        [
+          -0.9997865075298132,
+          -0.02041750787674636,
+          -0.0031724964053523874,
+          0.00811861168770786
+        ],
+        [
+          0.003981435871651683,
+          -0.03970200171350889,
+          -0.9992036325135836,
+          0.022852750825838028
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "T_tool_camera_link_yaml": [
+        [
+          -0.03977481663336194,
+          -0.020275293579598223,
+          -0.9990029411528495,
+          -0.08124712569175627
+        ],
+        [
+          0.003172496405352382,
+          0.9997865075298131,
+          -0.020417507876746316,
+          0.008418611687707862
+        ],
+        [
+          0.9992036325135837,
+          -0.00398143587165168,
+          -0.039702001713508905,
+          -0.10832724917416199
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "intrinsics": [
+        395.76829105615616,
+        395.60275626182556,
+        324.99612428131513,
+        250.83398449607193
+      ],
+      "xml_principal_offset": "0.001537328839849732 0.013975428169734152",
+      "hardware_revalidated": false
+    },
+    "actual_single_settle_fixture_scene_and_scope": {
+      "original_contract_sha256": "fdbcce44300b443f5b23293dc5218bf2914850c80388d558842f826b4752c9eb",
+      "original_scene_sha256": "71ba37dce03b4dc57d86ef98e5728574159c7225a005e98a7ec3efabecd7636d",
+      "settling_fixture_binding": {
+        "before": {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/raw/independent_settled/before_fixed_fixture.xml",
+          "sha256": "e2821dfa90f275170b9acef6eb8cd2cf41e436f9d12b4a1df5171b83af205dc0"
+        },
+        "contract": {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/audit/init/independent_fixture_rebind/configs/fixed_fixture_contract.json",
+          "sha256": "042fcfa5c8eadfe22c6c66976bc7d2aa405b5d3b244691fa566fb62f014a60be"
+        },
+        "copies_exact_bound_artifact": true,
+        "native_model": {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/audit/init/independent_fixture_rebind/models/fixture_scene/model.xml",
+          "sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57"
+        },
+        "physical_steps": 0,
+        "scene": {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/audit/init/independent_fixture_rebind/configs/scene.json",
+          "sha256": "a40aa2c2efc14e66d86fe6f07644b647c66c60afca33c23595d27895075f45a8"
+        },
+        "schema": 1,
+        "scope": "synthetic fixed mount and independently collidable finite work support",
+        "worker_model": {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/raw/independent_settled/scene/model.xml",
+          "sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57"
+        }
+      },
+      "settling_contract_sha256": "042fcfa5c8eadfe22c6c66976bc7d2aa405b5d3b244691fa566fb62f014a60be",
+      "settling_scene_sha256": "a40aa2c2efc14e66d86fe6f07644b647c66c60afca33c23595d27895075f45a8",
+      "original_source_group": "SIM-VT-FIXTURE-02_carton_fixed_scene_development_01",
+      "new_source_group": "SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228_physical_source_01",
+      "changed_contract_fields": [
+        "authorization_scope",
+        "expires_utc",
+        "issued_utc",
+        "model",
+        "previous_fixture",
+        "scene",
+        "selected_scene_proof",
+        "source_group_id"
+      ],
+      "changed_scene_fields": [
+        "reference_initial_q",
+        "source_group_id"
+      ],
+      "identical_geometry_fields": [
+        "base_link",
+        "observed_support",
+        "carton_work_support",
+        "allowed_pair",
+        "base_to_worktop_min_xy_gap_m",
+        "encoded_mount_overlap_m",
+        "invariant_policy",
+        "invalid_if"
+      ],
+      "nominal_scene_objects_identical": true,
+      "source_initial_q_change_rad": [
+        0.03490658503988664,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_initial_q_change_deg": [
+        2.0000000000000027,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "settled_target_z_m": 0.00588577111949851,
+      "nominal_target_z_m": 0.00625,
+      "settling_checkpoint_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/raw/independent_settled/physically_settled_initial_state.json",
+      "original_expires_utc": "2026-11-20T00:00:00Z",
+      "source_issued_utc": "2026-11-22T09:32:53.064205+00:00",
+      "source_expires_utc": "2026-11-22T09:42:53.064229+00:00",
+      "source_authorization_scope": "single current guarded fixed-reference settling only; no formal trial or hardware authority",
+      "expired_before_this_audit": true,
+      "carries_current_motion_authority": false,
+      "old_contract_scope": "synthetic_simulation_only",
+      "path_to_previous_contract": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877/evidence/historical_fixture_contract.json",
+      "fcl_readback_whole_scene_from_settled_source_sha256": "e7793bc1944ade79ccf794d042c3d4a45ca386ce7d719cebb5747a10f98898cf"
+    }
+  },
+  "source_group": "SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228_physical_source_01",
+  "source_step": 128,
+  "source_integration_f64le_sha256": "83d826086a913604d19cd64fa38e487248c291d40656c9008d514283846281cb",
+  "method": "B",
+  "trajectory_sha256": "cd6873963546a6f20a8bc1ab1658e129e1de216ec6e506404a0891d24428c1fe",
+  "array_sha256_readback": {
+    "ref": {
+      "shape": [
+        37617,
+        8
+      ],
+      "dtype": "<f8",
+      "raw_c_order_sha256": "27bf8940689a48781f8bd1dff72dccf0a73bd12e2a67b5bd8b6697437eed5948"
+    },
+    "phase": {
+      "shape": [
+        37617
+      ],
+      "dtype": "<U11",
+      "raw_c_order_sha256": "37b5817836928b6f4ed2a2426bee19dd1c8bd608bfcf4eea0706b9b1c27e0aca"
+    },
+    "t_s": {
+      "shape": [
+        37617
+      ],
+      "dtype": "<f8",
+      "raw_c_order_sha256": "36563df4c5d778d55fe99de80e20c2b026f222de03f816df3100b7173335813e"
+    },
+    "v_ref": {
+      "shape": [
+        37617,
+        8
+      ],
+      "dtype": "<f8",
+      "raw_c_order_sha256": "4dfcf04217e636532a777d94dd27f1dd5fe167eb2d19bc0914c9deddf3c64f01"
+    },
+    "a_ref": {
+      "shape": [
+        37617,
+        8
+      ],
+      "dtype": "<f8",
+      "raw_c_order_sha256": "ee45816bc65c59955c7981994fa3af07722a8bd7144c2e7b70969a675e124a59"
+    },
+    "jerk_ref": {
+      "shape": [
+        37617,
+        8
+      ],
+      "dtype": "<f8",
+      "raw_c_order_sha256": "59d231ae993ba6c6c9a1c22f7e57463c342f6ffd9fec23c1086e3baeafa263d0"
+    }
+  },
+  "trajectory_rows": 37617,
+  "duration_s": 75.232,
+  "dt_s": 0.002,
+  "endpoint_records": [
+    {
+      "name": "source_reference",
+      "row": 0,
+      "t_s": 0.0,
+      "q8": [
+        -1.8258121106653962,
+        0.3390097541227267,
+        -0.11351457830353745,
+        -0.010737865515199488,
+        -0.3712233506683252,
+        -0.006135923151542565,
+        -0.025,
+        0.025
+      ]
+    },
+    {
+      "name": "A",
+      "row": 31681,
+      "t_s": 63.362,
+      "q8": [
+        -1.8678489631620538,
+        -0.7184910818629797,
+        1.1629687400341,
+        -0.0039191293003760065,
+        -1.0832037373917442,
+        1.021244328232758,
+        -0.025,
+        0.025
+      ]
+    },
+    {
+      "name": "W",
+      "row": 33764,
+      "t_s": 67.528,
+      "q8": [
+        -1.8809623137890863,
+        -0.5623303320122925,
+        1.1685326538333014,
+        0.04805467966212107,
+        -1.108858972894792,
+        1.0087877649736696,
+        -0.025,
+        0.025
+      ]
+    },
+    {
+      "name": "B",
+      "row": 36950,
+      "t_s": 73.9,
+      "q8": [
+        -1.8748377716001374,
+        -0.6682871643416028,
+        1.1179555910262458,
+        0.18328125005569168,
+        -1.2294125218572143,
+        0.9255590990958695,
+        -0.025,
+        0.025
+      ]
+    },
+    {
+      "name": "last_B",
+      "row": 37616,
+      "t_s": 75.232,
+      "q8": [
+        -1.8748377716001374,
+        -0.6682871643416028,
+        1.1179555910262458,
+        0.18328125005569168,
+        -1.2294125218572143,
+        0.9255590990958695,
+        -0.025,
+        0.025
+      ]
+    }
+  ],
+  "signed_error_box_rad": {
+    "lo": [
+      -1.9435319131844153e-08,
+      -0.01295869586213183,
+      -0.011698929114996759,
+      1.2222916973211873e-06,
+      -0.0018034637687665,
+      -0.0048463585891169725
+    ],
+    "hi": [
+      0.00014973514796179366,
+      -0.003188084299889593,
+      -0.004460832355113797,
+      0.00034418303810716117,
+      0.00206482876964309,
+      -1.3316357714614202e-05
+    ]
+  },
+  "fcl_queries": 0,
+  "physics_steps": 0,
+  "mujoco_calls": 0,
+  "control_writes": 0
+}

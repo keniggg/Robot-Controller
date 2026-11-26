@@ -1,0 +1,106 @@
+--- frozen_source1562
++++ study_fixture_only
+@@ -23,6 +23,9 @@
+ #include <iostream>
+ #include <chrono>
+ #include <memory>
++#include <set>
++#include <ctime>
++#include "fixed_fixture_expected.hpp"
+ 
+ using boost::property_tree::ptree;
+ namespace simulation_validation {
+@@ -43,6 +46,56 @@
+     throw std::runtime_error("invalid transform");return t;}
+ ptree transform_json(const Eigen::Isometry3d& t){double a[16];for(int i=0;i<4;++i)for(int j=0;j<4;++j)a[i*4+j]=t.matrix()(i,j);return numbers(a,16);}
+ 
++// Research-only contract. It never accepts a caller-supplied collision pair.
++bool apply_fixed_fixture(const ptree& input, planning_scene::PlanningScene& scene,
++                         const moveit::core::RobotState& state) {
++  const auto binding=input.get_child_optional("fixed_fixture_contact_contract");
++  if(!binding)return false;
++  using namespace fixed_fixture_research;
++  if(binding->size()!=6 || binding->get<std::string>("kind")!="fixed_fixture_contact_contract" ||
++     binding->get<std::string>("contract_sha256")!=contract_sha256 ||
++     binding->get<std::string>("model_sha256")!=model_sha256 ||
++     binding->get<std::string>("scene_sha256")!=scene_sha256)
++    throw std::runtime_error("FIXTURE_CONTRACT_IDENTITY_MISMATCH");
++  const auto now=std::time(nullptr);
++  const auto request_expiry=binding->get<long long>("expires_unix");
++  if(now<0 || now>=expires_unix || now>=request_expiry)
++    throw std::runtime_error("FIXTURE_CONTRACT_EXPIRED");
++  if(request_expiry!=expires_unix)throw std::runtime_error("FIXTURE_CONTRACT_IDENTITY_MISMATCH");
++  const bool diagnostic=binding->get<bool>("diagnostic_only");
++  if(diagnostic && input.get<std::string>("operation")!="check")
++    throw std::runtime_error("FIXTURE_DIAGNOSTIC_CANNOT_PLAN");
++  if(scene.getPlanningFrame()!="base_link" ||
++     !state.getGlobalLinkTransform("base_link").matrix().isIdentity(0.) ||
++     !state.getCollisionBodyTransform("base_link",0).matrix().isIdentity(0.))
++    throw std::runtime_error("FIXTURE_BASE_TRANSFORM_CHANGED");
++  std::set<std::string> verified;
++  for(const auto& item:input.get_child("objects")){
++    const auto& shape=item.second;
++    const auto id=shape.get<std::string>("id");
++    if(!verified.insert(id).second)throw std::runtime_error("FIXTURE_OBJECT_DUPLICATE");
++    const WorldObject* expected=nullptr;
++    for(const auto& candidate:world)if(id==candidate.id)expected=&candidate;
++    if(!expected){
++      if(!diagnostic || id.find("diagnostic_obstacle_")!=0)
++        throw std::runtime_error("FIXTURE_UNBOUND_OBJECT");
++      continue;  // Extra diagnostic geometry is still fully collidable.
++    }
++    if(shape.get<std::string>("type")!="box")throw std::runtime_error("FIXTURE_SHAPE_CHANGED");
++    const auto size=values(shape.get_child("size"),3);
++    const auto pose=values(shape.get_child("transform"),16);
++    for(int i=0;i<3;++i)if(size[i]!=expected->size[i])throw std::runtime_error("FIXTURE_SIZE_CHANGED");
++    for(int i=0;i<16;++i)if(pose[i]!=expected->transform[i])throw std::runtime_error("FIXTURE_POSE_CHANGED");
++    const auto actual=scene.getWorld()->getObject(id);
++    if(!actual || actual->shapes_.size()!=1 || actual->shapes_.front()->type!=shapes::BOX)
++      throw std::runtime_error("FIXTURE_SCENE_OBJECT_CHANGED");
++  }
++  for(const auto& candidate:world)if(!verified.count(candidate.id))
++    throw std::runtime_error("FIXTURE_REQUIRED_OBJECT_MISSING");
++  scene.getAllowedCollisionMatrixNonConst().setEntry("base_link","observed_support",true);
++  return true;
++}
++
+ class Core {
+   moveit::core::RobotModelPtr model;
+   const moveit::core::JointModelGroup* group;
+@@ -89,6 +142,8 @@
+     if(!std::isfinite(opening)||opening<0||opening>.025)throw std::runtime_error("50mm aperture exceeded");
+     state.setVariablePosition("right_finger",opening);state.update();
+     scene.setCurrentState(state);
++    const bool fixed_fixture=apply_fixed_fixture(input,scene,state);
++    out.put("fixed_fixture_pair_applied",fixed_fixture);
+     size_t checks=0;auto valid=[&](const moveit::core::RobotState& s){++checks;
+       collision_detection::CollisionRequest req;collision_detection::CollisionResult res;scene.checkCollision(req,res,s);
+       return s.satisfiesBounds()&&!res.collision;};
+@@ -110,7 +165,26 @@
+       ros::serialization::OStream stream(bytes.data(),bytes.size());ros::serialization::serialize(stream,msg);
+       std::ostringstream encoded;for(uint8_t b:bytes)encoded<<std::hex<<std::setw(2)<<std::setfill('0')<<int(b);
+       out.put("scene_wire_hex",encoded.str());
+-    }else if(operation=="check")out.put("valid",valid(state));
++    }else if(operation=="check"){
++      out.put("valid",valid(state));
++      const auto binding=input.get_child_optional("fixed_fixture_contact_contract");
++      if(fixed_fixture && binding->get<bool>("diagnostic_only")){
++        collision_detection::CollisionRequest req;
++        req.contacts=true;req.max_contacts=100;req.max_contacts_per_pair=1;
++        collision_detection::CollisionResult result;
++        scene.checkCollision(req,result,state);
++        out.put("diagnostic_collision",result.collision);
++        out.put("diagnostic_bounds_ok",state.satisfiesBounds());
++        ptree contacts;
++        for(const auto& pair:result.contacts)for(const auto& item:pair.second){
++          ptree contact;
++          contact.put("first",pair.first.first);contact.put("second",pair.first.second);
++          contact.put("depth_m",item.depth);
++          contacts.push_back({"",contact});
++        }
++        out.add_child("diagnostic_contacts",contacts);
++      }
++    }
+     else if(operation=="ik"){
+       double timeout=timed("timeout_sec",5.);auto target=transform(input.get_child("target"));
+       solved=state.setFromIK(group,target,"tool0",timeout,validity);state.update();

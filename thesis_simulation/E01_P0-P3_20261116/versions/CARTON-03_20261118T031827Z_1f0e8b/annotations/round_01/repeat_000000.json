@@ -1,0 +1,99 @@
+{
+  "version": "5.5.0",
+  "flags": {
+    "reviewed_no_carton": false,
+    "reviewed_uncertain": false
+  },
+  "shapes": [
+    {
+      "label": "carton_visible",
+      "points": [
+        [
+          295.8359375,
+          184.34374999999997
+        ],
+        [
+          272.3984375,
+          211.68749999999997
+        ],
+        [
+          270.4453125,
+          230.82812499999997
+        ],
+        [
+          390.3671875,
+          285.90625
+        ],
+        [
+          394.6640625,
+          270.671875
+        ],
+        [
+          411.8515625,
+          240.98437499999997
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "shape_type": "polygon",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "carton_visible",
+      "points": [
+        [
+          273.9609375,
+          211.68749999999997
+        ],
+        [
+          271.2265625,
+          232.78124999999997
+        ],
+        [
+          390.7578125,
+          284.734375
+        ],
+        [
+          395.8359375,
+          269.109375
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "shape_type": "polygon",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "carton_visible",
+      "points": [
+        [
+          395.8359375,
+          268.328125
+        ],
+        [
+          411.8515625,
+          241.37499999999997
+        ],
+        [
+          405.2109375,
+          263.25
+        ],
+        [
+          391.9296875,
+          283.5625
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "shape_type": "polygon",
+      "flags": {},
+      "mask": null
+    }
+  ],
+  "imagePath": "../../annotation_task/images/repeat_000000.png",
+  "imageData": null,
+  "imageHeight": 489,
+  "imageWidth": 653
+}

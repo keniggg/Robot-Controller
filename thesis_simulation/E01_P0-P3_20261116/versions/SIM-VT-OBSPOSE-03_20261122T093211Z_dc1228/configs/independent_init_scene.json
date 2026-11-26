@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "kind": "research_carton_stationary_initial",
+  "source_group_id": "SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228_physical_source_01",
+  "center_and_visibility_preflight_passed": true,
+  "preflight_scope": "geometry-only zero-step readback of sole preregistered view, no inferred or recorded historical state",
+  "grasp_executed": false,
+  "world_object_configuration": null,
+  "initial_arm_joint_positions_rad": [
+    -1.8258121106653962,
+    0.3390097541227267,
+    -0.11351457830353745,
+    -0.010737865515199488,
+    -0.3712233506683252,
+    -0.006135923151542565
+  ],
+  "private_object_position_m": [
+    -0.10774454,
+    -0.35981311,
+    0.00625
+  ],
+  "private_object_quaternion_wxyz": [
+    0.39502887597476455,
+    0.0,
+    0.0,
+    0.9186687036936189
+  ],
+  "initial_opening_m": 0.05,
+  "camera_condition_id": "obspose_nominal_start",
+  "initialization_group_id": "SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228_fresh_init_01",
+  "rollout_id": "SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228_formal",
+  "source_geometry": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/audit/init/independent_camera_geometry/camera_geometry_receipt.json",
+    "sha256": "32326b60156ac7154ccc27a90bf01561188e0e033509633c62755bb64a7fcba0"
+  },
+  "historical_nominal_reset": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877/evidence/historical_nominal_carton_pose.json",
+    "sha256": "4cc89fca247f0ceea9a0e99bd9711d3be1acaf23447564df0af79212a67c7f8d"
+  },
+  "forbid_legacy_snapshot_import": true
+}

@@ -1,0 +1,1101 @@
+{
+  "cells": [
+    {
+      "segment": "A_to_A_waypoint",
+      "a": 0.0,
+      "b": 0.041666666666666664,
+      "q6": [
+        -1.8679217632499505,
+        -0.7154681243887987,
+        1.1635415197319348,
+        -0.0019691253487503016,
+        -1.0847267455632597,
+        1.0202476070959152
+      ],
+      "minimum_nominal_m": 0.05608064910274272,
+      "continuous_all_sets_lower_m": 0.03482727170837608,
+      "critical_pair": [
+        "Grasp_base",
+        "diagnostic_target"
+      ],
+      "motion_radius_m": 0.003991231558428538,
+      "all_error_radius_m": 0.017262135835938105
+    },
+    {
+      "segment": "A_to_A_waypoint",
+      "a": 0.041666666666666664,
+      "b": 0.08333333333333333,
+      "q6": [
+        -1.8680673634257439,
+        -0.7094222094404367,
+        1.1646870791276045,
+        0.0019308825545011092,
+        -1.0877727619062902,
+        1.01825416482223
+      ],
+      "minimum_nominal_m": 0.05864674333276599,
+      "continuous_all_sets_lower_m": 0.03739336593839935,
+      "critical_pair": [
+        "Grasp_base",
+        "diagnostic_target"
+      ],
+      "motion_radius_m": 0.003991231558428538,
+      "all_error_radius_m": 0.017262135835938105
+    },
+    {
+      "segment": "A_to_A_waypoint",
+      "a": 0.08333333333333333,
+      "b": 0.125,
+      "q6": [
+        -1.8682129636015374,
+        -0.7033762944920747,
+        1.1658326385232742,
+        0.005830890457752519,
+        -1.0908187782493208,
+        1.016260722548545
+      ],
+      "minimum_nominal_m": 0.061208630228863734,
+      "continuous_all_sets_lower_m": 0.039955252834497086,
+      "critical_pair": [
+        "Grasp_base",
+        "diagnostic_target"
+      ],
+      "motion_radius_m": 0.003991231558428538,
+      "all_error_radius_m": 0.017262135835938105
+    },
+    {
+      "segment": "A_to_A_waypoint",
+      "a": 0.125,
+      "b": 0.16666666666666666,
+      "q6": [
+        -1.8683585637773308,
+        -0.6973303795437127,
+        1.166978197918944,
+        0.00973089836100393,
+        -1.0938647945923514,
+        1.0142672802748598
+      ],
+      "minimum_nominal_m": 0.06376618376668251,
+      "continuous_all_sets_lower_m": 0.042512806372315866,
+      "critical_pair": [
+        "Grasp_base",
+        "diagnostic_target"
+      ],
+      "motion_radius_m": 0.003991231558428538,
+      "all_error_radius_m": 0.017262135835938105
+    },
+    {
+      "segment": "A_to_A_waypoint",
+      "a": 0.16666666666666666,
+      "b": 0.20833333333333334,
+      "q6": [
+        -1.8685041639531241,
+        -0.6912844645953506,
+        1.1681237573146137,
+        0.013630906264255341,
+        -1.096910810935382,
+        1.0122738380011747
+      ],
+      "minimum_nominal_m": 0.06620256004342678,
+      "continuous_all_sets_lower_m": 0.044949182649060136,
+      "critical_pair": [
+        "Grasp_base",
+        "diagnostic_target"
+      ],
+      "motion_radius_m": 0.003991231558428538,
+      "all_error_radius_m": 0.017262135835938105
+    },
+    {
+      "segment": "A_to_A_waypoint",
+      "a": 0.20833333333333334,
+      "b": 0.25,
+      "q6": [
+        -1.8686497641289177,
+        -0.6852385496469886,
+        1.1692693167102834,
+        0.017530914167506753,
+        -1.0999568272784126,
+        1.0102803957274895
+      ],
+      "minimum_nominal_m": 0.06861304967882097,
+      "continuous_all_sets_lower_m": 0.04735967228445432,
+      "critical_pair": [
+        "Grasp_base",
+        "diagnostic_target"
+      ],
+      "motion_radius_m": 0.003991231558428538,
+      "all_error_radius_m": 0.017262135835938105
+    },
+    {
+      "segment": "A_to_A_waypoint",
+      "a": 0.25,
+      "b": 0.2916666666666667,
+      "q6": [
+        -1.868795364304711,
+        -0.6791926346986266,
+        1.1704148761059532,
+        0.021430922070758165,
+        -1.1030028436214434,
+        1.0082869534538044
+      ],
+      "minimum_nominal_m": 0.0710185434826511,
+      "continuous_all_sets_lower_m": 0.049765166088284456,
+      "critical_pair": [
+        "Grasp_base",
+        "diagnostic_target"
+      ],
+      "motion_radius_m": 0.003991231558428538,
+      "all_error_radius_m": 0.017262135835938105
+    },
+    {
+      "segment": "A_to_A_waypoint",
+      "a": 0.2916666666666667,
+      "b": 0.3333333333333333,
+      "q6": [
+        -1.8689409644805044,
+        -0.6731467197502646,
+        1.171560435501623,
+        0.025330929974009573,
+        -1.106048859964474,
+        1.006293511180119
+      ],
+      "minimum_nominal_m": 0.07341891992124065,
+      "continuous_all_sets_lower_m": 0.052165542526874005,
+      "critical_pair": [
+        "Grasp_base",
+        "diagnostic_target"
+      ],
+      "motion_radius_m": 0.003991231558428538,
+      "all_error_radius_m": 0.017262135835938105
+    },
+    {
+      "segment": "A_to_A_waypoint",
+      "a": 0.3333333333333333,
+      "b": 0.375,
+      "q6": [
+        -1.8690865646562977,
+        -0.6671008048019026,
+        1.1727059948972924,
+        0.02923093787726098,
+        -1.1090948763075046,
+        1.0043000689064339
+      ],
+      "minimum_nominal_m": 0.0758116037676233,
+      "continuous_all_sets_lower_m": 0.054558226373256656,
+      "critical_pair": [
+        "Grasp_base",
+        "diagnostic_target"
+      ],
+      "motion_radius_m": 0.003991231558428538,
+      "all_error_radius_m": 0.017262135835938105
+    },
+    {
+      "segment": "A_to_A_waypoint",
+      "a": 0.375,
+      "b": 0.4166666666666667,
+      "q6": [
+        -1.8692321648320913,
+        -0.6610548898535406,
+        1.1738515542929622,
+        0.03313094578051239,
+        -1.1121408926505352,
+        1.0023066266327487
+      ],
+      "minimum_nominal_m": 0.07819470160651885,
+      "continuous_all_sets_lower_m": 0.05694132421215221,
+      "critical_pair": [
+        "Grasp_base",
+        "diagnostic_target"
+      ],
+      "motion_radius_m": 0.003991231558428538,
+      "all_error_radius_m": 0.017262135835938105
+    },
+    {
+      "segment": "A_to_A_waypoint",
+      "a": 0.4166666666666667,
+      "b": 0.4583333333333333,
+      "q6": [
+        -1.8693777650078847,
+        -0.6550089749051785,
+        1.174997113688632,
+        0.0370309536837638,
+        -1.1151869089935658,
+        1.0003131843590636
+      ],
+      "minimum_nominal_m": 0.08057226284026185,
+      "continuous_all_sets_lower_m": 0.059318885445895204,
+      "critical_pair": [
+        "Grasp_base",
+        "diagnostic_target"
+      ],
+      "motion_radius_m": 0.003991231558428538,
+      "all_error_radius_m": 0.017262135835938105
+    },
+    {
+      "segment": "A_to_A_waypoint",
+      "a": 0.4583333333333333,
+      "b": 0.5,
+      "q6": [
+        -1.869523365183678,
+        -0.6489630599568166,
+        1.1761426730843016,
+        0.04093096158701521,
+        -1.1182329253365964,
+        0.9983197420853784
+      ],
+      "minimum_nominal_m": 0.08294416465014738,
+      "continuous_all_sets_lower_m": 0.061690787255780734,
+      "critical_pair": [
+        "Grasp_base",
+        "diagnostic_target"
+      ],
+      "motion_radius_m": 0.003991231558428538,
+      "all_error_radius_m": 0.017262135835938105
+    },
+    {
+      "segment": "A_to_A_waypoint",
+      "a": 0.5,
+      "b": 0.5416666666666666,
+      "q6": [
+        -1.8696689653594716,
+        -0.6429171450084545,
+        1.1772882324799714,
+        0.04483096949026662,
+        -1.1212789416796272,
+        0.9963262998116932
+      ],
+      "minimum_nominal_m": 0.08531028398834023,
+      "continuous_all_sets_lower_m": 0.06405690659397359,
+      "critical_pair": [
+        "Grasp_base",
+        "diagnostic_target"
+      ],
+      "motion_radius_m": 0.003991231558428538,
+      "all_error_radius_m": 0.017262135835938105
+    },
+    {
+      "segment": "A_to_A_waypoint",
+      "a": 0.5416666666666666,
+      "b": 0.5833333333333334,
+      "q6": [
+        -1.869814565535265,
+        -0.6368712300600925,
+        1.1784337918756411,
+        0.04873097739351803,
+        -1.1243249580226577,
+        0.994332857538008
+      ],
+      "minimum_nominal_m": 0.08767049759432012,
+      "continuous_all_sets_lower_m": 0.06641712019995348,
+      "critical_pair": [
+        "Grasp_base",
+        "diagnostic_target"
+      ],
+      "motion_radius_m": 0.003991231558428538,
+      "all_error_radius_m": 0.017262135835938105
+    },
+    {
+      "segment": "A_to_A_waypoint",
+      "a": 0.5833333333333334,
+      "b": 0.625,
+      "q6": [
+        -1.8699601657110583,
+        -0.6308253151117305,
+        1.1795793512713109,
+        0.05263098529676945,
+        -1.1273709743656883,
+        0.9923394152643229
+      ],
+      "minimum_nominal_m": 0.0900246820112409,
+      "continuous_all_sets_lower_m": 0.06877130461687427,
+      "critical_pair": [
+        "Grasp_base",
+        "diagnostic_target"
+      ],
+      "motion_radius_m": 0.003991231558428538,
+      "all_error_radius_m": 0.017262135835938105
+    },
+    {
+      "segment": "A_to_A_waypoint",
+      "a": 0.625,
+      "b": 0.6666666666666666,
+      "q6": [
+        -1.8701057658868518,
+        -0.6247794001633684,
+        1.1807249106669806,
+        0.05653099320002085,
+        -1.130416990708719,
+        0.9903459729906376
+      ],
+      "minimum_nominal_m": 0.09237271360218788,
+      "continuous_all_sets_lower_m": 0.07111933620782124,
+      "critical_pair": [
+        "Grasp_base",
+        "diagnostic_target"
+      ],
+      "motion_radius_m": 0.003991231558428538,
+      "all_error_radius_m": 0.017262135835938105
+    },
+    {
+      "segment": "A_to_A_waypoint",
+      "a": 0.6666666666666666,
+      "b": 0.7083333333333334,
+      "q6": [
+        -1.8702513660626452,
+        -0.6187334852150064,
+        1.1818704700626501,
+        0.060431001103272264,
+        -1.1334630070517495,
+        0.9883525307169525
+      ],
+      "minimum_nominal_m": 0.09471446856631913,
+      "continuous_all_sets_lower_m": 0.07346109117195249,
+      "critical_pair": [
+        "Grasp_base",
+        "diagnostic_target"
+      ],
+      "motion_radius_m": 0.003991231558428538,
+      "all_error_radius_m": 0.017262135835938105
+    },
+    {
+      "segment": "A_to_A_waypoint",
+      "a": 0.7083333333333334,
+      "b": 0.75,
+      "q6": [
+        -1.8703969662384385,
+        -0.6126875702666443,
+        1.1830160294583199,
+        0.06433100900652368,
+        -1.13650902339478,
+        0.9863590884432674
+      ],
+      "minimum_nominal_m": 0.09704982295487603,
+      "continuous_all_sets_lower_m": 0.07579644556050939,
+      "critical_pair": [
+        "Grasp_base",
+        "diagnostic_target"
+      ],
+      "motion_radius_m": 0.003991231558428538,
+      "all_error_radius_m": 0.017262135835938105
+    },
+    {
+      "segment": "A_to_A_waypoint",
+      "a": 0.75,
+      "b": 0.7916666666666666,
+      "q6": [
+        -1.8705425664142319,
+        -0.6066416553182824,
+        1.1841615888539896,
+        0.06823101690977508,
+        -1.139555039737811,
+        0.9843656461695822
+      ],
+      "minimum_nominal_m": 0.09937865268704668,
+      "continuous_all_sets_lower_m": 0.07812527529268004,
+      "critical_pair": [
+        "Grasp_base",
+        "diagnostic_target"
+      ],
+      "motion_radius_m": 0.003991231558428538,
+      "all_error_radius_m": 0.017262135835938105
+    },
+    {
+      "segment": "A_to_A_waypoint",
+      "a": 0.7916666666666666,
+      "b": 0.8333333333333334,
+      "q6": [
+        -1.8706881665900255,
+        -0.6005957403699204,
+        1.1853071482496593,
+        0.0721310248130265,
+        -1.1426010560808415,
+        0.982372203895897
+      ],
+      "minimum_nominal_m": 0.10170083356566874,
+      "continuous_all_sets_lower_m": 0.0804474561713021,
+      "critical_pair": [
+        "Grasp_base",
+        "diagnostic_target"
+      ],
+      "motion_radius_m": 0.003991231558428538,
+      "all_error_radius_m": 0.017262135835938105
+    },
+    {
+      "segment": "A_to_A_waypoint",
+      "a": 0.8333333333333334,
+      "b": 0.875,
+      "q6": [
+        -1.8708337667658188,
+        -0.5945498254215583,
+        1.186452707645329,
+        0.07603103271627791,
+        -1.145647072423872,
+        0.9803787616222118
+      ],
+      "minimum_nominal_m": 0.10401624129275575,
+      "continuous_all_sets_lower_m": 0.0827628638983891,
+      "critical_pair": [
+        "Grasp_base",
+        "diagnostic_target"
+      ],
+      "motion_radius_m": 0.003991231558428538,
+      "all_error_radius_m": 0.017262135835938105
+    },
+    {
+      "segment": "A_to_A_waypoint",
+      "a": 0.875,
+      "b": 0.9166666666666666,
+      "q6": [
+        -1.8709793669416122,
+        -0.5885039104731964,
+        1.1875982670409988,
+        0.07993104061952931,
+        -1.1486930887669027,
+        0.9783853193485267
+      ],
+      "minimum_nominal_m": 0.10490000081062317,
+      "continuous_all_sets_lower_m": 0.08364662341625653,
+      "critical_pair": [
+        "Link1",
+        "observed_support"
+      ],
+      "motion_radius_m": 0.003991231558428538,
+      "all_error_radius_m": 0.017262135835938105
+    },
+    {
+      "segment": "A_to_A_waypoint",
+      "a": 0.9166666666666666,
+      "b": 0.9583333333333334,
+      "q6": [
+        -1.8711249671174057,
+        -0.5824579955248343,
+        1.1887438264366685,
+        0.08383104852278073,
+        -1.1517391051099333,
+        0.9763918770748414
+      ],
+      "minimum_nominal_m": 0.10490000081062317,
+      "continuous_all_sets_lower_m": 0.08364662341625653,
+      "critical_pair": [
+        "Link1",
+        "observed_support"
+      ],
+      "motion_radius_m": 0.003991231558428538,
+      "all_error_radius_m": 0.017262135835938105
+    },
+    {
+      "segment": "A_to_A_waypoint",
+      "a": 0.9583333333333334,
+      "b": 1.0,
+      "q6": [
+        -1.871270567293199,
+        -0.5764120805764723,
+        1.1898893858323383,
+        0.08773105642603214,
+        -1.1547851214529639,
+        0.9743984348011563
+      ],
+      "minimum_nominal_m": 0.10490000081062317,
+      "continuous_all_sets_lower_m": 0.08364662341625653,
+      "critical_pair": [
+        "Link1",
+        "observed_support"
+      ],
+      "motion_radius_m": 0.003991231558428538,
+      "all_error_radius_m": 0.017262135835938105
+    },
+    {
+      "segment": "A_waypoint_to_B",
+      "a": 0.0,
+      "b": 0.043478260869565216,
+      "q6": [
+        -1.8714193326902053,
+        -0.5754521239987981,
+        1.1888859356496528,
+        0.09171584710978901,
+        -1.1578973555425822,
+        0.9723616568258693
+      ],
+      "minimum_nominal_m": 0.10490000081062317,
+      "continuous_all_sets_lower_m": 0.08377528742099823,
+      "critical_pair": [
+        "Link1",
+        "observed_support"
+      ],
+      "motion_radius_m": 0.003862567553686844,
+      "all_error_radius_m": 0.017262135835938105
+    },
+    {
+      "segment": "A_waypoint_to_B",
+      "a": 0.043478260869565216,
+      "b": 0.08695652173913043,
+      "q6": [
+        -1.8715712633084245,
+        -0.5795781257918116,
+        1.1857334758886127,
+        0.09578542057405136,
+        -1.1610758073787881,
+        0.9702815431489804
+      ],
+      "minimum_nominal_m": 0.10490000081062317,
+      "continuous_all_sets_lower_m": 0.08377528742099823,
+      "critical_pair": [
+        "Link1",
+        "observed_support"
+      ],
+      "motion_radius_m": 0.003862567553686844,
+      "all_error_radius_m": 0.017262135835938105
+    },
+    {
+      "segment": "A_waypoint_to_B",
+      "a": 0.08695652173913043,
+      "b": 0.13043478260869565,
+      "q6": [
+        -1.8717231939266437,
+        -0.5837041275848251,
+        1.1825810161275723,
+        0.09985499403831369,
+        -1.164254259214994,
+        0.9682014294720915
+      ],
+      "minimum_nominal_m": 0.10490000081062317,
+      "continuous_all_sets_lower_m": 0.08377528742099823,
+      "critical_pair": [
+        "Link1",
+        "observed_support"
+      ],
+      "motion_radius_m": 0.003862567553686844,
+      "all_error_radius_m": 0.017262135835938105
+    },
+    {
+      "segment": "A_waypoint_to_B",
+      "a": 0.13043478260869565,
+      "b": 0.17391304347826086,
+      "q6": [
+        -1.871875124544863,
+        -0.5878301293778387,
+        1.1794285563665319,
+        0.10392456750257603,
+        -1.1674327110511997,
+        0.9661213157952027
+      ],
+      "minimum_nominal_m": 0.10490000081062317,
+      "continuous_all_sets_lower_m": 0.08377528742099823,
+      "critical_pair": [
+        "Link1",
+        "observed_support"
+      ],
+      "motion_radius_m": 0.003862567553686844,
+      "all_error_radius_m": 0.017262135835938105
+    },
+    {
+      "segment": "A_waypoint_to_B",
+      "a": 0.17391304347826086,
+      "b": 0.21739130434782608,
+      "q6": [
+        -1.8720270551630822,
+        -0.5919561311708522,
+        1.1762760966054917,
+        0.10799414096683838,
+        -1.1706111628874056,
+        0.9640412021183138
+      ],
+      "minimum_nominal_m": 0.10316705769063184,
+      "continuous_all_sets_lower_m": 0.08204234430100689,
+      "critical_pair": [
+        "Grasp_base",
+        "diagnostic_target"
+      ],
+      "motion_radius_m": 0.003862567553686844,
+      "all_error_radius_m": 0.017262135835938105
+    },
+    {
+      "segment": "A_waypoint_to_B",
+      "a": 0.21739130434782608,
+      "b": 0.2608695652173913,
+      "q6": [
+        -1.8721789857813014,
+        -0.5960821329638658,
+        1.1731236368444513,
+        0.11206371443110072,
+        -1.1737896147236115,
+        0.9619610884414249
+      ],
+      "minimum_nominal_m": 0.10118887334200276,
+      "continuous_all_sets_lower_m": 0.08006415995237781,
+      "critical_pair": [
+        "Grasp_base",
+        "diagnostic_target"
+      ],
+      "motion_radius_m": 0.003862567553686844,
+      "all_error_radius_m": 0.017262135835938105
+    },
+    {
+      "segment": "A_waypoint_to_B",
+      "a": 0.2608695652173913,
+      "b": 0.30434782608695654,
+      "q6": [
+        -1.8723309163995205,
+        -0.6002081347568793,
+        1.169971177083411,
+        0.11613328789536306,
+        -1.1769680665598174,
+        0.959880974764536
+      ],
+      "minimum_nominal_m": 0.09921088729995634,
+      "continuous_all_sets_lower_m": 0.07808617391033139,
+      "critical_pair": [
+        "Grasp_base",
+        "diagnostic_target"
+      ],
+      "motion_radius_m": 0.003862567553686844,
+      "all_error_radius_m": 0.017262135835938105
+    },
+    {
+      "segment": "A_waypoint_to_B",
+      "a": 0.30434782608695654,
+      "b": 0.34782608695652173,
+      "q6": [
+        -1.8724828470177397,
+        -0.6043341365498929,
+        1.1668187173223707,
+        0.12020286135962541,
+        -1.1801465183960234,
+        0.9578008610876472
+      ],
+      "minimum_nominal_m": 0.09723333299315304,
+      "continuous_all_sets_lower_m": 0.07610861960352809,
+      "critical_pair": [
+        "Grasp_base",
+        "diagnostic_target"
+      ],
+      "motion_radius_m": 0.003862567553686844,
+      "all_error_radius_m": 0.017262135835938105
+    },
+    {
+      "segment": "A_waypoint_to_B",
+      "a": 0.34782608695652173,
+      "b": 0.391304347826087,
+      "q6": [
+        -1.8726347776359589,
+        -0.6084601383429065,
+        1.1636662575613304,
+        0.12427243482388774,
+        -1.1833249702322293,
+        0.9557207474107583
+      ],
+      "minimum_nominal_m": 0.09525644271190224,
+      "continuous_all_sets_lower_m": 0.0741317293222773,
+      "critical_pair": [
+        "Grasp_base",
+        "diagnostic_target"
+      ],
+      "motion_radius_m": 0.003862567553686844,
+      "all_error_radius_m": 0.017262135835938105
+    },
+    {
+      "segment": "A_waypoint_to_B",
+      "a": 0.391304347826087,
+      "b": 0.43478260869565216,
+      "q6": [
+        -1.8727867082541783,
+        -0.6125861401359199,
+        1.16051379780029,
+        0.12834200828815007,
+        -1.186503422068435,
+        0.9536406337338694
+      ],
+      "minimum_nominal_m": 0.09328044751616026,
+      "continuous_all_sets_lower_m": 0.07215573412653531,
+      "critical_pair": [
+        "Grasp_base",
+        "diagnostic_target"
+      ],
+      "motion_radius_m": 0.003862567553686844,
+      "all_error_radius_m": 0.017262135835938105
+    },
+    {
+      "segment": "A_waypoint_to_B",
+      "a": 0.43478260869565216,
+      "b": 0.4782608695652174,
+      "q6": [
+        -1.8729386388723974,
+        -0.6167121419289335,
+        1.1573613380392498,
+        0.1324115817524124,
+        -1.1896818739046409,
+        0.9515605200569806
+      ],
+      "minimum_nominal_m": 0.09130557714552279,
+      "continuous_all_sets_lower_m": 0.07018086375589784,
+      "critical_pair": [
+        "Grasp_base",
+        "diagnostic_target"
+      ],
+      "motion_radius_m": 0.003862567553686844,
+      "all_error_radius_m": 0.017262135835938105
+    },
+    {
+      "segment": "A_waypoint_to_B",
+      "a": 0.4782608695652174,
+      "b": 0.5217391304347826,
+      "q6": [
+        -1.8730905694906166,
+        -0.620838143721947,
+        1.1542088782782094,
+        0.13648115521667475,
+        -1.1928603257408468,
+        0.9494804063800917
+      ],
+      "minimum_nominal_m": 0.08933205993127677,
+      "continuous_all_sets_lower_m": 0.06820734654165182,
+      "critical_pair": [
+        "Grasp_base",
+        "diagnostic_target"
+      ],
+      "motion_radius_m": 0.003862567553686844,
+      "all_error_radius_m": 0.017262135835938105
+    },
+    {
+      "segment": "A_waypoint_to_B",
+      "a": 0.5217391304347826,
+      "b": 0.5652173913043478,
+      "q6": [
+        -1.8732425001088358,
+        -0.6249641455149606,
+        1.151056418517169,
+        0.1405507286809371,
+        -1.1960387775770527,
+        0.9474002927032027
+      ],
+      "minimum_nominal_m": 0.08736012271056552,
+      "continuous_all_sets_lower_m": 0.06623540932094057,
+      "critical_pair": [
+        "Grasp_base",
+        "diagnostic_target"
+      ],
+      "motion_radius_m": 0.003862567553686844,
+      "all_error_radius_m": 0.017262135835938105
+    },
+    {
+      "segment": "A_waypoint_to_B",
+      "a": 0.5652173913043478,
+      "b": 0.6086956521739131,
+      "q6": [
+        -1.873394430727055,
+        -0.6290901473079742,
+        1.1479039587561288,
+        0.14462030214519944,
+        -1.1992172294132586,
+        0.9453201790263138
+      ],
+      "minimum_nominal_m": 0.0853899907427221,
+      "continuous_all_sets_lower_m": 0.06426527735309716,
+      "critical_pair": [
+        "Grasp_base",
+        "diagnostic_target"
+      ],
+      "motion_radius_m": 0.003862567553686844,
+      "all_error_radius_m": 0.017262135835938105
+    },
+    {
+      "segment": "A_waypoint_to_B",
+      "a": 0.6086956521739131,
+      "b": 0.6521739130434783,
+      "q6": [
+        -1.8735463613452743,
+        -0.6332161491009877,
+        1.1447514989950884,
+        0.14868987560946179,
+        -1.2023956812494645,
+        0.943240065349425
+      ],
+      "minimum_nominal_m": 0.08342188762781684,
+      "continuous_all_sets_lower_m": 0.06229717423819189,
+      "critical_pair": [
+        "Grasp_base",
+        "diagnostic_target"
+      ],
+      "motion_radius_m": 0.003862567553686844,
+      "all_error_radius_m": 0.017262135835938105
+    },
+    {
+      "segment": "A_waypoint_to_B",
+      "a": 0.6521739130434783,
+      "b": 0.6956521739130435,
+      "q6": [
+        -1.8736982919634935,
+        -0.6373421508940013,
+        1.141599039234048,
+        0.15275944907372413,
+        -1.2055741330856702,
+        0.9411599516725361
+      ],
+      "minimum_nominal_m": 0.08145603522746549,
+      "continuous_all_sets_lower_m": 0.06033132183784053,
+      "critical_pair": [
+        "Grasp_base",
+        "diagnostic_target"
+      ],
+      "motion_radius_m": 0.003862567553686844,
+      "all_error_radius_m": 0.017262135835938105
+    },
+    {
+      "segment": "A_waypoint_to_B",
+      "a": 0.6956521739130435,
+      "b": 0.7391304347826086,
+      "q6": [
+        -1.8738502225817126,
+        -0.6414681526870147,
+        1.1384465794730079,
+        0.15682902253798647,
+        -1.208752584921876,
+        0.9390798379956472
+      ],
+      "minimum_nominal_m": 0.07949265358793599,
+      "continuous_all_sets_lower_m": 0.058367940198311034,
+      "critical_pair": [
+        "Grasp_base",
+        "diagnostic_target"
+      ],
+      "motion_radius_m": 0.003862567553686844,
+      "all_error_radius_m": 0.017262135835938105
+    },
+    {
+      "segment": "A_waypoint_to_B",
+      "a": 0.7391304347826086,
+      "b": 0.782608695652174,
+      "q6": [
+        -1.8740021531999318,
+        -0.6455941544800283,
+        1.1352941197119675,
+        0.16089859600224882,
+        -1.211931036758082,
+        0.9369997243187583
+      ],
+      "minimum_nominal_m": 0.07747080592656257,
+      "continuous_all_sets_lower_m": 0.05634609253693761,
+      "critical_pair": [
+        "Grasp_base",
+        "diagnostic_target"
+      ],
+      "motion_radius_m": 0.003862567553686844,
+      "all_error_radius_m": 0.017262135835938105
+    },
+    {
+      "segment": "A_waypoint_to_B",
+      "a": 0.782608695652174,
+      "b": 0.8260869565217391,
+      "q6": [
+        -1.874154083818151,
+        -0.6497201562730419,
+        1.132141659950927,
+        0.16496816946651116,
+        -1.215109488594288,
+        0.9349196106418695
+      ],
+      "minimum_nominal_m": 0.07535133037142508,
+      "continuous_all_sets_lower_m": 0.054226616981800126,
+      "critical_pair": [
+        "Grasp_base",
+        "diagnostic_target"
+      ],
+      "motion_radius_m": 0.003862567553686844,
+      "all_error_radius_m": 0.017262135835938105
+    },
+    {
+      "segment": "A_waypoint_to_B",
+      "a": 0.8260869565217391,
+      "b": 0.8695652173913043,
+      "q6": [
+        -1.8743060144363701,
+        -0.6538461580660554,
+        1.128989200189887,
+        0.1690377429307735,
+        -1.2182879404304938,
+        0.9328394969649806
+      ],
+      "minimum_nominal_m": 0.07323558981803294,
+      "continuous_all_sets_lower_m": 0.05211087642840798,
+      "critical_pair": [
+        "Grasp_base",
+        "diagnostic_target"
+      ],
+      "motion_radius_m": 0.003862567553686844,
+      "all_error_radius_m": 0.017262135835938105
+    },
+    {
+      "segment": "A_waypoint_to_B",
+      "a": 0.8695652173913043,
+      "b": 0.9130434782608695,
+      "q6": [
+        -1.8744579450545895,
+        -0.657972159859069,
+        1.1258367404288465,
+        0.17310731639503582,
+        -1.2214663922666995,
+        0.9307593832880917
+      ],
+      "minimum_nominal_m": 0.07112380975944056,
+      "continuous_all_sets_lower_m": 0.04999909636981561,
+      "critical_pair": [
+        "Grasp_base",
+        "diagnostic_target"
+      ],
+      "motion_radius_m": 0.003862567553686844,
+      "all_error_radius_m": 0.017262135835938105
+    },
+    {
+      "segment": "A_waypoint_to_B",
+      "a": 0.9130434782608695,
+      "b": 0.9565217391304348,
+      "q6": [
+        -1.8746098756728087,
+        -0.6620981616520825,
+        1.1226842806678063,
+        0.17717688985929816,
+        -1.2246448441029054,
+        0.9286792696112028
+      ],
+      "minimum_nominal_m": 0.06901621324309604,
+      "continuous_all_sets_lower_m": 0.04789149985347108,
+      "critical_pair": [
+        "Grasp_base",
+        "diagnostic_target"
+      ],
+      "motion_radius_m": 0.003862567553686844,
+      "all_error_radius_m": 0.017262135835938105
+    },
+    {
+      "segment": "A_waypoint_to_B",
+      "a": 0.9565217391304348,
+      "b": 1.0,
+      "q6": [
+        -1.8747618062910278,
+        -0.666224163445096,
+        1.119531820906766,
+        0.1812464633235605,
+        -1.2278232959391113,
+        0.926599155934314
+      ],
+      "minimum_nominal_m": 0.06691302080552541,
+      "continuous_all_sets_lower_m": 0.04578830741590046,
+      "critical_pair": [
+        "Grasp_base",
+        "diagnostic_target"
+      ],
+      "motion_radius_m": 0.003862567553686844,
+      "all_error_radius_m": 0.017262135835938105
+    }
+  ],
+  "moving_and_fixed_links": [
+    "Grasp_base",
+    "Link1",
+    "Link2",
+    "Link3",
+    "Link4",
+    "Link5",
+    "Link6",
+    "base_link"
+  ],
+  "all_measured_pairs": [
+    [
+      "Grasp_base",
+      "carton_work_support"
+    ],
+    [
+      "Grasp_base",
+      "diagnostic_target"
+    ],
+    [
+      "Grasp_base",
+      "observed_support"
+    ],
+    [
+      "Link1",
+      "carton_work_support"
+    ],
+    [
+      "Link1",
+      "diagnostic_target"
+    ],
+    [
+      "Link1",
+      "observed_support"
+    ],
+    [
+      "Link2",
+      "carton_work_support"
+    ],
+    [
+      "Link2",
+      "diagnostic_target"
+    ],
+    [
+      "Link2",
+      "observed_support"
+    ],
+    [
+      "Link3",
+      "carton_work_support"
+    ],
+    [
+      "Link3",
+      "diagnostic_target"
+    ],
+    [
+      "Link3",
+      "observed_support"
+    ],
+    [
+      "Link4",
+      "carton_work_support"
+    ],
+    [
+      "Link4",
+      "diagnostic_target"
+    ],
+    [
+      "Link4",
+      "observed_support"
+    ],
+    [
+      "Link5",
+      "carton_work_support"
+    ],
+    [
+      "Link5",
+      "diagnostic_target"
+    ],
+    [
+      "Link5",
+      "observed_support"
+    ],
+    [
+      "Link6",
+      "carton_work_support"
+    ],
+    [
+      "Link6",
+      "diagnostic_target"
+    ],
+    [
+      "Link6",
+      "observed_support"
+    ],
+    [
+      "base_link",
+      "carton_work_support"
+    ],
+    [
+      "base_link",
+      "diagnostic_target"
+    ]
+  ],
+  "nonfinger_global_lower_m": 0.03482727170837608,
+  "excluded_frozen_fixture_pair": [
+    "base_link",
+    "observed_support"
+  ],
+  "semantics": "Global checks elsewhere still include fingers and self. This auxiliary covers Upstream bodies unaffected by actual vs nominal finger joints."
+}

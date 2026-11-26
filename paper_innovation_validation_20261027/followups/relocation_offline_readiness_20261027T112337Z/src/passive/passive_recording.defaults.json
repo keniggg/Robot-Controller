@@ -1,0 +1,10 @@
+{
+  "enabled": false,
+  "adapter_root": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/passive",
+  "source_kind": "live_observer",
+  "control_directory": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/runs/passive/disabled_control",
+  "output_root": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/runs/passive/disabled_output",
+  "note": "real configuration remains disabled; only explicit synthetic_fixture under offline guard may use enabled branch; no deployment or device ticket",
+  "simulation_only": false,
+  "external_access_allowed": false
+}

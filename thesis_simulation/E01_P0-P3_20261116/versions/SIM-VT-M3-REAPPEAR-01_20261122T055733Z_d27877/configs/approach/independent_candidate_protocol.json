@@ -1,0 +1,99 @@
+{
+  "status": "NEW_SOURCE_AND_ONE_C01_ROUTE_FROZEN_BEFORE_YOLO",
+  "selection_order": [
+    "C01"
+  ],
+  "candidates": [
+    {
+      "id": "C01",
+      "high_arm_rad": [
+        -1.8620560790613008,
+        -0.6602720404740067,
+        1.1780053005761593,
+        0.005171954620757767,
+        -1.1583184922458762,
+        1.0105026277656064
+      ],
+      "grasp_arm_rad": [
+        -1.8620476065466467,
+        -0.7155841313736523,
+        1.1558883356860161,
+        0.0048169549607490975,
+        -1.080892927512332,
+        1.011317480570731
+      ],
+      "origin": "Exact historically archived commanded grasp",
+      "reused_as_candidate_only": true
+    }
+  ],
+  "selection_rule": "Fixed original C01 high and grasp goal, geometry-screened new start, no alternate camera or goal on failure",
+  "source_sha256": "00b5668d081d51312229c7e9213335aa89ac4907482dfadd5e62a7bc14af50f2",
+  "model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+  "historical_source": {
+    "path": "evidence/approach/e02b_p1_final_vision.json",
+    "sha256": "e99f98f1911c9c1436398086e52689ca6715ea95cfd7810bc13f6f8665da4cf7"
+  },
+  "historical_external_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/configs/p1_final_vision.json",
+  "historical_trial_id": "view_contact_01",
+  "initial_observe_s": 0.2,
+  "temporal_bridge_s": 0.5,
+  "terminal_hold_s": 0.67,
+  "steps_ceiling": 52000,
+  "steps_ceiling_basis": "Predeclared zero-step planning work envelope only; nominal 1.3 rad at 0.0375 rad/s before checked C2 interpolation and descent",
+  "discrete_limits": [
+    0.08,
+    0.08,
+    0.04,
+    0.04,
+    0.08,
+    0.04
+  ],
+  "solver_wall_s": 5.0,
+  "native_velocity_scaling": 0.15,
+  "native_acceleration_scaling": 0.2,
+  "no_camera_yolo_or_tracker_during_candidate_ranking": true,
+  "native_geometry_scope": "Measured camera and original base_link/observed_support fixed fixture; open fingers derived from exact observed source",
+  "protocol_kind": "experiment placement only; not motion permission without candidate native admission",
+  "candidate_count": 1,
+  "camera_condition": {
+    "path": "audit/init/independent_camera_settled/camera_settled_receipt.json",
+    "sha256": "14eac64dcb280a9731ed8d481cfeff396276b892ba995c502c38522c9869a47d"
+  },
+  "fresh_fixed_geometry_provenance": {
+    "path": "audit/init/independent_fixture_rebind/configs/fixed_fixture_contract.json",
+    "sha256": "4b8bf8008a707e273aca0eb79052ad297097eb2dc750e96aa87676508e7fbeb9"
+  },
+  "fixture_authoring": {
+    "path": "audit/init/independent_fixture_rebind/fresh_fixture_authoring_receipt.json",
+    "sha256": "afe7c6e8ba4615b3f400fb2f080b3327cfaebdd3b5df8f6c1287cd5b3fe1d71d"
+  },
+  "fixture_assembly_isolation": {
+    "path": "audit/init/independent_fixture_rebind/isolation_result.json",
+    "sha256": "b0caf907848a8316b341f261d5a8fd42cea10457c79fd17931bb80d2affbe971"
+  },
+  "fixture_provenance_is_motion_permission": false,
+  "contact_regions": {
+    "path": "configs/contact_regions.json",
+    "sha256": "d79a1f0c48f2bf10f58ee38496ff07d51eb6f9781a774b252661e68b19ab35ee"
+  },
+  "closure_parameters_source": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-ONLINE-01_20261122T030453Z_7399a9/plans/approach/closure_admission.json",
+    "sha256": "6e840ff44ef75d91ad1b06a0b9ebf1b90d7150c895e80da4c4e3b618cd9d1b9c"
+  },
+  "historical_measured_pose": {
+    "path": "evidence/approach/historical_grasp_arrival_summary.json",
+    "sha256": "e96b368ef5766bff0e9e2fd3d45b61745f205bdcf5cda8646ee5dfa2e4f98fb2"
+  },
+  "native_helper": {
+    "path": "source_snapshot/native_independent/native_anchor_independent",
+    "sha256": "6552058bc309f1eacea3ba54465967aa1319a6bb8aac15472015cc3fb8a06bcc"
+  },
+  "previous_protocol": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-ONLINE-01_20261122T030453Z_7399a9/configs/approach/candidate_protocol.json",
+    "sha256": "ceb5ba58e84112ac947a1744b35da248a5eb646a2044843a1b8a1b503db21711"
+  },
+  "reappearance_design": {
+    "path": "configs/reappearance_design.json",
+    "sha256": "9911494c3bbc6b57708f8a34fdd77ce0895442dff59dcc27c2a9d0937803de41"
+  }
+}

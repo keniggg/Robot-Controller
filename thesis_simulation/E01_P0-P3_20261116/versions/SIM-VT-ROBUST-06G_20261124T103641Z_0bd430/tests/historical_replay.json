@@ -1,0 +1,33 @@
+{
+  "archive": "06F",
+  "matched_rows": 45,
+  "distinct_categories": 40,
+  "numerical_assertions_rerun": 20,
+  "software_assertions_rerun_on_sealed_outcomes": 25,
+  "original_children_relaunched": 0,
+  "real_physics_steps": 0,
+  "all_fields_identical": true,
+  "checked_parent_manifest_files": 911,
+  "parent_manifest_sha256": "b5e669ae197545ae4cf70d70c9e06831115b631b974203c3e50ca67e304f1704",
+  "grandparent_manifest_sha256": {
+    "SIM-VT-ROBUST-06D_20261124T054956Z_b5ca3c": "f655e9e94e1353e4455d13401ac6faab11909cb9ce1170624bef8cdf6c402cad",
+    "SIM-VT-ROBUST-06E_20261124T065303Z_32d678": "a230d10de9d70c80b5ed73b5985c9bdc3baa928fca9939040b7c732cc2a0a7df"
+  },
+  "semantic_readback": {
+    "status": "PASS",
+    "scope": "full",
+    "matrix": 15,
+    "cover": 189,
+    "leaves": 96,
+    "prefixes": 247,
+    "timings": 493,
+    "subcases": 986,
+    "native_static": "PASS: 28 source digests; 108 private state slots; 85 positive FCL pairs; native steps 0",
+    "software_assertions": 45,
+    "figures": 6,
+    "checked_parent_source_rows": 664,
+    "supplement_sha256": "48e0492da6ed1e2d32fcf2577e2d1df1d9c2b81447ab435bab0f1d064e76802c",
+    "native_steps": 0,
+    "motion_permission": false
+  }
+}

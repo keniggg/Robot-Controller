@@ -1,0 +1,4919 @@
+{
+  "metadata": {
+    "rollout_id": "E02B__view_clip_01",
+    "physical_source_group_id": "686f822fb65933afa20c75f1fb6810689c7e59087500953dd5d783ac43850ce2",
+    "trajectory_family_id": "view_clip_01",
+    "initialization_group_id": null,
+    "parent_snapshot_id": null,
+    "object_instance_id": null,
+    "sequence": "view_clip_01",
+    "observation_branch": "nominal_archive",
+    "input_scope": "original historical archived nominal delivery schedule",
+    "seen_data": true,
+    "terminal_time_s": 5.067999999999664
+  },
+  "frames": [
+    {
+      "frame_id": 0,
+      "frame_uid": "E02B__view_clip_01:regular:0",
+      "source_step": 0,
+      "source_time_s": 0.0,
+      "delivery_step": 0,
+      "delivery_time_s": 0.0,
+      "camera_pose": {
+        "position_m": [
+          -0.0650770571534872,
+          -0.24124401757698566,
+          0.21730484980904002
+        ],
+        "quaternion_wxyz": [
+          -0.02529243720511913,
+          0.16223339172865242,
+          0.9526336359610742,
+          -0.25598784124255985
+        ],
+        "R_world_from_optical": [
+          [
+            -0.9460812384568852,
+            0.29614885887372394,
+            -0.13124840428621218
+          ],
+          [
+            0.3220470844733297,
+            0.8163011034883829,
+            -0.4795187001837112
+          ],
+          [
+            -0.03487069861809303,
+            -0.4959318116751929,
+            -0.8676610355123979
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000000/rgb.png",
+        "sha256": "d216f482caff8ca14f956bbdd710ca6fb7e411d783e294241a7943fd2faa65f4"
+      },
+      "depth": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000000/depth.npy",
+        "sha256": "58889f64c7943d4724ebd854f103c7999cd7176c684402f99291eb07908477b1"
+      },
+      "support": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000000/support.npy",
+        "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+      },
+      "accepted_anchor": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000000/accepted_detector_mask.npy",
+        "sha256": "10f89fbe23cd1c266dcfad02996f77e8cce15da6fbbede7633a51099abf8860d"
+      },
+      "anchor_newly_delivered": true,
+      "detection_scheduled": true
+    },
+    {
+      "frame_id": 1,
+      "frame_uid": "E02B__view_clip_01:regular:1",
+      "source_step": 34,
+      "source_time_s": 0.06800000000000005,
+      "delivery_step": 34,
+      "delivery_time_s": 0.06800000000000005,
+      "camera_pose": {
+        "position_m": [
+          -0.06495852637972532,
+          -0.24085164898856065,
+          0.21602872423269814
+        ],
+        "quaternion_wxyz": [
+          -0.02498211189113305,
+          0.16235714615667016,
+          0.9532859046797456,
+          -0.25349957616579777
+        ],
+        "R_world_from_optical": [
+          [
+            -0.9460321023546405,
+            0.29687964835810843,
+            -0.12994512574630754
+          ],
+          [
+            0.3222114674626235,
+            0.8187562439512445,
+            -0.4752030968190672
+          ],
+          [
+            -0.03468474520650993,
+            -0.49142719438551113,
+            -0.870227717938439
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000001/rgb.png",
+        "sha256": "bc7695e0bc3197660a1af8df207d2fa2311abd25334f6a6591adcf86a323cedf"
+      },
+      "depth": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000001/depth.npy",
+        "sha256": "bcc24c924baf34a0f460d5be86433d32674dbb49fc06286e4c3ce6859bdd8a2b"
+      },
+      "support": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000001/support.npy",
+        "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+      },
+      "accepted_anchor": null,
+      "anchor_newly_delivered": false,
+      "detection_scheduled": false
+    },
+    {
+      "frame_id": 2,
+      "frame_uid": "E02B__view_clip_01:regular:2",
+      "source_step": 67,
+      "source_time_s": 0.1340000000000001,
+      "delivery_step": 67,
+      "delivery_time_s": 0.1340000000000001,
+      "camera_pose": {
+        "position_m": [
+          -0.06488552360824731,
+          -0.2406101036849918,
+          0.21525177453171263
+        ],
+        "quaternion_wxyz": [
+          -0.024791909415036745,
+          0.16243233598158557,
+          0.9536819610025264,
+          -0.2519758216843385
+        ],
+        "R_world_from_optical": [
+          [
+            -0.9460021949102438,
+            0.29732365392632437,
+            -0.12914523622999163
+          ],
+          [
+            0.3223115009102347,
+            0.8202478430281355,
+            -0.4725555759788292
+          ],
+          [
+            -0.034570849078274665,
+            -0.4886636070177423,
+            -0.8717870930281181
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000002/rgb.png",
+        "sha256": "655d2a11ace2312723e0b69f26645e1aca8a01ec676682b4aa7cd0ad6e10eccd"
+      },
+      "depth": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000002/depth.npy",
+        "sha256": "2dfbe93ebd6c63f762402355850de7d5b9e386c42476f7612acf04ce889c45fd"
+      },
+      "support": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000002/support.npy",
+        "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+      },
+      "accepted_anchor": null,
+      "anchor_newly_delivered": false,
+      "detection_scheduled": false
+    },
+    {
+      "frame_id": 3,
+      "frame_uid": "E02B__view_clip_01:regular:3",
+      "source_step": 100,
+      "source_time_s": 0.20000000000000015,
+      "delivery_step": 100,
+      "delivery_time_s": 0.20000000000000015,
+      "camera_pose": {
+        "position_m": [
+          -0.06484154824978171,
+          -0.24046460153103275,
+          0.21478666675046776
+        ],
+        "quaternion_wxyz": [
+          -0.02467755322740622,
+          0.1624773454711561,
+          0.9539186951547458,
+          -0.251060258921284
+        ],
+        "R_world_from_optical": [
+          [
+            -0.94598426115071,
+            0.2975892489624714,
+            -0.128663967594261
+          ],
+          [
+            0.3223714605737369,
+            0.8211397171980486,
+            -0.4709630625085835
+          ],
+          [
+            -0.03450245009706448,
+            -0.48700123587303196,
+            -0.8727195295141724
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000003/rgb.png",
+        "sha256": "6b340c7183480c0dc45902fd5b0fe984c13020671491c91250bcfe9e4b7cb0cf"
+      },
+      "depth": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000003/depth.npy",
+        "sha256": "39042c505eb246befc3c183e8f92995d9dfc310c2e905c3604fb1b31edee3977"
+      },
+      "support": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000003/support.npy",
+        "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+      },
+      "accepted_anchor": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000003/accepted_detector_mask.npy",
+        "sha256": "f74ad2a2b8bd10e8c3693686f809700acbc9145c57592305913bc5be5e9933c9"
+      },
+      "anchor_newly_delivered": true,
+      "detection_scheduled": true
+    },
+    {
+      "frame_id": 4,
+      "frame_uid": "E02B__view_clip_01:regular:4",
+      "source_step": 134,
+      "source_time_s": 0.2680000000000002,
+      "delivery_step": 134,
+      "delivery_time_s": 0.2680000000000002,
+      "camera_pose": {
+        "position_m": [
+          -0.06481452734241563,
+          -0.24037519908265054,
+          0.21450167021471883
+        ],
+        "quaternion_wxyz": [
+          -0.024607205656900333,
+          0.1625049643333235,
+          0.9540637616655689,
+          -0.2504974264804497
+        ],
+        "R_world_from_optical": [
+          [
+            -0.9459732439935679,
+            0.29775211174250205,
+            -0.12836783709779082
+          ],
+          [
+            0.32240827850221687,
+            0.8216863517873932,
+            -0.46998344783572954
+          ],
+          [
+            -0.03446046432538842,
+            -0.48597862014619897,
+            -0.8732910495128607
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000004/rgb.png",
+        "sha256": "6e1278b69c032211a547a4558bdcedba3859e3999a1b9c63a3362daef9edb4a6"
+      },
+      "depth": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000004/depth.npy",
+        "sha256": "fb98eac234828c87debca88325ec803f329330a0b373082d5355adc758dff8f0"
+      },
+      "support": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000004/support.npy",
+        "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+      },
+      "accepted_anchor": null,
+      "anchor_newly_delivered": false,
+      "detection_scheduled": false
+    },
+    {
+      "frame_id": 5,
+      "frame_uid": "E02B__view_clip_01:regular:5",
+      "source_step": 167,
+      "source_time_s": 0.33400000000000024,
+      "delivery_step": 167,
+      "delivery_time_s": 0.33400000000000024,
+      "camera_pose": {
+        "position_m": [
+          -0.06479893480687687,
+          -0.24032361069695524,
+          0.21433731817418747
+        ],
+        "quaternion_wxyz": [
+          -0.02456648648028205,
+          0.162520929994084,
+          0.9541475060602665,
+          -0.25017188438121
+        ],
+        "R_world_from_optical": [
+          [
+            -0.9459668701117441,
+            0.29784619164210546,
+            -0.12819643823166216
+          ],
+          [
+            0.3224295685036962,
+            0.8220019511580248,
+            -0.46941662267853274
+          ],
+          [
+            -0.034436231000364664,
+            -0.4853868955963829,
+            -0.8736210320143369
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000005/rgb.png",
+        "sha256": "ccc7c4909c7f326f0837a5e52e920f8c6626a660e8315773f979e0be828724ff"
+      },
+      "depth": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000005/depth.npy",
+        "sha256": "baa3cbf7b914df2d68e20c04721cc395de692d524a8ba1bcf8f8d85ddbff9be9"
+      },
+      "support": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000005/support.npy",
+        "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+      },
+      "accepted_anchor": null,
+      "anchor_newly_delivered": false,
+      "detection_scheduled": false
+    },
+    {
+      "frame_id": 6,
+      "frame_uid": "E02B__view_clip_01:regular:6",
+      "source_step": 200,
+      "source_time_s": 0.4000000000000003,
+      "delivery_step": 200,
+      "delivery_time_s": 0.4000000000000003,
+      "camera_pose": {
+        "position_m": [
+          -0.06478959561487482,
+          -0.24029271259706142,
+          0.21423881593613386
+        ],
+        "quaternion_wxyz": [
+          -0.02454199449939428,
+          0.16253052806360246,
+          0.9541977802193062,
+          -0.24997622722552312
+        ],
+        "R_world_from_optical": [
+          [
+            -0.9459630359067158,
+            0.29790270780522604,
+            -0.12809336977557562
+          ],
+          [
+            0.3224423685794185,
+            0.8221914265389196,
+            -0.46907587560094094
+          ],
+          [
+            -0.03442170308166983,
+            -0.4850311689038233,
+            -0.8738191526561699
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000006/rgb.png",
+        "sha256": "63fd7dcc9ca5ee8e69e1f8c82157ce9ce987b3619191ca2c267122c7fcd62d6e"
+      },
+      "depth": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000006/depth.npy",
+        "sha256": "ede040f239b5a0768dc3234c1ead662f682a27db8113b2630ac380de49c30a9e"
+      },
+      "support": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000006/support.npy",
+        "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+      },
+      "accepted_anchor": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000006/accepted_detector_mask.npy",
+        "sha256": "0f485a566c5f588d51afabb150fe3e0b8af829c2db61b1323578fa0d83518db7"
+      },
+      "anchor_newly_delivered": true,
+      "detection_scheduled": true
+    },
+    {
+      "frame_id": 8,
+      "frame_uid": "E02B__view_clip_01:regular:8",
+      "source_step": 234,
+      "source_time_s": 0.46800000000000036,
+      "delivery_step": 234,
+      "delivery_time_s": 0.46800000000000036,
+      "camera_pose": {
+        "position_m": [
+          -0.06477246958575666,
+          -0.24027686901737183,
+          0.2141784118961555
+        ],
+        "quaternion_wxyz": [
+          -0.024520970097813417,
+          0.16251385783429603,
+          0.954232518156898,
+          -0.24985649747249283
+        ],
+        "R_world_from_optical": [
+          [
+            -0.9459759360745529,
+            0.2978985681866901,
+            -0.1280077007066127
+          ],
+          [
+            0.32240546299975964,
+            0.822321953365185,
+            -0.46887239462520874
+          ],
+          [
+            -0.03441287253026671,
+            -0.4848123844189491,
+            -0.8739409053924808
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000008/rgb.png",
+        "sha256": "85e31a42f4c6c797be385bdb1dacd87853425b8e4dd45ba87c041e2a6e736639"
+      },
+      "depth": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000008/depth.npy",
+        "sha256": "41bdf7354900900fcfea2b6a937be3c6f3460d0e38cf4b16d34194997cd74d47"
+      },
+      "support": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000008/support.npy",
+        "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+      },
+      "accepted_anchor": null,
+      "anchor_newly_delivered": false,
+      "detection_scheduled": false
+    },
+    {
+      "frame_id": 9,
+      "frame_uid": "E02B__view_clip_01:regular:9",
+      "source_step": 267,
+      "source_time_s": 0.5340000000000004,
+      "delivery_step": 267,
+      "delivery_time_s": 0.5340000000000004,
+      "camera_pose": {
+        "position_m": [
+          -0.06463430136009492,
+          -0.2403023001978099,
+          0.21414357074017065
+        ],
+        "quaternion_wxyz": [
+          -0.024442041397950066,
+          0.1622498064243542,
+          0.9542958882495416,
+          -0.24979380416170938
+        ],
+        "R_world_from_optical": [
+          [
+            -0.9461551738551203,
+            0.2974577052755466,
+            -0.12770787195545844
+          ],
+          [
+            0.3218795872846344,
+            0.8225561114353617,
+            -0.46882296747259405
+          ],
+          [
+            -0.03440811352950312,
+            -0.48468583341432786,
+            -0.8740112840294443
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000009/rgb.png",
+        "sha256": "73779e6c33c6f55ae8ad8deda0e86c566f6304921634c1e1499f22be67248af6"
+      },
+      "depth": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000009/depth.npy",
+        "sha256": "ad01bc84d0e738b833177f94326deecc8daacceb2de88a420074448d23fc3d17"
+      },
+      "support": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000009/support.npy",
+        "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+      },
+      "accepted_anchor": null,
+      "anchor_newly_delivered": false,
+      "detection_scheduled": false
+    },
+    {
+      "frame_id": 10,
+      "frame_uid": "E02B__view_clip_01:regular:10",
+      "source_step": 300,
+      "source_time_s": 0.6000000000000004,
+      "delivery_step": 300,
+      "delivery_time_s": 0.6000000000000004,
+      "camera_pose": {
+        "position_m": [
+          -0.06415792726393929,
+          -0.240422903086884,
+          0.21412270748698842
+        ],
+        "quaternion_wxyz": [
+          -0.024190147594357912,
+          0.1613106237907368,
+          0.9544661529814417,
+          -0.24977606415430093
+        ],
+        "R_world_from_optical": [
+          [
+            -0.9467874388232129,
+            0.2958468213343016,
+            -0.1267604196623309
+          ],
+          [
+            0.32001530076402307,
+            0.8231816008556596,
+            -0.469001342524331
+          ],
+          [
+            -0.03440571120457062,
+            -0.48460985371647447,
+            -0.8740535090698992
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000010/rgb.png",
+        "sha256": "ef486dd4280bd585ba4cdfdb9930e29d135054c5bf6a37fc1d6a43bee1fc05e6"
+      },
+      "depth": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000010/depth.npy",
+        "sha256": "87d0371dd10b20f52d950ff68b1071339945be50c7958a0abf3b9949697d07d8"
+      },
+      "support": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000010/support.npy",
+        "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+      },
+      "accepted_anchor": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000010/accepted_detector_mask.npy",
+        "sha256": "5b2b9a478f71b118ce3ab28bba9da005da4dd639e9738666905da2372c2993ad"
+      },
+      "anchor_newly_delivered": true,
+      "detection_scheduled": true
+    },
+    {
+      "frame_id": 11,
+      "frame_uid": "E02B__view_clip_01:regular:11",
+      "source_step": 334,
+      "source_time_s": 0.6680000000000005,
+      "delivery_step": 334,
+      "delivery_time_s": 0.6680000000000005,
+      "camera_pose": {
+        "position_m": [
+          -0.06307024006825207,
+          -0.24070627525199917,
+          0.2141099743627173
+        ],
+        "quaternion_wxyz": [
+          -0.02362268289428111,
+          0.1591568230190782,
+          0.9548344185811659,
+          -0.24980453885411438
+        ],
+        "R_world_from_optical": [
+          [
+            -0.9482221490787,
+            0.2921347183274884,
+            -0.12462769493290976
+          ],
+          [
+            0.31573893195509983,
+            0.8245335961087139,
+            -0.4695245209101273
+          ],
+          [
+            -0.034404692186157125,
+            -0.48456336555269097,
+            -0.8740793224415188
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000011/rgb.png",
+        "sha256": "72ab39cac953e594e6ec058a1c0ccdecfb94006b6a59750129e76811ddb26367"
+      },
+      "depth": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000011/depth.npy",
+        "sha256": "4d430b93ba563903da95c62520d22ee120919630f4f4d92aa205b2b29743dcc3"
+      },
+      "support": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000011/support.npy",
+        "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+      },
+      "accepted_anchor": null,
+      "anchor_newly_delivered": false,
+      "detection_scheduled": false
+    },
+    {
+      "frame_id": 12,
+      "frame_uid": "E02B__view_clip_01:regular:12",
+      "source_step": 367,
+      "source_time_s": 0.7340000000000005,
+      "delivery_step": 367,
+      "delivery_time_s": 0.7340000000000005,
+      "camera_pose": {
+        "position_m": [
+          -0.06124184839581197,
+          -0.24117559040660733,
+          0.2141027582261366
+        ],
+        "quaternion_wxyz": [
+          -0.022673086623311797,
+          0.15553552656588931,
+          0.9554348145495998,
+          -0.2498778626957875
+        ],
+        "R_world_from_optical": [
+          [
+            -0.9505892622376861,
+            0.2858771091084104,
+            -0.12105508252951847
+          ],
+          [
+            0.30853911881300883,
+            0.8267395074209128,
+            -0.4704310778759385
+          ],
+          [
+            -0.034404457276674794,
+            -0.48453695974326183,
+            -0.8740939697551133
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000012/rgb.png",
+        "sha256": "d6eeb5cfdaea8fe54fc61684b6f0b6b43151be13bccc84462b68e20e7b6b21f8"
+      },
+      "depth": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000012/depth.npy",
+        "sha256": "cf8d0831f20b05677b7cc38133a399b5e89f51f479deea28e02a3e850b781819"
+      },
+      "support": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000012/support.npy",
+        "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+      },
+      "accepted_anchor": null,
+      "anchor_newly_delivered": false,
+      "detection_scheduled": false
+    },
+    {
+      "frame_id": 13,
+      "frame_uid": "E02B__view_clip_01:regular:13",
+      "source_step": 400,
+      "source_time_s": 0.8000000000000006,
+      "delivery_step": 400,
+      "delivery_time_s": 0.8000000000000006,
+      "camera_pose": {
+        "position_m": [
+          -0.058529944969365796,
+          -0.24184677825134465,
+          0.21409865586911406
+        ],
+        "quaternion_wxyz": [
+          -0.02126888122455155,
+          0.15017059802190522,
+          0.9562949035499638,
+          -0.2499929671522065
+        ],
+        "R_world_from_optical": [
+          [
+            -0.9539928523623981,
+            0.2765806136521295,
+            -0.11576183219553104
+          ],
+          [
+            0.29784889655346347,
+            0.8299046157283578,
+            -0.4717460795964817
+          ],
+          [
+            -0.03440454131853841,
+            -0.48452192204747274,
+            -0.874102302131783
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000013/rgb.png",
+        "sha256": "9e03441a714174f9d24ecc10a1b6b1be131fb583691693fb442123eeda5e347d"
+      },
+      "depth": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000013/depth.npy",
+        "sha256": "1dee1fb4a1a550717b3a44d8936a48f3e5ea69a6b64370d8491119a98fd40f06"
+      },
+      "support": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000013/support.npy",
+        "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+      },
+      "accepted_anchor": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000013/accepted_detector_mask.npy",
+        "sha256": "ed3fec4e6ecad5e5e02ddddf4cce8e0e919d286e15e9a0e32ec6222c3b466c03"
+      },
+      "anchor_newly_delivered": true,
+      "detection_scheduled": true
+    },
+    {
+      "frame_id": 14,
+      "frame_uid": "E02B__view_clip_01:regular:14",
+      "source_step": 434,
+      "source_time_s": 0.8680000000000007,
+      "delivery_step": 434,
+      "delivery_time_s": 0.8680000000000007,
+      "camera_pose": {
+        "position_m": [
+          -0.05476543132984637,
+          -0.24272637874968883,
+          0.21409647385284777
+        ],
+        "quaternion_wxyz": [
+          -0.01932565777311991,
+          0.1427379995597561,
+          0.9574336687354582,
+          -0.25014626202499207
+        ],
+        "R_world_from_optical": [
+          [
+            -0.9585047648666305,
+            0.26365585106667466,
+            -0.10841682492248414
+          ],
+          [
+            0.2829928152791553,
+            0.8341054221532059,
+            -0.4734798952806756
+          ],
+          [
+            -0.03440468323270765,
+            -0.48451391820352196,
+            -0.8741067330931204
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000014/rgb.png",
+        "sha256": "3f7076e10ed3dcb2955b7025f9eb49940dd0c625efc25d4211e7f3dfee13e35b"
+      },
+      "depth": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000014/depth.npy",
+        "sha256": "eeb35d89f25c7dae051a8e4434e384810b1306196af50f8b8829f457d3bf0fa7"
+      },
+      "support": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000014/support.npy",
+        "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+      },
+      "accepted_anchor": null,
+      "anchor_newly_delivered": false,
+      "detection_scheduled": false
+    },
+    {
+      "frame_id": 15,
+      "frame_uid": "E02B__view_clip_01:regular:15",
+      "source_step": 467,
+      "source_time_s": 0.9340000000000007,
+      "delivery_step": 467,
+      "delivery_time_s": 0.9340000000000007,
+      "camera_pose": {
+        "position_m": [
+          -0.050203058548377325,
+          -0.24371082285768064,
+          0.2140956100718694
+        ],
+        "quaternion_wxyz": [
+          -0.016978547752357895,
+          0.13375243601355982,
+          0.9587306857559762,
+          -0.25031477576550504
+        ],
+        "R_world_from_optical": [
+          [
+            -0.963644029553319,
+            0.2479651666547143,
+            -0.09951613151716591
+          ],
+          [
+            0.26496509214853586,
+            0.8389055977878069,
+            -0.47542706900533127
+          ],
+          [
+            -0.03440471259813123,
+            -0.484510757492733,
+            -0.8741084838993716
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000015/rgb.png",
+        "sha256": "56320e3d777c32c0c547c08705531557da33e445138304020c749f63cc9780a3"
+      },
+      "depth": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000015/depth.npy",
+        "sha256": "07624f7137bd8c27a5c2d68e91020931e4f068127327705e6c160652bab27371"
+      },
+      "support": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000015/support.npy",
+        "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+      },
+      "accepted_anchor": null,
+      "anchor_newly_delivered": false,
+      "detection_scheduled": false
+    },
+    {
+      "frame_id": 16,
+      "frame_uid": "E02B__view_clip_01:regular:16",
+      "source_step": 500,
+      "source_time_s": 1.0000000000000007,
+      "delivery_step": 500,
+      "delivery_time_s": 1.0000000000000007,
+      "camera_pose": {
+        "position_m": [
+          -0.04484967429909521,
+          -0.24475277820019858,
+          0.2140954995401988
+        ],
+        "quaternion_wxyz": [
+          -0.014234329837907773,
+          0.12323746244103488,
+          0.9601389901328551,
+          -0.2504855910662746
+        ],
+        "R_world_from_optical": [
+          [
+            -0.9692198234103198,
+            0.22951919642358048,
+            -0.08907228739367437
+          ],
+          [
+            0.24378117451510306,
+            0.8441389930385466,
+            -0.47749355952086353
+          ],
+          [
+            -0.034404547090527426,
+            -0.4845103702759534,
+            -0.8741087050444888
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000016/rgb.png",
+        "sha256": "00d2e106e3b59408b49039aa32ab68b5afa58eb0a7d98b84e0ad4d2a233065fa"
+      },
+      "depth": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000016/depth.npy",
+        "sha256": "549387b34849efd1c8bc774093d4f28358b2d09fbb93c37e9a66e10210394cd9"
+      },
+      "support": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000016/support.npy",
+        "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+      },
+      "accepted_anchor": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000016/accepted_detector_mask.npy",
+        "sha256": "660fab83537769e580748ed3dc9bbe3c509f720f47a387e7f6b0a7892046fc22"
+      },
+      "anchor_newly_delivered": true,
+      "detection_scheduled": true
+    },
+    {
+      "frame_id": 17,
+      "frame_uid": "E02B__view_clip_01:regular:17",
+      "source_step": 534,
+      "source_time_s": 1.0680000000000007,
+      "delivery_step": 534,
+      "delivery_time_s": 1.0680000000000007,
+      "camera_pose": {
+        "position_m": [
+          -0.038680233802283304,
+          -0.2458036459048084,
+          0.21409580442752166
+        ],
+        "quaternion_wxyz": [
+          -0.01108337356879495,
+          0.11115296546130679,
+          0.9616127403405783,
+          -0.25064539635543936
+        ],
+        "R_world_from_optical": [
+          [
+            -0.9750443541989837,
+            0.20821622230624573,
+            -0.0770357846276779
+          ],
+          [
+            0.21932820855066978,
+            0.849643807109964,
+            -0.4795837132072348
+          ],
+          [
+            -0.03440413170884892,
+            -0.4845115125651829,
+            -0.874108088232318
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000017/rgb.png",
+        "sha256": "a0e61de2351a951e0871544764345838f0e6eace076de070cbcd8fd97d9865f6"
+      },
+      "depth": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000017/depth.npy",
+        "sha256": "5697d1f73dae8b53c75c3fe3023f61ea9c6264b6ec769d3dca1332c3cf5e728e"
+      },
+      "support": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000017/support.npy",
+        "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+      },
+      "accepted_anchor": null,
+      "anchor_newly_delivered": false,
+      "detection_scheduled": false
+    },
+    {
+      "frame_id": 18,
+      "frame_uid": "E02B__view_clip_01:regular:18",
+      "source_step": 567,
+      "source_time_s": 1.1340000000000008,
+      "delivery_step": 567,
+      "delivery_time_s": 1.1340000000000008,
+      "camera_pose": {
+        "position_m": [
+          -0.03227530503197596,
+          -0.246726721671221,
+          0.21409622837325676
+        ],
+        "quaternion_wxyz": [
+          -0.007823494883381259,
+          0.09863886635089027,
+          0.9629766325300108,
+          -0.2507691611302737
+        ],
+        "R_world_from_optical": [
+          [
+            -0.9804183339456415,
+            0.18605006421229117,
+            -0.06453885705413638
+          ],
+          [
+            0.19389762920834122,
+            0.8547704037420597,
+            -0.48142628332281584
+          ],
+          [
+            -0.03440348602447937,
+            -0.4845130859876107,
+            -0.8741072415076567
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000018/rgb.png",
+        "sha256": "4753f90a4d7b39a97960653511c85cdad9f274d50394cab94a334e402a92cf02"
+      },
+      "depth": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000018/depth.npy",
+        "sha256": "9417c32e13609b1723332533e0b2e3bc36aac397ddf5b76e350f7cb9c15032db"
+      },
+      "support": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000018/support.npy",
+        "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+      },
+      "accepted_anchor": null,
+      "anchor_newly_delivered": false,
+      "detection_scheduled": false
+    },
+    {
+      "frame_id": 19,
+      "frame_uid": "E02B__view_clip_01:regular:19",
+      "source_step": 600,
+      "source_time_s": 1.2000000000000008,
+      "delivery_step": 600,
+      "delivery_time_s": 1.2000000000000008,
+      "camera_pose": {
+        "position_m": [
+          -0.025707072907984293,
+          -0.2474975744131272,
+          0.21409656810457836
+        ],
+        "quaternion_wxyz": [
+          -0.004490636176031989,
+          0.08583238208783786,
+          0.9642023095305232,
+          -0.250851634772163
+        ],
+        "R_world_from_optical": [
+          [
+            -0.9852252727437235,
+            0.16326659523134987,
+            -0.05172215027062881
+          ],
+          [
+            0.16777252893504843,
+            0.8594125190345212,
+            -0.4829725671934964
+          ],
+          [
+            -0.03440262318186337,
+            -0.484514335193811,
+            -0.8741065830377354
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000019/rgb.png",
+        "sha256": "2c84ad18bcec2ef4024e3b7cc731e8a31e545e8bc317be3a77435e7ad3658d2e"
+      },
+      "depth": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000019/depth.npy",
+        "sha256": "38ff81f0f737c0fbe26c1bc4fed9c109eb6c25c7dbdc9b2e3a2315f7eac74f4d"
+      },
+      "support": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000019/support.npy",
+        "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+      },
+      "accepted_anchor": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000019/accepted_detector_mask.npy",
+        "sha256": "c42f5dc312b342c552abf68e58f61b46a8de4554b8dd76b6561d6c7f6e0a16f4"
+      },
+      "anchor_newly_delivered": true,
+      "detection_scheduled": true
+    },
+    {
+      "frame_id": 20,
+      "frame_uid": "E02B__view_clip_01:regular:20",
+      "source_step": 634,
+      "source_time_s": 1.268000000000001,
+      "delivery_step": 634,
+      "delivery_time_s": 1.268000000000001,
+      "camera_pose": {
+        "position_m": [
+          -0.01904370944549607,
+          -0.2480993584408021,
+          0.21409667966196852
+        ],
+        "quaternion_wxyz": [
+          -0.0011180950444587157,
+          0.07286091574836792,
+          0.965269129368828,
+          -0.2508895069693533
+        ],
+        "R_world_from_optical": [
+          [
+            -0.9893800736395613,
+            0.14009974878998702,
+            -0.03871860371911977
+          ],
+          [
+            0.14122182204778352,
+            0.8634914844979678,
+            -0.4841888610624984
+          ],
+          [
+            -0.034401553198654705,
+            -0.4845147227778303,
+            -0.8741064103122924
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000020/rgb.png",
+        "sha256": "059bc9f9461fd8e3d3cd494166cf2d0a789c56efd9cf8036d1f7807fe71af15a"
+      },
+      "depth": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000020/depth.npy",
+        "sha256": "9db01372524f035073cbf63e6d7582415cd6dd980bb3fee9a568bde83b124f26"
+      },
+      "support": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000020/support.npy",
+        "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+      },
+      "accepted_anchor": null,
+      "anchor_newly_delivered": false,
+      "detection_scheduled": false
+    },
+    {
+      "frame_id": 21,
+      "frame_uid": "E02B__view_clip_01:regular:21",
+      "source_step": 667,
+      "source_time_s": 1.334000000000001,
+      "delivery_step": 667,
+      "delivery_time_s": 1.334000000000001,
+      "camera_pose": {
+        "position_m": [
+          -0.012939433888909443,
+          -0.24849240622043214,
+          0.21409648363902134
+        ],
+        "quaternion_wxyz": [
+          0.0019654782726554318,
+          0.060989857474243125,
+          0.9660919614298218,
+          -0.25088383017068006
+        ],
+        "R_world_from_optical": [
+          [
+            -0.9925527483608619,
+            0.11882983550355573,
+            -0.026805072570249232
+          ],
+          [
+            0.11685740863491155,
+            0.8666750820883212,
+            -0.4849934516406732
+          ],
+          [
+            -0.03440040360855877,
+            -0.48451395468180125,
+            -0.8741068813080977
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000021/rgb.png",
+        "sha256": "93aceadab9b8c5d395c6b26788300e6cf038b890498f488b338c48b1c0b04545"
+      },
+      "depth": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000021/depth.npy",
+        "sha256": "09d7cc2171519e274391f3b7595ca837ab54997c5814bf093adba7176ec5c293"
+      },
+      "support": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000021/support.npy",
+        "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+      },
+      "accepted_anchor": null,
+      "anchor_newly_delivered": false,
+      "detection_scheduled": false
+    },
+    {
+      "frame_id": 22,
+      "frame_uid": "E02B__view_clip_01:regular:22",
+      "source_step": 700,
+      "source_time_s": 1.400000000000001,
+      "delivery_step": 700,
+      "delivery_time_s": 1.400000000000001,
+      "camera_pose": {
+        "position_m": [
+          -0.007426935678057512,
+          -0.24871791447356195,
+          0.21409598924301912
+        ],
+        "quaternion_wxyz": [
+          0.004746399627299418,
+          0.050274862862233614,
+          0.9667090696910258,
+          -0.25084553899137396
+        ],
+        "R_world_from_optical": [
+          [
+            -0.9948998197095229,
+            0.09958355815834428,
+            -0.016045675008611905
+          ],
+          [
+            0.09482110546723076,
+            0.869097907464621,
+            -0.4854665644496938
+          ],
+          [
+            -0.034399225280965715,
+            -0.48451206608828645,
+            -0.8741079745174097
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000022/rgb.png",
+        "sha256": "470d59770b12dddb8a8cf394f234a815a595f63b760f0852f0e265a12084cbe8"
+      },
+      "depth": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000022/depth.npy",
+        "sha256": "852ea52772f81abde9a3b83f820a63e796f2fc887227d0dce1a7a7cf05045a8e"
+      },
+      "support": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000022/support.npy",
+        "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+      },
+      "accepted_anchor": null,
+      "anchor_newly_delivered": false,
+      "detection_scheduled": true
+    },
+    {
+      "frame_id": 23,
+      "frame_uid": "E02B__view_clip_01:regular:23",
+      "source_step": 734,
+      "source_time_s": 1.468000000000001,
+      "delivery_step": 734,
+      "delivery_time_s": 1.468000000000001,
+      "camera_pose": {
+        "position_m": [
+          -0.0025646651437501084,
+          -0.2488151071824592,
+          0.21409523716570142
+        ],
+        "quaternion_wxyz": [
+          0.007197216274635432,
+          0.040824593817941054,
+          0.9671546689831846,
+          -0.2507855635428851
+        ],
+        "R_world_from_optical": [
+          [
+            -0.9965631052349919,
+            0.08257730891947643,
+            -0.0065547948866926335
+          ],
+          [
+            0.07535747716197855,
+            0.8708799073161547,
+            -0.4856845042502247
+          ],
+          [
+            -0.03439808018147431,
+            -0.4845092105260972,
+            -0.8741096023927467
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000023/rgb.png",
+        "sha256": "7422e0ae231071eeb917e0bf609b25abb33c214e97da8858bbdb1f7b925f411e"
+      },
+      "depth": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000023/depth.npy",
+        "sha256": "daa26f5f96c42e82d0c6e5f80f8c6771af5424812aa860fb3d3178c41402c1d5"
+      },
+      "support": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000023/support.npy",
+        "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+      },
+      "accepted_anchor": null,
+      "anchor_newly_delivered": false,
+      "detection_scheduled": false
+    },
+    {
+      "frame_id": 24,
+      "frame_uid": "E02B__view_clip_01:regular:24",
+      "source_step": 767,
+      "source_time_s": 1.5340000000000011,
+      "delivery_step": 767,
+      "delivery_time_s": 1.5340000000000011,
+      "camera_pose": {
+        "position_m": [
+          0.0012331740758626617,
+          -0.24882475136683832,
+          0.21409438429652494
+        ],
+        "quaternion_wxyz": [
+          0.009110626871324398,
+          0.0334418799679765,
+          0.9674385537440909,
+          -0.25072152255392854
+        ],
+        "R_world_from_optical": [
+          [
+            -0.9975972742844371,
+            0.06927438846260373,
+            0.0008587452429186654
+          ],
+          [
+            0.060137467500206966,
+            0.8720407175848939,
+            -0.485724687324706
+          ],
+          [
+            -0.034397141493465844,
+            -0.48450598136365053,
+            -0.874111429212502
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000024/rgb.png",
+        "sha256": "e235f144294a5ec7232a428ad5c45c45b002f4ce5b6d786908ed538da0ee76a7"
+      },
+      "depth": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000024/depth.npy",
+        "sha256": "cc2bb4bbc4855f4a71a667c866784c977a997ee7d89ec64a554286703c677763"
+      },
+      "support": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000024/support.npy",
+        "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+      },
+      "accepted_anchor": null,
+      "anchor_newly_delivered": false,
+      "detection_scheduled": false
+    },
+    {
+      "frame_id": 25,
+      "frame_uid": "E02B__view_clip_01:regular:25",
+      "source_step": 800,
+      "source_time_s": 1.6000000000000012,
+      "delivery_step": 800,
+      "delivery_time_s": 1.6000000000000012,
+      "camera_pose": {
+        "position_m": [
+          0.004078751969036124,
+          -0.24879386027999476,
+          0.21409353727593466
+        ],
+        "quaternion_wxyz": [
+          0.010544001080672896,
+          0.02790877810075941,
+          0.9676144451788113,
+          -0.25066353868768865
+        ],
+        "R_world_from_optical": [
+          [
+            -0.9982198482922666,
+            0.05929586692078632,
+            0.0064136293529085345
+          ],
+          [
+            0.04872388042955319,
+            0.8727777809549764,
+            -0.48567986220060005
+          ],
+          [
+            -0.034396481669651834,
+            -0.4845027814547814,
+            -0.8741132288275527
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000025/rgb.png",
+        "sha256": "b6752545a1980eea58514abfeb9eee3180d40c8e44841b2443a5a39caacaf1dc"
+      },
+      "depth": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000025/depth.npy",
+        "sha256": "4e62f2b85be749ebfe07ec3f6f9f75713553a844c2c35642652d941ebedaf573"
+      },
+      "support": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000025/support.npy",
+        "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+      },
+      "accepted_anchor": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000025/accepted_detector_mask.npy",
+        "sha256": "f3517837b98986ec41d5a12d6efa448d7e331fd590a56202396f966b26ed262b"
+      },
+      "anchor_newly_delivered": true,
+      "detection_scheduled": true
+    },
+    {
+      "frame_id": 26,
+      "frame_uid": "E02B__view_clip_01:regular:26",
+      "source_step": 834,
+      "source_time_s": 1.6680000000000013,
+      "delivery_step": 834,
+      "delivery_time_s": 1.6680000000000013,
+      "camera_pose": {
+        "position_m": [
+          0.006072967701609167,
+          -0.24875271334822555,
+          0.21409278611043955
+        ],
+        "quaternion_wxyz": [
+          0.011548513839746631,
+          0.024030176930911185,
+          0.9677189438276983,
+          -0.2506176932735724
+        ],
+        "R_world_from_optical": [
+          [
+            -0.9985783648495247,
+            0.05229743867765864,
+            0.01030665620879678
+          ],
+          [
+            0.04072039108063773,
+            0.8732266448298054,
+            -0.4856100045401875
+          ],
+          [
+            -0.03439620625431988,
+            -0.4844999532167547,
+            -0.8741148072926536
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000026/rgb.png",
+        "sha256": "a8c237c4aa2a7f720162c4bd7adeb4a1648f6c09b93c6b8f6f17da8ceeb2add2"
+      },
+      "depth": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000026/depth.npy",
+        "sha256": "ba8099eb042e0ce15f130e9d84e01f97fcd4c42414bea4c8c2f43dbcd0e24075"
+      },
+      "support": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000026/support.npy",
+        "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+      },
+      "accepted_anchor": null,
+      "anchor_newly_delivered": false,
+      "detection_scheduled": false
+    },
+    {
+      "frame_id": 28,
+      "frame_uid": "E02B__view_clip_01:regular:28",
+      "source_step": 867,
+      "source_time_s": 1.7340000000000013,
+      "delivery_step": 867,
+      "delivery_time_s": 1.7340000000000013,
+      "camera_pose": {
+        "position_m": [
+          0.007273726280649385,
+          -0.2487201663464464,
+          0.2140922422798241
+        ],
+        "quaternion_wxyz": [
+          0.012153451501414003,
+          0.021694628451004408,
+          0.9677744085494785,
+          -0.2505879703211677
+        ],
+        "R_world_from_optical": [
+          [
+            -0.998763273425951,
+            0.04808202992401513,
+            0.012650772856413311
+          ],
+          [
+            0.03589999494747079,
+            0.8734700244533805,
+            -0.4855525787638056
+          ],
+          [
+            -0.03439642449804952,
+            -0.4844979203049237,
+            -0.8741159254938403
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000028/rgb.png",
+        "sha256": "5b88d49b486a0b41c318aec000853cec0729462d2886338799e5961591781ee4"
+      },
+      "depth": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000028/depth.npy",
+        "sha256": "17619cd9d009642d4b183bc7fcc4ef50fe769d5188903f82ff0e626b10b5a8ee"
+      },
+      "support": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000028/support.npy",
+        "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+      },
+      "accepted_anchor": null,
+      "anchor_newly_delivered": false,
+      "detection_scheduled": false
+    },
+    {
+      "frame_id": 29,
+      "frame_uid": "E02B__view_clip_01:regular:29",
+      "source_step": 900,
+      "source_time_s": 1.8000000000000014,
+      "delivery_step": 900,
+      "delivery_time_s": 1.8000000000000014,
+      "camera_pose": {
+        "position_m": [
+          0.008000788983250195,
+          -0.24869761911449462,
+          0.2140918809828822
+        ],
+        "quaternion_wxyz": [
+          0.012519858394721542,
+          0.020280624236196185,
+          0.96780525890208,
+          -0.25056921252987996
+        ],
+        "R_world_from_optical": [
+          [
+            -0.9988638988527326,
+            0.045529571697117265,
+            0.01407016950128557
+          ],
+          [
+            0.032981207461313326,
+            0.873607532025492,
+            -0.485512224297929
+          ],
+          [
+            -0.03439696967919788,
+            -0.4844965821235541,
+            -0.8741166457558639
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000029/rgb.png",
+        "sha256": "f4bd982dc9170e6e35a3fa97744ebf01a9d5f7e82d427e9bcf2ab6950bbba885"
+      },
+      "depth": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000029/depth.npy",
+        "sha256": "ce91be80f353133e1d1423a032583c6ba364bc695c566a1895dfa8146aeba0e2"
+      },
+      "support": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000029/support.npy",
+        "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+      },
+      "accepted_anchor": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000029/accepted_detector_mask.npy",
+        "sha256": "7caee05cac2c71ff146247cd57afbfe656c1daa4fc0c3bd9c0084b165977f439"
+      },
+      "anchor_newly_delivered": true,
+      "detection_scheduled": true
+    },
+    {
+      "frame_id": 30,
+      "frame_uid": "E02B__view_clip_01:regular:30",
+      "source_step": 934,
+      "source_time_s": 1.8680000000000014,
+      "delivery_step": 934,
+      "delivery_time_s": 1.8680000000000014,
+      "camera_pose": {
+        "position_m": [
+          0.008450969399798785,
+          -0.2486825872700169,
+          0.21409165034159724
+        ],
+        "quaternion_wxyz": [
+          0.012746811966078492,
+          0.019405294849639192,
+          0.9678233206592789,
+          -0.25055732538592035
+        ],
+        "R_world_from_optical": [
+          [
+            -0.9989219066329993,
+            0.04394940802633616,
+            0.014949046217957493
+          ],
+          [
+            0.03117417957266467,
+            0.8736889224545046,
+            -0.4854851566302071
+          ],
+          [
+            -0.03439760132136058,
+            -0.48449573405182844,
+            -0.8741170909603102
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000030/rgb.png",
+        "sha256": "5f56294105a52cfd6b0025826c2a1bd0e7925ccc592de87c454d15efc52c910f"
+      },
+      "depth": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000030/depth.npy",
+        "sha256": "5219b274bcb92ab2e9dc71c6065b5f7dab93154a9d51742c058da586a5409123"
+      },
+      "support": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000030/support.npy",
+        "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+      },
+      "accepted_anchor": null,
+      "anchor_newly_delivered": false,
+      "detection_scheduled": false
+    },
+    {
+      "frame_id": 32,
+      "frame_uid": "E02B__view_clip_01:regular:32",
+      "source_step": 967,
+      "source_time_s": 1.9340000000000015,
+      "delivery_step": 967,
+      "delivery_time_s": 1.9340000000000015,
+      "camera_pose": {
+        "position_m": [
+          0.008715933536067305,
+          -0.24867336019247316,
+          0.21409151755958072
+        ],
+        "quaternion_wxyz": [
+          0.012880450818307479,
+          0.018890267759807754,
+          0.9678335733826574,
+          -0.2505502464657261
+        ],
+        "R_world_from_optical": [
+          [
+            -0.9989545035413597,
+            0.04301967095049309,
+            0.015466342998477416
+          ],
+          [
+            0.030110870442026684,
+            0.8737354635598532,
+            -0.4854685110273082
+          ],
+          [
+            -0.03439818797057098,
+            -0.4844952503680087,
+            -0.874117335965362
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000032/rgb.png",
+        "sha256": "0456ca09c5193ac30a782316051ecb8e40c6803f7f05b6898cac343c689ebfb6"
+      },
+      "depth": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000032/depth.npy",
+        "sha256": "2053472e46049bf3fea9683843b0dcc9f94d7627fac385804b93eb945e9d22fa"
+      },
+      "support": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000032/support.npy",
+        "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+      },
+      "accepted_anchor": null,
+      "anchor_newly_delivered": false,
+      "detection_scheduled": false
+    },
+    {
+      "frame_id": 33,
+      "frame_uid": "E02B__view_clip_01:regular:33",
+      "source_step": 1000,
+      "source_time_s": 2.0000000000000013,
+      "delivery_step": 1000,
+      "delivery_time_s": 2.0000000000000013,
+      "camera_pose": {
+        "position_m": [
+          0.00895967209882995,
+          -0.24866465709669117,
+          0.21409145153359094
+        ],
+        "quaternion_wxyz": [
+          0.013003448207531148,
+          0.01841668735289462,
+          0.9678427249987006,
+          -0.250543799821008
+        ],
+        "R_world_from_optical": [
+          [
+            -0.9989834719233195,
+            0.04216478039553033,
+            0.015942211836093387
+          ],
+          [
+            0.029133047096768214,
+            0.8737772599963928,
+            -0.48545294878088197
+          ],
+          [
+            -0.03439895915413227,
+            -0.48449502702029135,
+            -0.8741174294119294
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000033/rgb.png",
+        "sha256": "d305dfa3f8714918f7786e9e189dcae7ee9bb27bedf2b2f13726077b1a50f512"
+      },
+      "depth": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000033/depth.npy",
+        "sha256": "09003848beaaf556f0189afaa70e4e39720a4a11fc33fb25bca5d2382b01fbf1"
+      },
+      "support": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000033/support.npy",
+        "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+      },
+      "accepted_anchor": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000033/accepted_detector_mask.npy",
+        "sha256": "d962df23c9c89563d5e021d6fab3e9f5d06827edf2830618652b3bd288824a1b"
+      },
+      "anchor_newly_delivered": true,
+      "detection_scheduled": true
+    },
+    {
+      "frame_id": 34,
+      "frame_uid": "E02B__view_clip_01:regular:34",
+      "source_step": 1034,
+      "source_time_s": 2.067999999999994,
+      "delivery_step": 1034,
+      "delivery_time_s": 2.067999999999994,
+      "camera_pose": {
+        "position_m": [
+          0.009469687328968322,
+          -0.24864575093914285,
+          0.2140914415610313
+        ],
+        "quaternion_wxyz": [
+          0.013260671288426187,
+          0.01742511619236949,
+          0.9678610742712184,
+          -0.25053035910489124
+        ],
+        "R_world_from_optical": [
+          [
+            -0.9990410398453254,
+            0.040374584834217735,
+            0.016937933883309775
+          ],
+          [
+            0.027085781874772404,
+            0.8738618089849133,
+            -0.48541930247760756
+          ],
+          [
+            -0.03440001635178491,
+            -0.484495027525649,
+            -0.874117387527509
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000034/rgb.png",
+        "sha256": "fab0539f1f651f5fe611a2a94a6bd5370971c882c4ae818585001506b0fd1005"
+      },
+      "depth": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000034/depth.npy",
+        "sha256": "dabb07f5a7753f3871fba0fbf5214dc01f90bd3cb721d12057db2406770d981a"
+      },
+      "support": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000034/support.npy",
+        "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+      },
+      "accepted_anchor": null,
+      "anchor_newly_delivered": false,
+      "detection_scheduled": false
+    },
+    {
+      "frame_id": 35,
+      "frame_uid": "E02B__view_clip_01:regular:35",
+      "source_step": 1067,
+      "source_time_s": 2.1339999999999866,
+      "delivery_step": 1067,
+      "delivery_time_s": 2.1339999999999866,
+      "camera_pose": {
+        "position_m": [
+          0.01050024416565621,
+          -0.2486043966154432,
+          0.21409149559594132
+        ],
+        "quaternion_wxyz": [
+          0.013780174138123337,
+          0.015420235835533622,
+          0.9678950463067244,
+          -0.25050249991248086
+        ],
+        "R_world_from_optical": [
+          [
+            -0.999144646254998,
+            0.03675427589784728,
+            0.018949909318984836
+          ],
+          [
+            0.02294640361453043,
+            0.874021427728747,
+            -0.4853452445756109
+          ],
+          [
+            -0.03440113982314962,
+            -0.48449527043535257,
+            -0.87411720867664
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000035/rgb.png",
+        "sha256": "92223ce810e85cddbb260896e533d1e0b8d134e3088bdbe3760c1efe0b7fb400"
+      },
+      "depth": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000035/depth.npy",
+        "sha256": "75343b0c592ee2e77e3a3de04870bd67f3eb917023ec1ddcfb84c8aa58110510"
+      },
+      "support": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000035/support.npy",
+        "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+      },
+      "accepted_anchor": null,
+      "anchor_newly_delivered": false,
+      "detection_scheduled": false
+    },
+    {
+      "frame_id": 36,
+      "frame_uid": "E02B__view_clip_01:regular:36",
+      "source_step": 1100,
+      "source_time_s": 2.1999999999999793,
+      "delivery_step": 1100,
+      "delivery_time_s": 2.1999999999999793,
+      "camera_pose": {
+        "position_m": [
+          0.012262772442599188,
+          -0.2485237844557486,
+          0.21409164485845392
+        ],
+        "quaternion_wxyz": [
+          0.014668500195821806,
+          0.011989508922096973,
+          0.9679435269653645,
+          -0.2504524213970836
+        ],
+        "R_world_from_optical": [
+          [
+            -0.9992821735556237,
+            0.03055785788988883,
+            0.02239095654786954
+          ],
+          [
+            0.01586281232066017,
+            0.8742596725842886,
+            -0.4851993364361608
+          ],
+          [
+            -0.034402162711474046,
+            -0.4844958639802745,
+            -0.8741168394366851
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000036/rgb.png",
+        "sha256": "dfab2d7271d817c6d94b0179fbfcdb2f6a16090e7c6ab8b861e7d0fe58a04720"
+      },
+      "depth": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000036/depth.npy",
+        "sha256": "3830a8c7377b141248d25f1fc1909bb46664bb2f15dec01bee134fc0737c9dda"
+      },
+      "support": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000036/support.npy",
+        "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+      },
+      "accepted_anchor": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000036/accepted_detector_mask.npy",
+        "sha256": "0b44f48a1a6cd5db7d0dee751fd1f29666aa9cfa7b5a9638fda8b56b7fd08ae9"
+      },
+      "anchor_newly_delivered": true,
+      "detection_scheduled": true
+    },
+    {
+      "frame_id": 37,
+      "frame_uid": "E02B__view_clip_01:regular:37",
+      "source_step": 1134,
+      "source_time_s": 2.267999999999972,
+      "delivery_step": 1134,
+      "delivery_time_s": 2.267999999999972,
+      "camera_pose": {
+        "position_m": [
+          0.014939116964704745,
+          -0.24837745156104954,
+          0.21409193426026937
+        ],
+        "quaternion_wxyz": [
+          0.016017444480952117,
+          0.006776691685035029,
+          0.9679938916214248,
+          -0.2503704129998482
+        ],
+        "R_world_from_optical": [
+          [
+            -0.9993950358442106,
+            0.02114018069282746,
+            0.027616210641984187
+          ],
+          [
+            0.005099003933234973,
+            0.8745374654881822,
+            -0.48493115141883203
+          ],
+          [
+            -0.03440294302580362,
+            -0.4844969702875137,
+            -0.8741161955331695
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000037/rgb.png",
+        "sha256": "92fc6030488b38669e7219d392c65923c7c5127b9251627abb7ed195a57fb609"
+      },
+      "depth": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000037/depth.npy",
+        "sha256": "36b10dff9afca559fa23e52405791e6fe325fbebddaab5cd975785753b0d34d3"
+      },
+      "support": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000037/support.npy",
+        "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+      },
+      "accepted_anchor": null,
+      "anchor_newly_delivered": false,
+      "detection_scheduled": false
+    },
+    {
+      "frame_id": 38,
+      "frame_uid": "E02B__view_clip_01:regular:38",
+      "source_step": 1167,
+      "source_time_s": 2.3339999999999645,
+      "delivery_step": 1167,
+      "delivery_time_s": 2.3339999999999645,
+      "camera_pose": {
+        "position_m": [
+          0.01834224251918811,
+          -0.24814960111103146,
+          0.21409234922897008
+        ],
+        "quaternion_wxyz": [
+          0.017733155510572765,
+          0.00014250421069120434,
+          0.9680173745285429,
+          -0.25025562431053205
+        ],
+        "R_world_from_optical": [
+          [
+            -0.9993710297763752,
+            0.009151536910373402,
+            0.034260680318475206
+          ],
+          [
+            -0.008599750702803154,
+            0.8747442043869911,
+            -0.48450863891082346
+          ],
+          [
+            -0.03440333023932883,
+            -0.48449853071350707,
+            -0.8741153153931669
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000038/rgb.png",
+        "sha256": "2e7f94662ce5f603e3f9c7838e78dc5a95cb57a55251ae329f08c5ae9ee11c4c"
+      },
+      "depth": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000038/depth.npy",
+        "sha256": "3b4b2c3a40be7db46219794c5a515236654164279508fa0d7eea0023eccc7b6c"
+      },
+      "support": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000038/support.npy",
+        "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+      },
+      "accepted_anchor": null,
+      "anchor_newly_delivered": false,
+      "detection_scheduled": false
+    },
+    {
+      "frame_id": 39,
+      "frame_uid": "E02B__view_clip_01:regular:39",
+      "source_step": 1200,
+      "source_time_s": 2.3999999999999573,
+      "delivery_step": 1200,
+      "delivery_time_s": 2.3999999999999573,
+      "camera_pose": {
+        "position_m": [
+          0.02240140508381487,
+          -0.24781644612750925,
+          0.214092846484957
+        ],
+        "quaternion_wxyz": [
+          0.019780696700700248,
+          -0.007779913834770649,
+          0.9679858559771912,
+          -0.25010313793885675
+        ],
+        "R_world_from_optical": [
+          [
+            -0.9990963939575168,
+            -0.005167264474634673,
+            0.04218643098124519
+          ],
+          [
+            -0.024956121736482362,
+            0.8747757866677214,
+            -0.4838848158888052
+          ],
+          [
+            -0.034403307529364935,
+            -0.4845003843524979,
+            -0.8741142888623441
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000039/rgb.png",
+        "sha256": "26081c6d670fdca5627ba25262ddc0c66fd8131415d268ee67d47d69537c9ea2"
+      },
+      "depth": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000039/depth.npy",
+        "sha256": "56cc44da52370cceef6f6b26f4d392c534c1001efc47fb37d22621661012314d"
+      },
+      "support": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000039/support.npy",
+        "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+      },
+      "accepted_anchor": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000039/accepted_detector_mask.npy",
+        "sha256": "989114ea908421afb85afe79c983894022310109fac1446b1ab5b78efe4dae81"
+      },
+      "anchor_newly_delivered": true,
+      "detection_scheduled": true
+    },
+    {
+      "frame_id": 40,
+      "frame_uid": "E02B__view_clip_01:regular:40",
+      "source_step": 1234,
+      "source_time_s": 2.46799999999995,
+      "delivery_step": 1234,
+      "delivery_time_s": 2.46799999999995,
+      "camera_pose": {
+        "position_m": [
+          0.027036232114027805,
+          -0.24735401205038496,
+          0.2140933437130619
+        ],
+        "quaternion_wxyz": [
+          0.02212062330746617,
+          -0.01684005359838583,
+          0.9678703714446882,
+          -0.24990805248893705
+        ],
+        "R_world_from_optical": [
+          [
+            -0.9984541812385848,
+            -0.02154173408161579,
+            0.05123672179153446
+          ],
+          [
+            -0.04365422164405683,
+            0.8745247557919797,
+            -0.4830121742147174
+          ],
+          [
+            -0.03440286179720678,
+            -0.4845022241432272,
+            -0.8741132866513511
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000040/rgb.png",
+        "sha256": "44798d29c79564f3ef9edd05da13d12797d4dd4fcef8aeda3660f575888c6ef0"
+      },
+      "depth": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000040/depth.npy",
+        "sha256": "27c46aa121101273ca2978b0c11f98e58982ad223b69e0babd7a440e696db153"
+      },
+      "support": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000040/support.npy",
+        "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+      },
+      "accepted_anchor": null,
+      "anchor_newly_delivered": false,
+      "detection_scheduled": false
+    },
+    {
+      "frame_id": 41,
+      "frame_uid": "E02B__view_clip_01:regular:41",
+      "source_step": 1267,
+      "source_time_s": 2.5339999999999425,
+      "delivery_step": 1267,
+      "delivery_time_s": 2.5339999999999425,
+      "camera_pose": {
+        "position_m": [
+          0.031691732581544424,
+          -0.2468009439282033,
+          0.2140936956211964
+        ],
+        "quaternion_wxyz": [
+          0.024473769519457077,
+          -0.025958113441901527,
+          0.9676685790207199,
+          -0.24968927115129802
+        ],
+        "R_world_from_optical": [
+          [
+            -0.9974544219040915,
+            -0.03801602614949082,
+            0.06032792039988949
+          ],
+          [
+            -0.06245937684404318,
+            0.8739628884369416,
+            -0.4819623386523175
+          ],
+          [
+            -0.034402070696805065,
+            -0.4845035101944656,
+            -0.8741126049548839
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000041/rgb.png",
+        "sha256": "7de22522743e665f4c927e0c1af01227ae762872a5932aeb550e2959bac09f2e"
+      },
+      "depth": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000041/depth.npy",
+        "sha256": "86e9e8a8faa0978395464db5f8302e469fad5951c2c6e5816994dd3396a095ea"
+      },
+      "support": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000041/support.npy",
+        "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+      },
+      "accepted_anchor": null,
+      "anchor_newly_delivered": false,
+      "detection_scheduled": false
+    },
+    {
+      "frame_id": 42,
+      "frame_uid": "E02B__view_clip_01:regular:42",
+      "source_step": 1300,
+      "source_time_s": 2.5999999999999353,
+      "delivery_step": 1300,
+      "delivery_time_s": 2.5999999999999353,
+      "camera_pose": {
+        "position_m": [
+          0.036203130061660475,
+          -0.24617969961439443,
+          0.2140938264301083
+        ],
+        "quaternion_wxyz": [
+          0.026757348984445137,
+          -0.03481305860223979,
+          0.9673904326047547,
+          -0.2494550984262836
+        ],
+        "R_world_from_optical": [
+          [
+            -0.9961441904521628,
+            -0.05400612539394849,
+            0.06913819673912096
+          ],
+          [
+            -0.0807051538921132,
+            0.8731204096397799,
+            -0.4807779408476562
+          ],
+          [
+            -0.03440101689855414,
+            -0.48450396148060043,
+            -0.8741123962889151
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000042/rgb.png",
+        "sha256": "b0589e316ec8c1c513d90a967e9bef53f4a9abb01bc6742c975d3a7b3dc3d9d0"
+      },
+      "depth": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000042/depth.npy",
+        "sha256": "0bd47063ff7f52c6ca23997d8eb1420435c29c4f1a2de41fa5b2b554e1190898"
+      },
+      "support": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000042/support.npy",
+        "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+      },
+      "accepted_anchor": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000042/accepted_detector_mask.npy",
+        "sha256": "ccb69210817182369c89a5774d99469528a1e1cf9130d8a0ef389fac2fe43ccd"
+      },
+      "anchor_newly_delivered": true,
+      "detection_scheduled": true
+    },
+    {
+      "frame_id": 43,
+      "frame_uid": "E02B__view_clip_01:regular:43",
+      "source_step": 1334,
+      "source_time_s": 2.6679999999999278,
+      "delivery_step": 1334,
+      "delivery_time_s": 2.6679999999999278,
+      "camera_pose": {
+        "position_m": [
+          0.040404712008168434,
+          -0.24552500726057208,
+          0.21409369276890744
+        ],
+        "quaternion_wxyz": [
+          0.028887522588511,
+          -0.0430789410901758,
+          0.9670576910159328,
+          -0.24921705021964283
+        ],
+        "R_world_from_optical": [
+          [
+            -0.9946194317464947,
+            -0.06892111626882957,
+            0.07734381503739085
+          ],
+          [
+            -0.09771816893947763,
+            0.8720701334287382,
+            -0.47952564252675595
+          ],
+          [
+            -0.03439978853707335,
+            -0.48450341806208225,
+            -0.8741127458370365
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000043/rgb.png",
+        "sha256": "51707503c6124eab9d183e74397021d5b66b6f4bae77e1e7bc7028a8282a4979"
+      },
+      "depth": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000043/depth.npy",
+        "sha256": "f6f53ff9d4842d27a4f1e91125a1ead5880fa7c301b75516d6d1d628d966f11a"
+      },
+      "support": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000043/support.npy",
+        "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+      },
+      "accepted_anchor": null,
+      "anchor_newly_delivered": false,
+      "detection_scheduled": false
+    },
+    {
+      "frame_id": 44,
+      "frame_uid": "E02B__view_clip_01:regular:44",
+      "source_step": 1367,
+      "source_time_s": 2.7339999999999205,
+      "delivery_step": 1367,
+      "delivery_time_s": 2.7339999999999205,
+      "camera_pose": {
+        "position_m": [
+          0.043815565462150804,
+          -0.24493909079184073,
+          0.21409333909681436
+        ],
+        "quaternion_wxyz": [
+          0.030619561895384617,
+          -0.04980410859147678,
+          0.966734878258692,
+          -0.24900937403016626
+        ],
+        "R_world_from_optical": [
+          [
+            -0.9931639863934864,
+            -0.08104562183063264,
+            0.08400537669152638
+          ],
+          [
+            -0.11154385359322326,
+            0.8710277648250265,
+            -0.4784021338053294
+          ],
+          [
+            -0.034398617073550145,
+            -0.4845020537479741,
+            -0.8741135481488791
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000044/rgb.png",
+        "sha256": "cddc246a6a3732bb2a26b3a20c6a3702101463e6736eff05105fbfe8df6a85f1"
+      },
+      "depth": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000044/depth.npy",
+        "sha256": "b0fdd4468860885d397079182997e0b849aba905f9fe8ab5140b89fb68f49693"
+      },
+      "support": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000044/support.npy",
+        "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+      },
+      "accepted_anchor": null,
+      "anchor_newly_delivered": false,
+      "detection_scheduled": false
+    },
+    {
+      "frame_id": 45,
+      "frame_uid": "E02B__view_clip_01:regular:45",
+      "source_step": 1400,
+      "source_time_s": 2.7999999999999132,
+      "delivery_step": 1400,
+      "delivery_time_s": 2.7999999999999132,
+      "camera_pose": {
+        "position_m": [
+          0.04642753157425186,
+          -0.2444571552391432,
+          0.2140928612749562
+        ],
+        "quaternion_wxyz": [
+          0.03194777529666618,
+          -0.05496384767157291,
+          0.966455520662729,
+          -0.2488413986523598
+        ],
+        "R_world_from_optical": [
+          [
+            -0.991916630205459,
+            -0.0903403698608064,
+            0.08910676907652969
+          ],
+          [
+            -0.1221400862154213,
+            0.8701138675317461,
+            -0.47747634168431297
+          ],
+          [
+            -0.034397646156891865,
+            -0.4845002323037194,
+            -0.8741145959406613
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000045/rgb.png",
+        "sha256": "5c3538653f3474ebd560972a603493fef58a1f23d317335dbad4258134a61498"
+      },
+      "depth": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000045/depth.npy",
+        "sha256": "8c3ef5cbd2ecbbb7970068bc0a72d95ee12e7e58bfad89dbae4bc559790b74e3"
+      },
+      "support": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000045/support.npy",
+        "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+      },
+      "accepted_anchor": null,
+      "anchor_newly_delivered": false,
+      "detection_scheduled": true
+    },
+    {
+      "frame_id": 46,
+      "frame_uid": "E02B__view_clip_01:regular:46",
+      "source_step": 1434,
+      "source_time_s": 2.8679999999999057,
+      "delivery_step": 1434,
+      "delivery_time_s": 2.8679999999999057,
+      "camera_pose": {
+        "position_m": [
+          0.04826605944630352,
+          -0.24410049841371628,
+          0.21409236619315905
+        ],
+        "quaternion_wxyz": [
+          0.03288375034605891,
+          -0.0586009535315896,
+          0.9662420795547793,
+          -0.24871837669545493
+        ],
+        "R_world_from_optical": [
+          [
+            -0.9909691744167332,
+            -0.09688782839705148,
+            0.09269759470623781
+          ],
+          [
+            -0.129603000419973,
+            0.8694101946783326,
+            -0.47679028479146307
+          ],
+          [
+            -0.034397058565506795,
+            -0.4844983612953582,
+            -0.8741156561143117
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000046/rgb.png",
+        "sha256": "1ee30c5c285d96361e1fd0b9f4ab70827b645c9522cd0bd025017d0a71b5cc2d"
+      },
+      "depth": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000046/depth.npy",
+        "sha256": "ef6b4469e0bae95144505b9eeead83edd4fe36ed22ca1be80fdb8cffc58e232b"
+      },
+      "support": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000046/support.npy",
+        "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+      },
+      "accepted_anchor": null,
+      "anchor_newly_delivered": false,
+      "detection_scheduled": false
+    },
+    {
+      "frame_id": 48,
+      "frame_uid": "E02B__view_clip_01:regular:48",
+      "source_step": 1467,
+      "source_time_s": 2.9339999999998985,
+      "delivery_step": 1467,
+      "delivery_time_s": 2.9339999999998985,
+      "camera_pose": {
+        "position_m": [
+          0.049366773553466026,
+          -0.24388003422839744,
+          0.21409198344118216
+        ],
+        "quaternion_wxyz": [
+          0.03344463423864853,
+          -0.060780317428704426,
+          0.9661076423742312,
+          -0.248642781516
+        ],
+        "R_world_from_optical": [
+          [
+            -0.9903744189078176,
+            -0.10080912457984043,
+            0.09484740784253541
+          ],
+          [
+            -0.1340721921153717,
+            0.868965040426505,
+            -0.4763658319169637
+          ],
+          [
+            -0.03439705909494149,
+            -0.4844969338582116,
+            -0.8741164472812591
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000048/rgb.png",
+        "sha256": "f1ec182f22f53f04b0be3fb839fb4abc4b706f686247e41051c46ef6fad462c0"
+      },
+      "depth": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000048/depth.npy",
+        "sha256": "65b8a21d741ef6f434295d97c03599194f5321547685213ab4e462a041364693"
+      },
+      "support": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000048/support.npy",
+        "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+      },
+      "accepted_anchor": null,
+      "anchor_newly_delivered": false,
+      "detection_scheduled": false
+    },
+    {
+      "frame_id": 49,
+      "frame_uid": "E02B__view_clip_01:regular:49",
+      "source_step": 1500,
+      "source_time_s": 2.999999999999891,
+      "delivery_step": 1500,
+      "delivery_time_s": 2.999999999999891,
+      "camera_pose": {
+        "position_m": [
+          0.05003257647389789,
+          -0.24374415225830626,
+          0.21409172406960064
+        ],
+        "quaternion_wxyz": [
+          0.03378416583903686,
+          -0.06209903404053893,
+          0.9660239077840302,
+          -0.24859635898271687
+        ],
+        "R_world_from_optical": [
+          [
+            -0.9900046802195849,
+            -0.10318106182920418,
+            0.09614781132774379
+          ],
+          [
+            -0.13677554430461558,
+            0.8686871205435363,
+            -0.4761041242017924
+          ],
+          [
+            -0.034397436292456715,
+            -0.4844959804596707,
+            -0.8741169608781932
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000049/rgb.png",
+        "sha256": "e8ed0baf14ea6aa2b99517ecbefd4f5103e7189e397288c42a68612f85891fac"
+      },
+      "depth": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000049/depth.npy",
+        "sha256": "1fe9865478b86f57f9e272eafb89def417e7d6e7a3bb17b6d2b02de1557178bb"
+      },
+      "support": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000049/support.npy",
+        "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+      },
+      "accepted_anchor": null,
+      "anchor_newly_delivered": false,
+      "detection_scheduled": true
+    },
+    {
+      "frame_id": 50,
+      "frame_uid": "E02B__view_clip_01:regular:50",
+      "source_step": 1534,
+      "source_time_s": 3.0679999999998837,
+      "delivery_step": 1534,
+      "delivery_time_s": 3.0679999999998837,
+      "camera_pose": {
+        "position_m": [
+          0.050444671921126144,
+          -0.24365909542123373,
+          0.21409155761239154
+        ],
+        "quaternion_wxyz": [
+          0.033994452215082016,
+          -0.06291530911741793,
+          0.9659711704152167,
+          -0.2485673732087792
+        ],
+        "R_world_from_optical": [
+          [
+            -0.9897720821945125,
+            -0.1046489261888261,
+            0.09695270783152372
+          ],
+          [
+            -0.1384485729519233,
+            0.8685118497094945,
+            -0.4759402899122625
+          ],
+          [
+            -0.034397935343784006,
+            -0.4844953757898192,
+            -0.874117276389368
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000050/rgb.png",
+        "sha256": "3f45ddc76ddfc901fbf615fe167e69863e2a4dc535af92b159eba3f692c5e4e3"
+      },
+      "depth": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000050/depth.npy",
+        "sha256": "4eb1b60d61874392af234f12c8684b6ca312ba35fc9601a296540f2ee7934b8b"
+      },
+      "support": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000050/support.npy",
+        "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+      },
+      "accepted_anchor": null,
+      "anchor_newly_delivered": false,
+      "detection_scheduled": false
+    },
+    {
+      "frame_id": 52,
+      "frame_uid": "E02B__view_clip_01:regular:52",
+      "source_step": 1567,
+      "source_time_s": 3.1339999999998764,
+      "delivery_step": 1567,
+      "delivery_time_s": 3.1339999999998764,
+      "camera_pose": {
+        "position_m": [
+          0.05068339270862565,
+          -0.24360949050912156,
+          0.21409146096794968
+        ],
+        "quaternion_wxyz": [
+          0.034116335080951646,
+          -0.0633881258733268,
+          0.965940304249822,
+          -0.2485504974943174
+        ],
+        "R_world_from_optical": [
+          [
+            -0.9896360423578229,
+            -0.10549902706970789,
+            0.0974189866180622
+          ],
+          [
+            -0.13941755529792135,
+            0.8684091913871891,
+            -0.47584474525731524
+          ],
+          [
+            -0.034398385733871044,
+            -0.48449502742710704,
+            -0.874117451751943
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000052/rgb.png",
+        "sha256": "668ae4bd7f66f5aae9386b8ce8a0813a30a6a1a1a7f31c9b1c1e92d66359e94f"
+      },
+      "depth": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000052/depth.npy",
+        "sha256": "b59ca6734b0899a94f253919e68b2bae5b025138db21629fda558d9442fec8c0"
+      },
+      "support": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000052/support.npy",
+        "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+      },
+      "accepted_anchor": null,
+      "anchor_newly_delivered": false,
+      "detection_scheduled": false
+    },
+    {
+      "frame_id": 53,
+      "frame_uid": "E02B__view_clip_01:regular:53",
+      "source_step": 1600,
+      "source_time_s": 3.199999999999869,
+      "delivery_step": 1600,
+      "delivery_time_s": 3.199999999999869,
+      "camera_pose": {
+        "position_m": [
+          0.050786507853424284,
+          -0.24358797520652103,
+          0.2140913985990788
+        ],
+        "quaternion_wxyz": [
+          0.034168997114587346,
+          -0.06359235132143785,
+          0.965926911442025,
+          -0.24854314362231852
+        ],
+        "R_world_from_optical": [
+          [
+            -0.9895769849791882,
+            -0.10586618709194234,
+            0.09762039351545977
+          ],
+          [
+            -0.13983606692106823,
+            0.8683646372234927,
+            -0.4758032484207715
+          ],
+          [
+            -0.0343986218843995,
+            -0.4844947958960196,
+            -0.8741175707890377
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000053/rgb.png",
+        "sha256": "8cfdd4a9c9524267519d2dee3037d7fe041c4102924e03ca361ed93c9acc1e59"
+      },
+      "depth": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000053/depth.npy",
+        "sha256": "73eb9fc0c74e5d9c1fd8372f698f1e2f9c404a215030f6f1e6e1400e1bf1f2c2"
+      },
+      "support": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000053/support.npy",
+        "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+      },
+      "accepted_anchor": null,
+      "anchor_newly_delivered": false,
+      "detection_scheduled": true
+    },
+    {
+      "frame_id": 54,
+      "frame_uid": "E02B__view_clip_01:regular:54",
+      "source_step": 1634,
+      "source_time_s": 3.2679999999998617,
+      "delivery_step": 1634,
+      "delivery_time_s": 3.2679999999998617,
+      "camera_pose": {
+        "position_m": [
+          0.0506616492106664,
+          -0.24361394504779632,
+          0.2140913525807186
+        ],
+        "quaternion_wxyz": [
+          0.03410527886463395,
+          -0.06334487594813176,
+          0.9659431993259232,
+          -0.24855179001705224
+        ],
+        "R_world_from_optical": [
+          [
+            -0.9896485132893623,
+            -0.10542124804681322,
+            0.09737648897144716
+          ],
+          [
+            -0.13932896049015525,
+            0.8684188687408696,
+            -0.47585303317679967
+          ],
+          [
+            -0.03439855975018208,
+            -0.48449461181222636,
+            -0.8741176752657691
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000054/rgb.png",
+        "sha256": "a74362b1741d37146ef09d98b397f583bf780824ef9faae9d994587f0898ea94"
+      },
+      "depth": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000054/depth.npy",
+        "sha256": "5597d64299c32495643c429ade979c3a0759c83ceb61b5e39286017ba001323d"
+      },
+      "support": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000054/support.npy",
+        "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+      },
+      "accepted_anchor": null,
+      "anchor_newly_delivered": false,
+      "detection_scheduled": false
+    },
+    {
+      "frame_id": 55,
+      "frame_uid": "E02B__view_clip_01:regular:55",
+      "source_step": 1667,
+      "source_time_s": 3.3339999999998544,
+      "delivery_step": 1667,
+      "delivery_time_s": 3.3339999999998544,
+      "camera_pose": {
+        "position_m": [
+          0.05017454932594735,
+          -0.24371471853151344,
+          0.2140913281969435
+        ],
+        "quaternion_wxyz": [
+          0.03385674291390135,
+          -0.062379652128981056,
+          0.9660060318636845,
+          -0.24858569219186255
+        ],
+        "R_world_from_optical": [
+          [
+            -0.9899249999190588,
+            -0.10368563669907985,
+            0.09642501375451422
+          ],
+          [
+            -0.13735084418953628,
+            0.8686278652755199,
+            -0.47604661249431784
+          ],
+          [
+            -0.03439825774183285,
+            -0.4844944998750759,
+            -0.8741177491935093
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000055/rgb.png",
+        "sha256": "7732723e619db5f4770a98fd9981f1acd91548b0e21559d50a580c8560c5535e"
+      },
+      "depth": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000055/depth.npy",
+        "sha256": "c2f6a79c4ddf3ae5ed60ba4962405b57d2e172c61d4d666a65f99a7b532ef7f7"
+      },
+      "support": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000055/support.npy",
+        "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+      },
+      "accepted_anchor": null,
+      "anchor_newly_delivered": false,
+      "detection_scheduled": false
+    },
+    {
+      "frame_id": 56,
+      "frame_uid": "E02B__view_clip_01:regular:56",
+      "source_step": 1700,
+      "source_time_s": 3.399999999999847,
+      "delivery_step": 1700,
+      "delivery_time_s": 3.399999999999847,
+      "camera_pose": {
+        "position_m": [
+          0.04917952414070185,
+          -0.24391746320770336,
+          0.21409134472048177
+        ],
+        "quaternion_wxyz": [
+          0.03334931094843607,
+          -0.060408791327232626,
+          0.9661312803138848,
+          -0.24865427924872094
+        ],
+        "R_world_from_optical": [
+          [
+            -0.9904772027792945,
+            -0.10014074805973741,
+            0.09448143390391561
+          ],
+          [
+            -0.13331054356903682,
+            0.8690436546833638,
+            -0.4764361712002039
+          ],
+          [
+            -0.03439781603287797,
+            -0.48449453746416815,
+            -0.8741177457411271
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000056/rgb.png",
+        "sha256": "7d481eb38b9759e6b5b75c1a951241a9e83422b196187cf24e1e6746494d2633"
+      },
+      "depth": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000056/depth.npy",
+        "sha256": "58eab22f9e53f3040dbc70334c5dd44a38ab3bbdf1456e89225c55b04413b5ba"
+      },
+      "support": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000056/support.npy",
+        "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+      },
+      "accepted_anchor": null,
+      "anchor_newly_delivered": false,
+      "detection_scheduled": true
+    },
+    {
+      "frame_id": 57,
+      "frame_uid": "E02B__view_clip_01:regular:57",
+      "source_step": 1734,
+      "source_time_s": 3.4679999999998397,
+      "delivery_step": 1734,
+      "delivery_time_s": 3.4679999999998397,
+      "camera_pose": {
+        "position_m": [
+          0.04748737705704824,
+          -0.24425260058231377,
+          0.21409144110281125
+        ],
+        "quaternion_wxyz": [
+          0.03248708020785155,
+          -0.05706000618742215,
+          0.9663347995839074,
+          -0.2487685680036549
+        ],
+        "R_world_from_optical": [
+          [
+            -0.9913774906269194,
+            -0.09411461044290398,
+            0.09117626434249052
+          ],
+          [
+            -0.12644166813061244,
+            0.869716710534604,
+            -0.4770800226138325
+          ],
+          [
+            -0.03439732022439171,
+            -0.4844948746045176,
+            -0.8741175783859585
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000057/rgb.png",
+        "sha256": "b0108aad141bcbaa01b722bb117c76d8e4d6a12835891b76ce14bb36fc3f32ea"
+      },
+      "depth": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000057/depth.npy",
+        "sha256": "5013b6650abdec9865c6142f30fb0e8bb852bcf276c6a1e62766c0b7bace6a41"
+      },
+      "support": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000057/support.npy",
+        "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+      },
+      "accepted_anchor": null,
+      "anchor_newly_delivered": false,
+      "detection_scheduled": false
+    },
+    {
+      "frame_id": 58,
+      "frame_uid": "E02B__view_clip_01:regular:58",
+      "source_step": 1767,
+      "source_time_s": 3.5339999999998324,
+      "delivery_step": 1767,
+      "delivery_time_s": 3.5339999999998324,
+      "camera_pose": {
+        "position_m": [
+          0.045097023858293506,
+          -0.24470534689399204,
+          0.214091652420349
+        ],
+        "quaternion_wxyz": [
+          0.03127046397290133,
+          -0.05233568643632755,
+          0.9666020687723017,
+          -0.24892483735711085
+        ],
+        "R_world_from_optical": [
+          [
+            -0.9925662680163155,
+            -0.08560757524287368,
+            0.08650749480362348
+          ],
+          [
+            -0.11674355587701712,
+            0.8705948025439484,
+            -0.4779494031219757
+          ],
+          [
+            -0.03439688586708113,
+            -0.48449564791079264,
+            -0.8741171668593105
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000058/rgb.png",
+        "sha256": "300794fc01173b9654bca43eb63ca33f03a2962f03901f5270b9cbb3e3386052"
+      },
+      "depth": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000058/depth.npy",
+        "sha256": "b7a1ba96c6ceacda89fa41fc2dc53a9c4850c5c6f9aa46f16fe97ea30663c61b"
+      },
+      "support": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000058/support.npy",
+        "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+      },
+      "accepted_anchor": null,
+      "anchor_newly_delivered": false,
+      "detection_scheduled": false
+    },
+    {
+      "frame_id": 59,
+      "frame_uid": "E02B__view_clip_01:regular:59",
+      "source_step": 1800,
+      "source_time_s": 3.599999999999825,
+      "delivery_step": 1800,
+      "delivery_time_s": 3.599999999999825,
+      "camera_pose": {
+        "position_m": [
+          0.04190716494645506,
+          -0.24527198837283753,
+          0.21409201431165414
+        ],
+        "quaternion_wxyz": [
+          0.029649227756058518,
+          -0.04604220585819693,
+          0.9669220921948061,
+          -0.24912387721533125
+        ],
+        "R_world_from_optical": [
+          [
+            -0.9940020771463611,
+            -0.07426579088528404,
+            0.08027741234557775
+          ],
+          [
+            -0.1038111131854029,
+            0.8716348181618234,
+            -0.4790365294496981
+          ],
+          [
+            -0.034396560989815916,
+            -0.48449699284122216,
+            -0.8741164341893394
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000059/rgb.png",
+        "sha256": "e86b55e69f9c64e2c9834e6bae155233c06d222050331a0686f8a547528d3833"
+      },
+      "depth": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000059/depth.npy",
+        "sha256": "093da52a567224942bc0bba5c7e49f3f73e891aba850bc9a6450bca4b78ab5fd"
+      },
+      "support": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000059/support.npy",
+        "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+      },
+      "accepted_anchor": null,
+      "anchor_newly_delivered": false,
+      "detection_scheduled": true
+    },
+    {
+      "frame_id": 60,
+      "frame_uid": "E02B__view_clip_01:regular:60",
+      "source_step": 1834,
+      "source_time_s": 3.6679999999998176,
+      "delivery_step": 1834,
+      "delivery_time_s": 3.6679999999998176,
+      "camera_pose": {
+        "position_m": [
+          0.037759049711212925,
+          -0.24594507660921255,
+          0.21409256455623135
+        ],
+        "quaternion_wxyz": [
+          0.027544501131209556,
+          -0.037875762123518286,
+          0.9672761117331653,
+          -0.24936649889543044
+        ],
+        "R_world_from_optical": [
+          [
+            -0.9956134542019911,
+            -0.05953528820971223,
+            0.07217616829512813
+          ],
+          [
+            -0.08700999145335603,
+            0.8727635517443961,
+            -0.48032597695085594
+          ],
+          [
+            -0.03439638352017649,
+            -0.4844990528414826,
+            -0.8741152993721364
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000060/rgb.png",
+        "sha256": "00d3bcf3820f2334ce76ce4bb1ab670de52cd8011e68aac4364b2dd26874300e"
+      },
+      "depth": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000060/depth.npy",
+        "sha256": "59e2542969b2fb7ff051a4f53b263555120a92982d7eda56df72fda079896a7d"
+      },
+      "support": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000060/support.npy",
+        "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+      },
+      "accepted_anchor": null,
+      "anchor_newly_delivered": false,
+      "detection_scheduled": false
+    },
+    {
+      "frame_id": 61,
+      "frame_uid": "E02B__view_clip_01:regular:61",
+      "source_step": 1867,
+      "source_time_s": 3.7339999999998104,
+      "delivery_step": 1867,
+      "delivery_time_s": 3.7339999999998104,
+      "camera_pose": {
+        "position_m": [
+          0.03291017102649062,
+          -0.24664115946390658,
+          0.21409326771633463
+        ],
+        "quaternion_wxyz": [
+          0.025088643227579074,
+          -0.02835278638861099,
+          0.9676016931459913,
+          -0.24962700756531025
+        ],
+        "R_world_from_optical": [
+          [
+            -0.9971333589700014,
+            -0.04234280236450471,
+            0.06270686977613728
+          ],
+          [
+            -0.06739401409560172,
+            0.87376495319598,
+            -0.48165636446589954
+          ],
+          [
+            -0.0343963848868276,
+            -0.48450169623474604,
+            -0.8741138341499749
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000061/rgb.png",
+        "sha256": "64d6f5d2e87f70af4166bc19de2fe11eaabfad624dbb266272cb8da16a1118f8"
+      },
+      "depth": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000061/depth.npy",
+        "sha256": "b4964e5789395d5d11acdc95da5fd4044ae64fcb9d361d2fab30fd326beb4ddd"
+      },
+      "support": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000061/support.npy",
+        "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+      },
+      "accepted_anchor": null,
+      "anchor_newly_delivered": false,
+      "detection_scheduled": false
+    },
+    {
+      "frame_id": 62,
+      "frame_uid": "E02B__view_clip_01:regular:62",
+      "source_step": 1900,
+      "source_time_s": 3.799999999999803,
+      "delivery_step": 1900,
+      "delivery_time_s": 3.799999999999803,
+      "camera_pose": {
+        "position_m": [
+          0.02729968180757751,
+          -0.24732554455850114,
+          0.2140941100260333
+        ],
+        "quaternion_wxyz": [
+          0.022252030512655323,
+          -0.017361465181413543,
+          0.9678608439024774,
+          -0.24989760604135977
+        ],
+        "R_world_from_optical": [
+          [
+            -0.9984068533296366,
+            -0.022485506374389064,
+            0.05175091523345585
+          ],
+          [
+            -0.0447284229930765,
+            0.8744995320431035,
+            -0.48295956003887613
+          ],
+          [
+            -0.03439656088863318,
+            -0.484504871450721,
+            -0.8741120672657221
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000062/rgb.png",
+        "sha256": "264f26fcf77b4933a16d7d993d0ac49386c46bfeceb02b3c988cde69ced715a5"
+      },
+      "depth": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000062/depth.npy",
+        "sha256": "bd459f27a5bf976987860498c1449cafa6849a3c0784290119b9a5b00568ede3"
+      },
+      "support": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000062/support.npy",
+        "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+      },
+      "accepted_anchor": null,
+      "anchor_newly_delivered": false,
+      "detection_scheduled": true
+    },
+    {
+      "frame_id": 63,
+      "frame_uid": "E02B__view_clip_01:regular:63",
+      "source_step": 1934,
+      "source_time_s": 3.8679999999997956,
+      "delivery_step": 1934,
+      "delivery_time_s": 3.8679999999997956,
+      "camera_pose": {
+        "position_m": [
+          0.020808105550360886,
+          -0.24795667606942798,
+          0.2140950710112538
+        ],
+        "quaternion_wxyz": [
+          0.018975167054779803,
+          -0.004675202227609551,
+          0.9680047328962526,
+          -0.2501697875640231
+        ],
+        "R_world_from_optical": [
+          [
+            -0.9992361710387477,
+            0.00044279125502593233,
+            0.03907529172924765
+          ],
+          [
+            -0.018545262789318524,
+            0.8747864397486045,
+            -0.4841536512926813
+          ],
+          [
+            -0.03439691433684793,
+            -0.4845085022658163,
+            -0.874110040850829
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000063/rgb.png",
+        "sha256": "3387eaca45060597b05e881a02316d8352acc4144ee6285888991788fbc8cdb1"
+      },
+      "depth": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000063/depth.npy",
+        "sha256": "f4c1e689cd603007cf1d7b7ae8019f64485f294f8a2c6272f5cdd3521e6a1498"
+      },
+      "support": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000063/support.npy",
+        "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+      },
+      "accepted_anchor": null,
+      "anchor_newly_delivered": false,
+      "detection_scheduled": false
+    },
+    {
+      "frame_id": 64,
+      "frame_uid": "E02B__view_clip_01:regular:64",
+      "source_step": 1967,
+      "source_time_s": 3.9339999999997883,
+      "delivery_step": 1967,
+      "delivery_time_s": 3.9339999999997883,
+      "camera_pose": {
+        "position_m": [
+          0.013929508166544306,
+          -0.24843862474563483,
+          0.21409602601278652
+        ],
+        "quaternion_wxyz": [
+          0.015507198694710273,
+          0.008738064552596044,
+          0.9679760610597993,
+          -0.25041069911581826
+        ],
+        "R_world_from_optical": [
+          [
+            -0.9993663460330346,
+            0.02468281154675696,
+            0.025644984514085176
+          ],
+          [
+            0.009150137680875744,
+            0.8744362559924033,
+            -0.4850541301611693
+          ],
+          [
+            -0.034397403928224074,
+            -0.48451211854827203,
+            -0.8741080171139395
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000064/rgb.png",
+        "sha256": "2a47a8a519d6064b3c207f4ef48b88688fd889a894d49a946f86c537eed57e86"
+      },
+      "depth": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000064/depth.npy",
+        "sha256": "eaa722fa61035ba5fb72e35ae292433e78e125ef6ea43782eee85fac7840c4d5"
+      },
+      "support": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000064/support.npy",
+        "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+      },
+      "accepted_anchor": null,
+      "anchor_newly_delivered": false,
+      "detection_scheduled": false
+    },
+    {
+      "frame_id": 65,
+      "frame_uid": "E02B__view_clip_01:regular:65",
+      "source_step": 2000,
+      "source_time_s": 3.999999999999781,
+      "delivery_step": 2000,
+      "delivery_time_s": 3.999999999999781,
+      "camera_pose": {
+        "position_m": [
+          0.006616178114287014,
+          -0.24874139602133333,
+          0.21409692669034913
+        ],
+        "quaternion_wxyz": [
+          0.01182263140926,
+          0.022974589224622616,
+          0.9677423299420834,
+          -0.25061359993980403
+        ],
+        "R_world_from_optical": [
+          [
+            -0.998664787273041,
+            0.05039278944786925,
+            0.01136703270664565
+          ],
+          [
+            0.038541140574925054,
+            0.8733299835503432,
+            -0.48560201844220197
+          ],
+          [
+            -0.03439801075752927,
+            -0.4845155380414745,
+            -0.874106097823545
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000065/rgb.png",
+        "sha256": "e0c2c809b21a134b5339c987b4520b49abbb67c77b65d9208b0cb200beea7cd6"
+      },
+      "depth": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000065/depth.npy",
+        "sha256": "ba4cd94180588cca63e46c1ea3b0d3eca96036668798572a06641dd08ed9bfa8"
+      },
+      "support": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000065/support.npy",
+        "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+      },
+      "accepted_anchor": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000065/accepted_detector_mask.npy",
+        "sha256": "824f9b5504f3bd1aef167c32a67d41d02fb78d3f61653bac5c772aae27027fa6"
+      },
+      "anchor_newly_delivered": true,
+      "detection_scheduled": true
+    },
+    {
+      "frame_id": 66,
+      "frame_uid": "E02B__view_clip_01:regular:66",
+      "source_step": 2034,
+      "source_time_s": 4.067999999999774,
+      "delivery_step": 2034,
+      "delivery_time_s": 4.067999999999774,
+      "camera_pose": {
+        "position_m": [
+          -0.001213284583170562,
+          -0.24882689764619748,
+          0.2140977180086747
+        ],
+        "quaternion_wxyz": [
+          0.007878307012356768,
+          0.0381982543991975,
+          0.9672606124546095,
+          -0.2507702798048572
+        ],
+        "R_world_from_optical": [
+          [
+            -0.9969576512789456,
+            0.07784662439748408,
+            -0.003917221755732451
+          ],
+          [
+            0.06994404338197496,
+            0.8713103202548947,
+            -0.4857223040099059
+          ],
+          [
+            -0.034398726019243056,
+            -0.48451855370793395,
+            -0.8741043980904245
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000066/rgb.png",
+        "sha256": "85b4d4a1060e49881f631111d9287adc62c9ee56eb58d999ae3037c70c87dab6"
+      },
+      "depth": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000066/depth.npy",
+        "sha256": "b97ef867dc5273cbea0365c7032c05723f84b3aec2c37f59bb41c8e9b906c983"
+      },
+      "support": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000066/support.npy",
+        "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+      },
+      "accepted_anchor": null,
+      "anchor_newly_delivered": false,
+      "detection_scheduled": false
+    },
+    {
+      "frame_id": 67,
+      "frame_uid": "E02B__view_clip_01:regular:67",
+      "source_step": 2067,
+      "source_time_s": 4.133999999999767,
+      "delivery_step": 2067,
+      "delivery_time_s": 4.133999999999767,
+      "camera_pose": {
+        "position_m": [
+          -0.008930687315900323,
+          -0.2486698870617278,
+          0.21409828506920656
+        ],
+        "quaternion_wxyz": [
+          0.003987933123703116,
+          0.053197028407995846,
+          0.9665514251775428,
+          -0.2508635386922945
+        ],
+        "R_world_from_optical": [
+          [
+            -0.994308345115919,
+            0.104836181276878,
+            -0.01898130470023277
+          ],
+          [
+            0.10083447321495648,
+            0.8684751222466766,
+            -0.48536931407957945
+          ],
+          [
+            -0.03439947447714468,
+            -0.4845207293128962,
+            -0.8741031626883605
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000067/rgb.png",
+        "sha256": "26b6da8f07c806291b4019a6e35a92f24710538b1ae441b935b8678fbac308d5"
+      },
+      "depth": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000067/depth.npy",
+        "sha256": "db0b2862f3992f4e00e12e60d402945cffb38e18e28912a637a1aaa147208e31"
+      },
+      "support": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000067/support.npy",
+        "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+      },
+      "accepted_anchor": null,
+      "anchor_newly_delivered": false,
+      "detection_scheduled": false
+    },
+    {
+      "frame_id": 68,
+      "frame_uid": "E02B__view_clip_01:regular:68",
+      "source_step": 2100,
+      "source_time_s": 4.1999999999997595,
+      "delivery_step": 2100,
+      "delivery_time_s": 4.1999999999997595,
+      "camera_pose": {
+        "position_m": [
+          -0.01659436527851591,
+          -0.24827644705976337,
+          0.21409860368957045
+        ],
+        "quaternion_wxyz": [
+          0.00011939929571581907,
+          0.06809528030545042,
+          0.9656159973481585,
+          -0.25089592306223524
+        ],
+        "R_world_from_optical": [
+          [
+            -0.9907260370878602,
+            0.13156769760672307,
+            -0.033939068676804664
+          ],
+          [
+            0.13144787042067665,
+            0.8648285371817417,
+            -0.4845544950136743
+          ],
+          [
+            -0.03440024415686586,
+            -0.48452197289963417,
+            -0.8741024430691138
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000068/rgb.png",
+        "sha256": "d83dd29bc8d790e545ca2cb1174f9ee25a8a7bfae4abf1644542aa0e9cb3ceb8"
+      },
+      "depth": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000068/depth.npy",
+        "sha256": "00017c690e130c44284e57802de3338f9a3765cb8233cd1b86bbc6e9f5580a22"
+      },
+      "support": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000068/support.npy",
+        "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+      },
+      "accepted_anchor": null,
+      "anchor_newly_delivered": false,
+      "detection_scheduled": true
+    },
+    {
+      "frame_id": 69,
+      "frame_uid": "E02B__view_clip_01:regular:69",
+      "source_step": 2134,
+      "source_time_s": 4.267999999999752,
+      "delivery_step": 2134,
+      "delivery_time_s": 4.267999999999752,
+      "camera_pose": {
+        "position_m": [
+          -0.02425839000686264,
+          -0.2476451290298808,
+          0.21409864334599027
+        ],
+        "quaternion_wxyz": [
+          -0.003757318842732103,
+          0.08300882416475286,
+          0.9644483848063816,
+          -0.2508679547296961
+        ],
+        "R_world_from_optical": [
+          [
+            -0.9861908353317984,
+            0.1582302709940586,
+            -0.04889598806360816
+          ],
+          [
+            0.16200063456743277,
+            0.8603496088010486,
+            -0.4832746062391772
+          ],
+          [
+            -0.03440102770730592,
+            -0.48452216871576625,
+            -0.8741023036897064
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000069/rgb.png",
+        "sha256": "13635aebd846826695d386fb6a03dda1fbff644a8a8c21de40aef4a1a7a42028"
+      },
+      "depth": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000069/depth.npy",
+        "sha256": "edb2778b699e5fc52681e94da1fb3225706f5482f0ebf60a1fb6d60628e37b48"
+      },
+      "support": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000069/support.npy",
+        "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+      },
+      "accepted_anchor": null,
+      "anchor_newly_delivered": false,
+      "detection_scheduled": false
+    },
+    {
+      "frame_id": 70,
+      "frame_uid": "E02B__view_clip_01:regular:70",
+      "source_step": 2167,
+      "source_time_s": 4.333999999999745,
+      "delivery_step": 2167,
+      "delivery_time_s": 4.333999999999745,
+      "camera_pose": {
+        "position_m": [
+          -0.03131083581551271,
+          -0.24685246032798971,
+          0.21409840019958953
+        ],
+        "quaternion_wxyz": [
+          -0.007334190574934852,
+          0.09675456045661737,
+          0.9631666180874715,
+          -0.250788417757679
+        ],
+        "R_world_from_optical": [
+          [
+            -0.9811695293589144,
+            0.18270286545943754,
+            -0.06265794132044757
+          ],
+          [
+            0.1900601856587223,
+            0.8554874490988931,
+            -0.48168283160357755
+          ],
+          [
+            -0.034401751190571525,
+            -0.4845212971451091,
+            -0.8741027583344206
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000070/rgb.png",
+        "sha256": "6bb960c2d33ad5244ace43f7e5fd9d7dcf270ad6d9015c7eaee57c8b8f9f5eb3"
+      },
+      "depth": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000070/depth.npy",
+        "sha256": "a2fca199b7bbbd07918b9a95ce49adc65a5074ee6f5ea7fc93576a7fe3ec53ff"
+      },
+      "support": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000070/support.npy",
+        "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+      },
+      "accepted_anchor": null,
+      "anchor_newly_delivered": false,
+      "detection_scheduled": false
+    },
+    {
+      "frame_id": 71,
+      "frame_uid": "E02B__view_clip_01:regular:71",
+      "source_step": 2200,
+      "source_time_s": 4.3999999999997375,
+      "delivery_step": 2200,
+      "delivery_time_s": 4.3999999999997375,
+      "camera_pose": {
+        "position_m": [
+          -0.03784008707833267,
+          -0.24593593208512693,
+          0.2140979043981816
+        ],
+        "quaternion_wxyz": [
+          -0.010655859009584922,
+          0.10950734500028542,
+          0.9618004022293377,
+          -0.2506682674995787
+        ],
+        "R_world_from_optical": [
+          [
+            -0.9757891881195124,
+            0.2053062455033779,
+            -0.07539765186243617
+          ],
+          [
+            0.21599058836998758,
+            0.850347122119496,
+            -0.47985189135677797
+          ],
+          [
+            -0.03440241393636462,
+            -0.4845194706721261,
+            -0.8741037446750548
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000071/rgb.png",
+        "sha256": "22b156478a13be649ade02fa8e4156325945d74f46d50ef4f44d2217629e7751"
+      },
+      "depth": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000071/depth.npy",
+        "sha256": "05827ded66aa58c26c7d4ba43d08ea787675924006c8e29890a25e4d2468c50e"
+      },
+      "support": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000071/support.npy",
+        "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+      },
+      "accepted_anchor": null,
+      "anchor_newly_delivered": false,
+      "detection_scheduled": true
+    },
+    {
+      "frame_id": 72,
+      "frame_uid": "E02B__view_clip_01:regular:72",
+      "source_step": 2234,
+      "source_time_s": 4.46799999999973,
+      "delivery_step": 2234,
+      "delivery_time_s": 4.46799999999973,
+      "camera_pose": {
+        "position_m": [
+          -0.04389370002046408,
+          -0.24492749463010927,
+          0.21409717990545604
+        ],
+        "quaternion_wxyz": [
+          -0.013745930637359583,
+          0.12136047305577988,
+          0.9603771354990496,
+          -0.25051635192384203
+        ],
+        "R_world_from_optical": [
+          [
+            -0.9701653699411801,
+            0.22621648615809992,
+            -0.08720812093592346
+          ],
+          [
+            0.23999080774637793,
+            0.8450263859968937,
+            -0.4778439276230987
+          ],
+          [
+            -0.034403010974819376,
+            -0.4845167782020663,
+            -0.8741052136193649
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000072/rgb.png",
+        "sha256": "97d468db1c2d24e16aad08a2f6631a5fc8551c61b70d6f72c15543b382d976f1"
+      },
+      "depth": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000072/depth.npy",
+        "sha256": "c08a49b92e4b626e80957440bf651c7e0a56e555f5ef3b8dd16973c4df2edad3"
+      },
+      "support": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000072/support.npy",
+        "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+      },
+      "accepted_anchor": null,
+      "anchor_newly_delivered": false,
+      "detection_scheduled": false
+    },
+    {
+      "frame_id": 73,
+      "frame_uid": "E02B__view_clip_01:regular:73",
+      "source_step": 2267,
+      "source_time_s": 4.533999999999723,
+      "delivery_step": 2267,
+      "delivery_time_s": 4.533999999999723,
+      "camera_pose": {
+        "position_m": [
+          -0.04902056503557509,
+          -0.2439525817094514,
+          0.2140963364078992
+        ],
+        "quaternion_wxyz": [
+          -0.01637191639566718,
+          0.1314255232228708,
+          0.9590520330887617,
+          -0.2503567255486468
+        ],
+        "R_world_from_optical": [
+          [
+            -0.9649185843982557,
+            0.24389019173374615,
+            -0.09720956670483882
+          ],
+          [
+            0.2602854692528479,
+            0.8400976836363082,
+            -0.4759068779128264
+          ],
+          [
+            -0.034403487885543454,
+            -0.484513628626673,
+            -0.8741069406521855
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000073/rgb.png",
+        "sha256": "13f56a6a6fc791af77431033872c8501796dafd2cfadb2c097598cd1351b286f"
+      },
+      "depth": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000073/depth.npy",
+        "sha256": "8b90c50fa4f4458defdcb43afa4c9734632987f65e3521921844277c948c4e85"
+      },
+      "support": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000073/support.npy",
+        "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+      },
+      "accepted_anchor": null,
+      "anchor_newly_delivered": false,
+      "detection_scheduled": false
+    },
+    {
+      "frame_id": 74,
+      "frame_uid": "E02B__view_clip_01:regular:74",
+      "source_step": 2300,
+      "source_time_s": 4.599999999999715,
+      "delivery_step": 2300,
+      "delivery_time_s": 4.599999999999715,
+      "camera_pose": {
+        "position_m": [
+          -0.05334801632661193,
+          -0.2430423654733378,
+          0.2140954304478722
+        ],
+        "quaternion_wxyz": [
+          -0.018595600320858326,
+          0.13994294690840808,
+          0.9578467390891269,
+          -0.2501995197349972
+        ],
+        "R_world_from_optical": [
+          [
+            -0.9601403505185944,
+            0.25878257017055756,
+            -0.10565078647104557
+          ],
+          [
+            0.27739301124840837,
+            0.835632343869934,
+            -0.47410094198280167
+          ],
+          [
+            -0.0344038459560901,
+            -0.48451023441652913,
+            -0.8741088079461669
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000074/rgb.png",
+        "sha256": "03decb4159e95b44ec1081547a355f0e5ac75f4ea34b266d6576002f2aa89ae5"
+      },
+      "depth": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000074/depth.npy",
+        "sha256": "058d5936330f4357d32e298f302ddc85fe145a7e7fd9d490c66f3918e290faa6"
+      },
+      "support": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000074/support.npy",
+        "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+      },
+      "accepted_anchor": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000074/accepted_detector_mask.npy",
+        "sha256": "7683921b6b7c9ecab6b5256e7b504214d4d4bd407f8467f17a292e143d483bde"
+      },
+      "anchor_newly_delivered": true,
+      "detection_scheduled": true
+    },
+    {
+      "frame_id": 75,
+      "frame_uid": "E02B__view_clip_01:regular:75",
+      "source_step": 2334,
+      "source_time_s": 4.667999999999708,
+      "delivery_step": 2334,
+      "delivery_time_s": 4.667999999999708,
+      "camera_pose": {
+        "position_m": [
+          -0.0569435860217961,
+          -0.2422245868376542,
+          0.2140945110464722
+        ],
+        "quaternion_wxyz": [
+          -0.020448647654026982,
+          0.14703673305110862,
+          0.9567839653174687,
+          -0.25005298569335066
+        ],
+        "R_world_from_optical": [
+          [
+            -0.9559241038855566,
+            0.27113828619337005,
+            -0.11266382458765115
+          ],
+          [
+            0.2915912677904932,
+            0.8317074069589956,
+            -0.4724799696895899
+          ],
+          [
+            -0.03440407183645238,
+            -0.4845067790750353,
+            -0.8741107143099245
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000075/rgb.png",
+        "sha256": "6e2999d5d585e91e3eb3a71835f142385c146188c666d99adcf62c2677331fdb"
+      },
+      "depth": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000075/depth.npy",
+        "sha256": "4aab7b4d61db6bf80d90c5a31829ace779ad7335215c3dbb6ebbfbfe7dfe1e68"
+      },
+      "support": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000075/support.npy",
+        "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+      },
+      "accepted_anchor": null,
+      "anchor_newly_delivered": false,
+      "detection_scheduled": false
+    },
+    {
+      "frame_id": 76,
+      "frame_uid": "E02B__view_clip_01:regular:76",
+      "source_step": 2367,
+      "source_time_s": 4.733999999999701,
+      "delivery_step": 2367,
+      "delivery_time_s": 4.733999999999701,
+      "camera_pose": {
+        "position_m": [
+          -0.059610279913857304,
+          -0.24158164222262418,
+          0.21409369925320396
+        ],
+        "quaternion_wxyz": [
+          -0.021826405272530193,
+          0.1523086132674015,
+          0.9559593562515266,
+          -0.24993479860276965
+        ],
+        "R_world_from_optical": [
+          [
+            -0.9526513887148804,
+            0.28029133136931117,
+            -0.11786475783213604
+          ],
+          [
+            0.30211204419336024,
+            0.8286693655439078,
+            -0.47120631931497453
+          ],
+          [
+            -0.034404132497684474,
+            -0.48450371739366,
+            -0.8741124089605441
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000076/rgb.png",
+        "sha256": "93bd41017d3b45a45001b1ab87156a3811bd72b960e53a4fe8b1065601ef970d"
+      },
+      "depth": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000076/depth.npy",
+        "sha256": "afc54bfb6006604c9ced6cee5adb623f548c1a150be5bd72b5d640ce856eb2a4"
+      },
+      "support": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000076/support.npy",
+        "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+      },
+      "accepted_anchor": null,
+      "anchor_newly_delivered": false,
+      "detection_scheduled": false
+    },
+    {
+      "frame_id": 77,
+      "frame_uid": "E02B__view_clip_01:regular:77",
+      "source_step": 2400,
+      "source_time_s": 4.799999999999693,
+      "delivery_step": 2400,
+      "delivery_time_s": 4.799999999999693,
+      "camera_pose": {
+        "position_m": [
+          -0.06152477787608211,
+          -0.2411007430907027,
+          0.21409301397400587
+        ],
+        "quaternion_wxyz": [
+          -0.02281744880395403,
+          0.1560993410964574,
+          0.9553480633436874,
+          -0.24984482705230635
+        ],
+        "R_world_from_optical": [
+          [
+            -0.9502247194786618,
+            0.28685676331105503,
+            -0.12159843680904919
+          ],
+          [
+            0.30966004951185,
+            0.8264211162089101,
+            -0.47025396587412005
+          ],
+          [
+            -0.034404014707844315,
+            -0.4845011207693175,
+            -0.8741138528505644
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000077/rgb.png",
+        "sha256": "818c327a4dc7233171f08f50a5fe74abca93db8e5bdd8f136ca1a3c46252e2e5"
+      },
+      "depth": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000077/depth.npy",
+        "sha256": "1d0afc5a98c434e9d44584a949882436ef092e98549743cca3bd9816e5f30bae"
+      },
+      "support": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000077/support.npy",
+        "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+      },
+      "accepted_anchor": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000077/accepted_detector_mask.npy",
+        "sha256": "e804e084223c04b2505179d2dbb9731b7ad320aa1a0c2bb96242fb3a00235305"
+      },
+      "anchor_newly_delivered": true,
+      "detection_scheduled": true
+    },
+    {
+      "frame_id": 78,
+      "frame_uid": "E02B__view_clip_01:regular:78",
+      "source_step": 2434,
+      "source_time_s": 4.867999999999686,
+      "delivery_step": 2434,
+      "delivery_time_s": 4.867999999999686,
+      "camera_pose": {
+        "position_m": [
+          -0.0628237576486426,
+          -0.24076518470432692,
+          0.21409246316542194
+        ],
+        "quaternion_wxyz": [
+          -0.023490847590639463,
+          0.1586741158743019,
+          0.9549241020267716,
+          -0.249781233080762
+        ],
+        "R_world_from_optical": [
+          [
+            -0.948541410061964,
+            0.291308329477715,
+            -0.12413158572484397
+          ],
+          [
+            0.31477862098692366,
+            0.8248637211043254,
+            -0.4695894604604074
+          ],
+          [
+            -0.03440367955948741,
+            -0.48449901835073816,
+            -0.8741150313602548
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000078/rgb.png",
+        "sha256": "739f352ed4333a58adc088475385c47f4f01c51c6373a4a141468a963f8c5756"
+      },
+      "depth": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000078/depth.npy",
+        "sha256": "91221af2cfc571c72cd1ea2a7fe935574ec2fd287baaf89a8e3eef187c52b30d"
+      },
+      "support": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000078/support.npy",
+        "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+      },
+      "accepted_anchor": null,
+      "anchor_newly_delivered": false,
+      "detection_scheduled": false
+    },
+    {
+      "frame_id": 80,
+      "frame_uid": "E02B__view_clip_01:regular:80",
+      "source_step": 2467,
+      "source_time_s": 4.933999999999679,
+      "delivery_step": 2467,
+      "delivery_time_s": 4.933999999999679,
+      "camera_pose": {
+        "position_m": [
+          -0.06359483309461596,
+          -0.2405624187815037,
+          0.21409207489137602
+        ],
+        "quaternion_wxyz": [
+          -0.02389101957671001,
+          0.1602033802718694,
+          0.9546689578201054,
+          -0.24974242152210632
+        ],
+        "R_world_from_optical": [
+          [
+            -0.9475281922661035,
+            0.29394918600336795,
+            -0.12563518977136198
+          ],
+          [
+            0.3178155903302464,
+            0.823927199683482,
+            -0.4691878303672967
+          ],
+          [
+            -0.034403130729132064,
+            -0.4844975187446181,
+            -0.874115884151719
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000080/rgb.png",
+        "sha256": "941712bf13e5d30e07f7e969136c87a065d4ea72841b3504c39a9773193cade1"
+      },
+      "depth": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000080/depth.npy",
+        "sha256": "b39b2b096222fd22857cc7fb62fa7b75861f629b32a578767f80da7b561c3442"
+      },
+      "support": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000080/support.npy",
+        "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+      },
+      "accepted_anchor": null,
+      "anchor_newly_delivered": false,
+      "detection_scheduled": false
+    },
+    {
+      "frame_id": 81,
+      "frame_uid": "E02B__view_clip_01:regular:81",
+      "source_step": 2500,
+      "source_time_s": 4.999999999999671,
+      "delivery_step": 2500,
+      "delivery_time_s": 4.999999999999671,
+      "camera_pose": {
+        "position_m": [
+          -0.06406123197188902,
+          -0.24043846886412695,
+          0.21409180912412454
+        ],
+        "quaternion_wxyz": [
+          -0.0241332772169375,
+          0.1611285486854327,
+          0.9545134014441149,
+          -0.24971852593046104
+        ],
+        "R_world_from_optical": [
+          [
+            -0.9469103514585929,
+            0.29554566532600246,
+            -0.1265446403747471
+          ],
+          [
+            0.31965177097594166,
+            0.8233564972112873,
+            -0.4689422393130128
+          ],
+          [
+            -0.034402494277416,
+            -0.4844964790449663,
+            -0.8741164854757759
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000081/rgb.png",
+        "sha256": "b6814457aff980183411eb2e42cbece0918fd45fce371dc0d3e901f3d15af644"
+      },
+      "depth": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000081/depth.npy",
+        "sha256": "ee7f081eff6a260b7c76e8e27bdd6a4e7cda3fba7b5ea416e9f3daeeee03c9f6"
+      },
+      "support": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000081/support.npy",
+        "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+      },
+      "accepted_anchor": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000081/accepted_detector_mask.npy",
+        "sha256": "7cf23091044ef7eb015569471e15ce83bda23e44b82a22927e77fddabcb73580"
+      },
+      "anchor_newly_delivered": true,
+      "detection_scheduled": true
+    },
+    {
+      "frame_id": 82,
+      "frame_uid": "E02B__view_clip_01:regular:82",
+      "source_step": 2534,
+      "source_time_s": 5.067999999999664,
+      "delivery_step": 2534,
+      "delivery_time_s": 5.067999999999664,
+      "camera_pose": {
+        "position_m": [
+          -0.06434991135378385,
+          -0.24036125480862167,
+          0.21409163069909412
+        ],
+        "quaternion_wxyz": [
+          -0.024283327140557375,
+          0.16170116404711318,
+          0.954416672015292,
+          -0.24970356374719166
+        ],
+        "R_world_from_optical": [
+          [
+            -0.9465261071375866,
+            0.2965333070484169,
+            -0.1271075383991656
+          ],
+          [
+            0.3207878403549613,
+            0.8230017275955217,
+            -0.46878920407277597
+          ],
+          [
+            -0.03440188929936806,
+            -0.48449577313503595,
+            -0.8741169005498738
+          ]
+        ],
+        "optical_axes": "x right y down z forward"
+      },
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "depth_unit": "m"
+      },
+      "rgb": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000082/rgb.png",
+        "sha256": "e3d5f5cfcbd62423d879dffa19e1692b332855fbc8a55ff3a4be52bbde866e76"
+      },
+      "depth": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000082/depth.npy",
+        "sha256": "035b002f68de974afc5f698bd66cff79a19e918861970239876055e20bde7897"
+      },
+      "support": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000082/support.npy",
+        "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+      },
+      "accepted_anchor": null,
+      "anchor_newly_delivered": false,
+      "detection_scheduled": false
+    }
+  ]
+}

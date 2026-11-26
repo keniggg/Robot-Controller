@@ -1,0 +1,275 @@
+{
+  "native_model_version": "3.2.3",
+  "initial": "4726805ea5c0015349a5de63e800414118ce784242769af51835e2758083bdf3",
+  "path_sha256": "0522144d17e17bde57a9116a20d62f8bbd6e83b9f2644fb2f535090c014ebb83",
+  "local_reference_trajectory_rows": 247,
+  "position_domain_only": true,
+  "prefix_scope": "common starting boundary for every allowed future STOP and one possible in-flight row; r[0]==r[1]",
+  "certified_native_edges_from_exact_start": 1,
+  "covered_physical_times_s": [
+    0.0,
+    0.002
+  ],
+  "native_steps_executed": 0,
+  "native_control_dispatches": 0,
+  "extra_forward_calls": 0,
+  "cold_mjdata_state_changed": false,
+  "new_operations": "model metadata and detached native matrix factorization/solve only; original state never advanced",
+  "solve": "interval enclosure of the binary64 sparse LDL program plus independent frozen-library solve on detached arrays",
+  "state_first_boundary": {
+    "q": [
+      [
+        -1.825812078597807,
+        -1.8258120785978067
+      ],
+      [
+        0.33897988952446567,
+        0.3389798895244657
+      ],
+      [
+        -0.11355810315115712,
+        -0.11355810315115711
+      ],
+      [
+        -0.01073787396722258,
+        -0.010737873967222578
+      ],
+      [
+        -0.37123003113778114,
+        -0.3712300311377811
+      ],
+      [
+        -0.006136005481583401,
+        -0.0061360054815834
+      ],
+      [
+        -0.024999831845092656,
+        -0.024999831845092652
+      ],
+      [
+        0.025000168010348656,
+        0.02500016801034866
+      ]
+    ],
+    "v": [
+      [
+        1.603379463798133e-05,
+        1.6033794637981776e-05
+      ],
+      [
+        -0.014932299130497885,
+        -0.014932299130497824
+      ],
+      [
+        -0.021762423809835802,
+        -0.021762423809835715
+      ],
+      [
+        -4.226011545316107e-06,
+        -4.226011545315877e-06
+      ],
+      [
+        -0.0033402347279747483,
+        -0.003340234727974688
+      ],
+      [
+        -4.116502041771728e-05,
+        -4.116502041771658e-05
+      ],
+      [
+        8.407745367348459e-05,
+        8.407745367348596e-05
+      ],
+      [
+        8.400517432783664e-05,
+        8.400517432783798e-05
+      ]
+    ],
+    "ctrl": [
+      -1.8258121106653962,
+      0.3390097541227267,
+      -0.11351457830353745,
+      -0.010737865515199488,
+      -0.3712233506683252,
+      -0.006135923151542565,
+      -0.025,
+      0.025
+    ],
+    "warmstart": [
+      0.6162779603640229,
+      -14.842471883589782,
+      -46.67603464080425,
+      -3.2280091370831046,
+      98.87965476199192,
+      3.574525140879506,
+      -0.001846543234104027,
+      -0.0018703768631701916
+    ],
+    "eq_active": [
+      1
+    ],
+    "time_s": 0.002,
+    "activation": [],
+    "other_input_fields": "unchanged at frozen zero initial inputs",
+    "inflight_reference_count": [
+      0,
+      1
+    ],
+    "latch_mode": [
+      "running",
+      "stop_pending",
+      "frozen"
+    ]
+  },
+  "state_step0": {
+    "q": [
+      -1.8258121106653962,
+      0.3390097541227267,
+      -0.11351457830353745,
+      -0.010737865515199488,
+      -0.3712233506683252,
+      -0.006135923151542565,
+      -0.025,
+      0.025
+    ],
+    "v": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "ctrl": [
+      -1.8258121106653962,
+      0.3390097541227267,
+      -0.11351457830353745,
+      -0.010737865515199488,
+      -0.3712233506683252,
+      -0.006135923151542565,
+      -0.025,
+      0.025
+    ],
+    "warmstart": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "eq_active": [
+      1
+    ]
+  },
+  "pivot_intervals": [
+    {
+      "axis": 7,
+      "interval": [
+        0.039646099999999976,
+        0.03964609999999998
+      ]
+    },
+    {
+      "axis": 6,
+      "interval": [
+        0.039646099999999976,
+        0.03964609999999998
+      ]
+    },
+    {
+      "axis": 5,
+      "interval": [
+        0.0142868680137509,
+        0.014286868013750904
+      ]
+    },
+    {
+      "axis": 4,
+      "interval": [
+        0.022215725554040205,
+        0.022215725554040215
+      ]
+    },
+    {
+      "axis": 3,
+      "interval": [
+        0.020249891699933673,
+        0.020249891699933693
+      ]
+    },
+    {
+      "axis": 2,
+      "interval": [
+        0.045847776568393867,
+        0.04584777656839391
+      ]
+    },
+    {
+      "axis": 1,
+      "interval": [
+        0.04062324273185239,
+        0.040623242731852444
+      ]
+    },
+    {
+      "axis": 0,
+      "interval": [
+        0.03272907221050341,
+        0.03272907221050346
+      ]
+    }
+  ],
+  "force_velocity_derivative_diagonal": [
+    -12.0,
+    -12.0,
+    -12.0,
+    -10.0,
+    -10.0,
+    -7.0,
+    -7.0,
+    -7.0
+  ],
+  "dof_matrix_addresses": [
+    0,
+    1,
+    3,
+    6,
+    10,
+    15,
+    21,
+    28
+  ],
+  "parent_dofs": [
+    -1,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    5
+  ],
+  "max_hinge_delta_rad": 4.3524847619672014e-05,
+  "max_slider_delta_m": 1.6815490734914396e-07,
+  "local_clearance_bound_m": 0.043497049349250014,
+  "source_sha256": {
+    "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06A_20261124T040129Z_2b6c20/bench_trajectory/bench_path.npz": "0522144d17e17bde57a9116a20d62f8bbd6e83b9f2644fb2f535090c014ebb83",
+    "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06A_20261124T040129Z_2b6c20/audit/frozen_parent/models/stop_bench/model.xml": "c2e4f6d7c16eb34306a412a0b2a035a842cf6f5157fb15730e1181d07724007c",
+    "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06B_20261124T045009Z_1f3921/initial_state_identity/readback/derived_on_scratch.json": "207c3144dd8ca998bc335e683cdff8ee1c61d18327418cdb53bca312a7a0c6f7",
+    "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06B_20261124T045009Z_1f3921/initial_state_identity/readback/bound_bench_108.json": "961a7b69299335fc81cbd9d15abf6cc9de6eacae3a45935228e5a9dc78286698",
+    "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06A_20261124T040129Z_2b6c20/local_safe_domain/local_safe_domain_certificate.json": "104f4d400f88885ceb99e91e77b98d435bc68149f6eb2e60949ac8b96d549a09",
+    "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06A_20261124T040129Z_2b6c20/controller_integration/boundary.py": "34ac77b021d298f57cc42eddf506ca5440fa0bcac4d69c645c3dfc821713a654",
+    "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06B_20261124T045009Z_1f3921/native_discrete_model/upstream_3.2.3/src/engine/engine_forward.c": "3fd61739f1101588cdc8ffdd5a03e9776c31abe346c7298f81a9232cc01398a6",
+    "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06B_20261124T045009Z_1f3921/native_discrete_model/upstream_3.2.3/src/engine/engine_core_smooth.c": "b3448a95c7edb43f743d35cd932481f8880212e90b96868da58d1a20fc53fe86",
+    "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06B_20261124T045009Z_1f3921/native_discrete_model/upstream_3.2.3/src/engine/engine_derivative.c": "bf156d9cbb7e946cb92c458667363fc0ef16fd4a54184ae68d0cf5b9d01d4fc2",
+    "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06B_20261124T045009Z_1f3921/native_discrete_model/upstream_3.2.3/src/engine/engine_support.c": "b7506c5cad3a3c3c5f25ee65d0bf022d488ea3291894f04b84b743e64ac8252a",
+    "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-03A_20261123T061459Z_9b7d04/api_audit/upstream_3.2.3/src/engine/engine_util_blas.c": "a31a51713cfde7fb3cb490ad1573f1ce533e9991f26e651279c15ab1b5851685"
+  },
+  "native_terminal_clearance": null,
+  "native_certified_terminal_timestep": null
+}

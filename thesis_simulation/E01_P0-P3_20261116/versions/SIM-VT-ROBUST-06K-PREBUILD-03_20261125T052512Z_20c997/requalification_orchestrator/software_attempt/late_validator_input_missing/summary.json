@@ -1,0 +1,27 @@
+{
+  "name": "late_validator_input_missing",
+  "mode": "missing",
+  "status": "FAILED_CLOSED",
+  "returncode": 3,
+  "observed": "ValueError: MISSING_RAW_TIMING_493",
+  "expected": "ValueError: MISSING_RAW_TIMING_493",
+  "completed": 9,
+  "reserved_stages": [
+    "input_identity",
+    "model_structure",
+    "state_108",
+    "geometry_136",
+    "fcl_85",
+    "local_continuous_geometry",
+    "terminal_set",
+    "leaves_32",
+    "prefix_247",
+    "timing_493"
+  ],
+  "actual_validator_child_returns": 7,
+  "chain_verified": true,
+  "real_model_calls": 0,
+  "xml_loads": 0,
+  "formal_grants": 0,
+  "pass": true
+}

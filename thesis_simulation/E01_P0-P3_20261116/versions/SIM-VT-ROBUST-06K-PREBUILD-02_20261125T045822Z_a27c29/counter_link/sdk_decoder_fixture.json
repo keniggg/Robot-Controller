@@ -1,0 +1,89 @@
+{
+  "scope": "synthetic register and object memory at pinned SDK offsets; offline decoder, zero actual SDK symbols entered",
+  "runtime_body_bounds": {
+    "alloc_return": 140715868214571,
+    "step_return": 140715868214628,
+    "free_return": 140715868214637,
+    "step_body": 140715866860832,
+    "step_end": 140715866862061
+  },
+  "time_address_offset": 161616,
+  "cases": [
+    {
+      "case": "nominal",
+      "expected_phase": "FINISHED",
+      "actual_phase": "FINISHED",
+      "reservations": [
+        "BUILD_RESERVED",
+        "STEP_RESERVED",
+        "STEP_RETURN"
+      ],
+      "reason": ""
+    },
+    {
+      "case": "data_unknown",
+      "expected_phase": "FAULT",
+      "actual_phase": "FAULT",
+      "reservations": [
+        "BUILD_RESERVED"
+      ],
+      "reason": "UNKNOWN_OR_MAIN_DATA"
+    },
+    {
+      "case": "main_data",
+      "expected_phase": "FAULT",
+      "actual_phase": "FAULT",
+      "reservations": [
+        "BUILD_RESERVED"
+      ],
+      "reason": "UNKNOWN_OR_MAIN_DATA"
+    },
+    {
+      "case": "return_without_entry",
+      "expected_phase": "FAULT",
+      "actual_phase": "FAULT",
+      "reservations": [
+        "BUILD_RESERVED"
+      ],
+      "reason": "STEP_RETURN_WITHOUT_ENTRY"
+    },
+    {
+      "case": "wrong_caller",
+      "expected_phase": "FAULT",
+      "actual_phase": "FAULT",
+      "reservations": [
+        "BUILD_RESERVED"
+      ],
+      "reason": "UNEXPECTED_STEP_ORIGIN"
+    },
+    {
+      "case": "second_entry",
+      "expected_phase": "FAULT",
+      "actual_phase": "FAULT",
+      "reservations": [
+        "BUILD_RESERVED",
+        "STEP_RESERVED",
+        "STEP_RETURN"
+      ],
+      "reason": "SECOND_OR_UNBUDGETED_STEP"
+    },
+    {
+      "case": "time_missing",
+      "expected_phase": "FAULT",
+      "actual_phase": "FAULT",
+      "reservations": [
+        "BUILD_RESERVED"
+      ],
+      "reason": "161916"
+    },
+    {
+      "case": "thread_changed",
+      "expected_phase": "FAULT",
+      "actual_phase": "FAULT",
+      "reservations": [
+        "BUILD_RESERVED"
+      ],
+      "reason": "UNTRACKED_STOP"
+    }
+  ]
+}

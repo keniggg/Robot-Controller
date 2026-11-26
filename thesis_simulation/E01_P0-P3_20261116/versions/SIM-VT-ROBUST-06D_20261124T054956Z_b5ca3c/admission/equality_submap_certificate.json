@@ -1,0 +1,49 @@
+{
+  "scope": "entire policy-scaled radius-one ellipsoid, all frozen yaw-reference fibers; finger scalar subexpressions only",
+  "identities": {
+    "quiet_parameters.npz": "3b75257f76c94c0f21a9ea090e20226a2f5b74d472f53c4791a40ab25357fc63",
+    "zero_step_dynamics.json": "990531c5ae2b2953b4c85bab7ae62de048e005bbd3deee4e0d8923bd36e16204",
+    "engine_core_constraint.c": "4b771eb665610cd7029f7c7a3f4b6dcdafd4b27d4d744c288b9e0615f9dbb4fb",
+    "bound_candidate.json": "337cba22bc0a9f22287dcd752f44dbcb6f41219e8326d75390481955d90e03cd"
+  },
+  "equality_intended_row": "joint L+R, constant offsets zero, margin zero",
+  "signed_position_residual_m": [
+    -1.4854790947876633e-06,
+    3.3709309090126665e-06
+  ],
+  "relative_to_center_radius_m": 2.428205001900165e-06,
+  "sum_slider_velocity_abs_m_s": 0.00035238757374522864,
+  "normalized_abs_position_upper": 0.0033709309090126666,
+  "native_inner_power2_branch_upper": 0.5,
+  "stored_K_s2": 69252.07756232687,
+  "stored_B_s": 526.3157894736842,
+  "impedance_range": [
+    0.8999999999999999,
+    0.9000011363175195
+  ],
+  "native_regularizer_lower": 10.807036109980128,
+  "native_rounding_error_upper": {
+    "impedance": 9.992082915578804e-17,
+    "regularizer": 1.55979742402297e-14,
+    "reference_acceleration_m_s2": 1.5507618602506454e-16
+  },
+  "absolute_first_order_Taylor_remainder_upper": {
+    "impedance": 5.896179532252181e-07,
+    "regularizer": 7.080150161591561e-05,
+    "reference_acceleration_m_s2": 2.1463002938766417e-07
+  },
+  "formula": "I=i0+c*e^2. R=diag*(1-I)/I. a_ref=-B*(vL+vR)-K*(i0*e+c*e^3). Stored native constants and rounded operations bounded independently; scalar velocity sum includes rounding.",
+  "covers": [
+    "all q/v in this ellipsoid",
+    "both signs of common-mode residual including zero",
+    "all 24 coordinates in support solve",
+    "finite precision of audited scalar expressions"
+  ],
+  "remaining": [
+    "rigid-body mass/gravity/bias derivative and covariance",
+    "primal Newton/warmstart branch and rounding of entire state map",
+    "native full F_h ellipsoid inclusion"
+  ],
+  "Fh_inclusion_proved": false,
+  "integrations": 0
+}

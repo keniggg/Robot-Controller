@@ -1,0 +1,30 @@
+[
+  {
+    "figure": "F01_restore",
+    "numerical_source": "figures/numerical_sources/F01_restore.json",
+    "script": "source_snapshot/plot_evidence.py",
+    "files": {
+      "results/zero_motion_receipt.json": "5b5e02b813be43d921c3d12c0049cb9fcd7d62fa3e0a30551a91a5b3388a256e",
+      "restored_state/p1_isolation_before_restore.json": "cb8afd5e02c1167bab33494baeded7f68b21b3abda5b1485bcf38f3ef00b873b",
+      "isolation/child.log": "d96302f139c1ce3bb9ae8b341906ea73205108fab6e20e9aef31ed12f0956397",
+      "figures/numerical_sources/F01_restore.json": "26a6cee63e5dda51a47a2b430c98c870e8dd950a5fd5cbe8ae0c4283d7923e71",
+      "source_snapshot/plot_evidence.py": "632ddbd18d9ddaa97506e4c656d80a5095ca8d93ffac309fd550e539d03980c0",
+      "figures/thesis_pdf/F01_restore.pdf": "6ba41f517d05bf614f6c3f82da7a8bf4b6d6cb0f0134ca2d577316b6afaf5949",
+      "figures/thesis_png/F01_restore.png": "338e982cc10f5d7a4bcb94a09eb36a20e84cc987d70714744c2fb21e2573a52a"
+    }
+  },
+  {
+    "figure": "F02_finger_scope",
+    "numerical_source": "figures/numerical_sources/F02_finger_scope.json",
+    "script": "source_snapshot/plot_evidence.py",
+    "files": {
+      "certificate_binding/coverage.json": "57a40e51a5f0262104ca445069187bbb8605d27d320111f28b6eadcae785975a",
+      "certificate_binding/old_source_finger_counts.csv": "d5bfddc1b8572bd2e24296d9059b31759fb7002862947d36a82cc1d4cc45b5c9",
+      "certificate_binding/proof_sources.csv": "5625dc75daea3938aeb44122395fb7619b70675d97a1055597a16cffda673284",
+      "figures/numerical_sources/F02_finger_scope.json": "3fda9d3978e45ccf00efc0b7824aa9c6f23b2cba99b4a550390e2fa71d4852c4",
+      "source_snapshot/plot_evidence.py": "632ddbd18d9ddaa97506e4c656d80a5095ca8d93ffac309fd550e539d03980c0",
+      "figures/thesis_pdf/F02_finger_scope.pdf": "d41de4a99986afa0511130b171c73f10e00356f2723288e85a52617070209ee0",
+      "figures/thesis_png/F02_finger_scope.png": "83ba0105649c0b19f681d215648cbbfc51e880134e6de86a5a38ca65ba287b09"
+    }
+  }
+]

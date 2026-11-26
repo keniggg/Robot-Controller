@@ -1,0 +1,176 @@
+{
+  "historical_table_sha256": "19fe898253799589ef4c430369f0bdeda16c19370c5f866009879237e7b88157",
+  "physical_source_groups": 1,
+  "formal_ab_evidence": false,
+  "group_definitions": {
+    "early": [
+      303,
+      304,
+      411,
+      975
+    ],
+    "late": [
+      1391,
+      1411,
+      1412,
+      1413,
+      1414,
+      1415,
+      1416,
+      1417,
+      1418,
+      1419,
+      1420,
+      1421,
+      1422,
+      1423
+    ]
+  },
+  "frames": [
+    {
+      "frame_id": 303,
+      "group": "early",
+      "full_projection_fraction": 0.9341257202410241,
+      "matched_max_score": 0.6566104292869568,
+      "full_image_max_score": 0.6566104292869568,
+      "accepted": true
+    },
+    {
+      "frame_id": 304,
+      "group": "early",
+      "full_projection_fraction": 0.9554809000649864,
+      "matched_max_score": 0.7137895226478577,
+      "full_image_max_score": 0.7137895226478577,
+      "accepted": true
+    },
+    {
+      "frame_id": 411,
+      "group": "early",
+      "full_projection_fraction": 1.0,
+      "matched_max_score": 0.905207633972168,
+      "full_image_max_score": 0.905207633972168,
+      "accepted": true
+    },
+    {
+      "frame_id": 975,
+      "group": "early",
+      "full_projection_fraction": 0.8619485714525627,
+      "matched_max_score": 0.5413248538970947,
+      "full_image_max_score": 0.5413248538970947,
+      "accepted": true
+    },
+    {
+      "frame_id": 1391,
+      "group": "late",
+      "full_projection_fraction": 0.22105307264507526,
+      "matched_max_score": 7.891835025475302e-07,
+      "full_image_max_score": 4.861281195189804e-05,
+      "accepted": false
+    },
+    {
+      "frame_id": 1411,
+      "group": "late",
+      "full_projection_fraction": 0.22070124312303382,
+      "matched_max_score": 7.750893473712495e-07,
+      "full_image_max_score": 4.860683111473918e-05,
+      "accepted": false
+    },
+    {
+      "frame_id": 1412,
+      "group": "late",
+      "full_projection_fraction": 0.2207026093548828,
+      "matched_max_score": 7.747169092908734e-07,
+      "full_image_max_score": 4.859862747252919e-05,
+      "accepted": false
+    },
+    {
+      "frame_id": 1413,
+      "group": "late",
+      "full_projection_fraction": 0.22068122473247642,
+      "matched_max_score": 7.573026437057706e-07,
+      "full_image_max_score": 4.857374733546749e-05,
+      "accepted": false
+    },
+    {
+      "frame_id": 1414,
+      "group": "late",
+      "full_projection_fraction": 0.2206611296134347,
+      "matched_max_score": 7.616411608069029e-07,
+      "full_image_max_score": 4.859932232648134e-05,
+      "accepted": false
+    },
+    {
+      "frame_id": 1415,
+      "group": "late",
+      "full_projection_fraction": 0.22064732317843552,
+      "matched_max_score": 7.611626529069326e-07,
+      "full_image_max_score": 4.858190368395299e-05,
+      "accepted": false
+    },
+    {
+      "frame_id": 1416,
+      "group": "late",
+      "full_projection_fraction": 0.22063793486943878,
+      "matched_max_score": 7.680497446926893e-07,
+      "full_image_max_score": 4.860734406975098e-05,
+      "accepted": false
+    },
+    {
+      "frame_id": 1417,
+      "group": "late",
+      "full_projection_fraction": 0.22063132425829649,
+      "matched_max_score": 7.692885901633417e-07,
+      "full_image_max_score": 4.860702028963715e-05,
+      "accepted": false
+    },
+    {
+      "frame_id": 1418,
+      "group": "late",
+      "full_projection_fraction": 0.2206268421695713,
+      "matched_max_score": 7.700086825934704e-07,
+      "full_image_max_score": 4.861267370870337e-05,
+      "accepted": false
+    },
+    {
+      "frame_id": 1419,
+      "group": "late",
+      "full_projection_fraction": 0.22062363564443152,
+      "matched_max_score": 7.748845973765128e-07,
+      "full_image_max_score": 4.861272100242786e-05,
+      "accepted": false
+    },
+    {
+      "frame_id": 1420,
+      "group": "late",
+      "full_projection_fraction": 0.22062125914288863,
+      "matched_max_score": 7.802556183378329e-07,
+      "full_image_max_score": 4.861313936999068e-05,
+      "accepted": false
+    },
+    {
+      "frame_id": 1421,
+      "group": "late",
+      "full_projection_fraction": 0.22061959500784423,
+      "matched_max_score": 7.8058309327389e-07,
+      "full_image_max_score": 4.861332490690984e-05,
+      "accepted": false
+    },
+    {
+      "frame_id": 1422,
+      "group": "late",
+      "full_projection_fraction": 0.2206183893287935,
+      "matched_max_score": 7.811252089595655e-07,
+      "full_image_max_score": 4.8613368562655523e-05,
+      "accepted": false
+    },
+    {
+      "frame_id": 1423,
+      "group": "late",
+      "full_projection_fraction": 0.2206174964208262,
+      "matched_max_score": 7.803151333973801e-07,
+      "full_image_max_score": 4.860734406975098e-05,
+      "accepted": false
+    }
+  ],
+  "matching_rule": "maximum carton score among decoded boxes with IoU >= 0.50 against independent visible target box"
+}

@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "scope": "offline post-hoc evaluation of shadow advisory outputs only, after sealing replay outputs, independent truth has no policy input path",
+  "clock": {
+    "nominal_decision_period_ms": 10,
+    "clock_equality_tolerance_s": 1e-9,
+    "event_matching_horizon_ms": 300,
+    "event_window": "closed at event start, open at next incompatible physical state, bounded at the frozen horizon inclusive",
+    "delivery_rule": "first actual legal sensor observation obtained from frozen E03 decision audit joining source step within target phase and delivery no later than decision; otherwise not estimable",
+    "event_mode": "one advisory tick; no retrospective choice of threshold or target action"
+  },
+  "conditions": ["nominal", "delay30", "drop_burst"],
+  "estimators": ["R0_quality", "M0_prototype", "M1_prototype"],
+  "classes": ["no_contact", "left_only_contact", "right_only_contact", "bilateral_contact"],
+  "action_metrics": {
+    "bilateral_closing": "count ticks with independent bilateral label and permitted CLOSE_SLOW_ALLOWED",
+    "bilateral_estimator_conflicts": "count ticks with independent bilateral label and accepted unilateral estimator; distinguish absent movement authority from an attempted permit",
+    "unilateral_hold": "count ticks with independent unilateral label and HOLD_POSITION driven by valid bilateral estimate, report explicit safety holds separately; classify permit flag separately",
+    "loss": "trace first valid no-contact estimate, bounded STOP recommendation, requests/review, and closing during physical loss; existing stop is baseline context, never a new event-triggered stop",
+    "recovery": "track exact initial-side estimate without credit for an observably impossible short state and separately replicated any-contact endpoint until physical contact is again absent",
+    "stale_invalid_and_vision": "count permitted motion under stale tactile, missing/refused tactile or unavailable target localization; consider approach and closure separately and report fresh detector observations independently from movement authorization",
+    "switching": "report all changes, then count strict A-B-A run reversal candidates with middle dwell at most 100 ms and unchanged visible inputs and permit context; classify a matching reversal near a true physical transition separately",
+    "short_state": "0, 1, or at least 2 100 Hz acquisitions and first actual legal delivered tactile in phase; prior invalidity cannot supply missing evidence"
+  },
+  "event_stop": {
+    "stop_action": "STOP_CLOSING",
+    "new_stop_onset": "first transition into STOP_CLOSING in window, accompanied for bilateral onset by valid bilateral estimate and for physical loss by valid no-contact plus policy loss context, and at/after first legal event evidence; retained earlier STOP separately labeled",
+    "mechanism_note": "an existing gate denial is not a stop event, and after a sole advisory no mechanical motion or stopping time can be inferred",
+    "comparison_note": "an action switch or late suggestion depends on policy and the archived estimator, an actual plant/controller may react differently"
+  },
+  "physical_replay": false,
+  "actuation": false,
+  "safety_test_rows_are_physical_trials": false,
+  "thresholds_determined_without_replay_outputs": true
+}

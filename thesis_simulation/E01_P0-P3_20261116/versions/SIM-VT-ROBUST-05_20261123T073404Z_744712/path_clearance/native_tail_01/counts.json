@@ -1,0 +1,9 @@
+{
+  "raw_queries": 11000,
+  "contacts": 0,
+  "out_of_limits": 0,
+  "physics_steps": 0,
+  "motion_dispatches": 0,
+  "original_source_sha256": "c8d021c1d16e60fb08d4cf01afbf01036ab904120a5f90a05e98051aca24f636",
+  "q8_readback": "all 8 returned by native and checked bit-numerically for every request"
+}

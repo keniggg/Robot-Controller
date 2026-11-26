@@ -1,0 +1,136 @@
+{
+  "motion_admission": "BLOCKED",
+  "unique_development_candidate": "VIA_PITCH",
+  "authorized_candidate": null,
+  "complete_source_groups": 1,
+  "candidates": [
+    "ORIG",
+    "VIA_PITCH",
+    "VIA_YAW",
+    "SLOW"
+  ],
+  "endpoint_witness_summary": {
+    "A": {
+      "empirical": {
+        "tested": 25,
+        "within_limits_collision": 20,
+        "first_within_limits": {
+          "test": "empirical",
+          "original_step_or_index": 694,
+          "q8": [
+            -1.8620474007095122,
+            -0.7363794249541213,
+            1.1431026951905652,
+            0.005247837352841635,
+            -1.082334815458064,
+            1.0112576408755445,
+            -0.024999539856592094,
+            0.025000450560583164
+          ],
+          "mechanical_bounds_pass": true,
+          "collision": true,
+          "contacts": [
+            {
+              "a": "Link8",
+              "b": "carton_work_support",
+              "depth_m": 0.0002286440689101873
+            }
+          ],
+          "world_m": null,
+          "self_m": null
+        }
+      },
+      "single_axis": {
+        "tested": 16,
+        "within_limits_collision": 1,
+        "first_within_limits": {
+          "test": "single_axis",
+          "original_step_or_index": 9,
+          "q8": [
+            -1.8620476160152943,
+            -0.7446555469577755,
+            1.149646004213198,
+            0.0052395520586876335,
+            -1.0805313516892976,
+            1.0112842983012489,
+            -0.025,
+            0.025
+          ],
+          "mechanical_bounds_pass": true,
+          "collision": true,
+          "contacts": [
+            {
+              "a": "Link8",
+              "b": "carton_work_support",
+              "depth_m": 0.0013117583242041003
+            }
+          ],
+          "world_m": null,
+          "self_m": null
+        }
+      },
+      "joint_box_corner": {
+        "tested": 256,
+        "within_limits_collision": 64,
+        "first_within_limits": {
+          "test": "joint_box_corner",
+          "original_step_or_index": 0,
+          "q8": [
+            -1.8621973511632561,
+            -0.7446555469577755,
+            1.1379470750982013,
+            0.004895369020580472,
+            -1.0825961804589408,
+            1.006437939712132,
+            -0.025001801659145846,
+            0.024998197304181242
+          ],
+          "mechanical_bounds_pass": true,
+          "collision": true,
+          "contacts": [
+            {
+              "a": "Link7",
+              "b": "carton_work_support",
+              "depth_m": 0.0013361105241537028
+            },
+            {
+              "a": "Link8",
+              "b": "carton_work_support",
+              "depth_m": 0.0023874512540410196
+            }
+          ],
+          "world_m": null,
+          "self_m": null
+        }
+      }
+    },
+    "B": {
+      "empirical": {
+        "tested": 25,
+        "within_limits_collision": 0,
+        "first_within_limits": null
+      },
+      "single_axis": {
+        "tested": 16,
+        "within_limits_collision": 0,
+        "first_within_limits": null
+      },
+      "joint_box_corner": {
+        "tested": 256,
+        "within_limits_collision": 0,
+        "first_within_limits": null
+      }
+    }
+  },
+  "fcl_nominal_all_four_continuous": true,
+  "candidate_comparison": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03-TRACK-DIAG-01_20261122T103208Z_b1f984/candidate_trajectories/candidate_comparison.csv",
+    "sha256": "6937fb178b25284759dd35c45ab9d9e1b8333d9be33618577141b8c00015bba4"
+  },
+  "static_steps": 0,
+  "physics_trials": 0,
+  "rgbd": 0,
+  "yolo": 0,
+  "hardware": 0,
+  "M0_M6": "HOLD"
+}

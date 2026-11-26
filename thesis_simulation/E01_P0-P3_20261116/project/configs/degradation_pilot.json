@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "scope": "P3_saved_data_derivation_only_not_formal_E01",
+  "max_trials": 3,
+  "max_frames_per_trial": 12,
+  "applies_to_phases": "all_selected_recorded_phases",
+  "depth_metric_range_m": [0.03, 2.0],
+  "spatial_conditions": [
+    {"condition_id": "ideal", "parameter_source": "ideal_saved_MuJoCo_RGBD", "parameters": {"mode": "ideal", "seed": 17}},
+    {"condition_id": "assumed_sigma1mm_block10pct", "parameter_source": "hypothesis_parameter_sensitivity_not_D405_calibration", "parameters": {"mode": "parameter_sensitivity", "seed": 17, "depth_noise_sigma_m": 0.001, "dropout_probability": 0.10, "block_size_px": 8}},
+    {"condition_id": "assumed_sigma3mm_outlier1pct", "parameter_source": "hypothesis_parameter_sensitivity_not_D405_calibration", "parameters": {"mode": "parameter_sensitivity", "seed": 29, "depth_noise_sigma_m": 0.003, "outlier_probability": 0.01, "outlier_offset_m": 0.01, "edge_dropout_probability": 0.2, "edge_threshold_m": 0.01}}
+  ],
+  "temporal_condition": {
+    "condition_id": "assumed_temporal",
+    "parameter_source": "hypothesis_parameter_sensitivity_not_measured_camera_or_network_statistics",
+    "parameters": {"seed": 41, "drop_probability": 0.1, "repeat_probability": 0.1, "delay_s": 0.1, "delay_jitter_s": 0.02, "depth_lag_frames": 1}
+  },
+  "empirical_mask_replay": {
+    "enabled": false,
+    "reason": "Historical real-scene templates are condition-local; synthetic A objects are different scene conditions. No empirical template will be applied by this saved-pilot runner.",
+    "bank_index": "camera_history/quality_analysis/history_masks/mask_bank_index.json",
+    "source_domain": "rectified_unfiltered"
+  },
+  "clock_policy": "acquisition_sim is original saved-frame simulation time; delivery_sim is synthetic; wall_generated_at_utc is separate; sparse saved-state replay does not supply a measured camera arrival rate"
+}

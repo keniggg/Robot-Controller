@@ -1,0 +1,13 @@
+{
+  "nominal_continuous_reference": "PASS",
+  "proof": "convex local box; each scalar quintic is monotone on each leg, inclusion at both endpoints covers the entire segment",
+  "covered_grid_rows": 247,
+  "covered_intervals": 246,
+  "required_pairs": 85,
+  "min_continuous_geometry_bound_m": 0.043497049349250014,
+  "certified_for": "every posture inside closed frozen local box, including nominal path",
+  "actual_reachable_coverage": "see reachable_sets/stop_reachable_set_certificate.json",
+  "grants_integration": false,
+  "path_npz_sha256": "0522144d17e17bde57a9116a20d62f8bbd6e83b9f2644fb2f535090c014ebb83",
+  "local_certificate_sha256": "104f4d400f88885ceb99e91e77b98d435bc68149f6eb2e60949ac8b96d549a09"
+}

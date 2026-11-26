@@ -1,0 +1,41 @@
+{
+  "status": "PREPARED_STATIC_CHECK_ONLY",
+  "process": "One post-capture CPU process, original full RGB, original prediction depth rule and unchanged passive detector taps",
+  "historical_warmup": {
+    "parent": "SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877",
+    "frame_id": 411,
+    "purpose": "Separate archived warmup only. First call and internal warmup counted outside formal exposures."
+  },
+  "formal_poses": [
+    "A",
+    "A",
+    "A",
+    "B",
+    "B",
+    "B"
+  ],
+  "formal_exposure_input_on_predict": {
+    "entry": "source_snapshot/detector_formal_batch.py predict --root VERSION --manifest FORMAL_JSON --sha256 CHECKED_HASH",
+    "runtime": "/usr/bin/python3 -I -B",
+    "json": "run_id and frames, each {pose,frame_id,source_step,source_time_s,rgb_path,rgb_sha256,depth_path,depth_sha256,support_path,support_sha256,camera_intrinsics}",
+    "paths": "Sensor file paths absolute inside raw/vision or relative to raw/vision. Formal manifest absolute inside version or relative to version root.",
+    "ordering": "Only after actual admitted capture, by explicit execution decision. No command in this utility dispatches any motion or capture."
+  },
+  "independent_evaluation": {
+    "entry": "source_snapshot/detector_formal_batch.py score --root VERSION --manifest SUPERVISION_JSON --sha256 CHECKED_HASH",
+    "manifest": "Supervision JSON anchored inside supervision/, with matching run_id and rows in frames, each {frame_id,source_step,rgb_sha256,visible_mask_path,visible_mask_sha256,projection_full_px2,projection_in_frame_px2}. Numeric polygon projection areas come from traceable independent scoring export.",
+    "isolation": "Only score opens labels, after checking SHA of every output in the prediction seal. Geometries and masks are excluded from predictor inputs."
+  },
+  "runtime_outputs": [
+    "predictions/detector_formal/",
+    "results/detector_formal_scoring.csv",
+    "results/detector_formal_groups.json"
+  ],
+  "new_calls_performed_during_preparation": 0,
+  "syntax_check": "ast.parse and compile only; no model imports or forwards",
+  "script_sha256": "9b99e8b09111687aeaac9108e2df97c61395bbde01fc76fd9a9c9b1b13bd7c9c",
+  "frozen_parent_taps": {
+    "detector_diagnostic.py": "6165a12b2094aee22ba95c758ba291286aad1d318f2d7dfffe3f55c895982fc9",
+    "detector_frozen_roi_trace.py": "61c5a66b3b20f78130327bac55e1b4318db7ddb047190c3f3d9a710851a0ee86"
+  }
+}

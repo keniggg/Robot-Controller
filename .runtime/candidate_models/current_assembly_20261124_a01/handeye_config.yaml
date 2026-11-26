@@ -1,0 +1,21 @@
+handeye:
+  mode: eye_on_hand
+  base_frame: base_link
+  parent_frame: tool0
+  camera_frame: camera_link
+  child_frame: camera_link
+  calibration_file: /home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/.runtime/candidate_models/current_assembly_20261124_a01/current_assembly_effective78_eye_on_hand.yaml
+  translation_xyz:
+  - -0.08200587836406602
+  - 0.019868690698122558
+  - -0.1075173212456369
+  rotation_xyzw:
+  - 0.034532685847239314
+  - 0.7135893154816968
+  - 0.03217011258991183
+  - -0.698972722139063
+  publish_static_tf: true
+  use_tf: true
+  tf_lookup_latest: true
+  allow_static_fallback: false
+  tf_timeout_sec: 0.2

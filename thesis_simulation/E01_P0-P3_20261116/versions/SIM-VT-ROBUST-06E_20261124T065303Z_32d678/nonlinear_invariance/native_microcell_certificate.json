@@ -1,0 +1,145 @@
+{
+  "status": "PASS_NATIVE_ONE_EDGE_24D_MICROCELL",
+  "quantifiers": "all 65,536 exact q/v encodings and all representable input values throughout each of eight nonzero-width warmstart intervals",
+  "halfwidth_warm": 1.4551915228366852e-11,
+  "qv_values_per_axis": 2,
+  "all_24_axes_have_positive_width": true,
+  "applies_to_whole_terminal_ellipsoid": false,
+  "microcell_maps_into_self_proven": false,
+  "statement": "F_h(microcell) lies within A_R/32; does not require F_h(microcell) lies within microcell",
+  "scope_assumptions": "native qM, forward smooth force and acceleration, constraint D,aref,b and velocity damping are formed upstream of warmstart; linear constraint/Jacobian fixed; dense Hessian built from same qM and D, independent of starting qacc; only the finite warm comparator and Newton solve consume uncertain warm.",
+  "numeric": {
+    "input_cost": [
+      0.00012936669520871455,
+      0.0001293667001351503
+    ],
+    "warm_cost": [
+      0.0026439103969021958,
+      0.002643910398167982
+    ],
+    "smooth_cost": [
+      0.04326097013192501,
+      0.043260970132030514
+    ],
+    "gradient_upper": 1.4131911746865198e-09,
+    "next_V_upper": 1.0606137693393417e-06,
+    "first_unresolved_comparison": null,
+    "full_image_contained": true,
+    "alpha": [
+      0.9999998116306544,
+      1.0000001883693674
+    ],
+    "decrease_lower": 1.5227497967993797e-05,
+    "abs_derivative_upper": 2.1639601990855483e-19,
+    "gtol_lower": 6.32961159572373e-13,
+    "out_intervals": [
+      [
+        -1.825812110665679,
+        -1.8258121106656766
+      ],
+      [
+        0.3390098532453665,
+        0.3390098532453667
+      ],
+      [
+        -0.11351457813561039,
+        -0.11351457813561026
+      ],
+      [
+        -0.010737865515542578,
+        -0.010737865515541765
+      ],
+      [
+        -0.3712233505993503,
+        -0.37122335059935013
+      ],
+      [
+        -0.0061359231508574434,
+        -0.006135923150857289
+      ],
+      [
+        -0.024989523906408656,
+        -0.024989523906401915
+      ],
+      [
+        0.02499046662791562,
+        0.024990466627922363
+      ],
+      [
+        -1.4142403769877133e-10,
+        -1.4037740602665695e-10
+      ],
+      [
+        -4.386800924864107e-07,
+        -4.3868005961136256e-07
+      ],
+      [
+        8.396353341222065e-08,
+        8.39635821328792e-08
+      ],
+      [
+        -1.715446691852158e-10,
+        -1.7113953266238698e-10
+      ],
+      [
+        3.448744243413921e-08,
+        3.448747366885808e-08
+      ],
+      [
+        3.425609756883136e-10,
+        3.426371472434041e-10
+      ],
+      [
+        -1.1002151313604538e-09,
+        -1.0968482213334235e-09
+      ],
+      [
+        -1.099857741961848e-09,
+        -1.0964908263115648e-09
+      ],
+      [
+        3.097771073219679e-06,
+        3.1062222271976973e-06
+      ],
+      [
+        -0.0006089630618397389,
+        -0.0006089473912674405
+      ],
+      [
+        7.22351376726063e-05,
+        7.224529096910502e-05
+      ],
+      [
+        -3.0377067794674226e-05,
+        -3.036682810277427e-05
+      ],
+      [
+        0.0005815739691473301,
+        0.0005815798998445085
+      ],
+      [
+        2.8405423841220374e-05,
+        2.8410926055746393e-05
+      ],
+      [
+        5.840845882312556e-09,
+        6.278966221419901e-09
+      ],
+      [
+        6.623159476344978e-09,
+        7.023611288571727e-09
+      ]
+    ]
+  },
+  "enum_code": "0b41bc2a5e71d4b5fef559bcb1b434422aa9356e0a1edf792213777492d582d8",
+  "proof_code": "91930b3468044f25715b8bc65cf49aa13200fd8a6f7227d732cd23d207aed8fc",
+  "parent_newton_code": "97dca957c9cf64e9d4faa6013342c97fa29142446a2a0309ca264151d54c1464",
+  "boxes_code": "5c4c647086dfe552303adf68eb5bacd986ea0e05d93fbe81291ca287af24310c",
+  "sparse_tail": "eba45d1e47c8fe2d637428c8bc58e44251b7c7f2d0c79a8c2d0129f1f6b5267d",
+  "coefficient_receipt": "79d159d0528ca75e5fba424e960baa5dbb389db1b053d4f4c11dfc3cda153613",
+  "shell_model": "c2e4f6d7c16eb34306a412a0b2a035a842cf6f5157fb15730e1181d07724007c",
+  "native_binary": "78f5455cbcbc2b4c1452f09a096aaa1d79893d63bbeb0bad93f610ddde19d264",
+  "new_native_static_forward_calls": 65545,
+  "physical_steps": 0,
+  "controller_dispatches": 0
+}

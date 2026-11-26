@@ -1,0 +1,241 @@
+{
+  "identities": {
+    "model_sha256": "c2e4f6d7c16eb34306a412a0b2a035a842cf6f5157fb15730e1181d07724007c",
+    "scene_sha256": "bc73d823248d5f0edf23d71af8d9b2578e05cd4ecdd0ca6d7b9e5f85ef35bf0a",
+    "path_sha256": "99fe4dd38fa36777366bf976fa217bf81d9b5b6076796a985817a89e7544a3e2",
+    "state_vector_sha256": "7a811f8a113bdc2e48ffb45d4c5c3efb1f4433ec09d5525347c81436190971ed"
+  },
+  "numeric_distinct_reference_centers": 243,
+  "reference_rows": 247,
+  "variation": "Joint1 is a vertical base yaw. In exact rigid arithmetic gravity, M at fixed body coordinates, spring extension and equality are invariant under equal translation of q1,r1. Each prefix equilibrium therefore has q1=r1; equality, gravity and other servo balances are shared.",
+  "static_checks_are_finite": true,
+  "max_generalized_force_residual": 2.4424906541753444e-15,
+  "physical_stop_policy_bound": false,
+  "test_box": "Positions: J1 [center-amplitude,encoded upper edge]; other positions center +/-0.01 of distance to nearest actual domain face. Velocities include both zero and [v_ref_peak,0,...]. STOP is latched, CTRL=r0, warmstart=0, equality active. Additional admissible warmstart widths do not remove this counterexample.",
+  "test_velocity_source": "max(abs(diff(J1 ref)/diff(t_s)))",
+  "reference_peak_velocity_rad_s": 0.0029911184201702997,
+  "reference_amplitude_rad": 0.0001500000000000945,
+  "encoded_q0": [
+    -1.825662110665396,
+    0.3390097541227267,
+    -0.11351457830353745,
+    -0.010737865515199488,
+    -0.3712233506683252,
+    -0.006135923151542565,
+    -0.024989523904208225,
+    0.024990466630115338
+  ],
+  "encoded_v0": [
+    0.0029911184201702997,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "warmstart_input": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "reference": [
+    -1.8258121106653962,
+    0.34373035099279525,
+    -0.10683752146212977,
+    -0.010746258104686001,
+    -0.3693631357105486,
+    -0.00611540748881013,
+    -0.02499,
+    0.02499
+  ],
+  "source": "one fresh mj_forward for this independent test state, exact binary64 frozen coefficients + verified outward sparse LDL in detached intervals",
+  "qM": [
+    0.010219569108218356,
+    0.01858749415585074,
+    6.9073164385645945e-06,
+    0.02378617693137388,
+    0.009374375115383768,
+    -5.2979174245156154e-06,
+    0.0003334677192466633,
+    -3.374983278792314e-05,
+    -2.045575665511351e-05,
+    -0.00035118201497690623,
+    0.0022157527975269547,
+    -5.7979511810595744e-06,
+    0.006555256060557109,
+    0.002917183961028495,
+    -0.00011094312793743084,
+    0.00028683223440851646,
+    3.702231895635203e-06,
+    0.00016211136169014807,
+    4.476072116339812e-05,
+    1.9114549585610643e-05,
+    0.0009438235572350447,
+    0.02564609999999998,
+    -5.128458085097763e-06,
+    -2.282950493677093e-05,
+    0.0012731160859487506,
+    -0.00028768872119381,
+    -0.00014546374759295512,
+    -0.005319832433521061,
+    0.02564609999999997,
+    -5.1299819148081e-06,
+    -2.282862360281513e-05,
+    0.0012731146290333388,
+    -0.00028767055178558995,
+    -0.00014542876536587085,
+    -0.00531983405449265
+  ],
+  "qfrc_smooth": [
+    -0.0493934210420548,
+    -1.0804587224910733e-09,
+    9.008674317634302e-08,
+    -1.3445987324858105e-10,
+    2.6634493499599898e-08,
+    1.948277966908052e-10,
+    0.005436862760892135,
+    0.005436879341716402
+  ],
+  "qfrc_constraint": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0021675873259726507,
+    0.0021675873259726507
+  ],
+  "constrained_qacc": [
+    -12.788874920113136,
+    0.014046913477863862,
+    0.23329987156384527,
+    -46.33777908363209,
+    -1.5851752183104628,
+    68.25264288315263,
+    -0.04109187953539681,
+    -0.04109074827732123
+  ],
+  "mass_addresses": [
+    0,
+    1,
+    3,
+    6,
+    10,
+    15,
+    21,
+    28
+  ],
+  "mass_parents": [
+    -1,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    5
+  ],
+  "velocity_derivative_diag": [
+    -12.0,
+    -12.0,
+    -12.0,
+    -10.0,
+    -10.0,
+    -7.0,
+    -7.0,
+    -7.0
+  ],
+  "candidate_box_upper_q1_rad": -1.825662110665396,
+  "next_velocity_enclosure": [
+    [
+      9.74747482898595e-05,
+      9.747474828986817e-05
+    ],
+    [
+      1.085591213571055e-06,
+      1.0855912135710751e-06
+    ],
+    [
+      1.2786408670336484e-06,
+      1.2786408670336865e-06
+    ],
+    [
+      -5.113188465811808e-05,
+      -5.1131884658117915e-05
+    ],
+    [
+      -1.5019437535824286e-05,
+      -1.5019437535824206e-05
+    ],
+    [
+      0.00019173777799747938,
+      0.00019173777799748014
+    ],
+    [
+      -2.9898592944389014e-06,
+      -2.9898592944370693e-06
+    ],
+    [
+      -2.989136881797028e-06,
+      -2.989136881795251e-06
+    ]
+  ],
+  "next_position_enclosure": [
+    [
+      -1.8256619157158995,
+      -1.8256619157158993
+    ],
+    [
+      0.3390097562939091,
+      0.33900975629390917
+    ],
+    [
+      -0.11351457574625572,
+      -0.1135145757462557
+    ],
+    [
+      -0.010737967778968805,
+      -0.010737967778968804
+    ],
+    [
+      -0.3712233807072003,
+      -0.37122338070720023
+    ],
+    [
+      -0.00613553967598657,
+      -0.006135539675986569
+    ],
+    [
+      -0.024989529883926817,
+      -0.024989529883926814
+    ],
+    [
+      0.024990460651841573,
+      0.024990460651841576
+    ]
+  ],
+  "outward_on_J1_rad": [
+    1.949494965458598e-07,
+    1.949494967679044e-07
+  ],
+  "box_invariant": false,
+  "inside_frozen_geometric_domain_input_and_output": true,
+  "reachable_from_design": "UNKNOWN",
+  "carton_contact": 0,
+  "no_applied_external_force": true,
+  "scope": "constructive refutation of this specific axis-aligned candidate using one included point; other terminal sets remain open",
+  "solver_WARMSTART": "zero at independent probe, finite original native solver in mj_forward",
+  "step_integrations": 0,
+  "physical_trials": 0,
+  "static_forward_calls": 244,
+  "model": 0.002,
+  "proof_source_sha256": "eba45d1e47c8fe2d637428c8bc58e44251b7c7f2d0c79a8c2d0129f1f6b5267d"
+}

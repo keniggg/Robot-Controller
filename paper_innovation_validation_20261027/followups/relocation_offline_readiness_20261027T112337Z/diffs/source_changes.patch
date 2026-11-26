@@ -1,0 +1,2553 @@
+--- prep/sealed/README.md
++++ prep/research_copy/README.md
+@@ -1,15 +1,20 @@
+-# 离线RGB-D记录适配器（未部署）
++# 独立研究副本源码：prep
+ 
+-本目录独立于生产入口，仅准备/验证记录字段。实验结果见[准备报告](/media/zhuyupei/SanStand/实验记录/Robot-Controller/maintenance/rgbd_recorder_prep_20261027T030256Z/PREPARATION_REPORT.md)。
++本副本只用于论文创新点的离线可行性验证，正式抓取流程不得读取或使用本研究方法。原 sealed 源码仍在研究根 sources/ 下只读；旧 README/context/SHA 原件在本副本 historical/ 中保留。
+ 
+-- [实现前字段](FIELDS_BEFORE.md) / [实现后字段](FIELDS_AFTER.md)
+-- [六平面/模型/同读证据绑定](frames.py) / [冻结的原采集器工具](frozen_helpers.py)
+-- [计数、排他写入和封口](recorder.py) / [接受与拒绝事件日志边界](producer_events.py)
+-- [owner与高级参数字段输入](evidence.py) / [有界同戳组帧](transport.py)
+-- [明确标注的模拟夹具](fixtures.py) / [8文件离线回归](tests/)
+-- [待确认采集预算](capture_plan.json) / [未来单次命令，仅计划](FUTURE_SINGLE_CAPTURE.md)
+-- [未完成项](UNFINISHED.md) / [源码SHA清单](SOURCE_SHA256SUMS)
++- frozen_helpers.py 通过 path_mapping.json 的完整历史 copied_path 身份与原 SHA 解析当前 vendor，不按 basename 猜测，不回退旧副本。
++- layout.json 是显式相对路径布局；research_paths.py 同时固定本轮 followup 写入边界。换工作目录不改变装载位置；未来再迁移必须显式适配该边界，不能静默放宽。
++- 模块、源码和配置只读；本版输出在 `/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/runs/prep`，worker 的日志、临时目录和缓存进一步限制到各自输出目录。
++- worker_runner.py 和 run_offline_suite.py 只运行带离线守卫的验收。真实 ROS/SDK/模型导入、外部网络和未批准子进程被拒绝。测试均使用 -I -B，异常受控返回，不调用 Ubuntu apport 扩展异常钩子。
++- recorder 保留六平面、同帧身份、深度单位、几何、滤波/owner 证据和计数语义，仅适配存储域。真实 live_observer 写入关闭；历史采集、封包、迁移、生成入口在本副本禁用。
++- 本版 run_offline_suite.py 是新离线入口，不调用封存 full_r4，不追加旧日志。旧 source_provenance 及 SHA 作为历史身份保留，不作为实际读写路径。
+ 
+-复用的旧采集器未修改；原生、对齐未滤波、未滤波校正与实际处理后输入分开。缺owner/epoch/高级参数或源端总计数时保留unknown，绝不反推或填零。30预热+150分析仍待确认。未来live_once.py入口未运行，其生产侧证据及伴随流仍待接线/实际验收；当前不能据离线通过认定现场协议已完成。
++只读查看当前解析布局（不启用任何设备）：
+ 
+-离线复查只使用run_offline_suite.py或check_existing_samples.py，输出新名称且日志直接SanStand。worker内禁止ROS/SDK/模型导入、网络及子进程，文件写入仅限独立外盘worker目录。保存的历史源码/参考入口不执行。模拟不是实物数据、滤波回放或精度验收。
++```bash
++/usr/bin/python3 -I -B /home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/prep/run_offline_suite.py --describe
++```
++
++后续必要离线复验使用新唯一 --name。已有验收通过时不无故重复。真实设备配置保持关闭；passive 版只有明确 synthetic_fixture、simulation_only=true、external_access_allowed=false 且离线守卫生效时才允许开启模拟分支。旧未来采集命令不可使用。
++
++运行结果与性能数字不写入源码说明，见本轮 `runs/README.md`。本轮禁用目录约束与未来研究方案见外层交付说明。
+--- prep/sealed/SOURCE_SHA256SUMS
++++ prep/research_copy/SOURCE_SHA256SUMS
+@@ -1,40 +0,0 @@
+-03451eab2dbf470057d0c896a85aae89642edf73a8df6d90a94c3422070369a5  FIELDS_AFTER.md
+-84ae8a6de8ceaca5b49f85deb2680c81757a1e5fab9c061d91028f75186e711e  FIELDS_BEFORE.md
+-5a052bd23249458bd81adf61684fe3b57e40843f636bfae5eaaed87e2fa269c8  FUTURE_SINGLE_CAPTURE.md
+-54e6dcd9f20d3a339c9778ab323909b868351647c07a7467dcf23e0990504230  README.md
+-51fb968a152a9ebaa5e6440df59b171983a4a579aa974fb3d7bdeba488f8d71a  UNFINISHED.md
+-d1440d2fa136bdede02010dc82993bd8c52384e61fd986542f2391efa813ca96  capture_plan.json
+-af04c0f708b067106637d45b7f37ca750844d4c37a8cd28f8bfc9aa3b10505d9  check_contract_fixture.py
+-7cc445845515c62f323487cb95bbdea413acf557485138fa36104eed83d30edd  check_existing_samples.py
+-063b47e22289f64e8c8fd503cc0ef31c2395a5c2c919bb6325a7b4ff1f053f80  context.json
+-c97353178cf924263c9830d4facc07c831378830dd94c2e8362785bd06ecb9fa  evidence.py
+-2320b8b6e6bbdf8c37744ed89b1856819cad0131da96191d0c2529b4e5e0ddea  finish_preparation.py
+-ecb59a8c789a1330f2cca0a1c2115ee47b57e8473f26769554bdb719148b1b86  fixtures.py
+-d494853d25822d2af548e78f06e96fe9dc6241f35d9ff593fff39cab2a5260ed  frames.py
+-5f2fb7b12bf792280c9ac6bab639b7d6263074a8efbec2f1e37ed8f049697f2b  frozen_helpers.py
+-6bd942e52c1052ab9e3e1d5765be974e2d981a63913f8cfbdde12bf739816410  live_once.py
+-1e84816f3d7e2e9c427b19b2b3dbcbcd7c44dda9c2d20c3ffb1cb53852890894  offline_guard.py
+-6bc82c140c0cbe7f0bde38efa3fab43b06432b6511827e1b62e86938a59d6158  producer_events.py
+-7288e4e2c375fc0c5aac6be2b67c01d725d01efa786f236a2c9660751bc15d99  recorder.py
+-38e1c42e6afc422007b01695c755bd7b3c9bfcbf79f5508274c5e9f568670c0b  reference/NEXT_CODEX_zh.txt
+-d0a61f578e99a1d4c55f7935e97d381a2a2b58a1649acb18e8e7083ebbb6666c  reference/README.md
+-38775a3ea0594a9324b421d571ea8e371e732565779561893a8337f1bd348fb2  reference/staged_capture_source.py
+-fc50bd267c4cb0bb48ae82f495685b17e6377794c02aed9bd438ff17642fe8c2  reference/审查结论.md
+-d66d65b12c109466098edccfaec0a6a34cd0cc1079f0dceca4cca6d2f30dc843  reference/旧样本可复用范围.md
+-86a63ccc8029b5f8fa6eb9e2b4e6b730a4b92a7f9b0ed6846136c77bb0cc9a4a  reference/统一采集协议.md
+-b6f099c4eeecad5516086b8240d087986c31ef228ea44a0f297aeb041d608dd7  reference/缺失记录清单.md
+-7bd9c7d2901868259c5c35b4a00c273188c0a328943536de117bf6ab152e858e  run_offline_suite.py
+-e34b6dcc61675dcde4423da4b08f4e6ca3351a1a187d8a402f6d6a1ec88ce674  tests/common.py
+-fb53690890e2d006024a15f0d7c2bd895f0fcc072c3fb3326d37295ff3ed6da9  tests/test_camera_models.py
+-c240c60a4ce8d72858f91880d023eb66d181528f468496326a782c9e6911eb4e  tests/test_capture_binding.py
+-fa5ad8a92f5dbe59fdb72521153c3458e8f95d8bf0d318794dbc5725f494dc80  tests/test_evidence_binding.py
+-16b7e71278a53964beff84d168b0dc394363839afcb9f376df45a9876231621c  tests/test_file_sealing.py
+-40b8f4f28bc4e59eb5f2b6845f1ccba69941c4786150853cff4e15892b55b937  tests/test_planes_integrity.py
+-2739f94a12c3e4a49c4c4fb9f160ba1fd93c1015a3ccd73eda9f118ba8590e46  tests/test_saved_compat.py
+-e2c6c80bba6158650aa7755e0b6015e68aeef7033c3d669d059680ab6952e818  tests/test_session_accounting.py
+-91c0afded755ff8a98e1449358474816242201824d4125793fcdb5b6779c59f8  tests/test_transport_and_cli.py
+-e621a0031140b4bf544fa46d2efe33a077531b498b8ffe7fb581c3797b6ce768  transport.py
+-c6e11c4a4abf5ae99d954f9d99c0479b18d5f799444f5593e8c16a2e471cf15e  vendor/geometry_helpers.py
+-88aa0f5b5ea1ca753362bd4f7f11ffff566bccc7c26c5a98902c7ef9508bd8a0  vendor/legacy_capture.py
+-ee917a1896caf36afa80fcbe94f0a7c1a59f02028405c8e297ba50c520ebdf71  vendor/upstream_depth.py
+-b04f100a4db024689b303ae998db05f112f1b5e2f34144429d47594120b82de3  worker_runner.py
+--- prep/sealed/SOURCE_SHA256SUMS.sha256
++++ prep/research_copy/SOURCE_SHA256SUMS.sha256
+@@ -1 +0,0 @@
+-ea49c6c19bc9d9180efee1b84f8cc0f707b47f8ca90304c19208404768bc7a93  SOURCE_SHA256SUMS
+--- prep/sealed/check_contract_fixture.py
++++ prep/research_copy/check_contract_fixture.py
+@@ -14,6 +14,7 @@
+ 
+ 
+ def main():
++    raise RuntimeError('historical entrypoint disabled; use guarded post-relocation regression only')
+     parser=argparse.ArgumentParser();parser.add_argument('--name',default='synthetic_contract_r1');args=parser.parse_args()
+     if not os.path.ismount('/media/zhuyupei/SanStand'):raise SystemExit('SanStand missing; no fallback')
+     output=RUN/'results'/args.name;output.mkdir()
+--- prep/sealed/check_existing_samples.py
++++ prep/research_copy/check_existing_samples.py
+@@ -21,6 +21,7 @@
+ 
+ 
+ def main():
++    raise RuntimeError('historical entrypoint disabled; use guarded post-relocation regression only')
+     parser = argparse.ArgumentParser(); parser.add_argument('--name', default='existing_r1')
+     args = parser.parse_args()
+     if not os.path.ismount('/media/zhuyupei/SanStand'): raise SystemExit('SanStand unavailable; no fallback')
+--- prep/sealed/context.json
++++ prep/research_copy/context.json
+@@ -1,6 +1,6 @@
+ {
+-  "code_dir": "/home/zhuyupei/alicia_wa_full/tools/experiments/rgbd_recorder_prep_20261027T030256Z",
+-  "run_dir": "/media/zhuyupei/SanStand/实验记录/Robot-Controller/maintenance/rgbd_recorder_prep_20261027T030256Z",
++  "code_dir": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/prep",
++  "run_dir": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/runs/prep",
+   "archive_path": "/media/zhuyupei/SanStand/实验记录/Robot-Controller/maintenance/ab_input_delivery_20261027T022607Z_0c3cdd/ab_input_audit.tar.gz",
+   "archive_sha256": "3d3bb637987353c487895b90e5dd1195a82c762f379089dbf9d388322f1f68e4",
+   "audit_manifest_sha256": "a1ebe79f37df75f910b668200236cc3699dc96a292fec1aa5134d7799a569709",
+@@ -97,5 +97,9 @@
+     "old_data_modified": 0,
+     "runtime_locks_changed": 0,
+     "deployments": 0
+-  }
++  },
++  "research_layout": "layout.json",
++  "historical_context": "historical/context.json",
++  "historical_context_sha256": "063b47e22289f64e8c8fd503cc0ef31c2395a5c2c919bb6325a7b4ff1f053f80",
++  "runtime_path_policy": "explicit relative layout; absolute context fields are current display paths, not fallback locations"
+ }
+--- prep/sealed/finish_preparation.py
++++ prep/research_copy/finish_preparation.py
+@@ -23,6 +23,7 @@
+ 
+ 
+ def main():
++    raise RuntimeError('historical entrypoint disabled; use guarded post-relocation regression only')
+     assert os.path.ismount('/media/zhuyupei/SanStand'),'SanStand unavailable; no fallback'
+     start=time.monotonic()
+     full=json.loads((RUN/'workers/full_r5/result.json').read_text())
+--- prep/sealed/frozen_helpers.py
++++ prep/research_copy/frozen_helpers.py
+@@ -1,24 +1,15 @@
+-"""Reuse frozen collector utilities; never instantiate their ROS collectors."""
+-import hashlib
++"""Load exact mapped frozen sources, verify retained SHA, never guess by basename."""
+ import importlib.util
+-import json
+-from pathlib import Path
++from research_paths import frozen_source,load_context
++CONTEXT=load_context()
+ 
+-HERE = Path(__file__).resolve().parent
+-CONTEXT = json.loads((HERE / 'context.json').read_text())
+-
+-
+-def load(name, filename):
+-    p = HERE / 'vendor' / filename
+-    row = next(r for r in CONTEXT['source_provenance'] if r['copied_path'] == str(p))
+-    if hashlib.sha256(p.read_bytes()).hexdigest() != row['sha256']:
+-        raise RuntimeError('frozen collector source hash differs: ' + filename)
+-    spec = importlib.util.spec_from_file_location(name, str(p))
+-    module = importlib.util.module_from_spec(spec)
++def load(name,identity):
++    path=frozen_source(identity)
++    spec=importlib.util.spec_from_file_location(name,str(path))
++    module=importlib.util.module_from_spec(spec)
+     spec.loader.exec_module(module)
+     return module
+ 
+-
+-legacy = load('recorder_frozen_legacy_helpers', 'legacy_capture.py')
+-upstream = load('recorder_frozen_upstream_helpers', 'upstream_depth.py')
+-geometry = load('recorder_frozen_bitmap_helpers', 'geometry_helpers.py')
++legacy=load('recorder_frozen_legacy_helpers','collector_legacy')
++upstream=load('recorder_frozen_upstream_helpers','upstream_depth')
++geometry=load('recorder_frozen_bitmap_helpers','geometry_bitmap')
+--- prep/sealed/historical/README.md
++++ prep/research_copy/historical/README.md
+@@ -0,0 +1,15 @@
++# 离线RGB-D记录适配器（未部署）
++
++本目录独立于生产入口，仅准备/验证记录字段。实验结果见[准备报告](/media/zhuyupei/SanStand/实验记录/Robot-Controller/maintenance/rgbd_recorder_prep_20261027T030256Z/PREPARATION_REPORT.md)。
++
++- [实现前字段](FIELDS_BEFORE.md) / [实现后字段](FIELDS_AFTER.md)
++- [六平面/模型/同读证据绑定](frames.py) / [冻结的原采集器工具](frozen_helpers.py)
++- [计数、排他写入和封口](recorder.py) / [接受与拒绝事件日志边界](producer_events.py)
++- [owner与高级参数字段输入](evidence.py) / [有界同戳组帧](transport.py)
++- [明确标注的模拟夹具](fixtures.py) / [8文件离线回归](tests/)
++- [待确认采集预算](capture_plan.json) / [未来单次命令，仅计划](FUTURE_SINGLE_CAPTURE.md)
++- [未完成项](UNFINISHED.md) / [源码SHA清单](SOURCE_SHA256SUMS)
++
++复用的旧采集器未修改；原生、对齐未滤波、未滤波校正与实际处理后输入分开。缺owner/epoch/高级参数或源端总计数时保留unknown，绝不反推或填零。30预热+150分析仍待确认。未来live_once.py入口未运行，其生产侧证据及伴随流仍待接线/实际验收；当前不能据离线通过认定现场协议已完成。
++
++离线复查只使用run_offline_suite.py或check_existing_samples.py，输出新名称且日志直接SanStand。worker内禁止ROS/SDK/模型导入、网络及子进程，文件写入仅限独立外盘worker目录。保存的历史源码/参考入口不执行。模拟不是实物数据、滤波回放或精度验收。
+--- prep/sealed/historical/SOURCE_SHA256SUMS
++++ prep/research_copy/historical/SOURCE_SHA256SUMS
+@@ -0,0 +1,40 @@
++03451eab2dbf470057d0c896a85aae89642edf73a8df6d90a94c3422070369a5  FIELDS_AFTER.md
++84ae8a6de8ceaca5b49f85deb2680c81757a1e5fab9c061d91028f75186e711e  FIELDS_BEFORE.md
++5a052bd23249458bd81adf61684fe3b57e40843f636bfae5eaaed87e2fa269c8  FUTURE_SINGLE_CAPTURE.md
++54e6dcd9f20d3a339c9778ab323909b868351647c07a7467dcf23e0990504230  README.md
++51fb968a152a9ebaa5e6440df59b171983a4a579aa974fb3d7bdeba488f8d71a  UNFINISHED.md
++d1440d2fa136bdede02010dc82993bd8c52384e61fd986542f2391efa813ca96  capture_plan.json
++af04c0f708b067106637d45b7f37ca750844d4c37a8cd28f8bfc9aa3b10505d9  check_contract_fixture.py
++7cc445845515c62f323487cb95bbdea413acf557485138fa36104eed83d30edd  check_existing_samples.py
++063b47e22289f64e8c8fd503cc0ef31c2395a5c2c919bb6325a7b4ff1f053f80  context.json
++c97353178cf924263c9830d4facc07c831378830dd94c2e8362785bd06ecb9fa  evidence.py
++2320b8b6e6bbdf8c37744ed89b1856819cad0131da96191d0c2529b4e5e0ddea  finish_preparation.py
++ecb59a8c789a1330f2cca0a1c2115ee47b57e8473f26769554bdb719148b1b86  fixtures.py
++d494853d25822d2af548e78f06e96fe9dc6241f35d9ff593fff39cab2a5260ed  frames.py
++5f2fb7b12bf792280c9ac6bab639b7d6263074a8efbec2f1e37ed8f049697f2b  frozen_helpers.py
++6bd942e52c1052ab9e3e1d5765be974e2d981a63913f8cfbdde12bf739816410  live_once.py
++1e84816f3d7e2e9c427b19b2b3dbcbcd7c44dda9c2d20c3ffb1cb53852890894  offline_guard.py
++6bc82c140c0cbe7f0bde38efa3fab43b06432b6511827e1b62e86938a59d6158  producer_events.py
++7288e4e2c375fc0c5aac6be2b67c01d725d01efa786f236a2c9660751bc15d99  recorder.py
++38e1c42e6afc422007b01695c755bd7b3c9bfcbf79f5508274c5e9f568670c0b  reference/NEXT_CODEX_zh.txt
++d0a61f578e99a1d4c55f7935e97d381a2a2b58a1649acb18e8e7083ebbb6666c  reference/README.md
++38775a3ea0594a9324b421d571ea8e371e732565779561893a8337f1bd348fb2  reference/staged_capture_source.py
++fc50bd267c4cb0bb48ae82f495685b17e6377794c02aed9bd438ff17642fe8c2  reference/审查结论.md
++d66d65b12c109466098edccfaec0a6a34cd0cc1079f0dceca4cca6d2f30dc843  reference/旧样本可复用范围.md
++86a63ccc8029b5f8fa6eb9e2b4e6b730a4b92a7f9b0ed6846136c77bb0cc9a4a  reference/统一采集协议.md
++b6f099c4eeecad5516086b8240d087986c31ef228ea44a0f297aeb041d608dd7  reference/缺失记录清单.md
++7bd9c7d2901868259c5c35b4a00c273188c0a328943536de117bf6ab152e858e  run_offline_suite.py
++e34b6dcc61675dcde4423da4b08f4e6ca3351a1a187d8a402f6d6a1ec88ce674  tests/common.py
++fb53690890e2d006024a15f0d7c2bd895f0fcc072c3fb3326d37295ff3ed6da9  tests/test_camera_models.py
++c240c60a4ce8d72858f91880d023eb66d181528f468496326a782c9e6911eb4e  tests/test_capture_binding.py
++fa5ad8a92f5dbe59fdb72521153c3458e8f95d8bf0d318794dbc5725f494dc80  tests/test_evidence_binding.py
++16b7e71278a53964beff84d168b0dc394363839afcb9f376df45a9876231621c  tests/test_file_sealing.py
++40b8f4f28bc4e59eb5f2b6845f1ccba69941c4786150853cff4e15892b55b937  tests/test_planes_integrity.py
++2739f94a12c3e4a49c4c4fb9f160ba1fd93c1015a3ccd73eda9f118ba8590e46  tests/test_saved_compat.py
++e2c6c80bba6158650aa7755e0b6015e68aeef7033c3d669d059680ab6952e818  tests/test_session_accounting.py
++91c0afded755ff8a98e1449358474816242201824d4125793fcdb5b6779c59f8  tests/test_transport_and_cli.py
++e621a0031140b4bf544fa46d2efe33a077531b498b8ffe7fb581c3797b6ce768  transport.py
++c6e11c4a4abf5ae99d954f9d99c0479b18d5f799444f5593e8c16a2e471cf15e  vendor/geometry_helpers.py
++88aa0f5b5ea1ca753362bd4f7f11ffff566bccc7c26c5a98902c7ef9508bd8a0  vendor/legacy_capture.py
++ee917a1896caf36afa80fcbe94f0a7c1a59f02028405c8e297ba50c520ebdf71  vendor/upstream_depth.py
++b04f100a4db024689b303ae998db05f112f1b5e2f34144429d47594120b82de3  worker_runner.py
+--- prep/sealed/historical/SOURCE_SHA256SUMS.sha256
++++ prep/research_copy/historical/SOURCE_SHA256SUMS.sha256
+@@ -0,0 +1 @@
++ea49c6c19bc9d9180efee1b84f8cc0f707b47f8ca90304c19208404768bc7a93  SOURCE_SHA256SUMS
+--- prep/sealed/historical/context.json
++++ prep/research_copy/historical/context.json
+@@ -0,0 +1,101 @@
++{
++  "code_dir": "/home/zhuyupei/alicia_wa_full/tools/experiments/rgbd_recorder_prep_20261027T030256Z",
++  "run_dir": "/media/zhuyupei/SanStand/实验记录/Robot-Controller/maintenance/rgbd_recorder_prep_20261027T030256Z",
++  "archive_path": "/media/zhuyupei/SanStand/实验记录/Robot-Controller/maintenance/ab_input_delivery_20261027T022607Z_0c3cdd/ab_input_audit.tar.gz",
++  "archive_sha256": "3d3bb637987353c487895b90e5dd1195a82c762f379089dbf9d388322f1f68e4",
++  "audit_manifest_sha256": "a1ebe79f37df75f910b668200236cc3699dc96a292fec1aa5134d7799a569709",
++  "created_utc": "2026-10-27T03:02:59.437180+00:00",
++  "storage_policy": "source and adapter code in project; all offline experiment logs/results directly SanStand",
++  "target_condition": {
++    "mode": "unknown",
++    "preset": "high_accuracy"
++  },
++  "budget": {
++    "warmup_suggested": 30,
++    "analysis_suggested": 150,
++    "confirmation": "pending",
++    "used_for_frame_selection": false
++  },
++  "source_provenance": [
++    {
++      "original_path": "/home/zhuyupei/alicia_wa_full/tools/dual_view_rgbd_capture.py",
++      "copied_path": "/home/zhuyupei/alicia_wa_full/tools/experiments/rgbd_recorder_prep_20261027T030256Z/vendor/legacy_capture.py",
++      "role": "reused_python_helpers",
++      "bytes": 35819,
++      "sha256": "88aa0f5b5ea1ca753362bd4f7f11ffff566bccc7c26c5a98902c7ef9508bd8a0",
++      "source_identity": {
++        "dev": 2053,
++        "ino": 919024,
++        "size": 35819,
++        "mtime_ns": 1792810091893685229,
++        "ctime_ns": 1792810091893685229
++      }
++    },
++    {
++      "original_path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_diagnostics_tool/upstream_depth.py",
++      "copied_path": "/home/zhuyupei/alicia_wa_full/tools/experiments/rgbd_recorder_prep_20261027T030256Z/vendor/upstream_depth.py",
++      "role": "reused_python_helpers",
++      "bytes": 15372,
++      "sha256": "ee917a1896caf36afa80fcbe94f0a7c1a59f02028405c8e297ba50c520ebdf71",
++      "source_identity": {
++        "dev": 2053,
++        "ino": 678314,
++        "size": 15372,
++        "mtime_ns": 1792733744332511561,
++        "ctime_ns": 1792733744332511561
++      }
++    },
++    {
++      "original_path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_diagnostics_tool/analysis.py",
++      "copied_path": "/home/zhuyupei/alicia_wa_full/tools/experiments/rgbd_recorder_prep_20261027T030256Z/vendor/geometry_helpers.py",
++      "role": "validity_bitmap_helpers_only",
++      "bytes": 16787,
++      "sha256": "c6e11c4a4abf5ae99d954f9d99c0479b18d5f799444f5593e8c16a2e471cf15e",
++      "source_identity": {
++        "dev": 2053,
++        "ino": 674825,
++        "size": 16787,
++        "mtime_ns": 1792729056696368505,
++        "ctime_ns": 1792729056696368505
++      }
++    },
++    {
++      "original_path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_diagnostics_tool/staged_capture.py",
++      "copied_path": "/home/zhuyupei/alicia_wa_full/tools/experiments/rgbd_recorder_prep_20261027T030256Z/reference/staged_capture_source.py",
++      "role": "read_only_reference_not_imported",
++      "bytes": 73246,
++      "sha256": "38775a3ea0594a9324b421d571ea8e371e732565779561893a8337f1bd348fb2",
++      "source_identity": {
++        "dev": 2053,
++        "ino": 674827,
++        "size": 73246,
++        "mtime_ns": 1792810091897685229,
++        "ctime_ns": 1792810091897685229
++      }
++    },
++    {
++      "original_path": "/home/zhuyupei/alicia_wa_full/交接指令/NEXT_CODEX_zh.txt",
++      "copied_path": "/home/zhuyupei/alicia_wa_full/tools/experiments/rgbd_recorder_prep_20261027T030256Z/reference/NEXT_CODEX_zh.txt",
++      "role": "user_invoked_request",
++      "bytes": 1319,
++      "sha256": "38e1c42e6afc422007b01695c755bd7b3c9bfcbf79f5508274c5e9f568670c0b",
++      "source_identity": {
++        "dev": 2053,
++        "ino": 929278,
++        "size": 1319,
++        "mtime_ns": 1793069025099845000,
++        "ctime_ns": 1793069729625582043
++      }
++    }
++  ],
++  "forbidden_actions": {
++    "ROS_started": 0,
++    "devices_started": 0,
++    "new_network_calls": 0,
++    "Stage2_calls": 0,
++    "grasp_evaluator_calls": 0,
++    "old_data_modified": 0,
++    "runtime_locks_changed": 0,
++    "deployments": 0
++  }
++}
+--- prep/sealed/layout.json
++++ prep/research_copy/layout.json
+@@ -0,0 +1,9 @@
++{
++  "schema": "isolated_research_layout_v1",
++  "followup_relative": "../..",
++  "run_relative": "../../runs/prep",
++  "mapping_file": "path_mapping.json",
++  "offline_only": true,
++  "external_access_allowed": false,
++  "version": "prep"
++}
+--- prep/sealed/live_once.py
++++ prep/research_copy/live_once.py
+@@ -42,6 +42,7 @@
+         budget = confirmed_budget(args.plan)
+         if not args.allow_existing_ros_subscription:
+             raise ValueError('future ROS subscription requires explicit authorization; offline task does not grant it')
++        raise ValueError('real ROS entry disabled in isolated offline copy; no subscription or ticket authorization')
+         if args.output is None or args.log_root is None or not 0 < args.timeout_sec <= 600:
+             raise ValueError('new output path, mounted SanStand log-root and finite timeout required')
+         mount = Path('/media/zhuyupei/SanStand')
+--- prep/sealed/offline_guard.py
++++ prep/research_copy/offline_guard.py
+@@ -1,51 +1,78 @@
+-"""Process-local offline test guard: forbid hardware imports/network/old writes."""
++"""Audit all Python file I/O; prohibit external actions and confine writes."""
++import os
+ from pathlib import Path
+-import os
+ import stat
+ import sys
++import threading
++
++_ACTIVE=False
++_STATE=None
+ 
+ 
+-def install(output_root):
+-    root = Path(output_root).resolve()
+-    blocked = []
+-    forbidden = ('rospy', 'roslaunch', 'rosgraph', 'tf2_ros', 'pyrealsense2', 'torch', 'tensorflow', 'onnxruntime')
+-    def write_path(path, dir_fd=None):
+-        if isinstance(path, int):
+-            return  # Already opened stdout/stderr/file descriptors.
+-        p = Path(os.fsdecode(path))
+-        if not p.is_absolute() and isinstance(dir_fd, int) and dir_fd >= 0:
+-            p = Path(os.readlink('/proc/self/fd/' + str(dir_fd))) / p
+-        p = p.absolute()
+-        if p == Path('/dev/null') and stat.S_ISCHR(p.stat().st_mode):
+-            return  # Process-local output sink; never an experiment-data fallback.
+-        try:
+-            p.resolve().relative_to(root)
+-        except ValueError:
+-            blocked.append('write_outside_worker_root:' + str(p))
+-            raise PermissionError('offline worker may write only under its isolated external root: ' + str(p))
+-    def audit(event, args):
+-        if event == 'import' and any(args[0] == n or args[0].startswith(n + '.') for n in forbidden):
+-            blocked.append('forbidden_import:' + args[0])
+-            raise RuntimeError('offline guard refused hardware/model import: ' + args[0])
+-        if event in ('socket.__new__', 'socket.connect', 'socket.bind', 'subprocess.Popen', 'os.system', 'os.exec'):
+-            detail = (':' + repr(args[1])) if event == 'subprocess.Popen' else ''
+-            blocked.append(event + detail)
+-            # OS-style denial lets Python 3.8 platform/uuid treat its optional
+-            # local `uname -p` probe as unavailable. No process is created.
+-            raise PermissionError('offline guard refused external action: ' + event)
+-        if event == 'open':
+-            path, mode, flags = args
+-            if (isinstance(mode, str) and any(c in mode for c in 'wax+')) or flags & (os.O_WRONLY | os.O_RDWR | os.O_CREAT | os.O_TRUNC | os.O_APPEND):
+-                write_path(path)
+-        elif event == 'os.mkdir':
+-            write_path(args[0], args[2] if len(args) > 2 else None)
+-        elif event in ('os.remove', 'os.rmdir'):
+-            write_path(args[0], args[1] if len(args) > 1 else None)
+-        elif event in ('os.chmod', 'os.utime'):
+-            write_path(args[0], args[2] if len(args) > 2 else None)
+-        elif event in ('os.rename', 'os.link', 'os.symlink'):
+-            write_path(args[0], args[2] if len(args) > 2 else None)
+-            write_path(args[1], args[3] if len(args) > 3 else None)
+-    sys.dont_write_bytecode = True
++def is_active():return _ACTIVE
++def audit_state():return _STATE
++
++
++def install(output_root,allowed_child_scripts=()):
++    global _ACTIVE,_STATE
++    if _ACTIVE:raise RuntimeError('one immutable guard per process')
++    root=Path(output_root).resolve()
++    allowed={str(Path(p).resolve()) for p in allowed_child_scripts}
++    state=dict(write_root=str(root),reads={},writes={},mutations={},blocked=[],allowed_children=[],
++        external_access_allowed=False,all_new_persistent_writes_restricted=True)
++    lock=threading.RLock()
++    forbidden=('rospy','roslaunch','rosgraph','tf2_ros','pyrealsense2','torch','tensorflow','onnxruntime')
++    def resolved(value,dir_fd=None,follow_final=True):
++        if isinstance(value,int):
++            try:return os.readlink('/proc/self/fd/'+str(value))
++            except OSError:return 'fd:'+str(value)
++        p=Path(os.fsdecode(value))
++        if not p.is_absolute() and isinstance(dir_fd,int) and dir_fd>=0:
++            p=Path(os.readlink('/proc/self/fd/'+str(dir_fd)))/p
++        p=p.absolute()
++        return str(p.resolve() if follow_final else p.parent.resolve()/p.name)
++    def count(kind,path):
++        with lock:state[kind][path]=state[kind].get(path,0)+1
++    def block(reason):
++        with lock:state['blocked'].append(reason)
++        raise PermissionError('offline guard refused: '+reason)
++    def check_write(value,dir_fd=None,follow_final=True):
++        path=resolved(value,dir_fd,follow_final)
++        if path=='/dev/null':return path  # No persistent file creation; explicit stdio sink.
++        try:Path(path).relative_to(root)
++        except ValueError:block('write_outside_worker_root:'+path)
++        return path
++    def audit(event,args):
++        if event=='import' and any(args[0]==n or args[0].startswith(n+'.') for n in forbidden):
++            block('forbidden_import:'+args[0])
++        if event in ('socket.__new__','socket.connect','socket.bind','os.system','os.exec','os.posix_spawn','pty.spawn'):
++            block(event)
++        if event=='subprocess.Popen':
++            argv=list(args[1]);cwd=Path(args[2] or os.getcwd()).resolve()
++            try:
++                split=argv.index('--');tail=argv[split+1:]
++                valid=(str(args[0])=='/usr/bin/strace' and tail[:3]==[sys.executable,'-I','-B'] and len(tail)==8
++                    and str(Path(tail[3]).resolve()) in allowed and tail[4]=='--test' and tail[6]=='--output')
++                cwd.relative_to(root)
++                check_write(tail[7])
++            except (ValueError,IndexError,TypeError):valid=False
++            if not valid:block('subprocess.Popen:'+repr(argv))
++            with lock:state['allowed_children'].append(dict(argv=argv,cwd=str(cwd)))
++        elif event=='open':
++            value,mode,flags=args
++            writing=(isinstance(mode,str) and any(c in mode for c in 'wax+')) or bool(flags & (os.O_WRONLY|os.O_RDWR|os.O_CREAT|os.O_TRUNC|os.O_APPEND))
++            if writing:count('writes',check_write(value))
++            else:count('reads',resolved(value))
++        elif event=='os.mkdir':count('mutations',check_write(args[0],args[2] if len(args)>2 else None))
++        elif event in ('os.remove','os.rmdir'):
++            count('mutations',check_write(args[0],args[1] if len(args)>1 else None,False))
++        elif event in ('os.rename','os.link'):
++            count('mutations',check_write(args[0],args[2] if len(args)>2 else None,False))
++            count('mutations',check_write(args[1],args[3] if len(args)>3 else None,False))
++        elif event=='os.symlink':count('mutations',check_write(args[1],args[2] if len(args)>2 else None,False))
++        elif event in ('os.chmod','os.utime','os.truncate'):
++            count('mutations',check_write(args[0],args[2] if len(args)>2 and isinstance(args[2],int) else None))
++    sys.dont_write_bytecode=True
+     sys.addaudithook(audit)
+-    return blocked
++    _ACTIVE=True;_STATE=state
++    return state['blocked']
+--- prep/sealed/path_mapping.json
++++ prep/research_copy/path_mapping.json
+@@ -0,0 +1,45 @@
++{
++  "schema": "research_source_mapping_v1",
++  "entries": [
++    {
++      "id": "collector_legacy",
++      "historical_copied_path": "/home/zhuyupei/alicia_wa_full/tools/experiments/rgbd_recorder_prep_20261027T030256Z/vendor/legacy_capture.py",
++      "relative_copy": "vendor/legacy_capture.py",
++      "sha256": "88aa0f5b5ea1ca753362bd4f7f11ffff566bccc7c26c5a98902c7ef9508bd8a0",
++      "original_path": "/home/zhuyupei/alicia_wa_full/tools/dual_view_rgbd_capture.py",
++      "role": "reused_python_helpers"
++    },
++    {
++      "id": "upstream_depth",
++      "historical_copied_path": "/home/zhuyupei/alicia_wa_full/tools/experiments/rgbd_recorder_prep_20261027T030256Z/vendor/upstream_depth.py",
++      "relative_copy": "vendor/upstream_depth.py",
++      "sha256": "ee917a1896caf36afa80fcbe94f0a7c1a59f02028405c8e297ba50c520ebdf71",
++      "original_path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_diagnostics_tool/upstream_depth.py",
++      "role": "reused_python_helpers"
++    },
++    {
++      "id": "geometry_bitmap",
++      "historical_copied_path": "/home/zhuyupei/alicia_wa_full/tools/experiments/rgbd_recorder_prep_20261027T030256Z/vendor/geometry_helpers.py",
++      "relative_copy": "vendor/geometry_helpers.py",
++      "sha256": "c6e11c4a4abf5ae99d954f9d99c0479b18d5f799444f5593e8c16a2e471cf15e",
++      "original_path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_diagnostics_tool/analysis.py",
++      "role": "validity_bitmap_helpers_only"
++    },
++    {
++      "id": "historical_staged_reference",
++      "historical_copied_path": "/home/zhuyupei/alicia_wa_full/tools/experiments/rgbd_recorder_prep_20261027T030256Z/reference/staged_capture_source.py",
++      "relative_copy": "reference/staged_capture_source.py",
++      "sha256": "38775a3ea0594a9324b421d571ea8e371e732565779561893a8337f1bd348fb2",
++      "original_path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_diagnostics_tool/staged_capture.py",
++      "role": "read_only_reference_not_imported"
++    },
++    {
++      "id": "historical_handoff_reference",
++      "historical_copied_path": "/home/zhuyupei/alicia_wa_full/tools/experiments/rgbd_recorder_prep_20261027T030256Z/reference/NEXT_CODEX_zh.txt",
++      "relative_copy": "reference/NEXT_CODEX_zh.txt",
++      "sha256": "38e1c42e6afc422007b01695c755bd7b3c9bfcbf79f5508274c5e9f568670c0b",
++      "original_path": "/home/zhuyupei/alicia_wa_full/交接指令/NEXT_CODEX_zh.txt",
++      "role": "user_invoked_request"
++    }
++  ]
++}
+--- prep/sealed/recorder.py
++++ prep/research_copy/recorder.py
+@@ -9,9 +9,9 @@
+ from frames import ContractError, PLANES, SOURCE_KINDS, digest, prepare, unknown
+ from frozen_helpers import legacy, upstream
+ 
+-SANSTAND = Path('/media/zhuyupei/SanStand')
+-OFFLINE_ROOT = SANSTAND / '实验记录/Robot-Controller/maintenance'
+-LIVE_ROOT = Path('/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions')
++from research_paths import checked_output,run_root
++OFFLINE_ROOT = run_root()
++LIVE_ROOT = None  # Real device recording is unavailable in this offline copy.
+ 
+ 
+ def beneath(path, parent):
+@@ -31,12 +31,12 @@
+                  confirmed_budget=None, start_worker=True, before_frame_write=None):
+         if source_kind not in SOURCE_KINDS or type(capacity) is not int or not 1 <= capacity <= 16:
+             raise ContractError('source kind or bounded queue capacity invalid')
+-        self.root = Path(output).absolute()
+-        allowed = LIVE_ROOT if source_kind == 'live_observer' else OFFLINE_ROOT
++        if source_kind == 'live_observer':
++            raise ContractError('real device recording is disabled in the isolated offline copy')
++        self.root = checked_output(output)
++        allowed = OFFLINE_ROOT
+         if not beneath(self.root, allowed) or any(p.is_symlink() for p in [self.root] + list(self.root.parents)):
+             raise ContractError('output must be a new directory under the explicit storage root, without symlinks')
+-        if source_kind != 'live_observer' and not os.path.ismount(SANSTAND):
+-            raise RecordingError('SanStand unavailable; no system disk fallback')
+         if not self.root.parent.is_dir():
+             raise ContractError('explicit output parent must already exist')
+         self.root.mkdir()  # Exclusive. Never reuse/overwrite a prior session.
+@@ -80,7 +80,7 @@
+             self.worker_started = True
+ 
+     def guard(self):
+-        if (self.kind != 'live_observer' and not os.path.ismount(SANSTAND)) or self.root.stat().st_dev != self.device:
++        if checked_output(self.root) != self.root or self.root.stat().st_dev != self.device:
+             raise RecordingError('output filesystem unavailable or changed; no fallback')
+ 
+     def event(self, kind, **values):
+--- prep/sealed/research_paths.py
++++ prep/research_copy/research_paths.py
+@@ -0,0 +1,91 @@
++"""Explicit research-copy identity and output contract; no legacy fallback."""
++import hashlib
++import json
++from pathlib import Path
++
++HERE=Path(__file__).resolve().parent
++FOLLOWUP_BOUNDARY=Path('/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z')
++
++
++class MappingError(ValueError):pass
++class IntegrityError(MappingError):pass
++
++
++def no_alias(path):
++    path=Path(path).absolute()
++    if any(p.is_symlink() for p in (path,)+tuple(path.parents)):
++        raise MappingError('symbolic-link path is not an explicit independent copy')
++    return path.resolve()
++
++
++def _beneath(path,parent):
++    try:path.relative_to(parent);return True
++    except ValueError:return False
++
++
++def layout(code_root=None):
++    code=no_alias(HERE if code_root is None else code_root)
++    row=json.loads((code/'layout.json').read_text())
++    if row.get('schema')!='isolated_research_layout_v1' or row.get('offline_only') is not True or row.get('external_access_allowed') is not False:
++        raise MappingError('explicit offline layout required')
++    followup=no_alias(code/row['followup_relative'])
++    run=no_alias(code/row['run_relative'])
++    if followup!=no_alias(FOLLOWUP_BOUNDARY):raise MappingError('followup boundary differs from this explicitly authorized copy')
++    if row.get('version') not in ('prep','passive') or run!=followup/'runs'/row['version']:
++        raise MappingError('run root differs from this explicit variant mapping')
++    if not _beneath(code,followup) or not _beneath(run,followup) or run==followup or run==code or _beneath(run,code):
++        raise MappingError('code/run root escapes explicit followup')
++    return code,followup,run,row
++
++
++def followup_root():return layout()[1]
++def run_root():return layout()[2]
++
++
++def load_context():
++    code,followup,run,_=layout()
++    value=json.loads((code/'context.json').read_text())
++    value['code_dir']=str(code);value['run_dir']=str(run)
++    return value
++
++
++def checked_output(value,code_root=None):
++    code,followup,run,_=layout(code_root)
++    p=Path(value)
++    if not p.is_absolute():p=run/p
++    p=no_alias(p)
++    if not _beneath(p,run) or p==run:raise MappingError('output outside explicitly mapped run root')
++    return p
++
++
++def frozen_source(identity,code_root=None):
++    code,_,_,cfg=layout(code_root)
++    mapping=cfg['mapping_file']
++    if Path(mapping).is_absolute() or '..' in Path(mapping).parts:raise MappingError('mapping path is not local')
++    data=json.loads((code/mapping).read_text())
++    if data.get('schema')!='research_source_mapping_v1':raise MappingError('mapping schema differs')
++    entries=data['entries']
++    if len({e['id'] for e in entries})!=len(entries) or len({e['historical_copied_path'] for e in entries})!=len(entries):
++        raise MappingError('ambiguous mapping identities')
++    rows=[e for e in entries if e['id']==identity]
++    if len(rows)!=1:raise MappingError('missing or ambiguous identity: '+identity)
++    row=rows[0]
++    context=json.loads((code/'context.json').read_text())
++    original=[r for r in context['source_provenance'] if r['copied_path']==row['historical_copied_path']]
++    if len(original)!=1:raise MappingError('missing or ambiguous historical full-path provenance')
++    if original[0]['sha256']!=row['sha256']:raise IntegrityError('mapping SHA differs from retained source SHA')
++    relative=Path(row['relative_copy'])
++    if relative.is_absolute() or '..' in relative.parts:raise MappingError('mapped source escapes copy')
++    target=no_alias(code/relative)
++    if not _beneath(target,code):raise MappingError('mapped source outside copy')
++    if not target.is_file():raise MappingError('explicit mapped source missing: '+str(target))
++    actual=hashlib.sha256(target.read_bytes()).hexdigest()
++    if actual!=row['sha256']:raise IntegrityError('frozen source SHA mismatch: '+identity)
++    return target
++
++
++def require_simulation(config):
++    if config.get('source_kind')!='synthetic_fixture' or config.get('simulation_only') is not True or config.get('external_access_allowed') is not False:
++        raise MappingError('enabled branch requires explicit synthetic_fixture simulation_only; external access forbidden')
++    import offline_guard
++    if not offline_guard.is_active():raise MappingError('enabled simulation requires active offline external-access guard')
+--- prep/sealed/run_offline_suite.py
++++ prep/research_copy/run_offline_suite.py
+@@ -1,107 +1,12 @@
+-"""Run the complete adapter-only suite with isolated external worker outputs."""
+-import argparse
+-import ast
+-import concurrent.futures
+-import datetime
+-import hashlib
+-import json
+-import os
++"""Post-relocation research suite entry, independent of cwd."""
++import runpy
++import sys
+ from pathlib import Path
+-import subprocess
+-import sys
+-import time
+-
+-HERE = Path(__file__).resolve().parent
+-CONTEXT = json.loads((HERE/'context.json').read_text())
+-RUN = Path(CONTEXT['run_dir'])
+-
+-
+-def resource_budget():
+-    memory = {k: int(v.split()[0]) for k, v in (line.split(':', 1)
+-        for line in Path('/proc/meminfo').read_text().splitlines()) if k in ('MemTotal', 'MemAvailable')}
+-    cpus = len(os.sched_getaffinity(0))
+-    quota, period = -1, 100000
+-    q, p = Path('/sys/fs/cgroup/cpu/cpu.cfs_quota_us'), Path('/sys/fs/cgroup/cpu/cpu.cfs_period_us')
+-    if q.is_file() and p.is_file(): quota, period = int(q.read_text()), int(p.read_text())
+-    if quota > 0: cpus = min(cpus, max(1, int(quota/period)))
+-    load = os.getloadavg()
+-    pressure = Path('/proc/pressure/io')
+-    io_pressure = pressure.read_text() if pressure.is_file() else None
+-    relevant = []
+-    for d in Path('/proc').iterdir():
+-        if not d.name.isdecimal(): continue
+-        try:
+-            argv = [x.decode('utf-8','replace') for x in (d/'cmdline').read_bytes().split(b'\0') if x]
+-            if any(Path(x).name in ('camera_node.py','alicia_d_driver_node','main_gui.py','roslaunch','rosmaster') for x in argv[:4]):
+-                relevant.append({'pid': int(d.name), 'argv': argv[:6]})
+-        except OSError: pass
+-    jobs = min(8, max(1, cpus-4))
+-    reason = 'Reserve four available CPUs for existing control/camera/UI; offline processes nice10, BLAS/OMP threads1.'
+-    if memory['MemAvailable'] < 3*1024**2 or load[0] > cpus*.85:
+-        jobs = min(jobs, 2); reason += ' Reduced due to measured memory/load pressure.'
+-    return dict(available_cpus=cpus, affinity_cpus=len(os.sched_getaffinity(0)),
+-        quota_us=quota, period_us=period, memory_kib=memory, load_average=load,
+-        io_pressure=io_pressure, passive_online_processes=relevant, selected_workers=jobs,
+-        reason=reason, sample_kind='preflight baseline, not task utilization or feedback-latency measurement')
+-
+-
+-def main():
+-    parser = argparse.ArgumentParser(); parser.add_argument('--name', default='full_r1')
+-    args = parser.parse_args()
+-    if not os.path.ismount('/media/zhuyupei/SanStand'): raise SystemExit('SanStand absent; no fallback')
+-    target = RUN/'workers'/args.name; target.mkdir()
+-    logs = target/'launch_logs'; logs.mkdir()
+-    budget = resource_budget()
+-    tests = sorted((HERE/'tests').glob('test_*.py'))
+-    expected = []
+-    for p in tests:
+-        tree = ast.parse(p.read_text())
+-        for cls in tree.body:
+-            if isinstance(cls, ast.ClassDef):
+-                expected += [p.stem+'.'+cls.name+'.'+n.name for n in cls.body
+-                             if isinstance(n, ast.FunctionDef) and n.name.startswith('test_')]
+-    before = {str(p.relative_to(HERE)): hashlib.sha256(p.read_bytes()).hexdigest() for p in HERE.rglob('*.py')}
+-    (target/'preflight.json').write_text(json.dumps(budget, ensure_ascii=False, indent=2)+'\n')
+-    (target/'expected_cases.json').write_text(json.dumps(expected, indent=2)+'\n')
+-    jobs = min(budget['selected_workers'], len(tests))
+-    start = time.monotonic(); rows = []
+-    def one(p):
+-        output = target/p.stem
+-        argv = ['nice','-n','10',sys.executable,'-I','-B',str(HERE/'worker_runner.py'),
+-                '--test',p.name,'--output',str(output)]
+-        env = dict(os.environ, OPENBLAS_NUM_THREADS='1', OMP_NUM_THREADS='1', PYTHONDONTWRITEBYTECODE='1')
+-        t0 = time.monotonic()
+-        with (logs/(p.stem+'.stdout.log')).open('xb') as out, (logs/(p.stem+'.stderr.log')).open('xb') as err:
+-            process = subprocess.run(argv, cwd=str(HERE), env=env, stdin=subprocess.DEVNULL, stdout=out, stderr=err)
+-        return dict(test_file=p.name, argv=argv, output=str(output), returncode=process.returncode,
+-                    wall_elapsed_sec=time.monotonic()-t0)
+-    with concurrent.futures.ThreadPoolExecutor(max_workers=jobs) as pool:
+-        futures = [pool.submit(one, p) for p in tests]
+-        for future in concurrent.futures.as_completed(futures): rows.append(future.result())
+-    actual = []; failures = []
+-    for r in rows:
+-        p = Path(r['output'])/'result.json'
+-        if p.is_file():
+-            data = json.loads(p.read_text()); actual.extend(data['case_ids'])
+-            if not data['passed'] or data['skipped'] or data['prohibited_modules_loaded']: failures.append(r['test_file'])
+-        else: failures.append(r['test_file'])
+-        if r['returncode'] != 0 and r['test_file'] not in failures: failures.append(r['test_file'])
+-    after = {str(p.relative_to(HERE)): hashlib.sha256(p.read_bytes()).hexdigest() for p in HERE.rglob('*.py')}
+-    result = dict(status='passed' if not failures and set(actual)==set(expected) and len(actual)==len(expected)==len(set(actual)) and before==after else 'failed',
+-        actual_workers=jobs, test_files=len(tests), expected_cases=len(expected), executed_cases=len(actual),
+-        missing_cases=sorted(set(expected)-set(actual)), unexpected_cases=sorted(set(actual)-set(expected)),
+-        duplicate_case_count=len(actual)-len(set(actual)), failed_test_files=failures,
+-        code_sha256=before, source_code_unchanged_during_run=before==after,
+-        worker_runs=sorted(rows,key=lambda r:r['test_file']), measured_wall_sec=time.monotonic()-start,
+-        complete_adapter_suite=True, complete_repository_suite=False, hardware_validation=False,
+-        network_calls=0, Stage2_calls=0, grasp_evaluator_calls=0,
+-        finished_utc=datetime.datetime.now(datetime.timezone.utc).isoformat())
+-    (target/'result.json').write_text(json.dumps(result, ensure_ascii=False, indent=2)+'\n')
+-    with (RUN/'logs/commands.jsonl').open('a',encoding='utf-8') as f:
+-        f.write(json.dumps({'argv':[sys.executable,'-I','-B',str(Path(__file__).resolve()),'--name',args.name],
+-            'cwd':os.getcwd(),'result':str(target/'result.json'),'worker_commands':rows}, ensure_ascii=False)+'\n')
+-    print(json.dumps({k:result[k] for k in ('status','actual_workers','test_files','expected_cases','executed_cases','missing_cases','duplicate_case_count','failed_test_files','measured_wall_sec')},ensure_ascii=False))
+-    return 0 if result['status']=='passed' else 1
+-
+-
+-if __name__=='__main__': raise SystemExit(main())
++sys.excepthook=sys.__excepthook__
++HERE=Path(__file__).resolve().parent
++sys.path.insert(0,str(HERE))
++from research_paths import layout
++code,followup,run,cfg=layout()
++sys.argv=[str(followup/'tools/run_regression.py'),'--variant',cfg['version']]+sys.argv[1:]
++sys.path.insert(0,str(followup/'tools'))
++runpy.run_path(str(followup/'tools/run_regression.py'),run_name='__main__')
+--- prep/sealed/tests/test_relocation_paths.py
++++ prep/research_copy/tests/test_relocation_paths.py
+@@ -0,0 +1,116 @@
++"""Post-relocation identity/output regressions; no external service calls."""
++import copy
++import importlib
++import json
++import os
++from pathlib import Path
++import shutil
++import socket
++import subprocess
++import sys
++
++from common import Case
++import frozen_helpers
++import research_paths as paths
++
++HERE=Path(paths.__file__).resolve().parent
++
++
++class RelocationPaths(Case):
++    def copy_case(self):
++        code=self.root/'independent_copy';code.mkdir()
++        for name in ('context.json','layout.json','path_mapping.json'):shutil.copy2(str(HERE/name),str(code/name))
++        (code/'vendor').mkdir()
++        for name in ('legacy_capture.py','upstream_depth.py','geometry_helpers.py'):shutil.copy2(str(HERE/'vendor'/name),str(code/'vendor'/name))
++        layout=json.loads((code/'layout.json').read_text())
++        layout.update(followup_relative=os.path.relpath(paths.followup_root(),code),run_relative=os.path.relpath(paths.run_root(),code))
++        (code/'layout.json').write_text(json.dumps(layout))
++        return code
++
++    def edit_mapping(self,code,change):
++        p=code/'path_mapping.json';data=json.loads(p.read_text());change(data);p.write_text(json.dumps(data))
++
++    def test_all_three_vendor_sources_resolve_exact_current_copy(self):
++        for identity,module in [('collector_legacy',frozen_helpers.legacy),('upstream_depth',frozen_helpers.upstream),('geometry_bitmap',frozen_helpers.geometry)]:
++            actual=paths.frozen_source(identity)
++            self.assertEqual(Path(module.__file__).resolve(),actual)
++            actual.relative_to(HERE/'vendor')
++
++    def test_different_cwd_does_not_change_source_or_run_identity(self):
++        expected=paths.frozen_source('collector_legacy');previous=Path.cwd()
++        try:
++            os.chdir(self.root)
++            self.assertEqual(paths.frozen_source('collector_legacy'),expected)
++            self.assertEqual(paths.load_context()['code_dir'],str(HERE))
++        finally:os.chdir(previous)
++
++    def test_explicit_independent_root_never_falls_back_to_other_copy(self):
++        code=self.copy_case();actual=paths.frozen_source('collector_legacy',code)
++        self.assertEqual(actual,code/'vendor/legacy_capture.py')
++        self.assertNotEqual(actual,Path(frozen_helpers.legacy.__file__).resolve())
++
++    def test_wrong_vendor_sha_rejected(self):
++        code=self.copy_case();p=code/'vendor/legacy_capture.py';p.write_bytes(p.read_bytes()+b'\n# corrupted synthetic fixture\n')
++        with self.assertRaises(paths.IntegrityError):paths.frozen_source('collector_legacy',code)
++
++    def test_mapping_sha_cannot_replace_retained_source_sha(self):
++        code=self.copy_case();self.edit_mapping(code,lambda d:d['entries'][0].update(sha256='0'*64))
++        with self.assertRaises(paths.IntegrityError):paths.frozen_source('collector_legacy',code)
++
++    def test_missing_mapping_rejected_without_basename_guess(self):
++        code=self.copy_case();self.edit_mapping(code,lambda d:d.update(entries=[e for e in d['entries'] if e['id']!='collector_legacy']))
++        with self.assertRaises(paths.MappingError):paths.frozen_source('collector_legacy',code)
++
++    def test_ambiguous_mapping_id_rejected(self):
++        code=self.copy_case();self.edit_mapping(code,lambda d:d['entries'].append(copy.deepcopy(d['entries'][0])))
++        with self.assertRaisesRegex(paths.MappingError,'ambiguous'):paths.frozen_source('collector_legacy',code)
++
++    def test_ambiguous_historical_full_path_rejected(self):
++        code=self.copy_case();p=code/'context.json';data=json.loads(p.read_text());data['source_provenance'].append(copy.deepcopy(data['source_provenance'][0]));p.write_text(json.dumps(data))
++        with self.assertRaisesRegex(paths.MappingError,'ambiguous'):paths.frozen_source('collector_legacy',code)
++
++    def test_missing_vendor_never_loads_another_existing_copy(self):
++        code=self.copy_case();(code/'vendor/legacy_capture.py').unlink()
++        with self.assertRaisesRegex(paths.MappingError,'missing'):paths.frozen_source('collector_legacy',code)
++
++    def test_mapping_parent_escape_rejected(self):
++        code=self.copy_case();self.edit_mapping(code,lambda d:d['entries'][0].update(relative_copy='../legacy_capture.py'))
++        with self.assertRaises(paths.MappingError):paths.frozen_source('collector_legacy',code)
++
++    def test_mapping_symlink_alias_rejected(self):
++        code=self.copy_case();p=code/'vendor/legacy_capture.py';p.unlink();p.symlink_to(HERE/'vendor/legacy_capture.py')
++        with self.assertRaisesRegex(paths.MappingError,'symbolic'):paths.frozen_source('collector_legacy',code)
++
++    def test_layout_cannot_widen_followup_boundary(self):
++        code=self.copy_case();p=code/'layout.json';data=json.loads(p.read_text());data['followup_relative']='/';p.write_text(json.dumps(data))
++        with self.assertRaisesRegex(paths.MappingError,'boundary'):paths.layout(code)
++
++    def test_absolute_output_outside_followup_rejected(self):
++        with self.assertRaises(paths.MappingError):paths.checked_output('/tmp/RELOCATION_MUST_NOT_CREATE')
++        self.assertFalse(Path('/tmp/RELOCATION_MUST_NOT_CREATE').exists())
++
++    def test_relative_output_parent_escape_rejected(self):
++        with self.assertRaises(paths.MappingError):paths.checked_output('../escape')
++
++    def test_source_tree_output_rejected(self):
++        with self.assertRaises(paths.MappingError):paths.checked_output(HERE/'out')
++
++    def test_run_root_cannot_point_at_another_variant(self):
++        code=self.copy_case();p=code/'layout.json';data=json.loads(p.read_text());data['run_relative']=str(paths.followup_root()/'runs/unregistered');p.write_text(json.dumps(data))
++        with self.assertRaisesRegex(paths.MappingError,'variant'):paths.layout(code)
++
++    def test_old_archive_write_rejected_before_creation(self):
++        historical=paths.followup_root().parents[1]/'sources/rgbd_recorder_prep_20261027T030256Z/FORBIDDEN_READINESS_CACHE_PROBE'
++        with self.assertRaises(PermissionError):historical.write_text('must not be written')
++        self.assertFalse(historical.exists())
++
++    def test_no_bytecode_or_test_cache_writes_enabled(self):
++        self.assertTrue(sys.dont_write_bytecode)
++        for name in ('TMPDIR','XDG_CACHE_HOME','MPLCONFIGDIR','NUMBA_CACHE_DIR','PYTHONPYCACHEPREFIX'):
++            Path(os.environ[name]).relative_to(Path(os.environ['RGBD_WORKER_ROOT']))
++
++    def test_socket_external_access_blocked_before_creation(self):
++        with self.assertRaises(PermissionError):socket.socket()
++
++    def test_unapproved_subprocess_blocked_before_exec(self):
++        with self.assertRaises(PermissionError):subprocess.run(['/usr/bin/true'])
+--- prep/sealed/worker_runner.py
++++ prep/research_copy/worker_runner.py
+@@ -1,56 +1,73 @@
+-"""One isolated test file per worker, with a persisted exact unittest case list."""
++"""Guarded post-relocation unittest worker; output and caches stay local."""
+ import argparse
+ import datetime
++import hashlib
+ import json
+ import os
+ from pathlib import Path
+ import resource
+ import sys
+ import time
+-import unittest
+ 
+-HERE = Path(__file__).resolve().parent
+-sys.path[:0] = [str(HERE), str(HERE/'tests')]
+-sys.dont_write_bytecode = True
++HERE=Path(__file__).resolve().parent
++sys.path[:0]=[str(HERE),str(HERE/'tests')]
++sys.dont_write_bytecode=True
++sys.excepthook=sys.__excepthook__  # Do not invoke Ubuntu apport or other external exception hooks.
+ 
+ 
+ def main():
+-    parser = argparse.ArgumentParser()
+-    parser.add_argument('--test', required=True)
+-    parser.add_argument('--output', type=Path, required=True)
+-    args = parser.parse_args()
+-    root = args.output.resolve()
+-    if not os.path.ismount('/media/zhuyupei/SanStand'):
+-        raise SystemExit('SanStand unavailable, no fallback')
+-    root.mkdir(exist_ok=False)
+-    os.environ.update(RGBD_WORKER_ROOT=str(root), TMPDIR=str(root), OPENBLAS_NUM_THREADS='1', OMP_NUM_THREADS='1')
+-    from offline_guard import install
+-    blocked = install(root)
+-    before = time.monotonic(); cpu = time.process_time()
+-    loader = unittest.TestLoader()
+-    suite = loader.discover(str(HERE/'tests'), pattern=args.test, top_level_dir=str(HERE/'tests'))
+-    ids = []
++    p=argparse.ArgumentParser();p.add_argument('--test',required=True);p.add_argument('--output',required=True)
++    args=p.parse_args()
++    from research_paths import checked_output,layout,run_root
++    permitted=run_root();candidate=Path(args.output)
++    if not candidate.is_absolute():candidate=permitted/candidate
++    candidate=candidate.resolve()
++    try:candidate.relative_to(permitted);guard_root=candidate
++    except ValueError:guard_root=permitted
++    from offline_guard import install,audit_state
++    blocked=install(guard_root)
++    root=checked_output(args.output)
++    if Path(args.test).name!=args.test or not args.test.startswith('test_') or not args.test.endswith('.py'):
++        raise ValueError('single explicit test filename required')
++    root.mkdir()
++    for name in ('tmp','cache','mplconfig','home_cache'):(root/name).mkdir()
++    os.environ.update(RGBD_WORKER_ROOT=str(root),TMPDIR=str(root/'tmp'),TMP=str(root/'tmp'),TEMP=str(root/'tmp'),
++        XDG_CACHE_HOME=str(root/'cache'),MPLCONFIGDIR=str(root/'mplconfig'),NUMBA_CACHE_DIR=str(root/'cache/numba'),
++        PYTHONPYCACHEPREFIX=str(root/'cache/pycache'),PYTHONDONTWRITEBYTECODE='1',OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1',DISPLAY='')
++    import tempfile
++    import unittest
++    tempfile.tempdir=str(root/'tmp')
++    started=time.monotonic();cpu=time.process_time()
++    suite=unittest.TestLoader().discover(str(HERE/'tests'),pattern=args.test,top_level_dir=str(HERE/'tests'))
++    ids=[]
+     def collect(item):
+-        if isinstance(item, unittest.TestSuite):
+-            for sub in item: collect(sub)
+-        else: ids.append(item.id())
++        if isinstance(item,unittest.TestSuite):
++            for x in item:collect(x)
++        else:ids.append(item.id())
+     collect(suite)
+-    with (root/'unittest.log').open('x', encoding='utf-8') as log:
+-        result = unittest.TextTestRunner(stream=log, verbosity=2).run(suite)
+-    status = dict(test_file=args.test, case_ids=ids, tests_run=result.testsRun,
+-        failures=[(t.id(), s) for t, s in result.failures], errors=[(t.id(), s) for t, s in result.errors],
+-        skipped=[(t.id(), s) for t, s in result.skipped], passed=result.wasSuccessful(),
+-        process_cpu_sec=time.process_time()-cpu, wall_elapsed_sec=time.monotonic()-before,
++    with (root/'unittest.log').open('x',encoding='utf-8') as f:result=unittest.TextTestRunner(stream=f,verbosity=2).run(suite)
++    modules={name:str(Path(module.__file__).resolve()) for name,module in list(sys.modules.items())
++        if getattr(module,'__file__',None) and (name in ('research_paths','frozen_helpers','frames','recorder','passive_runtime','offline_guard')
++        or name.startswith('alicia_flexible_grasp.vision.'))}
++    forbidden=[n for n in sys.modules if n.split('.')[0] in ('rospy','roslaunch','pyrealsense2','torch','tensorflow','onnxruntime')]
++    status=dict(test_file=args.test,case_ids=ids,tests_run=result.testsRun,passed=result.wasSuccessful() and not forbidden,
++        failures=[(t.id(),s) for t,s in result.failures],errors=[(t.id(),s) for t,s in result.errors],skipped=[(t.id(),s) for t,s in result.skipped],
++        cwd=os.getcwd(),code_root=str(HERE),output_root=str(root),module_origins=modules,
++        process_cpu_sec=time.process_time()-cpu,wall_elapsed_sec=time.monotonic()-started,
+         maximum_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
+-        process_status_memory={k: v.strip() for k, v in (line.split(':', 1) for line in Path('/proc/self/status').read_text().splitlines() if ':' in line)
+-                               if k in ('VmHWM', 'VmRSS')},
+-        guard_blocked_actions=blocked, prohibited_modules_loaded=[n for n in sys.modules if n.split('.')[0] in ('rospy','roslaunch','pyrealsense2','torch','tensorflow')],
+-        physical_accuracy_verified=False, actual_capture_performed=False, complete_repo_regression=False,
++        guard_blocked_actions=blocked,prohibited_modules_loaded=forbidden,
++        bytecode_disabled=sys.dont_write_bytecode,cache_environment={k:os.environ[k] for k in ('TMPDIR','XDG_CACHE_HOME','MPLCONFIGDIR','NUMBA_CACHE_DIR','PYTHONPYCACHEPREFIX')},
++        code_sha256={str(x.relative_to(HERE)):hashlib.sha256(x.read_bytes()).hexdigest() for x in HERE.rglob('*.py')},
++        source_kind='synthetic_fixture_or_legacy_saved_offline',actual_capture_performed=False,physical_accuracy_verified=False,
+         finished_utc=datetime.datetime.now(datetime.timezone.utc).isoformat())
+-    (root/'result.json').write_text(json.dumps(status, ensure_ascii=False, indent=2)+'\n')
+-    print(json.dumps({k: status[k] for k in ('test_file','tests_run','passed','wall_elapsed_sec','process_cpu_sec')},ensure_ascii=False))
+-    return 0 if result.wasSuccessful() and result.testsRun > 0 and not status['prohibited_modules_loaded'] else 1
++    (root/'result.json').write_text(json.dumps(status,ensure_ascii=False,indent=2)+'\n')
++    (root/'actual_python_io.json').write_text(json.dumps(audit_state(),ensure_ascii=False,indent=2)+'\n')
++    print(json.dumps({k:status[k] for k in ('test_file','tests_run','passed','wall_elapsed_sec')},ensure_ascii=False))
++    return 0 if status['passed'] and status['tests_run']>0 else 1
+ 
+ 
+-if __name__ == '__main__':
+-    raise SystemExit(main())
++if __name__=='__main__':
++    try:code=main()
++    except (ValueError,OSError) as exc:
++        print('NOT_RUN_OFFLINE_BOUNDARY: '+str(exc),file=sys.stderr);code=78
++    raise SystemExit(code)
+--- passive/sealed/README.md
++++ passive/research_copy/README.md
+@@ -1,42 +1,20 @@
+-# 被动 RGB-D 记录接线源码
++# 独立研究副本源码：passive
+ 
+-此目录是独立候选源码，保留 `baseline/` 中的已封口准备版，以及 `production_baseline/` 中逐文件冻结的生产分支来源。`candidate_ws/` 承载生产调用点修改。没有将这些文件覆盖到实际工作树、构建目录或在用节点，也没有修改 `camera.yaml`。运行结果、日志、模拟证据与验收结论另见外盘运行 README：
++本副本只用于论文创新点的离线可行性验证，正式抓取流程不得读取或使用本研究方法。原 sealed 源码仍在研究根 sources/ 下只读；旧 README/context/SHA 原件在本副本 historical/ 中保留。
+ 
+-`/media/zhuyupei/SanStand/实验记录/Robot-Controller/maintenance/rgbd_passive_wiring_20261027T062204Z/README.md`
++- frozen_helpers.py 通过 path_mapping.json 的完整历史 copied_path 身份与原 SHA 解析当前 vendor，不按 basename 猜测，不回退旧副本。
++- layout.json 是显式相对路径布局；research_paths.py 同时固定本轮 followup 写入边界。换工作目录不改变装载位置；未来再迁移必须显式适配该边界，不能静默放宽。
++- 模块、源码和配置只读；本版输出在 `/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/runs/passive`，worker 的日志、临时目录和缓存进一步限制到各自输出目录。
++- worker_runner.py 和 run_offline_suite.py 只运行带离线守卫的验收。真实 ROS/SDK/模型导入、外部网络和未批准子进程被拒绝。测试均使用 -I -B，异常受控返回，不调用 Ubuntu apport 扩展异常钩子。
++- recorder 保留六平面、同帧身份、深度单位、几何、滤波/owner 证据和计数语义，仅适配存储域。真实 live_observer 写入关闭；历史采集、封包、迁移、生成入口在本副本禁用。
++- 本版 run_offline_suite.py 是新离线入口，不调用封存 full_r4，不追加旧日志。旧 source_provenance 及 SHA 作为历史身份保留，不作为实际读写路径。
+ 
+-`passive_recording.defaults.json` 的 `enabled=false`。未配置或关闭时，bootstrap 返回 `None`，相机工厂返回原 `RealSenseManager`；不创建记录器、附加订阅或读回设备参数。当前在用代码未接入这些候选文件。
+-
+-## 接线
+-
+-`wire_candidate.py` 只从本目录冻结来源生成候选文件，不部署。它修改相机节点、manager 的既有编码器资格结果观察点、区域滤波的准确 process/reset 点，以及原异步发布 worker。`passive_owner.py` 借用实际相机 owner 的继承路径：原 `read()` 算法、滤波实例、门限、输入、返回值和异常继续由生产代码决定。观察器异常经 notice 隔离，不能替换生产异常。
+-
+-`passive_runtime.py` 管理显式请求、owner/epoch、源端阶段、配置快照、读回引用与上下文。高级参数仅在未来明确启用并接受一次请求后，由原采集线程在开始/结束边界调用已有 advanced 对象的 `serialize_json()`；不创建 SDK 设备，不设置参数。生命周期切换封口不增加设备读回，结束参数保持未知。配置与版本文件记录为独立证据。
+-
+-`passive_phases.py` 记录 enter/complete/error、首次异常、最终异常和清理 reset。`filter_processed=true` 只表示至少一个 SDK 阶段完成；`false` 要有完整且未进入滤波的轨迹；进入后未完成或丢失轨迹为 `null`。另有 `filter_entered`、`filter_completed` 和历史可能更新标记，不能用一个布尔值代替这些阶段。可能更新不等于证明更新，更不等于泄漏证据。
+-
+-`passive_sink.py` 使用有限队列，在观察回调里冻结输入，在独立 writer 中落盘。源端事件先于发布选择记录，成功输入六平面独立保存；出错时仍保留已取得的原生帧、SDK 行和阶段。不合成 SDK 未返回的中间输出。整包封口只证明文件身份及完整性，`capture_accepted` 另外判断是否满足显式请求。
+-
+-源端计数只覆盖在截止时刻前获准纳入记录的 owner read；在途 read 仍记录结束。到达预算、故障或停止条件后，发布排空期间生产相机正常继续的 read 不属于此采样窗口，数量未知，不用这些 read 凑齐预算。该截止与排空时间分别登记。
+-
+-## 文件职责
+-
+-| 文件 | 职责 |
+-|---|---|
+-| `CONTRACT.md` | 字段、计数、证据等级和历史规则 |
+-| `FUTURE_FIXED_VIEW.md` | 后续一次固定视角只采不动的前置条件、命令和停止条件 |
+-| `fixed_view_plan.pending.json` | 未确认的预算；30+150 仅为建议，不参与选择 |
+-| `request_fixed_view_once.py` | 仅向已启用的同机 owner 写录制票据；不启用/部署，不发 ROS 或运动命令 |
+-| `tests/` | 冻结来源和模拟边界的离线验收 |
+-| `worker_runner.py` / `offline_guard.py` | 外盘独立写域、硬件/模型导入和网络/子进程拒绝守卫 |
+-| `export_passive_examples.py` | 保存带 `synthetic_fixture` 标记的阶段故障示例 |
+-| `production_source_manifest.json` | 原路径、原 SHA256 和原身份 |
+-
+-`live_once.py`、`producer_events.py` 等是保留的准备版接口及兼容性测试对象，不是本次生产侧入口。旧 `producer_events_v1` 对 read_error 的窄 schema 不适用于本次 v2 阶段证据；生产接线不调用它来重写故障。`reference/NEXT_CODEX_zh.txt` 是历史来源，当前执行范围以本轮用户的离线限制为准。
+-
+-离线复验从本目录执行，结果始终写入 context.json 指定的外盘新目录：
++只读查看当前解析布局（不启用任何设备）：
+ 
+ ```bash
+-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 nice -n 10 /usr/bin/python3 -I -B run_offline_suite.py --name NEW_UNIQUE_OFFLINE_RUN
++/usr/bin/python3 -I -B /home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/passive/run_offline_suite.py --describe
+ ```
+ 
+-这不是整个机器人仓库回归或真实设备验收。复验前仍须检查当次资源预算。不要为重复已通过检查而无故重跑。
++后续必要离线复验使用新唯一 --name。已有验收通过时不无故重复。真实设备配置保持关闭；passive 版只有明确 synthetic_fixture、simulation_only=true、external_access_allowed=false 且离线守卫生效时才允许开启模拟分支。旧未来采集命令不可使用。
++
++运行结果与性能数字不写入源码说明，见本轮 `runs/README.md`。本轮禁用目录约束与未来研究方案见外层交付说明。
+--- passive/sealed/SOURCE_SHA256SUMS
++++ passive/research_copy/SOURCE_SHA256SUMS
+@@ -1,171 +0,0 @@
+-abb94b45c7dc0051ae2e7a373bb193b4d8303f07a526e018395c2c56c5ecf55b  CONTRACT.md
+-84ae8a6de8ceaca5b49f85deb2680c81757a1e5fab9c061d91028f75186e711e  FIELDS_BEFORE.md
+-403426aff7d8ea9669d7e0ba49f1cc6aaea0a5354e0ffc5bf31dee13f2edbc42  FUTURE_FIXED_VIEW.md
+-e45e9726db59306e285224ca30f3d305cd92eeddbb7790761220c555b734d903  README.md
+-03451eab2dbf470057d0c896a85aae89642edf73a8df6d90a94c3422070369a5  baseline/FIELDS_AFTER.md
+-84ae8a6de8ceaca5b49f85deb2680c81757a1e5fab9c061d91028f75186e711e  baseline/FIELDS_BEFORE.md
+-5a052bd23249458bd81adf61684fe3b57e40843f636bfae5eaaed87e2fa269c8  baseline/FUTURE_SINGLE_CAPTURE.md
+-54e6dcd9f20d3a339c9778ab323909b868351647c07a7467dcf23e0990504230  baseline/README.md
+-ea49c6c19bc9d9180efee1b84f8cc0f707b47f8ca90304c19208404768bc7a93  baseline/SOURCE_SHA256SUMS
+-bb13e328b41fa9e3d029a11bef760a2117dc04cf1d24ad7738242fcba785dcb0  baseline/SOURCE_SHA256SUMS.sha256
+-51fb968a152a9ebaa5e6440df59b171983a4a579aa974fb3d7bdeba488f8d71a  baseline/UNFINISHED.md
+-d1440d2fa136bdede02010dc82993bd8c52384e61fd986542f2391efa813ca96  baseline/capture_plan.json
+-af04c0f708b067106637d45b7f37ca750844d4c37a8cd28f8bfc9aa3b10505d9  baseline/check_contract_fixture.py
+-7cc445845515c62f323487cb95bbdea413acf557485138fa36104eed83d30edd  baseline/check_existing_samples.py
+-063b47e22289f64e8c8fd503cc0ef31c2395a5c2c919bb6325a7b4ff1f053f80  baseline/context.json
+-c97353178cf924263c9830d4facc07c831378830dd94c2e8362785bd06ecb9fa  baseline/evidence.py
+-2320b8b6e6bbdf8c37744ed89b1856819cad0131da96191d0c2529b4e5e0ddea  baseline/finish_preparation.py
+-ecb59a8c789a1330f2cca0a1c2115ee47b57e8473f26769554bdb719148b1b86  baseline/fixtures.py
+-d494853d25822d2af548e78f06e96fe9dc6241f35d9ff593fff39cab2a5260ed  baseline/frames.py
+-5f2fb7b12bf792280c9ac6bab639b7d6263074a8efbec2f1e37ed8f049697f2b  baseline/frozen_helpers.py
+-6bd942e52c1052ab9e3e1d5765be974e2d981a63913f8cfbdde12bf739816410  baseline/live_once.py
+-1e84816f3d7e2e9c427b19b2b3dbcbcd7c44dda9c2d20c3ffb1cb53852890894  baseline/offline_guard.py
+-6bc82c140c0cbe7f0bde38efa3fab43b06432b6511827e1b62e86938a59d6158  baseline/producer_events.py
+-7288e4e2c375fc0c5aac6be2b67c01d725d01efa786f236a2c9660751bc15d99  baseline/recorder.py
+-38e1c42e6afc422007b01695c755bd7b3c9bfcbf79f5508274c5e9f568670c0b  baseline/reference/NEXT_CODEX_zh.txt
+-d0a61f578e99a1d4c55f7935e97d381a2a2b58a1649acb18e8e7083ebbb6666c  baseline/reference/README.md
+-38775a3ea0594a9324b421d571ea8e371e732565779561893a8337f1bd348fb2  baseline/reference/staged_capture_source.py
+-fc50bd267c4cb0bb48ae82f495685b17e6377794c02aed9bd438ff17642fe8c2  baseline/reference/审查结论.md
+-d66d65b12c109466098edccfaec0a6a34cd0cc1079f0dceca4cca6d2f30dc843  baseline/reference/旧样本可复用范围.md
+-86a63ccc8029b5f8fa6eb9e2b4e6b730a4b92a7f9b0ed6846136c77bb0cc9a4a  baseline/reference/统一采集协议.md
+-b6f099c4eeecad5516086b8240d087986c31ef228ea44a0f297aeb041d608dd7  baseline/reference/缺失记录清单.md
+-7bd9c7d2901868259c5c35b4a00c273188c0a328943536de117bf6ab152e858e  baseline/run_offline_suite.py
+-e34b6dcc61675dcde4423da4b08f4e6ca3351a1a187d8a402f6d6a1ec88ce674  baseline/tests/common.py
+-fb53690890e2d006024a15f0d7c2bd895f0fcc072c3fb3326d37295ff3ed6da9  baseline/tests/test_camera_models.py
+-c240c60a4ce8d72858f91880d023eb66d181528f468496326a782c9e6911eb4e  baseline/tests/test_capture_binding.py
+-fa5ad8a92f5dbe59fdb72521153c3458e8f95d8bf0d318794dbc5725f494dc80  baseline/tests/test_evidence_binding.py
+-16b7e71278a53964beff84d168b0dc394363839afcb9f376df45a9876231621c  baseline/tests/test_file_sealing.py
+-40b8f4f28bc4e59eb5f2b6845f1ccba69941c4786150853cff4e15892b55b937  baseline/tests/test_planes_integrity.py
+-2739f94a12c3e4a49c4c4fb9f160ba1fd93c1015a3ccd73eda9f118ba8590e46  baseline/tests/test_saved_compat.py
+-e2c6c80bba6158650aa7755e0b6015e68aeef7033c3d669d059680ab6952e818  baseline/tests/test_session_accounting.py
+-91c0afded755ff8a98e1449358474816242201824d4125793fcdb5b6779c59f8  baseline/tests/test_transport_and_cli.py
+-e621a0031140b4bf544fa46d2efe33a077531b498b8ffe7fb581c3797b6ce768  baseline/transport.py
+-c6e11c4a4abf5ae99d954f9d99c0479b18d5f799444f5593e8c16a2e471cf15e  baseline/vendor/geometry_helpers.py
+-88aa0f5b5ea1ca753362bd4f7f11ffff566bccc7c26c5a98902c7ef9508bd8a0  baseline/vendor/legacy_capture.py
+-ee917a1896caf36afa80fcbe94f0a7c1a59f02028405c8e297ba50c520ebdf71  baseline/vendor/upstream_depth.py
+-b04f100a4db024689b303ae998db05f112f1b5e2f34144429d47594120b82de3  baseline/worker_runner.py
+-d14400f872e1a494db1fe490f52870b6b3eb9fbe2772e954055760ac383cd355  candidate_ws/src/alicia_flexible_grasp_supervisor/config/camera.yaml
+-590aa22cb339498901afb9788c867df7059bbffe53cf4005659eae53a4e00d58  candidate_ws/src/alicia_flexible_grasp_supervisor/scripts/camera_node.py
+-e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  candidate_ws/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/__init__.py
+-959a3049b1df396c50729e83b291c467f17b6c498c5cc417175b6a3bcde20412  candidate_ws/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/box_surface_registration.py
+-457834052dbcc706b62ae93f4148e49f2fae7b0c6b813e5fe298b4b5fc67b858  candidate_ws/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/color_projection.py
+-1199f6ad9d0f55a573e16749000a18d5c54240d81e8b92148c46877d1b45e0bb  candidate_ws/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/cuboid_rgb_interval.py
+-181a9c7a2b52a01c7abe53d2ae911b2a73a918261e16e07b0d9f8213a907b3f5  candidate_ws/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/cuboid_silhouette.py
+-3e7e9fc7c10ff2494de54b98cf310e8d948251de59e7dcbe7973e3d35c820b85  candidate_ws/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/depth_preset.py
+-a904a71301c8c3ab44e6b7ff2c48ba745475226e1eadc62ba27bf15b0ec32fef  candidate_ws/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/depth_projector.py
+-6876fe224bb3fde31aa3c30492382a69d7bf3b1cdc0dc0721a0f3934b35cc1d0  candidate_ws/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/fused_scene_geometry.py
+-a6f8736cad14cac083da70057e32699a4bb59ebbda58f07fae6f3a8ea5b7f365  candidate_ws/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/grasp6d_adapter.py
+-35f405d7080fb3171c8f7c916aec1dff967d33d9d2c91917f6643d121f6a5b1e  candidate_ws/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/graspnet_input_context.py
+-bef95e31b378265f6da34680195a136863b5f289defb33bd9874440475ff837d  candidate_ws/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/latest_only_inference.py
+-4ab1d6892b7324adfa88325cb6e7718652420ca3af36379fca6f8f93837efcfc  candidate_ws/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/latest_rgbd_publication.py
+-e404d78f81c20b130e6e3eb6d413c1f75fbe9661bfd0aa9d9c10e9e07888274e  candidate_ws/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/model_selection.py
+-912ab47c8b5534e11621770b90184999373d2db1973e03d7d4ed32559a5b29ba  candidate_ws/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/mujoco_digital_twin_client.py
+-824f2be3afa648f11554dd845ee8393cdf0e51499cb75af64e509bfb5f777a15  candidate_ws/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/multiview_surface.py
+-7e80e66b612dc46e03451ff79ea2fdbb12b7225520f2cfebc98a8cc159a42363  candidate_ws/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/object_detector.py
+-93737586eccf9268409c2722e4ce2abdc534db12836cf84cbe09f14bfdfaac28  candidate_ws/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/object_geometry.py
+-19693a71aa3283592b0f42413b9ec254b414eb92b89b84c8777f67d32f0162c8  candidate_ws/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/outer_rgb_rectangle.py
+-97e74fe3e787e66bf0fe78631fbebfe9c9b6c55128250c30cf380d3742f953fc  candidate_ws/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/pair_history_continuity.py
+-39c031f04bd47b94074b8253066c5d42ebea5a424fc66d87e9603d205be4091c  candidate_ws/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/passive_bootstrap.py
+-755e608612b6475117c12e220c7daa170d51cea9c4fde45fe6ee783f76998d4c  candidate_ws/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/passive_owner.py
+-58ff3645ee102149be045280294bfe06dd709912bb15f8bd3a0d5d36f7a777f0  candidate_ws/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/pose_estimator.py
+-8d8e1e0c72049c315512c7ac6a2e40899d9699f251d5b958c292d97f9ead264d  candidate_ws/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/precontact_observation_source.py
+-486c517cd3078f9eeed7a6dc8c1c5f0dbd460db4af86a11fb0ae5daf91cca718  candidate_ws/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/realsense_manager.py
+-dfc436f0073a041a648e5a142487e7f278d113adbf568d1fc9347118644d77e6  candidate_ws/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/regional_stationary_depth.py
+-f8b3aca70da486dcd9912712b6eecc75880bd29d17c0bb47adb53d520732026b  candidate_ws/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/regular_box_inference.py
+-948c68a61c1958c6ff5a761a25c7f41e18d0d690d76a0539cfa7cbee6242653f  candidate_ws/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/remote_grasp6d_client.py
+-41f08c6b0489bd8b7279a28b959d77b769dd83f411fa4ebbebc095e638af6053  candidate_ws/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/request_preparation_profile.py
+-207fee3da71fe4be190a81fa83a23eaae9ac91c22014287ec4c8921b85c9ba33  candidate_ws/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/rgbd_rectification.py
+-120bc17ecd31f1b3fcb1e8287324695cabdd0d5950095714d8b7fe157e77beda  candidate_ws/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/rgbd_snapshot.py
+-74453db1216e90cd8e24dfeac1be7cb13dc8aa6a0fbe2d1de9c8c6f7d8bf2397  candidate_ws/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/stationary_depth.py
+-c4854280d10846fc5dcd8ce7c1f94aa304b47941c9858d955c652d84d829f41f  candidate_ws/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/target_observation.py
+-201e94fdf218d969bc1c93fe81382892440c1b17ce7d70ee368138ad0351d1c4  candidate_ws/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/upstream_capture.py
+-b23e866e11601815643974f346ac8fcef0f46a9f4c24c6b385314acb5af25684  candidate_ws/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/visual_stationary.py
+-4323749c24eeb044df4ecbd14c379c156fc0c4382c2a392f76ea723ee00df619  candidate_ws/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/yolov8_detector.py
+-d1440d2fa136bdede02010dc82993bd8c52384e61fd986542f2391efa813ca96  capture_plan.json
+-af04c0f708b067106637d45b7f37ca750844d4c37a8cd28f8bfc9aa3b10505d9  check_contract_fixture.py
+-7cc445845515c62f323487cb95bbdea413acf557485138fa36104eed83d30edd  check_existing_samples.py
+-5c77977fc2e4e594a2766ba164d40273322805f18a6e976be67f75108950e0bf  context.json
+-c97353178cf924263c9830d4facc07c831378830dd94c2e8362785bd06ecb9fa  evidence.py
+-8ebfc7ed176a077423057c214ea057f4db627731182e899409b2d9fd77acfb5a  export_passive_examples.py
+-0cecd24381b518ffb8107b29a4377421a1e6cd2ce9a0381c4f9cb2da19f289f9  finish_delivery.py
+-765789137780bfb5add4c25505456934be0b6966e6a2c7a4b9c115f4308dcb0b  fixed_view_plan.pending.json
+-ecb59a8c789a1330f2cca0a1c2115ee47b57e8473f26769554bdb719148b1b86  fixtures.py
+-b197d97dff5995bd4d9f90579309c431369cc2b8941d10049e52902197a931dc  frames.py
+-5f2fb7b12bf792280c9ac6bab639b7d6263074a8efbec2f1e37ed8f049697f2b  frozen_helpers.py
+-6bd942e52c1052ab9e3e1d5765be974e2d981a63913f8cfbdde12bf739816410  live_once.py
+-1e84816f3d7e2e9c427b19b2b3dbcbcd7c44dda9c2d20c3ffb1cb53852890894  offline_guard.py
+-2ab1daeec3a7d1700c879db206a5f34a88f3543dbda40c46decb1ef58a4f86a1  passive_phases.py
+-f4982b69f9726a70daa8d9569ef60676ef6e94bb81d97c0900f8df5982519011  passive_recording.defaults.json
+-7a36e606242eddda822bae4789cd4ba3e2704eaa58472185171ed18f31654b8c  passive_runtime.py
+-a79dbe1e98c5f2713e9977c55aec8943d602e39010fa677e9361fdd58b2a96fc  passive_sink.py
+-6bc82c140c0cbe7f0bde38efa3fab43b06432b6511827e1b62e86938a59d6158  producer_events.py
+-d14400f872e1a494db1fe490f52870b6b3eb9fbe2772e954055760ac383cd355  production_baseline/src/alicia_flexible_grasp_supervisor/config/camera.yaml
+-94f55a2d3a971e79f34b53943de50c525fd0040e551449cf53614c365b123a5d  production_baseline/src/alicia_flexible_grasp_supervisor/scripts/camera_node.py
+-e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  production_baseline/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/__init__.py
+-959a3049b1df396c50729e83b291c467f17b6c498c5cc417175b6a3bcde20412  production_baseline/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/box_surface_registration.py
+-457834052dbcc706b62ae93f4148e49f2fae7b0c6b813e5fe298b4b5fc67b858  production_baseline/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/color_projection.py
+-1199f6ad9d0f55a573e16749000a18d5c54240d81e8b92148c46877d1b45e0bb  production_baseline/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/cuboid_rgb_interval.py
+-181a9c7a2b52a01c7abe53d2ae911b2a73a918261e16e07b0d9f8213a907b3f5  production_baseline/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/cuboid_silhouette.py
+-3e7e9fc7c10ff2494de54b98cf310e8d948251de59e7dcbe7973e3d35c820b85  production_baseline/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/depth_preset.py
+-a904a71301c8c3ab44e6b7ff2c48ba745475226e1eadc62ba27bf15b0ec32fef  production_baseline/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/depth_projector.py
+-6876fe224bb3fde31aa3c30492382a69d7bf3b1cdc0dc0721a0f3934b35cc1d0  production_baseline/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/fused_scene_geometry.py
+-a6f8736cad14cac083da70057e32699a4bb59ebbda58f07fae6f3a8ea5b7f365  production_baseline/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/grasp6d_adapter.py
+-35f405d7080fb3171c8f7c916aec1dff967d33d9d2c91917f6643d121f6a5b1e  production_baseline/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/graspnet_input_context.py
+-bef95e31b378265f6da34680195a136863b5f289defb33bd9874440475ff837d  production_baseline/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/latest_only_inference.py
+-2c04fcf823190d09d5c4851f1e874c16a63b821881954f5c0737d862072243df  production_baseline/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/latest_rgbd_publication.py
+-e404d78f81c20b130e6e3eb6d413c1f75fbe9661bfd0aa9d9c10e9e07888274e  production_baseline/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/model_selection.py
+-912ab47c8b5534e11621770b90184999373d2db1973e03d7d4ed32559a5b29ba  production_baseline/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/mujoco_digital_twin_client.py
+-824f2be3afa648f11554dd845ee8393cdf0e51499cb75af64e509bfb5f777a15  production_baseline/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/multiview_surface.py
+-7e80e66b612dc46e03451ff79ea2fdbb12b7225520f2cfebc98a8cc159a42363  production_baseline/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/object_detector.py
+-93737586eccf9268409c2722e4ce2abdc534db12836cf84cbe09f14bfdfaac28  production_baseline/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/object_geometry.py
+-19693a71aa3283592b0f42413b9ec254b414eb92b89b84c8777f67d32f0162c8  production_baseline/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/outer_rgb_rectangle.py
+-97e74fe3e787e66bf0fe78631fbebfe9c9b6c55128250c30cf380d3742f953fc  production_baseline/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/pair_history_continuity.py
+-58ff3645ee102149be045280294bfe06dd709912bb15f8bd3a0d5d36f7a777f0  production_baseline/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/pose_estimator.py
+-8d8e1e0c72049c315512c7ac6a2e40899d9699f251d5b958c292d97f9ead264d  production_baseline/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/precontact_observation_source.py
+-b9a14cd2795d508ec8e90f3fa4b7ce0163f6ea8f5a125cd3ad482745ecfeb083  production_baseline/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/realsense_manager.py
+-ebbe85faec63d345da6a88034653f794ccebea685af23d1d8fbed714ecd6fe0d  production_baseline/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/regional_stationary_depth.py
+-f8b3aca70da486dcd9912712b6eecc75880bd29d17c0bb47adb53d520732026b  production_baseline/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/regular_box_inference.py
+-948c68a61c1958c6ff5a761a25c7f41e18d0d690d76a0539cfa7cbee6242653f  production_baseline/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/remote_grasp6d_client.py
+-41f08c6b0489bd8b7279a28b959d77b769dd83f411fa4ebbebc095e638af6053  production_baseline/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/request_preparation_profile.py
+-207fee3da71fe4be190a81fa83a23eaae9ac91c22014287ec4c8921b85c9ba33  production_baseline/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/rgbd_rectification.py
+-120bc17ecd31f1b3fcb1e8287324695cabdd0d5950095714d8b7fe157e77beda  production_baseline/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/rgbd_snapshot.py
+-74453db1216e90cd8e24dfeac1be7cb13dc8aa6a0fbe2d1de9c8c6f7d8bf2397  production_baseline/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/stationary_depth.py
+-c4854280d10846fc5dcd8ce7c1f94aa304b47941c9858d955c652d84d829f41f  production_baseline/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/target_observation.py
+-201e94fdf218d969bc1c93fe81382892440c1b17ce7d70ee368138ad0351d1c4  production_baseline/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/upstream_capture.py
+-b23e866e11601815643974f346ac8fcef0f46a9f4c24c6b385314acb5af25684  production_baseline/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/visual_stationary.py
+-4323749c24eeb044df4ecbd14c379c156fc0c4382c2a392f76ea723ee00df619  production_baseline/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/yolov8_detector.py
+-8b81a5cdead1f8f5a85865bb5ba8d20708ac1457eda37473ca4e7e7d5dc9c85b  production_source_manifest.json
+-7288e4e2c375fc0c5aac6be2b67c01d725d01efa786f236a2c9660751bc15d99  recorder.py
+-38e1c42e6afc422007b01695c755bd7b3c9bfcbf79f5508274c5e9f568670c0b  reference/NEXT_CODEX_zh.txt
+-d0a61f578e99a1d4c55f7935e97d381a2a2b58a1649acb18e8e7083ebbb6666c  reference/README.md
+-38775a3ea0594a9324b421d571ea8e371e732565779561893a8337f1bd348fb2  reference/staged_capture_source.py
+-fc50bd267c4cb0bb48ae82f495685b17e6377794c02aed9bd438ff17642fe8c2  reference/审查结论.md
+-d66d65b12c109466098edccfaec0a6a34cd0cc1079f0dceca4cca6d2f30dc843  reference/旧样本可复用范围.md
+-86a63ccc8029b5f8fa6eb9e2b4e6b730a4b92a7f9b0ed6846136c77bb0cc9a4a  reference/统一采集协议.md
+-b6f099c4eeecad5516086b8240d087986c31ef228ea44a0f297aeb041d608dd7  reference/缺失记录清单.md
+-393ef3c1a10e0a5a7c465b97f56cc73c17592aa3223a84e329ac94e0297cd859  request_fixed_view_once.py
+-7bd9c7d2901868259c5c35b4a00c273188c0a328943536de117bf6ab152e858e  run_offline_suite.py
+-e34b6dcc61675dcde4423da4b08f4e6ca3351a1a187d8a402f6d6a1ec88ce674  tests/common.py
+-650b3d0e8124ddfd57a00a0ee1adbbe8d9c69925ac4f0815ef6eb8954eae40a0  tests/passive_common.py
+-fb53690890e2d006024a15f0d7c2bd895f0fcc072c3fb3326d37295ff3ed6da9  tests/test_camera_models.py
+-c240c60a4ce8d72858f91880d023eb66d181528f468496326a782c9e6911eb4e  tests/test_capture_binding.py
+-fa5ad8a92f5dbe59fdb72521153c3458e8f95d8bf0d318794dbc5725f494dc80  tests/test_evidence_binding.py
+-16b7e71278a53964beff84d168b0dc394363839afcb9f376df45a9876231621c  tests/test_file_sealing.py
+-e96dc398f627d25c71e0cf399c46494560efe904ae33cf3986cbdbdd5e11b8db  tests/test_passive_context.py
+-155df5afe4cf61f23c416c6252aa9e7b395145a6b920481b171dc1caf0f6f1f9  tests/test_passive_defaults.py
+-027ae4eeee2607d99afa50fb3531ebfc7ad42028675c4b034f0ca8f7b5ac9275  tests/test_passive_node_and_request.py
+-a332e883e240a186b34888ece14cdb55cb9748904364807024a3b8801037316d  tests/test_passive_owner_readback.py
+-09af30e5d2a2c98024f3ec4062731f47920e5a7c6da0dacf63c1d5e2e5259307  tests/test_passive_publication.py
+-9a8f51829966d548ecf01ab07c28e30d25ab1c8ba7b28d7d959838d478d81cd0  tests/test_passive_regional_faults.py
+-6ed7f1d94893a55ebc899d2c24ecd195747dfae205dd934632360986cde8c755  tests/test_passive_source_sink.py
+-4e2ef5634d135eccf532e86e56c1bbd10bd1feef022daf930b6ae8c3bff6c453  tests/test_passive_stage_faults.py
+-40b8f4f28bc4e59eb5f2b6845f1ccba69941c4786150853cff4e15892b55b937  tests/test_planes_integrity.py
+-2739f94a12c3e4a49c4c4fb9f160ba1fd93c1015a3ccd73eda9f118ba8590e46  tests/test_saved_compat.py
+-e2c6c80bba6158650aa7755e0b6015e68aeef7033c3d669d059680ab6952e818  tests/test_session_accounting.py
+-91c0afded755ff8a98e1449358474816242201824d4125793fcdb5b6779c59f8  tests/test_transport_and_cli.py
+-e621a0031140b4bf544fa46d2efe33a077531b498b8ffe7fb581c3797b6ce768  transport.py
+-c6e11c4a4abf5ae99d954f9d99c0479b18d5f799444f5593e8c16a2e471cf15e  vendor/geometry_helpers.py
+-88aa0f5b5ea1ca753362bd4f7f11ffff566bccc7c26c5a98902c7ef9508bd8a0  vendor/legacy_capture.py
+-ee917a1896caf36afa80fcbe94f0a7c1a59f02028405c8e297ba50c520ebdf71  vendor/upstream_depth.py
+-2831eba345c859337fc7d549414217def563f757856a553caadfc516fcb999e8  wire_candidate.py
+-b04f100a4db024689b303ae998db05f112f1b5e2f34144429d47594120b82de3  worker_runner.py
+--- passive/sealed/SOURCE_SHA256SUMS.sha256
++++ passive/research_copy/SOURCE_SHA256SUMS.sha256
+@@ -1 +0,0 @@
+-dcc3a3c98d17de0e50a6f7cb511f8cd5d99a5ce3dc8a142d64d2e0b8ffc00746  SOURCE_SHA256SUMS
+--- passive/sealed/candidate_ws/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/passive_bootstrap.py
++++ passive/research_copy/candidate_ws/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/passive_bootstrap.py
+@@ -1,15 +1,12 @@
+-"""Explicit candidate-only recorder loading. Disabled path performs no I/O."""
+-import importlib.util
++"""Disabled by default. Enabled branch is exclusively guarded simulation."""
+ from pathlib import Path
+-import sys
+ 
+-
+-def create_runtime(config, camera_config, ros):
+-    if config.get('enabled') is not True:
+-        return None
+-    root=Path(config['adapter_root']).resolve()
+-    if not (root/'passive_runtime.py').is_file():
+-        raise ValueError('explicit isolated passive adapter unavailable')
+-    sys.path.insert(0,str(root))
+-    from passive_runtime import PassiveRuntime
+-    return PassiveRuntime(config,camera_config,ros)
++def create_runtime(config,camera_config,ros):
++    if config.get('enabled') is not True:return None
++    from research_paths import require_simulation,layout
++    require_simulation(config)
++    code=layout()[0]
++    if Path(config['adapter_root']).resolve()!=code:raise ValueError('adapter_root does not match current explicit copy')
++    import passive_runtime
++    if Path(passive_runtime.__file__).resolve()!=code/'passive_runtime.py':raise ValueError('loaded adapter module belongs to another root')
++    return passive_runtime.PassiveRuntime(config,camera_config,ros)
+--- passive/sealed/check_contract_fixture.py
++++ passive/research_copy/check_contract_fixture.py
+@@ -14,6 +14,7 @@
+ 
+ 
+ def main():
++    raise RuntimeError('historical entrypoint disabled; use guarded post-relocation regression only')
+     parser=argparse.ArgumentParser();parser.add_argument('--name',default='synthetic_contract_r1');args=parser.parse_args()
+     if not os.path.ismount('/media/zhuyupei/SanStand'):raise SystemExit('SanStand missing; no fallback')
+     output=RUN/'results'/args.name;output.mkdir()
+--- passive/sealed/check_existing_samples.py
++++ passive/research_copy/check_existing_samples.py
+@@ -21,6 +21,7 @@
+ 
+ 
+ def main():
++    raise RuntimeError('historical entrypoint disabled; use guarded post-relocation regression only')
+     parser = argparse.ArgumentParser(); parser.add_argument('--name', default='existing_r1')
+     args = parser.parse_args()
+     if not os.path.ismount('/media/zhuyupei/SanStand'): raise SystemExit('SanStand unavailable; no fallback')
+--- passive/sealed/context.json
++++ passive/research_copy/context.json
+@@ -1,6 +1,6 @@
+ {
+-  "code_dir": "/home/zhuyupei/alicia_wa_full/tools/experiments/rgbd_passive_wiring_20261027T062204Z",
+-  "run_dir": "/media/zhuyupei/SanStand/实验记录/Robot-Controller/maintenance/rgbd_passive_wiring_20261027T062204Z",
++  "code_dir": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/passive",
++  "run_dir": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/runs/passive",
+   "archive_path": "/media/zhuyupei/SanStand/实验记录/Robot-Controller/maintenance/ab_input_delivery_20261027T022607Z_0c3cdd/ab_input_audit.tar.gz",
+   "archive_sha256": "3d3bb637987353c487895b90e5dd1195a82c762f379089dbf9d388322f1f68e4",
+   "audit_manifest_sha256": "a1ebe79f37df75f910b668200236cc3699dc96a292fec1aa5134d7799a569709",
+@@ -105,5 +105,9 @@
+   },
+   "baseline_code_dir": "/home/zhuyupei/alicia_wa_full/tools/experiments/rgbd_recorder_prep_20261027T030256Z",
+   "baseline_run_dir": "/media/zhuyupei/SanStand/实验记录/Robot-Controller/maintenance/rgbd_recorder_prep_20261027T030256Z",
+-  "task": "production passive recording wiring in shadow candidate only, default disabled; offline acceptance"
++  "task": "production passive recording wiring in shadow candidate only, default disabled; offline acceptance",
++  "research_layout": "layout.json",
++  "historical_context": "historical/context.json",
++  "historical_context_sha256": "5c77977fc2e4e594a2766ba164d40273322805f18a6e976be67f75108950e0bf",
++  "runtime_path_policy": "explicit relative layout; absolute context fields are current display paths, not fallback locations"
+ }
+--- passive/sealed/export_passive_examples.py
++++ passive/research_copy/export_passive_examples.py
+@@ -14,6 +14,7 @@
+ 
+ 
+ def main():
++    raise RuntimeError('historical entrypoint disabled; use guarded post-relocation regression only')
+     p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);args=p.parse_args()
+     root=args.output.resolve()
+     permitted=Path(json.loads((HERE/'context.json').read_text())['run_dir'])/'results'
+--- passive/sealed/finish_delivery.py
++++ passive/research_copy/finish_delivery.py
+@@ -60,6 +60,7 @@
+ 
+ 
+ def main():
++    raise RuntimeError('historical entrypoint disabled; use guarded post-relocation regression only')
+     if not os.path.ismount('/media/zhuyupei/SanStand'):raise RuntimeError('SanStand absent; no fallback')
+     if (RUN/'SEALED.json').exists() or (HERE/'SOURCE_SHA256SUMS').exists():raise RuntimeError('already sealed; never overwrite')
+     full=json.loads((RUN/'workers/full_r4/result.json').read_text())
+--- passive/sealed/frozen_helpers.py
++++ passive/research_copy/frozen_helpers.py
+@@ -1,24 +1,15 @@
+-"""Reuse frozen collector utilities; never instantiate their ROS collectors."""
+-import hashlib
++"""Load exact mapped frozen sources, verify retained SHA, never guess by basename."""
+ import importlib.util
+-import json
+-from pathlib import Path
++from research_paths import frozen_source,load_context
++CONTEXT=load_context()
+ 
+-HERE = Path(__file__).resolve().parent
+-CONTEXT = json.loads((HERE / 'context.json').read_text())
+-
+-
+-def load(name, filename):
+-    p = HERE / 'vendor' / filename
+-    row = next(r for r in CONTEXT['source_provenance'] if r['copied_path'] == str(p))
+-    if hashlib.sha256(p.read_bytes()).hexdigest() != row['sha256']:
+-        raise RuntimeError('frozen collector source hash differs: ' + filename)
+-    spec = importlib.util.spec_from_file_location(name, str(p))
+-    module = importlib.util.module_from_spec(spec)
++def load(name,identity):
++    path=frozen_source(identity)
++    spec=importlib.util.spec_from_file_location(name,str(path))
++    module=importlib.util.module_from_spec(spec)
+     spec.loader.exec_module(module)
+     return module
+ 
+-
+-legacy = load('recorder_frozen_legacy_helpers', 'legacy_capture.py')
+-upstream = load('recorder_frozen_upstream_helpers', 'upstream_depth.py')
+-geometry = load('recorder_frozen_bitmap_helpers', 'geometry_helpers.py')
++legacy=load('recorder_frozen_legacy_helpers','collector_legacy')
++upstream=load('recorder_frozen_upstream_helpers','upstream_depth')
++geometry=load('recorder_frozen_bitmap_helpers','geometry_bitmap')
+--- passive/sealed/historical/README.md
++++ passive/research_copy/historical/README.md
+@@ -0,0 +1,42 @@
++# 被动 RGB-D 记录接线源码
++
++此目录是独立候选源码，保留 `baseline/` 中的已封口准备版，以及 `production_baseline/` 中逐文件冻结的生产分支来源。`candidate_ws/` 承载生产调用点修改。没有将这些文件覆盖到实际工作树、构建目录或在用节点，也没有修改 `camera.yaml`。运行结果、日志、模拟证据与验收结论另见外盘运行 README：
++
++`/media/zhuyupei/SanStand/实验记录/Robot-Controller/maintenance/rgbd_passive_wiring_20261027T062204Z/README.md`
++
++`passive_recording.defaults.json` 的 `enabled=false`。未配置或关闭时，bootstrap 返回 `None`，相机工厂返回原 `RealSenseManager`；不创建记录器、附加订阅或读回设备参数。当前在用代码未接入这些候选文件。
++
++## 接线
++
++`wire_candidate.py` 只从本目录冻结来源生成候选文件，不部署。它修改相机节点、manager 的既有编码器资格结果观察点、区域滤波的准确 process/reset 点，以及原异步发布 worker。`passive_owner.py` 借用实际相机 owner 的继承路径：原 `read()` 算法、滤波实例、门限、输入、返回值和异常继续由生产代码决定。观察器异常经 notice 隔离，不能替换生产异常。
++
++`passive_runtime.py` 管理显式请求、owner/epoch、源端阶段、配置快照、读回引用与上下文。高级参数仅在未来明确启用并接受一次请求后，由原采集线程在开始/结束边界调用已有 advanced 对象的 `serialize_json()`；不创建 SDK 设备，不设置参数。生命周期切换封口不增加设备读回，结束参数保持未知。配置与版本文件记录为独立证据。
++
++`passive_phases.py` 记录 enter/complete/error、首次异常、最终异常和清理 reset。`filter_processed=true` 只表示至少一个 SDK 阶段完成；`false` 要有完整且未进入滤波的轨迹；进入后未完成或丢失轨迹为 `null`。另有 `filter_entered`、`filter_completed` 和历史可能更新标记，不能用一个布尔值代替这些阶段。可能更新不等于证明更新，更不等于泄漏证据。
++
++`passive_sink.py` 使用有限队列，在观察回调里冻结输入，在独立 writer 中落盘。源端事件先于发布选择记录，成功输入六平面独立保存；出错时仍保留已取得的原生帧、SDK 行和阶段。不合成 SDK 未返回的中间输出。整包封口只证明文件身份及完整性，`capture_accepted` 另外判断是否满足显式请求。
++
++源端计数只覆盖在截止时刻前获准纳入记录的 owner read；在途 read 仍记录结束。到达预算、故障或停止条件后，发布排空期间生产相机正常继续的 read 不属于此采样窗口，数量未知，不用这些 read 凑齐预算。该截止与排空时间分别登记。
++
++## 文件职责
++
++| 文件 | 职责 |
++|---|---|
++| `CONTRACT.md` | 字段、计数、证据等级和历史规则 |
++| `FUTURE_FIXED_VIEW.md` | 后续一次固定视角只采不动的前置条件、命令和停止条件 |
++| `fixed_view_plan.pending.json` | 未确认的预算；30+150 仅为建议，不参与选择 |
++| `request_fixed_view_once.py` | 仅向已启用的同机 owner 写录制票据；不启用/部署，不发 ROS 或运动命令 |
++| `tests/` | 冻结来源和模拟边界的离线验收 |
++| `worker_runner.py` / `offline_guard.py` | 外盘独立写域、硬件/模型导入和网络/子进程拒绝守卫 |
++| `export_passive_examples.py` | 保存带 `synthetic_fixture` 标记的阶段故障示例 |
++| `production_source_manifest.json` | 原路径、原 SHA256 和原身份 |
++
++`live_once.py`、`producer_events.py` 等是保留的准备版接口及兼容性测试对象，不是本次生产侧入口。旧 `producer_events_v1` 对 read_error 的窄 schema 不适用于本次 v2 阶段证据；生产接线不调用它来重写故障。`reference/NEXT_CODEX_zh.txt` 是历史来源，当前执行范围以本轮用户的离线限制为准。
++
++离线复验从本目录执行，结果始终写入 context.json 指定的外盘新目录：
++
++```bash
++OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 nice -n 10 /usr/bin/python3 -I -B run_offline_suite.py --name NEW_UNIQUE_OFFLINE_RUN
++```
++
++这不是整个机器人仓库回归或真实设备验收。复验前仍须检查当次资源预算。不要为重复已通过检查而无故重跑。
+--- passive/sealed/historical/SOURCE_SHA256SUMS
++++ passive/research_copy/historical/SOURCE_SHA256SUMS
+@@ -0,0 +1,171 @@
++abb94b45c7dc0051ae2e7a373bb193b4d8303f07a526e018395c2c56c5ecf55b  CONTRACT.md
++84ae8a6de8ceaca5b49f85deb2680c81757a1e5fab9c061d91028f75186e711e  FIELDS_BEFORE.md
++403426aff7d8ea9669d7e0ba49f1cc6aaea0a5354e0ffc5bf31dee13f2edbc42  FUTURE_FIXED_VIEW.md
++e45e9726db59306e285224ca30f3d305cd92eeddbb7790761220c555b734d903  README.md
++03451eab2dbf470057d0c896a85aae89642edf73a8df6d90a94c3422070369a5  baseline/FIELDS_AFTER.md
++84ae8a6de8ceaca5b49f85deb2680c81757a1e5fab9c061d91028f75186e711e  baseline/FIELDS_BEFORE.md
++5a052bd23249458bd81adf61684fe3b57e40843f636bfae5eaaed87e2fa269c8  baseline/FUTURE_SINGLE_CAPTURE.md
++54e6dcd9f20d3a339c9778ab323909b868351647c07a7467dcf23e0990504230  baseline/README.md
++ea49c6c19bc9d9180efee1b84f8cc0f707b47f8ca90304c19208404768bc7a93  baseline/SOURCE_SHA256SUMS
++bb13e328b41fa9e3d029a11bef760a2117dc04cf1d24ad7738242fcba785dcb0  baseline/SOURCE_SHA256SUMS.sha256
++51fb968a152a9ebaa5e6440df59b171983a4a579aa974fb3d7bdeba488f8d71a  baseline/UNFINISHED.md
++d1440d2fa136bdede02010dc82993bd8c52384e61fd986542f2391efa813ca96  baseline/capture_plan.json
++af04c0f708b067106637d45b7f37ca750844d4c37a8cd28f8bfc9aa3b10505d9  baseline/check_contract_fixture.py
++7cc445845515c62f323487cb95bbdea413acf557485138fa36104eed83d30edd  baseline/check_existing_samples.py
++063b47e22289f64e8c8fd503cc0ef31c2395a5c2c919bb6325a7b4ff1f053f80  baseline/context.json
++c97353178cf924263c9830d4facc07c831378830dd94c2e8362785bd06ecb9fa  baseline/evidence.py
++2320b8b6e6bbdf8c37744ed89b1856819cad0131da96191d0c2529b4e5e0ddea  baseline/finish_preparation.py
++ecb59a8c789a1330f2cca0a1c2115ee47b57e8473f26769554bdb719148b1b86  baseline/fixtures.py
++d494853d25822d2af548e78f06e96fe9dc6241f35d9ff593fff39cab2a5260ed  baseline/frames.py
++5f2fb7b12bf792280c9ac6bab639b7d6263074a8efbec2f1e37ed8f049697f2b  baseline/frozen_helpers.py
++6bd942e52c1052ab9e3e1d5765be974e2d981a63913f8cfbdde12bf739816410  baseline/live_once.py
++1e84816f3d7e2e9c427b19b2b3dbcbcd7c44dda9c2d20c3ffb1cb53852890894  baseline/offline_guard.py
++6bc82c140c0cbe7f0bde38efa3fab43b06432b6511827e1b62e86938a59d6158  baseline/producer_events.py
++7288e4e2c375fc0c5aac6be2b67c01d725d01efa786f236a2c9660751bc15d99  baseline/recorder.py
++38e1c42e6afc422007b01695c755bd7b3c9bfcbf79f5508274c5e9f568670c0b  baseline/reference/NEXT_CODEX_zh.txt
++d0a61f578e99a1d4c55f7935e97d381a2a2b58a1649acb18e8e7083ebbb6666c  baseline/reference/README.md
++38775a3ea0594a9324b421d571ea8e371e732565779561893a8337f1bd348fb2  baseline/reference/staged_capture_source.py
++fc50bd267c4cb0bb48ae82f495685b17e6377794c02aed9bd438ff17642fe8c2  baseline/reference/审查结论.md
++d66d65b12c109466098edccfaec0a6a34cd0cc1079f0dceca4cca6d2f30dc843  baseline/reference/旧样本可复用范围.md
++86a63ccc8029b5f8fa6eb9e2b4e6b730a4b92a7f9b0ed6846136c77bb0cc9a4a  baseline/reference/统一采集协议.md
++b6f099c4eeecad5516086b8240d087986c31ef228ea44a0f297aeb041d608dd7  baseline/reference/缺失记录清单.md
++7bd9c7d2901868259c5c35b4a00c273188c0a328943536de117bf6ab152e858e  baseline/run_offline_suite.py
++e34b6dcc61675dcde4423da4b08f4e6ca3351a1a187d8a402f6d6a1ec88ce674  baseline/tests/common.py
++fb53690890e2d006024a15f0d7c2bd895f0fcc072c3fb3326d37295ff3ed6da9  baseline/tests/test_camera_models.py
++c240c60a4ce8d72858f91880d023eb66d181528f468496326a782c9e6911eb4e  baseline/tests/test_capture_binding.py
++fa5ad8a92f5dbe59fdb72521153c3458e8f95d8bf0d318794dbc5725f494dc80  baseline/tests/test_evidence_binding.py
++16b7e71278a53964beff84d168b0dc394363839afcb9f376df45a9876231621c  baseline/tests/test_file_sealing.py
++40b8f4f28bc4e59eb5f2b6845f1ccba69941c4786150853cff4e15892b55b937  baseline/tests/test_planes_integrity.py
++2739f94a12c3e4a49c4c4fb9f160ba1fd93c1015a3ccd73eda9f118ba8590e46  baseline/tests/test_saved_compat.py
++e2c6c80bba6158650aa7755e0b6015e68aeef7033c3d669d059680ab6952e818  baseline/tests/test_session_accounting.py
++91c0afded755ff8a98e1449358474816242201824d4125793fcdb5b6779c59f8  baseline/tests/test_transport_and_cli.py
++e621a0031140b4bf544fa46d2efe33a077531b498b8ffe7fb581c3797b6ce768  baseline/transport.py
++c6e11c4a4abf5ae99d954f9d99c0479b18d5f799444f5593e8c16a2e471cf15e  baseline/vendor/geometry_helpers.py
++88aa0f5b5ea1ca753362bd4f7f11ffff566bccc7c26c5a98902c7ef9508bd8a0  baseline/vendor/legacy_capture.py
++ee917a1896caf36afa80fcbe94f0a7c1a59f02028405c8e297ba50c520ebdf71  baseline/vendor/upstream_depth.py
++b04f100a4db024689b303ae998db05f112f1b5e2f34144429d47594120b82de3  baseline/worker_runner.py
++d14400f872e1a494db1fe490f52870b6b3eb9fbe2772e954055760ac383cd355  candidate_ws/src/alicia_flexible_grasp_supervisor/config/camera.yaml
++590aa22cb339498901afb9788c867df7059bbffe53cf4005659eae53a4e00d58  candidate_ws/src/alicia_flexible_grasp_supervisor/scripts/camera_node.py
++e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  candidate_ws/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/__init__.py
++959a3049b1df396c50729e83b291c467f17b6c498c5cc417175b6a3bcde20412  candidate_ws/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/box_surface_registration.py
++457834052dbcc706b62ae93f4148e49f2fae7b0c6b813e5fe298b4b5fc67b858  candidate_ws/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/color_projection.py
++1199f6ad9d0f55a573e16749000a18d5c54240d81e8b92148c46877d1b45e0bb  candidate_ws/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/cuboid_rgb_interval.py
++181a9c7a2b52a01c7abe53d2ae911b2a73a918261e16e07b0d9f8213a907b3f5  candidate_ws/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/cuboid_silhouette.py
++3e7e9fc7c10ff2494de54b98cf310e8d948251de59e7dcbe7973e3d35c820b85  candidate_ws/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/depth_preset.py
++a904a71301c8c3ab44e6b7ff2c48ba745475226e1eadc62ba27bf15b0ec32fef  candidate_ws/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/depth_projector.py
++6876fe224bb3fde31aa3c30492382a69d7bf3b1cdc0dc0721a0f3934b35cc1d0  candidate_ws/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/fused_scene_geometry.py
++a6f8736cad14cac083da70057e32699a4bb59ebbda58f07fae6f3a8ea5b7f365  candidate_ws/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/grasp6d_adapter.py
++35f405d7080fb3171c8f7c916aec1dff967d33d9d2c91917f6643d121f6a5b1e  candidate_ws/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/graspnet_input_context.py
++bef95e31b378265f6da34680195a136863b5f289defb33bd9874440475ff837d  candidate_ws/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/latest_only_inference.py
++4ab1d6892b7324adfa88325cb6e7718652420ca3af36379fca6f8f93837efcfc  candidate_ws/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/latest_rgbd_publication.py
++e404d78f81c20b130e6e3eb6d413c1f75fbe9661bfd0aa9d9c10e9e07888274e  candidate_ws/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/model_selection.py
++912ab47c8b5534e11621770b90184999373d2db1973e03d7d4ed32559a5b29ba  candidate_ws/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/mujoco_digital_twin_client.py
++824f2be3afa648f11554dd845ee8393cdf0e51499cb75af64e509bfb5f777a15  candidate_ws/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/multiview_surface.py
++7e80e66b612dc46e03451ff79ea2fdbb12b7225520f2cfebc98a8cc159a42363  candidate_ws/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/object_detector.py
++93737586eccf9268409c2722e4ce2abdc534db12836cf84cbe09f14bfdfaac28  candidate_ws/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/object_geometry.py
++19693a71aa3283592b0f42413b9ec254b414eb92b89b84c8777f67d32f0162c8  candidate_ws/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/outer_rgb_rectangle.py
++97e74fe3e787e66bf0fe78631fbebfe9c9b6c55128250c30cf380d3742f953fc  candidate_ws/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/pair_history_continuity.py
++39c031f04bd47b94074b8253066c5d42ebea5a424fc66d87e9603d205be4091c  candidate_ws/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/passive_bootstrap.py
++755e608612b6475117c12e220c7daa170d51cea9c4fde45fe6ee783f76998d4c  candidate_ws/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/passive_owner.py
++58ff3645ee102149be045280294bfe06dd709912bb15f8bd3a0d5d36f7a777f0  candidate_ws/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/pose_estimator.py
++8d8e1e0c72049c315512c7ac6a2e40899d9699f251d5b958c292d97f9ead264d  candidate_ws/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/precontact_observation_source.py
++486c517cd3078f9eeed7a6dc8c1c5f0dbd460db4af86a11fb0ae5daf91cca718  candidate_ws/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/realsense_manager.py
++dfc436f0073a041a648e5a142487e7f278d113adbf568d1fc9347118644d77e6  candidate_ws/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/regional_stationary_depth.py
++f8b3aca70da486dcd9912712b6eecc75880bd29d17c0bb47adb53d520732026b  candidate_ws/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/regular_box_inference.py
++948c68a61c1958c6ff5a761a25c7f41e18d0d690d76a0539cfa7cbee6242653f  candidate_ws/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/remote_grasp6d_client.py
++41f08c6b0489bd8b7279a28b959d77b769dd83f411fa4ebbebc095e638af6053  candidate_ws/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/request_preparation_profile.py
++207fee3da71fe4be190a81fa83a23eaae9ac91c22014287ec4c8921b85c9ba33  candidate_ws/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/rgbd_rectification.py
++120bc17ecd31f1b3fcb1e8287324695cabdd0d5950095714d8b7fe157e77beda  candidate_ws/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/rgbd_snapshot.py
++74453db1216e90cd8e24dfeac1be7cb13dc8aa6a0fbe2d1de9c8c6f7d8bf2397  candidate_ws/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/stationary_depth.py
++c4854280d10846fc5dcd8ce7c1f94aa304b47941c9858d955c652d84d829f41f  candidate_ws/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/target_observation.py
++201e94fdf218d969bc1c93fe81382892440c1b17ce7d70ee368138ad0351d1c4  candidate_ws/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/upstream_capture.py
++b23e866e11601815643974f346ac8fcef0f46a9f4c24c6b385314acb5af25684  candidate_ws/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/visual_stationary.py
++4323749c24eeb044df4ecbd14c379c156fc0c4382c2a392f76ea723ee00df619  candidate_ws/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/yolov8_detector.py
++d1440d2fa136bdede02010dc82993bd8c52384e61fd986542f2391efa813ca96  capture_plan.json
++af04c0f708b067106637d45b7f37ca750844d4c37a8cd28f8bfc9aa3b10505d9  check_contract_fixture.py
++7cc445845515c62f323487cb95bbdea413acf557485138fa36104eed83d30edd  check_existing_samples.py
++5c77977fc2e4e594a2766ba164d40273322805f18a6e976be67f75108950e0bf  context.json
++c97353178cf924263c9830d4facc07c831378830dd94c2e8362785bd06ecb9fa  evidence.py
++8ebfc7ed176a077423057c214ea057f4db627731182e899409b2d9fd77acfb5a  export_passive_examples.py
++0cecd24381b518ffb8107b29a4377421a1e6cd2ce9a0381c4f9cb2da19f289f9  finish_delivery.py
++765789137780bfb5add4c25505456934be0b6966e6a2c7a4b9c115f4308dcb0b  fixed_view_plan.pending.json
++ecb59a8c789a1330f2cca0a1c2115ee47b57e8473f26769554bdb719148b1b86  fixtures.py
++b197d97dff5995bd4d9f90579309c431369cc2b8941d10049e52902197a931dc  frames.py
++5f2fb7b12bf792280c9ac6bab639b7d6263074a8efbec2f1e37ed8f049697f2b  frozen_helpers.py
++6bd942e52c1052ab9e3e1d5765be974e2d981a63913f8cfbdde12bf739816410  live_once.py
++1e84816f3d7e2e9c427b19b2b3dbcbcd7c44dda9c2d20c3ffb1cb53852890894  offline_guard.py
++2ab1daeec3a7d1700c879db206a5f34a88f3543dbda40c46decb1ef58a4f86a1  passive_phases.py
++f4982b69f9726a70daa8d9569ef60676ef6e94bb81d97c0900f8df5982519011  passive_recording.defaults.json
++7a36e606242eddda822bae4789cd4ba3e2704eaa58472185171ed18f31654b8c  passive_runtime.py
++a79dbe1e98c5f2713e9977c55aec8943d602e39010fa677e9361fdd58b2a96fc  passive_sink.py
++6bc82c140c0cbe7f0bde38efa3fab43b06432b6511827e1b62e86938a59d6158  producer_events.py
++d14400f872e1a494db1fe490f52870b6b3eb9fbe2772e954055760ac383cd355  production_baseline/src/alicia_flexible_grasp_supervisor/config/camera.yaml
++94f55a2d3a971e79f34b53943de50c525fd0040e551449cf53614c365b123a5d  production_baseline/src/alicia_flexible_grasp_supervisor/scripts/camera_node.py
++e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  production_baseline/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/__init__.py
++959a3049b1df396c50729e83b291c467f17b6c498c5cc417175b6a3bcde20412  production_baseline/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/box_surface_registration.py
++457834052dbcc706b62ae93f4148e49f2fae7b0c6b813e5fe298b4b5fc67b858  production_baseline/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/color_projection.py
++1199f6ad9d0f55a573e16749000a18d5c54240d81e8b92148c46877d1b45e0bb  production_baseline/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/cuboid_rgb_interval.py
++181a9c7a2b52a01c7abe53d2ae911b2a73a918261e16e07b0d9f8213a907b3f5  production_baseline/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/cuboid_silhouette.py
++3e7e9fc7c10ff2494de54b98cf310e8d948251de59e7dcbe7973e3d35c820b85  production_baseline/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/depth_preset.py
++a904a71301c8c3ab44e6b7ff2c48ba745475226e1eadc62ba27bf15b0ec32fef  production_baseline/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/depth_projector.py
++6876fe224bb3fde31aa3c30492382a69d7bf3b1cdc0dc0721a0f3934b35cc1d0  production_baseline/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/fused_scene_geometry.py
++a6f8736cad14cac083da70057e32699a4bb59ebbda58f07fae6f3a8ea5b7f365  production_baseline/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/grasp6d_adapter.py
++35f405d7080fb3171c8f7c916aec1dff967d33d9d2c91917f6643d121f6a5b1e  production_baseline/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/graspnet_input_context.py
++bef95e31b378265f6da34680195a136863b5f289defb33bd9874440475ff837d  production_baseline/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/latest_only_inference.py
++2c04fcf823190d09d5c4851f1e874c16a63b821881954f5c0737d862072243df  production_baseline/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/latest_rgbd_publication.py
++e404d78f81c20b130e6e3eb6d413c1f75fbe9661bfd0aa9d9c10e9e07888274e  production_baseline/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/model_selection.py
++912ab47c8b5534e11621770b90184999373d2db1973e03d7d4ed32559a5b29ba  production_baseline/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/mujoco_digital_twin_client.py
++824f2be3afa648f11554dd845ee8393cdf0e51499cb75af64e509bfb5f777a15  production_baseline/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/multiview_surface.py
++7e80e66b612dc46e03451ff79ea2fdbb12b7225520f2cfebc98a8cc159a42363  production_baseline/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/object_detector.py
++93737586eccf9268409c2722e4ce2abdc534db12836cf84cbe09f14bfdfaac28  production_baseline/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/object_geometry.py
++19693a71aa3283592b0f42413b9ec254b414eb92b89b84c8777f67d32f0162c8  production_baseline/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/outer_rgb_rectangle.py
++97e74fe3e787e66bf0fe78631fbebfe9c9b6c55128250c30cf380d3742f953fc  production_baseline/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/pair_history_continuity.py
++58ff3645ee102149be045280294bfe06dd709912bb15f8bd3a0d5d36f7a777f0  production_baseline/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/pose_estimator.py
++8d8e1e0c72049c315512c7ac6a2e40899d9699f251d5b958c292d97f9ead264d  production_baseline/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/precontact_observation_source.py
++b9a14cd2795d508ec8e90f3fa4b7ce0163f6ea8f5a125cd3ad482745ecfeb083  production_baseline/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/realsense_manager.py
++ebbe85faec63d345da6a88034653f794ccebea685af23d1d8fbed714ecd6fe0d  production_baseline/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/regional_stationary_depth.py
++f8b3aca70da486dcd9912712b6eecc75880bd29d17c0bb47adb53d520732026b  production_baseline/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/regular_box_inference.py
++948c68a61c1958c6ff5a761a25c7f41e18d0d690d76a0539cfa7cbee6242653f  production_baseline/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/remote_grasp6d_client.py
++41f08c6b0489bd8b7279a28b959d77b769dd83f411fa4ebbebc095e638af6053  production_baseline/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/request_preparation_profile.py
++207fee3da71fe4be190a81fa83a23eaae9ac91c22014287ec4c8921b85c9ba33  production_baseline/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/rgbd_rectification.py
++120bc17ecd31f1b3fcb1e8287324695cabdd0d5950095714d8b7fe157e77beda  production_baseline/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/rgbd_snapshot.py
++74453db1216e90cd8e24dfeac1be7cb13dc8aa6a0fbe2d1de9c8c6f7d8bf2397  production_baseline/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/stationary_depth.py
++c4854280d10846fc5dcd8ce7c1f94aa304b47941c9858d955c652d84d829f41f  production_baseline/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/target_observation.py
++201e94fdf218d969bc1c93fe81382892440c1b17ce7d70ee368138ad0351d1c4  production_baseline/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/upstream_capture.py
++b23e866e11601815643974f346ac8fcef0f46a9f4c24c6b385314acb5af25684  production_baseline/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/visual_stationary.py
++4323749c24eeb044df4ecbd14c379c156fc0c4382c2a392f76ea723ee00df619  production_baseline/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/yolov8_detector.py
++8b81a5cdead1f8f5a85865bb5ba8d20708ac1457eda37473ca4e7e7d5dc9c85b  production_source_manifest.json
++7288e4e2c375fc0c5aac6be2b67c01d725d01efa786f236a2c9660751bc15d99  recorder.py
++38e1c42e6afc422007b01695c755bd7b3c9bfcbf79f5508274c5e9f568670c0b  reference/NEXT_CODEX_zh.txt
++d0a61f578e99a1d4c55f7935e97d381a2a2b58a1649acb18e8e7083ebbb6666c  reference/README.md
++38775a3ea0594a9324b421d571ea8e371e732565779561893a8337f1bd348fb2  reference/staged_capture_source.py
++fc50bd267c4cb0bb48ae82f495685b17e6377794c02aed9bd438ff17642fe8c2  reference/审查结论.md
++d66d65b12c109466098edccfaec0a6a34cd0cc1079f0dceca4cca6d2f30dc843  reference/旧样本可复用范围.md
++86a63ccc8029b5f8fa6eb9e2b4e6b730a4b92a7f9b0ed6846136c77bb0cc9a4a  reference/统一采集协议.md
++b6f099c4eeecad5516086b8240d087986c31ef228ea44a0f297aeb041d608dd7  reference/缺失记录清单.md
++393ef3c1a10e0a5a7c465b97f56cc73c17592aa3223a84e329ac94e0297cd859  request_fixed_view_once.py
++7bd9c7d2901868259c5c35b4a00c273188c0a328943536de117bf6ab152e858e  run_offline_suite.py
++e34b6dcc61675dcde4423da4b08f4e6ca3351a1a187d8a402f6d6a1ec88ce674  tests/common.py
++650b3d0e8124ddfd57a00a0ee1adbbe8d9c69925ac4f0815ef6eb8954eae40a0  tests/passive_common.py
++fb53690890e2d006024a15f0d7c2bd895f0fcc072c3fb3326d37295ff3ed6da9  tests/test_camera_models.py
++c240c60a4ce8d72858f91880d023eb66d181528f468496326a782c9e6911eb4e  tests/test_capture_binding.py
++fa5ad8a92f5dbe59fdb72521153c3458e8f95d8bf0d318794dbc5725f494dc80  tests/test_evidence_binding.py
++16b7e71278a53964beff84d168b0dc394363839afcb9f376df45a9876231621c  tests/test_file_sealing.py
++e96dc398f627d25c71e0cf399c46494560efe904ae33cf3986cbdbdd5e11b8db  tests/test_passive_context.py
++155df5afe4cf61f23c416c6252aa9e7b395145a6b920481b171dc1caf0f6f1f9  tests/test_passive_defaults.py
++027ae4eeee2607d99afa50fb3531ebfc7ad42028675c4b034f0ca8f7b5ac9275  tests/test_passive_node_and_request.py
++a332e883e240a186b34888ece14cdb55cb9748904364807024a3b8801037316d  tests/test_passive_owner_readback.py
++09af30e5d2a2c98024f3ec4062731f47920e5a7c6da0dacf63c1d5e2e5259307  tests/test_passive_publication.py
++9a8f51829966d548ecf01ab07c28e30d25ab1c8ba7b28d7d959838d478d81cd0  tests/test_passive_regional_faults.py
++6ed7f1d94893a55ebc899d2c24ecd195747dfae205dd934632360986cde8c755  tests/test_passive_source_sink.py
++4e2ef5634d135eccf532e86e56c1bbd10bd1feef022daf930b6ae8c3bff6c453  tests/test_passive_stage_faults.py
++40b8f4f28bc4e59eb5f2b6845f1ccba69941c4786150853cff4e15892b55b937  tests/test_planes_integrity.py
++2739f94a12c3e4a49c4c4fb9f160ba1fd93c1015a3ccd73eda9f118ba8590e46  tests/test_saved_compat.py
++e2c6c80bba6158650aa7755e0b6015e68aeef7033c3d669d059680ab6952e818  tests/test_session_accounting.py
++91c0afded755ff8a98e1449358474816242201824d4125793fcdb5b6779c59f8  tests/test_transport_and_cli.py
++e621a0031140b4bf544fa46d2efe33a077531b498b8ffe7fb581c3797b6ce768  transport.py
++c6e11c4a4abf5ae99d954f9d99c0479b18d5f799444f5593e8c16a2e471cf15e  vendor/geometry_helpers.py
++88aa0f5b5ea1ca753362bd4f7f11ffff566bccc7c26c5a98902c7ef9508bd8a0  vendor/legacy_capture.py
++ee917a1896caf36afa80fcbe94f0a7c1a59f02028405c8e297ba50c520ebdf71  vendor/upstream_depth.py
++2831eba345c859337fc7d549414217def563f757856a553caadfc516fcb999e8  wire_candidate.py
++b04f100a4db024689b303ae998db05f112f1b5e2f34144429d47594120b82de3  worker_runner.py
+--- passive/sealed/historical/SOURCE_SHA256SUMS.sha256
++++ passive/research_copy/historical/SOURCE_SHA256SUMS.sha256
+@@ -0,0 +1 @@
++dcc3a3c98d17de0e50a6f7cb511f8cd5d99a5ce3dc8a142d64d2e0b8ffc00746  SOURCE_SHA256SUMS
+--- passive/sealed/historical/context.json
++++ passive/research_copy/historical/context.json
+@@ -0,0 +1,109 @@
++{
++  "code_dir": "/home/zhuyupei/alicia_wa_full/tools/experiments/rgbd_passive_wiring_20261027T062204Z",
++  "run_dir": "/media/zhuyupei/SanStand/实验记录/Robot-Controller/maintenance/rgbd_passive_wiring_20261027T062204Z",
++  "archive_path": "/media/zhuyupei/SanStand/实验记录/Robot-Controller/maintenance/ab_input_delivery_20261027T022607Z_0c3cdd/ab_input_audit.tar.gz",
++  "archive_sha256": "3d3bb637987353c487895b90e5dd1195a82c762f379089dbf9d388322f1f68e4",
++  "audit_manifest_sha256": "a1ebe79f37df75f910b668200236cc3699dc96a292fec1aa5134d7799a569709",
++  "created_utc": "2026-10-27T06:22:08.190859+00:00",
++  "storage_policy": "source and adapter code in project; all offline experiment logs/results directly SanStand",
++  "target_condition": {
++    "mode": "unknown",
++    "preset": "high_accuracy"
++  },
++  "budget": {
++    "warmup_suggested": 30,
++    "analysis_suggested": 150,
++    "confirmation": "pending",
++    "used_for_frame_selection": false
++  },
++  "source_provenance": [
++    {
++      "original_path": "/home/zhuyupei/alicia_wa_full/tools/dual_view_rgbd_capture.py",
++      "copied_path": "/home/zhuyupei/alicia_wa_full/tools/experiments/rgbd_passive_wiring_20261027T062204Z/vendor/legacy_capture.py",
++      "role": "reused_python_helpers",
++      "bytes": 35819,
++      "sha256": "88aa0f5b5ea1ca753362bd4f7f11ffff566bccc7c26c5a98902c7ef9508bd8a0",
++      "source_identity": {
++        "dev": 2053,
++        "ino": 919024,
++        "size": 35819,
++        "mtime_ns": 1792810091893685229,
++        "ctime_ns": 1792810091893685229
++      },
++      "baseline_copied_path": "/home/zhuyupei/alicia_wa_full/tools/experiments/rgbd_recorder_prep_20261027T030256Z/vendor/legacy_capture.py"
++    },
++    {
++      "original_path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_diagnostics_tool/upstream_depth.py",
++      "copied_path": "/home/zhuyupei/alicia_wa_full/tools/experiments/rgbd_passive_wiring_20261027T062204Z/vendor/upstream_depth.py",
++      "role": "reused_python_helpers",
++      "bytes": 15372,
++      "sha256": "ee917a1896caf36afa80fcbe94f0a7c1a59f02028405c8e297ba50c520ebdf71",
++      "source_identity": {
++        "dev": 2053,
++        "ino": 678314,
++        "size": 15372,
++        "mtime_ns": 1792733744332511561,
++        "ctime_ns": 1792733744332511561
++      },
++      "baseline_copied_path": "/home/zhuyupei/alicia_wa_full/tools/experiments/rgbd_recorder_prep_20261027T030256Z/vendor/upstream_depth.py"
++    },
++    {
++      "original_path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_diagnostics_tool/analysis.py",
++      "copied_path": "/home/zhuyupei/alicia_wa_full/tools/experiments/rgbd_passive_wiring_20261027T062204Z/vendor/geometry_helpers.py",
++      "role": "validity_bitmap_helpers_only",
++      "bytes": 16787,
++      "sha256": "c6e11c4a4abf5ae99d954f9d99c0479b18d5f799444f5593e8c16a2e471cf15e",
++      "source_identity": {
++        "dev": 2053,
++        "ino": 674825,
++        "size": 16787,
++        "mtime_ns": 1792729056696368505,
++        "ctime_ns": 1792729056696368505
++      },
++      "baseline_copied_path": "/home/zhuyupei/alicia_wa_full/tools/experiments/rgbd_recorder_prep_20261027T030256Z/vendor/geometry_helpers.py"
++    },
++    {
++      "original_path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_diagnostics_tool/staged_capture.py",
++      "copied_path": "/home/zhuyupei/alicia_wa_full/tools/experiments/rgbd_passive_wiring_20261027T062204Z/reference/staged_capture_source.py",
++      "role": "read_only_reference_not_imported",
++      "bytes": 73246,
++      "sha256": "38775a3ea0594a9324b421d571ea8e371e732565779561893a8337f1bd348fb2",
++      "source_identity": {
++        "dev": 2053,
++        "ino": 674827,
++        "size": 73246,
++        "mtime_ns": 1792810091897685229,
++        "ctime_ns": 1792810091897685229
++      },
++      "baseline_copied_path": "/home/zhuyupei/alicia_wa_full/tools/experiments/rgbd_recorder_prep_20261027T030256Z/reference/staged_capture_source.py"
++    },
++    {
++      "original_path": "/home/zhuyupei/alicia_wa_full/交接指令/NEXT_CODEX_zh.txt",
++      "copied_path": "/home/zhuyupei/alicia_wa_full/tools/experiments/rgbd_passive_wiring_20261027T062204Z/reference/NEXT_CODEX_zh.txt",
++      "role": "user_invoked_request",
++      "bytes": 1319,
++      "sha256": "38e1c42e6afc422007b01695c755bd7b3c9bfcbf79f5508274c5e9f568670c0b",
++      "source_identity": {
++        "dev": 2053,
++        "ino": 929278,
++        "size": 1319,
++        "mtime_ns": 1793069025099845000,
++        "ctime_ns": 1793069729625582043
++      },
++      "baseline_copied_path": "/home/zhuyupei/alicia_wa_full/tools/experiments/rgbd_recorder_prep_20261027T030256Z/reference/NEXT_CODEX_zh.txt"
++    }
++  ],
++  "forbidden_actions": {
++    "ROS_started": 0,
++    "devices_started": 0,
++    "new_network_calls": 0,
++    "Stage2_calls": 0,
++    "grasp_evaluator_calls": 0,
++    "old_data_modified": 0,
++    "runtime_locks_changed": 0,
++    "deployments": 0
++  },
++  "baseline_code_dir": "/home/zhuyupei/alicia_wa_full/tools/experiments/rgbd_recorder_prep_20261027T030256Z",
++  "baseline_run_dir": "/media/zhuyupei/SanStand/实验记录/Robot-Controller/maintenance/rgbd_recorder_prep_20261027T030256Z",
++  "task": "production passive recording wiring in shadow candidate only, default disabled; offline acceptance"
++}
+--- passive/sealed/layout.json
++++ passive/research_copy/layout.json
+@@ -0,0 +1,9 @@
++{
++  "schema": "isolated_research_layout_v1",
++  "followup_relative": "../..",
++  "run_relative": "../../runs/passive",
++  "mapping_file": "path_mapping.json",
++  "offline_only": true,
++  "external_access_allowed": false,
++  "version": "passive"
++}
+--- passive/sealed/live_once.py
++++ passive/research_copy/live_once.py
+@@ -42,6 +42,7 @@
+         budget = confirmed_budget(args.plan)
+         if not args.allow_existing_ros_subscription:
+             raise ValueError('future ROS subscription requires explicit authorization; offline task does not grant it')
++        raise ValueError('real ROS entry disabled in isolated offline copy; no subscription or ticket authorization')
+         if args.output is None or args.log_root is None or not 0 < args.timeout_sec <= 600:
+             raise ValueError('new output path, mounted SanStand log-root and finite timeout required')
+         mount = Path('/media/zhuyupei/SanStand')
+--- passive/sealed/offline_guard.py
++++ passive/research_copy/offline_guard.py
+@@ -1,51 +1,78 @@
+-"""Process-local offline test guard: forbid hardware imports/network/old writes."""
++"""Audit all Python file I/O; prohibit external actions and confine writes."""
++import os
+ from pathlib import Path
+-import os
+ import stat
+ import sys
++import threading
++
++_ACTIVE=False
++_STATE=None
+ 
+ 
+-def install(output_root):
+-    root = Path(output_root).resolve()
+-    blocked = []
+-    forbidden = ('rospy', 'roslaunch', 'rosgraph', 'tf2_ros', 'pyrealsense2', 'torch', 'tensorflow', 'onnxruntime')
+-    def write_path(path, dir_fd=None):
+-        if isinstance(path, int):
+-            return  # Already opened stdout/stderr/file descriptors.
+-        p = Path(os.fsdecode(path))
+-        if not p.is_absolute() and isinstance(dir_fd, int) and dir_fd >= 0:
+-            p = Path(os.readlink('/proc/self/fd/' + str(dir_fd))) / p
+-        p = p.absolute()
+-        if p == Path('/dev/null') and stat.S_ISCHR(p.stat().st_mode):
+-            return  # Process-local output sink; never an experiment-data fallback.
+-        try:
+-            p.resolve().relative_to(root)
+-        except ValueError:
+-            blocked.append('write_outside_worker_root:' + str(p))
+-            raise PermissionError('offline worker may write only under its isolated external root: ' + str(p))
+-    def audit(event, args):
+-        if event == 'import' and any(args[0] == n or args[0].startswith(n + '.') for n in forbidden):
+-            blocked.append('forbidden_import:' + args[0])
+-            raise RuntimeError('offline guard refused hardware/model import: ' + args[0])
+-        if event in ('socket.__new__', 'socket.connect', 'socket.bind', 'subprocess.Popen', 'os.system', 'os.exec'):
+-            detail = (':' + repr(args[1])) if event == 'subprocess.Popen' else ''
+-            blocked.append(event + detail)
+-            # OS-style denial lets Python 3.8 platform/uuid treat its optional
+-            # local `uname -p` probe as unavailable. No process is created.
+-            raise PermissionError('offline guard refused external action: ' + event)
+-        if event == 'open':
+-            path, mode, flags = args
+-            if (isinstance(mode, str) and any(c in mode for c in 'wax+')) or flags & (os.O_WRONLY | os.O_RDWR | os.O_CREAT | os.O_TRUNC | os.O_APPEND):
+-                write_path(path)
+-        elif event == 'os.mkdir':
+-            write_path(args[0], args[2] if len(args) > 2 else None)
+-        elif event in ('os.remove', 'os.rmdir'):
+-            write_path(args[0], args[1] if len(args) > 1 else None)
+-        elif event in ('os.chmod', 'os.utime'):
+-            write_path(args[0], args[2] if len(args) > 2 else None)
+-        elif event in ('os.rename', 'os.link', 'os.symlink'):
+-            write_path(args[0], args[2] if len(args) > 2 else None)
+-            write_path(args[1], args[3] if len(args) > 3 else None)
+-    sys.dont_write_bytecode = True
++def is_active():return _ACTIVE
++def audit_state():return _STATE
++
++
++def install(output_root,allowed_child_scripts=()):
++    global _ACTIVE,_STATE
++    if _ACTIVE:raise RuntimeError('one immutable guard per process')
++    root=Path(output_root).resolve()
++    allowed={str(Path(p).resolve()) for p in allowed_child_scripts}
++    state=dict(write_root=str(root),reads={},writes={},mutations={},blocked=[],allowed_children=[],
++        external_access_allowed=False,all_new_persistent_writes_restricted=True)
++    lock=threading.RLock()
++    forbidden=('rospy','roslaunch','rosgraph','tf2_ros','pyrealsense2','torch','tensorflow','onnxruntime')
++    def resolved(value,dir_fd=None,follow_final=True):
++        if isinstance(value,int):
++            try:return os.readlink('/proc/self/fd/'+str(value))
++            except OSError:return 'fd:'+str(value)
++        p=Path(os.fsdecode(value))
++        if not p.is_absolute() and isinstance(dir_fd,int) and dir_fd>=0:
++            p=Path(os.readlink('/proc/self/fd/'+str(dir_fd)))/p
++        p=p.absolute()
++        return str(p.resolve() if follow_final else p.parent.resolve()/p.name)
++    def count(kind,path):
++        with lock:state[kind][path]=state[kind].get(path,0)+1
++    def block(reason):
++        with lock:state['blocked'].append(reason)
++        raise PermissionError('offline guard refused: '+reason)
++    def check_write(value,dir_fd=None,follow_final=True):
++        path=resolved(value,dir_fd,follow_final)
++        if path=='/dev/null':return path  # No persistent file creation; explicit stdio sink.
++        try:Path(path).relative_to(root)
++        except ValueError:block('write_outside_worker_root:'+path)
++        return path
++    def audit(event,args):
++        if event=='import' and any(args[0]==n or args[0].startswith(n+'.') for n in forbidden):
++            block('forbidden_import:'+args[0])
++        if event in ('socket.__new__','socket.connect','socket.bind','os.system','os.exec','os.posix_spawn','pty.spawn'):
++            block(event)
++        if event=='subprocess.Popen':
++            argv=list(args[1]);cwd=Path(args[2] or os.getcwd()).resolve()
++            try:
++                split=argv.index('--');tail=argv[split+1:]
++                valid=(str(args[0])=='/usr/bin/strace' and tail[:3]==[sys.executable,'-I','-B'] and len(tail)==8
++                    and str(Path(tail[3]).resolve()) in allowed and tail[4]=='--test' and tail[6]=='--output')
++                cwd.relative_to(root)
++                check_write(tail[7])
++            except (ValueError,IndexError,TypeError):valid=False
++            if not valid:block('subprocess.Popen:'+repr(argv))
++            with lock:state['allowed_children'].append(dict(argv=argv,cwd=str(cwd)))
++        elif event=='open':
++            value,mode,flags=args
++            writing=(isinstance(mode,str) and any(c in mode for c in 'wax+')) or bool(flags & (os.O_WRONLY|os.O_RDWR|os.O_CREAT|os.O_TRUNC|os.O_APPEND))
++            if writing:count('writes',check_write(value))
++            else:count('reads',resolved(value))
++        elif event=='os.mkdir':count('mutations',check_write(args[0],args[2] if len(args)>2 else None))
++        elif event in ('os.remove','os.rmdir'):
++            count('mutations',check_write(args[0],args[1] if len(args)>1 else None,False))
++        elif event in ('os.rename','os.link'):
++            count('mutations',check_write(args[0],args[2] if len(args)>2 else None,False))
++            count('mutations',check_write(args[1],args[3] if len(args)>3 else None,False))
++        elif event=='os.symlink':count('mutations',check_write(args[1],args[2] if len(args)>2 else None,False))
++        elif event in ('os.chmod','os.utime','os.truncate'):
++            count('mutations',check_write(args[0],args[2] if len(args)>2 and isinstance(args[2],int) else None))
++    sys.dont_write_bytecode=True
+     sys.addaudithook(audit)
+-    return blocked
++    _ACTIVE=True;_STATE=state
++    return state['blocked']
+--- passive/sealed/passive_recording.defaults.json
++++ passive/research_copy/passive_recording.defaults.json
+@@ -1,8 +1,10 @@
+ {
+   "enabled": false,
+-  "adapter_root": "/home/zhuyupei/alicia_wa_full/tools/experiments/rgbd_passive_wiring_20261027T062204Z",
++  "adapter_root": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/passive",
+   "source_kind": "live_observer",
+-  "control_directory": "/home/zhuyupei/alicia_wa_full/picture/rgbd_recorder_control",
+-  "output_root": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions",
+-  "note": "Candidate only. Not deployed or loaded into running nodes. Enabling requires a separately authorized candidate deployment; a capture request never enables or configures a device."
++  "control_directory": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/runs/passive/disabled_control",
++  "output_root": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/runs/passive/disabled_output",
++  "note": "real configuration remains disabled; only explicit synthetic_fixture under offline guard may use enabled branch; no deployment or device ticket",
++  "simulation_only": false,
++  "external_access_allowed": false
+ }
+--- passive/sealed/passive_runtime.py
++++ passive/research_copy/passive_runtime.py
+@@ -33,6 +33,9 @@
+ class PassiveRuntime:
+     def __init__(self, config, camera_config=None, ros=None, sink_factory=PassiveSink):
+         if config.get('enabled') is not True:raise ValueError('explicit enabled flag required')
++        from research_paths import require_simulation,checked_output
++        require_simulation(config)
++        checked_output(config['control_directory']);checked_output(config['output_root'])
+         self.config,self.camera_config,self.ros=copy.deepcopy(config),copy.deepcopy(camera_config or {}),ros
+         self.factory=sink_factory
+         self.control=Path(config['control_directory'])
+@@ -93,6 +96,7 @@
+         return record
+ 
+     def start(self,owner,request):
++        if self.kind!='synthetic_fixture':raise ValueError('only explicit synthetic_fixture enabled branch is allowed in offline copy')
+         if self.active or (self.finalizer and self.finalizer.is_alive()):raise ValueError('recording already active/draining')
+         if request.get('confirmation')!='confirmed' or request.get('fixed_view_only') is not True:
+             raise ValueError('explicit confirmed fixed-view request required; no automatic 30+150')
+--- passive/sealed/passive_sink.py
++++ passive/research_copy/passive_sink.py
+@@ -13,7 +13,8 @@
+ 
+ class PassiveSink:
+     def __init__(self, output, source_kind, capacity=128):
+-        self.root = Path(output)
++        from research_paths import checked_output
++        self.root = checked_output(output)
+         self.root.mkdir()
+         (self.root/'source_tape').mkdir()
+         self.frames = RecordingSession(self.root/'observations', source_kind)
+@@ -113,6 +114,8 @@
+             writer_stopped=True,stop_reasons=self.stop_reasons,
+             all_observer_events_accounted=self.counts['observer_received']==self.counts['observer_enqueued']+self.counts['observer_dropped'],
+             complete=self.counts['observer_dropped']==self.counts['writer_event_errors']==self.counts['frame_validation_rejected']==0,
++            context_readiness=dict(status='unknown',reason='TF chain, full-window coverage, clocks and message freshness not validated by file/counter acceptance'),
++            capture_accepted_scope='software recording budget/integrity only; not TF/feedback/physical-task acceptance',
+             initial_filter_state='unknown',precise_filter_replay=False,physical_accuracy_verified=False,
+             frame_seal=frame_verification)
+         result['confirmed_request']=phase_counts.get('confirmed_request')
+--- passive/sealed/path_mapping.json
++++ passive/research_copy/path_mapping.json
+@@ -0,0 +1,45 @@
++{
++  "schema": "research_source_mapping_v1",
++  "entries": [
++    {
++      "id": "collector_legacy",
++      "historical_copied_path": "/home/zhuyupei/alicia_wa_full/tools/experiments/rgbd_passive_wiring_20261027T062204Z/vendor/legacy_capture.py",
++      "relative_copy": "vendor/legacy_capture.py",
++      "sha256": "88aa0f5b5ea1ca753362bd4f7f11ffff566bccc7c26c5a98902c7ef9508bd8a0",
++      "original_path": "/home/zhuyupei/alicia_wa_full/tools/dual_view_rgbd_capture.py",
++      "role": "reused_python_helpers"
++    },
++    {
++      "id": "upstream_depth",
++      "historical_copied_path": "/home/zhuyupei/alicia_wa_full/tools/experiments/rgbd_passive_wiring_20261027T062204Z/vendor/upstream_depth.py",
++      "relative_copy": "vendor/upstream_depth.py",
++      "sha256": "ee917a1896caf36afa80fcbe94f0a7c1a59f02028405c8e297ba50c520ebdf71",
++      "original_path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_diagnostics_tool/upstream_depth.py",
++      "role": "reused_python_helpers"
++    },
++    {
++      "id": "geometry_bitmap",
++      "historical_copied_path": "/home/zhuyupei/alicia_wa_full/tools/experiments/rgbd_passive_wiring_20261027T062204Z/vendor/geometry_helpers.py",
++      "relative_copy": "vendor/geometry_helpers.py",
++      "sha256": "c6e11c4a4abf5ae99d954f9d99c0479b18d5f799444f5593e8c16a2e471cf15e",
++      "original_path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_diagnostics_tool/analysis.py",
++      "role": "validity_bitmap_helpers_only"
++    },
++    {
++      "id": "historical_staged_reference",
++      "historical_copied_path": "/home/zhuyupei/alicia_wa_full/tools/experiments/rgbd_passive_wiring_20261027T062204Z/reference/staged_capture_source.py",
++      "relative_copy": "reference/staged_capture_source.py",
++      "sha256": "38775a3ea0594a9324b421d571ea8e371e732565779561893a8337f1bd348fb2",
++      "original_path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_diagnostics_tool/staged_capture.py",
++      "role": "read_only_reference_not_imported"
++    },
++    {
++      "id": "historical_handoff_reference",
++      "historical_copied_path": "/home/zhuyupei/alicia_wa_full/tools/experiments/rgbd_passive_wiring_20261027T062204Z/reference/NEXT_CODEX_zh.txt",
++      "relative_copy": "reference/NEXT_CODEX_zh.txt",
++      "sha256": "38e1c42e6afc422007b01695c755bd7b3c9bfcbf79f5508274c5e9f568670c0b",
++      "original_path": "/home/zhuyupei/alicia_wa_full/交接指令/NEXT_CODEX_zh.txt",
++      "role": "user_invoked_request"
++    }
++  ]
++}
+--- passive/sealed/recorder.py
++++ passive/research_copy/recorder.py
+@@ -9,9 +9,9 @@
+ from frames import ContractError, PLANES, SOURCE_KINDS, digest, prepare, unknown
+ from frozen_helpers import legacy, upstream
+ 
+-SANSTAND = Path('/media/zhuyupei/SanStand')
+-OFFLINE_ROOT = SANSTAND / '实验记录/Robot-Controller/maintenance'
+-LIVE_ROOT = Path('/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions')
++from research_paths import checked_output,run_root
++OFFLINE_ROOT = run_root()
++LIVE_ROOT = None  # Real device recording is unavailable in this offline copy.
+ 
+ 
+ def beneath(path, parent):
+@@ -31,12 +31,12 @@
+                  confirmed_budget=None, start_worker=True, before_frame_write=None):
+         if source_kind not in SOURCE_KINDS or type(capacity) is not int or not 1 <= capacity <= 16:
+             raise ContractError('source kind or bounded queue capacity invalid')
+-        self.root = Path(output).absolute()
+-        allowed = LIVE_ROOT if source_kind == 'live_observer' else OFFLINE_ROOT
++        if source_kind == 'live_observer':
++            raise ContractError('real device recording is disabled in the isolated offline copy')
++        self.root = checked_output(output)
++        allowed = OFFLINE_ROOT
+         if not beneath(self.root, allowed) or any(p.is_symlink() for p in [self.root] + list(self.root.parents)):
+             raise ContractError('output must be a new directory under the explicit storage root, without symlinks')
+-        if source_kind != 'live_observer' and not os.path.ismount(SANSTAND):
+-            raise RecordingError('SanStand unavailable; no system disk fallback')
+         if not self.root.parent.is_dir():
+             raise ContractError('explicit output parent must already exist')
+         self.root.mkdir()  # Exclusive. Never reuse/overwrite a prior session.
+@@ -80,7 +80,7 @@
+             self.worker_started = True
+ 
+     def guard(self):
+-        if (self.kind != 'live_observer' and not os.path.ismount(SANSTAND)) or self.root.stat().st_dev != self.device:
++        if checked_output(self.root) != self.root or self.root.stat().st_dev != self.device:
+             raise RecordingError('output filesystem unavailable or changed; no fallback')
+ 
+     def event(self, kind, **values):
+--- passive/sealed/request_fixed_view_once.py
++++ passive/research_copy/request_fixed_view_once.py
+@@ -54,6 +54,7 @@
+         plan=load_plan(args.plan)
+         if not args.allow_recording_request:raise ValueError('explicit later recording authorization required')
+         if args.control_directory is None or args.session_name is None:raise ValueError('explicit existing control directory and new scene name required')
++        raise ValueError('real camera recording tickets disabled in isolated offline copy')
+         control=args.control_directory
+         status=json.loads((control/'status.json').read_text())
+         request=build_request(plan,status,args.session_name)
+--- passive/sealed/research_paths.py
++++ passive/research_copy/research_paths.py
+@@ -0,0 +1,91 @@
++"""Explicit research-copy identity and output contract; no legacy fallback."""
++import hashlib
++import json
++from pathlib import Path
++
++HERE=Path(__file__).resolve().parent
++FOLLOWUP_BOUNDARY=Path('/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z')
++
++
++class MappingError(ValueError):pass
++class IntegrityError(MappingError):pass
++
++
++def no_alias(path):
++    path=Path(path).absolute()
++    if any(p.is_symlink() for p in (path,)+tuple(path.parents)):
++        raise MappingError('symbolic-link path is not an explicit independent copy')
++    return path.resolve()
++
++
++def _beneath(path,parent):
++    try:path.relative_to(parent);return True
++    except ValueError:return False
++
++
++def layout(code_root=None):
++    code=no_alias(HERE if code_root is None else code_root)
++    row=json.loads((code/'layout.json').read_text())
++    if row.get('schema')!='isolated_research_layout_v1' or row.get('offline_only') is not True or row.get('external_access_allowed') is not False:
++        raise MappingError('explicit offline layout required')
++    followup=no_alias(code/row['followup_relative'])
++    run=no_alias(code/row['run_relative'])
++    if followup!=no_alias(FOLLOWUP_BOUNDARY):raise MappingError('followup boundary differs from this explicitly authorized copy')
++    if row.get('version') not in ('prep','passive') or run!=followup/'runs'/row['version']:
++        raise MappingError('run root differs from this explicit variant mapping')
++    if not _beneath(code,followup) or not _beneath(run,followup) or run==followup or run==code or _beneath(run,code):
++        raise MappingError('code/run root escapes explicit followup')
++    return code,followup,run,row
++
++
++def followup_root():return layout()[1]
++def run_root():return layout()[2]
++
++
++def load_context():
++    code,followup,run,_=layout()
++    value=json.loads((code/'context.json').read_text())
++    value['code_dir']=str(code);value['run_dir']=str(run)
++    return value
++
++
++def checked_output(value,code_root=None):
++    code,followup,run,_=layout(code_root)
++    p=Path(value)
++    if not p.is_absolute():p=run/p
++    p=no_alias(p)
++    if not _beneath(p,run) or p==run:raise MappingError('output outside explicitly mapped run root')
++    return p
++
++
++def frozen_source(identity,code_root=None):
++    code,_,_,cfg=layout(code_root)
++    mapping=cfg['mapping_file']
++    if Path(mapping).is_absolute() or '..' in Path(mapping).parts:raise MappingError('mapping path is not local')
++    data=json.loads((code/mapping).read_text())
++    if data.get('schema')!='research_source_mapping_v1':raise MappingError('mapping schema differs')
++    entries=data['entries']
++    if len({e['id'] for e in entries})!=len(entries) or len({e['historical_copied_path'] for e in entries})!=len(entries):
++        raise MappingError('ambiguous mapping identities')
++    rows=[e for e in entries if e['id']==identity]
++    if len(rows)!=1:raise MappingError('missing or ambiguous identity: '+identity)
++    row=rows[0]
++    context=json.loads((code/'context.json').read_text())
++    original=[r for r in context['source_provenance'] if r['copied_path']==row['historical_copied_path']]
++    if len(original)!=1:raise MappingError('missing or ambiguous historical full-path provenance')
++    if original[0]['sha256']!=row['sha256']:raise IntegrityError('mapping SHA differs from retained source SHA')
++    relative=Path(row['relative_copy'])
++    if relative.is_absolute() or '..' in relative.parts:raise MappingError('mapped source escapes copy')
++    target=no_alias(code/relative)
++    if not _beneath(target,code):raise MappingError('mapped source outside copy')
++    if not target.is_file():raise MappingError('explicit mapped source missing: '+str(target))
++    actual=hashlib.sha256(target.read_bytes()).hexdigest()
++    if actual!=row['sha256']:raise IntegrityError('frozen source SHA mismatch: '+identity)
++    return target
++
++
++def require_simulation(config):
++    if config.get('source_kind')!='synthetic_fixture' or config.get('simulation_only') is not True or config.get('external_access_allowed') is not False:
++        raise MappingError('enabled branch requires explicit synthetic_fixture simulation_only; external access forbidden')
++    import offline_guard
++    if not offline_guard.is_active():raise MappingError('enabled simulation requires active offline external-access guard')
+--- passive/sealed/run_offline_suite.py
++++ passive/research_copy/run_offline_suite.py
+@@ -1,107 +1,12 @@
+-"""Run the complete adapter-only suite with isolated external worker outputs."""
+-import argparse
+-import ast
+-import concurrent.futures
+-import datetime
+-import hashlib
+-import json
+-import os
++"""Post-relocation research suite entry, independent of cwd."""
++import runpy
++import sys
+ from pathlib import Path
+-import subprocess
+-import sys
+-import time
+-
+-HERE = Path(__file__).resolve().parent
+-CONTEXT = json.loads((HERE/'context.json').read_text())
+-RUN = Path(CONTEXT['run_dir'])
+-
+-
+-def resource_budget():
+-    memory = {k: int(v.split()[0]) for k, v in (line.split(':', 1)
+-        for line in Path('/proc/meminfo').read_text().splitlines()) if k in ('MemTotal', 'MemAvailable')}
+-    cpus = len(os.sched_getaffinity(0))
+-    quota, period = -1, 100000
+-    q, p = Path('/sys/fs/cgroup/cpu/cpu.cfs_quota_us'), Path('/sys/fs/cgroup/cpu/cpu.cfs_period_us')
+-    if q.is_file() and p.is_file(): quota, period = int(q.read_text()), int(p.read_text())
+-    if quota > 0: cpus = min(cpus, max(1, int(quota/period)))
+-    load = os.getloadavg()
+-    pressure = Path('/proc/pressure/io')
+-    io_pressure = pressure.read_text() if pressure.is_file() else None
+-    relevant = []
+-    for d in Path('/proc').iterdir():
+-        if not d.name.isdecimal(): continue
+-        try:
+-            argv = [x.decode('utf-8','replace') for x in (d/'cmdline').read_bytes().split(b'\0') if x]
+-            if any(Path(x).name in ('camera_node.py','alicia_d_driver_node','main_gui.py','roslaunch','rosmaster') for x in argv[:4]):
+-                relevant.append({'pid': int(d.name), 'argv': argv[:6]})
+-        except OSError: pass
+-    jobs = min(8, max(1, cpus-4))
+-    reason = 'Reserve four available CPUs for existing control/camera/UI; offline processes nice10, BLAS/OMP threads1.'
+-    if memory['MemAvailable'] < 3*1024**2 or load[0] > cpus*.85:
+-        jobs = min(jobs, 2); reason += ' Reduced due to measured memory/load pressure.'
+-    return dict(available_cpus=cpus, affinity_cpus=len(os.sched_getaffinity(0)),
+-        quota_us=quota, period_us=period, memory_kib=memory, load_average=load,
+-        io_pressure=io_pressure, passive_online_processes=relevant, selected_workers=jobs,
+-        reason=reason, sample_kind='preflight baseline, not task utilization or feedback-latency measurement')
+-
+-
+-def main():
+-    parser = argparse.ArgumentParser(); parser.add_argument('--name', default='full_r1')
+-    args = parser.parse_args()
+-    if not os.path.ismount('/media/zhuyupei/SanStand'): raise SystemExit('SanStand absent; no fallback')
+-    target = RUN/'workers'/args.name; target.mkdir()
+-    logs = target/'launch_logs'; logs.mkdir()
+-    budget = resource_budget()
+-    tests = sorted((HERE/'tests').glob('test_*.py'))
+-    expected = []
+-    for p in tests:
+-        tree = ast.parse(p.read_text())
+-        for cls in tree.body:
+-            if isinstance(cls, ast.ClassDef):
+-                expected += [p.stem+'.'+cls.name+'.'+n.name for n in cls.body
+-                             if isinstance(n, ast.FunctionDef) and n.name.startswith('test_')]
+-    before = {str(p.relative_to(HERE)): hashlib.sha256(p.read_bytes()).hexdigest() for p in HERE.rglob('*.py')}
+-    (target/'preflight.json').write_text(json.dumps(budget, ensure_ascii=False, indent=2)+'\n')
+-    (target/'expected_cases.json').write_text(json.dumps(expected, indent=2)+'\n')
+-    jobs = min(budget['selected_workers'], len(tests))
+-    start = time.monotonic(); rows = []
+-    def one(p):
+-        output = target/p.stem
+-        argv = ['nice','-n','10',sys.executable,'-I','-B',str(HERE/'worker_runner.py'),
+-                '--test',p.name,'--output',str(output)]
+-        env = dict(os.environ, OPENBLAS_NUM_THREADS='1', OMP_NUM_THREADS='1', PYTHONDONTWRITEBYTECODE='1')
+-        t0 = time.monotonic()
+-        with (logs/(p.stem+'.stdout.log')).open('xb') as out, (logs/(p.stem+'.stderr.log')).open('xb') as err:
+-            process = subprocess.run(argv, cwd=str(HERE), env=env, stdin=subprocess.DEVNULL, stdout=out, stderr=err)
+-        return dict(test_file=p.name, argv=argv, output=str(output), returncode=process.returncode,
+-                    wall_elapsed_sec=time.monotonic()-t0)
+-    with concurrent.futures.ThreadPoolExecutor(max_workers=jobs) as pool:
+-        futures = [pool.submit(one, p) for p in tests]
+-        for future in concurrent.futures.as_completed(futures): rows.append(future.result())
+-    actual = []; failures = []
+-    for r in rows:
+-        p = Path(r['output'])/'result.json'
+-        if p.is_file():
+-            data = json.loads(p.read_text()); actual.extend(data['case_ids'])
+-            if not data['passed'] or data['skipped'] or data['prohibited_modules_loaded']: failures.append(r['test_file'])
+-        else: failures.append(r['test_file'])
+-        if r['returncode'] != 0 and r['test_file'] not in failures: failures.append(r['test_file'])
+-    after = {str(p.relative_to(HERE)): hashlib.sha256(p.read_bytes()).hexdigest() for p in HERE.rglob('*.py')}
+-    result = dict(status='passed' if not failures and set(actual)==set(expected) and len(actual)==len(expected)==len(set(actual)) and before==after else 'failed',
+-        actual_workers=jobs, test_files=len(tests), expected_cases=len(expected), executed_cases=len(actual),
+-        missing_cases=sorted(set(expected)-set(actual)), unexpected_cases=sorted(set(actual)-set(expected)),
+-        duplicate_case_count=len(actual)-len(set(actual)), failed_test_files=failures,
+-        code_sha256=before, source_code_unchanged_during_run=before==after,
+-        worker_runs=sorted(rows,key=lambda r:r['test_file']), measured_wall_sec=time.monotonic()-start,
+-        complete_adapter_suite=True, complete_repository_suite=False, hardware_validation=False,
+-        network_calls=0, Stage2_calls=0, grasp_evaluator_calls=0,
+-        finished_utc=datetime.datetime.now(datetime.timezone.utc).isoformat())
+-    (target/'result.json').write_text(json.dumps(result, ensure_ascii=False, indent=2)+'\n')
+-    with (RUN/'logs/commands.jsonl').open('a',encoding='utf-8') as f:
+-        f.write(json.dumps({'argv':[sys.executable,'-I','-B',str(Path(__file__).resolve()),'--name',args.name],
+-            'cwd':os.getcwd(),'result':str(target/'result.json'),'worker_commands':rows}, ensure_ascii=False)+'\n')
+-    print(json.dumps({k:result[k] for k in ('status','actual_workers','test_files','expected_cases','executed_cases','missing_cases','duplicate_case_count','failed_test_files','measured_wall_sec')},ensure_ascii=False))
+-    return 0 if result['status']=='passed' else 1
+-
+-
+-if __name__=='__main__': raise SystemExit(main())
++sys.excepthook=sys.__excepthook__
++HERE=Path(__file__).resolve().parent
++sys.path.insert(0,str(HERE))
++from research_paths import layout
++code,followup,run,cfg=layout()
++sys.argv=[str(followup/'tools/run_regression.py'),'--variant',cfg['version']]+sys.argv[1:]
++sys.path.insert(0,str(followup/'tools'))
++runpy.run_path(str(followup/'tools/run_regression.py'),run_name='__main__')
+--- passive/sealed/tests/passive_common.py
++++ passive/research_copy/tests/passive_common.py
+@@ -124,7 +124,7 @@
+ class PassiveCase(Case):
+     def runtime_owner(self,sink_factory=MemorySink,observed=True,regional_mode=False):
+         e=fixture();profile=copy.deepcopy(e['upstream_metadata']['profile'])
+-        rt=PassiveRuntime(dict(enabled=True,control_directory=str(self.root/'control'),output_root=str(self.root),source_kind='synthetic_fixture'),
++        rt=PassiveRuntime(dict(enabled=True,control_directory=str(self.root/'control'),output_root=str(self.root),source_kind='synthetic_fixture',simulation_only=True,external_access_allowed=False),
+             dict(async_publication_enabled=True,runtime_profile={'geometry_activation_stamp_ns':'123456'}),sink_factory=sink_factory)
+         cls=owner_module.ObservedRealSenseManager if observed else base_module.RealSenseManager
+         kwargs=dict(width=4,height=3,fps=15,mode_depth_preset_cfg=dict(stationary_temporal_enabled=True,regional_stationary_enabled=regional_mode))
+--- passive/sealed/tests/test_passive_context.py
++++ passive/research_copy/tests/test_passive_context.py
+@@ -46,5 +46,5 @@
+ 
+     def test_missing_required_live_context_is_unknown_not_synthesized(self):
+         rt,m,_=self.runtime_owner();rt.kind='live_observer'
+-        with self.assertRaisesRegex(ValueError,'context unknown'):self.start(rt,m)
++        with self.assertRaisesRegex(ValueError,'synthetic_fixture'):self.start(rt,m)
+         self.assertEqual(m.mode_depth_preset.advanced.calls,0);self.assertIsNone(rt.sink)
+--- passive/sealed/tests/test_relocation_enabled.py
++++ passive/research_copy/tests/test_relocation_enabled.py
+@@ -0,0 +1,45 @@
++"""Enabled branch is explicitly SIMULATED and externally guarded."""
++import importlib
++import json
++from pathlib import Path
++
++from passive_common import PassiveCase,Message,HERE
++from passive_runtime import PassiveRuntime
++from passive_sink import PassiveSink
++from research_paths import MappingError
++
++
++class EnabledBoundary(PassiveCase):
++    def config(self):
++        return dict(enabled=True,adapter_root=str(HERE),source_kind='synthetic_fixture',simulation_only=True,
++            external_access_allowed=False,control_directory=str(self.root/'control'),output_root=str(self.root/'output'))
++
++    def test_real_default_remains_disabled_and_has_only_new_output_paths(self):
++        cfg=json.loads((HERE/'passive_recording.defaults.json').read_text())
++        self.assertIs(cfg['enabled'],False)
++        self.assertEqual(cfg['source_kind'],'live_observer')
++        for key in ('control_directory','output_root'):Path(cfg[key]).relative_to(HERE.parents[1]/'runs/passive')
++
++    def test_flipping_real_default_flag_does_not_authorize_real_branch(self):
++        cfg=json.loads((HERE/'passive_recording.defaults.json').read_text());cfg['enabled']=True
++        bootstrap=importlib.import_module('alicia_flexible_grasp.vision.passive_bootstrap')
++        with self.assertRaisesRegex(MappingError,'synthetic_fixture'):bootstrap.create_runtime(cfg,{},None)
++
++    def test_enabled_mock_bootstrap_constructs_no_device_or_writer(self):
++        bootstrap=importlib.import_module('alicia_flexible_grasp.vision.passive_bootstrap')
++        runtime=bootstrap.create_runtime(self.config(),{},None)
++        self.assertIsInstance(runtime,PassiveRuntime);self.assertFalse(runtime.active);self.assertIsNone(runtime.sink)
++        self.assertFalse((self.root/'control').exists());self.assertFalse((self.root/'output').exists())
++
++    def test_wrong_adapter_root_is_not_import_fallback(self):
++        cfg=self.config();cfg['adapter_root']=str(self.root)
++        bootstrap=importlib.import_module('alicia_flexible_grasp.vision.passive_bootstrap')
++        with self.assertRaisesRegex(ValueError,'adapter_root'):bootstrap.create_runtime(cfg,{},None)
++
++    def test_software_capture_acceptance_does_not_verify_context_readiness(self):
++        rt,owner,_=self.runtime_owner(sink_factory=PassiveSink);self.start(rt,owner)
++        for kind in ('sdk_command','accepted_feedback','tf','tf_static'):rt.context(kind,Message(kind=kind))
++        self.complete_read(rt,owner);result=self.finish(rt,owner)
++        self.assertTrue(result['capture_accepted'])
++        self.assertEqual(result['context_readiness']['status'],'unknown')
++        self.assertIn('not TF',result['capture_accepted_scope'])
+--- passive/sealed/tests/test_relocation_paths.py
++++ passive/research_copy/tests/test_relocation_paths.py
+@@ -0,0 +1,116 @@
++"""Post-relocation identity/output regressions; no external service calls."""
++import copy
++import importlib
++import json
++import os
++from pathlib import Path
++import shutil
++import socket
++import subprocess
++import sys
++
++from common import Case
++import frozen_helpers
++import research_paths as paths
++
++HERE=Path(paths.__file__).resolve().parent
++
++
++class RelocationPaths(Case):
++    def copy_case(self):
++        code=self.root/'independent_copy';code.mkdir()
++        for name in ('context.json','layout.json','path_mapping.json'):shutil.copy2(str(HERE/name),str(code/name))
++        (code/'vendor').mkdir()
++        for name in ('legacy_capture.py','upstream_depth.py','geometry_helpers.py'):shutil.copy2(str(HERE/'vendor'/name),str(code/'vendor'/name))
++        layout=json.loads((code/'layout.json').read_text())
++        layout.update(followup_relative=os.path.relpath(paths.followup_root(),code),run_relative=os.path.relpath(paths.run_root(),code))
++        (code/'layout.json').write_text(json.dumps(layout))
++        return code
++
++    def edit_mapping(self,code,change):
++        p=code/'path_mapping.json';data=json.loads(p.read_text());change(data);p.write_text(json.dumps(data))
++
++    def test_all_three_vendor_sources_resolve_exact_current_copy(self):
++        for identity,module in [('collector_legacy',frozen_helpers.legacy),('upstream_depth',frozen_helpers.upstream),('geometry_bitmap',frozen_helpers.geometry)]:
++            actual=paths.frozen_source(identity)
++            self.assertEqual(Path(module.__file__).resolve(),actual)
++            actual.relative_to(HERE/'vendor')
++
++    def test_different_cwd_does_not_change_source_or_run_identity(self):
++        expected=paths.frozen_source('collector_legacy');previous=Path.cwd()
++        try:
++            os.chdir(self.root)
++            self.assertEqual(paths.frozen_source('collector_legacy'),expected)
++            self.assertEqual(paths.load_context()['code_dir'],str(HERE))
++        finally:os.chdir(previous)
++
++    def test_explicit_independent_root_never_falls_back_to_other_copy(self):
++        code=self.copy_case();actual=paths.frozen_source('collector_legacy',code)
++        self.assertEqual(actual,code/'vendor/legacy_capture.py')
++        self.assertNotEqual(actual,Path(frozen_helpers.legacy.__file__).resolve())
++
++    def test_wrong_vendor_sha_rejected(self):
++        code=self.copy_case();p=code/'vendor/legacy_capture.py';p.write_bytes(p.read_bytes()+b'\n# corrupted synthetic fixture\n')
++        with self.assertRaises(paths.IntegrityError):paths.frozen_source('collector_legacy',code)
++
++    def test_mapping_sha_cannot_replace_retained_source_sha(self):
++        code=self.copy_case();self.edit_mapping(code,lambda d:d['entries'][0].update(sha256='0'*64))
++        with self.assertRaises(paths.IntegrityError):paths.frozen_source('collector_legacy',code)
++
++    def test_missing_mapping_rejected_without_basename_guess(self):
++        code=self.copy_case();self.edit_mapping(code,lambda d:d.update(entries=[e for e in d['entries'] if e['id']!='collector_legacy']))
++        with self.assertRaises(paths.MappingError):paths.frozen_source('collector_legacy',code)
++
++    def test_ambiguous_mapping_id_rejected(self):
++        code=self.copy_case();self.edit_mapping(code,lambda d:d['entries'].append(copy.deepcopy(d['entries'][0])))
++        with self.assertRaisesRegex(paths.MappingError,'ambiguous'):paths.frozen_source('collector_legacy',code)
++
++    def test_ambiguous_historical_full_path_rejected(self):
++        code=self.copy_case();p=code/'context.json';data=json.loads(p.read_text());data['source_provenance'].append(copy.deepcopy(data['source_provenance'][0]));p.write_text(json.dumps(data))
++        with self.assertRaisesRegex(paths.MappingError,'ambiguous'):paths.frozen_source('collector_legacy',code)
++
++    def test_missing_vendor_never_loads_another_existing_copy(self):
++        code=self.copy_case();(code/'vendor/legacy_capture.py').unlink()
++        with self.assertRaisesRegex(paths.MappingError,'missing'):paths.frozen_source('collector_legacy',code)
++
++    def test_mapping_parent_escape_rejected(self):
++        code=self.copy_case();self.edit_mapping(code,lambda d:d['entries'][0].update(relative_copy='../legacy_capture.py'))
++        with self.assertRaises(paths.MappingError):paths.frozen_source('collector_legacy',code)
++
++    def test_mapping_symlink_alias_rejected(self):
++        code=self.copy_case();p=code/'vendor/legacy_capture.py';p.unlink();p.symlink_to(HERE/'vendor/legacy_capture.py')
++        with self.assertRaisesRegex(paths.MappingError,'symbolic'):paths.frozen_source('collector_legacy',code)
++
++    def test_layout_cannot_widen_followup_boundary(self):
++        code=self.copy_case();p=code/'layout.json';data=json.loads(p.read_text());data['followup_relative']='/';p.write_text(json.dumps(data))
++        with self.assertRaisesRegex(paths.MappingError,'boundary'):paths.layout(code)
++
++    def test_absolute_output_outside_followup_rejected(self):
++        with self.assertRaises(paths.MappingError):paths.checked_output('/tmp/RELOCATION_MUST_NOT_CREATE')
++        self.assertFalse(Path('/tmp/RELOCATION_MUST_NOT_CREATE').exists())
++
++    def test_relative_output_parent_escape_rejected(self):
++        with self.assertRaises(paths.MappingError):paths.checked_output('../escape')
++
++    def test_source_tree_output_rejected(self):
++        with self.assertRaises(paths.MappingError):paths.checked_output(HERE/'out')
++
++    def test_run_root_cannot_point_at_another_variant(self):
++        code=self.copy_case();p=code/'layout.json';data=json.loads(p.read_text());data['run_relative']=str(paths.followup_root()/'runs/unregistered');p.write_text(json.dumps(data))
++        with self.assertRaisesRegex(paths.MappingError,'variant'):paths.layout(code)
++
++    def test_old_archive_write_rejected_before_creation(self):
++        historical=paths.followup_root().parents[1]/'sources/rgbd_recorder_prep_20261027T030256Z/FORBIDDEN_READINESS_CACHE_PROBE'
++        with self.assertRaises(PermissionError):historical.write_text('must not be written')
++        self.assertFalse(historical.exists())
++
++    def test_no_bytecode_or_test_cache_writes_enabled(self):
++        self.assertTrue(sys.dont_write_bytecode)
++        for name in ('TMPDIR','XDG_CACHE_HOME','MPLCONFIGDIR','NUMBA_CACHE_DIR','PYTHONPYCACHEPREFIX'):
++            Path(os.environ[name]).relative_to(Path(os.environ['RGBD_WORKER_ROOT']))
++
++    def test_socket_external_access_blocked_before_creation(self):
++        with self.assertRaises(PermissionError):socket.socket()
++
++    def test_unapproved_subprocess_blocked_before_exec(self):
++        with self.assertRaises(PermissionError):subprocess.run(['/usr/bin/true'])
+--- passive/sealed/wire_candidate.py
++++ passive/research_copy/wire_candidate.py
+@@ -18,6 +18,7 @@
+ 
+ 
+ def main():
++    raise RuntimeError('historical entrypoint disabled; use guarded post-relocation regression only')
+     baseline=HERE/'production_baseline'
+     p=VISION/'realsense_manager.py';s=(baseline/p).read_text()
+     s=replace(s,'        encoder_active = active\n','        encoder_active = active\n'
+--- passive/sealed/worker_runner.py
++++ passive/research_copy/worker_runner.py
+@@ -1,56 +1,73 @@
+-"""One isolated test file per worker, with a persisted exact unittest case list."""
++"""Guarded post-relocation unittest worker; output and caches stay local."""
+ import argparse
+ import datetime
++import hashlib
+ import json
+ import os
+ from pathlib import Path
+ import resource
+ import sys
+ import time
+-import unittest
+ 
+-HERE = Path(__file__).resolve().parent
+-sys.path[:0] = [str(HERE), str(HERE/'tests')]
+-sys.dont_write_bytecode = True
++HERE=Path(__file__).resolve().parent
++sys.path[:0]=[str(HERE),str(HERE/'tests')]
++sys.dont_write_bytecode=True
++sys.excepthook=sys.__excepthook__  # Do not invoke Ubuntu apport or other external exception hooks.
+ 
+ 
+ def main():
+-    parser = argparse.ArgumentParser()
+-    parser.add_argument('--test', required=True)
+-    parser.add_argument('--output', type=Path, required=True)
+-    args = parser.parse_args()
+-    root = args.output.resolve()
+-    if not os.path.ismount('/media/zhuyupei/SanStand'):
+-        raise SystemExit('SanStand unavailable, no fallback')
+-    root.mkdir(exist_ok=False)
+-    os.environ.update(RGBD_WORKER_ROOT=str(root), TMPDIR=str(root), OPENBLAS_NUM_THREADS='1', OMP_NUM_THREADS='1')
+-    from offline_guard import install
+-    blocked = install(root)
+-    before = time.monotonic(); cpu = time.process_time()
+-    loader = unittest.TestLoader()
+-    suite = loader.discover(str(HERE/'tests'), pattern=args.test, top_level_dir=str(HERE/'tests'))
+-    ids = []
++    p=argparse.ArgumentParser();p.add_argument('--test',required=True);p.add_argument('--output',required=True)
++    args=p.parse_args()
++    from research_paths import checked_output,layout,run_root
++    permitted=run_root();candidate=Path(args.output)
++    if not candidate.is_absolute():candidate=permitted/candidate
++    candidate=candidate.resolve()
++    try:candidate.relative_to(permitted);guard_root=candidate
++    except ValueError:guard_root=permitted
++    from offline_guard import install,audit_state
++    blocked=install(guard_root)
++    root=checked_output(args.output)
++    if Path(args.test).name!=args.test or not args.test.startswith('test_') or not args.test.endswith('.py'):
++        raise ValueError('single explicit test filename required')
++    root.mkdir()
++    for name in ('tmp','cache','mplconfig','home_cache'):(root/name).mkdir()
++    os.environ.update(RGBD_WORKER_ROOT=str(root),TMPDIR=str(root/'tmp'),TMP=str(root/'tmp'),TEMP=str(root/'tmp'),
++        XDG_CACHE_HOME=str(root/'cache'),MPLCONFIGDIR=str(root/'mplconfig'),NUMBA_CACHE_DIR=str(root/'cache/numba'),
++        PYTHONPYCACHEPREFIX=str(root/'cache/pycache'),PYTHONDONTWRITEBYTECODE='1',OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1',DISPLAY='')
++    import tempfile
++    import unittest
++    tempfile.tempdir=str(root/'tmp')
++    started=time.monotonic();cpu=time.process_time()
++    suite=unittest.TestLoader().discover(str(HERE/'tests'),pattern=args.test,top_level_dir=str(HERE/'tests'))
++    ids=[]
+     def collect(item):
+-        if isinstance(item, unittest.TestSuite):
+-            for sub in item: collect(sub)
+-        else: ids.append(item.id())
++        if isinstance(item,unittest.TestSuite):
++            for x in item:collect(x)
++        else:ids.append(item.id())
+     collect(suite)
+-    with (root/'unittest.log').open('x', encoding='utf-8') as log:
+-        result = unittest.TextTestRunner(stream=log, verbosity=2).run(suite)
+-    status = dict(test_file=args.test, case_ids=ids, tests_run=result.testsRun,
+-        failures=[(t.id(), s) for t, s in result.failures], errors=[(t.id(), s) for t, s in result.errors],
+-        skipped=[(t.id(), s) for t, s in result.skipped], passed=result.wasSuccessful(),
+-        process_cpu_sec=time.process_time()-cpu, wall_elapsed_sec=time.monotonic()-before,
++    with (root/'unittest.log').open('x',encoding='utf-8') as f:result=unittest.TextTestRunner(stream=f,verbosity=2).run(suite)
++    modules={name:str(Path(module.__file__).resolve()) for name,module in list(sys.modules.items())
++        if getattr(module,'__file__',None) and (name in ('research_paths','frozen_helpers','frames','recorder','passive_runtime','offline_guard')
++        or name.startswith('alicia_flexible_grasp.vision.'))}
++    forbidden=[n for n in sys.modules if n.split('.')[0] in ('rospy','roslaunch','pyrealsense2','torch','tensorflow','onnxruntime')]
++    status=dict(test_file=args.test,case_ids=ids,tests_run=result.testsRun,passed=result.wasSuccessful() and not forbidden,
++        failures=[(t.id(),s) for t,s in result.failures],errors=[(t.id(),s) for t,s in result.errors],skipped=[(t.id(),s) for t,s in result.skipped],
++        cwd=os.getcwd(),code_root=str(HERE),output_root=str(root),module_origins=modules,
++        process_cpu_sec=time.process_time()-cpu,wall_elapsed_sec=time.monotonic()-started,
+         maximum_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
+-        process_status_memory={k: v.strip() for k, v in (line.split(':', 1) for line in Path('/proc/self/status').read_text().splitlines() if ':' in line)
+-                               if k in ('VmHWM', 'VmRSS')},
+-        guard_blocked_actions=blocked, prohibited_modules_loaded=[n for n in sys.modules if n.split('.')[0] in ('rospy','roslaunch','pyrealsense2','torch','tensorflow')],
+-        physical_accuracy_verified=False, actual_capture_performed=False, complete_repo_regression=False,
++        guard_blocked_actions=blocked,prohibited_modules_loaded=forbidden,
++        bytecode_disabled=sys.dont_write_bytecode,cache_environment={k:os.environ[k] for k in ('TMPDIR','XDG_CACHE_HOME','MPLCONFIGDIR','NUMBA_CACHE_DIR','PYTHONPYCACHEPREFIX')},
++        code_sha256={str(x.relative_to(HERE)):hashlib.sha256(x.read_bytes()).hexdigest() for x in HERE.rglob('*.py')},
++        source_kind='synthetic_fixture_or_legacy_saved_offline',actual_capture_performed=False,physical_accuracy_verified=False,
+         finished_utc=datetime.datetime.now(datetime.timezone.utc).isoformat())
+-    (root/'result.json').write_text(json.dumps(status, ensure_ascii=False, indent=2)+'\n')
+-    print(json.dumps({k: status[k] for k in ('test_file','tests_run','passed','wall_elapsed_sec','process_cpu_sec')},ensure_ascii=False))
+-    return 0 if result.wasSuccessful() and result.testsRun > 0 and not status['prohibited_modules_loaded'] else 1
++    (root/'result.json').write_text(json.dumps(status,ensure_ascii=False,indent=2)+'\n')
++    (root/'actual_python_io.json').write_text(json.dumps(audit_state(),ensure_ascii=False,indent=2)+'\n')
++    print(json.dumps({k:status[k] for k in ('test_file','tests_run','passed','wall_elapsed_sec')},ensure_ascii=False))
++    return 0 if status['passed'] and status['tests_run']>0 else 1
+ 
+ 
+-if __name__ == '__main__':
+-    raise SystemExit(main())
++if __name__=='__main__':
++    try:code=main()
++    except (ValueError,OSError) as exc:
++        print('NOT_RUN_OFFLINE_BOUNDARY: '+str(exc),file=sys.stderr);code=78
++    raise SystemExit(code)

@@ -1,0 +1,17 @@
+{
+  "status": "REFERENCE_GEOMETRY_SEQUENCE_PASS",
+  "source_sha256": "00b5668d081d51312229c7e9213335aa89ac4907482dfadd5e62a7bc14af50f2",
+  "reference_sha256": "28e22b1211a2a7c6c7a00cd6371aedccba7c86cdff931624f63d8fdbfcc2eccf",
+  "reference_selection": {
+    "path": "plans/approach/preregistered_excursion.json",
+    "sha256": "4db6365e20364070ffe8c6399b6a39f844acb60325891f7ce909e53fd7bd1a56"
+  },
+  "outside_evidence_first": 6966,
+  "outside_evidence_end_exclusive": 7166,
+  "reentry_anchor_first": 13682,
+  "continue_approach_step": 14082,
+  "min_outside_exposures": 4,
+  "min_post_anchor_m3_updates": 2,
+  "use_ground_truth_in_runtime": false,
+  "force_quality_state": false
+}

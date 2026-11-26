@@ -1,0 +1,93 @@
+{
+  "scene": {
+    "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-FIXTURE-02_20261119T095348Z_f41a80/configs/scene.json",
+    "sha256": "71ba37dce03b4dc57d86ef98e5728574159c7225a005e98a7ec3efabecd7636d"
+  },
+  "support_contact": {
+    "path": "results/worktop_contact_zero_step.json",
+    "sha256": "a9489d9a812a1f41fd11a6958e867da2cea6439c0d90bd765561f391f180e6b7"
+  },
+  "raw_values": {
+    "worktop": {
+      "id": "carton_work_support",
+      "type": "box",
+      "size": [
+        0.32,
+        0.26,
+        0.04
+      ],
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        -0.07,
+        0.0,
+        1.0,
+        0.0,
+        -0.32,
+        0.0,
+        0.0,
+        1.0,
+        -0.02,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "mount": {
+      "id": "observed_support",
+      "type": "box",
+      "size": [
+        0.1550000011920929,
+        0.1550000011920929,
+        0.04
+      ],
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        -0.02,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "carton_footprint_world_m": [
+      [
+        -0.0714485124199691,
+        -0.37942151143687486
+      ],
+      [
+        -0.1253802153644798,
+        -0.3225186871000719
+      ],
+      [
+        -0.1440405675800309,
+        -0.3402047085631251
+      ],
+      [
+        -0.09010886463552019,
+        -0.39710753289992806
+      ]
+    ]
+  },
+  "products": {
+    "FIXTURE-02_scene.png": "5b0cada0224306a448704fe55249f7cfdb3aa11899ea83860ec94b883d999d75",
+    "FIXTURE-02_scene.pdf": "316b5ab3445fee56c7bef5330e292b6650b8c24e35ca00751259e30c0517f036"
+  },
+  "script": {
+    "path": "source/plot_fixture_scene.py",
+    "sha256": "f5c3de25c134a9e21e56ec2f78657e3626ce1983ac2f45bdb6c5955fc7829662"
+  },
+  "scope": "static XY geometry source; no dynamic trial or rendering"
+}

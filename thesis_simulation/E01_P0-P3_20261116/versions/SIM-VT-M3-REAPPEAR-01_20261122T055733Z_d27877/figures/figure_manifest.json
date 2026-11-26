@@ -1,0 +1,131 @@
+{
+  "figure_count": 6,
+  "scope": "Simulation-derived · online-in-loop MuJoCo · same carton instance · new independent initialization · full out-of-frame and reappearance",
+  "figures": [
+    {
+      "figure": "F00_independent_camera_condition",
+      "artifacts": [
+        {
+          "path": "thesis_png/F00_independent_camera_condition.png",
+          "sha256": "4bef1d7dc2f09db7c300982ea297af3074be691fd8832bead0e9f8200c38bb87"
+        },
+        {
+          "path": "thesis_pdf/F00_independent_camera_condition.pdf",
+          "sha256": "074df0a13d06d4ca17a2278a85e9f43584ec7d6a36c556ebdfa7b4a855dc9ec7"
+        },
+        {
+          "path": "numerical_sources/F00_independent_camera_condition.json",
+          "sha256": "8cb0422686ac1778c74ec9209988e7f7cadfb5a3afa07b672fd2a59237bb8517"
+        }
+      ]
+    },
+    {
+      "figure": "F06_actual_rgbd_sequence",
+      "artifacts": [
+        {
+          "path": "thesis_png/F06_actual_rgbd_sequence.png",
+          "sha256": "6b2fae94b677ea0ee1f6c2619320770ac5e83fd79904ad1142953c806fc1d9ad"
+        },
+        {
+          "path": "thesis_pdf/F06_actual_rgbd_sequence.pdf",
+          "sha256": "f856d94dafa19669c3e40b0a1d1bf2550a6680cefcb4781da0bc9fad863128c7"
+        },
+        {
+          "path": "numerical_sources/F06_actual_rgbd_sequence.json",
+          "sha256": "909a89b507c8e8679838e9570f1c991516a69ce98ea917b751936ec3b18c4481"
+        }
+      ]
+    },
+    {
+      "figure": "F07_reentry_anchor_masks",
+      "artifacts": [
+        {
+          "path": "thesis_png/F07_reentry_anchor_masks.png",
+          "sha256": "d20eb06b4a1bd0d8bd374e6ef07b7a37758f762bd6a0a60fea3f6962745a1fef"
+        },
+        {
+          "path": "thesis_pdf/F07_reentry_anchor_masks.pdf",
+          "sha256": "6b30294958116ac163e95b12f1b4175a97ca13fa9969afbea3eabab37d33cc5f"
+        },
+        {
+          "path": "numerical_sources/F07_reentry_anchor_masks.json",
+          "sha256": "921707b3349f46d108e2e0dd87eaa08257c136f6ad5f8478ef24a9aaab075cc3"
+        }
+      ]
+    },
+    {
+      "figure": "F08_full_out_quality_and_anchor_age",
+      "artifacts": [
+        {
+          "path": "thesis_png/F08_full_out_quality_and_anchor_age.png",
+          "sha256": "8981d8abc186cd53e65ddabd57c69aee11fc1d32241acf75e53d2080e5c8e8b1"
+        },
+        {
+          "path": "thesis_pdf/F08_full_out_quality_and_anchor_age.pdf",
+          "sha256": "e2f319ca31c79d0ddaa63088ad3499108d269eb579597dd211783d29ffed8ad3"
+        },
+        {
+          "path": "numerical_sources/F08_full_out_quality_and_anchor_age.json",
+          "sha256": "8b8b6befc653893e0bdcc611413a4362bc52e4d072949b5c3ddfeb66f6042489"
+        }
+      ]
+    },
+    {
+      "figure": "F09_reentry_quality_timeline",
+      "artifacts": [
+        {
+          "path": "thesis_png/F09_reentry_quality_timeline.png",
+          "sha256": "4dfd6cd0d4cf863a212182dac44e07b8710f1c117bbb3e3eae3bcf779a159068"
+        },
+        {
+          "path": "thesis_pdf/F09_reentry_quality_timeline.pdf",
+          "sha256": "97c64042e39c92d28066be435c700dcb2e4c1f9d997bb016a1d1f2ad9710f01b"
+        },
+        {
+          "path": "numerical_sources/F09_reentry_quality_timeline.json",
+          "sha256": "3362c361061ce6a5a1a5d821c262179a522d4365113e5fba7a88a2c61b505825"
+        }
+      ]
+    },
+    {
+      "figure": "F04_actual_tactile_and_stop",
+      "artifacts": [
+        {
+          "path": "thesis_png/F04_actual_tactile_and_stop.png",
+          "sha256": "aeb70b46d429a62f9fc30e79a4039ecd2156416d6c8526d300179249736e4342"
+        },
+        {
+          "path": "thesis_pdf/F04_actual_tactile_and_stop.pdf",
+          "sha256": "b7ff656786c5c6db47e204dc571f23b9d5a19acce292afd1e5855b250be508e5"
+        },
+        {
+          "path": "numerical_sources/F04_actual_tactile_and_stop.json",
+          "sha256": "50144e55796401a2f5a702205136198737f4f813ff92f2c840562268366599c2"
+        }
+      ]
+    }
+  ],
+  "source_code": {
+    "path": "source/plot_reappearance.py",
+    "sha256": "1970ebad57d240e3c074ed41596021b1c5fa53ac228740f9b48672f518d6a191"
+  },
+  "source_receipts": [
+    {
+      "path": "results/reappearance/stages_by_exposure.csv",
+      "sha256": "77ecd0e458e5e21aff052b32c973bcd1ff2aad409ca62d464b7a7ed6f36524bc"
+    },
+    {
+      "path": "results/reappearance/summary.json",
+      "sha256": "73d32d37aff39bfa267aea625a6584a6d83df0533327cbeb885a731a8629fd76"
+    },
+    {
+      "path": "audit/online_trial_prediction_seal.json",
+      "sha256": "cf833f0a8974c29d59ccd70e55783a8526f23ae63f1cf95d46ac21831cfe7a54"
+    },
+    {
+      "path": "supervision/visibility_summary.json",
+      "sha256": "8e393264d21084acb04c2ddaee1a98d5960416decf56e0d6da0229d266b9158e"
+    }
+  ],
+  "no_new_integrations_or_inference": true
+}

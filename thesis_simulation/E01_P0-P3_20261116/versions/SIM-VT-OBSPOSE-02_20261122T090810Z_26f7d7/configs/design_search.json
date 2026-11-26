@@ -1,0 +1,28 @@
+{
+  "task": "SIM-VT-OBSPOSE-02",
+  "prior": "SIM-VT-OBSPOSE-01_20261122T082246Z_bcd240",
+  "model_source": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877/models/frozen_scene/model.xml",
+  "settled_source": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-01_20261122T082246Z_bcd240/audit/init/independent_camera_settled/observed_start.json",
+  "geometry_only": true,
+  "physical_steps": 0,
+  "render": 0,
+  "detector": 0,
+  "reference_distance_m": 0.13364902385070265,
+  "near_range_halfwidth_m": 0.003,
+  "original_A_diagnostic": [
+    0.2,
+    0.24
+  ],
+  "design_A_interior": [
+    0.215,
+    0.225
+  ],
+  "A_target": 0.22,
+  "nominal_B_min_fov": 0.9,
+  "strict_match": "exact read-only OBSPOSE-01 geometric_match_protocol.json; signed lateral shift, target-to-camera and optical center ray are separately reported",
+  "A_approach": "stable-frame componentwise center/angle perturbations from prior independent settling steady window with fixed fingers; same geometry function. Enumerate nonsingular actual joint states based on f1391 six-arm-angle offsets on J1 and J3 from [0,+.025,-.025,+.05,-.05,+.075,-.075] rad and solve J5 (or J6) for exactly 22.0%; retain all finite, near-range, bottom only, no non-support MuJoCo contacts; check actual stable target range if available. Record coordinates and all candidates. Rank in-window by smallest angular displacement from historical f1391 and candidate ID with nonidentical q. A is frozen before the bound and before searching B. Original FCL checks follow.",
+  "strict_B": "optimize on original bounded six-joint FK (SLSQP), maximize exact visible projection fraction under full original pair constraints and near-working-distance to f1391. 12 deterministic feasible/unfeasible seeds plus A; hard floor 1e-7 safety on angular/scalar constraints for optimizer only. Store path eligibility separately. Use per-mode reference geometric proposals and preserve best feasible finite endpoint; it is not a proof of global maximum.",
+  "B_operational": "allow changes in working distance/axis/ray/scale and quantify each; require near-complete bottom-crop recovery >=90%, no unexpected contacts, arm/jaw limits, same lighting/camera/carton; compare pure sensor-plane translation, constant-range matched camera rotation, pure camera pitch about stationary optical center, and normalized multivariable compromise; preserve whole candidate table and send actual joint poses for native checks.",
+  "identity": "original 3.2.3 MJCF, independently settled initial; no old physics state restored as a new trial; no static image as data",
+  "presearch_status": "registered before A selection or new B calculation"
+}

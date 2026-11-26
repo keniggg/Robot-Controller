@@ -1,0 +1,28 @@
+--- a/src/alicia_grasp_modes/src/alicia_grasp_modes/station_compute_wait_producer.py
++++ b/src/alicia_grasp_modes/src/alicia_grasp_modes/station_compute_wait_producer.py
+@@ -312,6 +312,12 @@
+             station_q_rad=np.asarray(marker['arrival_q']).tolist())
+ 
+     def _station_compute_scope(self, registration, camera=None, *, permit_retired=False):
++        # Phase/state retirement uses the same reentrant lock. Keep the
++        # checked owner and its dependent binding in one atomic read.
++        with self.input_lock:
++            return self._station_compute_scope_locked(registration, camera, permit_retired=permit_retired)
++
++    def _station_compute_scope_locked(self, registration, camera=None, *, permit_retired=False):
+         """Recheck positive station facts separately from every frame-age gate."""
+         reference, marker = registration['reference'], registration['marker']
+         support_gap = registration.get('support_gap')
+@@ -499,6 +505,12 @@
+                 source_ns=ns, entry_ns=rospy.Time.now().to_nsec())
+ 
+     def _station_compute_reference_lifetime(self, reference, marker, source_ns, now_ns):
++        # Phase/state retirement uses the same reentrant lock. Keep the
++        # checked owner and its dependent binding in one atomic read.
++        with self.input_lock:
++            return self._station_compute_reference_lifetime_locked(reference, marker, source_ns, now_ns)
++
++    def _station_compute_reference_lifetime_locked(self, reference, marker, source_ns, now_ns):
+         frame = getattr(self, '_station_compute_frame', None)
+         if frame is None:
+             return False

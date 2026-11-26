@@ -1,0 +1,135 @@
+{
+  "rows": [
+    {
+      "case": "A",
+      "readback": {
+        "bounds": "true",
+        "q8_readback": [
+          "-1.8584686534014894",
+          "-0.62634312474906206",
+          "1.0243224275606284",
+          "0.0036621672660581972",
+          "-1.0106260403567551",
+          "0.91079262621685064",
+          "-0.025000000000000001",
+          "0.025000000000000001"
+        ],
+        "collision": "false",
+        "contacts": "",
+        "world": "0.0068046774983154638",
+        "self": "0.195427676679645",
+        "world_a": "Link8",
+        "world_b": "diagnostic_target",
+        "link8_carton": "0.0068046774983154638"
+      }
+    },
+    {
+      "case": "B",
+      "readback": {
+        "bounds": "true",
+        "q8_readback": [
+          "-1.8583854964620425",
+          "-0.63930182061119389",
+          "1.0151760423579066",
+          "0.0040063503041653584",
+          "-1.0093663145291414",
+          "0.90804809534232567",
+          "-0.025000000000000001",
+          "0.025000000000000001"
+        ],
+        "collision": "true",
+        "contacts": [
+          {
+            "a": "Link8",
+            "b": "diagnostic_target",
+            "depth": "4.0181739696144858e-06"
+          }
+        ]
+      }
+    },
+    {
+      "case": "C",
+      "readback": {
+        "bounds": "true",
+        "q8_readback": [
+          "-1.8584686534014894",
+          "-0.62634312474906206",
+          "1.0243224275606284",
+          "0.0036621672660581972",
+          "-1.0106260403567551",
+          "0.91079262621685064",
+          "-0.024999713360423146",
+          "0.025000279224329382"
+        ],
+        "collision": "false",
+        "contacts": "",
+        "world": "0.0068046788254239494",
+        "self": "0.195427676679645",
+        "world_a": "Link8",
+        "world_b": "diagnostic_target",
+        "link8_carton": "0.0068046788254239494"
+      }
+    },
+    {
+      "case": "D",
+      "readback": {
+        "bounds": "true",
+        "q8_readback": [
+          "-1.8583854964620425",
+          "-0.63930182061119389",
+          "1.0151760423579066",
+          "0.0040063503041653584",
+          "-1.0093663145291414",
+          "0.90804809534232567",
+          "-0.024999713360423146",
+          "0.025000279224329382"
+        ],
+        "collision": "true",
+        "contacts": [
+          {
+            "a": "Link8",
+            "b": "diagnostic_target",
+            "depth": "4.0213748295232082e-06"
+          }
+        ]
+      }
+    }
+  ],
+  "original_contact": [
+    {
+      "body1": "diagnostic_target",
+      "body2": "Link8",
+      "geom1": 21,
+      "geom2": 20,
+      "distance_m": -3.6204200042216916e-06,
+      "position_m": [
+        -0.12743232989044126,
+        -0.35632906568835165,
+        0.012131290461712555
+      ],
+      "normal_contact_frame": [
+        9.582995751619893e-13,
+        0.0,
+        1.0
+      ],
+      "force_torque_contact_frame": [
+        0.0074154067844918355,
+        0.002131579691346569,
+        -0.0016366298285607885,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "normal_force_n": 0.0074154067844918355,
+      "target_support": false,
+      "target_finger": true,
+      "efc_address": 1
+    }
+  ],
+  "physical_step": 22835,
+  "source": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03-TRACK-DIAG-01_20261122T103208Z_b1f984/candidate_trajectories/stop_source.json",
+    "sha256": "2a1199ee3b4c3473f93bf9cb87826952c997936f53d2b28057f0913579ad5da2"
+  },
+  "diagnostic_scope": "original FCL scene and ACM, archived object pose and both fingers, diagnostic only, no planning permission"
+}

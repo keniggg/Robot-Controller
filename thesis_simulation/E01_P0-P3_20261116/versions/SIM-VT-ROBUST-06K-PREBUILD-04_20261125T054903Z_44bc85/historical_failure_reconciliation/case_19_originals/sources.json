@@ -1,0 +1,77 @@
+{
+  "parent": "SIM-VT-ROBUST-06K-PREBUILD-03_20261125T052512Z_20c997",
+  "files": [
+    {
+      "source": "persistent_ledger/raw/evidence01/case_19/receipt.json",
+      "copy": "case_19_originals/evidence01/receipt.json",
+      "bytes": 650,
+      "sha256": "a3770ab55e040a009b1ef4e80f7e79fe93823a1c79ff2c2008ac2ed34c62615d"
+    },
+    {
+      "source": "persistent_ledger/raw/evidence01/case_19/local/4600b474e5fc5b3f301f3bf6f4707d659f24744129b32c6759842a31a4352260/fault.json",
+      "copy": "case_19_originals/evidence01/fault.json",
+      "bytes": 136,
+      "sha256": "e56ff1d97e1f8f782274a49d6c71d94c7d3224830121f50c4931232163d3b217"
+    },
+    {
+      "source": "persistent_ledger/raw/evidence01/case_19/local/4600b474e5fc5b3f301f3bf6f4707d659f24744129b32c6759842a31a4352260/0001.intent.json",
+      "copy": "case_19_originals/evidence01/0001.intent.json",
+      "bytes": 312,
+      "sha256": "ff23b980069e9526c371515b1b939e789e8355fb48958b76ca81286901591d4c"
+    },
+    {
+      "source": "persistent_ledger/raw/evidence01/case_19/local/4600b474e5fc5b3f301f3bf6f4707d659f24744129b32c6759842a31a4352260/0001.committed.json",
+      "copy": "case_19_originals/evidence01/0001.committed.json",
+      "bytes": 971,
+      "sha256": "eb3bf4058136834aa95292fffdc2ebebcbfcf6c33aee2b9ac42709c3d0d6f65b"
+    },
+    {
+      "source": "persistent_ledger/raw/evidence02/case_19/receipt.json",
+      "copy": "case_19_originals/evidence02/receipt.json",
+      "bytes": 641,
+      "sha256": "d5c6f0c0d5d43e5c7e05c2ae7192985934d60e2bb872e8d00a4f152560a532e2"
+    },
+    {
+      "source": "persistent_ledger/raw/evidence02/case_19/local/4600b474e5fc5b3f301f3bf6f4707d659f24744129b32c6759842a31a4352260/fault.json",
+      "copy": "case_19_originals/evidence02/fault.json",
+      "bytes": 136,
+      "sha256": "e56ff1d97e1f8f782274a49d6c71d94c7d3224830121f50c4931232163d3b217"
+    },
+    {
+      "source": "persistent_ledger/raw/evidence02/case_19/local/4600b474e5fc5b3f301f3bf6f4707d659f24744129b32c6759842a31a4352260/0001.intent.json",
+      "copy": "case_19_originals/evidence02/0001.intent.json",
+      "bytes": 312,
+      "sha256": "ff23b980069e9526c371515b1b939e789e8355fb48958b76ca81286901591d4c"
+    },
+    {
+      "source": "persistent_ledger/raw/evidence02/case_19/local/4600b474e5fc5b3f301f3bf6f4707d659f24744129b32c6759842a31a4352260/0001.committed.json",
+      "copy": "case_19_originals/evidence02/0001.committed.json",
+      "bytes": 971,
+      "sha256": "b74cf42ac3c03701d5cb645f8de9d779f90a343977d88620aca5153c0e293e72"
+    },
+    {
+      "source": "persistent_ledger/raw/sealed/case_19/receipt.json",
+      "copy": "case_19_originals/sealed/receipt.json",
+      "bytes": 633,
+      "sha256": "695c8e1bd761b24c509f9bc3c03823d06e73a88fbaca2e3092438b214286dd59"
+    },
+    {
+      "source": "persistent_ledger/raw/sealed/case_19/local/4600b474e5fc5b3f301f3bf6f4707d659f24744129b32c6759842a31a4352260/fault.json",
+      "copy": "case_19_originals/sealed/fault.json",
+      "bytes": 136,
+      "sha256": "e56ff1d97e1f8f782274a49d6c71d94c7d3224830121f50c4931232163d3b217"
+    },
+    {
+      "source": "persistent_ledger/raw/sealed/case_19/local/4600b474e5fc5b3f301f3bf6f4707d659f24744129b32c6759842a31a4352260/0001.intent.json",
+      "copy": "case_19_originals/sealed/0001.intent.json",
+      "bytes": 312,
+      "sha256": "ff23b980069e9526c371515b1b939e789e8355fb48958b76ca81286901591d4c"
+    },
+    {
+      "source": "persistent_ledger/raw/sealed/case_19/local/4600b474e5fc5b3f301f3bf6f4707d659f24744129b32c6759842a31a4352260/0001.committed.json",
+      "copy": "case_19_originals/sealed/0001.committed.json",
+      "bytes": 971,
+      "sha256": "980dfc2f3c343a8499e2e1509bab7fb4e14db43a503608f6417b99559f5531e0"
+    }
+  ]
+}

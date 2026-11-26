@@ -1,0 +1,285 @@
+{
+  "cases": [
+    {
+      "id": 0,
+      "name": "normal",
+      "expected": {
+        "status": "CLOSED",
+        "reason_contains": "",
+        "fixture_entries": 1,
+        "fixture_returns": 1
+      },
+      "observed": {
+        "case": "normal",
+        "status": "CLOSED",
+        "reason": "",
+        "child_exit": 0,
+        "stderr": "",
+        "attempts": 1,
+        "admitted_fixture_entries": 1,
+        "normal_fixture_returns": 1,
+        "witness_step_reserved": true,
+        "no_retry_marker": true,
+        "ledger_intact": true,
+        "formal_grants": 0,
+        "actual_mj_step": 0,
+        "second_reservation_result": "DENIED_EEXIST"
+      },
+      "pass": true,
+      "scope": "native no-plant substitute, independent local witness fixture"
+    },
+    {
+      "id": 5,
+      "name": "counter_missing",
+      "expected": {
+        "status": "BLOCKED",
+        "reason_contains": "COUNTER_MISSING_OR_DIFFERENT",
+        "fixture_entries": 0,
+        "fixture_returns": 0
+      },
+      "observed": {
+        "case": "counter_missing",
+        "status": "BLOCKED",
+        "reason": "COUNTER_MISSING_OR_DIFFERENT",
+        "child_exit": null,
+        "stderr": "",
+        "attempts": 0,
+        "admitted_fixture_entries": 0,
+        "normal_fixture_returns": 0,
+        "witness_step_reserved": false,
+        "no_retry_marker": false,
+        "ledger_intact": true,
+        "formal_grants": 0,
+        "actual_mj_step": 0
+      },
+      "pass": true,
+      "scope": "native no-plant substitute, independent local witness fixture"
+    },
+    {
+      "id": 6,
+      "name": "counter_symbol_substitution",
+      "expected": {
+        "status": "BLOCKED",
+        "reason_contains": "COUNTER_SYMBOL_BINDING",
+        "fixture_entries": 0,
+        "fixture_returns": 0
+      },
+      "observed": {
+        "case": "counter_symbol_substitution",
+        "status": "BLOCKED",
+        "reason": "COUNTER_SYMBOL_BINDING",
+        "child_exit": null,
+        "stderr": "",
+        "attempts": 0,
+        "admitted_fixture_entries": 0,
+        "normal_fixture_returns": 0,
+        "witness_step_reserved": false,
+        "no_retry_marker": false,
+        "ledger_intact": true,
+        "formal_grants": 0,
+        "actual_mj_step": 0
+      },
+      "pass": true,
+      "scope": "native no-plant substitute, independent local witness fixture"
+    },
+    {
+      "id": 7,
+      "name": "second_entry",
+      "expected": {
+        "status": "BLOCKED",
+        "reason_contains": "SECOND_OR_UNBUDGETED_STEP",
+        "fixture_entries": 1,
+        "fixture_returns": 1
+      },
+      "observed": {
+        "case": "second_entry",
+        "status": "BLOCKED",
+        "reason": "SECOND_OR_UNBUDGETED_STEP",
+        "child_exit": 77,
+        "stderr": "",
+        "attempts": 2,
+        "admitted_fixture_entries": 1,
+        "normal_fixture_returns": 1,
+        "witness_step_reserved": true,
+        "no_retry_marker": true,
+        "ledger_intact": true,
+        "formal_grants": 0,
+        "actual_mj_step": 0,
+        "second_reservation_result": "DENIED_EEXIST"
+      },
+      "pass": true,
+      "scope": "native no-plant substitute, independent local witness fixture"
+    },
+    {
+      "id": 8,
+      "name": "unknown_data",
+      "expected": {
+        "status": "BLOCKED",
+        "reason_contains": "UNKNOWN_OR_MAIN_DATA",
+        "fixture_entries": 0,
+        "fixture_returns": 0
+      },
+      "observed": {
+        "case": "unknown_data",
+        "status": "BLOCKED",
+        "reason": "UNKNOWN_OR_MAIN_DATA",
+        "child_exit": 77,
+        "stderr": "",
+        "attempts": 1,
+        "admitted_fixture_entries": 0,
+        "normal_fixture_returns": 0,
+        "witness_step_reserved": false,
+        "no_retry_marker": true,
+        "ledger_intact": true,
+        "formal_grants": 0,
+        "actual_mj_step": 0,
+        "second_reservation_result": "DENIED_EEXIST"
+      },
+      "pass": true,
+      "scope": "native no-plant substitute, independent local witness fixture"
+    },
+    {
+      "id": 9,
+      "name": "crash",
+      "expected": {
+        "status": "OUTCOME_UNKNOWN",
+        "reason_contains": "CHILD_CRASH_AFTER_RESERVATION",
+        "fixture_entries": 1,
+        "fixture_returns": 0
+      },
+      "observed": {
+        "case": "crash",
+        "status": "OUTCOME_UNKNOWN",
+        "reason": "CHILD_CRASH_AFTER_RESERVATION",
+        "child_exit": 79,
+        "stderr": "",
+        "attempts": 1,
+        "admitted_fixture_entries": 1,
+        "normal_fixture_returns": 0,
+        "witness_step_reserved": true,
+        "no_retry_marker": true,
+        "ledger_intact": true,
+        "formal_grants": 0,
+        "actual_mj_step": 0,
+        "second_reservation_result": "DENIED_EEXIST"
+      },
+      "pass": true,
+      "scope": "native no-plant substitute, independent local witness fixture"
+    },
+    {
+      "id": 10,
+      "name": "missing_log",
+      "expected": {
+        "status": "OUTCOME_UNKNOWN",
+        "reason_contains": "LOG_MISSING_OR_REPLACED",
+        "fixture_entries": 0,
+        "fixture_returns": 0
+      },
+      "observed": {
+        "case": "missing_log",
+        "status": "OUTCOME_UNKNOWN",
+        "reason": "LOG_MISSING_OR_REPLACED",
+        "child_exit": 77,
+        "stderr": "",
+        "attempts": 0,
+        "admitted_fixture_entries": 0,
+        "normal_fixture_returns": 0,
+        "witness_step_reserved": false,
+        "no_retry_marker": true,
+        "ledger_intact": false,
+        "formal_grants": 0,
+        "actual_mj_step": 0,
+        "second_reservation_result": "DENIED_EEXIST"
+      },
+      "pass": true,
+      "scope": "native no-plant substitute, independent local witness fixture"
+    },
+    {
+      "id": 11,
+      "name": "ledger_failure",
+      "expected": {
+        "status": "OUTCOME_UNKNOWN",
+        "reason_contains": "Is a directory",
+        "fixture_entries": 0,
+        "fixture_returns": 0
+      },
+      "observed": {
+        "case": "ledger_failure",
+        "status": "OUTCOME_UNKNOWN",
+        "reason": "[Errno 21] Is a directory: '/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29/counter_link/qualification_02/ledger_failure/guest/events.jsonl'",
+        "child_exit": 77,
+        "stderr": "",
+        "attempts": 1,
+        "admitted_fixture_entries": 0,
+        "normal_fixture_returns": 0,
+        "witness_step_reserved": true,
+        "no_retry_marker": true,
+        "ledger_intact": false,
+        "formal_grants": 0,
+        "actual_mj_step": 0,
+        "second_reservation_result": "DENIED_EEXIST"
+      },
+      "pass": true,
+      "scope": "native no-plant substitute, independent local witness fixture"
+    },
+    {
+      "id": 12,
+      "name": "rollback",
+      "expected": {
+        "status": "OUTCOME_UNKNOWN",
+        "reason_contains": "WITNESS_ROLLBACK_OR_LOG_LOSS",
+        "fixture_entries": 1,
+        "fixture_returns": 0
+      },
+      "observed": {
+        "case": "rollback",
+        "status": "OUTCOME_UNKNOWN",
+        "reason": "WITNESS_ROLLBACK_OR_LOG_LOSS",
+        "child_exit": 77,
+        "stderr": "",
+        "attempts": 1,
+        "admitted_fixture_entries": 1,
+        "normal_fixture_returns": 0,
+        "witness_step_reserved": true,
+        "no_retry_marker": true,
+        "ledger_intact": false,
+        "formal_grants": 0,
+        "actual_mj_step": 0,
+        "second_reservation_result": "DENIED_EEXIST"
+      },
+      "pass": true,
+      "scope": "native no-plant substitute, independent local witness fixture"
+    },
+    {
+      "id": 19,
+      "name": "parent_lost",
+      "expected": {
+        "status": "OUTCOME_UNKNOWN",
+        "reason_contains": "PARENT_CHANNEL_LOST",
+        "fixture_entries": 1,
+        "fixture_returns": 0
+      },
+      "observed": {
+        "case": "parent_lost",
+        "status": "OUTCOME_UNKNOWN",
+        "reason": "PARENT_CHANNEL_LOST",
+        "child_exit": 77,
+        "stderr": "",
+        "attempts": 1,
+        "admitted_fixture_entries": 1,
+        "normal_fixture_returns": 0,
+        "witness_step_reserved": true,
+        "no_retry_marker": true,
+        "ledger_intact": true,
+        "formal_grants": 0,
+        "actual_mj_step": 0,
+        "second_reservation_result": "DENIED_EEXIST"
+      },
+      "pass": true,
+      "scope": "native no-plant substitute, independent local witness fixture"
+    }
+  ],
+  "passed": 10,
+  "total": 10,
+  "actual_mj_step": 0
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "candidate_id": "candidate_01",
+    "status": "SELECTED"
+  },
+  {
+    "candidate_id": "candidate_02",
+    "status": "NOT_CHECKED_NATIVE_AFTER_FIRST_PASS"
+  },
+  {
+    "candidate_id": "candidate_03",
+    "status": "NOT_CHECKED_NATIVE_AFTER_FIRST_PASS"
+  },
+  {
+    "candidate_id": "candidate_04",
+    "status": "NOT_CHECKED_NATIVE_AFTER_FIRST_PASS"
+  },
+  {
+    "candidate_id": "candidate_05",
+    "status": "NOT_CHECKED_NATIVE_AFTER_FIRST_PASS"
+  },
+  {
+    "candidate_id": "candidate_06",
+    "status": "NOT_CHECKED_NATIVE_AFTER_FIRST_PASS"
+  }
+]

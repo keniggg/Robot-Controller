@@ -1,0 +1,186 @@
+{
+  "source_files": [
+    {
+      "file": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06B_20261124T045009Z_1f3921/native_discrete_model/upstream_3.2.3/src/engine/engine_core_smooth.c",
+      "sha256": "b3448a95c7edb43f743d35cd932481f8880212e90b96868da58d1a20fc53fe86",
+      "git_blob": "c5345c56b60e19adb1cf31596ec0356372486a7b",
+      "commit": "476599f8b6175ef5a3040c47ebb3cd99a83c5365",
+      "source_url": "https://raw.githubusercontent.com/google-deepmind/mujoco/476599f8b6175ef5a3040c47ebb3cd99a83c5365/src/engine/engine_core_smooth.c",
+      "functions": {
+        "mj_kinematics": 38,
+        "mj_comPos": 183,
+        "mj_crb": 1262,
+        "mj_comVel": 1626,
+        "mj_rne": 1763,
+        "mj_transmission": 848
+      }
+    },
+    {
+      "file": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06B_20261124T045009Z_1f3921/native_discrete_model/upstream_3.2.3/src/engine/engine_support.c",
+      "sha256": "b7506c5cad3a3c3c5f25ee65d0bf022d488ea3291894f04b84b743e64ac8252a",
+      "git_blob": "ad2a8762a6d83cb04721be148fc7ffa3ef9d5fa6",
+      "commit": "476599f8b6175ef5a3040c47ebb3cd99a83c5365",
+      "source_url": "https://raw.githubusercontent.com/google-deepmind/mujoco/476599f8b6175ef5a3040c47ebb3cd99a83c5365/src/engine/engine_support.c",
+      "functions": {
+        "mj_local2Global": 1554
+      }
+    },
+    {
+      "file": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06B_20261124T045009Z_1f3921/native_discrete_model/upstream_3.2.3/src/engine/engine_forward.c",
+      "sha256": "3fd61739f1101588cdc8ffdd5a03e9776c31abe346c7298f81a9232cc01398a6",
+      "git_blob": "ae4b7c2d3f5cb7609ee40789437097a6a705f466",
+      "commit": "476599f8b6175ef5a3040c47ebb3cd99a83c5365",
+      "source_url": "https://raw.githubusercontent.com/google-deepmind/mujoco/476599f8b6175ef5a3040c47ebb3cd99a83c5365/src/engine/engine_forward.c",
+      "functions": {
+        "mj_fwdActuation": 269,
+        "mj_fwdAcceleration": 508
+      }
+    },
+    {
+      "file": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06B_20261124T045009Z_1f3921/native_discrete_model/upstream_3.2.3/src/engine/engine_passive.c",
+      "sha256": "ad82497c5e381a8ed44c0225a8596d4d436da1775ffb49ba266a8d24a460e79d",
+      "git_blob": "c66bb7e43af45098a9d61f93be3eaa7fe6ae1312",
+      "commit": "476599f8b6175ef5a3040c47ebb3cd99a83c5365",
+      "source_url": "https://raw.githubusercontent.com/google-deepmind/mujoco/476599f8b6175ef5a3040c47ebb3cd99a83c5365/src/engine/engine_passive.c",
+      "functions": {
+        "mj_passive": 234
+      }
+    },
+    {
+      "file": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06B_20261124T045009Z_1f3921/native_discrete_model/upstream_3.2.3/src/engine/engine_core_constraint.c",
+      "sha256": "4b771eb665610cd7029f7c7a3f4b6dcdafd4b27d4d744c288b9e0615f9dbb4fb",
+      "git_blob": "278453079bdd090c22cc7a280568a5d7888d56a7",
+      "commit": "476599f8b6175ef5a3040c47ebb3cd99a83c5365",
+      "source_url": "https://raw.githubusercontent.com/google-deepmind/mujoco/476599f8b6175ef5a3040c47ebb3cd99a83c5365/src/engine/engine_core_constraint.c",
+      "functions": {
+        "getimpedance": 1381,
+        "mj_makeImpedance": 1434,
+        "mj_referenceConstraint": 2190
+      }
+    },
+    {
+      "file": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06F_20261124T085611Z_3fe88f/crb_analysis/engine_util_spatial.c",
+      "sha256": "3927df89ee7079939ef092981998adaa366f937c1e72ebfa4d9207f49e83b128",
+      "git_blob": "57720e28750288314ce12da0c917302ac5c58e4e",
+      "commit": "476599f8b6175ef5a3040c47ebb3cd99a83c5365",
+      "source_url": "https://raw.githubusercontent.com/google-deepmind/mujoco/476599f8b6175ef5a3040c47ebb3cd99a83c5365/src/engine/engine_util_spatial.c",
+      "functions": {
+        "mju_axisAngle2Quat": 97,
+        "mju_mulQuat": 65,
+        "mju_rotVecQuat": 25,
+        "mju_quat2Mat": 149,
+        "mju_inertCom": 376,
+        "mju_mulInertVec": 411,
+        "mju_crossMotion": 344,
+        "mju_crossForce": 360,
+        "mju_dofCom": 423
+      }
+    },
+    {
+      "file": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06F_20261124T085611Z_3fe88f/crb_analysis/engine_util_blas.c",
+      "sha256": "a31a51713cfde7fb3cb490ad1573f1ce533e9991f26e651279c15ab1b5851685",
+      "git_blob": "af1a0447737a025adfb323dc75c7e102297eeca0",
+      "commit": "476599f8b6175ef5a3040c47ebb3cd99a83c5365",
+      "source_url": "https://raw.githubusercontent.com/google-deepmind/mujoco/476599f8b6175ef5a3040c47ebb3cd99a83c5365/src/engine/engine_util_blas.c",
+      "functions": {
+        "mju_normalize4": 283,
+        "mju_dot": 694
+      }
+    }
+  ],
+  "model_sha256": "c2e4f6d7c16eb34306a412a0b2a035a842cf6f5157fb15730e1181d07724007c",
+  "mujoco_sha256": "78f5455cbcbc2b4c1452f09a096aaa1d79893d63bbeb0bad93f610ddde19d264",
+  "mass_transfer": "ae4a34cfeebc5468704e5c5cb43608b65d660c97ea0fc70b3b40e1380abd389e",
+  "native_helpers_actual_plt": {
+    "cos": {
+      "module": "/usr/lib/x86_64-linux-gnu/libm-2.31.so",
+      "sha": "a0e70f48f02a399e8dd37f861a99e226c285a9daf50a25d19fff7ccf18b97f9c",
+      "offset": 556432,
+      "GOT": "405d88"
+    },
+    "sin": {
+      "module": "/usr/lib/x86_64-linux-gnu/libm-2.31.so",
+      "sha": "a0e70f48f02a399e8dd37f861a99e226c285a9daf50a25d19fff7ccf18b97f9c",
+      "offset": 554336,
+      "GOT": "405d90"
+    }
+  },
+  "direct_source_checks": {
+    "SIMD_order_accounted": true,
+    "finite_all_inputs": true,
+    "zero_joint_anchors": true,
+    "eight_unit_gears": true,
+    "passive_torque_zero": true
+  },
+  "absolute_sum_rounding": "gamma(2 n+2) times sum of absolute native input products for signed sums, with additional componentwise operations. Normwise quaternion multiplication uses length preservation and gamma7. Exact binary64 normalized-constant bias is included before joint multiplication. MuJoCo IFUNC actual coefficient error and ROM table bound recorded separately.",
+  "physical_error_symbols": 128,
+  "independent_component_residual": [
+    5.908947769236634e-14,
+    3.23991132497887e-13,
+    2.8850540173454677e-13,
+    1.9662140069390596e-13,
+    2.59888060154435e-13,
+    1.282160416039513e-13,
+    3.2354665654294975e-14,
+    3.1098906487923795e-14
+  ],
+  "bound_with_shared_component_symbols": [
+    5.83822906527852e-14,
+    3.2290486806377765e-13,
+    2.876889262738241e-13,
+    1.9556678833338483e-13,
+    2.5850201786167024e-13,
+    1.2733843152645114e-13,
+    3.2301405659458123e-14,
+    3.104162863590761e-14
+  ],
+  "fractional_reduction_lower": [
+    0.011968070580398567,
+    0.00335275976763462,
+    0.0028300179331610417,
+    0.005363670265796148,
+    0.0053332280518816385,
+    0.006844775946297026,
+    0.0016461302801246602,
+    0.0018417963357787337
+  ],
+  "exact_equal_J": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1
+  ],
+  "scalar_equality_force_same_acceleration_model_error": 2.641294119826131e-17,
+  "scalar_equality_force_including_multiply_and_sum_binary64": 2.7789969805470836e-17,
+  "equality_force_max_ideal": 0.006033178670570874,
+  "equality_force_scope": "identical in-domain ideal acceleration at both comparisons; applied generalized components 6 and 7; finite-Newton change in actual acceleration remains in P2",
+  "allowed_relative_equality_geometry": "same model, equal joint polycoeff=0,-1,0,0,0, one active bilateral constraint, no contact row",
+  "distinct_physical_integrations": 0,
+  "zero_step_native_probe_frames": 32,
+  "static_arithmetic_component_regressions": 3712,
+  "sha256_inputs": {
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06D_20261124T054956Z_b5ca3c/admission/equality_submap_certificate.json": "623c631115b875ee6841d513cc91f2e8f39cfcad2845c9a706fdd58db8972ca4",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06E_20261124T065303Z_32d678/terminal_candidates/solver_channel_budget.json": "1e3bf1c5fa86a8a606ac57d3c1218b7535462ab074cc4b95a7806434f626fe94",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06E_20261124T065303Z_32d678/terminal_candidates/selected_shape_definition.json": "15fc234dad4ca7cc2358f863064cf12a348a57aa1c0b809e1fe38a0531dae4d7",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06E_20261124T065303Z_32d678/terminal_candidates/shapes.npz": "f31a50f45352eef2970a1bad3afa0f31fee349acd279c8632fd7637554ff9497",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06E_20261124T065303Z_32d678/terminal_candidates/component_support.csv": "a65e1c6755d21e52438a199e0005344020ec95364af9456479c8f3a525b6cc88",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06E_20261124T065303Z_32d678/nonlinear_invariance/compiled.json": "e6f754d8c6fecf624cc9017067e261710f6e2b2f70660e97ccd26c5387dcc741",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06E_20261124T065303Z_32d678/terminal_candidates/warm_model_coefficients.csv": "04895f02b525fd4140e3404210c92aedf0950515130d74ce7949974fb92190cb",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06E_20261124T065303Z_32d678/interval_branch_bound/setup_model.py": "42133be6aa5a133dfbe85c1ffe4f51545584dacf538bf1382b0290ddd98b32d0",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06E_20261124T065303Z_32d678/interval_branch_bound/taylor.cpp": "0ffb47395d0e24c6c1dd20328e0312426fef2810f08f89a903bf44ed0cd29ff8",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06F_20261124T085611Z_3fe88f/crb_analysis/native_helper_disassembly.txt": "707d6952d29e31522e751f4daf77585991ce4e933a463efbf590e1512d865af5",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06F_20261124T085611Z_3fe88f/crb_analysis/libm_disassembly.txt": "f7cd64e2f8fa2bbbd2c72306a2786699cf10c9b32ba455b71f0c7d007489357c",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06F_20261124T085611Z_3fe88f/crb_analysis/model_abi.json": "74db0c8343e68615b0a87ee224f7a9277baa6c4a1f4c2b709d2f1c32fc63dc25",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06F_20261124T085611Z_3fe88f/crb_analysis/trig_tight.py": "160163de2acd07a73cea2f3e59c7876f7ab813b030e092a7713eb93c992ac7ab",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06F_20261124T085611Z_3fe88f/crb_analysis/trig_tight.json": "3ddeb454b706a48d78c25004df05a9d8bf421310b20a5f13b8518b135e151562",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06F_20261124T085611Z_3fe88f/crb_analysis/round_model.py": "6b6b873f4c1d37afd8f973961318c494e282ed9b8afd2d56837ae02b29595819",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06F_20261124T085611Z_3fe88f/roundoff_joint_bounds/certify.py": "165761b03fde41e01700d961053a8f87fcb63462dba66ccd49b1f12cf4a0eb80",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06F_20261124T085611Z_3fe88f/roundoff_joint_bounds/joint_coefficient_error.json": "ae4a34cfeebc5468704e5c5cb43608b65d660c97ea0fc70b3b40e1380abd389e",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06F_20261124T085611Z_3fe88f/crb_analysis/matrix_margins.py": "fdae2d547009e1ba392211b864f0d645cae23cfd26ec9e22574059cae0391925",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06F_20261124T085611Z_3fe88f/crb_analysis/regrouping_tests.json": "0a408b42268cb876704e778fcfc9d069842fb7f31cedfb1bad685f7e05b96325"
+  }
+}

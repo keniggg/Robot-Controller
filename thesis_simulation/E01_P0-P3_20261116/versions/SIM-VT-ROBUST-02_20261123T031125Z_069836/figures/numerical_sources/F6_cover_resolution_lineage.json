@@ -1,0 +1,66 @@
+{
+  "numerical": {
+    "path": "figures/numerical_sources/F6_cover_resolution.csv",
+    "bytes": 256,
+    "sha256": "1833b6b3c28aee99e5d6331fb2a8ab7bd27ea3f45badcbe8fec69ed995e62449"
+  },
+  "script": {
+    "path": "source_snapshot/plot_clearances.py",
+    "bytes": 9137,
+    "sha256": "caa7c945ec97290a768f760850a7c63aa0c38100e5be1b9104c248de2c8120d8"
+  },
+  "style": {
+    "path": "source_snapshot/plot_io.py",
+    "bytes": 1741,
+    "sha256": "0dcb0752f86ac959ab63912b1380822e544b9b2709bc8a9f3804c7f1e3f585d5"
+  },
+  "sources": [
+    {
+      "path": "continuous_certificates/continuous_A/signed_box/result.json",
+      "bytes": 3505,
+      "sha256": "9d21ffc37793f0fe684875ea02340d52875f981c32d508b2eb36ad49f1d3b17c"
+    },
+    {
+      "path": "continuous_certificates/precision_A/signed_box/result.json",
+      "bytes": 5455,
+      "sha256": "37265a73dddbafd4132c9338c6f104ee4e95e6c5a8e50ecf7d2617c168e5dab2"
+    },
+    {
+      "path": "collision_analysis/precision_frontier_A.json",
+      "bytes": 1031,
+      "sha256": "8b8c47664cef3dc654bd3c6ed68c88f59a710a4522046cc2483a570b116995e7"
+    },
+    {
+      "path": "continuous_certificates/continuous_B/signed_box/result.json",
+      "bytes": 3380,
+      "sha256": "d9755f4543c82dd05ab085813d78e1dab144f3dc8cd7ebb8e23d5391e974366d"
+    },
+    {
+      "path": "continuous_certificates/precision_B/signed_box/result.json",
+      "bytes": 5452,
+      "sha256": "ece3671a3bd6a2b3774c6360e758c03ccb3ba180277c3631870848febe99b8b3"
+    },
+    {
+      "path": "collision_analysis/precision_frontier_B.json",
+      "bytes": 1031,
+      "sha256": "36a7c65d8199feff4a48a653d46fb76860de17e6631c1260a449d1e9888f4b93"
+    },
+    {
+      "path": "collision_analysis/station_profile_final.csv",
+      "bytes": 119479,
+      "sha256": "17b07b7b182b21b786e679876f8673789115de201db2ed61ae159991c14a973d"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "figures/thesis_png/F6_cover_resolution.png",
+      "bytes": 135009,
+      "sha256": "45b05cb62f1dd6a6552135ce36609ea5fb3b0ecb2de11a25cbbaebb70ffaea7b"
+    },
+    {
+      "path": "figures/thesis_pdf/F6_cover_resolution.pdf",
+      "bytes": 24467,
+      "sha256": "1a8b6915c1b9ede8f87a117006acc01e5ea295e37ccd64051cba4d334b8519f0"
+    }
+  ]
+}

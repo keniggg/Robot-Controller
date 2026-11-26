@@ -1,0 +1,11 @@
+--- a/src/alicia_grasp_modes/src/alicia_grasp_modes/arrival_dense_identity.py
++++ b/src/alicia_grasp_modes/src/alicia_grasp_modes/arrival_dense_identity.py
+@@ -286,6 +286,8 @@
+         fallback = True
+         if chroma > policy.max_colour_distance:
+             return finish(False, 'CHROMA_MISMATCH')
++        if proposal is None:
++            return finish(False, 'HOMOGRAPHY_PROPOSAL_UNAVAILABLE')
+         if (not isinstance(proposal, HomographyProposal)
+                 or proposal.reference_digest != reference.digest
+                 or proposal.current_source_stamp_ns != source):

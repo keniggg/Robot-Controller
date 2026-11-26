@@ -1,0 +1,32 @@
+[
+  {
+    "id": "mesh_roundtrip",
+    "expected": "ACCEPTED",
+    "observed": "ACCEPTED",
+    "pass": true
+  },
+  {
+    "id": "mesh_transform_shift",
+    "expected": "MESH_BODY_FRAME_ERROR",
+    "observed": "MESH_BODY_FRAME_ERROR",
+    "pass": true
+  },
+  {
+    "id": "mesh_connectivity_replaced",
+    "expected": "MESH_TRIANGLE_TOPOLOGY",
+    "observed": "MESH_TRIANGLE_TOPOLOGY",
+    "pass": true
+  },
+  {
+    "id": "frozen_body_frame_arithmetic",
+    "expected": "ACCEPTED",
+    "observed": "ACCEPTED",
+    "pass": true
+  },
+  {
+    "id": "moving_boundary_frame",
+    "expected": "BODY_FRAME",
+    "observed": "BODY_FRAME",
+    "pass": true
+  }
+]

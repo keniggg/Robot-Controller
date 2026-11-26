@@ -1,0 +1,434 @@
+{
+  "schema": "06K-PREBUILD-02/fault-summary/v1",
+  "required_cases": [
+    {
+      "id": 1,
+      "test": "XML hash",
+      "source": "freeze_env/fault_tests.json",
+      "expected": "xml:SHA256",
+      "observed": "xml:SHA256",
+      "pass": true
+    },
+    {
+      "id": 2,
+      "test": "STL hash",
+      "source": "freeze_env/fault_tests.json",
+      "expected": "stl:SHA256",
+      "observed": "stl:SHA256",
+      "pass": true
+    },
+    {
+      "id": 3,
+      "test": "Toolchain identity",
+      "source": "freeze_env/fault_tests.json",
+      "expected": "toolchain:ld:SHA256",
+      "observed": "toolchain:ld:SHA256",
+      "pass": true
+    },
+    {
+      "id": 4,
+      "test": "Compiler identity",
+      "source": "freeze_env/fault_tests.json",
+      "expected": "compiler:SHA256",
+      "observed": "compiler:SHA256",
+      "pass": true
+    },
+    {
+      "id": 5,
+      "test": "Missing counter",
+      "source": "counter_link/fault_tests.json",
+      "expected": {
+        "status": "BLOCKED",
+        "reason_contains": "COUNTER_MISSING_OR_DIFFERENT",
+        "fixture_entries": 0,
+        "fixture_returns": 0
+      },
+      "observed": {
+        "case": "counter_missing",
+        "status": "BLOCKED",
+        "reason": "COUNTER_MISSING_OR_DIFFERENT",
+        "child_exit": null,
+        "stderr": "",
+        "attempts": 0,
+        "admitted_fixture_entries": 0,
+        "normal_fixture_returns": 0,
+        "witness_step_reserved": false,
+        "no_retry_marker": false,
+        "ledger_intact": true,
+        "formal_grants": 0,
+        "actual_mj_step": 0
+      },
+      "pass": true
+    },
+    {
+      "id": 6,
+      "test": "Counter symbol substitution",
+      "source": "counter_link/fault_tests.json",
+      "expected": {
+        "status": "BLOCKED",
+        "reason_contains": "COUNTER_SYMBOL_BINDING",
+        "fixture_entries": 0,
+        "fixture_returns": 0
+      },
+      "observed": {
+        "case": "counter_symbol_substitution",
+        "status": "BLOCKED",
+        "reason": "COUNTER_SYMBOL_BINDING",
+        "child_exit": null,
+        "stderr": "",
+        "attempts": 0,
+        "admitted_fixture_entries": 0,
+        "normal_fixture_returns": 0,
+        "witness_step_reserved": false,
+        "no_retry_marker": false,
+        "ledger_intact": true,
+        "formal_grants": 0,
+        "actual_mj_step": 0
+      },
+      "pass": true
+    },
+    {
+      "id": 7,
+      "test": "Second TryCompile step",
+      "source": "counter_link/fault_tests.json",
+      "expected": {
+        "status": "BLOCKED",
+        "reason_contains": "SECOND_OR_UNBUDGETED_STEP",
+        "fixture_entries": 1,
+        "fixture_returns": 1
+      },
+      "observed": {
+        "case": "second_entry",
+        "status": "BLOCKED",
+        "reason": "SECOND_OR_UNBUDGETED_STEP",
+        "child_exit": 77,
+        "stderr": "",
+        "attempts": 2,
+        "admitted_fixture_entries": 1,
+        "normal_fixture_returns": 1,
+        "witness_step_reserved": true,
+        "no_retry_marker": true,
+        "ledger_intact": true,
+        "formal_grants": 0,
+        "actual_mj_step": 0,
+        "second_reservation_result": "DENIED_EEXIST"
+      },
+      "pass": true
+    },
+    {
+      "id": 8,
+      "test": "Unknown data identity",
+      "source": "counter_link/fault_tests.json",
+      "expected": {
+        "status": "BLOCKED",
+        "reason_contains": "UNKNOWN_OR_MAIN_DATA",
+        "fixture_entries": 0,
+        "fixture_returns": 0
+      },
+      "observed": {
+        "case": "unknown_data",
+        "status": "BLOCKED",
+        "reason": "UNKNOWN_OR_MAIN_DATA",
+        "child_exit": 77,
+        "stderr": "",
+        "attempts": 1,
+        "admitted_fixture_entries": 0,
+        "normal_fixture_returns": 0,
+        "witness_step_reserved": false,
+        "no_retry_marker": true,
+        "ledger_intact": true,
+        "formal_grants": 0,
+        "actual_mj_step": 0,
+        "second_reservation_result": "DENIED_EEXIST"
+      },
+      "pass": true
+    },
+    {
+      "id": 9,
+      "test": "Crash after reservation",
+      "source": "counter_link/fault_tests.json",
+      "expected": {
+        "status": "OUTCOME_UNKNOWN",
+        "reason_contains": "CHILD_CRASH_AFTER_RESERVATION",
+        "fixture_entries": 1,
+        "fixture_returns": 0
+      },
+      "observed": {
+        "case": "crash",
+        "status": "OUTCOME_UNKNOWN",
+        "reason": "CHILD_CRASH_AFTER_RESERVATION",
+        "child_exit": 79,
+        "stderr": "",
+        "attempts": 1,
+        "admitted_fixture_entries": 1,
+        "normal_fixture_returns": 0,
+        "witness_step_reserved": true,
+        "no_retry_marker": true,
+        "ledger_intact": true,
+        "formal_grants": 0,
+        "actual_mj_step": 0,
+        "second_reservation_result": "DENIED_EEXIST"
+      },
+      "pass": true
+    },
+    {
+      "id": 10,
+      "test": "Missing counter log",
+      "source": "counter_link/fault_tests.json",
+      "expected": {
+        "status": "OUTCOME_UNKNOWN",
+        "reason_contains": "LOG_MISSING_OR_REPLACED",
+        "fixture_entries": 0,
+        "fixture_returns": 0
+      },
+      "observed": {
+        "case": "missing_log",
+        "status": "OUTCOME_UNKNOWN",
+        "reason": "LOG_MISSING_OR_REPLACED",
+        "child_exit": 77,
+        "stderr": "",
+        "attempts": 0,
+        "admitted_fixture_entries": 0,
+        "normal_fixture_returns": 0,
+        "witness_step_reserved": false,
+        "no_retry_marker": true,
+        "ledger_intact": false,
+        "formal_grants": 0,
+        "actual_mj_step": 0,
+        "second_reservation_result": "DENIED_EEXIST"
+      },
+      "pass": true
+    },
+    {
+      "id": 11,
+      "test": "Ledger write failure",
+      "source": "counter_link/fault_tests.json",
+      "expected": {
+        "status": "OUTCOME_UNKNOWN",
+        "reason_contains": "Is a directory",
+        "fixture_entries": 0,
+        "fixture_returns": 0
+      },
+      "observed": {
+        "case": "ledger_failure",
+        "status": "OUTCOME_UNKNOWN",
+        "reason": "[Errno 21] Is a directory: '/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29/counter_link/qualification_02/ledger_failure/guest/events.jsonl'",
+        "child_exit": 77,
+        "stderr": "",
+        "attempts": 1,
+        "admitted_fixture_entries": 0,
+        "normal_fixture_returns": 0,
+        "witness_step_reserved": true,
+        "no_retry_marker": true,
+        "ledger_intact": false,
+        "formal_grants": 0,
+        "actual_mj_step": 0,
+        "second_reservation_result": "DENIED_EEXIST"
+      },
+      "pass": true
+    },
+    {
+      "id": 12,
+      "test": "Ledger rollback",
+      "source": "counter_link/fault_tests.json",
+      "expected": {
+        "status": "OUTCOME_UNKNOWN",
+        "reason_contains": "WITNESS_ROLLBACK_OR_LOG_LOSS",
+        "fixture_entries": 1,
+        "fixture_returns": 0
+      },
+      "observed": {
+        "case": "rollback",
+        "status": "OUTCOME_UNKNOWN",
+        "reason": "WITNESS_ROLLBACK_OR_LOG_LOSS",
+        "child_exit": 77,
+        "stderr": "",
+        "attempts": 1,
+        "admitted_fixture_entries": 1,
+        "normal_fixture_returns": 0,
+        "witness_step_reserved": true,
+        "no_retry_marker": true,
+        "ledger_intact": false,
+        "formal_grants": 0,
+        "actual_mj_step": 0,
+        "second_reservation_result": "DENIED_EEXIST"
+      },
+      "pass": true
+    },
+    {
+      "id": 13,
+      "test": "Output hash mismatch",
+      "source": "tests/output_faults.json",
+      "expected": "OUTPUT_DIGEST_MISMATCH",
+      "observed": "OUTPUT_DIGEST_MISMATCH",
+      "pass": true
+    },
+    {
+      "id": 14,
+      "test": "Output replaced",
+      "source": "tests/output_faults.json",
+      "expected": "OUTPUT_FILE_REPLACED",
+      "observed": "OUTPUT_FILE_REPLACED",
+      "pass": true
+    },
+    {
+      "id": 15,
+      "test": "Incomplete 108-slot state",
+      "source": "validators/fault_tests.json",
+      "expected": "STATE_108_LENGTH",
+      "observed": "STATE_108_LENGTH",
+      "pass": true
+    },
+    {
+      "id": 16,
+      "test": "No FCL evidence",
+      "source": "validators/fault_tests.json",
+      "expected": "MISSING_FCL",
+      "observed": "MISSING_FCL",
+      "pass": true
+    },
+    {
+      "id": 17,
+      "test": "Incomplete 85-pair set",
+      "source": "validators/fault_tests.json",
+      "expected": "FCL_85_COUNT",
+      "observed": "FCL_85_COUNT",
+      "pass": true
+    },
+    {
+      "id": 18,
+      "test": "Terminal set hash changed",
+      "source": "validators/fault_tests.json",
+      "expected": "TERMINAL_PIN",
+      "observed": "TERMINAL_PIN",
+      "pass": true
+    },
+    {
+      "id": 19,
+      "test": "Parent disconnected",
+      "source": "counter_link/fault_tests.json",
+      "expected": {
+        "status": "OUTCOME_UNKNOWN",
+        "reason_contains": "PARENT_CHANNEL_LOST",
+        "fixture_entries": 1,
+        "fixture_returns": 0
+      },
+      "observed": {
+        "case": "parent_lost",
+        "status": "OUTCOME_UNKNOWN",
+        "reason": "PARENT_CHANNEL_LOST",
+        "child_exit": 77,
+        "stderr": "",
+        "attempts": 1,
+        "admitted_fixture_entries": 1,
+        "normal_fixture_returns": 0,
+        "witness_step_reserved": true,
+        "no_retry_marker": true,
+        "ledger_intact": true,
+        "formal_grants": 0,
+        "actual_mj_step": 0,
+        "second_reservation_result": "DENIED_EEXIST"
+      },
+      "pass": true
+    },
+    {
+      "id": 20,
+      "test": "Independent public key missing",
+      "source": "tests/output_faults.json",
+      "expected": "TRUST_SOURCE_UNBOUND",
+      "observed": "TRUST_SOURCE_UNBOUND",
+      "pass": true
+    }
+  ],
+  "new_required_cases_passed": 20,
+  "additional_controls": [
+    {
+      "id": 0,
+      "source": "counter_link/fault_tests.json",
+      "pass": true
+    },
+    {
+      "id": "Q0",
+      "source": "tests/output_faults.json",
+      "pass": true
+    },
+    {
+      "id": "Q1",
+      "source": "tests/output_faults.json",
+      "pass": true
+    },
+    {
+      "id": "POS_model_structure",
+      "source": "validators/fault_tests.json",
+      "pass": true
+    },
+    {
+      "id": "POS_state_108",
+      "source": "validators/fault_tests.json",
+      "pass": true
+    },
+    {
+      "id": "POS_fcl_85",
+      "source": "validators/fault_tests.json",
+      "pass": true
+    },
+    {
+      "id": "POS_geometry_136",
+      "source": "validators/fault_tests.json",
+      "pass": true
+    },
+    {
+      "id": "POS_terminal_set",
+      "source": "validators/fault_tests.json",
+      "pass": true
+    },
+    {
+      "id": "POS_prefix_247",
+      "source": "validators/fault_tests.json",
+      "pass": true
+    },
+    {
+      "id": "POS_timing_493",
+      "source": "validators/fault_tests.json",
+      "pass": true
+    },
+    {
+      "id": "POS_inflight_986",
+      "source": "validators/fault_tests.json",
+      "pass": true
+    },
+    {
+      "id": "REPEAT",
+      "source": "validators/fault_tests.json",
+      "pass": true
+    },
+    {
+      "id": "DOMAIN",
+      "source": "validators/fault_tests.json",
+      "pass": true
+    },
+    {
+      "id": "ACTUAL_FINGER_RANGE",
+      "source": "validators/fault_tests.json",
+      "pass": true
+    },
+    {
+      "id": "EQUILIBRIUM_RESIDUAL",
+      "source": "validators/fault_tests.json",
+      "pass": true
+    }
+  ],
+  "raw_receipt_sha256": {
+    "freeze_env/fault_tests.json": "24d292249e9057637948b362ae38857ed9ab64f6316c05c075cc52c1888de762",
+    "counter_link/fault_tests.json": "c6f0c771c691155ab3eb1d36825b3a131cb27841bc13809db61ecb93e2499684",
+    "tests/output_faults.json": "1595b84209029bf052462ac3481c6467fdd2c113b77ec87ea066f134b8097427",
+    "validators/fault_tests.json": "1c95a54fccfa57c4ea608acdc18f90e59f1bbc1e9f73c805733b6df442d20971"
+  },
+  "historical_28": {
+    "passed": 28,
+    "total": 28,
+    "rerun_in_prebuild": 0
+  },
+  "model_steps": 0,
+  "positive_builds": 0
+}

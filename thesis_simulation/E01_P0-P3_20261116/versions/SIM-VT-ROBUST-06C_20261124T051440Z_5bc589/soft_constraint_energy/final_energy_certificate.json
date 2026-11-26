@@ -1,0 +1,283 @@
+{
+  "identities": {
+    "model_sha256": "c2e4f6d7c16eb34306a412a0b2a035a842cf6f5157fb15730e1181d07724007c",
+    "scene_sha256": "bc73d823248d5f0edf23d71af8d9b2578e05cd4ecdd0ca6d7b9e5f85ef35bf0a",
+    "path_sha256": "99fe4dd38fa36777366bf976fa217bf81d9b5b6076796a985817a89e7544a3e2",
+    "state_vector_sha256": "7a811f8a113bdc2e48ffb45d4c5c3efb1f4433ec09d5525347c81436190971ed"
+  },
+  "state_graph_sha256": "d4e67cb7f4e552bd2df59ad0e116456c3da20745d1781fce4e62bc207ca440b4",
+  "inflight_extension_sha256": "b641c854aaad688f0c712a43283be623e0f2ff563dbd591235d4728eafe2ba1f",
+  "bound_stream_sha256": "e586885479d3ea65ef3e7d8d29fc6c9be762c4fdb7d80496e6e1f6707c1f81fe",
+  "algorithm": "Each COM linear speed <= sum of absolute actual ancestor speeds times upper corresponding COM Jacobian column norm. Each rotating body angular speed uses its own ancestors only. Compiled joints have no armature. World-welded bodies contribute exactly zero. All component addition/multiplication rounds upward. Gravity and soft potential increments are bounded along the straight coordinate segment; position region is convex. W_reference within a fixed-reference edge is zero. J1 yaw derivative of analytic S is zero by Gram-product invariance. Per-reference jumps counted separately.",
+  "bound_type": "analytic functional on every concrete native binary64 endpoint; multiplicity 493 timing labels, merging identical reference histories",
+  "body_jacobian_bounds": [
+    {
+      "body": "Link1",
+      "mass": 0.193725,
+      "max_inertia": 0.000339765,
+      "com_jacobian_norm_upper": [
+        0.0029666259,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hinge_is_ancestor": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "stationary_world_weld": false
+    },
+    {
+      "body": "Link2",
+      "mass": 0.216765,
+      "max_inertia": 0.000226233,
+      "com_jacobian_norm_upper": [
+        0.194219884,
+        0.15129988400000002,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hinge_is_ancestor": [
+        true,
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "stationary_world_weld": false
+    },
+    {
+      "body": "Link3",
+      "mass": 0.0845576,
+      "max_inertia": 8.09971e-05,
+      "com_jacobian_norm_upper": [
+        0.347719461,
+        0.30479946100000005,
+        0.058537461,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hinge_is_ancestor": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "stationary_world_weld": false
+    },
+    {
+      "body": "Link4",
+      "mass": 0.0653696,
+      "max_inertia": 7.0311e-05,
+      "com_jacobian_norm_upper": [
+        0.45736573500000005,
+        0.41444573500000004,
+        0.168183735,
+        0.06727373500000002,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hinge_is_ancestor": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "stationary_world_weld": false
+    },
+    {
+      "body": "Link5",
+      "mass": 0.0463941,
+      "max_inertia": 2.46438e-05,
+      "com_jacobian_norm_upper": [
+        0.555098175,
+        0.5121781750000001,
+        0.26591617500000003,
+        0.165006175,
+        0.042106175,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hinge_is_ancestor": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "stationary_world_weld": false
+    },
+    {
+      "body": "Link6",
+      "mass": 0.120575,
+      "max_inertia": 9.08499e-05,
+      "com_jacobian_norm_upper": [
+        0.633933166,
+        0.5910131660000001,
+        0.344751166,
+        0.24384116600000003,
+        0.120941166,
+        0.05944116600000001,
+        0.0,
+        0.0
+      ],
+      "hinge_is_ancestor": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "stationary_world_weld": false
+    },
+    {
+      "body": "Link7",
+      "mass": 0.0256461,
+      "max_inertia": 8.50964e-06,
+      "com_jacobian_norm_upper": [
+        0.7934425297088,
+        0.7505225297088001,
+        0.5042605297088001,
+        0.40335052970880003,
+        0.2804505297088,
+        0.2189505297088,
+        1.0,
+        0.0
+      ],
+      "hinge_is_ancestor": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "stationary_world_weld": false
+    },
+    {
+      "body": "Link8",
+      "mass": 0.0256461,
+      "max_inertia": 8.50964e-06,
+      "com_jacobian_norm_upper": [
+        0.7934385297088,
+        0.7505185297088001,
+        0.5042565297088001,
+        0.40334652970880003,
+        0.2804465297088,
+        0.2189465297088,
+        0.0,
+        1.0
+      ],
+      "hinge_is_ancestor": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "stationary_world_weld": false
+    },
+    {
+      "body": "fixed_base_mount",
+      "mass": 0.0,
+      "max_inertia": 0.0,
+      "com_jacobian_norm_upper": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hinge_is_ancestor": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "stationary_world_weld": true
+    },
+    {
+      "body": "bench_fixed_boundary",
+      "mass": 1958.592,
+      "max_inertia": 8827.243571199999,
+      "com_jacobian_norm_upper": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hinge_is_ancestor": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "stationary_world_weld": true
+    }
+  ],
+  "zero_yaw_derivative_of_position_storage": true,
+  "common_run_edges": 246,
+  "short_frozen_edges": 60762,
+  "extra_edges": 247,
+  "total_proved_finite_edges": 61255,
+  "freeze_math_window_s": 0.492,
+  "with_inflight_math_window_s": 0.494,
+  "largest_positive_edge_upper_J": 1.247027679181592e-07,
+  "max_kinetic_upper_J": 9.033425823087199e-08,
+  "cumulative_positive_without_extra_upper_J": 1.2620780818552186e-05,
+  "maximizing_upper_without_extra_row": 171,
+  "cumulative_positive_including_extra_upper_J": 1.2622079014492168e-05,
+  "maximizing_upper_including_extra_row": 171,
+  "largest_extra_single_edge_upper_J": 1.481321588820862e-09,
+  "conditional_energy_budget_J": 0.004666741536900103,
+  "remaining_after_finite_bounds_J": 0.00465411945788561,
+  "worst_measured_prefix": null,
+  "whole_stop_and_physical_hold_sum_upper_J": null,
+  "qualified_finite_settling_upper_s": null,
+  "model_source_sha256": "c2e4f6d7c16eb34306a412a0b2a035a842cf6f5157fb15730e1181d07724007c",
+  "domain_sha256": "04c984e3deec27e963547a3921a17380fe9fefc9557d1322c1a38371e65203f7",
+  "previously_tested_upper_bounds_J": [
+    0.5914443027919684,
+    5.8713751793427464e-05
+  ],
+  "scope": "fixed documented deterministic lineage only, maximum of upper bounds and no generic velocity or capture guarantee",
+  "native_steps": 0,
+  "new_forward_calls": 0
+}

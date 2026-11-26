@@ -1,0 +1,32 @@
+{
+  "status": "BLOCKED",
+  "effective_steps": 0,
+  "M0_M6": "HOLD",
+  "next_step_approved": false,
+  "release_manifest_sha256": "564b5b76f98c0f69cb62e6c6862a69ecc10c5e13869f3592d4d5aea2c2f2ff7a",
+  "scope_correction": [
+    "ZERO_GLOBAL_MJ_STEP_REQUIREMENT_FAILED",
+    "FROZEN_MJB_BYTES_MISSING",
+    "CORRECTED_MJB_BUILDS_NOT_NATIVELY_PREFLIGHTED"
+  ],
+  "actual": {
+    "authorized_primary_mj_step_calls": 0,
+    "primary_integrations": 0,
+    "primary_simulation_time_advance_ns": 0,
+    "formal_physical_trials": 0,
+    "actuator_dispatches": 0,
+    "real_hardware_connections": 0,
+    "rgbd_exposures": 0,
+    "yolo_forwards": 0,
+    "method_B_motion": 0,
+    "formal_authorizations_issued": 0,
+    "formal_authorizations_consumed": 0,
+    "corrected_final_ELF_model_loads": 0
+  },
+  "total_mj_step_lower_bound": 2,
+  "application_status": "WITHHELD",
+  "real_authority_status": "UNBOUND",
+  "os_deadline_guarantee": false,
+  "matrix_sha256": "9e06e76497a1dbbc8db763bb67a50636569c4dfec86adb4aa0ecf78a321c23d9",
+  "uploaded_windows_input_sha256": "a8fe917bdf8de1e6f811619035b54d6b8229b3395b1ff88c612d7f73707799eb"
+}

@@ -1,0 +1,11 @@
+{
+  "file": "Windows_手动交接_SIM-VT-QUALITY-03_20261121T081244Z_ccee2e.zip",
+  "bytes": 7755625,
+  "sha256": "2f0daceb07e31fe42dd74477638dc54651827f4a9f8e4a44701f2e26945be9bf",
+  "verified_member_count_including_manifest": 114,
+  "verified_payload_files": 113,
+  "manifest_file": "文件清单.csv",
+  "manifest_sha256": "d09500e6888c33d534dc608d704bbc06068df447d97ef64acb3d8eb3bde30cec",
+  "payload_bytes": 52197843,
+  "source_readback_verified": true
+}

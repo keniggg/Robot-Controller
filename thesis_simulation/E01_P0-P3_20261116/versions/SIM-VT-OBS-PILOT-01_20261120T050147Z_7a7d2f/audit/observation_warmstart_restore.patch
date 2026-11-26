@@ -1,0 +1,52 @@
+--- research_observation_pilot_pre_restore_fix.py	2026-11-19 21:13:02.016285573 -0800
++++ research_observation_pilot.py	2026-11-19 21:13:02.036285787 -0800
+@@ -228,9 +228,37 @@
+     need(b64_equal(np, source_vector, integration_state()) and data.time == START_TIME and
+          all(b64_equal(np, getattr(data,k), source[k]) for k in ('qpos','qvel','ctrl')) and
+          not np.any(data.qfrc_applied) and not np.any(data.xfrc_applied), 'OBS_EXACT_RESTORE_MISMATCH')
++    warmstart_spec = mj.mjtState.mjSTATE_WARMSTART
++    warmstart = np.empty(mj.mj_stateSize(model, warmstart_spec), dtype=np.float64)
++    mj.mj_getState(model, data, warmstart, warmstart_spec)
++    offset = sum(mj.mj_stateSize(model, getattr(mj.mjtState, 'mjSTATE_'+field))
++                 for field in ('TIME','QPOS','QVEL','ACT'))
++    warm_slice = slice(offset,offset+len(warmstart))
++    need(b64_equal(np,warmstart,source_vector[warm_slice]), 'OBS_RESTORE_WARMSTART_LAYOUT_MISMATCH')
+     mj.mj_forward(model, data)
+-    need(b64_equal(np, source_vector, integration_state()) and data.time == START_TIME and
+-         _finite(data,np) and not any(w.number for w in data.warning), 'OBS_POST_FORWARD_RESTORE_MISMATCH')
++    after_forward = integration_state()
++    warm_after = np.empty_like(warmstart)
++    mj.mj_getState(model, data, warm_after, warmstart_spec)
++    need(b64_equal(np,after_forward[warm_slice],warm_after) and
++         b64_equal(np,after_forward[:offset],source_vector[:offset]) and
++         b64_equal(np,after_forward[warm_slice.stop:],source_vector[warm_slice.stop:]) and
++         data.time == START_TIME and _finite(data,np) and np.isfinite(warm_after).all() and
++         not any(w.number for w in data.warning), 'OBS_POST_FORWARD_NON_WARMSTART_STATE_CHANGED')
++    warmstart_reapplied = not b64_equal(np,warm_after,warmstart)
++    if warmstart_reapplied:
++        # Forward solves derived constraints and refreshes its own numerical
++        # initial guess. Restore only that field from the source before taking
++        # the first snapshot or writing a command. No state writes while stepping.
++        mj.mj_setState(model,data,warmstart,warmstart_spec)
++    need(b64_equal(np,source_vector,integration_state()), 'OBS_FULL_STATE_NOT_EXACT_AFTER_WARMSTART_RESTORE')
++    restore_receipt = dict(stage='before_any_physical_step_or_reference_write',source_state_size=len(source_vector),
++        exact_initial_import=True,exact_except_warmstart_after_diagnostic_forward=True,
++        warmstart_only_source_values_reapplied=warmstart_reapplied,warmstart_offset=offset,
++        warmstart_difference_count=int(np.count_nonzero(warmstart.view(np.uint64)!=warm_after.view(np.uint64))),
++        warmstart_max_abs_diff=float(np.max(np.abs(warmstart-warm_after),initial=0.)),
++        full_vector_exact_after_reapplication=True,restored_clock_s=float(data.time),
++        derived_forward_warning_count=sum(int(w.number) for w in data.warning))
++    write_new(out/'restore_verification.json',restore_receipt)
+     source_ctrl = data.ctrl.copy()
+     source_ctrl.flags.writeable = False
+     bounds, qbounds = model.actuator_ctrlrange[aid], model.jnt_range[jid]
+@@ -368,7 +396,8 @@
+     scope = dict(run_id=run_id,continuation_of=PARENT_RUN,source_group_id=GROUP,
+         source_step=STEP,source_time_s=START_TIME,model_sha256=COLLISION_MODEL,policy=reference(cfg),
+         source_snapshot=p['source_snapshot'],native_admission=p['native_admission'],reference_trajectory=p['reference_trajectory'],
+-        initial_actual_snapshot=reference(start_snapshot),recovered_full_state_bit_exact=True,actuator_command_owner='original a_physics_worker backend',
++        initial_actual_snapshot=reference(start_snapshot),recovered_full_state_bit_exact=True,
++        restore_verification=reference(out/'restore_verification.json'),actuator_command_owner='original a_physics_worker backend',
+         ref0_bit_exact=True,fixed_finger_ctrl_m=crop(source_ctrl[-2:]),visual_preview=reference(preview),
+         normal_trajectory_planner_invocations_inside_worker=0,hardware_connected=False,production_motion_authority=False)
+     if phase_name == 'preflight':

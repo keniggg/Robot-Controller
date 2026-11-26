@@ -1,0 +1,23 @@
+	Command being timed: "/usr/bin/python3 -B -s /home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-QUALITY-TRAJ-01_20261121T044849Z_8ea49b/source/worktree/simulation_validation/child_bootstrap.py /home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-QUALITY-TRAJ-01_20261121T044849Z_8ea49b/source_snapshot/native/verify_n2_sealed_routes.py --root /home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-QUALITY-TRAJ-01_20261121T044849Z_8ea49b --native /home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ANCHOR-01_20261120T113823Z_7aced4/runtime/bin/native_anchor --stimulus /home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-QUALITY-TRAJ-01_20261121T044849Z_8ea49b/configs/stimulus/right_extension/selected_stimuli.json --geometry-protocol /home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-QUALITY-TRAJ-01_20261121T044849Z_8ea49b/configs/stimulus/right_extension/stimulus_protocol_right_edge.json --scenario N2 --sealed-native /home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-QUALITY-TRAJ-01_20261121T044849Z_8ea49b/audit/n2_original_caps_block/N2 --budget-amendment /home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-QUALITY-TRAJ-01_20261121T044849Z_8ea49b/configs/stimulus/right_extension/n2_reference_budget_amendment.json"
+	User time (seconds): 74.49
+	System time (seconds): 9.14
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:23.98
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 441136
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 138
+	Minor (reclaiming a frame) page faults: 488333
+	Voluntary context switches: 354
+	Involuntary context switches: 680
+	Swaps: 0
+	File system inputs: 23104
+	File system outputs: 63808
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

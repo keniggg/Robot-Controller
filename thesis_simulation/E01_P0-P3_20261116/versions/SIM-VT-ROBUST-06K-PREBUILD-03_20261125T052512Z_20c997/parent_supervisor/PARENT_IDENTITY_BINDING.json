@@ -1,0 +1,57 @@
+{
+  "mode": "one native fixture",
+  "request": "06K-ba3d6e-build-01",
+  "parent": {
+    "host_pid": 62731,
+    "start_ticks": 1406659,
+    "pid_ns_inode": 4026531836,
+    "boot_id": "79a8aad2-4d3b-43f3-a45c-4793c0695b68",
+    "exe_sha256": "298a9e830ed52f36c299427565485d717d1ce0179c0597cc16560513eb780b06"
+  },
+  "child": {
+    "host_pid": 62741,
+    "start_ticks": 1406696,
+    "pid_ns_inode": 4026532955,
+    "boot_id": "79a8aad2-4d3b-43f3-a45c-4793c0695b68",
+    "exe_sha256": "ce53b1a6326d9886cd750e8b2fee37d83b8950b6f57379b6db817f72080fbd53"
+  },
+  "tracer": {
+    "host_pid": 62739,
+    "start_ticks": 1406689,
+    "pid_ns_inode": 4026532955,
+    "boot_id": "79a8aad2-4d3b-43f3-a45c-4793c0695b68",
+    "exe_sha256": "1fe6386e83c2d637867ea1bf9413788a9225aa096f4559360ed1818f304366e4"
+  },
+  "signing_observer": {
+    "boot_id": "79a8aad2-4d3b-43f3-a45c-4793c0695b68",
+    "pid": 62745,
+    "start_ticks": 1406713
+  },
+  "maps": [
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-PREBUILD-03_20261125T052512Z_20c997/counter_integration/build/register_fixture",
+      "sha256": "ce53b1a6326d9886cd750e8b2fee37d83b8950b6f57379b6db817f72080fbd53",
+      "inode": 24643063,
+      "dev": "08:11"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/ld-2.31.so",
+      "sha256": "cfd44e4341767033532d1483c8250d200ad4cdf535d0abc19064ae34cdc51ca0",
+      "inode": 1181857,
+      "dev": "08:05"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libc-2.31.so",
+      "sha256": "53b909551f8e581120ddc2d24cfb5df76c52e3c2e2a5dac0d202b25638b3e902",
+      "inode": 1181871,
+      "dev": "08:05"
+    }
+  ],
+  "mxcsr": 8064,
+  "x87_control": 895,
+  "registered_sites": 11,
+  "challenge": "2f1a6c50d07907df0bf1aa6468c8e4b33e82b4209dc1a9fa",
+  "pinned_fixture_elf": "ce53b1a6326d9886cd750e8b2fee37d83b8950b6f57379b6db817f72080fbd53",
+  "signed_child_checks": 2,
+  "new_model_identity": null
+}

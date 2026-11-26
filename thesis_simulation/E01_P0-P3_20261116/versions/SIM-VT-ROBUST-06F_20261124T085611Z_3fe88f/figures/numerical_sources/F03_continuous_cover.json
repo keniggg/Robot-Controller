@@ -1,0 +1,1710 @@
+{
+  "caption": "每个半径覆盖 32 个叶，纵轴为每个叶的保守平方范数代价除以容许值。",
+  "series": [
+    {
+      "id": "R32-000",
+      "parent": "",
+      "radius_den": "32",
+      "total_W_squared": "1.8530611612331296e-06",
+      "budget_W_squared": "7.31048583984381e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R32-001",
+      "parent": "R32-000",
+      "radius_den": "32",
+      "total_W_squared": "1.648549219178307e-06",
+      "budget_W_squared": "7.31048583984381e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R32-002",
+      "parent": "R32-000",
+      "radius_den": "32",
+      "total_W_squared": "1.6487353257432165e-06",
+      "budget_W_squared": "7.31048583984381e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R32-003",
+      "parent": "R32-002",
+      "radius_den": "32",
+      "total_W_squared": "1.5450551578641454e-06",
+      "budget_W_squared": "7.31048583984381e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R32-004",
+      "parent": "R32-002",
+      "radius_den": "32",
+      "total_W_squared": "8.841174426820867e-07",
+      "budget_W_squared": "7.31048583984381e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R32-005",
+      "parent": "R32-001",
+      "radius_den": "32",
+      "total_W_squared": "8.840361092807027e-07",
+      "budget_W_squared": "7.31048583984381e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R32-006",
+      "parent": "R32-001",
+      "radius_den": "32",
+      "total_W_squared": "1.5450142234702139e-06",
+      "budget_W_squared": "7.31048583984381e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R32-007",
+      "parent": "R32-003",
+      "radius_den": "32",
+      "total_W_squared": "1.5450551578641454e-06",
+      "budget_W_squared": "7.31048583984381e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R32-008",
+      "parent": "R32-003",
+      "radius_den": "32",
+      "total_W_squared": "1.5450551578641454e-06",
+      "budget_W_squared": "7.31048583984381e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R32-009",
+      "parent": "R32-007",
+      "radius_den": "32",
+      "total_W_squared": "8.790265071011007e-07",
+      "budget_W_squared": "7.31048583984381e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R32-010",
+      "parent": "R32-007",
+      "radius_den": "32",
+      "total_W_squared": "1.5450551578641454e-06",
+      "budget_W_squared": "7.31048583984381e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R32-011",
+      "parent": "R32-008",
+      "radius_den": "32",
+      "total_W_squared": "1.5450551578641454e-06",
+      "budget_W_squared": "7.31048583984381e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R32-012",
+      "parent": "R32-008",
+      "radius_den": "32",
+      "total_W_squared": "8.790264910753555e-07",
+      "budget_W_squared": "7.31048583984381e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R32-013",
+      "parent": "R32-010",
+      "radius_den": "32",
+      "total_W_squared": "1.3612180082925183e-06",
+      "budget_W_squared": "7.31048583984381e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R32-014",
+      "parent": "R32-010",
+      "radius_den": "32",
+      "total_W_squared": "1.5450551578641454e-06",
+      "budget_W_squared": "7.31048583984381e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R32-015",
+      "parent": "R32-014",
+      "radius_den": "32",
+      "total_W_squared": "1.4949823274660528e-06",
+      "budget_W_squared": "7.31048583984381e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R32-016",
+      "parent": "R32-014",
+      "radius_den": "32",
+      "total_W_squared": "1.3191416277358066e-06",
+      "budget_W_squared": "7.31048583984381e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R32-017",
+      "parent": "R32-011",
+      "radius_den": "32",
+      "total_W_squared": "1.5450551578641454e-06",
+      "budget_W_squared": "7.31048583984381e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R32-018",
+      "parent": "R32-011",
+      "radius_den": "32",
+      "total_W_squared": "1.3612179983211661e-06",
+      "budget_W_squared": "7.31048583984381e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R32-019",
+      "parent": "R32-017",
+      "radius_den": "32",
+      "total_W_squared": "1.4949823239830722e-06",
+      "budget_W_squared": "7.31048583984381e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R32-020",
+      "parent": "R32-017",
+      "radius_den": "32",
+      "total_W_squared": "1.3191416244638179e-06",
+      "budget_W_squared": "7.31048583984381e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R32-021",
+      "parent": "R32-006",
+      "radius_den": "32",
+      "total_W_squared": "1.5450142234702139e-06",
+      "budget_W_squared": "7.31048583984381e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R32-022",
+      "parent": "R32-006",
+      "radius_den": "32",
+      "total_W_squared": "1.5450142234702139e-06",
+      "budget_W_squared": "7.31048583984381e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R32-023",
+      "parent": "R32-022",
+      "radius_den": "32",
+      "total_W_squared": "1.4285512436237093e-06",
+      "budget_W_squared": "7.31048583984381e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R32-024",
+      "parent": "R32-022",
+      "radius_den": "32",
+      "total_W_squared": "8.663640083599506e-07",
+      "budget_W_squared": "7.31048583984381e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R32-025",
+      "parent": "R32-021",
+      "radius_den": "32",
+      "total_W_squared": "8.653498576075536e-07",
+      "budget_W_squared": "7.31048583984381e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R32-026",
+      "parent": "R32-021",
+      "radius_den": "32",
+      "total_W_squared": "1.4283867036220977e-06",
+      "budget_W_squared": "7.31048583984381e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R32-027",
+      "parent": "R32-023",
+      "radius_den": "32",
+      "total_W_squared": "1.2480442081174087e-06",
+      "budget_W_squared": "7.31048583984381e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R32-028",
+      "parent": "R32-023",
+      "radius_den": "32",
+      "total_W_squared": "1.1162296745617447e-06",
+      "budget_W_squared": "7.31048583984381e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R32-029",
+      "parent": "R32-026",
+      "radius_den": "32",
+      "total_W_squared": "1.116031094749322e-06",
+      "budget_W_squared": "7.31048583984381e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R32-030",
+      "parent": "R32-026",
+      "radius_den": "32",
+      "total_W_squared": "1.2482894442250302e-06",
+      "budget_W_squared": "7.31048583984381e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R32-031",
+      "parent": "R32-013",
+      "radius_den": "32",
+      "total_W_squared": "1.3157085750986853e-06",
+      "budget_W_squared": "7.31048583984381e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R32-032",
+      "parent": "R32-013",
+      "radius_den": "32",
+      "total_W_squared": "1.1509338970762348e-06",
+      "budget_W_squared": "7.31048583984381e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R32-033",
+      "parent": "R32-018",
+      "radius_den": "32",
+      "total_W_squared": "1.3157085652951963e-06",
+      "budget_W_squared": "7.31048583984381e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R32-034",
+      "parent": "R32-018",
+      "radius_den": "32",
+      "total_W_squared": "1.1509338879071768e-06",
+      "budget_W_squared": "7.31048583984381e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R32-035",
+      "parent": "R32-030",
+      "radius_den": "32",
+      "total_W_squared": "1.0689127087221796e-06",
+      "budget_W_squared": "7.31048583984381e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R32-036",
+      "parent": "R32-030",
+      "radius_den": "32",
+      "total_W_squared": "1.2070705934271145e-06",
+      "budget_W_squared": "7.31048583984381e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R32-037",
+      "parent": "R32-027",
+      "radius_den": "32",
+      "total_W_squared": "1.0685203268220061e-06",
+      "budget_W_squared": "7.31048583984381e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R32-038",
+      "parent": "R32-027",
+      "radius_den": "32",
+      "total_W_squared": "1.2069958886009624e-06",
+      "budget_W_squared": "7.31048583984381e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R32-039",
+      "parent": "R32-028",
+      "radius_den": "32",
+      "total_W_squared": "9.468921018986325e-07",
+      "budget_W_squared": "7.31048583984381e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R32-040",
+      "parent": "R32-028",
+      "radius_den": "32",
+      "total_W_squared": "1.078723364121424e-06",
+      "budget_W_squared": "7.31048583984381e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R32-041",
+      "parent": "R32-029",
+      "radius_den": "32",
+      "total_W_squared": "9.466915491340963e-07",
+      "budget_W_squared": "7.31048583984381e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R32-042",
+      "parent": "R32-029",
+      "radius_den": "32",
+      "total_W_squared": "1.0785530566317567e-06",
+      "budget_W_squared": "7.31048583984381e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R32-043",
+      "parent": "R32-004",
+      "radius_den": "32",
+      "total_W_squared": "8.841174426820867e-07",
+      "budget_W_squared": "7.31048583984381e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R32-044",
+      "parent": "R32-004",
+      "radius_den": "32",
+      "total_W_squared": "8.841174426820867e-07",
+      "budget_W_squared": "7.31048583984381e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R32-045",
+      "parent": "R32-044",
+      "radius_den": "32",
+      "total_W_squared": "8.841174426820867e-07",
+      "budget_W_squared": "7.31048583984381e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R32-046",
+      "parent": "R32-044",
+      "radius_den": "32",
+      "total_W_squared": "4.0113208559679717e-07",
+      "budget_W_squared": "7.31048583984381e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R32-047",
+      "parent": "R32-043",
+      "radius_den": "32",
+      "total_W_squared": "4.011320641872789e-07",
+      "budget_W_squared": "7.31048583984381e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R32-048",
+      "parent": "R32-043",
+      "radius_den": "32",
+      "total_W_squared": "8.841174426820867e-07",
+      "budget_W_squared": "7.31048583984381e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R32-049",
+      "parent": "R32-045",
+      "radius_den": "32",
+      "total_W_squared": "8.841174426820867e-07",
+      "budget_W_squared": "7.31048583984381e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R32-050",
+      "parent": "R32-045",
+      "radius_den": "32",
+      "total_W_squared": "7.459211058402242e-07",
+      "budget_W_squared": "7.31048583984381e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R32-051",
+      "parent": "R32-049",
+      "radius_den": "32",
+      "total_W_squared": "8.512595766765039e-07",
+      "budget_W_squared": "7.31048583984381e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R32-052",
+      "parent": "R32-049",
+      "radius_den": "32",
+      "total_W_squared": "2.958089000285294e-07",
+      "budget_W_squared": "7.31048583984381e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R32-053",
+      "parent": "R32-048",
+      "radius_den": "32",
+      "total_W_squared": "7.459210912426421e-07",
+      "budget_W_squared": "7.31048583984381e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R32-054",
+      "parent": "R32-048",
+      "radius_den": "32",
+      "total_W_squared": "8.841174426820867e-07",
+      "budget_W_squared": "7.31048583984381e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R32-055",
+      "parent": "R32-054",
+      "radius_den": "32",
+      "total_W_squared": "8.512595714781116e-07",
+      "budget_W_squared": "7.31048583984381e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R32-056",
+      "parent": "R32-054",
+      "radius_den": "32",
+      "total_W_squared": "2.958088969640939e-07",
+      "budget_W_squared": "7.31048583984381e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R32-057",
+      "parent": "R32-005",
+      "radius_den": "32",
+      "total_W_squared": "8.840361092807027e-07",
+      "budget_W_squared": "7.31048583984381e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R32-058",
+      "parent": "R32-005",
+      "radius_den": "32",
+      "total_W_squared": "8.840361092807027e-07",
+      "budget_W_squared": "7.31048583984381e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R32-059",
+      "parent": "R32-057",
+      "radius_den": "32",
+      "total_W_squared": "4.1775816938843023e-07",
+      "budget_W_squared": "7.31048583984381e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R32-060",
+      "parent": "R32-057",
+      "radius_den": "32",
+      "total_W_squared": "8.840361092807027e-07",
+      "budget_W_squared": "7.31048583984381e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R32-061",
+      "parent": "R32-058",
+      "radius_den": "32",
+      "total_W_squared": "8.840361092807027e-07",
+      "budget_W_squared": "7.31048583984381e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R32-062",
+      "parent": "R32-058",
+      "radius_den": "32",
+      "total_W_squared": "4.17532124495899e-07",
+      "budget_W_squared": "7.31048583984381e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R40-063",
+      "parent": "",
+      "radius_den": "40",
+      "total_W_squared": "7.604550672108764e-07",
+      "budget_W_squared": "4.678710937500038e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R40-064",
+      "parent": "R40-063",
+      "radius_den": "40",
+      "total_W_squared": "6.766259233760337e-07",
+      "budget_W_squared": "4.678710937500038e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R40-065",
+      "parent": "R40-063",
+      "radius_den": "40",
+      "total_W_squared": "6.766869926418758e-07",
+      "budget_W_squared": "4.678710937500038e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R40-066",
+      "parent": "R40-065",
+      "radius_den": "40",
+      "total_W_squared": "6.341855764393807e-07",
+      "budget_W_squared": "4.678710937500038e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R40-067",
+      "parent": "R40-065",
+      "radius_den": "40",
+      "total_W_squared": "3.631434735951609e-07",
+      "budget_W_squared": "4.678710937500038e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R40-068",
+      "parent": "R40-064",
+      "radius_den": "40",
+      "total_W_squared": "3.6311677352288326e-07",
+      "budget_W_squared": "4.678710937500038e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R40-069",
+      "parent": "R40-064",
+      "radius_den": "40",
+      "total_W_squared": "6.341721067523304e-07",
+      "budget_W_squared": "4.678710937500038e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R40-070",
+      "parent": "R40-066",
+      "radius_den": "40",
+      "total_W_squared": "6.341855764393807e-07",
+      "budget_W_squared": "4.678710937500038e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R40-071",
+      "parent": "R40-066",
+      "radius_den": "40",
+      "total_W_squared": "6.341855764393807e-07",
+      "budget_W_squared": "4.678710937500038e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R40-072",
+      "parent": "R40-070",
+      "radius_den": "40",
+      "total_W_squared": "3.610579999474031e-07",
+      "budget_W_squared": "4.678710937500038e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R40-073",
+      "parent": "R40-070",
+      "radius_den": "40",
+      "total_W_squared": "6.341855764393807e-07",
+      "budget_W_squared": "4.678710937500038e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R40-074",
+      "parent": "R40-071",
+      "radius_den": "40",
+      "total_W_squared": "6.341855764393807e-07",
+      "budget_W_squared": "4.678710937500038e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R40-075",
+      "parent": "R40-071",
+      "radius_den": "40",
+      "total_W_squared": "3.6105799173095015e-07",
+      "budget_W_squared": "4.678710937500038e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R40-076",
+      "parent": "R40-073",
+      "radius_den": "40",
+      "total_W_squared": "5.58805744599859e-07",
+      "budget_W_squared": "4.678710937500038e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R40-077",
+      "parent": "R40-073",
+      "radius_den": "40",
+      "total_W_squared": "6.341855764393807e-07",
+      "budget_W_squared": "4.678710937500038e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R40-078",
+      "parent": "R40-077",
+      "radius_den": "40",
+      "total_W_squared": "6.136563550027335e-07",
+      "budget_W_squared": "4.678710937500038e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R40-079",
+      "parent": "R40-077",
+      "radius_den": "40",
+      "total_W_squared": "5.415528703887214e-07",
+      "budget_W_squared": "4.678710937500038e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R40-080",
+      "parent": "R40-074",
+      "radius_den": "40",
+      "total_W_squared": "6.341855764393807e-07",
+      "budget_W_squared": "4.678710937500038e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R40-081",
+      "parent": "R40-074",
+      "radius_den": "40",
+      "total_W_squared": "5.58805739488838e-07",
+      "budget_W_squared": "4.678710937500038e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R40-082",
+      "parent": "R40-080",
+      "radius_den": "40",
+      "total_W_squared": "6.136563532173191e-07",
+      "budget_W_squared": "4.678710937500038e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R40-083",
+      "parent": "R40-080",
+      "radius_den": "40",
+      "total_W_squared": "5.415528687114746e-07",
+      "budget_W_squared": "4.678710937500038e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R40-084",
+      "parent": "R40-069",
+      "radius_den": "40",
+      "total_W_squared": "6.341721067523304e-07",
+      "budget_W_squared": "4.678710937500038e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R40-085",
+      "parent": "R40-069",
+      "radius_den": "40",
+      "total_W_squared": "6.341721067523304e-07",
+      "budget_W_squared": "4.678710937500038e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R40-086",
+      "parent": "R40-085",
+      "radius_den": "40",
+      "total_W_squared": "5.864166469035432e-07",
+      "budget_W_squared": "4.678710937500038e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R40-087",
+      "parent": "R40-085",
+      "radius_den": "40",
+      "total_W_squared": "3.5586457534417255e-07",
+      "budget_W_squared": "4.678710937500038e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R40-088",
+      "parent": "R40-084",
+      "radius_den": "40",
+      "total_W_squared": "3.554490792857482e-07",
+      "budget_W_squared": "4.678710937500038e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R40-089",
+      "parent": "R40-084",
+      "radius_den": "40",
+      "total_W_squared": "5.863495676351785e-07",
+      "budget_W_squared": "4.678710937500038e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R40-090",
+      "parent": "R40-086",
+      "radius_den": "40",
+      "total_W_squared": "5.123985446046966e-07",
+      "budget_W_squared": "4.678710937500038e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R40-091",
+      "parent": "R40-086",
+      "radius_den": "40",
+      "total_W_squared": "4.5834276800472136e-07",
+      "budget_W_squared": "4.678710937500038e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R40-092",
+      "parent": "R40-089",
+      "radius_den": "40",
+      "total_W_squared": "4.5826179577773726e-07",
+      "budget_W_squared": "4.678710937500038e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R40-093",
+      "parent": "R40-089",
+      "radius_den": "40",
+      "total_W_squared": "5.124992753624887e-07",
+      "budget_W_squared": "4.678710937500038e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R40-094",
+      "parent": "R40-076",
+      "radius_den": "40",
+      "total_W_squared": "5.401461280338283e-07",
+      "budget_W_squared": "4.678710937500038e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R40-095",
+      "parent": "R40-076",
+      "radius_den": "40",
+      "total_W_squared": "4.725750928157341e-07",
+      "budget_W_squared": "4.678710937500038e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R40-096",
+      "parent": "R40-081",
+      "radius_den": "40",
+      "total_W_squared": "5.401461230085137e-07",
+      "budget_W_squared": "4.678710937500038e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R40-097",
+      "parent": "R40-081",
+      "radius_den": "40",
+      "total_W_squared": "4.725750881151414e-07",
+      "budget_W_squared": "4.678710937500038e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R40-098",
+      "parent": "R40-093",
+      "radius_den": "40",
+      "total_W_squared": "4.3893844562103546e-07",
+      "budget_W_squared": "4.678710937500038e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R40-099",
+      "parent": "R40-093",
+      "radius_den": "40",
+      "total_W_squared": "4.955959137114345e-07",
+      "budget_W_squared": "4.678710937500038e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R40-100",
+      "parent": "R40-090",
+      "radius_den": "40",
+      "total_W_squared": "4.387773902859164e-07",
+      "budget_W_squared": "4.678710937500038e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R40-101",
+      "parent": "R40-090",
+      "radius_den": "40",
+      "total_W_squared": "4.955650983820843e-07",
+      "budget_W_squared": "4.678710937500038e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R40-102",
+      "parent": "R40-091",
+      "radius_den": "40",
+      "total_W_squared": "3.8889383700766457e-07",
+      "budget_W_squared": "4.678710937500038e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R40-103",
+      "parent": "R40-091",
+      "radius_den": "40",
+      "total_W_squared": "4.4296079642518483e-07",
+      "budget_W_squared": "4.678710937500038e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R40-104",
+      "parent": "R40-092",
+      "radius_den": "40",
+      "total_W_squared": "3.888119985346971e-07",
+      "budget_W_squared": "4.678710937500038e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R40-105",
+      "parent": "R40-092",
+      "radius_den": "40",
+      "total_W_squared": "4.4289128243615824e-07",
+      "budget_W_squared": "4.678710937500038e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R40-106",
+      "parent": "R40-067",
+      "radius_den": "40",
+      "total_W_squared": "3.631434735951609e-07",
+      "budget_W_squared": "4.678710937500038e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R40-107",
+      "parent": "R40-067",
+      "radius_den": "40",
+      "total_W_squared": "3.631434735951609e-07",
+      "budget_W_squared": "4.678710937500038e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R40-108",
+      "parent": "R40-107",
+      "radius_den": "40",
+      "total_W_squared": "3.631434735951609e-07",
+      "budget_W_squared": "4.678710937500038e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R40-109",
+      "parent": "R40-107",
+      "radius_den": "40",
+      "total_W_squared": "1.6498660771640516e-07",
+      "budget_W_squared": "4.678710937500038e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R40-110",
+      "parent": "R40-106",
+      "radius_den": "40",
+      "total_W_squared": "1.649865967320005e-07",
+      "budget_W_squared": "4.678710937500038e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R40-111",
+      "parent": "R40-106",
+      "radius_den": "40",
+      "total_W_squared": "3.631434735951609e-07",
+      "budget_W_squared": "4.678710937500038e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R40-112",
+      "parent": "R40-108",
+      "radius_den": "40",
+      "total_W_squared": "3.631434735951609e-07",
+      "budget_W_squared": "4.678710937500038e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R40-113",
+      "parent": "R40-108",
+      "radius_den": "40",
+      "total_W_squared": "3.064571992587217e-07",
+      "budget_W_squared": "4.678710937500038e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R40-114",
+      "parent": "R40-112",
+      "radius_den": "40",
+      "total_W_squared": "3.4966868242569744e-07",
+      "budget_W_squared": "4.678710937500038e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R40-115",
+      "parent": "R40-112",
+      "radius_den": "40",
+      "total_W_squared": "1.2175140357086992e-07",
+      "budget_W_squared": "4.678710937500038e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R40-116",
+      "parent": "R40-111",
+      "radius_den": "40",
+      "total_W_squared": "3.0645719177342407e-07",
+      "budget_W_squared": "4.678710937500038e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R40-117",
+      "parent": "R40-111",
+      "radius_den": "40",
+      "total_W_squared": "3.631434735951609e-07",
+      "budget_W_squared": "4.678710937500038e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R40-118",
+      "parent": "R40-117",
+      "radius_den": "40",
+      "total_W_squared": "3.496686797602547e-07",
+      "budget_W_squared": "4.678710937500038e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R40-119",
+      "parent": "R40-117",
+      "radius_den": "40",
+      "total_W_squared": "1.2175140199802678e-07",
+      "budget_W_squared": "4.678710937500038e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R40-120",
+      "parent": "R40-068",
+      "radius_den": "40",
+      "total_W_squared": "3.6311677352288326e-07",
+      "budget_W_squared": "4.678710937500038e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R40-121",
+      "parent": "R40-068",
+      "radius_den": "40",
+      "total_W_squared": "3.6311677352288326e-07",
+      "budget_W_squared": "4.678710937500038e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R40-122",
+      "parent": "R40-120",
+      "radius_den": "40",
+      "total_W_squared": "1.7181384956035127e-07",
+      "budget_W_squared": "4.678710937500038e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R40-123",
+      "parent": "R40-120",
+      "radius_den": "40",
+      "total_W_squared": "3.6311677352288326e-07",
+      "budget_W_squared": "4.678710937500038e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R40-124",
+      "parent": "R40-121",
+      "radius_den": "40",
+      "total_W_squared": "3.6311677352288326e-07",
+      "budget_W_squared": "4.678710937500038e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R40-125",
+      "parent": "R40-121",
+      "radius_den": "40",
+      "total_W_squared": "1.7172103868828035e-07",
+      "budget_W_squared": "4.678710937500038e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R48-126",
+      "parent": "",
+      "radius_den": "48",
+      "total_W_squared": "3.6759232813725126e-07",
+      "budget_W_squared": "3.24910481770836e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R48-127",
+      "parent": "R48-126",
+      "radius_den": "48",
+      "total_W_squared": "3.271233186930019e-07",
+      "budget_W_squared": "3.24910481770836e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R48-128",
+      "parent": "R48-126",
+      "radius_den": "48",
+      "total_W_squared": "3.271479033158218e-07",
+      "budget_W_squared": "3.24910481770836e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R48-129",
+      "parent": "R48-128",
+      "radius_den": "48",
+      "total_W_squared": "3.066286025720779e-07",
+      "budget_W_squared": "3.24910481770836e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R48-130",
+      "parent": "R48-128",
+      "radius_den": "48",
+      "total_W_squared": "1.7572611247083798e-07",
+      "budget_W_squared": "3.24910481770836e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R48-131",
+      "parent": "R48-127",
+      "radius_den": "48",
+      "total_W_squared": "1.757153583744809e-07",
+      "budget_W_squared": "3.24910481770836e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R48-132",
+      "parent": "R48-127",
+      "radius_den": "48",
+      "total_W_squared": "3.066231620364611e-07",
+      "budget_W_squared": "3.24910481770836e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R48-133",
+      "parent": "R48-129",
+      "radius_den": "48",
+      "total_W_squared": "3.066286025720779e-07",
+      "budget_W_squared": "3.24910481770836e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R48-134",
+      "parent": "R48-129",
+      "radius_den": "48",
+      "total_W_squared": "3.066286025720779e-07",
+      "budget_W_squared": "3.24910481770836e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R48-135",
+      "parent": "R48-133",
+      "radius_den": "48",
+      "total_W_squared": "1.7471953054307656e-07",
+      "budget_W_squared": "3.24910481770836e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R48-136",
+      "parent": "R48-133",
+      "radius_den": "48",
+      "total_W_squared": "3.066286025720779e-07",
+      "budget_W_squared": "3.24910481770836e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R48-137",
+      "parent": "R48-134",
+      "radius_den": "48",
+      "total_W_squared": "3.066286025720779e-07",
+      "budget_W_squared": "3.24910481770836e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R48-138",
+      "parent": "R48-134",
+      "radius_den": "48",
+      "total_W_squared": "1.7471952577994944e-07",
+      "budget_W_squared": "3.24910481770836e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R48-139",
+      "parent": "R48-136",
+      "radius_den": "48",
+      "total_W_squared": "2.702284891686902e-07",
+      "budget_W_squared": "3.24910481770836e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R48-140",
+      "parent": "R48-136",
+      "radius_den": "48",
+      "total_W_squared": "3.066286025720779e-07",
+      "budget_W_squared": "3.24910481770836e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R48-141",
+      "parent": "R48-140",
+      "radius_den": "48",
+      "total_W_squared": "2.9671618477966863e-07",
+      "budget_W_squared": "3.24910481770836e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R48-142",
+      "parent": "R48-140",
+      "radius_den": "48",
+      "total_W_squared": "2.6189703844737886e-07",
+      "budget_W_squared": "3.24910481770836e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R48-143",
+      "parent": "R48-137",
+      "radius_den": "48",
+      "total_W_squared": "3.066286025720779e-07",
+      "budget_W_squared": "3.24910481770836e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R48-144",
+      "parent": "R48-137",
+      "radius_den": "48",
+      "total_W_squared": "2.7022848620672153e-07",
+      "budget_W_squared": "3.24910481770836e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R48-145",
+      "parent": "R48-143",
+      "radius_den": "48",
+      "total_W_squared": "2.9671618374503154e-07",
+      "budget_W_squared": "3.24910481770836e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R48-146",
+      "parent": "R48-143",
+      "radius_den": "48",
+      "total_W_squared": "2.6189703747554095e-07",
+      "budget_W_squared": "3.24910481770836e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R48-147",
+      "parent": "R48-132",
+      "radius_den": "48",
+      "total_W_squared": "3.066231620364611e-07",
+      "budget_W_squared": "3.24910481770836e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R48-148",
+      "parent": "R48-132",
+      "radius_den": "48",
+      "total_W_squared": "3.066231620364611e-07",
+      "budget_W_squared": "3.24910481770836e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R48-149",
+      "parent": "R48-148",
+      "radius_den": "48",
+      "total_W_squared": "2.835622587098923e-07",
+      "budget_W_squared": "3.24910481770836e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R48-150",
+      "parent": "R48-148",
+      "radius_den": "48",
+      "total_W_squared": "1.7221080899726948e-07",
+      "budget_W_squared": "3.24910481770836e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R48-151",
+      "parent": "R48-147",
+      "radius_den": "48",
+      "total_W_squared": "1.7201023331091473e-07",
+      "budget_W_squared": "3.24910481770836e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R48-152",
+      "parent": "R48-147",
+      "radius_den": "48",
+      "total_W_squared": "2.8352998534873574e-07",
+      "budget_W_squared": "3.24910481770836e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R48-153",
+      "parent": "R48-149",
+      "radius_den": "48",
+      "total_W_squared": "2.478175921125651e-07",
+      "budget_W_squared": "3.24910481770836e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R48-154",
+      "parent": "R48-149",
+      "radius_den": "48",
+      "total_W_squared": "2.217106359819081e-07",
+      "budget_W_squared": "3.24910481770836e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R48-155",
+      "parent": "R48-152",
+      "radius_den": "48",
+      "total_W_squared": "2.2167167194986913e-07",
+      "budget_W_squared": "3.24910481770836e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R48-156",
+      "parent": "R48-152",
+      "radius_den": "48",
+      "total_W_squared": "2.4786628943693913e-07",
+      "budget_W_squared": "3.24910481770836e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R48-157",
+      "parent": "R48-139",
+      "radius_den": "48",
+      "total_W_squared": "2.6121802017333573e-07",
+      "budget_W_squared": "3.24910481770836e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R48-158",
+      "parent": "R48-139",
+      "radius_den": "48",
+      "total_W_squared": "2.2858457888417268e-07",
+      "budget_W_squared": "3.24910481770836e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R48-159",
+      "parent": "R48-144",
+      "radius_den": "48",
+      "total_W_squared": "2.6121801726135997e-07",
+      "budget_W_squared": "3.24910481770836e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R48-160",
+      "parent": "R48-144",
+      "radius_den": "48",
+      "total_W_squared": "2.2858457615989963e-07",
+      "budget_W_squared": "3.24910481770836e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R48-161",
+      "parent": "R48-156",
+      "radius_den": "48",
+      "total_W_squared": "2.12338768199209e-07",
+      "budget_W_squared": "3.24910481770836e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R48-162",
+      "parent": "R48-156",
+      "radius_den": "48",
+      "total_W_squared": "2.397027129156822e-07",
+      "budget_W_squared": "3.24910481770836e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R48-163",
+      "parent": "R48-153",
+      "radius_den": "48",
+      "total_W_squared": "2.1226093428344417e-07",
+      "budget_W_squared": "3.24910481770836e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R48-164",
+      "parent": "R48-153",
+      "radius_den": "48",
+      "total_W_squared": "2.39687774191089e-07",
+      "budget_W_squared": "3.24910481770836e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R48-165",
+      "parent": "R48-154",
+      "radius_den": "48",
+      "total_W_squared": "1.8816602707732316e-07",
+      "budget_W_squared": "3.24910481770836e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R48-166",
+      "parent": "R48-154",
+      "radius_den": "48",
+      "total_W_squared": "2.142811915795042e-07",
+      "budget_W_squared": "3.24910481770836e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R48-167",
+      "parent": "R48-155",
+      "radius_den": "48",
+      "total_W_squared": "1.881266248202221e-07",
+      "budget_W_squared": "3.24910481770836e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R48-168",
+      "parent": "R48-155",
+      "radius_den": "48",
+      "total_W_squared": "2.1424771796375963e-07",
+      "budget_W_squared": "3.24910481770836e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R48-169",
+      "parent": "R48-130",
+      "radius_den": "48",
+      "total_W_squared": "1.7572611247083798e-07",
+      "budget_W_squared": "3.24910481770836e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R48-170",
+      "parent": "R48-130",
+      "radius_den": "48",
+      "total_W_squared": "1.7572611247083798e-07",
+      "budget_W_squared": "3.24910481770836e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R48-171",
+      "parent": "R48-170",
+      "radius_den": "48",
+      "total_W_squared": "1.7572611247083798e-07",
+      "budget_W_squared": "3.24910481770836e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R48-172",
+      "parent": "R48-170",
+      "radius_den": "48",
+      "total_W_squared": "7.997023656954582e-08",
+      "budget_W_squared": "3.24910481770836e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R48-173",
+      "parent": "R48-169",
+      "radius_den": "48",
+      "total_W_squared": "7.997023019660121e-08",
+      "budget_W_squared": "3.24910481770836e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R48-174",
+      "parent": "R48-169",
+      "radius_den": "48",
+      "total_W_squared": "1.7572611247083798e-07",
+      "budget_W_squared": "3.24910481770836e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R48-175",
+      "parent": "R48-171",
+      "radius_den": "48",
+      "total_W_squared": "1.7572611247083798e-07",
+      "budget_W_squared": "3.24910481770836e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R48-176",
+      "parent": "R48-171",
+      "radius_den": "48",
+      "total_W_squared": "1.483406371077663e-07",
+      "budget_W_squared": "3.24910481770836e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R48-177",
+      "parent": "R48-175",
+      "radius_den": "48",
+      "total_W_squared": "1.692175145173383e-07",
+      "budget_W_squared": "3.24910481770836e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R48-178",
+      "parent": "R48-175",
+      "radius_den": "48",
+      "total_W_squared": "5.906341412484269e-08",
+      "budget_W_squared": "3.24910481770836e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R48-179",
+      "parent": "R48-174",
+      "radius_den": "48",
+      "total_W_squared": "1.4834063276788103e-07",
+      "budget_W_squared": "3.24910481770836e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R48-180",
+      "parent": "R48-174",
+      "radius_den": "48",
+      "total_W_squared": "1.7572611247083798e-07",
+      "budget_W_squared": "3.24910481770836e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R48-181",
+      "parent": "R48-180",
+      "radius_den": "48",
+      "total_W_squared": "1.6921751297225388e-07",
+      "budget_W_squared": "3.24910481770836e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R48-182",
+      "parent": "R48-180",
+      "radius_den": "48",
+      "total_W_squared": "5.906341321202145e-08",
+      "budget_W_squared": "3.24910481770836e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R48-183",
+      "parent": "R48-131",
+      "radius_den": "48",
+      "total_W_squared": "1.757153583744809e-07",
+      "budget_W_squared": "3.24910481770836e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R48-184",
+      "parent": "R48-131",
+      "radius_den": "48",
+      "total_W_squared": "1.757153583744809e-07",
+      "budget_W_squared": "3.24910481770836e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R48-185",
+      "parent": "R48-183",
+      "radius_den": "48",
+      "total_W_squared": "8.32720111431855e-08",
+      "budget_W_squared": "3.24910481770836e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R48-186",
+      "parent": "R48-183",
+      "radius_den": "48",
+      "total_W_squared": "1.757153583744809e-07",
+      "budget_W_squared": "3.24910481770836e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R48-187",
+      "parent": "R48-184",
+      "radius_den": "48",
+      "total_W_squared": "1.757153583744809e-07",
+      "budget_W_squared": "3.24910481770836e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    },
+    {
+      "id": "R48-188",
+      "parent": "R48-184",
+      "radius_den": "48",
+      "total_W_squared": "8.32271260988054e-08",
+      "budget_W_squared": "3.24910481770836e-06",
+      "status_A": "PASS",
+      "status_B": "PASS"
+    }
+  ],
+  "inputs": {
+    "strip5_branch_bound/full_inclusion.json": "b2f43eb04e437aa8f3bc5699edcb51b1eef97614adc60fb84cf1c78421ea153a",
+    "strip5_branch_bound/strip5_cells.csv": "a11bd4a9e71c8ed04ee3f15f88c82c6dc833a9896b7f0dbcfdac432385db1e05"
+  }
+}

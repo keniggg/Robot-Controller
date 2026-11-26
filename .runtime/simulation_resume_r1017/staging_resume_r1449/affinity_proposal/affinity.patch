@@ -1,0 +1,349 @@
+--- a/simulation_validation/process_affinity.py
++++ b/simulation_validation/process_affinity.py
+@@ -2,7 +2,14 @@
+ import json
+ import os
+ from pathlib import Path
+-from .evidence import write_new
++from .evidence import checked_path, reference, write_new
++
++MANIFEST_KEY = 'process_affinity_record'
++POLICY = 'physics2_graph4_prediction2_v1'
++KIND = 'isolated_role_affinity_record'
++SOURCE_FILE = Path(__file__).resolve()
++MAX_THREADS = 256
++MAX_PASSES = 3
+ 
+ 
+ def allocation(cpus):
+@@ -15,18 +22,125 @@
+     return {name:list(cpus) for name in ('physics','graph','prediction')}
+ 
+ 
++def contrast_allocation(cpus):
++    allocation(cpus)
++    if len(cpus)!=8:raise ValueError('role-affinity contrast requires exactly eight CPUs')
++    cpus=sorted(cpus)
++    return dict(physics=cpus[:2],graph=cpus[2:6],prediction=cpus[6:])
++
++
++def record_for_current_runtime(cpus):
++    """Preparation data only; no affinity or environment mutation."""
++    return dict(schema=1,kind=KIND,policy=POLICY,cpu_budget=sorted(cpus),
++        allocation=contrast_allocation(cpus),max_threads=MAX_THREADS,max_passes=MAX_PASSES,
++        source_files={str(SOURCE_FILE):reference(SOURCE_FILE)['sha256']},
++        hardware_connected=False,production_files_modified=False)
++
++
++def _need(value,message):
++    if not value:raise ValueError(message)
++
++
++def _checked_ref(value):
++    _need(isinstance(value,dict) and set(value)=={'path','sha256'},'exact affinity reference required')
++    path=Path(value['path'])
++    _need(path.is_absolute() and path.resolve(strict=True)==path and path.is_file(),'canonical affinity reference required')
++    return checked_path(value)
++
++
++def selected_policy(cpus):
++    name=os.environ.get('INTEGRATED_SOURCE_MANIFEST')
++    if name is None:return None
++    path=Path(name)
++    _need(path.is_absolute() and path.resolve(strict=True)==path,'canonical affinity manifest required')
++    _need(path.stat().st_size<=16*1024**2,'bounded affinity manifest required')
++    manifest=json.loads(path.read_bytes())
++    if MANIFEST_KEY not in manifest:return None
++    selected=manifest[MANIFEST_KEY]
++    _need(os.environ.get('INTEGRATED_SANDBOX')=='1','role affinity requires kernel isolation')
++    host=os.environ.get('INTEGRATED_HOST_NET_NS');current=os.readlink('/proc/self/ns/net')
++    _need(host and current and host!=current,'role affinity requires private network namespace')
++    record_path=_checked_ref(selected)
++    _need(record_path.stat().st_size<=16384,'bounded affinity record required')
++    record=json.loads(record_path.read_bytes())
++    _need(set(record)=={'schema','kind','policy','cpu_budget','allocation','max_threads','max_passes',
++        'source_files','hardware_connected','production_files_modified'},'affinity record fields differ')
++    _need(type(record['schema']) is int and record['schema']==1 and record['kind']==KIND
++        and record['policy']==POLICY and record['hardware_connected'] is False
++        and record['production_files_modified'] is False,'unsupported affinity record')
++    allocation(record['cpu_budget'])
++    _need(isinstance(record['allocation'],dict) and set(record['allocation'])=={'physics','graph','prediction'},
++        'affinity role allowlist differs')
++    for assigned in record['allocation'].values():allocation(assigned)
++    _need(record['cpu_budget']==sorted(cpus) and record['allocation']==contrast_allocation(cpus)
++        and type(record['max_threads']) is int and record['max_threads']==MAX_THREADS
++        and type(record['max_passes']) is int and record['max_passes']==MAX_PASSES,
++        'affinity budget or fixed allocation differs')
++    _need(set(record['source_files'])=={str(SOURCE_FILE)},'affinity source allowlist differs')
++    canonical=manifest['canonical_source_sha256']
++    for item in [selected]+[dict(path=p,sha256=h) for p,h in record['source_files'].items()]:
++        _need(canonical.get(item['path'])==item['sha256'],'affinity source not manifest-bound')
++        _checked_ref(item)
++    return dict(reference=dict(selected),record=record)
++
++
++def _thread_ids():
++    ids=sorted(int(path.name) for path in Path('/proc/self/task').iterdir())
++    _need(0<len(ids)<=MAX_THREADS,'bounded process thread inventory required')
++    return ids
++
++
++def _bind_existing_threads(selected,budget):
++    """Bind all current threads; future threads/children inherit their owner.
++
++    Before any change, reject an existing thread outside this experiment's
++    budget. A bounded rescan catches startup races. No thread outside this
++    process and no system service can be addressed here.
++    """
++    before={};last=[]
++    for pass_number in range(MAX_PASSES):
++        ids=_thread_ids();observed={}
++        for tid in ids:
++            try:observed[tid]=sorted(os.sched_getaffinity(tid))
++            except ProcessLookupError:continue
++            _need(set(observed[tid])<=set(budget),'thread affinity escapes experiment budget')
++        for tid,cpus in observed.items():
++            before.setdefault(tid,cpus)
++            try:os.sched_setaffinity(tid,selected)
++            except ProcessLookupError:continue
++        final_ids=_thread_ids();last=[];all_selected=True
++        for tid in final_ids:
++            try:cpus=sorted(os.sched_getaffinity(tid))
++            except ProcessLookupError:continue
++            _need(set(cpus)<=set(budget),'new thread affinity escapes experiment budget')
++            last.append(dict(tid=tid,before=before.get(tid),actual=cpus))
++            all_selected=all_selected and cpus==selected
++        if all_selected and set(final_ids)==set(ids):
++            return dict(passes=pass_number+1,threads=last,
++                all_existing_threads_verified=True,future_threads_and_children='kernel affinity inheritance',
++                process_external_affinity_changed=False)
++    raise RuntimeError('process thread inventory did not stabilize under bounded affinity binding')
++
++
+ def apply_role(role, output):
+     if os.environ.get('INTEGRATED_SANDBOX')!='1':
+         raise RuntimeError('CPU assignment requires the isolated experiment')
+     budget=json.loads(os.environ['SIMULATION_EXPERIMENT_CPU_BUDGET'])
+-    roles=allocation(budget)
++    roles=allocation(budget);policy=selected_policy(budget)
++    if policy is not None:roles=policy['record']['allocation']
+     before=sorted(os.sched_getaffinity(0))
+     if not set(before)<=set(budget):raise ValueError('inherited CPUs escape experiment budget')
+-    selected=roles[role]
+-    os.sched_setaffinity(0,selected)
++    selected=roles[role];threads=None
++    if policy is None:
++        os.sched_setaffinity(0,selected)
++    else:
++        threads=_bind_existing_threads(selected,budget)
+     actual=sorted(os.sched_getaffinity(0))
+     if actual!=selected:raise RuntimeError('experiment role CPU assignment failed')
+-    write_new(Path(output)/'cpu_affinity.json',dict(schema=1,role=role,budget=budget,
+-        inherited=before,actual=actual,allocation=roles,pid=os.getpid(),host_services_changed=False,
+-        isolated_role_allocation=len(budget)==8,
+-        rationale='with eight allotted CPUs reserve two for bounded prediction; four for world/render and two for original graph/perception/native planning'))
++    receipt=dict(schema=1,role=role,budget=budget,inherited=before,actual=actual,allocation=roles,
++        pid=os.getpid(),host_services_changed=False,isolated_role_allocation=len(budget)==8,
++        rationale='with eight allotted CPUs reserve two for bounded prediction; four for world/render and two for original graph/perception/native planning')
++    if policy is not None:
++        receipt.update(policy_record=policy['reference'],allocation_policy=POLICY,thread_binding=threads,
++            rationale='finite isolated contrast: two for physical owner/sensor, four for original graph/perception/native planning, two for prediction; no claim of speedup')
++    write_new(Path(output)/'cpu_affinity.json',receipt)
+--- a/simulation_validation/test_process_affinity_policy.py
++++ b/simulation_validation/test_process_affinity_policy.py
+@@ -0,0 +1,195 @@
++"""Finite policy/ownership tests; hardware and real physical stepping excluded."""
++import json
++import os
++from pathlib import Path
++import subprocess
++import sys
++import threading
++
++import pytest
++from simulation_validation import process_affinity as module
++from simulation_validation.evidence import reference
++
++BUDGET=list(range(4,12))
++EXPECTED=dict(physics=[4,5],graph=[6,7,8,9],prediction=[10,11])
++
++
++@pytest.fixture
++def activation(tmp_path,monkeypatch):
++    def make(*,fake_namespace=True):
++        source=tmp_path/'process_affinity.py';source.write_bytes(Path(module.__file__).read_bytes())
++        monkeypatch.setattr(module,'SOURCE_FILE',source)
++        record=module.record_for_current_runtime(BUDGET)
++        record_path=tmp_path/'role_affinity_record.json';manifest_path=tmp_path/'manifest.json'
++        def save():
++            record_path.write_text(json.dumps(record))
++            binding=reference(record_path)
++            manifest=dict(canonical_source_sha256={str(source):reference(source)['sha256'],
++                str(record_path):binding['sha256']},**{module.MANIFEST_KEY:binding})
++            manifest_path.write_text(json.dumps(manifest))
++            return manifest
++        save()
++        monkeypatch.setenv('INTEGRATED_SOURCE_MANIFEST',str(manifest_path))
++        monkeypatch.setenv('INTEGRATED_SANDBOX','1')
++        monkeypatch.setenv('SIMULATION_EXPERIMENT_CPU_BUDGET',json.dumps(BUDGET))
++        if fake_namespace:
++            monkeypatch.setenv('INTEGRATED_HOST_NET_NS','net:[host-unit]')
++            old=os.readlink
++            monkeypatch.setattr(os,'readlink',lambda path,*a,**k:'net:[private-unit]' if str(path)=='/proc/self/ns/net' else old(path,*a,**k))
++        return dict(record=record,path=record_path,manifest=manifest_path,source=source,save=save)
++    return make
++
++
++def test_original_default_partition_and_small_budget_are_unchanged(monkeypatch):
++    monkeypatch.delenv('INTEGRATED_SOURCE_MANIFEST',raising=False)
++    assert module.selected_policy(BUDGET) is None
++    assert module.allocation(BUDGET)==dict(physics=[4,5,6,7],graph=[8,9],prediction=[10,11])
++    assert module.allocation([4,6])==dict(physics=[4,6],graph=[4,6],prediction=[4,6])
++
++
++def test_unselected_manifest_is_default_off(activation):
++    data=activation();value=json.loads(data['manifest'].read_bytes());value.pop(module.MANIFEST_KEY)
++    data['manifest'].write_text(json.dumps(value));assert module.selected_policy(BUDGET) is None
++
++
++def test_exact_record_selects_finite_partition(activation):
++    data=activation();selected=module.selected_policy(BUDGET)
++    assert selected['record']['allocation']==EXPECTED
++    assert selected['reference']==reference(data['path'])
++
++
++def test_partition_is_generic_for_noncontiguous_eight_cpu_budget():
++    assert module.contrast_allocation([0,2,4,6,8,10,12,14])==dict(
++        physics=[0,2],graph=[4,6,8,10],prediction=[12,14])
++
++
++def test_runtime_budget_must_match_frozen_record(activation):
++    activation()
++    with pytest.raises(ValueError,match='budget'):module.selected_policy(list(range(8)))
++
++
++@pytest.mark.parametrize('cpus',[[],[4],[4,5,6,7,8,9,10],list(range(9)),[4,4,5,6,7,8,9,10],[True,5,6,7,8,9,10,11],[-1,5,6,7,8,9,10,11]])
++def test_contrast_requires_exact_valid_eight_cpus(cpus):
++    with pytest.raises(ValueError):module.contrast_allocation(cpus)
++
++
++@pytest.mark.parametrize('field,value',[
++    ('schema',True),('schema',2),('kind','other'),('policy','other'),
++    ('max_threads',257),('max_passes',4),('hardware_connected',True),
++    ('production_files_modified',True),('cpu_budget',[0,1,2,3,4,5,6,7]),
++    ('allocation',dict(physics=[4,5],graph=[6,7,8,12],prediction=[10,11])),
++    ('allocation',dict(physics=[4,5],graph=[6,7,8,9],prediction=[10,11],extra=[4])),
++    ('source_files',{}),('extra',False)])
++def test_changed_or_unsupported_record_stops_before_affinity(activation,monkeypatch,field,value):
++    data=activation();data['record'][field]=value;data['save']()
++    calls=[];monkeypatch.setattr(os,'sched_setaffinity',lambda *args:calls.append(args))
++    with pytest.raises((ValueError,TypeError)):module.selected_policy(BUDGET)
++    assert calls==[]
++
++
++@pytest.mark.parametrize('case',['record_unbound','source_unbound','source_changed','record_changed','host_namespace','not_isolated','null_selector'])
++def test_source_record_and_private_namespace_are_required(activation,monkeypatch,case):
++    data=activation();manifest=json.loads(data['manifest'].read_bytes())
++    if case=='record_unbound':manifest['canonical_source_sha256'].pop(str(data['path']))
++    elif case=='source_unbound':manifest['canonical_source_sha256'].pop(str(data['source']))
++    elif case=='source_changed':data['source'].write_bytes(data['source'].read_bytes()+b'\n# mutation\n')
++    elif case=='record_changed':data['path'].write_text(data['path'].read_text()+' ')
++    elif case=='host_namespace':monkeypatch.setenv('INTEGRATED_HOST_NET_NS','net:[private-unit]')
++    elif case=='not_isolated':monkeypatch.setenv('INTEGRATED_SANDBOX','0')
++    elif case=='null_selector':manifest[module.MANIFEST_KEY]=None
++    data['manifest'].write_text(json.dumps(manifest))
++    with pytest.raises((ValueError,TypeError)):module.selected_policy(BUDGET)
++
++
++def mocked_affinities(monkeypatch,inventory,cpus=None):
++    affinity={101:list(BUDGET),102:[8,9]}
++    if cpus:affinity.update(cpus)
++    calls=[];iterator=iter(inventory)
++    monkeypatch.setattr(module,'_thread_ids',lambda:next(iterator))
++    monkeypatch.setattr(os,'sched_getaffinity',lambda tid:set(affinity[101 if tid==0 else tid]))
++    def set_affinity(tid,selected):
++        calls.append((tid,list(selected)));affinity[101 if tid==0 else tid]=list(selected)
++    monkeypatch.setattr(os,'sched_setaffinity',set_affinity)
++    return affinity,calls
++
++
++@pytest.mark.parametrize('role',['physics','graph','prediction'])
++def test_every_existing_thread_is_bound_and_receipt_proves_actual_selection(activation,monkeypatch,tmp_path,role):
++    activation();affinity,calls=mocked_affinities(monkeypatch,[[101,102],[101,102]])
++    module.apply_role(role,tmp_path)
++    assert calls==[(101,EXPECTED[role]),(102,EXPECTED[role])]
++    receipt=json.loads((tmp_path/'cpu_affinity.json').read_bytes())
++    assert receipt['actual']==receipt['allocation'][role]==EXPECTED[role]
++    assert receipt['allocation_policy']==module.POLICY
++    assert receipt['thread_binding']['all_existing_threads_verified'] is True
++    assert len(receipt['thread_binding']['threads'])==2
++
++
++def test_newly_enumerated_thread_is_bound_in_finite_second_pass(monkeypatch):
++    affinity,calls=mocked_affinities(monkeypatch,[[101,102],[101,102,103],[101,102,103],[101,102,103]],{103:BUDGET})
++    proof=module._bind_existing_threads(EXPECTED['graph'],BUDGET)
++    assert proof['passes']==2 and all(affinity[tid]==EXPECTED['graph'] for tid in affinity)
++    assert (103,EXPECTED['graph']) in calls
++
++
++def test_thread_outside_budget_rejects_before_any_change(monkeypatch):
++    affinity,calls=mocked_affinities(monkeypatch,[[101,102]],{102:[0,8]})
++    with pytest.raises(ValueError,match='escapes'):module._bind_existing_threads(EXPECTED['graph'],BUDGET)
++    assert calls==[]
++
++
++def test_unstable_inventory_rejects_without_success_proof(monkeypatch):
++    inventories=[[101,102],[101],[101,102],[101],[101,102],[101]]
++    mocked_affinities(monkeypatch,inventories)
++    with pytest.raises(RuntimeError,match='stabilize'):module._bind_existing_threads(EXPECTED['graph'],BUDGET)
++
++
++def test_affinity_system_call_failure_is_not_silently_accepted(monkeypatch):
++    mocked_affinities(monkeypatch,[[101,102]])
++    def denied(*args):raise PermissionError('explicit syscall failure')
++    monkeypatch.setattr(os,'sched_setaffinity',denied)
++    with pytest.raises(PermissionError,match='explicit syscall failure'):module._bind_existing_threads(EXPECTED['graph'],BUDGET)
++
++
++def test_thread_inventory_bound_is_enforced(monkeypatch):
++    from types import SimpleNamespace
++    monkeypatch.setattr(module,'Path',lambda _:SimpleNamespace(iterdir=lambda:[SimpleNamespace(name=str(i)) for i in range(257)]))
++    with pytest.raises(ValueError,match='bounded'):module._thread_ids()
++
++
++def test_initial_inherited_affinity_outside_budget_stops_before_write(activation,monkeypatch,tmp_path):
++    activation();affinity,calls=mocked_affinities(monkeypatch,[],{101:[0,4]})
++    with pytest.raises(ValueError,match='inherited CPUs'):module.apply_role('graph',tmp_path)
++    assert calls==[] and not (tmp_path/'cpu_affinity.json').exists()
++
++
++def test_default_apply_preserves_legacy_main_thread_behavior(activation,monkeypatch,tmp_path):
++    data=activation();manifest=json.loads(data['manifest'].read_bytes());manifest.pop(module.MANIFEST_KEY)
++    data['manifest'].write_text(json.dumps(manifest))
++    affinity,calls=mocked_affinities(monkeypatch,[])
++    module.apply_role('graph',tmp_path)
++    assert calls==[(0,[8,9])] and affinity[102]==[8,9]
++    receipt=json.loads((tmp_path/'cpu_affinity.json').read_bytes())
++    assert 'policy_record' not in receipt and 'thread_binding' not in receipt
++
++
++def test_kernel_inheritance_for_new_thread_and_exec_child_in_real_isolate(activation,tmp_path):
++    if (os.environ.get('INTEGRATED_SANDBOX')!='1'
++            or not os.environ.get('INTEGRATED_HOST_NET_NS')
++            or os.environ.get('INTEGRATED_HOST_NET_NS')==os.readlink('/proc/self/ns/net')):
++        pytest.skip('actual kernel isolate required for real affinity inheritance')
++    budget=json.loads(os.environ.get('SIMULATION_EXPERIMENT_CPU_BUDGET','[]'))
++    if budget!=BUDGET:pytest.skip('this finite fixture binds the declared 4..11 eight-CPU budget')
++    existing={int(p.name):os.sched_getaffinity(int(p.name)) for p in Path('/proc/self/task').iterdir()}
++    activation(fake_namespace=False)
++    try:
++        module.apply_role('graph',tmp_path)
++        assert all(sorted(os.sched_getaffinity(int(p.name)))==EXPECTED['graph'] for p in Path('/proc/self/task').iterdir())
++        seen=[];thread=threading.Thread(target=lambda:seen.append(sorted(os.sched_getaffinity(0))))
++        thread.start();thread.join(timeout=5);assert not thread.is_alive() and seen==[EXPECTED['graph']]
++        output=subprocess.check_output([sys.executable,'-I','-S','-c','import json,os;print(json.dumps(sorted(os.sched_getaffinity(0))))'],timeout=5,text=True)
++        assert json.loads(output)==EXPECTED['graph']
++    finally:
++        for tid,cpus in existing.items():
++            try:os.sched_setaffinity(tid,cpus)
++            except ProcessLookupError:pass

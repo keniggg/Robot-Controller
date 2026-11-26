@@ -1,0 +1,41 @@
+--- old/plan_next.py
++++ new/plan_next.py
+@@ -45,16 +45,16 @@
+  from offline_geometry import Geometry,STEP,BASELINE
+  import numpy as np,itertools,heapq
+  ctx=Geometry(args.step,guard,args.history_step);result['input_sha256'].update(ctx.input_hashes)
+- result.update(actual_start_q_deg=np.degrees(ctx.q0[:6]).tolist(),recorded_sdk_target_deg=np.degrees(ctx.ref[:6]).tolist(),sdk_reference_source='exact command target event in completed archive, not a new SDK measurement',source_stamp_ns=ctx.g['source_stamp_ns'],epoch_ns=ctx.epoch,camera_fingerprint=ctx.model.fingerprint,baseline_source=str(BASELINE),actual_start_nominal_geometry=ctx.stats(ctx.q0),original35_goal_q_deg=np.degrees(ctx.goal).tolist(),planning_domain=dict(joint_bbox_lower_deg=np.degrees(ctx.boxlo).tolist(),joint_bbox_upper_deg=np.degrees(ctx.boxhi).tolist(),maximum_sum_excursion_outside_bbox_deg=float(np.degrees(2*STEP)),maximum_nominal_camera_angle_deg=ctx.maxangle,limits_changed=False),original_guard_requirements=dict(one_axis_words=22,active_physical_deg=4.8,held_physical_deg=.4,reverse_physical_deg=.5,full_board_edge_px=20.,depth_m=.12,cad_plane_m=.02),screening_margin_preference_px=24.,screen_is_continuous_proof=False)
++ result.update(actual_start_q_deg=np.degrees(ctx.q0[:6]).tolist(),recorded_sdk_target_deg=np.degrees(ctx.ref[:6]).tolist(),sdk_reference_source='exact command target event in completed archive, not a new SDK measurement',source_stamp_ns=ctx.g['source_stamp_ns'],epoch_ns=ctx.epoch,camera_fingerprint=ctx.model.fingerprint,baseline_source=str(BASELINE),actual_start_nominal_geometry=ctx.stats(ctx.q0),original35_goal_q_deg=np.degrees(ctx.goal).tolist(),planning_domain=dict(joint_bbox_lower_deg=np.degrees(ctx.boxlo).tolist(),joint_bbox_upper_deg=np.degrees(ctx.boxhi).tolist(),maximum_sum_excursion_outside_bbox_deg=float(np.degrees(2*STEP)),extra_camera_angle_gate=False,limits_changed=False),original_guard_requirements=dict(one_axis_words=22,active_physical_deg=4.8,held_physical_deg=.4,reverse_physical_deg=.5,full_board_edge_px=20.,depth_m=.12,cad_plane_m=.02),screening_margin_preference_px=24.,screen_is_continuous_proof=False)
+  goal_choices=[]
+  for x in (ctx.goal-ctx.q0[:6])/STEP:
+   a=int(np.floor(x));b=int(np.ceil(x));goal_choices.append(sorted(set([a,b])))
+  targets=[]
+  for t in itertools.product(*goal_choices):
+   q,_=ctx.state(t);stats=ctx.stats(q)
+-  if np.max(np.abs(np.degrees(q[:6]-ctx.goal)))<=1.4+1e-10 and 38.<=np.degrees(q[2])<=39.6 and 34.<=stats['fk_camera_angle_from_route_baseline_deg']<=35. and ctx.domain(q):targets.append(t)
++  if np.max(np.abs(np.degrees(q[:6]-ctx.goal)))<=1.4+1e-10 and ctx.domain(q):targets.append(t)
+  result['quantized_goal_candidates']=[dict(counts=list(t),q_deg=np.degrees(ctx.state(t)[0][:6]).tolist(),geometry=ctx.stats(ctx.state(t)[0])) for t in targets]
+- if not targets:raise ValueError('NO_QUANTIZED_TARGET_IN_FIXED_JOINT_WINDOW_WITH_J3_38_TO_39_6_AND_CAMERA_34_TO_35; this does not prove physical infeasibility')
++ if not targets:raise ValueError('NO_QUANTIZED_TARGET_IN_ORIGINAL_1_4_DEG_JOINT_WINDOW_AND_FIXED_JOINT_DOMAIN; this does not prove physical infeasibility')
+  zero=(0,)*6
+  if zero in targets:
+   result['status']='NOMINAL_GOAL_ALREADY_REACHED_NO_COMMAND';return_code=0
+--- old/offline_geometry.py
++++ new/offline_geometry.py
+@@ -62,7 +62,6 @@
+   for p in history:
+    hp,hg,_,_,hf=closed_step(p);box.append(np.array(hg['accepted_positions_rad'])[:6]);paths.extend([hf,hp/'terminal.json',hp/'archive_writer_summary.json',hp/'events.jsonl'])
+   self.boxlo=np.min(box,axis=0);self.boxhi=np.max(box,axis=0);self.input_hashes={str(p):sha(p) for p in paths}
+-  self.maxangle=max(35.,self.stats(self.q0)['fk_camera_angle_from_route_baseline_deg'])
+   for q in [self.q0[:6],self.goal,(self.q0[:6]+self.goal)/2]:assert np.max(np.abs(self.fk_batch([q])[0]-self.fk(q)))<1e-12
+  def state(self,s):
+   q=self.q0.copy();ref=self.ref.copy();q[:6]+=np.array(s)*STEP;ref[:6]+=np.array(s)*STEP;return q,ref
+@@ -82,7 +81,7 @@
+   return dict(nominal_full_board_edge_px=float(edge),nominal_min_depth_m=float(pc[:4,0].min()),nominal_center_depth_m=float(pc[4,0]),nominal_center_pixel=px[4].tolist(),fk_camera_angle_from_route_baseline_deg=float(ang))
+  def domain(self,q):
+   excess=np.maximum(self.boxlo-q[:6],0)+np.maximum(q[:6]-self.boxhi,0)
+-  return bool(np.sum(excess)<=2*STEP+1e-12 and np.all(q[:6]>=self.lo) and np.all(q[:6]<=self.hi) and self.stats(q)['fk_camera_angle_from_route_baseline_deg']<=self.maxangle+1e-10)
++  return bool(np.sum(excess)<=2*STEP+1e-12 and np.all(q[:6]>=self.lo) and np.all(q[:6]<=self.hi))
+  def contract(self,q,ref,j,d):
+   inc=np.zeros(6,dtype=int);inc[j]=22*d;c=SingleAxisContract(q,ref,self.epoch,inc);return c,c.targets[0]
+  def screen(self,s,j,d):

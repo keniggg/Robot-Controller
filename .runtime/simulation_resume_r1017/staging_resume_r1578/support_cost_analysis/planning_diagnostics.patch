@@ -1,0 +1,77 @@
+--- a/simulation_validation/planning_diagnostics.py
++++ b/simulation_validation/planning_diagnostics.py
+@@ -76,40 +76,41 @@
+             bus.services[name] = self.wrap(name, old, wire=True)
+ 
+     def capture_observation_support(self, fn):
+-        """Retain each completed original path verdict before audits are replaced.
+-
+-        The bounded record includes measured-source audit hashes, not world
+-        truth. It is written after the original call and grants no authority.
+-        """
+-        import math
+-        def encode(value):
+-            value = plain(value)
+-            from genpy import Message
+-            if isinstance(value, Message):
+-                import hashlib
+-                stream=io.BytesIO();value.serialize(stream);raw=stream.getvalue()
+-                return dict(ros_message_type=value._type,ros_message_md5=value._md5sum,
+-                    serialized_hex=raw.hex(),serialized_sha256=hashlib.sha256(raw).hexdigest())
+-            if isinstance(value, float) and not math.isfinite(value):
+-                return dict(nonfinite=str(value))
+-            if isinstance(value, dict): return {k: encode(v) for k, v in value.items()}
+-            if isinstance(value, list): return [encode(v) for v in value]
+-            return value
++        """Record completed original verdicts with lossless ticket array refs."""
++        from .support_diagnostic_codec import Codec, CODEC
+         @wraps(fn)
+         def invoke(prepared, candidate, target):
++            original_wall = time.perf_counter_ns()
++            original_cpu = time.thread_time_ns()
+             result = fn(prepared, candidate, target)
++            original_cpu = time.thread_time_ns() - original_cpu
++            original_wall = time.perf_counter_ns() - original_wall
+             began = time.perf_counter_ns()
+             with self.lock:
++                lock_wait_ns = time.perf_counter_ns() - began
+                 self.observation_support_count += 1
+                 if not self.closed and self.observation_support_count <= 256:
+                     try:
+-                        write_new(self.output/('observation_support_%04d.json' % self.observation_support_count),
+-                            dict(schema=1, source_stamp_ns=self.bus.now_ns,
+-                                 ticket=encode(prepared.ticket), result=encode(result),
++                        source_stamp_ns = self.bus.now_ns
++                        codec = Codec(self.output)
++                        ticket = codec.measured('encode_ticket_total',
++                            lambda: codec.encode(prepared.ticket, ticket_arrays=True))
++                        encoded_result = codec.measured('encode_result_total',
++                            lambda: codec.encode(result, ticket_arrays=False))
++                        record = codec.write_record(
++                            self.output/('observation_support_%04d.json' % self.observation_support_count),
++                            dict(schema=2, diagnostic_codec=CODEC, source_stamp_ns=source_stamp_ns,
++                                 ticket=ticket, result=encoded_result,
+                                  verdict_modified=False, execution_authority=False))
++                        # This small receipt measures completed diagnostic work.
++                        # It cannot change the original result or authorize work.
++                        write_new(self.output/('observation_support_%04d_metrics.json' % self.observation_support_count),
++                            dict(schema=1, record=record, original_call_wall_ns=original_wall,
++                                 original_call_thread_cpu_ns=original_cpu,
++                                 recorder_lock_wait_ns=lock_wait_ns,
++                                 completed_record_wall_ns=time.perf_counter_ns()-began,
++                                 metrics_receipt_write_excluded=True, **codec.metrics()))
+                     except Exception as exc:
+-                        # The original check already completed. Recording is
+-                        # observational and cannot replace its result/exception.
+                         error=dict(sequence=self.observation_support_count,source_stamp_ns=self.bus.now_ns,
+                             error=type(exc).__name__+': '+str(exc),original_result_preserved=True,
+                             diagnostic_recording_complete=False,execution_authority=False)
+@@ -119,7 +120,7 @@
+                         try:
+                             write_new(self.output/('observation_support_%04d_error.json'%self.observation_support_count),error)
+                         except Exception:
+-                            pass  # Retain in memory for the final recorder report.
++                            pass
+                 self.instrumentation_wall_ns += time.perf_counter_ns()-began
+             return result
+         return invoke

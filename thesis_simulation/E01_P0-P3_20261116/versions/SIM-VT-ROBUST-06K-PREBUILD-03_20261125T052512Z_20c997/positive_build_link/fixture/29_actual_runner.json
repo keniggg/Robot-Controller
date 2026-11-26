@@ -1,0 +1,9 @@
+{
+  "status": 0,
+  "reason": "FIXTURE_ELF_MISMATCH",
+  "stderr": "",
+  "substitute": "/usr/bin/true",
+  "production_modified": false,
+  "gdb_launched": false,
+  "native_child_launched": false
+}

@@ -1,0 +1,1 @@
+{"actual_impostor_pid":41000,"case":"child_competition","expected":"WRONG_KERNEL_PEER","expected_worker_pid":40999,"grants_issued":0,"observed":"WRONG_KERNEL_PEER","passed":true}

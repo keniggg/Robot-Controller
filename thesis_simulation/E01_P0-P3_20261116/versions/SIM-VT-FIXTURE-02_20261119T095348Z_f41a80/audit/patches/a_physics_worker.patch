@@ -1,0 +1,45 @@
+--- CARTON-BIND/a_physics_worker.py
++++ FIXTURE-02/a_physics_worker.py
+@@ -170,8 +170,11 @@
+     parser.add_argument('--exact-prefix-derivative-proof',action='store_true')
+     from . import research_carton_scene
+     research_carton_scene.add_arguments(parser)
++    from . import research_fixed_fixture
++    research_fixed_fixture.add_arguments(parser)
+     args=parser.parse_args()
+     research_carton_scene.validate_scope(args)
++    fixture_reference=research_fixed_fixture.plan_ref(args)
+     from .closure_finger_tracking import validate_scope as validate_closure_finger_tracking
+     finger_tracking_policy=validate_closure_finger_tracking(args)
+     from .closure_endpoint_handoff import validate_scope as validate_closure_endpoint_handoff
+@@ -298,6 +301,8 @@
+         install(c,args.world_object)
+     if args.research_carton_scene:
+         research_carton_scene.install(c,args.research_carton_scene,args)
++    if args.research_fixed_fixture_contract:
++        research_fixed_fixture.install(c,args)
+     if args.production_graph_config:
+         c['manifest']['capture_kind']='isolated_original_task_graph' if args.virtual_execution else 'isolated_production_sensor_planning'
+         c['manifest']['initial_target_policy']=args.initial_target_policy
+@@ -461,7 +466,12 @@
+         from .trajectory_component import motion_contact_failure
+         initial_evidence=research_carton_scene.check_initial(
+             c,data,contacts(),aperture(),motion_contact_failure,args)
+-        if not args.audit_only:
++        if args.research_fixed_fixture_contract:
++            fixture_rows=research_fixed_fixture.validate_static_geometry(c,data)
++            write_new(output/'fixed_fixture_state.json',dict(geometry=fixture_rows,model_sha256=c['manifest']['model_sha256']))
++            if not args.audit_only:
++                c['manifest']['research_carton_admission']=research_fixed_fixture.verify_admission(args,c,initial_evidence)
++        elif not args.audit_only:
+             c['manifest']['research_carton_admission']=research_carton_scene.check_live_admission(
+                 args.research_carton_admission,reference(c['scene']/'model.xml'),
+                 args.research_carton_scene,args.initial_scene,initial_evidence,args.opening_m)
+@@ -561,6 +571,7 @@
+         observation_sensor_stress=args.observation_sensor_stress,
+         world_object=reference(args.world_object) if args.world_object else None,
+         **research_carton_scene.plan_refs(args),
++        **fixture_reference,
+         private_initial_scene=reference(args.initial_scene) if args.initial_scene else None,
+         initial_checkpoint=reference(args.initial_checkpoint) if args.initial_checkpoint else None,
+         production_graph_config=reference(args.production_graph_config) if args.production_graph_config else None,

@@ -1,0 +1,45 @@
+{
+  "id": "fig05_crashes",
+  "title": "Interrupted trials",
+  "subtitle": "Last independent event observed before permanent closure",
+  "kind": "diagram",
+  "plot": {
+    "labels": [
+      "Before parent ACK",
+      "After parent ACK",
+      "After local reservation",
+      "After fixture entry",
+      "After fixture return",
+      "After STOP",
+      "Post-audit disk fault"
+    ],
+    "details": [
+      "1 events recorded  |  last: PREPARED",
+      "2 events recorded  |  last: PARENT_ACKED",
+      "2 events recorded  |  last: PARENT_ACKED",
+      "3 events recorded  |  last: FIXTURE_ENTERED",
+      "4 events recorded  |  last: STEP_RETURNED",
+      "5 events recorded  |  last: STOP_LATCHED",
+      "5 events recorded  |  last: STOP_LATCHED"
+    ],
+    "counts": [
+      1,
+      2,
+      2,
+      3,
+      4,
+      5,
+      5
+    ]
+  },
+  "footnote": "All seven signed outcomes remain unknown. The original trial stays consumed.",
+  "sources": {
+    "fault_injection/handshake/qualification_v2/crash_before_parent_ack/observer/witness/failure.json": "6aacf4ea2ba73c208c3764bb518c7d3b76757252da4a303651f1ff2a7ec1ee84",
+    "fault_injection/handshake/qualification_v2/crash_after_parent_ack/observer/witness/failure.json": "8b440e89f9cd9551b7eee03ea0775608f5f2afdd4c28341499fb26684d248d1e",
+    "fault_injection/handshake/qualification_v2/crash_after_reserve/observer/witness/failure.json": "a300fb30f886f8dbbf9ced49fa290d870f8b39709691bae43bd238fe86c3c628",
+    "fault_injection/handshake/qualification_v2/crash_after_entry/observer/witness/failure.json": "606ef28d7d4e3ec29585a7e205c69d8f8367744a21140de9ec7482f3a4d15148",
+    "fault_injection/handshake/qualification_v2/crash_after_return/observer/witness/failure.json": "e83cf50f73c28b91fba9210ead920015b99c130b8446c86ae556b11f66067267",
+    "fault_injection/handshake/qualification_v2/crash_after_stop/observer/witness/failure.json": "aabdf5af1025b75a87998039d521b78ceac9a46c836bf1fb7ca0080e0a4c2e64",
+    "fault_injection/handshake/qualification_v2/post_audit_disk_failure/observer/witness/failure.json": "e583e51dd9f094bf4b7f19d6182c3050d3b7b12a810d8de7288bfd6f0053b2fb"
+  }
+}

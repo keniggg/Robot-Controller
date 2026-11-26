@@ -1,0 +1,13 @@
+--- source1562/isolation.py
++++ research/isolation.py
+@@ -136,7 +136,9 @@
+         OFFLINE_FIXTURE_NETWORK_LOG=str(output / 'fixture_network.jsonl'),
+         OFFLINE_ALLOW_OWN_LOOPBACK='0', INTEGRATED_SANDBOX='1',
+         INTEGRATED_HOST_NET_NS=plan['host_net_namespace'],
+-        INTEGRATED_WORKSPACE_ROOT=str(WORKSPACE), INTEGRATED_PROJECT_ROOT=str(WORKSPACE.parents[1]),
++        INTEGRATED_WORKSPACE_ROOT=str(WORKSPACE),
++        # Audit both the local overlay and its read-only, canonical archive dependencies.
++        INTEGRATED_PROJECT_ROOT=str(WORKSPACE.parents[2]),
+         INTEGRATED_EXPERIMENT_ROOT=str(storage.base),
+         INTEGRATED_EXPERIMENT_ROOTS=json.dumps([str(storage.base)]),
+         INTEGRATED_WORKER_DIR=str(output), INTEGRATED_GENERATED_ROOTS=json.dumps(['/tmp', '/var/tmp']),

@@ -1,0 +1,662 @@
+--- a/src/alicia_flexible_grasp_supervisor/scripts/remote_grasp6d_node.py
++++ b/src/alicia_flexible_grasp_supervisor/scripts/remote_grasp6d_node.py
+@@ -117,6 +117,9 @@
+     mandatory_safety_gate,
+     soft_candidate_cost,
+     source_neutral_candidate_cost,
++)
++from alicia_flexible_grasp.grasp.contact_direction_search import (
++    contact_direction_priorities,
+ )
+ from alicia_flexible_grasp.robot.planning_feedback import (
+     is_orientation_fallback_message,
+@@ -16914,8 +16917,12 @@
+             endpoint_priorities = self._direct_contact_endpoint_priorities(
+                 moveit_candidates, prepared, acceptance_diagnostics)
+             original_rank = moveit_ranking_key
++            direction_priorities = contact_direction_priorities(
++                moveit_candidates, original_rank, endpoint_priorities,
++                observation_phase=getattr(self, '_observe_return_phase', ''))
+             moveit_ranking_key = lambda candidate: (
+                 endpoint_priorities.get((candidate.track_id, candidate.variant_index), 1),
++                direction_priorities.get((candidate.track_id, candidate.variant_index), 0),
+                 *original_rank(candidate),
+             )
+         direct_checker, direct_continuation = (
+--- a/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/grasp/contact_direction_search.py
++++ b/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/grasp/contact_direction_search.py
+@@ -0,0 +1,72 @@
++"""Request-local search ordering only; no geometry or execution authority."""
++from collections import OrderedDict
++from collections.abc import Mapping
++import math
++from numbers import Integral
++
++
++def contact_direction_priorities(candidates, original_rank, endpoint_priorities, *,
++                                 observation_phase=''):
++    """Interleave existing tabletop proposal directions inside each IK bucket.
++
++    Return request-local ordinal hints indexed by (track_id, variant_index).
++    A mixed/unknown/malformed batch returns no hints, preserving the caller's
++    original ordering. No candidate is removed, cloned, merged or authorized.
++    The caller must retain all original hard checks and deadline checks.
++    """
++    if observation_phase not in ('observing_contact', 'returned_contact'):
++        return {}
++    batch = tuple(candidates)
++    if not batch:
++        return {}
++    records = []
++    context = None
++    seen = set()
++    try:
++        for candidate in batch:
++            stable, payload = candidate.stable_candidate, candidate.payload
++            if (stable.candidate_source != 'tabletop_geometry'
++                    or payload.candidate_source != 'tabletop_geometry'
++                    or not isinstance(payload.audit, Mapping)):
++                return {}
++            proposal = payload.audit.get('proposal_source_index')
++            if isinstance(proposal, bool) or not isinstance(proposal, Integral) or proposal < 0:
++                return {}
++            request = candidate.evaluation_request_id
++            stamp = candidate.evaluation_snapshot_stamp_sec
++            if (isinstance(request, bool) or not isinstance(request, Integral) or request <= 0
++                    or isinstance(stamp, bool) or not math.isfinite(float(stamp)) or stamp <= 0):
++                return {}
++            binding = (request, stamp, candidate.evaluation_context_revision,
++                       stable.target_epoch, stable.target_track_id)
++            if context is None:
++                context = binding
++            elif context != binding:
++                return {}
++            key = (candidate.track_id, candidate.variant_index)
++            if key in seen:
++                return {}
++            seen.add(key)
++            bucket = endpoint_priorities.get(key, 1)
++            if isinstance(bucket, bool) or not isinstance(bucket, Integral) or bucket not in (0, 1):
++                return {}
++            records.append((candidate, key, int(bucket), int(proposal)))
++    except (AttributeError, TypeError, ValueError, OverflowError):
++        return {}
++    # Keep the existing endpoint-hint priority absolutely ahead of diversity.
++    # Within each bucket, first appearance in the original rank orders groups;
++    # each group's original order is retained exactly.
++    buckets = OrderedDict()
++    for candidate, key, bucket, proposal in sorted(
++            records, key=lambda row: (row[2], *original_rank(row[0]))):
++        groups = buckets.setdefault(bucket, OrderedDict())
++        groups.setdefault(proposal, []).append(key)
++    priorities = {}
++    for groups in buckets.values():
++        ordinal = 0
++        for depth in range(max(map(len, groups.values()))):
++            for group in groups.values():
++                if depth < len(group):
++                    priorities[group[depth]] = ordinal
++                    ordinal += 1
++    return priorities
+--- a/src/alicia_flexible_grasp_supervisor/tests/test_contact_direction_search.py
++++ b/src/alicia_flexible_grasp_supervisor/tests/test_contact_direction_search.py
+@@ -0,0 +1,167 @@
++"""Ordering regression; no ROS, IK, trajectory execution or hardware claims."""
++import ast
++from dataclasses import replace
++import importlib.util
++import json
++from pathlib import Path
++from types import SimpleNamespace as NS
++
++import pytest
++
++ROOT = Path(__file__).resolve().parents[1]
++HELPER = ROOT/'src/alicia_flexible_grasp/grasp/contact_direction_search.py'
++spec = importlib.util.spec_from_file_location('staged_contact_direction_search', HELPER)
++module = importlib.util.module_from_spec(spec)
++spec.loader.exec_module(module)
++contact_direction_priorities = module.contact_direction_priorities
++
++
++def candidate(track, proposal, rank=None, bucket=0):
++    payload = NS(candidate_source='tabletop_geometry', audit={'proposal_source_index': proposal})
++    stable = NS(candidate_source='tabletop_geometry', target_epoch=4, target_track_id='g1-t4')
++    return NS(track_id=track, variant_index=0, stable_candidate=stable, payload=payload,
++              evaluation_request_id=40, evaluation_snapshot_stamp_sec=1791679099.959358,
++              evaluation_context_revision='recorded-request', rank=track if rank is None else rank,
++              bucket=bucket)
++
++
++def order(batch, phase='observing_contact'):
++    priorities = {(c.track_id, c.variant_index): c.bucket for c in batch}
++    old = lambda c: (c.rank, c.track_id, c.variant_index)
++    hints = contact_direction_priorities(batch, old, priorities, observation_phase=phase)
++    return sorted(batch, key=lambda c: (priorities[(c.track_id,c.variant_index)],
++                  hints.get((c.track_id,c.variant_index),0), *old(c)))
++
++
++def tracks(batch):
++    return [c.track_id for c in batch]
++
++
++def test_three_directions_interleave_without_mutating_candidates_or_group_order():
++    batch = [candidate(i, p) for i,p in enumerate([2,2,0,0,1,1],1)]
++    assert tracks(order(batch)) == [1,3,5,2,4,6]
++    assert tracks(batch) == list(range(1,7))
++    assert {id(c) for c in order(batch)} == {id(c) for c in batch}
++
++
++def test_one_direction_preserves_original_rank_exactly():
++    batch = [candidate(i,0,7-i) for i in range(1,7)]
++    assert tracks(order(batch)) == list(range(6,0,-1))
++
++
++def test_endpoint_hint_buckets_remain_absolute_priority():
++    batch = [candidate(1,0,bucket=1),candidate(2,0),candidate(3,0),
++             candidate(4,1),candidate(5,1,bucket=1),candidate(6,0,bucket=1)]
++    assert tracks(order(batch)) == [2,4,3,1,5,6]
++
++
++@pytest.mark.parametrize('phase',['','initial_contact','direct','observing','returning',None])
++def test_initial_one_shot_and_other_phases_keep_original_rank(phase):
++    batch = [candidate(i,p) for i,p in enumerate([0,0,1,1],1)]
++    assert tracks(order(batch,phase)) == [1,2,3,4]
++
++
++@pytest.mark.parametrize('phase',['observing_contact','returned_contact'])
++def test_only_post_observation_contact_phases_enable_direction_rounds(phase):
++    batch = [candidate(i,p) for i,p in enumerate([0,0,1,1],1)]
++    assert tracks(order(batch,phase)) == [1,3,2,4]
++
++
++@pytest.mark.parametrize('bad',[None,True,-1,'1',1.0,{},[]])
++def test_bad_proposal_keys_fall_back_entire_batch(bad):
++    batch=[candidate(1,0),candidate(2,0),candidate(3,bad)]
++    assert tracks(order(batch))==[1,2,3]
++
++
++@pytest.mark.parametrize('field', ['mixed_source','missing_audit','request','stamp','context','epoch','track'])
++def test_mixed_or_unbound_batches_keep_original_order(field):
++    batch=[candidate(1,0),candidate(2,0),candidate(3,1)]
++    c=batch[-1]
++    if field=='mixed_source':c.payload.candidate_source='graspnet'
++    elif field=='missing_audit':c.payload.audit={}
++    elif field=='request':c.evaluation_request_id+=1
++    elif field=='stamp':c.evaluation_snapshot_stamp_sec+=1
++    elif field=='context':c.evaluation_context_revision='other'
++    elif field=='epoch':c.stable_candidate.target_epoch+=1
++    elif field=='track':c.stable_candidate.target_track_id='g1-t5'
++    assert tracks(order(batch))==[1,2,3]
++
++
++def test_duplicate_runtime_key_has_no_partial_mapping():
++    batch=[candidate(1,0),candidate(1,1)]
++    assert contact_direction_priorities(batch,lambda c:(c.rank,),{},observation_phase='observing_contact')=={}
++
++
++def test_exact_gen2_recorded_membership_all_three_directions_get_first_round():
++    fixture=json.loads((ROOT/'tests/fixtures/gen2_contact_direction_membership.json').read_text())
++    batch=[]
++    for row in fixture['candidates']:
++        c=candidate(row['track_id'],row['proposal_source_index'],row['recorded_soft_rank'],row['endpoint_priority'])
++        c.variant_index=row['variant_index'];batch.append(c)
++    result=order(batch)
++    assert len(batch)==len(result)==38
++    assert {c.payload.audit['proposal_source_index'] for c in result[:3]}=={0,1,2}
++    for group in (0,1,2):
++        prior=sorted([c for c in batch if c.payload.audit['proposal_source_index']==group],key=lambda c:(c.rank,c.track_id,c.variant_index))
++        assert [(c.track_id,c.variant_index) for c in result if c.payload.audit['proposal_source_index']==group]==[(c.track_id,c.variant_index) for c in prior]
++
++
++def pipeline_candidate(track, proposal):
++    from test_grasp6d_pipeline import scored_candidate
++    c=scored_candidate(track,0)
++    payload=NS(candidate_source='tabletop_geometry',audit={'proposal_source_index':proposal})
++    return replace(c,stable_candidate=replace(c.stable_candidate,candidate_source='tabletop_geometry',source_lineage=('tabletop_geometry',),payload=payload))
++
++
++def pipeline_rank(batch):
++    hints=contact_direction_priorities(batch,lambda c:(c.track_id,c.variant_index),{},observation_phase='observing_contact')
++    return lambda c:(hints.get((c.track_id,c.variant_index),0),c.track_id,c.variant_index)
++
++
++def test_actual_selector_stops_at_original_continuation_gate():
++    from test_grasp6d_pipeline import bounded_moveit_select,failed_moveit_result
++    batch=[pipeline_candidate(i,p) for i,p in enumerate([0,0,1,1,2,2],1)]
++    visited=[]
++    def check(c):visited.append(c.track_id);return failed_moveit_result('collision_free')
++    result=bounded_moveit_select(batch,check,exhaustive=True,ranking_key=pipeline_rank(batch),
++        continue_checking=lambda:len(visited)<3,continuation_stop_reason='ORIGINAL_DEADLINE')
++    assert visited==[1,3,5]
++    assert result.selected is None and result.terminated_early
++    assert result.termination_reason=='ORIGINAL_DEADLINE'
++    assert result.shortlist_count==6 and len(result.checked)==3
++
++
++def test_actual_selector_keeps_hard_gate_and_does_not_call_checker_for_collision():
++    from test_grasp6d_pipeline import bounded_moveit_select,failed_moveit_result
++    batch=[pipeline_candidate(i,p) for i,p in enumerate([0,0,1,1],1)]
++    batch[2]=replace(batch[2],latest_safety=replace(batch[2].latest_safety,collision_free=False))
++    visited=[]
++    def check(c):visited.append(c.track_id);return failed_moveit_result('collision_free')
++    result=bounded_moveit_select(batch,check,exhaustive=True,ranking_key=pipeline_rank(batch))
++    assert 3 not in visited and result.selected is None
++    assert len(result.checked)==3
++
++
++def test_actual_selector_still_requires_complete_reachability_result():
++    from test_grasp6d_pipeline import bounded_moveit_select,reachable_moveit_result,failed_moveit_result
++    batch=[pipeline_candidate(i,p) for i,p in enumerate([0,0,1,1],1)]
++    def check(c):return reachable_moveit_result() if c.track_id==3 else failed_moveit_result('collision_free')
++    result=bounded_moveit_select(batch,check,exhaustive=True,ranking_key=pipeline_rank(batch))
++    assert result.selected.track_id==3
++    assert result.selected.moveit_result.collision_free is True
++
++
++def test_actual_remote_ranking_statements_read_phase_and_only_run_in_direct_branch():
++    """Execute real staged ranking AST; do not load ROS or mock a full callback."""
++    tree=ast.parse((ROOT/'scripts/remote_grasp6d_node.py').read_text())
++    blocks=[n for n in ast.walk(tree) if isinstance(n,ast.If) and isinstance(n.test,ast.Name)
++            and n.test.id=='direct_near_field' and any(isinstance(x,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='direction_priorities' for t in x.targets) for x in n.body)]
++    assert len(blocks)==1
++    batch=[candidate(i,p) for i,p in enumerate([0,0,1,1],1)]
++    compiled=compile(ast.fix_missing_locations(ast.Module(body=[blocks[0]],type_ignores=[])),'staged_remote_rank','exec')
++    for direct,phase,expected in [(True,'observing_contact',[1,3,2,4]),(True,'initial_contact',[1,2,3,4]),(False,'observing_contact',[1,2,3,4])]:
++        env={'self':NS(_observe_return_phase=phase,_direct_contact_endpoint_priorities=lambda *args:{}),
++             'direct_near_field':direct,'moveit_candidates':batch,'prepared':None,'acceptance_diagnostics':{},
++             'moveit_ranking_key':lambda c:(c.rank,), 'contact_direction_priorities':contact_direction_priorities}
++        exec(compiled,env)
++        assert tracks(sorted(batch,key=env['moveit_ranking_key']))==expected
+--- a/src/alicia_flexible_grasp_supervisor/tests/fixtures/gen2_contact_direction_membership.json
++++ b/src/alicia_flexible_grasp_supervisor/tests/fixtures/gen2_contact_direction_membership.json
+@@ -0,0 +1,389 @@
++{
++  "source_audit": "/media/zhuyupei/SanStand/\u5b9e\u9a8c\u8bb0\u5f55/Robot-Controller/grasp_records/20261011T003714.176499Z_8cd314e96edb4eba8d04c92b93166af5/keyframes_audits/9e3458796c4d2cce6f5414ef1f1ed1beecf2eb35ed3697d5924b84f78637ca26.json",
++  "source_sha256": "9e3458796c4d2cce6f5414ef1f1ed1beecf2eb35ed3697d5924b84f78637ca26",
++  "request_id": 40,
++  "stamp_ns": 1791679099959357976,
++  "limitation": "Exact recorded membership and IK hint states. Test rank is recorded soft rank, not a fabricated reconstruction of unsaved runtime aperture ranking. No path reachability claim.",
++  "candidates": [
++    {
++      "track_id": 1,
++      "variant_index": 0,
++      "proposal_source_index": 2,
++      "angle_deg": 54.05467711065981,
++      "endpoint_priority": 0,
++      "recorded_soft_rank": -2.0833553553192456,
++      "recorded_orientation_delta_rad": 1.631885890089853,
++      "recorded_translation_delta_m": 0.09448121810256452
++    },
++    {
++      "track_id": 1,
++      "variant_index": 1,
++      "proposal_source_index": 2,
++      "angle_deg": 54.05467711065981,
++      "endpoint_priority": 0,
++      "recorded_soft_rank": -2.0833553553192456,
++      "recorded_orientation_delta_rad": 1.5701007304128678,
++      "recorded_translation_delta_m": 0.0936449137616844
++    },
++    {
++      "track_id": 2,
++      "variant_index": 0,
++      "proposal_source_index": 0,
++      "angle_deg": 50.00000000000001,
++      "endpoint_priority": 0,
++      "recorded_soft_rank": -1.93382077428692,
++      "recorded_orientation_delta_rad": 1.564810621341452,
++      "recorded_translation_delta_m": 0.09492306571202443
++    },
++    {
++      "track_id": 2,
++      "variant_index": 1,
++      "proposal_source_index": 0,
++      "angle_deg": 50.00000000000001,
++      "endpoint_priority": 0,
++      "recorded_soft_rank": -1.9338207742869202,
++      "recorded_orientation_delta_rad": 1.6306754571717474,
++      "recorded_translation_delta_m": 0.09406137715896888
++    },
++    {
++      "track_id": 4,
++      "variant_index": 0,
++      "proposal_source_index": 1,
++      "angle_deg": 52.02733855532992,
++      "endpoint_priority": 0,
++      "recorded_soft_rank": -1.9250550735437384,
++      "recorded_orientation_delta_rad": 1.5951629876134281,
++      "recorded_translation_delta_m": 0.09403315530938344
++    },
++    {
++      "track_id": 4,
++      "variant_index": 1,
++      "proposal_source_index": 1,
++      "angle_deg": 52.02733855532992,
++      "endpoint_priority": 0,
++      "recorded_soft_rank": -1.925055073543737,
++      "recorded_orientation_delta_rad": 1.598362230807297,
++      "recorded_translation_delta_m": 0.09488120644777318
++    },
++    {
++      "track_id": 6,
++      "variant_index": 0,
++      "proposal_source_index": 2,
++      "angle_deg": 54.05467711065981,
++      "endpoint_priority": 0,
++      "recorded_soft_rank": -1.7728675840966102,
++      "recorded_orientation_delta_rad": 1.633804949988504,
++      "recorded_translation_delta_m": 0.09049867821122566
++    },
++    {
++      "track_id": 6,
++      "variant_index": 1,
++      "proposal_source_index": 2,
++      "angle_deg": 54.05467711065981,
++      "endpoint_priority": 0,
++      "recorded_soft_rank": -1.7728675840966102,
++      "recorded_orientation_delta_rad": 1.6448804607465624,
++      "recorded_translation_delta_m": 0.09135403107747596
++    },
++    {
++      "track_id": 7,
++      "variant_index": 0,
++      "proposal_source_index": 2,
++      "angle_deg": 54.05467711065981,
++      "endpoint_priority": 0,
++      "recorded_soft_rank": -1.7580980933113222,
++      "recorded_orientation_delta_rad": 1.6329222795635654,
++      "recorded_translation_delta_m": 0.09522650839029287
++    },
++    {
++      "track_id": 7,
++      "variant_index": 1,
++      "proposal_source_index": 2,
++      "angle_deg": 54.05467711065981,
++      "endpoint_priority": 0,
++      "recorded_soft_rank": -1.7580980933113222,
++      "recorded_orientation_delta_rad": 1.5500380293707743,
++      "recorded_translation_delta_m": 0.09439665975125709
++    },
++    {
++      "track_id": 8,
++      "variant_index": 0,
++      "proposal_source_index": 1,
++      "angle_deg": 52.02733855532992,
++      "endpoint_priority": 0,
++      "recorded_soft_rank": -1.7430746501734926,
++      "recorded_orientation_delta_rad": 1.6670760587507873,
++      "recorded_translation_delta_m": 0.09046997795702554
++    },
++    {
++      "track_id": 8,
++      "variant_index": 1,
++      "proposal_source_index": 1,
++      "angle_deg": 52.02733855532992,
++      "endpoint_priority": 0,
++      "recorded_soft_rank": -1.7430746501734926,
++      "recorded_orientation_delta_rad": 1.6103999464862948,
++      "recorded_translation_delta_m": 0.09134151974924837
++    },
++    {
++      "track_id": 9,
++      "variant_index": 0,
++      "proposal_source_index": 1,
++      "angle_deg": 52.02733855532992,
++      "endpoint_priority": 0,
++      "recorded_soft_rank": -1.7421121106778106,
++      "recorded_orientation_delta_rad": 1.599722244695132,
++      "recorded_translation_delta_m": 0.09536100591293867
++    },
++    {
++      "track_id": 9,
++      "variant_index": 1,
++      "proposal_source_index": 1,
++      "angle_deg": 52.02733855532992,
++      "endpoint_priority": 0,
++      "recorded_soft_rank": -1.7421121106778108,
++      "recorded_orientation_delta_rad": 1.5844630623783849,
++      "recorded_translation_delta_m": 0.09451746165100057
++    },
++    {
++      "track_id": 11,
++      "variant_index": 0,
++      "proposal_source_index": 0,
++      "angle_deg": 50.00000000000001,
++      "endpoint_priority": 0,
++      "recorded_soft_rank": -1.7334943281506336,
++      "recorded_orientation_delta_rad": 1.6189205557456228,
++      "recorded_translation_delta_m": 0.09462946895111937
++    },
++    {
++      "track_id": 11,
++      "variant_index": 1,
++      "proposal_source_index": 0,
++      "angle_deg": 50.00000000000001,
++      "endpoint_priority": 0,
++      "recorded_soft_rank": -1.7334943281506334,
++      "recorded_orientation_delta_rad": 1.5665961553240175,
++      "recorded_translation_delta_m": 0.09548573751893767
++    },
++    {
++      "track_id": 12,
++      "variant_index": 0,
++      "proposal_source_index": 0,
++      "angle_deg": 50.00000000000001,
++      "endpoint_priority": 0,
++      "recorded_soft_rank": -1.7318835104480823,
++      "recorded_orientation_delta_rad": 1.5759502719448522,
++      "recorded_translation_delta_m": 0.09121686674241165
++    },
++    {
++      "track_id": 12,
++      "variant_index": 1,
++      "proposal_source_index": 0,
++      "angle_deg": 50.00000000000001,
++      "endpoint_priority": 0,
++      "recorded_soft_rank": -1.7318835104480823,
++      "recorded_orientation_delta_rad": 1.7004120466897543,
++      "recorded_translation_delta_m": 0.09032966806816269
++    },
++    {
++      "track_id": 13,
++      "variant_index": 0,
++      "proposal_source_index": 2,
++      "angle_deg": 54.05467711065981,
++      "endpoint_priority": 0,
++      "recorded_soft_rank": -1.5445189631175966,
++      "recorded_orientation_delta_rad": 1.6533247373152338,
++      "recorded_translation_delta_m": 0.08993421518610183
++    },
++    {
++      "track_id": 13,
++      "variant_index": 1,
++      "proposal_source_index": 2,
++      "angle_deg": 54.05467711065981,
++      "endpoint_priority": 0,
++      "recorded_soft_rank": -1.5445189631175966,
++      "recorded_orientation_delta_rad": 1.6516811414731773,
++      "recorded_translation_delta_m": 0.09079037150839123
++    },
++    {
++      "track_id": 14,
++      "variant_index": 0,
++      "proposal_source_index": 2,
++      "angle_deg": 54.05467711065981,
++      "endpoint_priority": 0,
++      "recorded_soft_rank": -1.5382597565215381,
++      "recorded_orientation_delta_rad": 1.6354440445107994,
++      "recorded_translation_delta_m": 0.09591404422364072
++    },
++    {
++      "track_id": 14,
++      "variant_index": 1,
++      "proposal_source_index": 2,
++      "angle_deg": 54.05467711065981,
++      "endpoint_priority": 0,
++      "recorded_soft_rank": -1.5382597565215377,
++      "recorded_orientation_delta_rad": 1.5395819153763584,
++      "recorded_translation_delta_m": 0.09509194092630735
++    },
++    {
++      "track_id": 15,
++      "variant_index": 0,
++      "proposal_source_index": 1,
++      "angle_deg": 52.02733855532992,
++      "endpoint_priority": 0,
++      "recorded_soft_rank": -1.4089342339151891,
++      "recorded_orientation_delta_rad": 1.604437545917054,
++      "recorded_translation_delta_m": 0.09656657565841037
++    },
++    {
++      "track_id": 15,
++      "variant_index": 1,
++      "proposal_source_index": 1,
++      "angle_deg": 52.02733855532992,
++      "endpoint_priority": 0,
++      "recorded_soft_rank": -1.4089342339151896,
++      "recorded_orientation_delta_rad": 1.5698487406755344,
++      "recorded_translation_delta_m": 0.0957378712758696
++    },
++    {
++      "track_id": 17,
++      "variant_index": 0,
++      "proposal_source_index": 2,
++      "angle_deg": 54.05467711065981,
++      "endpoint_priority": 0,
++      "recorded_soft_rank": -1.4016415859737477,
++      "recorded_orientation_delta_rad": 1.6656504538908392,
++      "recorded_translation_delta_m": 0.089677123567291
++    },
++    {
++      "track_id": 17,
++      "variant_index": 1,
++      "proposal_source_index": 2,
++      "angle_deg": 54.05467711065981,
++      "endpoint_priority": 0,
++      "recorded_soft_rank": -1.4016415859737472,
++      "recorded_orientation_delta_rad": 1.6564374770883594,
++      "recorded_translation_delta_m": 0.09053326699429459
++    },
++    {
++      "track_id": 18,
++      "variant_index": 0,
++      "proposal_source_index": 2,
++      "angle_deg": 54.05467711065981,
++      "endpoint_priority": 0,
++      "recorded_soft_rank": -1.3853836340187098,
++      "recorded_orientation_delta_rad": 1.6376486606593315,
++      "recorded_translation_delta_m": 0.09653407550811488
++    },
++    {
++      "track_id": 18,
++      "variant_index": 1,
++      "proposal_source_index": 2,
++      "angle_deg": 54.05467711065981,
++      "endpoint_priority": 0,
++      "recorded_soft_rank": -1.385383634018707,
++      "recorded_orientation_delta_rad": 1.5340309560440053,
++      "recorded_translation_delta_m": 0.09572039770997752
++    },
++    {
++      "track_id": 19,
++      "variant_index": 0,
++      "proposal_source_index": 0,
++      "angle_deg": 50.00000000000001,
++      "endpoint_priority": 0,
++      "recorded_soft_rank": -1.398347311850503,
++      "recorded_orientation_delta_rad": 1.5865016818969175,
++      "recorded_translation_delta_m": 0.09015131690083969
++    },
++    {
++      "track_id": 19,
++      "variant_index": 1,
++      "proposal_source_index": 0,
++      "angle_deg": 50.00000000000001,
++      "endpoint_priority": 0,
++      "recorded_soft_rank": -1.3983473118505032,
++      "recorded_orientation_delta_rad": 1.7291235284502806,
++      "recorded_translation_delta_m": 0.08926161529483358
++    },
++    {
++      "track_id": 20,
++      "variant_index": 0,
++      "proposal_source_index": 0,
++      "angle_deg": 50.00000000000001,
++      "endpoint_priority": 0,
++      "recorded_soft_rank": -1.38514877418752,
++      "recorded_orientation_delta_rad": 1.603939307537221,
++      "recorded_translation_delta_m": 0.09599943265615293
++    },
++    {
++      "track_id": 20,
++      "variant_index": 1,
++      "proposal_source_index": 0,
++      "angle_deg": 50.00000000000001,
++      "endpoint_priority": 0,
++      "recorded_soft_rank": -1.38514877418752,
++      "recorded_orientation_delta_rad": 1.5721461736359201,
++      "recorded_translation_delta_m": 0.09683862526475111
++    },
++    {
++      "track_id": 21,
++      "variant_index": 0,
++      "proposal_source_index": 1,
++      "angle_deg": 52.02733855532992,
++      "endpoint_priority": 0,
++      "recorded_soft_rank": -1.3686422077969542,
++      "recorded_orientation_delta_rad": 1.6051500123777598,
++      "recorded_translation_delta_m": 0.0967359653020506
++    },
++    {
++      "track_id": 21,
++      "variant_index": 1,
++      "proposal_source_index": 1,
++      "angle_deg": 52.02733855532992,
++      "endpoint_priority": 0,
++      "recorded_soft_rank": -1.3686422077969538,
++      "recorded_orientation_delta_rad": 1.568424189432769,
++      "recorded_translation_delta_m": 0.09590965358243533
++    },
++    {
++      "track_id": 23,
++      "variant_index": 0,
++      "proposal_source_index": 0,
++      "angle_deg": 50.00000000000001,
++      "endpoint_priority": 0,
++      "recorded_soft_rank": -1.3562828419294732,
++      "recorded_orientation_delta_rad": 1.5879059596693434,
++      "recorded_translation_delta_m": 0.09008116013020478
++    },
++    {
++      "track_id": 23,
++      "variant_index": 1,
++      "proposal_source_index": 0,
++      "angle_deg": 50.00000000000001,
++      "endpoint_priority": 0,
++      "recorded_soft_rank": -1.3562828419294732,
++      "recorded_orientation_delta_rad": 1.7325358508186772,
++      "recorded_translation_delta_m": 0.08919143646429843
++    },
++    {
++      "track_id": 24,
++      "variant_index": 0,
++      "proposal_source_index": 0,
++      "angle_deg": 50.00000000000001,
++      "endpoint_priority": 0,
++      "recorded_soft_rank": -1.3426231247187779,
++      "recorded_orientation_delta_rad": 1.6024468895636925,
++      "recorded_translation_delta_m": 0.09618840967948981
++    },
++    {
++      "track_id": 24,
++      "variant_index": 1,
++      "proposal_source_index": 0,
++      "angle_deg": 50.00000000000001,
++      "endpoint_priority": 0,
++      "recorded_soft_rank": -1.3426231247187779,
++      "recorded_orientation_delta_rad": 1.5729899978319453,
++      "recorded_translation_delta_m": 0.09702492422647421
++    }
++  ]
++}

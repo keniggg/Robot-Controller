@@ -1,0 +1,37 @@
+{
+  "status_legend": {
+    "0": "outside_arm_limits",
+    "1": "optical_depth_clip",
+    "2": "outside_A_bottom_only_window",
+    "3": "outside_expanded_bounds",
+    "4": "eligible_relaxed",
+    "5": "eligible_strict"
+  },
+  "counts": {
+    "0": 0,
+    "1": 3226,
+    "2": 32125,
+    "3": 128,
+    "4": 4357,
+    "5": 164
+  },
+  "eligible_geometric": 4521,
+  "n_offline_fk_joint_samples": 40000,
+  "eligible_lower_bounds_over20mm": 108,
+  "full_static_contact_checks": 5,
+  "checked_sample_ids": [
+    5027,
+    2881,
+    33163
+  ],
+  "not_admitted_ids": [],
+  "small_slot_20mm_is_not_required": true,
+  "score_is_certified_pair_lower_bound": true,
+  "selected_names": [
+    "STRICT_LOCAL",
+    "SMALL_CORRECTION",
+    "MAX_MARGIN"
+  ],
+  "physical_sources_used": 1,
+  "independent_new_groups": 0
+}

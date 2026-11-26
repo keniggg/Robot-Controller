@@ -1,0 +1,37 @@
+{
+  "regular_frame_stride": 5,
+  "selection_seed": 17,
+  "depth_metric_range_m": [
+    0.03,
+    2.0
+  ],
+  "A": "ideal same-raster output with explicitly known rectification structural support",
+  "B1": {
+    "source": "one real short-burst spatial mask bank",
+    "transfer_assumption": true,
+    "calibrated_for_dynamic_scene": false
+  },
+  "C_spatial": {
+    "mode": "parameter_sensitivity",
+    "seed": 29,
+    "depth_noise_sigma_m": 0.001,
+    "dropout_probability": 0.1,
+    "block_size_px": 8,
+    "outlier_probability": 0.01,
+    "outlier_offset_m": 0.01
+  },
+  "C_temporal": {
+    "seed": 41,
+    "drop_probability": 0.1,
+    "repeat_probability": 0.1,
+    "delay_s": 0.1,
+    "delay_jitter_s": 0.02,
+    "depth_lag_frames": 1
+  },
+  "parameter_sources": {
+    "C": "hypotheses, not D405/network calibration",
+    "B1": "measured local spatial pattern, assumed transfer to synthetic dynamics"
+  },
+  "lag_frame_scope": "one selected regular camera observation, not one full-rate15Hz frame",
+  "scope": "finite new dynamic observations only; no new physics or model training"
+}

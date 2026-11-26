@@ -1,0 +1,88 @@
+{
+  "opening_bounds_m": [
+    0.0,
+    0.05
+  ],
+  "path": [
+    {
+      "joint_position": {
+        "Joint1": -0.0015341608712098548,
+        "Joint2": -0.46341394034402345,
+        "Joint3": 0.7052147770571122,
+        "Joint4": 0.013397831796517632,
+        "Joint5": -0.8742923829794069,
+        "Joint6": -1.5646542770469245,
+        "left_finger": -0.024984244130178447,
+        "right_finger": 0.02501574613061327
+      },
+      "time_s": 0.0
+    },
+    {
+      "joint_position": {
+        "Joint1": -0.0005341608712098548,
+        "Joint2": -0.46341394034402345,
+        "Joint3": 0.7052147770571122,
+        "Joint4": 0.013397831796517632,
+        "Joint5": -0.8742923829794069,
+        "Joint6": -1.5646542770469245,
+        "left_finger": -0.024984244130178447,
+        "right_finger": 0.02501574613061327
+      },
+      "time_s": 0.2
+    }
+  ],
+  "public_state": {
+    "joint_position": {
+      "Joint1": -0.0015341608712098548,
+      "Joint2": -0.46341394034402345,
+      "Joint3": 0.7052147770571122,
+      "Joint4": 0.013397831796517632,
+      "Joint5": -0.8742923829794069,
+      "Joint6": -1.5646542770469245,
+      "left_finger": -0.024984244130178447,
+      "right_finger": 0.02501574613061327
+    },
+    "joint_velocity": {
+      "Joint1": 0.0,
+      "Joint2": 0.0,
+      "Joint3": 0.0,
+      "Joint4": 0.0,
+      "Joint5": 0.0,
+      "Joint6": 0.0,
+      "left_finger": 0.0,
+      "right_finger": 0.0
+    },
+    "model_hash": "8ca4b71d7babe06a29414deaabdc3388550678127aafec7ab1cdf30aadff4b73",
+    "state_timestamp": 0.0,
+    "state_validity": true
+  },
+  "public_state_origin": {
+    "frame_id": 0,
+    "slot": 0,
+    "trial_id": "left_01"
+  },
+  "scenario_assumptions": {
+    "joint1_increment_rad": 0.001,
+    "nominal_geometric_parameter_duration_s": 0.2,
+    "opening_range_usage": "nominal model command interval as test corridor for public feedback values"
+  },
+  "scope": "offline_scenario_without_motion_authority",
+  "target": {
+    "body": "Link6",
+    "certainty": "declared",
+    "frame": "world",
+    "position_m": [
+      0.3119260123722377,
+      0.00013467021428643932,
+      0.14709738603055658
+    ],
+    "quaternion_wxyz": [
+      -0.0026417952926677283,
+      0.7053868549659411,
+      0.708814861553424,
+      -0.00197428465266711
+    ],
+    "source": "scenario_config_target",
+    "target_description": "fixed offline Link6 pose from independent transform of a specified joint coordinate"
+  }
+}

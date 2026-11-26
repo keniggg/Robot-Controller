@@ -1,0 +1,16 @@
+{
+  "parent_source": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06E_20261124T065303Z_32d678/interval_branch_bound/taylor.cpp",
+  "parent_sha256": "0ffb47395d0e24c6c1dd20328e0312426fef2810f08f89a903bf44ed0cd29ff8",
+  "cpp_sha256": "0797fdca2338d1fb8b363ccc37ec2c7bfb6e4d595b72656fc76299511cbd1a26",
+  "binary_sha256": "f129f2a3a8aea5f3738c44ed3fb3537b52cf41705e5154a2873eebb171578ddf",
+  "compiler": "g++ (Ubuntu 9.4.0-1ubuntu1~20.04.2) 9.4.0",
+  "options": [
+    "-O2",
+    "-std=c++17",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-I/usr/include/eigen3"
+  ],
+  "model_sha256": "c0e1b11447212d2443c447140ec3c2bb8055f7bbf515275c374e307430e30c81",
+  "native_integrations": 0
+}

@@ -1,0 +1,997 @@
+--- /home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/.runtime/simulation_resume_r1017/caller_trial_support_r1505.py
++++ /home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/.runtime/simulation_resume_r1017/affinity_trial_support_r1524.py
+@@ -12,7 +12,10 @@
+ sys.path.insert(0,str(W))
+ from simulation_validation.evidence import checked_path,reference
+ C=Path('/home/zhuyupei/ssd_data/实验记录/Robot-Controller/maintenance/simulation_supplement_completion_20261109T041430Z')
+-SOURCE=C/'source_manifest_r1506.json'
++SOURCE=C/'source_manifest_r1521.json'
++CALLER_SOURCE=C/'source_manifest_r1506.json'
++AFFINITY_PLAN=C/'affinity_plan_r1520/criteria.json'
++AFFINITY_CHECKS=C/'affinity_checks_r1522/results.json'
+ CODEC_SOURCE=C/'source_manifest_r1444.json'
+ ARRIVAL_PLAN=C/'arrival_capture_plan_r1470/criteria.json'
+ ARRIVAL_SOURCE=C/'source_manifest_r1471.json'
+@@ -24,11 +27,11 @@
+ PLAN=C/'sensor_codec_plan_r1443/criteria.json'
+ CHECKS=C/'sensor_codec_checks_r1445/results.json'
+ BENCHMARK=C/'sensor_codec_benchmark_r1446/results.json'
+-QROOT=C/'production_candidate_requalification_r1400'
++QROOT=C/'affinity_requalification_r1523'
+ POLICY='npz_deflate_level1_v1'
+-CAPACITY_PLAN=C/'rgb_valid_caller_absolute_budget_plan_r1505/criteria.json'
++CAPACITY_PLAN=C/'affinity_absolute_budget_plan_r1524/criteria.json'
+ ANALYSIS=CAPACITY_PLAN.parent/'analysis.json'
+-RETAINED_CAPACITY=C/'arrival_capture_absolute_budget_plan_r1480/criteria.json'
++RETAINED_CAPACITY=C/'rgb_valid_caller_absolute_budget_plan_r1505/criteria.json'
+ OLD_DRAFT=W/'.runtime/simulation_resume_r1017/staging_resume_r1422/codec_trial_proposal/DRAFT_PREPARATION.json'
+ RESUME=C/'resume_r1513/authorization.json'
+ GIB=1024**3
+@@ -126,43 +129,48 @@
+     return transition
+ 
+ def qualification_dependencies_current():
+-    """Keep qualification1400 under its own executed1403 source, never relabel it."""
+-    source=read(reference(BASE_SOURCE));active=read(reference(SOURCE))
++    """Fresh1523 keeps its actual1521 execution and exact47 binding; old1400 is history."""
++    source=read(reference(SOURCE));plan=read(reference(AFFINITY_PLAN))
+     report_ref=reference(QROOT/'results.json');report=read(report_ref)
+     qref=report['qualification'];q=read(qref);seal=read(report['accepted_qualification'])
+-    need(report.get('accepted') is True and report.get('source_manifest')==reference(BASE_SOURCE)
+-         and report.get('fresh_case_count')==7 and q.get('qualified') is True,
+-        'retained qualification is incomplete or relabelled')
+-    sources=q['binding']['sources'];need(len(sources)==47,'actual retained qualification inventory differs')
+-    need(all(reference(p)['sha256']==h for p,h in sources.items()),'qualification dependency bytes changed')
+-    for p,h in sources.items():
+-        if p in source['canonical_source_sha256']:
+-            need(active['canonical_source_sha256'].get(p)==source['canonical_source_sha256'][p]==h,
+-                'new source changed an actual qualified dependency: '+p)
++    criteria=read(report['criteria']);expected=plan['expected_new_qualification_binding']
++    need(report.get('accepted') is True and report.get('fresh_case_count')==7
++         and report.get('source_manifest')==reference(SOURCE) and q.get('qualified') is True
++         and q['binding']==expected and len(expected['sources'])==47
++         and report['plan']==criteria['plan']==reference(AFFINITY_PLAN)
++         and report['affinity_checks']==criteria['affinity_checks']==reference(AFFINITY_CHECKS)
++         and report['process_affinity_record']==criteria['process_affinity_record']==source['process_affinity_record']
++         and criteria['source_manifest']==reference(SOURCE) and criteria['cpus']==[8,9]
++         and criteria['actual_role_policy_exercised'] is False
++         and report['actual_role_policy_exercised'] is False,
++        'fresh seven-case qualification execution/source/role scope differs')
++    old=read(reference(C/'production_candidate_requalification_r1400/qualification/qualification.json'))
++    expected_old=dict(expected);expected_old['sources']=dict(expected['sources'])
++    path=str(W/'simulation_validation/process_affinity.py')
++    expected_old['sources'][path]=read(reference(CALLER_SOURCE))['canonical_source_sha256'][path]
++    need(old['binding']==expected_old,'47 qualification bindings changed beyond one affinity source')
++    need(all(reference(p)['sha256']==h for p,h in expected['sources'].items()),'actual qualified dependency bytes changed')
+     iso_ref=seal['isolation_result'];iso=read(iso_ref);command=read(seal['command'])
+-    need(iso.get('passed') is True and iso.get('returncode')==0
+-         and iso.get('source_manifest_sha256')==reference(BASE_SOURCE)['sha256']
++    need(seal['qualification']==qref and iso.get('passed') is True and iso.get('returncode')==0
++         and iso.get('source_manifest_sha256')==reference(SOURCE)['sha256']
+          and not iso.get('source_changed') and not iso.get('import_violations') and not iso.get('boundary_attempts')
+-         and command.get('manifest')==str(BASE_SOURCE),'retained qualification isolation provenance differs')
+-    audits=sorted(checked_path(iso_ref).parent.glob('imports.*.json'))
+-    need(audits and len(audits)==iso.get('imported_source_audits'),'qualification imported dependency audit absent')
+-    dependencies={}
+-    for path in audits:
+-        audit=read(reference(path));need(audit.get('complete') is True and not audit.get('violations'),
+-            'qualification import audit incomplete')
+-        for item in audit.get('sources',[]):
++         and command.get('manifest')==str(SOURCE) and command['cpus']==[8,9],
++        'fresh qualification isolation provenance differs')
++    audits=sorted(checked_path(iso_ref).parent.glob('imports.*.json'));dependencies={}
++    need(audits and len(audits)==iso['imported_source_audits'],'fresh qualification import audit missing')
++    for audit_path in audits:
++        audit=read(reference(audit_path));need(audit.get('complete') is True and not audit.get('violations'),'qualification import audit incomplete')
++        for item in audit['sources']:
+             p=item['path'];h=item['sha256']
+-            need(h==item['expected_sha256']==reference(p)['sha256'],'qualified actual import bytes changed: '+p)
+-            if item.get('category')=='project':need(active['canonical_source_sha256'].get(p)==h,
+-                'qualified project dependency is not frozen in current source: '+p)
++            need(h==item['expected_sha256']==reference(p)['sha256'],'qualification actual import changed: '+p)
++            if item['category']=='project':need(source['canonical_source_sha256'].get(p)==h,'qualification project import not current')
+             dependencies[p]=h
+-    changed=set(source_transition()['changed'])
+-    need(not(changed&set(dependencies)),'storage revision touched an actual qualification import')
+     return dict(review=report_ref,qualification=qref,accepted_qualification=report['accepted_qualification'],
+-        qualification_execution_manifest=reference(BASE_SOURCE),qualification_reexecuted=False,
+-        fresh_qualification_case_count=0,retained_qualification_case_count=7,
+-        bound_source_count=len(sources),actual_import_dependency_count=len(dependencies),
+-        import_audits=[reference(p) for p in audits],all_actual_dependencies_current=True)
++        qualification_execution_manifest=reference(SOURCE),qualification_reexecuted=True,
++        fresh_qualification_case_count=7,retained_qualification_case_count=0,
++        bound_source_count=47,actual_import_dependency_count=len(dependencies),
++        import_audits=[reference(p) for p in audits],all_actual_dependencies_current=True,
++        role_policy_exercised_by_qualification=False,retained1400_qualification=reference(C/'production_candidate_requalification_r1400/results.json'))
+ 
+ def checks_evidence():
+     failed_predecessor=failed_storage_transition()
+@@ -317,7 +325,8 @@
+         arrival_source_plan=reference(CALLER_PLAN),arrival_input_capture_record=read(reference(SOURCE))['arrival_input_capture_record'],
+         arrival_checks=reference(ARRIVAL_CHECKS),arrival_check_evidence=arrival_checks_evidence(),
+         perception_candidate_record=read(reference(SOURCE))['perception_candidate_record'],
+-        perception_candidate_plan=reference(CALLER_PLAN),retained_caller_checks=reference(C/'rgb_valid_caller_checks_r1497/results.json'))
++        perception_candidate_plan=reference(CALLER_PLAN),retained_caller_checks=reference(C/'rgb_valid_caller_checks_r1497/results.json'),
++        **affinity_prerequisites())
+ 
+ def benchmark_evidence(summary):
+     """Recompute both predeclared codec gates from all eight actual packet pairs."""
+@@ -598,19 +607,19 @@
+ 
+ def actual_capacity_evidence(physics):
+     """Verify the separate resource observer; never call it a hard byte cap."""
+-    policy=capacity_evidence();root=C/'performance_r1512';criteria_ref=reference(root/'criteria.json')
++    policy=capacity_evidence();root=C/'performance_r1532';criteria_ref=reference(root/'criteria.json')
+     criteria=read(criteria_ref);result_ref=reference(root/'results.json');result=read(result_ref)
+-    launch_ref=reference(C/'rgb_valid_caller_full_r1507/criteria.json');launch=read(launch_ref)
++    launch_ref=reference(C/'affinity_full_r1527/criteria.json');launch=read(launch_ref)
+     start=launch['absolute_budget_start_available_bytes'];stop=launch['absolute_budget_stop_available_bytes']
+     need(type(start) is int and start>=32*GIB and stop==max(20*GIB,start-12*GIB)
+          and launch.get('absolute_budget_plan')==policy['plan'],
+         'actual launch absolute capacity admission or stop line differs')
+-    master=read(reference(C/'rgb_valid_caller_full_plan_r1505/criteria.json'))
++    master=read(reference(C/'affinity_full_plan_r1525/criteria.json'))
+     need(criteria.get('helper')==result.get('helper')==master.get('load_helper'),'actual resource observer helper differs')
+     for record in (criteria,result):
+         need(record.get('absolute_budget_plan')==policy['plan'] and record.get('launch_criteria')==launch_ref
+              and record.get('launch_available_bytes')==start and record.get('stop_available_bytes')==stop
+-             and record.get('unit')=='simulation-rgb-valid-caller-full-r1510.service'
++             and record.get('unit')=='simulation-affinity-full-r1530.service'
+              and record.get('resource_stop_is_not_hard_byte_ceiling') is True,
+             'actual resource observer policy/launch binding differs')
+     need(criteria.get('physics_output')==str(physics) and criteria.get('period_sec')==2 and criteria.get('samples')==1000
+@@ -676,10 +685,10 @@
+     return dict(active_record=new_ref,retained_test_record=old_ref,changes=changes,receipt=plan['codec_storage_rebind'],
+         policy_and_implementation_unchanged=True,retained_checks_reexecuted=False)
+ 
+-def source_transition():
++def caller_source_transition():
+     historical_arrival_transition()
+-    transition=declared_delta(ARRIVAL_SOURCE,SOURCE,CALLER_PLAN,live=True)
+-    old=read(reference(ARRIVAL_SOURCE));new=read(reference(SOURCE));plan=read(reference(CALLER_PLAN))
++    transition=declared_delta(ARRIVAL_SOURCE,CALLER_SOURCE,CALLER_PLAN,live=True)
++    old=read(reference(ARRIVAL_SOURCE));new=read(reference(CALLER_SOURCE));plan=read(reference(CALLER_PLAN))
+     need(set(transition['changed'])=={str(W/'simulation_validation/perception_process.py')},
+         'caller wiring changed another existing runtime file')
+     ignored={'canonical_source_sha256','retained_runtime_source_bindings','arrival_input_capture_record',
+@@ -712,13 +721,13 @@
+         operational_codec_remount=codec_current_binding())
+ 
+ def arrival_checks_evidence():
+-    summary=read(reference(ARRIVAL_CHECKS));criteria=read(summary['criteria'])
+-    need(summary.get('source_manifest')==reference(SOURCE) and summary.get('all_passed') is True
++    summary=read(reference(ARRIVAL_CHECKS));criteria=read(summary['criteria']);active=read(reference(SOURCE))
++    need(summary.get('source_manifest')==reference(CALLER_SOURCE) and summary.get('all_passed') is True
+          and summary.get('collected')==summary.get('executed')>31
+          and summary.get('exact_collected_test_coverage') is True
+          and all(summary.get(k)==0 for k in ('failures','errors','skipped','physical_steps')),
+         'current caller/observer child wiring evidence is incomplete')
+-    off_ref=criteria['defaultoff_manifest'];off=read(off_ref);expected=dict(read(reference(SOURCE)))
++    off_ref=criteria['defaultoff_manifest'];off=read(off_ref);expected=dict(read(reference(CALLER_SOURCE)))
+     expected.pop('arrival_input_capture_record');expected.pop('perception_candidate_record')
+     need(off==expected and criteria.get('plan')==reference(CALLER_PLAN),
+         'current child checks changed more than the two default-off selections')
+@@ -749,7 +758,9 @@
+                     need(item['sha256']==item['expected_sha256']==reference(item['path'])['sha256'],
+                         'current child imported source bytes changed')
+                     if item.get('category')=='project':
+-                        need(off['canonical_source_sha256'].get(item['path'])==item['sha256'],'current child project import not frozen')
++                        need(off['canonical_source_sha256'].get(item['path'])==item['sha256']
++                             and active['canonical_source_sha256'].get(item['path'])==item['sha256'],
++                             'historical child actual project import differs from current bytes')
+         tree=ET.parse(checked_path(run['junit']));actual=[x.get('classname','')+'::'+x.get('name','') for x in tree.iter('testcase')]
+         need(len(actual)==run['executed']==len(col['ids'])
+              and sorted(actual)==sorted(col['expected_junit_ids'])==sorted(run['actual_junit_ids'])
+@@ -760,7 +771,7 @@
+         'current child cases omitted or duplicated')
+     need(criteria['retained_caller_checks']==reference(C/'rgb_valid_caller_checks_r1497/results.json')
+          and criteria['retained_caller_checks_reexecuted'] is False,'retained118 source proof was relabelled')
+-    return dict(results=reference(ARRIVAL_CHECKS),criteria=summary['criteria'],fresh_cases=len(all_ids),shards=verified,
++    return dict(results=reference(ARRIVAL_CHECKS),criteria=summary['criteria'],fresh_cases=0,retained_cases=len(all_ids),execution_manifest=reference(CALLER_SOURCE),reexecuted=False,shards=verified,
+         retained_caller118=criteria['retained_caller_checks'],historical200_and246_reexecuted=False,
+         historical_observer26=reference(C/'arrival_freeze_checks_r1469/results.json'))
+ 
+@@ -897,3 +908,133 @@
+         appearance_return_records=appearance,common_face_identity_fallback_verified=False,
+         common_face_identity_scope='not inferred from freeze success or module loading; appearance return paths require separate review',
+         diagnostic_records_dropped=summary.get('dropped_records'),physical_phase_success_not_inferred=True)
++
++def source_transition():
++    historical=caller_source_transition()
++    transition=declared_delta(CALLER_SOURCE,SOURCE,AFFINITY_PLAN,live=True)
++    old=read(reference(CALLER_SOURCE));new=read(reference(SOURCE));plan=read(reference(AFFINITY_PLAN))
++    path=str(W/'simulation_validation/process_affinity.py')
++    need(set(transition['changed'])=={path},'affinity changed another existing runtime source')
++    for key in ('production_candidate_record','perception_candidate_record','arrival_input_capture_record','sensor_stream_codec_record'):
++        need(new[key]==old[key],'affinity changed another selected record: '+key)
++    ignored={'canonical_source_sha256','retained_runtime_source_bindings','process_affinity_record'}
++    need({k:v for k,v in old.items() if k not in ignored}=={k:v for k,v in new.items() if k not in ignored},'affinity unrelated manifest metadata changed')
++    retained=dict(old.get('retained_runtime_source_bindings',{}));canonical=new['canonical_source_sha256']
++    for p in transition['changed']:
++        if p in retained:retained[p]=canonical[p]
++    actual=new.get('retained_runtime_source_bindings',{})
++    need(all(actual.get(p)==h for p,h in retained.items())
++         and all(p in transition['added'] and canonical[p]==h for p,h in actual.items() if p not in retained),
++        'retained bindings changed beyond declared affinity sources')
++    record_ref=new['process_affinity_record'];record=read(record_ref)
++    need(record_ref==plan['process_affinity_record']==reference(AFFINITY_PLAN.parent/'process_affinity_record.json')
++         and new['canonical_source_sha256'].get(record_ref['path'])==record_ref['sha256']
++         and record['policy']=='physics2_graph4_prediction2_v1' and record['cpu_budget']==list(range(4,12))
++         and record['allocation']==dict(physics=[4,5],graph=[6,7,8,9],prediction=[10,11])
++         and record['source_files']=={path:new['canonical_source_sha256'][path]}
++         and record['max_threads']==256 and record['max_passes']==3
++         and record['hardware_connected'] is False and record['production_files_modified'] is False,
++        'selected affinity policy/source/budget differs')
++    need(plan['default_enabled'] is False and plan['maximum_full_task_entries']==1
++         and plan['automatic_retry'] is False and plan['physical_model_speed_clock_thresholds_unchanged'] is True
++         and plan['baseline_full_review']==reference(C/'runtime_review_r1518/results.json'),
++        'affinity finite single-factor scope differs')
++    return dict(transition,historical_caller_transition=historical,process_affinity_record=record_ref)
++
++
++def affinity_prerequisites():
++    transition=source_transition();plan=read(reference(AFFINITY_PLAN));source=read(reference(SOURCE))
++    summary=read(reference(AFFINITY_CHECKS));criteria=read(summary['criteria'])
++    need(summary['all_passed'] is True and summary['exact_collected_test_coverage'] is True
++         and summary['collected']==summary['executed']==50
++         and all(summary[k]==0 for k in ('failures','errors','skipped','physical_steps'))
++         and summary['plan']==criteria['plan']==reference(AFFINITY_PLAN)
++         and summary['source_manifest']==criteria['source_manifest']==reference(SOURCE)
++         and summary['process_affinity_record']==criteria['process_affinity_record']==source['process_affinity_record']
++         and criteria['cpus']==list(range(4,12)) and criteria['maximum_workers']==1,
++        'actual fifty affinity checks/source/cpu allocation differs')
++    off_ref=criteria['defaultoff_manifest'];off=read(off_ref);expected=dict(source)
++    need(expected.pop('process_affinity_record')==source['process_affinity_record'] and off==expected,'affinity default-off manifest changed beyond selector')
++    collected=read(summary['collection']);executed=read(summary['inventory']);ids=collected['case_ids']
++    need(len(ids)==len(set(ids))==50 and executed['collected_case_ids']==ids
++         and executed['exitstatus']==0 and executed['intact_cpu_budget']==list(range(4,12))
++         and executed['actual_namespace_is_private'] is True,'actual affinity inventory or intact budget differs')
++    tree=ET.parse(checked_path(summary['junit']));actual=[x.get('classname','')+'::'+x.get('name','') for x in tree.iter('testcase')]
++    need(len(actual)==50 and sorted(actual)==sorted(collected['expected_junit_ids'])==sorted(summary['actual_junit_ids'])
++         and not list(tree.iter('failure')) and not list(tree.iter('error')) and not list(tree.iter('skipped')),'affinity JUnit coverage differs')
++    for stage in ('collect','run'):
++        root=AFFINITY_CHECKS.parent/stage;iso=read(reference(root/'isolation_result.json'));command=read(reference(root/'command.json'))
++        need(iso['passed'] is True and iso['returncode']==0 and iso['source_manifest_sha256']==off_ref['sha256']
++             and not iso['source_changed'] and not iso['import_violations'] and not iso['boundary_attempts']
++             and command['manifest']==off_ref['path'] and command['cpus']==list(range(4,12)), 'affinity actual isolation differs')
++        audits=list(root.glob('imports.*.json'));need(audits and len(audits)==iso['imported_source_audits'],'affinity import audit missing')
++        for p in audits:
++            audit=read(reference(p));need(audit['complete'] is True and not audit['violations'],'affinity import audit incomplete')
++            for item in audit['sources']:
++                need(item['sha256']==item['expected_sha256']==reference(item['path'])['sha256'],'affinity actual import bytes changed')
++                if item['category']=='project':need(off['canonical_source_sha256'].get(item['path'])==item['sha256'],'affinity project import not frozen')
++    retained=read(plan['retained_dependency_audit'])
++    for name,count in (('production_loader_checks_r1404',246),('sensor_codec_checks_r1445',200),('perception_candidate_wiring_checks_r1503',61)):
++        item=retained['retained'][name];historical=read(item['results'])
++        need(item['cases']==count and item['reexecuted'] is False and item['affinity_imported'] is False
++             and historical['source_manifest']==item['execution_source'] and historical['all_passed'] is True,
++            'retained historical execution source/count differs')
++        for p,h in item['actual_sources'].items():need(reference(p)['sha256']==h,'retained actual import bytes changed: '+p)
++        need(str(W/'simulation_validation/process_affinity.py') not in item['actual_sources'],'historical check imported changed affinity source')
++    q=qualification_dependencies_current()
++    helpers=dict(affinity_evidence_helper=reference(W/'.runtime/simulation_resume_r1017/affinity_runtime_evidence_r1532.py'),
++        arm_owner_review_helper=reference(W/'.runtime/simulation_resume_r1017/staging_resume_r1522/arm_owner_review/arm_owner_steps.py'))
++    cpu_checks_ref=reference(C/'cpu_runtime_checks_r1534/results.json');cpu_checks=read(cpu_checks_ref)
++    arm_checks_ref=reference(C/'arm_owner_review_checks_r1533/results.json');arm_checks=read(arm_checks_ref)
++    arm_receipt_ref=reference(C/'arm_owner_review_plan_r1533/execution_receipt.json');arm_receipt=read(arm_receipt_ref)
++    cpu_criterion=read(cpu_checks['criteria']);cpu_preparation=read(cpu_criterion['preparation']);cpu_sources=cpu_preparation['helpers'][:2]
++    arm_plan=read(arm_checks['plan']);arm_sources=arm_plan['helper_sources']
++    need(cpu_checks['all_passed'] is True and cpu_checks['collected']==cpu_checks['executed']==5
++         and all(cpu_checks[k]==0 for k in ('failures','errors','skipped','physical_steps'))
++         and cpu_checks['source_manifest']==reference(SOURCE)
++         and cpu_checks['exact_collected_case_ids']==cpu_criterion['expected_case_ids']
++         and cpu_checks['helper']==cpu_sources[0]
++         and cpu_checks['helper']['sha256']==helpers['affinity_evidence_helper']['sha256']
++         and cpu_checks['actual_runtime_cpu_use_claimed'] is False,
++        'CPU evidence helper finite checks/source differ')
++    need(arm_checks['all_passed'] is True and arm_checks['total_cases']==len(arm_checks['case_ids'])==27
++         and arm_checks['skipped']==arm_checks['physical_steps']==0
++         and all(case['passed'] is True for case in arm_checks['cases'])
++         and arm_checks['case_ids']==arm_plan['expected_check_ids']==[case['id'] for case in arm_checks['cases']]
++         and arm_checks['helper_sources']==arm_sources and arm_checks['fixture']==arm_plan['fixture']
++         and helpers['arm_owner_review_helper'] in arm_checks['helper_sources']
++         and arm_checks['fixture_source_manifest']==reference(CALLER_SOURCE)
++         and arm_checks['fixture_source_relabelled'] is False
++         and arm_receipt['accepted'] is True and arm_receipt['results']==arm_checks_ref,
++        'generic ARM readonly evidence checks or original fixture attribution differ')
++    for manifest_ref,extra in ((cpu_criterion['test_manifest'],cpu_sources),(arm_checks['test_source_manifest'],arm_sources)):
++        test_source=read(manifest_ref);expected_source=dict(source)
++        expected_source['canonical_source_sha256']=dict(source['canonical_source_sha256'])
++        expected_source['canonical_source_sha256'].update({r['path']:r['sha256'] for r in extra})
++        need(test_source==expected_source,'evidence-helper test manifest differs beyond its two declared files')
++        for r in extra:checked_path(r)
++    test_runs=((cpu_checks['collection'],cpu_criterion['test_manifest'],cpu_sources,[6,7]),
++        (cpu_checks['isolation'],cpu_criterion['test_manifest'],cpu_sources,[6,7]),
++        (arm_receipt['isolation'],arm_checks['test_source_manifest'],arm_sources,[8,9]))
++    for iso_ref,test_ref,extra,cpus in test_runs:
++        iso=read(iso_ref);root=checked_path(iso_ref).parent;command=read(reference(root/'command.json'))
++        need(iso['passed'] is True and iso['returncode']==0 and not iso['source_changed']
++             and not iso['import_violations'] and not iso['boundary_attempts']
++             and iso['source_manifest_sha256']==test_ref['sha256']
++             and command['manifest']==test_ref['path'] and command['manifest_sha256']==test_ref['sha256']
++             and command['cpus']==cpus,
++            'readonly evidence helper isolation failed')
++        imported={};audits=list(root.glob('imports.*.json'))
++        need(audits and len(audits)==iso['imported_source_audits'],'evidence helper actual import audit missing')
++        frozen=read(test_ref)['canonical_source_sha256']
++        for p in audits:
++            audit=read(reference(p));need(audit['complete'] is True and not audit['violations'],'evidence helper import audit incomplete')
++            for item in audit['sources']:
++                need(item['sha256']==item['expected_sha256']==reference(item['path'])['sha256'],'evidence helper imported bytes changed')
++                if item['category']=='project':need(frozen.get(item['path'])==item['sha256'],'evidence helper import not frozen')
++                imported[item['path']]=item['sha256']
++        need(all(imported.get(r['path'])==r['sha256'] for r in extra),'evidence helper or test file not actually imported')
++    return dict(process_affinity_record=source['process_affinity_record'],affinity_source_plan=reference(AFFINITY_PLAN),
++        affinity_checks=reference(AFFINITY_CHECKS),affinity_requalification=reference(QROOT/'results.json'),
++        affinity_transition=transition,affinity_qualification=q,retained_dependency_audit=plan['retained_dependency_audit'],
++        cpu_evidence_checks=cpu_checks_ref,arm_owner_evidence_checks=arm_checks_ref,arm_owner_execution_receipt=arm_receipt_ref,**helpers)
+--- /home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/.runtime/simulation_resume_r1017/prepare_rgb_valid_caller_absolute_budget_r1505.py
++++ /home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/.runtime/simulation_resume_r1017/prepare_affinity_absolute_budget_r1524.py
+@@ -4,13 +4,13 @@
+ W=Path('/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade');sys.path.insert(0,str(W));sys.path.insert(0,str(Path(__file__).parent))
+ from simulation_validation.evidence import checked_path,reference,write_new
+ from simulation_validation.isolation import _storage
+-from caller_trial_support_r1505 import component_evidence,arrival_checks_evidence,source_transition,capacity_evidence,CAPACITY_PLAN,RETAINED_CAPACITY,ANALYSIS,SOURCE,RESUME,C,CALLER_PLAN,ARRIVAL_CHECKS
++from affinity_trial_support_r1524 import component_evidence,arrival_checks_evidence,source_transition,capacity_evidence,CAPACITY_PLAN,RETAINED_CAPACITY,ANALYSIS,SOURCE,RESUME,C,CALLER_PLAN,ARRIVAL_CHECKS,affinity_prerequisites
+ control=json.loads((C/'checkpoint/PAUSED.json').read_bytes())
+ assert control.get('user_paused') is False and control.get('resume')==reference(RESUME)
+ assert control.get('new_user_deadline') is None and control.get('timed_pause_request') is None
+ source=json.loads(SOURCE.read_bytes());assert all(reference(p)['sha256']==h for p,h in source['canonical_source_sha256'].items())
+ assert not CAPACITY_PLAN.parent.exists()
+-components=component_evidence();wiring=arrival_checks_evidence();transition=source_transition()
++components=component_evidence();wiring=arrival_checks_evidence();transition=source_transition();affinity=affinity_prerequisites()
+ old_ref=reference(RETAINED_CAPACITY);old=json.loads(checked_path(old_ref).read_bytes())
+ analysis_ref=old['analysis'];analysis=json.loads(checked_path(analysis_ref).read_bytes())
+ storage,binding=_storage(CAPACITY_PLAN.parent,'ssd')
+@@ -28,10 +28,11 @@
+     retained_budget_plan=old_ref,retained_analysis=analysis_ref,operational_storage_rebind=changes,
+     arrival_source_plan=reference(CALLER_PLAN),arrival_checks=reference(ARRIVAL_CHECKS),
+     arrival_input_capture_record=source['arrival_input_capture_record'],perception_candidate_record=source['perception_candidate_record'],
+-    immediate_predecessor=reference(C/'runtime_review_r1494/results.json'),predecessor_phase_passed=True,
+-    caller_algorithm_correction_separately_declared=True,budget_change_modifies_source_or_algorithm=False)
++    immediate_predecessor=reference(C/'runtime_review_r1518/results.json'),predecessor_phase_passed=True,
++    affinity_policy_separately_declared=True,budget_change_modifies_source_or_algorithm=False)
+ plan.pop('source_or_algorithm_or_sensor_or_physics_changes',None)
+ plan['budget_policy_changes_source_or_algorithm_or_sensor_or_physics']=False
++plan.update(affinity)
+ write_new(CAPACITY_PLAN,plan)
+ write_new(CAPACITY_PLAN.parent/'freeze_receipt.json',dict(schema=1,plan=reference(CAPACITY_PLAN),retained_budget_plan=old_ref,
+     helper=reference(__file__),frozen_utc_ns=time.time_ns(),source_manifest=reference(SOURCE),user_resume=reference(RESUME),
+--- /home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/.runtime/simulation_resume_r1017/prepare_rgb_valid_caller_full_r1505.py
++++ /home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/.runtime/simulation_resume_r1017/prepare_affinity_full_r1525.py
+@@ -15,22 +15,22 @@
+ DEADLINE=None
+ PAUSE_REQUEST=None
+ B=W/'.runtime/simulation_resume_r1017'
+-OUT=C/'rgb_valid_caller_full_plan_r1505'
+-SOURCE=C/'source_manifest_r1506.json'
++OUT=C/'affinity_full_plan_r1525'
++SOURCE=C/'source_manifest_r1521.json'
+ BASE_SOURCE=C/'source_manifest_r1403.json'
+-CONTROL_SOURCE=C/'source_manifest_r1471.json'
++CONTROL_SOURCE=C/'source_manifest_r1506.json'
+ CHECKS=C/'production_loader_checks_r1404/results.json'
+-QROOT=C/'production_candidate_requalification_r1400'
+-LAUNCHER=B/'launch_rgb_valid_caller_full_r1507.py'
+-REVIEWER=B/'review_rgb_valid_caller_full_r1511.py'
+-PAUSE_TEMPLATE=B/'manual_pause_rgb_valid_caller_template_r1505.py'
+-PAUSE=B/'manual_pause_rgb_valid_caller_r1505.py'
+-SAMPLER=B/'load_rgb_valid_caller_full_r1512.py'
++QROOT=C/'affinity_requalification_r1523'
++LAUNCHER=B/'launch_affinity_full_r1527.py'
++REVIEWER=B/'review_affinity_full_r1531.py'
++PAUSE_TEMPLATE=B/'manual_pause_affinity_template_r1525.py'
++PAUSE=B/'manual_pause_affinity_r1525.py'
++SAMPLER=B/'load_affinity_full_r1532.py'
+ RESUME=reference(C/'resume_r1513/authorization.json')
+-FACTOR='fixed two-line RGB-validity None normalization in actual perception caller; same model/speed/fault/clocks/checks/observer; operational same-SSD remount separately bound; live inputs not fixed replay'
+-SUPPORT=B/'caller_trial_support_r1505.py'
++FACTOR='physics2_graph4_prediction2_v1 with bounded all-current-thread binding; same A scene/model/algorithms/speed/clocks/fault/gates; added descriptive affinity observations are separately disclosed'
++SUPPORT=B/'affinity_trial_support_r1524.py'
+ sys.path.insert(0,str(Path(__file__).parent))
+-from caller_trial_support_r1505 import prerequisite_records
++from affinity_trial_support_r1524 import prerequisite_records
+ prerequisites=prerequisite_records()
+ assert prerequisites['absolute_budget_evidence']['budget_frozen'] is True
+ assert prerequisites['absolute_budget_evidence']['current_start_admission'] is True
+@@ -48,30 +48,30 @@
+ assert checks['production_candidate_record']==record_ref and checks['real_import_probe']['passed'] is True
+ qualification=json.loads((QROOT/'results.json').read_bytes())
+ assert qualification['accepted'] is True and qualification['fresh_case_count']==7
+-assert qualification['source_manifest']==reference(BASE_SOURCE) and qualification['loader_checks']==reference(CHECKS)
++assert qualification['source_manifest']==reference(SOURCE) and qualification['loader_checks']==reference(CHECKS)
+ assert qualification['production_candidate_record']==record_ref
+ qref=qualification['qualification'];seal=qualification['accepted_qualification']
+ q=json.loads(checked_path(qref).read_bytes());checked_path(seal)
+ actual_refs=[record_ref,reference(W/'simulation_validation/production_candidate_loader.py'),*record['modules'].values()]
+ assert q['qualified'] is True
+ assert all(q['binding']['sources'].get(r['path'])==r['sha256'] for r in actual_refs)
+-previous=reference(C/'runtime_review_r1494/results.json')
++previous=reference(C/'runtime_review_r1518/results.json')
+ previous_doc=json.loads(checked_path(previous).read_bytes())
+ assert previous_doc['cleanup_complete'] is True and previous_doc.get('review_error') is None
+ assert previous_doc['simulation_phase_success'] is True and previous_doc['source_manifest']==reference(CONTROL_SOURCE)
+ assert previous_doc['original30_checks_passed'] is True and previous_doc['diagnostic_dataset_accepted'] is False
+-assert previous_doc['protected_original_refs_unchanged'] is True and len(previous_doc['checks'])==31
+-assert previous_doc['audit_correction']['original_review']==reference(C/'runtime_review_r1485/results.json')
++assert previous_doc['arm_review_correction']['original_review']==reference(C/'runtime_review_r1511/results.json') and len(previous_doc['checks'])==32
++assert previous_doc['candidate_full_phase_passed'] is True and previous_doc['all32_evidence_checks_passed'] is False
+ baseline=previous
+ for path in (LAUNCHER,REVIEWER,PAUSE_TEMPLATE,SAMPLER,SUPPORT):assert path.is_file(),path
+ storage,binding=_storage(OUT,'ssd');OUT.mkdir()
+ master=copy.deepcopy(json.loads((C/'production_full_chain_plan_r1406/criteria.json').read_bytes()))
+ case=copy.deepcopy(master['cases'][0])
+-case.update(launch_root=str(C/'rgb_valid_caller_full_r1507'),link_root=str(C/'link_r1508'),
+-    render_root=str(C/'render_task_r1509'),task_name='rgb_valid_caller_full_r1510',
+-    task_unit='simulation-rgb-valid-caller-full-r1510.service',render_unit='simulation-render-data-r1509.service',
+-    load_unit='simulation-rgb-valid-caller-load-r1512.service',load_output=str(C/'performance_r1512'),
+-    review_output=str(C/'runtime_review_r1511'),runtime_plan=str(OUT/'runtime_criteria.json'),
++case.update(launch_root=str(C/'affinity_full_r1527'),link_root=str(C/'link_r1528'),
++    render_root=str(C/'render_task_r1529'),task_name='affinity_full_r1530',
++    task_unit='simulation-affinity-full-r1530.service',render_unit='simulation-render-data-r1529.service',
++    load_unit='simulation-affinity-load-r1532.service',load_output=str(C/'performance_r1532'),
++    review_output=str(C/'runtime_review_r1531'),runtime_plan=str(OUT/'runtime_criteria.json'),
+     review_helper=str(REVIEWER),previous_review=previous['path'],only_new_factor=FACTOR)
+ assert case['case_id']=='A' and case['initial_scene']==reference(C/'rectangular_box_r873/box/catalog/centered_004/results.json')
+ assert case['world_object']==reference(C/'rectangular_box_r873/box/world.json') and case['geometry_preflight'] is None
+@@ -86,8 +86,8 @@
+     production_candidate_probe_correction=reference(C/'production_loader_probe_correction_r1401/criteria.json'),
+     production_candidate_worker_fixture_correction=reference(C/'worker_prefix_test_correction_r1403/criteria.json'),
+     actual_candidate_sources=actual_refs,qualification=qref,phase_qualification=seal,
+-    fresh_qualification_case_count=0,retained_qualification_case_count=7,qualification_reexecuted=False,
+-    qualification_sources_unchanged=True,qualification_execution_manifest=reference(BASE_SOURCE),
++    fresh_qualification_case_count=7,retained_qualification_case_count=0,qualification_reexecuted=True,
++    qualification_sources_unchanged=False,qualification_execution_manifest=reference(SOURCE),
+     historical_model_reference_count=31,all_38_fresh=False,
+     contact_geometry_baseline_candidate=False,
+     only_new_factor=FACTOR,selection='one retained A initialization; no scene search or replacement',
+@@ -97,7 +97,9 @@
+ master['retained_original_batch_plan']=reference(C/'complete_batch_plan_r1344/criteria.json')
+ # Historical source/check references remain under their actual original sources.
+ # Their old maximum_correction_repeat_entries does not license a new retry.
+-master.update(prerequisites=prerequisites,**{k:prerequisites[k] for k in ('codec_source_plan','sensor_stream_codec_record','codec_checks','codec_benchmark','absolute_budget_plan','arrival_source_plan','arrival_input_capture_record','arrival_checks','perception_candidate_record','perception_candidate_plan','retained_caller_checks')},
++master.update(cpu_policy_acceptance_separate_from_original30=True,cpu_policy_requires_actual_task_receipts=True,
++    observation_difference='thread affinity/starttime sampling and directional-worker role classification added to existing two-second sampler; no pure causal wall-speedup claim',
++    prerequisites=prerequisites,**{k:prerequisites[k] for k in ('codec_source_plan','sensor_stream_codec_record','codec_checks','codec_benchmark','absolute_budget_plan','arrival_source_plan','arrival_input_capture_record','arrival_checks','perception_candidate_record','perception_candidate_plan','retained_caller_checks','process_affinity_record','affinity_source_plan','affinity_checks','affinity_requalification','affinity_evidence_helper','arm_owner_review_helper','cpu_evidence_checks','arm_owner_evidence_checks','arm_owner_execution_receipt')},
+     codec_support=reference(SUPPORT),paired_control_review=baseline,historical_success_reference=reference(C/'runtime_review_r1395/results.json'),
+     fixed_sourceframe_replay_claimed=False,diagnostic_dataset_acceptance_separate_from_original30=True,
+     caller_binding_acceptance_separate_from_original30=True,expected_physical_check_count=30,expected_diagnostic_check_count=1,expected_caller_binding_check_count=1,retained_original_a_review=reference(C/'runtime_review_r1349/results.json'),
+@@ -110,10 +112,10 @@
+     batch_plan=master_ref,case_id='A',batch_declared_task_entries=1,previous_run=previous,baseline_review=baseline,
+     historical_quiesce_diagnosis=runtime['historical_quiesce_diagnosis'],diagnosis=reference(C/'production_candidate_checks_r1383/results.json'),
+     historical_gripper_baseline=runtime['historical_gripper_baseline'],expected_baseline=baseline,
+-    historical_previous_performance=runtime['historical_previous_performance'],latest_actual_performance=reference(C/'checkpoint_r1498/PROGRESS.json'),
++    historical_previous_performance=runtime['historical_previous_performance'],latest_actual_performance=reference(C/'runtime_review_r1518/results.json'),
+     qualification=qref,phase_qualification=seal,actual_qualification_source_count=len(q['binding']['sources']),
+-    fresh_qualification_case_count=0,retained_qualification_case_count=7,qualification_reexecuted=False,
+-    qualification_sources_unchanged=True,qualification_execution_manifest=reference(BASE_SOURCE),
++    fresh_qualification_case_count=7,retained_qualification_case_count=0,qualification_reexecuted=True,
++    qualification_sources_unchanged=False,qualification_execution_manifest=reference(SOURCE),
+     historical_model_reference_count=31,all_38_fresh=False,
+     maximum_complete_task_entries=1,maximum_fresh_complete_task_entries=1,
+     maximum_correction_repeat_entries=0,automatic_retry=False,no_scene_search=True,stop_on_first_failure=True,
+@@ -130,7 +132,8 @@
+     simulated_horizon_sec=360,outer_wall_sec=1700,closing_reserve_sec=60,
+     new_user_deadline=DEADLINE,user_pause_deadline=DEADLINE,timed_pause_request=PAUSE_REQUEST,required_total_chain_checks=32,
+     real_time_performance_accepted=False,lift_tested=False,hardware_connected=False)
+-runtime.update(prerequisites=prerequisites,**{k:prerequisites[k] for k in ('codec_source_plan','sensor_stream_codec_record','codec_checks','codec_benchmark','absolute_budget_plan','arrival_source_plan','arrival_input_capture_record','arrival_checks','perception_candidate_record','perception_candidate_plan','retained_caller_checks')},
++runtime.update(cpu_policy_acceptance_separate_from_original30=True,cpu_policy_requires_actual_task_receipts=True,
++    prerequisites=prerequisites,**{k:prerequisites[k] for k in ('codec_source_plan','sensor_stream_codec_record','codec_checks','codec_benchmark','absolute_budget_plan','arrival_source_plan','arrival_input_capture_record','arrival_checks','perception_candidate_record','perception_candidate_plan','retained_caller_checks','process_affinity_record','affinity_source_plan','affinity_checks','affinity_requalification','affinity_evidence_helper','arm_owner_review_helper','cpu_evidence_checks','arm_owner_evidence_checks','arm_owner_execution_receipt')},
+     codec_support=reference(SUPPORT),paired_control_review=baseline,historical_success_reference=reference(C/'runtime_review_r1395/results.json'),
+     fixed_sourceframe_replay_claimed=False,diagnostic_dataset_acceptance_separate_from_original30=True,
+     caller_binding_acceptance_separate_from_original30=True,expected_physical_check_count=30,expected_diagnostic_check_count=1,expected_caller_binding_check_count=1,retained_original_a_review=reference(C/'runtime_review_r1349/results.json'))
+--- /home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/.runtime/simulation_resume_r1017/manual_pause_rgb_valid_caller_template_r1505.py
++++ /home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/.runtime/simulation_resume_r1017/manual_pause_affinity_template_r1525.py
+@@ -26,8 +26,8 @@
+ from simulation_validation.gpu_session_service import BROKER,DISPATCH
+ from experiment_storage import select
+ C=Path('/home/zhuyupei/ssd_data/实验记录/Robot-Controller/maintenance/simulation_supplement_completion_20261109T041430Z')
+-MASTER=C/'rgb_valid_caller_full_plan_r1505/criteria.json';REGISTRY=MASTER.parent/'owned_registry.json'
+-SOURCE=C/'source_manifest_r1506.json';CONTROL=C/'checkpoint/PAUSED.json'
++MASTER=C/'affinity_full_plan_r1525/criteria.json';REGISTRY=MASTER.parent/'owned_registry.json'
++SOURCE=C/'source_manifest_r1521.json';CONTROL=C/'checkpoint/PAUSED.json'
+ SOURCE_SHA='@SOURCE_SHA@'
+ MASTER_SHA='@MASTER_SHA@'
+ DISPLAY='simulation-resident-display-r1017.service'
+@@ -94,7 +94,7 @@
+ 
+ def pin_task(row,info,source_ref):
+     unit=row['unit'];output=confined(row['output']);physics=confined(row['physics_output'])
+-    need(re.fullmatch(r'simulation-rgb-valid-caller-full-r1510\.service',unit),'declared full-task unit required')
++    need(re.fullmatch(r'simulation-affinity-full-r1530\.service',unit),'declared full-task unit required')
+     need(physics==output/'physics' and row.get('source_manifest')==source_ref,'exact source/physics output required')
+     argv=argv_of(info);module='simulation_validation.a_physics_run'
+     prefixes=([ '/usr/bin/python3','-B','-m',module,'run'],['/usr/bin/python3','-B','-s','-m',module,'run'])
+@@ -133,15 +133,15 @@
+                 need(row['unit']==case['render_unit'] and row['session']==str(Path(case['render_root'])/'session.json')
+                      and row['output']==str(Path(case['render_root'])/'broker'),'declared render ownership differs')
+             elif role=='owned_cuda':need(row['session']==str(Path(case['link_root'])/'session.json'),'declared CUDA ownership differs')
+-            else:need(row['unit']==case['load_unit']=='simulation-rgb-valid-caller-load-r1512.service'
+-                and row['output']==case['load_output']==str(C/'performance_r1512')
++            else:need(row['unit']==case['load_unit']=='simulation-affinity-load-r1532.service'
++                and row['output']==case['load_output']==str(C/'performance_r1532')
+                 and row['helper']==master['load_helper'],'declared resource observer ownership differs')
+     return registry,ref
+ 
+ 
+ def main():
+     p=argparse.ArgumentParser(description=__doc__);p.add_argument('operation',choices=('describe','pause'),nargs='?',default='describe')
+-    p.add_argument('--output',type=Path,default=C/'pause_r1505');args=p.parse_args()
++    p.add_argument('--output',type=Path,default=C/'pause_r1525');args=p.parse_args()
+     if args.operation=='describe':
+         print(json.dumps(dict(operation='describe',execution_started=False,output=str(args.output),master=str(MASTER),
+             registry=str(REGISTRY),pause_control=str(CONTROL),total_stop_wait_budget_sec=60,
+@@ -322,7 +322,7 @@
+             except Exception as exc:result['owned_units_after'][unit]=dict(query_error=repr(exc))
+         result['all_owned_task_and_data_units_stopped']=all(inactive(x) for x in result['owned_units_after'].values())
+     for label,path in [('source_manifest',SOURCE),('batch_plan',MASTER),('checked_candidate',C/'production_candidate_checks_r1383/results.json'),
+-            ('resume_progress',C/'resume_r1384/authorization.json')]:snap(label,path)
++            ('resume_progress',C/'resume_r1513/authorization.json')]:snap(label,path)
+     pointer=Path('/tmp/simulation_current_checkpoint_path')
+     if pointer.exists():
+         try:snap('prior_current_checkpoint',confined(pointer.read_text().strip())/'PROGRESS.json')
+--- /home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/.runtime/simulation_resume_r1017/launch_rgb_valid_caller_full_r1507.py
++++ /home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/.runtime/simulation_resume_r1017/launch_affinity_full_r1527.py
+@@ -22,17 +22,17 @@
+ DEADLINE=None
+ PAUSE_REQUEST=None
+ B=W/'.runtime/simulation_resume_r1017'
+-MASTER=C/'rgb_valid_caller_full_plan_r1505/criteria.json'
+-MANIFEST=C/'source_manifest_r1506.json'
++MASTER=C/'affinity_full_plan_r1525/criteria.json'
++MANIFEST=C/'source_manifest_r1521.json'
+ BASE_SOURCE=C/'source_manifest_r1403.json'
+-CONTROL_SOURCE=C/'source_manifest_r1471.json'
+-QROOT=C/'production_candidate_requalification_r1400'
++CONTROL_SOURCE=C/'source_manifest_r1506.json'
++QROOT=C/'affinity_requalification_r1523'
+ CHECKS=C/'production_loader_checks_r1404/results.json'
+-SUPPORT=B/'caller_trial_support_r1505.py'
+-LOAD_UNIT='simulation-rgb-valid-caller-load-r1512.service'
+-SAMPLER=B/'load_rgb_valid_caller_full_r1512.py'
++SUPPORT=B/'affinity_trial_support_r1524.py'
++LOAD_UNIT='simulation-affinity-load-r1532.service'
++SAMPLER=B/'load_affinity_full_r1532.py'
+ sys.path.insert(0,str(Path(__file__).parent))
+-from caller_trial_support_r1505 import prerequisite_records
++from affinity_trial_support_r1524 import prerequisite_records
+ LIVE=('active','activating','deactivating')
+ prerequisites=prerequisite_records()
+ assert prerequisites['absolute_budget_evidence']['budget_frozen'] is True
+@@ -43,11 +43,11 @@
+ assert master['maximum_complete_task_entries']==1 and master['automatic_retry'] is False
+ assert master['manual_case_launch_only'] is True and [x['case_id'] for x in master['cases']]==['A']
+ case=master['cases'][0]
+-expected=dict(launch_root=str(C/'rgb_valid_caller_full_r1507'),link_root=str(C/'link_r1508'),
+-    render_root=str(C/'render_task_r1509'),task_name='rgb_valid_caller_full_r1510',
+-    task_unit='simulation-rgb-valid-caller-full-r1510.service',render_unit='simulation-render-data-r1509.service',
+-    load_unit=LOAD_UNIT,load_output=str(C/'performance_r1512'),
+-    review_output=str(C/'runtime_review_r1511'),runtime_plan=str(MASTER.parent/'runtime_criteria.json'))
++expected=dict(launch_root=str(C/'affinity_full_r1527'),link_root=str(C/'link_r1528'),
++    render_root=str(C/'render_task_r1529'),task_name='affinity_full_r1530',
++    task_unit='simulation-affinity-full-r1530.service',render_unit='simulation-render-data-r1529.service',
++    load_unit=LOAD_UNIT,load_output=str(C/'performance_r1532'),
++    review_output=str(C/'runtime_review_r1531'),runtime_plan=str(MASTER.parent/'runtime_criteria.json'))
+ assert all(case[k]==v for k,v in expected.items())
+ root=Path(case['launch_root']);link=Path(case['link_root']);render=Path(case['render_root'])
+ unit=case['task_unit'];render_unit=case['render_unit'];name=case['task_name']
+@@ -76,22 +76,22 @@
+ assert checks['source_manifest']==reference(BASE_SOURCE) and checks['production_candidate_record']==record_ref
+ qreview=json.loads((QROOT/'results.json').read_bytes())
+ assert qreview['accepted'] is True and qreview['fresh_case_count']==7
+-assert qreview['source_manifest']==reference(BASE_SOURCE) and qreview['loader_checks']==reference(CHECKS)
++assert qreview['source_manifest']==reference(MANIFEST) and qreview['loader_checks']==reference(CHECKS)
+ qualification=checked_path(qreview['accepted_qualification'])
+ q=json.loads(checked_path(qreview['qualification']).read_bytes())
+ assert q['qualified'] is True
+ assert runtime['qualification']==qreview['qualification'] and runtime['phase_qualification']==reference(qualification)
+ actual_refs=[record_ref,reference(W/'simulation_validation/production_candidate_loader.py'),*record['modules'].values()]
+ assert all(q['binding']['sources'].get(r['path'])==r['sha256'] for r in actual_refs)
+-previous_ref=reference(C/'runtime_review_r1494/results.json')
++previous_ref=reference(C/'runtime_review_r1518/results.json')
+ previous=json.loads(checked_path(previous_ref).read_bytes())
+ assert case['previous_review']==previous_ref['path'] and runtime['previous_run']==previous_ref
+ assert previous['cleanup_complete'] is True and previous.get('review_error') is None
+ assert master['baseline_review']==runtime['baseline_review']==previous_ref
+ assert previous['simulation_phase_success'] is True and previous['source_manifest']==reference(CONTROL_SOURCE)
+ assert previous['original30_checks_passed'] and not previous['diagnostic_dataset_accepted']
+-assert len(previous['checks'])==31 and previous['protected_original_refs_unchanged']
+-assert previous['audit_correction']['original_review']==reference(C/'runtime_review_r1485/results.json')
++assert len(previous['checks'])==32 and previous['candidate_full_phase_passed'] is True
++assert previous['arm_review_correction']['original_review']==reference(C/'runtime_review_r1511/results.json')
+ initial=checked_path(case['initial_scene']);world=checked_path(case['world_object'])
+ assert initial==C/'rectangular_box_r873/box/catalog/centered_004/results.json'
+ assert world==C/'rectangular_box_r873/box/world.json'
+@@ -113,12 +113,13 @@
+ assert launch_available_bytes>=absolute_budget['minimum_available_before_start_bytes']
+ stop_available_bytes=max(absolute_budget['ssd_available_floor_bytes'],launch_available_bytes-absolute_budget['absolute_task_growth_budget_bytes'])
+ storage,binding=_storage(root,'ssd');root.mkdir()
+-old_ref=reference(C/'production_full_chain_r1391/criteria.json')
++old_ref=reference(C/'rgb_valid_caller_full_r1507/criteria.json')
+ old=json.loads(checked_path(old_ref).read_bytes());argv=list(old['argv'])
+ assert argv[:5]==['/usr/bin/python3','-B','-m','simulation_validation.a_physics_run','run']
+ assert '--contact-geometry-baseline-candidate' not in argv
+-assert old['source_manifest']==reference(BASE_SOURCE) and old['production_candidate_record']==record_ref
+-assert old['phase_qualification']==reference(qualification)
++assert old['source_manifest']==reference(CONTROL_SOURCE) and old['production_candidate_record']==record_ref
++assert old['phase_qualification']==reference(C/'production_candidate_requalification_r1400/qualification/accepted_phase_qualification.json')
++assert qreview['process_affinity_record']==source['process_affinity_record']==prerequisites['process_affinity_record']
+ for flag,value in (('--output',link/'experiments'/name),('--source-manifest',MANIFEST),
+         ('--gpu-inference-channel',link/'session.json'),('--render-session',render/'session.json'),
+         ('--closure-phase-qualification',qualification),('--initial-scene',initial),('--world-object',world)):
+@@ -133,18 +134,23 @@
+         '--quiesce-idle-drain-candidate','--post-commit-stationary-candidate','--contact-linear-tolerance-candidate',
+         '--reference-write-barrier-candidate','--actuation-response-candidate'):
+     assert argv.count(flag)==1
++normalized_old=list(old['argv']);normalized_new=list(argv)
++for flag in ('--output','--source-manifest','--gpu-inference-channel','--render-session','--closure-phase-qualification'):
++    normalized_old[normalized_old.index(flag)+1]='<bound-new-run>'
++    normalized_new[normalized_new.index(flag)+1]='<bound-new-run>'
++assert normalized_old==normalized_new,'single-factor launch changed an undeclared physical argument'
+ launch_doc=copy.deepcopy(old)
+ launch_doc.update(argv=argv,source_manifest=reference(MANIFEST),runtime_plan=reference(runtime_path),batch_plan=master_ref,
+     case_id='A',batch_declared_task_entries=1,maximum_task_entries=1,maximum_correction_repeat_entries=0,
+     contrast_total_task_entries=1,automatic_retry=False,only_new_factor=case['only_new_factor'],
+     previous_task=previous_ref,baseline_review=master['baseline_review'],user_resume=resume_ref,
+     resume_plan=reference(C/'resume_r1513/authorization.json'),new_user_deadline=DEADLINE,user_pause_deadline=DEADLINE,timed_pause_request=PAUSE_REQUEST,
+-    phase_qualification=reference(qualification),qualification=qreview['qualification'],qualification_reexecuted=False,
+-    qualification_sources_unchanged=True,qualification_execution_manifest=reference(BASE_SOURCE),retained_qualification_case_count=7,
++    phase_qualification=reference(qualification),qualification=qreview['qualification'],qualification_reexecuted=True,
++    qualification_sources_unchanged=False,qualification_execution_manifest=reference(MANIFEST),retained_qualification_case_count=0,
+     retained_qualification_source_count=len(q['binding']['sources']),actual_qualification_source_count=len(q['binding']['sources']),
+     retained_qualification_manifest_sources=sorted(p for p in q['binding']['sources'] if p in source['canonical_source_sha256']),
+     retained_qualification_external_inputs=sorted(p for p in q['binding']['sources'] if p not in source['canonical_source_sha256']),
+-    fresh_qualification_case_count=0,historical_model_reference_count=31,all_38_fresh=False,
++    fresh_qualification_case_count=7,historical_model_reference_count=31,all_38_fresh=False,
+     production_candidate_record=record_ref,production_candidate_loader_plan=master['production_candidate_loader_plan'],
+     production_candidate_loader_checks=reference(CHECKS),production_candidate_requalification=reference(QROOT/'results.json'),
+     production_candidate_test_correction=reference(C/'production_loader_test_correction_r1398/criteria.json'),
+@@ -164,7 +170,8 @@
+     absolute_budget_stop_available_bytes=stop_available_bytes,absolute_task_growth_budget_bytes=12*1024**3,
+     ssd_available_floor_bytes=20*1024**3,resource_stop_is_not_hard_byte_ceiling=True,old_relative_disk_gate_passed=False,
+     paired_control_review=master['baseline_review'])
+-for field in ('codec_source_plan','sensor_stream_codec_record','codec_checks','codec_benchmark','absolute_budget_plan','arrival_source_plan','arrival_input_capture_record','arrival_checks','perception_candidate_record','perception_candidate_plan','retained_caller_checks'):
++launch_doc.update(**{k:prerequisites[k] for k in ('process_affinity_record','affinity_source_plan','affinity_checks','affinity_requalification','affinity_evidence_helper','arm_owner_review_helper','cpu_evidence_checks','arm_owner_evidence_checks','arm_owner_execution_receipt')})
++for field in ('codec_source_plan','sensor_stream_codec_record','codec_checks','codec_benchmark','absolute_budget_plan','arrival_source_plan','arrival_input_capture_record','arrival_checks','perception_candidate_record','perception_candidate_plan','retained_caller_checks','process_affinity_record','affinity_source_plan','affinity_checks','affinity_requalification','affinity_evidence_helper','arm_owner_review_helper','cpu_evidence_checks','arm_owner_evidence_checks','arm_owner_execution_receipt'):
+     assert master[field]==runtime[field]==launch_doc[field]==prerequisites[field]
+ assert master['codec_support']==reference(SUPPORT)
+ write_new(root/'criteria.json',launch_doc)
+@@ -175,7 +182,7 @@
+     physics_output=str(link/'experiments'/name/'physics'),source_manifest=reference(MANIFEST),review_output=case['review_output']))
+ registry['owned_renders'].append(dict(case_id='A',unit=render_unit,session=str(render/'session.json'),output=str(render/'broker')))
+ registry['owned_cuda'].append(dict(case_id='A',session=str(link/'session.json')))
+-registry['owned_observers'].append(dict(case_id='A',unit=LOAD_UNIT,output=str(C/'performance_r1512'),helper=master['load_helper']))
++registry['owned_observers'].append(dict(case_id='A',unit=LOAD_UNIT,output=str(C/'performance_r1532'),helper=master['load_helper']))
+ current_control();atomic_json(registry_path,registry)
+ write_new(root/'ownership_registration.json',dict(batch_plan=master_ref,case_id='A',user_resume=resume_ref,
+     registry=reference(registry_path),pause_helper=owner['pause_helper'],new_task=unit,
+@@ -242,8 +249,8 @@
+     assert master['load_helper']==reference(SAMPLER)
+     write_new(root/'load_start.json',launch(LOAD_UNIT,['/usr/bin/python3','-B',str(SAMPLER)],2050.))
+     load_ready=time.monotonic()+5.
+-    while time.monotonic()<load_ready and not (C/'performance_r1512/criteria.json').exists():time.sleep(.1)
+-    assert (C/'performance_r1512/criteria.json').exists() and unit_info(LOAD_UNIT).get('ActiveState')=='active','owned resource observer failed to start'
++    while time.monotonic()<load_ready and not (C/'performance_r1532/criteria.json').exists():time.sleep(.1)
++    assert (C/'performance_r1532/criteria.json').exists() and unit_info(LOAD_UNIT).get('ActiveState')=='active','owned resource observer failed to start'
+     final_status=status();final_worker=json.loads((render/'broker/worker_status.json').read_bytes())
+     assert final_status['activation']['session_id']==h['activation']['session_id'] and final_status['worker_fresh']
+     assert final_status['activation']['service_deadline_epoch_sec']-time.time()>1700
+--- /home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/.runtime/simulation_resume_r1017/preflight_rgb_valid_caller_full_r1511.py
++++ /home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/.runtime/simulation_resume_r1017/preflight_affinity_full_r1524.py
+@@ -13,12 +13,12 @@
+     raw=path.read_bytes();assert hashlib.sha256(raw).hexdigest()==a.expected_sha256
+     sys.path.insert(0,str(path.parent));spec=importlib.util.spec_from_file_location('codec_trial_readonly_preflight',path)
+     module=importlib.util.module_from_spec(spec);sys.modules[spec.name]=module;spec.loader.exec_module(module)
+-    actual_original=module.C/'runtime_review_r1494/reviewer.py'
++    actual_original=module.C/'runtime_review_r1511/reviewer.py'
+     old=predicates(actual_original.read_bytes());new=predicates(raw)
+-    assert len(old)==31 and len(new)==32 and all(new[name]==value for name,value in old.items())
++    assert len(old)==len(new)==32 and old==new
+     _,record_ref,_,binding=module.production_candidate_binding()
+     lineage=module.finger_source_lineage();loader=module.verify_loader_checks(binding)
+-    from caller_trial_support_r1505 import component_evidence,capacity_evidence,CAPACITY_PLAN
++    from affinity_trial_support_r1524 import component_evidence,capacity_evidence,CAPACITY_PLAN
+     components=component_evidence();arrival_checks=module.arrival_checks_evidence();capacity=capacity_evidence()
+     gate_error=None;prerequisites=None
+     if capacity['budget_frozen']:
+@@ -26,7 +26,7 @@
+     if not capacity['current_start_admission']:gate_error='current SSD free space is below the separate32GiB start requirement'
+     resume=module.verify_resume_request()
+     print(json.dumps(dict(structural_preflight_success=True,reviewer=module.reference(path),
+-        prior_actual_review_source=module.reference(actual_original),retained_30_predicates_exact=True,
++        prior_actual_review_source=module.reference(actual_original),retained_29_physical_check_predicates_exact=True,arm_evidence_implementation_corrected=True,
+         total_predicates=32,retained_diagnostic_predicate_exact=True,source_transition_count=len(lineage['transitions']),
+         ordinary_candidate_record=record_ref,retained_loader_checks=loader['summary'],
+         retained_loader_execution_source=module.reference(module.RETAINED_COMMON_SOURCE),
+--- /home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/.runtime/simulation_resume_r1017/review_rgb_valid_caller_full_r1511.py
++++ /home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/.runtime/simulation_resume_r1017/review_affinity_full_r1531.py
+@@ -29,20 +29,22 @@
+ 
+ C = Path('/home/zhuyupei/ssd_data/实验记录/Robot-Controller/maintenance/simulation_supplement_completion_20261109T041430Z')
+ P = G = TASK = None
+-MASTER_PATH = C/'rgb_valid_caller_full_plan_r1505/criteria.json'
++MASTER_PATH = C/'affinity_full_plan_r1525/criteria.json'
+ MASTER_REF = CASE = LAUNCH_ROOT = RUNTIME_PLAN = REVIEW_OUTPUT = PREVIOUS_REVIEW_REF = None
+ DISPLAY = 'simulation-resident-display-r1017.service'
+-MANIFEST = C/'source_manifest_r1506.json'
++MANIFEST = C/'source_manifest_r1521.json'
+ RETAINED_COMMON_SOURCE = C/'source_manifest_r1403.json'
+-QUALIFICATION_SOURCE = RETAINED_COMMON_SOURCE
++QUALIFICATION_SOURCE = MANIFEST
+ CODEC_PLAN = C/'sensor_codec_plan_r1443/criteria.json'
+ ARRIVAL_PLAN = C/'arrival_capture_plan_r1470/criteria.json'
+ CALLER_PLAN = C/'perception_candidate_plan_r1500/criteria.json'
+-CONTROL_SOURCE = C/'source_manifest_r1471.json'
++CONTROL_SOURCE = C/'source_manifest_r1506.json'
++RESUME_SOURCE = C/'source_manifest_r1471.json'
++AFFINITY_PLAN = C/'affinity_plan_r1520/criteria.json'
+ FAILED_STORAGE_PLAN = C/'sensor_storage_plan_r1423/criteria.json'
+-CODEC_SUPPORT = Path(__file__).with_name('caller_trial_support_r1505.py')
++CODEC_SUPPORT = Path(__file__).with_name('affinity_trial_support_r1524.py')
+ sys.path.insert(0,str(Path(__file__).parent))
+-from caller_trial_support_r1505 import failed_storage_transition, codec_source_transition, historical_arrival_transition, source_transition as caller_source_transition, actual_arrival_diagnostic, arrival_checks_evidence, actual_perception_candidate_binding, actual_caller_freeze_behavior, prerequisite_records as codec_prerequisites, qualification_dependencies_current, actual_codec_evidence
++from affinity_trial_support_r1524 import failed_storage_transition, codec_source_transition, historical_arrival_transition, caller_source_transition, source_transition as affinity_source_transition, actual_arrival_diagnostic, arrival_checks_evidence, actual_perception_candidate_binding, actual_caller_freeze_behavior, prerequisite_records as codec_prerequisites, qualification_dependencies_current, actual_codec_evidence
+ COMPLETION_SOURCE = C/'source_manifest_r1341.json'
+ LOADER_SOURCE = C/'source_manifest_r1387.json'
+ LOADER_TEST_SOURCE = C/'source_manifest_r1398.json'
+@@ -57,7 +59,7 @@
+     (WORKER_FIXTURE_CORRECTION_PLAN, LOADER_PROBE_SOURCE, RETAINED_COMMON_SOURCE, W/'simulation_validation/test_graph_ipc_wall_budget.py'),
+ ]
+ LOADER_CHECKS = C/'production_loader_checks_r1404/results.json'
+-QUALIFICATION_ROOT = C/'production_candidate_requalification_r1400'
++QUALIFICATION_ROOT = C/'affinity_requalification_r1523'
+ USER_PAUSE_DEADLINE = None
+ LOADER_CHECK_RUNNER = W/'.runtime/simulation_resume_r1017/run_production_loader_tests_r1388.py'
+ LOADER_REAL_PROBE = W/'.runtime/simulation_resume_r1017/production_loader_real_probe_r1388.py'
+@@ -84,12 +86,12 @@
+             or [x.get('case_id') for x in master['cases']]!=['A'] or case_id!='A'):
+         raise ValueError('new bounded single-case production candidate plan/source contract differs')
+     CASE=master['cases'][0]
+-    expected=dict(launch_root=str(C/'rgb_valid_caller_full_r1507'),
+-        link_root=str(C/'link_r1508'),render_root=str(C/'render_task_r1509'),
+-        task_name='rgb_valid_caller_full_r1510',task_unit='simulation-rgb-valid-caller-full-r1510.service',
+-        render_unit='simulation-render-data-r1509.service',review_output=str(C/'runtime_review_r1511'),
+-        runtime_plan=str(C/'rgb_valid_caller_full_plan_r1505/runtime_criteria.json'),
+-        review_helper=str(W/'.runtime/simulation_resume_r1017/review_rgb_valid_caller_full_r1511.py'))
++    expected=dict(launch_root=str(C/'affinity_full_r1527'),
++        link_root=str(C/'link_r1528'),render_root=str(C/'render_task_r1529'),
++        task_name='affinity_full_r1530',task_unit='simulation-affinity-full-r1530.service',
++        render_unit='simulation-render-data-r1529.service',review_output=str(C/'runtime_review_r1531'),
++        runtime_plan=str(C/'affinity_full_plan_r1525/runtime_criteria.json'),
++        review_helper=str(W/'.runtime/simulation_resume_r1017/review_affinity_full_r1531.py'))
+     if any(CASE.get(k)!=v for k,v in expected.items()):
+         raise ValueError('new single-case owner/path identities differ')
+     for key in ('launch_root','link_root','render_root','review_output'):
+@@ -98,21 +100,21 @@
+             raise ValueError('canonical direct campaign child required: '+key)
+     for key in ('initial_scene','world_object'):
+         checked_path(CASE[key])
+-    expected_previous=C/'runtime_review_r1494/results.json'
++    expected_previous=C/'runtime_review_r1518/results.json'
+     if type(CASE.get('previous_review')) is not str or CASE['previous_review']!=str(expected_previous):
+-        raise ValueError('predecessor must be the exact protected1494 review path string')
++        raise ValueError('predecessor must be the exact protected1518 review path string')
+     PREVIOUS_REVIEW_REF=reference(expected_previous)
+     previous=json.loads(checked_path(PREVIOUS_REVIEW_REF).read_bytes())
+     if (previous.get('cleanup_complete') is not True or previous.get('review_error') is not None
+             or previous.get('simulation_phase_success') is not True
+             or previous.get('source_manifest')!=reference(CONTROL_SOURCE)
+-            or len(previous.get('checks',{}))!=31 or previous.get('original30_checks_passed') is not True
++            or len(previous.get('checks',{}))!=32 or previous.get('original30_checks_passed') is not True
+             or previous.get('diagnostic_dataset_accepted') is not False
+-            or previous.get('protected_original_refs_unchanged') is not True
+-            or previous['audit_correction']['original_review']!=reference(C/'runtime_review_r1485/results.json')):
+-        raise ValueError('previous actual1484 source/protected1494 review/cleanup differs')
++            or previous.get('candidate_full_phase_passed') is not True
++            or previous['arm_review_correction']['original_review']!=reference(C/'runtime_review_r1511/results.json')):
++        raise ValueError('previous actual1510 source/protected1518 review/cleanup differs')
+     if master.get('baseline_review')!=PREVIOUS_REVIEW_REF:
+-        raise ValueError('control must be actual1484 physical result with separate failed diagnostic outcome')
++        raise ValueError('control must be actual1510 physical result with separate failed diagnostic outcome')
+     if not isinstance(CASE.get('scene_case'),str) or not CASE['scene_case'] or not CASE.get('only_new_factor'):
+         raise ValueError('predeclared scene/factor description required')
+     LAUNCH_ROOT=Path(CASE['launch_root']);LINK=Path(CASE['link_root']);RENDER=Path(CASE['render_root'])
+@@ -396,7 +398,7 @@
+     corrections=[production_fixture_correction_transition(stage,reference=reference,
+         checked_path=checked_path,source_delta=source_delta) for stage in SOURCE_CORRECTIONS]
+     return dict(transitions=[first,second,third,fourth,fifth['transition'],
+-            *[proof['transition'] for proof in corrections],failed_storage_transition(),codec_source_transition(),historical_arrival_transition(),caller_source_transition()],
++            *[proof['transition'] for proof in corrections],failed_storage_transition(),codec_source_transition(),historical_arrival_transition(),caller_source_transition(),affinity_source_transition()],
+         production_loader_transition=fifth,production_fixture_corrections=corrections,
+         retained_gripper_source=reference(GRIPPER_SOURCE),
+         retained_gripper_checks=reference(C/'gripper_clock_checks_r1248/results.json'),
+@@ -1497,7 +1499,7 @@
+     """Find exact old bytes only in the explicitly declared correction archives."""
+     target=json.loads(checked_path(reference(manifest_path)).read_bytes())['canonical_source_sha256']
+     result={}
+-    for plan_path in [LOADER_PLAN,*[stage[0] for stage in SOURCE_CORRECTIONS],FAILED_STORAGE_PLAN,CODEC_PLAN,ARRIVAL_PLAN,CALLER_PLAN]:
++    for plan_path in [LOADER_PLAN,*[stage[0] for stage in SOURCE_CORRECTIONS],FAILED_STORAGE_PLAN,CODEC_PLAN,ARRIVAL_PLAN,CALLER_PLAN,AFFINITY_PLAN]:
+         plan=json.loads(checked_path(reference(plan_path)).read_bytes())
+         predecessor=json.loads(checked_path(plan['previous_manifest']).read_bytes())['canonical_source_sha256']
+         for path in plan.get('changed_sources',[]):
+@@ -1786,7 +1788,7 @@
+         and request.get('new_user_deadline') is None and request.get('timed_pause_request') is None
+         and request.get('expired_deadline_not_reused') is True
+         and request.get('automatic_resume') is False and request.get('hardware_connected') is False
+-        and request.get('lift_tested') is False and request.get('source_manifest')==reference(CONTROL_SOURCE),
++        and request.get('lift_tested') is False and request.get('source_manifest')==reference(RESUME_SOURCE),
+         'actual explicit resume or expired deadline handling differs')
+     return dict(reference=None,resume=ref,deadline_utc=None,automatic_resume=False)
+ 
+@@ -2050,9 +2052,9 @@
+     runtime=json.loads(checked_path(reference(RUNTIME_PLAN)).read_bytes())
+     launch=json.loads(checked_path(reference(LAUNCH_ROOT/'criteria.json')).read_bytes())
+     for active_record in (master,runtime,launch):
+-        _require_review(active_record.get('qualification_reexecuted') is False
+-            and active_record.get('fresh_qualification_case_count')==0
+-            and active_record.get('retained_qualification_case_count')==7
++        _require_review(active_record.get('qualification_reexecuted') is True
++            and active_record.get('fresh_qualification_case_count')==7
++            and active_record.get('retained_qualification_case_count')==0
+             and active_record.get('qualification_execution_manifest')==reference(QUALIFICATION_SOURCE),
+             'retained qualification was relabelled as newly executed')
+     qroot=QUALIFICATION_ROOT
+@@ -2063,17 +2065,17 @@
+     qcriterion=json.loads(checked_path(qcriterion_ref).read_bytes())
+     loader_checks_ref=reference(LOADER_CHECKS)
+     loader_check_evidence=verify_loader_checks(binding)
+-    _require_review(all(item.get('plan')==reference(LOADER_PLAN)
+-        and item.get('correction_plan')==reference(LOADER_CORRECTION_PLAN)
+-        and item.get('probe_correction_plan')==reference(LOADER_PROBE_CORRECTION_PLAN)
+-        and item.get('worker_fixture_correction_plan')==reference(WORKER_FIXTURE_CORRECTION_PLAN)
+-        and item.get('source_manifest')==reference(QUALIFICATION_SOURCE)
+-        and item.get('loader_checks')==loader_checks_ref
+-        and item.get('production_candidate_record')==record_ref for item in (review,qcriterion))
+-        and qcriterion.get('maximum_qualification_entries')==1
+-        and qcriterion.get('automatic_retry') is False and qcriterion.get('automatic_tuning') is False
+-        and qcriterion.get('user_resume')==reference(C/'resume_r1384/authorization.json'),
+-        'fresh candidate qualification did not bind its frozen source/checks/record/resume')
++    affinity=codec_prerequisites()
++    _require_review(review.get('plan')==qcriterion.get('plan')==affinity['affinity_source_plan']
++        and review.get('affinity_checks')==qcriterion.get('affinity_checks')==affinity['affinity_checks']
++        and review.get('process_affinity_record')==qcriterion.get('process_affinity_record')==affinity['process_affinity_record']
++        and review.get('source_manifest')==qcriterion.get('source_manifest')==reference(QUALIFICATION_SOURCE)
++        and review.get('loader_checks')==loader_checks_ref and review.get('loader_checks_reexecuted') is False
++        and review.get('production_candidate_record')==record_ref
++        and qcriterion.get('maximum_entries')==1 and qcriterion.get('automatic_retry') is False
++        and qcriterion.get('user_resume')==reference(C/'resume_r1513/authorization.json')
++        and qcriterion.get('cpus')==[8,9] and qcriterion.get('actual_role_policy_exercised') is False,
++        'fresh affinity qualification did not bind current source and historical loader evidence')
+     iso=json.loads(checked_path(seal['isolation_result']).read_bytes())
+     command=json.loads(checked_path(seal['command']).read_bytes())
+     _require_review(review.get('accepted') is True and review.get('fresh_case_count')==7
+@@ -2164,7 +2166,7 @@
+     return dict(review=review_ref,criteria=qcriterion_ref,loader_checks=loader_checks_ref,
+         loader_check_evidence=loader_check_evidence,
+         qualification=qref,accepted_qualification=seal_ref,
+-        fresh_case_count=0,retained_qualification_case_count=7,qualification_reexecuted=False,
++        fresh_case_count=7,retained_qualification_case_count=0,qualification_reexecuted=True,
+         retained_dependency_proof=reuse_proof,qualification_execution_manifest=reference(QUALIFICATION_SOURCE),
+         current_runtime_source_manifest=reference(MANIFEST),historical_model_reference_count=31,
+         all_38_fresh=False,current_source_input_count=len(sources),retained_original_source_count=len(retained),
+@@ -3224,7 +3226,7 @@
+         result['transient_depth_capture_window'] = fault_report
+         check('actual_transient_depth_receipts', not receipt_errors,
+             'transient depth actual receipts incomplete: '+'; '.join(receipt_errors))
+-        arm_errors=[];arm_reports=[];suppressed_steps=set()
++        arm_errors=[];arm_reports=[];suppressed_steps=set();arm_owner_evidence=None
+         try:
+             arm_plan_ref=reference(C/'arm_write_barrier_plan_r1206/criteria.json')
+             arm_checks_ref=reference(C/'arm_write_barrier_checks_r1207c/results.json')
+@@ -3310,19 +3312,14 @@
+                     or set(bound_actions)!={r['goal_id'] for r in accepted[3:]}
+                     or arm_status.get('arm_optional_commits_suppressed')!=len(suppressed_steps)):
+                 raise ValueError('ARM lifecycle/action or suppressed count is incomplete')
+-            found=set();previous_ctrl=None
+-            with (P/'round_00/trajectory.jsonl').open() as trace:
+-                for line in trace:
+-                    sample=json.loads(line);step=sample['real_mj_step_calls'];measurement=sample['measurement']
+-                    if step in suppressed_steps:
+-                        if previous_ctrl is None or measurement['ctrl']!=previous_ctrl or any(measurement['commanded_velocity_rad_s']):
+-                            raise ValueError('actual owner changed control during suppressed same-word commit')
+-                        found.add(step)
+-                    previous_ctrl=measurement['ctrl']
+-            if found!=suppressed_steps:raise ValueError('suppressed commits lack actual owner steps')
++            arm_helper=checked_path(codec_prerequisites()['arm_owner_review_helper'])
++            arm_spec=importlib.util.spec_from_file_location('isolated_arm_owner_readonly',arm_helper)
++            arm_module=importlib.util.module_from_spec(arm_spec);arm_spec.loader.exec_module(arm_module)
++            arm_owner_evidence=arm_module.verify_arm_owner_steps(P,G,json.loads(MANIFEST.read_bytes()),
++                actual_config,graph_config,execution_config,arm_config,arm_status,arm_reports,suppressed_steps)
+         except (OSError,KeyError,TypeError,ValueError,AttributeError) as exc:
+             arm_errors.append(type(exc).__name__+': '+str(exc))
+-        result['arm_write_barrier']=dict(reports=arm_reports,errors=arm_errors,
++        result['arm_write_barrier']=dict(reports=arm_reports,errors=arm_errors,owner_step_evidence=arm_owner_evidence,
+             suppressed_commits=len(suppressed_steps),source_predicates_unchanged=True,
+             actual_same_control_owner_steps_verified=not arm_errors,real_time_acceptance=False,
+             retained_native_summary_regenerated=False,retained_source_manifest=reference(C/'source_manifest_r1207c.json'))
+@@ -3751,6 +3748,24 @@
+             module_load_is_not_algorithm_acceptance=True)
+         check('actual_perception_candidate_loaded',not caller_errors,
+             'actual fixed perception caller import/binding incomplete: '+'; '.join(caller_errors))
++        # CPU startup binding and descriptive sampling are separate from original30/diagnostic acceptance.
++        try:
++            cpu_ref=codec_prerequisites()['affinity_evidence_helper'];cpu_path=checked_path(cpu_ref)
++            cpu_spec=importlib.util.spec_from_file_location('isolated_affinity_readonly',cpu_path)
++            cpu_module=importlib.util.module_from_spec(cpu_spec);cpu_spec.loader.exec_module(cpu_module)
++            cpu_startup=cpu_module.verify_startup_roles(P,reference(MANIFEST))
++            result['cpu_policy_binding']=dict(passed=True,helper=cpu_ref,proof=cpu_startup,
++                independent_of_original30=True,real_time_acceptance=False)
++        except (OSError,KeyError,TypeError,ValueError,AttributeError) as exc:
++            result['cpu_policy_binding']=dict(passed=False,error=type(exc).__name__+': '+str(exc),
++                independent_of_original30=True,real_time_acceptance=False)
++        if result['cpu_policy_binding']['passed']:
++            try:
++                result['cpu_affinity_observation']=cpu_module.summarize_samples(C/'performance_r1532/samples.jsonl',cpu_startup)
++            except (OSError,KeyError,TypeError,ValueError,AttributeError) as exc:
++                result['cpu_affinity_observation']=dict(complete_continuous_coverage_claimed=False,error=type(exc).__name__+': '+str(exc))
++        else:
++            result['cpu_affinity_observation']=dict(complete_continuous_coverage_claimed=False,not_evaluated='startup binding incomplete')
+         required_missing = any(x['required'] for x in result['missing']) or any(x['required'] for x in result['parse_errors'])
+         check('required_evidence_complete', not required_missing, 'one or more required original records are missing/incomplete')
+         expected_check_names=['actual_perception_candidate_loaded','actual_arrival_input_capture_dataset','actual_lossless_sensor_stream_codec','actual_completion_source_deadline_loop','actual_original_inactive_terminal_handoff', 'actual_actions_confirmed', 'actual_arm_lifecycle_handoff', 'actual_arrival_and_new_rgbd', 'actual_contact_tolerance_intersection', 'actual_dynamic_closure_finger_policy', 'actual_gripper_clock_handoff', 'actual_new_speed_parameter_binding', 'actual_quiesce_idle_drain_handoff', 'actual_transient_depth_receipts', 'actual_transient_depth_single_factor_binding', 'actual_world_loaded_closure', 'actual_world_steps', 'closed_plan_wire_integrity', 'complete_isolation_passed', 'actual_production_candidate_mapped_baseline_exercised', 'graph_completed_without_transport_failure', 'gripper_clock_correction_source_binding', 'no_lift_actual_owner_boundary', 'owned_sensor_durable_completion', 'paired_reference_write_barrier_exercised', 'post_commit_stationary_candidate', 'r5_capture_timing_evidence', 'r5_explicit_policy_and_fresh_qualification', 'required_evidence_complete', 'retained_speed_qualification_actual_binding', 'same_plan_registered_replanning_chain', 'world_worker_finalization_complete']
+--- /home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/.runtime/simulation_resume_r1017/load_rgb_valid_caller_full_r1512.py
++++ /home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/.runtime/simulation_resume_r1017/load_affinity_full_r1532.py
+@@ -9,16 +9,19 @@
+ W=Path('/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade');sys.path.insert(0,str(W))
+ from simulation_validation.evidence import checked_path,reference,write_new
+ from simulation_validation.isolation import _storage
++from affinity_runtime_evidence_r1532 import capture_process
+ C=Path('/home/zhuyupei/ssd_data/实验记录/Robot-Controller/maintenance/simulation_supplement_completion_20261109T041430Z')
+-batch_ref=reference(C/'rgb_valid_caller_full_plan_r1505/criteria.json');batch=json.loads(checked_path(batch_ref).read_bytes())
++batch_ref=reference(C/'affinity_full_plan_r1525/criteria.json');batch=json.loads(checked_path(batch_ref).read_bytes())
++actual_affinity_helper=reference(capture_process.__code__.co_filename)
++assert actual_affinity_helper==batch['affinity_evidence_helper']
+ assert [x['case_id'] for x in batch['cases']]==['A'] and batch['maximum_complete_task_entries']==1
+ case=batch['cases'][0]
+-unit='simulation-rgb-valid-caller-full-r1510.service';assert case['task_unit']==unit and case['task_name']=='rgb_valid_caller_full_r1510'
+-assert case['load_unit']=='simulation-rgb-valid-caller-load-r1512.service' and case['load_output']==str(C/'performance_r1512')
+-P=C/'link_r1508/experiments/rgb_valid_caller_full_r1510/physics';assert case['link_root']==str(P.parents[2])
+-assert batch['source_manifest']==reference(C/'source_manifest_r1506.json')
++unit='simulation-affinity-full-r1530.service';assert case['task_unit']==unit and case['task_name']=='affinity_full_r1530'
++assert case['load_unit']=='simulation-affinity-load-r1532.service' and case['load_output']==str(C/'performance_r1532')
++P=C/'link_r1528/experiments/affinity_full_r1530/physics';assert case['link_root']==str(P.parents[2])
++assert batch['source_manifest']==reference(C/'source_manifest_r1521.json')
+ budget_ref=batch['absolute_budget_plan'];budget=json.loads(checked_path(budget_ref).read_bytes())
+-assert budget_ref==reference(C/'rgb_valid_caller_absolute_budget_plan_r1505/criteria.json')
++assert budget_ref==reference(C/'affinity_absolute_budget_plan_r1524/criteria.json')
+ assert budget['absolute_task_growth_budget_bytes']==12*1024**3 and budget['ssd_available_floor_bytes']==20*1024**3
+ launch_path=Path(case['launch_root'])/'criteria.json';launch_wait=time.monotonic()+95
+ while not launch_path.exists() and time.monotonic()<launch_wait:time.sleep(.25)
+@@ -28,14 +31,17 @@
+ launch_available=launch_doc['absolute_budget_start_available_bytes'];stop_available=launch_doc['absolute_budget_stop_available_bytes']
+ assert type(launch_available) is int and launch_available>=32*1024**3
+ assert stop_available==max(20*1024**3,launch_available-12*1024**3)
+-out=C/'performance_r1512';storage,binding=_storage(out,'ssd');out.mkdir()
++out=C/'performance_r1532';storage,binding=_storage(out,'ssd');out.mkdir()
+ write_new(out/'criteria.json',dict(schema=1,batch_plan=batch_ref,case_id='A',unit=unit,physics_output=str(P),
+  samples=1000,period_sec=2,initial_worker_wait_sec=140,storage_reserve_bytes=20*1024**3,
+  absolute_budget_plan=budget_ref,launch_criteria=launch_ref,launch_available_bytes=launch_available,
+  stop_available_bytes=stop_available,absolute_task_growth_budget_bytes=12*1024**3,resource_stop_is_not_hard_byte_ceiling=True,
+  filesystem_growth_includes_unrelated_writers=True,storage_stop_file_is_original_shutdown_contract=True,own_unit_only=True,
++ affinity_helper=actual_affinity_helper,
++ affinity_measurement='bounded read-only all-current-thread masks; descriptive 2s coverage',
++ process_bound=64,thread_bound=256,baseline_sampler_has_affinity_measurement=False,
+  physical_state_modified=False,event_read_policy='incremental bytes,4MiB per sample,action records only',storage_binding=binding,helper=reference(__file__)))
+-ROLES=['simulation_validation.graph_process','simulation_validation.a_physics_worker','simulation_validation.perception_process','simulation_validation.prediction_process','simulation_validation.sensor_process']
++ROLES=['simulation_validation.graph_process','simulation_validation.a_physics_worker','simulation_validation.perception_process','simulation_validation.prediction_process','simulation_validation.sensor_process','simulation_validation.observation_search_process']
+ 
+ def unit_state():
+  r=subprocess.run(['systemctl','--user','show',unit,'-p','ActiveState','-p','MainPID','-p','ExecStart','-p','ControlGroup','-p','InvocationID'],capture_output=True,text=True,timeout=5)
+@@ -91,14 +97,12 @@
+    for pf in base.rglob('cgroup.procs'):
+     try:pids.update(pf.read_text().split())
+     except FileNotFoundError:continue
+-   for value in sorted(pids,key=int):
++   sample['owned_pid_count']=len(pids);sample['owned_pid_bound_exceeded']=len(pids)>64
++   for value in (sorted(pids,key=int) if len(pids)<=64 else []):
+     try:
+      proc=Path('/proc')/value;argv=proc.joinpath('cmdline').read_bytes().split(b'\0');role=next((r for r in ROLES if r.encode() in argv),None)
+      if role is None or Path(argv[0].decode()).name!='python3':continue
+-     threads=[]
+-     for task in proc.joinpath('task').iterdir():
+-      fields=task.joinpath('stat').read_text().rsplit(')',1)[1].split();threads.append(dict(tid=int(task.name),cpu_ticks=int(fields[11])+int(fields[12]),state=fields[0],schedstat=task.joinpath('schedstat').read_text().strip()))
+-     sample['processes'].append(dict(pid=int(value),role=role,threads=threads))
++     sample['processes'].append(capture_process(int(value),role))
+     except (FileNotFoundError,ProcessLookupError):continue
+   f=P/'progress.json'
+   if f.exists():sample['physics']=json.loads(f.read_bytes())

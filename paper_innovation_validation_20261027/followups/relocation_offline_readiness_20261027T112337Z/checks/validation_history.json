@@ -1,0 +1,33 @@
+{
+  "regression_runs": [
+    {
+      "path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/runs/acceptance/post_relocation_full_r1/result.json",
+      "status": "passed",
+      "cases": 200,
+      "final": false
+    },
+    {
+      "path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/runs/acceptance/post_relocation_full_r2/result.json",
+      "status": "passed",
+      "cases": 200,
+      "final": true
+    },
+    {
+      "path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/runs/acceptance/targeted_paths_r1/result.json",
+      "status": "failed",
+      "cases": 45,
+      "final": false
+    },
+    {
+      "path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/runs/acceptance/targeted_paths_r2/result.json",
+      "status": "passed",
+      "cases": 45,
+      "final": false
+    }
+  ],
+  "failed_adaptation": "failures/adaptation_r1",
+  "failed_guard_cleanup": "failures/targeted_paths_r1",
+  "failed_entry_probe": "checks/entry_probes.json",
+  "final_entry_probe": "checks/entry_probes_r2.json",
+  "final_source_binding": "checks/final_test_source_binding.json"
+}

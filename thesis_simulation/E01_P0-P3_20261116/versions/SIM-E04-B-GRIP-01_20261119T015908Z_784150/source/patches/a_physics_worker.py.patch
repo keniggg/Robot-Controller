@@ -1,0 +1,90 @@
+--- source1562_reuse/simulation_validation/a_physics_worker.py
++++ GRIP-01/simulation_validation/a_physics_worker.py
+@@ -168,7 +168,12 @@
+     parser.add_argument('--graph-connection-delivery',action='store_true')
+     parser.add_argument('--graph-source-speed-profiles',action='store_true')
+     parser.add_argument('--exact-prefix-derivative-proof',action='store_true')
++    parser.add_argument('--grip01-case',type=Path,help='isolated fixed-close late-latch research case')
+     args=parser.parse_args()
++    grip_scope=None
++    if args.grip01_case:
++        from .grip01_runtime import GripRuntime,validate_scope
++        grip_scope=validate_scope(args)
+     from .closure_finger_tracking import validate_scope as validate_closure_finger_tracking
+     finger_tracking_policy=validate_closure_finger_tracking(args)
+     from .closure_endpoint_handoff import validate_scope as validate_closure_endpoint_handoff
+@@ -386,6 +391,7 @@
+         c['manifest']['view_label']='A real physical stage continuation / mj_step / complete task not yet validated'
+         c['manifest']['motion_stage']=reference(args.motion_stage)
+         c['manifest']['initialization_scope']='restore previous real physical checkpoint; preserve all state except new-session time=0'
++    grip=GripRuntime(grip_scope,args,output,c,component) if grip_scope else None
+     initializer=None
+     if args.initial_checkpoint:
+         from .physical_checkpoint import PhysicalCheckpoint
+@@ -553,6 +559,7 @@
+         orientation_policy=args.orientation_policy,
+         trajectory_component=reference(args.trajectory_component) if args.trajectory_component else None,
+         motion_stage=reference(args.motion_stage) if args.motion_stage else None,
++        grip01_case=reference(args.grip01_case) if args.grip01_case else None,
+         main_motion_speed_component=reference(args.main_motion_speed_component) if args.main_motion_speed_component else None,
+         qualification_enabled=args.qualify_stability,
+         engineering_stability_criteria=dict(max_arm_speed_rad_s=1.,max_arm_error_rad=.05,
+@@ -713,7 +720,9 @@
+                 check_stop_deadline(output,args.run_id,deadline)
+                 tick=time.perf_counter_ns();before_q=data.qpos.copy();before_v=data.qvel.copy()
+                 if component:
+-                    command_values=component.command(float(data.time));c['targets'][:len(command_values)]=command_values
++                    command_values=(grip.choose(component,data.ctrl[c['actuators']].copy(),total_steps,float(data.time))
++                                    if grip else component.command(float(data.time)))
++                    c['targets'][:len(command_values)]=command_values
+                 if graph:
+                     if args.closure_phase_qualification and graph.phase()=='LIFT_OBJECT':
+                         raise RuntimeError('SIMULATION_PHASE_LIFT_FORBIDDEN')
+@@ -727,6 +736,9 @@
+                 backend._command_arm_joint_positions(model,data,c['joints'],c['actuators'],c['targets'])
+                 if not np.array_equal(before_q,data.qpos) or not np.array_equal(before_v,data.qvel):raise RuntimeError('CONTROLLER_REWROTE_DYNAMIC_STATE')
+                 if (not np.isfinite(data.ctrl).all() or np.any(data.ctrl<model.actuator_ctrlrange[:,0]) or np.any(data.ctrl>model.actuator_ctrlrange[:,1])):raise RuntimeError('CONTROL_LIMIT')
++                if grip:
++                    grip.written(data.ctrl[c['actuators']].copy(),total_steps,float(data.time))
++                    check_stop_deadline(output,args.run_id,deadline)
+                 if args.main_motion_speed_component:
+                     component.after_write(data.ctrl[c['actuators']].copy(),float(data.time),total_steps)
+                     check_stop_deadline(output,args.run_id,deadline)
+@@ -752,7 +764,10 @@
+                     target_quaternion_wxyz=data.xquat[target].tolist(),target_height_m=height,target_velocity_rot_lin=velocity.tolist(),
+                     aperture_m=gap,contact_pairs=pairs,support_contact=supported,slip=None,numerical_warnings=warnings,
+                     commanded_velocity_rad_s=component.velocity.tolist() if component else None)
+-                stage_contact_failure=(component.observe(last_measurement,data) if component and hasattr(component,'observe') else None)
++                if grip:
++                    stage_contact_failure=component.observe(last_measurement,data,closing_interrupted=grip.reference_active)
++                else:
++                    stage_contact_failure=(component.observe(last_measurement,data) if component and hasattr(component,'observe') else None)
+                 arm_speed=max(abs(v) for v in last_measurement['joint_qvel'][:6])
+                 arm_error=float(np.max(np.abs(q[:6]-c['targets'][:6])))
+                 finger_error=float(np.max(np.abs(q[6:]-c['targets'][6:])))
+@@ -809,6 +824,9 @@
+                     ser,io=timed_atomic(output/'latest.json',last);serialization+=ser;publication+=io
+                     next_publish=float(data.time)+.04
+                 if failure:raise RuntimeError(failure)
++                if grip:
++                    grip.feedback(total_steps,float(data.time),component.phase,last_measurement)
++                    check_stop_deadline(output,args.run_id,deadline)
+                 if args.main_motion_speed_component:
+                     component.after_step(last_measurement,data,total_steps)
+                 if graph:
+@@ -836,6 +854,7 @@
+                     run_id=args.run_id,real_steps=total_steps,finished_monotonic_ns=time.monotonic_ns(),
+                     termination=termination,scope='physical owner will execute no more mj_step; sealing records only'))
+             trace.close()
++        grip_result=reference(grip.finish(termination,total_steps)) if grip else None
+         if closure_checks is not None:
+             status=graph.status()
+             write_new(directory/'closure_measurement.json',closure_checks.result(status.get('closure_endpoint'),termination))
+@@ -863,6 +882,7 @@
+             and (finger_tracking is None or finger_tracking.strict_passed))
+         result=dict(schema=1,run_id=args.run_id,cycle=cycle,termination=termination,error=error,
+             trajectory_component=component.evaluate(last_measurement,termination,simulated) if component else None,
++            research_grip01=grip_result,
+             measured_arm_travel_rad=(arm_max-arm_min).tolist(),
+             stability_qualified=stability_qualified,model_profile=args.profile,
+             closure_finger_tracking=finger_tracking_ref,

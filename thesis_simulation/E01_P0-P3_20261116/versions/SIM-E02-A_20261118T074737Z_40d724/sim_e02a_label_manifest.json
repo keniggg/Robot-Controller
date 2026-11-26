@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "scope": "simulation-derived physical truth and independent offline research labels",
+  "processing_script": {
+    "path": "scripts/extract_interaction_labels.py",
+    "sha256": "702fd858f2aba8861add6af51b9054dddece9da8ab6596f7d9be8aca1c461375"
+  },
+  "physics_configuration": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/models/SIM_E01/carton_nominal/physics_config.json",
+    "sha256": "0d8d3768da66ec639590944e7bb7deb0d145dab432273ab91fb1722bf01dea53"
+  },
+  "audit": {
+    "path": "results/SIM_E02_A/interactions/interaction_audit.json",
+    "sha256": "20ae9d65129ddac7ed4fa17b80c1557ce438cf16e36a0132c5b4b30fbc151c18"
+  },
+  "contact_rule": {
+    "event_threshold": "per-side sum strictly greater than tolerance",
+    "finger_opening_convention": "qpos[right_finger index 7] - qpos[left_finger index 6], metre",
+    "left_body": "Link7",
+    "normal_convention": "normal_world_from_geom1_to_geom2 is the first triple of MuJoCo contact frame",
+    "pose_convention": "world metre position and wxyz orientation quaternion as recorded",
+    "right_body": "Link8",
+    "side_force": "sum forces for side-target pairs with distance <= 0 and per-pair force > tolerance",
+    "solver_frame_component": "max(0, mj_contactForce(...)[0])",
+    "source_force_unit": "N",
+    "source_rule_path": "scripts/physics_fov_checked.py",
+    "source_rule_sha256": "d92af09721024c0592ee34699ddd6be35380dc25525dab76de357e9febd1fca7",
+    "target_body": "diagnostic_target",
+    "tolerance_N": 1e-06
+  },
+  "label_policy": {
+    "hold_condition": "continuous bilateral force-qualified contact during segments named hold, after pregrasp qualification",
+    "no_retroactive_hold_labels": true,
+    "original_sample_timestamps_preserved": true,
+    "right_only_supported_by_rule": true,
+    "slip_classes_usable": false,
+    "threshold_s": 0.7,
+    "unknown_supported_for_invalid_contact_flags": true
+  },
+  "trials": {
+    "nominal_01": {
+      "inputs": [
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/datasets/SIM_E01/annotations/nominal_01/multimodal_frames.jsonl",
+          "sha256": "d7dc6e0bae1f42f94a4b4f65ea0d6b190b1b963704b61c3b391ec2be3563ae41"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/datasets/SIM_E01/physics_truth/nominal_01/sample_states.npz",
+          "sha256": "ab0af487f987204e9d3fee640b3641c4d081dbc266e59fd2b1525e32506071e2"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/datasets/SIM_E01/physics_truth/nominal_01/sampled_steps.jsonl",
+          "sha256": "49a540e62595336124f75790cf8500d1213b88cf54128ce3e458e46b862ff59f"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/datasets/SIM_E01/physics_truth/nominal_01/steps.jsonl",
+          "sha256": "426dc35f698ac17e77346ec1d4d4554893c526f3a89427c1a8186b449805506f"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/datasets/SIM_E01/physics_truth/nominal_01/summary.json",
+          "sha256": "d00833822b0fa6318279802c30722597967e76e3e64d211870b30c292ff75121"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/datasets/SIM_E01/physics_truth/nominal_01/trial_config.json",
+          "sha256": "9d4bc4cff1864199960336f5cfee8ca2ab9164fea1de9e4523d25e891a470103"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/models/SIM_E01/carton_nominal/frozen_controls.npz",
+          "sha256": "f8431ba0bfc0bf0264cc68cb8e0d26283cd79c0e69445357ea3903c85ad293a4"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/models/SIM_E01/carton_nominal/model.xml",
+          "sha256": "e2821dfa90f275170b9acef6eb8cd2cf41e436f9d12b4a1df5171b83af205dc0"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/models/SIM_E01/carton_nominal/physics_config.json",
+          "sha256": "0d8d3768da66ec639590944e7bb7deb0d145dab432273ab91fb1722bf01dea53"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/scripts/physics_fov_checked.py",
+          "sha256": "d92af09721024c0592ee34699ddd6be35380dc25525dab76de357e9febd1fca7"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/sim_e01_experiment_manifest.json",
+          "sha256": "03e3594296d240f07e4fec1ef61c2a419e11de347f693316d878106c9d2fbea7"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "datasets/SIM_E02_A/simulation_ground_truth/nominal_01.jsonl",
+          "sha256": "b99a96b9452ddd1a7d4a80ea84238ded809d9cbf2c7dbffc87d3b324fb1db444"
+        },
+        {
+          "path": "datasets/SIM_E02_A/research_labels/nominal_01.jsonl",
+          "sha256": "401495a3be7fb3e65ff5b8a81022e15db8f17a31bf86f7897d669a001722a82a"
+        },
+        {
+          "path": "results/SIM_E02_A/interactions/nominal_01_events.json",
+          "sha256": "2b01036b79265522c434b478073ed30766511816f6e90560afbb98cc81a3140d"
+        }
+      ],
+      "state_counts": {
+        "bilateral_contact": 500,
+        "bilateral_hold_component": 151,
+        "left_only_contact": 55,
+        "no_contact": 9541,
+        "right_only_contact": 0,
+        "unknown": 0
+      },
+      "dense_rows": 10247
+    },
+    "nominal_02": {
+      "inputs": [
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/datasets/SIM_E01/annotations/nominal_02/multimodal_frames.jsonl",
+          "sha256": "f12a67e0c526e08966eb8a123be92cfafc8e83f626b70a37ec7ad3803891818f"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/datasets/SIM_E01/physics_truth/nominal_02/sample_states.npz",
+          "sha256": "ab0af487f987204e9d3fee640b3641c4d081dbc266e59fd2b1525e32506071e2"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/datasets/SIM_E01/physics_truth/nominal_02/sampled_steps.jsonl",
+          "sha256": "f10e06d08c7c3d5daaf04347429e6ccd1ee2a2baab156cc9975c420be6aaaea3"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/datasets/SIM_E01/physics_truth/nominal_02/steps.jsonl",
+          "sha256": "92a9e02090b486233ee557ee157b2a8439a7849cae151c13016dbb56eb048021"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/datasets/SIM_E01/physics_truth/nominal_02/summary.json",
+          "sha256": "a31b3432311531613366ac79da46a8bb2beb59b4d0b9ff0f040c6e1045e3f066"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/datasets/SIM_E01/physics_truth/nominal_02/trial_config.json",
+          "sha256": "71eee4576a764d70c8123e10f86ab74d7b98c176bb7129d9dce599556d47c953"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/models/SIM_E01/carton_nominal/frozen_controls.npz",
+          "sha256": "f8431ba0bfc0bf0264cc68cb8e0d26283cd79c0e69445357ea3903c85ad293a4"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/models/SIM_E01/carton_nominal/model.xml",
+          "sha256": "e2821dfa90f275170b9acef6eb8cd2cf41e436f9d12b4a1df5171b83af205dc0"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/models/SIM_E01/carton_nominal/physics_config.json",
+          "sha256": "0d8d3768da66ec639590944e7bb7deb0d145dab432273ab91fb1722bf01dea53"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/scripts/physics_fov_checked.py",
+          "sha256": "d92af09721024c0592ee34699ddd6be35380dc25525dab76de357e9febd1fca7"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/sim_e01_experiment_manifest.json",
+          "sha256": "03e3594296d240f07e4fec1ef61c2a419e11de347f693316d878106c9d2fbea7"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "datasets/SIM_E02_A/simulation_ground_truth/nominal_02.jsonl",
+          "sha256": "9ad4d3f99be3b334434f097317b92e52b90ce2401d70f37974f14a5a4b9ba7e1"
+        },
+        {
+          "path": "datasets/SIM_E02_A/research_labels/nominal_02.jsonl",
+          "sha256": "fef4d3d018f90f624cae4186137216452147a23a84f0cf2ed478a2d6f8a20417"
+        },
+        {
+          "path": "results/SIM_E02_A/interactions/nominal_02_events.json",
+          "sha256": "0d715bf2d018431e104d0454f8dced1e7de572c08be07915eb60b500fbde89e6"
+        }
+      ],
+      "state_counts": {
+        "bilateral_contact": 500,
+        "bilateral_hold_component": 151,
+        "left_only_contact": 55,
+        "no_contact": 9541,
+        "right_only_contact": 0,
+        "unknown": 0
+      },
+      "dense_rows": 10247
+    }
+  }
+}

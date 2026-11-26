@@ -7889,7 +7889,9 @@ def test_phase_evidence_count_enters_current_recheck_and_moveit_top_n(
         first_reachable_by_rank=False,
         continue_checking=None,
         continuation_stop_reason='',
+        cancellation_exceptions=(),
     ):
+        assert cancellation_exceptions == (remote_node.StreamResultCancelled,)
         del checker
         bounded_calls.append(
             (
@@ -8033,7 +8035,9 @@ def test_direct_near_field_uses_current_request_and_bounded_comparison_without_m
         first_reachable_by_rank=False,
         continue_checking=None,
         continuation_stop_reason='',
+        cancellation_exceptions=(),
     ):
+        assert cancellation_exceptions == (remote_node.StreamResultCancelled,)
         captured['checker'] = checker
         captured.update(
             {
@@ -8393,7 +8397,8 @@ def test_direct_near_field_terminal_publishes_fresh_invalid_preview():
     ),
 )
 @pytest.mark.parametrize('surface_case', ('absent', 'recorded', 'stale', 'unregistered',
-                                         'wrong_target', 'service_error', 'unchecked'))
+                                         'wrong_target', 'service_error', 'unchecked',
+                                         'checker_exception', 'invalid_result', 'service_timeout'))
 def test_direct_near_field_no_selection_has_exact_terminal_status(
     monkeypatch,
     terminated_early,
@@ -8457,6 +8462,19 @@ def test_direct_near_field_no_selection_has_exact_terminal_status(
     )
 
     def no_selection(*_args, **_kwargs):
+        assert _kwargs['cancellation_exceptions'] == (remote_node.StreamResultCancelled,)
+        if surface_case in ('checker_exception', 'invalid_result', 'service_timeout'):
+            from test_grasp6d_pipeline import scored_candidate
+            def check(_candidate):
+                if surface_case == 'checker_exception':
+                    raise ValueError('compressed contact evidence wire payload is oversized')
+                if surface_case == 'invalid_result':
+                    return None
+                return MoveItResult(False, 0., 0., 'strict service deadline',
+                                    failure_code='MOVEIT_TIMEOUT')
+            actual = bounded_moveit_select([scored_candidate(0, 0.)], check)
+            return dataclasses.replace(actual, terminated_early=terminated_early,
+                                       termination_reason=termination_reason)
         return types.SimpleNamespace(
             selected=None,
             checked=(() if surface_case == 'unchecked' else (
@@ -8506,11 +8524,20 @@ def test_direct_near_field_no_selection_has_exact_terminal_status(
         # An unchecked shortlist is not a completed reachability failure,
         # even when a malformed selection omitted its early-stop flag.
         expected_status = 'NEAR_FIELD_STABLE_RECHECK_INCOMPLETE'
+    elif surface_case in ('service_error', 'checker_exception', 'invalid_result',
+                          'service_timeout') and not terminated_early:
+        expected_status = 'NEAR_FIELD_MOVEIT_CHECK_INCOMPLETE'
 
     result = node._accept_prediction(prepared)
 
     assert result['status'] == expected_status
     assert terminals[0][1] == expected_status
+    if expected_status == 'NEAR_FIELD_MOVEIT_CHECK_INCOMPLETE':
+        assert 'reachability is unproven' in terminals[0][2]
+        assert 'failed strict MoveIt reachability' not in terminals[0][2]
+        if surface_case == 'checker_exception':
+            assert 'builtins.ValueError' in terminals[0][2]
+            assert 'compressed contact evidence wire payload is oversized' in terminals[0][2]
     if expected_status == 'NEAR_FIELD_SURFACE_VIEW_REQUIRED':
         assert node._surface_view_recovery_token == node._multiview_lifecycle_token()
         assert 'other reach-feasible jaw directions' in terminals[0][2]

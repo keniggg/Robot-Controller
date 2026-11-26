@@ -1,0 +1,53 @@
+{
+  "version": "SIM-VT-ROBUST-06C_20261124T051440Z_5bc589",
+  "source": "frozen simulation bench; full original control ownership; offline only",
+  "parent": "SIM-VT-ROBUST-06B_20261124T045009Z_1f3921",
+  "result": {
+    "status": "PASS",
+    "meaning": "bytes, bounded mathematical graph and negative admission result are consistent",
+    "predecessor_manifest_files": 146,
+    "frozen_sources": 31,
+    "portable_inputs": 56,
+    "physical_sources_created": 0,
+    "static_FCL_pairs_verified": 425,
+    "finite_edges_in_geometry": 61255,
+    "terminal_memberships_checked": 61256,
+    "terminal_prefixes_entered": 247,
+    "physically_qualified_prefixes": 0,
+    "diagnostic_cases": 23,
+    "figures": 6,
+    "budget_steps": 0,
+    "admission": "FIRST_INTEGRATION_BLOCKED",
+    "actual_counts": {
+      "native_integrations": 0,
+      "physical_trials": 0,
+      "external_actuator_dispatches": 0,
+      "hardware_connections": 0,
+      "ROS_motion": 0,
+      "RGBD_exposures": 0,
+      "YOLO_forwards": 0,
+      "scene_rendering": 0,
+      "method_B_motion": 0,
+      "training": 0
+    }
+  },
+  "receipts": {
+    "admission/decision.json": "c06864c35469fbbeaf05b179b60f587c1f97f9708fa5c488bfdd533098a9150e",
+    "admission/准入矩阵.csv": "9efcd943f25cc62a32f937b0b45d79885b7fb8dff3764549502ffd944a6693d3",
+    "admission/首次积分预算.json": "d21c44467cb83aff159db89133384f4e73c592a88f9723b7294b537198f0b820",
+    "audit/任务原文.txt": "b9bae9c5f981beec99d4dff53e42cf791394dd911f23a735e3de31ce28133acc",
+    "audit/opening.json": "65a777d3268bc149772d5fa3f3aaa0f987158c9ed30e230871cd58fca3220ec9",
+    "audit/final_readback.json": "5b85400c8f46a011d25e855c224338f47864d762ec1af73a078d71d650d12f08",
+    "audit/frozen_sources.csv": "da683d2c26d9eee68156f0eb9489c233b74b673afb3a21c692150ade2468816d",
+    "audit/可移交的冻结输入.csv": "8253cc3951d254ef8a7c5a436a84fb1e77a5c74770b0b081f72392cf6b841814",
+    "geometry_binding/binding.json": "82bd5b626c577c5382f8b7a66430b9d099b249a4dc7922921415f6587d301c20",
+    "stop_reachable_sets/combined_certificate.json": "f585fbc765dc79d892420eacf0f66f41215a219363fd388750d4ef505c976c40",
+    "figure_manifest.json": "f09c4e69777f4fa51de0aa3498c36d2008528183a833b1b275fe2409c6080e5c",
+    "thesis_summary/第一阶段写作提纲与正文.md": "afa94db89f30c9798ab023c691d9962b26a9c48c3f30f94f44af6ba03b94b68a",
+    "thesis_summary/历史来源与论点.csv": "9bdefdfd670b78583c946d1d41f8af50f5c302c96ca129e0bb09b217921e8a45",
+    "reports/SIM-VT-ROBUST-06C_总报告.md": "b2d7e4e40f66a8ace5ce847ac98cb4e0b537921796d01cf3fe8595b92a2d09df"
+  },
+  "M0_M6": "HOLD",
+  "package_manifest": "handoff/HANDOFF_SHA256SUMS",
+  "package_verification": "handoff/双包独立解压回执.json"
+}

@@ -1,0 +1,28 @@
+--- FIXTURE-02/a_physics_worker.py
++++ SETTLE-01/a_physics_worker.py
+@@ -172,9 +172,12 @@
+     research_carton_scene.add_arguments(parser)
+     from . import research_fixed_fixture
+     research_fixed_fixture.add_arguments(parser)
++    from . import research_carton_settling
++    research_carton_settling.add_arguments(parser)
+     args=parser.parse_args()
+     research_carton_scene.validate_scope(args)
+     fixture_reference=research_fixed_fixture.plan_ref(args)
++    research_carton_settling.validate_scope(args)
+     from .closure_finger_tracking import validate_scope as validate_closure_finger_tracking
+     finger_tracking_policy=validate_closure_finger_tracking(args)
+     from .closure_endpoint_handoff import validate_scope as validate_closure_endpoint_handoff
+@@ -462,6 +465,12 @@
+     reset()
+     from .cad_aperture import CadAperture
+     aperture_cache=CadAperture(mj,np,model,palm,fingers,meshes,data)
++    if args.research_carton_settling_policy or args.research_carton_settled_initial:
++        from .trajectory_component import motion_contact_failure
++        if args.research_carton_settling_policy:
++            return research_carton_settling.prepare(
++                c,data,args,contacts,aperture,motion_contact_failure,check_stop_deadline)
++        return research_carton_settling.reconstruct(c,args,contacts,aperture,motion_contact_failure,data)
+     if args.research_carton_scene:
+         from .trajectory_component import motion_contact_failure
+         initial_evidence=research_carton_scene.check_initial(

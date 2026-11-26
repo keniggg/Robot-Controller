@@ -1,0 +1,437 @@
+{
+  "environment_sha256": "c0b2dcc319b94d11c17f2e7bbf41dd831c4a6582d47a2a57af71bfad88a31105",
+  "hash_rule": "sorted compact ASCII JSON of identity",
+  "identity": {
+    "architecture": "x86_64",
+    "kernel": "5.15.0-139-generic",
+    "cpu": {
+      "vendor_id": "GenuineIntel",
+      "cpu family": "6",
+      "model": "191",
+      "model name": "13th Gen Intel(R) Core(TM) i7-13700HX",
+      "stepping": "2",
+      "microcode": "0xffffffff",
+      "flags": "fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc arch_perfmon rep_good nopl xtopology tsc_reliable nonstop_tsc cpuid tsc_known_freq pni pclmulqdq ssse3 fma cx16 sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch pti ssbd ibrs ibpb stibp fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves avx_vnni arat umip gfni vaes vpclmulqdq rdpid movdiri movdir64b fsrm md_clear serialize flush_l1d arch_capabilities"
+    },
+    "toolchain": {
+      "bwrap": {
+        "path": "/usr/bin/bwrap",
+        "realpath": "/usr/bin/bwrap",
+        "bytes": 68032,
+        "sha256": "af662c55cd85178a58da083220a9348c4a7d3c24333fd0bc7badb18c93392987"
+      },
+      "cc": {
+        "path": "/usr/bin/gcc",
+        "realpath": "/usr/bin/x86_64-linux-gnu-gcc-9",
+        "bytes": 1158288,
+        "sha256": "6cb2d84ccd9fd3485d4e47ba032e626be65692601c38fad46866a6b565f3100f"
+      },
+      "cc1": {
+        "path": "/usr/lib/gcc/x86_64-linux-gnu/9/cc1",
+        "realpath": "/usr/lib/gcc/x86_64-linux-gnu/9/cc1",
+        "bytes": 25675096,
+        "sha256": "c09275e2d3f811e23d255eac415bfedd9e68ba8b5cf4b261d2fce136b5e8fc99"
+      },
+      "as": {
+        "path": "/usr/bin/as",
+        "realpath": "/usr/bin/x86_64-linux-gnu-as",
+        "bytes": 696624,
+        "sha256": "8d45684bbd6420e3e97907257c510f199bb6c5f9b02ea8ee0a590c1a8b662ead"
+      },
+      "ld": {
+        "path": "/usr/bin/ld",
+        "realpath": "/usr/bin/x86_64-linux-gnu-ld.bfd",
+        "bytes": 1732192,
+        "sha256": "476b24d5cc1fef54f80412d06e7430b2dcf4e2b6f1525ee17e6eaaf16b28a00f"
+      }
+    },
+    "compiler": "gcc (Ubuntu 9.4.0-1ubuntu1~20.04.2) 9.4.0",
+    "compiler_target": "x86_64-linux-gnu",
+    "invocation": [
+      [
+        "/usr/bin/gcc",
+        "-std=c11",
+        "-O1",
+        "-g",
+        "-fno-omit-frame-pointer",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/include",
+        "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K_20261125T033326Z_ba3d6e/build_isolation/build_only_worker.c",
+        "-Wl,-z,relro,-z,now",
+        "-rdynamic",
+        "-ldl",
+        "-lm",
+        "-o",
+        "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K_20261125T033326Z_ba3d6e/build_isolation/no_model_smoke"
+      ],
+      [
+        "/usr/bin/gcc",
+        "-std=c11",
+        "-O1",
+        "-g",
+        "-fno-omit-frame-pointer",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/include",
+        "-DK06_BUILD_OBJECT_ONLY",
+        "-c",
+        "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K_20261125T033326Z_ba3d6e/build_isolation/build_only_worker.c",
+        "-o",
+        "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K_20261125T033326Z_ba3d6e/build_isolation/prospective_worker.o"
+      ]
+    ],
+    "compiler_flags": [
+      "-std=c11",
+      "-O1",
+      "-g",
+      "-fno-omit-frame-pointer",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-I/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/include"
+    ],
+    "libs": [
+      {
+        "guest_path": "/app/no_model_smoke",
+        "host_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K_20261125T033326Z_ba3d6e/build_isolation/no_model_smoke",
+        "realpath": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K_20261125T033326Z_ba3d6e/build_isolation/no_model_smoke",
+        "bytes": 55456,
+        "sha256": "eb09f548d02ac678e3947d703d75959e005c63e7320265b1b33555151b9cf037",
+        "fd_seals": "SEAL|SHRINK|GROW|WRITE",
+        "parent_source_pin": null,
+        "mount_implementation": "dedicated 0555 exact-byte file; kernel read-only bind; recheck after child exit"
+      },
+      {
+        "guest_path": "/sdk/libmujoco.so.3.2.3",
+        "host_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/libmujoco.so.3.2.3",
+        "realpath": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/libmujoco.so.3.2.3",
+        "bytes": 4694688,
+        "sha256": "78f5455cbcbc2b4c1452f09a096aaa1d79893d63bbeb0bad93f610ddde19d264",
+        "fd_seals": "SEAL|SHRINK|GROW|WRITE",
+        "parent_source_pin": "78f5455cbcbc2b4c1452f09a096aaa1d79893d63bbeb0bad93f610ddde19d264",
+        "mount_implementation": "sealed memfd copied into private read-only bind"
+      },
+      {
+        "guest_path": "/lib64/ld-linux-x86-64.so.2",
+        "host_path": "/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+        "realpath": "/usr/lib/x86_64-linux-gnu/ld-2.31.so",
+        "bytes": 191504,
+        "sha256": "cfd44e4341767033532d1483c8250d200ad4cdf535d0abc19064ae34cdc51ca0",
+        "fd_seals": "SEAL|SHRINK|GROW|WRITE",
+        "parent_source_pin": null,
+        "mount_implementation": "dedicated 0555 exact-byte file; kernel read-only bind; recheck after child exit"
+      },
+      {
+        "guest_path": "/lib/x86_64-linux-gnu/libdl.so.2",
+        "host_path": "/lib/x86_64-linux-gnu/libdl.so.2",
+        "realpath": "/usr/lib/x86_64-linux-gnu/libdl-2.31.so",
+        "bytes": 18848,
+        "sha256": "e0d0cace80b627e50ca3f7b621b64917677c27c74077080854d57cf4e548edc6",
+        "fd_seals": "SEAL|SHRINK|GROW|WRITE",
+        "parent_source_pin": null,
+        "mount_implementation": "sealed memfd copied into private read-only bind"
+      },
+      {
+        "guest_path": "/lib/x86_64-linux-gnu/libm.so.6",
+        "host_path": "/lib/x86_64-linux-gnu/libm.so.6",
+        "realpath": "/usr/lib/x86_64-linux-gnu/libm-2.31.so",
+        "bytes": 1369384,
+        "sha256": "a0e70f48f02a399e8dd37f861a99e226c285a9daf50a25d19fff7ccf18b97f9c",
+        "fd_seals": "SEAL|SHRINK|GROW|WRITE",
+        "parent_source_pin": "a0e70f48f02a399e8dd37f861a99e226c285a9daf50a25d19fff7ccf18b97f9c",
+        "mount_implementation": "sealed memfd copied into private read-only bind"
+      },
+      {
+        "guest_path": "/lib/x86_64-linux-gnu/libc.so.6",
+        "host_path": "/lib/x86_64-linux-gnu/libc.so.6",
+        "realpath": "/usr/lib/x86_64-linux-gnu/libc-2.31.so",
+        "bytes": 2029592,
+        "sha256": "53b909551f8e581120ddc2d24cfb5df76c52e3c2e2a5dac0d202b25638b3e902",
+        "fd_seals": "SEAL|SHRINK|GROW|WRITE",
+        "parent_source_pin": null,
+        "mount_implementation": "sealed memfd copied into private read-only bind"
+      },
+      {
+        "guest_path": "/lib/x86_64-linux-gnu/libpthread.so.0",
+        "host_path": "/lib/x86_64-linux-gnu/libpthread.so.0",
+        "realpath": "/usr/lib/x86_64-linux-gnu/libpthread-2.31.so",
+        "bytes": 157224,
+        "sha256": "af27ed906f6185e0143b9c0d0da287788efa7eb6b2639e44d48fb2939415fdc5",
+        "fd_seals": "SEAL|SHRINK|GROW|WRITE",
+        "parent_source_pin": null,
+        "mount_implementation": "sealed memfd copied into private read-only bind"
+      },
+      {
+        "guest_path": "/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+        "host_path": "/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+        "realpath": "/usr/lib/x86_64-linux-gnu/ld-2.31.so",
+        "bytes": 191504,
+        "sha256": "cfd44e4341767033532d1483c8250d200ad4cdf535d0abc19064ae34cdc51ca0",
+        "fd_seals": "SEAL|SHRINK|GROW|WRITE",
+        "parent_source_pin": null,
+        "mount_implementation": "sealed memfd copied into private read-only bind"
+      }
+    ],
+    "header_pins": [
+      {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/include/mujoco/mjdata.h",
+        "realpath": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/include/mujoco/mjdata.h",
+        "bytes": 24759,
+        "sha256": "23be87e89875567a7be755a3cbe1048dae721ac602998388f27a8e0ff24c7807"
+      },
+      {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/include/mujoco/mjexport.h",
+        "realpath": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/include/mujoco/mjexport.h",
+        "bytes": 1533,
+        "sha256": "2d0ec44615ce9e0dd3d80ce9ca2a8bcad1906840d2ab6b5a9af785f7be989f8b"
+      },
+      {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/include/mujoco/mjmacro.h",
+        "realpath": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/include/mujoco/mjmacro.h",
+        "bytes": 1336,
+        "sha256": "067e74ccb1a17c3ca555d46cbae5cd86778220e5238706e40ea9bc7139cb7012"
+      },
+      {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/include/mujoco/mjmodel.h",
+        "realpath": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/include/mujoco/mjmodel.h",
+        "bytes": 70025,
+        "sha256": "abc66eaf6e8bef07eea34e2698ac712a2660969d0d2e6ae958df352bd945f19c"
+      },
+      {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/include/mujoco/mjplugin.h",
+        "realpath": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/include/mujoco/mjplugin.h",
+        "bytes": 7516,
+        "sha256": "e70d44868e825a9d4aea424b87a18c9debed635966e2f24beb61677f69aa7841"
+      },
+      {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/include/mujoco/mjrender.h",
+        "realpath": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/include/mujoco/mjrender.h",
+        "bytes": 8075,
+        "sha256": "beebf00113cf8aac38a74cf13303d3726ebed7fe925e81579200ea7091e13577"
+      },
+      {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/include/mujoco/mjsan.h",
+        "realpath": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/include/mujoco/mjsan.h",
+        "bytes": 2211,
+        "sha256": "42389c4d645fe6f4c5d1195d72556f1238c126f979d05e56d86772949dc6b818"
+      },
+      {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/include/mujoco/mjspec.h",
+        "realpath": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/include/mujoco/mjspec.h",
+        "bytes": 32989,
+        "sha256": "a948e8edd5ebffb353843740d4f82545346258f3743b6f24d48cda972292ea99"
+      },
+      {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/include/mujoco/mjthread.h",
+        "realpath": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/include/mujoco/mjthread.h",
+        "bytes": 1543,
+        "sha256": "f6bf0b51ed63049f0e6a04b19e97b76d36b261d27344a23c11b532640e94f0d7"
+      },
+      {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/include/mujoco/mjtnum.h",
+        "realpath": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/include/mujoco/mjtnum.h",
+        "bytes": 1197,
+        "sha256": "23e59bf6fe00d62509f5e4f75ffe2d53877cb5e913731675092fa46c21abb738"
+      },
+      {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/include/mujoco/mjui.h",
+        "realpath": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/include/mujoco/mjui.h",
+        "bytes": 14211,
+        "sha256": "6d440442db52479371d0fef3241ad7712501c409bc914f9c61d6bbda82bee8d4"
+      },
+      {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/include/mujoco/mjvisualize.h",
+        "realpath": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/include/mujoco/mjvisualize.h",
+        "bytes": 24744,
+        "sha256": "a3499958047be3a30b6676471c9591e8388e7468a7ebc5a08c61db43a7740a8e"
+      },
+      {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/include/mujoco/mjxmacro.h",
+        "realpath": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/include/mujoco/mjxmacro.h",
+        "bytes": 49463,
+        "sha256": "623b8a8749ef59429921caea9594e7fa688c59dfff41f4e17384f2541980b985"
+      },
+      {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/include/mujoco/mujoco.h",
+        "realpath": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/include/mujoco/mujoco.h",
+        "bytes": 70763,
+        "sha256": "68209bfb34cdc0d49e3f74b9316d4ac832b77beed5dc49534b4f5f92ab2850ba"
+      }
+    ],
+    "workers": {
+      "smoke": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K_20261125T033326Z_ba3d6e/build_isolation/no_model_smoke",
+        "realpath": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K_20261125T033326Z_ba3d6e/build_isolation/no_model_smoke",
+        "bytes": 55456,
+        "sha256": "eb09f548d02ac678e3947d703d75959e005c63e7320265b1b33555151b9cf037"
+      },
+      "prospective_object": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K_20261125T033326Z_ba3d6e/build_isolation/prospective_worker.o",
+        "realpath": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K_20261125T033326Z_ba3d6e/build_isolation/prospective_worker.o",
+        "bytes": 67504,
+        "sha256": "7156efed72eff08ba804f0ac673cec5c007984b15416549341ab89502eda0318"
+      },
+      "source": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K_20261125T033326Z_ba3d6e/build_isolation/build_only_worker.c",
+        "realpath": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K_20261125T033326Z_ba3d6e/build_isolation/build_only_worker.c",
+        "bytes": 5397,
+        "sha256": "6f76d2793104372bda7c193b30adec26ed5461416bf42191c6a525a65e89ae29"
+      },
+      "seccomp": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K_20261125T033326Z_ba3d6e/build_isolation/environment_guard.h",
+        "realpath": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K_20261125T033326Z_ba3d6e/build_isolation/environment_guard.h",
+        "bytes": 1960,
+        "sha256": "2083c4a9654ea9c955914d6a08b5e93073f30e200e1f21e099f713ae55142a64"
+      }
+    },
+    "inputs": [
+      {
+        "guest_path": "/inputs/model.xml",
+        "host_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K_20261125T033326Z_ba3d6e/source_freeze/reproduced/model_sources/qualified_inputs/model.xml",
+        "realpath": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K_20261125T033326Z_ba3d6e/source_freeze/reproduced/model_sources/qualified_inputs/model.xml",
+        "bytes": 8648,
+        "sha256": "c2e4f6d7c16eb34306a412a0b2a035a842cf6f5157fb15730e1181d07724007c",
+        "fd_seals": "SEAL|SHRINK|GROW|WRITE",
+        "parent_source_pin": "c2e4f6d7c16eb34306a412a0b2a035a842cf6f5157fb15730e1181d07724007c",
+        "mount_implementation": "sealed memfd copied into private read-only bind"
+      },
+      {
+        "guest_path": "/inputs/assets/base_link.STL",
+        "host_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K_20261125T033326Z_ba3d6e/source_freeze/reproduced/model_sources/qualified_inputs/assets/base_link.STL",
+        "realpath": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K_20261125T033326Z_ba3d6e/source_freeze/reproduced/model_sources/qualified_inputs/assets/base_link.STL",
+        "bytes": 4799984,
+        "sha256": "32310d1b2a556da303235b6bb322cac9854ab942554993df50bc81dfc6e3751f",
+        "fd_seals": "SEAL|SHRINK|GROW|WRITE",
+        "parent_source_pin": "32310d1b2a556da303235b6bb322cac9854ab942554993df50bc81dfc6e3751f",
+        "mount_implementation": "sealed memfd copied into private read-only bind"
+      },
+      {
+        "guest_path": "/inputs/assets/Link1.STL",
+        "host_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K_20261125T033326Z_ba3d6e/source_freeze/reproduced/model_sources/qualified_inputs/assets/Link1.STL",
+        "realpath": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K_20261125T033326Z_ba3d6e/source_freeze/reproduced/model_sources/qualified_inputs/assets/Link1.STL",
+        "bytes": 3776084,
+        "sha256": "00ebc589d18069853db01988083deddad2f8f4544df2c4cd10d5fc56da403cc8",
+        "fd_seals": "SEAL|SHRINK|GROW|WRITE",
+        "parent_source_pin": "00ebc589d18069853db01988083deddad2f8f4544df2c4cd10d5fc56da403cc8",
+        "mount_implementation": "sealed memfd copied into private read-only bind"
+      },
+      {
+        "guest_path": "/inputs/assets/Link2.STL",
+        "host_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K_20261125T033326Z_ba3d6e/source_freeze/reproduced/model_sources/qualified_inputs/assets/Link2.STL",
+        "realpath": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K_20261125T033326Z_ba3d6e/source_freeze/reproduced/model_sources/qualified_inputs/assets/Link2.STL",
+        "bytes": 3835384,
+        "sha256": "52720425532822c71f0c71c4372f3a198e21095b4238f2dac3cc75a4013ec740",
+        "fd_seals": "SEAL|SHRINK|GROW|WRITE",
+        "parent_source_pin": "52720425532822c71f0c71c4372f3a198e21095b4238f2dac3cc75a4013ec740",
+        "mount_implementation": "sealed memfd copied into private read-only bind"
+      },
+      {
+        "guest_path": "/inputs/assets/Link3.STL",
+        "host_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K_20261125T033326Z_ba3d6e/source_freeze/reproduced/model_sources/qualified_inputs/assets/Link3.STL",
+        "realpath": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K_20261125T033326Z_ba3d6e/source_freeze/reproduced/model_sources/qualified_inputs/assets/Link3.STL",
+        "bytes": 2303684,
+        "sha256": "ac7a05ab3b75e8f244a28d0ca886338e45acd30e992f5489ae033573f590b62f",
+        "fd_seals": "SEAL|SHRINK|GROW|WRITE",
+        "parent_source_pin": "ac7a05ab3b75e8f244a28d0ca886338e45acd30e992f5489ae033573f590b62f",
+        "mount_implementation": "sealed memfd copied into private read-only bind"
+      },
+      {
+        "guest_path": "/inputs/assets/Link4.STL",
+        "host_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K_20261125T033326Z_ba3d6e/source_freeze/reproduced/model_sources/qualified_inputs/assets/Link4.STL",
+        "realpath": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K_20261125T033326Z_ba3d6e/source_freeze/reproduced/model_sources/qualified_inputs/assets/Link4.STL",
+        "bytes": 2095984,
+        "sha256": "d71631f2276387d6f096388edaabf2cf6b6ad081f78768ab72ad02cd31b33d07",
+        "fd_seals": "SEAL|SHRINK|GROW|WRITE",
+        "parent_source_pin": "d71631f2276387d6f096388edaabf2cf6b6ad081f78768ab72ad02cd31b33d07",
+        "mount_implementation": "sealed memfd copied into private read-only bind"
+      },
+      {
+        "guest_path": "/inputs/assets/Link5.STL",
+        "host_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K_20261125T033326Z_ba3d6e/source_freeze/reproduced/model_sources/qualified_inputs/assets/Link5.STL",
+        "realpath": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K_20261125T033326Z_ba3d6e/source_freeze/reproduced/model_sources/qualified_inputs/assets/Link5.STL",
+        "bytes": 650084,
+        "sha256": "d96dc8d494f05feac03b1f22f749f951542dd521b1c8a3234646a2c1035f9f2c",
+        "fd_seals": "SEAL|SHRINK|GROW|WRITE",
+        "parent_source_pin": "d96dc8d494f05feac03b1f22f749f951542dd521b1c8a3234646a2c1035f9f2c",
+        "mount_implementation": "sealed memfd copied into private read-only bind"
+      },
+      {
+        "guest_path": "/inputs/assets/Link6.STL",
+        "host_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K_20261125T033326Z_ba3d6e/source_freeze/reproduced/model_sources/qualified_inputs/assets/Link6.STL",
+        "realpath": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K_20261125T033326Z_ba3d6e/source_freeze/reproduced/model_sources/qualified_inputs/assets/Link6.STL",
+        "bytes": 301784,
+        "sha256": "4a27d9c31bce70799bda15268007741ef18b0f929aa3d5e810f90edc51e940ac",
+        "fd_seals": "SEAL|SHRINK|GROW|WRITE",
+        "parent_source_pin": "4a27d9c31bce70799bda15268007741ef18b0f929aa3d5e810f90edc51e940ac",
+        "mount_implementation": "sealed memfd copied into private read-only bind"
+      },
+      {
+        "guest_path": "/inputs/assets/Grasp_base_measured_camera.STL",
+        "host_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K_20261125T033326Z_ba3d6e/source_freeze/reproduced/model_sources/qualified_inputs/assets/Grasp_base_measured_camera.STL",
+        "realpath": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K_20261125T033326Z_ba3d6e/source_freeze/reproduced/model_sources/qualified_inputs/assets/Grasp_base_measured_camera.STL",
+        "bytes": 878284,
+        "sha256": "07e4d4e1438f859511e38f6978e03347dda50ef204312dd1e5cfb4220f8036e7",
+        "fd_seals": "SEAL|SHRINK|GROW|WRITE",
+        "parent_source_pin": "07e4d4e1438f859511e38f6978e03347dda50ef204312dd1e5cfb4220f8036e7",
+        "mount_implementation": "sealed memfd copied into private read-only bind"
+      },
+      {
+        "guest_path": "/inputs/assets/Link7.STL",
+        "host_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K_20261125T033326Z_ba3d6e/source_freeze/reproduced/model_sources/qualified_inputs/assets/Link7.STL",
+        "realpath": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K_20261125T033326Z_ba3d6e/source_freeze/reproduced/model_sources/qualified_inputs/assets/Link7.STL",
+        "bytes": 132584,
+        "sha256": "ff006151147d25c431d868fc6a0f46b96275690d30526d13c741ffe51ac6fcea",
+        "fd_seals": "SEAL|SHRINK|GROW|WRITE",
+        "parent_source_pin": "ff006151147d25c431d868fc6a0f46b96275690d30526d13c741ffe51ac6fcea",
+        "mount_implementation": "sealed memfd copied into private read-only bind"
+      },
+      {
+        "guest_path": "/inputs/assets/Link8.STL",
+        "host_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K_20261125T033326Z_ba3d6e/source_freeze/reproduced/model_sources/qualified_inputs/assets/Link8.STL",
+        "realpath": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K_20261125T033326Z_ba3d6e/source_freeze/reproduced/model_sources/qualified_inputs/assets/Link8.STL",
+        "bytes": 132584,
+        "sha256": "fd49b1a4c9ecf39854d0de1ee3645239aae2427cca6ce7a24b195bf041c6098e",
+        "fd_seals": "SEAL|SHRINK|GROW|WRITE",
+        "parent_source_pin": "fd49b1a4c9ecf39854d0de1ee3645239aae2427cca6ce7a24b195bf041c6098e",
+        "mount_implementation": "sealed memfd copied into private read-only bind"
+      }
+    ],
+    "runtime_mj_version": 323,
+    "runtime_fp": {
+      "runtime_elf_mask": 255,
+      "version": 323,
+      "pid": 2,
+      "input_ro": 1,
+      "host_file_hidden": 1,
+      "device_tree_hidden": 1,
+      "socket_inet_denied": 1,
+      "socket_unix_denied": 1,
+      "fork_denied": 1,
+      "extra_fds": 0,
+      "ros_master_absent": 1,
+      "sizeof_mjtNum": 8,
+      "sizeof_double": 8,
+      "double_mantissa": 53,
+      "fe_tonearest": 1,
+      "mxcsr": 8064,
+      "ftz": 0,
+      "daz": 0,
+      "isolated_output": 1
+    },
+    "ldd_not_used": true,
+    "elf_header": "ELF Header:\n  Magic:   7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00 \n  Class:                             ELF64\n  Data:                              2's complement, little endian\n  Version:                           1 (current)\n  OS/ABI:                            UNIX - System V\n  ABI Version:                       0\n  Type:                              DYN (Shared object file)\n  Machine:                           Advanced Micro Devices X86-64\n  Version:                           0x1\n  Entry point address:               0x1300\n  Start of program headers:          64 (bytes into file)\n  Start of section headers:          53024 (bytes into file)\n  Flags:                             0x0\n  Size of this header:               64 (bytes)\n  Size of program headers:           56 (bytes)\n  Number of program headers:         13\n  Size of section headers:           64 (bytes)\n  Number of section headers:         38\n  Section header string table index: 37",
+    "sdk_dynamic": "Dynamic section at offset 0x4037e8 contains 31 entries:\n  Tag        Type                         Name/Value\n 0x0000000000000001 (NEEDED)             Shared library: [libdl.so.2]\n 0x0000000000000001 (NEEDED)             Shared library: [libm.so.6]\n 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]\n 0x0000000000000001 (NEEDED)             Shared library: [ld-linux-x86-64.so.2]\n 0x0000000000000001 (NEEDED)             Shared library: [libpthread.so.0]\n 0x000000000000000e (SONAME)             Library soname: [libmujoco.so.3.2.3]\n 0x000000000000001e (FLAGS)              BIND_NOW\n 0x000000006ffffffb (FLAGS_1)            Flags: NOW\n 0x0000000000000007 (RELA)               0x8a78\n 0x0000000000000008 (RELASZ)             133944 (bytes)\n 0x0000000000000009 (RELAENT)            24 (bytes)\n 0x000000006ffffff9 (RELACOUNT)          5531\n 0x0000000000000017 (JMPREL)             0x295b0\n 0x0000000000000002 (PLTRELSZ)           8568 (bytes)\n 0x0000000000000003 (PLTGOT)             0x405ac0\n 0x0000000000000014 (PLTREL)             RELA\n 0x0000000000000006 (SYMTAB)             0x270\n 0x000000000000000b (SYMENT)             24 (bytes)\n 0x0000000000000005 (STRTAB)             0x5fe4\n 0x000000000000000a (STRSZ)              10898 (bytes)\n 0x000000006ffffef5 (GNU_HASH)           0x5038\n 0x0000000000000019 (INIT_ARRAY)         0x3fdb78\n 0x000000000000001b (INIT_ARRAYSZ)       16 (bytes)\n 0x000000000000001a (FINI_ARRAY)         0x3fdb88\n 0x000000000000001c (FINI_ARRAYSZ)       8 (bytes)\n 0x000000000000000c (INIT)               0xe91b0\n 0x000000000000000d (FINI)               0xe91cc\n 0x000000006ffffff0 (VERSYM)             0x4920\n 0x000000006ffffffe (VERNEED)            0x4f04\n 0x000000006fffffff (VERNEEDNUM)         5\n 0x0000000000000000 (NULL)               0x0",
+    "model_defaults_source": "model_structure/expected_from_source.json",
+    "future_object_undefined": "U _GLOBAL_OFFSET_TABLE_\n                 U __errno_location\n                 U __fprintf_chk\n                 U __stack_chk_fail\n                 U calloc\n                 U close\n                 U dlerror\n                 U dlopen\n                 U dlsym\n                 U free\n                 U fsync\n                 U k06_verified_parent_build_grant_and_live_counter\n                 U open\n                 U prctl\n                 U stderr\n                 U write",
+    "boundary": "no-model smoke loads pinned SDK and checks version only; positive path remains an unlinked object; no production launcher or model created"
+  }
+}

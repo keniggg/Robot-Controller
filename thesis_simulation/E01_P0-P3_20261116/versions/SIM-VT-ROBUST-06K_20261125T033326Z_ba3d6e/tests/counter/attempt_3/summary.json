@@ -1,0 +1,262 @@
+[
+  {
+    "case": "quiet",
+    "expected": [
+      "CLOSED",
+      0,
+      0,
+      0
+    ],
+    "actual": [
+      "CLOSED",
+      0,
+      0,
+      0
+    ],
+    "gdb_rc": 0,
+    "fields_ok": true,
+    "pass": true,
+    "reason": null,
+    "elapsed_s": 0.18073418399944785
+  },
+  {
+    "case": "ok",
+    "expected": [
+      "CLOSED",
+      1,
+      1,
+      1
+    ],
+    "actual": [
+      "CLOSED",
+      1,
+      1,
+      1
+    ],
+    "gdb_rc": 0,
+    "fields_ok": true,
+    "pass": true,
+    "reason": null,
+    "elapsed_s": 0.18501676300002146
+  },
+  {
+    "case": "twice",
+    "expected": [
+      "BLOCKED",
+      2,
+      1,
+      1
+    ],
+    "actual": [
+      "BLOCKED",
+      2,
+      1,
+      1
+    ],
+    "gdb_rc": 0,
+    "fields_ok": true,
+    "pass": true,
+    "reason": "Denied('nested or over budget')",
+    "elapsed_s": 0.18447105900031602
+  },
+  {
+    "case": "zero",
+    "expected": [
+      "BLOCKED",
+      1,
+      0,
+      0
+    ],
+    "actual": [
+      "BLOCKED",
+      1,
+      0,
+      0
+    ],
+    "gdb_rc": 0,
+    "fields_ok": true,
+    "pass": true,
+    "reason": "Denied('nested or over budget')",
+    "elapsed_s": 0.1771347700005208
+  },
+  {
+    "case": "main",
+    "expected": [
+      "BLOCKED",
+      1,
+      0,
+      0
+    ],
+    "actual": [
+      "BLOCKED",
+      1,
+      0,
+      0
+    ],
+    "gdb_rc": 0,
+    "fields_ok": true,
+    "pass": true,
+    "reason": "Denied('prohibited or unknown object')",
+    "elapsed_s": 0.17969218000052933
+  },
+  {
+    "case": "formal",
+    "expected": [
+      "BLOCKED",
+      1,
+      0,
+      0
+    ],
+    "actual": [
+      "BLOCKED",
+      1,
+      0,
+      0
+    ],
+    "gdb_rc": 0,
+    "fields_ok": true,
+    "pass": true,
+    "reason": "Denied('prohibited phase')",
+    "elapsed_s": 0.17859403700003895
+  },
+  {
+    "case": "reuse",
+    "expected": [
+      "BLOCKED",
+      1,
+      0,
+      0
+    ],
+    "actual": [
+      "BLOCKED",
+      1,
+      0,
+      0
+    ],
+    "gdb_rc": 0,
+    "fields_ok": true,
+    "pass": true,
+    "reason": "Denied('prohibited or unknown object')",
+    "elapsed_s": 0.18412939900008496
+  },
+  {
+    "case": "wrong_caller",
+    "expected": [
+      "BLOCKED",
+      1,
+      0,
+      0
+    ],
+    "actual": [
+      "BLOCKED",
+      1,
+      0,
+      0
+    ],
+    "gdb_rc": 0,
+    "fields_ok": true,
+    "pass": true,
+    "reason": "Denied('caller outside registered address')",
+    "elapsed_s": 0.1790736619996096
+  },
+  {
+    "case": "wrong_model",
+    "expected": [
+      "BLOCKED",
+      1,
+      0,
+      0
+    ],
+    "actual": [
+      "BLOCKED",
+      1,
+      0,
+      0
+    ],
+    "gdb_rc": 0,
+    "fields_ok": true,
+    "pass": true,
+    "reason": "Denied('prohibited or unknown object')",
+    "elapsed_s": 0.18015005799952633
+  },
+  {
+    "case": "raw_integrator",
+    "expected": [
+      "BLOCKED",
+      0,
+      0,
+      0
+    ],
+    "actual": [
+      "BLOCKED",
+      0,
+      0,
+      0
+    ],
+    "gdb_rc": 0,
+    "fields_ok": true,
+    "pass": true,
+    "reason": "Denied('standalone or mismatched integrator')",
+    "elapsed_s": 0.19254961099977663
+  },
+  {
+    "case": "crash",
+    "expected": [
+      "BLOCKED",
+      1,
+      1,
+      0
+    ],
+    "actual": [
+      "BLOCKED",
+      1,
+      1,
+      0
+    ],
+    "gdb_rc": 0,
+    "fields_ok": true,
+    "pass": true,
+    "reason": "Denied('signal or premature termination before normal return: 50\\t../sysdeps/unix/sysv/linux/raise.c: No such file or directory.')",
+    "elapsed_s": 0.18025155099985568
+  },
+  {
+    "case": "journal_fault",
+    "expected": [
+      "BLOCKED",
+      1,
+      0,
+      0
+    ],
+    "actual": [
+      "BLOCKED",
+      1,
+      0,
+      0
+    ],
+    "gdb_rc": 0,
+    "fields_ok": true,
+    "pass": true,
+    "reason": "OSError('injected durable-write failure before child resume')",
+    "elapsed_s": 0.17255926599955274
+  },
+  {
+    "case": "fixed_dso_no_model",
+    "expected": [
+      "CLOSED",
+      0,
+      0,
+      0
+    ],
+    "actual": [
+      "CLOSED",
+      0,
+      0,
+      0
+    ],
+    "gdb_rc": 0,
+    "fields_ok": true,
+    "pass": true,
+    "reason": null,
+    "elapsed_s": 0.25331345700033125
+  }
+]

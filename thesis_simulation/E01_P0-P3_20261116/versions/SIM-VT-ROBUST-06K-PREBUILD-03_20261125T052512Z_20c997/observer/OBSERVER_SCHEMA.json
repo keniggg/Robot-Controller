@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Signed software-observer SQLite event",
+  "type": "object",
+  "required": [
+    "domain",
+    "sequence",
+    "kind",
+    "request_id",
+    "trial_id",
+    "nonce",
+    "payload",
+    "event_id",
+    "monotonic_ns",
+    "process_identity",
+    "observer_identity",
+    "previous_event_hash",
+    "current_event_hash",
+    "public_key_hex",
+    "observer_signature"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "domain": {
+      "const": "PREBUILD03/SOFTWARE_FIXTURE/OBSERVER/v1"
+    },
+    "sequence": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "kind": {
+      "enum": [
+        "REQUEST",
+        "BUDGET_RESERVED",
+        "PREPARED",
+        "PARENT_ACK",
+        "FINAL_CHECK",
+        "GRANT",
+        "COUNTER_ARMED",
+        "STEP_ENTRY",
+        "STEP_RETURN",
+        "COMPLETED",
+        "EXIT",
+        "FAULT",
+        "TIMEOUT",
+        "CRASH"
+      ]
+    },
+    "request_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "trial_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "nonce": {
+      "type": "string",
+      "minLength": 1
+    },
+    "payload": {
+      "type": "object"
+    },
+    "event_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{32}$"
+    },
+    "monotonic_ns": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "process_identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "pid": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "boot_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "start_ticks": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "pid",
+        "boot_id",
+        "start_ticks"
+      ]
+    },
+    "observer_identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "pid": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "boot_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "start_ticks": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "pid",
+        "boot_id",
+        "start_ticks"
+      ]
+    },
+    "previous_event_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "current_event_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "public_key_hex": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "observer_signature": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{128}$"
+    }
+  }
+}

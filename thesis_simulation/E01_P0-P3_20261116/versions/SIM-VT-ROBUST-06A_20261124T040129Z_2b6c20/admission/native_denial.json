@@ -1,0 +1,16 @@
+{
+  "gate_sha256": "ccfa63e015e22ef7673d40e73bc4965214a4e2396324fd1827d3f68559345ec9",
+  "checks": [
+    {
+      "incoming_digest": "ccfa63e015e22ef7673d40e73bc4965214a4e2396324fd1827d3f68559345ec9",
+      "rejection": "integration_blocked"
+    },
+    {
+      "incoming_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+      "rejection": "no_bound_admission"
+    }
+  ],
+  "entry": "native_port.verify_native_permission",
+  "writer_constructed": false,
+  "physics_steps": 0
+}

@@ -1,0 +1,1934 @@
+diff --git a/.runtime/full_startup_candidate/candidate_pair_and_simulation.launch b/.runtime/full_startup_candidate/candidate_pair_and_simulation.launch
+index 6bcc8a85..3b9a5384 100644
+--- a/.runtime/full_startup_candidate/candidate_pair_and_simulation.launch
++++ b/.runtime/full_startup_candidate/candidate_pair_and_simulation.launch
+@@ -1,5 +1,5 @@
+ <launch>
+-  <!-- Keep last in the full stack: all consumers see one final URDF/X pair. -->
+-  <include file="/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/.runtime/candidate_models/expanded_metric_20260929/candidate_parameters.launch"/>
+-  <param name="/mujoco_digital_twin/server_url" value="http://127.0.0.1:8002"/>
++  <!-- Approved current-assembly pair; original artifacts retained for rollback. -->
++  <include file="/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/.runtime/candidate_models/current_assembly_20261124_a01/pair_parameters.launch"/>
++  <param name="/mujoco_digital_twin/server_url" value="http://127.0.0.1:8003"/>
+ </launch>
+diff --git a/.runtime/start_full_latest_gen36_20261016.sh b/.runtime/start_full_latest_gen36_20261016.sh
+index 2543c75d..467d9e4b 100644
+--- a/.runtime/start_full_latest_gen36_20261016.sh
++++ b/.runtime/start_full_latest_gen36_20261016.sh
+@@ -14,4 +14,5 @@ export DISPLAY=:0 XAUTHORITY=/run/user/1000/gdm/Xauthority
+ export PYTHONUNBUFFERED=1 PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1
+ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+ export GRASP6D_URL=http://172.23.132.97:8000
++systemctl --user start alicia-current-assembly-simulation-20261124.service
+ exec roslaunch --skip-log-check .runtime/full_latest_gen36_single_observation_20261016.launch
+diff --git a/.vscode/settings.json b/.vscode/settings.json
+index 5bbf029c..7a9f5957 100644
+--- a/.vscode/settings.json
++++ b/.vscode/settings.json
+@@ -9,5 +9,29 @@
+         "/home/zhuyupei/alicia_wa_full/devel/lib/python3/dist-packages",
+         "/opt/ros/noetic/lib/python3/dist-packages"
+     ],
+-    "cmake.sourceDirectory": "/home/zhuyupei/alicia_wa_full/src/easy_handeye/easy_handeye"
+-}
+\ No newline at end of file
++    "cmake.sourceDirectory": "/home/zhuyupei/alicia_wa_full/src/easy_handeye/easy_handeye",
++    "files.watcherExclude": {
++        "**/build/**": true,
++        "**/devel/**": true,
++        "**/install/**": true,
++        "**/.ros_log/**": true,
++        "**/.pytest_cache/**": true,
++        "**/__pycache__/**": true,
++        "**/.runtime/**": true
++    },
++    "search.exclude": {
++        "**/build/**": true,
++        "**/devel/**": true,
++        "**/install/**": true,
++        "**/.ros_log/**": true,
++        "**/.pytest_cache/**": true,
++        "**/__pycache__/**": true,
++        "**/.runtime/**": true
++    },
++    "extensions.experimental.affinity": {
++        "ranch-hand-robotics.rde-ros-2": 2
++    },
++    "files.exclude": {
++        "**/.runtime/**": true
++    }
++}
+diff --git a/docs/verification/config/2026-09-24-close-hold-session.launch b/docs/verification/config/2026-09-24-close-hold-session.launch
+index 79ea7a8f..4079eb8e 100644
+--- a/docs/verification/config/2026-09-24-close-hold-session.launch
++++ b/docs/verification/config/2026-09-24-close-hold-session.launch
+@@ -4,7 +4,7 @@
+   <param name="/gui/joint_direct_mode" value="true"/>
+   <include file="$(find alicia_grasp_modes)/launch/full_system_modes.launch">
+     <arg name="initial_mode" value="unknown"/>
+-    <arg name="initial_strategy" value="two_stage"/>
++    <arg name="initial_strategy" value="observe_return"/>
+     <arg name="start_real_arm" value="true"/>
+     <arg name="driver_port" value="/dev/alicia_arm"/>
+     <arg name="driver_baudrate" value="1000000"/>
+@@ -20,6 +20,7 @@
+   <param name="/mujoco_digital_twin/timeout_sec" value="40.0"/>
+   <param name="/mujoco_digital_twin/unknown_lift_gate_enabled" value="false"/>
+   <param name="/grasp/unknown_lift_after_close_enabled" value="false"/>
++  <param name="/grasp/unknown_measured_endpoint_position_tolerance_m" value="0.010"/>
+   <param name="/grasp/unknown_pregrasp_joint2_response_probe_enabled" value="true"/>
+   <rosparam param="/camera/mode_depth_preset">
+     enabled: true
+diff --git a/src/alicia_flexible_grasp_supervisor/CMakeLists.txt b/src/alicia_flexible_grasp_supervisor/CMakeLists.txt
+index c38ed62b..d72d01ff 100644
+--- a/src/alicia_flexible_grasp_supervisor/CMakeLists.txt
++++ b/src/alicia_flexible_grasp_supervisor/CMakeLists.txt
+@@ -76,6 +76,7 @@ catkin_package(
+ 
+ catkin_install_python(PROGRAMS
+   scripts/tactile_skin_node.py
++  scripts/tactile_calibration_node.py
+   scripts/camera_node.py
+   scripts/perception_node.py
+   scripts/handeye_transform_node.py
+diff --git a/src/alicia_flexible_grasp_supervisor/README.md b/src/alicia_flexible_grasp_supervisor/README.md
+index 632bcc35..1a4e6be6 100644
+--- a/src/alicia_flexible_grasp_supervisor/README.md
++++ b/src/alicia_flexible_grasp_supervisor/README.md
+@@ -35,6 +35,7 @@ catkin_ws/src/
+ - MoveIt 路径规划：调用 `move_group`，默认 group 为 `alicia` / `hand`
+ - 笛卡尔空间点动：通过 `/supervisor/cartesian_jog` 服务实现小步位姿控制
+ - RealSense 摄像头实时显示：`camera_node.py` 采集并发布图像，GUI 显示
++- 图像采集：实时 RGB 预览，按物体名称建目录并从 `001.png` 自动编号，显示当前数量；[操作说明](docs/image_capture_gui.md)
+ - 电子皮肤力反馈：封装 Electronic-Skin-ML SDK，发布压力数组和总力
+ - 自主柔顺抓取状态机：视觉定位 → 预抓取 → 力反馈闭合 → 抬升验证
+ - ROS 话题总表：`docs/ros_topics.md`
+diff --git a/src/alicia_flexible_grasp_supervisor/config/gui_config.yaml b/src/alicia_flexible_grasp_supervisor/config/gui_config.yaml
+index 30ce9aa7..a609a2fb 100644
+--- a/src/alicia_flexible_grasp_supervisor/config/gui_config.yaml
++++ b/src/alicia_flexible_grasp_supervisor/config/gui_config.yaml
+@@ -5,6 +5,9 @@ gui:
+   camera_display_hz: 20
+   depth_display_hz: 20
+   camera_smooth_scale: false
++  image_capture_root: "/home/zhuyupei/alicia_ws_full"
++  image_capture_max_frame_age_sec: 2.0
++  start_on_image_capture: false
+   object_topic: "/perception/object"
+   tactile_topic: "/tactile/state"
+   joint_state_topic: "/joint_states"
+diff --git a/src/alicia_flexible_grasp_supervisor/config/tactile.yaml b/src/alicia_flexible_grasp_supervisor/config/tactile.yaml
+index 5d561b68..e24370ec 100644
+--- a/src/alicia_flexible_grasp_supervisor/config/tactile.yaml
++++ b/src/alicia_flexible_grasp_supervisor/config/tactile.yaml
+@@ -9,17 +9,17 @@ tactile:
+   baudrate: 4000000
+   slave_address: 1
+   # 当前实测：机械臂左侧夹爪皮肤=Modbus 地址 2，右侧夹爪皮肤=地址 1。
+-  # 双地址模式下，每块皮肤都是完整 60 点阵列，不再把单块 60 点数据 half split。
++  # 双地址模式下，每块皮肤各读取完整 60 个 SDK 通道。
+   dual_slave_addresses: true
+   left_slave_address: 2
+   right_slave_address: 1
+-  pressure_value_type: 1      # 1=mN calibrated, 0=raw ADC
++  pressure_value_type: 1      # 1=设备标定输出（SDK 标称 mN，实物比例待测），0=ADC（标定入口使用）
+   dynamic_zero_on_start: true
+   read_hz: 120
+-  # 实测物理排列：沿夹爪根部到指尖方向 12 行，横向 5 列。
++  # 生产消息与现有接触中心算法的通道展开维度。GUI 的厂家蓝图为 13 × 8 相对显示网格。
+   rows: 12
+   cols: 5
+-  # dual_slave_addresses=true 时，split_mode 不参与左右拆分；每个地址各读取一整块 12x5 皮肤。
++  # dual_slave_addresses=true 时，split_mode 不参与左右拆分。
+   # 如果只有一块 60 点电子皮肤，可把 split_mode 设为 single。
+   # 如果左右指各占一半，则设为 half: left=0..29, right=30..59。
+   split_mode: "half"          # single | half
+diff --git a/src/alicia_flexible_grasp_supervisor/gui/main_gui.py b/src/alicia_flexible_grasp_supervisor/gui/main_gui.py
+index 47f8b04e..10aa5a97 100755
+--- a/src/alicia_flexible_grasp_supervisor/gui/main_gui.py
++++ b/src/alicia_flexible_grasp_supervisor/gui/main_gui.py
+@@ -12,7 +12,9 @@ import rospy
+ from PyQt5 import QtWidgets, QtCore
+ from alicia_flexible_grasp_supervisor.srv import SetJointCommand
+ from gui.widgets.camera_widget import CameraWidget
++from gui.widgets.image_capture_widget import ImageCaptureWidget
+ from gui.widgets.tactile_widget import TactileWidget
++from gui.widgets.tactile_calibration_widget import TactileCalibrationWidget
+ from gui.widgets.robot_state_widget import RobotStateWidget
+ from gui.widgets.joint_control_widget import JointControlWidget
+ from gui.widgets.cartesian_control_widget import CartesianControlWidget
+@@ -55,6 +57,11 @@ class MainWindow(QtWidgets.QMainWindow):
+ 
+         tabs = QtWidgets.QTabWidget()
+         tabs.setDocumentMode(True)
++        # Keep all ten pages accessible at the supported minimum width.
++        tabs.tabBar().setObjectName('MainNavigation')
++        tabs.tabBar().setStyleSheet(
++            'QTabBar#MainNavigation::tab { min-width: 72px; padding: 10px 10px; }'
++        )
+         shell.addWidget(tabs, 1)
+         self.setCentralWidget(root)
+         color_topic = rospy.get_param('/gui/camera_topic', rospy.get_param('/camera/color_topic', '/supervisor/camera/color/image_raw'))
+@@ -71,7 +78,7 @@ class MainWindow(QtWidgets.QMainWindow):
+         right.setContentsMargins(0, 0, 0, 0)
+         right.setSpacing(14)
+         self.robot = RobotStateWidget(rospy.get_param('/gui/joint_state_topic','/joint_states'))
+-        self.tactile = TactileWidget(rospy.get_param('/gui/tactile_topic','/tactile/state'))
++        self.tactile = TactileWidget(rospy.get_param('/gui/tactile_topic','/tactile/state'), show_arrays=False)
+         self.grasp = Grasp6DControlWidget(
+             rospy.get_param('/gui/grasp6d_status_topic', '/grasp_6d/status'),
+             rospy.get_param('/gui/grasp6d_plan_topic', rospy.get_param('/grasp/grasp6d_plan_topic', '/grasp_6d/plan')),
+@@ -90,6 +97,9 @@ class MainWindow(QtWidgets.QMainWindow):
+         )
+         tabs.addTab(home, '总览监控')
+ 
++        self.image_capture = ImageCaptureWidget(color_topic)
++        tabs.addTab(self.image_capture, '图像采集')
++
+         tabs.addTab(JointControlWidget(color_topic, depth_topic, show_feedback_angles=True), '关节控制')
+         tabs.addTab(CartesianControlWidget(color_topic, depth_topic), '笛卡尔控制')
+         tabs.addTab(TcpCalibrationWidget(), 'TCP标定')
+@@ -100,8 +110,17 @@ class MainWindow(QtWidgets.QMainWindow):
+             rospy.get_param('/gui/grasp6d_plan_topic', rospy.get_param('/grasp/grasp6d_plan_topic', '/grasp_6d/plan')),
+             rospy.get_param('/gui/grasp_state_topic','/grasp/state'),
+         ), '6D抓取')
+-        tabs.addTab(TactileWidget(rospy.get_param('/gui/tactile_topic','/tactile/state')), '电子皮肤')
++        tactile_page = QtWidgets.QTabWidget()
++        tactile_feedback = TactileWidget(rospy.get_param('/gui/tactile_topic', '/tactile/state'))
++        tactile_page.addTab(make_vertical_scroll_area(tactile_feedback, 'TactileFeedbackScroll'), '力反馈')
++        tactile_page.addTab(make_vertical_scroll_area(TactileCalibrationWidget(), 'TactileCalibrationScroll'), '标定与原始阵列')
++        tabs.addTab(tactile_page, '电子皮肤')
++        if rospy.get_param('/gui/start_on_tactile_calibration', False):
++            tactile_page.setCurrentIndex(1)
++            tabs.setCurrentIndex(tabs.count() - 1)
+         tabs.addTab(LogWidget(), '日志')
++        if rospy.get_param('/gui/start_on_image_capture', False):
++            tabs.setCurrentWidget(self.image_capture)
+ 
+     def _build_top_bar(self, title):
+         bar = HudFrame()
+diff --git a/src/alicia_flexible_grasp_supervisor/gui/widgets/tactile_widget.py b/src/alicia_flexible_grasp_supervisor/gui/widgets/tactile_widget.py
+index c1c1ef3f..0625959d 100644
+--- a/src/alicia_flexible_grasp_supervisor/gui/widgets/tactile_widget.py
++++ b/src/alicia_flexible_grasp_supervisor/gui/widgets/tactile_widget.py
+@@ -1,14 +1,21 @@
++import threading
++import time
++
+ from PyQt5 import QtWidgets, QtCore
+ import rospy
+ from alicia_flexible_grasp_supervisor.msg import TactileState
+-from gui.theme import metric_chip, panel, set_monospace
++from gui.theme import metric_chip, panel
++from gui.widgets.tactile_array_view import TactileArrayView
++
+ 
+ class TactileWidget(QtWidgets.QWidget):
+-    sig = QtCore.pyqtSignal(object)
+-    def __init__(self, topic='/tactile/state'):
++    def __init__(self, topic='/tactile/state', *, show_arrays=True):
+         super().__init__()
+         self._alive = True
+         self._subscriber = None
++        self._lock = threading.Lock()
++        self._pending = None
++        self._received = None
+         layout = QtWidgets.QVBoxLayout(self)
+         layout.setContentsMargins(0, 0, 0, 0)
+         frame, body = panel('电子皮肤力反馈')
+@@ -16,7 +23,7 @@ class TactileWidget(QtWidgets.QWidget):
+ 
+         metrics = QtWidgets.QGridLayout()
+         metrics.setSpacing(8)
+-        self.total_chip = metric_chip('总力 -- mN', accent=True)
++        self.total_chip = metric_chip('总量 --', accent=True)
+         self.left_chip = metric_chip('左侧 --')
+         self.right_chip = metric_chip('右侧 --')
+         self.diff_chip = metric_chip('差值 --')
+@@ -30,49 +37,90 @@ class TactileWidget(QtWidgets.QWidget):
+             metrics.addWidget(chip, index // 3, index % 3)
+         body.addLayout(metrics)
+ 
+-        self.grid = QtWidgets.QTextEdit()
+-        self.grid.setReadOnly(True)
+-        self.grid.setMaximumHeight(152)
+-        self.grid.setPlaceholderText('等待触觉阵列数据...')
+-        set_monospace(self.grid)
+-        body.addWidget(self.grid)
++        self.status = QtWidgets.QLabel('等待触觉数据 · SDK 标称 mN，比例待实测')
++        self.status.setWordWrap(True)
++        body.addWidget(self.status)
++        self.arrays = {}
++        if show_arrays:
++            row = QtWidgets.QHBoxLayout()
++            for side, label in (('left', '左侧'), ('right', '右侧')):
++                column = QtWidgets.QVBoxLayout()
++                column.addWidget(QtWidgets.QLabel(label))
++                self.arrays[side] = TactileArrayView()
++                column.addWidget(self.arrays[side])
++                row.addLayout(column)
++            body.addLayout(row)
++            hint = QtWidgets.QLabel('厂家蓝图 · 显示点号对应 SDK 顺序，实物位置待核对。颜色按各侧峰值缩放。')
++            hint.setWordWrap(True)
++            body.addWidget(hint)
+ 
+-        self.sig.connect(self.update_state)
+-        self._subscriber = rospy.Subscriber(topic, TactileState, self._emit_if_alive, queue_size=1)
++        self._subscriber = rospy.Subscriber(topic, TactileState, self._receive, queue_size=1)
++        self.timer = QtCore.QTimer(self)
++        self.timer.timeout.connect(self.refresh)
++        self.timer.start(150)
+         self.destroyed.connect(lambda *_: self._shutdown_ros())
+ 
+-    def _emit_if_alive(self, msg):
+-        if not self.__dict__.get('_alive', False):
+-            return
+-        try:
+-            self.sig.emit(msg)
+-        except RuntimeError:
+-            self._shutdown_ros()
++    def _receive(self, msg):
++        with self._lock:
++            if self._alive:
++                self._pending = msg
++                self._received = time.monotonic()
++
++    def refresh(self):
++        with self._lock:
++            if self._received is None:
++                return
++            msg, self._pending = self._pending, None
++            expired = time.monotonic() - self._received > 1.0
++            if expired:
++                self._received = None
++        if expired or msg is not None:
++            self.update_state(None if expired else msg)
+ 
+     def _shutdown_ros(self):
+-        self._alive = False
+-        subscriber = self.__dict__.get('_subscriber', None)
+-        if subscriber is not None and not self.__dict__.get('_subscriber_unregistered', False):
++        with self._lock:
++            if not self._alive:
++                return
++            self._alive = False
++            self._pending = self._received = None
++        try:
++            self.timer.stop()
++        except RuntimeError:
++            pass
++        if self._subscriber is not None:
+             try:
+-                subscriber.unregister()
++                self._subscriber.unregister()
+             except Exception:
+                 pass
+-            self._subscriber_unregistered = True
+ 
+     def closeEvent(self, event):
+         self._shutdown_ros()
+         super().closeEvent(event)
+ 
+     def update_state(self, msg):
+-        self.total_chip.setText('总力 %.1f mN' % msg.total_grip_force_mn)
+-        self.left_chip.setText('左侧 %.1f' % msg.left.total_force_mn)
+-        self.right_chip.setText('右侧 %.1f' % msg.right.total_force_mn)
+-        self.diff_chip.setText('差值 %.1f' % msg.force_diff_mn)
+-        self.contact_chip.setText('接触 %s' % ('是' if msg.object_grasped else '否'))
+-        self.slip_chip.setText('滑移 %s' % ('是' if msg.slip_detected else '否'))
+-
+-        vals = list(msg.left.values)[:30]
+-        rows=[]
+-        for i in range(0, len(vals), 6):
+-            rows.append(' '.join('%5.0f'%v for v in vals[i:i+6]))
+-        self.grid.setPlainText('\n'.join(rows))
++        valid = msg is not None and msg.valid
++        self.total_chip.setText('总量 %.1f' % msg.total_grip_force_mn if valid else '总量 --')
++        self.diff_chip.setText('差值 %.1f' % msg.force_diff_mn if valid else '差值 --')
++        if valid:
++            self.contact_chip.setText('接触 是' if msg.object_grasped else '接触 否')
++            self.slip_chip.setText('滑移 是' if msg.slip_detected else '滑移 否')
++        else:
++            self.contact_chip.setText('接触 --')
++            self.slip_chip.setText('滑移 --')
++        rendered = 0
++        for side, label, chip in (('left', '左侧', self.left_chip), ('right', '右侧', self.right_chip)):
++            frame = getattr(msg, side) if valid else None
++            frame_valid = frame is not None and frame.valid
++            chip.setText(label + (' %.1f' % frame.total_force_mn if frame_valid else ' --'))
++            if side in self.arrays:
++                view = self.arrays[side]
++                if frame_valid:
++                    rendered += view.set_values(frame.values, 'SDK 标称 mN（比例待实测）')
++                else:
++                    view.clear()
++        status = 'SDK 标称 mN，比例待实测'
++        if not valid:
++            status = '无有效触觉数据 · ' + status
++        elif self.arrays and rendered < len(self.arrays):
++            status = '仅完整有效的 60 点帧显示阵列 · ' + status
++        self.status.setText(status)
+diff --git a/src/alicia_flexible_grasp_supervisor/launch/tactile_calibration.launch b/src/alicia_flexible_grasp_supervisor/launch/tactile_calibration.launch
+index 5bfb057d..b6cf8ab1 100644
+--- a/src/alicia_flexible_grasp_supervisor/launch/tactile_calibration.launch
++++ b/src/alicia_flexible_grasp_supervisor/launch/tactile_calibration.launch
+@@ -1,19 +1,12 @@
+ <launch>
+-  <arg name="driver_port" default="/dev/alicia_arm" />
+-  <arg name="driver_baudrate" default="1000000" />
+   <arg name="start_gui" default="true" />
+-
+-  <include file="$(find alicia_flexible_grasp_supervisor)/launch/bringup.launch">
+-    <arg name="start_real_arm" value="true" />
+-    <arg name="driver_port" value="$(arg driver_port)" />
+-    <arg name="driver_baudrate" value="$(arg driver_baudrate)" />
+-  </include>
+-
+-  <rosparam command="load" file="$(find alicia_flexible_grasp_supervisor)/config/tactile.yaml" />
+-  <node pkg="alicia_flexible_grasp_supervisor" type="tactile_skin_node.py"
+-        name="tactile_skin" output="screen" />
++  <!-- Use tools/start_tactile_calibration.py to bind the selected disk first.
++       This entry starts no arm driver, motion gateway or grasp task. -->
++  <node pkg="alicia_flexible_grasp_supervisor" type="tactile_calibration_node.py"
++        name="tactile_calibration" output="screen" />
+ 
+   <group if="$(arg start_gui)">
+     <include file="$(find alicia_flexible_grasp_supervisor)/launch/gui.launch" />
++    <param name="/gui/start_on_tactile_calibration" value="true" />
+   </group>
+ </launch>
+diff --git a/src/alicia_flexible_grasp_supervisor/scripts/grasp_task_node.py b/src/alicia_flexible_grasp_supervisor/scripts/grasp_task_node.py
+index 1614b301..85161333 100644
+--- a/src/alicia_flexible_grasp_supervisor/scripts/grasp_task_node.py
++++ b/src/alicia_flexible_grasp_supervisor/scripts/grasp_task_node.py
+@@ -290,6 +290,7 @@ _DIRECT_NEAR_FIELD_TERMINAL_CODES = frozenset(
+         'NEAR_FIELD_NO_HARD_SAFE_CANDIDATE',
+         'NEAR_FIELD_SURFACE_VIEW_REQUIRED',
+         'NEAR_FIELD_NO_REACHABLE_CANDIDATE',
++        'NEAR_FIELD_MOVEIT_CHECK_INCOMPLETE',
+         'NEAR_FIELD_STABLE_RECHECK_REJECTED',
+         'NEAR_FIELD_STABLE_RECHECK_INCOMPLETE',
+         'NEAR_FIELD_NO_PATH_CANDIDATE',
+@@ -3981,6 +3982,11 @@ class GraspTaskNode:
+         if (getattr(plan, 'model_choice', '') != 'unknown_tabletop'
+                 or _plan_phase(plan) != _CONTACT_EXECUTION_PLAN):
+             return True
++        from alicia_flexible_grasp.vision.regular_box_inference import box_model_validation_scope
++        with box_model_validation_scope():
++            return self._validate_contact_aperture_sample(plan, gcfg, pose_index, label)
++
++    def _validate_contact_aperture_sample(self, plan, gcfg, pose_index, label):
+         report = dict(ok=False, code='MEASURED_APERTURE_EVIDENCE_INVALID',
+             reason='', plan_id=str(plan.plan_id), stage_label=str(label),
+             stage_reference_pose_index=pose_index, physical_grip_verified=False,
+diff --git a/src/alicia_flexible_grasp_supervisor/scripts/motion_gateway_node.py b/src/alicia_flexible_grasp_supervisor/scripts/motion_gateway_node.py
+index 2a51162a..a9e0f64a 100644
+--- a/src/alicia_flexible_grasp_supervisor/scripts/motion_gateway_node.py
++++ b/src/alicia_flexible_grasp_supervisor/scripts/motion_gateway_node.py
+@@ -992,12 +992,30 @@ class MotionGateway(ObservationCompensationGateway, RgbAcquisitionGateway, Obser
+                     and (not require_stationary or s.stationary)
+                     and tuple(s.sdk_counts) == tuple(sdk_words) for s in states):
+                 raise ObservationPathError('PHYSICAL_TRANSACTION_GATE_OR_WIRE_CHANGED')
++
++        def matches_same_word_target(desired):
++            if max(abs(a-b) for a,b in zip(desired.positions, target)) > 1e-12:
++                return False
++            by_name = dict(zip(names, desired.positions))
++            return self._sdk_arm_words(by_name[name] for name in ARM_NAMES) == tuple(sdk_words)
++
+         live(require_stationary=True)
++        already_synchronized = False
++        if manual_cleanup:
++            try:
++                already_synchronized = matches_same_word_target(
++                    self._stationary_controller_reference(names))
++            except ObservationPathError:
++                pass  # The original synchronization path still owns validation.
+         sent = float(rospy.get_time())
+-        self.trajectory_command_pub.publish(hold)
++        if not already_synchronized:
++            self.trajectory_command_pub.publish(hold)
+         while not rospy.is_shutdown() and time.monotonic() < deadline:
+-            live()
+-            desired = self._stationary_controller_reference(names, require_stationary=False)
++            live(require_stationary=already_synchronized)
++            desired = self._stationary_controller_reference(
++                names, require_stationary=already_synchronized)
++            if already_synchronized and not matches_same_word_target(desired):
++                raise ObservationPathError('PHYSICAL_TRANSACTION_GATE_OR_WIRE_CHANGED')
+             if (desired.controller_stamp_sec > sent+duration
+                     and max(abs(a-b) for a,b in zip(desired.positions, target)) <= 1e-12
+                     and all(v == 0. for v in desired.velocities+desired.accelerations)):
+diff --git a/src/alicia_flexible_grasp_supervisor/scripts/remote_grasp6d_node.py b/src/alicia_flexible_grasp_supervisor/scripts/remote_grasp6d_node.py
+index 99e3e741..0b100b19 100644
+--- a/src/alicia_flexible_grasp_supervisor/scripts/remote_grasp6d_node.py
++++ b/src/alicia_flexible_grasp_supervisor/scripts/remote_grasp6d_node.py
+@@ -128,6 +128,7 @@ from alicia_flexible_grasp.grasp.grasp6d_stability import (
+ from alicia_flexible_grasp.grasp.grasp6d_pipeline import (
+     CandidateStageFunnel,
+     ExecutionPlanController,
++    MoveItCheckDiagnostic,
+     MoveItResult,
+     PromotionDecision,
+     SafetyGateInput,
+@@ -136,6 +137,8 @@ from alicia_flexible_grasp.grasp.grasp6d_pipeline import (
+     SoftScoreWeights,
+     bounded_moveit_select,
+     mandatory_safety_gate,
++    moveit_check_accounting,
++    moveit_check_failure_summary,
+     soft_candidate_cost,
+     source_neutral_candidate_cost,
+ )
+@@ -17647,6 +17650,10 @@ class RemoteGrasp6DNode:
+                 'pre_moveit_score': float(evaluated.pre_moveit_score),
+                 'final_score': final_score,
+                 'moveit': moveit,
++                'moveit_check_diagnostic': (
++                    asdict(evaluated.moveit_check_diagnostic)
++                    if isinstance(getattr(evaluated, 'moveit_check_diagnostic', None),
++                                  MoveItCheckDiagnostic) else None),
+                     'contact_height_placement': deepcopy(
+                         candidate_runtime.get('contact_height_placement')),
+                     'contact_height_window_search': deepcopy(
+@@ -17855,6 +17862,8 @@ class RemoteGrasp6DNode:
+                 getattr(selection, 'termination_reason', '') or ''
+             ),
+             'unchecked_tail_is_not_rejected': True,
++            'checked_count_semantics': 'checker_invoked',
++            'check_accounting': moveit_check_accounting(selection),
+         }
+         if self._direct_near_field_active(prepared):
+             report['moveit_selection'].update({
+@@ -18515,6 +18524,7 @@ class RemoteGrasp6DNode:
+                             if self._information_driven_observation_comparison()
+                             else 'OBSERVATION_START_FOLLOWING_SUPPORT_INVALID'))
+             ),
++            cancellation_exceptions=(StreamResultCancelled,),
+         )
+         if (not near_field and self._information_driven_observation_comparison()
+                 and selection.terminated_early):
+@@ -18574,6 +18584,7 @@ class RemoteGrasp6DNode:
+                 selection,
+             )
+         moveit_funnel = selection.funnel.to_dict()
++        check_accounting = moveit_check_accounting(selection)
+         preview_count = 0
+         promotion_count = 0
+         promotion_proposal = None
+@@ -18616,7 +18627,9 @@ class RemoteGrasp6DNode:
+                 and status == 'NEAR_FIELD_NO_REACHABLE_CANDIDATE'
+                 and not remote_failure_code):
+             ledger = self._stable_recheck_audit_for(prepared)
+-            if ((isinstance(ledger, dict) and ledger.get('incomplete_count', 0) > 0)
++            if check_accounting['completed_count'] != check_accounting['attempted_count']:
++                status = 'NEAR_FIELD_MOVEIT_CHECK_INCOMPLETE'
++            elif ((isinstance(ledger, dict) and ledger.get('incomplete_count', 0) > 0)
+                     or len(selection.checked) != selection.shortlist_count):
+                 # A checked subset cannot establish exhaustion of variants
+                 # lost to exceptions. Preserve any actual successful selection.
+@@ -18752,6 +18765,15 @@ class RemoteGrasp6DNode:
+             self._observe_execution_candidate_invalid(ticket=ticket)
+         if direct_near_field and preview_count == 0:
+             terminal_reason = (
++                ('strict checker outcomes are incomplete (%d attempted, %d completed, '
++                 '%d exceptions, %d invalid results, %d incomplete responses); '
++                 'reachability is unproven; %s') % (
++                     check_accounting['attempted_count'], check_accounting['completed_count'],
++                     check_accounting['exception_count'], check_accounting['invalid_result_count'],
++                     check_accounting['incomplete_result_count'],
++                     moveit_check_failure_summary(selection))
++                if status == 'NEAR_FIELD_MOVEIT_CHECK_INCOMPLETE'
++                else
+                 'all current stable variants failed measured contact-height placement; '
+                 'no candidate reached MoveIt; observation recovery requires independent view evidence'
+                 if status == STABLE_RECHECK_REJECTED
+diff --git a/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/grasp/contact_evidence_wire.py b/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/grasp/contact_evidence_wire.py
+index 1c40204b..780e68fa 100644
+--- a/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/grasp/contact_evidence_wire.py
++++ b/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/grasp/contact_evidence_wire.py
+@@ -6,6 +6,7 @@ Small legacy JSON is returned byte-for-byte; only large schema3 JSON is packed.
+ """
+ import base64
+ import binascii
++import bz2
+ import hashlib
+ import json
+ import math
+@@ -18,6 +19,7 @@ DECODED_MAX_BYTES = 4*1024*1024
+ _WIRE_FIELDS = frozenset(('wire_schema_version', 'encoding', 'raw_json_sha256',
+                           'raw_json_bytes', 'payload_base64'))
+ _ENCODING = 'zlib+base64'
++_FALLBACK_ENCODING = 'bz2+base64'
+ 
+ 
+ def _unique_object(pairs):
+@@ -97,6 +99,16 @@ def encode_contact_evidence_wire(canonical_json):
+         raw_json_sha256=hashlib.sha256(raw).hexdigest(), raw_json_bytes=len(raw),
+         payload_base64=base64.b64encode(compressed).decode('ascii'))
+     encoded = _canonical(envelope)
++    if len(encoded) > WIRE_MAX_CHARS:
++        # Preserve every already-admitted v1 wire identity. Larger complete
++        # proofs use a second lossless codec, within the SAME wire/raw bounds;
++        # no geometry field, numeric precision or measured sample is removed.
++        # BZip2's largest block is fixed at 900 KiB, independent of the input
++        # expansion ratio. Its decoder also limits the materialized output.
++        envelope.update(wire_schema_version=2, encoding=_FALLBACK_ENCODING,
++            payload_base64=base64.b64encode(
++                bz2.compress(raw, compresslevel=9)).decode('ascii'))
++        encoded = _canonical(envelope)
+     if len(encoded) > WIRE_MAX_CHARS:
+         raise ValueError('compressed contact evidence wire payload is oversized')
+     return encoded
+@@ -121,7 +133,9 @@ def decode_contact_evidence_wire(encoded):
+         return encoded
+     if set(parsed) != _WIRE_FIELDS:
+         raise ValueError('contact evidence wire envelope fields differ')
+-    if type(parsed['wire_schema_version']) is not int or parsed['wire_schema_version'] != 1 or parsed['encoding'] != _ENCODING:
++    if (type(parsed['wire_schema_version']) is not int or
++            (parsed['wire_schema_version'], parsed['encoding']) not in
++            ((1, _ENCODING), (2, _FALLBACK_ENCODING))):
+         raise ValueError('unsupported contact evidence wire envelope')
+     expected_size = parsed['raw_json_bytes']
+     digest = parsed['raw_json_sha256']
+@@ -138,17 +152,20 @@ def decode_contact_evidence_wire(encoded):
+         raise ValueError('contact evidence wire base64 payload is invalid') from exc
+     if not compressed or base64.b64encode(compressed).decode('ascii') != payload:
+         raise ValueError('contact evidence wire base64 payload is not canonical')
++    codec = 'zlib' if parsed['wire_schema_version'] == 1 else 'bz2'
+     try:
+-        stream = zlib.decompressobj(zlib.MAX_WBITS)
++        stream = (zlib.decompressobj(zlib.MAX_WBITS) if codec == 'zlib'
++                  else bz2.BZ2Decompressor())
+         # No unbounded decompress or flush: at most expected_size+1 bytes can
+         # be materialized, independent of the compressed expansion ratio.
+         raw = stream.decompress(compressed, expected_size+1)
+-    except zlib.error as exc:
+-        raise ValueError('contact evidence wire zlib payload is invalid') from exc
++    except (zlib.error, OSError, EOFError) as exc:
++        raise ValueError('contact evidence wire %s payload is invalid' % codec) from exc
+     if len(raw) != expected_size:
+         raise ValueError('contact evidence wire decoded size differs')
+-    if not stream.eof or stream.unconsumed_tail or stream.unused_data:
+-        raise ValueError('contact evidence wire zlib stream is incomplete or has trailing data')
++    if (not stream.eof or stream.unused_data or
++            (codec == 'zlib' and stream.unconsumed_tail)):
++        raise ValueError('contact evidence wire %s stream is incomplete or has trailing data' % codec)
+     if hashlib.sha256(raw).hexdigest() != digest:
+         raise ValueError('contact evidence wire raw JSON digest differs')
+     try:
+diff --git a/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/grasp/grasp6d_pipeline.py b/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/grasp/grasp6d_pipeline.py
+index d1299984..f9b5bc99 100644
+--- a/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/grasp/grasp6d_pipeline.py
++++ b/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/grasp/grasp6d_pipeline.py
+@@ -687,6 +687,53 @@ class MoveItResult:
+     evidence_code: str = ''
+ 
+ 
++@dataclass(frozen=True)
++class MoveItCheckDiagnostic:
++    """Bounded diagnostic facts, never a substitute for a strict result."""
++
++    kind: str
++    exception_type: str = ''
++    message: str = ''
++    exception_code: str = ''
++    traceback_locations: tuple = ()
++    returned_type: str = ''
++
++
++def _diagnostic_text(value, limit):
++    try:
++        text = str(value)
++    except Exception:
++        text = '<unprintable diagnostic>'
++    return text[:limit]
++
++
++def _moveit_exception_diagnostic(exc):
++    # Do not retain traceback objects/locals or serialize a candidate/payload.
++    locations = []
++    trace = exc.__traceback__
++    while trace is not None:
++        code = trace.tb_frame.f_code
++        locations.append((
++            _diagnostic_text(code.co_filename, 512),
++            _diagnostic_text(code.co_name, 128),
++            int(trace.tb_lineno),
++        ))
++        locations = locations[-8:]
++        trace = trace.tb_next
++    try:
++        exception_code = getattr(exc, 'code', '')
++    except Exception:
++        exception_code = '<unavailable>'
++    return MoveItCheckDiagnostic(
++        kind='exception',
++        exception_type=_diagnostic_text(
++            '%s.%s' % (type(exc).__module__, type(exc).__qualname__), 256),
++        message=_diagnostic_text(exc, 2048),
++        exception_code=_diagnostic_text(exception_code, 128),
++        traceback_locations=tuple(locations),
++    )
++
++
+ @dataclass(frozen=True)
+ class ScoredStableCandidate:
+     """One already-stable physical pose variant awaiting strict MoveIt."""
+@@ -701,6 +748,7 @@ class ScoredStableCandidate:
+     evaluation_context_revision: object
+     moveit_result: object = None
+     final_score: object = None
++    moveit_check_diagnostic: object = None
+ 
+     def __post_init__(self):
+         if not isinstance(self.stable_candidate, StableCandidate):
+@@ -733,6 +781,10 @@ class ScoredStableCandidate:
+             self.moveit_result, MoveItResult
+         ):
+             raise TypeError('moveit_result must be MoveItResult or None')
++        if self.moveit_check_diagnostic is not None and not isinstance(
++            self.moveit_check_diagnostic, MoveItCheckDiagnostic
++        ):
++            raise TypeError('moveit_check_diagnostic must be MoveItCheckDiagnostic or None')
+         final_score = self.final_score
+         if final_score is not None:
+             final_score = _required_finite(final_score, 'final_score')
+@@ -990,6 +1042,66 @@ def _validated_moveit_result(result):
+     )
+ 
+ 
++def moveit_check_accounting(selection):
++    """Separate checker invocation from a valid, conclusive check outcome.
++
++    ``checked`` remains the compatibility ledger of attempted candidates.
++    A valid service-error/timeout response is still not reachability evidence.
++    """
++    checked = tuple(getattr(selection, 'checked', ()) or ())
++    counts = dict(attempted_count=len(checked), completed_count=0,
++                  exception_count=0, invalid_result_count=0,
++                  incomplete_result_count=0,
++                  unchecked_count=max(0, int(getattr(selection, 'shortlist_count', 0))
++                                      - len(checked)))
++    incomplete_codes = {
++        'MOVEIT_CHECK_ERROR', 'MOVEIT_TIMEOUT',
++        'OBSERVATION_REFERENCE_UNAVAILABLE', 'OBSERVATION_PLANNING_TIMEOUT',
++        'OBSERVATION_SEARCH_INCOMPLETE',
++    }
++    for candidate in checked:
++        diagnostic = getattr(candidate, 'moveit_check_diagnostic', None)
++        if isinstance(diagnostic, MoveItCheckDiagnostic):
++            if diagnostic.kind == 'exception':
++                counts['exception_count'] += 1
++                continue
++            if diagnostic.kind == 'invalid_result':
++                counts['invalid_result_count'] += 1
++                continue
++        result = getattr(candidate, 'moveit_result', None)
++        validation_input = result
++        if isinstance(result, MoveItResult) and result.failure_code == 'MOVEIT_JOINT_DELTA_LIMIT':
++            # This post-check limit is produced below, after a valid strict
++            # result. Validate its negative result shape without changing it.
++            validation_input = replace(result, failure_code='MOVEIT_UNREACHABLE')
++        validated = _validated_moveit_result(validation_input)
++        if validated is None:
++            counts['invalid_result_count'] += 1
++        elif validated.failure_code in incomplete_codes:
++            counts['incomplete_result_count'] += 1
++        else:
++            counts['completed_count'] += 1
++    return counts
++
++
++def moveit_check_failure_summary(selection):
++    """A bounded first-cause summary for the non-executable terminal."""
++    for candidate in tuple(getattr(selection, 'checked', ()) or ()):
++        diagnostic = getattr(candidate, 'moveit_check_diagnostic', None)
++        if isinstance(diagnostic, MoveItCheckDiagnostic):
++            label = diagnostic.exception_type or diagnostic.kind
++            if diagnostic.exception_code:
++                label += ' [%s]' % diagnostic.exception_code
++            return '%s: %s' % (label, diagnostic.message[:320])
++        result = getattr(candidate, 'moveit_result', None)
++        if isinstance(result, MoveItResult) and result.failure_code in {
++                'MOVEIT_CHECK_ERROR', 'MOVEIT_TIMEOUT',
++                'OBSERVATION_REFERENCE_UNAVAILABLE', 'OBSERVATION_PLANNING_TIMEOUT',
++                'OBSERVATION_SEARCH_INCOMPLETE'}:
++            return '%s: %s' % (result.failure_code, _diagnostic_text(result.reason, 320))
++    return 'checker did not return a valid conclusive MoveItResult'
++
++
+ def bounded_moveit_select(
+     candidates,
+     checker,
+@@ -1000,6 +1112,7 @@ def bounded_moveit_select(
+     first_reachable_by_rank=False,
+     continue_checking=None,
+     continuation_stop_reason='MOVEIT_CHECK_BUDGET_EXHAUSTED',
++    cancellation_exceptions=(),
+ ):
+     """Strictly check ranked, latest-hard-safe variants.
+ 
+@@ -1021,10 +1134,18 @@ def bounded_moveit_select(
+     leaves the unchecked tail explicitly unclassified while preserving every
+     strict result already obtained.  This lets a caller reserve bounded
+     downstream validity time without weakening any per-candidate gate.
++
++    ``cancellation_exceptions`` names the caller's ownership-cancellation
++    types. They propagate to that owner instead of becoming candidate errors;
++    no cancellation is inferred from exception messages.
+     """
+ 
+     if not callable(checker):
+         raise TypeError('checker must be callable')
++    if (not isinstance(cancellation_exceptions, tuple)
++            or any(not isinstance(kind, type) or not issubclass(kind, Exception)
++                   for kind in cancellation_exceptions)):
++        raise TypeError('cancellation_exceptions must be a tuple of Exception types')
+     if ranking_key is not None and not callable(ranking_key):
+         raise TypeError('ranking_key must be callable or None')
+     if type(exhaustive) is not bool:
+@@ -1116,20 +1237,28 @@ def bounded_moveit_select(
+                 break
+         try:
+             raw_result = checker(candidate)
+-        except Exception:
++        except cancellation_exceptions:
++            raise
++        except Exception as exc:
+             funnel.record_rejection(
+                 'MOVEIT_CHECK_ERROR', stage='moveit_reachable'
+             )
+-            checked.append(candidate)
++            checked.append(replace(candidate, moveit_result=None, final_score=None,
++                moveit_check_diagnostic=_moveit_exception_diagnostic(exc)))
+             continue
+         result = _validated_moveit_result(raw_result)
+         if result is None:
+             funnel.record_rejection(
+                 'MOVEIT_RESULT_INVALID', stage='moveit_reachable'
+             )
+-            checked.append(candidate)
++            checked.append(replace(candidate, moveit_result=None, final_score=None,
++                moveit_check_diagnostic=MoveItCheckDiagnostic(
++                    kind='invalid_result',
++                    message='checker returned a result outside the MoveItResult contract',
++                    returned_type=_diagnostic_text('%s.%s' % (
++                        type(raw_result).__module__, type(raw_result).__qualname__), 256))))
+             continue
+-        evaluated = replace(candidate, moveit_result=result)
++        evaluated = replace(candidate, moveit_result=result, moveit_check_diagnostic=None)
+         checked.append(evaluated)
+         if not result.reachable:
+             funnel.record_rejection(
+@@ -1148,7 +1277,8 @@ def bounded_moveit_select(
+                 ),
+                 failure_code='MOVEIT_JOINT_DELTA_LIMIT',
+             )
+-            checked[-1] = replace(candidate, moveit_result=limited_result)
++            checked[-1] = replace(candidate, moveit_result=limited_result,
++                                 moveit_check_diagnostic=None)
+             funnel.record_rejection(
+                 _moveit_failure_code(limited_result),
+                 stage='moveit_reachable',
+diff --git a/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/robot/contact_linear_compensation.py b/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/robot/contact_linear_compensation.py
+index c3d00577..6ae08ff0 100644
+--- a/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/robot/contact_linear_compensation.py
++++ b/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/robot/contact_linear_compensation.py
+@@ -29,6 +29,7 @@ from .pregrasp_compensation import pose_matrix
+ from .following_model import (
+     following_offset, following_evidence, validate_source_bias_model, FollowingModelError)
+ from .mapped_contact_execution import MappedContactEpisode, following_options
++from .contact_geometry_baseline import geometry_baseline
+ 
+ 
+ def compensate_cartesian_path(nominal, fk, sample, goal, *, following_model=None):
+@@ -468,7 +469,8 @@ class ContactLinearCompensationGateway:
+                         raise ObservationPathError('CONTACT_LINEAR_RETIMING_CHANGED_NOMINAL_PATH')
+                     stage('nominal_continuous_geometry', nominal)
+                     validate_observation_trajectory(nominal, context['scene'], fk, g,
+-                        opening, nominal.joint_trajectory.points[0])
++                        opening, geometry_baseline(self, context, nominal, sample, 'physical')
++                        if mapped is not None else nominal.joint_trajectory.points[0])
+                     stage('compensated_retiming', shifted)
+                     shifted_before_retime = deepcopy(shifted)
+                     shifted = planner._retime_cartesian_plan(shifted)
+@@ -477,7 +479,8 @@ class ContactLinearCompensationGateway:
+                         raise ObservationPathError('CONTACT_LINEAR_RETIMING_CHANGED_COMMAND_PATH')
+                     stage('compensated_continuous_geometry', shifted)
+                     validate_observation_trajectory(shifted, context['scene'], fk, g,
+-                        opening, shifted.joint_trajectory.points[0])
++                        opening, geometry_baseline(self, context, shifted, sample, 'wire')
++                        if mapped is not None else shifted.joint_trajectory.points[0])
+                     stage('planned_context_authority', shifted)
+                     validate()
+                     evidence.update(code='CONTACT_LINEAR_PLANNED', plan_id=req.plan.plan_id,
+diff --git a/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/robot/moveit_planner.py b/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/robot/moveit_planner.py
+index e961205a..b4237571 100644
+--- a/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/robot/moveit_planner.py
++++ b/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/robot/moveit_planner.py
+@@ -135,10 +135,14 @@ class MoveItPlanner:
+             import moveit_commander
+             self.moveit_commander = moveit_commander
+             moveit_commander.roscpp_initialize(sys.argv)
++            description_before = self._description_for_observation_reach()
+             self.robot = moveit_commander.RobotCommander()
+             self.scene = moveit_commander.PlanningSceneInterface()
+             self.manipulator = moveit_commander.MoveGroupCommander(manipulator_group)
+             self.gripper = moveit_commander.MoveGroupCommander(gripper_group)
++            description_after = self._description_for_observation_reach()
++            self._observation_reach_description = (description_after
++                if description_before == description_after else None)
+             self.manipulator.set_max_velocity_scaling_factor(float(velocity))
+             self.manipulator.set_max_acceleration_scaling_factor(0.5)
+             planning_time = float(rospy.get_param('~planning_time', rospy.get_param('/robot/planning_time', 2.0)))
+@@ -2134,6 +2138,37 @@ class MoveItPlanner:
+             raise ValueError('OBSERVATION_BRANCH_FK_TARGET_MISMATCH: stage=%s position=%.9fm orientation=%.9frad'
+                              % (stage, position_error, orientation_error))
+ 
++    @staticmethod
++    def _description_for_observation_reach():
++        try:
++            description = rospy.get_param('/robot_description', '')
++        except Exception:
++            return None
++        return description if isinstance(description, str) and description.strip() else None
++
++    def _observation_reach_exclusion(self, description, names, pose):
++        # Only use the model stable across construction of this commander,
++        # in the original goal frame and for this six-axis tool chain.
++        if not description or description != getattr(self, '_observation_reach_description', None):
++            return None
++        try:
++            if (self.manipulator_group != 'alicia'
++                    or self.manipulator.get_planning_frame() != 'base_link'
++                    or self.manipulator.get_pose_reference_frame() != 'base_link'
++                    or self.manipulator.get_end_effector_link() != 'tool0'):
++                return None
++            from .observation_reach import excluded_observation_pose
++            position = float(self.manipulator.get_goal_position_tolerance())
++            cached_position = float(self.cached_plan_position_tolerance_m)
++            if not all(math.isfinite(v) and v >= 0. for v in (position, cached_position)):
++                return None
++            return excluded_observation_pose(description, names, pose, min(position, cached_position),
++                float(self.manipulator.get_goal_orientation_tolerance()),
++                float(self.cached_plan_orientation_tolerance_rad))
++        except Exception:
++            # An unavailable optional proof leaves the original MoveIt path intact.
++            return None
++
+     def _plan_observation_with_branch_hint(self, pose):
+         """Fresh collision planning to a previously checked joint branch.
+ 
+@@ -2157,6 +2192,12 @@ class MoveItPlanner:
+                 raise ValueError('OBSERVATION_BRANCH_START_STATE_INVALID')
+             self.manipulator.set_start_state(start_state)
+             if hint is None:
++                excluded = self._observation_reach_exclusion(description, names, pose)
++                if excluded:
++                    if (rospy.get_param('/robot_description', '') != description
++                            or self._observation_branch_signature()[0] != key[0]):
++                        raise ValueError('OBSERVATION_BRANCH_MODEL_CHANGED')
++                    raise ValueError(excluded)
+                 self.manipulator.set_pose_target(pose)
+             else:
+                 goal_by_name = dict(zip(hint['names'], hint['goal']))
+diff --git a/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/robot/physical_reference_contract.py b/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/robot/physical_reference_contract.py
+index a533b4d4..acdb1283 100644
+--- a/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/robot/physical_reference_contract.py
++++ b/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/robot/physical_reference_contract.py
+@@ -5,12 +5,14 @@ proof. A source-bias model alone is insufficient to create this contract.
+ Live typed driver/HW admission is a separate execution requirement.
+ """
+ from copy import deepcopy
+-from dataclasses import dataclass
++from collections import OrderedDict
++from dataclasses import dataclass, fields
+ import hashlib
+ import io
+ import json
+ import math
+ import re
++import threading
+ from types import SimpleNamespace
+ 
+ import numpy as np
+@@ -25,6 +27,73 @@ class PhysicalReferenceError(ValueError):
+     pass
+ 
+ 
++# Only successful, pure geometry checks of these exact immutable values are
++# retained. This contains no live source, ownership, clock or ARM admission.
++# A small per-process bound also limits retention of trajectory/audit bytes.
++_VALIDATED_CONTRACTS = OrderedDict()
++_VALIDATED_CONTRACTS_LOCK = threading.RLock()
++_VALIDATED_CONTRACT_LIMIT = 8
++
++
++class _UncacheableContract(TypeError):
++    pass
++
++
++def _immutable_validation_value(value):
++    """Preserve types and signed zero; numeric equality is not proof identity."""
++    kind = type(value)
++    if kind is str:
++        return ('str', value)
++    if kind is bytes:
++        return ('bytes', value)
++    if kind is int:
++        return ('int', value)
++    if kind is float and math.isfinite(value):
++        return ('float', value.hex())
++    if kind is np.float64 and math.isfinite(value):
++        return ('numpy.float64', value.tobytes())
++    if kind is tuple:
++        return ('tuple', tuple(_immutable_validation_value(item) for item in value))
++    if kind is SourceBiasModel:
++        return ('SourceBiasModel', tuple((field.name,
++            _immutable_validation_value(getattr(value, field.name)))
++            for field in fields(SourceBiasModel)))
++    # Noncanonical values retain the original full-validation path. Cache
++    # eligibility does not extend or narrow the validator's accepted inputs.
++    raise _UncacheableContract()
++
++
++def _contract_validation_key(contract):
++    validate_source_bias_model(contract.following_model)
++    try:
++        return tuple((field.name,
++            _immutable_validation_value(getattr(contract, field.name)))
++            for field in fields(DualReferenceContract))
++    except _UncacheableContract:
++        return None
++
++
++def _remember_validated_contract(contract):
++    key = _contract_validation_key(contract)
++    if key is not None:
++        with _VALIDATED_CONTRACTS_LOCK:
++            _VALIDATED_CONTRACTS[key] = None
++            _VALIDATED_CONTRACTS.move_to_end(key)
++            while len(_VALIDATED_CONTRACTS) > _VALIDATED_CONTRACT_LIMIT:
++                _VALIDATED_CONTRACTS.popitem(last=False)
++
++
++def _already_validated_contract(contract):
++    key = _contract_validation_key(contract)
++    if key is None:
++        return False
++    with _VALIDATED_CONTRACTS_LOCK:
++        if key not in _VALIDATED_CONTRACTS:
++            return False
++        _VALIDATED_CONTRACTS.move_to_end(key)
++        return True
++
++
+ def message_bytes(message):
+     stream = io.BytesIO()
+     message.serialize(stream)
+@@ -352,13 +421,15 @@ def bind_dual_reference(wire_plan, physical_plan, wire_audit, physical_audit, *,
+         raise PhysicalReferenceError('PHYSICAL_DUAL_CONTEXT_MISMATCH')
+     if kind == 'closed_lift' and wire_audit['body_geometry_snapshot'] != physical_audit['body_geometry_snapshot']:
+         raise PhysicalReferenceError('PHYSICAL_LIFT_BODY_CONTEXT_MISMATCH')
+-    return DualReferenceContract(following_model=model,
++    contract = DualReferenceContract(following_model=model,
+         wire_robot_bytes=message_bytes(wire_plan), physical_robot_bytes=message_bytes(physical_plan),
+         wire_audit_json=_json(wire_audit), physical_audit_json=_json(physical_audit),
+         wire_reference=_reference(wire_reference), physical_reference=_reference(physical_reference),
+         wire_trajectory_sha256=message_sha256(wire_plan.joint_trajectory),
+         physical_trajectory_sha256=message_sha256(physical_plan.joint_trajectory),
+         plan_sha256=wire_audit['scene_sha256'], proof_kind=kind)
++    _remember_validated_contract(contract)
++    return contract
+ 
+ 
+ def validate_dual_reference(contract, wire_plan=None, physical_plan=None):
+@@ -375,6 +446,8 @@ def validate_dual_reference(contract, wire_plan=None, physical_plan=None):
+     if (message_bytes(wire) != contract.wire_robot_bytes
+             or message_bytes(physical) != contract.physical_robot_bytes):
+         raise PhysicalReferenceError('PHYSICAL_PROOF_TRAJECTORY_CHANGED')
++    if _already_validated_contract(contract):
++        return contract
+     rebuilt = bind_dual_reference(wire, physical, json.loads(contract.wire_audit_json),
+         json.loads(contract.physical_audit_json), following_model=contract.following_model,
+         wire_reference=_ref_object(contract.wire_reference),
+diff --git a/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/regular_box_inference.py b/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/regular_box_inference.py
+index c4f95878..35582331 100644
+--- a/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/regular_box_inference.py
++++ b/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/regular_box_inference.py
+@@ -5,6 +5,8 @@ Metric depth, the real instance mask and a verified support plane qualify the
+ assumption.  Uncertainties are empirical budgets, not certified error bounds.
+ This module neither requests a view nor authorizes motion.
+ """
++from contextlib import contextmanager
++from contextvars import ContextVar
+ from dataclasses import dataclass, replace
+ from hashlib import sha256
+ import json
+@@ -89,6 +91,19 @@ def _unit(value, name):
+     return a
+ 
+ 
++_validated_box_json = ContextVar('validated_box_json', default=None)
++
++
++@contextmanager
++def box_model_validation_scope():
++    """Share intrinsic validation for identical model JSON inside one operation."""
++    token = _validated_box_json.set(())
++    try:
++        yield
++    finally:
++        _validated_box_json.reset(token)
++
++
+ def validate_box_model_evidence(value):
+     """Validate and independently own the canonical, source-bound model JSON.
+ 
+@@ -97,7 +112,11 @@ def validate_box_model_evidence(value):
+     """
+     if not isinstance(value, dict) or set(value) != _FIELDS:
+         raise ValueError('regular box model field set differs')
+-    d = json.loads(_canonical(value))
++    encoded = _canonical(value)
++    previous = _validated_box_json.get()
++    if previous and previous[0] == encoded:
++        return json.loads(previous[1])
++    d = json.loads(encoded)
+     if type(d['schema_version']) is not int or d['schema_version'] not in (1, 2, 3) or d['kind'] != KIND or d['assumption'] != ASSUMPTION:
+         raise ValueError('regular box model version/kind/assumption differs')
+     claimed = d['model_sha256']
+@@ -241,6 +260,8 @@ def validate_box_model_evidence(value):
+         raise ValueError('visual top continues into valid external measured depth')
+     if d['empirical_edge_uncertainty_m'] < q['unobserved_boundary_extension_m'] + .001 - 1e-12:
+         raise ValueError('unobserved contour band omitted from empirical uncertainty')
++    if previous is not None:
++        _validated_box_json.set((encoded, _canonical(d)))
+     return d
+ 
+ 
+diff --git a/src/alicia_flexible_grasp_supervisor/tests/test_gen38_contact_evidence_wire.py b/src/alicia_flexible_grasp_supervisor/tests/test_gen38_contact_evidence_wire.py
+index aa697473..06de0ecf 100644
+--- a/src/alicia_flexible_grasp_supervisor/tests/test_gen38_contact_evidence_wire.py
++++ b/src/alicia_flexible_grasp_supervisor/tests/test_gen38_contact_evidence_wire.py
+@@ -1,7 +1,9 @@
+ """Lossless transport, legacy compatibility and bounded hostile streams."""
+ import base64
++import bz2
+ import hashlib
+ import json
++import random
+ import zlib
+ 
+ import pytest
+@@ -166,3 +168,150 @@ def test_incompressible_proof_does_not_bypass_encoded_wire_bound():
+     proof = ''.join(hashlib.sha256(str(i).encode()).hexdigest() for i in range(2500))
+     with pytest.raises(ValueError, match='wire payload is oversized'):
+         encode_contact_evidence_wire(canonical(dict(schema_version=3, proof=proof)))
++
++
++def bz2_envelope(raw, compressed=None):
++    if isinstance(raw, str):
++        raw = raw.encode('utf-8')
++    return dict(wire_schema_version=2, encoding='bz2+base64',
++        raw_json_bytes=len(raw), raw_json_sha256=hashlib.sha256(raw).hexdigest(),
++        payload_base64=base64.b64encode(
++            bz2.compress(raw, compresslevel=9) if compressed is None else compressed).decode('ascii'))
++
++
++def varied_numeric_proof(seed):
++    """Synthetic codec input: no physical model, calibration or authority."""
++    rng = random.Random(seed)
++    return canonical(dict(schema_version=3, proof=[dict(
++        pixel=[i % 653, i % 489], response=[rng.uniform(-1., 1.) for _ in range(3)])
++        for i in range(1500)]))
++
++
++def test_already_admitted_zlib_wire_identity_is_exactly_preserved():
++    raw = large_content()
++    previous = canonical(envelope(raw, zlib.compress(raw.encode('utf-8'), level=9)))
++    assert encode_contact_evidence_wire(raw) == previous
++    assert decode_contact_evidence_wire(previous) == raw
++
++
++@pytest.mark.parametrize('seed', [11, 42, 69421])
++def test_complete_varied_numeric_proof_falls_back_losslessly_with_unchanged_bounds(seed):
++    raw = varied_numeric_proof(seed)
++    old_wire = canonical(envelope(raw, zlib.compress(raw.encode('utf-8'), level=9)))
++    assert len(old_wire) > WIRE_MAX_CHARS
++    new_wire = encode_contact_evidence_wire(raw)
++    assert new_wire == canonical(bz2_envelope(raw))
++    assert new_wire == encode_contact_evidence_wire(raw)
++    assert len(new_wire) <= WIRE_MAX_CHARS == 65536
++    assert DECODED_MAX_BYTES == 4*1024*1024
++    assert decode_contact_evidence_wire(new_wire) == raw
++    assert hashlib.sha256(decode_contact_evidence_wire(new_wire).encode()).digest() == hashlib.sha256(raw.encode()).digest()
++
++
++@pytest.mark.parametrize('mode', ['truncated', 'trailing', 'concatenated', 'wrong_format', 'corrupt'])
++def test_bz2_requires_one_complete_checked_stream_and_no_trailing_bytes(mode):
++    raw = large_content().encode(); packed = bz2.compress(raw, compresslevel=9)
++    if mode == 'truncated': packed = packed[:-8]
++    elif mode == 'trailing': packed += b'trailing'
++    elif mode == 'concatenated': packed += bz2.compress(b'{}')
++    elif mode == 'wrong_format': packed = zlib.compress(raw)
++    else:
++        # The BZip2 block CRC follows the initial stream/block headers.
++        packed = packed[:10]+bytes([packed[10] ^ 1])+packed[11:]
++    with pytest.raises(ValueError, match='bz2|size'):
++        decode_contact_evidence_wire(canonical(bz2_envelope(raw, packed)))
++
++
++@pytest.mark.parametrize('mutation', ['unknown_field', 'missing_field', 'version_one',
++    'version_unknown', 'bool_version', 'zlib_encoding', 'unknown_encoding',
++    'bool_size', 'negative_size', 'large_size', 'hash', 'uppercase_hash', 'payload_type'])
++def test_bz2_envelope_preserves_exact_typed_versioned_integrity_contract(mutation):
++    value = bz2_envelope(large_content())
++    if mutation == 'unknown_field': value['ignored'] = True
++    elif mutation == 'missing_field': del value['raw_json_sha256']
++    elif mutation == 'version_one': value['wire_schema_version'] = 1
++    elif mutation == 'version_unknown': value['wire_schema_version'] = 3
++    elif mutation == 'bool_version': value['wire_schema_version'] = True
++    elif mutation == 'zlib_encoding': value['encoding'] = 'zlib+base64'
++    elif mutation == 'unknown_encoding': value['encoding'] = 'lzma+base64'
++    elif mutation == 'bool_size': value['raw_json_bytes'] = True
++    elif mutation == 'negative_size': value['raw_json_bytes'] = -1
++    elif mutation == 'large_size': value['raw_json_bytes'] = DECODED_MAX_BYTES+1
++    elif mutation == 'hash': value['raw_json_sha256'] = '0'*64
++    elif mutation == 'uppercase_hash': value['raw_json_sha256'] = value['raw_json_sha256'].upper()
++    else: value['payload_base64'] = ['not', 'text']
++    with pytest.raises(ValueError):
++        decode_contact_evidence_wire(canonical(value))
++
++
++@pytest.mark.parametrize('delta', [-1, 1])
++def test_bz2_declared_length_mismatch_is_rejected(delta):
++    value = bz2_envelope(large_content())
++    value['raw_json_bytes'] += delta
++    with pytest.raises(ValueError, match='size'):
++        decode_contact_evidence_wire(canonical(value))
++
++
++@pytest.mark.parametrize('declared', [64, DECODED_MAX_BYTES])
++def test_bz2_high_expansion_is_stopped_at_declared_plus_one_and_hard_bound(monkeypatch, declared):
++    import alicia_flexible_grasp.grasp.contact_evidence_wire as wire
++    raw = b'x'*(DECODED_MAX_BYTES+4096)
++    value = bz2_envelope(raw); value['raw_json_bytes'] = declared
++    assert len(canonical(value)) < WIRE_MAX_CHARS
++    real = bz2.BZ2Decompressor
++    observed = []
++
++    class ObservedDecoder:
++        def __init__(self): self.stream = real()
++        def decompress(self, data, max_length=-1):
++            result = self.stream.decompress(data, max_length)
++            observed.append((max_length, len(result)))
++            return result
++        def __getattr__(self, name): return getattr(self.stream, name)
++
++    monkeypatch.setattr(wire.bz2, 'BZ2Decompressor', ObservedDecoder)
++    with pytest.raises(ValueError, match='size'):
++        decode_contact_evidence_wire(canonical(value))
++    assert observed == [(declared+1, declared+1)]
++
++
++def test_bz2_exact_decoded_bound_is_inclusive_and_next_byte_is_rejected():
++    prefix = '{"proof":"'; suffix = '","schema_version":3}'
++    raw = prefix+'x'*(DECODED_MAX_BYTES-len(prefix)-len(suffix))+suffix
++    assert len(raw.encode('utf-8')) == DECODED_MAX_BYTES
++    value = bz2_envelope(raw)
++    assert len(canonical(value)) < WIRE_MAX_CHARS
++    assert decode_contact_evidence_wire(canonical(value)) == raw
++    value['raw_json_bytes'] += 1
++    with pytest.raises(ValueError, match='oversized'):
++        decode_contact_evidence_wire(canonical(value))
++
++
++@pytest.mark.parametrize('suffix', ['!', '\n', '====', ' '])
++def test_bz2_base64_remains_strict_and_canonical(suffix):
++    value = bz2_envelope(large_content()); value['payload_base64'] += suffix
++    with pytest.raises(ValueError, match='base64'):
++        decode_contact_evidence_wire(canonical(value))
++
++
++@pytest.mark.parametrize('raw', [
++    '{"schema_version":3,"proof":"'+'x'*17000+'","schema_version":3}',
++    '{"schema_version":3,"proof":"'+'x'*17000+'","value":NaN}',
++    '{ "schema_version":3,"proof":"'+'x'*17000+'"}',
++    '{"proof":"'+'x'*17000+'","schema_version":3,"value":'+'1'*129+'}',
++    b'\xff'*17000,
++])
++def test_bz2_inner_json_requires_same_canonical_finite_utf8_and_integer_bounds(raw):
++    with pytest.raises(ValueError):
++        decode_contact_evidence_wire(canonical(bz2_envelope(raw)))
++
++
++@pytest.mark.parametrize('version', [1, 2, True, 4])
++def test_bz2_does_not_expand_large_contact_schema_scope(version):
++    with pytest.raises(ValueError, match='schema3'):
++        decode_contact_evidence_wire(canonical(bz2_envelope(large_content(version))))
++
++
++def test_bz2_cannot_give_small_json_an_alternative_compressed_identity():
++    with pytest.raises(ValueError, match='large schema3'):
++        decode_contact_evidence_wire(canonical(bz2_envelope(canonical(dict(schema_version=3)))))
+diff --git a/src/alicia_flexible_grasp_supervisor/tests/test_grasp_task_sequence.py b/src/alicia_flexible_grasp_supervisor/tests/test_grasp_task_sequence.py
+index 944091fb..27a6d5de 100644
+--- a/src/alicia_flexible_grasp_supervisor/tests/test_grasp_task_sequence.py
++++ b/src/alicia_flexible_grasp_supervisor/tests/test_grasp_task_sequence.py
+@@ -1693,6 +1693,8 @@ class GraspTaskSequenceTest(unittest.TestCase):
+             for code, reason in (
+                 ('NEAR_FIELD_DIRECT_TIMEOUT', 'shared phase deadline consumed'),
+                 ('NEAR_FIELD_ACCEPT_FAILED', 'TypeError: immutable evidence'),
++                ('NEAR_FIELD_MOVEIT_CHECK_INCOMPLETE',
++                 'builtins.ValueError: compressed contact evidence wire payload is oversized'),
+             ):
+                 terminal.diagnostic = '%s: %s' % (code, reason)
+                 result, candidate = node._copy_near_field_preview_candidate(
+diff --git a/src/alicia_flexible_grasp_supervisor/tests/test_gui_layout_contract.py b/src/alicia_flexible_grasp_supervisor/tests/test_gui_layout_contract.py
+index b79a1ea0..ffa646ed 100644
+--- a/src/alicia_flexible_grasp_supervisor/tests/test_gui_layout_contract.py
++++ b/src/alicia_flexible_grasp_supervisor/tests/test_gui_layout_contract.py
+@@ -233,6 +233,14 @@ class GuiLayoutContractTest(unittest.TestCase):
+         self.assertEqual(scroll.frameShape(), QtWidgets.QFrame.NoFrame)
+         scroll.close()
+ 
++    def test_capture_startup_flag_opens_integrated_capture_page(self):
++        with mock.patch.object(
++                rospy, 'get_param',
++                side_effect=lambda name, default=None: True if name == '/gui/start_on_image_capture' else default):
++            window = MainWindow()
++        tabs = window.findChild(QtWidgets.QTabWidget)
++        self.assertIs(tabs.currentWidget(), window.image_capture)
++
+     def test_minimum_window_contains_scrolls_tabs_and_compact_action_grid(self):
+         window = MainWindow()
+         window.resize(1120, 720)
+@@ -249,15 +257,21 @@ class GuiLayoutContractTest(unittest.TestCase):
+         )
+         self.assertIsNotNone(overview_scroll)
+         self.assertIsNotNone(perception_scroll)
++        tactile_scroll = window.findChild(QtWidgets.QScrollArea, 'TactileFeedbackScroll')
++        self.assertIsNotNone(tactile_scroll)
++        self.assertEqual(set(tactile_scroll.widget().arrays), {'left', 'right'})
++        self.assertFalse(window.tactile.arrays)
+ 
+         tabs = window.findChild(QtWidgets.QTabWidget)
+         self.assertIsNotNone(tabs)
+-        self.assertEqual(tabs.count(), 9)
+-        joint_controls = tabs.widget(1)
++        self.assertEqual(tabs.count(), 10)
++        self.assertIs(tabs.widget(1), window.image_capture)
++        joint_controls = tabs.widget(2)
+         self.assertTrue(joint_controls.show_feedback_angles)
+         self.assertEqual(len(joint_controls.feedback_labels), len(joint_controls.names))
+         expected_tabs = (
+             '总览监控',
++            '图像采集',
+             '关节控制',
+             '笛卡尔控制',
+             'TCP标定',
+@@ -285,7 +299,7 @@ class GuiLayoutContractTest(unittest.TestCase):
+ 
+         handeye = window.findChild(HandeyeCalibrationWidget)
+         self.assertIsNotNone(handeye)
+-        tabs.setCurrentIndex(4)
++        tabs.setCurrentWidget(handeye)
+         self.app.processEvents()
+         image_panel = handeye.findChild(
+             QtWidgets.QFrame,
+diff --git a/src/alicia_flexible_grasp_supervisor/tests/test_gui_ros_lifecycle.py b/src/alicia_flexible_grasp_supervisor/tests/test_gui_ros_lifecycle.py
+index b0031fc6..c67ce9f3 100644
+--- a/src/alicia_flexible_grasp_supervisor/tests/test_gui_ros_lifecycle.py
++++ b/src/alicia_flexible_grasp_supervisor/tests/test_gui_ros_lifecycle.py
+@@ -2,6 +2,11 @@
+ import pathlib
+ import sys
+ import unittest
++from types import SimpleNamespace
++from unittest import mock
++
++from PyQt5 import QtWidgets
++import rospy
+ 
+ 
+ ROOT = pathlib.Path(__file__).resolve().parents[1]
+@@ -47,7 +52,42 @@ class GuiRosLifecycleTest(unittest.TestCase):
+         self.assertTrue(widget._subscriber.unregistered)
+ 
+     def test_tactile_widget_ignores_callbacks_after_shutdown(self):
+-        self.assert_widget_callback_stops_after_shutdown(TactileWidget)
++        app = QtWidgets.QApplication.instance() or QtWidgets.QApplication([])
++        with mock.patch.object(rospy, 'Subscriber', return_value=FakeSubscriber()):
++            widget = TactileWidget()
++        widget._receive('first')
++        widget.close()
++        widget._receive('second')
++        self.assertIsNone(widget._pending)
++        self.assertTrue(widget._subscriber.unregistered)
++        self.assertFalse(widget.timer.isActive())
++        app.processEvents()
++
++    def test_tactile_feedback_renders_latest_both_sides_and_clears_on_timeout(self):
++        app = QtWidgets.QApplication.instance() or QtWidgets.QApplication([])
++        with mock.patch.object(rospy, 'Subscriber', return_value=FakeSubscriber()):
++            widget = TactileWidget()
++        left = SimpleNamespace(valid=True, total_force_mn=60, values=list(range(60)))
++        right = SimpleNamespace(valid=True, total_force_mn=90, values=list(range(60, 120)))
++        msg = SimpleNamespace(valid=True, left=left, right=right, object_grasped=False,
++                              slip_detected=False, total_grip_force_mn=150, force_diff_mn=-30)
++        widget._receive(object())
++        widget._receive(msg)
++        widget.refresh()
++        self.assertEqual(widget.arrays['left'].values, tuple(left.values))
++        self.assertEqual(widget.arrays['right'].values, tuple(right.values))
++        self.assertEqual(widget.arrays['left'].positions[59], (12, 7))
++        right.values = right.values[:30]
++        widget._receive(msg)
++        widget.refresh()
++        self.assertIsNone(widget.arrays['right'].values)
++        self.assertIsNotNone(widget.arrays['left'].values)
++        widget._received -= 2
++        widget.refresh()
++        self.assertIsNone(widget.arrays['left'].values)
++        self.assertEqual(widget.total_chip.text(), '总量 --')
++        widget.close()
++        app.processEvents()
+ 
+     def test_robot_state_widget_ignores_callbacks_after_shutdown(self):
+         self.assert_widget_callback_stops_after_shutdown(RobotStateWidget)
+diff --git a/src/alicia_flexible_grasp_supervisor/tests/test_remote_grasp6d_streaming.py b/src/alicia_flexible_grasp_supervisor/tests/test_remote_grasp6d_streaming.py
+index 5bb7edb0..ef749762 100644
+--- a/src/alicia_flexible_grasp_supervisor/tests/test_remote_grasp6d_streaming.py
++++ b/src/alicia_flexible_grasp_supervisor/tests/test_remote_grasp6d_streaming.py
+@@ -7889,7 +7889,9 @@ def test_phase_evidence_count_enters_current_recheck_and_moveit_top_n(
+         first_reachable_by_rank=False,
+         continue_checking=None,
+         continuation_stop_reason='',
++        cancellation_exceptions=(),
+     ):
++        assert cancellation_exceptions == (remote_node.StreamResultCancelled,)
+         del checker
+         bounded_calls.append(
+             (
+@@ -8033,7 +8035,9 @@ def test_direct_near_field_uses_current_request_and_bounded_comparison_without_m
+         first_reachable_by_rank=False,
+         continue_checking=None,
+         continuation_stop_reason='',
++        cancellation_exceptions=(),
+     ):
++        assert cancellation_exceptions == (remote_node.StreamResultCancelled,)
+         captured['checker'] = checker
+         captured.update(
+             {
+@@ -8393,7 +8397,8 @@ def test_direct_near_field_terminal_publishes_fresh_invalid_preview():
+     ),
+ )
+ @pytest.mark.parametrize('surface_case', ('absent', 'recorded', 'stale', 'unregistered',
+-                                         'wrong_target', 'service_error', 'unchecked'))
++                                         'wrong_target', 'service_error', 'unchecked',
++                                         'checker_exception', 'invalid_result', 'service_timeout'))
+ def test_direct_near_field_no_selection_has_exact_terminal_status(
+     monkeypatch,
+     terminated_early,
+@@ -8457,6 +8462,19 @@ def test_direct_near_field_no_selection_has_exact_terminal_status(
+     )
+ 
+     def no_selection(*_args, **_kwargs):
++        assert _kwargs['cancellation_exceptions'] == (remote_node.StreamResultCancelled,)
++        if surface_case in ('checker_exception', 'invalid_result', 'service_timeout'):
++            from test_grasp6d_pipeline import scored_candidate
++            def check(_candidate):
++                if surface_case == 'checker_exception':
++                    raise ValueError('compressed contact evidence wire payload is oversized')
++                if surface_case == 'invalid_result':
++                    return None
++                return MoveItResult(False, 0., 0., 'strict service deadline',
++                                    failure_code='MOVEIT_TIMEOUT')
++            actual = bounded_moveit_select([scored_candidate(0, 0.)], check)
++            return dataclasses.replace(actual, terminated_early=terminated_early,
++                                       termination_reason=termination_reason)
+         return types.SimpleNamespace(
+             selected=None,
+             checked=(() if surface_case == 'unchecked' else (
+@@ -8506,11 +8524,20 @@ def test_direct_near_field_no_selection_has_exact_terminal_status(
+         # An unchecked shortlist is not a completed reachability failure,
+         # even when a malformed selection omitted its early-stop flag.
+         expected_status = 'NEAR_FIELD_STABLE_RECHECK_INCOMPLETE'
++    elif surface_case in ('service_error', 'checker_exception', 'invalid_result',
++                          'service_timeout') and not terminated_early:
++        expected_status = 'NEAR_FIELD_MOVEIT_CHECK_INCOMPLETE'
+ 
+     result = node._accept_prediction(prepared)
+ 
+     assert result['status'] == expected_status
+     assert terminals[0][1] == expected_status
++    if expected_status == 'NEAR_FIELD_MOVEIT_CHECK_INCOMPLETE':
++        assert 'reachability is unproven' in terminals[0][2]
++        assert 'failed strict MoveIt reachability' not in terminals[0][2]
++        if surface_case == 'checker_exception':
++            assert 'builtins.ValueError' in terminals[0][2]
++            assert 'compressed contact evidence wire payload is oversized' in terminals[0][2]
+     if expected_status == 'NEAR_FIELD_SURFACE_VIEW_REQUIRED':
+         assert node._surface_view_recovery_token == node._multiview_lifecycle_token()
+         assert 'other reach-feasible jaw directions' in terminals[0][2]
+diff --git a/src/alicia_flexible_grasp_supervisor/tests/test_tactile_launch_sdk_path.py b/src/alicia_flexible_grasp_supervisor/tests/test_tactile_launch_sdk_path.py
+index 9b816986..cc89e493 100644
+--- a/src/alicia_flexible_grasp_supervisor/tests/test_tactile_launch_sdk_path.py
++++ b/src/alicia_flexible_grasp_supervisor/tests/test_tactile_launch_sdk_path.py
+@@ -25,3 +25,11 @@ def test_sensor_launch_supplies_workspace_relative_sdk_after_loading_yaml():
+     assert children.index(param) > children.index(config)
+     assert param.attrib['value'] == '$(dirname)/../../Electronic-Skin-ML'
+     assert 'catkin_ws' not in param.attrib['value']
++
++
++def test_calibration_launch_never_starts_arm_or_a_second_skin_reader():
++    launch = ET.parse(str(PACKAGE / 'launch/tactile_calibration.launch')).getroot()
++    nodes = [n.attrib.get('type') for n in launch.iter('node')]
++    includes = [n.attrib.get('file', '') for n in launch.iter('include')]
++    assert nodes == ['tactile_calibration_node.py']
++    assert all('bringup.launch' not in p and 'sensors.launch' not in p for p in includes)
+diff --git a/src/alicia_grasp_modes/scripts/mode_aware_grasp_runner.py b/src/alicia_grasp_modes/scripts/mode_aware_grasp_runner.py
+index 92b6e0dd..a9f572ab 100755
+--- a/src/alicia_grasp_modes/scripts/mode_aware_grasp_runner.py
++++ b/src/alicia_grasp_modes/scripts/mode_aware_grasp_runner.py
+@@ -5,6 +5,7 @@ from copy import deepcopy
+ import importlib.util
+ import json
+ import math
++import re
+ from pathlib import Path
+ import sys
+ import time
+@@ -35,6 +36,85 @@ def _load_original():
+ original = _load_original()
+ 
+ 
++def observation_wait_diagnostic(report):
++    """Summarize the immutable negative audit. The summary grants no authority."""
++    try:
++        observed = report['observe_return']
++        details = report['observation_failure_diagnostics']
++        search = details['observation_orientation_search']
++        source = details['source']
++        fk = details['joint_space_fk_search']['audit']
++        model = fk['model_sha256']
++        binding = {key: report[key] for key in ('request_id', 'generation', 'target_epoch', 'snapshot_stamp_ns')}
++        binding['target_track_id'] = observed['target_track_id']
++        if (report['plan_id'] or report['selected'] is not None or report['observation_motion_performed'] is not False
++                or report['outcome']['valid_plan'] is not False or report['outcome']['preview_valid'] is not False
++                or observed['phase'] != 'observation_prefix' or observed['target_epoch'] != binding['target_epoch']
++                or observed['origin_snapshot_stamp_ns'] != binding['snapshot_stamp_ns']
++                or not isinstance(binding['target_track_id'], str) or not binding['target_track_id']
++                or any(type(binding[key]) is not int or binding[key] <= 0
++                       for key in ('request_id', 'generation', 'target_epoch', 'snapshot_stamp_ns'))
++                or details['execution_authority'] is not False or source['binding_matches_current_request'] is not True
++                or source['expected_binding'] != binding or source['captured_binding'] != binding or fk['binding'] != binding
++                or not isinstance(model, str) or not re.fullmatch(r'[0-9a-f]{64}', model)):
++            return None
++        rows = search['variant_results']
++        total = search['configured_variant_count']
++        if (type(total) is not int or total <= 0 or not isinstance(rows, list) or not 0 < len(rows) <= total
++                or not all(isinstance(row, dict) for row in rows)):
++            return None
++        # Rows are in scheduler order; candidates are in generator order.
++        # Only uniquely associated entries may count as a whole-batch witness.
++        def view_key(view):
++            return tuple(view[k] for k in ('search_family', 'camera_roll_offset_deg',
++                'camera_tilt_offset_deg', 'camera_target_distance_m'))
++        candidates = details['observation_candidates']
++        view_positions = {}
++        if (isinstance(candidates, list) and len(candidates) == total
++                and all(type(c.get('candidate_index')) is int for c in candidates)
++                and {c['candidate_index'] for c in candidates} == set(range(total))):
++            for c in candidates:
++                if c['source_stamp_ns'] != binding['snapshot_stamp_ns'] or c['frame_id'] != 'base_link':
++                    continue
++                view = view_key(c)
++                view_positions[view] = None if view in view_positions else tuple(
++                    c['base_from_tool'][i][3] for i in range(3))
++        identified = set()
++        excluded = []
++        timeouts = 0
++        for row in rows:
++            if row.get('checked') is not True or row.get('reachable') is not False:
++                continue
++            if row.get('failure_code') in ('OBSERVATION_PLANNING_TIMEOUT', 'MOVEIT_TIMEOUT'):
++                timeouts += 1
++            if row.get('failure_code') != 'MOVEIT_UNREACHABLE':
++                continue
++            reason = row.get('reason', '')
++            match = re.fullmatch(
++                r'move_to_pose exception: OBSERVATION_MODEL_REACH_EXCLUDED: model_sha256=([0-9a-f]{64}) '
++                r'wrist_distance_m=([0-9]+\.[0-9]{9}) radius_m=([0-9]+\.[0-9]{9}) '
++                r'allowed_slack_m=([0-9]+\.[0-9]{9}); target xyz=\((-?[0-9]+\.[0-9]{3}), '
++                r'(-?[0-9]+\.[0-9]{3}), (-?[0-9]+\.[0-9]{3})\)(?: [^\r\n]+)?', reason)
++            if match and match[1] == model:
++                distance, radius, slack = map(float, match.groups()[1:4])
++                if all(map(math.isfinite, (distance, radius, slack))) and distance > radius + slack:
++                    excluded.append(reason)
++                    view = view_key(row)
++                    xyz = view_positions.get(view)
++                    if xyz and all(format(p, '.3f') == q for p, q in zip(xyz, match.groups()[4:])):
++                        identified.add(view)
++        return dict(binding, configured_views=total, checked_rows=sum(row.get('checked') is True for row in rows),
++                    model_reach_excluded=len(excluded), planning_timeouts=timeouts, model_sha256=model,
++                    sample_original_reason=excluded[-1] if excluded else '',
++                    producer_search_complete=search.get('search_complete') is True,
++                    whole_batch_identified=(len(identified) == len(rows) == total
++                        and search.get('search_complete') is True
++                        and search.get('pending_variant_count') == search.get('unchecked_variant_count') == 0
++                        and search.get('attempted_variant_count') == search.get('checked_variant_count') == total))
++    except (AttributeError, IndexError, KeyError, TypeError, ValueError, OverflowError):
++        return None
++
++
+ class ModeAwareGraspRunner(original.FreshPreviewRunner):
+     def __init__(self, expected_mode=None, expected_strategy=None, expected_selection=None):
+         super().__init__()
+@@ -47,6 +127,8 @@ class ModeAwareGraspRunner(original.FreshPreviewRunner):
+         self.execution_inflight = False
+         self.selection_changed = False
+         self.terminal_reason = ''
++        self.last_observation_wait = None
++        self.reported_full_observation_exclusion = False
+         self.preview_candidates = {}
+ 
+     def selection_current(self):
+@@ -139,6 +221,31 @@ class ModeAwareGraspRunner(original.FreshPreviewRunner):
+         error = selection_audit_error(report, self.selection, self.minimum_stamp_ns)
+         if error:
+             return error
++        if (self.selection['mode'] == 'unknown' and self.selection['strategy'] == 'observe_return'
++                and not report.get('plan_id')):
++            summary = observation_wait_diagnostic(report)
++            if summary is not None:
++                try:
++                    age = (rospy.Time.now().to_nsec() - summary['snapshot_stamp_ns']) / 1e9
++                    summary['fresh_at_receipt'] = 0. <= age <= self.plan_validity_sec
++                except rospy.ROSException:
++                    summary['fresh_at_receipt'] = False
++                announce = False
++                with self.condition:
++                    previous = self.last_observation_wait
++                    if (previous is None or (summary['snapshot_stamp_ns'] > previous['snapshot_stamp_ns']
++                            and summary['request_id'] > previous['request_id'])):
++                        self.last_observation_wait = summary
++                        if (summary['whole_batch_identified'] and summary['fresh_at_receipt']
++                                and not self.execution_inflight and not self.selection_changed
++                                and not self.reported_full_observation_exclusion):
++                            self.reported_full_observation_exclusion = True
++                            announce = True
++                if announce:
++                    print('OBSERVATION_SEARCH_PROGRESS 本批补视位姿超出运动学范围，等待原流程复核 '
++                          'request_id=%s model_sha256=%s excluded=%s/%s' % (
++                              summary['request_id'], summary['model_sha256'], summary['model_reach_excluded'],
++                              summary['configured_views']), flush=True)
+         if self.selection['strategy'] == 'direct':
+             return direct_audit_error(report)
+         if self.selection['strategy'] == 'observe_return':
+@@ -316,8 +423,16 @@ class ModeAwareGraspRunner(original.FreshPreviewRunner):
+             return 2
+         preview = self.wait_for_preview(300.)
+         if preview is None:
++            reason = self.terminal_reason
++            if not reason and not self.selection_changed:
++                reason = ('ROS_SHUTDOWN_DURING_PREVIEW_WAIT' if rospy.is_shutdown()
++                          else 'PREVIEW_WAIT_EXPIRED')
++                with self.condition:
++                    if self.last_observation_wait is not None:
++                        reason += ' last_verified_observation_search=' + json.dumps(
++                            self.last_observation_wait, sort_keys=True, separators=(',', ':'))
+             print('NO_FRESH_MODE_PREVIEW selection_changed=%s terminal=%s' % (
+-                self.selection_changed, self.terminal_reason), flush=True)
++                self.selection_changed, reason), flush=True)
+             self.stop_candidate_computation()
+             return 7 if self.selection_changed else 3
+         plan_id = preview.plan_id
+diff --git a/src/alicia_grasp_modes/scripts/unknown_tabletop_perception.py b/src/alicia_grasp_modes/scripts/unknown_tabletop_perception.py
+index ef70ec69..52384ddf 100755
+--- a/src/alicia_grasp_modes/scripts/unknown_tabletop_perception.py
++++ b/src/alicia_grasp_modes/scripts/unknown_tabletop_perception.py
+@@ -3455,6 +3455,8 @@ class UnknownTabletopPerception(SupplementMeasurementAdmissionMixin,
+                     measured_face = None
+                     valid = rectification_rgb_valid_mask(
+                         rospy.get_param_cached('/camera'), reference['image_shape'])
++                    if valid is None:
++                        valid = np.ones(reference['image_shape'], dtype=bool)
+                     if measured_source is not None:
+                         try:
+                             measured_face = freeze_measured_face(measured_source,
+diff --git a/src/alicia_grasp_modes/src/alicia_grasp_modes/observe_return_remote.py b/src/alicia_grasp_modes/src/alicia_grasp_modes/observe_return_remote.py
+index be04bece..3ca812cb 100644
+--- a/src/alicia_grasp_modes/src/alicia_grasp_modes/observe_return_remote.py
++++ b/src/alicia_grasp_modes/src/alicia_grasp_modes/observe_return_remote.py
+@@ -41,6 +41,30 @@ def _incomplete_stable_recheck(report):
+             or ledger['incomplete_count'] != 0)
+ 
+ 
++def _incomplete_moveit_check(report):
++    """Checker errors cannot become a completed-contact rejection proof."""
++    search = report.get('moveit_selection', {})
++    if not isinstance(search, dict):
++        return True
++    counts = search.get('check_accounting')
++    if 'check_accounting' not in search:
++        # Preserve old report compatibility, but never ignore an explicitly
++        # recorded checker error even when its old terminal said unreachable.
++        rejected = report.get('pipeline_funnel', {}).get('rejection_counts', {})
++        return any(rejected.get(code, 0) for code in (
++            'MOVEIT_CHECK_ERROR', 'MOVEIT_RESULT_INVALID', 'MOVEIT_TIMEOUT',
++            'OBSERVATION_REFERENCE_UNAVAILABLE', 'OBSERVATION_PLANNING_TIMEOUT',
++            'OBSERVATION_SEARCH_INCOMPLETE'))
++    names = ('attempted_count', 'completed_count', 'exception_count',
++             'invalid_result_count', 'incomplete_result_count', 'unchecked_count')
++    return (not isinstance(counts, dict)
++            or any(type(counts.get(name)) is not int or counts[name] < 0 for name in names)
++            or counts['attempted_count'] != search.get('checked_count')
++            or counts['completed_count'] != counts['attempted_count']
++            or any(counts[name] != 0 for name in names[2:])
++            or counts['attempted_count'] != search.get('shortlist_count'))
++
++
+ class ObserveReturnRemoteMixin:
+     def _reset_observe_return(self):
+         reset_measurement = getattr(self, '_reset_observation_measurement_remote', None)
+@@ -593,6 +617,7 @@ class ObserveReturnRemoteMixin:
+                 candidates, check, top_n=max(1,len(candidates)), exhaustive=True,
+                 max_joint_delta_rad=float(getattr(self,'candidate_max_joint_delta_rad',0.) or 0.),
+                 ranking_key=order, continue_checking=gate,
++                cancellation_exceptions=(self._observe_return_original.StreamResultCancelled,),
+                 continuation_stop_reason='NEAR_FIELD_DIRECT_TIMEOUT')
+             if selection.reachable:
+                 selection = replace(selection, selected=min(selection.reachable,
+@@ -822,6 +847,7 @@ class ObserveReturnRemoteMixin:
+             ticket = prepared.ticket
+             if (not isinstance(report, dict)
+                     or _incomplete_stable_recheck(report)
++                    or _incomplete_moveit_check(report)
+                     or report['request_id'] != ticket.request_id
+                     or report['generation'] != ticket.generation
+                     or report['target_epoch'] != ticket.target_epoch
+@@ -974,6 +1000,7 @@ class ObserveReturnRemoteMixin:
+                 return None
+             if (not isinstance(report, dict)
+                     or _incomplete_stable_recheck(report)
++                    or _incomplete_moveit_check(report)
+                     or report['grasp_mode_selection'] != self._mode_selection
+                     or report['request_id'] != ticket.request_id
+                     or report['generation'] != ticket.generation
+@@ -1119,6 +1146,7 @@ class ObserveReturnRemoteMixin:
+                     return None
+             if (not isinstance(report, dict)
+                     or _incomplete_stable_recheck(report)
++                    or _incomplete_moveit_check(report)
+                     or report['request_id'] != ticket.request_id
+                     or report['generation'] != ticket.generation
+                     or report['target_epoch'] != ticket.target_epoch
+diff --git a/src/real-arm/alicia_d_driver/CMakeLists.txt b/src/real-arm/alicia_d_driver/CMakeLists.txt
+index bde3a8a4..adf7a88d 100644
+--- a/src/real-arm/alicia_d_driver/CMakeLists.txt
++++ b/src/real-arm/alicia_d_driver/CMakeLists.txt
+@@ -25,9 +25,9 @@ find_package(catkin REQUIRED COMPONENTS
+ )
+ 
+ find_package(OpenSSL REQUIRED)
+-add_message_files(FILES PhysicalReferenceCommand.msg PhysicalReferenceState.msg)
++add_message_files(FILES PhysicalReferenceCommand.msg PhysicalReferenceState.msg CommittedSdkReference.msg)
+ add_service_files(FILES SetPhysicalReference.srv)
+-generate_messages(DEPENDENCIES std_msgs control_msgs trajectory_msgs)
++generate_messages(DEPENDENCIES std_msgs sensor_msgs control_msgs trajectory_msgs)
+ 
+ # REMOVED: The PkgConfig method for finding the system library LibSerial
+ # find_package(PkgConfig REQUIRED)
+diff --git a/src/real-arm/alicia_d_driver/include/alicia_d_driver/physical_reference_ros.hpp b/src/real-arm/alicia_d_driver/include/alicia_d_driver/physical_reference_ros.hpp
+index 6d629f09..0a4e3132 100644
+--- a/src/real-arm/alicia_d_driver/include/alicia_d_driver/physical_reference_ros.hpp
++++ b/src/real-arm/alicia_d_driver/include/alicia_d_driver/physical_reference_ros.hpp
+@@ -3,6 +3,7 @@
+ #include "alicia_d_driver/physical_reference_transport.hpp"
+ #include <alicia_d_driver/PhysicalReferenceCommand.h>
+ #include <alicia_d_driver/PhysicalReferenceState.h>
++#include <alicia_d_driver/CommittedSdkReference.h>
+ #include <alicia_d_driver/SetPhysicalReference.h>
+ #include <control_msgs/FollowJointTrajectoryActionGoal.h>
+ #include <control_msgs/FollowJointTrajectoryActionResult.h>
+@@ -12,6 +13,7 @@
+ #include <std_msgs/Bool.h>
+ #include <std_msgs/Header.h>
+ #include <std_msgs/String.h>
++#include <ros/ros.h>
+ #include <ros/serialization.h>
+ #include <openssl/sha.h>
+ #include <chrono>
+@@ -35,9 +37,12 @@ public:
+         const std::string base=driver ? "/alicia_d/physical_reference":"/bessica_d_hw_interface/physical_reference";
+         publisher_=nh.advertise<PhysicalReferenceState>(base+"_state",10,false);
+         service_=nh.advertiseService(base,&PhysicalReferenceRos::service,this);
+-        sdk_sub_=nh.subscribe("/alicia_d/sdk_command",40,&PhysicalReferenceRos::sdk,this);
++        if (driver_) {
++            commit_pub_=nh.advertise<CommittedSdkReference>("/alicia_d/committed_sdk_reference",40);
++        } else {
++            commit_sub_=nh.subscribe("/alicia_d/committed_sdk_reference",40,&PhysicalReferenceRos::receive_commit,this);
++        }
+         encoder_sub_=nh.subscribe("/alicia_d/accepted_joint_states",40,&PhysicalReferenceRos::encoder,this);
+-        reference_sub_=nh.subscribe("/alicia_d/control_reference",40,&PhysicalReferenceRos::reference,this);
+         epoch_sub_=nh.subscribe("/alicia_d/control_reference_epoch",5,&PhysicalReferenceRos::epoch,this);
+         status_sub_=nh.subscribe("/alicia_d/actuation_status",10,&PhysicalReferenceRos::status,this);
+         gui_sub_=nh.subscribe("/gui/joint_direct_mode",5,&PhysicalReferenceRos::manual,this);
+@@ -52,6 +57,29 @@ public:
+         return {ros::Time::now().toNSec(),std::chrono::duration<double>(
+             std::chrono::steady_clock::now().time_since_epoch()).count()};
+     }
++    static bool decode_commit(const CommittedSdkReference& commit, ReferenceVector& joints) {
++        const auto& sdk=commit.sdk;
++        const auto& reference=commit.reference;
++        ReferenceVector reference_joints{};
++        const auto& mode=reference.header.frame_id;
++        return !sdk.header.stamp.isZero() && sdk.header.stamp==reference.header.stamp
++            && sdk.header.frame_id=="sdk_transmitted"
++            && (mode=="sdk_manual" || mode=="sdk_tracking" || mode=="sdk_handoff_required"
++                || mode=="sdk_reference_unconfirmed")
++            && ordered(sdk.name,sdk.position,joints)
++            && ordered(reference.name,reference.position,reference_joints,true)
++            && joints==reference_joints;
++    }
++    // The serial writer still owns the mode lock. Install the successful write
++    // in its local history before any watchdog or query can see the new stamp.
++    void record_committed_write_locked(const sensor_msgs::JointState& sdk,
++                                       const sensor_msgs::JointState& reference) {
++        CommittedSdkReference commit;
++        commit.sdk=sdk;
++        commit.reference=reference;
++        accept_commit_locked(commit);
++        commit_pub_.publish(commit);
++    }
+     template<class T> static std::vector<uint8_t> bytes(const T& msg) {
+         std::vector<uint8_t> b(ros::serialization::serializationLength(msg));
+         ros::serialization::OStream stream(b.data(),b.size());ros::serialization::serialize(stream,msg);return b;
+@@ -119,14 +147,14 @@ private:
+     ReferenceObservedGoals observed_goals_;
+     std::deque<Sample> sdk_,encoder_;
+     std::string reference_mode_;uint64_t reference_stamp_=0;ReferenceWords reference_words_{};
+-    uint64_t epoch_=0,status_stamp_=0,actions_stamp_=0,legacy_barrier_ns_=0;
++    uint64_t epoch_=0,status_stamp_=0,actions_stamp_=0,legacy_barrier_ns_=0,last_commit_stamp_=0;
+     bool manual_=true,confirmed_=false,action_idle_=false;
+     double goal_stop_duration_=0.;uint32_t action_transport_sequence_=0;
+     control_msgs::JointTrajectoryControllerState controller_;
+     PhysicalReferenceState driver_state_;
+-    ros::Publisher publisher_;
++    ros::Publisher publisher_,commit_pub_;
+     ros::ServiceServer service_;
+-    ros::Subscriber sdk_sub_,encoder_sub_,reference_sub_,epoch_sub_,status_sub_,gui_sub_,controller_sub_,goals_sub_,results_sub_,actions_sub_,driver_state_sub_;
++    ros::Subscriber commit_sub_,encoder_sub_,epoch_sub_,status_sub_,gui_sub_,controller_sub_,goals_sub_,results_sub_,actions_sub_,driver_state_sub_;
+     ros::Timer timer_;
+     static bool became_fault(ReferencePhase before,ReferencePhase after) {
+         return before!=after && (after==ReferencePhase::FAULT || after==ReferencePhase::MANUAL);
+@@ -262,23 +290,35 @@ private:
+     template<class T> static std::string caller(const ros::MessageEvent<T const>& event) {
+         auto h=event.getConnectionHeaderPtr();if(!h)return {};auto i=h->find("callerid");return i==h->end()?std::string():i->second;
+     }
+-    void sample(const ros::MessageEvent<sensor_msgs::JointState const>& event,bool is_sdk) {
+-        auto msg=event.getMessage();if(!reference_driver_caller(caller(event)))return;
+-        ReferenceVector q{};if(msg->header.frame_id!=(is_sdk?"sdk_transmitted":"sdk_measured") || !ordered(msg->name,msg->position,q,!is_sdk))return;
+-        guard_([&]{std::lock_guard<std::mutex> lock(data_mutex_);auto& rows=is_sdk?sdk_:encoder_;
+-            if(!rows.empty()&&msg->header.stamp.toNSec()<=rows.back().stamp){core_.fault("REFERENCE_SOURCE_STAMP_REPLAY");return;}
+-            rows.push_back({msg->header.stamp.toNSec(),q});while(rows.size()>128)rows.pop_front();});
++    void accept_commit_locked(const CommittedSdkReference& commit) {
++        std::lock_guard<std::mutex> lock(data_mutex_);
++        ReferenceVector joints{};
++        const uint64_t stamp=commit.sdk.header.stamp.toNSec();
++        if (!decode_commit(commit,joints) || stamp<=last_commit_stamp_) {
++            sdk_.clear();
++            reference_stamp_=0;
++            reference_mode_.clear();
++            core_.fault(stamp<=last_commit_stamp_ ? "REFERENCE_SOURCE_STAMP_REPLAY"
++                                                 : "REFERENCE_SDK_COMMIT_INVALID");
++            return;
++        }
++        last_commit_stamp_=stamp;
++        sdk_.push_back({stamp,joints});
++        while (sdk_.size()>128) sdk_.pop_front();
++        reference_mode_=commit.reference.header.frame_id;
++        reference_stamp_=stamp;
++        reference_words_=PhysicalReferenceContract::words(joints);
+     }
+-    void sdk(const ros::MessageEvent<sensor_msgs::JointState const>& e){sample(e,true);}
+-    void encoder(const ros::MessageEvent<sensor_msgs::JointState const>& e){sample(e,false);}
+-    void reference(const ros::MessageEvent<sensor_msgs::JointState const>& event) {
+-        if(!reference_driver_caller(caller(event)))return;auto msg=event.getMessage();ReferenceVector q{};
+-        guard_([&]{std::lock_guard<std::mutex> l(data_mutex_);
+-            // Every later reference replaces the old manual claim; never filter by mode.
+-            reference_mode_=msg->header.frame_id;reference_stamp_=msg->header.stamp.toNSec();
+-            if(!ordered(msg->name,msg->position,q,true)){reference_mode_="invalid";return;}
+-            reference_words_=PhysicalReferenceContract::words(q);
+-        });
++    void receive_commit(const ros::MessageEvent<CommittedSdkReference const>& event) {
++        if (!reference_driver_caller(caller(event))) return;
++        guard_([&]{accept_commit_locked(*event.getMessage());});
++    }
++    void encoder(const ros::MessageEvent<sensor_msgs::JointState const>& event) {
++        auto msg=event.getMessage();if(!reference_driver_caller(caller(event)))return;
++        ReferenceVector q{};if(msg->header.frame_id!="sdk_measured" || !ordered(msg->name,msg->position,q,true))return;
++        guard_([&]{std::lock_guard<std::mutex> lock(data_mutex_);
++            if(!encoder_.empty()&&msg->header.stamp.toNSec()<=encoder_.back().stamp){core_.fault("REFERENCE_SOURCE_STAMP_REPLAY");return;}
++            encoder_.push_back({msg->header.stamp.toNSec(),q});while(encoder_.size()>128)encoder_.pop_front();});
+     }
+     void epoch(const std_msgs::Header::ConstPtr& e){guard_([&]{std::lock_guard<std::mutex> l(data_mutex_);epoch_=e->stamp.toNSec();});}
+     void status(const std_msgs::String::ConstPtr& e){guard_([&]{std::lock_guard<std::mutex> l(data_mutex_);confirmed_=e->data.compare(0,10,"CONFIRMED:")==0;status_stamp_=ros::Time::now().toNSec();});}
+diff --git a/src/real-arm/alicia_d_driver/src/alicia_d_driver_node.cpp b/src/real-arm/alicia_d_driver/src/alicia_d_driver_node.cpp
+index 4cbc1f43..95add116 100644
+--- a/src/real-arm/alicia_d_driver/src/alicia_d_driver_node.cpp
++++ b/src/real-arm/alicia_d_driver/src/alicia_d_driver_node.cpp
+@@ -2447,6 +2447,7 @@ void AliciaDDriverNode::send_command_timer_callback(const ros::TimerEvent& event
+         const double gripper_stroke_m = gripper_stroke_->load();
+         control_reference_msg.position.push_back(
+             static_cast<double>(gripper_hw_val) / 1000.0 * gripper_stroke_m);
++        physical_reference_->record_committed_write_locked(wire_msg,control_reference_msg);
+         control_reference_pub_.publish(control_reference_msg);
+         publish_actuation_status();
+     }
+diff --git a/src/real-arm/alicia_d_driver/test/physical_reference_transport_test.cpp b/src/real-arm/alicia_d_driver/test/physical_reference_transport_test.cpp
+index 1c5c7f15..925935a9 100644
+--- a/src/real-arm/alicia_d_driver/test/physical_reference_transport_test.cpp
++++ b/src/real-arm/alicia_d_driver/test/physical_reference_transport_test.cpp
+@@ -2,7 +2,38 @@
+ #include <fstream>
+ #include <regex>
+ #include "alicia_d_driver/physical_reference_transport.hpp"
++#include "alicia_d_driver/physical_reference_ros.hpp"
+ using namespace alicia_d_driver;
++TEST(PhysicalReferenceTransport, CommitRequiresOneWriteAndPreservesOwnership) {
++    CommittedSdkReference original;
++    original.sdk.header.stamp=ros::Time(10,37);
++    original.sdk.header.frame_id="sdk_transmitted";
++    original.sdk.name={"Joint1","Joint2","Joint3","Joint4","Joint5","Joint6"};
++    original.sdk.position={.1,.2,-.3,-.4,.5,.6};
++    original.reference=original.sdk;
++    original.reference.name.push_back("right_finger");
++    original.reference.position.push_back(.04);
++    ReferenceVector q{};
++    for (const auto mode : {"sdk_manual","sdk_tracking","sdk_handoff_required","sdk_reference_unconfirmed"}) {
++        original.reference.header.frame_id=mode;
++        EXPECT_TRUE(PhysicalReferenceRos::decode_commit(original,q));
++        EXPECT_DOUBLE_EQ(q[2],-.3);
++    }
++    for (int fault=0;fault<8;++fault) {
++        auto bad=original;
++        switch (fault) {
++            case 0: ++bad.reference.header.stamp.nsec; break;
++            case 1: bad.sdk.header.frame_id="sdk_measured"; break;
++            case 2: bad.reference.header.frame_id=""; break;
++            case 3: bad.reference.position[2]+=.01; break;
++            case 4: bad.reference.position.pop_back(); break;
++            case 5: bad.sdk.name[3]="Joint5"; break;
++            case 6: bad.reference.position.back()=NAN; break;
++            case 7: bad.sdk.header.stamp=bad.reference.header.stamp=ros::Time(0); break;
++        }
++        EXPECT_FALSE(PhysicalReferenceRos::decode_commit(bad,q)) << fault;
++    }
++}
+ namespace {
+ struct Fixture {
+     SetPhysicalReference::Request request;ReferenceVector bias{};

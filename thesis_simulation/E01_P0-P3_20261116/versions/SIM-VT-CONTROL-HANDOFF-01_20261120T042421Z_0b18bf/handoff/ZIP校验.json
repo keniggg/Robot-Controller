@@ -1,0 +1,11 @@
+{
+  "file": "Windows_手动交接_SIM-VT-CONTROL-HANDOFF-01_20261120T042421Z_0b18bf.zip",
+  "bytes": 11255974,
+  "sha256": "f280ca2d6978edccbbeae954dc835c80056753d354c4c83a31dd76df229bf6b6",
+  "verified_member_count_including_manifest": 232,
+  "verified_payload_files": 231,
+  "manifest_file": "文件清单.csv",
+  "manifest_sha256": "3cdef634ac461fc7e2243cf7b2437d8af3fa3ec73799905689340b9f20c5da0e",
+  "payload_bytes": 35132085,
+  "source_readback_verified": true
+}

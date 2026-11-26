@@ -1,0 +1,11 @@
+{
+  "status": "REGISTERED_BEFORE_DENSE_NEW_TRAJECTORIES_AFTER_SPATIAL_FREEZE",
+  "registered_utc": "2026-11-23T03:16:27.973632+00:00",
+  "max_common_reference_jerk_rad_s3": 2.730695130911178,
+  "limiting_parent_phase": "transition",
+  "limiting_parent_axis": 3,
+  "parent_path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-01_20261122T120214Z_b6197c/plans/path_SMALL_CORRECTION/segments.json",
+  "parent_sha256": "fa37c43e2f7904bb1801d65ec1bfe549caa3a67a78961c2ed57755ad3541b44c",
+  "source": "Parent full-path analytic peak max_over_segments_and_joints 60*abs(delta_q)/T^3. Research design bound on every axis; native hardware jerk cap not identified.",
+  "applied": "Each new spatial segment duration >= cube_root(max_axis 60*abs(delta_q)/registered_jerk). Re-evaluate initial duration estimates from spatial_legs. Parent complete prefix/suffix unchanged; C rescaling exact. No changes based on candidate scored outcomes."
+}

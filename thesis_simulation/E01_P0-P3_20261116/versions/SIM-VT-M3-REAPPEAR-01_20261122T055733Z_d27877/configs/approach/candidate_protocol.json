@@ -1,0 +1,83 @@
+{
+  "status": "FROZEN_BEFORE_NATIVE_PLANNING_AND_PERCEPTION",
+  "selection_order": [
+    "C01",
+    "C02"
+  ],
+  "candidates": [
+    {
+      "id": "C01",
+      "high_arm_rad": [
+        -1.8620560790613008,
+        -0.6602720404740067,
+        1.1780053005761593,
+        0.005171954620757767,
+        -1.1583184922458762,
+        1.0105026277656064
+      ],
+      "grasp_arm_rad": [
+        -1.8620476065466467,
+        -0.7155841313736523,
+        1.1558883356860161,
+        0.0048169549607490975,
+        -1.080892927512332,
+        1.011317480570731
+      ],
+      "origin": "Exact historically archived commanded grasp",
+      "reused_as_candidate_only": true
+    },
+    {
+      "id": "C02",
+      "high_arm_rad": [
+        -1.8620560790613008,
+        -0.6602720404740067,
+        1.1780053005761593,
+        0.005171954620757767,
+        -1.1583184922458762,
+        1.0105026277656064
+      ],
+      "grasp_arm_rad": [
+        -1.8620474809952696,
+        -0.7164562813570446,
+        1.1556669602244785,
+        0.004811333085861682,
+        -1.0797994532692357,
+        1.0113294330932916
+      ],
+      "origin": "Geometry-only correction of C01 z by current settled target height difference -0.368 mm",
+      "reused_as_candidate_only": true
+    }
+  ],
+  "selection_rule": "First geometry-qualified candidate with original native planning and exact discrete 2ms final checks",
+  "geometry_evidence": {
+    "path": "configs/approach/geometry_qualified_candidates.json",
+    "sha256": "b66caaca56d85231e590e56c4df5fa86868ea0d926bd3fbd02cca230a16f586a"
+  },
+  "source_sha256": "ebfd21f0bb9df641f6f8080820014ed422e071406f9585381ac15d101138290f",
+  "model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+  "historical_source": {
+    "path": "evidence/approach/e02b_p1_final_vision.json",
+    "sha256": "e99f98f1911c9c1436398086e52689ca6715ea95cfd7810bc13f6f8665da4cf7"
+  },
+  "historical_external_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/configs/p1_final_vision.json",
+  "historical_trial_id": "view_contact_01",
+  "initial_observe_s": 0.2,
+  "temporal_bridge_s": 0.5,
+  "terminal_hold_s": 0.67,
+  "steps_ceiling": 40000,
+  "steps_ceiling_basis": "Predeclared zero-step planning work envelope only; nominal 1.3 rad at 0.0375 rad/s before checked C2 interpolation and descent",
+  "discrete_limits": [
+    0.08,
+    0.08,
+    0.04,
+    0.04,
+    0.08,
+    0.04
+  ],
+  "solver_wall_s": 5.0,
+  "native_velocity_scaling": 0.15,
+  "native_acceleration_scaling": 0.2,
+  "no_camera_yolo_or_tracker_during_candidate_ranking": true,
+  "native_geometry_scope": "Measured camera and original base_link/observed_support fixed fixture; open fingers derived from exact observed source",
+  "protocol_kind": "experiment placement only; not motion permission without candidate native admission"
+}

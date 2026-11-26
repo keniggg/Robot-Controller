@@ -1,0 +1,78 @@
+--- source1562/live_telemetry.py
++++ research/live_telemetry.py
+@@ -51,6 +51,16 @@
+         self.cv2=cv2
+         self.epoch_ns=time.time_ns();self.remote_renderer=None;self.renderer=None
+         self.render_data=None
++        self.carton_scene_option=None
++        if context.get('research_carton_scene'):
++            if render_session:
++                raise ValueError('carton research capture requires local rendering')
++            mj=context['mj']
++            self.carton_scene_option=mj.MjvOption()
++            self.carton_scene_option.geomgroup[4]=1
++            self.carton_scene_option.geomgroup[5]=0
++            self.carton_scene_option.skingroup[3]=1
++            self.carton_scene_option.flags[mj.mjtVisFlag.mjVIS_SKIN]=True
+         if render_session:
+             from .render_channel import RemoteRenderer
+             self.remote_renderer=RemoteRenderer(context,output,render_session,self.epoch_ns)
+@@ -79,6 +89,11 @@
+         if not force and cycle==self.last_cycle and data.time+1e-12<self.next_time:
+             return self.latest
+         c=self.c;mj,np,model=c['mj'],c['np'],c['model']
++        if self.carton_scene_option is not None:
++            source_step=c.get('research_capture_physical_step')
++            if type(source_step) is not int or source_step<0:
++                raise ValueError('carton research exposure requires an actual worker step')
++            source_monotonic_ns=time.monotonic_ns()
+         before=np.empty(c['manifest']['state_size']);mj.mj_getState(model,data,before,c['spec'])
+         tick=time.perf_counter_ns()
+         if self.remote_renderer:
+@@ -86,9 +101,14 @@
+                 capture_monotonic_ns=capture_monotonic_ns)
+             self.renderer_name=self.remote_renderer.renderer_name
+         else:
+-            self.renderer.update_scene(data,camera='unknown_rgbd')
++            if self.carton_scene_option is None:
++                self.renderer.update_scene(data,camera='unknown_rgbd')
++            else:
++                self.renderer.update_scene(data,camera='unknown_rgbd',scene_option=self.carton_scene_option)
+             rgb=self.renderer.render().copy();self.renderer.enable_depth_rendering()
+             depth=self.renderer.render().copy();self.renderer.disable_depth_rendering()
++        if self.carton_scene_option is not None:
++            render_complete_monotonic_ns=time.monotonic_ns()
+         self.render_ns+=time.perf_counter_ns()-tick
+         after=np.empty_like(before);mj.mj_getState(model,data,after,c['spec'])
+         if not np.array_equal(before,after):raise RuntimeError('RENDERER_CHANGED_PHYSICS_STATE')
+@@ -144,6 +164,17 @@
+             depth_center_m=float(depth[244,326]) if valid[244,326] else None,
+             depth_valid_fraction=float(np.mean(valid)),renderer=self.renderer_name,
+             sensor_accepted_for_algorithm=False,scope='actual virtual-camera diagnostic; optical model unaccepted')
++        if self.carton_scene_option is not None:
++            optical_camera_id=model.camera('unknown_rgbd').id
++            optical_rotation=data.cam_xmat[optical_camera_id].reshape(3,3)@np.diag([1.,-1.,-1.])
++            ok_rgb,lossless_rgb=self.cv2.imencode('.png',rgb[:,:,::-1])
++            if not ok_rgb:raise RuntimeError('carton raw RGB encoding failed')
++            payload.update(physical_step=source_step,capture_monotonic_ns=source_monotonic_ns,
++                render_complete_monotonic_ns=render_complete_monotonic_ns,
++                wall_clock='time.monotonic_ns in native physics worker',
++                camera_intrinsics=dict(self.camera,depth_unit='m'),
++                camera_pose=dict(position_m=data.cam_xpos[optical_camera_id].tolist(),
++                    R_world_from_optical=optical_rotation.tolist(),optical_axes='x right y down z forward'))
+         self.encoding_ns+=time.perf_counter_ns()-tick
+         if self.check.get('nominal_sensor_accepted'):
+             payload.update(sensor_accepted_for_algorithm=True,
+@@ -162,6 +193,12 @@
+             self.depth_npy_duplicate_bytes_avoided+=retained['original_npy_bytes']
+         else:
+             np.save(prefix.with_suffix('.depth.npy'),depth,allow_pickle=False)
++        if self.carton_scene_option is not None:
++            rgb_path=prefix.with_suffix('.rgb.png')
++            with rgb_path.open('xb') as f:f.write(lossless_rgb.tobytes())
++            payload.update(rgb_lossless_path=rgb_path.relative_to(self.output).as_posix(),
++                depth_axial_m_path=prefix.with_suffix('.depth.npy').relative_to(self.output).as_posix(),
++                raw_saved_monotonic_ns=time.monotonic_ns())
+         with (self.directory/'frames.jsonl').open('a') as f:
+             import json
+             f.write(json.dumps({k:v for k,v in payload.items() if not k.endswith('_data_url')},allow_nan=False)+'\n')

@@ -1,0 +1,41 @@
+{
+  "trial_id": "G3",
+  "passed": true,
+  "checks": {
+    "offline_agrees": true,
+    "independent_physical_evaluator": true,
+    "all_observed_steps_from_same_run": true,
+    "scope_limits": true,
+    "reference_really_differs_from_uninterrupted_closure": true,
+    "first_frozen_r0_e04_stop": true,
+    "assumed_30ms_source_to_delivery": true
+  },
+  "details": {
+    "same_step_comparison_vs_g0": {
+      "integrated_step": 716,
+      "before": [
+        -1.9828302047587534,
+        -0.3902132484560647,
+        0.5923973012857365,
+        0.014882787224008995,
+        -0.8096691931095594,
+        -0.7133565878225044,
+        -0.01938726790017217,
+        0.01938726790017217
+      ],
+      "with_stop": [
+        -1.9828302047587534,
+        -0.3902132484560647,
+        0.5923973012857365,
+        0.014882787224008995,
+        -0.8096691931095594,
+        -0.7133565878225044,
+        -0.01940002463254821,
+        0.01940002463254821
+      ],
+      "distal_gap_difference_m": 2.5513464752081882e-05
+    }
+  },
+  "evaluation_sha256": "51ab8603df72c26ffdc50cbfe295cfa01d0c4d545f584d9704e56b0675b28ec4",
+  "offline_match_sha256": "3ef8af1c234930380e24255cceb2fd4f98491e095ebb8c86e712378fb847fcd6"
+}

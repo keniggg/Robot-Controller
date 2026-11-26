@@ -1,0 +1,812 @@
+--- prep/sealed/finish_preparation.py
++++ prep/partial_r1/finish_preparation.py
+@@ -23,6 +23,7 @@
+ 
+ 
+ def main():
++    raise RuntimeError('historical entrypoint disabled; use guarded post-relocation regression only')
+     assert os.path.ismount('/media/zhuyupei/SanStand'),'SanStand unavailable; no fallback'
+     start=time.monotonic()
+     full=json.loads((RUN/'workers/full_r5/result.json').read_text())
+--- prep/sealed/run_offline_suite.py
++++ prep/partial_r1/run_offline_suite.py
+@@ -1,107 +1,11 @@
+-"""Run the complete adapter-only suite with isolated external worker outputs."""
+-import argparse
+-import ast
+-import concurrent.futures
+-import datetime
+-import hashlib
+-import json
+-import os
++"""Post-relocation research suite entry, independent of cwd."""
++import runpy
++import sys
+ from pathlib import Path
+-import subprocess
+-import sys
+-import time
+-
+-HERE = Path(__file__).resolve().parent
+-CONTEXT = json.loads((HERE/'context.json').read_text())
+-RUN = Path(CONTEXT['run_dir'])
+-
+-
+-def resource_budget():
+-    memory = {k: int(v.split()[0]) for k, v in (line.split(':', 1)
+-        for line in Path('/proc/meminfo').read_text().splitlines()) if k in ('MemTotal', 'MemAvailable')}
+-    cpus = len(os.sched_getaffinity(0))
+-    quota, period = -1, 100000
+-    q, p = Path('/sys/fs/cgroup/cpu/cpu.cfs_quota_us'), Path('/sys/fs/cgroup/cpu/cpu.cfs_period_us')
+-    if q.is_file() and p.is_file(): quota, period = int(q.read_text()), int(p.read_text())
+-    if quota > 0: cpus = min(cpus, max(1, int(quota/period)))
+-    load = os.getloadavg()
+-    pressure = Path('/proc/pressure/io')
+-    io_pressure = pressure.read_text() if pressure.is_file() else None
+-    relevant = []
+-    for d in Path('/proc').iterdir():
+-        if not d.name.isdecimal(): continue
+-        try:
+-            argv = [x.decode('utf-8','replace') for x in (d/'cmdline').read_bytes().split(b'\0') if x]
+-            if any(Path(x).name in ('camera_node.py','alicia_d_driver_node','main_gui.py','roslaunch','rosmaster') for x in argv[:4]):
+-                relevant.append({'pid': int(d.name), 'argv': argv[:6]})
+-        except OSError: pass
+-    jobs = min(8, max(1, cpus-4))
+-    reason = 'Reserve four available CPUs for existing control/camera/UI; offline processes nice10, BLAS/OMP threads1.'
+-    if memory['MemAvailable'] < 3*1024**2 or load[0] > cpus*.85:
+-        jobs = min(jobs, 2); reason += ' Reduced due to measured memory/load pressure.'
+-    return dict(available_cpus=cpus, affinity_cpus=len(os.sched_getaffinity(0)),
+-        quota_us=quota, period_us=period, memory_kib=memory, load_average=load,
+-        io_pressure=io_pressure, passive_online_processes=relevant, selected_workers=jobs,
+-        reason=reason, sample_kind='preflight baseline, not task utilization or feedback-latency measurement')
+-
+-
+-def main():
+-    parser = argparse.ArgumentParser(); parser.add_argument('--name', default='full_r1')
+-    args = parser.parse_args()
+-    if not os.path.ismount('/media/zhuyupei/SanStand'): raise SystemExit('SanStand absent; no fallback')
+-    target = RUN/'workers'/args.name; target.mkdir()
+-    logs = target/'launch_logs'; logs.mkdir()
+-    budget = resource_budget()
+-    tests = sorted((HERE/'tests').glob('test_*.py'))
+-    expected = []
+-    for p in tests:
+-        tree = ast.parse(p.read_text())
+-        for cls in tree.body:
+-            if isinstance(cls, ast.ClassDef):
+-                expected += [p.stem+'.'+cls.name+'.'+n.name for n in cls.body
+-                             if isinstance(n, ast.FunctionDef) and n.name.startswith('test_')]
+-    before = {str(p.relative_to(HERE)): hashlib.sha256(p.read_bytes()).hexdigest() for p in HERE.rglob('*.py')}
+-    (target/'preflight.json').write_text(json.dumps(budget, ensure_ascii=False, indent=2)+'\n')
+-    (target/'expected_cases.json').write_text(json.dumps(expected, indent=2)+'\n')
+-    jobs = min(budget['selected_workers'], len(tests))
+-    start = time.monotonic(); rows = []
+-    def one(p):
+-        output = target/p.stem
+-        argv = ['nice','-n','10',sys.executable,'-I','-B',str(HERE/'worker_runner.py'),
+-                '--test',p.name,'--output',str(output)]
+-        env = dict(os.environ, OPENBLAS_NUM_THREADS='1', OMP_NUM_THREADS='1', PYTHONDONTWRITEBYTECODE='1')
+-        t0 = time.monotonic()
+-        with (logs/(p.stem+'.stdout.log')).open('xb') as out, (logs/(p.stem+'.stderr.log')).open('xb') as err:
+-            process = subprocess.run(argv, cwd=str(HERE), env=env, stdin=subprocess.DEVNULL, stdout=out, stderr=err)
+-        return dict(test_file=p.name, argv=argv, output=str(output), returncode=process.returncode,
+-                    wall_elapsed_sec=time.monotonic()-t0)
+-    with concurrent.futures.ThreadPoolExecutor(max_workers=jobs) as pool:
+-        futures = [pool.submit(one, p) for p in tests]
+-        for future in concurrent.futures.as_completed(futures): rows.append(future.result())
+-    actual = []; failures = []
+-    for r in rows:
+-        p = Path(r['output'])/'result.json'
+-        if p.is_file():
+-            data = json.loads(p.read_text()); actual.extend(data['case_ids'])
+-            if not data['passed'] or data['skipped'] or data['prohibited_modules_loaded']: failures.append(r['test_file'])
+-        else: failures.append(r['test_file'])
+-        if r['returncode'] != 0 and r['test_file'] not in failures: failures.append(r['test_file'])
+-    after = {str(p.relative_to(HERE)): hashlib.sha256(p.read_bytes()).hexdigest() for p in HERE.rglob('*.py')}
+-    result = dict(status='passed' if not failures and set(actual)==set(expected) and len(actual)==len(expected)==len(set(actual)) and before==after else 'failed',
+-        actual_workers=jobs, test_files=len(tests), expected_cases=len(expected), executed_cases=len(actual),
+-        missing_cases=sorted(set(expected)-set(actual)), unexpected_cases=sorted(set(actual)-set(expected)),
+-        duplicate_case_count=len(actual)-len(set(actual)), failed_test_files=failures,
+-        code_sha256=before, source_code_unchanged_during_run=before==after,
+-        worker_runs=sorted(rows,key=lambda r:r['test_file']), measured_wall_sec=time.monotonic()-start,
+-        complete_adapter_suite=True, complete_repository_suite=False, hardware_validation=False,
+-        network_calls=0, Stage2_calls=0, grasp_evaluator_calls=0,
+-        finished_utc=datetime.datetime.now(datetime.timezone.utc).isoformat())
+-    (target/'result.json').write_text(json.dumps(result, ensure_ascii=False, indent=2)+'\n')
+-    with (RUN/'logs/commands.jsonl').open('a',encoding='utf-8') as f:
+-        f.write(json.dumps({'argv':[sys.executable,'-I','-B',str(Path(__file__).resolve()),'--name',args.name],
+-            'cwd':os.getcwd(),'result':str(target/'result.json'),'worker_commands':rows}, ensure_ascii=False)+'\n')
+-    print(json.dumps({k:result[k] for k in ('status','actual_workers','test_files','expected_cases','executed_cases','missing_cases','duplicate_case_count','failed_test_files','measured_wall_sec')},ensure_ascii=False))
+-    return 0 if result['status']=='passed' else 1
+-
+-
+-if __name__=='__main__': raise SystemExit(main())
++HERE=Path(__file__).resolve().parent
++sys.path.insert(0,str(HERE))
++from research_paths import layout
++code,followup,run,cfg=layout()
++sys.argv=[str(followup/'tools/run_regression.py'),'--variant',cfg['version']]+sys.argv[1:]
++sys.path.insert(0,str(followup/'tools'))
++runpy.run_path(str(followup/'tools/run_regression.py'),run_name='__main__')
+--- prep/sealed/frozen_helpers.py
++++ prep/partial_r1/frozen_helpers.py
+@@ -1,24 +1,15 @@
+-"""Reuse frozen collector utilities; never instantiate their ROS collectors."""
+-import hashlib
++"""Load exact mapped frozen sources, verify retained SHA, never guess by basename."""
+ import importlib.util
+-import json
+-from pathlib import Path
++from research_paths import frozen_source,load_context
++CONTEXT=load_context()
+ 
+-HERE = Path(__file__).resolve().parent
+-CONTEXT = json.loads((HERE / 'context.json').read_text())
+-
+-
+-def load(name, filename):
+-    p = HERE / 'vendor' / filename
+-    row = next(r for r in CONTEXT['source_provenance'] if r['copied_path'] == str(p))
+-    if hashlib.sha256(p.read_bytes()).hexdigest() != row['sha256']:
+-        raise RuntimeError('frozen collector source hash differs: ' + filename)
+-    spec = importlib.util.spec_from_file_location(name, str(p))
+-    module = importlib.util.module_from_spec(spec)
++def load(name,identity):
++    path=frozen_source(identity)
++    spec=importlib.util.spec_from_file_location(name,str(path))
++    module=importlib.util.module_from_spec(spec)
+     spec.loader.exec_module(module)
+     return module
+ 
+-
+-legacy = load('recorder_frozen_legacy_helpers', 'legacy_capture.py')
+-upstream = load('recorder_frozen_upstream_helpers', 'upstream_depth.py')
+-geometry = load('recorder_frozen_bitmap_helpers', 'geometry_helpers.py')
++legacy=load('recorder_frozen_legacy_helpers','collector_legacy')
++upstream=load('recorder_frozen_upstream_helpers','upstream_depth')
++geometry=load('recorder_frozen_bitmap_helpers','geometry_bitmap')
+--- prep/sealed/live_once.py
++++ prep/partial_r1/live_once.py
+@@ -42,6 +42,7 @@
+         budget = confirmed_budget(args.plan)
+         if not args.allow_existing_ros_subscription:
+             raise ValueError('future ROS subscription requires explicit authorization; offline task does not grant it')
++        raise ValueError('real ROS entry disabled in isolated offline copy; no subscription or ticket authorization')
+         if args.output is None or args.log_root is None or not 0 < args.timeout_sec <= 600:
+             raise ValueError('new output path, mounted SanStand log-root and finite timeout required')
+         mount = Path('/media/zhuyupei/SanStand')
+--- prep/sealed/worker_runner.py
++++ prep/partial_r1/worker_runner.py
+@@ -1,56 +1,63 @@
+-"""One isolated test file per worker, with a persisted exact unittest case list."""
++"""Guarded post-relocation unittest worker; output and caches stay local."""
+ import argparse
+ import datetime
++import hashlib
+ import json
+ import os
+ from pathlib import Path
+ import resource
+ import sys
++import tempfile
+ import time
+ import unittest
+ 
+-HERE = Path(__file__).resolve().parent
+-sys.path[:0] = [str(HERE), str(HERE/'tests')]
+-sys.dont_write_bytecode = True
++HERE=Path(__file__).resolve().parent
++sys.path[:0]=[str(HERE),str(HERE/'tests')]
++sys.dont_write_bytecode=True
+ 
+ 
+ def main():
+-    parser = argparse.ArgumentParser()
+-    parser.add_argument('--test', required=True)
+-    parser.add_argument('--output', type=Path, required=True)
+-    args = parser.parse_args()
+-    root = args.output.resolve()
+-    if not os.path.ismount('/media/zhuyupei/SanStand'):
+-        raise SystemExit('SanStand unavailable, no fallback')
+-    root.mkdir(exist_ok=False)
+-    os.environ.update(RGBD_WORKER_ROOT=str(root), TMPDIR=str(root), OPENBLAS_NUM_THREADS='1', OMP_NUM_THREADS='1')
+-    from offline_guard import install
+-    blocked = install(root)
+-    before = time.monotonic(); cpu = time.process_time()
+-    loader = unittest.TestLoader()
+-    suite = loader.discover(str(HERE/'tests'), pattern=args.test, top_level_dir=str(HERE/'tests'))
+-    ids = []
++    p=argparse.ArgumentParser();p.add_argument('--test',required=True);p.add_argument('--output',required=True)
++    args=p.parse_args()
++    from research_paths import checked_output,layout
++    root=checked_output(args.output)
++    if Path(args.test).name!=args.test or not args.test.startswith('test_') or not args.test.endswith('.py'):
++        raise ValueError('single explicit test filename required')
++    from offline_guard import install,audit_state
++    blocked=install(root)
++    root.mkdir()
++    for name in ('tmp','cache','mplconfig','home_cache'):(root/name).mkdir()
++    os.environ.update(RGBD_WORKER_ROOT=str(root),TMPDIR=str(root/'tmp'),TMP=str(root/'tmp'),TEMP=str(root/'tmp'),
++        XDG_CACHE_HOME=str(root/'cache'),MPLCONFIGDIR=str(root/'mplconfig'),NUMBA_CACHE_DIR=str(root/'cache/numba'),
++        PYTHONPYCACHEPREFIX=str(root/'cache/pycache'),PYTHONDONTWRITEBYTECODE='1',OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1',DISPLAY='')
++    tempfile.tempdir=str(root/'tmp')
++    started=time.monotonic();cpu=time.process_time()
++    suite=unittest.TestLoader().discover(str(HERE/'tests'),pattern=args.test,top_level_dir=str(HERE/'tests'))
++    ids=[]
+     def collect(item):
+-        if isinstance(item, unittest.TestSuite):
+-            for sub in item: collect(sub)
+-        else: ids.append(item.id())
++        if isinstance(item,unittest.TestSuite):
++            for x in item:collect(x)
++        else:ids.append(item.id())
+     collect(suite)
+-    with (root/'unittest.log').open('x', encoding='utf-8') as log:
+-        result = unittest.TextTestRunner(stream=log, verbosity=2).run(suite)
+-    status = dict(test_file=args.test, case_ids=ids, tests_run=result.testsRun,
+-        failures=[(t.id(), s) for t, s in result.failures], errors=[(t.id(), s) for t, s in result.errors],
+-        skipped=[(t.id(), s) for t, s in result.skipped], passed=result.wasSuccessful(),
+-        process_cpu_sec=time.process_time()-cpu, wall_elapsed_sec=time.monotonic()-before,
++    with (root/'unittest.log').open('x',encoding='utf-8') as f:result=unittest.TextTestRunner(stream=f,verbosity=2).run(suite)
++    modules={name:str(Path(module.__file__).resolve()) for name,module in list(sys.modules.items())
++        if getattr(module,'__file__',None) and (name in ('research_paths','frozen_helpers','frames','recorder','passive_runtime','offline_guard')
++        or name.startswith('alicia_flexible_grasp.vision.'))}
++    forbidden=[n for n in sys.modules if n.split('.')[0] in ('rospy','roslaunch','pyrealsense2','torch','tensorflow','onnxruntime')]
++    status=dict(test_file=args.test,case_ids=ids,tests_run=result.testsRun,passed=result.wasSuccessful() and not forbidden,
++        failures=[(t.id(),s) for t,s in result.failures],errors=[(t.id(),s) for t,s in result.errors],skipped=[(t.id(),s) for t,s in result.skipped],
++        cwd=os.getcwd(),code_root=str(HERE),output_root=str(root),module_origins=modules,
++        process_cpu_sec=time.process_time()-cpu,wall_elapsed_sec=time.monotonic()-started,
+         maximum_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
+-        process_status_memory={k: v.strip() for k, v in (line.split(':', 1) for line in Path('/proc/self/status').read_text().splitlines() if ':' in line)
+-                               if k in ('VmHWM', 'VmRSS')},
+-        guard_blocked_actions=blocked, prohibited_modules_loaded=[n for n in sys.modules if n.split('.')[0] in ('rospy','roslaunch','pyrealsense2','torch','tensorflow')],
+-        physical_accuracy_verified=False, actual_capture_performed=False, complete_repo_regression=False,
++        guard_blocked_actions=blocked,prohibited_modules_loaded=forbidden,
++        bytecode_disabled=sys.dont_write_bytecode,cache_environment={k:os.environ[k] for k in ('TMPDIR','XDG_CACHE_HOME','MPLCONFIGDIR','NUMBA_CACHE_DIR','PYTHONPYCACHEPREFIX')},
++        code_sha256={str(x.relative_to(HERE)):hashlib.sha256(x.read_bytes()).hexdigest() for x in HERE.rglob('*.py')},
++        source_kind='synthetic_fixture_or_legacy_saved_offline',actual_capture_performed=False,physical_accuracy_verified=False,
+         finished_utc=datetime.datetime.now(datetime.timezone.utc).isoformat())
+-    (root/'result.json').write_text(json.dumps(status, ensure_ascii=False, indent=2)+'\n')
+-    print(json.dumps({k: status[k] for k in ('test_file','tests_run','passed','wall_elapsed_sec','process_cpu_sec')},ensure_ascii=False))
+-    return 0 if result.wasSuccessful() and result.testsRun > 0 and not status['prohibited_modules_loaded'] else 1
++    (root/'result.json').write_text(json.dumps(status,ensure_ascii=False,indent=2)+'\n')
++    (root/'actual_python_io.json').write_text(json.dumps(audit_state(),ensure_ascii=False,indent=2)+'\n')
++    print(json.dumps({k:status[k] for k in ('test_file','tests_run','passed','wall_elapsed_sec')},ensure_ascii=False))
++    return 0 if status['passed'] and status['tests_run']>0 else 1
+ 
+ 
+-if __name__ == '__main__':
+-    raise SystemExit(main())
++if __name__=='__main__':raise SystemExit(main())
+--- prep/sealed/offline_guard.py
++++ prep/partial_r1/offline_guard.py
+@@ -1,51 +1,77 @@
+-"""Process-local offline test guard: forbid hardware imports/network/old writes."""
++"""Audit all Python file I/O; prohibit external actions and confine writes."""
++import os
+ from pathlib import Path
+-import os
+ import stat
+ import sys
++import threading
++
++_ACTIVE=False
++_STATE=None
+ 
+ 
+-def install(output_root):
+-    root = Path(output_root).resolve()
+-    blocked = []
+-    forbidden = ('rospy', 'roslaunch', 'rosgraph', 'tf2_ros', 'pyrealsense2', 'torch', 'tensorflow', 'onnxruntime')
+-    def write_path(path, dir_fd=None):
+-        if isinstance(path, int):
+-            return  # Already opened stdout/stderr/file descriptors.
+-        p = Path(os.fsdecode(path))
+-        if not p.is_absolute() and isinstance(dir_fd, int) and dir_fd >= 0:
+-            p = Path(os.readlink('/proc/self/fd/' + str(dir_fd))) / p
+-        p = p.absolute()
+-        if p == Path('/dev/null') and stat.S_ISCHR(p.stat().st_mode):
+-            return  # Process-local output sink; never an experiment-data fallback.
+-        try:
+-            p.resolve().relative_to(root)
+-        except ValueError:
+-            blocked.append('write_outside_worker_root:' + str(p))
+-            raise PermissionError('offline worker may write only under its isolated external root: ' + str(p))
+-    def audit(event, args):
+-        if event == 'import' and any(args[0] == n or args[0].startswith(n + '.') for n in forbidden):
+-            blocked.append('forbidden_import:' + args[0])
+-            raise RuntimeError('offline guard refused hardware/model import: ' + args[0])
+-        if event in ('socket.__new__', 'socket.connect', 'socket.bind', 'subprocess.Popen', 'os.system', 'os.exec'):
+-            detail = (':' + repr(args[1])) if event == 'subprocess.Popen' else ''
+-            blocked.append(event + detail)
+-            # OS-style denial lets Python 3.8 platform/uuid treat its optional
+-            # local `uname -p` probe as unavailable. No process is created.
+-            raise PermissionError('offline guard refused external action: ' + event)
+-        if event == 'open':
+-            path, mode, flags = args
+-            if (isinstance(mode, str) and any(c in mode for c in 'wax+')) or flags & (os.O_WRONLY | os.O_RDWR | os.O_CREAT | os.O_TRUNC | os.O_APPEND):
+-                write_path(path)
+-        elif event == 'os.mkdir':
+-            write_path(args[0], args[2] if len(args) > 2 else None)
+-        elif event in ('os.remove', 'os.rmdir'):
+-            write_path(args[0], args[1] if len(args) > 1 else None)
+-        elif event in ('os.chmod', 'os.utime'):
+-            write_path(args[0], args[2] if len(args) > 2 else None)
+-        elif event in ('os.rename', 'os.link', 'os.symlink'):
+-            write_path(args[0], args[2] if len(args) > 2 else None)
+-            write_path(args[1], args[3] if len(args) > 3 else None)
+-    sys.dont_write_bytecode = True
++def is_active():return _ACTIVE
++def audit_state():return _STATE
++
++
++def install(output_root,allowed_child_scripts=()):
++    global _ACTIVE,_STATE
++    if _ACTIVE:raise RuntimeError('one immutable guard per process')
++    root=Path(output_root).resolve()
++    allowed={str(Path(p).resolve()) for p in allowed_child_scripts}
++    state=dict(write_root=str(root),reads={},writes={},mutations={},blocked=[],allowed_children=[],
++        external_access_allowed=False,all_new_persistent_writes_restricted=True)
++    lock=threading.RLock()
++    forbidden=('rospy','roslaunch','rosgraph','tf2_ros','pyrealsense2','torch','tensorflow','onnxruntime')
++    def resolved(value,dir_fd=None):
++        if isinstance(value,int):
++            try:return os.readlink('/proc/self/fd/'+str(value))
++            except OSError:return 'fd:'+str(value)
++        p=Path(os.fsdecode(value))
++        if not p.is_absolute() and isinstance(dir_fd,int) and dir_fd>=0:
++            p=Path(os.readlink('/proc/self/fd/'+str(dir_fd)))/p
++        return str(p.absolute().resolve())
++    def count(kind,path):
++        with lock:state[kind][path]=state[kind].get(path,0)+1
++    def block(reason):
++        with lock:state['blocked'].append(reason)
++        raise PermissionError('offline guard refused: '+reason)
++    def check_write(value,dir_fd=None):
++        path=resolved(value,dir_fd)
++        if path=='/dev/null':return path  # No persistent file creation; explicit stdio sink.
++        try:Path(path).relative_to(root)
++        except ValueError:block('write_outside_worker_root:'+path)
++        return path
++    def audit(event,args):
++        if event=='import' and any(args[0]==n or args[0].startswith(n+'.') for n in forbidden):
++            block('forbidden_import:'+args[0])
++        if event in ('socket.__new__','socket.connect','socket.bind','os.system','os.exec','os.posix_spawn','pty.spawn'):
++            block(event)
++        if event=='subprocess.Popen':
++            argv=list(args[1]);cwd=Path(args[2] or os.getcwd()).resolve()
++            try:
++                split=argv.index('--');tail=argv[split+1:]
++                valid=(str(args[0])=='/usr/bin/strace' and tail[:3]==[sys.executable,'-I','-B'] and len(tail)==8
++                    and str(Path(tail[3]).resolve()) in allowed and tail[4]=='--test' and tail[6]=='--output')
++                cwd.relative_to(root)
++                check_write(tail[7])
++            except (ValueError,IndexError,TypeError):valid=False
++            if not valid:block('subprocess.Popen:'+repr(argv))
++            with lock:state['allowed_children'].append(dict(argv=argv,cwd=str(cwd)))
++        elif event=='open':
++            value,mode,flags=args
++            writing=(isinstance(mode,str) and any(c in mode for c in 'wax+')) or bool(flags & (os.O_WRONLY|os.O_RDWR|os.O_CREAT|os.O_TRUNC|os.O_APPEND))
++            if writing:count('writes',check_write(value))
++            else:count('reads',resolved(value))
++        elif event=='os.mkdir':count('mutations',check_write(args[0],args[2] if len(args)>2 else None))
++        elif event in ('os.remove','os.rmdir'):
++            count('mutations',check_write(args[0],args[1] if len(args)>1 else None))
++        elif event in ('os.rename','os.link'):
++            count('mutations',check_write(args[0],args[2] if len(args)>2 else None))
++            count('mutations',check_write(args[1],args[3] if len(args)>3 else None))
++        elif event=='os.symlink':count('mutations',check_write(args[1],args[2] if len(args)>2 else None))
++        elif event in ('os.chmod','os.utime','os.truncate'):
++            count('mutations',check_write(args[0],args[2] if len(args)>2 and isinstance(args[2],int) else None))
++    sys.dont_write_bytecode=True
+     sys.addaudithook(audit)
+-    return blocked
++    _ACTIVE=True;_STATE=state
++    return state['blocked']
+--- prep/sealed/check_contract_fixture.py
++++ prep/partial_r1/check_contract_fixture.py
+@@ -14,6 +14,7 @@
+ 
+ 
+ def main():
++    raise RuntimeError('historical entrypoint disabled; use guarded post-relocation regression only')
+     parser=argparse.ArgumentParser();parser.add_argument('--name',default='synthetic_contract_r1');args=parser.parse_args()
+     if not os.path.ismount('/media/zhuyupei/SanStand'):raise SystemExit('SanStand missing; no fallback')
+     output=RUN/'results'/args.name;output.mkdir()
+--- prep/sealed/check_existing_samples.py
++++ prep/partial_r1/check_existing_samples.py
+@@ -21,6 +21,7 @@
+ 
+ 
+ def main():
++    raise RuntimeError('historical entrypoint disabled; use guarded post-relocation regression only')
+     parser = argparse.ArgumentParser(); parser.add_argument('--name', default='existing_r1')
+     args = parser.parse_args()
+     if not os.path.ismount('/media/zhuyupei/SanStand'): raise SystemExit('SanStand unavailable; no fallback')
+--- prep/sealed/recorder.py
++++ prep/partial_r1/recorder.py
+@@ -9,9 +9,9 @@
+ from frames import ContractError, PLANES, SOURCE_KINDS, digest, prepare, unknown
+ from frozen_helpers import legacy, upstream
+ 
+-SANSTAND = Path('/media/zhuyupei/SanStand')
+-OFFLINE_ROOT = SANSTAND / '实验记录/Robot-Controller/maintenance'
+-LIVE_ROOT = Path('/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions')
++from research_paths import checked_output,run_root
++OFFLINE_ROOT = run_root()
++LIVE_ROOT = None  # Real device recording is unavailable in this offline copy.
+ 
+ 
+ def beneath(path, parent):
+@@ -31,12 +31,12 @@
+                  confirmed_budget=None, start_worker=True, before_frame_write=None):
+         if source_kind not in SOURCE_KINDS or type(capacity) is not int or not 1 <= capacity <= 16:
+             raise ContractError('source kind or bounded queue capacity invalid')
+-        self.root = Path(output).absolute()
+-        allowed = LIVE_ROOT if source_kind == 'live_observer' else OFFLINE_ROOT
++        if source_kind == 'live_observer':
++            raise ContractError('real device recording is disabled in the isolated offline copy')
++        self.root = checked_output(output)
++        allowed = OFFLINE_ROOT
+         if not beneath(self.root, allowed) or any(p.is_symlink() for p in [self.root] + list(self.root.parents)):
+             raise ContractError('output must be a new directory under the explicit storage root, without symlinks')
+-        if source_kind != 'live_observer' and not os.path.ismount(SANSTAND):
+-            raise RecordingError('SanStand unavailable; no system disk fallback')
+         if not self.root.parent.is_dir():
+             raise ContractError('explicit output parent must already exist')
+         self.root.mkdir()  # Exclusive. Never reuse/overwrite a prior session.
+@@ -80,7 +80,7 @@
+             self.worker_started = True
+ 
+     def guard(self):
+-        if (self.kind != 'live_observer' and not os.path.ismount(SANSTAND)) or self.root.stat().st_dev != self.device:
++        if checked_output(self.root) != self.root or self.root.stat().st_dev != self.device:
+             raise RecordingError('output filesystem unavailable or changed; no fallback')
+ 
+     def event(self, kind, **values):
+--- passive/sealed/finish_delivery.py
++++ passive/partial_r1/finish_delivery.py
+@@ -60,6 +60,7 @@
+ 
+ 
+ def main():
++    raise RuntimeError('historical entrypoint disabled; use guarded post-relocation regression only')
+     if not os.path.ismount('/media/zhuyupei/SanStand'):raise RuntimeError('SanStand absent; no fallback')
+     if (RUN/'SEALED.json').exists() or (HERE/'SOURCE_SHA256SUMS').exists():raise RuntimeError('already sealed; never overwrite')
+     full=json.loads((RUN/'workers/full_r4/result.json').read_text())
+--- passive/sealed/frozen_helpers.py
++++ passive/partial_r1/frozen_helpers.py
+@@ -1,24 +1,15 @@
+-"""Reuse frozen collector utilities; never instantiate their ROS collectors."""
+-import hashlib
++"""Load exact mapped frozen sources, verify retained SHA, never guess by basename."""
+ import importlib.util
+-import json
+-from pathlib import Path
++from research_paths import frozen_source,load_context
++CONTEXT=load_context()
+ 
+-HERE = Path(__file__).resolve().parent
+-CONTEXT = json.loads((HERE / 'context.json').read_text())
+-
+-
+-def load(name, filename):
+-    p = HERE / 'vendor' / filename
+-    row = next(r for r in CONTEXT['source_provenance'] if r['copied_path'] == str(p))
+-    if hashlib.sha256(p.read_bytes()).hexdigest() != row['sha256']:
+-        raise RuntimeError('frozen collector source hash differs: ' + filename)
+-    spec = importlib.util.spec_from_file_location(name, str(p))
+-    module = importlib.util.module_from_spec(spec)
++def load(name,identity):
++    path=frozen_source(identity)
++    spec=importlib.util.spec_from_file_location(name,str(path))
++    module=importlib.util.module_from_spec(spec)
+     spec.loader.exec_module(module)
+     return module
+ 
+-
+-legacy = load('recorder_frozen_legacy_helpers', 'legacy_capture.py')
+-upstream = load('recorder_frozen_upstream_helpers', 'upstream_depth.py')
+-geometry = load('recorder_frozen_bitmap_helpers', 'geometry_helpers.py')
++legacy=load('recorder_frozen_legacy_helpers','collector_legacy')
++upstream=load('recorder_frozen_upstream_helpers','upstream_depth')
++geometry=load('recorder_frozen_bitmap_helpers','geometry_bitmap')
+--- passive/sealed/live_once.py
++++ passive/partial_r1/live_once.py
+@@ -42,6 +42,7 @@
+         budget = confirmed_budget(args.plan)
+         if not args.allow_existing_ros_subscription:
+             raise ValueError('future ROS subscription requires explicit authorization; offline task does not grant it')
++        raise ValueError('real ROS entry disabled in isolated offline copy; no subscription or ticket authorization')
+         if args.output is None or args.log_root is None or not 0 < args.timeout_sec <= 600:
+             raise ValueError('new output path, mounted SanStand log-root and finite timeout required')
+         mount = Path('/media/zhuyupei/SanStand')
+--- passive/sealed/worker_runner.py
++++ passive/partial_r1/worker_runner.py
+@@ -1,56 +1,63 @@
+-"""One isolated test file per worker, with a persisted exact unittest case list."""
++"""Guarded post-relocation unittest worker; output and caches stay local."""
+ import argparse
+ import datetime
++import hashlib
+ import json
+ import os
+ from pathlib import Path
+ import resource
+ import sys
++import tempfile
+ import time
+ import unittest
+ 
+-HERE = Path(__file__).resolve().parent
+-sys.path[:0] = [str(HERE), str(HERE/'tests')]
+-sys.dont_write_bytecode = True
++HERE=Path(__file__).resolve().parent
++sys.path[:0]=[str(HERE),str(HERE/'tests')]
++sys.dont_write_bytecode=True
+ 
+ 
+ def main():
+-    parser = argparse.ArgumentParser()
+-    parser.add_argument('--test', required=True)
+-    parser.add_argument('--output', type=Path, required=True)
+-    args = parser.parse_args()
+-    root = args.output.resolve()
+-    if not os.path.ismount('/media/zhuyupei/SanStand'):
+-        raise SystemExit('SanStand unavailable, no fallback')
+-    root.mkdir(exist_ok=False)
+-    os.environ.update(RGBD_WORKER_ROOT=str(root), TMPDIR=str(root), OPENBLAS_NUM_THREADS='1', OMP_NUM_THREADS='1')
+-    from offline_guard import install
+-    blocked = install(root)
+-    before = time.monotonic(); cpu = time.process_time()
+-    loader = unittest.TestLoader()
+-    suite = loader.discover(str(HERE/'tests'), pattern=args.test, top_level_dir=str(HERE/'tests'))
+-    ids = []
++    p=argparse.ArgumentParser();p.add_argument('--test',required=True);p.add_argument('--output',required=True)
++    args=p.parse_args()
++    from research_paths import checked_output,layout
++    root=checked_output(args.output)
++    if Path(args.test).name!=args.test or not args.test.startswith('test_') or not args.test.endswith('.py'):
++        raise ValueError('single explicit test filename required')
++    from offline_guard import install,audit_state
++    blocked=install(root)
++    root.mkdir()
++    for name in ('tmp','cache','mplconfig','home_cache'):(root/name).mkdir()
++    os.environ.update(RGBD_WORKER_ROOT=str(root),TMPDIR=str(root/'tmp'),TMP=str(root/'tmp'),TEMP=str(root/'tmp'),
++        XDG_CACHE_HOME=str(root/'cache'),MPLCONFIGDIR=str(root/'mplconfig'),NUMBA_CACHE_DIR=str(root/'cache/numba'),
++        PYTHONPYCACHEPREFIX=str(root/'cache/pycache'),PYTHONDONTWRITEBYTECODE='1',OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1',DISPLAY='')
++    tempfile.tempdir=str(root/'tmp')
++    started=time.monotonic();cpu=time.process_time()
++    suite=unittest.TestLoader().discover(str(HERE/'tests'),pattern=args.test,top_level_dir=str(HERE/'tests'))
++    ids=[]
+     def collect(item):
+-        if isinstance(item, unittest.TestSuite):
+-            for sub in item: collect(sub)
+-        else: ids.append(item.id())
++        if isinstance(item,unittest.TestSuite):
++            for x in item:collect(x)
++        else:ids.append(item.id())
+     collect(suite)
+-    with (root/'unittest.log').open('x', encoding='utf-8') as log:
+-        result = unittest.TextTestRunner(stream=log, verbosity=2).run(suite)
+-    status = dict(test_file=args.test, case_ids=ids, tests_run=result.testsRun,
+-        failures=[(t.id(), s) for t, s in result.failures], errors=[(t.id(), s) for t, s in result.errors],
+-        skipped=[(t.id(), s) for t, s in result.skipped], passed=result.wasSuccessful(),
+-        process_cpu_sec=time.process_time()-cpu, wall_elapsed_sec=time.monotonic()-before,
++    with (root/'unittest.log').open('x',encoding='utf-8') as f:result=unittest.TextTestRunner(stream=f,verbosity=2).run(suite)
++    modules={name:str(Path(module.__file__).resolve()) for name,module in list(sys.modules.items())
++        if getattr(module,'__file__',None) and (name in ('research_paths','frozen_helpers','frames','recorder','passive_runtime','offline_guard')
++        or name.startswith('alicia_flexible_grasp.vision.'))}
++    forbidden=[n for n in sys.modules if n.split('.')[0] in ('rospy','roslaunch','pyrealsense2','torch','tensorflow','onnxruntime')]
++    status=dict(test_file=args.test,case_ids=ids,tests_run=result.testsRun,passed=result.wasSuccessful() and not forbidden,
++        failures=[(t.id(),s) for t,s in result.failures],errors=[(t.id(),s) for t,s in result.errors],skipped=[(t.id(),s) for t,s in result.skipped],
++        cwd=os.getcwd(),code_root=str(HERE),output_root=str(root),module_origins=modules,
++        process_cpu_sec=time.process_time()-cpu,wall_elapsed_sec=time.monotonic()-started,
+         maximum_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
+-        process_status_memory={k: v.strip() for k, v in (line.split(':', 1) for line in Path('/proc/self/status').read_text().splitlines() if ':' in line)
+-                               if k in ('VmHWM', 'VmRSS')},
+-        guard_blocked_actions=blocked, prohibited_modules_loaded=[n for n in sys.modules if n.split('.')[0] in ('rospy','roslaunch','pyrealsense2','torch','tensorflow')],
+-        physical_accuracy_verified=False, actual_capture_performed=False, complete_repo_regression=False,
++        guard_blocked_actions=blocked,prohibited_modules_loaded=forbidden,
++        bytecode_disabled=sys.dont_write_bytecode,cache_environment={k:os.environ[k] for k in ('TMPDIR','XDG_CACHE_HOME','MPLCONFIGDIR','NUMBA_CACHE_DIR','PYTHONPYCACHEPREFIX')},
++        code_sha256={str(x.relative_to(HERE)):hashlib.sha256(x.read_bytes()).hexdigest() for x in HERE.rglob('*.py')},
++        source_kind='synthetic_fixture_or_legacy_saved_offline',actual_capture_performed=False,physical_accuracy_verified=False,
+         finished_utc=datetime.datetime.now(datetime.timezone.utc).isoformat())
+-    (root/'result.json').write_text(json.dumps(status, ensure_ascii=False, indent=2)+'\n')
+-    print(json.dumps({k: status[k] for k in ('test_file','tests_run','passed','wall_elapsed_sec','process_cpu_sec')},ensure_ascii=False))
+-    return 0 if result.wasSuccessful() and result.testsRun > 0 and not status['prohibited_modules_loaded'] else 1
++    (root/'result.json').write_text(json.dumps(status,ensure_ascii=False,indent=2)+'\n')
++    (root/'actual_python_io.json').write_text(json.dumps(audit_state(),ensure_ascii=False,indent=2)+'\n')
++    print(json.dumps({k:status[k] for k in ('test_file','tests_run','passed','wall_elapsed_sec')},ensure_ascii=False))
++    return 0 if status['passed'] and status['tests_run']>0 else 1
+ 
+ 
+-if __name__ == '__main__':
+-    raise SystemExit(main())
++if __name__=='__main__':raise SystemExit(main())
+--- passive/sealed/offline_guard.py
++++ passive/partial_r1/offline_guard.py
+@@ -1,51 +1,77 @@
+-"""Process-local offline test guard: forbid hardware imports/network/old writes."""
++"""Audit all Python file I/O; prohibit external actions and confine writes."""
++import os
+ from pathlib import Path
+-import os
+ import stat
+ import sys
++import threading
++
++_ACTIVE=False
++_STATE=None
+ 
+ 
+-def install(output_root):
+-    root = Path(output_root).resolve()
+-    blocked = []
+-    forbidden = ('rospy', 'roslaunch', 'rosgraph', 'tf2_ros', 'pyrealsense2', 'torch', 'tensorflow', 'onnxruntime')
+-    def write_path(path, dir_fd=None):
+-        if isinstance(path, int):
+-            return  # Already opened stdout/stderr/file descriptors.
+-        p = Path(os.fsdecode(path))
+-        if not p.is_absolute() and isinstance(dir_fd, int) and dir_fd >= 0:
+-            p = Path(os.readlink('/proc/self/fd/' + str(dir_fd))) / p
+-        p = p.absolute()
+-        if p == Path('/dev/null') and stat.S_ISCHR(p.stat().st_mode):
+-            return  # Process-local output sink; never an experiment-data fallback.
+-        try:
+-            p.resolve().relative_to(root)
+-        except ValueError:
+-            blocked.append('write_outside_worker_root:' + str(p))
+-            raise PermissionError('offline worker may write only under its isolated external root: ' + str(p))
+-    def audit(event, args):
+-        if event == 'import' and any(args[0] == n or args[0].startswith(n + '.') for n in forbidden):
+-            blocked.append('forbidden_import:' + args[0])
+-            raise RuntimeError('offline guard refused hardware/model import: ' + args[0])
+-        if event in ('socket.__new__', 'socket.connect', 'socket.bind', 'subprocess.Popen', 'os.system', 'os.exec'):
+-            detail = (':' + repr(args[1])) if event == 'subprocess.Popen' else ''
+-            blocked.append(event + detail)
+-            # OS-style denial lets Python 3.8 platform/uuid treat its optional
+-            # local `uname -p` probe as unavailable. No process is created.
+-            raise PermissionError('offline guard refused external action: ' + event)
+-        if event == 'open':
+-            path, mode, flags = args
+-            if (isinstance(mode, str) and any(c in mode for c in 'wax+')) or flags & (os.O_WRONLY | os.O_RDWR | os.O_CREAT | os.O_TRUNC | os.O_APPEND):
+-                write_path(path)
+-        elif event == 'os.mkdir':
+-            write_path(args[0], args[2] if len(args) > 2 else None)
+-        elif event in ('os.remove', 'os.rmdir'):
+-            write_path(args[0], args[1] if len(args) > 1 else None)
+-        elif event in ('os.chmod', 'os.utime'):
+-            write_path(args[0], args[2] if len(args) > 2 else None)
+-        elif event in ('os.rename', 'os.link', 'os.symlink'):
+-            write_path(args[0], args[2] if len(args) > 2 else None)
+-            write_path(args[1], args[3] if len(args) > 3 else None)
+-    sys.dont_write_bytecode = True
++def is_active():return _ACTIVE
++def audit_state():return _STATE
++
++
++def install(output_root,allowed_child_scripts=()):
++    global _ACTIVE,_STATE
++    if _ACTIVE:raise RuntimeError('one immutable guard per process')
++    root=Path(output_root).resolve()
++    allowed={str(Path(p).resolve()) for p in allowed_child_scripts}
++    state=dict(write_root=str(root),reads={},writes={},mutations={},blocked=[],allowed_children=[],
++        external_access_allowed=False,all_new_persistent_writes_restricted=True)
++    lock=threading.RLock()
++    forbidden=('rospy','roslaunch','rosgraph','tf2_ros','pyrealsense2','torch','tensorflow','onnxruntime')
++    def resolved(value,dir_fd=None):
++        if isinstance(value,int):
++            try:return os.readlink('/proc/self/fd/'+str(value))
++            except OSError:return 'fd:'+str(value)
++        p=Path(os.fsdecode(value))
++        if not p.is_absolute() and isinstance(dir_fd,int) and dir_fd>=0:
++            p=Path(os.readlink('/proc/self/fd/'+str(dir_fd)))/p
++        return str(p.absolute().resolve())
++    def count(kind,path):
++        with lock:state[kind][path]=state[kind].get(path,0)+1
++    def block(reason):
++        with lock:state['blocked'].append(reason)
++        raise PermissionError('offline guard refused: '+reason)
++    def check_write(value,dir_fd=None):
++        path=resolved(value,dir_fd)
++        if path=='/dev/null':return path  # No persistent file creation; explicit stdio sink.
++        try:Path(path).relative_to(root)
++        except ValueError:block('write_outside_worker_root:'+path)
++        return path
++    def audit(event,args):
++        if event=='import' and any(args[0]==n or args[0].startswith(n+'.') for n in forbidden):
++            block('forbidden_import:'+args[0])
++        if event in ('socket.__new__','socket.connect','socket.bind','os.system','os.exec','os.posix_spawn','pty.spawn'):
++            block(event)
++        if event=='subprocess.Popen':
++            argv=list(args[1]);cwd=Path(args[2] or os.getcwd()).resolve()
++            try:
++                split=argv.index('--');tail=argv[split+1:]
++                valid=(str(args[0])=='/usr/bin/strace' and tail[:3]==[sys.executable,'-I','-B'] and len(tail)==8
++                    and str(Path(tail[3]).resolve()) in allowed and tail[4]=='--test' and tail[6]=='--output')
++                cwd.relative_to(root)
++                check_write(tail[7])
++            except (ValueError,IndexError,TypeError):valid=False
++            if not valid:block('subprocess.Popen:'+repr(argv))
++            with lock:state['allowed_children'].append(dict(argv=argv,cwd=str(cwd)))
++        elif event=='open':
++            value,mode,flags=args
++            writing=(isinstance(mode,str) and any(c in mode for c in 'wax+')) or bool(flags & (os.O_WRONLY|os.O_RDWR|os.O_CREAT|os.O_TRUNC|os.O_APPEND))
++            if writing:count('writes',check_write(value))
++            else:count('reads',resolved(value))
++        elif event=='os.mkdir':count('mutations',check_write(args[0],args[2] if len(args)>2 else None))
++        elif event in ('os.remove','os.rmdir'):
++            count('mutations',check_write(args[0],args[1] if len(args)>1 else None))
++        elif event in ('os.rename','os.link'):
++            count('mutations',check_write(args[0],args[2] if len(args)>2 else None))
++            count('mutations',check_write(args[1],args[3] if len(args)>3 else None))
++        elif event=='os.symlink':count('mutations',check_write(args[1],args[2] if len(args)>2 else None))
++        elif event in ('os.chmod','os.utime','os.truncate'):
++            count('mutations',check_write(args[0],args[2] if len(args)>2 and isinstance(args[2],int) else None))
++    sys.dont_write_bytecode=True
+     sys.addaudithook(audit)
+-    return blocked
++    _ACTIVE=True;_STATE=state
++    return state['blocked']
+--- passive/sealed/check_contract_fixture.py
++++ passive/partial_r1/check_contract_fixture.py
+@@ -14,6 +14,7 @@
+ 
+ 
+ def main():
++    raise RuntimeError('historical entrypoint disabled; use guarded post-relocation regression only')
+     parser=argparse.ArgumentParser();parser.add_argument('--name',default='synthetic_contract_r1');args=parser.parse_args()
+     if not os.path.ismount('/media/zhuyupei/SanStand'):raise SystemExit('SanStand missing; no fallback')
+     output=RUN/'results'/args.name;output.mkdir()
+--- passive/sealed/check_existing_samples.py
++++ passive/partial_r1/check_existing_samples.py
+@@ -21,6 +21,7 @@
+ 
+ 
+ def main():
++    raise RuntimeError('historical entrypoint disabled; use guarded post-relocation regression only')
+     parser = argparse.ArgumentParser(); parser.add_argument('--name', default='existing_r1')
+     args = parser.parse_args()
+     if not os.path.ismount('/media/zhuyupei/SanStand'): raise SystemExit('SanStand unavailable; no fallback')
+--- passive/sealed/recorder.py
++++ passive/partial_r1/recorder.py
+@@ -9,9 +9,9 @@
+ from frames import ContractError, PLANES, SOURCE_KINDS, digest, prepare, unknown
+ from frozen_helpers import legacy, upstream
+ 
+-SANSTAND = Path('/media/zhuyupei/SanStand')
+-OFFLINE_ROOT = SANSTAND / '实验记录/Robot-Controller/maintenance'
+-LIVE_ROOT = Path('/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions')
++from research_paths import checked_output,run_root
++OFFLINE_ROOT = run_root()
++LIVE_ROOT = None  # Real device recording is unavailable in this offline copy.
+ 
+ 
+ def beneath(path, parent):
+@@ -31,12 +31,12 @@
+                  confirmed_budget=None, start_worker=True, before_frame_write=None):
+         if source_kind not in SOURCE_KINDS or type(capacity) is not int or not 1 <= capacity <= 16:
+             raise ContractError('source kind or bounded queue capacity invalid')
+-        self.root = Path(output).absolute()
+-        allowed = LIVE_ROOT if source_kind == 'live_observer' else OFFLINE_ROOT
++        if source_kind == 'live_observer':
++            raise ContractError('real device recording is disabled in the isolated offline copy')
++        self.root = checked_output(output)
++        allowed = OFFLINE_ROOT
+         if not beneath(self.root, allowed) or any(p.is_symlink() for p in [self.root] + list(self.root.parents)):
+             raise ContractError('output must be a new directory under the explicit storage root, without symlinks')
+-        if source_kind != 'live_observer' and not os.path.ismount(SANSTAND):
+-            raise RecordingError('SanStand unavailable; no system disk fallback')
+         if not self.root.parent.is_dir():
+             raise ContractError('explicit output parent must already exist')
+         self.root.mkdir()  # Exclusive. Never reuse/overwrite a prior session.
+@@ -80,7 +80,7 @@
+             self.worker_started = True
+ 
+     def guard(self):
+-        if (self.kind != 'live_observer' and not os.path.ismount(SANSTAND)) or self.root.stat().st_dev != self.device:
++        if checked_output(self.root) != self.root or self.root.stat().st_dev != self.device:
+             raise RecordingError('output filesystem unavailable or changed; no fallback')
+ 
+     def event(self, kind, **values):

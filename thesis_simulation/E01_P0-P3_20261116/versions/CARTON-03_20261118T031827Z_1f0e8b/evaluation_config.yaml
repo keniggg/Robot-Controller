@@ -1,0 +1,49 @@
+schema: carton03_evaluation_preregistered_v1
+status: pending_human_annotation_and_user_confirmation
+target: CARTON_REAL_001
+image_domain:
+  name: rectified_color_optical_653x489
+  width: 653
+  height: 489
+  annotation_coordinates: x_right_y_down
+  evaluation_pixels: complete_rectified_rgb_canvas_minus_ignore
+shapes:
+  positive: carton_visible
+  exclude: ignore_region
+  optional_points: [corner_1, corner_2, corner_3, corner_4]
+  rasterizer: PIL.ImageDraw.polygon
+  polygons: union_per_class
+  overlaps: exclude_ignore_even_if_it_overlaps_target_or_prediction
+predictor:
+  weights_sha256: 8aa5ff5112ac9912471323feaba61d3ecc955b91959233d57ba6c41857853ef6
+  imgsz: 640
+  conf: 0.50
+  iou: 0.45
+  class: carton
+  source: reuse_verified_C01_masks
+evaluation:
+  empty_prediction_on_reviewed_visible_frame: all_zero_current_mask
+  not_visible: separately_report_reviewed_negative_frames
+  uncertain: retain_for_review_and_summarize_separately
+  zero_denominator: null
+  f1: confusion_count_equivalent_2TP_over_2TP_plus_FP_plus_FN_when_nonzero
+  macro_skip_undefined: true
+  aggregation: [per_frame, per_burst, macro_over_bursts, macro_over_defined_frames, pooled_valid_pixels]
+  boundary_f_score:
+    primary_tolerance_px: 2
+    sensitivity_tolerances_px: [1, 3]
+    distance: euclidean_pixel_distance
+    ignore_handling: exclude_ignore_and_ignore_adjacent_boundary_at_current_tolerance
+    undefined_if_both_boundary_sets_empty: true
+  depth:
+    support_definition: frozen_forward_map
+    validity: finite_metres_in_closed_interval_0p03_to_2_within_support
+    exclude_ignore: true
+    descriptive_outlier: abs_z_minus_median_exceeds_3_times_1p4826_MAD_when_MAD_positive
+    absolute_accuracy_reference: unavailable
+  temporal:
+    reset_each_burst: true
+    coast_output_is_fresh: false
+  repeat_annotation:
+    samples_per_burst: 2
+    first_round_shapes_hidden: true

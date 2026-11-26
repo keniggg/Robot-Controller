@@ -1,0 +1,214 @@
+{
+  "visual_valid_touch_valid__no_contact": {
+    "decision_records": 470,
+    "decision_span_s": 4.7,
+    "independent_source_groups": 4,
+    "referenced_camera_exposures": 72,
+    "referenced_target_matched_exposures": 72,
+    "valid_tactile_samples": 470,
+    "nonzero_tactile_decisions": 0,
+    "referenced_visual_age_s": [
+      0.0,
+      0.03,
+      0.06
+    ],
+    "history_age_s": [
+      0.0,
+      0.03,
+      0.06
+    ]
+  },
+  "visual_valid_touch_valid__left_only_contact": {
+    "decision_records": 0,
+    "decision_span_s": 0.0,
+    "independent_source_groups": 0,
+    "referenced_camera_exposures": 0,
+    "referenced_target_matched_exposures": 0,
+    "valid_tactile_samples": 0,
+    "nonzero_tactile_decisions": 0,
+    "referenced_visual_age_s": null,
+    "history_age_s": null
+  },
+  "visual_valid_touch_valid__right_only_contact": {
+    "decision_records": 0,
+    "decision_span_s": 0.0,
+    "independent_source_groups": 0,
+    "referenced_camera_exposures": 0,
+    "referenced_target_matched_exposures": 0,
+    "valid_tactile_samples": 0,
+    "nonzero_tactile_decisions": 0,
+    "referenced_visual_age_s": null,
+    "history_age_s": null
+  },
+  "visual_valid_touch_valid__bilateral_contact": {
+    "decision_records": 0,
+    "decision_span_s": 0.0,
+    "independent_source_groups": 0,
+    "referenced_camera_exposures": 0,
+    "referenced_target_matched_exposures": 0,
+    "valid_tactile_samples": 0,
+    "nonzero_tactile_decisions": 0,
+    "referenced_visual_age_s": null,
+    "history_age_s": null
+  },
+  "visual_valid_touch_unavailable__no_contact": {
+    "decision_records": 0,
+    "decision_span_s": 0.0,
+    "independent_source_groups": 0,
+    "referenced_camera_exposures": 0,
+    "referenced_target_matched_exposures": 0,
+    "valid_tactile_samples": 0,
+    "nonzero_tactile_decisions": 0,
+    "referenced_visual_age_s": null,
+    "history_age_s": null
+  },
+  "visual_valid_touch_unavailable__left_only_contact": {
+    "decision_records": 0,
+    "decision_span_s": 0.0,
+    "independent_source_groups": 0,
+    "referenced_camera_exposures": 0,
+    "referenced_target_matched_exposures": 0,
+    "valid_tactile_samples": 0,
+    "nonzero_tactile_decisions": 0,
+    "referenced_visual_age_s": null,
+    "history_age_s": null
+  },
+  "visual_valid_touch_unavailable__right_only_contact": {
+    "decision_records": 0,
+    "decision_span_s": 0.0,
+    "independent_source_groups": 0,
+    "referenced_camera_exposures": 0,
+    "referenced_target_matched_exposures": 0,
+    "valid_tactile_samples": 0,
+    "nonzero_tactile_decisions": 0,
+    "referenced_visual_age_s": null,
+    "history_age_s": null
+  },
+  "visual_valid_touch_unavailable__bilateral_contact": {
+    "decision_records": 0,
+    "decision_span_s": 0.0,
+    "independent_source_groups": 0,
+    "referenced_camera_exposures": 0,
+    "referenced_target_matched_exposures": 0,
+    "valid_tactile_samples": 0,
+    "nonzero_tactile_decisions": 0,
+    "referenced_visual_age_s": null,
+    "history_age_s": null
+  },
+  "visual_unavailable_touch_valid__no_contact": {
+    "decision_records": 4906,
+    "decision_span_s": 49.03,
+    "independent_source_groups": 11,
+    "referenced_camera_exposures": 794,
+    "referenced_target_matched_exposures": 0,
+    "valid_tactile_samples": 4906,
+    "nonzero_tactile_decisions": 0,
+    "referenced_visual_age_s": [
+      0.0,
+      0.03,
+      0.062
+    ],
+    "history_age_s": [
+      0.01,
+      0.19,
+      3.92
+    ]
+  },
+  "visual_unavailable_touch_valid__left_only_contact": {
+    "decision_records": 257,
+    "decision_span_s": 2.57,
+    "independent_source_groups": 3,
+    "referenced_camera_exposures": 42,
+    "referenced_target_matched_exposures": 0,
+    "valid_tactile_samples": 257,
+    "nonzero_tactile_decisions": 257,
+    "referenced_visual_age_s": [
+      0.0,
+      0.03,
+      0.062
+    ],
+    "history_age_s": null
+  },
+  "visual_unavailable_touch_valid__right_only_contact": {
+    "decision_records": 244,
+    "decision_span_s": 2.44,
+    "independent_source_groups": 5,
+    "referenced_camera_exposures": 43,
+    "referenced_target_matched_exposures": 0,
+    "valid_tactile_samples": 244,
+    "nonzero_tactile_decisions": 244,
+    "referenced_visual_age_s": [
+      0.0,
+      0.03,
+      0.062
+    ],
+    "history_age_s": [
+      3.93,
+      4.27,
+      4.61
+    ]
+  },
+  "visual_unavailable_touch_valid__bilateral_contact": {
+    "decision_records": 1123,
+    "decision_span_s": 11.176,
+    "independent_source_groups": 8,
+    "referenced_camera_exposures": 198,
+    "referenced_target_matched_exposures": 0,
+    "valid_tactile_samples": 1123,
+    "nonzero_tactile_decisions": 1123,
+    "referenced_visual_age_s": [
+      0.0,
+      0.03,
+      0.062
+    ],
+    "history_age_s": [
+      4.62,
+      5.17,
+      5.72
+    ]
+  },
+  "both_unavailable__no_contact": {
+    "decision_records": 0,
+    "decision_span_s": 0.0,
+    "independent_source_groups": 0,
+    "referenced_camera_exposures": 0,
+    "referenced_target_matched_exposures": 0,
+    "valid_tactile_samples": 0,
+    "nonzero_tactile_decisions": 0,
+    "referenced_visual_age_s": null,
+    "history_age_s": null
+  },
+  "both_unavailable__left_only_contact": {
+    "decision_records": 0,
+    "decision_span_s": 0.0,
+    "independent_source_groups": 0,
+    "referenced_camera_exposures": 0,
+    "referenced_target_matched_exposures": 0,
+    "valid_tactile_samples": 0,
+    "nonzero_tactile_decisions": 0,
+    "referenced_visual_age_s": null,
+    "history_age_s": null
+  },
+  "both_unavailable__right_only_contact": {
+    "decision_records": 0,
+    "decision_span_s": 0.0,
+    "independent_source_groups": 0,
+    "referenced_camera_exposures": 0,
+    "referenced_target_matched_exposures": 0,
+    "valid_tactile_samples": 0,
+    "nonzero_tactile_decisions": 0,
+    "referenced_visual_age_s": null,
+    "history_age_s": null
+  },
+  "both_unavailable__bilateral_contact": {
+    "decision_records": 0,
+    "decision_span_s": 0.0,
+    "independent_source_groups": 0,
+    "referenced_camera_exposures": 0,
+    "referenced_target_matched_exposures": 0,
+    "valid_tactile_samples": 0,
+    "nonzero_tactile_decisions": 0,
+    "referenced_visual_age_s": null,
+    "history_age_s": null
+  }
+}

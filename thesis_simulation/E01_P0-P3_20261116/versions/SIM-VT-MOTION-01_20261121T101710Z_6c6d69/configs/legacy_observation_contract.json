@@ -1,0 +1,107 @@
+{
+  "status": "FROZEN_BEFORE_LEGACY_CANDIDATE_REPLAY",
+  "historical_definition": "original TRACK direct sequential TrackerSuite.step; QUALITY-02 Gate keyed to original approved timestamped exposures; skipped event sample IDs preserved",
+  "adapter_sha256": "12dab682cae566068d8e3cc3f737eb5242635aa4622f1b788f81430d546e6145",
+  "historic_frozen_dispatcher_sources": {
+    "source_snapshot/legacy/run_tracking.py": {
+      "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/scripts/run_tracking.py",
+      "sha256": "843b09da31899704465a276617a03faa217331589a66e3aea5268cbabbff71ab"
+    },
+    "source_snapshot/legacy/replay_quality.py": {
+      "path": "SIM-VT-QUALITY-02_20261119T075330Z_005cda/scripts/replay_quality.py",
+      "sha256": "e9291c6f56f0be9ef7a69a4b6d186e267f1c84aca34fddc7491a8c8eda24ca28"
+    }
+  },
+  "causal_core_freeze_sha256": "987326279b1b20ecd52319be19568c1410c058d825da658473245356f2a0f3d5",
+  "legacy_only": [
+    "view_contact_01__nominal_archive",
+    "view_clip_01__nominal_archive"
+  ],
+  "inputs": {
+    "view_contact_01__nominal_archive": {
+      "legacy_original_roster": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/tracker_approved_index/view_contact_01.jsonl",
+        "sha256": "0cef8ec9ed50ad8908c234e18ebb6407b02abb296f0f631bf21485204cf1461a"
+      },
+      "gaps": [
+        [
+          6,
+          8
+        ],
+        [
+          19,
+          21
+        ],
+        [
+          21,
+          23
+        ],
+        [
+          35,
+          37
+        ],
+        [
+          38,
+          40
+        ],
+        [
+          134,
+          136
+        ],
+        [
+          145,
+          148
+        ],
+        [
+          156,
+          158
+        ],
+        [
+          168,
+          170
+        ],
+        [
+          173,
+          175
+        ],
+        [
+          184,
+          186
+        ]
+      ]
+    },
+    "view_clip_01__nominal_archive": {
+      "legacy_original_roster": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/tracker_approved_index/view_clip_01.jsonl",
+        "sha256": "6c0e78a121175d2f9120560c405e9f3d700a69e26368526198270b170e63a4e3"
+      },
+      "gaps": [
+        [
+          6,
+          8
+        ],
+        [
+          26,
+          28
+        ],
+        [
+          30,
+          32
+        ],
+        [
+          46,
+          48
+        ],
+        [
+          50,
+          52
+        ],
+        [
+          78,
+          80
+        ]
+      ]
+    }
+  },
+  "upstream_failed_adapter": "contiguous CONTACT estimator delivery assertion for event-only ID gaps"
+}

@@ -1,0 +1,50 @@
+{
+  "title": "双指有限阻抗的位置储能界",
+  "caption": "解析上下界覆盖整个冻结几何域；同一残差可以对应不同储能。",
+  "values": [
+    {
+      "abs_residual_mm": "0",
+      "lower_mJ": "0.0",
+      "upper_mJ": "0.0"
+    },
+    {
+      "abs_residual_mm": "0.2",
+      "lower_mJ": "0.0037419643877573553",
+      "upper_mJ": "0.01583309312321216"
+    },
+    {
+      "abs_residual_mm": "0.6",
+      "lower_mJ": "0.0336776794898162",
+      "upper_mJ": "0.14249783810890942"
+    },
+    {
+      "abs_residual_mm": "1.0",
+      "lower_mJ": "0.09354910969393387",
+      "upper_mJ": "0.3958273280803039"
+    },
+    {
+      "abs_residual_mm": "2.5",
+      "lower_mJ": "0.5846819355870867",
+      "upper_mJ": "2.4739208005018996"
+    },
+    {
+      "abs_residual_mm": "4.0",
+      "lower_mJ": "1.496785755102942",
+      "upper_mJ": "6.3332372492848625"
+    },
+    {
+      "abs_residual_mm": "8.0",
+      "lower_mJ": "5.987143020411768",
+      "upper_mJ": "25.33294899713945"
+    },
+    {
+      "abs_residual_mm": "16.0",
+      "lower_mJ": "23.94857208164707",
+      "upper_mJ": "101.3317959885578"
+    }
+  ],
+  "upstream_sha256": {
+    "soft_constraint_energy/whole_domain_storage_bands.csv": "c540cd38063acd079387abe1eef2d12da4763d0db997534d22c87a038f7eea21",
+    "soft_constraint_energy/whole_domain_storage.json": "3026e71a7003721fa8fde25ac8e2acd7184e8a5e8f52b9b2af8db2ad8181aef7"
+  }
+}

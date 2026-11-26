@@ -1,0 +1,183 @@
+{
+  "source_file_sha256": "e7793bc1944ade79ccf794d042c3d4a45ca386ce7d719cebb5747a10f98898cf",
+  "source_group_id": "SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228_physical_source_01",
+  "source_step": 128,
+  "sim_time_s": 0.25600000000000017,
+  "q8": [
+    -1.825812095499217,
+    0.3349661807422812,
+    -0.11920352649293574,
+    -0.010730818460017506,
+    -0.37276890309543714,
+    -0.006152439222218725,
+    -0.02499954624715729,
+    0.02500044422391421
+  ],
+  "ctrl8_archived": [
+    -1.8258121106653962,
+    0.3390097541227267,
+    -0.11351457830353745,
+    -0.010737865515199488,
+    -0.3712233506683252,
+    -0.006135923151542565,
+    -0.025,
+    0.025
+  ],
+  "independent_joint_order": [
+    "Joint1",
+    "Joint2",
+    "Joint3",
+    "Joint4",
+    "Joint5",
+    "Joint6",
+    "left_finger",
+    "right_finger"
+  ],
+  "actual_native_q8_archived": [
+    -1.825812095499217,
+    0.3349661807422812,
+    -0.11920352649293574,
+    -0.010730818460017506,
+    -0.37276890309543714,
+    -0.006152439222218725,
+    -0.02499954624715729,
+    0.02500044422391421
+  ],
+  "all_eight_binary64_exact": true,
+  "state_fields_count": 146,
+  "same_as_146_item_MuJoCo_restore": false,
+  "original_urdf_mimic": {
+    "original_modeled_joint_and_mimic": {
+      "left_finger": {
+        "joint": "right_finger",
+        "multiplier": "-1",
+        "offset": "0"
+      },
+      "right_finger": null
+    },
+    "observed_only_urdf": {
+      "left_finger": null,
+      "right_finger": null
+    },
+    "research_urdf": {
+      "left_finger": null,
+      "right_finger": null
+    }
+  },
+  "effective_mjcf_equality": {
+    "name": "A_urdf_finger_mimic",
+    "joint1": "left_finger",
+    "joint2": "right_finger",
+    "polycoef": "0 -1 0 0 0",
+    "solref": "0.004 1"
+  },
+  "original_pos_domain": {
+    "original_modeled_joint_and_mimic": {
+      "left_finger": [
+        -0.05,
+        0.0
+      ],
+      "right_finger": [
+        0.0,
+        0.05
+      ]
+    },
+    "observed_only_urdf": {
+      "left_finger": [
+        -0.05,
+        0.0
+      ],
+      "right_finger": [
+        0.0,
+        0.05
+      ]
+    },
+    "research_urdf": {
+      "left_finger": [
+        -0.05,
+        0.0
+      ],
+      "right_finger": [
+        0.0,
+        0.05
+      ]
+    }
+  },
+  "urdf_joint_axes": {
+    "original_modeled_joint_and_mimic": {
+      "left_finger": "0 0 -1",
+      "right_finger": "0 0 1"
+    },
+    "observed_only_urdf": {
+      "left_finger": "0 0 -1",
+      "right_finger": "0 0 1"
+    },
+    "research_urdf": {
+      "left_finger": "0 0 -1",
+      "right_finger": "0 0 1"
+    }
+  },
+  "per_finger": [
+    {
+      "joint": "left_finger",
+      "slot": 6,
+      "q_actual_m": -0.02499954624715729,
+      "native_readback_m": -0.02499954624715729,
+      "binary64_exact": true,
+      "legal_reference_m": -0.025,
+      "signed_actual_minus_reference_um": 0.45375284271273464,
+      "mechanical_lo_m": -0.05,
+      "mechanical_hi_m": 0.0,
+      "command_lo_m": -0.025,
+      "command_hi_m": 0.0,
+      "actual_in_mechanical_range": true,
+      "actual_would_be_valid_as_command": true,
+      "reference_in_command_range": true
+    },
+    {
+      "joint": "right_finger",
+      "slot": 7,
+      "q_actual_m": 0.02500044422391421,
+      "native_readback_m": 0.02500044422391421,
+      "binary64_exact": true,
+      "legal_reference_m": 0.025,
+      "signed_actual_minus_reference_um": 0.4442239142088411,
+      "mechanical_lo_m": 0.0,
+      "mechanical_hi_m": 0.05,
+      "command_lo_m": 0.0,
+      "command_hi_m": 0.025,
+      "actual_in_mechanical_range": true,
+      "actual_would_be_valid_as_command": false,
+      "reference_in_command_range": true
+    }
+  ],
+  "sum_actual_um": 0.8979767569215757,
+  "opening_coordinate_difference_mm": 49.9999904710715,
+  "nominal_trajectory_rows": 36758,
+  "nominal_finger_m": [
+    -0.025,
+    0.025
+  ],
+  "actual_fingers_equal_nominal": false,
+  "original_bridge_probe_same_finger_values": true,
+  "original_bridge_probe_same_full_q8": false,
+  "historical_diagnostic": {
+    "world_min_m": 0.0779029593709689,
+    "world_pair": [
+      "Link8",
+      "carton_work_support"
+    ],
+    "self_min_m": 0.11130532058133553,
+    "self_pair": [
+      "Link1",
+      "Link4"
+    ],
+    "exact_source_state": true,
+    "moveit_version": "1.1.16",
+    "fcl_version": "0.6.1"
+  },
+  "new_fcl_queries_in_this_audit": 0,
+  "new_ctrl_writes": 0,
+  "physical_steps": 0,
+  "hardware_connections": 0
+}

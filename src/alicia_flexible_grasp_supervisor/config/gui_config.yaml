@@ -5,6 +5,9 @@ gui:
   camera_display_hz: 20
   depth_display_hz: 20
   camera_smooth_scale: false
+  image_capture_root: "/home/zhuyupei/alicia_ws_full"
+  image_capture_max_frame_age_sec: 2.0
+  start_on_image_capture: false
   object_topic: "/perception/object"
   tactile_topic: "/tactile/state"
   joint_state_topic: "/joint_states"

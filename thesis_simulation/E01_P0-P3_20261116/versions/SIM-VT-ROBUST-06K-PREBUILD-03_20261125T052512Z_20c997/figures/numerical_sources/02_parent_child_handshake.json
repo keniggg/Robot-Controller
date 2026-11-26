@@ -1,0 +1,128 @@
+{
+  "figure": "02_parent_child_handshake",
+  "scope": "父进程实际记录的替身握手状态及单调墙钟",
+  "sources_sha256": {
+    "observer/protocol.py": "2533c580f5e1e415a5e1bab080e49da21d2f54d20c0dfa2141b42593473e75ed",
+    "tests/acceptance/0/case.json": "61bdb3469def8bef9989d9734146c3abaf5d3809f44b42a780b98576ad0c8845",
+    "tests/acceptance/0/counter/edge_journal.jsonl": "2ef6ee8e1a2cd180eddb741c922bb1515c1bf12c16586381f4f5d3fa688f222c",
+    "tests/acceptance/0/counter/native_events.jsonl": "8ae0791a61ffa1de1faeb516cedb8aea947d063aa21b9f29ae3c3b68ea99d58b",
+    "tests/acceptance/0/counter/protocol.jsonl": "afd6c7d78fb43013c6379f7d429046e042ae18f8ada71855ef6429c43b7f23b4",
+    "tests/acceptance/0/ledger/4b3074b0b8c4ada6a67a3d3d7550f225b12d8f46aa8528e748799fa8c0869a6e/0001.committed.json": "a6927395b66fb77b1188ec3a6b13a4c60b71a1af524882fc99c8deec436aa116",
+    "tests/acceptance/0/ledger/4b3074b0b8c4ada6a67a3d3d7550f225b12d8f46aa8528e748799fa8c0869a6e/0002.committed.json": "7f21da0fec6bf615a8c813c666d9a51bda1922dd8837cd8e4ce9bcbeef2c029d",
+    "tests/acceptance/0/ledger/4b3074b0b8c4ada6a67a3d3d7550f225b12d8f46aa8528e748799fa8c0869a6e/0003.committed.json": "8989a213b21181e69025e7af151d13baf4dcf4b43e1bb4a94f420f633578df7a",
+    "tests/acceptance/0/ledger/4b3074b0b8c4ada6a67a3d3d7550f225b12d8f46aa8528e748799fa8c0869a6e/0004.committed.json": "40379ef789076237f77e12a65f20f8a323763e4c99b403663effb7d043404f0f",
+    "tests/acceptance/0/ledger/4b3074b0b8c4ada6a67a3d3d7550f225b12d8f46aa8528e748799fa8c0869a6e/0005.committed.json": "bab37f08f4f00381a1a03bffb6ee98c01895576dc909bd4f884a477de1598582",
+    "tests/acceptance/0/ledger/4b3074b0b8c4ada6a67a3d3d7550f225b12d8f46aa8528e748799fa8c0869a6e/0006.committed.json": "1c2ec3ebc6fa920852b228d30c8493710fd2449f6af91b4894c1fd5cd22d480c",
+    "tests/acceptance/0/ledger/4b3074b0b8c4ada6a67a3d3d7550f225b12d8f46aa8528e748799fa8c0869a6e/0007.committed.json": "4c09b3c961898d11c1610ce4865fb800153fef07fd433a3fb7455d904e3f57f9",
+    "tests/acceptance/0/ledger/4b3074b0b8c4ada6a67a3d3d7550f225b12d8f46aa8528e748799fa8c0869a6e/0008.committed.json": "52046df03ecf2c33019e7b128040c63c9f0327e69fe01a8e14e31adc10c64f72",
+    "tests/acceptance/0/ledger/4b3074b0b8c4ada6a67a3d3d7550f225b12d8f46aa8528e748799fa8c0869a6e/0009.committed.json": "123de247078c865813b63337a0e8c7c76d2f76aa546d951afb28b37fb8ef493b",
+    "tests/acceptance/0/ledger/4b3074b0b8c4ada6a67a3d3d7550f225b12d8f46aa8528e748799fa8c0869a6e/0010.committed.json": "207d3e54b5b50baae7a24d5c70ab9322249f12f9418a7abcb150e9760ebd00e5",
+    "tests/acceptance/0/ledger/4b3074b0b8c4ada6a67a3d3d7550f225b12d8f46aa8528e748799fa8c0869a6e/0011.committed.json": "3a7847812b157f04a9ebd89c810d092dfe0b70fbb430e2dfa0cabae471438406",
+    "tests/acceptance/0/parent_result.json": "9b15d6b37772f6f12a071a7e2d5b8de4bb93024746fb815c4286373d1a78f570"
+  },
+  "rows": [
+    {
+      "label": "身份核对",
+      "state": "IDENTITY_VERIFIED",
+      "seq": 1,
+      "monotonic_ns": 14067131339632,
+      "t_ms": 0.0,
+      "color": "#206a91"
+    },
+    {
+      "label": "构建替身预算预留",
+      "state": "BUDGET_RESERVED",
+      "seq": 2,
+      "monotonic_ns": 14067211319214,
+      "t_ms": 79.979582,
+      "color": "#206a91"
+    },
+    {
+      "label": "子端准备就绪",
+      "state": "PREPARED",
+      "seq": 3,
+      "monotonic_ns": 14067215124842,
+      "t_ms": 83.78520999999999,
+      "color": "#206a91"
+    },
+    {
+      "label": "父端 ACK",
+      "state": "PARENT_ACK",
+      "seq": 4,
+      "monotonic_ns": 14067219891215,
+      "t_ms": 88.551583,
+      "color": "#12745a"
+    },
+    {
+      "label": "子端最终复核",
+      "state": "FINAL_CHECK",
+      "seq": 5,
+      "monotonic_ns": 14067348059624,
+      "t_ms": 216.719992,
+      "color": "#12745a"
+    },
+    {
+      "label": "父端准许替身继续",
+      "state": "GRANT",
+      "seq": 6,
+      "monotonic_ns": 14067352961973,
+      "t_ms": 221.62234099999998,
+      "color": "#12745a"
+    },
+    {
+      "label": "计数器就绪",
+      "state": "COUNTER_ARMED",
+      "seq": 7,
+      "monotonic_ns": 14067358702473,
+      "t_ms": 227.362841,
+      "color": "#206a91"
+    },
+    {
+      "label": "替身步入口",
+      "state": "STEP_ENTRY",
+      "seq": 8,
+      "monotonic_ns": 14067451493959,
+      "t_ms": 320.15432699999997,
+      "color": "#206a91"
+    },
+    {
+      "label": "替身步返回",
+      "state": "STEP_RETURN",
+      "seq": 9,
+      "monotonic_ns": 14067463615553,
+      "t_ms": 332.275921,
+      "color": "#206a91"
+    },
+    {
+      "label": "子端停止",
+      "state": "STOPPED",
+      "seq": 10,
+      "monotonic_ns": 14067469111201,
+      "t_ms": 337.771569,
+      "color": "#206a91"
+    },
+    {
+      "label": "完成回执",
+      "state": "COMPLETED",
+      "seq": 11,
+      "monotonic_ns": 14067484864650,
+      "t_ms": 353.525018,
+      "color": "#206a91"
+    },
+    {
+      "label": "永久关闭",
+      "state": "PERMANENTLY_CLOSED",
+      "seq": 12,
+      "monotonic_ns": 14067494047121,
+      "t_ms": 362.707489,
+      "color": "#206a91"
+    }
+  ],
+  "trial_id": "91d8beb5-edf9-4594-b8db-1a71d60a8a5e",
+  "parent_pid": 62731,
+  "child_pid": 62741,
+  "child_returned_signed_events": [
+    "PARENT_ACK",
+    "COUNTER_ARMED"
+  ]
+}

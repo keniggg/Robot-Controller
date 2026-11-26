@@ -1,0 +1,15 @@
+--- a/src/alicia_grasp_modes/tests/test_remote_modes.py
++++ b/src/alicia_grasp_modes/tests/test_remote_modes.py
+@@ -792,10 +792,11 @@
+         lambda *a,**kw:(deepcopy(report),{},deepcopy(row)))
+     gate = {'ok':True,'required_open_width_m':.025}
+     node._stable_variant_runtime={(8,0):{'final_registered_geometry_gate':gate}}
+-    prepared=types.SimpleNamespace(snapshot=types.SimpleNamespace(stamp_ns=3_000_000_000))
++    prepared=types.SimpleNamespace(ticket=ticket, snapshot=types.SimpleNamespace(stamp_ns=3_000_000_000))
+     result,_,lineage=node._build_streaming_gate_audit_report(prepared,
+         types.SimpleNamespace(selected=types.SimpleNamespace(track_id=8,variant_index=0)))
+     assert base.RemoteGrasp6DNode._continuous_execution_schema_error(result,ticket) == ''
++    assert module.STATION_CONTACT_COMPUTATION not in result
+     assert result['selected']['final_geometry_gate'] == gate
+     assert result['selected'] == result['stable_evaluations'][0] == result['lineage'][0] == lineage
+     result['lineage'][0]['final_geometry_gate']['ok']=False

@@ -1,0 +1,42 @@
+{
+  "label": "frozen_AB",
+  "measured_source": {
+    "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/audit/init/independent_camera_settled/observed_start.json",
+    "sha256": "e7793bc1944ade79ccf794d042c3d4a45ca386ce7d719cebb5747a10f98898cf"
+  },
+  "positions": {
+    "A": [
+      -1.8620476160152943,
+      -0.7316968510956436,
+      1.149646004213198,
+      0.0052395520586876335,
+      -1.0805313516892976,
+      1.0112842983012489
+    ],
+    "B": [
+      -1.8748377716001374,
+      -0.6682871643416028,
+      1.1179555910262458,
+      0.18328125005569168,
+      -1.2294125218572143,
+      0.9255590990958695
+    ]
+  },
+  "edges": [
+    [
+      "start",
+      "A"
+    ],
+    [
+      "A",
+      "B"
+    ]
+  ],
+  "geometric_sources": [
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/geometry/finalists.json",
+      "sha256": "b73d9a859664b3ced2e4fb5574701e9644076d8dd21af0b3e12cbb7dbfda186f"
+    }
+  ],
+  "requested_control": false
+}

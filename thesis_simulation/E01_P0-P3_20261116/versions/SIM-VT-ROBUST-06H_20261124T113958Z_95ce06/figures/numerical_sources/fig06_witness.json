@@ -1,0 +1,43 @@
+{
+  "id": "fig06_witness",
+  "title": "Independent observer timeline",
+  "subtitle": "Seven signed events bound to the worker, parent and operating-system exit",
+  "kind": "time",
+  "plot": {
+    "labels": [
+      "PREPARED",
+      "PARENT ACKED",
+      "FIXTURE ENTERED",
+      "STEP RETURNED",
+      "STOP LATCHED",
+      "POST AUDITED",
+      "OS WAIT STATUS"
+    ],
+    "ms": [
+      0.0,
+      3.438309,
+      11.558972,
+      12.419934,
+      13.170244,
+      21.605828,
+      40.384282
+    ],
+    "raw_ns": [
+      5091047456592,
+      5091050894901,
+      5091059015564,
+      5091059876526,
+      5091060626836,
+      5091069062420,
+      5091087840874
+    ],
+    "axis": "Observer time from first event (ms)"
+  },
+  "footnote": "Fixture lifecycle. Parent wait status and the observed worker exit belong to this test only.",
+  "sources": {
+    "fault_injection/handshake/qualification_v2/normal/observer/witness/events.jsonl": "74197392ca3011a608718ba39b51039ee264f917d9fa808a429ad38f44d8d3dc",
+    "fault_injection/handshake/qualification_v2/normal/observer/witness/reservation.json": "ff9df240dfbb4d5e5271bcc94508babd35ffc719732cf9474b2befe5a7001321",
+    "fault_injection/handshake/qualification_v2/normal/observer/witness/attestation.json": "7a97ffdadd872e9025cfd131cb3d0753c3817654fc63e345dbbad5cd3d6e99cc",
+    "fault_injection/handshake/qualification_v2/normal/observer/witness/packet.json": "69de18bb2abfc1d9db9713dc08ed3653d714c0853dfc2a9f1310743ecf11bdf3"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "software_tests_passed": true,
+  "original_scenarios": 38,
+  "original_timestamped_decisions": 76,
+  "original_invalid_policy_checks": 4,
+  "new_regressions": 3,
+  "history_sequences": 14,
+  "history_lineages": 5,
+  "replayed_rows": 191951,
+  "all_decision_categories": {
+    "REJECT_STALE": 191951
+  },
+  "all_have_unknown": true,
+  "granted_motion": 0,
+  "commands_dispatched": 0,
+  "per_kind": {
+    "formal_trajectory": 171567,
+    "shared_checkpoint_G0": 4000,
+    "shared_checkpoint_G1": 4000,
+    "shared_checkpoint_G2": 4000,
+    "shared_checkpoint_G3": 4000,
+    "shared_checkpoint_G4": 4000,
+    "preparatory_settle": 384
+  },
+  "checked_identical_case_expectations": true
+}

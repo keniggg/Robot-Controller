@@ -1,0 +1,22 @@
+{
+  "/home/zhuyupei/alicia_ws_full/paper_innovation_validation_20261027/sources/rgbd_recorder_prep_20261027T030256Z": {
+    "filename": "SOURCE_SHA256SUMS",
+    "manifest_sha256": "ea49c6c19bc9d9180efee1b84f8cc0f707b47f8ca90304c19208404768bc7a93",
+    "listed_files_verified": 40
+  },
+  "/home/zhuyupei/alicia_ws_full/paper_innovation_validation_20261027/sources/rgbd_passive_wiring_20261027T062204Z": {
+    "filename": "SOURCE_SHA256SUMS",
+    "manifest_sha256": "dcc3a3c98d17de0e50a6f7cb511f8cd5d99a5ce3dc8a142d64d2e0b8ffc00746",
+    "listed_files_verified": 171
+  },
+  "/home/zhuyupei/alicia_ws_full/paper_innovation_validation_20261027/run_records/rgbd_recorder_prep_20261027T030256Z": {
+    "filename": "ARTIFACT_SHA256SUMS",
+    "manifest_sha256": "c0d41f8a3b04228d9bc78691e98af4cacba15518de1d6474bbd5a67618aefc89",
+    "listed_files_verified": 786
+  },
+  "/home/zhuyupei/alicia_ws_full/paper_innovation_validation_20261027/run_records/rgbd_passive_wiring_20261027T062204Z": {
+    "filename": "ARTIFACT_SHA256SUMS",
+    "manifest_sha256": "2d12b69b2f575bf7e12eaff242827987ae2e0febdc69e93e4a44f2b8fbc90714",
+    "listed_files_verified": 676
+  }
+}

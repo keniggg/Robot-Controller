@@ -1,0 +1,376 @@
+--- /home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/.runtime/simulation_resume_r1017/staging_resume_r1539/clock_full_task/clock_trial_support_r1563.py
++++ /home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/.runtime/simulation_resume_r1017/staging_resume_r1578/clock_full_task/clock_trial_support_r1579.py
+@@ -33,7 +33,7 @@
+ BENCHMARK=C/'sensor_codec_benchmark_r1446/results.json'
+ QROOT=C/'affinity_requalification_r1523'
+ POLICY='npz_deflate_level1_v1'
+-CAPACITY_PLAN=C/'clock_absolute_budget_plan_r1563/criteria.json'
++CAPACITY_PLAN=C/'clock_absolute_budget_plan_r1579/criteria.json'
+ ANALYSIS=CAPACITY_PLAN.parent/'analysis.json'
+ RETAINED_CAPACITY=C/'affinity_absolute_budget_plan_r1524/criteria.json'
+ OLD_DRAFT=W/'.runtime/simulation_resume_r1017/staging_resume_r1422/codec_trial_proposal/DRAFT_PREPARATION.json'
+@@ -321,11 +321,37 @@
+         independent_absolute_budget_stage=True,old_relative_gate_failure_preserved=True,
+         resource_stop_is_not_hard_byte_ceiling=True,budget_frozen=True)
+ 
++def interrupted_trial_evidence():
++    """Retain the user-interrupted1567 separately from the failed1554 control."""
++    root=C/'pause_r1577';request_ref=reference(root/'request.json');request=read(request_ref)
++    receipt_ref=reference(root/'CONTINUATION.json');receipt=read(receipt_ref)
++    progress_ref=reference(root/'PROGRESS.json');progress=read(progress_ref)
++    need(request.get('explicit_pause') is True and request.get('user_request')=='先暂停'
++         and request.get('source_manifest')==receipt.get('source_manifest')==reference(SOURCE)
++         and progress.get('all_owned_task_and_data_units_stopped') is True
++         and progress.get('full_review_executed') is False and not progress.get('errors')
++         and receipt.get('source_changed')==[], 'interrupted1567 pause/source custody differs')
++    trial=receipt['interrupted_trial'];worker=read(receipt['worker'])
++    actions=[json.loads(x) for x in checked_path(receipt['actions']).read_bytes().splitlines() if x]
++    states=[x.get('state') for x in actions if x.get('event')=='action_terminal']
++    need(trial.get('classification')=='explicit_user_pause_before_full_phase_completion'
++         and trial.get('trial')==1567 and trial.get('complete_phase_acceptance') is None
++         and trial.get('physical_steps')==worker.get('total_physical_steps')==71434
++         and worker.get('finalization_complete') is True and states==[3,3,3,2]
++         and trial.get('closure_not_executed') is True and trial.get('descent_not_executed') is True
++         and trial.get('fourth_action_preempted_by_pause') is True,
++        'interrupted1567 was not preserved as incomplete explicit-user cancellation')
++    return dict(request=request_ref,progress=progress_ref,continuation=receipt_ref,
++        worker=receipt['worker'],actions=receipt['actions'],classification=trial['classification'],
++        prior_terminal_states=states,physical_steps=71434,complete_phase_acceptance=None,
++        algorithm_failure_claimed=False,old_session_reused=False,automatic_retry=False)
++
+ def prerequisite_records():
+     prerequisites=component_evidence();capacity=capacity_evidence()
+     # Start admission is checked by preparation/launcher. Post-run review keeps
+     # the same policy without requiring a second 32GiB of unused capacity.
+-    return dict(prerequisites,absolute_budget_plan=capacity['plan'],absolute_budget_evidence=capacity,
++    return dict(prerequisites,interrupted_prior_trial=interrupted_trial_evidence(),
++        absolute_budget_plan=capacity['plan'],absolute_budget_evidence=capacity,
+         arrival_source_plan=reference(CALLER_PLAN),arrival_input_capture_record=read(reference(SOURCE))['arrival_input_capture_record'],
+         arrival_checks=reference(ARRIVAL_CHECKS),arrival_check_evidence=arrival_checks_evidence(),
+         perception_candidate_record=read(reference(SOURCE))['perception_candidate_record'],
+@@ -612,19 +638,19 @@
+ 
+ def actual_capacity_evidence(physics):
+     """Verify the separate resource observer; never call it a hard byte cap."""
+-    policy=capacity_evidence();root=C/'performance_r1569';criteria_ref=reference(root/'criteria.json')
++    policy=capacity_evidence();root=C/'performance_r1585';criteria_ref=reference(root/'criteria.json')
+     criteria=read(criteria_ref);result_ref=reference(root/'results.json');result=read(result_ref)
+-    launch_ref=reference(C/'clock_full_r1564/criteria.json');launch=read(launch_ref)
++    launch_ref=reference(C/'clock_full_r1580/criteria.json');launch=read(launch_ref)
+     start=launch['absolute_budget_start_available_bytes'];stop=launch['absolute_budget_stop_available_bytes']
+     need(type(start) is int and start>=32*GIB and stop==max(20*GIB,start-12*GIB)
+          and launch.get('absolute_budget_plan')==policy['plan'],
+         'actual launch absolute capacity admission or stop line differs')
+-    master=read(reference(C/'clock_full_plan_r1563/criteria.json'))
++    master=read(reference(C/'clock_full_plan_r1579/criteria.json'))
+     need(criteria.get('helper')==result.get('helper')==master.get('load_helper'),'actual resource observer helper differs')
+     for record in (criteria,result):
+         need(record.get('absolute_budget_plan')==policy['plan'] and record.get('launch_criteria')==launch_ref
+              and record.get('launch_available_bytes')==start and record.get('stop_available_bytes')==stop
+-             and record.get('unit')=='simulation-clock-full-r1567.service'
++             and record.get('unit')=='simulation-clock-full-r1583.service'
+              and record.get('resource_stop_is_not_hard_byte_ceiling') is True,
+             'actual resource observer policy/launch binding differs')
+     need(criteria.get('physics_output')==str(physics) and criteria.get('period_sec')==2 and criteria.get('samples')==1000
+--- /home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/.runtime/simulation_resume_r1017/staging_resume_r1539/clock_full_task/launch_clock_full_r1564.py
++++ /home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/.runtime/simulation_resume_r1017/staging_resume_r1578/clock_full_task/launch_clock_full_r1580.py
+@@ -22,18 +22,18 @@
+ DEADLINE=None
+ PAUSE_REQUEST=None
+ B=W/'.runtime/simulation_resume_r1017'
+-MASTER=C/'clock_full_plan_r1563/criteria.json'
++MASTER=C/'clock_full_plan_r1579/criteria.json'
+ MANIFEST=C/'source_manifest_r1562.json'
+ BASE_SOURCE=C/'source_manifest_r1403.json'
+ CONTROL_SOURCE=C/'source_manifest_r1521.json'
+ QROOT=C/'affinity_requalification_r1523'
+ QUALIFICATION_SOURCE=C/'source_manifest_r1521.json'
+ CHECKS=C/'production_loader_checks_r1404/results.json'
+-SUPPORT=B/'clock_trial_support_r1563.py'
+-LOAD_UNIT='simulation-clock-load-r1569.service'
+-SAMPLER=B/'load_clock_full_r1569.py'
++SUPPORT=B/'clock_trial_support_r1579.py'
++LOAD_UNIT='simulation-clock-load-r1585.service'
++SAMPLER=B/'load_clock_full_r1585.py'
+ sys.path.insert(0,str(Path(__file__).parent))
+-from clock_trial_support_r1563 import prerequisite_records
++from clock_trial_support_r1579 import prerequisite_records
+ LIVE=('active','activating','deactivating')
+ prerequisites=prerequisite_records()
+ assert prerequisites['absolute_budget_evidence']['budget_frozen'] is True
+@@ -44,11 +44,11 @@
+ assert master['maximum_complete_task_entries']==1 and master['automatic_retry'] is False
+ assert master['manual_case_launch_only'] is True and [x['case_id'] for x in master['cases']]==['A']
+ case=master['cases'][0]
+-expected=dict(launch_root=str(C/'clock_full_r1564'),link_root=str(C/'link_r1565'),
+-    render_root=str(C/'render_task_r1566'),task_name='clock_full_r1567',
+-    task_unit='simulation-clock-full-r1567.service',render_unit='simulation-render-data-r1566.service',
+-    load_unit=LOAD_UNIT,load_output=str(C/'performance_r1569'),
+-    review_output=str(C/'runtime_review_r1568'),runtime_plan=str(MASTER.parent/'runtime_criteria.json'))
++expected=dict(launch_root=str(C/'clock_full_r1580'),link_root=str(C/'link_r1581'),
++    render_root=str(C/'render_task_r1582'),task_name='clock_full_r1583',
++    task_unit='simulation-clock-full-r1583.service',render_unit='simulation-render-data-r1582.service',
++    load_unit=LOAD_UNIT,load_output=str(C/'performance_r1585'),
++    review_output=str(C/'runtime_review_r1584'),runtime_plan=str(MASTER.parent/'runtime_criteria.json'))
+ assert all(case[k]==v for k,v in expected.items())
+ root=Path(case['launch_root']);link=Path(case['link_root']);render=Path(case['render_root'])
+ unit=case['task_unit'];render_unit=case['render_unit'];name=case['task_name']
+@@ -136,7 +136,7 @@
+     assert argv.count(flag)==1
+ assert master['selected_single_factor']==runtime['selected_single_factor']=='clock_publication_only'
+ assert master['buffered_reader_candidate_enabled'] is runtime['buffered_reader_candidate_enabled'] is False
+-assert master['continuation']==runtime['continuation']==reference(C/'continue_r1574/authorization.json')
++assert master['continuation']==runtime['continuation']==reference(C/'continue_r1578/authorization.json')
+ assert argv.count('--graph-thread-switch-ms')==1 and argv[argv.index('--graph-thread-switch-ms')+1]=='0.1'
+ argv[argv.index('--graph-thread-switch-ms')+1]='0.1'
+ normalized_old=list(old['argv']);normalized_new=list(argv)
+@@ -188,7 +188,7 @@
+     physics_output=str(link/'experiments'/name/'physics'),source_manifest=reference(MANIFEST),review_output=case['review_output']))
+ registry['owned_renders'].append(dict(case_id='A',unit=render_unit,session=str(render/'session.json'),output=str(render/'broker')))
+ registry['owned_cuda'].append(dict(case_id='A',session=str(link/'session.json')))
+-registry['owned_observers'].append(dict(case_id='A',unit=LOAD_UNIT,output=str(C/'performance_r1569'),helper=master['load_helper']))
++registry['owned_observers'].append(dict(case_id='A',unit=LOAD_UNIT,output=str(C/'performance_r1585'),helper=master['load_helper']))
+ current_control();atomic_json(registry_path,registry)
+ write_new(root/'ownership_registration.json',dict(batch_plan=master_ref,case_id='A',user_resume=resume_ref,
+     registry=reference(registry_path),pause_helper=owner['pause_helper'],new_task=unit,
+@@ -255,8 +255,8 @@
+     assert master['load_helper']==reference(SAMPLER)
+     write_new(root/'load_start.json',launch(LOAD_UNIT,['/usr/bin/python3','-B',str(SAMPLER)],2050.))
+     load_ready=time.monotonic()+5.
+-    while time.monotonic()<load_ready and not (C/'performance_r1569/criteria.json').exists():time.sleep(.1)
+-    assert (C/'performance_r1569/criteria.json').exists() and unit_info(LOAD_UNIT).get('ActiveState')=='active','owned resource observer failed to start'
++    while time.monotonic()<load_ready and not (C/'performance_r1585/criteria.json').exists():time.sleep(.1)
++    assert (C/'performance_r1585/criteria.json').exists() and unit_info(LOAD_UNIT).get('ActiveState')=='active','owned resource observer failed to start'
+     final_status=status();final_worker=json.loads((render/'broker/worker_status.json').read_bytes())
+     assert final_status['activation']['session_id']==h['activation']['session_id'] and final_status['worker_fresh']
+     assert final_status['activation']['service_deadline_epoch_sec']-time.time()>1700
+--- /home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/.runtime/simulation_resume_r1017/staging_resume_r1539/clock_full_task/load_clock_full_r1569.py
++++ /home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/.runtime/simulation_resume_r1017/staging_resume_r1578/clock_full_task/load_clock_full_r1585.py
+@@ -11,17 +11,17 @@
+ from simulation_validation.isolation import _storage
+ from affinity_runtime_evidence_r1532 import capture_process
+ C=Path('/home/zhuyupei/ssd_data/实验记录/Robot-Controller/maintenance/simulation_supplement_completion_20261109T041430Z')
+-batch_ref=reference(C/'clock_full_plan_r1563/criteria.json');batch=json.loads(checked_path(batch_ref).read_bytes())
++batch_ref=reference(C/'clock_full_plan_r1579/criteria.json');batch=json.loads(checked_path(batch_ref).read_bytes())
+ actual_affinity_helper=reference(capture_process.__code__.co_filename)
+ assert actual_affinity_helper==batch['affinity_evidence_helper']
+ assert [x['case_id'] for x in batch['cases']]==['A'] and batch['maximum_complete_task_entries']==1
+ case=batch['cases'][0]
+-unit='simulation-clock-full-r1567.service';assert case['task_unit']==unit and case['task_name']=='clock_full_r1567'
+-assert case['load_unit']=='simulation-clock-load-r1569.service' and case['load_output']==str(C/'performance_r1569')
+-P=C/'link_r1565/experiments/clock_full_r1567/physics';assert case['link_root']==str(P.parents[2])
++unit='simulation-clock-full-r1583.service';assert case['task_unit']==unit and case['task_name']=='clock_full_r1583'
++assert case['load_unit']=='simulation-clock-load-r1585.service' and case['load_output']==str(C/'performance_r1585')
++P=C/'link_r1581/experiments/clock_full_r1583/physics';assert case['link_root']==str(P.parents[2])
+ assert batch['source_manifest']==reference(C/'source_manifest_r1562.json')
+ budget_ref=batch['absolute_budget_plan'];budget=json.loads(checked_path(budget_ref).read_bytes())
+-assert budget_ref==reference(C/'clock_absolute_budget_plan_r1563/criteria.json')
++assert budget_ref==reference(C/'clock_absolute_budget_plan_r1579/criteria.json')
+ assert budget['absolute_task_growth_budget_bytes']==12*1024**3 and budget['ssd_available_floor_bytes']==20*1024**3
+ launch_path=Path(case['launch_root'])/'criteria.json';launch_wait=time.monotonic()+95
+ while not launch_path.exists() and time.monotonic()<launch_wait:time.sleep(.25)
+@@ -31,7 +31,7 @@
+ launch_available=launch_doc['absolute_budget_start_available_bytes'];stop_available=launch_doc['absolute_budget_stop_available_bytes']
+ assert type(launch_available) is int and launch_available>=32*1024**3
+ assert stop_available==max(20*1024**3,launch_available-12*1024**3)
+-out=C/'performance_r1569';storage,binding=_storage(out,'ssd');out.mkdir()
++out=C/'performance_r1585';storage,binding=_storage(out,'ssd');out.mkdir()
+ write_new(out/'criteria.json',dict(schema=1,batch_plan=batch_ref,case_id='A',unit=unit,physics_output=str(P),
+  samples=1000,period_sec=2,initial_worker_wait_sec=140,storage_reserve_bytes=20*1024**3,
+  absolute_budget_plan=budget_ref,launch_criteria=launch_ref,launch_available_bytes=launch_available,
+--- /home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/.runtime/simulation_resume_r1017/staging_resume_r1539/clock_full_task/manual_pause_clock_template_r1563.py
++++ /home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/.runtime/simulation_resume_r1017/staging_resume_r1578/clock_full_task/manual_pause_clock_template_r1579.py
+@@ -26,7 +26,7 @@
+ from simulation_validation.gpu_session_service import BROKER,DISPATCH
+ from experiment_storage import select
+ C=Path('/home/zhuyupei/ssd_data/实验记录/Robot-Controller/maintenance/simulation_supplement_completion_20261109T041430Z')
+-MASTER=C/'clock_full_plan_r1563/criteria.json';REGISTRY=MASTER.parent/'owned_registry.json'
++MASTER=C/'clock_full_plan_r1579/criteria.json';REGISTRY=MASTER.parent/'owned_registry.json'
+ SOURCE=C/'source_manifest_r1562.json';CONTROL=C/'checkpoint/PAUSED.json'
+ SOURCE_SHA='@SOURCE_SHA@'
+ MASTER_SHA='@MASTER_SHA@'
+@@ -94,7 +94,7 @@
+ 
+ def pin_task(row,info,source_ref):
+     unit=row['unit'];output=confined(row['output']);physics=confined(row['physics_output'])
+-    need(re.fullmatch(r'simulation-clock-full-r1567\.service',unit),'declared full-task unit required')
++    need(re.fullmatch(r'simulation-clock-full-r1583\.service',unit),'declared full-task unit required')
+     need(physics==output/'physics' and row.get('source_manifest')==source_ref,'exact source/physics output required')
+     argv=argv_of(info);module='simulation_validation.a_physics_run'
+     prefixes=([ '/usr/bin/python3','-B','-m',module,'run'],['/usr/bin/python3','-B','-s','-m',module,'run'])
+@@ -133,15 +133,15 @@
+                 need(row['unit']==case['render_unit'] and row['session']==str(Path(case['render_root'])/'session.json')
+                      and row['output']==str(Path(case['render_root'])/'broker'),'declared render ownership differs')
+             elif role=='owned_cuda':need(row['session']==str(Path(case['link_root'])/'session.json'),'declared CUDA ownership differs')
+-            else:need(row['unit']==case['load_unit']=='simulation-clock-load-r1569.service'
+-                and row['output']==case['load_output']==str(C/'performance_r1569')
++            else:need(row['unit']==case['load_unit']=='simulation-clock-load-r1585.service'
++                and row['output']==case['load_output']==str(C/'performance_r1585')
+                 and row['helper']==master['load_helper'],'declared resource observer ownership differs')
+     return registry,ref
+ 
+ 
+ def main():
+     p=argparse.ArgumentParser(description=__doc__);p.add_argument('operation',choices=('describe','pause'),nargs='?',default='describe')
+-    p.add_argument('--output',type=Path,default=C/'pause_r1563');args=p.parse_args()
++    p.add_argument('--output',type=Path,default=C/'pause_r1579');args=p.parse_args()
+     if args.operation=='describe':
+         print(json.dumps(dict(operation='describe',execution_started=False,output=str(args.output),master=str(MASTER),
+             registry=str(REGISTRY),pause_control=str(CONTROL),total_stop_wait_budget_sec=60,
+--- /home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/.runtime/simulation_resume_r1017/staging_resume_r1539/clock_full_task/preflight_clock_full_r1563.py
++++ /home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/.runtime/simulation_resume_r1017/staging_resume_r1578/clock_full_task/preflight_clock_full_r1579.py
+@@ -18,7 +18,7 @@
+     assert len(old)==len(new)==32 and old==new
+     _,record_ref,_,binding=module.production_candidate_binding()
+     lineage=module.finger_source_lineage();loader=module.verify_loader_checks(binding)
+-    from clock_trial_support_r1563 import component_evidence,capacity_evidence,CAPACITY_PLAN
++    from clock_trial_support_r1579 import component_evidence,capacity_evidence,CAPACITY_PLAN
+     components=component_evidence();arrival_checks=module.arrival_checks_evidence();capacity=capacity_evidence()
+     gate_error=None;prerequisites=None
+     if capacity['budget_frozen']:
+--- /home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/.runtime/simulation_resume_r1017/staging_resume_r1539/clock_full_task/prepare_clock_absolute_budget_r1563.py
++++ /home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/.runtime/simulation_resume_r1017/staging_resume_r1578/clock_full_task/prepare_clock_absolute_budget_r1579.py
+@@ -4,7 +4,7 @@
+ W=Path('/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade');sys.path.insert(0,str(W));sys.path.insert(0,str(Path(__file__).parent))
+ from simulation_validation.evidence import checked_path,reference,write_new
+ from simulation_validation.isolation import _storage
+-from clock_trial_support_r1563 import component_evidence,arrival_checks_evidence,source_transition,capacity_evidence,CAPACITY_PLAN,RETAINED_CAPACITY,ANALYSIS,SOURCE,RESUME,C,CALLER_PLAN,ARRIVAL_CHECKS,affinity_prerequisites
++from clock_trial_support_r1579 import component_evidence,arrival_checks_evidence,source_transition,capacity_evidence,CAPACITY_PLAN,RETAINED_CAPACITY,ANALYSIS,SOURCE,RESUME,C,CALLER_PLAN,ARRIVAL_CHECKS,affinity_prerequisites
+ control=json.loads((C/'checkpoint/PAUSED.json').read_bytes())
+ assert control.get('user_paused') is False and control.get('resume')==reference(RESUME)
+ assert control.get('new_user_deadline') is None and control.get('timed_pause_request') is None
+--- /home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/.runtime/simulation_resume_r1017/staging_resume_r1539/clock_full_task/prepare_clock_full_r1563.py
++++ /home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/.runtime/simulation_resume_r1017/staging_resume_r1578/clock_full_task/prepare_clock_full_r1579.py
+@@ -15,29 +15,29 @@
+ DEADLINE=None
+ PAUSE_REQUEST=None
+ B=W/'.runtime/simulation_resume_r1017'
+-OUT=C/'clock_full_plan_r1563'
++OUT=C/'clock_full_plan_r1579'
+ SOURCE=C/'source_manifest_r1562.json'
+ BASE_SOURCE=C/'source_manifest_r1403.json'
+ CONTROL_SOURCE=C/'source_manifest_r1521.json'
+ CHECKS=C/'production_loader_checks_r1404/results.json'
+ QROOT=C/'affinity_requalification_r1523'
+ QUALIFICATION_SOURCE=C/'source_manifest_r1521.json'
+-LAUNCHER=B/'launch_clock_full_r1564.py'
+-REVIEWER=B/'review_clock_full_r1568.py'
+-PAUSE_TEMPLATE=B/'manual_pause_clock_template_r1563.py'
+-PAUSE=B/'manual_pause_clock_r1563.py'
+-SAMPLER=B/'load_clock_full_r1569.py'
++LAUNCHER=B/'launch_clock_full_r1580.py'
++REVIEWER=B/'review_clock_full_r1584.py'
++PAUSE_TEMPLATE=B/'manual_pause_clock_template_r1579.py'
++PAUSE=B/'manual_pause_clock_r1579.py'
++SAMPLER=B/'load_clock_full_r1585.py'
+ RESUME=reference(C/'resume_r1513/authorization.json')
+ FACTOR='public_ROS_and_TaskClock_single_cache_publication_only; source1562 async_transport correction; retained0.1ms and qualified1523; same CPU/scene/model/speed/observer8/algorithm/deadlines; no buffer'
+-SUPPORT=B/'clock_trial_support_r1563.py'
++SUPPORT=B/'clock_trial_support_r1579.py'
+ sys.path.insert(0,str(Path(__file__).parent))
+-from clock_trial_support_r1563 import prerequisite_records
++from clock_trial_support_r1579 import prerequisite_records
+ import argparse
+ selection=argparse.ArgumentParser(description=__doc__)
+ selection.add_argument('--selected-single-factor',choices=('clock_publication_only',),required=True)
+ selection.parse_args()
+-continuation=reference(C/'continue_r1574/authorization.json')
+-assert continuation['sha256']=='d1790fd21b6f94c7761bf9668104a3594c87a89429d593a004b92b79f7c0f723'
++continuation=reference(C/'continue_r1578/authorization.json')
++assert continuation['sha256']=='b2d8eb7fdeb1cc8ebf445704990928a2d3b301647723e93e3f1e80ab403c172d'
+ prerequisites=prerequisite_records()
+ assert prerequisites['absolute_budget_evidence']['budget_frozen'] is True
+ assert prerequisites['absolute_budget_evidence']['current_start_admission'] is True
+@@ -74,15 +74,16 @@
+ storage,binding=_storage(OUT,'ssd');OUT.mkdir()
+ master=copy.deepcopy(json.loads((C/'thread_switch_full_plan_r1550/criteria.json').read_bytes()))
+ case=copy.deepcopy(master['cases'][0])
+-case.update(launch_root=str(C/'clock_full_r1564'),link_root=str(C/'link_r1565'),
+-    render_root=str(C/'render_task_r1566'),task_name='clock_full_r1567',
+-    task_unit='simulation-clock-full-r1567.service',render_unit='simulation-render-data-r1566.service',
+-    load_unit='simulation-clock-load-r1569.service',load_output=str(C/'performance_r1569'),
+-    review_output=str(C/'runtime_review_r1568'),runtime_plan=str(OUT/'runtime_criteria.json'),
++case.update(launch_root=str(C/'clock_full_r1580'),link_root=str(C/'link_r1581'),
++    render_root=str(C/'render_task_r1582'),task_name='clock_full_r1583',
++    task_unit='simulation-clock-full-r1583.service',render_unit='simulation-render-data-r1582.service',
++    load_unit='simulation-clock-load-r1585.service',load_output=str(C/'performance_r1585'),
++    review_output=str(C/'runtime_review_r1584'),runtime_plan=str(OUT/'runtime_criteria.json'),
+     review_helper=str(REVIEWER),previous_review=previous['path'],only_new_factor=FACTOR)
+ assert case['case_id']=='A' and case['initial_scene']==reference(C/'rectangular_box_r873/box/catalog/centered_004/results.json')
+ assert case['world_object']==reference(C/'rectangular_box_r873/box/world.json') and case['geometry_preflight'] is None
+-master.update(continuation=continuation,selected_single_factor='clock_publication_only',
++master.update(continuation=continuation,interrupted_prior_trial=prerequisites['interrupted_prior_trial'],
++    selected_single_factor='clock_publication_only',
+     buffered_reader_candidate_enabled=False,graph_thread_switch_ms=.1,previous_graph_thread_switch_ms=.1,
+     cases=[case],source_manifest=reference(SOURCE),user_resume=RESUME,
+     maximum_complete_task_entries=1,maximum_correction_repeat_entries=0,
+@@ -117,7 +118,8 @@
+ write_new(OUT/'criteria.json',master)
+ master_ref=reference(OUT/'criteria.json')
+ runtime=copy.deepcopy(json.loads((C/'thread_switch_full_plan_r1550/runtime_criteria.json').read_bytes()))
+-runtime.update(continuation=continuation,selected_single_factor='clock_publication_only',
++runtime.update(continuation=continuation,interrupted_prior_trial=prerequisites['interrupted_prior_trial'],
++    selected_single_factor='clock_publication_only',
+     buffered_reader_candidate_enabled=False,graph_thread_switch_ms=.1,previous_graph_thread_switch_ms=.1,
+     created_utc_ns=time.time_ns(),source_manifest=reference(SOURCE),user_resume=RESUME,
+     batch_plan=master_ref,case_id='A',batch_declared_task_entries=1,previous_run=previous,baseline_review=baseline,
+--- /home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/.runtime/simulation_resume_r1017/staging_resume_r1539/clock_full_task/review_clock_full_r1568.py
++++ /home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/.runtime/simulation_resume_r1017/staging_resume_r1578/clock_full_task/review_clock_full_r1584.py
+@@ -29,7 +29,7 @@
+ 
+ C = Path('/home/zhuyupei/ssd_data/实验记录/Robot-Controller/maintenance/simulation_supplement_completion_20261109T041430Z')
+ P = G = TASK = None
+-MASTER_PATH = C/'clock_full_plan_r1563/criteria.json'
++MASTER_PATH = C/'clock_full_plan_r1579/criteria.json'
+ MASTER_REF = CASE = LAUNCH_ROOT = RUNTIME_PLAN = REVIEW_OUTPUT = PREVIOUS_REVIEW_REF = None
+ DISPLAY = 'simulation-resident-display-r1017.service'
+ MANIFEST = C/'source_manifest_r1562.json'
+@@ -42,9 +42,9 @@
+ RESUME_SOURCE = C/'source_manifest_r1471.json'
+ AFFINITY_PLAN = C/'affinity_plan_r1520/criteria.json'
+ FAILED_STORAGE_PLAN = C/'sensor_storage_plan_r1423/criteria.json'
+-CODEC_SUPPORT = Path(__file__).with_name('clock_trial_support_r1563.py')
++CODEC_SUPPORT = Path(__file__).with_name('clock_trial_support_r1579.py')
+ sys.path.insert(0,str(Path(__file__).parent))
+-from clock_trial_support_r1563 import actual_clock_publication_binding, clock_source_transition, failed_storage_transition, codec_source_transition, historical_arrival_transition, caller_source_transition, source_transition as affinity_source_transition, actual_arrival_diagnostic, arrival_checks_evidence, actual_perception_candidate_binding, actual_caller_freeze_behavior, prerequisite_records as codec_prerequisites, qualification_dependencies_current, actual_codec_evidence
++from clock_trial_support_r1579 import actual_clock_publication_binding, clock_source_transition, failed_storage_transition, codec_source_transition, historical_arrival_transition, caller_source_transition, source_transition as affinity_source_transition, actual_arrival_diagnostic, arrival_checks_evidence, actual_perception_candidate_binding, actual_caller_freeze_behavior, prerequisite_records as codec_prerequisites, qualification_dependencies_current, actual_codec_evidence
+ COMPLETION_SOURCE = C/'source_manifest_r1341.json'
+ LOADER_SOURCE = C/'source_manifest_r1387.json'
+ LOADER_TEST_SOURCE = C/'source_manifest_r1398.json'
+@@ -86,12 +86,12 @@
+             or [x.get('case_id') for x in master['cases']]!=['A'] or case_id!='A'):
+         raise ValueError('new bounded single-case production candidate plan/source contract differs')
+     CASE=master['cases'][0]
+-    expected=dict(launch_root=str(C/'clock_full_r1564'),
+-        link_root=str(C/'link_r1565'),render_root=str(C/'render_task_r1566'),
+-        task_name='clock_full_r1567',task_unit='simulation-clock-full-r1567.service',
+-        render_unit='simulation-render-data-r1566.service',review_output=str(C/'runtime_review_r1568'),
+-        runtime_plan=str(C/'clock_full_plan_r1563/runtime_criteria.json'),
+-        review_helper=str(W/'.runtime/simulation_resume_r1017/review_clock_full_r1568.py'))
++    expected=dict(launch_root=str(C/'clock_full_r1580'),
++        link_root=str(C/'link_r1581'),render_root=str(C/'render_task_r1582'),
++        task_name='clock_full_r1583',task_unit='simulation-clock-full-r1583.service',
++        render_unit='simulation-render-data-r1582.service',review_output=str(C/'runtime_review_r1584'),
++        runtime_plan=str(C/'clock_full_plan_r1579/runtime_criteria.json'),
++        review_helper=str(W/'.runtime/simulation_resume_r1017/review_clock_full_r1584.py'))
+     if any(CASE.get(k)!=v for k,v in expected.items()):
+         raise ValueError('new single-case owner/path identities differ')
+     for key in ('launch_root','link_root','render_root','review_output'):
+@@ -3772,7 +3772,7 @@
+             launch=json.loads(checked_path(reference(LAUNCH_ROOT/'criteria.json')).read_bytes())
+             if not (master['selected_single_factor']==launch['selected_single_factor']=='clock_publication_only'
+                 and master['buffered_reader_candidate_enabled'] is launch['buffered_reader_candidate_enabled'] is False
+-                and master['continuation']==launch['continuation']==reference(C/'continue_r1574/authorization.json')
++                and master['continuation']==launch['continuation']==reference(C/'continue_r1578/authorization.json')
+                 and schedule['requested_ms']==.1 and type(schedule['actual_sec']) in (int,float)
+                 and abs(schedule['actual_sec']-.0001)<=1e-12
+                 and schedule['scope']=='this isolated graph interpreter only'
+@@ -3806,7 +3806,7 @@
+                 independent_of_original30=True,real_time_acceptance=False)
+         if result['cpu_policy_binding']['passed']:
+             try:
+-                result['cpu_affinity_observation']=cpu_module.summarize_samples(C/'performance_r1569/samples.jsonl',cpu_startup)
++                result['cpu_affinity_observation']=cpu_module.summarize_samples(C/'performance_r1585/samples.jsonl',cpu_startup)
+             except (OSError,KeyError,TypeError,ValueError,AttributeError) as exc:
+                 result['cpu_affinity_observation']=dict(complete_continuous_coverage_claimed=False,error=type(exc).__name__+': '+str(exc))
+         else:

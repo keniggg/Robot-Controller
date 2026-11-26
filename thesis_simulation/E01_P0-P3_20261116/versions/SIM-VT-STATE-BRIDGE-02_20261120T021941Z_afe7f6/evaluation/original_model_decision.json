@@ -1,0 +1,62 @@
+{
+  "status": "ORIGINAL_MODEL_EXACT_STATE_UNREPRESENTABLE",
+  "observed_variant_needed": true,
+  "requested": {
+    "Joint1": -1.8607186805391034,
+    "Joint2": 0.3349661807422812,
+    "Joint3": -0.11920352649293574,
+    "Joint4": -0.010730818460017506,
+    "Joint5": -0.37276890309543714,
+    "Joint6": -0.006152439222218723,
+    "left_finger": -0.02499954624715729,
+    "right_finger": 0.02500044422391421
+  },
+  "readbacks": {
+    "left_then_right": {
+      "Joint1": "-1.8607186805391034",
+      "Joint2": "0.33496618074228118",
+      "Joint3": "-0.11920352649293574",
+      "Joint4": "-0.010730818460017506",
+      "Joint5": "-0.37276890309543714",
+      "Joint6": "-0.0061524392222187226",
+      "left_finger": "-0.02500044422391421",
+      "right_finger": "0.02500044422391421"
+    },
+    "right_then_left": {
+      "Joint1": "-1.8607186805391034",
+      "Joint2": "0.33496618074228118",
+      "Joint3": "-0.11920352649293574",
+      "Joint4": "-0.010730818460017506",
+      "Joint5": "-0.37276890309543714",
+      "Joint6": "-0.0061524392222187226",
+      "left_finger": "-0.024999546247157289",
+      "right_finger": "0.02500044422391421"
+    },
+    "after_reapplying_right": {
+      "Joint1": "-1.8607186805391034",
+      "Joint2": "0.33496618074228118",
+      "Joint3": "-0.11920352649293574",
+      "Joint4": "-0.010730818460017506",
+      "Joint5": "-0.37276890309543714",
+      "Joint6": "-0.0061524392222187226",
+      "left_finger": "-0.02500044422391421",
+      "right_finger": "0.02500044422391421"
+    }
+  },
+  "left_then_right_exact": false,
+  "right_then_left_exact": true,
+  "right_then_left_satisfies_bounds": true,
+  "right_then_left_satisfies_mimic": false,
+  "after_reapplying_right_exact": false,
+  "original_mimic_residual_m": 8.979767569215757e-07,
+  "reason": "Master setter reapplies mimic to the dependent left joint; left-last can only leave an inconsistent raw slot.",
+  "evidence": {
+    "path": "runs/original_state_v3/native_stdout.json",
+    "sha256": "e153069aa93aec45852f0a46962e3d2f686cd38eba1b617b3bf047a2ed77dadc"
+  },
+  "isolation": {
+    "path": "runs/original_state_v3/isolation_result.json",
+    "sha256": "d3ce19da0428c02e235c3a29ea93d7b8a828d84f3d7c8e6933cb32dd4425e203"
+  },
+  "fcl_run": false
+}

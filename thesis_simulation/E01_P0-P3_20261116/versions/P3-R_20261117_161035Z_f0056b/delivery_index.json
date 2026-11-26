@@ -1,0 +1,401 @@
+{
+  "new_version_root": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b",
+  "report": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/reports/P3-R_动态视觉观测链补充验收报告.md",
+  "parent_report": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/reports/P3-R_动态视觉观测链补充验收报告.md",
+  "validation": {
+    "status": "P3R_DELIVERED_FULL_P3_PARTIAL",
+    "old_parent_anchors_verified": 37,
+    "old_robot_git_status_matches_start": true,
+    "new_dynamics_steps": 29472,
+    "new_frames": 895,
+    "full_P3_accepted": false,
+    "new_figure_files_verified": 20,
+    "owned_processes": [
+      {
+        "label": "figure_rebuild_check_01",
+        "registered_finished": false,
+        "actual_owned_child_still_alive": false
+      },
+      {
+        "label": "dynamic_batch_01",
+        "registered_finished": true,
+        "actual_owned_child_still_alive": false
+      },
+      {
+        "label": "conditions_01",
+        "registered_finished": true,
+        "actual_owned_child_still_alive": false
+      },
+      {
+        "label": "vision_dynamic_01",
+        "registered_finished": true,
+        "actual_owned_child_still_alive": false
+      },
+      {
+        "label": "new_figures_01",
+        "registered_finished": true,
+        "actual_owned_child_still_alive": false
+      },
+      {
+        "label": "dynamic_batch_02",
+        "registered_finished": true,
+        "actual_owned_child_still_alive": false
+      }
+    ],
+    "no_running_experiment": true,
+    "old_incident_records_retained": true,
+    "formal_E01_started": false,
+    "E02_started": false,
+    "network_training_started": false,
+    "real_hardware_connected": false,
+    "at_utc": "2026-11-17T16:49:13.839672+00:00"
+  },
+  "source_commit_before_completion": "2debc1d94d7d4c5da809028cb5acec9686a866fe",
+  "files": [
+    {
+      "path": "CURRENT_DELIVERY.json",
+      "size_bytes": 478,
+      "sha256": "2c56d0749a4b5691f918c4fb92ad2a64d25fe64a8bbbfd491f8e2356ed85a6cc"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 485,
+      "sha256": "4d853e061d95460844f40e908a9db1c0ced4aa0ed8d9f87faa3534817b672008"
+    },
+    {
+      "path": "data_lineage.csv",
+      "size_bytes": 45611161,
+      "sha256": "c49bdf9f8d6faf6d1d624be3edddd3f412a5207180922b0cc6a86a3a3f428978"
+    },
+    {
+      "path": "documentation/P3R_acceptance_matrix.csv",
+      "size_bytes": 7398,
+      "sha256": "8d279b9e10feef621d21d5c807f40fde0a826aac43e4d44f6b1458a6134e8677"
+    },
+    {
+      "path": "documentation/P3R_review_plan.md",
+      "size_bytes": 3892,
+      "sha256": "585e275408c662444827faecab61a3cf911efc67bea4e4f066f9548c0163015f"
+    },
+    {
+      "path": "documentation/P3R_新图与追溯规范.md",
+      "size_bytes": 2772,
+      "sha256": "0b7c4f557dd399c0644353ab6f8e6ff18e9097c526efdc05bd1b3b291951adc0"
+    },
+    {
+      "path": "documentation/PREDICTOR_AVAILABILITY.md",
+      "size_bytes": 4249,
+      "sha256": "20f6a5bcd2d848499470b6faf65f437d2564e95c3d9256d789c0f827eef56ccd"
+    },
+    {
+      "path": "documentation/source_component_audit.json",
+      "size_bytes": 1274,
+      "sha256": "9b0753fa39643dac4edb41baa7579bb0c6692e364c3cb89f7ca5964acbf020e8"
+    },
+    {
+      "path": "documentation/旧P3缺项与可复用证据审计.md",
+      "size_bytes": 2992,
+      "sha256": "6b4f651171ac11d5738b937f39e631ffb35dfbb2f6ec68018136bdb8d563cbd5"
+    },
+    {
+      "path": "experiment_manifest.json",
+      "size_bytes": 799362,
+      "sha256": "9df9ec1eedb3af9e7e47e1f8c927f2d132730c469dbdebabf1175370c3506016"
+    },
+    {
+      "path": "figure_manifest.json",
+      "size_bytes": 26596759,
+      "sha256": "c9b56556bd4c68d272366f8b3763565ec82caf48ff2a7cb586bc24b72ad6ccec"
+    },
+    {
+      "path": "manifests/P3R_delivery_v1/data_lineage.csv",
+      "size_bytes": 45611161,
+      "sha256": "c49bdf9f8d6faf6d1d624be3edddd3f412a5207180922b0cc6a86a3a3f428978"
+    },
+    {
+      "path": "manifests/P3R_delivery_v1/experiment_manifest.json",
+      "size_bytes": 934437,
+      "sha256": "e55de9dbe0c5269beb1d653fd077b8612fcc51ff27facb953b56bef3c28e0572"
+    },
+    {
+      "path": "manifests/P3R_delivery_v1/figure_manifest.json",
+      "size_bytes": 26596759,
+      "sha256": "c9b56556bd4c68d272366f8b3763565ec82caf48ff2a7cb586bc24b72ad6ccec"
+    },
+    {
+      "path": "parent_binding.json",
+      "size_bytes": 382,
+      "sha256": "47024dc03d46e495ec906d42fb1a460bc0c8ad6259493989f6f378fb9b7d1cad"
+    },
+    {
+      "path": "project/configs/A_cylinder_dynamic.json",
+      "size_bytes": 3184,
+      "sha256": "bacccea7d969f564cf99b1a645342bebdb1b9a896871866cd57320d52b4566af"
+    },
+    {
+      "path": "project/configs/A_long_box_dynamic.json",
+      "size_bytes": 3173,
+      "sha256": "9ef81ce7659ce29ba96f29028ed5d1c932fe329d61b9266320e884843791a1a2"
+    },
+    {
+      "path": "project/configs/A_small_box_dynamic.json",
+      "size_bytes": 3181,
+      "sha256": "68b703dc78b75f07c3763ac28d60b38292c92fed22ed34a8b0855dcba1497e08"
+    },
+    {
+      "path": "project/configs/degradation_conditions.json",
+      "size_bytes": 1087,
+      "sha256": "76d80944211ef8bab7dd40bf82500b433ac0114bc8c1e0515e7c2f75c3c24483"
+    },
+    {
+      "path": "project/configs/preregistered_protocol.json",
+      "size_bytes": 1361,
+      "sha256": "199b293051ce8af107492a3f4cb3647e247b1f4e5451e5798b5d236ac43db0cd"
+    },
+    {
+      "path": "project/perception/conditions.py",
+      "size_bytes": 3657,
+      "sha256": "560844abde872a1c6bd0faa5a7ea2f6140ae9c5d0ffaf9b83a442a198d213d74"
+    },
+    {
+      "path": "project/perception/degradation.py",
+      "size_bytes": 15087,
+      "sha256": "b18901921450bb4aeba49075df5adf53423357535808f87d90ad13b2a2827867"
+    },
+    {
+      "path": "project/perception/derive_conditions.py",
+      "size_bytes": 8583,
+      "sha256": "f1b7a04318d668b94f2ff0a6affd3c95c6ebe9e891c55bfac56b2f336b50e7f4"
+    },
+    {
+      "path": "project/perception/run_visual_validation.py",
+      "size_bytes": 11580,
+      "sha256": "8b306ca8355328113ec453bee0f3e31cf87882e08747d236aa94887c2f4d8559"
+    },
+    {
+      "path": "project/perception/visual_observer.py",
+      "size_bytes": 13451,
+      "sha256": "5ac5d991543453f3f60256c90c9d31023851338cab6e2c6a3b0941360ea8fdc0"
+    },
+    {
+      "path": "project/scripts/deadline_guard.py",
+      "size_bytes": 373,
+      "sha256": "fe468a0e2d7e04df45c1a2687946d36732a5ec60d137440aeb54794d9e3e6bbd"
+    },
+    {
+      "path": "project/scripts/deadline_watchdog.py",
+      "size_bytes": 1974,
+      "sha256": "117b5cd96f3d14e1259a2305f71a6ed9bdcf07cf0fcebc0cd0baf2aad8e4902a"
+    },
+    {
+      "path": "project/scripts/extract_inputs.py",
+      "size_bytes": 3938,
+      "sha256": "bf81142904d470a7280aaf7a3d5e7f930a75d95a880fecddba1853875d26f9cd"
+    },
+    {
+      "path": "project/scripts/rebuild_all_figures.py",
+      "size_bytes": 183,
+      "sha256": "a190b7bd38b11aa05ea1bb25b388b6375ebc0b60c883215a8abc073bdd8cc342"
+    },
+    {
+      "path": "project/scripts/run_owned.py",
+      "size_bytes": 2769,
+      "sha256": "84bdfea81848f763b925a3b668bedd1e52f9ef61c3faf31049d227058e2e47c7"
+    },
+    {
+      "path": "project/scripts/storage_guard.py",
+      "size_bytes": 719,
+      "sha256": "b8860519f67ba0cbe90adfdcf6fdaffd2decc5ec4f3e27b88e568dcd70a6c3f7"
+    },
+    {
+      "path": "project/scripts/validate_figure_rebuild.py",
+      "size_bytes": 3687,
+      "sha256": "710633dc491f1bca3f1e9e39cc502b615503e746883edd6ff77e3d377c1f7520"
+    },
+    {
+      "path": "project/simulation/derived_models/A_cylinder.json",
+      "size_bytes": 1529,
+      "sha256": "f382be542bdfcac216acac85014a57d41632277fd85bb1b892d1317c2deb1e7b"
+    },
+    {
+      "path": "project/simulation/derived_models/A_cylinder.xml",
+      "size_bytes": 8553,
+      "sha256": "e12f02aa4363600c22dc64007ca55311840a8814e8380ed34154c5ea1d854b31"
+    },
+    {
+      "path": "project/simulation/derived_models/A_long_box.json",
+      "size_bytes": 1524,
+      "sha256": "b2bd8737e0608a3c2b100ea50ea0b5939d2206aedc0a0bc84cb8327c1a122309"
+    },
+    {
+      "path": "project/simulation/derived_models/A_long_box.xml",
+      "size_bytes": 8558,
+      "sha256": "1cc5cccd5304e59c9ebde204852b6718f2f3fa5e11c24ac6cbd3da3f3ee1ffed"
+    },
+    {
+      "path": "project/simulation/derived_models/A_small_box.json",
+      "size_bytes": 1527,
+      "sha256": "8f8e2d578a52bb05bde59adc747ff3a9ec1a4a8a21a099c45da034415ef25e1b"
+    },
+    {
+      "path": "project/simulation/derived_models/A_small_box.xml",
+      "size_bytes": 8537,
+      "sha256": "938b773ca76cf97cc2a0ed9281bd6c9ee0b32c1438c138f0be0adf5191dcef71"
+    },
+    {
+      "path": "project/simulation/run_dynamic_pilot.py",
+      "size_bytes": 32785,
+      "sha256": "c76ac41f0af3faafcf32896edd305d4370a717786c9473c9a237afdd875e6688"
+    },
+    {
+      "path": "project/simulation/test_dynamic_contracts.py",
+      "size_bytes": 4478,
+      "sha256": "9dbff1d39db62f6f6eed2e416a4e38f1f45bbde812bcc9c41012fa0e627368a7"
+    },
+    {
+      "path": "project/visualization/figure_01_platform.py",
+      "size_bytes": 67,
+      "sha256": "60d0ccb4291c37dce3e14bfd7f042ef76d4079cf89eb987616d4f4ccb023b84a"
+    },
+    {
+      "path": "project/visualization/figure_02_observed_stages.py",
+      "size_bytes": 67,
+      "sha256": "b146bec71fbe9a7f394ed03290c479823e0be1c08e12d2fbb26d5587d5f397f9"
+    },
+    {
+      "path": "project/visualization/figure_03_dynamics_contact.py",
+      "size_bytes": 67,
+      "sha256": "adca64023a37ee1f2b94dd778627a2c64f5864a5fab2c1ec4193749b7b218ec9"
+    },
+    {
+      "path": "project/visualization/figure_04_visibility_fov.py",
+      "size_bytes": 67,
+      "sha256": "d16cf5d80524256cd8d22bc8edc4b8d0dd879a3d6650b865e2c6254730d6be05"
+    },
+    {
+      "path": "project/visualization/figure_05_depth_quality.py",
+      "size_bytes": 67,
+      "sha256": "bef3be63a064bbac1e43878df7558138093eddb0a41ac2777d87ab333b501baa"
+    },
+    {
+      "path": "project/visualization/figure_06_predicted_masks.py",
+      "size_bytes": 67,
+      "sha256": "b330a50e3f703eee01ad7a5d3912c3818c929deaa4fe1c9d04934b90fc7d0d44"
+    },
+    {
+      "path": "project/visualization/figure_07_segmentation_pose.py",
+      "size_bytes": 67,
+      "sha256": "182619b5b00d5c21248cda93fcb9ba472e9c022a5bb4a0d573400f5c284d3484"
+    },
+    {
+      "path": "project/visualization/figure_08_age_loss.py",
+      "size_bytes": 67,
+      "sha256": "1af6237ca27629945f0cbf589277a0cca4d2764ac2f9c2b1048fe9c10ef5f05b"
+    },
+    {
+      "path": "project/visualization/figure_09_degradation_scope.py",
+      "size_bytes": 67,
+      "sha256": "33083dbec0e975f98eef62d686f2a10e3841c3f5191d267cee1f68d48f4af691"
+    },
+    {
+      "path": "project/visualization/figure_10_phase_coverage.py",
+      "size_bytes": 68,
+      "sha256": "59ed9afedb3a0cec1403ed7bf1319aabfc34761fd1e225df62a52828c8d54a47"
+    },
+    {
+      "path": "project/visualization/p3r_figures.py",
+      "size_bytes": 30241,
+      "sha256": "0d6f32a741f87b30b4ec9fcab06d2a7b58f2bc3c056a116b9d9a1388ac6369b6"
+    },
+    {
+      "path": "reports/P3-R_动态视觉观测链补充验收报告.md",
+      "size_bytes": 12813,
+      "sha256": "3f2a59002e0769385ebf552978ea1d8889c0a28532653514a13a5e32bebdb2cb"
+    },
+    {
+      "path": "reports/P3R_acceptance_decision.json",
+      "size_bytes": 623,
+      "sha256": "b73df03111029c3aad2ea83db611f41050c9fdebd8cd9cd193319d2f9e2f8ea2"
+    },
+    {
+      "path": "reports/actual_figure_review.json",
+      "size_bytes": 26078,
+      "sha256": "39a3f8f290ff99e7724e186a03309a40481c21ec224d35435899a3df0bae3200"
+    },
+    {
+      "path": "reports/actual_figure_review.md",
+      "size_bytes": 1984,
+      "sha256": "21991b6a60079c4aae492e4b3b5912602d523ee22650335c63b71d650cf6663e"
+    },
+    {
+      "path": "reports/dynamic_actual_review.json",
+      "size_bytes": 23715,
+      "sha256": "5494754f831e115394ef7c83f08a659221c7d35070d9360117e827d71d904e1d"
+    },
+    {
+      "path": "reports/dynamic_actual_review.md",
+      "size_bytes": 2917,
+      "sha256": "408725412ed7e1c40622b67a3aa4e548cee01fc213e73ffa9840f57fb7ecdbdb"
+    },
+    {
+      "path": "reports/figure_rebuild_validation.json",
+      "size_bytes": 19571,
+      "sha256": "9cc136459af3c2acfe362851bae8bfdb5a00f2131782e4cbc743410f229f2a39"
+    },
+    {
+      "path": "reports/figure_wrapper_termination_reconciliation.json",
+      "size_bytes": 506,
+      "sha256": "c887c974b738f4a9033ee93cda91c38b4f0952454e597de91df4c6a65c2a2759"
+    },
+    {
+      "path": "reports/final_delivery_validation.json",
+      "size_bytes": 1302,
+      "sha256": "ab4acd6e345323358bb7017a9401f93166949d31396879d86d7c5a11a99c1628"
+    },
+    {
+      "path": "reports/final_report_peer_review.json",
+      "size_bytes": 443,
+      "sha256": "5d80c163c483490ea7e982f4f25e483aa6ca038f85f66f6fd7044d9a3e8fb3d7"
+    },
+    {
+      "path": "reports/frozen_component_contracts.json",
+      "size_bytes": 628,
+      "sha256": "5022a53bca93fb31499c7f53d9bf0800ae1c0ebfb3bf791fff8743978c008770"
+    },
+    {
+      "path": "reports/launcher_prephysics_failure_01.json",
+      "size_bytes": 413,
+      "sha256": "648c04941a4d5e9ec133cb066836cb759129294cdfa41753b9edf479151f5385"
+    },
+    {
+      "path": "reports/old_parent_immutability_check.json",
+      "size_bytes": 8929,
+      "sha256": "bec22a99d3b010969ce443b2bb70a55bd65888f7eff8b5e7e96474aee039c656"
+    },
+    {
+      "path": "reports/predictor_initial_cpu_probe.json",
+      "size_bytes": 986,
+      "sha256": "489c5c42bc8e02f897e85bf1864599f6b002f8afa9b31e8a6fbfb65b8e5d2d32"
+    },
+    {
+      "path": "reports/report_revisions/P3-R_补充验收报告_封口前v1.md",
+      "size_bytes": 12600,
+      "sha256": "635678721ea4ad3ff8fba0224d4890c03f02dbdac122e39440f947899841782d"
+    },
+    {
+      "path": "scripts/rebuild_all_figures.py",
+      "size_bytes": 183,
+      "sha256": "765c865788263800dd348f1949fef937619fe59dc5127e7f86c331612b8cbf85"
+    },
+    {
+      "path": "scripts/validate_figure_rebuild.py",
+      "size_bytes": 3687,
+      "sha256": "c2be8ec7c8e981cb4e12a8b07deed0cd3f5b564f6c95f881c9cfcbbe247d0e72"
+    },
+    {
+      "path": "storage_binding.json",
+      "size_bytes": 600,
+      "sha256": "accca0bee6718b8382b40376337049749bd7b7d2f44af65a32997f81f20f7a58"
+    }
+  ]
+}

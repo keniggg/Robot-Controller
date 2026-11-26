@@ -1,0 +1,44 @@
+{
+  "fixture_signature": {
+    "status": "BUILD_BLOCKED_INVALID_APPROVAL",
+    "check": "PASS",
+    "receipt": {
+      "review_status": "REJECTED",
+      "reason": "FIELDS:receipt",
+      "request_id": "06K-ba3d6e-build-01",
+      "execution": "DENY",
+      "effective_budget": 0
+    },
+    "effective_budget": 0,
+    "execution": "DENY",
+    "M0_M6": "HOLD",
+    "counters": {
+      "real_xml_loads": 0,
+      "real_xml_compiles": 0,
+      "real_trycompile_calls": 0,
+      "real_mj_step_calls": 0,
+      "new_mjb": 0,
+      "main_steps": 0,
+      "formal_trials": 0,
+      "motion": 0,
+      "dispatch": 0,
+      "hardware": 0,
+      "rgbd": 0,
+      "yolo": 0,
+      "formal_grants": 0
+    },
+    "new_fault_cases": 43,
+    "real_sdk_stops_registered": 23,
+    "off_guest_witness": "UNBOUND",
+    "new_model_qualification": "NOT_RUN",
+    "exit_code": 3
+  },
+  "changed_pin_index": {
+    "status": "BUILD_BLOCKED_EVIDENCE_ERROR",
+    "check": "FAIL",
+    "reason": "PIN_INDEX",
+    "execution": "DENY",
+    "effective_budget": 0,
+    "exit_code": 4
+  }
+}

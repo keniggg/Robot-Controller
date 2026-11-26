@@ -1,0 +1,8 @@
+{
+  "parent_root": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116",
+  "pinned_runtime_paths": {
+    "mujoco": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/project/vendor/mujoco-3.2.3",
+    "pyopengl": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/project/vendor/pyopengl_3_1_7"
+  },
+  "scope": "new P3-R version; old manifests/raw/log incidents immutable"
+}

@@ -1,0 +1,22 @@
+{
+  "source_step": 128,
+  "simulation_time_s": 0.25600000000000017,
+  "source_group_id": "SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877_physical_source_01",
+  "control_reference": [
+    -1.8258121106653962,
+    0.3390097541227267,
+    -0.11351457830353745,
+    -0.010737865515199488,
+    -0.3712233506683252,
+    -0.006135923151542565,
+    -0.025,
+    0.025
+  ],
+  "source_snapshot_sha256": "00b5668d081d51312229c7e9213335aa89ac4907482dfadd5e62a7bc14af50f2",
+  "control_reference_f64le_sha256": "5fe9ee9a9eff48fe7554a7af52fe408c47a916934f179f33d306563a886c0bdc",
+  "source_snapshot": {
+    "path": "evidence/observed_start.json",
+    "sha256": "00b5668d081d51312229c7e9213335aa89ac4907482dfadd5e62a7bc14af50f2"
+  },
+  "scope": "same freshly settled actual applied references"
+}

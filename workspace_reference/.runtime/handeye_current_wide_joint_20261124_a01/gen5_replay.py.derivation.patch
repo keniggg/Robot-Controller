@@ -1,0 +1,11 @@
+--- /home/zhuyupei/alicia_wa_full/.runtime/handeye_effective_model8_external_20261124_a01/gen5_replay.py
++++ /home/zhuyupei/alicia_wa_full/.runtime/handeye_current_wide_joint_20261124_a01/gen5_replay.py
+@@ -16,7 +16,7 @@
+ f=M/'gen5_fixed_board_followthrough_chBsdaby/registration/plane_validation.json';d=read(f);bagfile=Path(d['record'])/'keyframes.bag'
+ metricfile=W/'.runtime/audit_joint_metric_identifiability.py';spec=importlib.util.spec_from_file_location('gen5_metric',metricfile);metric=importlib.util.module_from_spec(spec);spec.loader.exec_module(metric)
+ model=W/'.runtime/candidate_models/expanded_metric_20260929/alicia_expanded_metric_candidate.urdf';eye=model.parent/'d405_expanded_metric_candidate_eye_on_hand.yaml';fk=metric.MetricFk(model.read_text());X0=metric.handeye(eye)[0]
+-cfile=R/'.runtime/handeye_effective_model8_20261124_a01/result/candidate_frozen.json';assert sha(cfile)=='1af8082209e221409818ba6de9c44176b90a8b94cf26d448dcf54518f59b59af';c=read(cfile);Xe=np.array(c['X_tool_camera_link']);off=np.radians(c['effective_offsets_deg'])
++cfile=R/'.runtime/handeye_current_wide_joint_20261124_a01/candidate_frozen.json';assert sha(cfile)=='70a195ab40b40386d463bd5ffa094988cd467dc8483384e432f7e366e5c6cbe7';c=read(cfile);Xe=np.array(c['X_tool_camera_link']);off=np.radians(c['effective_offsets_deg'])
+ topics=['/alicia_d/accepted_joint_states','/joint_states'];feedback={t:[] for t in topics}
+ with rosbag.Bag(str(bagfile)) as bag:
+  for topic,msg,receipt in bag.read_messages(topics=topics):

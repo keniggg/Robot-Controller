@@ -1,0 +1,26 @@
+--- /home/zhuyupei/alicia_wa_full/.runtime/handeye_sampling3_candidate_20261124_a01/wider_board_step.py
++++ /home/zhuyupei/alicia_wa_full/.runtime/handeye_pair_grasp_20261124_a03/fault_pose_rebound_step/wider_board_step.py
+@@ -34,10 +34,10 @@
+     if module is None or Path(module.__file__).resolve().parent!=candidate_dir:
+         raise RuntimeError('independent diagnostic module resolved outside the candidate: '+module_name)
+ board=original.make_diagnostic_class(base)
+-fragments=root/'.runtime/candidate_models/expanded_metric_20260929'
+-active_sha='7812d6b69e854ed9f37b4e3cbd813ecd53dab3504065b2d04d287abc6fd852e0'
+-eye_file=fragments/'d405_expanded_metric_candidate_eye_on_hand.yaml'
+-eye_sha='637701accca5eb5042075c213c5e00e9b189d3cd7788d916c8c06bf89f7b1a0c'
++fragments=root/'.runtime/candidate_models/current_assembly_20261124_a01'
++active_sha='636caf20c904a121d97e87914997f7329629b887a3b3a0ac649a369498e3c342'
++eye_file=fragments/'current_assembly_effective78_eye_on_hand.yaml'
++eye_sha='daef70c87b25bc0f116b019973c4a45b53be26f67298b70ffd4b1b8be798f9a8'
+ 
+ def sha_path(path):
+     return hashlib.sha256(path.read_bytes()).hexdigest()
+@@ -109,7 +109,7 @@
+ storage=Path('/home/zhuyupei/ssd_data/实验记录/Robot-Controller/maintenance')
+ assert sid==args.out and sid.parent==storage
+ assert subprocess.check_output(['findmnt','-n','-T',str(storage),'-o','UUID,FSTYPE'],text=True).split()==['32eb02e3-31f1-42c4-9b1a-6af81f5751e3','ext4']
+-assert sha_path(fragments/'alicia_expanded_metric_candidate.urdf')==active_sha and sha_path(eye_file)==eye_sha
++assert sha_path(fragments/'current_assembly_effective78.urdf')==active_sha and sha_path(eye_file)==eye_sha
+ sid.mkdir()
+ (sid/'ros').mkdir()
+ os.environ['ROS_LOG_DIR']=str(sid/'ros')

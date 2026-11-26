@@ -1,0 +1,38 @@
+--- /home/zhuyupei/alicia_wa_full/.runtime/handeye_external_second_axis_20261124_a01/compare_batch_baseline_dedup.py
++++ /home/zhuyupei/alicia_wa_full/.runtime/handeye_external_second_axis_20261124_a01/compare_batch_baseline_original_window.py
+@@ -1,5 +1,5 @@
+ """Additional requested baseline/axis metrics; no solver or changes to prior scores."""
+-import hashlib,importlib.util,json,os,sys,time,io
++import hashlib,importlib.util,json,os,sys,time,io,ast,math
+ from pathlib import Path
+ os.environ['OPENBLAS_NUM_THREADS']='1';os.environ['OMP_NUM_THREADS']='1'
+ P=Path(__file__).resolve().parent
+@@ -7,13 +7,25 @@
+ b,metric,fk,refs,old_anchor,fingerprint=ev.setup();np=b.np
+ d=ev.M/(ev.PREFIX+'_s01_j4');gp=d/'baseline_geometry.json';g=ev.read(gp);q0=np.asarray(g['accepted_positions_rad'][:6]);ns=g['source_stamp_ns']
+ ev.require(g['quality']['camera_model_fingerprint']==fingerprint,'baseline camera mismatch');ev.require(np.max(abs(fk(q0)-np.asarray(g['T_base_tool'])))<1e-8,'baseline FK mismatch')
+-events=[json.loads(l) for l in (d/'events.jsonl').read_text().splitlines()];hold=[e for e in events if e['event']=='extended_stationary_hold' and e.get('label')=='new_batch_baseline'];ev.require(len(hold)==1,'baseline stationary window missing');s=hold[0]['stationary'];ev.require(s['stationary_window_start_ns']<=ns<=s['stationary_window_end_ns'],'baseline frame outside stationary window');ev.require(np.max(np.degrees(s['joint_peak_to_peak_rad']))<=.15,'baseline not stationary')
+-imlist=[];qlist=[];qmsg_hashes=[]
++s=None # Reconstructed below with the original accepted_stationary_window.
++
++imlist=[];qlist=[];qmsg_hashes=[];accepted_all=[];epochs=[]
+ with b.rosbag.Bag(str(d/'evidence.bag')) as bag:
+-    for topic,msg,_ in bag.read_messages(topics=['/bounded_response/snapshot_rgb','/alicia_d/accepted_joint_states']):
++    for topic,msg,_ in bag.read_messages(topics=['/bounded_response/snapshot_rgb','/alicia_d/accepted_joint_states','/alicia_d/control_reference_epoch']):
++        if topic=='/alicia_d/control_reference_epoch': epochs.append(msg.stamp.to_nsec())
++        if topic=='/alicia_d/accepted_joint_states' and msg.header.stamp.to_nsec()<=g['accepted_stamp_ns']: accepted_all.append(msg)
+         if topic=='/bounded_response/snapshot_rgb' and msg.header.stamp.to_nsec()==ns:imlist.append(msg)
+         elif topic=='/alicia_d/accepted_joint_states' and msg.header.stamp.to_nsec()==g['accepted_stamp_ns']:
+             z=dict(zip(msg.name,msg.position));qlist.append(np.asarray([z['Joint%d'%j] for j in range(1,7)]));stream=io.BytesIO();msg.serialize(stream);qmsg_hashes.append(hashlib.sha256(stream.getvalue()).hexdigest())
++original=Path('/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/robot/stationary_following.py')
++selected=[n for n in ast.parse(original.read_text()).body if isinstance(n,ast.FunctionDef) and n.name in ('_window','accepted_stationary_window')]
++ev.require(len(selected)==2 and len(set(epochs))==1 and len(accepted_all)>=6,'original baseline predicate inputs incomplete')
++env=dict(np=np,math=math,ARM_NAMES=tuple('Joint%d'%i for i in range(1,7)));exec(compile(ast.Module(body=selected,type_ignores=[]),str(original),'exec'),env)
++receipt=ev.read(d/'baseline_board_observation.json');now_ns=receipt['receipts_ns']['/charuco/quality'];epoch=epochs[0];after=max(epoch,accepted_all[0].header.stamp.to_nsec())
++s=env['accepted_stationary_window'](accepted_all,now_sec=now_ns*1e-9,epoch_ns=epoch,after_ns=after,duration_sec=.8,position_epsilon_rad=math.radians(.15),minimum_samples=6,maximum_age_sec=.3,maximum_gap_sec=.25)
++ev.require(s['accepted_stamp_ns']==g['accepted_stamp_ns'] and np.max(abs(np.asarray(s['accepted_positions_rad'])-q0))<1e-12,'reconstructed baseline identity differs')
++ev.require(s['stationary_window_start_ns']<=ns<=s['stationary_window_end_ns'],'exact baseline image outside original stationary window')
++ev.save(P/'baseline_stationary_reconstructed.json',dict(original_source=str(original),original_source_sha256=ev.sha(original),selected_functions=[dict(name=n.name,first_line=n.lineno,last_line=n.end_lineno) for n in selected],now_ns=now_ns,now_source='archived baseline_board_observation.receipts_ns./charuco/quality',after_ns=after,epoch_ns=epoch,parameters=dict(duration_sec=.8,position_epsilon_rad=math.radians(.15),minimum_samples=6,maximum_age_sec=.3,maximum_gap_sec=.25),result=s,interpretation='Original pure predicate evaluated on archived accepted messages, not a reconstruction of unrecorded live polling or a new motion authorization. Previous-path startup uses stable_hold_recording(3.) and has no new_batch_baseline event.'))
+ ev.require(len(imlist)>0 and len(qlist)>0,'baseline exact raw identity missing')
+ image_evidence=[]
+ for mi in imlist:

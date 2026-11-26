@@ -1,0 +1,73 @@
+{
+  "version": "5.5.0",
+  "flags": {
+    "reviewed_no_carton": false,
+    "reviewed_uncertain": false
+  },
+  "shapes": [
+    {
+      "label": "carton_visible",
+      "points": [
+        [
+          296.2265625,
+          290.984375
+        ],
+        [
+          288.0234375,
+          303.875
+        ],
+        [
+          259.5078125,
+          353.484375
+        ],
+        [
+          429.0390625,
+          447.625
+        ],
+        [
+          458.3359375,
+          395.671875
+        ],
+        [
+          457.5546875,
+          379.265625
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "shape_type": "polygon",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "carton_visible",
+      "points": [
+        [
+          287.2421875,
+          301.921875
+        ],
+        [
+          258.7265625,
+          354.65625
+        ],
+        [
+          431.3828125,
+          449.1875
+        ],
+        [
+          458.3359375,
+          394.890625
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "shape_type": "polygon",
+      "flags": {},
+      "mask": null
+    }
+  ],
+  "imagePath": "../../annotation_task/images/B_000006.png",
+  "imageData": null,
+  "imageHeight": 489,
+  "imageWidth": 653
+}

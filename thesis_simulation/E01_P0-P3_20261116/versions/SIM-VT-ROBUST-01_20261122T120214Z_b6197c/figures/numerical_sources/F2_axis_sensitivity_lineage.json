@@ -1,0 +1,28 @@
+{
+  "id": "F2_axis_sensitivity",
+  "title": "The ranking of joint sensitivity depends on the collision pair",
+  "script": {
+    "path": "scripts/paper_figures.py",
+    "sha256": "2313854269cb3e56b204215212efca99beaa7845103d759fb4a163dc3d8a4e3c"
+  },
+  "numerical": {
+    "path": "figures/numerical_sources/F2_axis_sensitivity.csv",
+    "sha256": "f0f5315a8c086761018fe46dd010f643a868d0b8fdc7ae3c754144f2d6fda1eb"
+  },
+  "sources": [
+    {
+      "path": "collision_analysis/endpoint_fd/six_axis_fd.csv",
+      "sha256": "c0b6728447f03ef97b9a92d2bcf0a67504faa4e53334a3e45ef05b09c998a70b"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "figures/thesis_png/F2_axis_sensitivity.png",
+      "sha256": "11561af90b12103bdc71dc196909d286c3147fcaf1308d1bcfe26eb71e72c39e"
+    },
+    {
+      "path": "figures/thesis_pdf/F2_axis_sensitivity.pdf",
+      "sha256": "e468ccc1bf470998eec7c5bc010ea669e3b7db69066f618b4797a39b5f9d38c4"
+    }
+  ]
+}

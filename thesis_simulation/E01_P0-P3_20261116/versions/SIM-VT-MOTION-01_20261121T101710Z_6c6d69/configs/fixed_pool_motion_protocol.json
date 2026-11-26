@@ -1,0 +1,43 @@
+{
+  "status": "FROZEN_BEFORE_FIXED_GENERATION_AND_SUPERVISION",
+  "paired_arms": "A0 unchanged prefit pool; A1 any explicitly context endpoint removed",
+  "shared_stage": "same frozen TrackerSuite._fit_pool, similar partial affine + existing support, warp and postfit V2 checks",
+  "seed": 13,
+  "paired_seed_rule": "Reset OpenCV to original configured seed immediately before either fit.",
+  "reset_and_failure": "admitted anchors use identical parent candidate; no alternate estimator; current arm never installs a reference for the next exposure",
+  "scope": "full CONTACT 1013 recorded exposures, both V1 and V2, original reference and original anchor-to-reference C",
+  "windows": {
+    "pre_failure": [
+      940,
+      963
+    ],
+    "residual_failure": [
+      964,
+      1012
+    ],
+    "contact": [
+      1000,
+      1012
+    ]
+  },
+  "reference_mode": "only after predictions locked, independent same-body point visibility eligibility defined in motion_reference.py",
+  "fit_source_bound": {
+    "source_snapshot/motion_variant/tracker_motion_hook.py": "e9e3aee196ac074830b4bab53381aedae744032195d606f26c0e79afe4950948",
+    "source_snapshot/frozen_visual/tracking_frozen.json": "ab72b880c00823fed7ff140cdac627da4620d8b8cf1c40ffe4bc41174feaecf0",
+    "source/motion_context_veto.py": "29b7f368b4443ed29454b85d2664cd0249dd8c4a76f5c26709c848064cbf2d29",
+    "source/mask_propagation.py": "654e35e6e1e53bb09fcf91d16427db2cbcc72ae8d878c6f313173c6d50ed7f0f",
+    "source/fixed_pool_motion.py": "211629d33dac3ea71a23ed4864ba3c328d976ac6668cd570db9510df98c9e7eb",
+    "source/motion_reference.py": "7d1e059c98165506135138167f5d73291d56db6310ae445d255d7c30619cfaa2"
+  },
+  "archived_parent_rows": {
+    "path": "SIM-VT-MASK-PROP-01_20261121T092955Z_b150a4/predictions/causal/CONTACT__nominal/causal_rows.jsonl",
+    "sha256": "315afca4fe6f635a863f3f6c100ad968d3d6580558ee3fd4fb5a2771ad268020"
+  },
+  "archived_sensor_roster": {
+    "path": "SIM-VT-MASK-PROP-01_20261121T092955Z_b150a4/configs/candidate_inputs/CONTACT__nominal.json",
+    "sha256": "ddc2865cd0572c19501aa75bd8a3f7589364838441a54c401e4fa09bad9053ca"
+  },
+  "no_mujoco_steps": true,
+  "no_render": true,
+  "no_yolo": true
+}

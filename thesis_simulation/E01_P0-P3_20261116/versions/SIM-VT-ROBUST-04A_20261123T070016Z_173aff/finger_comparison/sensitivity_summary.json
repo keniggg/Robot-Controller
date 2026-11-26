@@ -1,0 +1,137 @@
+{
+  "stations": [
+    "A",
+    "W",
+    "B",
+    "source",
+    "interior_32201",
+    "interior_32722",
+    "interior_33243",
+    "interior_34560",
+    "interior_35357",
+    "interior_36153"
+  ],
+  "number_of_unique_six_arm_stations": 10,
+  "finger_scenarios": [
+    [
+      "N",
+      0,
+      0
+    ],
+    [
+      "L+",
+      1,
+      0
+    ],
+    [
+      "L-",
+      -1,
+      0
+    ],
+    [
+      "R+",
+      0,
+      1
+    ],
+    [
+      "R-",
+      0,
+      -1
+    ],
+    [
+      "++",
+      1,
+      1
+    ],
+    [
+      "--",
+      -1,
+      -1
+    ],
+    [
+      "+-",
+      1,
+      -1
+    ],
+    [
+      "-+",
+      -1,
+      1
+    ]
+  ],
+  "mesh_triangles_each": 2650,
+  "signed_local_joint_coordinates": true,
+  "mesh_box_pair_rows": 540,
+  "archived_native_comparisons": 2340,
+  "geometry_fcl_crosschecks": 56,
+  "max_abs_geometry_minus_archived_native_um": 2.0605739337042905e-10,
+  "03a_native_change_ranges_um": [
+    {
+      "field": "world",
+      "paired_states": 390,
+      "min_change_um": -0.42618545022937715,
+      "max_change_um": 0.44334218858750607,
+      "median_change_um": 0.014691148422785183
+    },
+    {
+      "field": "self",
+      "paired_states": 390,
+      "min_change_um": 0.0,
+      "max_change_um": 0.0,
+      "median_change_um": 0.0
+    },
+    {
+      "field": "Link7_table",
+      "paired_states": 390,
+      "min_change_um": -0.019861584991259784,
+      "max_change_um": 0.04817784086952326,
+      "median_change_um": 0.014152481717794041
+    },
+    {
+      "field": "Link7_carton",
+      "paired_states": 390,
+      "min_change_um": -0.4526483562469069,
+      "max_change_um": 0.04817784086952326,
+      "median_change_um": -0.10144695711776508
+    },
+    {
+      "field": "Link8_table",
+      "paired_states": 390,
+      "min_change_um": -0.01944129263825589,
+      "max_change_um": 0.04716933653392541,
+      "median_change_um": 0.013858537543237626
+    },
+    {
+      "field": "Link8_carton",
+      "paired_states": 390,
+      "min_change_um": -3.469446951953614e-12,
+      "max_change_um": 0.44334218858750607,
+      "median_change_um": 0.24434674082349228
+    }
+  ],
+  "frozen_source128_signed_delta_um": [
+    0.45375284271273464,
+    0.4442239142088411
+  ],
+  "axis_dot_range": [
+    0.9999999999730137,
+    0.9999999999730149
+  ],
+  "ten_station_geometry_rows_for_figure": 90,
+  "fcl_queries_new": 0,
+  "mujoco_instances_new": 0,
+  "physics_steps_new": 0,
+  "nonfinger_warning": "finger group minimum among six pairs complements whole-robot world minimum and active self obtained only in historical samples or bounded analytically",
+  "signed_free_space_condition": "All 6 pairs are disjoint at nominal given historical fixed-finger full-scene positive bounds or archived source query; submicrometre translation below that bound preserves disjointness.",
+  "models": {
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-03_20261123T054621Z_30d457/finger_audit/input_hashes.json": "77e05556e801affad40424099121572e2e767d52985287cbb58c655b9b08b4ea",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877/models/research/observed_state_measured_camera_collision.urdf": "9fd279d45fffdebc7314fa76a311290c0a7ffe29ff1abce3f020684389fa34ec",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877/models/frozen_scene/assets/Link7.STL": "ff006151147d25c431d868fc6a0f46b96275690d30526d13c741ffe51ac6fcea",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877/models/frozen_scene/assets/Link8.STL": "fd49b1a4c9ecf39854d0de1ee3645239aae2427cca6ce7a24b195bf041c6098e",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/audit/init/independent_camera_settled/observed_start.json": "e7793bc1944ade79ccf794d042c3d4a45ca386ce7d719cebb5747a10f98898cf",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-02_20261123T031125Z_069836/candidate_paths/B/trajectory.npz": "cd6873963546a6f20a8bc1ab1658e129e1de216ec6e506404a0891d24428c1fe",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-03A_20261123T061459Z_9b7d04/finger_certificate/native_static_run/fcl_rows.csv": "743b47196d89e748adb1dc8b71d38c16a3416e810e316f91455d3cba92dbab5d",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-03_20261123T054621Z_30d457/path_binding/historical_stations.csv": "a2c7b4e2fd44beacc8e61d27895717f44ddd9b32a57bd764e1e03fabc632ebe6",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-03A_20261123T061459Z_9b7d04/finger_certificate/source_check.csv": "1dc26449004010f9558cbc981c138d06f79223d6f5c4ab2f8cb9adfb71de9693"
+  }
+}

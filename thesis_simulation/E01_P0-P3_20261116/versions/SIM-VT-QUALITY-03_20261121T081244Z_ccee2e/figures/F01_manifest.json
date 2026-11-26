@@ -1,0 +1,27 @@
+{
+  "figure_id": "F01",
+  "version": "SIM-VT-QUALITY-03_20261121T081244Z_ccee2e",
+  "source_parent_version": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508",
+  "script": {
+    "path": "source/plot_contact_pixel_error_evidence.py",
+    "sha256": "7d5aae58a7470f8a7e1aafd549d0ea159ab6bdd506a22ea59f1c74da32fbe479"
+  },
+  "render_command": "python3 -B source/plot_contact_pixel_error_evidence.py --root .",
+  "new_physical_steps": 0,
+  "new_rendered_exposures": 0,
+  "new_detector_calls": 0,
+  "artifacts": [
+    {
+      "path": "figures/thesis_png/F01_archived_mask_error_evidence.png",
+      "sha256": "d048af88e44ac21838c113772f505878c9201c0513ad687594f62b3bd75ef530"
+    },
+    {
+      "path": "figures/thesis_pdf/F01_archived_mask_error_evidence.pdf",
+      "sha256": "651e61ac05b4973d975e1303377643b1b4bbd5bd85191a190a2f79c913800530"
+    },
+    {
+      "path": "figures/numerical_sources/F01_archived_mask_error_evidence.json",
+      "sha256": "816e0de25907c76c47fb6762b2ef0ba852b0ece2e457c85670e692cab2faaedd"
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "target_path": "inputs/frozen_stop_bench.mjb",
+  "target_sha256": "d552981ff54d2c32d0db776b0d26658778e6f424652b55d996681e5da097f645",
+  "sources": [
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06A_20261124T040129Z_2b6c20/controller_integration/native_port.py",
+      "sha256": "772ea66a588f0eb711590a0579322c779a0d62b5fac72ad876b2bb61936f252a",
+      "size": 19282,
+      "mode": "0o664",
+      "access": "opened_read_only",
+      "field_or_line": "SimulationSink.__init__.compiled_hash; mj_saveModel line 72",
+      "role": "historical_in_memory_digest"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06B_20261124T045009Z_1f3921/native_discrete_model/upstream_3.2.3/src/engine/engine_io.c",
+      "sha256": "b13cfa3283b4b6f3f9881c5aa141e5ea918fc69254588fd4a64a03d0aa13ee7d",
+      "size": 74872,
+      "mode": "0o664",
+      "access": "opened_read_only",
+      "field_or_line": "line 298, 687, 739-755",
+      "role": "binary_header_definition"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/libmujoco.so.3.2.3",
+      "sha256": "78f5455cbcbc2b4c1452f09a096aaa1d79893d63bbeb0bad93f610ddde19d264",
+      "size": 4694688,
+      "mode": "0o664",
+      "access": "opened_read_only",
+      "field_or_line": "frozen_runtime_binary",
+      "role": "historical_library_identity"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06H_20261124T113958Z_95ce06/atomic_preflight/qualification_receipt.json",
+      "sha256": "c10987429502bfb8d5cf17ba96f10dd70d1a5b346ffb5473f945be7d1025eb92",
+      "size": 3810,
+      "mode": "0o664",
+      "access": "opened_read_only",
+      "field_or_line": "mjb_sha256, mjb_file_required, archived_mjb_digest_source_sha256",
+      "role": "release_requirement_and_historical_ref"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06-PREP_20261124T033231Z_7b6315/models/stop_bench/model.xml",
+      "sha256": "c2e4f6d7c16eb34306a412a0b2a035a842cf6f5157fb15730e1181d07724007c",
+      "size": 8648,
+      "mode": "0o664",
+      "access": "opened_read_only",
+      "field_or_line": "static source bytes only",
+      "role": "underlying_XML_source"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06-PREP_20261124T033231Z_7b6315/models/stop_bench/scene_contract.json",
+      "sha256": "bc73d823248d5f0edf23d71af8d9b2578e05cd4ecdd0ca6d7b9e5f85ef35bf0a",
+      "size": 3386,
+      "mode": "0o664",
+      "access": "opened_read_only",
+      "field_or_line": "asset_sha256",
+      "role": "scene_contract"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06A_20261124T040129Z_2b6c20/controller_integration/static_2mot5d3v/result.json",
+      "sha256": "a44c5ca6953fa7e3f75605162d6078070881700b62b59d74b385649aee6f1495",
+      "size": 811,
+      "mode": "0o664",
+      "access": "opened_read_only",
+      "field_or_line": "compiled_mjb_sha256",
+      "role": "stored_digest_only"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06A_20261124T040129Z_2b6c20/controller_integration/static_4bk1tynp/result.json",
+      "sha256": "a44c5ca6953fa7e3f75605162d6078070881700b62b59d74b385649aee6f1495",
+      "size": 811,
+      "mode": "0o664",
+      "access": "opened_read_only",
+      "field_or_line": "compiled_mjb_sha256",
+      "role": "stored_digest_only"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06A_20261124T040129Z_2b6c20/controller_integration/static_7_b4_wtz/result.json",
+      "sha256": "a44c5ca6953fa7e3f75605162d6078070881700b62b59d74b385649aee6f1495",
+      "size": 811,
+      "mode": "0o664",
+      "access": "opened_read_only",
+      "field_or_line": "compiled_mjb_sha256",
+      "role": "stored_digest_only"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06A_20261124T040129Z_2b6c20/controller_integration/static_uy14kcao/result.json",
+      "sha256": "c66bdd461b39a5a85957169b4d5224564c96ae2fc012979060648a1a991e917f",
+      "size": 933,
+      "mode": "0o664",
+      "access": "opened_read_only",
+      "field_or_line": "compiled_mjb_sha256",
+      "role": "stored_digest_only"
+    }
+  ],
+  "reason": "The archived function writes the serialized model into an in-memory uint8 array and returns the SHA256. Four results carry the digest. These records do not establish historical disk persistence or deletion.",
+  "sha_only_records": 4,
+  "time": "2026-11-25T02:15:06.579925+00:00"
+}

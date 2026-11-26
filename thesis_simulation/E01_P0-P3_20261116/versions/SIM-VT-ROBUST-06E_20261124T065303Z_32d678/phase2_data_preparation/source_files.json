@@ -1,0 +1,142 @@
+[
+  {
+    "version": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508",
+    "file": "raw/contact_attempt_001/vision/frames.jsonl",
+    "sha256": "85d736587e5d14272a722010fb8ade533109ac66ddb337d359a8ba3d56b47956"
+  },
+  {
+    "version": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508",
+    "file": "raw/contact_attempt_001/tactile/abstract_samples.jsonl",
+    "sha256": "68d7b9832fa91724616b22926465c56169bf37223755872aaf15d86802d1fe3c"
+  },
+  {
+    "version": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508",
+    "file": "raw/contact_attempt_001/tactile/abstract_deliveries.jsonl",
+    "sha256": "d6f020a628fa5b731eecf95558841d28005d252c8af95422213dab71e427c149"
+  },
+  {
+    "version": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508",
+    "file": "raw/contact_attempt_001/decisions/coobservation_candidate.jsonl",
+    "sha256": "95f1be14d00e9cb40092e18e0192513845b2dc66ee5fea79484db6071c9aef4f"
+  },
+  {
+    "version": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508",
+    "file": "raw/contact_attempt_001/trajectory.jsonl",
+    "sha256": "3b7d7339a9dccc5cd4bfe0d74d72f7ab99a61decaed8b2c38483d666109c5db0"
+  },
+  {
+    "version": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508",
+    "file": "results/coobs/exposure_evaluation.csv",
+    "sha256": "da801cddae20b4d599db3f062234e8e4a19dff128420705662b596a5b562631d"
+  },
+  {
+    "version": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508",
+    "file": "results/coobs/coobservation_summary.json",
+    "sha256": "a312639b20ace6274b5c47703d6f350623d48c29cdae807962f76488a452062a"
+  },
+  {
+    "version": "SIM-VT-M3-ONLINE-01_20261122T030453Z_7399a9",
+    "file": "raw/contact_attempt_001/vision/frames.jsonl",
+    "sha256": "635c4acfecad43c8bb8cc33724d8e55443ed7fd9884def6afd637f4418778adc"
+  },
+  {
+    "version": "SIM-VT-M3-ONLINE-01_20261122T030453Z_7399a9",
+    "file": "raw/contact_attempt_001/tactile/abstract_samples.jsonl",
+    "sha256": "03af515763dcc7d190d95a45a8ac5d323856498acbf06c81562accb7e7d57885"
+  },
+  {
+    "version": "SIM-VT-M3-ONLINE-01_20261122T030453Z_7399a9",
+    "file": "raw/contact_attempt_001/tactile/abstract_deliveries.jsonl",
+    "sha256": "069a973cde8bf2b4bc9261c08b132e8a5d583154f87f6ef05a62430e40fead09"
+  },
+  {
+    "version": "SIM-VT-M3-ONLINE-01_20261122T030453Z_7399a9",
+    "file": "raw/contact_attempt_001/decisions/coobservation_candidate.jsonl",
+    "sha256": "bc28cbe53b5862158cad1dc964d69f1b0d880ba5351678b3d6331881e157be1b"
+  },
+  {
+    "version": "SIM-VT-M3-ONLINE-01_20261122T030453Z_7399a9",
+    "file": "raw/contact_attempt_001/trajectory.jsonl",
+    "sha256": "05a4b3638b4b543f0a415e4a4a5cd3d96326070a80de21642e7298941b619251"
+  },
+  {
+    "version": "SIM-VT-M3-ONLINE-01_20261122T030453Z_7399a9",
+    "file": "results/coobs/exposure_evaluation.csv",
+    "sha256": "c73ee8393de28dd88a60bd92a79ee05a6195ba0e9fca7b6d8cf0f514398df16a"
+  },
+  {
+    "version": "SIM-VT-M3-ONLINE-01_20261122T030453Z_7399a9",
+    "file": "results/coobs/coobservation_summary.json",
+    "sha256": "fd95de16d34ed5a3b82d3d69d1f4de50b7c1ccd1c867108f5e7f1d632b1b8f6d"
+  },
+  {
+    "version": "SIM-VT-M3-INDEP-01_20261122T042025Z_e2d526",
+    "file": "raw/contact_attempt_001/vision/frames.jsonl",
+    "sha256": "90d35b0dfba2e2dec96f1e6654b3c0fb7adb1fa6fca2d0164b59c422be738159"
+  },
+  {
+    "version": "SIM-VT-M3-INDEP-01_20261122T042025Z_e2d526",
+    "file": "raw/contact_attempt_001/tactile/abstract_samples.jsonl",
+    "sha256": "9bcbd4c5a2b676bf587dd782f2ee76b228ce4698c208f79303d5283ddfa2a3d7"
+  },
+  {
+    "version": "SIM-VT-M3-INDEP-01_20261122T042025Z_e2d526",
+    "file": "raw/contact_attempt_001/tactile/abstract_deliveries.jsonl",
+    "sha256": "0c4b3c5e5187eec58520af87dde3d5a2f4da55956a8a201674b34b816961d5d2"
+  },
+  {
+    "version": "SIM-VT-M3-INDEP-01_20261122T042025Z_e2d526",
+    "file": "raw/contact_attempt_001/decisions/coobservation_candidate.jsonl",
+    "sha256": "2b34af865e84227efedc9c090671ad06fea09294f7a3051cf5ce459cbbda2b99"
+  },
+  {
+    "version": "SIM-VT-M3-INDEP-01_20261122T042025Z_e2d526",
+    "file": "raw/contact_attempt_001/trajectory.jsonl",
+    "sha256": "71714a306dab6eb80dd2f61416b12ebb327dcb22f348e414c0c08addf6f86a4e"
+  },
+  {
+    "version": "SIM-VT-M3-INDEP-01_20261122T042025Z_e2d526",
+    "file": "results/coobs/exposure_evaluation.csv",
+    "sha256": "6de5455a88a4105d8c31c696bcd471809ef44eea4ac482bb2fb4b0bacc6c8a7e"
+  },
+  {
+    "version": "SIM-VT-M3-INDEP-01_20261122T042025Z_e2d526",
+    "file": "results/coobs/coobservation_summary.json",
+    "sha256": "3d005b70274b82b1da17a1de4bc20d690d42179425fe62b4c9d879a1558a2cff"
+  },
+  {
+    "version": "SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877",
+    "file": "raw/contact_attempt_001/vision/frames.jsonl",
+    "sha256": "cd793c199186ee096f4f696245865b4512fc8c80315cc27a6a71703de2d7fb6f"
+  },
+  {
+    "version": "SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877",
+    "file": "raw/contact_attempt_001/tactile/abstract_samples.jsonl",
+    "sha256": "ec67155ccf4e1a3911787277f042b116488cea328c81723848631a7c0aeece9a"
+  },
+  {
+    "version": "SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877",
+    "file": "raw/contact_attempt_001/tactile/abstract_deliveries.jsonl",
+    "sha256": "5a475bb21f6aa5346a2aaea6ba0f44604c7619304373bd4072838e21d4e57192"
+  },
+  {
+    "version": "SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877",
+    "file": "raw/contact_attempt_001/decisions/coobservation_candidate.jsonl",
+    "sha256": "6d60a089805e20a2753bebfd08bdb0642317d0f4fd9b58363497d6b5c824cd3d"
+  },
+  {
+    "version": "SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877",
+    "file": "raw/contact_attempt_001/trajectory.jsonl",
+    "sha256": "57d7b410caf4a0cc12e8dc50f239cabf207e205fbe4268f34b94e1689f2512d4"
+  },
+  {
+    "version": "SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877",
+    "file": "results/coobs/exposure_evaluation.csv",
+    "sha256": "1f80f6d3bba37a9d2c8674a264660d2bd67bdb7e1eac5cca9426dd2f5a4645a9"
+  },
+  {
+    "version": "SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877",
+    "file": "results/coobs/coobservation_summary.json",
+    "sha256": "e5fc8c704c3d213310de3245af757d639f8b21d7c8bedd269c21f758878c793f"
+  }
+]

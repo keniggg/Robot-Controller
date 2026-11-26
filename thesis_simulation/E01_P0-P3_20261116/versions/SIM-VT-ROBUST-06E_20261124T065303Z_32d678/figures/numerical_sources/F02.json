@@ -1,0 +1,1571 @@
+{
+ "number": 2,
+ "title": "八个双指共模区间的细分记录",
+ "caption": "显示原半径 A。绿色为空交集，蓝色为已处理或待证的可行区间，纵坐标为细分深度。\n保留空交集、已处理单元及其子代，完整父子身份见原始数值表。",
+ "data": {
+  "by_strip": {
+   "区间 0": [
+    {
+     "lo": -3.370930909012667e-06,
+     "hi": -2.528198181759499e-06,
+     "depth": 0,
+     "status": "EMPTY_PROVED"
+    }
+   ],
+   "区间 1": [
+    {
+     "lo": -2.5281981817595e-06,
+     "hi": -1.685465454506333e-06,
+     "depth": 0,
+     "status": "EMPTY_PROVED"
+    }
+   ],
+   "区间 2": [
+    {
+     "lo": -1.6854654545063335e-06,
+     "hi": -8.427327272531665e-07,
+     "depth": 0,
+     "status": "EMPTY_PROVED"
+    }
+   ],
+   "区间 3": [
+    {
+     "lo": -8.427327272531667e-07,
+     "hi": 5e-324,
+     "depth": 0,
+     "status": "EMPTY_PROVED"
+    }
+   ],
+   "区间 4": [
+    {
+     "lo": -5e-324,
+     "hi": 8.427327272531667e-07,
+     "depth": 0,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": -5e-324,
+     "hi": 4.2136636362658337e-07,
+     "depth": 1,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 4.213663636265833e-07,
+     "hi": 8.427327272531667e-07,
+     "depth": 1,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 4.213663636265833e-07,
+     "hi": 6.320495454398751e-07,
+     "depth": 2,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 6.32049545439875e-07,
+     "hi": 8.427327272531667e-07,
+     "depth": 2,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": -5e-324,
+     "hi": 2.1068318181329168e-07,
+     "depth": 2,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 2.1068318181329166e-07,
+     "hi": 4.2136636362658337e-07,
+     "depth": 2,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 6.32049545439875e-07,
+     "hi": 7.373911363465209e-07,
+     "depth": 3,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 7.373911363465208e-07,
+     "hi": 8.427327272531667e-07,
+     "depth": 3,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 4.213663636265833e-07,
+     "hi": 5.267079545332293e-07,
+     "depth": 3,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 5.267079545332292e-07,
+     "hi": 6.320495454398751e-07,
+     "depth": 3,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 2.1068318181329166e-07,
+     "hi": 3.1602477271993755e-07,
+     "depth": 3,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 3.160247727199375e-07,
+     "hi": 4.2136636362658337e-07,
+     "depth": 3,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": -5e-324,
+     "hi": 1.0534159090664584e-07,
+     "depth": 3,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.0534159090664583e-07,
+     "hi": 2.1068318181329168e-07,
+     "depth": 3,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 7.373911363465208e-07,
+     "hi": 7.900619317998438e-07,
+     "depth": 4,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 7.900619317998437e-07,
+     "hi": 8.427327272531667e-07,
+     "depth": 4,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 6.32049545439875e-07,
+     "hi": 6.84720340893198e-07,
+     "depth": 4,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 6.847203408931979e-07,
+     "hi": 7.373911363465209e-07,
+     "depth": 4,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 5.267079545332292e-07,
+     "hi": 5.793787499865522e-07,
+     "depth": 4,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 5.793787499865521e-07,
+     "hi": 6.320495454398751e-07,
+     "depth": 4,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 4.213663636265833e-07,
+     "hi": 4.7403715907990633e-07,
+     "depth": 4,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 4.740371590799063e-07,
+     "hi": 5.267079545332293e-07,
+     "depth": 4,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 3.160247727199375e-07,
+     "hi": 3.6869556817326046e-07,
+     "depth": 4,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 3.686955681732604e-07,
+     "hi": 4.2136636362658337e-07,
+     "depth": 4,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 2.1068318181329166e-07,
+     "hi": 2.6335397726661464e-07,
+     "depth": 4,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 2.633539772666146e-07,
+     "hi": 3.1602477271993755e-07,
+     "depth": 4,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.0534159090664583e-07,
+     "hi": 1.5801238635996878e-07,
+     "depth": 4,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.5801238635996875e-07,
+     "hi": 2.1068318181329168e-07,
+     "depth": 4,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 7.900619317998437e-07,
+     "hi": 8.163973295265053e-07,
+     "depth": 5,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 8.163973295265052e-07,
+     "hi": 8.427327272531667e-07,
+     "depth": 5,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 7.373911363465208e-07,
+     "hi": 7.637265340731824e-07,
+     "depth": 5,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 7.637265340731823e-07,
+     "hi": 7.900619317998438e-07,
+     "depth": 5,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 6.847203408931979e-07,
+     "hi": 7.110557386198595e-07,
+     "depth": 5,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 7.110557386198594e-07,
+     "hi": 7.373911363465209e-07,
+     "depth": 5,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 6.32049545439875e-07,
+     "hi": 6.583849431665366e-07,
+     "depth": 5,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 6.583849431665365e-07,
+     "hi": 6.84720340893198e-07,
+     "depth": 5,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 5.793787499865521e-07,
+     "hi": 6.057141477132137e-07,
+     "depth": 5,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 6.057141477132135e-07,
+     "hi": 6.320495454398751e-07,
+     "depth": 5,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 5.267079545332292e-07,
+     "hi": 5.530433522598907e-07,
+     "depth": 5,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 5.530433522598906e-07,
+     "hi": 5.793787499865522e-07,
+     "depth": 5,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 4.740371590799063e-07,
+     "hi": 5.003725568065678e-07,
+     "depth": 5,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 5.003725568065677e-07,
+     "hi": 5.267079545332293e-07,
+     "depth": 5,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 4.213663636265833e-07,
+     "hi": 4.477017613532449e-07,
+     "depth": 5,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 4.477017613532448e-07,
+     "hi": 4.7403715907990633e-07,
+     "depth": 5,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 3.686955681732604e-07,
+     "hi": 3.950309658999219e-07,
+     "depth": 5,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 3.9503096589992186e-07,
+     "hi": 4.2136636362658337e-07,
+     "depth": 5,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 3.160247727199375e-07,
+     "hi": 3.42360170446599e-07,
+     "depth": 5,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 3.4236017044659895e-07,
+     "hi": 3.6869556817326046e-07,
+     "depth": 5,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 2.633539772666146e-07,
+     "hi": 2.896893749932761e-07,
+     "depth": 5,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 2.8968937499327605e-07,
+     "hi": 3.1602477271993755e-07,
+     "depth": 5,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 2.1068318181329166e-07,
+     "hi": 2.3701857953995316e-07,
+     "depth": 5,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 2.3701857953995314e-07,
+     "hi": 2.6335397726661464e-07,
+     "depth": 5,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.5801238635996875e-07,
+     "hi": 1.8434778408663023e-07,
+     "depth": 5,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.843477840866302e-07,
+     "hi": 2.1068318181329168e-07,
+     "depth": 5,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.0534159090664583e-07,
+     "hi": 1.3167698863330732e-07,
+     "depth": 5,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.316769886333073e-07,
+     "hi": 1.5801238635996878e-07,
+     "depth": 5,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": -5e-324,
+     "hi": 5.267079545332292e-08,
+     "depth": 4,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 5.2670795453322914e-08,
+     "hi": 1.0534159090664584e-07,
+     "depth": 4,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 8.163973295265052e-07,
+     "hi": 8.295650283898361e-07,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 8.29565028389836e-07,
+     "hi": 8.427327272531667e-07,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 7.900619317998437e-07,
+     "hi": 8.032296306631746e-07,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 8.032296306631745e-07,
+     "hi": 8.163973295265053e-07,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 7.637265340731823e-07,
+     "hi": 7.768942329365132e-07,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 7.76894232936513e-07,
+     "hi": 7.900619317998438e-07,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 7.373911363465208e-07,
+     "hi": 7.505588352098517e-07,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 7.505588352098516e-07,
+     "hi": 7.637265340731824e-07,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 7.110557386198594e-07,
+     "hi": 7.242234374831902e-07,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 7.242234374831901e-07,
+     "hi": 7.373911363465209e-07,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 6.847203408931979e-07,
+     "hi": 6.978880397565288e-07,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 6.978880397565287e-07,
+     "hi": 7.110557386198595e-07,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 6.583849431665365e-07,
+     "hi": 6.715526420298673e-07,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 6.715526420298672e-07,
+     "hi": 6.84720340893198e-07,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 6.32049545439875e-07,
+     "hi": 6.452172443032059e-07,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 6.452172443032058e-07,
+     "hi": 6.583849431665366e-07,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 6.057141477132135e-07,
+     "hi": 6.188818465765443e-07,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 6.188818465765442e-07,
+     "hi": 6.320495454398751e-07,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 5.793787499865521e-07,
+     "hi": 5.925464488498829e-07,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 5.925464488498828e-07,
+     "hi": 6.057141477132137e-07,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 5.530433522598906e-07,
+     "hi": 5.662110511232214e-07,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 5.662110511232213e-07,
+     "hi": 5.793787499865522e-07,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 5.267079545332292e-07,
+     "hi": 5.3987565339656e-07,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 5.398756533965599e-07,
+     "hi": 5.530433522598907e-07,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 5.003725568065677e-07,
+     "hi": 5.135402556698985e-07,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 5.135402556698984e-07,
+     "hi": 5.267079545332293e-07,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 4.740371590799063e-07,
+     "hi": 4.872048579432371e-07,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 4.87204857943237e-07,
+     "hi": 5.003725568065678e-07,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 4.477017613532448e-07,
+     "hi": 4.608694602165756e-07,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 4.6086946021657555e-07,
+     "hi": 4.7403715907990633e-07,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 4.213663636265833e-07,
+     "hi": 4.3453406248991415e-07,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 4.345340624899141e-07,
+     "hi": 4.477017613532449e-07,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 3.9503096589992186e-07,
+     "hi": 4.0819866476325264e-07,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 4.081986647632526e-07,
+     "hi": 4.2136636362658337e-07,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 3.686955681732604e-07,
+     "hi": 3.818632670365912e-07,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 3.8186326703659113e-07,
+     "hi": 3.950309658999219e-07,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 5.2670795453322914e-08,
+     "hi": 7.900619317998439e-08,
+     "depth": 5,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 7.900619317998437e-08,
+     "hi": 1.0534159090664584e-07,
+     "depth": 5,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 3.4236017044659895e-07,
+     "hi": 3.5552786930992973e-07,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 3.555278693099297e-07,
+     "hi": 3.6869556817326046e-07,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 3.160247727199375e-07,
+     "hi": 3.291924715832683e-07,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 3.291924715832682e-07,
+     "hi": 3.42360170446599e-07,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 2.8968937499327605e-07,
+     "hi": 3.028570738566068e-07,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 3.0285707385660677e-07,
+     "hi": 3.1602477271993755e-07,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 2.633539772666146e-07,
+     "hi": 2.7652167612994537e-07,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 2.765216761299453e-07,
+     "hi": 2.896893749932761e-07,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 2.3701857953995314e-07,
+     "hi": 2.501862784032839e-07,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 2.5018627840328386e-07,
+     "hi": 2.6335397726661464e-07,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 2.1068318181329166e-07,
+     "hi": 2.2385088067662244e-07,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 2.238508806766224e-07,
+     "hi": 2.3701857953995316e-07,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    }
+   ],
+   "区间 5": [
+    {
+     "lo": 8.427327272531665e-07,
+     "hi": 1.6854654545063335e-06,
+     "depth": 0,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 8.427327272531665e-07,
+     "hi": 1.26409909087975e-06,
+     "depth": 1,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.26409909087975e-06,
+     "hi": 1.6854654545063335e-06,
+     "depth": 1,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 8.427327272531665e-07,
+     "hi": 1.0534159090664584e-06,
+     "depth": 2,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.0534159090664582e-06,
+     "hi": 1.26409909087975e-06,
+     "depth": 2,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.26409909087975e-06,
+     "hi": 1.4747822726930418e-06,
+     "depth": 2,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.4747822726930416e-06,
+     "hi": 1.6854654545063335e-06,
+     "depth": 2,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 8.427327272531665e-07,
+     "hi": 9.480743181598124e-07,
+     "depth": 3,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 9.480743181598123e-07,
+     "hi": 1.0534159090664584e-06,
+     "depth": 3,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.0534159090664582e-06,
+     "hi": 1.1587574999731042e-06,
+     "depth": 3,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.158757499973104e-06,
+     "hi": 1.26409909087975e-06,
+     "depth": 3,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.26409909087975e-06,
+     "hi": 1.369440681786396e-06,
+     "depth": 3,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.3694406817863958e-06,
+     "hi": 1.4747822726930418e-06,
+     "depth": 3,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.4747822726930416e-06,
+     "hi": 1.5801238635996877e-06,
+     "depth": 3,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.5801238635996874e-06,
+     "hi": 1.6854654545063335e-06,
+     "depth": 3,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 9.480743181598123e-07,
+     "hi": 1.0007451136131355e-06,
+     "depth": 4,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.0007451136131352e-06,
+     "hi": 1.0534159090664584e-06,
+     "depth": 4,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 8.427327272531665e-07,
+     "hi": 8.954035227064895e-07,
+     "depth": 4,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 8.954035227064894e-07,
+     "hi": 9.480743181598124e-07,
+     "depth": 4,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.0534159090664582e-06,
+     "hi": 1.1060867045197813e-06,
+     "depth": 4,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.106086704519781e-06,
+     "hi": 1.1587574999731042e-06,
+     "depth": 4,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.158757499973104e-06,
+     "hi": 1.211428295426427e-06,
+     "depth": 4,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.2114282954264269e-06,
+     "hi": 1.26409909087975e-06,
+     "depth": 4,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.26409909087975e-06,
+     "hi": 1.3167698863330731e-06,
+     "depth": 4,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.316769886333073e-06,
+     "hi": 1.369440681786396e-06,
+     "depth": 4,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.3694406817863958e-06,
+     "hi": 1.422111477239719e-06,
+     "depth": 4,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.4221114772397187e-06,
+     "hi": 1.4747822726930418e-06,
+     "depth": 4,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.4747822726930416e-06,
+     "hi": 1.5274530681463647e-06,
+     "depth": 4,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.5274530681463645e-06,
+     "hi": 1.5801238635996877e-06,
+     "depth": 4,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.5801238635996874e-06,
+     "hi": 1.6327946590530106e-06,
+     "depth": 4,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.6327946590530104e-06,
+     "hi": 1.6854654545063335e-06,
+     "depth": 4,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 9.480743181598123e-07,
+     "hi": 9.74409715886474e-07,
+     "depth": 5,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 9.744097158864737e-07,
+     "hi": 1.0007451136131355e-06,
+     "depth": 5,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 8.954035227064894e-07,
+     "hi": 9.21738920433151e-07,
+     "depth": 5,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 9.217389204331509e-07,
+     "hi": 9.480743181598124e-07,
+     "depth": 5,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 8.427327272531665e-07,
+     "hi": 8.690681249798281e-07,
+     "depth": 5,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 8.69068124979828e-07,
+     "hi": 8.954035227064895e-07,
+     "depth": 5,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.0007451136131352e-06,
+     "hi": 1.0270805113397968e-06,
+     "depth": 5,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.0270805113397966e-06,
+     "hi": 1.0534159090664584e-06,
+     "depth": 5,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.0534159090664582e-06,
+     "hi": 1.07975130679312e-06,
+     "depth": 5,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.0797513067931197e-06,
+     "hi": 1.1060867045197813e-06,
+     "depth": 5,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.106086704519781e-06,
+     "hi": 1.1324221022464428e-06,
+     "depth": 5,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.1324221022464426e-06,
+     "hi": 1.1587574999731042e-06,
+     "depth": 5,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.158757499973104e-06,
+     "hi": 1.1850928976997657e-06,
+     "depth": 5,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.1850928976997655e-06,
+     "hi": 1.211428295426427e-06,
+     "depth": 5,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.2114282954264269e-06,
+     "hi": 1.2377636931530886e-06,
+     "depth": 5,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.2377636931530884e-06,
+     "hi": 1.26409909087975e-06,
+     "depth": 5,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.26409909087975e-06,
+     "hi": 1.2904344886064116e-06,
+     "depth": 5,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.2904344886064113e-06,
+     "hi": 1.3167698863330731e-06,
+     "depth": 5,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.316769886333073e-06,
+     "hi": 1.3431052840597345e-06,
+     "depth": 5,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.3431052840597343e-06,
+     "hi": 1.369440681786396e-06,
+     "depth": 5,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.3694406817863958e-06,
+     "hi": 1.3957760795130574e-06,
+     "depth": 5,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.3957760795130572e-06,
+     "hi": 1.422111477239719e-06,
+     "depth": 5,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.4221114772397187e-06,
+     "hi": 1.4484468749663803e-06,
+     "depth": 5,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.44844687496638e-06,
+     "hi": 1.4747822726930418e-06,
+     "depth": 5,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.4747822726930416e-06,
+     "hi": 1.5011176704197034e-06,
+     "depth": 5,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.5011176704197032e-06,
+     "hi": 1.5274530681463647e-06,
+     "depth": 5,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.5274530681463645e-06,
+     "hi": 1.5537884658730263e-06,
+     "depth": 5,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.553788465873026e-06,
+     "hi": 1.5801238635996877e-06,
+     "depth": 5,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.5801238635996874e-06,
+     "hi": 1.6064592613263492e-06,
+     "depth": 5,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.606459261326349e-06,
+     "hi": 1.6327946590530106e-06,
+     "depth": 5,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.6327946590530104e-06,
+     "hi": 1.6591300567796721e-06,
+     "depth": 5,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.659130056779672e-06,
+     "hi": 1.6854654545063335e-06,
+     "depth": 5,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 9.480743181598123e-07,
+     "hi": 9.612420170231433e-07,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 9.612420170231431e-07,
+     "hi": 9.74409715886474e-07,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 9.217389204331509e-07,
+     "hi": 9.349066192964817e-07,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 9.349066192964816e-07,
+     "hi": 9.480743181598124e-07,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 8.954035227064894e-07,
+     "hi": 9.085712215698202e-07,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 9.085712215698201e-07,
+     "hi": 9.21738920433151e-07,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 9.744097158864737e-07,
+     "hi": 9.875774147498047e-07,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 9.875774147498045e-07,
+     "hi": 1.0007451136131355e-06,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 8.69068124979828e-07,
+     "hi": 8.822358238431588e-07,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 8.822358238431587e-07,
+     "hi": 8.954035227064895e-07,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.0007451136131352e-06,
+     "hi": 1.0139128124764662e-06,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.013912812476466e-06,
+     "hi": 1.0270805113397968e-06,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 8.427327272531665e-07,
+     "hi": 8.559004261164973e-07,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 8.559004261164972e-07,
+     "hi": 8.690681249798281e-07,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.0270805113397966e-06,
+     "hi": 1.0402482102031276e-06,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.0402482102031274e-06,
+     "hi": 1.0534159090664584e-06,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.0534159090664582e-06,
+     "hi": 1.0665836079297891e-06,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.066583607929789e-06,
+     "hi": 1.07975130679312e-06,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.0797513067931197e-06,
+     "hi": 1.0929190056564505e-06,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.0929190056564503e-06,
+     "hi": 1.1060867045197813e-06,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.106086704519781e-06,
+     "hi": 1.119254403383112e-06,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.1192544033831118e-06,
+     "hi": 1.1324221022464428e-06,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.1324221022464426e-06,
+     "hi": 1.1455898011097734e-06,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.1455898011097732e-06,
+     "hi": 1.1587574999731042e-06,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.158757499973104e-06,
+     "hi": 1.171925198836435e-06,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.1719251988364347e-06,
+     "hi": 1.1850928976997657e-06,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.1850928976997655e-06,
+     "hi": 1.1982605965630965e-06,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.1982605965630963e-06,
+     "hi": 1.211428295426427e-06,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.2114282954264269e-06,
+     "hi": 1.2245959942897579e-06,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.2245959942897577e-06,
+     "hi": 1.2377636931530886e-06,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.2377636931530884e-06,
+     "hi": 1.2509313920164194e-06,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.2509313920164192e-06,
+     "hi": 1.26409909087975e-06,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.26409909087975e-06,
+     "hi": 1.2772667897430808e-06,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.2772667897430806e-06,
+     "hi": 1.2904344886064116e-06,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.2904344886064113e-06,
+     "hi": 1.3036021874697423e-06,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.3036021874697421e-06,
+     "hi": 1.3167698863330731e-06,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.316769886333073e-06,
+     "hi": 1.3299375851964037e-06,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.3299375851964035e-06,
+     "hi": 1.3431052840597345e-06,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.3431052840597343e-06,
+     "hi": 1.3562729829230652e-06,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.356272982923065e-06,
+     "hi": 1.369440681786396e-06,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.3694406817863958e-06,
+     "hi": 1.3826083806497268e-06,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.3826083806497266e-06,
+     "hi": 1.3957760795130574e-06,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.3957760795130572e-06,
+     "hi": 1.4089437783763882e-06,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.408943778376388e-06,
+     "hi": 1.422111477239719e-06,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.4221114772397187e-06,
+     "hi": 1.4352791761030497e-06,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.4352791761030495e-06,
+     "hi": 1.4484468749663803e-06,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.44844687496638e-06,
+     "hi": 1.461614573829711e-06,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.4616145738297108e-06,
+     "hi": 1.4747822726930418e-06,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.4747822726930416e-06,
+     "hi": 1.4879499715563726e-06,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.4879499715563724e-06,
+     "hi": 1.5011176704197034e-06,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.5011176704197032e-06,
+     "hi": 1.514285369283034e-06,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.5142853692830338e-06,
+     "hi": 1.5274530681463647e-06,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.5274530681463645e-06,
+     "hi": 1.5406207670096955e-06,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.5406207670096953e-06,
+     "hi": 1.5537884658730263e-06,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.553788465873026e-06,
+     "hi": 1.5669561647363569e-06,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.5669561647363567e-06,
+     "hi": 1.5801238635996877e-06,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.5801238635996874e-06,
+     "hi": 1.5932915624630184e-06,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.5932915624630182e-06,
+     "hi": 1.6064592613263492e-06,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.606459261326349e-06,
+     "hi": 1.61962696018968e-06,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.6196269601896798e-06,
+     "hi": 1.6327946590530106e-06,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.6327946590530104e-06,
+     "hi": 1.6459623579163413e-06,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.6459623579163411e-06,
+     "hi": 1.6591300567796721e-06,
+     "depth": 6,
+     "status": "UNKNOWN_NATIVE"
+    }
+   ],
+   "区间 6": [
+    {
+     "lo": 1.685465454506333e-06,
+     "hi": 2.5281981817595e-06,
+     "depth": 0,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.685465454506333e-06,
+     "hi": 2.1068318181329167e-06,
+     "depth": 1,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 2.1068318181329163e-06,
+     "hi": 2.5281981817595e-06,
+     "depth": 1,
+     "status": "EMPTY_PROVED"
+    },
+    {
+     "lo": 1.685465454506333e-06,
+     "hi": 1.8961486363196249e-06,
+     "depth": 2,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.8961486363196247e-06,
+     "hi": 2.1068318181329167e-06,
+     "depth": 2,
+     "status": "EMPTY_PROVED"
+    },
+    {
+     "lo": 1.685465454506333e-06,
+     "hi": 1.790807045412979e-06,
+     "depth": 3,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.7908070454129789e-06,
+     "hi": 1.8961486363196249e-06,
+     "depth": 3,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.685465454506333e-06,
+     "hi": 1.7381362499596562e-06,
+     "depth": 4,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.738136249959656e-06,
+     "hi": 1.790807045412979e-06,
+     "depth": 4,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.685465454506333e-06,
+     "hi": 1.7118008522329946e-06,
+     "depth": 5,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.7118008522329944e-06,
+     "hi": 1.7381362499596562e-06,
+     "depth": 5,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.738136249959656e-06,
+     "hi": 1.7644716476863175e-06,
+     "depth": 5,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.7644716476863173e-06,
+     "hi": 1.790807045412979e-06,
+     "depth": 5,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.7908070454129789e-06,
+     "hi": 1.843477840866302e-06,
+     "depth": 4,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.8434778408663018e-06,
+     "hi": 1.8961486363196249e-06,
+     "depth": 4,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.7908070454129789e-06,
+     "hi": 1.8171424431396404e-06,
+     "depth": 5,
+     "status": "UNKNOWN_NATIVE"
+    },
+    {
+     "lo": 1.8171424431396402e-06,
+     "hi": 1.843477840866302e-06,
+     "depth": 5,
+     "status": "UNKNOWN_NATIVE"
+    }
+   ],
+   "区间 7": [
+    {
+     "lo": 2.528198181759499e-06,
+     "hi": 3.370930909012667e-06,
+     "depth": 0,
+     "status": "EMPTY_PROVED"
+    }
+   ]
+  }
+ },
+ "inputs": [
+  {
+   "path": "interval_branch_bound/cells.csv",
+   "sha256": "15955195c49fe67f5a6386c94821719e2c2b2e4ba295549f33ed8a68830f21ac"
+  },
+  {
+   "path": "terminal_candidates/unresolved_8_strips.csv",
+   "sha256": "cd5b59e09f13dc79235fbc475ed7e33661198bad73ac401389129cf75428d758"
+  }
+ ]
+}

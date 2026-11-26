@@ -1,0 +1,48 @@
+--- /tmp/gen5_board_plane20.vUVZWtxw/bounded_wrist_response_diagnostic.py
++++ /tmp/gen5_wide_settle20.q46g_0z2/bounded_wrist_response_diagnostic.py
+@@ -35,6 +35,21 @@
+ QUANTUM = 2*math.pi/4096
+ MOUNT = Path('/media/zhuyupei/SanStand')
+ ARCHIVE = MOUNT/'实验记录/Robot-Controller/ros_log'
++
++
++def extended_hold_evidence(probe, base, label, after_ns):
++    """Additional measured hold; never modifies targets or original guards."""
++    probe.stable_hold_recording(20.)
++    with probe.lock:
++        probe.guard()
++        result = base.accepted_stationary_window(
++            tuple(probe.accepted), now_sec=base.rospy.Time.now().to_sec(),
++            epoch_ns=probe.frozen_epoch, after_ns=int(after_ns),
++            duration_sec=10., position_epsilon_rad=math.radians(.15),
++            minimum_samples=80, maximum_age_sec=.3, maximum_gap_sec=.25)
++    probe.event('extended_stationary_hold', label=label,
++                hold_duration_sec=20., stationary=result)
++    return result
+ 
+ 
+ def vector(value):
+@@ -495,7 +510,7 @@
+                         self.contract.complete(current, self.epoch, True)
+                     metrics = actual_motion_metrics(self.fk, measured, current)
+                     self.event('settled', label=label, stationary=stationary, **metrics)
+-                    self.stable_hold_recording(3.)
++                    extended_hold_evidence(self, base, label, sent_ns)
+                     observed = self.snapshot(label+'_post_hold')
+                     self.event('post_hold_observation', label=label,
+                         source_stamp_ns=observed['source_stamp_ns'], paired_rgb_count=len(self.saved_rgb),
+--- /tmp/gen5_board_plane20.vUVZWtxw/wider_board_step.py
++++ /tmp/gen5_wide_settle20.q46g_0z2/wider_board_step.py
+@@ -64,7 +64,11 @@
+ 
+     def run(self):
+         self.await_initial()
+-        self.stable_hold_recording(3.)
++        if args.previous is None:
++            from bounded_wrist_response_diagnostic import extended_hold_evidence
++            extended_hold_evidence(self, base, 'new_batch_baseline', max(self.started_ns, self.frozen_epoch))
++        else:
++            self.stable_hold_recording(3.)
+         geometry=self.snapshot('baseline')
+         with self.lock:
+             self.guard()

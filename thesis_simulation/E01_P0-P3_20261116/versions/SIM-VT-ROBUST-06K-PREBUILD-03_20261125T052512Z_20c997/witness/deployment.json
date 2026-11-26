@@ -1,0 +1,11 @@
+{
+  "scope": "SOFTWARE_FIXTURE_ONLY",
+  "LOCAL_WITNESS": "VERIFIED_LOCAL_FSYNC",
+  "INDEPENDENT_PROCESS_WITNESS": "VERIFIED_DIFFERENT_PROCESS_SAME_GUEST",
+  "OFF_GUEST_WITNESS": "UNBOUND",
+  "production_authority": "UNBOUND",
+  "production_key": null,
+  "endpoint": null,
+  "accepted_formal_budget": 0,
+  "can_issue_grant": false
+}

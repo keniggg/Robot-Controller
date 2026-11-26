@@ -1,0 +1,75 @@
+--- a/src/alicia_grasp_modes/src/alicia_grasp_modes/station_compute_wait_remote.py
++++ b/src/alicia_grasp_modes/src/alicia_grasp_modes/station_compute_wait_remote.py
+@@ -8,6 +8,7 @@
+ from copy import deepcopy
+ import hashlib
+ import json
++from numbers import Integral
+ import time
+ 
+ import numpy as np
+@@ -717,6 +718,32 @@
+             return result
+ 
+ 
++    def _station_compute_snapshot_policy(self):
++        """Match the actual collector purpose without extending its authority.
++
++        Contact uses the configured direct snapshot count. A supplementary
++        observation at the same qualified station uses the rolling collector's
++        own count. The internal purpose is frozen with each computation so a
++        five-frame observation cannot turn into a contact certificate.
++        """
++        if not self._station_compute_scope():
++            return None
++        phase = self._observe_return_phase
++        if (phase == 'observing_contact' and self.near_field_planning_active
++                and self._configured_near_field_strategy() == 'single_snapshot_direct'):
++            count = self.near_field_planning_snapshot_frames
++            purpose = 'direct_contact'
++        elif (phase == 'observation_prefix' and not self.near_field_planning_active
++                and self._independent_observation_planning_active()):
++            count = self.planning_snapshot_frames
++            purpose = 'supplementary_observation'
++        else:
++            return None
++        if isinstance(count, bool) or not isinstance(count, Integral) or count <= 0:
++            return None
++        return dict(purpose=purpose, phase=phase, frame_count=int(count),
++            maximum_span_sec=self.planning_snapshot_max_span_sec)
++
+     def _station_compute_snapshot_work(self, snapshot):
+         """Bind a newly submitted computation to individually audited inputs."""
+         if (self._station_compute_reference is None or self._station_compute_pending
+@@ -730,7 +757,10 @@
+             now = int(self._ros_source_clock_ns())
+             validate_registration(contract, binding=contract['binding'], now_ns=now)
+             stamps = tuple(snapshot.sample_stamp_ns)
+-            count = int(self.near_field_planning_snapshot_frames)
++            policy = self._station_compute_snapshot_policy()
++            if policy is None:
++                return None
++            count = policy['frame_count']
+             raw = retained_exact_source(snapshot)
+             records = [self._station_compute_ready_history[ns] for ns in stamps]
+             if (not snapshot.ok or len(stamps) != count or snapshot.quality.fused_frames != count
+@@ -751,7 +781,8 @@
+                            for ns,r in zip(stamps,records))):
+                 return None
+             return dict(snapshot=snapshot, binding=deepcopy(contract['binding']),
+-                generation=self._stream_generation, target_epoch=self.target_instance_epoch)
++                generation=self._stream_generation, target_epoch=self.target_instance_epoch,
++                snapshot_policy=policy, source_stamps_ns=stamps)
+         except (ValueError, KeyError, TypeError, AttributeError, IndexError):
+             return None
+ 
+@@ -775,6 +806,9 @@
+             and proof['generation'] == ticket.generation == self._stream_generation
+             and proof['target_epoch'] == ticket.target_epoch == self.target_instance_epoch
+             and proof['snapshot'] is ticket.payload[0]
++            and proof.get('snapshot_policy') is not None
++            and proof['snapshot_policy'] == self._station_compute_snapshot_policy()
++            and proof.get('source_stamps_ns') == tuple(ticket.payload[0].sample_stamp_ns)
+             and proof['binding'] == reference['contract']['binding'])
+ 
+     def _release_preparation_cancelled_direct_snapshot_locked(self, ticket, error):

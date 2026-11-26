@@ -1,0 +1,81 @@
+{
+  "model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+  "physical_source_group_id": "SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228_physical_source_01",
+  "independent_physical_sources_contributing_to_state_comparisons": 1,
+  "new_sources": 0,
+  "sha_verified_inputs": 24,
+  "four_vector_f64le_sha256": {
+    "source": "83d826086a913604d19cd64fa38e487248c291d40656c9008d514283846281cb",
+    "fresh": "548d6cbda00d73b6ca177cc10fb4e493ee0186781c4c981fe89e61af66a99420",
+    "masked_import": "f1e6354a4eca41569d62b37ebc44babb75d92f6887dd0b487204945fb3b6f477",
+    "after_forward": "fc375a29b72ffb890b503c5c88ac3378e949cddbf1fe3e9735d21d96987c334e"
+  },
+  "native_field_count": 13,
+  "packed_components": 146,
+  "total_bitwise_mismatch_vs_source": {
+    "source": 0,
+    "fresh": 52,
+    "masked_import": 8,
+    "after_forward": 22
+  },
+  "masked_forward_warmstart_max_abs_diff_mixed_units": 23922.91748550599,
+  "formal_historical_complete_restore_receipt": {
+    "derived_forward_warning_count": 0,
+    "exact_except_warmstart_after_diagnostic_forward": true,
+    "exact_initial_import": true,
+    "full_vector_exact_after_reapplication": true,
+    "restored_clock_s": 0.25600000000000017,
+    "source_state_size": 146,
+    "stage": "before_any_physical_step_or_reference_write",
+    "warmstart_difference_count": 13,
+    "warmstart_max_abs_diff": 2.775872596647575e-15,
+    "warmstart_offset": 30,
+    "warmstart_only_source_values_reapplied": true
+  },
+  "old_masked_receipt_status": "BLOCKED_FULL_STATE_CTRL_WRITE_REQUIRED",
+  "source_time_s": 0.25600000000000017,
+  "historical_settling_rows": 129,
+  "historical_formal_rows": 22836,
+  "formal_max_abs_nominal_clock_residual_s": 1.0160761121369433e-11,
+  "formal_presence_rows": {
+    "state": 0,
+    "qacc_warmstart": 0,
+    "act": 0,
+    "qfrc_actuator": 0,
+    "actuator_force": 22836,
+    "qpos": 22836,
+    "qvel": 22836,
+    "ctrl": 22836,
+    "support_contacts": 22836
+  },
+  "source_settling_step": 128,
+  "formal_physics_steps": 22835,
+  "formal_local_zero_source_step": 128,
+  "formal_first_poststep_source_step": 129,
+  "formal_last_source_step": 22963,
+  "formal_stop": "PREGRASP_UNEXPECTED_PHYSICAL_CONTACT",
+  "settled_to_formal_boundary_contact_max_abs_differences": {
+    "position_m": 0.0,
+    "normal_contact_frame": 0.0,
+    "distance_m": 0.0,
+    "force_torque_contact_frame": 1.734723475976807e-18,
+    "normal_force_n": 1.734723475976807e-18
+  },
+  "formal_boundary_minus_settled_support_N": 6.938893903907228e-18,
+  "boundary_actuator_force_bitwise_same_as_settled": true,
+  "control_torque_are_separate": "CTRL archived as six position references in rad + two in m; actuator_force is a post-forward solved output; na=0",
+  "support_count": 4,
+  "constraint_rows_at_boundary": 17,
+  "unit_note": "Warmstart mixed dimensions have no physical aggregate; see per-index units.",
+  "this_audit": {
+    "mj_imports": 0,
+    "native_calls": 0,
+    "mj_steps": 0,
+    "forward_calls": 0,
+    "FCL_queries": 0,
+    "ctrl_writes": 0,
+    "dispatches": 0,
+    "exposures": 0,
+    "hardware_connections": 0
+  }
+}

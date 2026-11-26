@@ -1,0 +1,63 @@
+{
+  "environment": "Ubuntu SSD independent temporary directories, local Windows-compatible handoff",
+  "full": {
+    "file": "Windows_手动交接_SIM-VT-OBSPOSE-01_20261122T082246Z_bcd240.zip",
+    "bytes": 21152727,
+    "sha256": "c19db84bd89a64851d74a19332d3ada0887c0317ada52934d4effece03460d36",
+    "verified_member_count_including_manifest": 424,
+    "verified_payload_files": 423,
+    "manifest_file": "文件清单.csv",
+    "manifest_sha256": "df7e3ec2561094e06a92e4fc6314a3be8d6a6e59fecf1f405a54dbdd3538b56a",
+    "payload_bytes": 57173522,
+    "source_readback_verified": true,
+    "extracted_payload_byte_readback": "PASS",
+    "scientific_readback": {
+      "formal_trials": 0,
+      "formal_exposures": 0,
+      "formal_yolo_forwards": 0,
+      "historical_reference_frames": 18,
+      "historical_candidates": 113400,
+      "local_A_conservative_projection_upper": 0.5762968410162957,
+      "preparatory_steps": 128,
+      "terminal_stable_samples": 101,
+      "settled_fractions": {
+        "A": 0.2492780989227404,
+        "B": 0.9761048573122099
+      },
+      "failed_match": "A",
+      "new_initial_state": "Independent physically settled source and bit-exact readback",
+      "formal_M0_M6": "HOLD",
+      "figure_groups": 6
+    }
+  },
+  "chat_review": {
+    "file": "CHAT_REVIEW_SIM-VT-OBSPOSE-01_20261122T082246Z_bcd240.zip",
+    "bytes": 1424233,
+    "sha256": "9ed2628180b8926a63a95523dd7629eac97c23782a6ab80c2bbc4161ffc5df10",
+    "verified_member_count_including_manifest": 123,
+    "verified_payload_files": 122,
+    "manifest_file": "文件清单.csv",
+    "manifest_sha256": "cff8c48f9edecd7ed6aee7f7b93e8a1afcc82420f201fedccab32a88322aac2a",
+    "payload_bytes": 2985106,
+    "source_readback_verified": true,
+    "extracted_payload_byte_readback": "PASS",
+    "scientific_readback": {
+      "formal_trials": 0,
+      "formal_exposures": 0,
+      "formal_yolo_forwards": 0,
+      "historical_reference_frames": 18,
+      "historical_candidates": 113400,
+      "local_A_conservative_projection_upper": 0.5762968410162957,
+      "preparatory_steps": 128,
+      "terminal_stable_samples": 101,
+      "settled_fractions": {
+        "A": 0.2492780989227404,
+        "B": 0.9761048573122099
+      },
+      "failed_match": "A",
+      "new_initial_state": "Independent physically settled source and bit-exact readback",
+      "formal_M0_M6": "HOLD",
+      "figure_groups": 6
+    }
+  }
+}

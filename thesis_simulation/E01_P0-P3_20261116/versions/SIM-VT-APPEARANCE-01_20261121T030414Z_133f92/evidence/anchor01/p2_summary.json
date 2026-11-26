@@ -1,0 +1,129 @@
+{
+  "status": "HISTORICAL_GEOMETRY_MIGRATED_BUT_VISUAL_GATE_BLOCKED",
+  "candidates": [
+    {
+      "candidate_id": "candidate_01",
+      "historical_source_group_id": "view_a_01",
+      "historical_frame_id": 0,
+      "historical_step": 0,
+      "historical_time_s": 0.0,
+      "historical_confidence": 0.8208868503570557,
+      "native_geometry": "CANDIDATE_GEOMETRY_PASS",
+      "geometry": {
+        "path": "raw/p2_candidate_01_geometry/candidate_geometry_receipt.json",
+        "sha256": "b39836d1395e0176441570c411da140e1b9752b54db4e7d38d0be7c19f743fa8"
+      },
+      "camera_goal_position_error_m": 1.8454893046907913e-09,
+      "camera_goal_rotation_error_rad": 3.6500241499888574e-08,
+      "native_robot_world_min_m": 0.07997792138931166,
+      "native_self_min_m": 0.11221876254691504,
+      "status": "CANDIDATE_NOT_QUALIFIED",
+      "frozen_detection_status": "no_detection",
+      "mask_iou": null,
+      "visible_carton_px": 5836,
+      "projected_carton_px": 5861,
+      "preview_rgb": {
+        "path": "raw/p2_candidate_01_preview/vision/raw_rgb/000000.png",
+        "sha256": "496921cb3d31e1e5626df6886f61edb58311a7924a79619875330239346764b9"
+      },
+      "qualification": {
+        "path": "raw/p2_candidate_01_score/candidate_qualification.json",
+        "sha256": "bcef2d99ecadee49cadc3bc9d914a7f2a9d0892c4c93127e350ef19512e18056"
+      },
+      "preview_run_id": "ANCHOR-01_candidate_01_static_preview",
+      "preview_frame_id": 0,
+      "preview_source_step": 228,
+      "preview_sim_time_s": 0.45600000000000035,
+      "effective_stage": "candidate_preview",
+      "counts_as_formal_exposure": false,
+      "raw_legacy_phase_flag": true
+    },
+    {
+      "candidate_id": "candidate_02",
+      "historical_source_group_id": "view_contact_01",
+      "historical_frame_id": 95,
+      "historical_step": 3000,
+      "historical_time_s": 5.999999999999561,
+      "historical_confidence": 0.8416394591331482,
+      "native_geometry": "CANDIDATE_GEOMETRY_PASS",
+      "geometry": {
+        "path": "raw/p2_candidate_02_geometry/candidate_geometry_receipt.json",
+        "sha256": "e119021aeebdcfd5b921016deccb95a678a54c795965cdee2592ab237909f61d"
+      },
+      "camera_goal_position_error_m": 1.3848339886150295e-06,
+      "camera_goal_rotation_error_rad": 4.58917058823992e-06,
+      "native_robot_world_min_m": 0.042634210347756045,
+      "native_self_min_m": 0.19544807537999245,
+      "status": "CANDIDATE_NOT_QUALIFIED",
+      "frozen_detection_status": "no_detection",
+      "mask_iou": null,
+      "visible_carton_px": 11073,
+      "projected_carton_px": 11076,
+      "preview_rgb": {
+        "path": "raw/p2_candidate_02_preview/vision/raw_rgb/000000.png",
+        "sha256": "97a174e62fe916ad26c91232558bce19003304c2fa1aa09ecc44e7436eefe3c4"
+      },
+      "qualification": {
+        "path": "raw/p2_candidate_02_score/candidate_qualification.json",
+        "sha256": "9fc8786303cf55a6e38c61c3f15565bfda4fe14e8cf16858d039e2b7cec34252"
+      },
+      "preview_run_id": "ANCHOR-01_candidate_02_static_preview",
+      "preview_frame_id": 0,
+      "preview_source_step": 228,
+      "preview_sim_time_s": 0.45600000000000035,
+      "effective_stage": "candidate_preview",
+      "counts_as_formal_exposure": false,
+      "raw_legacy_phase_flag": false
+    },
+    {
+      "candidate_id": "candidate_03",
+      "historical_source_group_id": "view_a_01",
+      "historical_frame_id": 47,
+      "historical_step": 1400,
+      "historical_time_s": 2.7999999999999132,
+      "historical_confidence": 0.8059571981430054,
+      "native_geometry": "CANDIDATE_GEOMETRY_PASS",
+      "geometry": {
+        "path": "raw/p2_candidate_03_geometry/candidate_geometry_receipt.json",
+        "sha256": "0d80a1f985ca2efc35df85b64a928dd0de92d94895dc110a3dc6daa5085ac724"
+      },
+      "camera_goal_position_error_m": 4.211760213751998e-07,
+      "camera_goal_rotation_error_rad": 5.16191365590357e-08,
+      "native_robot_world_min_m": 0.07732287476266145,
+      "native_self_min_m": 0.11105134097802566,
+      "status": "CANDIDATE_NOT_QUALIFIED",
+      "frozen_detection_status": "no_detection",
+      "mask_iou": null,
+      "visible_carton_px": 5908,
+      "projected_carton_px": 5933,
+      "preview_rgb": {
+        "path": "raw/p2_candidate_03_preview/vision/raw_rgb/000000.png",
+        "sha256": "c136b90916da6ceeadf48677004c5af41d15ba6b9718452d1dd1a948e935cae8"
+      },
+      "qualification": {
+        "path": "raw/p2_candidate_03_score/candidate_qualification.json",
+        "sha256": "99a4e87c295277df77a253d4097978da50dbb5d3bef9e9c3a5ead1de10d76bfc"
+      },
+      "preview_run_id": "ANCHOR-01_candidate_03_static_preview",
+      "preview_frame_id": 0,
+      "preview_source_step": 228,
+      "preview_sim_time_s": 0.45600000000000035,
+      "effective_stage": "candidate_preview",
+      "counts_as_formal_exposure": false,
+      "raw_legacy_phase_flag": false
+    }
+  ],
+  "prescribed_candidate_count": 3,
+  "actual_candidate_count": 3,
+  "geometric_passes": 3,
+  "current_scene_qualified": 0,
+  "current_scene_static_previews": 3,
+  "p3_authorized_by_this_gate": false,
+  "formal_exposures": 0,
+  "source_list": {
+    "path": "configs/candidate_sources.json",
+    "sha256": "499720a53cd1ffd4a0d77e6865fea4fc00e363aca9ef340e8fb42c20fa4b911a"
+  },
+  "new_mj_steps": 0,
+  "control_write_calls": 0
+}

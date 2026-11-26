@@ -1,0 +1,17 @@
+{
+  "trial_id": "G0",
+  "passed": true,
+  "checks": {
+    "offline_agrees": true,
+    "independent_physical_evaluator": true,
+    "all_observed_steps_from_same_run": true,
+    "scope_limits": true,
+    "exact_g0_original_physics": true,
+    "shadow_zero_intervention": true
+  },
+  "details": {
+    "exact_g0_original_reuse_matches": 4000
+  },
+  "evaluation_sha256": "e3e2519797e00ba0c33f64fddd2e67fabf636d1a2f6d5ecb5bb8a065f5cc70c9",
+  "offline_match_sha256": "793ba9f0e22bfe6d086ed423839527f614a047ed4dca1d55647b5745e58952e8"
+}

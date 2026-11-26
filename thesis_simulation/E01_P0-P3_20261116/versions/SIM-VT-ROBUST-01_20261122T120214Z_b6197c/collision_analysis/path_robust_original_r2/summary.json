@@ -1,0 +1,854 @@
+{
+  "label": "original_r2",
+  "offlineref": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-01_20261122T120214Z_b6197c/plans/path_original_r2/offline_reference.npz",
+    "sha256": "135d685c57f288c9c413fd81ac13aeeded7c3090db0de9d864bdd46eae09931d"
+  },
+  "direct_nominal": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-01_20261122T120214Z_b6197c/collision_analysis/path_grid2_original_r2/nominal_grid.json",
+    "sha256": "fcb5479bd3f474e81aa7bde0edf38c17032aa6f89f56d0c0dfe2341ee070d234"
+  },
+  "error_set": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-01_20261122T120214Z_b6197c/error_sets/sets.npz",
+    "sha256": "7552e74270e04d5059bf2a3f563534a02c96bb43fbd9d165135cc75b242b9051"
+  },
+  "fields": [
+    "world",
+    "self",
+    "Link7_table",
+    "Link7_carton",
+    "Link8_table",
+    "Link8_carton"
+  ],
+  "reference_rows": 36718,
+  "temporal_cells": 556,
+  "refined_cells": 90,
+  "joint_radius_m": [
+    0.7714111439213568,
+    0.7285411147634474,
+    0.5037330469277934,
+    0.4051102701467678,
+    0.28236017849710754,
+    0.22492991643954768
+  ],
+  "nominal_finger_subtree_increment_m": 8.979767569215757e-07,
+  "global_baseline_shift_m": {
+    "empirical": 0.015224882998966622,
+    "single": 0.009440942729277996,
+    "corners": 0.017262135835938105,
+    "joint_box": 0.017262135835938105
+  },
+  "complete_cartesian_finite_evaluations_accounted": 838455530,
+  "results": {
+    "empirical": {
+      "name": "empirical",
+      "complete_coverage": true,
+      "direct_fcl_rows": 1440,
+      "centres_with_additional_probes": 90,
+      "time_rows": 36718,
+      "original_number_of_error_members": 22835,
+      "all_time_reference_rows_have_direct_nominal_distance": true,
+      "whole_scene_minimum_certified_positive": false,
+      "minimum_bound_by_field_m": [
+        -0.012225669024916336,
+        0.08074674980119095,
+        -0.010246080167885854,
+        0.005058417341389101,
+        -0.012225669024916336,
+        -0.012090402222802324
+      ],
+      "minimum_bound_time_indices": [
+        31190,
+        350,
+        31190,
+        29811,
+        31190,
+        33865
+      ],
+      "minimum_joint_bounds_headroom_rad": 0.2851622089645436,
+      "collision_probe_count": 518,
+      "fcl_collision_witness": {
+        "reference_index": 30611,
+        "phase": "move_A",
+        "elapsed_s": 61.222,
+        "error_id": 22835,
+        "delta_rad": [
+          8.315693944682678e-05,
+          -0.01295869586213183,
+          -0.009146385202721818,
+          0.00034418303810716117,
+          0.0012597258276136891,
+          -0.0027445308745249752
+        ],
+        "q8": [
+          -1.8618015875911145,
+          -0.734549069433872,
+          1.1364308651904447,
+          0.00551195144580611,
+          -1.0760903738967873,
+          1.0039665908943505,
+          -0.025,
+          0.025
+        ],
+        "contacts": [
+          [
+            "Link8",
+            "carton_work_support",
+            0.0007743164495883423
+          ]
+        ],
+        "interpretation": "static counterfactual at a real error vector for empirical; point in set for other groups"
+      },
+      "phase_result": {
+        "hold_A": {
+          "minimum_bound_m": [
+            -0.012225669024916336,
+            0.19339014425379708,
+            -0.010246080167885854,
+            0.018487238773987176,
+            -0.012225669024916336,
+            0.0011832445534264192
+          ],
+          "worst_index": [
+            31190,
+            31190,
+            31190,
+            31190,
+            31190,
+            31190
+          ],
+          "source_stage_rows": 667,
+          "all_bounds_positive": false
+        },
+        "hold_B": {
+          "minimum_bound_m": [
+            0.005743567648246311,
+            0.19347154706282113,
+            0.01895414055439263,
+            0.026784747893490075,
+            0.015971898871927546,
+            0.005743567648246311
+          ],
+          "worst_index": [
+            36051,
+            36051,
+            36051,
+            36051,
+            36051,
+            36051
+          ],
+          "source_stage_rows": 667,
+          "all_bounds_positive": true
+        },
+        "move_A": {
+          "minimum_bound_m": [
+            -0.012225669002911823,
+            0.1648055356241264,
+            -0.010246080148866228,
+            0.005058417341389101,
+            -0.012225669002911823,
+            0.00029429138755746563
+          ],
+          "worst_index": [
+            31189,
+            29811,
+            31189,
+            29811,
+            31189,
+            30516
+          ],
+          "source_stage_rows": 3298,
+          "all_bounds_positive": false
+        },
+        "move_B": {
+          "minimum_bound_m": [
+            -0.012191637795455271,
+            0.1875522178273433,
+            -0.010212048938424789,
+            0.017531314929800423,
+            -0.012191637795455271,
+            -0.012090402222802324
+          ],
+          "worst_index": [
+            31857,
+            33968,
+            31857,
+            33072,
+            31857,
+            33865
+          ],
+          "source_stage_rows": 4194,
+          "all_bounds_positive": false
+        },
+        "move_via": {
+          "minimum_bound_m": [
+            0.04629587030438006,
+            0.08074674980119095,
+            0.05785570592196869,
+            0.04629587030438006,
+            0.06262367864708862,
+            0.056568570818297234
+          ],
+          "worst_index": [
+            27891,
+            350,
+            27891,
+            27891,
+            350,
+            27891
+          ],
+          "source_stage_rows": 27542,
+          "all_bounds_positive": true
+        },
+        "source_hold": {
+          "minimum_bound_m": [
+            0.06509762592041672,
+            0.08188589464704224,
+            0.06632863693502375,
+            0.13408201496084673,
+            0.06509762592041672,
+            0.11897684693513594
+          ],
+          "worst_index": [
+            99,
+            99,
+            99,
+            99,
+            99,
+            99
+          ],
+          "source_stage_rows": 100,
+          "all_bounds_positive": true
+        },
+        "transition": {
+          "minimum_bound_m": [
+            0.06262368019112152,
+            0.08074675048646053,
+            0.06384228339465453,
+            0.13408201496084673,
+            0.06262368019112152,
+            0.11897684693513594
+          ],
+          "worst_index": [
+            349,
+            349,
+            349,
+            100,
+            349,
+            100
+          ],
+          "source_stage_rows": 250,
+          "all_bounds_positive": true
+        }
+      }
+    },
+    "single": {
+      "name": "single",
+      "complete_coverage": true,
+      "direct_fcl_rows": 1080,
+      "centres_with_additional_probes": 90,
+      "time_rows": 36718,
+      "original_number_of_error_members": 12,
+      "all_time_reference_rows_have_direct_nominal_distance": true,
+      "whole_scene_minimum_certified_positive": false,
+      "minimum_bound_by_field_m": [
+        -0.00644172875522771,
+        0.0923146303405682,
+        0.00014280574634539366,
+        0.010842357611077725,
+        -0.00644172875522771,
+        -0.0063064619531136975
+      ],
+      "minimum_bound_time_indices": [
+        31190,
+        350,
+        32496,
+        29811,
+        31190,
+        33865
+      ],
+      "minimum_joint_bounds_headroom_rad": 0.2851622089645436,
+      "collision_probe_count": 32,
+      "fcl_collision_witness": {
+        "reference_index": 30739,
+        "phase": "move_A",
+        "elapsed_s": 61.478,
+        "error_id": 2,
+        "delta_rad": [
+          0.0,
+          -0.01295869586213183,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "q8": [
+          -1.8619654501188867,
+          -0.7395570007841665,
+          1.1475933870504513,
+          0.0052033384265679945,
+          -1.078926464131338,
+          1.0089772084516724,
+          -0.025,
+          0.025
+        ],
+        "contacts": [
+          [
+            "Link8",
+            "carton_work_support",
+            0.00044706954498433026
+          ]
+        ],
+        "interpretation": "static counterfactual at a real error vector for empirical; point in set for other groups"
+      },
+      "phase_result": {
+        "hold_A": {
+          "minimum_bound_m": [
+            -0.00644172875522771,
+            0.19522147934607056,
+            0.0004433543596942832,
+            0.017104576655046815,
+            -0.00644172875522771,
+            0.0026821681295501197
+          ],
+          "worst_index": [
+            31190,
+            31190,
+            31190,
+            31190,
+            31190,
+            31190
+          ],
+          "source_stage_rows": 667,
+          "all_bounds_positive": false
+        },
+        "hold_B": {
+          "minimum_bound_m": [
+            0.007261594152087276,
+            0.1953022564336548,
+            0.02083832463049098,
+            0.026285034862664612,
+            0.018184942184385204,
+            0.007261594152087276
+          ],
+          "worst_index": [
+            36051,
+            36051,
+            36051,
+            36051,
+            36051,
+            36051
+          ],
+          "source_stage_rows": 667,
+          "all_bounds_positive": true
+        },
+        "move_A": {
+          "minimum_bound_m": [
+            -0.006441728733223197,
+            0.17637341616350366,
+            0.0002725238179329929,
+            0.010842357611077725,
+            -0.006441728733223197,
+            0.0017789365194952524
+          ],
+          "worst_index": [
+            31189,
+            29811,
+            30900,
+            29811,
+            31189,
+            30516
+          ],
+          "source_stage_rows": 3298,
+          "all_bounds_positive": false
+        },
+        "move_B": {
+          "minimum_bound_m": [
+            -0.006407697525766646,
+            0.1893841678511767,
+            0.00014280574634539366,
+            0.016144373288365106,
+            -0.006407697525766646,
+            -0.0063064619531136975
+          ],
+          "worst_index": [
+            31857,
+            33968,
+            32496,
+            33072,
+            31857,
+            33865
+          ],
+          "source_stage_rows": 4194,
+          "all_bounds_positive": false
+        },
+        "move_via": {
+          "minimum_bound_m": [
+            0.05207981057406868,
+            0.0923146303405682,
+            0.06363964619165732,
+            0.05207981057406868,
+            0.06840761891677725,
+            0.06235251108798586
+          ],
+          "worst_index": [
+            27891,
+            350,
+            27891,
+            27891,
+            350,
+            27891
+          ],
+          "source_stage_rows": 27542,
+          "all_bounds_positive": true
+        },
+        "source_hold": {
+          "minimum_bound_m": [
+            0.07088156619010536,
+            0.0934537751864195,
+            0.07211257720471238,
+            0.13986595523053535,
+            0.07088156619010536,
+            0.12476078720482457
+          ],
+          "worst_index": [
+            99,
+            99,
+            99,
+            99,
+            99,
+            99
+          ],
+          "source_stage_rows": 100,
+          "all_bounds_positive": true
+        },
+        "transition": {
+          "minimum_bound_m": [
+            0.06840762046081016,
+            0.09231463102583778,
+            0.06962622366434316,
+            0.13986595523053535,
+            0.06840762046081016,
+            0.12476078720482457
+          ],
+          "worst_index": [
+            349,
+            349,
+            349,
+            100,
+            349,
+            100
+          ],
+          "source_stage_rows": 250,
+          "all_bounds_positive": true
+        }
+      }
+    },
+    "corners": {
+      "name": "corners",
+      "complete_coverage": true,
+      "direct_fcl_rows": 5760,
+      "centres_with_additional_probes": 90,
+      "time_rows": 36718,
+      "original_number_of_error_members": 64,
+      "all_time_reference_rows_have_direct_nominal_distance": true,
+      "whole_scene_minimum_certified_positive": false,
+      "minimum_bound_by_field_m": [
+        -0.01426292186188782,
+        0.07667224412724799,
+        -0.012283333004857337,
+        0.0030211645044176173,
+        -0.01426292186188782,
+        -0.014127655059773805
+      ],
+      "minimum_bound_time_indices": [
+        31190,
+        350,
+        31190,
+        29811,
+        31190,
+        33865
+      ],
+      "minimum_joint_bounds_headroom_rad": 0.2851622089645436,
+      "collision_probe_count": 2046,
+      "fcl_collision_witness": {
+        "reference_index": 30547,
+        "phase": "move_A",
+        "elapsed_s": 61.094,
+        "error_id": 0,
+        "delta_rad": [
+          -1.9435319131844153e-08,
+          -0.01295869586213183,
+          -0.011698929114996759,
+          1.2222916973211873e-06,
+          -0.0018034637687665,
+          -0.0048463585891169725
+        ],
+        "q8": [
+          -1.8618318890868009,
+          -0.7312680851788885,
+          1.1325574340363636,
+          0.005145686731411177,
+          -1.0781207963808601,
+          1.000380119280587,
+          -0.025,
+          0.025
+        ],
+        "contacts": [
+          [
+            "Link8",
+            "carton_work_support",
+            0.0003523500429583534
+          ]
+        ],
+        "interpretation": "static counterfactual at a real error vector for empirical; point in set for other groups"
+      },
+      "phase_result": {
+        "hold_A": {
+          "minimum_bound_m": [
+            -0.01426292186188782,
+            0.1952228714968055,
+            -0.012283333004857337,
+            0.01850261559860423,
+            -0.01426292186188782,
+            0.00045426902658917583
+          ],
+          "worst_index": [
+            31190,
+            31190,
+            31190,
+            31190,
+            31190,
+            31190
+          ],
+          "source_stage_rows": 667,
+          "all_bounds_positive": false
+        },
+        "hold_B": {
+          "minimum_bound_m": [
+            0.005789741265992692,
+            0.19530445201379132,
+            0.018996556724838395,
+            0.026791824134286962,
+            0.015915861894150615,
+            0.005789741265992692
+          ],
+          "worst_index": [
+            36051,
+            36051,
+            36051,
+            36051,
+            36051,
+            36051
+          ],
+          "source_stage_rows": 667,
+          "all_bounds_positive": true
+        },
+        "move_A": {
+          "minimum_bound_m": [
+            -0.014262921839883307,
+            0.16073102995018343,
+            -0.012283332985837711,
+            0.0030211645044176173,
+            -0.014262921839883307,
+            -0.00046431322654771033
+          ],
+          "worst_index": [
+            31189,
+            29811,
+            31189,
+            29811,
+            31189,
+            30516
+          ],
+          "source_stage_rows": 3298,
+          "all_bounds_positive": false
+        },
+        "move_B": {
+          "minimum_bound_m": [
+            -0.014228890632426754,
+            0.18938590663960728,
+            -0.012249301775396272,
+            0.017544147057479403,
+            -0.014228890632426754,
+            -0.014127655059773805
+          ],
+          "worst_index": [
+            31857,
+            33968,
+            31857,
+            33072,
+            31857,
+            33865
+          ],
+          "source_stage_rows": 4194,
+          "all_bounds_positive": false
+        },
+        "move_via": {
+          "minimum_bound_m": [
+            0.04425861746740858,
+            0.07667224412724799,
+            0.0558184530849972,
+            0.04425861746740858,
+            0.06058642581011713,
+            0.054531317981325746
+          ],
+          "worst_index": [
+            27891,
+            350,
+            27891,
+            27891,
+            350,
+            27891
+          ],
+          "source_stage_rows": 27542,
+          "all_bounds_positive": true
+        },
+        "source_hold": {
+          "minimum_bound_m": [
+            0.06306037308344524,
+            0.07781138897309926,
+            0.06429138409805227,
+            0.13204476212387525,
+            0.06306037308344524,
+            0.11693959409816446
+          ],
+          "worst_index": [
+            99,
+            99,
+            99,
+            99,
+            99,
+            99
+          ],
+          "source_stage_rows": 100,
+          "all_bounds_positive": true
+        },
+        "transition": {
+          "minimum_bound_m": [
+            0.060586427354150034,
+            0.07667224481251755,
+            0.06180503055768304,
+            0.13204476212387525,
+            0.060586427354150034,
+            0.11693959409816446
+          ],
+          "worst_index": [
+            349,
+            349,
+            349,
+            100,
+            349,
+            100
+          ],
+          "source_stage_rows": 250,
+          "all_bounds_positive": true
+        }
+      }
+    },
+    "joint_box": {
+      "name": "joint_box",
+      "complete_coverage": true,
+      "direct_fcl_rows": 1440,
+      "centres_with_additional_probes": 90,
+      "time_rows": 36718,
+      "original_number_of_error_members": "continuous box",
+      "all_time_reference_rows_have_direct_nominal_distance": true,
+      "whole_scene_minimum_certified_positive": false,
+      "minimum_bound_by_field_m": [
+        -0.01426292186188782,
+        0.07667224412724799,
+        -0.012283333004857337,
+        0.0030211645044176173,
+        -0.01426292186188782,
+        -0.014127655059773805
+      ],
+      "minimum_bound_time_indices": [
+        31190,
+        350,
+        31190,
+        29811,
+        31190,
+        33865
+      ],
+      "minimum_joint_bounds_headroom_rad": 0.2851622089645436,
+      "collision_probe_count": 539,
+      "fcl_collision_witness": {
+        "reference_index": 30611,
+        "phase": "move_A",
+        "elapsed_s": 61.222,
+        "error_id": 0,
+        "delta_rad": [
+          7.48578563213309e-05,
+          -0.01173736941685155,
+          -0.010794167020011389,
+          0.00017270266490224118,
+          0.000130682500438295,
+          -0.0024298374734157933
+        ],
+        "q8": [
+          -1.8618098866742399,
+          -0.7333277429885917,
+          1.1347830833731551,
+          0.00534047107260119,
+          -1.0772194172239626,
+          1.0042812842954598,
+          -0.025,
+          0.025
+        ],
+        "contacts": [
+          [
+            "Link8",
+            "carton_work_support",
+            0.000670507482905255
+          ]
+        ],
+        "interpretation": "static counterfactual at a real error vector for empirical; point in set for other groups"
+      },
+      "phase_result": {
+        "hold_A": {
+          "minimum_bound_m": [
+            -0.01426292186188782,
+            0.19009967052483062,
+            -0.012283333004857337,
+            0.016658123257958672,
+            -0.01426292186188782,
+            -0.0013563189331805717
+          ],
+          "worst_index": [
+            31190,
+            31190,
+            31190,
+            31190,
+            31190,
+            31190
+          ],
+          "source_stage_rows": 667,
+          "all_bounds_positive": false
+        },
+        "hold_B": {
+          "minimum_bound_m": [
+            0.0038566666969018985,
+            0.19018064710058483,
+            0.017063009384408724,
+            0.02470863129162782,
+            0.014003259026037542,
+            0.0038566666969018985
+          ],
+          "worst_index": [
+            36051,
+            36051,
+            36051,
+            36051,
+            36051,
+            36051
+          ],
+          "source_stage_rows": 667,
+          "all_bounds_positive": true
+        },
+        "move_A": {
+          "minimum_bound_m": [
+            -0.014262921839883307,
+            0.16073102995018343,
+            -0.012283332985837711,
+            0.0030211645044176173,
+            -0.014262921839883307,
+            -0.0022468093970747244
+          ],
+          "worst_index": [
+            31189,
+            29811,
+            31189,
+            29811,
+            31189,
+            30516
+          ],
+          "source_stage_rows": 3298,
+          "all_bounds_positive": false
+        },
+        "move_B": {
+          "minimum_bound_m": [
+            -0.014228890632426754,
+            0.18426167252993175,
+            -0.012249301775396272,
+            0.01570024692755349,
+            -0.014228890632426754,
+            -0.014127655059773805
+          ],
+          "worst_index": [
+            31857,
+            33968,
+            31857,
+            33072,
+            31857,
+            33865
+          ],
+          "source_stage_rows": 4194,
+          "all_bounds_positive": false
+        },
+        "move_via": {
+          "minimum_bound_m": [
+            0.04425861746740858,
+            0.07667224412724799,
+            0.0558184530849972,
+            0.04425861746740858,
+            0.06058642581011713,
+            0.054531317981325746
+          ],
+          "worst_index": [
+            27891,
+            350,
+            27891,
+            27891,
+            350,
+            27891
+          ],
+          "source_stage_rows": 27542,
+          "all_bounds_positive": true
+        },
+        "source_hold": {
+          "minimum_bound_m": [
+            0.06306037308344524,
+            0.07781138897309926,
+            0.06429138409805227,
+            0.13204476212387525,
+            0.06306037308344524,
+            0.11693959409816446
+          ],
+          "worst_index": [
+            99,
+            99,
+            99,
+            99,
+            99,
+            99
+          ],
+          "source_stage_rows": 100,
+          "all_bounds_positive": true
+        },
+        "transition": {
+          "minimum_bound_m": [
+            0.060586427354150034,
+            0.07667224481251755,
+            0.06180503055768304,
+            0.13204476212387525,
+            0.060586427354150034,
+            0.11693959409816446
+          ],
+          "worst_index": [
+            349,
+            349,
+            349,
+            100,
+            349,
+            100
+          ],
+          "source_stage_rows": 250,
+          "all_bounds_positive": true
+        }
+      }
+    }
+  },
+  "continuous_scope": "Frozen target, fixture and nominal fingers. Constant selected error along each local continuous comparison, or arbitrary instantaneous member at every time. Position-wise containment only; does not model a dynamic physical response.",
+  "zero_integrations": 0
+}

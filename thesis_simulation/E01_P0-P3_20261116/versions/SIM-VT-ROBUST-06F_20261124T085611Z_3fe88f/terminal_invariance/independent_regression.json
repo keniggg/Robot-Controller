@@ -1,0 +1,19 @@
+{
+  "cases": 32,
+  "maxima": {
+    "mass_max_abs": 7.283323701500371e-17,
+    "bias_max_abs": 8.978211178646806e-16,
+    "act_max_abs": 2.7643279375613727e-14,
+    "free_max_abs": 2.7643278044746664e-14
+  },
+  "inputs": {
+    "SIM-VT-ROBUST-06E_20261124T065303Z_32d678/nonlinear_invariance/compiled.json": "e6f754d8c6fecf624cc9017067e261710f6e2b2f70660e97ccd26c5387dcc741",
+    "crb_analysis/same_state_witnesses.npz": "2300f1f78465bca2ce7aea8a9976471ba438db00b53b6d06fd3989b9673dfd1e"
+  },
+  "arithmetic": "mpmath 65 decimal digits. Generalized forces assembled from body Jacobians, COM kinetic energy and world-axis inertial wrenches. Same compiled binary constants, unit quaternions. Numerical falsification check only.",
+  "component_violations": [],
+  "bound_sha256": "ae4a34cfeebc5468704e5c5cb43608b65d660c97ea0fc70b3b40e1380abd389e",
+  "included_in_theorem": false,
+  "new_forward_calls": 0,
+  "native_steps": 0
+}

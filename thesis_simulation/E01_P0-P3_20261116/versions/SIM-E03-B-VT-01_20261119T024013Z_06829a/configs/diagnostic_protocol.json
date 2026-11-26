@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "scope": "archived observations, diagnostic candidate assessment only",
+  "visual_time_age_candidate_s": 0.2,
+  "tactile_age_s": 0.04,
+  "clock_prior_source": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E04-A_20261118T101611Z_abd829/configs/control_decision_protocol.json",
+    "sha256": "70cd93ac8fda64a61c71b46309be6d05d985b5c58f7470854a20b85f5f87e447",
+    "archive_digest_compared": true
+  },
+  "visual_age_sweep_s": [
+    0.06,
+    0.2,
+    0.4,
+    1.0,
+    4.0
+  ],
+  "age_sweep_scope": "descriptive same-source history; not current detections or final parameters",
+  "decision_interval_s": 0.01,
+  "positive_visual_depth_score_candidate": 0.5,
+  "depth_score_prior_source": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/reports/SIM-E02-B_动态YOLO正负例验证.md",
+    "sha256": "37bb96c43ca79973f397c762a9ed1d5e2734b61719c4e59a9e6e27adbb321e2c",
+    "archive_digest_compared": true
+  },
+  "no_new_final_weights_or_visual_thresholds": true,
+  "offline_prediction_completion_not_observed": true,
+  "ground_truth_in_features": false,
+  "legacy_render_content_retained": true
+}

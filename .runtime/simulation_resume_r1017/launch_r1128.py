@@ -1,0 +1,150 @@
+import json,os,shutil,subprocess,sys,time,uuid
+from pathlib import Path
+from types import SimpleNamespace
+W=Path('/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade');sys.path.insert(0,str(W))
+from simulation_validation.evidence import reference,write_new
+from simulation_validation.isolation import _storage
+from simulation_validation.batch import resources
+from simulation_validation.gpu_session_service import start,status,launch,unit_info,ROOT,stop_owned,BROKER,DISPATCH
+C=Path('/home/zhuyupei/ssd_data/实验记录/Robot-Controller/maintenance/simulation_supplement_completion_20261109T041430Z')
+assert not json.loads((C/'checkpoint/PAUSED.json').read_bytes())['user_paused']
+# The single-entry cap for this new contrast is frozen in runtime_plan_r1127.
+assert json.loads((C/'connection_checks_r1001/results.json').read_bytes())['all_passed']
+assert json.loads((C/'candidate_axis_checks_r1021/results.json').read_bytes())['all_passed']
+assert json.loads((C/'render_cold_r1030/results.json').read_bytes())['result']['one_frame_delivered']
+assert json.loads((C/'scene_connection_checks_r1029/results.json').read_bytes())['all_passed']
+assert json.loads((C/'runtime_plan_r1127/criteria.json').read_bytes())['maximum_complete_task_entries']==1
+assert json.loads((C/'render_shutdown_history_r1095/results.json').read_bytes())['transport_diagnostic_passed']
+assert json.loads((C/'render_shutdown_checks_r1094/results.json').read_bytes())['all_passed']
+assert json.loads((C/'graph_wait_fixture_checks_r1121/results.json').read_bytes())['all_passed']
+assert json.loads((C/'contact_baseline_checks_r1066/results.json').read_bytes())['all_passed']
+assert json.loads((C/'fixture_checks_r1018/results.json').read_bytes())['all_passed']
+assert json.loads((C/'graph_diagnostic_checks_r988/results.json').read_bytes())['all_passed']
+assert json.loads((C/'post_commit_stationary_checks_r1126b/results.json').read_bytes())['all_passed']
+root=C/'gpu_render_task_r1128';link=C/'link_r1129';name='gpu_render_task_r1131';render=C/'render_task_r1130'
+unit='simulation-gpu-render-task-r1116.service';manifest=C/'source_manifest_r1126.json';render_unit='simulation-render-data-r1130.service'
+qualification=C/'contact_requalification_r929/qualification/accepted_phase_qualification.json'
+review=json.loads((C/'contact_requalification_r929/results.json').read_text())
+assert review['accepted'] and review['exact_reviewed_case_count']==38
+assert json.loads((C/'horizon_guard_checks_r975/results.json').read_bytes())['all_passed']
+assert not (C/'gpu_render_task_r967/start.json').exists()
+assert json.loads((C/'reference_coordinate_checks_r962b/results.json').read_bytes())['all_passed']
+assert json.loads((C/'reference_horizon_r965/criteria.json').read_bytes())['task_horizon_sim_sec']==360
+assert json.loads((C/'depth_dedup_r966/application/receipt.json').read_bytes())['state']=='complete'
+assert json.loads((C/'contact_policy_checks_r925/results.json').read_bytes())['all_passed']
+assert json.loads((C/'contact_full_requests_r927b/results.json').read_bytes())['all_component_phases_passed']
+assert json.loads((C/'depth_reference_checks_r931/results.json').read_bytes())['all_passed']
+assert json.loads((C/'depth_dedup_r926/application/receipt.json').read_bytes())['state']=='complete'
+assert json.loads((C/'execution_ledger_plan_r951/criteria.json').read_bytes())['maximum_complete_task_entries']==1
+assert json.loads((C/'execution_ledger_checks_r953b/results.json').read_bytes())['all_passed']
+assert json.loads((C/'depth_dedup_r952/application/receipt.json').read_bytes())['state']=='complete'
+assert json.loads((C/'state_schedule_checks_r942b/results.json').read_bytes())['all_passed']
+for suffix in ['', 'b', 'c']:assert json.loads((C/('depth_dedup_r941'+suffix)/'application/receipt.json').read_bytes())['state']=='complete'
+assert json.loads((C/'registration_capture_checks_r872/results.json').read_bytes())['all_passed']
+assert json.loads((C/'depth_stress_checks_r885/results.json').read_bytes())['all_passed']
+assert json.loads((C/'transient_depth_checks_r913/results.json').read_bytes())['all_passed']
+assert json.loads((C/'transient_depth_plan_r912/criteria.json').read_bytes())['maximum_complete_task_entries']==1
+assert (C/'runtime_review_r959/results.json').is_file()
+assert not json.loads((C/'runtime_review_r919/results.json').read_bytes())['simulation_phase_success']
+assert json.loads((C/'initial_aperture_plan_r901/criteria.json').read_bytes())['maximum_complete_task_entries']==1
+assert json.loads((C/'prediction_clock_checks_r791/results.json').read_text())['all_passed']
+assert json.loads((C/'clock_transport_checks_r802/results.json').read_text())['all_passed']
+assert json.loads((C/'search_clock_checks_r782/accepted_results.json').read_text())['all_passed']
+render_review=json.loads((C/'render_review_r876/results.json').read_text())
+assert render_review['sensor_contract_passed'] and render_review['pixel_center_framebuffer_checks_passed']
+assert render_review['frames']==120 and not render_review['errors']
+assert json.loads((C/'render_policy_checks_r609/results.json').read_text())['all_passed']
+assert json.loads((C/'pixel_center_checks_r646/results.json').read_text())['all_passed']
+q=json.loads((C/'contact_requalification_r929/qualification/qualification.json').read_bytes())
+for p,h in q['binding']['sources'].items():assert reference(p)['sha256']==h,p
+assert json.loads((C/'render_host_checks_r608/results.json').read_text())['all_passed']
+for p,h in json.loads(manifest.read_bytes())['canonical_source_sha256'].items():assert reference(p)['sha256']==h,p
+assert json.loads((C/'mimic_authorized_r533/authorization.json').read_text())['approved']
+assert qualification.is_file()
+assert json.loads((C/'render_states_r874/results.json').read_bytes())['all_passed']
+from simulation_validation.render_qualification import require_sensor_qualified
+require_sensor_qualified(dict(purpose='complete_closure_task',qualification=reference(C/'render_activation_r875/experiments/history/physics/history_results.json'),worker_files=json.loads((C/'windows_render_package_r647/kit/render-kit.json').read_bytes())['files']),json.loads((C/'render_states_r874/baseline/scene/manifest.json').read_bytes()))
+assert json.loads((C/'rectangular_box_r873/box/selection.json').read_bytes())['selected_case_was_predeclared']
+assert json.loads((C/'connection_checks_r666/results.json').read_text())['all_passed']
+assert json.loads((C/'speed_profile_checks_r676/results.json').read_text())['all_passed']
+assert json.loads((C/'runtime_checks_r686/results.json').read_text())['all_passed']
+assert json.loads((C/'pipeline_checks_r715/results.json').read_text())['all_passed']
+assert json.loads((C/'encoder_checks_r723/results.json').read_text())['all_passed']
+assert json.loads((C/'sensor_process_checks_r734/results.json').read_text())['all_passed']
+assert json.loads((C/'sensor_process_checks_r734/history/results.json').read_text())['accepted']
+assert json.loads((C/'task_clock_checks_r745/results.json').read_text())['all_passed']
+assert json.loads((C/'endpoint_handoff_checks_r754/accepted_results.json').read_text())['all_passed']
+cleanup=C.parent/'minimal_trace_cleanup_ssd_20261111_r663/receipt.json'
+assert cleanup.exists(), 'complete storage cleanup before new physical task'
+cleanup_result=json.loads(cleanup.read_text())
+assert cleanup_result['state']=='complete' and not cleanup_result['skipped']
+storage,binding=_storage(root,'ssd');root.mkdir();resource=resources()
+assert unit_info(unit).get('ActiveState') not in ('active','activating','deactivating')
+assert unit_info(render_unit).get('ActiveState') not in ('active','activating','deactivating')
+assert resource['memory']['MemAvailable']>6*1024**3
+st=os.statvfs(C);assert st.f_bavail*st.f_frsize>7*1024**3
+argv=json.loads((C/'direct_graph_task_r557/criteria.json').read_text())['argv']
+for key,value in [('--output',link/'experiments'/name),('--source-manifest',manifest),
+        ('--gpu-inference-channel',link/'session.json'),('--closure-phase-qualification',qualification),
+        ('--initial-scene',C/'rectangular_box_r873/box/catalog/centered_004/results.json'),
+        ('--world-object',C/'rectangular_box_r873/box/world.json'),
+        ('--twin-scene-manifest',C/'mimic_validation_r535/model_build/qualification/scene/manifest.json')]:
+    argv[argv.index(key)+1]=str(value)
+assert '--mimic-solver-contrast' in argv
+assert '--graph-thread-switch-ms' in argv
+assert '--graph-direct-pipe' in argv
+assert json.loads((C/'direct_graph_benchmark_r556/results.json').read_text())['accepted']
+argv+=['--render-session',str(render/'session.json'),'--graph-connection-delivery','--graph-source-speed-profiles','--pipelined-rgbd','--process-rgbd','--task-clock','physics']
+argv+=['--graph-ipc-wall-budget-sec','30']
+argv+=['--closure-sensor-stress','--sensor-fault',str(C/'transient_depth_plan_r912/fault.json'),'--actuation-response-candidate','--reference-write-barrier-candidate','--contact-geometry-baseline-candidate','--post-commit-stationary-candidate']
+argv[argv.index('--opening-m')+1]='.05'
+argv[argv.index('--round-sim-sec')+1]='360'
+write_new(root/'criteria.json',dict(schema=1,argv=argv,source_manifest=reference(manifest),startup_zero_step_rejection=reference(C/'horizon_guard_plan_r974/criteria.json'),horizon_guard_checks=reference(C/'horizon_guard_checks_r975/results.json'),coordinate_plan=reference(C/'reference_coordinate_plan_r961/criteria.json'),coordinate_checks=reference(C/'reference_coordinate_checks_r962b/results.json'),horizon_plan=reference(C/'reference_horizon_r965/criteria.json'),
+    transient_depth_plan=reference(C/'transient_depth_plan_r912/criteria.json'),transient_checks=reference(C/'transient_depth_checks_r913/results.json'),initial_aperture_plan=reference(C/'initial_aperture_plan_r901/criteria.json'),fault_plan=reference(C/'depth_stress_plan_r884/criteria.json'),fault_configuration=reference(C/'transient_depth_plan_r912/fault.json'),fault_checks=reference(C/'depth_stress_checks_r885/results.json'),original_and_derived_streams_separate=True,calibrated_noise_claimed=False,
+    authorization=reference(C/'mimic_authorized_r533/authorization.json'),
+    model_comparison=reference(C/'mimic_validation_r535/model_build/result.json'),
+    exact_38_case_review=reference(C/'contact_requalification_r929/results.json'),
+    phase_qualification=reference(qualification),previous_10mm_scene=reference(C/'runtime_review_r762/results.json'),render_qualification=reference(C/'render_review_r876/results.json'),render_history=reference(C/'render_activation_r875/experiments/history/physics/history_results.json'),source_audit=reference(C/'full_task_sources_r612/receipt.json'),
+    purpose='one fixed-scene actual task after exact recorded contact baseline counterexample, original geometry and negative regressions; require supplemental view through loaded closure',
+    only_new_factor='post-COMMIT actual stationary evidence reconfirmation before action envelope',post_commit_stationary_candidate=True,post_commit_plan=reference(C/'post_commit_stationary_plan_r1125/criteria.json'),post_commit_checks=reference(C/'post_commit_stationary_checks_r1126b/results.json'),graph_wait_contract=reference(C/'graph_wait_contract_r1107/criteria.json'),graph_wait_resource_policy=reference(C/'graph_wait_contract_r1107/resource_policy.json'),graph_wait_checks=reference(C/'graph_wait_fixture_checks_r1121/results.json'),original_ipc_budget_sec=3.,selected_ipc_budget_sec=30.,selected_nonprogress_ceiling_sec=32.,contact_geometry_baseline_candidate=True,contact_baseline_plan=reference(C/'contact_baseline_plan_r1060/criteria.json'),baseline_checks=reference(C/'contact_baseline_checks_r1066/results.json'),reference_write_barrier_candidate=True,barrier_plan=reference(C/'reference_barrier_plan_r1038/criteria.json'),sealing_plan=reference(C/'finalization_plan_r1041/criteria.json'),handoff_finalize_checks=reference(C/'contact_baseline_checks_r1066/results.json'),closing_reserve_sec=60,owned_render_stop_helper=reference(W/'.runtime/simulation_resume_r1017/render_stop_owned_r1092.py'),owned_render_stop_checks=reference(C/'render_shutdown_checks_r1094/results.json'),http_phase_trace_coverage='bounded first 4096 events/2MiB; cap must remain incomplete, no physical admission authority',http_phase_trace=True,http_trace_checks=reference(C/'render_phase_trace_checks_r1084/results.json'),history_trace_diagnostic=reference(C/'render_shutdown_history_r1095/results.json'),discovery_connection_checks=reference(C/'connection_checks_r1001/results.json'),resume_plan=reference(C/'resume_r1124/criteria.json'),runtime_plan=reference(C/'runtime_plan_r1127/criteria.json'),cold_scene_component=reference(C/'render_cold_r1030/results.json'),scene_connection_checks=reference(C/'scene_connection_checks_r1029/results.json'),candidate_plan=reference(C/'candidate_axis_plan_r1020/criteria.json'),candidate_checks=reference(C/'candidate_axis_checks_r1021/results.json'),actuation_response_candidate=True,diagnostic_checks=reference(C/'graph_diagnostic_checks_r988/results.json'),execution_ledger_plan=reference(C/'execution_ledger_plan_r951/criteria.json'),execution_ledger_checks=reference(C/'execution_ledger_checks_r953b/results.json'),state_schedule_plan=reference(C/'state_schedule_plan_r940/criteria.json'),state_schedule_checks=reference(C/'state_schedule_checks_r942b/results.json'),previous_task=reference(C/'runtime_review_r1117/results.json'),prediction_correction=reference(C/'contact_policy_plan_r924/criteria.json'),prediction_correction_checks=reference(C/'contact_policy_checks_r925/results.json'),full_request_components=reference(C/'contact_full_requests_r927b/results.json'),depth_storage_checks=reference(C/'depth_reference_checks_r931/results.json'),storage_reserve_stop_bytes=1073741824,storage_representative_budget_note='R917158sim seconds used2.69GiB excluding redundant raw NPY copies;360sim seconds estimated6.13GiB; require7GiB initial and preserve1GiB stop reserve; original stop evidence retained',depth_contrast=reference(C/'depth_stress_plan_r884/criteria.json'),clock_transport_checks=reference(C/'clock_transport_checks_r802/results.json'),user_pause_deadline=None,user_resume=reference(C/'resume_r1124/authorization.json'),prediction_clock_checks=reference(C/'prediction_clock_checks_r791/results.json'),independent_prediction_resource_watchdog_sec=120.,search_clock_checks=reference(C/'search_clock_checks_r782/accepted_results.json'),prior_failure=reference(C/'runtime_review_r919/results.json'),new_scene_source_checks=reference(C/'render_states_r874/results.json'),previous_zero_step_startup=reference(C/'render_scene_plan_r770/startup_failure.json'),target_geometry_mass_inertia_changed_from_10mm_reference=True,target_geometry_mass_inertia_changed_from_previous_run=False,world_contrast=reference(C/'rectangular_box_r873/box/selection.json'), registration_capture_checks=reference(C/'registration_capture_checks_r872/results.json'),original_sync_budget_sec=2.,task_clock_mode='physics',real_time_performance_accepted=False,task_clock_authorization=reference(C/'task_clock_plan_r743/authorization.json'),task_clock_checks=reference(C/'task_clock_checks_r745/results.json'),predeclared=reference(C/'transient_depth_plan_r912/criteria.json'),endpoint_handoff_checks=reference(C/'endpoint_handoff_checks_r754/accepted_results.json'),sensor_process_checks=reference(C/'sensor_process_checks_r734/results.json'),encoder_checks=reference(C/'encoder_checks_r723/results.json'),runtime_checks=reference(C/'runtime_checks_r686/results.json'),pipeline_checks=reference(C/'pipeline_checks_r715/results.json'),speed_profile_checks=reference(C/'speed_profile_checks_r676/results.json'),connection_checks=reference(C/'connection_checks_r666/results.json'),sensor_performance_policy=reference(C/'render_policy_checks_r609/policy_correction.json'),transport_comparison=reference(C/'direct_graph_benchmark_r556/results.json'),
+    original_model_other_values_controller_speed_and_per_step_checks=True,
+    maximum_task_entries=1,scene_case='box40x30x12p5_transient_drop_first900frames_initial50mm',contrast_total_task_entries=1,no_scene_search=True,automatic_retry=False,no_scene_replacement=True,
+    world_truth_to_algorithm=False,full_task_success=None,lift_tested=False,
+    resources=resource,storage_binding=binding))
+shutil.copyfile(__file__,root/'orchestrator_recovery.py')
+kit=C/'windows_render_package_r647/kit';descriptor=json.loads((kit/'render-kit.json').read_bytes())
+for n,h in descriptor['files'].items():assert reference(W/'simulation_validation'/('render_wire_v2.py' if n=='render_wire.py' else n))['sha256']==h,n
+render.mkdir()
+session=dict(schema=1,kind='isolated_windows_rgbd_render',purpose='complete_closure_task',session_id='render-'+uuid.uuid4().hex,cpu_fallback=False,physics_owner='Ubuntu',max_frames=5402,lifetime_sec=1800.,physics_output=str(link/'experiments'/name/'physics'),worker_files=descriptor['files'],source_manifest=reference(manifest),qualification=reference(C/'render_activation_r875/experiments/history/physics/history_results.json'),qualification_review=reference(C/'render_review_r876/results.json'),storage_binding=binding,windows_local_review_receipt=reference(C/'windows_review_receipt_r653.json'),maximum_task_entries=1,scene_case='box40x30x12p5_transient_drop_first900frames_initial50mm',contrast_total_task_entries=1,no_scene_search=True,automatic_retry=False,lift_tested=False)
+write_new(render/'session.json',session)
+command=['/usr/bin/python3','-B','-m','simulation_validation.render_broker','run','--session',str(render/'session.json'),'--access',str(ROOT/'access/access.json'),'--bundle',str(kit),'--output',str(render/'broker'),'--http-phase-trace']
+m=C.parent
+print(json.dumps(start(SimpleNamespace(output=link,source_manifest=manifest,
+    base_kit=m/'simulation_full_supplement_20261107T045442Z/wsl_gpu_probe_r210/kit',
+    sensor=m/'simulation_supplement_resume_20261107T023253Z/production_graph_r184/physics/public_sensor_stream/frame_000030',
+    scene_manifest=m/'simulation_supplement_resume_20261107T023253Z/production_graph_r184/physics/scene/manifest.json',
+    lifetime_sec=1800.))),flush=True)
+write_new(render/'startup_receipt.json',launch(render_unit,command,1830.))
+# Leave the full declared task resource window inside both finite data activations.
+end=time.monotonic()+min(95.,max(0.,status()['activation']['service_deadline_epoch_sec']-time.time()-1700.));roundtrip=link/'registration_dispatch/results.json'
+while time.monotonic()<end:
+    h=status();rp=render/'broker/worker_status.json';rw=json.loads(rp.read_bytes()) if rp.exists() else {};render_fresh=rw.get('session_id')==session['session_id'] and rw.get('status')=='ready' and 0<=time.monotonic_ns()-rw.get('received_monotonic_ns',0)<6_000_000_000
+    if render_fresh and roundtrip.exists() and h.get('worker_fresh') and json.loads(roundtrip.read_text()).get('status')=='ROUNDTRIP_PASSED':break
+    time.sleep(.5)
+else:
+    write_new(root/'dependency_not_ready.json',dict(worker_fresh=h.get('worker_fresh',False),
+        renderer_fresh=render_fresh,task_started=False,automatic_retry=False));print('fresh CUDA or render dependency not ready; task not started');stop_owned(DISPATCH,link/'session.json');stop_owned(BROKER,link/'session.json');sys.exit(2)
+assert h['activation']['session_id']==json.loads((link/'session.json').read_text())['session_id']
+assert not json.loads((C/'checkpoint/PAUSED.json').read_bytes())['user_paused']
+assert h['activation']['service_deadline_epoch_sec']-time.time()>1700
+from simulation_validation.render_wire_v2 import validate_renderer
+registration=json.loads((render/'broker/worker_registration.json').read_bytes());assert registration['files']==session['worker_files'];validate_renderer(registration['renderer'])
+assert json.loads((render/'broker/ready.json').read_bytes())['started_utc_ns']/1e9+1800-time.time()>1700
+write_new(root/'actual_worker.json',dict(worker=h['worker'],history_roundtrip=reference(roundtrip),renderer=reference(render/'broker/worker_registration.json'),renderer_status=rw))
+plan=argv[:];plan[plan.index('run')]='plan';p=subprocess.run(plan,capture_output=True,text=True,cwd=W)
+write_new(root/'plan.json',dict(argv=plan,returncode=p.returncode,stdout=p.stdout,stderr=p.stderr));assert p.returncode==0,p.stderr
+cmd=['systemd-run','--user','--collect','--unit',unit,'--property=WorkingDirectory='+str(W),
+    '--property=RuntimeMaxSec=1750','--property=TimeoutStopSec=15','--property=KillSignal=SIGINT',*argv]
+p=subprocess.run(cmd,capture_output=True,text=True)
+write_new(root/'start.json',dict(argv=cmd,returncode=p.returncode,stdout=p.stdout,stderr=p.stderr));assert p.returncode==0,p.stderr
+storage.validate(root,expected=binding);print('started '+unit,flush=True)

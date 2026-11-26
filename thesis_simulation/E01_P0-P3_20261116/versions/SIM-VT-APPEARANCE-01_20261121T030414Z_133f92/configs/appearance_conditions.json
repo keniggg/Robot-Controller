@@ -1,0 +1,63 @@
+{
+  "conditions": [
+    {
+      "id": "A",
+      "label": "Current gray · current alpha",
+      "rgba": [
+        0.6499999761581421,
+        0.6499999761581421,
+        0.6499999761581421,
+        0.3499999940395355
+      ],
+      "appearance_config": {
+        "path": "configs/appearances/A.json",
+        "sha256": "ea2882f2cffdcaa3a425948a1ede418687b21a0d6559cf4a65d40a71bf164629"
+      }
+    },
+    {
+      "id": "B",
+      "label": "Black · current alpha",
+      "rgba": [
+        0.0,
+        0.0,
+        0.0,
+        0.3499999940395355
+      ],
+      "appearance_config": {
+        "path": "configs/appearances/B.json",
+        "sha256": "9ce5069b35df1dd068fa5d0f368af3b6f570dee8616c6581b97293c666e2fa6b"
+      }
+    },
+    {
+      "id": "C",
+      "label": "Gray · historical alpha",
+      "rgba": [
+        0.6499999761581421,
+        0.6499999761581421,
+        0.6499999761581421,
+        1.0
+      ],
+      "appearance_config": {
+        "path": "configs/appearances/C.json",
+        "sha256": "27bc1939e596e08dd081749cd4d648282dda4c3d1780cb7abd232e3a8b3e1b85"
+      }
+    },
+    {
+      "id": "D",
+      "label": "Historical opaque black",
+      "rgba": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "appearance_config": {
+        "path": "configs/appearances/D.json",
+        "sha256": "149dc951c059921aec66a1fc1410a800fc3aefb7bdae0f325200902b2f9ebe25"
+      }
+    }
+  ],
+  "equivalent_conditions": {},
+  "alpha_factor_distinct": true,
+  "reference_condition": "D"
+}

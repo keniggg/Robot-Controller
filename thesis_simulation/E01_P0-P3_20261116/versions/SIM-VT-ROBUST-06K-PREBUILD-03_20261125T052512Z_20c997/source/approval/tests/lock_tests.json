@@ -1,0 +1,121 @@
+{
+  "scope": "offline software checks, no new approval/signature or model execution",
+  "cases": [
+    {
+      "case": "无回执",
+      "pass": true
+    },
+    {
+      "case": "指定文件缺失",
+      "pass": true
+    },
+    {
+      "case": "申请书不授予预算",
+      "pass": true
+    },
+    {
+      "case": "状态文件不授予预算",
+      "pass": true
+    },
+    {
+      "case": "技术回执不授予预算",
+      "pass": true
+    },
+    {
+      "case": "历史签名不授予预算",
+      "pass": true
+    },
+    {
+      "case": "重复字段",
+      "pass": true
+    },
+    {
+      "case": "所有独立审批字段必需",
+      "pass": true
+    },
+    {
+      "case": "申请上限字段通过单独的结构验证",
+      "pass": true
+    },
+    {
+      "case": "预算越界_xml_isolated_build_attempts",
+      "pass": true
+    },
+    {
+      "case": "预算越界_trycompile_temporary_mj_step",
+      "pass": true
+    },
+    {
+      "case": "预算越界_primary_state_steps",
+      "pass": true
+    },
+    {
+      "case": "预算越界_formal_trials",
+      "pass": true
+    },
+    {
+      "case": "预算越界_motion",
+      "pass": true
+    },
+    {
+      "case": "预算越界_actuator_dispatch",
+      "pass": true
+    },
+    {
+      "case": "预算越界_hardware_connections",
+      "pass": true
+    },
+    {
+      "case": "预算越界_rgbd_exposures",
+      "pass": true
+    },
+    {
+      "case": "预算越界_yolo_inferences",
+      "pass": true
+    },
+    {
+      "case": "布尔型预算",
+      "pass": true
+    },
+    {
+      "case": "负预算",
+      "pass": true
+    },
+    {
+      "case": "历史发布公钥独立识别",
+      "pass": true
+    },
+    {
+      "case": "历史发布签名原字节可验证",
+      "pass": true
+    },
+    {
+      "case": "同一历史签名遇消息改动",
+      "pass": true
+    },
+    {
+      "case": "历史签名域不适用",
+      "pass": true
+    },
+    {
+      "case": "等待入口_默认",
+      "pass": true
+    },
+    {
+      "case": "等待入口_申请正预算",
+      "pass": true
+    },
+    {
+      "case": "等待入口_冒用已批准参数",
+      "pass": true
+    },
+    {
+      "case": "等待入口_伴随原申请书",
+      "pass": true
+    }
+  ],
+  "total": 28,
+  "passed": 28,
+  "real_independent_approval_positive_case": "UNAVAILABLE_NO_RECEIPT",
+  "real_model_calls": 0
+}

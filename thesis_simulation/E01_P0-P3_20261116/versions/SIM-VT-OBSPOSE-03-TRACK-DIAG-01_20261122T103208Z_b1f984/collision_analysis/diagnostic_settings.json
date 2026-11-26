@@ -1,0 +1,24 @@
+{
+  "frozen_before_full_timeline": true,
+  "thresholds_m": [
+    0.01,
+    0.005,
+    0.002,
+    0.001,
+    0.0005,
+    0.0001
+  ],
+  "step_s": 0.002,
+  "margin_levels_are_descriptive_not_motion_guards": true,
+  "fd_radians": [
+    0.0001,
+    0.00001,
+    0.000001
+  ],
+  "positive_metric": "FCL triangle-to-triangle Euclidean with convex hull vertices and box, verify separating witness interval",
+  "negative_metric": "translation to boundary of Minkowski difference, negative only if origin contained",
+  "reference_scope": "archived eight cmd with actual carton state at each achieved step; complete remaining unexecuted reference, if evaluated, uses initial planning object state in separate table",
+  "physical_negative": "original MuJoCo constraint contact.dist at active contact; no imposed forces no integration",
+  "six_axis_joint_interactions": "all 64 actual/reference arm coalitions at observed fingers and same recorded carton; calculate Shapley as optional symmetric finite-difference attribution, not dynamics",
+  "certificate_gap_tolerance_m": 1e-8
+}

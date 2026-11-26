@@ -1,0 +1,9 @@
+{
+  "case": 40,
+  "fixture_authority_domain": "PREBUILD03/NO_MODEL_ONLY/1",
+  "trial": "7a348420-5a1a-48b5-89a2-24521b8bc3ce",
+  "real_grants": 0,
+  "raw_result": "fault_injection/parent_round01/40/parent_result.json",
+  "outcome": "PERMANENTLY_CLOSED",
+  "observation": "EXIT_RECEIPT_INCOMPLETE"
+}

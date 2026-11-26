@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "scope": "fixed original prefit pool",
+  "supervision_loaded": false,
+  "baseline_match_log_sha256": "f28319ffc8a4efa31bf2e121ffec20e3a3e5ad4a557150acdc61e913c09207f5",
+  "fixed_prediction_log_sha256": "88d50b9d1a3061065c4fd2a83a9e83f2eec2f9eb4b619ee8853aebee92b9c7b9",
+  "fixed_protocol_sha256": "b5cc4f3204f4556bf307465b13462c8559f8fc05ef01d04cd15e74aab676a670",
+  "counts": {
+    "anchor_passthrough": 328,
+    "rows": 2026,
+    "a0_exact_fits": 1698,
+    "points": 122420,
+    "vetoed": 10088,
+    "filter_changed_pool_pairs": 1418,
+    "a1_failed": 0,
+    "a1_fit_attempted": 1698
+  },
+  "fit_seed": 13,
+  "online_runtime": false,
+  "new_yolo_calls": 0,
+  "new_mj_steps": 0,
+  "new_renders": 0
+}

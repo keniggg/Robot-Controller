@@ -1,0 +1,24 @@
+Command exited with non-zero status 1
+	Command being timed: "/usr/bin/python3 -B -s /home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-CARTON-BIND-01_20261119T083830Z_b870d6/source/worktree/simulation_validation/child_bootstrap.py -m simulation_validation.stationary_native_plan --initial-scene /home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-CARTON-BIND-01_20261119T083830Z_b870d6/configs/initial_scene.json --initial-scene-sha256 9a9c8158c9df470a0c251f663ee4883a7e999f6da3e768472fafaa9e64b40c18 --model /home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-CARTON-BIND-01_20261119T083830Z_b870d6/models/worker_preflight_03/scene/model.xml --model-sha256 e2821dfa90f275170b9acef6eb8cd2cf41e436f9d12b4a1df5171b83af205dc0 --build-result /home/zhuyupei/ssd_data/实验记录/Robot-Controller/maintenance/simulation_cuda_campaign_20261107T093118Z/native_build_r217/results.json --build-result-sha256 16f6c3edeb9866bcc2b1c8a368021c7ee0e48874973cd55ebfde040ca0341679 --parameters /home/zhuyupei/ssd_data/实验记录/Robot-Controller/maintenance/simulation_supplement_completion_20261109T041430Z/simulation_speed_parameters_r1192/derived_parameters.json --parameters-sha256 d5a5bb408c3d9c2824f69ac1a1f7d620f947ea811d9a87ea9684c9dfb01c7802 --opening-m .05"
+	User time (seconds): 2.45
+	System time (seconds): 0.61
+	Percent of CPU this job got: 91%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:03.35
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 276300
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 453
+	Minor (reclaiming a frame) page faults: 115225
+	Voluntary context switches: 378
+	Involuntary context switches: 9
+	Swaps: 0
+	File system inputs: 75920
+	File system outputs: 328
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1

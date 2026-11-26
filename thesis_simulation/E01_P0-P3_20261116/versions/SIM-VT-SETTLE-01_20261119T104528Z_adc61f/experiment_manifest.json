@@ -1,0 +1,127 @@
+{
+  "schema": 1,
+  "task": "SIM-VT-SETTLE-01_20261119T104528Z_adc61f",
+  "state": {
+    "status": "STOPPED_AT_P2_SETTLING_BLOCKED",
+    "preparation_authored": true,
+    "preparation_runs": 1,
+    "preparation_mj_steps": 17,
+    "preparation_simulated_seconds": 0.034000000000000016,
+    "first_active_step": 1,
+    "active_support_steps": 17,
+    "guard_reason": "SETTLING_TARGET_MOVEMENT_OUT_OF_BOUND",
+    "original_restored_guard_recheck_executed": false,
+    "native_fcl_revalidation_of_settled_state": false,
+    "physical_settled_initial_produced": false,
+    "original_guard_source_unchanged": true,
+    "formal_pilot_trials": 0,
+    "formal_pilot_mj_steps": 0,
+    "new_rgbd_captures": 0,
+    "new_renders": 0,
+    "new_tactile_samples": 0,
+    "online_deliveries": 0,
+    "hardware_connections": 0,
+    "new_YOLO_calls": 0,
+    "new_blind_sources": 0,
+    "T1_T6_started": 0,
+    "M0_M6": "HOLD",
+    "C0_C4_started": 0,
+    "Q1_modified": false,
+    "automatic_retry": false,
+    "original_fcl_scope": "frozen original carton pose only",
+    "sealed_utc": "2026-11-19T10:54:00.084441+00:00"
+  },
+  "acceptance": {
+    "SETTLING_PREPARATION": {
+      "status": "PASS",
+      "evidence": {
+        "path": "settling/preparation/trajectory.jsonl",
+        "sha256": "2f21c544b8d15fb5560dcdbc779e9333e8d4bce100a3e1b7fa8313b76e1b6d7f"
+      }
+    },
+    "ACTIVE_SUPPORT_CONTACT": {
+      "status": "PASS",
+      "evidence": {
+        "path": "settling/preparation/settling_result.json",
+        "sha256": "11c4d488312a03dccc6e4c35a8df81467dab47ecdfd4f997b957b89fcb4f4f0f"
+      }
+    },
+    "STATIONARY_SUPPORT": {
+      "status": "BLOCKED",
+      "evidence": {
+        "path": "settling/preparation/unqualified_last_state.json",
+        "sha256": "d0b4d8d3c311f4d30542ca014ea639008aeca59f07f566c380323fc005ee9aa2"
+      }
+    },
+    "INITIAL_STATE_RECONSTRUCTION": {
+      "status": "BLOCKED",
+      "evidence": {
+        "path": "reports/SIM-VT-SETTLE-01_原守卫恢复验证.md",
+        "sha256": "64b1fb9ea52a6245b411c2e4aafee4eee652c6da4eaf1c25cbf1f997f690569b"
+      }
+    },
+    "ORIGINAL_GUARD_REVALIDATION": {
+      "status": "BLOCKED",
+      "evidence": {
+        "path": "reports/SIM-VT-SETTLE-01_原守卫恢复验证.md",
+        "sha256": "64b1fb9ea52a6245b411c2e4aafee4eee652c6da4eaf1c25cbf1f997f690569b"
+      }
+    },
+    "NATIVE_STATIC_HOLD_PILOT": {
+      "status": "BLOCKED",
+      "evidence": {
+        "path": "runs/status.json",
+        "sha256": "5faf3843704262a53ac86cda32a0fa19bf43526943c591cf1213aaf0b89d59f2"
+      }
+    },
+    "RGBD_CAPTURE": {
+      "status": "BLOCKED",
+      "evidence": {
+        "path": "runs/status.json",
+        "sha256": "5faf3843704262a53ac86cda32a0fa19bf43526943c591cf1213aaf0b89d59f2"
+      }
+    },
+    "TACTILE_CAPTURE": {
+      "status": "BLOCKED",
+      "evidence": {
+        "path": "runs/status.json",
+        "sha256": "5faf3843704262a53ac86cda32a0fa19bf43526943c591cf1213aaf0b89d59f2"
+      }
+    },
+    "ONLINE_DELIVERY_READINESS": {
+      "status": "BLOCKED",
+      "evidence": {
+        "path": "runs/status.json",
+        "sha256": "5faf3843704262a53ac86cda32a0fa19bf43526943c591cf1213aaf0b89d59f2"
+      }
+    }
+  },
+  "preparation": {
+    "path": "settling/preparation/settling_result.json",
+    "sha256": "11c4d488312a03dccc6e4c35a8df81467dab47ecdfd4f997b957b89fcb4f4f0f"
+  },
+  "policy": {
+    "path": "configs/settling_policy.json",
+    "sha256": "565863c5b7c2a6d087a7e75c59f9ed442cc4382813805840e9b18b3e3872bf2a"
+  },
+  "raw_trace": {
+    "path": "settling/preparation/trajectory.jsonl",
+    "sha256": "2f21c544b8d15fb5560dcdbc779e9333e8d4bce100a3e1b7fa8313b76e1b6d7f"
+  },
+  "lineage": {
+    "path": "data_lineage.csv",
+    "sha256": "306f2e6f1467890a67d83ac9f4de3dbc3a9b5abd9dad79cb36641383b2d54799"
+  },
+  "sources": {
+    "path": "audit/execution_source_manifest.json",
+    "sha256": "1e281b2d1755596eb0f7377f64ff460d1a20ec9ab0859003ea450046c1095762"
+  },
+  "figures": {
+    "path": "figures/figure_manifest.json",
+    "sha256": "1bbca5c0c48a6d5a19ee09a96c745d91cb468cb4e773a0a88192abca593ed45b"
+  },
+  "decision_log": {
+    "path": "audit/decision_log.jsonl",
+    "sha256": "19389ba7abae4e039a8337d19e38464ea953ba6179c008a5327cad047961d27a"
+  }
+}

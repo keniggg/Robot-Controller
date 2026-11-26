@@ -1,0 +1,18 @@
+{
+  "title": "同一局部域内的单步能量变化",
+  "caption": "上行适用于共同首个 2 ms 边界。下行的构型与速度没有从该初态可达的证明。",
+  "values": {
+    "first_edge_J": [
+      -2.8200580864019096e-05,
+      -2.8200546703249685e-05
+    ],
+    "mathematical_witness_J": [
+      6.966104613213202e-05,
+      0.00013443443272403137
+    ]
+  },
+  "upstream_sha256": {
+    "discrete_energy_defect/first_native_energy.json": "5dfec6b156c786da096931bf728d7d6f402d2a1f3f99ffaca84ddacef739a446",
+    "discrete_energy_defect/nonpassive_mathematical_witness.json": "e9487bc99c35001ba6e4c325a9b8cf3e6a445b8a340858f08386e3cd0eb9e613"
+  }
+}

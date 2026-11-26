@@ -1,0 +1,120 @@
+"""Four focused isolated test files for the exact 2x patch; describe by default.
+
+Explicit run freezes a new manifest and executes tests, never a physical task.
+This does not repeat or relabel the historical 523-case regression.
+"""
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+import json
+from pathlib import Path
+import sys
+import time
+import xml.etree.ElementTree as ET
+
+W = Path(__file__).resolve().parents[2]
+sys.path.insert(0,str(W))
+from simulation_validation.evidence import checked_path, reference, write_new
+
+C = Path('/home/zhuyupei/ssd_data/实验记录/Robot-Controller/maintenance/'
+         'simulation_supplement_completion_20261109T041430Z')
+OUT = C/'simulation_speed_checks_r1193'
+MANIFEST = C/'source_manifest_r1193.json'
+GROUPS = [['test_simulation_speed_record.py'], ['test_main_motion_speed_diagnostic.py'],
+          ['test_simulation_parameter_record.py'], ['test_closure_phase.py']]
+CHANGED = {'simulation_parameter_record.py','main_motion_speed_diagnostic.py',
+           'test_simulation_speed_record.py','test_main_motion_speed_diagnostic.py'}
+
+
+def require(value, reason):
+    if not value:
+        raise ValueError(reason)
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('operation',choices=('describe','run'),nargs='?',default='describe')
+    parser.add_argument('--jobs',type=int,default=8)
+    args=parser.parse_args()
+    require(1 <= args.jobs <= 8,'one to eight workers permitted')
+    if args.operation=='describe':
+        print(json.dumps(dict(output=str(OUT),manifest=str(MANIFEST),groups=GROUPS,
+            requested_workers=args.jobs,maximum_actual_workers=len(GROUPS),
+            reason='four independent targeted test files; not a legacy four-worker default',
+            physical_task_entries=0,tests_started=False),ensure_ascii=False,indent=2))
+        return 0
+    from simulation_validation.batch import resources
+    from simulation_validation.freeze import freeze
+    from simulation_validation.isolation import _storage, run_isolated
+    plan_ref=reference(C/'simulation_speed_plan_r1192/criteria.json')
+    plan=json.loads(checked_path(plan_ref).read_bytes())
+    require(plan.get('policy')=='arm_main_speed_2x_v1' and
+            plan.get('diagnostic',{}).get('original_guard_passed') is True,'frozen gated 2x plan required')
+    old_ref=reference(C/'source_manifest_r1170.json')
+    old=json.loads(checked_path(old_ref).read_bytes())
+    frozen=freeze(C/'source_audit_r612.json')
+    for row in old.get('additional_executable_bindings',[]):
+        checked_path(row); frozen['canonical_source_sha256'][row['path']]=row['sha256']
+    frozen['additional_executable_bindings']=old.get('additional_executable_bindings',[])
+    require(set(old['canonical_source_sha256'])==set(frozen['canonical_source_sha256']),
+            'unexpected executable/source inventory change')
+    delta=[path for path,sha in old['canonical_source_sha256'].items()
+           if frozen['canonical_source_sha256'][path]!=sha]
+    require(set(delta)=={str(W/'simulation_validation'/name) for name in CHANGED},
+            'source changes differ from the reviewed four-file 2x patch: '+repr(delta))
+    before=resources(); available=before['affinity'][4:]
+    require(available and before['memory']['MemAvailable']>4*1024**3,
+            'reserve first four CPUs and at least 4GiB memory for targeted isolation')
+    require(before['cpu_quota_us'] in (None,'-1'),'finite CPU quota needs a separate resource budget')
+    memory_jobs=max(1,int((before['memory']['MemAvailable']-3*1024**3)//(700*1024**2)))
+    jobs=min(args.jobs,8,len(GROUPS),len(available),memory_jobs)
+    cpus=available[:jobs]
+    require(not OUT.exists() and not MANIFEST.exists(),'new single-use outputs required; no retry')
+    storage,binding=_storage(OUT,'ssd'); OUT.mkdir()
+    manifest_ref=write_new(MANIFEST,frozen)
+    write_new(OUT/'criteria.json',dict(schema=1,plan=plan_ref,previous_manifest=old_ref,
+        source_manifest=manifest_ref,changed_sources=delta,groups=GROUPS,
+        requested_workers=args.jobs,workers=jobs,cpus=cpus,resources=before,
+        worker_limit_reason='min of requested<=8, four independent files, reserved CPUs and memory',
+        full_historical_regression_repeated=False,physical_task_entries=0,
+        automatic_retry=False,storage_binding=binding,helper=reference(__file__)))
+    (OUT/'helper.py').write_bytes(Path(__file__).read_bytes())
+    def run_group(index):
+        directory=OUT/('group_%d'%index)
+        pytest_args=['-q','-p','no:cacheprovider','--junitxml='+str(directory/'junit.xml'),
+            '--basetemp='+str(directory/'testdata')]+['simulation_validation/'+name for name in GROUPS[index]]
+        code=("import os,sys;os.environ['MUJOCO_GL']='disable';"
+              "sys.path.insert(0,'.runtime/mujoco-3.2.3');"
+              "sys.path.insert(0,'src/alicia_flexible_grasp_supervisor/tests');"
+              'import pytest;raise SystemExit(pytest.main('+repr(pytest_args)+'))')
+        try:
+            iso=run_isolated(directory,MANIFEST,['-c',code],cpus=[cpus[index%jobs]],timeout_sec=120)
+            cases=list(ET.parse(directory/'junit.xml').getroot().iter('testcase'))
+            bad=[case.attrib for case in cases if any(x.tag in ('error','failure','skipped') for x in case)]
+            row=dict(group=index,files=GROUPS[index],isolation=iso,collected=len(cases),
+                unexpected=bad,passed=bool(iso['passed'] and cases and not bad),
+                test_ids=[case.get('classname','')+'::'+case.get('name','') for case in cases],
+                junit=reference(directory/'junit.xml'))
+        except Exception as exc:
+            row=dict(group=index,files=GROUPS[index],passed=False,collected=0,test_ids=[],error=repr(exc))
+        print(json.dumps(dict(group=index,passed=row['passed'],collected=row['collected'])),flush=True)
+        return row
+    began=time.monotonic()
+    # At most one group per CPU in each wave, including explicitly reduced jobs.
+    rows=[]
+    with ThreadPoolExecutor(max_workers=jobs) as pool:
+        for first in range(0,len(GROUPS),jobs):
+            rows.extend(pool.map(run_group,range(first,min(first+jobs,len(GROUPS)))))
+    rows.sort(key=lambda row:row['group'])
+    ids=[test_id for row in rows for test_id in row['test_ids']]
+    exact=([row['group'] for row in rows]==list(range(len(GROUPS))) and len(ids)==len(set(ids)))
+    result=dict(all_passed=bool(exact and all(row['passed'] for row in rows)),rows=rows,
+        source_manifest=manifest_ref,plan=plan_ref,total_cases=len(ids),exact_test_ids_no_duplicates=exact,
+        wall_sec=time.monotonic()-began,resources_after=resources(),physical_task_entries=0,
+        full_historical_regression_repeated=False,simulation_phase_success=False,lift_tested=False)
+    write_new(OUT/'results.json',result);storage.validate(OUT,expected=binding)
+    print(json.dumps(dict(all_passed=result['all_passed'],total_cases=len(ids),wall_sec=result['wall_sec'])),flush=True)
+    return 0 if result['all_passed'] else 2
+
+
+if __name__=='__main__':
+    raise SystemExit(main())

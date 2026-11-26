@@ -1,0 +1,212 @@
+{
+  "task": "SIM-VT-M3-INDEP-01",
+  "version": "SIM-VT-M3-INDEP-01_20261122T042025Z_e2d526",
+  "current_raw_attempt": "raw/contact_attempt_001",
+  "actual_trial_count": 1,
+  "source_identity": {
+    "parent_snapshot_id": "d27866333cd473eee3c3f2f782751512d306d2180fd396556809ab628f5c3777",
+    "initialization_group_id": "SIM-VT-M3-INDEP-01_20261122T042025Z_e2d526_fresh_init_01",
+    "physical_source_group_id": "SIM-VT-M3-INDEP-01_20261122T042025Z_e2d526_physical_source_01",
+    "object_instance_id": "CARTON_REAL_001_FROZEN_PROXY",
+    "rollout_id": "SIM-VT-M3-INDEP-01_20261122T042025Z_e2d526_formal",
+    "camera_condition_id": "joint1_yaw_plus_1deg"
+  },
+  "artifacts": [
+    {
+      "path": "audit/actual_held_reference_readback.json",
+      "sha256": "8e6bcc7c8407b3be0fb5f61c031129b79ed2be79c57ac4c206119d11882bcb3a"
+    },
+    {
+      "path": "audit/camera_figure_rebuild.json",
+      "sha256": "723a31658efd0f9e70bb10574ce6195543019a86272402dad24cbebfd9c7e776"
+    },
+    {
+      "path": "audit/formal_outer_exec_tool_receipt.json",
+      "sha256": "d83b42f9b6fb8edd9db83e63213f2624441dc2fa52a2d6c6244b8cfd60246402"
+    },
+    {
+      "path": "audit/frozen_parent_ledger.json",
+      "sha256": "b45d0486bc813ef45e918cbb1cb931ac3488bc6b767d925ed8664f9d7e20d6c8"
+    },
+    {
+      "path": "audit/independent_native_readback.json",
+      "sha256": "26d303abba39b9d2430f8b3eeecab7eddabe34af72b1efa1ae2592bf3dafdca6"
+    },
+    {
+      "path": "audit/init/independent_camera_settled/camera_settled_receipt.json",
+      "sha256": "cdf6ea7222fe1f9531421722b31b501c45ccfaa9128c5cf6f3ba46348f8bc5dd"
+    },
+    {
+      "path": "audit/m3_independent_motion_authority_ready.json",
+      "sha256": "2ffcf7436693ef0303477274decd5d7995d368ab47e0b79ee7f887a81c060d64"
+    },
+    {
+      "path": "audit/m3_independent_same_worker_readback.json",
+      "sha256": "aef2f266a531123ea857ab5f40cf3bf825bea97652c8a8cee60dc4bb278b8208"
+    },
+    {
+      "path": "audit/m3_online_figure_rebuild.json",
+      "sha256": "638d3bb9e3761c29de2f6110da8a2c58e729f3a0988abe0675c2f0cb1ca42dee"
+    },
+    {
+      "path": "audit/online_prediction_seal.json",
+      "sha256": "4b74b23e370065a51d6cd81c21053071b75bdf0ee7b5c10ba82c618fb91fec26"
+    },
+    {
+      "path": "audit/online_trial_prediction_seal.json",
+      "sha256": "3f301be67657c17cd99439d177e222b24b17bffa3df7269c6723916f5b2d4459"
+    },
+    {
+      "path": "audit/stop_decision.json",
+      "sha256": "4ec8abaa786d33c11596e56320f6695b4bb31513b4ceece3321fed84ae5df86c"
+    },
+    {
+      "path": "configs/independent_source_contract.json",
+      "sha256": "69fa481b6849b2bee58d6be2c0218c604770046eb1cd767fa4b9d58430e9199f"
+    },
+    {
+      "path": "evidence/observed_start.json",
+      "sha256": "d27866333cd473eee3c3f2f782751512d306d2180fd396556809ab628f5c3777"
+    },
+    {
+      "path": "figures/all_figure_manifest.json",
+      "sha256": "788588ea42e849843c1237bf923296bf3d5ef3bf2882852c68098a6768699c7a"
+    },
+    {
+      "path": "figures/camera_figure_manifest.json",
+      "sha256": "5ad5a3354b9a945ce5c5f829b686173701102cf9918089e51194bf813253e8d4"
+    },
+    {
+      "path": "figures/figure_manifest.json",
+      "sha256": "1662c148b1fa76d3bb02dd963873ad774bfbd5543c96118f84fd155aa9dd9e70"
+    },
+    {
+      "path": "plans/approach/closure_admission.json",
+      "sha256": "fd1912835c2643413ebf7b32b2a6b757a728859a3f361f64e8757b1678ab09b6"
+    },
+    {
+      "path": "plans/approach/isolation_result.json",
+      "sha256": "4c0daab5df9dd07f4f48443cc39a26d142c457988ee2d4863c94451b37d57f04"
+    },
+    {
+      "path": "plans/approach/native_admission.json",
+      "sha256": "e37368ae9ecb194a9b73d4011f755e867b7b7cafe2072e3b6b2cdf7fed2b6b77"
+    },
+    {
+      "path": "raw/contact_attempt_001/formal_first_anchor_gate.json",
+      "sha256": "54d2e70ba10e3bca5b83b251531a003739d3b42aacfea5940a73412de521f973"
+    },
+    {
+      "path": "raw/contact_attempt_001/isolation_result.json",
+      "sha256": "9cd413c690e10e37017bcdc5854ab38442cc20363908cefb8fb24c2138891950"
+    },
+    {
+      "path": "raw/contact_attempt_001/observation_result.json",
+      "sha256": "4bbd73240a14e31608589f66328706c4a48dcf5b58b764369d43a978be808ea2"
+    },
+    {
+      "path": "raw/contact_attempt_001/same_process_preflight.json",
+      "sha256": "3e469386ea3d3ea714e447d74aed9cd88b8fde24cfa8c2ce039815db27c7219f"
+    },
+    {
+      "path": "raw/contact_attempt_001/vision/next_integration.jsonl",
+      "sha256": "c22077818c975992478d7dcc361ade0177f1e01733eaf8bce5489bdd2923c73a"
+    },
+    {
+      "path": "raw/record_locations.json",
+      "sha256": "5aaefc0d79d020caa7e5814baae83e27ec410a20aba5420aa67795a203175daa"
+    },
+    {
+      "path": "reports/P0-P1_独立初始化与相机条件冻结.md",
+      "sha256": "74a59e2d75f6b3e295f92670485fd30870ae38fd1cc6b251f101a4a54978d1dd"
+    },
+    {
+      "path": "reports/P3-P5-P7_正式工作进程接线说明.md",
+      "sha256": "7acb6069e33750e2768bc9db87f4467b3bc5dbcdd06bd67c6401e0ef0ec8cf9f"
+    },
+    {
+      "path": "reports/P3-P5_新源状态同进程预检与唯一接触试次.md",
+      "sha256": "ffa1306207e1ea172f7eaa8d52741cdf0e54eed7aea9117ec8f1f14cfad0fc25"
+    },
+    {
+      "path": "reports/P4_独立初始化原生规划.md",
+      "sha256": "8f86ee2cbcfefce42100d5f0dd17a23f6d24494e701ff286ed6827d9042a34bf"
+    },
+    {
+      "path": "reports/SIM-VT-M3-INDEP-01_总报告.md",
+      "sha256": "9e72342f7c75e565015e0544de959a71dcfb512b96f8aafa765b8af3d1d72c0f"
+    },
+    {
+      "path": "reports/墙钟时延报告.md",
+      "sha256": "79633c757d1433e9b8e5d37a6d8010a20d56fdec0fdbdf14cb29afcaca124411"
+    },
+    {
+      "path": "reports/新初始化协议.md",
+      "sha256": "0d05094603d1a1f4096a03ba09ab39d343ec93914c56432c265bab7db594e49f"
+    },
+    {
+      "path": "results/acceptance.json",
+      "sha256": "952736b02f45a2e65bcd4f651a099525a108867f2b5dc0a13f8dfd15b6aa54ba"
+    },
+    {
+      "path": "results/coobs/contact_exposure_evaluation.csv",
+      "sha256": "fd3fade9c37c389f10e435ce33702954497e05519a814c1af5a284a6c09522e5"
+    },
+    {
+      "path": "results/coobs/contact_region_provenance.csv",
+      "sha256": "0ac290ae8336ed67e828279c6f4ccea663748631328b96c9080c2837eb31c20c"
+    },
+    {
+      "path": "results/coobs/contact_region_provenance.json",
+      "sha256": "5eafcd47b3174758bd9d8e2bc0b4e2b201f7f832536950c5810228475687fc53"
+    },
+    {
+      "path": "results/coobs/coobservation_segments.csv",
+      "sha256": "a9dc4fbb4ce4e1b6aa57a14cbed86c99c27208b91832ee81caec640ab3be9631"
+    },
+    {
+      "path": "results/coobs/coobservation_summary.json",
+      "sha256": "3d005b70274b82b1da17a1de4bc20d690d42179425fe62b4c9d879a1558a2cff"
+    },
+    {
+      "path": "results/coobs/decision_coobservation.csv",
+      "sha256": "69731e301f4267fe1a772ac8ff3c4d5599419feac2de1a041daeab55367e3672"
+    },
+    {
+      "path": "results/coobs/events_timeline.json",
+      "sha256": "64921c855b8e808f450b89c56c303acff7538a493bdc2f8b6b66bf2ea1ace81d"
+    },
+    {
+      "path": "results/coobs/exposure_evaluation.csv",
+      "sha256": "6de5455a88a4105d8c31c696bcd471809ef44eea4ac482bb2fb4b0bacc6c8a7e"
+    },
+    {
+      "path": "results/coobs/online_latency_by_exposure.csv",
+      "sha256": "a795338ae53a52d111bca9afee811c7a4d6310e375bee28ac06e0fb25e31db00"
+    },
+    {
+      "path": "results/coobs/online_latency_summary.json",
+      "sha256": "185afb2f9e97f6353723a6916aa41d59939fe476145473c924fd108c0b0580e9"
+    },
+    {
+      "path": "results/coobs/recovery_and_visibility_events.json",
+      "sha256": "395c4fe25f4f1df7de456315a99ba076464186a647460098a6c41c18e5699601"
+    },
+    {
+      "path": "results/coobs/tactile_sample_evaluation.csv",
+      "sha256": "262ba563a92164d53576cf7dcd305bd5941e673cca37f483e94454537eb9c831"
+    },
+    {
+      "path": "results/init/independent_initialization.json",
+      "sha256": "4811bf2547ab5702f1aa1566a8985baf13df21648f5a5c20f29ab1f8429aac70"
+    },
+    {
+      "path": "results/physical_tactile_readback.json",
+      "sha256": "2580e33f19ebe3ae71ff7e5225a5ae1f090224a7418cf81a110b35eb4b0fb603"
+    },
+    {
+      "path": "results/wrist_media_manifest.json",
+      "sha256": "48880dc4baf885283a5855eecd9dd0d7594ffef929b3b1d71e2a990e50cac750"
+    }
+  ]
+}

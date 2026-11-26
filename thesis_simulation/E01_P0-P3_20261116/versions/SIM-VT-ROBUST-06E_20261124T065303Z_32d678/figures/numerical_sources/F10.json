@@ -1,0 +1,112 @@
+{
+ "number": 10,
+ "title": "第二阶段封存观测的字段完整性",
+ "caption": "采用 V1 逐曝光口径，Q2 有记录包含显式 UNKNOWN。早期 CONTACT-COOBS 没有 Q2、M3 字段。\n4,462 次曝光来自一个 carton 实例。四次运行的数据已在开发阶段查看，独立盲测组为零。",
+ "data": {
+  "rows": [
+   {
+    "version": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508",
+    "run_id": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508_formal",
+    "unique_exposures": 1013,
+    "q1_present": 1013,
+    "q2_present": 0,
+    "q2_UNKNOWN": 0,
+    "m3_scored": 0,
+    "visible_mask_linked": 1013,
+    "contact_exposures": 13,
+    "nonzero_samples": 87,
+    "sample_attempts": 6747,
+    "delivered_samples": 6747,
+    "decisions": 33737,
+    "unverified_wall_visual_references": 67474,
+    "physical_state_rows": 33737,
+    "label_counts": {
+     "none": 33302,
+     "right_only": 435
+    }
+   },
+   {
+    "version": "SIM-VT-M3-ONLINE-01_20261122T030453Z_7399a9",
+    "run_id": "SIM-VT-M3-ONLINE-01_20261122T030453Z_7399a9_formal",
+    "unique_exposures": 1013,
+    "q1_present": 1013,
+    "q2_present": 1013,
+    "q2_UNKNOWN": 0,
+    "m3_scored": 1013,
+    "visible_mask_linked": 1013,
+    "contact_exposures": 13,
+    "nonzero_samples": 87,
+    "sample_attempts": 6747,
+    "delivered_samples": 6747,
+    "decisions": 33737,
+    "physical_state_rows": 33737,
+    "label_counts": {
+     "none": 33302,
+     "right_only": 435
+    }
+   },
+   {
+    "version": "SIM-VT-M3-INDEP-01_20261122T042025Z_e2d526",
+    "run_id": "SIM-VT-M3-INDEP-01_20261122T042025Z_e2d526_formal",
+    "unique_exposures": 1012,
+    "q1_present": 1012,
+    "q2_present": 1012,
+    "q2_UNKNOWN": 0,
+    "m3_scored": 1012,
+    "visible_mask_linked": 1012,
+    "contact_exposures": 13,
+    "nonzero_samples": 85,
+    "sample_attempts": 6741,
+    "delivered_samples": 6741,
+    "decisions": 33710,
+    "physical_state_rows": 33710,
+    "label_counts": {
+     "none": 33285,
+     "right_only": 425
+    }
+   },
+   {
+    "version": "SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877",
+    "run_id": "SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877_formal",
+    "unique_exposures": 1424,
+    "q1_present": 1424,
+    "q2_present": 1424,
+    "q2_UNKNOWN": 382,
+    "m3_scored": 1259,
+    "visible_mask_linked": 1424,
+    "contact_exposures": 13,
+    "nonzero_samples": 87,
+    "sample_attempts": 9490,
+    "delivered_samples": 9490,
+    "decisions": 47452,
+    "physical_state_rows": 47452,
+    "label_counts": {
+     "none": 47017,
+     "right_only": 435
+    }
+   }
+  ],
+  "partitions": {
+   "seen_rollouts": 4,
+   "group_blocks": 3,
+   "objects": 1,
+   "blind_holdouts": 0
+  },
+  "causal": {
+   "tactile_causal_use_verified": 148616,
+   "matched_visual_refs": 297272,
+   "wall_unverified_visual_refs": 67474,
+   "wall_verified_visual_refs": 229798
+  }
+ },
+ "inputs": [
+  {
+   "path": "phase2_data_preparation/coverage.json",
+   "sha256": "405aa7454dfe910f4106baa160079203f3a27696a5e3744ae0d58a9fa8c3c07b"
+  },
+  {
+   "path": "phase2_data_preparation/missing_and_join_audit.json",
+   "sha256": "273436f62833c226f7528be153218900ce1854759e4150664d9872fc686abdf4"
+  }
+ ]
+}

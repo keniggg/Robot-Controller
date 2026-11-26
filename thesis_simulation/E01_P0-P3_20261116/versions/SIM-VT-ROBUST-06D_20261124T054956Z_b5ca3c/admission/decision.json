@@ -1,0 +1,51 @@
+{
+  "result": "FIRST_INTEGRATION_BLOCKED",
+  "matrix_counts": {
+    "PASS": 10,
+    "BLOCKED": 1,
+    "PARTIAL": 3
+  },
+  "matrix_sha256": "97526793711f6b7bd5fba6e37674d82427d3cee3b764ebbe32e414ef3501d9b7",
+  "native_integrator_budget": 0,
+  "physical_admission": false,
+  "diagnostic_scope": "after last accepted reference freeze; archived plus detached mathematical boundary graph, single configuration",
+  "finite_prefixes": 247,
+  "finite_branches": 493,
+  "inflight_subcases": 986,
+  "complete_prefixes": 0,
+  "complete_branches": 0,
+  "max_diagnostic_end_sim_s": 0.402,
+  "max_entry_sim_s": 0.064,
+  "maximum_energy_bound_at_986_actual_diagnostic_end_J": 1.2539211100225074e-05,
+  "maximum_energy_bound_selected_graph_J": 1.2702481529290166e-05,
+  "limits": {
+    "unknown_global_quadratic_remainder": true,
+    "unresolved_real_cells": 8,
+    "host_worst_wall_s": null
+  },
+  "source_bindings": {
+    "model_hash": "c2e4f6d7c16eb34306a412a0b2a035a842cf6f5157fb15730e1181d07724007c",
+    "scene_hash": "bc73d823248d5f0edf23d71af8d9b2578e05cd4ecdd0ca6d7b9e5f85ef35bf0a",
+    "equilibrium_hash": "337cba22bc0a9f22287dcd752f44dbcb6f41219e8326d75390481955d90e03cd",
+    "local_domain_hash": "04c984e3deec27e963547a3921a17380fe9fefc9557d1322c1a38371e65203f7",
+    "controller_hash": "3274d86c669ab32026f3fce32d5a16709213cbfbca90203a115c27080f0bbae2",
+    "path_hash": "99fe4dd38fa36777366bf976fa217bf81d9b5b6076796a985817a89e7544a3e2",
+    "source_state_hash": "7a811f8a113bdc2e48ffb45d4c5c3efb1f4433ec09d5525347c81436190971ed"
+  },
+  "actual_actions": {
+    "mujoco_integrations": 0,
+    "formal_physical_trials": 0,
+    "actuator_dispatches": 0,
+    "hardware_connections": 0,
+    "ros_motion": 0,
+    "RGBD_exposures": 0,
+    "YOLO_forwards": 0,
+    "scene_rendering": 0,
+    "carton_robot_contact_trials": 0,
+    "finger_closure_trials": 0,
+    "method_B_motion": 0,
+    "model_training": 0
+  },
+  "formal_M0_M6": "HOLD",
+  "research_only": true
+}

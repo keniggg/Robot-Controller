@@ -1,0 +1,19 @@
+    def _command_arm_joint_positions(
+        self,
+        model,
+        data,
+        joints,
+        actuator_ids,
+        values,
+    ):
+        """Command persistent arm servos without rewriting dynamic state."""
+
+        if (
+            len(joints) != len(actuator_ids)
+            or len(joints) != len(values)
+        ):
+            raise RuntimeError(
+                'arm joint, actuator, and target counts must match'
+            )
+        for actuator_id, value in zip(actuator_ids, values):
+            data.ctrl[int(actuator_id)] = float(value)

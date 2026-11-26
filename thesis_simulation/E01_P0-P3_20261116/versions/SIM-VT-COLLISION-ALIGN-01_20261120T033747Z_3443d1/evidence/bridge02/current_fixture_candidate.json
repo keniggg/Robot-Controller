@@ -1,0 +1,474 @@
+{
+  "status": "BLOCKED",
+  "kind": "current_fixture_candidate_audit_no_token",
+  "prepared_as_of_utc": "2026-11-20T02:22:00+00:00",
+  "physical_geometry_static_precheck": "PASS",
+  "current_fixture_contract": "NOT_ISSUED",
+  "collision_query_authority": false,
+  "execution_authority": false,
+  "command_authority": false,
+  "new_fcl_checks": 0,
+  "physics_steps": 0,
+  "reason_codes": [
+    "COLLISION_MESH_GRASP_BASE_MEASURED_VS_FROZEN_URDF_MISMATCH",
+    "HISTORICAL_FIXTURE_EXPIRED"
+  ],
+  "bound_state": {
+    "model_hash": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+    "source_run_id": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_physical",
+    "source_step": 128,
+    "simulation_time": 0.25600000000000017
+  },
+  "scene": {
+    "path": "configs/observed_scene.json",
+    "sha256": "7d286ca9d3b441ad5721fbe745afb85583fe8da47e0bf32cad3245dd93b7e8ee"
+  },
+  "request": {
+    "path": "configs/check_observed_state_request.json",
+    "sha256": "4cb8b49e4ed4a7061e0c30eef5c3c08f9abec5c5aecd8de6bf1b3217fdb559e3"
+  },
+  "source_file_identities": {
+    "model": {
+      "from_parent": "models/frozen_scene/model.xml",
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-STATE-BRIDGE-01_20261120T015318Z_72ccf9/models/frozen_scene/model.xml",
+      "sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57"
+    },
+    "restore_inputs": {
+      "from_parent": "configs/restore_inputs_v3.json",
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-STATE-BRIDGE-01_20261120T015318Z_72ccf9/configs/restore_inputs_v3.json",
+      "sha256": "ccad83666f896752883dc6ca0a4d9d79adf20730a62efdc74a47b6b0fa890dcf"
+    },
+    "p0_restore": {
+      "from_parent": "runs/restore_v3/restore_identity.json",
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-STATE-BRIDGE-01_20261120T015318Z_72ccf9/runs/restore_v3/restore_identity.json",
+      "sha256": "f61a1752937fb71651da8b536e14f76636de6a586edf3c9315242c12716cdbfe"
+    },
+    "snapshot": {
+      "from_parent": "evidence/parent/settled_snapshot.json",
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-STATE-BRIDGE-01_20261120T015318Z_72ccf9/evidence/parent/settled_snapshot.json",
+      "sha256": "842f4a92b8be32bf86d3b13a89c1d37fd0b4742e0a0ba429d48b5a97977a090f"
+    },
+    "support_restore": {
+      "from_parent": "evidence/parent/post_settle_revalidation.json",
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-STATE-BRIDGE-01_20261120T015318Z_72ccf9/evidence/parent/post_settle_revalidation.json",
+      "sha256": "2e2e642e1fe5832dbf600dfe07b668fa7eb9405864c11601579802a5fc7c95ac"
+    },
+    "old_contract": {
+      "from_parent": "evidence/parent/fixed_fixture_contract.json",
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-STATE-BRIDGE-01_20261120T015318Z_72ccf9/evidence/parent/fixed_fixture_contract.json",
+      "sha256": "fdbcce44300b443f5b23293dc5218bf2914850c80388d558842f826b4752c9eb"
+    },
+    "old_scene": {
+      "from_parent": "evidence/parent/fixture_scene.json",
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-STATE-BRIDGE-01_20261120T015318Z_72ccf9/evidence/parent/fixture_scene.json",
+      "sha256": "71ba37dce03b4dc57d86ef98e5728574159c7225a005e98a7ec3efabecd7636d"
+    },
+    "urdf": {
+      "from_parent": "evidence/mapping_inputs/native_model.urdf",
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-STATE-BRIDGE-01_20261120T015318Z_72ccf9/evidence/mapping_inputs/native_model.urdf",
+      "sha256": "7812d6b69e854ed9f37b4e3cbd813ecd53dab3504065b2d04d287abc6fd852e0"
+    },
+    "srdf": {
+      "from_parent": "evidence/source_excerpt/native_srdf__alicia_d_descriptions.srdf",
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-STATE-BRIDGE-01_20261120T015318Z_72ccf9/evidence/source_excerpt/native_srdf__alicia_d_descriptions.srdf",
+      "sha256": "ac14d9a4de083d30444b3c8e762bc166a61382ec334ac455a93ac792ae6a42c2"
+    }
+  },
+  "asset_identities": {
+    "Grasp_base.STL": {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-STATE-BRIDGE-01_20261120T015318Z_72ccf9/models/frozen_scene/assets/Grasp_base.STL",
+      "sha256": "ac32d9d5aada7ef2d49a76fefa06fc0c5262567488192020260bbce6475cff48"
+    },
+    "Grasp_base_measured_camera.STL": {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-STATE-BRIDGE-01_20261120T015318Z_72ccf9/models/frozen_scene/assets/Grasp_base_measured_camera.STL",
+      "sha256": "07e4d4e1438f859511e38f6978e03347dda50ef204312dd1e5cfb4220f8036e7"
+    },
+    "Link1.STL": {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-STATE-BRIDGE-01_20261120T015318Z_72ccf9/models/frozen_scene/assets/Link1.STL",
+      "sha256": "00ebc589d18069853db01988083deddad2f8f4544df2c4cd10d5fc56da403cc8"
+    },
+    "Link2.STL": {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-STATE-BRIDGE-01_20261120T015318Z_72ccf9/models/frozen_scene/assets/Link2.STL",
+      "sha256": "52720425532822c71f0c71c4372f3a198e21095b4238f2dac3cc75a4013ec740"
+    },
+    "Link3.STL": {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-STATE-BRIDGE-01_20261120T015318Z_72ccf9/models/frozen_scene/assets/Link3.STL",
+      "sha256": "ac7a05ab3b75e8f244a28d0ca886338e45acd30e992f5489ae033573f590b62f"
+    },
+    "Link4.STL": {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-STATE-BRIDGE-01_20261120T015318Z_72ccf9/models/frozen_scene/assets/Link4.STL",
+      "sha256": "d71631f2276387d6f096388edaabf2cf6b6ad081f78768ab72ad02cd31b33d07"
+    },
+    "Link5.STL": {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-STATE-BRIDGE-01_20261120T015318Z_72ccf9/models/frozen_scene/assets/Link5.STL",
+      "sha256": "d96dc8d494f05feac03b1f22f749f951542dd521b1c8a3234646a2c1035f9f2c"
+    },
+    "Link6.STL": {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-STATE-BRIDGE-01_20261120T015318Z_72ccf9/models/frozen_scene/assets/Link6.STL",
+      "sha256": "4a27d9c31bce70799bda15268007741ef18b0f929aa3d5e810f90edc51e940ac"
+    },
+    "Link7.STL": {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-STATE-BRIDGE-01_20261120T015318Z_72ccf9/models/frozen_scene/assets/Link7.STL",
+      "sha256": "ff006151147d25c431d868fc6a0f46b96275690d30526d13c741ffe51ac6fcea"
+    },
+    "Link8.STL": {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-STATE-BRIDGE-01_20261120T015318Z_72ccf9/models/frozen_scene/assets/Link8.STL",
+      "sha256": "fd49b1a4c9ecf39854d0de1ee3645239aae2427cca6ce7a24b195bf041c6098e"
+    },
+    "base_link.STL": {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-STATE-BRIDGE-01_20261120T015318Z_72ccf9/models/frozen_scene/assets/base_link.STL",
+      "sha256": "32310d1b2a556da303235b6bb322cac9854ab942554993df50bc81dfc6e3751f"
+    },
+    "source_rgb_texture.png": {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-STATE-BRIDGE-01_20261120T015318Z_72ccf9/models/frozen_scene/source_rgb_texture.png",
+      "sha256": "ee26edc2818d59c889f1acd0efae2e7f7f16925573f973209c2a345a84cca1fd"
+    }
+  },
+  "historical_fixture": {
+    "sha256": "fdbcce44300b443f5b23293dc5218bf2914850c80388d558842f826b4752c9eb",
+    "expired_utc": "2026-11-20T00:00:00Z",
+    "historical_only": true,
+    "reused_as_token": false
+  },
+  "sole_possible_allowed_pair_for_future_qualified_contract": [
+    "base_link",
+    "observed_support"
+  ],
+  "srdf_disabled_pairs": [
+    {
+      "link1": "Grasp_base",
+      "link2": "Link3",
+      "reason": "Never"
+    },
+    {
+      "link1": "Grasp_base",
+      "link2": "Link4",
+      "reason": "Never"
+    },
+    {
+      "link1": "Grasp_base",
+      "link2": "Link5",
+      "reason": "Never"
+    },
+    {
+      "link1": "Grasp_base",
+      "link2": "Link6",
+      "reason": "Adjacent"
+    },
+    {
+      "link1": "Grasp_base",
+      "link2": "Link7",
+      "reason": "Adjacent"
+    },
+    {
+      "link1": "Grasp_base",
+      "link2": "Link8",
+      "reason": "Adjacent"
+    },
+    {
+      "link1": "Link1",
+      "link2": "Link2",
+      "reason": "Adjacent"
+    },
+    {
+      "link1": "Link1",
+      "link2": "Link3",
+      "reason": "Never"
+    },
+    {
+      "link1": "Link1",
+      "link2": "base_link",
+      "reason": "Adjacent"
+    },
+    {
+      "link1": "Link2",
+      "link2": "Link3",
+      "reason": "Adjacent"
+    },
+    {
+      "link1": "Link2",
+      "link2": "Link4",
+      "reason": "Never"
+    },
+    {
+      "link1": "Link2",
+      "link2": "Link6",
+      "reason": "Never"
+    },
+    {
+      "link1": "Link2",
+      "link2": "base_link",
+      "reason": "Never"
+    },
+    {
+      "link1": "Link3",
+      "link2": "Link4",
+      "reason": "Adjacent"
+    },
+    {
+      "link1": "Link3",
+      "link2": "Link5",
+      "reason": "Never"
+    },
+    {
+      "link1": "Link3",
+      "link2": "Link6",
+      "reason": "Never"
+    },
+    {
+      "link1": "Link3",
+      "link2": "Link7",
+      "reason": "Never"
+    },
+    {
+      "link1": "Link3",
+      "link2": "Link8",
+      "reason": "Never"
+    },
+    {
+      "link1": "Link3",
+      "link2": "base_link",
+      "reason": "Never"
+    },
+    {
+      "link1": "Link4",
+      "link2": "Link5",
+      "reason": "Adjacent"
+    },
+    {
+      "link1": "Link4",
+      "link2": "Link6",
+      "reason": "Never"
+    },
+    {
+      "link1": "Link4",
+      "link2": "Link7",
+      "reason": "Never"
+    },
+    {
+      "link1": "Link4",
+      "link2": "Link8",
+      "reason": "Never"
+    },
+    {
+      "link1": "Link5",
+      "link2": "Link6",
+      "reason": "Adjacent"
+    },
+    {
+      "link1": "Link5",
+      "link2": "Link7",
+      "reason": "Never"
+    },
+    {
+      "link1": "Link5",
+      "link2": "Link8",
+      "reason": "Never"
+    },
+    {
+      "link1": "Link6",
+      "link2": "Link7",
+      "reason": "Never"
+    },
+    {
+      "link1": "Link6",
+      "link2": "Link8",
+      "reason": "Never"
+    },
+    {
+      "link1": "Link7",
+      "link2": "Link8",
+      "reason": "Never"
+    }
+  ],
+  "srdf_enabled_pairs": [],
+  "collision_mesh_comparison": [
+    {
+      "link": "base_link",
+      "mjcf_collidable": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-STATE-BRIDGE-01_20261120T015318Z_72ccf9/models/frozen_scene/assets/base_link.STL",
+        "sha256": "32310d1b2a556da303235b6bb322cac9854ab942554993df50bc81dfc6e3751f"
+      },
+      "urdf_contracted_mesh_basename": "base_link.STL",
+      "urdf_source_copy": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-STATE-BRIDGE-01_20261120T015318Z_72ccf9/models/frozen_scene/assets/base_link.STL",
+        "sha256": "32310d1b2a556da303235b6bb322cac9854ab942554993df50bc81dfc6e3751f"
+      },
+      "source_bytes_equal": true
+    },
+    {
+      "link": "Link1",
+      "mjcf_collidable": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-STATE-BRIDGE-01_20261120T015318Z_72ccf9/models/frozen_scene/assets/Link1.STL",
+        "sha256": "00ebc589d18069853db01988083deddad2f8f4544df2c4cd10d5fc56da403cc8"
+      },
+      "urdf_contracted_mesh_basename": "Link1.STL",
+      "urdf_source_copy": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-STATE-BRIDGE-01_20261120T015318Z_72ccf9/models/frozen_scene/assets/Link1.STL",
+        "sha256": "00ebc589d18069853db01988083deddad2f8f4544df2c4cd10d5fc56da403cc8"
+      },
+      "source_bytes_equal": true
+    },
+    {
+      "link": "Link2",
+      "mjcf_collidable": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-STATE-BRIDGE-01_20261120T015318Z_72ccf9/models/frozen_scene/assets/Link2.STL",
+        "sha256": "52720425532822c71f0c71c4372f3a198e21095b4238f2dac3cc75a4013ec740"
+      },
+      "urdf_contracted_mesh_basename": "Link2.STL",
+      "urdf_source_copy": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-STATE-BRIDGE-01_20261120T015318Z_72ccf9/models/frozen_scene/assets/Link2.STL",
+        "sha256": "52720425532822c71f0c71c4372f3a198e21095b4238f2dac3cc75a4013ec740"
+      },
+      "source_bytes_equal": true
+    },
+    {
+      "link": "Link3",
+      "mjcf_collidable": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-STATE-BRIDGE-01_20261120T015318Z_72ccf9/models/frozen_scene/assets/Link3.STL",
+        "sha256": "ac7a05ab3b75e8f244a28d0ca886338e45acd30e992f5489ae033573f590b62f"
+      },
+      "urdf_contracted_mesh_basename": "Link3.STL",
+      "urdf_source_copy": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-STATE-BRIDGE-01_20261120T015318Z_72ccf9/models/frozen_scene/assets/Link3.STL",
+        "sha256": "ac7a05ab3b75e8f244a28d0ca886338e45acd30e992f5489ae033573f590b62f"
+      },
+      "source_bytes_equal": true
+    },
+    {
+      "link": "Link4",
+      "mjcf_collidable": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-STATE-BRIDGE-01_20261120T015318Z_72ccf9/models/frozen_scene/assets/Link4.STL",
+        "sha256": "d71631f2276387d6f096388edaabf2cf6b6ad081f78768ab72ad02cd31b33d07"
+      },
+      "urdf_contracted_mesh_basename": "Link4.STL",
+      "urdf_source_copy": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-STATE-BRIDGE-01_20261120T015318Z_72ccf9/models/frozen_scene/assets/Link4.STL",
+        "sha256": "d71631f2276387d6f096388edaabf2cf6b6ad081f78768ab72ad02cd31b33d07"
+      },
+      "source_bytes_equal": true
+    },
+    {
+      "link": "Link5",
+      "mjcf_collidable": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-STATE-BRIDGE-01_20261120T015318Z_72ccf9/models/frozen_scene/assets/Link5.STL",
+        "sha256": "d96dc8d494f05feac03b1f22f749f951542dd521b1c8a3234646a2c1035f9f2c"
+      },
+      "urdf_contracted_mesh_basename": "Link5.STL",
+      "urdf_source_copy": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-STATE-BRIDGE-01_20261120T015318Z_72ccf9/models/frozen_scene/assets/Link5.STL",
+        "sha256": "d96dc8d494f05feac03b1f22f749f951542dd521b1c8a3234646a2c1035f9f2c"
+      },
+      "source_bytes_equal": true
+    },
+    {
+      "link": "Link6",
+      "mjcf_collidable": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-STATE-BRIDGE-01_20261120T015318Z_72ccf9/models/frozen_scene/assets/Link6.STL",
+        "sha256": "4a27d9c31bce70799bda15268007741ef18b0f929aa3d5e810f90edc51e940ac"
+      },
+      "urdf_contracted_mesh_basename": "Link6.STL",
+      "urdf_source_copy": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-STATE-BRIDGE-01_20261120T015318Z_72ccf9/models/frozen_scene/assets/Link6.STL",
+        "sha256": "4a27d9c31bce70799bda15268007741ef18b0f929aa3d5e810f90edc51e940ac"
+      },
+      "source_bytes_equal": true
+    },
+    {
+      "link": "Link7",
+      "mjcf_collidable": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-STATE-BRIDGE-01_20261120T015318Z_72ccf9/models/frozen_scene/assets/Link7.STL",
+        "sha256": "ff006151147d25c431d868fc6a0f46b96275690d30526d13c741ffe51ac6fcea"
+      },
+      "urdf_contracted_mesh_basename": "Link7.STL",
+      "urdf_source_copy": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-STATE-BRIDGE-01_20261120T015318Z_72ccf9/models/frozen_scene/assets/Link7.STL",
+        "sha256": "ff006151147d25c431d868fc6a0f46b96275690d30526d13c741ffe51ac6fcea"
+      },
+      "source_bytes_equal": true
+    },
+    {
+      "link": "Link8",
+      "mjcf_collidable": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-STATE-BRIDGE-01_20261120T015318Z_72ccf9/models/frozen_scene/assets/Link8.STL",
+        "sha256": "fd49b1a4c9ecf39854d0de1ee3645239aae2427cca6ce7a24b195bf041c6098e"
+      },
+      "urdf_contracted_mesh_basename": "Link8.STL",
+      "urdf_source_copy": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-STATE-BRIDGE-01_20261120T015318Z_72ccf9/models/frozen_scene/assets/Link8.STL",
+        "sha256": "fd49b1a4c9ecf39854d0de1ee3645239aae2427cca6ce7a24b195bf041c6098e"
+      },
+      "source_bytes_equal": true
+    },
+    {
+      "link": "Grasp_base",
+      "mjcf_collidable": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-STATE-BRIDGE-01_20261120T015318Z_72ccf9/models/frozen_scene/assets/Grasp_base_measured_camera.STL",
+        "sha256": "07e4d4e1438f859511e38f6978e03347dda50ef204312dd1e5cfb4220f8036e7"
+      },
+      "urdf_contracted_mesh_basename": "Grasp_base.STL",
+      "urdf_source_copy": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-STATE-BRIDGE-01_20261120T015318Z_72ccf9/models/frozen_scene/assets/Grasp_base.STL",
+        "sha256": "ac32d9d5aada7ef2d49a76fefa06fc0c5262567488192020260bbce6475cff48"
+      },
+      "source_bytes_equal": false
+    }
+  ],
+  "grasp_base_surface_evidence": {
+    "urdf": {
+      "sha256": "ac32d9d5aada7ef2d49a76fefa06fc0c5262567488192020260bbce6475cff48",
+      "triangles": 17564,
+      "raw_local_min_m": [
+        -0.10373317450284958,
+        -0.08000000566244125,
+        -0.0016295664245262742
+      ],
+      "raw_local_max_m": [
+        0.01369378063827753,
+        0.07499999552965164,
+        0.07567965984344482
+      ]
+    },
+    "mjcf": {
+      "sha256": "07e4d4e1438f859511e38f6978e03347dda50ef204312dd1e5cfb4220f8036e7",
+      "triangles": 17564,
+      "raw_local_min_m": [
+        -0.10266974568367004,
+        -0.08000000566244125,
+        -0.00047671908396296203
+      ],
+      "raw_local_max_m": [
+        0.01369378063827753,
+        0.07499999552965164,
+        0.07567965984344482
+      ]
+    },
+    "facets_only_in_urdf": 3804,
+    "facets_only_in_mjcf": 3804,
+    "rationale": "Exact unordered binary32 triangle vertex multisets, excluding STL headers/normals and triangle order"
+  },
+  "target": {
+    "z_actual_m": 0.00588577111949851,
+    "z_nominal_archived_m": 0.00625,
+    "target_world_aabb_m": [
+      [
+        -0.1440405675800309,
+        -0.39710753289992806,
+        -0.0003642288805014906
+      ],
+      [
+        -0.0714485124199691,
+        -0.3225186871000719,
+        0.01213577111949851
+      ]
+    ],
+    "worktop_top_z_m": 0.0,
+    "xy_margin_m": 0.05289246710007195,
+    "geometric_overlap_depth_m": 0.0003642288805014906
+  },
+  "future_binding_requirements": [
+    "Reconcile and independently verify exact collision mesh and FK provenance.",
+    "Pin the final static checker binary, model, untouched SRDF, scene bytes, observed request bytes and source state.",
+    "Issue a current, short-lived permit consumed once by authorized static checker only; never use historical token."
+  ]
+}

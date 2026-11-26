@@ -1,0 +1,10 @@
+datasets/
+logs/
+videos/
+screenshots/
+figures/
+project/simulation/reference_scene/
+__pycache__/
+*.pyc
+results/
+checkpoints/

@@ -1,0 +1,759 @@
+{
+  "figure_id": "SIM-E03-A-F06",
+  "title": "事件确认延迟与未确认数量",
+  "values": [
+    {
+      "condition": "nominal",
+      "method": "R0_instant",
+      "event": "first_contact",
+      "matched_ms": [
+        10.0,
+        16.0,
+        14.0,
+        14.0,
+        18.0,
+        12.0,
+        18.0
+      ],
+      "unmatched": 1,
+      "physical_events": 8
+    },
+    {
+      "condition": "nominal",
+      "method": "R0_instant",
+      "event": "second_side_contact",
+      "matched_ms": [
+        16.0,
+        12.0,
+        14.0,
+        18.0,
+        12.0,
+        16.0,
+        12.0,
+        14.0
+      ],
+      "unmatched": 0,
+      "physical_events": 8
+    },
+    {
+      "condition": "nominal",
+      "method": "R0_instant",
+      "event": "contact_loss",
+      "matched_ms": [
+        12.0,
+        18.0
+      ],
+      "unmatched": 0,
+      "physical_events": 2
+    },
+    {
+      "condition": "nominal",
+      "method": "R0_instant",
+      "event": "contact_recovery",
+      "matched_ms": [],
+      "unmatched": 2,
+      "physical_events": 2
+    },
+    {
+      "condition": "nominal",
+      "method": "R0_instant",
+      "event": "contact_recovery_any_contact",
+      "matched_ms": [
+        14.0,
+        16.0
+      ],
+      "unmatched": 0,
+      "physical_events": 2
+    },
+    {
+      "condition": "nominal",
+      "method": "R0_quality",
+      "event": "first_contact",
+      "matched_ms": [
+        10.0,
+        16.0,
+        14.0,
+        14.0,
+        18.0,
+        12.0,
+        18.0
+      ],
+      "unmatched": 1,
+      "physical_events": 8
+    },
+    {
+      "condition": "nominal",
+      "method": "R0_quality",
+      "event": "second_side_contact",
+      "matched_ms": [
+        16.0,
+        12.0,
+        14.0,
+        18.0,
+        12.0,
+        16.0,
+        12.0,
+        14.0
+      ],
+      "unmatched": 0,
+      "physical_events": 8
+    },
+    {
+      "condition": "nominal",
+      "method": "R0_quality",
+      "event": "contact_loss",
+      "matched_ms": [
+        12.0,
+        18.0
+      ],
+      "unmatched": 0,
+      "physical_events": 2
+    },
+    {
+      "condition": "nominal",
+      "method": "R0_quality",
+      "event": "contact_recovery",
+      "matched_ms": [],
+      "unmatched": 2,
+      "physical_events": 2
+    },
+    {
+      "condition": "nominal",
+      "method": "R0_quality",
+      "event": "contact_recovery_any_contact",
+      "matched_ms": [
+        14.0,
+        16.0
+      ],
+      "unmatched": 0,
+      "physical_events": 2
+    },
+    {
+      "condition": "nominal",
+      "method": "M0_prototype",
+      "event": "first_contact",
+      "matched_ms": [
+        10.0,
+        16.0,
+        14.0,
+        14.0,
+        18.0,
+        12.0,
+        18.0
+      ],
+      "unmatched": 1,
+      "physical_events": 8
+    },
+    {
+      "condition": "nominal",
+      "method": "M0_prototype",
+      "event": "second_side_contact",
+      "matched_ms": [
+        16.0,
+        12.0,
+        14.0,
+        18.0,
+        32.0,
+        16.0,
+        12.0,
+        14.0
+      ],
+      "unmatched": 0,
+      "physical_events": 8
+    },
+    {
+      "condition": "nominal",
+      "method": "M0_prototype",
+      "event": "contact_loss",
+      "matched_ms": [
+        72.0
+      ],
+      "unmatched": 1,
+      "physical_events": 2
+    },
+    {
+      "condition": "nominal",
+      "method": "M0_prototype",
+      "event": "contact_recovery",
+      "matched_ms": [],
+      "unmatched": 2,
+      "physical_events": 2
+    },
+    {
+      "condition": "nominal",
+      "method": "M0_prototype",
+      "event": "contact_recovery_any_contact",
+      "matched_ms": [
+        14.0,
+        16.0
+      ],
+      "unmatched": 0,
+      "physical_events": 2
+    },
+    {
+      "condition": "nominal",
+      "method": "M1_prototype",
+      "event": "first_contact",
+      "matched_ms": [
+        40.0,
+        46.0,
+        34.0,
+        24.0,
+        38.0,
+        42.0,
+        48.0
+      ],
+      "unmatched": 1,
+      "physical_events": 8
+    },
+    {
+      "condition": "nominal",
+      "method": "M1_prototype",
+      "event": "second_side_contact",
+      "matched_ms": [
+        36.0,
+        52.0,
+        24.0,
+        28.0,
+        22.0,
+        26.0,
+        52.0,
+        34.0
+      ],
+      "unmatched": 0,
+      "physical_events": 8
+    },
+    {
+      "condition": "nominal",
+      "method": "M1_prototype",
+      "event": "contact_loss",
+      "matched_ms": [
+        22.0,
+        78.0
+      ],
+      "unmatched": 0,
+      "physical_events": 2
+    },
+    {
+      "condition": "nominal",
+      "method": "M1_prototype",
+      "event": "contact_recovery",
+      "matched_ms": [],
+      "unmatched": 2,
+      "physical_events": 2
+    },
+    {
+      "condition": "nominal",
+      "method": "M1_prototype",
+      "event": "contact_recovery_any_contact",
+      "matched_ms": [
+        34.0,
+        26.0
+      ],
+      "unmatched": 0,
+      "physical_events": 2
+    },
+    {
+      "condition": "delay30",
+      "method": "R0_instant",
+      "event": "first_contact",
+      "matched_ms": [
+        40.0,
+        46.0,
+        44.0,
+        44.0,
+        48.0,
+        42.0,
+        48.0
+      ],
+      "unmatched": 1,
+      "physical_events": 8
+    },
+    {
+      "condition": "delay30",
+      "method": "R0_instant",
+      "event": "second_side_contact",
+      "matched_ms": [
+        46.0,
+        42.0,
+        44.0,
+        48.0,
+        42.0,
+        46.0,
+        42.0,
+        44.0
+      ],
+      "unmatched": 0,
+      "physical_events": 8
+    },
+    {
+      "condition": "delay30",
+      "method": "R0_instant",
+      "event": "contact_loss",
+      "matched_ms": [
+        42.0,
+        48.0
+      ],
+      "unmatched": 0,
+      "physical_events": 2
+    },
+    {
+      "condition": "delay30",
+      "method": "R0_instant",
+      "event": "contact_recovery",
+      "matched_ms": [],
+      "unmatched": 2,
+      "physical_events": 2
+    },
+    {
+      "condition": "delay30",
+      "method": "R0_instant",
+      "event": "contact_recovery_any_contact",
+      "matched_ms": [
+        44.0,
+        46.0
+      ],
+      "unmatched": 0,
+      "physical_events": 2
+    },
+    {
+      "condition": "delay30",
+      "method": "R0_quality",
+      "event": "first_contact",
+      "matched_ms": [
+        40.0,
+        46.0,
+        44.0,
+        44.0,
+        48.0,
+        42.0,
+        48.0
+      ],
+      "unmatched": 1,
+      "physical_events": 8
+    },
+    {
+      "condition": "delay30",
+      "method": "R0_quality",
+      "event": "second_side_contact",
+      "matched_ms": [
+        46.0,
+        42.0,
+        44.0,
+        48.0,
+        42.0,
+        46.0,
+        42.0,
+        44.0
+      ],
+      "unmatched": 0,
+      "physical_events": 8
+    },
+    {
+      "condition": "delay30",
+      "method": "R0_quality",
+      "event": "contact_loss",
+      "matched_ms": [
+        42.0,
+        48.0
+      ],
+      "unmatched": 0,
+      "physical_events": 2
+    },
+    {
+      "condition": "delay30",
+      "method": "R0_quality",
+      "event": "contact_recovery",
+      "matched_ms": [],
+      "unmatched": 2,
+      "physical_events": 2
+    },
+    {
+      "condition": "delay30",
+      "method": "R0_quality",
+      "event": "contact_recovery_any_contact",
+      "matched_ms": [
+        44.0,
+        46.0
+      ],
+      "unmatched": 0,
+      "physical_events": 2
+    },
+    {
+      "condition": "delay30",
+      "method": "M0_prototype",
+      "event": "first_contact",
+      "matched_ms": [
+        40.0,
+        46.0,
+        44.0,
+        44.0,
+        48.0,
+        42.0,
+        48.0
+      ],
+      "unmatched": 1,
+      "physical_events": 8
+    },
+    {
+      "condition": "delay30",
+      "method": "M0_prototype",
+      "event": "second_side_contact",
+      "matched_ms": [
+        46.0,
+        42.0,
+        44.0,
+        48.0,
+        62.0,
+        46.0,
+        42.0,
+        44.0
+      ],
+      "unmatched": 0,
+      "physical_events": 8
+    },
+    {
+      "condition": "delay30",
+      "method": "M0_prototype",
+      "event": "contact_loss",
+      "matched_ms": [
+        102.0
+      ],
+      "unmatched": 1,
+      "physical_events": 2
+    },
+    {
+      "condition": "delay30",
+      "method": "M0_prototype",
+      "event": "contact_recovery",
+      "matched_ms": [],
+      "unmatched": 2,
+      "physical_events": 2
+    },
+    {
+      "condition": "delay30",
+      "method": "M0_prototype",
+      "event": "contact_recovery_any_contact",
+      "matched_ms": [
+        44.0,
+        46.0
+      ],
+      "unmatched": 0,
+      "physical_events": 2
+    },
+    {
+      "condition": "delay30",
+      "method": "M1_prototype",
+      "event": "first_contact",
+      "matched_ms": [
+        70.0,
+        76.0,
+        64.0,
+        54.0,
+        68.0,
+        72.0,
+        78.0
+      ],
+      "unmatched": 1,
+      "physical_events": 8
+    },
+    {
+      "condition": "delay30",
+      "method": "M1_prototype",
+      "event": "second_side_contact",
+      "matched_ms": [
+        66.0,
+        82.0,
+        54.0,
+        58.0,
+        52.0,
+        56.0,
+        82.0,
+        64.0
+      ],
+      "unmatched": 0,
+      "physical_events": 8
+    },
+    {
+      "condition": "delay30",
+      "method": "M1_prototype",
+      "event": "contact_loss",
+      "matched_ms": [
+        52.0,
+        108.0
+      ],
+      "unmatched": 0,
+      "physical_events": 2
+    },
+    {
+      "condition": "delay30",
+      "method": "M1_prototype",
+      "event": "contact_recovery",
+      "matched_ms": [],
+      "unmatched": 2,
+      "physical_events": 2
+    },
+    {
+      "condition": "delay30",
+      "method": "M1_prototype",
+      "event": "contact_recovery_any_contact",
+      "matched_ms": [
+        64.0,
+        56.0
+      ],
+      "unmatched": 0,
+      "physical_events": 2
+    },
+    {
+      "condition": "drop_burst",
+      "method": "R0_instant",
+      "event": "first_contact",
+      "matched_ms": [
+        10.0,
+        66.0,
+        14.0,
+        14.0,
+        18.0,
+        12.0,
+        18.0
+      ],
+      "unmatched": 1,
+      "physical_events": 8
+    },
+    {
+      "condition": "drop_burst",
+      "method": "R0_instant",
+      "event": "second_side_contact",
+      "matched_ms": [
+        16.0,
+        12.0,
+        14.0,
+        18.0,
+        12.0,
+        16.0,
+        12.0,
+        14.0
+      ],
+      "unmatched": 0,
+      "physical_events": 8
+    },
+    {
+      "condition": "drop_burst",
+      "method": "R0_instant",
+      "event": "contact_loss",
+      "matched_ms": [
+        12.0,
+        18.0
+      ],
+      "unmatched": 0,
+      "physical_events": 2
+    },
+    {
+      "condition": "drop_burst",
+      "method": "R0_instant",
+      "event": "contact_recovery",
+      "matched_ms": [],
+      "unmatched": 2,
+      "physical_events": 2
+    },
+    {
+      "condition": "drop_burst",
+      "method": "R0_instant",
+      "event": "contact_recovery_any_contact",
+      "matched_ms": [
+        54.0,
+        16.0
+      ],
+      "unmatched": 0,
+      "physical_events": 2
+    },
+    {
+      "condition": "drop_burst",
+      "method": "R0_quality",
+      "event": "first_contact",
+      "matched_ms": [
+        10.0,
+        66.0,
+        14.0,
+        14.0,
+        18.0,
+        12.0,
+        18.0
+      ],
+      "unmatched": 1,
+      "physical_events": 8
+    },
+    {
+      "condition": "drop_burst",
+      "method": "R0_quality",
+      "event": "second_side_contact",
+      "matched_ms": [
+        16.0,
+        12.0,
+        14.0,
+        18.0,
+        12.0,
+        16.0,
+        12.0,
+        14.0
+      ],
+      "unmatched": 0,
+      "physical_events": 8
+    },
+    {
+      "condition": "drop_burst",
+      "method": "R0_quality",
+      "event": "contact_loss",
+      "matched_ms": [
+        12.0,
+        18.0
+      ],
+      "unmatched": 0,
+      "physical_events": 2
+    },
+    {
+      "condition": "drop_burst",
+      "method": "R0_quality",
+      "event": "contact_recovery",
+      "matched_ms": [],
+      "unmatched": 2,
+      "physical_events": 2
+    },
+    {
+      "condition": "drop_burst",
+      "method": "R0_quality",
+      "event": "contact_recovery_any_contact",
+      "matched_ms": [
+        54.0,
+        16.0
+      ],
+      "unmatched": 0,
+      "physical_events": 2
+    },
+    {
+      "condition": "drop_burst",
+      "method": "M0_prototype",
+      "event": "first_contact",
+      "matched_ms": [
+        10.0,
+        66.0,
+        14.0,
+        14.0,
+        18.0,
+        12.0,
+        18.0
+      ],
+      "unmatched": 1,
+      "physical_events": 8
+    },
+    {
+      "condition": "drop_burst",
+      "method": "M0_prototype",
+      "event": "second_side_contact",
+      "matched_ms": [
+        16.0,
+        12.0,
+        14.0,
+        18.0,
+        32.0,
+        86.0,
+        12.0,
+        14.0
+      ],
+      "unmatched": 0,
+      "physical_events": 8
+    },
+    {
+      "condition": "drop_burst",
+      "method": "M0_prototype",
+      "event": "contact_loss",
+      "matched_ms": [
+        72.0
+      ],
+      "unmatched": 1,
+      "physical_events": 2
+    },
+    {
+      "condition": "drop_burst",
+      "method": "M0_prototype",
+      "event": "contact_recovery",
+      "matched_ms": [],
+      "unmatched": 2,
+      "physical_events": 2
+    },
+    {
+      "condition": "drop_burst",
+      "method": "M0_prototype",
+      "event": "contact_recovery_any_contact",
+      "matched_ms": [
+        54.0,
+        16.0
+      ],
+      "unmatched": 0,
+      "physical_events": 2
+    },
+    {
+      "condition": "drop_burst",
+      "method": "M1_prototype",
+      "event": "first_contact",
+      "matched_ms": [
+        40.0,
+        96.0,
+        34.0,
+        24.0,
+        38.0,
+        42.0,
+        38.0
+      ],
+      "unmatched": 1,
+      "physical_events": 8
+    },
+    {
+      "condition": "drop_burst",
+      "method": "M1_prototype",
+      "event": "second_side_contact",
+      "matched_ms": [
+        36.0,
+        52.0,
+        24.0,
+        28.0,
+        22.0,
+        36.0,
+        52.0,
+        34.0
+      ],
+      "unmatched": 0,
+      "physical_events": 8
+    },
+    {
+      "condition": "drop_burst",
+      "method": "M1_prototype",
+      "event": "contact_loss",
+      "matched_ms": [
+        22.0,
+        78.0
+      ],
+      "unmatched": 0,
+      "physical_events": 2
+    },
+    {
+      "condition": "drop_burst",
+      "method": "M1_prototype",
+      "event": "contact_recovery",
+      "matched_ms": [],
+      "unmatched": 2,
+      "physical_events": 2
+    },
+    {
+      "condition": "drop_burst",
+      "method": "M1_prototype",
+      "event": "contact_recovery_any_contact",
+      "matched_ms": [
+        64.0,
+        36.0
+      ],
+      "unmatched": 0,
+      "physical_events": 2
+    }
+  ]
+}

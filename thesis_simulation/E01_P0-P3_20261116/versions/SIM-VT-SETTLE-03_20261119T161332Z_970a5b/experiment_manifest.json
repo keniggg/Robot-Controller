@@ -1,0 +1,65 @@
+{
+  "version": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b",
+  "sealed_utc": "2026-11-19T16:21:34.196093+00:00",
+  "status": "CHARACTERIZATION_PASS__RESTORE_PASS__NATIVE_ADMISSION_BLOCKED",
+  "model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+  "source_group_id": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+  "physical_characterization_trials": 1,
+  "new_stepping": 128,
+  "physical_simulated_s": 0.256,
+  "state_restorations": 1,
+  "restoration_integrations": 0,
+  "native_diagnostic_requests": 1,
+  "actual_recovered_state_fcl_checks": 0,
+  "formal_static_hold_trials": 0,
+  "robot_motion_permissions": 0,
+  "hardware_connections": 0,
+  "rgbd_frames": 0,
+  "tactile_samples": 0,
+  "T1_T6": "NOT_RUN",
+  "M0_M6": "HOLD",
+  "C0_C4": "NOT_RUN",
+  "acceptance": {
+    "path": "evaluation/acceptance.json",
+    "sha256": "7fe4c0a80a63f70ab81fa98fc91ed8be6d5e3e165687a592b1a02e37cfe1c5b2"
+  },
+  "primary_results": [
+    {
+      "path": "characterization/physical/settling_result.json",
+      "sha256": "cdb13c63a4788437a6c0acbeaf060f11d429a019f3b9e3f0a0e4a674514fd593"
+    },
+    {
+      "path": "characterization/restore/post_settle_revalidation.json",
+      "sha256": "2e2e642e1fe5832dbf600dfe07b668fa7eb9405864c11601579802a5fc7c95ac"
+    },
+    {
+      "path": "runs/native_rejection/native_measured_state_rejection.json",
+      "sha256": "97e319956fa5ecaac490626620a8435447727f5c54adbd0f48cf3bc9372e5595"
+    }
+  ],
+  "model_identity": {
+    "path": "models/frozen_model_identity.json",
+    "sha256": "56bab6ac69fa3ee9444f6c33618ba3c706a7471b5c545c37454ef5ea2ec59eee"
+  },
+  "frozen_physics_budget": {
+    "path": "configs/frozen_budget.json",
+    "sha256": "99836716ef8430e457b029dfa17681ef647af2d101f6f662ca1c261b06c2d0c3"
+  },
+  "source_manifest": {
+    "path": "audit/execution_source_manifest_v2.json",
+    "sha256": "81ba86753a595052682f9c6e70c194d685c2c93eeadaaa6df7aa959d138cb59a"
+  },
+  "native_probe_manifest": {
+    "path": "audit/native_rejection_source_manifest.json",
+    "sha256": "6f87c9fa4753dcf30ba7945f58a1bf5a3f2ea8c187e5158152f46f2bbd90937a"
+  },
+  "figures": {
+    "path": "figure_manifest.json",
+    "sha256": "6d16d12b38f8cd4831dbf1252d72cd8ab9275ab9ac5bd500e56866669ce7e46f"
+  },
+  "lineage": {
+    "path": "data_lineage.csv",
+    "sha256": "6c9a1ee532c79bcdaad62ac2954bc960dd59a2e71201a77a8c6773f6ef28d799"
+  },
+  "checksums": "SHA256SUMS"
+}

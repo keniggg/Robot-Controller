@@ -1,0 +1,59 @@
+{
+  "status": "FROZEN_BEFORE_REGION_SOURCE_CLASSIFICATION",
+  "scope": "independent oversight of already sealed MASK-PROP CONTACT",
+  "source_refs": [
+    {
+      "path": "SIM-VT-MASK-PROP-01_20261121T092955Z_b150a4/configs/candidate_inputs/CONTACT__nominal.json",
+      "sha256": "ddc2865cd0572c19501aa75bd8a3f7589364838441a54c401e4fa09bad9053ca"
+    },
+    {
+      "path": "SIM-VT-MASK-PROP-01_20261121T092955Z_b150a4/results/causal_replay_per_frame.csv",
+      "sha256": "db1cfbefd786470ba571af6ad0dcf21d881d6c8fb3f0c49a7fccb3b68958d162"
+    },
+    {
+      "path": "SIM-VT-MASK-PROP-01_20261121T092955Z_b150a4/source_snapshot/frozen_visual/tracking_frozen.json",
+      "sha256": "ab72b880c00823fed7ff140cdac627da4620d8b8cf1c40ffe4bc41174feaecf0"
+    },
+    {
+      "path": "SIM-VT-MASK-PROP-01_20261121T092955Z_b150a4/predictions/causal/CONTACT__nominal/causal_rows.jsonl",
+      "sha256": "315afca4fe6f635a863f3f6c100ad968d3d6580558ee3fd4fb5a2771ad268020"
+    },
+    {
+      "path": "SIM-VT-MASK-PROP-01_20261121T092955Z_b150a4/predictions/causal/CONTACT__nominal/causal_replay_receipt.json",
+      "sha256": "629a3dd6f3503c7f445f312dbeaa9cebfce271d4ae7c3707c74efb4f7fb0318c"
+    },
+    {
+      "path": "SIM-VT-MOTION-01_20261121T101710Z_6c6d69/source/motion_reference.py",
+      "sha256": "7d1e059c98165506135138167f5d73291d56db6310ae445d255d7c30619cfaa2"
+    }
+  ],
+  "own_source_sha256": {
+    "source/audit_region_sources.py": "77b664793cd9722646787798d2896f2adfab3e85ad2870b9dd8ab9fdb5563cb0",
+    "source_snapshot/region_provenance/motion_reference.py": "7d1e059c98165506135138167f5d73291d56db6310ae445d255d7c30619cfaa2"
+  },
+  "population": "visible target AND NOT cumulative MASK-PROP prediction; two methods share the same exposures",
+  "class_codes": {
+    "0": "not baseline FN",
+    "1": "R1 anchor saw and detector included",
+    "2": "R2 anchor saw and detector omitted",
+    "3": "R3 current visible, proven not observable at anchor",
+    "4": "unknown"
+  },
+  "r3_reason_codes": {
+    "0": "not R3",
+    "1": "strict outside anchor XY frustum",
+    "2": "closer scene occluder at anchor",
+    "3": "closer different target face at anchor",
+    "4": "anchor depth-frustum clip"
+  },
+  "current_material_identity": "four verified registered, visible, depth-supported neighbors on one finite patch from frozen visual geometry",
+  "R1_R2": "independent same-face registered-depth match at anchor, rigorous projected identity; detector at mapped nearest pixel. On same exposure use exact same-pixel identity with valid depth.",
+  "R3": "prove source point projection outside anchor frustum, or finite same-ray neighboring depths closer than projected target face with scene/target support checks",
+  "R3_xy_margin_beyond_pixel_center_footprint_px": 0.5,
+  "R3_depth_guard": "MOTION-01 independent depth tolerance; reject unresolved anchor rays, require all four observations closer",
+  "full_projection_ratio": "read archived field, keep null; never reconstruct the frame-level ratio from per-material-point projections",
+  "independence": "supervision and physical snapshots evaluated only here; never algorithm input or labels for threshold choice",
+  "read_only_baseline_predictions": true,
+  "new_mujoco_steps": 0,
+  "new_rgbd_renders": 0
+}

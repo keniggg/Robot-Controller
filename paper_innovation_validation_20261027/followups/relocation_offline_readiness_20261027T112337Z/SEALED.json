@@ -1,0 +1,27 @@
+{
+  "status": "sealed_isolated_post_relocation_offline_delivery",
+  "manifest_sha256": "74e03db83c31c44501571aff657a109ec9dbcf4aac5815ac3a1dc1413e44eeb6",
+  "files_readback_verified": 696,
+  "source_manifest_sha256": "0d547964a741b7e799785aee7df44b58ad9d66ec2f155d9536f39141df538ce7",
+  "current_variant_case_pairs": 200,
+  "entry_probes": 3,
+  "historical_files_unchanged": 1725,
+  "limited_production_files_sha_unchanged": 35,
+  "real_device_validated": false,
+  "real_configuration_enabled": false,
+  "budget_30_150": "pending",
+  "final_acceptance_network_kernel_attempts": 0,
+  "failed_earlier_loopback_probe_retained": true,
+  "new_model_or_complete_network_inference_calls": 0,
+  "Stage2_calls": 0,
+  "grasp_evaluation_calls": 0,
+  "manifest_excludes_only": [
+    "SEALED.json",
+    "SHA256SUMS",
+    "SHA256SUMS.sha256"
+  ],
+  "all_persistent_new_file_addresses": "ALL_NEW_FILES.absolute.txt",
+  "ephemeral_test_paths_also_listed": "ALL_ACTUAL_WRITE_PATHS.absolute.txt",
+  "finished_utc": "2026-10-27T12:23:02.841545+00:00",
+  "stop_after_delivery": true
+}

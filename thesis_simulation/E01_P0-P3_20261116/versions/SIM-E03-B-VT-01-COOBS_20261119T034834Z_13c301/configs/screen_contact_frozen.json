@@ -1,0 +1,598 @@
+{
+  "frozen_before_inference_at_utc": "2026-11-19T03:48:34.215522+00:00",
+  "new_mj_steps_allowed": 0,
+  "preselection_basis": "right + bilateral contact event times and their original near neighbors; no new inference was read",
+  "adjacency_rule": "consecutive archived frame IDs, both contact-labeled and diagnostic-valid, no intervening physical no-contact span",
+  "min_consecutive_contact_predictions": 2,
+  "frozen_offline_target_iou": 0.5,
+  "diagnostic": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-B-VT-01_20261119T024013Z_06829a/configs/diagnostic_protocol.json",
+    "sha256": "992cf2959b7b95866de0ea6b3d4bccbdb84c19a33ff5203edec7a46bb30b999e"
+  },
+  "perception": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/scripts/run_perception.py",
+    "sha256": "182095bca62f63444c9b8066552936829c741c9639c0b4ec64a7fed6a2958ced"
+  },
+  "trial": "view_contact_01",
+  "reference_inputs": {
+    "frames.jsonl": {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/datasets/SIM_E02_B/annotations/view_contact_01/frames.jsonl",
+      "sha256": "705fa98afee8f24975c8a957c7e645696cf37dd898d5572b3dda0a0d9a9da145"
+    },
+    "predictions.jsonl": {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/datasets/SIM_E02_B/yolo_predictions/view_contact_01/predictions.jsonl",
+      "sha256": "d0e0bcbd3a42b12774d40d210b1bb37a35accc483e378c267f272925c2df6192"
+    },
+    "view_contact_01_frames.jsonl": {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/results/SIM_E02_B/vision/view_contact_01_frames.jsonl",
+      "sha256": "e7b1e7aebcd511422af70bd8014ee04c42b47a0bbf65a5e95fea1508b7f45b7f"
+    }
+  },
+  "archived_contact_misses_preserved": 82,
+  "cases": [
+    {
+      "frame_id": 95,
+      "role": "precontact_positive_control",
+      "source_step": 3000,
+      "source_time_s": 5.999999999999561,
+      "regular_sample": true,
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "near_m": 0.0193610992282629,
+        "far_m": 96.80549621582031,
+        "depth_unit": "m",
+        "pixel_convention": "integer coordinates at pixel centers, x right and y down",
+        "method": "actual MuJoCo GL perspective frustum",
+        "nominal_camera_intrinsics": {
+          "fx": 395.7682800292969,
+          "fy": 395.6027526855469,
+          "cx": 324.9961242675781,
+          "cy": 250.833984375,
+          "width": 653,
+          "height": 489
+        },
+        "nominal_minus_rendered_px": {
+          "fx": -6.370590597271075e-06,
+          "fy": -1.7104429502978746e-05,
+          "cx": 1.247627216116598e-05,
+          "cy": 1.7136421206487285e-06
+        }
+      },
+      "archive_detection_status": "detected",
+      "allow_as_contact_candidate": false,
+      "inputs": {
+        "rgb_path": {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/datasets/SIM_E02_B/raw_rgb/view_contact_01/000095.png",
+          "sha256": "5191a2e7b56933f1a4b600ea2f7e561d7312217810478ddd9160929c49d0ae76"
+        },
+        "depth_path": {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/datasets/SIM_E02_B/raw_depth/view_contact_01/000095.npy",
+          "sha256": "244bca026ad0723e31bc1f771b2120988c4866c3aca655e2d40ad6daeaaa8ec2"
+        },
+        "depth_support_mask": {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/datasets/SIM_E02_B/depth_support/view_contact_01/support.npy",
+          "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+        }
+      },
+      "original_prediction_mask": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/datasets/SIM_E02_B/yolo_predictions/view_contact_01/masks/000095.npy",
+        "sha256": "88ef5ca91e6a621a345b377ffc7c6812086919e2702ecfebcf4f48a471065ca1"
+      }
+    },
+    {
+      "frame_id": 156,
+      "role": "right_onset_previous",
+      "source_step": 4934,
+      "source_time_s": 9.867999999999965,
+      "regular_sample": true,
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "near_m": 0.0193610992282629,
+        "far_m": 96.80549621582031,
+        "depth_unit": "m",
+        "pixel_convention": "integer coordinates at pixel centers, x right and y down",
+        "method": "actual MuJoCo GL perspective frustum",
+        "nominal_camera_intrinsics": {
+          "fx": 395.7682800292969,
+          "fy": 395.6027526855469,
+          "cx": 324.9961242675781,
+          "cy": 250.833984375,
+          "width": 653,
+          "height": 489
+        },
+        "nominal_minus_rendered_px": {
+          "fx": -6.370590597271075e-06,
+          "fy": -1.7104429502978746e-05,
+          "cx": 1.247627216116598e-05,
+          "cy": 1.7136421206487285e-06
+        }
+      },
+      "archive_detection_status": "not_scheduled",
+      "allow_as_contact_candidate": false,
+      "inputs": {
+        "rgb_path": {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/datasets/SIM_E02_B/raw_rgb/view_contact_01/000156.png",
+          "sha256": "4ce02faf8d1facbad2d7a071f6a2b871c976edc94e15092f0600aec6c8c7655d"
+        },
+        "depth_path": {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/datasets/SIM_E02_B/raw_depth/view_contact_01/000156.npy",
+          "sha256": "3429ebd4cd4ba38015c6cdbecb44f3b45b24553479c51cc260efd514147dec4d"
+        },
+        "depth_support_mask": {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/datasets/SIM_E02_B/depth_support/view_contact_01/support.npy",
+          "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+        }
+      },
+      "original_prediction_mask": null
+    },
+    {
+      "frame_id": 157,
+      "role": "right_onset",
+      "source_step": 4961,
+      "source_time_s": 9.921999999999983,
+      "regular_sample": false,
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "near_m": 0.0193610992282629,
+        "far_m": 96.80549621582031,
+        "depth_unit": "m",
+        "pixel_convention": "integer coordinates at pixel centers, x right and y down",
+        "method": "actual MuJoCo GL perspective frustum",
+        "nominal_camera_intrinsics": {
+          "fx": 395.7682800292969,
+          "fy": 395.6027526855469,
+          "cx": 324.9961242675781,
+          "cy": 250.833984375,
+          "width": 653,
+          "height": 489
+        },
+        "nominal_minus_rendered_px": {
+          "fx": -6.370590597271075e-06,
+          "fy": -1.7104429502978746e-05,
+          "cx": 1.247627216116598e-05,
+          "cy": 1.7136421206487285e-06
+        }
+      },
+      "archive_detection_status": "not_scheduled",
+      "allow_as_contact_candidate": true,
+      "inputs": {
+        "rgb_path": {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/datasets/SIM_E02_B/raw_rgb/view_contact_01/000157.png",
+          "sha256": "c219f5eecf1450edc589839da49173d33374c1177565ee06924531edf96f660a"
+        },
+        "depth_path": {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/datasets/SIM_E02_B/raw_depth/view_contact_01/000157.npy",
+          "sha256": "58c03d75397c87704c25a220991a086f2842e91ba343516b88e8e1684db398ac"
+        },
+        "depth_support_mask": {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/datasets/SIM_E02_B/depth_support/view_contact_01/support.npy",
+          "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+        }
+      },
+      "original_prediction_mask": null
+    },
+    {
+      "frame_id": 158,
+      "role": "right_onset_next",
+      "source_step": 4967,
+      "source_time_s": 9.933999999999987,
+      "regular_sample": true,
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "near_m": 0.0193610992282629,
+        "far_m": 96.80549621582031,
+        "depth_unit": "m",
+        "pixel_convention": "integer coordinates at pixel centers, x right and y down",
+        "method": "actual MuJoCo GL perspective frustum",
+        "nominal_camera_intrinsics": {
+          "fx": 395.7682800292969,
+          "fy": 395.6027526855469,
+          "cx": 324.9961242675781,
+          "cy": 250.833984375,
+          "width": 653,
+          "height": 489
+        },
+        "nominal_minus_rendered_px": {
+          "fx": -6.370590597271075e-06,
+          "fy": -1.7104429502978746e-05,
+          "cx": 1.247627216116598e-05,
+          "cy": 1.7136421206487285e-06
+        }
+      },
+      "archive_detection_status": "not_scheduled",
+      "allow_as_contact_candidate": true,
+      "inputs": {
+        "rgb_path": {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/datasets/SIM_E02_B/raw_rgb/view_contact_01/000158.png",
+          "sha256": "b54ab85e374e7d258b70fdf9488dadcfe271691579cac229d32050a06879f633"
+        },
+        "depth_path": {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/datasets/SIM_E02_B/raw_depth/view_contact_01/000158.npy",
+          "sha256": "91ea504b38bc8915e73b94d78a736cf58c0cad98cfd615704afe9b5380e784ef"
+        },
+        "depth_support_mask": {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/datasets/SIM_E02_B/depth_support/view_contact_01/support.npy",
+          "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+        }
+      },
+      "original_prediction_mask": null
+    },
+    {
+      "frame_id": 159,
+      "role": "right_contact_archived_miss_control",
+      "source_step": 5000,
+      "source_time_s": 10.000000000000009,
+      "regular_sample": true,
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "near_m": 0.0193610992282629,
+        "far_m": 96.80549621582031,
+        "depth_unit": "m",
+        "pixel_convention": "integer coordinates at pixel centers, x right and y down",
+        "method": "actual MuJoCo GL perspective frustum",
+        "nominal_camera_intrinsics": {
+          "fx": 395.7682800292969,
+          "fy": 395.6027526855469,
+          "cx": 324.9961242675781,
+          "cy": 250.833984375,
+          "width": 653,
+          "height": 489
+        },
+        "nominal_minus_rendered_px": {
+          "fx": -6.370590597271075e-06,
+          "fy": -1.7104429502978746e-05,
+          "cx": 1.247627216116598e-05,
+          "cy": 1.7136421206487285e-06
+        }
+      },
+      "archive_detection_status": "no_detection",
+      "allow_as_contact_candidate": false,
+      "inputs": {
+        "rgb_path": {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/datasets/SIM_E02_B/raw_rgb/view_contact_01/000159.png",
+          "sha256": "8bec27aa4c7e0d35acb2ea7c1faa9077eed64c6363355ec4e9e6c2083633c3f3"
+        },
+        "depth_path": {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/datasets/SIM_E02_B/raw_depth/view_contact_01/000159.npy",
+          "sha256": "207585f517c7fca0e5a6b4467e310dd3a20403f217691eb7a9fdd2e3babe3745"
+        },
+        "depth_support_mask": {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/datasets/SIM_E02_B/depth_support/view_contact_01/support.npy",
+          "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+        }
+      },
+      "original_prediction_mask": null
+    },
+    {
+      "frame_id": 160,
+      "role": "right_contact_neighbor",
+      "source_step": 5034,
+      "source_time_s": 10.068000000000032,
+      "regular_sample": true,
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "near_m": 0.0193610992282629,
+        "far_m": 96.80549621582031,
+        "depth_unit": "m",
+        "pixel_convention": "integer coordinates at pixel centers, x right and y down",
+        "method": "actual MuJoCo GL perspective frustum",
+        "nominal_camera_intrinsics": {
+          "fx": 395.7682800292969,
+          "fy": 395.6027526855469,
+          "cx": 324.9961242675781,
+          "cy": 250.833984375,
+          "width": 653,
+          "height": 489
+        },
+        "nominal_minus_rendered_px": {
+          "fx": -6.370590597271075e-06,
+          "fy": -1.7104429502978746e-05,
+          "cx": 1.247627216116598e-05,
+          "cy": 1.7136421206487285e-06
+        }
+      },
+      "archive_detection_status": "not_scheduled",
+      "allow_as_contact_candidate": true,
+      "inputs": {
+        "rgb_path": {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/datasets/SIM_E02_B/raw_rgb/view_contact_01/000160.png",
+          "sha256": "c689f8f9efbd840f64d343e007252992a957f5a2b725f1f32afb616da183b4fd"
+        },
+        "depth_path": {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/datasets/SIM_E02_B/raw_depth/view_contact_01/000160.npy",
+          "sha256": "df2e4c3ffe6a9fe45ec0b69803e3a6e4283f92d6d0d2292506e62bbbddfc85a7"
+        },
+        "depth_support_mask": {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/datasets/SIM_E02_B/depth_support/view_contact_01/support.npy",
+          "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+        }
+      },
+      "original_prediction_mask": null
+    },
+    {
+      "frame_id": 167,
+      "role": "bilateral_onset_previous_unscheduled",
+      "source_step": 5267,
+      "source_time_s": 10.534000000000187,
+      "regular_sample": true,
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "near_m": 0.0193610992282629,
+        "far_m": 96.80549621582031,
+        "depth_unit": "m",
+        "pixel_convention": "integer coordinates at pixel centers, x right and y down",
+        "method": "actual MuJoCo GL perspective frustum",
+        "nominal_camera_intrinsics": {
+          "fx": 395.7682800292969,
+          "fy": 395.6027526855469,
+          "cx": 324.9961242675781,
+          "cy": 250.833984375,
+          "width": 653,
+          "height": 489
+        },
+        "nominal_minus_rendered_px": {
+          "fx": -6.370590597271075e-06,
+          "fy": -1.7104429502978746e-05,
+          "cx": 1.247627216116598e-05,
+          "cy": 1.7136421206487285e-06
+        }
+      },
+      "archive_detection_status": "not_scheduled",
+      "allow_as_contact_candidate": true,
+      "inputs": {
+        "rgb_path": {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/datasets/SIM_E02_B/raw_rgb/view_contact_01/000167.png",
+          "sha256": "589a2f097b77c5cdfa593f4cba79ec3f659e78b0808273c1e4df4ca2ae79b0e3"
+        },
+        "depth_path": {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/datasets/SIM_E02_B/raw_depth/view_contact_01/000167.npy",
+          "sha256": "1c6c4ee133097e9b221fa45ef404ce910797a02d50dfaf375fe18fa31a0428d4"
+        },
+        "depth_support_mask": {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/datasets/SIM_E02_B/depth_support/view_contact_01/support.npy",
+          "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+        }
+      },
+      "original_prediction_mask": null
+    },
+    {
+      "frame_id": 168,
+      "role": "pre_bilateral_right_contact_archived_miss_control",
+      "source_step": 5300,
+      "source_time_s": 10.60000000000021,
+      "regular_sample": true,
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "near_m": 0.0193610992282629,
+        "far_m": 96.80549621582031,
+        "depth_unit": "m",
+        "pixel_convention": "integer coordinates at pixel centers, x right and y down",
+        "method": "actual MuJoCo GL perspective frustum",
+        "nominal_camera_intrinsics": {
+          "fx": 395.7682800292969,
+          "fy": 395.6027526855469,
+          "cx": 324.9961242675781,
+          "cy": 250.833984375,
+          "width": 653,
+          "height": 489
+        },
+        "nominal_minus_rendered_px": {
+          "fx": -6.370590597271075e-06,
+          "fy": -1.7104429502978746e-05,
+          "cx": 1.247627216116598e-05,
+          "cy": 1.7136421206487285e-06
+        }
+      },
+      "archive_detection_status": "no_detection",
+      "allow_as_contact_candidate": false,
+      "inputs": {
+        "rgb_path": {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/datasets/SIM_E02_B/raw_rgb/view_contact_01/000168.png",
+          "sha256": "5a34dbaeba8ef529e9dc995000af76831685410d85d11aae38aa91fc4614fcf6"
+        },
+        "depth_path": {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/datasets/SIM_E02_B/raw_depth/view_contact_01/000168.npy",
+          "sha256": "b86a849236e9c1c2428944ed1ec11b52a98c7f0a974d24967cd5f899739f94d5"
+        },
+        "depth_support_mask": {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/datasets/SIM_E02_B/depth_support/view_contact_01/support.npy",
+          "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+        }
+      },
+      "original_prediction_mask": null
+    },
+    {
+      "frame_id": 169,
+      "role": "bilateral_onset",
+      "source_step": 5308,
+      "source_time_s": 10.616000000000215,
+      "regular_sample": false,
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "near_m": 0.0193610992282629,
+        "far_m": 96.80549621582031,
+        "depth_unit": "m",
+        "pixel_convention": "integer coordinates at pixel centers, x right and y down",
+        "method": "actual MuJoCo GL perspective frustum",
+        "nominal_camera_intrinsics": {
+          "fx": 395.7682800292969,
+          "fy": 395.6027526855469,
+          "cx": 324.9961242675781,
+          "cy": 250.833984375,
+          "width": 653,
+          "height": 489
+        },
+        "nominal_minus_rendered_px": {
+          "fx": -6.370590597271075e-06,
+          "fy": -1.7104429502978746e-05,
+          "cx": 1.247627216116598e-05,
+          "cy": 1.7136421206487285e-06
+        }
+      },
+      "archive_detection_status": "not_scheduled",
+      "allow_as_contact_candidate": true,
+      "inputs": {
+        "rgb_path": {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/datasets/SIM_E02_B/raw_rgb/view_contact_01/000169.png",
+          "sha256": "3baf92f6b5becbf2effd68215497621e02f579c1b28708981abd5c491474ad7c"
+        },
+        "depth_path": {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/datasets/SIM_E02_B/raw_depth/view_contact_01/000169.npy",
+          "sha256": "1cd9849b8409080ad20a5c5e20644e6ab966b7599234d6b61b4f4ad4fe15beb3"
+        },
+        "depth_support_mask": {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/datasets/SIM_E02_B/depth_support/view_contact_01/support.npy",
+          "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+        }
+      },
+      "original_prediction_mask": null
+    },
+    {
+      "frame_id": 170,
+      "role": "bilateral_onset_next",
+      "source_step": 5334,
+      "source_time_s": 10.668000000000232,
+      "regular_sample": true,
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "near_m": 0.0193610992282629,
+        "far_m": 96.80549621582031,
+        "depth_unit": "m",
+        "pixel_convention": "integer coordinates at pixel centers, x right and y down",
+        "method": "actual MuJoCo GL perspective frustum",
+        "nominal_camera_intrinsics": {
+          "fx": 395.7682800292969,
+          "fy": 395.6027526855469,
+          "cx": 324.9961242675781,
+          "cy": 250.833984375,
+          "width": 653,
+          "height": 489
+        },
+        "nominal_minus_rendered_px": {
+          "fx": -6.370590597271075e-06,
+          "fy": -1.7104429502978746e-05,
+          "cx": 1.247627216116598e-05,
+          "cy": 1.7136421206487285e-06
+        }
+      },
+      "archive_detection_status": "not_scheduled",
+      "allow_as_contact_candidate": true,
+      "inputs": {
+        "rgb_path": {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/datasets/SIM_E02_B/raw_rgb/view_contact_01/000170.png",
+          "sha256": "49a67d784d2e4c7d2fa5a477ad7109d9e45c37dc7d44d3934212554a01e3f433"
+        },
+        "depth_path": {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/datasets/SIM_E02_B/raw_depth/view_contact_01/000170.npy",
+          "sha256": "dcf251d02c86d6b2206eb3f314d9c35ba72250169f93a39b868448d2c2b74f69"
+        },
+        "depth_support_mask": {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/datasets/SIM_E02_B/depth_support/view_contact_01/support.npy",
+          "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+        }
+      },
+      "original_prediction_mask": null
+    },
+    {
+      "frame_id": 171,
+      "role": "bilateral_onset_next_regular",
+      "source_step": 5367,
+      "source_time_s": 10.734000000000254,
+      "regular_sample": true,
+      "camera_intrinsics": {
+        "fx": 395.7682863998875,
+        "fy": 395.6027697899764,
+        "cx": 324.99611179130596,
+        "cy": 250.83398266135788,
+        "width": 653,
+        "height": 489,
+        "near_m": 0.0193610992282629,
+        "far_m": 96.80549621582031,
+        "depth_unit": "m",
+        "pixel_convention": "integer coordinates at pixel centers, x right and y down",
+        "method": "actual MuJoCo GL perspective frustum",
+        "nominal_camera_intrinsics": {
+          "fx": 395.7682800292969,
+          "fy": 395.6027526855469,
+          "cx": 324.9961242675781,
+          "cy": 250.833984375,
+          "width": 653,
+          "height": 489
+        },
+        "nominal_minus_rendered_px": {
+          "fx": -6.370590597271075e-06,
+          "fy": -1.7104429502978746e-05,
+          "cx": 1.247627216116598e-05,
+          "cy": 1.7136421206487285e-06
+        }
+      },
+      "archive_detection_status": "not_scheduled",
+      "allow_as_contact_candidate": true,
+      "inputs": {
+        "rgb_path": {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/datasets/SIM_E02_B/raw_rgb/view_contact_01/000171.png",
+          "sha256": "8b783f72154a0ab75f8fb7ed36cd8a688fa68931b703476068d0e8f98b78965c"
+        },
+        "depth_path": {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/datasets/SIM_E02_B/raw_depth/view_contact_01/000171.npy",
+          "sha256": "208a408da058c23cc10e95ff9a2b0f90424029136652cfcab566038f4b61cac2"
+        },
+        "depth_support_mask": {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/datasets/SIM_E02_B/depth_support/view_contact_01/support.npy",
+          "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+        }
+      },
+      "original_prediction_mask": null
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "scope": "real algebra with exactly shared coefficients and known ideal constrained acceleration; thin direction-dependent terminal A_R/32. Roundoff in coefficient generation, force update, integrator and solver is a distinct residual.",
+  "A_inside_parent": true,
+  "directed_pivot_of_0p9999_A_minus_D": 958.5066044403986,
+  "M_lower": 3.095810825470834e-05,
+  "K_lower": 0.014228562286007216,
+  "regularizer_R_lower": 10.807036109980126,
+  "speed_error_gain": 0.02601311550804663,
+  "solver_accel_to_schur_norm_gain": 24370.43601672371,
+  "hypothesis_real_cost_upper": 1.847e-06,
+  "hypothesis_cap_lower": 7.31048583984375e-06,
+  "remaining_norm_budget_lower": 0.0013447472311174753,
+  "if_all_budget_used_for_solver_acceleration_l2_error_cap": 5.517944899281533e-08,
+  "if_all_budget_used_for_exact_shared_coefficient_solver_KKT_residual_l2_cap": 1.7082513553547346e-12,
+  "global_native_error_proved": false,
+  "real_to_native_costs_must_combine_in_norm_not_sum_of_quadratic_costs": true,
+  "identity": {
+    "shapes.npz": "f31a50f45352eef2970a1bad3afa0f31fee349acd279c8632fd7637554ff9497",
+    "whole_mass_certificate.json": "b095a4f1edca3b2d3116130b5337a914c015e48c7118d5f2bd694da495af1b9d",
+    "equality_submap_certificate.json": "623c631115b875ee6841d513cc91f2e8f39cfcad2845c9a706fdd58db8972ca4"
+  }
+}

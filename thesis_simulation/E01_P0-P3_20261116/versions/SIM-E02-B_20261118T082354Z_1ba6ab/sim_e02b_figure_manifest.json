@@ -1,0 +1,2411 @@
+{
+  "schema_version": 1,
+  "scope": "simulation-derived records",
+  "figure_count": 10,
+  "Exact_SHA256_rebuilds": 20,
+  "entries": [
+    {
+      "figure_id": "SIM-E02-B-F01",
+      "title": "接触顺序工况对比",
+      "caption": "上排是外部示意相机，下排是预测器使用的固定腕部相机。显示首次双侧接触附近的真实推进状态。",
+      "trials": [
+        "left_01",
+        "loss_left_01",
+        "loss_right_01",
+        "near_01"
+      ],
+      "outputs": [
+        {
+          "path": "figures/SIM_E02_B/thesis_png/figure_01.png",
+          "sha256": "58adefcb2809a140b8a0078408b3f418e67d94555d9290eeb367240e7ceae443"
+        },
+        {
+          "path": "figures/SIM_E02_B/thesis_pdf/figure_01.pdf",
+          "sha256": "17aa959616f345b6f28a89aed5bc83e71f176ca74cab96733ddb7df2b6e3b8fe"
+        }
+      ],
+      "sources": [
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/models/SIM_E01/carton_nominal/physics_config.json",
+          "sha256": "0d8d3768da66ec639590944e7bb7deb0d145dab432273ab91fb1722bf01dea53",
+          "roles": [
+            "冻结机器人与碰撞保护配置"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-A_20261118T074737Z_40d724/configs/abstract_tactile_v1.json",
+          "sha256": "547f797cff095a0511cddf88dc7654a724e68b45e8d4275f06cfec07cbc8db01",
+          "roles": [
+            "沿用的触觉模型及故障参数"
+          ]
+        },
+        {
+          "path": "configs/p1_final.json",
+          "sha256": "0920f7c33bae73f802e875a1ab2117a98969368ba6a490e2739c262e6479cf07",
+          "roles": [
+            "冻结条件与研发参数"
+          ]
+        },
+        {
+          "path": "configs/p1_final_vision.json",
+          "sha256": "e99f98f1911c9c1436398086e52689ca6715ea95cfd7810bc13f6f8665da4cf7",
+          "roles": [
+            "冻结条件与研发参数"
+          ]
+        },
+        {
+          "path": "configs/p1_pilot.json",
+          "sha256": "67552f400eb812c5f2a475a881fa1e1ec3bdbb14eaa3f330a81d1f9fa6f493be",
+          "roles": [
+            "冻结条件与研发参数"
+          ]
+        },
+        {
+          "path": "configs/p1_refine.json",
+          "sha256": "1a3e8e40da3fff2c498ba3ed35700e4cfeb6e2c86d135655e9f8644469bad6c6",
+          "roles": [
+            "冻结条件与研发参数"
+          ]
+        },
+        {
+          "path": "configs/p2_formal_appearance.json",
+          "sha256": "f4fa2a016dcb2d9b3bbc4aef6ba2816c52b4facb3f615999690fdfe457076a0c",
+          "roles": [
+            "冻结条件与研发参数"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/annotations/left_01/frames.jsonl",
+          "sha256": "30b521fbded80ca338c58972548ea193aa54c4a516f331f56ab82bd9253d55b6",
+          "roles": [
+            "真值采样帧索引"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/annotations/left_01/global_rgb/000086.png",
+          "sha256": "2914791a0f14a35e07fb1cf4f485d972ed0357a3ea08801f27cc2b3e70af6380",
+          "roles": [
+            "物理状态重放全局图"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/annotations/loss_left_01/frames.jsonl",
+          "sha256": "6f2bf7978ed3d359dad7b36e756a12a85eb68737299895cf44d145032971585d",
+          "roles": [
+            "真值采样帧索引"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/annotations/loss_left_01/global_rgb/000076.png",
+          "sha256": "44d3c1ebac13b20779b896521dc116f13e62422db1cec93ba5a4bbcfe4d31c12",
+          "roles": [
+            "物理状态重放全局图"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/annotations/loss_right_01/frames.jsonl",
+          "sha256": "67a1f71552d540f8b71dda9b9fedc8425f49680d44da0b2eb7e93d201a1a824d",
+          "roles": [
+            "真值采样帧索引"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/annotations/loss_right_01/global_rgb/000068.png",
+          "sha256": "82a965e5a7baeb09aeeca504a4986010a80cb0b27280738bcca3d98255ac45b5",
+          "roles": [
+            "物理状态重放全局图"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/annotations/near_01/frames.jsonl",
+          "sha256": "975c29ab717d408b919373c6a33cc733c4aa48eba54a7462228aca67dab2774c",
+          "roles": [
+            "真值采样帧索引"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/annotations/near_01/global_rgb/000066.png",
+          "sha256": "70a229ed78e8d44827431ba2c937a761dbfb5f68adea253ea9c9b1e4f118442e",
+          "roles": [
+            "物理状态重放全局图"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/left_01/steps.jsonl",
+          "sha256": "7d568356e75630b1022eeee8829c8518c2a955be1f518b84d066bd1501c18d13",
+          "roles": [
+            "该图溯源的原始密集物理推进"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/left_01/trial_config.json",
+          "sha256": "2a6fec20a83fd066cafa25e718a5daecf65e315467cb7daced5b6e84f684cbef",
+          "roles": [
+            "该图试次的初始条件与模型"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/loss_left_01/steps.jsonl",
+          "sha256": "5ba904145aee312a9a52e3b31c740b24cddde919577f4b92ce2ad000ebd041d0",
+          "roles": [
+            "该图溯源的原始密集物理推进"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/loss_left_01/trial_config.json",
+          "sha256": "11fe3e1883832c3fd06cf0fb010e570d3fe47543c55bd1a7a27837d42ffa4da8",
+          "roles": [
+            "该图试次的初始条件与模型"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/loss_right_01/steps.jsonl",
+          "sha256": "342925cadd564ef6a73472aa19f64018917893a6678ce6efffbf5a3021062b25",
+          "roles": [
+            "该图溯源的原始密集物理推进"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/loss_right_01/trial_config.json",
+          "sha256": "521f5b131e6e8d01f0785d842f919f4a1bd9d0b852ff70e47932bb66a5a9641f",
+          "roles": [
+            "该图试次的初始条件与模型"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/near_01/steps.jsonl",
+          "sha256": "1070ac44cdf3e3abb6cf7b6a546ea99bbc851d3b2740b4e1c2afdc81386d4ef6",
+          "roles": [
+            "该图溯源的原始密集物理推进"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/near_01/trial_config.json",
+          "sha256": "41b906ee18d1f3242b0fd3fdb4ddacedbd12c5128e5f874368c0298194a60ec0",
+          "roles": [
+            "该图试次的初始条件与模型"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/raw_rgb/left_01/000086.png",
+          "sha256": "06bc4f2a3da82030e7a335e96a3a584221ca6deadbff8545993d5568fe034b0b",
+          "roles": [
+            "固定腕部相机 RGB"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/raw_rgb/loss_left_01/000076.png",
+          "sha256": "62c54ca337bfeda6c3c967fe59f75cd4fd665621a1cdd7c7dcf2ef860a552e2c",
+          "roles": [
+            "固定腕部相机 RGB"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/raw_rgb/loss_right_01/000068.png",
+          "sha256": "9d101a45cd4ece126d61cb51bdabe7c54ee46783edd4e08be35436a0245c0cfb",
+          "roles": [
+            "固定腕部相机 RGB"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/raw_rgb/near_01/000066.png",
+          "sha256": "341ebe06d7f96c70f702ed5042d612105d11b2b73d2b4966d784c2733a6cf025",
+          "roles": [
+            "固定腕部相机 RGB"
+          ]
+        },
+        {
+          "path": "results/SIM_E02_B/p1_final_coverage.json",
+          "sha256": "cc81b4950d9dc172823b77da73b15c94ba33334febb125034be3189459787d1a",
+          "roles": [
+            "正式物理条件与事件"
+          ]
+        },
+        {
+          "path": "results/SIM_E02_B/p1_final_vision_coverage.json",
+          "sha256": "ba62927891f044ea646ec9f629e4b79b56b661761b31bc4db05db9652fb6d8f4",
+          "roles": [
+            "正式物理条件与事件"
+          ]
+        },
+        {
+          "path": "scripts/figures_b.py",
+          "sha256": "9ec0ccb72623e48f0dee7a3437f4d7043a7ad41f8e6939ca12d8d81b95f2a786",
+          "roles": [
+            "图表生成脚本"
+          ]
+        },
+        {
+          "path": "scripts/multimodal_b.py",
+          "sha256": "7e50a7de6091bb80c6f147106f9fa13d7db28e2b8d6d7b68ce80343c55845a4d",
+          "roles": [
+            "隔离试次／观测处理"
+          ]
+        },
+        {
+          "path": "scripts/render_scene_b.py",
+          "sha256": "4ddd520cb54c097c882c2cacd463cafde7e2213b6068a9e098e28550172566f3",
+          "roles": [
+            "隔离试次／观测处理"
+          ]
+        },
+        {
+          "path": "scripts/run_physics_b.py",
+          "sha256": "50a16d55e505a72f98a84a32c7188955cd819f1dcd14696bfb07d2a368b4e2ea",
+          "roles": [
+            "隔离试次／观测处理"
+          ]
+        },
+        {
+          "path": "scripts/vision_e02b.py",
+          "sha256": "ad39196816d07fa993f534de654f753f3a41abdc5711cdf23d047bdde3dc6edb",
+          "roles": [
+            "隔离试次／观测处理"
+          ]
+        }
+      ]
+    },
+    {
+      "figure_id": "SIM-E02-B-F02",
+      "title": "左右接触事件时间线",
+      "caption": "虚线是冻结接触判据在保存的动力学记录上的触发时刻。",
+      "trials": [
+        "left_01",
+        "left_02",
+        "loss_left_01",
+        "loss_right_01",
+        "near_01",
+        "right_01",
+        "right_02",
+        "view_contact_01"
+      ],
+      "outputs": [
+        {
+          "path": "figures/SIM_E02_B/thesis_png/figure_02.png",
+          "sha256": "58c53918a69b7d0ba1aa35b700a79ab54286179e9148f6d2a8cb2775f735d0df"
+        },
+        {
+          "path": "figures/SIM_E02_B/thesis_pdf/figure_02.pdf",
+          "sha256": "45ae3f4466b8c7c591272af63d0226610edc97f21da1ead5e575ca9a8550181a"
+        }
+      ],
+      "sources": [
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/models/SIM_E01/carton_nominal/physics_config.json",
+          "sha256": "0d8d3768da66ec639590944e7bb7deb0d145dab432273ab91fb1722bf01dea53",
+          "roles": [
+            "冻结机器人与碰撞保护配置"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-A_20261118T074737Z_40d724/configs/abstract_tactile_v1.json",
+          "sha256": "547f797cff095a0511cddf88dc7654a724e68b45e8d4275f06cfec07cbc8db01",
+          "roles": [
+            "沿用的触觉模型及故障参数"
+          ]
+        },
+        {
+          "path": "configs/p1_final.json",
+          "sha256": "0920f7c33bae73f802e875a1ab2117a98969368ba6a490e2739c262e6479cf07",
+          "roles": [
+            "冻结条件与研发参数"
+          ]
+        },
+        {
+          "path": "configs/p1_final_vision.json",
+          "sha256": "e99f98f1911c9c1436398086e52689ca6715ea95cfd7810bc13f6f8665da4cf7",
+          "roles": [
+            "冻结条件与研发参数"
+          ]
+        },
+        {
+          "path": "configs/p1_pilot.json",
+          "sha256": "67552f400eb812c5f2a475a881fa1e1ec3bdbb14eaa3f330a81d1f9fa6f493be",
+          "roles": [
+            "冻结条件与研发参数"
+          ]
+        },
+        {
+          "path": "configs/p1_refine.json",
+          "sha256": "1a3e8e40da3fff2c498ba3ed35700e4cfeb6e2c86d135655e9f8644469bad6c6",
+          "roles": [
+            "冻结条件与研发参数"
+          ]
+        },
+        {
+          "path": "configs/p2_formal_appearance.json",
+          "sha256": "f4fa2a016dcb2d9b3bbc4aef6ba2816c52b4facb3f615999690fdfe457076a0c",
+          "roles": [
+            "冻结条件与研发参数"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/left_01/steps.jsonl",
+          "sha256": "7d568356e75630b1022eeee8829c8518c2a955be1f518b84d066bd1501c18d13",
+          "roles": [
+            "MuJoCo 实际推进",
+            "该图溯源的原始密集物理推进"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/left_01/trial_config.json",
+          "sha256": "2a6fec20a83fd066cafa25e718a5daecf65e315467cb7daced5b6e84f684cbef",
+          "roles": [
+            "该图试次的初始条件与模型"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/left_02/steps.jsonl",
+          "sha256": "53c60660c2c67dbf5c71be0190a49014cb319a4cf32bb0a911150715c6d3f5ba",
+          "roles": [
+            "MuJoCo 实际推进",
+            "该图溯源的原始密集物理推进"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/left_02/trial_config.json",
+          "sha256": "51241d3210bb20d02ec2026ed7f62fcb260475313e95e4922b15ea7e49503d35",
+          "roles": [
+            "该图试次的初始条件与模型"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/loss_left_01/steps.jsonl",
+          "sha256": "5ba904145aee312a9a52e3b31c740b24cddde919577f4b92ce2ad000ebd041d0",
+          "roles": [
+            "MuJoCo 实际推进",
+            "该图溯源的原始密集物理推进"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/loss_left_01/trial_config.json",
+          "sha256": "11fe3e1883832c3fd06cf0fb010e570d3fe47543c55bd1a7a27837d42ffa4da8",
+          "roles": [
+            "该图试次的初始条件与模型"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/loss_right_01/steps.jsonl",
+          "sha256": "342925cadd564ef6a73472aa19f64018917893a6678ce6efffbf5a3021062b25",
+          "roles": [
+            "MuJoCo 实际推进",
+            "该图溯源的原始密集物理推进"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/loss_right_01/trial_config.json",
+          "sha256": "521f5b131e6e8d01f0785d842f919f4a1bd9d0b852ff70e47932bb66a5a9641f",
+          "roles": [
+            "该图试次的初始条件与模型"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/near_01/steps.jsonl",
+          "sha256": "1070ac44cdf3e3abb6cf7b6a546ea99bbc851d3b2740b4e1c2afdc81386d4ef6",
+          "roles": [
+            "MuJoCo 实际推进",
+            "该图溯源的原始密集物理推进"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/near_01/trial_config.json",
+          "sha256": "41b906ee18d1f3242b0fd3fdb4ddacedbd12c5128e5f874368c0298194a60ec0",
+          "roles": [
+            "该图试次的初始条件与模型"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/right_01/steps.jsonl",
+          "sha256": "28e6727c2189838de6640fc2c27be165cec334cef910282d0e11ffdcaed570ae",
+          "roles": [
+            "MuJoCo 实际推进",
+            "该图溯源的原始密集物理推进"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/right_01/trial_config.json",
+          "sha256": "ab81d5a7ad3c2cc50c9a16f3613d7a1fb93c6b5582daee391a6a7fe729a76891",
+          "roles": [
+            "该图试次的初始条件与模型"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/right_02/steps.jsonl",
+          "sha256": "2f337c929e1a8ed2d4357cf41ee6d150b8080e2896f233dccd97aa1323d75685",
+          "roles": [
+            "MuJoCo 实际推进",
+            "该图溯源的原始密集物理推进"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/right_02/trial_config.json",
+          "sha256": "bbb564681abe9a6aa0287e0f63a796a00f3d5548b58a7b987622e43720ae2aa3",
+          "roles": [
+            "该图试次的初始条件与模型"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/view_contact_01/steps.jsonl",
+          "sha256": "341c554b210c059f37826ca527deed90a137f0896b20d6f7fbad0285be2a6b62",
+          "roles": [
+            "MuJoCo 实际推进",
+            "该图溯源的原始密集物理推进"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/view_contact_01/trial_config.json",
+          "sha256": "5d38d4fd50f85c58395b3dcd704bb0aab5a9bb2092ff2e6899bcce897575b2c8",
+          "roles": [
+            "该图试次的初始条件与模型"
+          ]
+        },
+        {
+          "path": "results/SIM_E02_B/p1_final_coverage.json",
+          "sha256": "cc81b4950d9dc172823b77da73b15c94ba33334febb125034be3189459787d1a",
+          "roles": [
+            "正式事件时间"
+          ]
+        },
+        {
+          "path": "results/SIM_E02_B/p1_final_vision_coverage.json",
+          "sha256": "ba62927891f044ea646ec9f629e4b79b56b661761b31bc4db05db9652fb6d8f4",
+          "roles": [
+            "正式事件时间"
+          ]
+        },
+        {
+          "path": "scripts/figures_b.py",
+          "sha256": "9ec0ccb72623e48f0dee7a3437f4d7043a7ad41f8e6939ca12d8d81b95f2a786",
+          "roles": [
+            "图表生成脚本"
+          ]
+        },
+        {
+          "path": "scripts/multimodal_b.py",
+          "sha256": "7e50a7de6091bb80c6f147106f9fa13d7db28e2b8d6d7b68ce80343c55845a4d",
+          "roles": [
+            "隔离试次／观测处理"
+          ]
+        },
+        {
+          "path": "scripts/render_scene_b.py",
+          "sha256": "4ddd520cb54c097c882c2cacd463cafde7e2213b6068a9e098e28550172566f3",
+          "roles": [
+            "隔离试次／观测处理"
+          ]
+        },
+        {
+          "path": "scripts/run_physics_b.py",
+          "sha256": "50a16d55e505a72f98a84a32c7188955cd819f1dcd14696bfb07d2a368b4e2ea",
+          "roles": [
+            "隔离试次／观测处理"
+          ]
+        },
+        {
+          "path": "scripts/vision_e02b.py",
+          "sha256": "ad39196816d07fa993f534de654f753f3a41abdc5711cdf23d047bdde3dc6edb",
+          "roles": [
+            "隔离试次／观测处理"
+          ]
+        }
+      ]
+    },
+    {
+      "figure_id": "SIM-E02-B-F03",
+      "title": "左右抽象触觉响应",
+      "caption": "100 Hz 仿真采样，每侧一个抽象响应。参考尺度 0.30 N，观测值无量纲。",
+      "trials": [
+        "left_01",
+        "left_02",
+        "loss_left_01",
+        "loss_right_01",
+        "near_01",
+        "right_01",
+        "right_02",
+        "view_contact_01"
+      ],
+      "outputs": [
+        {
+          "path": "figures/SIM_E02_B/thesis_png/figure_03.png",
+          "sha256": "f3eba218db9f272f169541af3e7624fc571788559c29c3ee5b2a17d7892f527b"
+        },
+        {
+          "path": "figures/SIM_E02_B/thesis_pdf/figure_03.pdf",
+          "sha256": "3f72ac2d7600e3c018270f14a54535a81671d80df54103d4fb6f4e1eb07e3726"
+        }
+      ],
+      "sources": [
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/models/SIM_E01/carton_nominal/physics_config.json",
+          "sha256": "0d8d3768da66ec639590944e7bb7deb0d145dab432273ab91fb1722bf01dea53",
+          "roles": [
+            "冻结机器人与碰撞保护配置"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-A_20261118T074737Z_40d724/configs/abstract_tactile_v1.json",
+          "sha256": "547f797cff095a0511cddf88dc7654a724e68b45e8d4275f06cfec07cbc8db01",
+          "roles": [
+            "沿用的触觉模型及故障参数"
+          ]
+        },
+        {
+          "path": "configs/p1_final.json",
+          "sha256": "0920f7c33bae73f802e875a1ab2117a98969368ba6a490e2739c262e6479cf07",
+          "roles": [
+            "冻结条件与研发参数"
+          ]
+        },
+        {
+          "path": "configs/p1_final_vision.json",
+          "sha256": "e99f98f1911c9c1436398086e52689ca6715ea95cfd7810bc13f6f8665da4cf7",
+          "roles": [
+            "冻结条件与研发参数"
+          ]
+        },
+        {
+          "path": "configs/p1_pilot.json",
+          "sha256": "67552f400eb812c5f2a475a881fa1e1ec3bdbb14eaa3f330a81d1f9fa6f493be",
+          "roles": [
+            "冻结条件与研发参数"
+          ]
+        },
+        {
+          "path": "configs/p1_refine.json",
+          "sha256": "1a3e8e40da3fff2c498ba3ed35700e4cfeb6e2c86d135655e9f8644469bad6c6",
+          "roles": [
+            "冻结条件与研发参数"
+          ]
+        },
+        {
+          "path": "configs/p2_formal_appearance.json",
+          "sha256": "f4fa2a016dcb2d9b3bbc4aef6ba2816c52b4facb3f615999690fdfe457076a0c",
+          "roles": [
+            "冻结条件与研发参数"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/left_01/steps.jsonl",
+          "sha256": "7d568356e75630b1022eeee8829c8518c2a955be1f518b84d066bd1501c18d13",
+          "roles": [
+            "该图溯源的原始密集物理推进"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/left_01/trial_config.json",
+          "sha256": "2a6fec20a83fd066cafa25e718a5daecf65e315467cb7daced5b6e84f684cbef",
+          "roles": [
+            "该图试次的初始条件与模型"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/left_02/steps.jsonl",
+          "sha256": "53c60660c2c67dbf5c71be0190a49014cb319a4cf32bb0a911150715c6d3f5ba",
+          "roles": [
+            "该图溯源的原始密集物理推进"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/left_02/trial_config.json",
+          "sha256": "51241d3210bb20d02ec2026ed7f62fcb260475313e95e4922b15ea7e49503d35",
+          "roles": [
+            "该图试次的初始条件与模型"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/loss_left_01/steps.jsonl",
+          "sha256": "5ba904145aee312a9a52e3b31c740b24cddde919577f4b92ce2ad000ebd041d0",
+          "roles": [
+            "该图溯源的原始密集物理推进"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/loss_left_01/trial_config.json",
+          "sha256": "11fe3e1883832c3fd06cf0fb010e570d3fe47543c55bd1a7a27837d42ffa4da8",
+          "roles": [
+            "该图试次的初始条件与模型"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/loss_right_01/steps.jsonl",
+          "sha256": "342925cadd564ef6a73472aa19f64018917893a6678ce6efffbf5a3021062b25",
+          "roles": [
+            "该图溯源的原始密集物理推进"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/loss_right_01/trial_config.json",
+          "sha256": "521f5b131e6e8d01f0785d842f919f4a1bd9d0b852ff70e47932bb66a5a9641f",
+          "roles": [
+            "该图试次的初始条件与模型"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/near_01/steps.jsonl",
+          "sha256": "1070ac44cdf3e3abb6cf7b6a546ea99bbc851d3b2740b4e1c2afdc81386d4ef6",
+          "roles": [
+            "该图溯源的原始密集物理推进"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/near_01/trial_config.json",
+          "sha256": "41b906ee18d1f3242b0fd3fdb4ddacedbd12c5128e5f874368c0298194a60ec0",
+          "roles": [
+            "该图试次的初始条件与模型"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/right_01/steps.jsonl",
+          "sha256": "28e6727c2189838de6640fc2c27be165cec334cef910282d0e11ffdcaed570ae",
+          "roles": [
+            "该图溯源的原始密集物理推进"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/right_01/trial_config.json",
+          "sha256": "ab81d5a7ad3c2cc50c9a16f3613d7a1fb93c6b5582daee391a6a7fe729a76891",
+          "roles": [
+            "该图试次的初始条件与模型"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/right_02/steps.jsonl",
+          "sha256": "2f337c929e1a8ed2d4357cf41ee6d150b8080e2896f233dccd97aa1323d75685",
+          "roles": [
+            "该图溯源的原始密集物理推进"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/right_02/trial_config.json",
+          "sha256": "bbb564681abe9a6aa0287e0f63a796a00f3d5548b58a7b987622e43720ae2aa3",
+          "roles": [
+            "该图试次的初始条件与模型"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/view_contact_01/steps.jsonl",
+          "sha256": "341c554b210c059f37826ca527deed90a137f0896b20d6f7fbad0285be2a6b62",
+          "roles": [
+            "该图溯源的原始密集物理推进"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/view_contact_01/trial_config.json",
+          "sha256": "5d38d4fd50f85c58395b3dcd704bb0aab5a9bb2092ff2e6899bcce897575b2c8",
+          "roles": [
+            "该图试次的初始条件与模型"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/sensor_observation/nominal/left_01/tactile_samples.jsonl",
+          "sha256": "005de2e6ff438dd7b1b232fa4b435fb2c09badf8179a778074b7afae196a053d",
+          "roles": [
+            "独立抽象触觉与因果对齐"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/sensor_observation/nominal/left_02/tactile_samples.jsonl",
+          "sha256": "4db78a099c68a64fb642644792464fe014b3e7a06c9208575765e51484c517da",
+          "roles": [
+            "独立抽象触觉与因果对齐"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/sensor_observation/nominal/loss_left_01/tactile_samples.jsonl",
+          "sha256": "66fc10f14ee0a21893c68857c07c7c951e40256063f5c2174e5ae1a3f3e9c95f",
+          "roles": [
+            "独立抽象触觉与因果对齐"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/sensor_observation/nominal/loss_right_01/tactile_samples.jsonl",
+          "sha256": "c61dc9bffeebfc75388c717730e4ec457f4a4b8a86b821ab09478129c34c2be7",
+          "roles": [
+            "独立抽象触觉与因果对齐"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/sensor_observation/nominal/near_01/tactile_samples.jsonl",
+          "sha256": "e21806ca8118fc3a23a9d09ca8409a9753cf879c28671bca2b643d4d251f88ba",
+          "roles": [
+            "独立抽象触觉与因果对齐"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/sensor_observation/nominal/right_01/tactile_samples.jsonl",
+          "sha256": "06c01f2f639d4e2af9cebbf298e4533af0bc3bdb2f6c1c50ad98090c736f0e4a",
+          "roles": [
+            "独立抽象触觉与因果对齐"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/sensor_observation/nominal/right_02/tactile_samples.jsonl",
+          "sha256": "b61c5e82a207a3e95d5677af41eb847b35e0bb1a5e2773725851b78aad2fe2fc",
+          "roles": [
+            "独立抽象触觉与因果对齐"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/sensor_observation/nominal/view_contact_01/tactile_samples.jsonl",
+          "sha256": "a12a640ba3fc092e3675dce03531cd767970f0935f78c63771821d67242b40f2",
+          "roles": [
+            "独立抽象触觉与因果对齐"
+          ]
+        },
+        {
+          "path": "scripts/figures_b.py",
+          "sha256": "9ec0ccb72623e48f0dee7a3437f4d7043a7ad41f8e6939ca12d8d81b95f2a786",
+          "roles": [
+            "图表生成脚本"
+          ]
+        },
+        {
+          "path": "scripts/multimodal_b.py",
+          "sha256": "7e50a7de6091bb80c6f147106f9fa13d7db28e2b8d6d7b68ce80343c55845a4d",
+          "roles": [
+            "隔离试次／观测处理"
+          ]
+        },
+        {
+          "path": "scripts/render_scene_b.py",
+          "sha256": "4ddd520cb54c097c882c2cacd463cafde7e2213b6068a9e098e28550172566f3",
+          "roles": [
+            "隔离试次／观测处理"
+          ]
+        },
+        {
+          "path": "scripts/run_physics_b.py",
+          "sha256": "50a16d55e505a72f98a84a32c7188955cd819f1dcd14696bfb07d2a368b4e2ea",
+          "roles": [
+            "隔离试次／观测处理"
+          ]
+        },
+        {
+          "path": "scripts/vision_e02b.py",
+          "sha256": "ad39196816d07fa993f534de654f753f3a41abdc5711cdf23d047bdde3dc6edb",
+          "roles": [
+            "隔离试次／观测处理"
+          ]
+        }
+      ]
+    },
+    {
+      "figure_id": "SIM-E02-B-F04",
+      "title": "受控释放与重新闭合",
+      "caption": "loss_left_01。右色线为双侧接触完全丢失，左色线为重新接触。物体位移为离线真值。",
+      "trials": [
+        "loss_left_01"
+      ],
+      "outputs": [
+        {
+          "path": "figures/SIM_E02_B/thesis_png/figure_04.png",
+          "sha256": "4d03382a78476ce93594a5e7791944a464523b535ee2f743e25a468931f36e89"
+        },
+        {
+          "path": "figures/SIM_E02_B/thesis_pdf/figure_04.pdf",
+          "sha256": "4846e43f0e8f018bfe446d03dd02b00dcf51faefa0b0ab4c5b8657334d1e0f15"
+        }
+      ],
+      "sources": [
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/models/SIM_E01/carton_nominal/physics_config.json",
+          "sha256": "0d8d3768da66ec639590944e7bb7deb0d145dab432273ab91fb1722bf01dea53",
+          "roles": [
+            "冻结机器人与碰撞保护配置"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-A_20261118T074737Z_40d724/configs/abstract_tactile_v1.json",
+          "sha256": "547f797cff095a0511cddf88dc7654a724e68b45e8d4275f06cfec07cbc8db01",
+          "roles": [
+            "沿用的触觉模型及故障参数"
+          ]
+        },
+        {
+          "path": "configs/p1_final.json",
+          "sha256": "0920f7c33bae73f802e875a1ab2117a98969368ba6a490e2739c262e6479cf07",
+          "roles": [
+            "冻结条件与研发参数"
+          ]
+        },
+        {
+          "path": "configs/p1_final_vision.json",
+          "sha256": "e99f98f1911c9c1436398086e52689ca6715ea95cfd7810bc13f6f8665da4cf7",
+          "roles": [
+            "冻结条件与研发参数"
+          ]
+        },
+        {
+          "path": "configs/p1_pilot.json",
+          "sha256": "67552f400eb812c5f2a475a881fa1e1ec3bdbb14eaa3f330a81d1f9fa6f493be",
+          "roles": [
+            "冻结条件与研发参数"
+          ]
+        },
+        {
+          "path": "configs/p1_refine.json",
+          "sha256": "1a3e8e40da3fff2c498ba3ed35700e4cfeb6e2c86d135655e9f8644469bad6c6",
+          "roles": [
+            "冻结条件与研发参数"
+          ]
+        },
+        {
+          "path": "configs/p2_formal_appearance.json",
+          "sha256": "f4fa2a016dcb2d9b3bbc4aef6ba2816c52b4facb3f615999690fdfe457076a0c",
+          "roles": [
+            "冻结条件与研发参数"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/loss_left_01/steps.jsonl",
+          "sha256": "5ba904145aee312a9a52e3b31c740b24cddde919577f4b92ce2ad000ebd041d0",
+          "roles": [
+            "MuJoCo 实际推进",
+            "该图溯源的原始密集物理推进"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/loss_left_01/trial_config.json",
+          "sha256": "11fe3e1883832c3fd06cf0fb010e570d3fe47543c55bd1a7a27837d42ffa4da8",
+          "roles": [
+            "该图试次的初始条件与模型"
+          ]
+        },
+        {
+          "path": "scripts/figures_b.py",
+          "sha256": "9ec0ccb72623e48f0dee7a3437f4d7043a7ad41f8e6939ca12d8d81b95f2a786",
+          "roles": [
+            "图表生成脚本"
+          ]
+        },
+        {
+          "path": "scripts/multimodal_b.py",
+          "sha256": "7e50a7de6091bb80c6f147106f9fa13d7db28e2b8d6d7b68ce80343c55845a4d",
+          "roles": [
+            "隔离试次／观测处理"
+          ]
+        },
+        {
+          "path": "scripts/render_scene_b.py",
+          "sha256": "4ddd520cb54c097c882c2cacd463cafde7e2213b6068a9e098e28550172566f3",
+          "roles": [
+            "隔离试次／观测处理"
+          ]
+        },
+        {
+          "path": "scripts/run_physics_b.py",
+          "sha256": "50a16d55e505a72f98a84a32c7188955cd819f1dcd14696bfb07d2a368b4e2ea",
+          "roles": [
+            "隔离试次／观测处理"
+          ]
+        },
+        {
+          "path": "scripts/vision_e02b.py",
+          "sha256": "ad39196816d07fa993f534de654f753f3a41abdc5711cdf23d047bdde3dc6edb",
+          "roles": [
+            "隔离试次／观测处理"
+          ]
+        }
+      ]
+    },
+    {
+      "figure_id": "SIM-E02-B-F05",
+      "title": "冻结模型静态和动态正负证据",
+      "caption": "静态 A 是历史基准。可用动态正样本须来自当前受约束物理推进和冻结预测器。",
+      "trials": [
+        "left_01",
+        "left_02",
+        "loss_left_01",
+        "loss_right_01",
+        "near_01",
+        "right_01",
+        "right_02",
+        "view_a_01",
+        "view_a_02",
+        "view_clip_01",
+        "view_contact_01"
+      ],
+      "outputs": [
+        {
+          "path": "figures/SIM_E02_B/thesis_png/figure_05.png",
+          "sha256": "d8b11e58d77f9af72eba23b98399cc57af14d9eec9d7b65232aa57f55be7a551"
+        },
+        {
+          "path": "figures/SIM_E02_B/thesis_pdf/figure_05.pdf",
+          "sha256": "8628858ee8109c91aefd3be2583c1b4bdf1895b702672e34a8816a8e196dfbb9"
+        }
+      ],
+      "sources": [
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/datasets/carton_sim_v3/B_static_A_texture/rgb.png",
+          "sha256": "9c5956fe24f6be2bcc6193c137a45e448944e0bf9c1f4f75b0f8a948101b0c1f",
+          "roles": [
+            "静态 A RGB 测试正对照"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/models/SIM_E01/carton_nominal/physics_config.json",
+          "sha256": "0d8d3768da66ec639590944e7bb7deb0d145dab432273ab91fb1722bf01dea53",
+          "roles": [
+            "冻结机器人与碰撞保护配置"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-A_20261118T074737Z_40d724/configs/abstract_tactile_v1.json",
+          "sha256": "547f797cff095a0511cddf88dc7654a724e68b45e8d4275f06cfec07cbc8db01",
+          "roles": [
+            "沿用的触觉模型及故障参数"
+          ]
+        },
+        {
+          "path": "configs/p1_final.json",
+          "sha256": "0920f7c33bae73f802e875a1ab2117a98969368ba6a490e2739c262e6479cf07",
+          "roles": [
+            "冻结条件与研发参数"
+          ]
+        },
+        {
+          "path": "configs/p1_final_vision.json",
+          "sha256": "e99f98f1911c9c1436398086e52689ca6715ea95cfd7810bc13f6f8665da4cf7",
+          "roles": [
+            "冻结条件与研发参数"
+          ]
+        },
+        {
+          "path": "configs/p1_pilot.json",
+          "sha256": "67552f400eb812c5f2a475a881fa1e1ec3bdbb14eaa3f330a81d1f9fa6f493be",
+          "roles": [
+            "冻结条件与研发参数"
+          ]
+        },
+        {
+          "path": "configs/p1_refine.json",
+          "sha256": "1a3e8e40da3fff2c498ba3ed35700e4cfeb6e2c86d135655e9f8644469bad6c6",
+          "roles": [
+            "冻结条件与研发参数"
+          ]
+        },
+        {
+          "path": "configs/p2_formal_appearance.json",
+          "sha256": "f4fa2a016dcb2d9b3bbc4aef6ba2816c52b4facb3f615999690fdfe457076a0c",
+          "roles": [
+            "冻结条件与研发参数"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/left_01/steps.jsonl",
+          "sha256": "7d568356e75630b1022eeee8829c8518c2a955be1f518b84d066bd1501c18d13",
+          "roles": [
+            "该图溯源的原始密集物理推进"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/left_01/trial_config.json",
+          "sha256": "2a6fec20a83fd066cafa25e718a5daecf65e315467cb7daced5b6e84f684cbef",
+          "roles": [
+            "该图试次的初始条件与模型"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/left_02/steps.jsonl",
+          "sha256": "53c60660c2c67dbf5c71be0190a49014cb319a4cf32bb0a911150715c6d3f5ba",
+          "roles": [
+            "该图溯源的原始密集物理推进"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/left_02/trial_config.json",
+          "sha256": "51241d3210bb20d02ec2026ed7f62fcb260475313e95e4922b15ea7e49503d35",
+          "roles": [
+            "该图试次的初始条件与模型"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/loss_left_01/steps.jsonl",
+          "sha256": "5ba904145aee312a9a52e3b31c740b24cddde919577f4b92ce2ad000ebd041d0",
+          "roles": [
+            "该图溯源的原始密集物理推进"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/loss_left_01/trial_config.json",
+          "sha256": "11fe3e1883832c3fd06cf0fb010e570d3fe47543c55bd1a7a27837d42ffa4da8",
+          "roles": [
+            "该图试次的初始条件与模型"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/loss_right_01/steps.jsonl",
+          "sha256": "342925cadd564ef6a73472aa19f64018917893a6678ce6efffbf5a3021062b25",
+          "roles": [
+            "该图溯源的原始密集物理推进"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/loss_right_01/trial_config.json",
+          "sha256": "521f5b131e6e8d01f0785d842f919f4a1bd9d0b852ff70e47932bb66a5a9641f",
+          "roles": [
+            "该图试次的初始条件与模型"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/near_01/steps.jsonl",
+          "sha256": "1070ac44cdf3e3abb6cf7b6a546ea99bbc851d3b2740b4e1c2afdc81386d4ef6",
+          "roles": [
+            "该图溯源的原始密集物理推进"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/near_01/trial_config.json",
+          "sha256": "41b906ee18d1f3242b0fd3fdb4ddacedbd12c5128e5f874368c0298194a60ec0",
+          "roles": [
+            "该图试次的初始条件与模型"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/right_01/steps.jsonl",
+          "sha256": "28e6727c2189838de6640fc2c27be165cec334cef910282d0e11ffdcaed570ae",
+          "roles": [
+            "该图溯源的原始密集物理推进"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/right_01/trial_config.json",
+          "sha256": "ab81d5a7ad3c2cc50c9a16f3613d7a1fb93c6b5582daee391a6a7fe729a76891",
+          "roles": [
+            "该图试次的初始条件与模型"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/right_02/steps.jsonl",
+          "sha256": "2f337c929e1a8ed2d4357cf41ee6d150b8080e2896f233dccd97aa1323d75685",
+          "roles": [
+            "该图溯源的原始密集物理推进"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/right_02/trial_config.json",
+          "sha256": "bbb564681abe9a6aa0287e0f63a796a00f3d5548b58a7b987622e43720ae2aa3",
+          "roles": [
+            "该图试次的初始条件与模型"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/view_a_01/steps.jsonl",
+          "sha256": "fa42697f478720ba914f3c30060ffa6fd58d4beaee630c1a9f6515e4ac6dca70",
+          "roles": [
+            "该图溯源的原始密集物理推进"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/view_a_01/trial_config.json",
+          "sha256": "56d15fccb526dff3ea0991361fc8bb0e1536263f0bc1678b1a63f6504c51fa74",
+          "roles": [
+            "该图试次的初始条件与模型"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/view_a_02/steps.jsonl",
+          "sha256": "8cf5683fc57fc5096205e8ed11056fd7792c0f8ea6bf9442fabf7df52bd0674c",
+          "roles": [
+            "该图溯源的原始密集物理推进"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/view_a_02/trial_config.json",
+          "sha256": "60ba951939248924fdc0f630570ab28f64ac7c32a0405c856a5f1ea0e31a3e21",
+          "roles": [
+            "该图试次的初始条件与模型"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/view_clip_01/steps.jsonl",
+          "sha256": "30ca6d8f8559931c18b7e22bfc6b097686310862cc91f3628d23c97076e18f12",
+          "roles": [
+            "该图溯源的原始密集物理推进"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/view_clip_01/trial_config.json",
+          "sha256": "a6cbff86decccd39ac477601535110aed59ab6e188baca1425f43ca509ecc96a",
+          "roles": [
+            "该图试次的初始条件与模型"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/view_contact_01/steps.jsonl",
+          "sha256": "341c554b210c059f37826ca527deed90a137f0896b20d6f7fbad0285be2a6b62",
+          "roles": [
+            "该图溯源的原始密集物理推进"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/view_contact_01/trial_config.json",
+          "sha256": "5d38d4fd50f85c58395b3dcd704bb0aab5a9bb2092ff2e6899bcce897575b2c8",
+          "roles": [
+            "该图试次的初始条件与模型"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/raw_rgb/left_01/000000.png",
+          "sha256": "b5b52750fdaf79c0adc69214912674541aade36ab649980885bb3a2e396fbce1",
+          "roles": [
+            "实际动态腕部 RGB"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/raw_rgb/view_a_01/000003.png",
+          "sha256": "6b340c7183480c0dc45902fd5b0fe984c13020671491c91250bcfe9e4b7cb0cf",
+          "roles": [
+            "实际动态腕部 RGB"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/yolo_predictions/view_a_01/masks/000003.npy",
+          "sha256": "f74ad2a2b8bd10e8c3693686f809700acbc9145c57592305913bc5be5e9933c9",
+          "roles": [
+            "冻结模型预测掩码"
+          ]
+        },
+        {
+          "path": "results/SIM_E02_B/vision/left_01_frames.jsonl",
+          "sha256": "665d3a4358b28e7e1057975364265a9337f2d191d00253b1dc2d1dee57725803",
+          "roles": [
+            "冻结 YOLO 调用、实际 RGB-D 与离线几何评估"
+          ]
+        },
+        {
+          "path": "results/SIM_E02_B/vision/left_02_frames.jsonl",
+          "sha256": "fc28c98855280d1b416fe3b6f87423ba7b639b4b67ecdd91ac6059fb93b78944",
+          "roles": [
+            "冻结 YOLO 调用、实际 RGB-D 与离线几何评估"
+          ]
+        },
+        {
+          "path": "results/SIM_E02_B/vision/loss_left_01_frames.jsonl",
+          "sha256": "d60d76ada457225079ff17fcbfcca595304ef7fca79030e9ddd54db61f0ef2d3",
+          "roles": [
+            "冻结 YOLO 调用、实际 RGB-D 与离线几何评估"
+          ]
+        },
+        {
+          "path": "results/SIM_E02_B/vision/loss_right_01_frames.jsonl",
+          "sha256": "1ce755ec0b7b90dcf60c1535aeb42904e1b78052b76b031d129b5f101bdfda74",
+          "roles": [
+            "冻结 YOLO 调用、实际 RGB-D 与离线几何评估"
+          ]
+        },
+        {
+          "path": "results/SIM_E02_B/vision/near_01_frames.jsonl",
+          "sha256": "ddb69ca1b949d064f0d74918cf65fe381f205ed18cb4008cefbd65543d3aa324",
+          "roles": [
+            "冻结 YOLO 调用、实际 RGB-D 与离线几何评估"
+          ]
+        },
+        {
+          "path": "results/SIM_E02_B/vision/right_01_frames.jsonl",
+          "sha256": "e5a132cea0fcb7ec5dddc2994e492f0cb4188a38876d86c944840a37fa5af3fa",
+          "roles": [
+            "冻结 YOLO 调用、实际 RGB-D 与离线几何评估"
+          ]
+        },
+        {
+          "path": "results/SIM_E02_B/vision/right_02_frames.jsonl",
+          "sha256": "db6fe53ae348b8d46e2f3f18e62717b76f011287df9c7bdd53f90fc6b50ee64f",
+          "roles": [
+            "冻结 YOLO 调用、实际 RGB-D 与离线几何评估"
+          ]
+        },
+        {
+          "path": "results/SIM_E02_B/vision/static_frozen_sentinel.json",
+          "sha256": "aa8ce5b11d9eedf850a2c4ec41882f0f893997e9e26c7f7a27e7fe8c7c9bcc9c",
+          "roles": [
+            "真实执行的 CARTON-01 静态基准推理"
+          ]
+        },
+        {
+          "path": "results/SIM_E02_B/vision/view_a_01_frames.jsonl",
+          "sha256": "f734b96fe92ff9f95af4ae75baee4ebdf5c1de32f4f558c849549b550d360d3a",
+          "roles": [
+            "冻结 YOLO 调用、实际 RGB-D 与离线几何评估"
+          ]
+        },
+        {
+          "path": "results/SIM_E02_B/vision/view_a_02_frames.jsonl",
+          "sha256": "189d424963edf4de64db7d1386aa0420290a4cfb07acfec3ae1372025951e985",
+          "roles": [
+            "冻结 YOLO 调用、实际 RGB-D 与离线几何评估"
+          ]
+        },
+        {
+          "path": "results/SIM_E02_B/vision/view_clip_01_frames.jsonl",
+          "sha256": "5ab9051d126ce543124b0511030a66c3cda587b44ff8d8b05fdaef28a32a46bc",
+          "roles": [
+            "冻结 YOLO 调用、实际 RGB-D 与离线几何评估"
+          ]
+        },
+        {
+          "path": "results/SIM_E02_B/vision/view_contact_01_frames.jsonl",
+          "sha256": "e7b1e7aebcd511422af70bd8014ee04c42b47a0bbf65a5e95fea1508b7f45b7f",
+          "roles": [
+            "冻结 YOLO 调用、实际 RGB-D 与离线几何评估"
+          ]
+        },
+        {
+          "path": "scripts/figures_b.py",
+          "sha256": "9ec0ccb72623e48f0dee7a3437f4d7043a7ad41f8e6939ca12d8d81b95f2a786",
+          "roles": [
+            "图表生成脚本"
+          ]
+        },
+        {
+          "path": "scripts/multimodal_b.py",
+          "sha256": "7e50a7de6091bb80c6f147106f9fa13d7db28e2b8d6d7b68ce80343c55845a4d",
+          "roles": [
+            "隔离试次／观测处理"
+          ]
+        },
+        {
+          "path": "scripts/render_scene_b.py",
+          "sha256": "4ddd520cb54c097c882c2cacd463cafde7e2213b6068a9e098e28550172566f3",
+          "roles": [
+            "隔离试次／观测处理"
+          ]
+        },
+        {
+          "path": "scripts/run_physics_b.py",
+          "sha256": "50a16d55e505a72f98a84a32c7188955cd819f1dcd14696bfb07d2a368b4e2ea",
+          "roles": [
+            "隔离试次／观测处理"
+          ]
+        },
+        {
+          "path": "scripts/vision_e02b.py",
+          "sha256": "ad39196816d07fa993f534de654f753f3a41abdc5711cdf23d047bdde3dc6edb",
+          "roles": [
+            "隔离试次／观测处理"
+          ]
+        }
+      ]
+    },
+    {
+      "figure_id": "SIM-E02-B-F06",
+      "title": "规则 RGB-D、视场和 YOLO 状态",
+      "caption": "未调度帧不绘制预测点，视场覆盖真值只用于离线评价。",
+      "trials": [
+        "left_01",
+        "left_02",
+        "loss_left_01",
+        "loss_right_01",
+        "near_01",
+        "right_01",
+        "right_02",
+        "view_a_01",
+        "view_a_02",
+        "view_clip_01",
+        "view_contact_01"
+      ],
+      "outputs": [
+        {
+          "path": "figures/SIM_E02_B/thesis_png/figure_06.png",
+          "sha256": "e205404a140b06410caa3bb9226f4a47b84f074d30534195770f92df1406a186"
+        },
+        {
+          "path": "figures/SIM_E02_B/thesis_pdf/figure_06.pdf",
+          "sha256": "974bbbfcb0f3fa521e8b4e04977618752acaf9ee97ae4ccd26dc560ba0d5eac5"
+        }
+      ],
+      "sources": [
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/models/SIM_E01/carton_nominal/physics_config.json",
+          "sha256": "0d8d3768da66ec639590944e7bb7deb0d145dab432273ab91fb1722bf01dea53",
+          "roles": [
+            "冻结机器人与碰撞保护配置"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-A_20261118T074737Z_40d724/configs/abstract_tactile_v1.json",
+          "sha256": "547f797cff095a0511cddf88dc7654a724e68b45e8d4275f06cfec07cbc8db01",
+          "roles": [
+            "沿用的触觉模型及故障参数"
+          ]
+        },
+        {
+          "path": "configs/p1_final.json",
+          "sha256": "0920f7c33bae73f802e875a1ab2117a98969368ba6a490e2739c262e6479cf07",
+          "roles": [
+            "冻结条件与研发参数"
+          ]
+        },
+        {
+          "path": "configs/p1_final_vision.json",
+          "sha256": "e99f98f1911c9c1436398086e52689ca6715ea95cfd7810bc13f6f8665da4cf7",
+          "roles": [
+            "冻结条件与研发参数"
+          ]
+        },
+        {
+          "path": "configs/p1_pilot.json",
+          "sha256": "67552f400eb812c5f2a475a881fa1e1ec3bdbb14eaa3f330a81d1f9fa6f493be",
+          "roles": [
+            "冻结条件与研发参数"
+          ]
+        },
+        {
+          "path": "configs/p1_refine.json",
+          "sha256": "1a3e8e40da3fff2c498ba3ed35700e4cfeb6e2c86d135655e9f8644469bad6c6",
+          "roles": [
+            "冻结条件与研发参数"
+          ]
+        },
+        {
+          "path": "configs/p2_formal_appearance.json",
+          "sha256": "f4fa2a016dcb2d9b3bbc4aef6ba2816c52b4facb3f615999690fdfe457076a0c",
+          "roles": [
+            "冻结条件与研发参数"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/left_01/steps.jsonl",
+          "sha256": "7d568356e75630b1022eeee8829c8518c2a955be1f518b84d066bd1501c18d13",
+          "roles": [
+            "该图溯源的原始密集物理推进"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/left_01/trial_config.json",
+          "sha256": "2a6fec20a83fd066cafa25e718a5daecf65e315467cb7daced5b6e84f684cbef",
+          "roles": [
+            "该图试次的初始条件与模型"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/left_02/steps.jsonl",
+          "sha256": "53c60660c2c67dbf5c71be0190a49014cb319a4cf32bb0a911150715c6d3f5ba",
+          "roles": [
+            "该图溯源的原始密集物理推进"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/left_02/trial_config.json",
+          "sha256": "51241d3210bb20d02ec2026ed7f62fcb260475313e95e4922b15ea7e49503d35",
+          "roles": [
+            "该图试次的初始条件与模型"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/loss_left_01/steps.jsonl",
+          "sha256": "5ba904145aee312a9a52e3b31c740b24cddde919577f4b92ce2ad000ebd041d0",
+          "roles": [
+            "该图溯源的原始密集物理推进"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/loss_left_01/trial_config.json",
+          "sha256": "11fe3e1883832c3fd06cf0fb010e570d3fe47543c55bd1a7a27837d42ffa4da8",
+          "roles": [
+            "该图试次的初始条件与模型"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/loss_right_01/steps.jsonl",
+          "sha256": "342925cadd564ef6a73472aa19f64018917893a6678ce6efffbf5a3021062b25",
+          "roles": [
+            "该图溯源的原始密集物理推进"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/loss_right_01/trial_config.json",
+          "sha256": "521f5b131e6e8d01f0785d842f919f4a1bd9d0b852ff70e47932bb66a5a9641f",
+          "roles": [
+            "该图试次的初始条件与模型"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/near_01/steps.jsonl",
+          "sha256": "1070ac44cdf3e3abb6cf7b6a546ea99bbc851d3b2740b4e1c2afdc81386d4ef6",
+          "roles": [
+            "该图溯源的原始密集物理推进"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/near_01/trial_config.json",
+          "sha256": "41b906ee18d1f3242b0fd3fdb4ddacedbd12c5128e5f874368c0298194a60ec0",
+          "roles": [
+            "该图试次的初始条件与模型"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/right_01/steps.jsonl",
+          "sha256": "28e6727c2189838de6640fc2c27be165cec334cef910282d0e11ffdcaed570ae",
+          "roles": [
+            "该图溯源的原始密集物理推进"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/right_01/trial_config.json",
+          "sha256": "ab81d5a7ad3c2cc50c9a16f3613d7a1fb93c6b5582daee391a6a7fe729a76891",
+          "roles": [
+            "该图试次的初始条件与模型"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/right_02/steps.jsonl",
+          "sha256": "2f337c929e1a8ed2d4357cf41ee6d150b8080e2896f233dccd97aa1323d75685",
+          "roles": [
+            "该图溯源的原始密集物理推进"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/right_02/trial_config.json",
+          "sha256": "bbb564681abe9a6aa0287e0f63a796a00f3d5548b58a7b987622e43720ae2aa3",
+          "roles": [
+            "该图试次的初始条件与模型"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/view_a_01/steps.jsonl",
+          "sha256": "fa42697f478720ba914f3c30060ffa6fd58d4beaee630c1a9f6515e4ac6dca70",
+          "roles": [
+            "该图溯源的原始密集物理推进"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/view_a_01/trial_config.json",
+          "sha256": "56d15fccb526dff3ea0991361fc8bb0e1536263f0bc1678b1a63f6504c51fa74",
+          "roles": [
+            "该图试次的初始条件与模型"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/view_a_02/steps.jsonl",
+          "sha256": "8cf5683fc57fc5096205e8ed11056fd7792c0f8ea6bf9442fabf7df52bd0674c",
+          "roles": [
+            "该图溯源的原始密集物理推进"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/view_a_02/trial_config.json",
+          "sha256": "60ba951939248924fdc0f630570ab28f64ac7c32a0405c856a5f1ea0e31a3e21",
+          "roles": [
+            "该图试次的初始条件与模型"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/view_clip_01/steps.jsonl",
+          "sha256": "30ca6d8f8559931c18b7e22bfc6b097686310862cc91f3628d23c97076e18f12",
+          "roles": [
+            "该图溯源的原始密集物理推进"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/view_clip_01/trial_config.json",
+          "sha256": "a6cbff86decccd39ac477601535110aed59ab6e188baca1425f43ca509ecc96a",
+          "roles": [
+            "该图试次的初始条件与模型"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/view_contact_01/steps.jsonl",
+          "sha256": "341c554b210c059f37826ca527deed90a137f0896b20d6f7fbad0285be2a6b62",
+          "roles": [
+            "该图溯源的原始密集物理推进"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/view_contact_01/trial_config.json",
+          "sha256": "5d38d4fd50f85c58395b3dcd704bb0aab5a9bb2092ff2e6899bcce897575b2c8",
+          "roles": [
+            "该图试次的初始条件与模型"
+          ]
+        },
+        {
+          "path": "results/SIM_E02_B/vision/left_01_frames.jsonl",
+          "sha256": "665d3a4358b28e7e1057975364265a9337f2d191d00253b1dc2d1dee57725803",
+          "roles": [
+            "冻结 YOLO 调用、实际 RGB-D 与离线几何评估"
+          ]
+        },
+        {
+          "path": "results/SIM_E02_B/vision/left_02_frames.jsonl",
+          "sha256": "fc28c98855280d1b416fe3b6f87423ba7b639b4b67ecdd91ac6059fb93b78944",
+          "roles": [
+            "冻结 YOLO 调用、实际 RGB-D 与离线几何评估"
+          ]
+        },
+        {
+          "path": "results/SIM_E02_B/vision/loss_left_01_frames.jsonl",
+          "sha256": "d60d76ada457225079ff17fcbfcca595304ef7fca79030e9ddd54db61f0ef2d3",
+          "roles": [
+            "冻结 YOLO 调用、实际 RGB-D 与离线几何评估"
+          ]
+        },
+        {
+          "path": "results/SIM_E02_B/vision/loss_right_01_frames.jsonl",
+          "sha256": "1ce755ec0b7b90dcf60c1535aeb42904e1b78052b76b031d129b5f101bdfda74",
+          "roles": [
+            "冻结 YOLO 调用、实际 RGB-D 与离线几何评估"
+          ]
+        },
+        {
+          "path": "results/SIM_E02_B/vision/near_01_frames.jsonl",
+          "sha256": "ddb69ca1b949d064f0d74918cf65fe381f205ed18cb4008cefbd65543d3aa324",
+          "roles": [
+            "冻结 YOLO 调用、实际 RGB-D 与离线几何评估"
+          ]
+        },
+        {
+          "path": "results/SIM_E02_B/vision/right_01_frames.jsonl",
+          "sha256": "e5a132cea0fcb7ec5dddc2994e492f0cb4188a38876d86c944840a37fa5af3fa",
+          "roles": [
+            "冻结 YOLO 调用、实际 RGB-D 与离线几何评估"
+          ]
+        },
+        {
+          "path": "results/SIM_E02_B/vision/right_02_frames.jsonl",
+          "sha256": "db6fe53ae348b8d46e2f3f18e62717b76f011287df9c7bdd53f90fc6b50ee64f",
+          "roles": [
+            "冻结 YOLO 调用、实际 RGB-D 与离线几何评估"
+          ]
+        },
+        {
+          "path": "results/SIM_E02_B/vision/view_a_01_frames.jsonl",
+          "sha256": "f734b96fe92ff9f95af4ae75baee4ebdf5c1de32f4f558c849549b550d360d3a",
+          "roles": [
+            "冻结 YOLO 调用、实际 RGB-D 与离线几何评估"
+          ]
+        },
+        {
+          "path": "results/SIM_E02_B/vision/view_a_02_frames.jsonl",
+          "sha256": "189d424963edf4de64db7d1386aa0420290a4cfb07acfec3ae1372025951e985",
+          "roles": [
+            "冻结 YOLO 调用、实际 RGB-D 与离线几何评估"
+          ]
+        },
+        {
+          "path": "results/SIM_E02_B/vision/view_clip_01_frames.jsonl",
+          "sha256": "5ab9051d126ce543124b0511030a66c3cda587b44ff8d8b05fdaef28a32a46bc",
+          "roles": [
+            "冻结 YOLO 调用、实际 RGB-D 与离线几何评估"
+          ]
+        },
+        {
+          "path": "results/SIM_E02_B/vision/view_contact_01_frames.jsonl",
+          "sha256": "e7b1e7aebcd511422af70bd8014ee04c42b47a0bbf65a5e95fea1508b7f45b7f",
+          "roles": [
+            "冻结 YOLO 调用、实际 RGB-D 与离线几何评估"
+          ]
+        },
+        {
+          "path": "scripts/figures_b.py",
+          "sha256": "9ec0ccb72623e48f0dee7a3437f4d7043a7ad41f8e6939ca12d8d81b95f2a786",
+          "roles": [
+            "图表生成脚本"
+          ]
+        },
+        {
+          "path": "scripts/multimodal_b.py",
+          "sha256": "7e50a7de6091bb80c6f147106f9fa13d7db28e2b8d6d7b68ce80343c55845a4d",
+          "roles": [
+            "隔离试次／观测处理"
+          ]
+        },
+        {
+          "path": "scripts/render_scene_b.py",
+          "sha256": "4ddd520cb54c097c882c2cacd463cafde7e2213b6068a9e098e28550172566f3",
+          "roles": [
+            "隔离试次／观测处理"
+          ]
+        },
+        {
+          "path": "scripts/run_physics_b.py",
+          "sha256": "50a16d55e505a72f98a84a32c7188955cd819f1dcd14696bfb07d2a368b4e2ea",
+          "roles": [
+            "隔离试次／观测处理"
+          ]
+        },
+        {
+          "path": "scripts/vision_e02b.py",
+          "sha256": "ad39196816d07fa993f534de654f753f3a41abdc5711cdf23d047bdde3dc6edb",
+          "roles": [
+            "隔离试次／观测处理"
+          ]
+        }
+      ]
+    },
+    {
+      "figure_id": "SIM-E02-B-F07",
+      "title": "视觉与触觉的质量变化",
+      "caption": "view_contact_01。叉号标记缺测，缺失的目标深度比例保留为空。时序故障和固定区域深度缺失是仿真假设。",
+      "trials": [
+        "view_contact_01"
+      ],
+      "outputs": [
+        {
+          "path": "figures/SIM_E02_B/thesis_png/figure_07.png",
+          "sha256": "a86ab9741ebcf3c8a511a27901bd670a8bd883f24105717c068b3bf02f791aa9"
+        },
+        {
+          "path": "figures/SIM_E02_B/thesis_pdf/figure_07.pdf",
+          "sha256": "b5bb1ced3dc0ba997a6d075bad12f0708983d4f8147019bc5ad990599057bbb9"
+        }
+      ],
+      "sources": [
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/models/SIM_E01/carton_nominal/physics_config.json",
+          "sha256": "0d8d3768da66ec639590944e7bb7deb0d145dab432273ab91fb1722bf01dea53",
+          "roles": [
+            "冻结机器人与碰撞保护配置"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-A_20261118T074737Z_40d724/configs/abstract_tactile_v1.json",
+          "sha256": "547f797cff095a0511cddf88dc7654a724e68b45e8d4275f06cfec07cbc8db01",
+          "roles": [
+            "沿用的触觉模型及故障参数"
+          ]
+        },
+        {
+          "path": "configs/p1_final.json",
+          "sha256": "0920f7c33bae73f802e875a1ab2117a98969368ba6a490e2739c262e6479cf07",
+          "roles": [
+            "冻结条件与研发参数"
+          ]
+        },
+        {
+          "path": "configs/p1_final_vision.json",
+          "sha256": "e99f98f1911c9c1436398086e52689ca6715ea95cfd7810bc13f6f8665da4cf7",
+          "roles": [
+            "冻结条件与研发参数"
+          ]
+        },
+        {
+          "path": "configs/p1_pilot.json",
+          "sha256": "67552f400eb812c5f2a475a881fa1e1ec3bdbb14eaa3f330a81d1f9fa6f493be",
+          "roles": [
+            "冻结条件与研发参数"
+          ]
+        },
+        {
+          "path": "configs/p1_refine.json",
+          "sha256": "1a3e8e40da3fff2c498ba3ed35700e4cfeb6e2c86d135655e9f8644469bad6c6",
+          "roles": [
+            "冻结条件与研发参数"
+          ]
+        },
+        {
+          "path": "configs/p2_formal_appearance.json",
+          "sha256": "f4fa2a016dcb2d9b3bbc4aef6ba2816c52b4facb3f615999690fdfe457076a0c",
+          "roles": [
+            "冻结条件与研发参数"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/view_contact_01/steps.jsonl",
+          "sha256": "341c554b210c059f37826ca527deed90a137f0896b20d6f7fbad0285be2a6b62",
+          "roles": [
+            "该图溯源的原始密集物理推进"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/view_contact_01/trial_config.json",
+          "sha256": "5d38d4fd50f85c58395b3dcd704bb0aab5a9bb2092ff2e6899bcce897575b2c8",
+          "roles": [
+            "该图试次的初始条件与模型"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/sensor_observation/assumed_local_depth_missing/view_contact_01/camera_aligned.jsonl",
+          "sha256": "a5a1ff6a3dd26bf177241c95cc76ea8f79771076ad311b6dc2d07889ea6c922e",
+          "roles": [
+            "独立抽象触觉与因果对齐"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/sensor_observation/assumed_rgbd_delay/view_contact_01/camera_aligned.jsonl",
+          "sha256": "8b6133c3828a31f6a8f4005ba88123d73e0dbe323e6d1b1b59ece100dce48f94",
+          "roles": [
+            "独立抽象触觉与因果对齐"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/sensor_observation/delay30/view_contact_01/camera_aligned.jsonl",
+          "sha256": "6233b38835f561460b264f818845fe5905ef3eaaf1a245986a4fd04d1d3a9142",
+          "roles": [
+            "独立抽象触觉与因果对齐"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/sensor_observation/drop_burst/view_contact_01/camera_aligned.jsonl",
+          "sha256": "41bf38c9ac46b6dbe5b44eb042b7e749b4d4762cfa64f53e8aa46ccf38d9fc1e",
+          "roles": [
+            "独立抽象触觉与因果对齐"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/sensor_observation/nominal/view_contact_01/camera_aligned.jsonl",
+          "sha256": "3deed3883eea0a5e635eb3718a948b27c6ffcf58e181d6dfb9a1b00f0bc0e8bf",
+          "roles": [
+            "独立抽象触觉与因果对齐"
+          ]
+        },
+        {
+          "path": "results/SIM_E02_B/multimodal_validation.json",
+          "sha256": "7d63507d40760707f79babd1bd6f639f596f3e17a271e7b2d71419767f29fe1b",
+          "roles": [
+            "多模态校验和传感分支"
+          ]
+        },
+        {
+          "path": "results/SIM_E02_B/p1_final_coverage.json",
+          "sha256": "cc81b4950d9dc172823b77da73b15c94ba33334febb125034be3189459787d1a",
+          "roles": [
+            "正式接触和观察区段"
+          ]
+        },
+        {
+          "path": "results/SIM_E02_B/p1_final_vision_coverage.json",
+          "sha256": "ba62927891f044ea646ec9f629e4b79b56b661761b31bc4db05db9652fb6d8f4",
+          "roles": [
+            "正式接触和观察区段"
+          ]
+        },
+        {
+          "path": "scripts/figures_b.py",
+          "sha256": "9ec0ccb72623e48f0dee7a3437f4d7043a7ad41f8e6939ca12d8d81b95f2a786",
+          "roles": [
+            "图表生成脚本"
+          ]
+        },
+        {
+          "path": "scripts/multimodal_b.py",
+          "sha256": "7e50a7de6091bb80c6f147106f9fa13d7db28e2b8d6d7b68ce80343c55845a4d",
+          "roles": [
+            "隔离试次／观测处理"
+          ]
+        },
+        {
+          "path": "scripts/render_scene_b.py",
+          "sha256": "4ddd520cb54c097c882c2cacd463cafde7e2213b6068a9e098e28550172566f3",
+          "roles": [
+            "隔离试次／观测处理"
+          ]
+        },
+        {
+          "path": "scripts/run_physics_b.py",
+          "sha256": "50a16d55e505a72f98a84a32c7188955cd819f1dcd14696bfb07d2a368b4e2ea",
+          "roles": [
+            "隔离试次／观测处理"
+          ]
+        },
+        {
+          "path": "scripts/vision_e02b.py",
+          "sha256": "ad39196816d07fa993f534de654f753f3a41abdc5711cdf23d047bdde3dc6edb",
+          "roles": [
+            "隔离试次／观测处理"
+          ]
+        }
+      ]
+    },
+    {
+      "figure_id": "SIM-E02-B-F08",
+      "title": "接触侧别状态覆盖",
+      "caption": "每格为同一完整物理试次的计数，短时样本与相邻帧具有轨迹内相关性。",
+      "trials": [],
+      "outputs": [
+        {
+          "path": "figures/SIM_E02_B/thesis_png/figure_08.png",
+          "sha256": "f1f2559e7a9021c40fb8ec353ac344502928a6deeb1dbe0ae45374a1d3d0d310"
+        },
+        {
+          "path": "figures/SIM_E02_B/thesis_pdf/figure_08.pdf",
+          "sha256": "32489e289e311aac36007a9f7a7cdd586bd6b6062d3c0e7d8f803e5d8e77a7af"
+        }
+      ],
+      "sources": [
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/models/SIM_E01/carton_nominal/physics_config.json",
+          "sha256": "0d8d3768da66ec639590944e7bb7deb0d145dab432273ab91fb1722bf01dea53",
+          "roles": [
+            "冻结机器人与碰撞保护配置"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-A_20261118T074737Z_40d724/configs/abstract_tactile_v1.json",
+          "sha256": "547f797cff095a0511cddf88dc7654a724e68b45e8d4275f06cfec07cbc8db01",
+          "roles": [
+            "沿用的触觉模型及故障参数"
+          ]
+        },
+        {
+          "path": "configs/p1_final.json",
+          "sha256": "0920f7c33bae73f802e875a1ab2117a98969368ba6a490e2739c262e6479cf07",
+          "roles": [
+            "冻结条件与研发参数"
+          ]
+        },
+        {
+          "path": "configs/p1_final_vision.json",
+          "sha256": "e99f98f1911c9c1436398086e52689ca6715ea95cfd7810bc13f6f8665da4cf7",
+          "roles": [
+            "冻结条件与研发参数"
+          ]
+        },
+        {
+          "path": "configs/p1_pilot.json",
+          "sha256": "67552f400eb812c5f2a475a881fa1e1ec3bdbb14eaa3f330a81d1f9fa6f493be",
+          "roles": [
+            "冻结条件与研发参数"
+          ]
+        },
+        {
+          "path": "configs/p1_refine.json",
+          "sha256": "1a3e8e40da3fff2c498ba3ed35700e4cfeb6e2c86d135655e9f8644469bad6c6",
+          "roles": [
+            "冻结条件与研发参数"
+          ]
+        },
+        {
+          "path": "configs/p2_formal_appearance.json",
+          "sha256": "f4fa2a016dcb2d9b3bbc4aef6ba2816c52b4facb3f615999690fdfe457076a0c",
+          "roles": [
+            "冻结条件与研发参数"
+          ]
+        },
+        {
+          "path": "results/SIM_E02_B/p1_final_coverage.json",
+          "sha256": "cc81b4950d9dc172823b77da73b15c94ba33334febb125034be3189459787d1a",
+          "roles": [
+            "正式物理状态覆盖"
+          ]
+        },
+        {
+          "path": "results/SIM_E02_B/p1_final_vision_coverage.json",
+          "sha256": "ba62927891f044ea646ec9f629e4b79b56b661761b31bc4db05db9652fb6d8f4",
+          "roles": [
+            "正式物理状态覆盖"
+          ]
+        },
+        {
+          "path": "scripts/figures_b.py",
+          "sha256": "9ec0ccb72623e48f0dee7a3437f4d7043a7ad41f8e6939ca12d8d81b95f2a786",
+          "roles": [
+            "图表生成脚本"
+          ]
+        },
+        {
+          "path": "scripts/multimodal_b.py",
+          "sha256": "7e50a7de6091bb80c6f147106f9fa13d7db28e2b8d6d7b68ce80343c55845a4d",
+          "roles": [
+            "隔离试次／观测处理"
+          ]
+        },
+        {
+          "path": "scripts/render_scene_b.py",
+          "sha256": "4ddd520cb54c097c882c2cacd463cafde7e2213b6068a9e098e28550172566f3",
+          "roles": [
+            "隔离试次／观测处理"
+          ]
+        },
+        {
+          "path": "scripts/run_physics_b.py",
+          "sha256": "50a16d55e505a72f98a84a32c7188955cd819f1dcd14696bfb07d2a368b4e2ea",
+          "roles": [
+            "隔离试次／观测处理"
+          ]
+        },
+        {
+          "path": "scripts/vision_e02b.py",
+          "sha256": "ad39196816d07fa993f534de654f753f3a41abdc5711cdf23d047bdde3dc6edb",
+          "roles": [
+            "隔离试次／观测处理"
+          ]
+        }
+      ]
+    },
+    {
+      "figure_id": "SIM-E02-B-F09",
+      "title": "物理源组划分和模型捷径",
+      "caption": "诊断折按源组互斥。拟合上界来自同源分箱统计，未训练模型。",
+      "trials": [],
+      "outputs": [
+        {
+          "path": "figures/SIM_E02_B/thesis_png/figure_09.png",
+          "sha256": "0c6ef2424863a1800daa30ed7f8fd52a6b974a8439b83d241dcc00773bc1d93f"
+        },
+        {
+          "path": "figures/SIM_E02_B/thesis_pdf/figure_09.pdf",
+          "sha256": "0394bc612a1ac4ce9137a45c2e76b697a0b69f35b415597b63ea5194e9009b93"
+        }
+      ],
+      "sources": [
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/models/SIM_E01/carton_nominal/physics_config.json",
+          "sha256": "0d8d3768da66ec639590944e7bb7deb0d145dab432273ab91fb1722bf01dea53",
+          "roles": [
+            "冻结机器人与碰撞保护配置"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-A_20261118T074737Z_40d724/configs/abstract_tactile_v1.json",
+          "sha256": "547f797cff095a0511cddf88dc7654a724e68b45e8d4275f06cfec07cbc8db01",
+          "roles": [
+            "沿用的触觉模型及故障参数"
+          ]
+        },
+        {
+          "path": "configs/p1_final.json",
+          "sha256": "0920f7c33bae73f802e875a1ab2117a98969368ba6a490e2739c262e6479cf07",
+          "roles": [
+            "冻结条件与研发参数"
+          ]
+        },
+        {
+          "path": "configs/p1_final_vision.json",
+          "sha256": "e99f98f1911c9c1436398086e52689ca6715ea95cfd7810bc13f6f8665da4cf7",
+          "roles": [
+            "冻结条件与研发参数"
+          ]
+        },
+        {
+          "path": "configs/p1_pilot.json",
+          "sha256": "67552f400eb812c5f2a475a881fa1e1ec3bdbb14eaa3f330a81d1f9fa6f493be",
+          "roles": [
+            "冻结条件与研发参数"
+          ]
+        },
+        {
+          "path": "configs/p1_refine.json",
+          "sha256": "1a3e8e40da3fff2c498ba3ed35700e4cfeb6e2c86d135655e9f8644469bad6c6",
+          "roles": [
+            "冻结条件与研发参数"
+          ]
+        },
+        {
+          "path": "configs/p2_formal_appearance.json",
+          "sha256": "f4fa2a016dcb2d9b3bbc4aef6ba2816c52b4facb3f615999690fdfe457076a0c",
+          "roles": [
+            "冻结条件与研发参数"
+          ]
+        },
+        {
+          "path": "results/SIM_E02_B/split_and_shortcut_audit.json",
+          "sha256": "c0621d4c000f08844ba5e5d78ada841cd81355b759f3bc25a557f2686de4d565",
+          "roles": [
+            "完整物理试次划分和捷径诊断"
+          ]
+        },
+        {
+          "path": "scripts/figures_b.py",
+          "sha256": "9ec0ccb72623e48f0dee7a3437f4d7043a7ad41f8e6939ca12d8d81b95f2a786",
+          "roles": [
+            "图表生成脚本"
+          ]
+        },
+        {
+          "path": "scripts/multimodal_b.py",
+          "sha256": "7e50a7de6091bb80c6f147106f9fa13d7db28e2b8d6d7b68ce80343c55845a4d",
+          "roles": [
+            "隔离试次／观测处理"
+          ]
+        },
+        {
+          "path": "scripts/render_scene_b.py",
+          "sha256": "4ddd520cb54c097c882c2cacd463cafde7e2213b6068a9e098e28550172566f3",
+          "roles": [
+            "隔离试次／观测处理"
+          ]
+        },
+        {
+          "path": "scripts/run_physics_b.py",
+          "sha256": "50a16d55e505a72f98a84a32c7188955cd819f1dcd14696bfb07d2a368b4e2ea",
+          "roles": [
+            "隔离试次／观测处理"
+          ]
+        },
+        {
+          "path": "scripts/vision_e02b.py",
+          "sha256": "ad39196816d07fa993f534de654f753f3a41abdc5711cdf23d047bdde3dc6edb",
+          "roles": [
+            "隔离试次／观测处理"
+          ]
+        }
+      ]
+    },
+    {
+      "figure_id": "SIM-E02-B-F10",
+      "title": "试次和失败记录",
+      "caption": "图表分别保留探索阶段物理结果与正式采集的预测状态。未获得的观测详见验收报告。",
+      "trials": [
+        "left_01",
+        "left_02",
+        "loss_left_01",
+        "loss_right_01",
+        "near_01",
+        "right_01",
+        "right_02",
+        "view_a_01",
+        "view_a_02",
+        "view_clip_01",
+        "view_contact_01"
+      ],
+      "outputs": [
+        {
+          "path": "figures/SIM_E02_B/thesis_png/figure_10.png",
+          "sha256": "66a462190d628001ed4642e8fc4b4ded73d272b7bc7b071a990753b044cada86"
+        },
+        {
+          "path": "figures/SIM_E02_B/thesis_pdf/figure_10.pdf",
+          "sha256": "a13430903e64ce8a3ed4f9de9448a47cd7e2923e31ea60a927a93c29a52f4811"
+        }
+      ],
+      "sources": [
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/models/SIM_E01/carton_nominal/physics_config.json",
+          "sha256": "0d8d3768da66ec639590944e7bb7deb0d145dab432273ab91fb1722bf01dea53",
+          "roles": [
+            "冻结机器人与碰撞保护配置"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-A_20261118T074737Z_40d724/configs/abstract_tactile_v1.json",
+          "sha256": "547f797cff095a0511cddf88dc7654a724e68b45e8d4275f06cfec07cbc8db01",
+          "roles": [
+            "沿用的触觉模型及故障参数"
+          ]
+        },
+        {
+          "path": "configs/p1_final.json",
+          "sha256": "0920f7c33bae73f802e875a1ab2117a98969368ba6a490e2739c262e6479cf07",
+          "roles": [
+            "冻结条件与研发参数"
+          ]
+        },
+        {
+          "path": "configs/p1_final_vision.json",
+          "sha256": "e99f98f1911c9c1436398086e52689ca6715ea95cfd7810bc13f6f8665da4cf7",
+          "roles": [
+            "冻结条件与研发参数"
+          ]
+        },
+        {
+          "path": "configs/p1_pilot.json",
+          "sha256": "67552f400eb812c5f2a475a881fa1e1ec3bdbb14eaa3f330a81d1f9fa6f493be",
+          "roles": [
+            "冻结条件与研发参数"
+          ]
+        },
+        {
+          "path": "configs/p1_refine.json",
+          "sha256": "1a3e8e40da3fff2c498ba3ed35700e4cfeb6e2c86d135655e9f8644469bad6c6",
+          "roles": [
+            "冻结条件与研发参数"
+          ]
+        },
+        {
+          "path": "configs/p2_formal_appearance.json",
+          "sha256": "f4fa2a016dcb2d9b3bbc4aef6ba2816c52b4facb3f615999690fdfe457076a0c",
+          "roles": [
+            "冻结条件与研发参数"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/left_01/steps.jsonl",
+          "sha256": "7d568356e75630b1022eeee8829c8518c2a955be1f518b84d066bd1501c18d13",
+          "roles": [
+            "该图溯源的原始密集物理推进"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/left_01/trial_config.json",
+          "sha256": "2a6fec20a83fd066cafa25e718a5daecf65e315467cb7daced5b6e84f684cbef",
+          "roles": [
+            "该图试次的初始条件与模型"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/left_02/steps.jsonl",
+          "sha256": "53c60660c2c67dbf5c71be0190a49014cb319a4cf32bb0a911150715c6d3f5ba",
+          "roles": [
+            "该图溯源的原始密集物理推进"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/left_02/trial_config.json",
+          "sha256": "51241d3210bb20d02ec2026ed7f62fcb260475313e95e4922b15ea7e49503d35",
+          "roles": [
+            "该图试次的初始条件与模型"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/loss_left_01/steps.jsonl",
+          "sha256": "5ba904145aee312a9a52e3b31c740b24cddde919577f4b92ce2ad000ebd041d0",
+          "roles": [
+            "该图溯源的原始密集物理推进"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/loss_left_01/trial_config.json",
+          "sha256": "11fe3e1883832c3fd06cf0fb010e570d3fe47543c55bd1a7a27837d42ffa4da8",
+          "roles": [
+            "该图试次的初始条件与模型"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/loss_right_01/steps.jsonl",
+          "sha256": "342925cadd564ef6a73472aa19f64018917893a6678ce6efffbf5a3021062b25",
+          "roles": [
+            "该图溯源的原始密集物理推进"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/loss_right_01/trial_config.json",
+          "sha256": "521f5b131e6e8d01f0785d842f919f4a1bd9d0b852ff70e47932bb66a5a9641f",
+          "roles": [
+            "该图试次的初始条件与模型"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/near_01/steps.jsonl",
+          "sha256": "1070ac44cdf3e3abb6cf7b6a546ea99bbc851d3b2740b4e1c2afdc81386d4ef6",
+          "roles": [
+            "该图溯源的原始密集物理推进"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/near_01/trial_config.json",
+          "sha256": "41b906ee18d1f3242b0fd3fdb4ddacedbd12c5128e5f874368c0298194a60ec0",
+          "roles": [
+            "该图试次的初始条件与模型"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/right_01/steps.jsonl",
+          "sha256": "28e6727c2189838de6640fc2c27be165cec334cef910282d0e11ffdcaed570ae",
+          "roles": [
+            "该图溯源的原始密集物理推进"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/right_01/trial_config.json",
+          "sha256": "ab81d5a7ad3c2cc50c9a16f3613d7a1fb93c6b5582daee391a6a7fe729a76891",
+          "roles": [
+            "该图试次的初始条件与模型"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/right_02/steps.jsonl",
+          "sha256": "2f337c929e1a8ed2d4357cf41ee6d150b8080e2896f233dccd97aa1323d75685",
+          "roles": [
+            "该图溯源的原始密集物理推进"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/right_02/trial_config.json",
+          "sha256": "bbb564681abe9a6aa0287e0f63a796a00f3d5548b58a7b987622e43720ae2aa3",
+          "roles": [
+            "该图试次的初始条件与模型"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/view_a_01/steps.jsonl",
+          "sha256": "fa42697f478720ba914f3c30060ffa6fd58d4beaee630c1a9f6515e4ac6dca70",
+          "roles": [
+            "该图溯源的原始密集物理推进"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/view_a_01/trial_config.json",
+          "sha256": "56d15fccb526dff3ea0991361fc8bb0e1536263f0bc1678b1a63f6504c51fa74",
+          "roles": [
+            "该图试次的初始条件与模型"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/view_a_02/steps.jsonl",
+          "sha256": "8cf5683fc57fc5096205e8ed11056fd7792c0f8ea6bf9442fabf7df52bd0674c",
+          "roles": [
+            "该图溯源的原始密集物理推进"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/view_a_02/trial_config.json",
+          "sha256": "60ba951939248924fdc0f630570ab28f64ac7c32a0405c856a5f1ea0e31a3e21",
+          "roles": [
+            "该图试次的初始条件与模型"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/view_clip_01/steps.jsonl",
+          "sha256": "30ca6d8f8559931c18b7e22bfc6b097686310862cc91f3628d23c97076e18f12",
+          "roles": [
+            "该图溯源的原始密集物理推进"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/view_clip_01/trial_config.json",
+          "sha256": "a6cbff86decccd39ac477601535110aed59ab6e188baca1425f43ca509ecc96a",
+          "roles": [
+            "该图试次的初始条件与模型"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/view_contact_01/steps.jsonl",
+          "sha256": "341c554b210c059f37826ca527deed90a137f0896b20d6f7fbad0285be2a6b62",
+          "roles": [
+            "该图溯源的原始密集物理推进"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E02_B/physics_truth/view_contact_01/trial_config.json",
+          "sha256": "5d38d4fd50f85c58395b3dcd704bb0aab5a9bb2092ff2e6899bcce897575b2c8",
+          "roles": [
+            "该图试次的初始条件与模型"
+          ]
+        },
+        {
+          "path": "results/SIM_E02_B/p1_final_coverage.json",
+          "sha256": "cc81b4950d9dc172823b77da73b15c94ba33334febb125034be3189459787d1a",
+          "roles": [
+            "正式试次事件、保护状态和缺失量"
+          ]
+        },
+        {
+          "path": "results/SIM_E02_B/p1_final_vision_coverage.json",
+          "sha256": "ba62927891f044ea646ec9f629e4b79b56b661761b31bc4db05db9652fb6d8f4",
+          "roles": [
+            "正式试次事件、保护状态和缺失量"
+          ]
+        },
+        {
+          "path": "results/SIM_E02_B/p1_pilot_coverage.json",
+          "sha256": "a70ba3f5c80c1e3a19791ec99a62511b7996c058c2cb252e6baa14cad04b476d",
+          "roles": [
+            "预冻结第一轮物理证据"
+          ]
+        },
+        {
+          "path": "results/SIM_E02_B/p1_refine_coverage.json",
+          "sha256": "6cb6655e3e27fbf18ba60a80d34d78d2c2a98cd39c3895e1daba00432cd16f45",
+          "roles": [
+            "预冻结受限细化证据"
+          ]
+        },
+        {
+          "path": "results/SIM_E02_B/vision/left_01_frames.jsonl",
+          "sha256": "665d3a4358b28e7e1057975364265a9337f2d191d00253b1dc2d1dee57725803",
+          "roles": [
+            "冻结 YOLO 调用、实际 RGB-D 与离线几何评估"
+          ]
+        },
+        {
+          "path": "results/SIM_E02_B/vision/left_02_frames.jsonl",
+          "sha256": "fc28c98855280d1b416fe3b6f87423ba7b639b4b67ecdd91ac6059fb93b78944",
+          "roles": [
+            "冻结 YOLO 调用、实际 RGB-D 与离线几何评估"
+          ]
+        },
+        {
+          "path": "results/SIM_E02_B/vision/loss_left_01_frames.jsonl",
+          "sha256": "d60d76ada457225079ff17fcbfcca595304ef7fca79030e9ddd54db61f0ef2d3",
+          "roles": [
+            "冻结 YOLO 调用、实际 RGB-D 与离线几何评估"
+          ]
+        },
+        {
+          "path": "results/SIM_E02_B/vision/loss_right_01_frames.jsonl",
+          "sha256": "1ce755ec0b7b90dcf60c1535aeb42904e1b78052b76b031d129b5f101bdfda74",
+          "roles": [
+            "冻结 YOLO 调用、实际 RGB-D 与离线几何评估"
+          ]
+        },
+        {
+          "path": "results/SIM_E02_B/vision/near_01_frames.jsonl",
+          "sha256": "ddb69ca1b949d064f0d74918cf65fe381f205ed18cb4008cefbd65543d3aa324",
+          "roles": [
+            "冻结 YOLO 调用、实际 RGB-D 与离线几何评估"
+          ]
+        },
+        {
+          "path": "results/SIM_E02_B/vision/right_01_frames.jsonl",
+          "sha256": "e5a132cea0fcb7ec5dddc2994e492f0cb4188a38876d86c944840a37fa5af3fa",
+          "roles": [
+            "冻结 YOLO 调用、实际 RGB-D 与离线几何评估"
+          ]
+        },
+        {
+          "path": "results/SIM_E02_B/vision/right_02_frames.jsonl",
+          "sha256": "db6fe53ae348b8d46e2f3f18e62717b76f011287df9c7bdd53f90fc6b50ee64f",
+          "roles": [
+            "冻结 YOLO 调用、实际 RGB-D 与离线几何评估"
+          ]
+        },
+        {
+          "path": "results/SIM_E02_B/vision/view_a_01_frames.jsonl",
+          "sha256": "f734b96fe92ff9f95af4ae75baee4ebdf5c1de32f4f558c849549b550d360d3a",
+          "roles": [
+            "冻结 YOLO 调用、实际 RGB-D 与离线几何评估"
+          ]
+        },
+        {
+          "path": "results/SIM_E02_B/vision/view_a_02_frames.jsonl",
+          "sha256": "189d424963edf4de64db7d1386aa0420290a4cfb07acfec3ae1372025951e985",
+          "roles": [
+            "冻结 YOLO 调用、实际 RGB-D 与离线几何评估"
+          ]
+        },
+        {
+          "path": "results/SIM_E02_B/vision/view_clip_01_frames.jsonl",
+          "sha256": "5ab9051d126ce543124b0511030a66c3cda587b44ff8d8b05fdaef28a32a46bc",
+          "roles": [
+            "冻结 YOLO 调用、实际 RGB-D 与离线几何评估"
+          ]
+        },
+        {
+          "path": "results/SIM_E02_B/vision/view_contact_01_frames.jsonl",
+          "sha256": "e7b1e7aebcd511422af70bd8014ee04c42b47a0bbf65a5e95fea1508b7f45b7f",
+          "roles": [
+            "冻结 YOLO 调用、实际 RGB-D 与离线几何评估"
+          ]
+        },
+        {
+          "path": "scripts/figures_b.py",
+          "sha256": "9ec0ccb72623e48f0dee7a3437f4d7043a7ad41f8e6939ca12d8d81b95f2a786",
+          "roles": [
+            "图表生成脚本"
+          ]
+        },
+        {
+          "path": "scripts/multimodal_b.py",
+          "sha256": "7e50a7de6091bb80c6f147106f9fa13d7db28e2b8d6d7b68ce80343c55845a4d",
+          "roles": [
+            "隔离试次／观测处理"
+          ]
+        },
+        {
+          "path": "scripts/render_scene_b.py",
+          "sha256": "4ddd520cb54c097c882c2cacd463cafde7e2213b6068a9e098e28550172566f3",
+          "roles": [
+            "隔离试次／观测处理"
+          ]
+        },
+        {
+          "path": "scripts/run_physics_b.py",
+          "sha256": "50a16d55e505a72f98a84a32c7188955cd819f1dcd14696bfb07d2a368b4e2ea",
+          "roles": [
+            "隔离试次／观测处理"
+          ]
+        },
+        {
+          "path": "scripts/vision_e02b.py",
+          "sha256": "ad39196816d07fa993f534de654f753f3a41abdc5711cdf23d047bdde3dc6edb",
+          "roles": [
+            "隔离试次／观测处理"
+          ]
+        }
+      ]
+    }
+  ],
+  "rebuild_index_sha256": "4a82cb6c402bd156d0a2a4c9cef55fd8bb5b7d360dc20e783c6ec901c18afb36",
+  "lineage_sha256": "259765d6cecacd6328a5a98afcd0aaac85ce3188af416499a868e899c62c826d"
+}

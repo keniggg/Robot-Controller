@@ -1,0 +1,79 @@
+{
+  "experiment_id": "SIM-E02",
+  "version_id": "SIM-E02-P0P1_20261118T052208Z_67d77e",
+  "status": "BLOCKED_P0",
+  "source_snapshot": "source_snapshot/protected_anchors.json",
+  "source_commit": {
+    "/home/zhuyupei/alicia_wa_full": "5900419e7ad1061a854d46d7e7fc95a826926041",
+    "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade": "6c6c9146b78648c36d3ca6935cbb214023e85b56"
+  },
+  "calibration_source": "/home/zhuyupei/电子皮肤标定数据.png",
+  "calibration_sha256": "f77a1f8832194ccd0be0a381ee17193dde7ab29c2f27205c098c59cb790c2f1d",
+  "calibration_version": "SHA256 identity; supplier version unavailable",
+  "calibration_source_manifest": "inputs/tactile_calibration_original/calibration_source_manifest.json",
+  "object_id": "CARTON_REAL_001",
+  "trial_id": null,
+  "source_trial_ids": [
+    "nominal_01",
+    "nominal_02"
+  ],
+  "camera_config": {
+    "name": "unknown_rgbd",
+    "mode": "fixed",
+    "pos": "-0.08144712569175624 0.00811861168770786 0.022852750825838028",
+    "quat": "-0.01278820930846443 0.7141247149430427 -0.6997340264445554 0.015318141071655642",
+    "resolution": "653 489",
+    "sensorsize": "1 1",
+    "focal": "0.6060769985134715 0.8090035842240222",
+    "principal": "0.001537328839849732 0.013975428169734152",
+    "ipd": "0"
+  },
+  "robot_config": {
+    "source_model": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/models/SIM_E01/carton_nominal/model.xml",
+    "model_sha256": "e2821dfa90f275170b9acef6eb8cd2cf41e436f9d12b4a1df5171b83af205dc0"
+  },
+  "gripper_config": {
+    "source_model": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/models/SIM_E01/carton_nominal/model.xml",
+    "changed": false
+  },
+  "physics_dt": 0.002,
+  "sampling_config": {
+    "frozen_sim_camera_nominal_hz": 15,
+    "tactile_configured_hz": null,
+    "tactile_measured_hz": null
+  },
+  "random_seed": null,
+  "predecessor_random_seed": 17,
+  "data_paths": {
+    "parsed_calibration": "results/SIM_E02/calibration",
+    "verified_e01": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d",
+    "virtual_tactile": null
+  },
+  "figure_paths": [],
+  "video_paths": [],
+  "hardware_connected": false,
+  "actual_new_mj_step_calls": 0,
+  "files": {
+    "inputs/tactile_calibration_original/SHA256SUMS": "ca66b61ca51c86b1db8b89bd3416aab5abd5b2724313c61de128855762ab96bb",
+    "inputs/tactile_calibration_original/calibration_source_manifest.json": "352e09a0dae11ae4e9a14eba73ac5accfb148f785b5d2797d543dc0f35d7d4e9",
+    "inputs/tactile_calibration_original/电子皮肤标定数据.png": "f77a1f8832194ccd0be0a381ee17193dde7ab29c2f27205c098c59cb790c2f1d",
+    "reports/SIM-E02_P0_BLOCKED.md": "d455e197c566b2a005f893cbdf1d9b853127ca4c9f10ef0e0e79bae2068355b3",
+    "reports/SIM-E02_电子皮肤最新标定解析报告.md": "ceec6e44e73ca59cfe0bf41a270ac03afae68a080562c744e9be1cac331f155c",
+    "reports/SIM-E02_电子皮肤标定虚拟触觉仿真阶段报告.md": "fd1f9b1af8545ac1ebc8f6f5fb2260cf990f174cd43fd7387d8fc4f3783b7b7e",
+    "results/SIM_E02/calibration/calibration_model.json": "0875f24a1a41f3ec3d7daecab0c19e26954ad83f8fd2ef25fd60eb4069e05c9f",
+    "results/SIM_E02/calibration/contact_force_reference_coverage.json": "d2d4950e705a77e42f22ba5fe88a248af8e21d9a457d805b6479e6077911135e",
+    "results/SIM_E02/calibration/exact_lookup_validation.json": "73b301dd5f9458b1b0a4891e4b578d2e98b2eb8310cc3e62635aa11663a8e988",
+    "results/SIM_E02/calibration/historical_evidence_only.json": "7e61c6de881f9adf3780cd48a318656cd27036cb0e26f4f655b588d07eca2078",
+    "results/SIM_E02/calibration/tactile_channel_map.json": "1e12b3435e0bd3f608af8580e5639a557382ac8d4062b8947765d3d16ade4b7c",
+    "results/SIM_E02/calibration/whole_surface_reference_points.csv": "9ba4ddd8656d7162730c2aa0d65d301ecc03fc03adba5d92c7881c0a0ffbc759",
+    "results/SIM_E02/e01_baseline_readback.json": "d474e14d45163b57425000a51e5b94386cabe4fe6697720f8ca8bfb6fc9fc259",
+    "results/SIM_E02/p0_acceptance.json": "c7fca5e801f06c59409d3d3570aa7c90a04f5dbd7520648cf147d006cf64ebaa",
+    "scripts/audit_sim_e01_baseline.py": "6620ab3990f0ac87e4390a544154f58f60f957b61c54f63b38bb708d727da210",
+    "scripts/lookup_tactile_table.py": "eac08afae0d3112bce0e62aa4985b568f3dfc7fed0cb2918eff988f9a34a3371",
+    "scripts/p0_inputs.py": "7484cbe80d3dc252f2d3272dcb63c23880d9e2c2fdd9d8fada8b14edf3ec41a3",
+    "scripts/seal_p0.py": "8ffa6f18e489508d83985146e5645bb6d213fdf7e90270ff42c0307d5a8de4a0",
+    "source_snapshot/protected_anchors.json": "b10d6c636df6719b6294862f78d199e9801d6f796a4f91959542c0d7b21d2423",
+    "source_snapshot/storage_binding.json": "85ed9b6d2d87b8eafef000c7f59ef7236ab5b564bb8e2a9d87b50f03729e76e4",
+    "source_snapshot/任务原文.txt": "d5a5ffb9b7b9be3064c4ab495be07bdbddf9afd1a1468b4fa8a0782a90ad803c"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "kind": "deterministic software test",
+  "tests": [
+    {
+      "test": "test_clock_identity_integrity",
+      "status": "PASS"
+    },
+    {
+      "test": "test_export_exclusive",
+      "status": "PASS"
+    },
+    {
+      "test": "test_foreign_model_state_and_rotation",
+      "status": "PASS"
+    },
+    {
+      "test": "test_interval_rejects_missing_feedback",
+      "status": "PASS"
+    },
+    {
+      "test": "test_invalid_sample_not_zero",
+      "status": "PASS"
+    },
+    {
+      "test": "test_native_owner_schema",
+      "status": "PASS"
+    },
+    {
+      "test": "test_partial_clearance_and_unavailable_fk",
+      "status": "PASS"
+    },
+    {
+      "test": "test_separate_clocks_geometric_metrics_and_hold",
+      "status": "PASS"
+    },
+    {
+      "test": "test_unsettled_hold_missing",
+      "status": "PASS"
+    }
+  ],
+  "count": 9,
+  "errors": []
+}

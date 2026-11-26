@@ -1,0 +1,21 @@
+{
+  "proxy": {
+    "rgb": "datasets/raw/E02B/datasets/SIM_E02_B/raw_rgb/view_contact_01/000095.png",
+    "prediction": "datasets/raw/E02B/datasets/SIM_E02_B/yolo_predictions/view_contact_01/masks/000095.npy"
+  },
+  "real_B": {
+    "rgb": "screenshots/real_carton_B_000000.png",
+    "offline_annotations": [
+      {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-03_20261118T031827Z_1f0e8b/annotations/round_01/B_000000.json",
+        "sha256": "057a0f35119a4d230453c714e165a12894906251a43a954339836e2f8c9d9101",
+        "archive_digest_compared": false
+      }
+    ]
+  },
+  "r27": {
+    "rgb": "datasets/raw/REUSE/native_runs/fixed_close/physics/rgbd/000000.jpg",
+    "raw_depth": "datasets/raw/REUSE/native_runs/fixed_close/physics/rgbd/000000.depth.npy",
+    "status": "not_run_for_r27_component_object"
+  }
+}

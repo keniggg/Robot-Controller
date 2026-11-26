@@ -1,0 +1,91 @@
+{
+  "version": "5.5.0",
+  "flags": {
+    "reviewed_no_carton": false,
+    "reviewed_uncertain": false
+  },
+  "shapes": [
+    {
+      "label": "carton_visible",
+      "points": [
+        [
+          295.8359375,
+          183.95312499999997
+        ],
+        [
+          272.7890625,
+          212.07812499999997
+        ],
+        [
+          394.6640625,
+          272.234375
+        ],
+        [
+          413.0234375,
+          239.03124999999997
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "shape_type": "polygon",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "carton_visible",
+      "points": [
+        [
+          272.7890625,
+          210.51562499999997
+        ],
+        [
+          270.0546875,
+          230.04687499999997
+        ],
+        [
+          391.5390625,
+          285.90625
+        ],
+        [
+          396.2265625,
+          271.0625
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "shape_type": "polygon",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "carton_visible",
+      "points": [
+        [
+          394.6640625,
+          270.671875
+        ],
+        [
+          411.4609375,
+          240.98437499999997
+        ],
+        [
+          406.7734375,
+          260.515625
+        ],
+        [
+          394.2734375,
+          281.609375
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "shape_type": "polygon",
+      "flags": {},
+      "mask": null
+    }
+  ],
+  "imagePath": "../../annotation_task/images/repeat_000001.png",
+  "imageData": null,
+  "imageHeight": 489,
+  "imageWidth": 653
+}

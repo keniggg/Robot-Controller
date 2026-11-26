@@ -1,0 +1,1134 @@
+--- a/src/alicia_grasp_modes/src/alicia_grasp_modes/contact_station_remote.py
++++ b/src/alicia_grasp_modes/src/alicia_grasp_modes/contact_station_remote.py
+@@ -21,7 +21,7 @@
+         self._contact_station_ack_pub = rospy.Publisher(ACK_TOPIC, String, queue_size=4)
+         self._contact_station_sub = rospy.Subscriber(REQUEST_TOPIC, String, self._contact_station_request_cb, queue_size=4)
+ 
+-    def _contact_station_context(self, request):
++    def _contact_station_live_context(self, request):
+         measurement = getattr(self, '_measurement_remote_request', None) or {}
+         session = self._observe_return_session or {}
+         phase = getattr(self, '_station_compute_phase', None)
+@@ -39,13 +39,23 @@
+                 or self._measurement_remote_epoch_ns != request['control_epoch_ns']
+                 or self._unknown_identity_pending is not None
+                 or self._unknown_identity_retired_selection == self._mode_selection
+-                or self._station_compute_pending or self._station_compute_retired
++                or self._station_compute_retired
+                 or self._station_compute_task_state != 'MOVE_PREGRASP'
+                 or phase is None or not phase.active or phase.planning_stage != 'contact_replan'
+                 or phase.phase_id != request['phase_id'] or phase.header.stamp.to_nsec() != request['phase_started_ns']
+                 or phase.reference_target_track_id != request['target_track_id']
+                 or rospy.get_param('/gui/joint_direct_mode', False) is not False
+                 or int(self._ros_source_clock_ns()) >= min(request['deadline_ns'], phase.deadline.to_nsec(), session['deadline_ns'])):
++            raise ValueError('CONTACT_STATION_REMOTE_CONTEXT_CHANGED')
++
++    def _contact_station_pending_retirement_allowed(self, request):
++        check = getattr(self, '_station_contact_pending_retirement_allowed', None)
++        return bool(check is not None and check(request))
++
++    def _contact_station_context(self, request):
++        self._contact_station_live_context(request)
++        if (self._station_compute_pending
++                and not self._contact_station_pending_retirement_allowed(request)):
+             raise ValueError('CONTACT_STATION_REMOTE_CONTEXT_CHANGED')
+         plans = self._contact_station_plan_candidates(request)
+         if not any(plan is not None and plan.valid and plan.plan_id == request['plan_id']
+@@ -91,6 +101,7 @@
+                     self._contact_station_retired_measurement = request['measurement_sha256']
+                     # Retiring a computation contract is not retiring identity.
+                     # Do not invoke _station_compute_retire(), which means loss.
++                    self._station_contact_history = None
+                     self._station_compute_reference = None
+                     self._station_compute_work.clear()
+                     self._station_compute_ready_history.clear()
+--- a/src/alicia_grasp_modes/src/alicia_grasp_modes/station_compute_wait_remote.py
++++ b/src/alicia_grasp_modes/src/alicia_grasp_modes/station_compute_wait_remote.py
+@@ -36,6 +36,7 @@
+ class StationComputeWaitRemoteMixin:
+     def _reset_station_compute_wait(self):
+         self._contact_station_prepared = None
++        self._station_contact_history = None
+         self._contact_station_retired_measurement = None
+         self._station_compute_reference = None
+         self._station_compute_pending = False
+@@ -70,7 +71,8 @@
+                 self._station_compute_retire('historical station READY changed')
+                 return True
+         tombstone = self._station_feedback_gap_tombstones.get(ns)
+-        if tombstone is None or self._station_compute_reference is None:
++        reference = self._station_compute_reference or self._station_contact_history
++        if tombstone is None or reference is None:
+             return False
+         if status.get('target_lost') is True:
+             return False  # A real loss is never a canceled pending message.
+@@ -81,7 +83,7 @@
+                     or status.get('station_compute_wait') != tombstone['contract']
+                     or reference_binding(status, self._mode_selection)
+                         != tombstone['contract']['binding']['reference_binding']
+-                    or self._station_compute_reference['contract']['binding'] != tombstone['contract']['binding']):
++                    or reference['contract']['binding'] != tombstone['contract']['binding']):
+                 raise ValueError('late station gap receipt changed')
+             stamps = validate_station_feedback_gap(status.get('station_feedback_gap'),
+                 contract=tombstone['contract'], now_ns=int(self._ros_source_clock_ns()),
+@@ -406,6 +408,7 @@
+         return super()._measurement_remote_ack(request, accepted, reason, qualified)
+ 
+     def _station_compute_retire(self, reason):
++        self._station_contact_history = None
+         self._station_compute_reference = None
+         self._station_compute_work.clear()
+         self._station_compute_ready_history.clear()
+@@ -563,7 +566,8 @@
+             return False
+         if not self._station_compute_scope():
+             if self._station_compute_pending:
+-                self._station_compute_retire('pending station context changed')
++                if not self._station_contact_preserve_history():
++                    self._station_compute_retire('pending station context changed')
+             else:
+                 # CONTACT/motion leaves this exception before any action. Its
+                 # original frozen-contact loss rules continue unchanged.
+@@ -667,7 +671,8 @@
+                     or status.get('selection_stamp_ns') != (self._mode_selection or {}).get('stamp_ns')):
+                 return
+             reference = self._station_compute_reference
+-            if ((reference is not None or self._station_requalification_hold is not None)
++            if ((reference is not None or self._station_requalification_hold is not None
++                    or self._station_contact_history is not None)
+                     and status.get('mode') == 'unknown'
+                     and (status.get('target_lost') is True or status.get('first_loss') is not None)):
+                 self._station_compute_retire('producer retired target')
+@@ -694,7 +699,8 @@
+                     and status['station_compute_wait'] != reference['contract']):
+                 self._station_compute_retire('same ready source changed its contract')
+                 return
+-            if (self._station_compute_reference is not None or self._station_requalification_hold is not None) and (status.get('target_lost') is True or status.get('first_loss') is not None):
++            if (self._station_compute_reference is not None or self._station_requalification_hold is not None
++                    or self._station_contact_history is not None) and (status.get('target_lost') is True or status.get('first_loss') is not None):
+                 self._station_compute_retire('producer retired target')
+                 return
+             self._station_compute_admit_ready_before_tick(ns)
+@@ -957,7 +963,7 @@
+                 if msg.detected is not False:
+                     self._station_compute_retire('discarded station source became detected')
+                 return
+-            reference = self._station_compute_reference
++            reference = self._station_compute_reference or self._station_contact_history
+             if (ns <= self._station_compute_cutoff_ns
+                     and (not self._station_compute_pending
+                          or (reference is not None and ns < reference['contract']['source_ns']))):
+@@ -973,7 +979,7 @@
+                     and msg.detected and msg != reference['object']):
+                 self._station_compute_retire('same source changed measured object')
+                 return
+-            if self._station_compute_reference is not None and not msg.detected:
++            if (self._station_compute_reference is not None or self._station_contact_history is not None) and not msg.detected:
+                 self._station_compute_quarantine(ns)
+             if self._station_compute_pending:
+                 self._station_compute_join_locked()
+@@ -1002,7 +1008,7 @@
+                     if np.any(normalized):
+                         self._station_compute_retire('discarded station source became nonempty')
+                     return
+-            reference = self._station_compute_reference
++            reference = self._station_compute_reference or self._station_contact_history
+             if (ns <= self._station_compute_cutoff_ns
+                     and (not self._station_compute_pending
+                          or (reference is not None and ns < reference['contract']['source_ns']))):
+@@ -1025,6 +1031,9 @@
+             if (reference is not None and msg.header.stamp.to_nsec() == reference['contract']['source_ns']
+                     and np.any(mask) and digest != reference['mask']):
+                 self._station_compute_retire('same source changed measured mask')
++                return
++            if self._station_contact_history is not None and not (mask.ndim == 2 and np.any(mask)):
++                self._station_compute_quarantine(ns)
+                 return
+             if self._station_compute_pending:
+                 self._station_compute_join_locked()
+@@ -1185,6 +1194,51 @@
+             raise ValueError('station_contact_audit_work_changed')
+         proof['contact_audit'] = dict(receipt=deepcopy(receipt), reference=deepcopy(reference))
+ 
++    def _station_contact_preserve_history(self):
++        """Disarm stationary privileges, retaining only a published audit fact.
++
++        MOVE is not evidence that a task froze this plan. No ACK is issued here;
++        the exact, parsed retirement request must still match this history and
++        pass every original contact owner/phase/deadline check afterwards.
++        """
++        if (not self._station_compute_pending or not self._station_compute_soft_wait
++                or self._station_compute_retired
++                or self._station_compute_task_state != 'MOVE_PREGRASP'
++                or not getattr(self, 'robot_execution_active', False)):
++            return False
++        reference = self._station_compute_reference or self._station_contact_history
++        if reference is None:
++            return False
++        from alicia_flexible_grasp.robot.observation_path_guard import committed_plan_digest
++        for proof in list(self._station_compute_work.values()):
++            plan = proof.get('contact_proposal')
++            if plan is None:
++                continue
++            try:
++                # A local lookup key, never a prepare or a claim of task freeze.
++                query = dict(proof['binding'], plan_id=plan.plan_id,
++                    plan_source_ns=plan.header.stamp.to_nsec(),
++                    plan_sha256=committed_plan_digest(plan),
++                    measurement_sha256=measurement_digest(self._measurement_remote_request),
++                    deadline_ns=min(reference['contract']['phase_deadline_ns'],
++                        reference['contract']['session_deadline_ns']))
++                self._contact_station_live_context(query)
++                if not self._station_contact_audited_proposals(query):
++                    continue
++                self._station_contact_history = dict(contract=deepcopy(reference['contract']))
++                self._station_compute_reference = None
++                return True
++            except (ValueError, KeyError, TypeError, AttributeError, IndexError):
++                continue
++        return False
++
++    def _station_contact_pending_retirement_allowed(self, request):
++        # Both prepare and retire arrive under the original control/stream/
++        # geometry locks. Never turn arbitrary pending into publication or work
++        # authority, and never use a latest-preview fallback for this exception.
++        return (self._station_contact_preserve_history()
++            and bool(self._station_contact_audited_proposals(request)))
++
+     def _station_contact_audited_proposals(self, request):
+         """An already published/audited proposal can attest its exact retire.
+ 
+@@ -1274,6 +1328,20 @@
+                 reference = self._station_compute_reference
+                 self._station_compute_context(reference['contract'])
+                 now = int(self._ros_source_clock_ns())
++                mono = time.monotonic()
++                if now < reference['last_now_ns'] or mono >= reference['identity_monotonic']:
++                    raise ValueError('station_compute_wait_clock_or_deadline')
++                self._station_compute_support_gap_live(reference, now)
++                state = validate_contract(reference['contract'],
++                    binding=proof['binding'], now_ns=now)
++                reference['last_now_ns'] = now
++                if state == 'PENDING' or mono >= reference['geometry_monotonic']:
++                    # Context validation may consume the last fresh-source
++                    # margin. Keep only this registered owner's private work;
++                    # release both locks before waiting for a real new join.
++                    # Neither source nor identity/phase clocks are renewed.
++                    self._station_compute_quarantine(clock_only=True)
++                    continue
+                 validate_registration(reference['contract'],
+                     binding=proof['binding'], now_ns=now)
+                 return build_receipt(plan,
+@@ -1363,6 +1431,8 @@
+                 now = int(self._ros_source_clock_ns())
+                 latest_feedback_ns = max((ns for ns, _q in rows), default=0)
+                 signature = (id(reference), self._station_compute_pending,
++                    self._station_compute_soft_wait,
++                    self._stream_generation,
+                     self._station_compute_scope(),
+                     not 0 <= now-latest_feedback_ns < 800_000_000,
+                     bool(reference and now < reference['last_now_ns']),
+--- a/src/alicia_grasp_modes/src/alicia_grasp_modes/station_compute_wait_task.py
++++ b/src/alicia_grasp_modes/src/alicia_grasp_modes/station_compute_wait_task.py
+@@ -23,6 +23,10 @@
+ 
+ 
+ PENDING = 'TARGET_PROCESSING_PENDING'
++
++
++class _StationContactPending(ValueError):
++    """A contact metadata freeze has not changed authority and can wait."""
+ 
+ 
+ def _ns(value):
+@@ -195,11 +199,18 @@
+                     or record['pending']):
+                 return fail(PENDING, 'waiting for the receipt current station source')
+             self._station_task_context(current, admission=True)
+-            validate_registration(current, binding=binding, now_ns=rospy.Time.now().to_nsec())
+-            if time.monotonic() >= min(record['geometry_mono'], record['identity_mono']):
+-                return fail(PENDING, 'current station original monotonic geometry window expired')
++            # This record was already independently registered while fresh.
++            # Its geometry can expire during context validation; that does not
++            # erase its measured provenance or renew its original deadlines.
++            state = validate_contract(current, binding=binding, now_ns=rospy.Time.now().to_nsec())
++            mono = time.monotonic()
++            if mono >= record['identity_mono']:
++                raise ValueError('station_task_identity_expired')
+             if source_witness(current, record['object'], record['mask']) != self._station_contact_sources.get(current['source_ns']):
+                 raise ValueError('station_contact_current_join_changed')
++            if state == 'PENDING' or mono >= record['geometry_mono']:
++                self._station_task_quarantine()
++                return fail(PENDING, 'waiting for a new independently measured station after geometry expiry')
+             return self._station_task_result(True, 'STATION_CONTACT_COMPUTATION_BOUND', '')
+         except (ValueError, KeyError, TypeError, AttributeError, OverflowError) as exc:
+             return fail('STATION_CONTACT_PROVENANCE_INVALID', str(exc))
+@@ -1025,6 +1036,9 @@
+                 super().obj_cb(obj)
+                 if getattr(self, 'latest_obj', None) is None:
+                     raise ValueError('station_task_original_object_gate_rejected')
++                # Pair clocks before any further validation work; a stalled
++                # ROS clock must not extend the original monotonic window.
++                mono = time.monotonic()
+                 now = rospy.Time.now().to_nsec()
+                 registered = validate_registration(contract, binding=contract['binding'], now_ns=now)
+                 if record is not None and record['pending']:
+@@ -1050,7 +1064,6 @@
+                             or (status['station_compute_recovery'],))
+                     except (ValueError, KeyError, TypeError, AttributeError, OverflowError):
+                         pass
+-                mono = time.monotonic()
+                 if gap_sources:
+                     self._station_task_gap_history[record['contract']['source_ns']] = dict(
+                         contract=deepcopy(record['contract']), object=deepcopy(record['object']),
+@@ -1106,25 +1119,28 @@
+         if (witness is not None and status.get('state') == 'pending'
+                 and status.get('detail') == STATION_REQUALIFICATION
+                 and status.get('target_lost') is False and status.get('first_loss') is None):
+-            try:
+-                parent = witness['parent_contract']
+-                known = self._station_task_proven_contracts.get(parent['source_ns'])
+-                if known is None:
+-                    known = self._station_requalification_tombstones.get(parent['source_ns'])
+-                if known != parent:
++            # Parent lookup, validation and active quarantine refer to one
++            # record transaction, just like ordinary status registration.
++            with self._grasp6d_plan_guard():
++                try:
++                    parent = witness['parent_contract']
++                    known = self._station_task_proven_contracts.get(parent['source_ns'])
++                    if known is None:
++                        known = self._station_requalification_tombstones.get(parent['source_ns'])
++                    if known != parent:
++                        return
++                    # Unknown TCPROS ordering may deliver this notice before our
++                    # SDK callback. It can quarantine geometry but cannot enroll
++                    # the recovery: only local measured feedback does that.
++                    validate_station_requalification(witness, parent=known,
++                        feedback=[(witness['feedback_stamp_ns'], witness['feedback_q_rad'])],
++                        now_ns=rospy.Time.now().to_nsec())
++                    self._station_task_check()
++                    if self._station_task_record is not None:
++                        self._station_task_quarantine()
+                     return
+-                # Unknown TCPROS ordering may deliver this notice before our
+-                # SDK callback. It can quarantine geometry but cannot enroll
+-                # the recovery: only local measured feedback does that.
+-                validate_station_requalification(witness, parent=known,
+-                    feedback=[(witness['feedback_stamp_ns'], witness['feedback_q_rad'])],
+-                    now_ns=rospy.Time.now().to_nsec())
+-                self._station_task_check()
+-                if self._station_task_record is not None:
+-                    self._station_task_quarantine()
+-                return
+-            except (ValueError, KeyError, TypeError, AttributeError):
+-                return
++                except (ValueError, KeyError, TypeError, AttributeError):
++                    return
+         if not self._station_task_receiving():
+             return
+         if self._station_task_record is None and not isinstance(status.get('station_compute_wait'), dict):
+@@ -1328,7 +1344,10 @@
+         return None
+ 
+     def _copy_near_field_preview_candidate(self, current_plan, *args, **kwargs):
+-        self._station_task_check()
++        # The check may quarantine its record; keep callbacks from replacing
++        # that record between validation and quarantine.
++        with self._grasp6d_plan_guard():
++            self._station_task_check()
+         if self._station_requalification_task is not None:
+             gcfg = args[1] if len(args) > 1 else kwargs.get('gcfg', {})
+             try:
+@@ -1410,6 +1429,9 @@
+             if contact and record is not None and self._station_contact_needs_receipt(plan):
+                 proof = self._station_contact_provenance(plan)
+                 if not proof.ok:
++                    if (proof.code == PENDING and self._station_contact_commit_entered
++                            and self._station_contact_rebind_candidate == plan):
++                        raise _StationContactPending(proof.reason)
+                     raise ValueError(proof.code+': '+proof.reason)
+                 if (not self._station_contact_commit_entered
+                         or self._station_contact_rebind_candidate != plan):
+@@ -1419,6 +1441,9 @@
+                     registered_source_ns=record['contract']['source_ns'])
+             fault = self._station_task_plan_failure(plan)
+             if fault is not None:
++                if (fault.code == PENDING and self._station_contact_commit_entered
++                        and self._station_contact_rebind_candidate == plan):
++                    raise _StationContactPending(fault.reason)
+                 raise ValueError(fault.code+': '+fault.reason)
+             h = self._station_task_handoff
+             if h is not None:
+@@ -1584,5 +1609,12 @@
+                             return original_action()
+                         finally:
+                             self._station_contact_commit_entered = False
+-                    return super()._invoke_plan_bound_action(plan, gcfg, stage_label, commit_contact)
++                    try:
++                        return super()._invoke_plan_bound_action(plan, gcfg, stage_label, commit_contact)
++                    except _StationContactPending:
++                        # Only the metadata freeze above can signal this, and
++                        # only before super()._freeze_execution_plan mutates
++                        # authority. Release the guard and await a new READY;
++                        # no physical action or completed freeze is retried.
++                        continue
+                 return super()._invoke_plan_bound_action(plan, gcfg, stage_label, action)
+--- a/src/alicia_grasp_modes/tests/test_frozen_station_retirement_history.py
++++ b/src/alicia_grasp_modes/tests/test_frozen_station_retirement_history.py
+@@ -0,0 +1,171 @@
++"""Actual freeze/three-owner retirement; synthetic RGBD and recorded geometry.
++
++The existing fixture supplies the geometric audit report, inert RPC/transport
++and action sentinel. Real registration, audit commit, freeze and retirement
++validators run; these tests never establish physical grasp success.
++"""
++from copy import deepcopy
++import json
++import hashlib
++import inspect
++from pathlib import Path
++
++import numpy as np
++import pytest
++from std_msgs.msg import Header, String
++from alicia_flexible_grasp_supervisor.msg import GraspState
++from test_gen11_contact_compute_admission_independent import (
++    context, computed, audit, freeze, retirement, feed_feedback, custom_frame,
++    publication, at, nsnow)
++
++
++def frozen_gap(monkeypatch, tmp_path):
++    c = computed(context(monkeypatch))
++    root = Path(__file__).resolve().parents[1]/'src/alicia_grasp_modes'
++    loaded = {}
++    for method, name in [(c.node._contact_station_live_context, 'contact_station_remote.py'),
++                         (c.node._station_contact_preserve_history, 'station_compute_wait_remote.py')]:
++        path = Path(inspect.getsourcefile(method)).resolve()
++        assert path == root/name
++        loaded[str(path)] = hashlib.sha256(path.read_bytes()).hexdigest()
++    (tmp_path/'loaded_sources.json').write_text(json.dumps(loaded, indent=2)+'\n')
++    audit(c, tmp_path)
++    c.frozen = freeze(c)
++    c.original_contract = deepcopy(c.node._station_compute_reference['contract'])
++    c.clock[0] += .82
++    c.joint(c.clock[0]); feed_feedback(c)
++    c.node._station_compute_poll()
++    assert c.node._station_compute_pending and c.node._station_compute_soft_wait
++    assert not c.node._station_compute_retired
++    assert c.node._station_compute_work_certificate(c.ticket)
++    custom_frame(c.producer, c.clock, c.joint, target_depth=.35)
++    feed_feedback(c)
++    c.fresh = publication(c.producer)
++    assert c.fresh['status']['state'] == 'ready'
++    assert c.fresh['object'].detected and c.producer.first_loss is None
++    assert c.task._station_contact_is_admitted(c.frozen)
++    return c
++
++
++def hold(c):
++    state = GraspState(state='MOVE_PREGRASP', active=True)
++    c.producer._station_compute_state_cb(state); c.node.grasp_state_cb(state)
++    c.node._station_compute_poll()
++    assert c.node._station_contact_history == dict(contract=c.original_contract)
++    assert c.node._station_compute_reference is None
++    assert c.node._station_compute_pending and c.node._station_compute_soft_wait
++    assert not c.node._station_compute_work_certificate(c.ticket)
++    assert c.node._station_compute_ticket_code(c.ticket) == 'TARGET_PROCESSING_PENDING'
++
++
++@pytest.mark.parametrize('tick', ['before_prepare', 'deferred'])
++def test_frozen_clock_gap_exact_retirement_reaches_original_action_only_once(monkeypatch, tmp_path, tick):
++    c = frozen_gap(monkeypatch, tmp_path)
++    plan = deepcopy(c.frozen)
++    publications = len(c.task._frozen_contact_pub.messages)
++    retirement(c, c.frozen, tick_at=tick)
++    n = c.node
++    assert n._station_contact_history is None and n._station_compute_reference is None
++    assert n._station_compute_pending  # No READY or computation permission was restored.
++    assert not n._station_compute_work and not n._station_compute_work_certificate(c.ticket)
++    assert not n._station_compute_retired  # Identity was not declared lost.
++    assert c.task._bound_execution_plan == plan
++    assert len(c.task._frozen_contact_pub.messages) == publications == 1
++    assert len(c.motion_sentinel) == 1
++    for request in c.handshakes:
++        n._contact_station_request_cb(String(data=json.dumps(request)))
++        assert json.loads(n._contact_station_ack_pub.messages[-1].data)['accepted'] is False
++    assert len(c.motion_sentinel) == 1
++
++
++@pytest.mark.parametrize('fault', ['preview_only', 'uncommitted', 'audit_changed', 'request_digest',
++    'manual', 'control_epoch', 'generation', 'phase', 'phase_deadline', 'session_deadline',
++    'target_loss', 'first_loss', 'false_object', 'empty_mask', 'historical_object', 'hard_pending'])
++def test_historical_retirement_never_hides_real_fault(monkeypatch, tmp_path, fault):
++    c = frozen_gap(monkeypatch, tmp_path)
++    hold(c)
++    n = c.node
++    original = n._contact_station_request_cb
++    injected = []
++    def receive(msg):
++        req = json.loads(msg.data)
++        if not injected:
++            injected.append(True)
++            proof = n._station_compute_work[c.ticket.request_id]
++            if fault == 'preview_only': proof['contact_published'] = False
++            elif fault == 'uncommitted': proof.pop('contact_audit')
++            elif fault == 'audit_changed': n._latest_gate_audit_reference = dict(n._latest_gate_audit_reference, report_sha256='f'*64)
++            elif fault == 'request_digest':
++                req['plan_sha256'] = 'f'*64; msg = String(data=json.dumps(req))
++            elif fault == 'manual': c.params['/gui/joint_direct_mode'] = True
++            elif fault == 'control_epoch':
++                n._measurement_remote_epoch_cb(Header(stamp=at(n._measurement_remote_epoch_ns+1), frame_id='sdk_reference_epoch'))
++            elif fault == 'generation':
++                before = n._stream_generation
++                assert n._advance_target_instance_epoch('MODEL_RELOADED', preserve_identity=True)
++                assert n._stream_generation != before
++            elif fault == 'phase':
++                phase = deepcopy(c.phase); phase.active = False
++                n.near_field_state_cb(phase)
++            elif fault == 'phase_deadline': c.clock[0] = c.phase.deadline.to_sec()
++            elif fault == 'session_deadline': c.clock[0] = c.session['deadline_ns']/1e9
++            elif fault in ('target_loss', 'first_loss'):
++                status = deepcopy(c.fresh['status'])
++                if fault == 'target_loss': status['target_lost'] = True
++                else: status['first_loss'] = dict(reason='true independent source loss')
++                n._station_compute_status_cb(status)
++                assert n._station_compute_retired and n._station_contact_history is None
++            elif fault in ('false_object', 'historical_object'):
++                obj = deepcopy(c.fresh['object'])
++                if fault == 'false_object': obj.detected = False
++                else:
++                    obj = deepcopy(c.ready['object']); obj.pose_base.pose.position.x += .01
++                n.object_cb(obj)
++                assert n._station_compute_retired and n._station_contact_history is None
++            elif fault == 'empty_mask':
++                msgmask = deepcopy(c.fresh['mask'])
++                pixels = n.bridge.imgmsg_to_cv2(msgmask, desired_encoding='mono8')
++                empty = n.bridge.cv2_to_imgmsg(np.zeros_like(pixels), encoding='mono8')
++                empty.header = deepcopy(msgmask.header); n.mask_cb(empty)
++                assert n._station_compute_retired and n._station_contact_history is None
++            else:
++                n._station_compute_quarantine(c.fresh['object'].header.stamp.to_nsec())
++                assert n._station_compute_retired and n._station_contact_history is None
++        original(msg)
++        if fault in ('phase_deadline', 'session_deadline'):
++            assert not n._contact_station_ack_pub.messages
++            raise ValueError('original expired-request parser emitted no ACK')
++    monkeypatch.setattr(n, '_contact_station_request_cb', receive)
++    with pytest.raises((AssertionError, ValueError, RuntimeError)):
++        retirement(c, c.frozen)
++    assert injected
++    assert not getattr(c, 'motion_sentinel', [])
++    assert all(not json.loads(m.data)['accepted'] for m in n._contact_station_ack_pub.messages)
++
++
++@pytest.mark.parametrize('fault', ['manual', 'generation', 'target_loss', 'plan_digest'])
++def test_actual_prepare_does_not_hide_change_before_actual_retire(monkeypatch, tmp_path, fault):
++    c = frozen_gap(monkeypatch, tmp_path)
++    hold(c)
++    n = c.node; original = n._contact_station_request_cb
++    prepared = []
++    def receive(msg):
++        req = json.loads(msg.data)
++        if req['state'] == 'retire':
++            assert prepared
++            if fault == 'manual': c.params['/gui/joint_direct_mode'] = True
++            elif fault == 'generation': n._advance_target_instance_epoch('MODEL_RELOADED', preserve_identity=True)
++            elif fault == 'target_loss':
++                status = deepcopy(c.fresh['status']); status['target_lost'] = True
++                n._station_compute_status_cb(status)
++            else:
++                n._station_compute_work[c.ticket.request_id]['contact_proposal'].poses[0].position.x += .001
++        original(msg)
++        if req['state'] == 'prepare':
++            assert json.loads(n._contact_station_ack_pub.messages[-1].data)['accepted']
++            prepared.append(True)
++    monkeypatch.setattr(n, '_contact_station_request_cb', receive)
++    with pytest.raises((AssertionError, ValueError, RuntimeError)):
++        retirement(c, c.frozen)
++    assert prepared and not getattr(c, 'motion_sentinel', [])
++    assert not json.loads(n._contact_station_ack_pub.messages[-1].data)['accepted']
+--- a/src/alicia_grasp_modes/tests/test_station_contact_current_wait.py
++++ b/src/alicia_grasp_modes/tests/test_station_contact_current_wait.py
+@@ -0,0 +1,147 @@
++"""An already registered station can wait, but expired geometry cannot commit.
++
++Clock delay is inserted after the real context validator; no provenance,
++geometry, owner, plan, or submission validator is replaced with success.
++"""
++from copy import deepcopy
++import threading
++import pytest
++import rospy
++
++from test_station_contact_admission import station, configured, computed, feedback, frame, deliver
++from test_gen11_contact_compute_admission_independent import (
++    context as actors, computed as actor_computed, audit, measured_row,
++    feed_feedback, retirement, task_base)
++from alicia_grasp_modes.station_compute_reacquisition import validate_registration
++from alicia_grasp_modes import station_compute_wait_task as wait
++
++
++def expire_during_context(monkeypatch, c, kind='ros'):
++    n=c.node; original=n._station_task_context; entered=[]
++    record=n._station_task_record
++    def context(contract, *a, **kw):
++        result=original(contract,*a,**kw)
++        if kw.get('admission') and not entered:
++            entered.append(True)
++            if kind in ('ros','both','witness'):
++                c.now[0]=contract['geometry_deadline_ns']+1
++            if kind in ('mono','both'):c.mono[0]=record['geometry_mono']+1e-8
++            if kind=='identity_ros':c.now[0]=contract['identity_deadline_ns']
++            if kind=='identity_mono':c.mono[0]=record['identity_mono']
++            if kind=='witness':record['object'].pose_base.pose.position.x+=.001
++            if kind=='future':c.now[0]=contract['source_ns']-1
++        return result
++    monkeypatch.setattr(n,'_station_task_context',context)
++    return entered
++
++
++@pytest.mark.parametrize('kind',['ros','mono','both'])
++def test_already_registered_geometry_crossing_waits_without_renewal(station,monkeypatch,kind):
++    c=station;n=c.node;plan,receipt,contract=computed(c)
++    n.grasp6d_preview_plan_cb(plan)
++    record=n._station_task_record; old=deepcopy(record['contract'])
++    deadlines=(record['geometry_mono'],record['identity_mono'])
++    entered=expire_during_context(monkeypatch,c,kind)
++    result=n._station_contact_provenance(plan)
++    assert entered and not result.ok and result.code==wait.PENDING and not result.terminal_for_request
++    assert n._station_task_record is record and record['pending']
++    assert record['contract']==old and (record['geometry_mono'],record['identity_mono'])==deadlines
++    assert n._station_contact_proposal==plan and n._station_contact_admitted is None
++    assert n.latest_target_geometry is None and n.latest_grasp6d_preview_plan is None
++    assert not n._station_task_retired
++
++
++@pytest.mark.parametrize('kind',['identity_ros','identity_mono','witness','future'])
++def test_real_provenance_or_identity_failure_is_never_pending(station,monkeypatch,kind):
++    c=station;plan,_,_=computed(c)
++    expire_during_context(monkeypatch,c,kind)
++    result=c.node._station_contact_provenance(plan)
++    assert not result.ok and result.terminal_for_request
++    assert result.code=='STATION_CONTACT_PROVENANCE_INVALID'
++    assert c.node._station_contact_admitted is None
++
++
++def test_initial_late_registration_still_cannot_create_identity(station):
++    c=station;plan,_,contract=computed(c)
++    with pytest.raises(ValueError,match='registration_too_late'):
++        validate_registration(contract,binding=contract['binding'],now_ns=contract['geometry_deadline_ns'])
++
++
++@pytest.mark.parametrize('boundary',['copy','freeze'])
++@pytest.mark.parametrize('outcome',['fresh','manual','epoch','phase','no_new_source'])
++def test_actual_contact_caller_rechecks_new_ready_before_single_commit(monkeypatch,tmp_path,boundary,outcome):
++    c=actor_computed(actors(monkeypatch));audit(c,tmp_path)
++    n=c.task; old_plan=deepcopy(n._bound_execution_plan)
++    old_digest=n._bound_execution_plan_digest; old_epoch=n._following_epoch_ns
++    old_phase=deepcopy(n._published_near_field_phase);old_session=deepcopy(n._observe_return_session)
++    old_contact=deepcopy(c.contact);old_receipt=deepcopy(c.receipt)
++    old_record=n._station_task_record;old_contract=deepcopy(old_record['contract'])
++    old_mono=(old_record['geometry_mono'],old_record['identity_mono'])
++    crossed=threading.Event();pending=threading.Event();done=threading.Event()
++    results=[];commits=[]; original_context=n._station_task_context
++    original_note=n._station_contact_note; original_freeze=task_base.GraspTaskNode._freeze_execution_plan
++    def delayed_context(contract,*a,**kw):
++        result=original_context(contract,*a,**kw)
++        if (kw.get('admission') and not crossed.is_set()
++                and (boundary=='copy' or n._station_contact_commit_entered)):
++            # Equivalent to R5's elapsed validation work crossing the source
++            # deadline. The next callback must acquire the real task guard.
++            c.clock[0]=(contract['geometry_deadline_ns']+7_400_000)/1e9
++            c.joint(c.clock[0]);feed_feedback(c)
++            crossed.set()
++        return result
++    def note(plan,result):
++        value=original_note(plan,result)
++        if crossed.is_set() and result.code==wait.PENDING:pending.set()
++        return value
++    def freeze_once(self,plan,*a,**kw):
++        commits.append(deepcopy(plan));return original_freeze(self,plan,*a,**kw)
++    monkeypatch.setattr(n,'_station_task_context',delayed_context)
++    monkeypatch.setattr(n,'_station_contact_note',note)
++    monkeypatch.setattr(task_base.GraspTaskNode,'_freeze_execution_plan',freeze_once)
++    # Inert transport and scheduler wait only; original call/commit gates run.
++    n._set_near_field_preview_stream=lambda cfg,enabled:True
++    monkeypatch.setattr(rospy,'sleep',lambda seconds:threading.Event().wait(.002))
++    def run():
++        try:results.append(n._maybe_rebind_near_field_grasp6d_plan(c.gcfg,{},c.observation))
++        except BaseException as exc:results.append(exc)
++        finally:done.set()
++    worker=threading.Thread(target=run,daemon=True);worker.start()
++    try:
++        assert pending.wait(2),results
++        with n._grasp6d_plan_guard():
++            assert not commits and n._station_contact_admitted is None
++            assert n._bound_execution_plan==old_plan and n._bound_execution_plan_digest==old_digest
++            assert n._following_epoch_ns==old_epoch
++            assert n._published_near_field_phase==old_phase and n._observe_return_session==old_session
++            assert old_record['contract']==old_contract
++            assert (old_record['geometry_mono'],old_record['identity_mono'])==old_mono
++            assert n._station_contact_proposal==old_contact
++        assert not done.wait(.025)
++        if outcome=='fresh':
++            measured_row(c,step=.2)
++        elif outcome=='manual':c.params['/gui/joint_direct_mode']=True
++        elif outcome=='epoch':n._following_epoch_ns+=1
++        elif outcome=='phase':
++            c.clock[0]=old_phase.deadline.to_sec();c.joint(c.clock[0]);feed_feedback(c)
++        else:
++            c.clock[0]=old_contract['identity_deadline_ns']/1e9;c.joint(c.clock[0]);feed_feedback(c)
++        assert done.wait(2),n.states
++        worker.join()
++        assert len(results)==1 and not isinstance(results[0],BaseException),results
++        if outcome=='fresh':
++            assert results[0]==old_contact and commits==[old_contact]
++            assert len(n._frozen_contact_pub.messages)==1
++            assert n._station_contact_admitted['registered_source_ns']>old_contract['source_ns']
++            assert n._published_near_field_phase==old_phase
++            assert n._observe_return_session['deadline_ns']==old_session['deadline_ns']
++            assert c.contact==old_contact and c.receipt==old_receipt
++            retirement(c,results[0])
++            assert len(c.motion_sentinel)==1
++        else:
++            assert results[0] is None and not commits
++            assert not n._frozen_contact_pub.messages and n._station_contact_admitted is None
++    finally:
++        if not done.is_set():
++            n.active=False;c.clock[0]=old_phase.deadline.to_sec()+1
++            done.wait(2);worker.join(timeout=2)
+--- a/src/alicia_grasp_modes/tests/test_station_contact_remote_current_wait.py
++++ b/src/alicia_grasp_modes/tests/test_station_contact_remote_current_wait.py
+@@ -0,0 +1,207 @@
++"""Receipt construction crossing its current-source window, no ROS or motion.
++
++The real context, ticket, wait, quarantine and three-topic registration execute.
++Synthetic pixels/plan geometry isolate admission, not physical grasp quality.
++"""
++from copy import deepcopy
++import sys
++import threading
++
++import pytest
++
++from test_station_compute_wait_remote import station
++from test_observation_measurement_remote import context
++from test_station_compute_work_handoff import next_row
++from test_gen11_contact_remote_receipt import published_contact
++from test_remote_modes import base
++from alicia_grasp_modes.station_contact_admission import validate_receipt
++from alicia_grasp_modes import station_compute_wait_remote as implementation
++
++
++def cross_after_real_context(c, monkeypatch, fault):
++    n = c.node
++    original = n._station_compute_context
++    crossed = []
++    mono_offset = [0.]
++    original_mono = implementation.time.monotonic
++    monkeypatch.setattr(implementation.time, 'monotonic',
++                        lambda: original_mono() + mono_offset[0])
++
++    def checked(contract, *args, **kwargs):
++        result = original(contract, *args, **kwargs)
++        if (not crossed and sys._getframe(1).f_code.co_name
++                == '_station_contact_computation_receipt'):
++            crossed.append(True)
++            record = n._station_compute_reference
++            if fault == 'geometry_ros':
++                c.clock[0] = (contract['geometry_deadline_ns'] + 1_000_000) / 1e9
++            elif fault == 'geometry_exact':
++                c.clock[0] = contract['geometry_deadline_ns'] / 1e9
++            elif fault == 'geometry_mono':
++                mono_offset[0] = record['geometry_monotonic'] - original_mono() + .001
++            elif fault == 'identity_ros':
++                c.clock[0] = contract['identity_deadline_ns'] / 1e9
++            elif fault == 'identity_mono':
++                mono_offset[0] = record['identity_monotonic'] - original_mono() + .001
++            elif fault == 'clock_back':
++                c.clock[0] -= .01
++            else:
++                raise AssertionError(fault)
++        return result
++
++    monkeypatch.setattr(n, '_station_compute_context', checked)
++    return crossed
++
++
++def start_receipt(n, plan, ticket, monkeypatch):
++    entered = threading.Event()
++    done = threading.Event()
++    results = []
++    wait = n._stream_condition.wait
++
++    def tracked_wait(*args, **kwargs):
++        entered.set()
++        return wait(*args, **kwargs)
++
++    monkeypatch.setattr(n._stream_condition, 'wait', tracked_wait)
++
++    def run():
++        try:
++            results.append(n._station_contact_computation_receipt(plan, ticket))
++        except Exception as exc:
++            results.append(exc)
++        finally:
++            done.set()
++
++    worker = threading.Thread(target=run, daemon=True)
++    worker.start()
++    return entered, done, results, worker
++
++
++def finish(n, worker, done):
++    if worker.is_alive():
++        with n._stream_condition:
++            n._station_compute_retire('test cleanup after assertion')
++            n._stream_condition.notify_all()
++        assert done.wait(3), 'receipt worker leaked after cancellation'
++    worker.join(3)
++    assert not worker.is_alive()
++
++
++@pytest.mark.parametrize('fault', ['geometry_ros', 'geometry_exact', 'geometry_mono'])
++def test_receipt_context_crossing_releases_both_locks_then_uses_real_successor(station, monkeypatch, fault):
++    c = station
++    n = c.node
++    t, row, ticket, prepared, plan = published_contact(c)
++    original_plan = deepcopy(plan)
++    reference = n._station_compute_reference
++    old = deepcopy(reference['contract'])
++    deadlines = (reference['geometry_monotonic'], reference['identity_monotonic'])
++    crossed = cross_after_real_context(c, monkeypatch, fault)
++    entered, done, results, worker = start_receipt(n, plan, ticket, monkeypatch)
++    try:
++        assert entered.wait(2), results
++        assert crossed == [True]
++        assert not done.is_set()
++        assert n._station_compute_pending and n._station_compute_soft_wait
++        assert n._station_compute_reference is reference
++        assert reference['contract'] == old
++        assert reference['identity_monotonic'] == deadlines[1]
++        assert reference['geometry_monotonic'] == deadlines[0]
++        # These real callbacks acquire the original stream/geometry locks.
++        successor = next_row(c, old['source_ns'] + 400_000_000, old)
++        assert done.wait(3), results
++        worker.join(3)
++        assert len(results) == 1 and isinstance(results[0], dict), results
++        receipt = results[0]
++        assert validate_receipt(receipt, plan, now_ns=n._ros_source_clock_ns()) == c.binding
++        assert receipt['current']['contract'] == successor['status']['station_compute_wait']
++        assert receipt['issued_ns'] < receipt['current']['contract']['geometry_deadline_ns']
++        assert [x['contract']['source_ns'] for x in receipt['sources']] == [t, t+400_000_000, t+800_000_000]
++        assert plan == original_plan
++        assert receipt['plan_source_ns'] == original_plan.header.stamp.to_nsec()
++        assert receipt['current']['contract']['phase_deadline_ns'] == old['phase_deadline_ns']
++        assert receipt['current']['contract']['session_deadline_ns'] == old['session_deadline_ns']
++        assert not receipt['motion_authorized']
++        assert not n._station_compute_work_published
++        assert not n._station_compute_publication_started
++    finally:
++        finish(n, worker, done)
++
++
++@pytest.mark.parametrize('fault', ['identity_ros', 'identity_mono', 'clock_back'])
++def test_context_crossing_identity_or_backward_clock_never_becomes_geometry_wait(station, monkeypatch, fault):
++    c = station
++    n = c.node
++    _, _, ticket, _, plan = published_contact(c)
++    crossed = cross_after_real_context(c, monkeypatch, fault)
++    with pytest.raises(ValueError, match='station_compute_wait_'):
++        n._station_contact_computation_receipt(plan, ticket)
++    assert crossed == [True]
++    assert not n._station_compute_work_published
++    assert not n._station_compute_publication_started
++
++
++@pytest.mark.parametrize('fault', ['manual', 'epoch', 'phase', 'identity', 'historical_source'])
++def test_crossed_window_wait_does_not_mask_real_owner_or_historical_fault(station, monkeypatch, fault):
++    c = station
++    n = c.node
++    _, row, ticket, _, plan = published_contact(c)
++    cross_after_real_context(c, monkeypatch, 'geometry_ros')
++    entered, done, results, worker = start_receipt(n, plan, ticket, monkeypatch)
++    try:
++        assert entered.wait(2), results
++        if fault == 'manual':
++            c.params['/gui/joint_direct_mode'] = True
++        elif fault == 'epoch':
++            n._measurement_remote_epoch_ns += 1
++        elif fault == 'phase':
++            n._station_compute_task_state = 'MOVE_PREGRASP'
++        elif fault == 'identity':
++            c.clock[0] = n._station_compute_reference['contract']['identity_deadline_ns'] / 1e9
++        else:
++            changed = deepcopy(row['object'])
++            changed.pose_base.pose.position.x += .01
++            n.object_cb(changed)
++        with n._stream_condition:
++            n._stream_condition.notify_all()
++        assert done.wait(3), results
++        worker.join(3)
++        assert len(results) == 1 and isinstance(results[0], base.StreamResultCancelled), results
++        assert not n._station_compute_work_published
++        assert not n._station_compute_publication_started
++    finally:
++        finish(n, worker, done)
++
++
++def test_original_preserve_identity_generation_change_cancels_receipt_wait(station, monkeypatch):
++    c = station
++    n = c.node
++    _, _, ticket, _, plan = published_contact(c)
++    cross_after_real_context(c, monkeypatch, 'geometry_ros')
++    entered, done, results, worker = start_receipt(n, plan, ticket, monkeypatch)
++    try:
++        assert entered.wait(2), results
++        reference = n._station_compute_reference
++        identity = n._current_stream_target_identity()
++        session = deepcopy(n._observe_return_session)
++        generation = n._stream_generation
++        assert n._station_compute_scope()
++        assert n._advance_target_instance_epoch('MODEL_RELOADED', preserve_identity=True)
++        assert n._stream_generation != generation
++        assert n._current_stream_target_identity() == identity
++        assert n._station_compute_reference is reference
++        assert n._observe_return_session == session
++        assert n._station_compute_scope()
++        assert done.wait(3), results
++        worker.join(3)
++        assert len(results) == 1 and isinstance(results[0], base.StreamResultCancelled), results
++        # ModeAware checks the station certificate before the base generation
++        # code. The changed generation invalidates private work, so its
++        # original cancellation precedence is processing-pending cancellation.
++        assert results[0].code == 'TARGET_PROCESSING_PENDING'
++        assert not n._station_compute_work_certificate(ticket)
++        assert not n._station_compute_work_published
++        assert not n._station_compute_publication_started
++    finally:
++        finish(n, worker, done)
+--- a/src/alicia_grasp_modes/tests/test_station_join_clock_pair.py
++++ b/src/alicia_grasp_modes/tests/test_station_join_clock_pair.py
+@@ -0,0 +1,110 @@
++"""Narrow audit probe; delay only after the real task's final registration check."""
++from copy import deepcopy
++import json,os
++from pathlib import Path
++import pytest
++from test_gen11_contact_compute_admission_independent import (context,computed,audit,measured_row,copy_candidate,freeze,retirement,feed_feedback)
++from alicia_grasp_modes import station_compute_wait_task as wait
++
++@pytest.mark.parametrize('ros_advances,pause_sec,expected_pending',[(True,.75,True),(False,.75,True),(True,0.,False),(False,.01,False)])
++def test_final_gates_after_join_clock_pair_delay(monkeypatch,tmp_path,ros_advances,pause_sec,expected_pending):
++    c=computed(context(monkeypatch));audit(c,tmp_path);n=c.task
++    mono=[c.clock[0]];monkeypatch.setattr(wait.time,'monotonic',lambda:mono[0])
++    original=wait.validate_registration;calls=[];delayed=[]
++    old_record=n._station_task_record;old_source=old_record['contract']['source_ns']
++    def checked(value,*a,**kw):
++        result=original(value,*a,**kw)
++        if value['source_ns']>old_source:
++            calls.append(value['source_ns'])
++            if calls.count(value['source_ns'])==2 and not delayed:
++                # A scheduler pause between final ROS validation and the
++                # later monotonic read; all original validators still run.
++                delayed.append(dict(source_ns=value['source_ns'],ros_now_ns=kw['now_ns'],mono_before=mono[0]))
++                mono[0]+=pause_sec
++                if ros_advances:c.clock[0]+=pause_sec;c.joint(c.clock[0]);feed_feedback(c)
++        return result
++    monkeypatch.setattr(wait,'validate_registration',checked)
++    mono[0]+=.4
++    measured_row(c,step=.4)
++    assert len(delayed)==1
++    record=n._station_task_record
++    before=dict(contract=deepcopy(record['contract']),geometry_mono=record['geometry_mono'],identity_mono=record['identity_mono'],mono=mono[0],ros_clock=c.clock[0])
++    check,plan=copy_candidate(c)
++    outcome=dict(ros_advances=ros_advances,delay_sec=pause_sec,delayed=delayed,joined=before,
++        task_copy=dict(ok=check.ok,code=check.code,reason=check.reason),freeze_succeeded=False,
++        action_sentinel_count=0,exception=None)
++    if check.ok:
++        try:
++            frozen=freeze(c);outcome['freeze_succeeded']=True
++            retirement(c,frozen);outcome['action_sentinel_count']=len(c.motion_sentinel)
++        except Exception as exc:
++            outcome['exception']=type(exc).__name__+': '+str(exc)
++            outcome['action_sentinel_count']=len(getattr(c,'motion_sentinel',[]))
++    if expected_pending:
++        assert not check.ok and check.code==wait.PENDING
++        assert record['pending'] and not n._station_task_retired
++        assert not outcome['action_sentinel_count']
++    else:
++        assert check.ok, outcome
++        assert outcome['freeze_succeeded'] and outcome['action_sentinel_count']==1, outcome
++        assert outcome['exception'] is None, outcome
++    # Wall-clock metadata must be anchored to the last actual clock pair,
++    # never to the time the rest of registration finished.
++    paired=delayed[0]
++    assert record['geometry_mono']==pytest.approx(paired['mono_before']+(record['contract']['geometry_deadline_ns']-paired['ros_now_ns'])/1e9,abs=1e-12)
++    assert record['identity_mono']==pytest.approx(paired['mono_before']+(record['contract']['identity_deadline_ns']-paired['ros_now_ns'])/1e9,abs=1e-12)
++
++
++
++def test_old_check_cannot_quarantine_callback_new_ready(monkeypatch,tmp_path):
++    import sys,threading
++    c=computed(context(monkeypatch));audit(c,tmp_path);n=c.task
++    c.clock[0]+=.82;c.joint(c.clock[0]);feed_feedback(c);n._station_compute_task_tick()
++    old=n._station_task_record;assert old['pending']
++    entered=threading.Event();resume=threading.Event();done=threading.Event();callback_done=threading.Event()
++    target=[];results=[];callback_results=[];lock_owned=[]
++    original=n._station_task_context
++    def context_gate(contract,*a,**kw):
++        result=original(contract,*a,**kw)
++        if (target and threading.get_ident()==target[0] and not entered.is_set()
++                and sys._getframe(1).f_code.co_name=='_station_task_check'):
++            lock_owned.append(n._grasp6d_plan_guard()._is_owned())
++            entered.set();assert resume.wait(2)
++        return result
++    monkeypatch.setattr(n,'_station_task_context',context_gate)
++    def run():
++        target.append(threading.get_ident())
++        try:results.append(copy_candidate(c))
++        except BaseException as exc:results.append(exc)
++        finally:done.set()
++    def callback():
++        try:callback_results.append(measured_row(c,step=.2))
++        except BaseException as exc:callback_results.append(exc)
++        finally:callback_done.set()
++    worker=threading.Thread(target=run,daemon=True);worker.start();incoming=None
++    try:
++        assert entered.wait(2)
++        incoming=threading.Thread(target=callback,daemon=True);incoming.start()
++        if lock_owned[0]:
++            # The original callback must wait for the same guard. The check
++            # finishes against its own record before replacement is possible.
++            assert not callback_done.wait(.025)
++        else:
++            # Deterministically expose the original unlocked interleaving.
++            assert callback_done.wait(2)
++            assert n._station_task_record is not old and not n._station_task_record['pending']
++        resume.set();assert done.wait(2) and callback_done.wait(2)
++        worker.join();incoming.join()
++        assert not any(isinstance(value,BaseException) for value in results+callback_results)
++        fresh=n._station_task_record
++        assert fresh is not old and not fresh['pending'], 'old check quarantined a new actual READY'
++        assert lock_owned==[True]
++        # Original plan/source/deadlines remain bound; a fresh check can now
++        # commit the original contact candidate exactly once.
++        assert fresh['contract']['binding']==old['contract']['binding']
++        assert fresh['contract']['phase_deadline_ns']==old['contract']['phase_deadline_ns']
++        plan=freeze(c);retirement(c,plan)
++        assert len(n._frozen_contact_pub.messages)==1 and len(c.motion_sentinel)==1
++    finally:
++        resume.set();done.wait(2);worker.join(timeout=2)
++        if incoming is not None:callback_done.wait(2);incoming.join(timeout=2)
+--- a/src/alicia_grasp_modes/tests/test_station_status_witness_atomic.py
++++ b/src/alicia_grasp_modes/tests/test_station_status_witness_atomic.py
+@@ -0,0 +1,108 @@
++"""Typed drift notices remain quarantining, now atomic with actual READY joins."""
++from copy import deepcopy
++import json,sys,threading
++import pytest
++from std_msgs.msg import String
++from test_gen11_contact_compute_admission_independent import context,computed,measured_row,feed_feedback
++from alicia_grasp_modes import station_compute_wait_task as wait
++from alicia_grasp_modes.observe_return_measurement import STATION_REQUALIFICATION,station_requalification_witness
++
++
++def notice(c):
++    parent=deepcopy(c.task._station_task_record['contract'])
++    c.clock[0]+=.1;c.joint(c.clock[0]);feed_feedback(c)
++    ns=wait.rospy.Time.now().to_nsec();q=list(parent['binding']['station_q_rad']);q[-1]+=.006135923
++    value=deepcopy(c.ready['status']);value.update(source_stamp_ns=ns,state='pending',detail=STATION_REQUALIFICATION,
++        target_lost=False,first_loss=None,
++        **{STATION_REQUALIFICATION:station_requalification_witness(parent,ns,q,ns)})
++    return value
++
++
++def send(n,value):n._unknown_support_status_cb(String(data=json.dumps(value)))
++
++
++@pytest.mark.parametrize('boundary',['validated_parent','checked_record'])
++def test_notice_and_fresh_join_are_one_record_transaction(monkeypatch,boundary):
++    c=computed(context(monkeypatch));n=c.task;value=notice(c);old=n._station_task_record
++    entered=threading.Event();resume=threading.Event();done=threading.Event();callback_done=threading.Event()
++    target=[];errors=[];callback_results=[];held=[];quarantined=[]
++    def pause():
++        held.append(n._grasp6d_plan_guard()._is_owned());entered.set();assert resume.wait(2)
++    validate=wait.validate_station_requalification;check=n._station_task_check;quarantine=n._station_task_quarantine
++    def validated(*a,**kw):
++        result=validate(*a,**kw)
++        if boundary=='validated_parent' and target and threading.get_ident()==target[0] and not entered.is_set():pause()
++        return result
++    def checked(*a,**kw):
++        result=check(*a,**kw)
++        if (boundary=='checked_record' and target and threading.get_ident()==target[0]
++                and sys._getframe(1).f_code.co_name=='_station_compute_task_status' and not entered.is_set()):pause()
++        return result
++    def quarantining():
++        if target and threading.get_ident()==target[0]:
++            quarantined.append((n._station_task_record['contract']['source_ns'],n._grasp6d_plan_guard()._is_owned()))
++        return quarantine()
++    monkeypatch.setattr(wait,'validate_station_requalification',validated)
++    monkeypatch.setattr(n,'_station_task_check',checked)
++    monkeypatch.setattr(n,'_station_task_quarantine',quarantining)
++    def worker():
++        target.append(threading.get_ident())
++        try:send(n,value)
++        except BaseException as exc:errors.append(exc)
++        finally:done.set()
++    def callback():
++        try:callback_results.append(measured_row(c,step=.2))
++        except BaseException as exc:errors.append(exc)
++        finally:callback_done.set()
++    t=threading.Thread(target=worker,daemon=True);t.start();incoming=None
++    try:
++        assert entered.wait(2)
++        incoming=threading.Thread(target=callback,daemon=True);incoming.start()
++        if held[0]:assert not callback_done.wait(.025)
++        else:
++            assert callback_done.wait(2)
++            assert n._station_task_record is not old and not n._station_task_record['pending']
++        resume.set();assert done.wait(2) and callback_done.wait(2)
++        t.join();incoming.join();assert not errors,errors
++        # The notice still actively quarantines. It must do so for its
++        # transaction record before the next actual callback can replace it.
++        assert quarantined==[(old['contract']['source_ns'],True)]
++        fresh=n._station_task_record
++        assert old['pending'] and fresh is not old and not fresh['pending']
++        assert fresh['contract']['binding']==old['contract']['binding']
++        assert fresh['contract']['phase_deadline_ns']==old['contract']['phase_deadline_ns']
++        assert n._station_requalification_task is None
++        assert n._station_contact_admitted is None
++    finally:
++        resume.set();done.wait(2);t.join(timeout=2)
++        if incoming is not None:callback_done.wait(2);incoming.join(timeout=2)
++
++
++def test_valid_notice_still_quarantines_without_enrolling_claimed_drift(monkeypatch):
++    c=computed(context(monkeypatch));n=c.task;value=notice(c);old=n._station_task_record
++    contract=deepcopy(old['contract']);clocks=(old['geometry_mono'],old['identity_mono'])
++    send(n,value)
++    assert n._station_task_record is old and old['pending']
++    assert old['contract']==contract and (old['geometry_mono'],old['identity_mono'])==clocks
++    assert n._station_requalification_task is None and not n._station_task_retired
++    assert n.latest_obj is None and n.latest_target_geometry is None
++
++
++@pytest.mark.parametrize('bad',['parent','witness'])
++def test_invalid_notice_does_not_quarantine_or_enroll(monkeypatch,bad):
++    c=computed(context(monkeypatch));n=c.task;value=notice(c);old=n._station_task_record
++    if bad=='parent':value[STATION_REQUALIFICATION]['parent_contract']['binding']['source_id']='f'*64
++    else:value[STATION_REQUALIFICATION]['feedback_q_rad']=list(old['contract']['binding']['station_q_rad'])
++    send(n,value)
++    assert n._station_task_record is old and not old['pending']
++    assert not n._station_task_retired and n._station_requalification_task is None
++
++
++@pytest.mark.parametrize('bad',['manual','epoch'])
++def test_notice_cannot_override_real_owner_change(monkeypatch,bad):
++    c=computed(context(monkeypatch));n=c.task;value=notice(c)
++    if bad=='manual':c.params['/gui/joint_direct_mode']=True
++    else:n._following_epoch_ns+=1
++    send(n,value)
++    assert n._station_task_retired and n._station_task_record is None
++    assert n._station_contact_admitted is None and n._station_requalification_task is None

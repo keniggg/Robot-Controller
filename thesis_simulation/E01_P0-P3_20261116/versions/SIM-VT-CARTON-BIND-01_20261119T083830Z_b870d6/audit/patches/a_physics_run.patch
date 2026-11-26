@@ -1,0 +1,31 @@
+--- source1562/a_physics_run.py
++++ research/a_physics_run.py
+@@ -171,7 +171,10 @@
+         help='one bounded original observation search/motion; contact twin remains unavailable; no lift')
+     parser.add_argument('--observation-sensor-stress',action='store_true',
+         help='explicit derived sensor contrast within observation task study; requires --sensor-fault')
++    from . import research_carton_scene
++    research_carton_scene.add_arguments(parser)
+     args=parser.parse_args()
++    research_carton_scene.validate_scope(args)
+     from .closure_finger_tracking import validate_scope as validate_closure_finger_tracking
+     finger_tracking_policy=validate_closure_finger_tracking(args)
+     from .closure_endpoint_handoff import validate_scope as validate_closure_endpoint_handoff
+@@ -392,6 +395,7 @@
+         observation_task_study=args.observation_task_study,
+         observation_sensor_stress=args.observation_sensor_stress,
+         world_object=reference(args.world_object) if args.world_object else None,
++        **research_carton_scene.plan_refs(args),
+         nominal_camera_registration=reference(args.nominal_camera_registration) if args.nominal_camera_registration else None,
+         measured_camera_configuration=reference(args.measured_camera_configuration) if args.measured_camera_configuration else None,
+         private_initial_scene=reference(args.initial_scene) if args.initial_scene else None,
+@@ -488,6 +492,9 @@
+     if args.measured_camera_configuration:command+=['--measured-camera-configuration',str(args.measured_camera_configuration)]
+     if args.initial_scene:command+=['--initial-scene',str(args.initial_scene)]
+     if args.world_object:command+=['--world-object',str(args.world_object)]
++    if args.research_carton_scene:
++        command+=['--research-carton-scene',str(args.research_carton_scene),
++                  '--research-carton-admission',str(args.research_carton_admission)]
+     if args.initial_checkpoint:command+=['--initial-checkpoint',str(args.initial_checkpoint)]
+     if args.production_graph_config:command+=['--production-graph-config',str(args.production_graph_config)]
+     if args.gpu_inference_channel:command+=['--gpu-inference-channel',str(args.gpu_inference_channel)]

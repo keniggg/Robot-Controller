@@ -1,0 +1,1592 @@
+--- before/src/alicia_grasp_modes/scripts/unknown_tabletop_perception.py
++++ after/src/alicia_grasp_modes/scripts/unknown_tabletop_perception.py
+@@ -57,6 +57,7 @@
+     REQUEST_TOPIC as MEASUREMENT_REQUEST_TOPIC, ACK_TOPIC as MEASUREMENT_ACK_TOPIC,
+     parse_measurement_request, measurement_ack)
+ from alicia_grasp_modes.observation_arrival_confirmation import ObservationArrivalConfirmation
++from alicia_grasp_modes.observation_appearance import FrozenObservationAppearance
+ from alicia_flexible_grasp.robot.observation_view_gateway import _camera_configuration_contract
+ from alicia_grasp_modes.rgb_prefix_preflight import validate_prefix_preflight_receipt
+ from alicia_flexible_grasp.robot.observation_view_limits import (
+@@ -2705,6 +2706,27 @@
+             exact_tf_consumed=state in ('qualified','completed'))
+         if pending.get('support_audit') is not None:
+             self._observation_measurement_status['support_audit'] = deepcopy(pending['support_audit'])
++        appearance = getattr(pending['confirmation'], 'last_appearance_evidence', None)
++        if appearance:
++            self._observation_measurement_status['appearance_identity'] = deepcopy(appearance)
++
++    def _observation_appearance_source_deadline(self, source, phase_deadline):
++        # Capture the remaining original source lifetime before any lazy
++        # reference/ORB work. Completion cannot start a fresh time allowance.
++        remaining = min(self.max_age, .8) - (rospy.Time.now()-source[0].header.stamp).to_sec()
++        return min(phase_deadline, time.monotonic()+remaining)
++
++    def _observation_marker_appearance_context(self, source, marker, check_current):
++        def record(evidence):
++            timing = getattr(self, '_processing_timing', None)
++            if timing is not None:
++                rows = timing.setdefault('observation_appearance_identity', [])
++                rows.append(deepcopy(evidence))
++                del rows[:-20]
++        return dict(reference=marker.get('fragment_appearance_reference'),
++            source_ns=source[0].header.stamp.to_nsec(), check_current=check_current, record=record,
++            deadline_monotonic=self._observation_appearance_source_deadline(
++                source, marker['session_deadline_monotonic']))
+ 
+     def _check_measurement_binding(self, pending):
+         request = pending['request']
+@@ -2776,6 +2798,18 @@
+                             reference['contour'],self.minimum_quality),arrival_q=None)
+                     pending['session_deadline_monotonic'] = pending['deadline_monotonic']
+                     self._check_measurement_binding(pending)
++                    # Only this validated executing transition may bind the
++                    # actual pre-motion image. Features remain lazy, so the
++                    # unchanged histogram-success path does not run ORB.
++                    pending['confirmation'].appearance_reference = FrozenObservationAppearance(
++                        reference['bgr'], reference['mask'], rectification_rgb_valid_mask(
++                            rospy.get_param_cached('/camera'), reference['image_shape']),
++                        reference['source_stamp_ns'], reference['histogram'], reference['contour'])
++                    self._check_measurement_binding(pending)
++                    require_fresh_source(reference['source_stamp_ns'],rospy.Time.now().to_nsec(),min(self.max_age,.8))
++                    if (self._locked_rgb_hold_reference is not reference or reference['pose_invalidated']
++                            or reference['source_stamp_ns'] != self.last_good_source_stamp_ns):
++                        raise ValueError('observation_measurement_reference_changed_during_freeze')
+                     self._observation_measurement = pending
+                     if not hasattr(self, '_observation_measurement_seen'):
+                         self._observation_measurement_seen=deque(maxlen=32)
+@@ -2818,6 +2852,7 @@
+                         spatial_reference=pending['confirmation'].spatial_reference,
+                         fragment_histogram=pending['confirmation'].histogram,
+                         fragment_contour=pending['confirmation'].contour,
++                        fragment_appearance_reference=pending['confirmation'].appearance_reference,
+                         session_deadline_ns=request['deadline_ns'],
+                         session_deadline_monotonic=pending['session_deadline_monotonic'])
+                     pending['request']=request
+@@ -2904,8 +2939,13 @@
+                  if key.startswith('support_reference_') or key.startswith('support_current_audit_')),
+                 source_stamp_ns=source_ns)
+             rgb=self.bridge.imgmsg_to_cv2(color,desired_encoding='bgr8')
++            def check_appearance_source():
++                self._check_measurement_binding(pending)
++                require_fresh_source(source_ns,rospy.Time.now().to_nsec(),min(self.max_age,.8))
+             confirmed,candidate,staged,evidence=pending['confirmation'].observe(
+-                result,rgb,depth,intrinsics,transform,source_ns,**_rgb_source_kwargs(camera,depth.shape))
++                result,rgb,depth,intrinsics,transform,source_ns,
++                appearance_deadline_monotonic=self._observation_appearance_source_deadline(source,pending['deadline_monotonic']),
++                appearance_check_current=check_appearance_source,**_rgb_source_kwargs(camera,depth.shape))
+             self._check_measurement_binding(pending)
+             require_fresh_source(source_ns,rospy.Time.now().to_nsec(),min(self.max_age,.8))
+             if not confirmed:
+@@ -2937,7 +2977,7 @@
+                 self._measurement_ack(request,True,qualified=True,stamps=stamps)
+         except (ValueError, KeyError, TypeError, AttributeError, cv2.error,tf2_ros.LookupException,
+                 tf2_ros.ConnectivityException,tf2_ros.ExtrapolationException) as exc:
+-            pending['confirmation'].clear()
++            pending['confirmation'].clear(preserve_appearance=True)
+             if pending.get('invalidated_reason'):
+                 self._revoke_observation_measurement(pending,str(exc),source)
+             else:
+@@ -3276,7 +3316,10 @@
+                                 intrinsics, exact_transform, self.config, self.tracker.anchor,
+                                 self.tracker.last, marker['spatial_reference'],
+                                 marker['fragment_histogram'], marker['fragment_contour'],
+-                                self.minimum_quality, **_rgb_source_kwargs(camera, depth.shape))
++                                self.minimum_quality,
++                                appearance_context=self._observation_marker_appearance_context(source,marker,
++                                    lambda: self._check_recovery_arrival_reference(source,camera,arrival_retry_reference)),
++                                **_rgb_source_kwargs(camera, depth.shape))
+                         except ValueError as exc:
+                             if len(matches) <= 1 or not str(exc).startswith('matching_fragment'):
+                                 raise
+--- before/src/alicia_grasp_modes/src/alicia_grasp_modes/arrival_dense_identity.py
++++ after/src/alicia_grasp_modes/src/alicia_grasp_modes/arrival_dense_identity.py
+@@ -0,0 +1,340 @@
++"""Bounded arrival appearance corroboration, never motion authority.
++
++The existing histogram/shape path stays first. A supplied homography is only a
++proposal: all intensity samples below come from original pixels inside BOTH
++observed valid masks. No ROS, I/O, source refresh, image normalization or recovery
++of metric geometry occurs here. Thresholds are experimental device-calibrated
++choices, not a generally validated object-identity policy.
++"""
++from dataclasses import dataclass
++import hashlib
++import math
++import time
++from typing import Any, Dict, Tuple
++
++import cv2
++import numpy as np
++from alicia_grasp_modes.rgb_observation_handoff import HandoffPolicy, _appearance
++
++
++@dataclass(frozen=True)
++class FrozenReference:
++    source_stamp_ns: int
++    digest: str
++    bgr: np.ndarray
++    mask: np.ndarray
++    valid: np.ndarray
++    gray: np.ndarray
++    histogram: np.ndarray
++    contour: np.ndarray
++    bounds: Tuple[int, int, int, int]
++    texture_cells: Tuple[Tuple[int, int], ...]
++
++
++@dataclass(frozen=True)
++class HomographyProposal:
++    reference_digest: str
++    current_source_stamp_ns: int
++    matrix: np.ndarray
++
++
++@dataclass(frozen=True)
++class AppearanceEvidence:
++    appearance_match: bool
++    fallback_attempted: bool
++    code: str
++    reference_digest: str
++    reference_source_stamp_ns: int
++    current_source_stamp_ns: int
++    metrics: Dict[str, Any]
++    motion_authorized: bool = False
++    metric_geometry_authority: bool = False
++    reference_refreshed: bool = False
++
++
++class _BudgetExpired(Exception):
++    pass
++
++
++def _frozen(array):
++    value = np.ascontiguousarray(array)
++    # Immutable bytes backing: callers cannot re-enable WRITEABLE on this view.
++    return np.frombuffer(value.tobytes(), dtype=value.dtype).reshape(value.shape)
++
++
++def _source(value):
++    if isinstance(value, (bool, np.bool_)) or not isinstance(value, (int, np.integer)) or value <= 0:
++        raise ValueError('INVALID_SOURCE_STAMP')
++    return int(value)
++
++
++def _inputs(bgr, mask, valid):
++    bgr = np.asarray(bgr)
++    mask = np.asarray(mask)
++    valid = np.asarray(valid)
++    if (bgr.dtype != np.uint8 or bgr.ndim != 3 or bgr.shape[2] != 3
++            or bgr.shape[:2] != mask.shape or mask.shape != valid.shape
++            or mask.dtype not in (np.dtype(bool), np.dtype(np.uint8))
++            or valid.dtype not in (np.dtype(bool), np.dtype(np.uint8))
++            or bgr.shape[0] * bgr.shape[1] > 2_000_000):
++        raise ValueError('INVALID_IMAGE_OR_MASK')
++    mask = (mask > 0).astype(np.uint8)
++    valid = valid > 0
++    if not np.any(mask):
++        raise ValueError('EMPTY_MASK')
++    if np.any((mask > 0) & ~valid):
++        raise ValueError('MASK_CONSUMES_INVALID_RGB')
++    return bgr, mask, valid
++
++
++def freeze_reference(bgr, mask, rgb_valid, source_stamp_ns):
++    """Freeze the actual admitted reference before looking at a current frame."""
++    source_stamp_ns = _source(source_stamp_ns)
++    bgr, mask, valid = _inputs(bgr, mask, rgb_valid)
++    histogram, contour = _appearance(bgr, mask)
++    gray = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY).astype(float)
++    x, y, w, h = cv2.boundingRect(mask)
++    inner = (cv2.erode(mask, np.ones((7, 7), np.uint8)) > 0) & valid
++    yy, xx = np.nonzero(inner)
++    cells = np.c_[(xx - x) // 8, (yy - y) // 8]
++    selected = []
++    for key in sorted(set(map(tuple, cells))):
++        take = np.all(cells == key, axis=1)
++        values = gray[yy[take], xx[take]]
++        if len(values) >= 25 and float(np.std(values)) >= 10.:
++            selected.append(tuple(map(int, key)))
++    digest = hashlib.sha256()
++    digest.update(str(source_stamp_ns).encode('ascii'))
++    for array in (bgr, mask, valid):
++        digest.update(str((array.shape, array.dtype.str)).encode('ascii'))
++        digest.update(np.ascontiguousarray(array).tobytes())
++    return FrozenReference(source_stamp_ns, digest.hexdigest(),
++                           *map(_frozen, (bgr, mask, valid, gray, histogram, contour)),
++                           (x, y, w, h), tuple(selected))
++
++
++def propose_homography(reference, current_source_stamp_ns, matrix):
++    matrix = np.asarray(matrix, dtype=float)
++    if matrix.shape != (3, 3) or not np.all(np.isfinite(matrix)):
++        raise ValueError('INVALID_HOMOGRAPHY')
++    return HomographyProposal(reference.digest, _source(current_source_stamp_ns), _frozen(matrix))
++
++
++def _ncc(x, y):
++    if len(x) < 3 or min(float(np.std(x)), float(np.std(y))) < 1e-9:
++        return None
++    return float(np.corrcoef(x, y)[0, 1])
++
++
++def _distance(a, b):
++    return float(np.sqrt(max(0., 1. - np.sum(np.sqrt(a * b)))))
++
++
++def _unique_test_pixels(test, cells, current_flat_indices):
++    """Keep the first source-order correspondence per actual current test pixel.
++
++    The choice depends only on coordinates, never brightness or residuals.
++    Reference test-cell denominators remain frozen even when samples disappear.
++    """
++    indices = np.flatnonzero(test)
++    values = current_flat_indices[indices]
++    unique, first, counts = np.unique(values, return_index=True, return_counts=True)
++    crossing = 0
++    for value in unique[counts > 1]:
++        if len(set(map(tuple, cells[indices[values == value]]))) > 1:
++            crossing += 1
++    kept = np.zeros_like(test)
++    kept[indices[first]] = True
++    return kept, dict(unique_current_test_pixels=int(len(unique)),
++                     test_duplicate_pairs_removed=int(len(indices)-len(unique)),
++                     current_pixels_shared_by_test_cells_before_dedup=int(crossing),
++                     current_pixels_shared_by_test_cells_after_dedup=0)
++
++
++def _mask_geometry(reference_mask, current_mask, H):
++    inv = np.linalg.inv(H)
++    if not np.all(np.isfinite(inv)):
++        raise ValueError('INVALID_HOMOGRAPHY')
++    for mask, transform in ((reference_mask, H), (current_mask, inv)):
++        x, y, w, h = cv2.boundingRect(mask)
++        corners = np.array([[x, y], [x+w, y], [x+w, y+h], [x, y+h]], float)
++        homogeneous = np.c_[corners, np.ones(4)] @ transform.T
++        denominator = homogeneous[:, 2]
++        if (np.any(abs(denominator) <= 1e-12)
++                or not (np.all(denominator > 0) or np.all(denominator < 0))):
++            raise ValueError('HOMOGRAPHY_HORIZON_OR_FOLD')
++        quad = homogeneous[:, :2] / denominator[:, None]
++        signed_area = .5 * np.sum(quad[:, 0] * np.roll(quad[:, 1], -1)
++                                 - quad[:, 1] * np.roll(quad[:, 0], -1))
++        # det(H)/denominator^3 is the local projective Jacobian determinant.
++        if (not np.all(np.linalg.det(transform) / denominator**3 > 0)
++                or signed_area <= 0 or not cv2.isContourConvex(quad.astype(np.float32))):
++            raise ValueError('HOMOGRAPHY_HORIZON_OR_FOLD')
++    forward = cv2.warpPerspective(reference_mask, H, current_mask.shape[::-1],
++                                  flags=cv2.INTER_NEAREST) > 0
++    backward = cv2.warpPerspective(current_mask, inv, reference_mask.shape[::-1],
++                                   flags=cv2.INTER_NEAREST) > 0
++    ref, cur = reference_mask > 0, current_mask > 0
++    return dict(forward_mask_iou=float(np.count_nonzero(forward & cur) / max(1, np.count_nonzero(forward | cur))),
++                backward_mask_iou=float(np.count_nonzero(backward & ref) / max(1, np.count_nonzero(backward | ref))),
++                current_retained_fraction=float(np.count_nonzero(forward & cur) / np.count_nonzero(cur)),
++                reference_retained_fraction=float(np.count_nonzero(backward & ref) / np.count_nonzero(ref)),
++                orientation_preserved=True, projective_horizon_excluded=True)
++
++
++def evaluate_appearance(reference, current_bgr, current_mask, current_rgb_valid,
++                        current_source_stamp_ns, proposal, *, deadline_monotonic,
++                        clock=time.monotonic, policy=None):
++    """Return typed appearance-only evidence under an absolute caller deadline.
++
++    This function neither establishes the caller's source/TF/owner authenticity
++    nor changes the existing three-consecutive-frame rule. The caller must still
++    enforce those contracts. There is no warm-start cache or renewed deadline.
++    """
++    metrics = {}
++    fallback = False
++    source = 0
++
++    def check_budget():
++        now = clock()
++        if (isinstance(deadline_monotonic, (bool, np.bool_))
++                or not isinstance(deadline_monotonic, (int, float, np.number))
++                or not np.isfinite(deadline_monotonic) or not np.isfinite(now)
++                or now >= deadline_monotonic):
++            raise _BudgetExpired()
++
++    def finish(ok, code):
++        try:
++            check_budget()
++        except _BudgetExpired:
++            ok, code = False, 'DEADLINE_EXCEEDED'
++        return AppearanceEvidence(ok, fallback, code, reference.digest,
++                                  reference.source_stamp_ns, source, metrics)
++
++    try:
++        check_budget()
++        policy = HandoffPolicy() if policy is None else policy
++        if not isinstance(policy, HandoffPolicy):
++            return finish(False, 'INVALID_HANDOFF_POLICY')
++        source = _source(current_source_stamp_ns)
++        if source <= reference.source_stamp_ns:
++            return finish(False, 'CURRENT_SOURCE_NOT_AFTER_REFERENCE')
++        image, mask, valid = _inputs(current_bgr, current_mask, current_rgb_valid)
++        if mask.shape != reference.mask.shape:
++            return finish(False, 'CAMERA_SHAPE_CHANGED')
++        histogram, contour = _appearance(image, mask)
++        colour = _distance(histogram, reference.histogram)
++        shape = float(cv2.matchShapes(reference.contour, contour, cv2.CONTOURS_MATCH_I1, 0.))
++        chroma = _distance(histogram.sum(axis=0), reference.histogram.sum(axis=0))
++        metrics.update(colour_distance=colour, shape_distance=shape, chroma_distance=chroma)
++        if not all(np.isfinite(v) for v in (colour, shape, chroma)):
++            return finish(False, 'NONFINITE_APPEARANCE')
++        if shape > policy.max_contour_distance:
++            return finish(False, 'ORIGINAL_SHAPE_MISMATCH')
++        if colour <= policy.max_colour_distance:
++            return finish(True, 'ORIGINAL_HISTOGRAM_PASS')
++        fallback = True
++        if chroma > policy.max_colour_distance:
++            return finish(False, 'CHROMA_MISMATCH')
++        if (not isinstance(proposal, HomographyProposal)
++                or proposal.reference_digest != reference.digest
++                or proposal.current_source_stamp_ns != source):
++            return finish(False, 'HOMOGRAPHY_SOURCE_BINDING_MISMATCH')
++        H = np.asarray(proposal.matrix, dtype=float)
++        if H.shape != (3, 3) or not np.all(np.isfinite(H)) or np.max(abs(H)) == 0:
++            return finish(False, 'INVALID_HOMOGRAPHY')
++        H = H / np.max(abs(H))
++        geometry = _mask_geometry(reference.mask, mask, H)
++        metrics.update(geometry)
++        if (min(geometry['forward_mask_iou'], geometry['backward_mask_iou']) < .8
++                or min(geometry['current_retained_fraction'], geometry['reference_retained_fraction']) < .85):
++            return finish(False, 'WHOLE_MASK_INCONSISTENT')
++        check_budget()
++        ref_inner = (cv2.erode(reference.mask, np.ones((7, 7), np.uint8)) > 0) & reference.valid
++        yy, xx = np.nonzero(ref_inner)
++        transformed = np.c_[xx, yy, np.ones(len(xx))] @ H.T
++        good = np.isfinite(transformed).all(axis=1) & (abs(transformed[:, 2]) > 1e-12)
++        ij = np.zeros((len(xx), 2), dtype=np.int64)
++        uv = transformed[good, :2] / transformed[good, 2, None]
++        # Reject coordinates outside the image before integer conversion.
++        bounded = (uv[:, 0] >= -.5) & (uv[:, 0] < mask.shape[1]-.5) & (uv[:, 1] >= -.5) & (uv[:, 1] < mask.shape[0]-.5)
++        selected_indices = np.flatnonzero(good)
++        good[selected_indices[~bounded]] = False
++        ij[selected_indices[bounded]] = np.rint(uv[bounded]).astype(np.int64)
++        ix, iy = ij.T
++        cur_inner = (cv2.erode(mask, np.ones((7, 7), np.uint8)) > 0) & valid
++        good &= cur_inner[iy.clip(0, mask.shape[0]-1), ix.clip(0, mask.shape[1]-1)]
++        xx, yy, ix, iy = xx[good], yy[good], ix[good], iy[good]
++        x0, y0, width, height = reference.bounds
++        cells = np.c_[(xx-x0)//8, (yy-y0)//8]
++        selected_cells = set(reference.texture_cells)
++        selected = np.array([tuple(cell) in selected_cells for cell in cells], bool)
++        train = selected & (cells.sum(axis=1) % 2 == 0)
++        test = selected & (cells.sum(axis=1) % 2 == 1)
++        # Nearest-pixel mapping can collapse source samples when shrinking.
++        # Never let the same current pixel influence fit and held-out evidence.
++        current_flat_indices = iy * mask.shape[1] + ix
++        overlaps = np.intersect1d(current_flat_indices[train], current_flat_indices[test])
++        train &= ~np.isin(current_flat_indices, overlaps)
++        test, uniqueness = _unique_test_pixels(test, cells, current_flat_indices)
++        metrics.update(uniqueness)
++        current_gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY).astype(float)
++        x, y = reference.gray[yy, xx], current_gray[iy, ix]
++        reference_test_cells = sum(sum(cell) % 2 == 1 for cell in reference.texture_cells)
++        metrics.update(real_pixel_pairs=len(x), training_pairs=int(train.sum()), test_pairs=int(test.sum()),
++                       reference_preselected_test_cells=reference_test_cells,
++                       source_train_test_overlap_pixels=0,
++                       current_train_test_overlap_pixels=0,
++                       current_train_pixels_removed_for_overlap=int(len(overlaps)))
++        if train.sum() < 100 or test.sum() < 100 or reference_test_cells < 16:
++            return finish(False, 'INSUFFICIENT_REFERENCE_TEXTURE')
++        A = np.c_[x[train], np.ones(train.sum())]
++        target = y[train]
++        coef = np.linalg.lstsq(A, target, rcond=None)[0]
++        for _ in range(3):
++            check_budget()
++            residual = target - A @ coef
++            weights = np.minimum(1., 10. / np.maximum(abs(residual), 1e-12))
++            sw = np.sqrt(weights)
++            coef = np.linalg.lstsq(A*sw[:, None], target*sw, rcond=None)[0]
++        # Never clip gain into acceptance. Held-out pixels did not fit coef.
++        gain, intercept = map(float, coef)
++        errors = y[test] - (gain*x[test]+intercept)
++        std = float(np.std(y[test]))
++        ncc = _ncc(x[test], y[test])
++        rmse = float(np.sqrt(np.mean(errors**2)))
++        nrmse = rmse / std if std > 1e-9 else None
++        rows = []
++        for key in sorted(set(map(tuple, cells[test]))):
++            check_budget()
++            take = test & np.all(cells == key, axis=1)
++            if take.sum() < 25:
++                continue
++            rows.append(dict(cell_xy=list(map(int, key)), pairs=int(take.sum()),
++                             ncc=_ncc(x[take], y[take]),
++                             quadrant=[int(np.mean(xx[take]) >= x0+width/2), int(np.mean(yy[take]) >= y0+height/2)]))
++        good_cells = [row for row in rows if row['ncc'] is not None and row['ncc'] >= .7]
++        quadrants = len(set(tuple(row['quadrant']) for row in rows))
++        good_quadrants = len(set(tuple(row['quadrant']) for row in good_cells))
++        metrics.update(affine_gain=gain, affine_intercept=intercept, holdout_ncc=ncc,
++                       holdout_rmse=rmse, holdout_nrmse=nrmse, observed_test_cells=len(rows),
++                       observed_test_quadrants=quadrants, good_test_cells=len(good_cells),
++                       good_test_quadrants=good_quadrants,
++                       required_good_test_cells=math.ceil(reference_test_cells/2), test_cell_metrics=rows)
++        if (not all(np.isfinite(value) for value in (gain, intercept, rmse))
++                or ncc is None or nrmse is None
++                or not np.isfinite(ncc) or not np.isfinite(nrmse)
++                or any(row['ncc'] is not None and not np.isfinite(row['ncc']) for row in rows)):
++            return finish(False, 'NONFINITE_OR_DEGENERATE_DENSE_EVIDENCE')
++        if not .5 <= gain <= 2.:
++            return finish(False, 'AFFINE_GAIN_OUT_OF_BOUNDS')
++        if len(rows) < 16 or good_quadrants < 3 or len(good_cells) < math.ceil(reference_test_cells/2):
++            return finish(False, 'DISTRIBUTED_TEXTURE_NOT_CONFIRMED')
++        if ncc < .65 or nrmse > .8:
++            return finish(False, 'HOLDOUT_TEXTURE_MISMATCH')
++        return finish(True, 'DENSE_TEXTURE_CORROBORATED')
++    except _BudgetExpired:
++        return AppearanceEvidence(False, fallback, 'DEADLINE_EXCEEDED', reference.digest,
++                                  reference.source_stamp_ns, source, metrics)
++    except (ValueError, np.linalg.LinAlgError, cv2.error, OverflowError) as error:
++        return finish(False, str(error) if isinstance(error, ValueError) else 'INVALID_NUMERICAL_INPUT')
+--- before/src/alicia_grasp_modes/src/alicia_grasp_modes/arrival_orb_proposal.py
++++ after/src/alicia_grasp_modes/src/alicia_grasp_modes/arrival_orb_proposal.py
+@@ -0,0 +1,114 @@
++"""Fixed ORB proposal generator for the offline appearance candidate.
++
++Descriptor supports may extend outside the eroded keypoint mask. Consequently
++neither matches nor inlier counts establish identity: only the separately
++bounded, masked dense evaluator may corroborate this one fixed proposal.
++"""
++from dataclasses import dataclass
++import time
++from typing import Optional, Tuple
++
++import cv2
++import numpy as np
++from alicia_grasp_modes.arrival_dense_identity import (
++    FrozenReference, HomographyProposal, _inputs, _source, propose_homography)
++
++
++@dataclass(frozen=True)
++class ProposalEvidence:
++    code: str
++    reference_digest: str
++    reference_source_stamp_ns: int
++    current_source_stamp_ns: int
++    reference_keypoints: int = 0
++    current_keypoints: int = 0
++    mutual_ratio_matches: int = 0
++    ransac_inliers: int = 0
++    appearance_match: bool = False
++    motion_authorized: bool = False
++    metric_geometry_authority: bool = False
++
++
++class _Expired(Exception):
++    pass
++
++
++def propose_orb_homography(reference: FrozenReference, image, mask, rgb_valid,
++                            source_stamp_ns: int, *, deadline_monotonic: float,
++                            clock=time.monotonic) -> Tuple[Optional[HomographyProposal], ProposalEvidence]:
++    """One fixed ORB/H estimate, source-bound, with no fitting to dense scores.
++
++    The absolute deadline is supplied by the already authorized caller. This
++    function never renews it. Arrays must correspond to actual input sources;
++    their authenticity remains the caller's responsibility.
++    """
++    source = 0
++    counts = dict(reference_keypoints=0, current_keypoints=0, mutual_ratio_matches=0, ransac_inliers=0)
++
++    def check():
++        now = clock()
++        if (isinstance(deadline_monotonic, (bool, np.bool_))
++                or not isinstance(deadline_monotonic, (int, float, np.number))
++                or not np.isfinite(deadline_monotonic) or not np.isfinite(now)
++                or now >= deadline_monotonic):
++            raise _Expired()
++
++    def result(proposal, code):
++        try:
++            check()
++        except _Expired:
++            proposal, code = None, 'DEADLINE_EXCEEDED'
++        return proposal, ProposalEvidence(code, reference.digest, reference.source_stamp_ns, source, **counts)
++
++    try:
++        check()
++        source = _source(source_stamp_ns)
++        if source <= reference.source_stamp_ns:
++            return result(None, 'CURRENT_SOURCE_NOT_AFTER_REFERENCE')
++        image, mask, valid = _inputs(image, mask, rgb_valid)
++        if mask.shape != reference.mask.shape:
++            return result(None, 'CAMERA_SHAPE_CHANGED')
++        orb = cv2.ORB_create(nfeatures=1000, scaleFactor=1.2, nlevels=8,
++                            edgeThreshold=15, firstLevel=0, WTA_K=2,
++                            scoreType=cv2.ORB_HARRIS_SCORE, patchSize=31, fastThreshold=20)
++        kernel = np.ones((7, 7), np.uint8)
++
++        def detect(bgr, actual_mask):
++            inner = cv2.erode((actual_mask > 0).astype(np.uint8)*255, kernel)
++            return orb.detectAndCompute(cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY), inner)
++
++        kr, dr = detect(reference.bgr, reference.mask)
++        counts['reference_keypoints'] = len(kr)
++        check()
++        kc, dc = detect(image, mask)
++        counts['current_keypoints'] = len(kc)
++        check()
++        if dr is None or dc is None or len(dr) < 2 or len(dc) < 2:
++            return result(None, 'NO_DESCRIPTOR_PROPOSAL')
++        matcher = cv2.BFMatcher(cv2.NORM_HAMMING, crossCheck=False)
++        forward = {pair[0].queryIdx: pair[0] for pair in matcher.knnMatch(dr, dc, k=2)
++                   if len(pair) == 2 and pair[0].distance < .75*pair[1].distance}
++        check()
++        reverse = {pair[0].queryIdx: pair[0] for pair in matcher.knnMatch(dc, dr, k=2)
++                   if len(pair) == 2 and pair[0].distance < .75*pair[1].distance}
++        matches = [match for i, match in forward.items()
++                   if match.trainIdx in reverse and reverse[match.trainIdx].trainIdx == i]
++        counts['mutual_ratio_matches'] = len(matches)
++        check()
++        # Four is only the algebraic minimum to propose a homography, never an
++        # appearance acceptance count. No fallback to another estimator follows.
++        if len(matches) < 4:
++            return result(None, 'INSUFFICIENT_MATCHES_TO_PROPOSE_H')
++        src = np.asarray([kr[match.queryIdx].pt for match in matches], np.float32)
++        dst = np.asarray([kc[match.trainIdx].pt for match in matches], np.float32)
++        cv2.setRNGSeed(1729)
++        H, inliers = cv2.findHomography(src, dst, cv2.RANSAC, 3., maxIters=2000, confidence=.995)
++        check()
++        if H is None or inliers is None or not np.all(np.isfinite(H)):
++            return result(None, 'NO_FINITE_H_PROPOSAL')
++        counts['ransac_inliers'] = int(np.count_nonzero(inliers))
++        return result(propose_homography(reference, source, H), 'H_PROPOSED_ONLY')
++    except _Expired:
++        return None, ProposalEvidence('DEADLINE_EXCEEDED', reference.digest, reference.source_stamp_ns, source, **counts)
++    except (ValueError, cv2.error, OverflowError):
++        return result(None, 'INVALID_PROPOSAL_INPUT')
+--- before/src/alicia_grasp_modes/src/alicia_grasp_modes/observation_appearance.py
++++ after/src/alicia_grasp_modes/src/alicia_grasp_modes/observation_appearance.py
+@@ -0,0 +1,141 @@
++"""Bound observation-only RGB corroboration; no geometry or motion authority.
++
++Only the executing receipt may supply the immutable measured reference. The
++normal histogram/shape decision stays first and does not extract texture.
++"""
++import hashlib
++import math
++import time
++from dataclasses import asdict, is_dataclass
++
++import cv2
++import numpy as np
++
++from .rgb_observation_handoff import HandoffPolicy, _appearance, _mask
++
++
++def _immutable(value):
++    array = np.ascontiguousarray(value)
++    return np.frombuffer(array.tobytes(), dtype=array.dtype).reshape(array.shape)
++
++
++class FrozenObservationAppearance:
++    """Cheap source snapshot with a lazy, once-per-reference feature cache."""
++    def __setattr__(self, name, value):
++        if name in self.__dict__:
++            raise AttributeError('observation appearance reference is immutable')
++        object.__setattr__(self, name, value)
++
++    def __init__(self, bgr, mask, rgb_valid, source_ns, histogram, contour):
++        image = np.asarray(bgr)
++        mask = (_mask(mask, image.shape[:2]) > 0).astype(np.uint8)
++        valid = np.ones(mask.shape, bool) if rgb_valid is None else np.asarray(rgb_valid)
++        if (image.dtype != np.uint8 or image.ndim != 3 or image.shape[2] != 3
++                or valid.shape != mask.shape or valid.dtype != np.bool_
++                or np.any((mask > 0) & ~valid)
++                or isinstance(source_ns, (bool, np.bool_))
++                or not isinstance(source_ns, (int, np.integer)) or source_ns <= 0):
++            raise ValueError('observation_appearance_reference_invalid')
++        self.source_ns = int(source_ns)
++        self.bgr, self.mask, self.valid = map(_immutable, (image, mask, valid))
++        self.histogram, self.contour = map(_immutable, (histogram, contour))
++        self.mask_sha256 = hashlib.sha256(self.mask.tobytes()).hexdigest()
++        self._features = None
++
++    def features(self, check):
++        check()
++        if self._features is None:
++            from .arrival_dense_identity import freeze_reference
++            reference = freeze_reference(self.bgr, self.mask, self.valid, self.source_ns)
++            # Feature creation consumes the already fixed frame/phase budget.
++            check()
++            if (not np.array_equal(reference.histogram, self.histogram)
++                    or not np.array_equal(reference.contour, self.contour)):
++                raise ValueError('observation_appearance_reference_changed')
++            object.__setattr__(self, '_features', reference)
++        check()
++        return self._features
++
++
++def match_observation_appearance(rgb, mask, histogram, contour, *, rgb_valid=None,
++                                 appearance_context=None):
++    """Use dense evidence only after the existing color-only rejection.
++
++    The context is call-local and carries the caller's fixed absolute deadline
++    and current owner/source recheck. Neither is stored in the feature cache.
++    """
++    policy = HandoffPolicy()
++    instance = _mask(mask, rgb.shape[:2])
++    current_histogram, current_contour = _appearance(rgb, instance)
++    colour = float(np.sqrt(max(0., 1.-np.sum(np.sqrt(current_histogram*histogram)))))
++    shape = float(cv2.matchShapes(contour, current_contour, cv2.CONTOURS_MATCH_I1, 0.))
++    chroma = float(np.sqrt(max(0., 1.-np.sum(np.sqrt(
++        current_histogram.sum(axis=0)*np.asarray(histogram).sum(axis=0))))))
++    context = {} if appearance_context is None else appearance_context
++    reference = context.get('reference')
++    audit = dict(appearance_match=False, fallback_attempted=False,
++        colour_distance=colour, contour_distance=shape, chroma_distance=chroma,
++        max_colour_distance=policy.max_colour_distance, max_contour_distance=policy.max_contour_distance,
++        current_source_stamp_ns=context.get('source_ns'),
++        reference_source_stamp_ns=getattr(reference, 'source_ns', None),
++        reference_mask_sha256=getattr(reference, 'mask_sha256', None),
++        current_mask_sha256=hashlib.sha256(np.ascontiguousarray(instance).tobytes()).hexdigest(),
++        metric_geometry_authority=False, motion_authorized=False, reference_refreshed=False)
++    def finish(ok, code):
++        audit.update(appearance_match=bool(ok), code=code)
++        record = context.get('record')
++        if record is not None:
++            record(dict(audit))
++        return audit
++    if (not all(math.isfinite(v) for v in (colour, shape, chroma))
++            or not np.all(np.isfinite(current_histogram)) or not np.all(np.isfinite(histogram))):
++        return finish(False, 'NONFINITE_APPEARANCE')
++    if shape > policy.max_contour_distance:
++        return finish(False, 'ORIGINAL_SHAPE_MISMATCH')
++    if colour <= policy.max_colour_distance:
++        return finish(True, 'ORIGINAL_HISTOGRAM_PASS')
++    if not isinstance(reference, FrozenObservationAppearance):
++        return finish(False, 'BOUND_OBSERVATION_REFERENCE_UNAVAILABLE')
++    if chroma > policy.max_colour_distance:
++        return finish(False, 'CHROMA_MISMATCH')
++    if (not np.array_equal(histogram, reference.histogram)
++            or not np.array_equal(contour, reference.contour)):
++        return finish(False, 'REFERENCE_APPEARANCE_BINDING_MISMATCH')
++    deadline = context.get('deadline_monotonic')
++    check_current = context.get('check_current')
++    clock = context.get('clock', time.monotonic)
++    if (isinstance(deadline, bool) or not isinstance(deadline, (int, float))
++            or not math.isfinite(deadline) or not callable(check_current)):
++        return finish(False, 'OBSERVATION_APPEARANCE_BUDGET_REQUIRED')
++    def check():
++        # Preserve the owner's typed source/identity expiry so the existing
++        # station-only discard/reacquisition contract can classify it. The
++        # appearance layer must not relabel a true stale source as RGB loss.
++        check_current()
++        if clock() >= deadline:
++            raise ValueError('observation_appearance_deadline_exceeded')
++    audit['fallback_attempted'] = True
++    started = clock()
++    try:
++        frozen = reference.features(check)
++        audit['reference_digest'] = frozen.digest
++        from .arrival_orb_proposal import propose_orb_homography
++        from .arrival_dense_identity import evaluate_appearance
++        valid = np.ones(instance.shape, bool) if rgb_valid is None else rgb_valid
++        proposal, proposal_evidence = propose_orb_homography(frozen, rgb, instance, valid,
++            context.get('source_ns'), deadline_monotonic=deadline, clock=clock)
++        check()
++        audit['proposal'] = asdict(proposal_evidence) if is_dataclass(proposal_evidence) else proposal_evidence
++        evidence = evaluate_appearance(frozen, rgb, instance, valid,
++            context.get('source_ns'), proposal, deadline_monotonic=deadline, clock=clock, policy=policy)
++        check()
++        # Per-cell residuals remain in offline replay reports, never in the
++        # per-frame ROS diagnostic repeated for each fragment/consensus.
++        audit['dense_metrics'] = {key:value for key,value in evidence.metrics.items()
++            if value is None or isinstance(value, (bool, int, float, str))}
++        audit['elapsed_sec'] = clock()-started
++        return finish(evidence.appearance_match, evidence.code)
++    except ValueError as exc:
++        audit['elapsed_sec'] = clock()-started
++        finish(False, str(exc))
++        raise
+--- before/src/alicia_grasp_modes/src/alicia_grasp_modes/observation_arrival_confirmation.py
++++ after/src/alicia_grasp_modes/src/alicia_grasp_modes/observation_arrival_confirmation.py
+@@ -10,6 +10,7 @@
+ from .tabletop import TargetTracker, _matching_candidates
+ from .arrival_fragment_group import (recover_arrival_fragment_group,
+                                      recover_arrival_matching_fragments)
++from .observation_appearance import match_observation_appearance
+ 
+ 
+ class ObservationArrivalConfirmation:
+@@ -19,7 +20,8 @@
+     original segmentation call. This class refuses missing positive evidence;
+     it cannot replace a failed fit with the transported reference plane.
+     """
+-    def __init__(self, config, anchor, last, plane, histogram, contour, minimum_quality):
++    def __init__(self, config, anchor, last, plane, histogram, contour, minimum_quality,
++                 *, appearance_reference=None):
+         self.config = config
+         self.anchor = anchor
+         self.last = last
+@@ -31,16 +33,31 @@
+         self.confirmation = InitialAcquisition(config, frames=3)
+         self.policy = HandoffPolicy()
+         self.last_evidence = None
++        self.appearance_reference = appearance_reference
++        self.last_appearance_evidence = []
+ 
+-    def clear(self):
++    def clear(self, *, preserve_appearance=False):
+         self.confirmation.reset()
+         self.last_evidence = None
++        if not preserve_appearance:
++            self.last_appearance_evidence = []
++
++    def _record_appearance(self, evidence):
++        # A frame may contain original fragments plus their consensus. These
++        # diagnostics are never identity, geometry, or motion receipts.
++        self.last_appearance_evidence.append(deepcopy(evidence))
++        self.last_appearance_evidence = self.last_appearance_evidence[-20:]
+ 
+     @property
+     def source_stamps_ns(self):
+         return [row[2] for row in self.confirmation.samples]
+ 
+-    def observe(self, result, rgb, depth, intrinsics, transform, source_ns, **rgb_kwargs):
++    def observe(self, result, rgb, depth, intrinsics, transform, source_ns, *,
++                appearance_deadline_monotonic=None, appearance_check_current=None, **rgb_kwargs):
++        self.last_appearance_evidence = []
++        appearance_context = dict(reference=self.appearance_reference, source_ns=source_ns,
++            deadline_monotonic=appearance_deadline_monotonic, check_current=appearance_check_current,
++            record=self._record_appearance)
+         try:
+             metrics = result.metrics
+             if metrics.get('support_current_audit_available') is not True:
+@@ -63,7 +80,8 @@
+             if not matching:
+                 result, recovered = recover_arrival_fragment_group(result, rgb, depth, intrinsics,
+                     transform, self.config, self.anchor, self.last, self.spatial_reference,
+-                    self.histogram, self.contour, self.minimum_quality, **rgb_kwargs)
++                    self.histogram, self.contour, self.minimum_quality,
++                    appearance_context=appearance_context, **rgb_kwargs)
+                 matching = _matching_candidates(result.candidates, self.anchor, self.last, self.config)
+             elif len(matching) > 1:
+                 # Competing measured fragments may only become one instance
+@@ -72,7 +90,7 @@
+                 result, recovered = recover_arrival_matching_fragments(result, rgb, depth,
+                     intrinsics, transform, self.config, self.anchor, self.last,
+                     self.spatial_reference, self.histogram, self.contour,
+-                    self.minimum_quality, **rgb_kwargs)
++                    self.minimum_quality, appearance_context=appearance_context, **rgb_kwargs)
+                 matching = _matching_candidates(result.candidates, self.anchor, self.last, self.config)
+             if len(matching) != 1:
+                 raise ValueError('arrival_unique_original_identity_required')
+@@ -85,11 +103,10 @@
+                                          observation_spatial_reference=self.spatial_reference, **rgb_kwargs))
+             if not np.isfinite(candidate.quality) or candidate.quality < self.minimum_quality:
+                 raise ValueError('arrival_refined_quality_insufficient')
+-            histogram, contour = _appearance(rgb, _mask(candidate.mask, rgb.shape[:2]))
+-            colour = float(np.sqrt(max(0., 1.-np.sum(np.sqrt(histogram*self.histogram)))))
+-            shape = float(cv2.matchShapes(self.contour, contour, cv2.CONTOURS_MATCH_I1, 0.))
+-            if (not np.isfinite(colour+shape) or colour > self.policy.max_colour_distance
+-                    or shape > self.policy.max_contour_distance):
++            appearance = match_observation_appearance(rgb, candidate.mask, self.histogram, self.contour,
++                rgb_valid=rgb_kwargs.get('rgb_valid'), appearance_context=appearance_context)
++            colour, shape = appearance['colour_distance'], appearance['contour_distance']
++            if not appearance['appearance_match']:
+                 raise ValueError('arrival_original_rgb_identity_not_matched')
+             confirmed, reason = self.confirmation.observe(raw, candidate, source_ns)
+             self.last_evidence = dict(qualified=bool(confirmed), reason=reason,
+@@ -97,11 +114,11 @@
+                 measured_points=int(candidate.metrics.get('valid_points',0)),
+                 original_anchor_unchanged=True, original_plane_unchanged=True,
+                 independent_support=deepcopy(metrics), metric_geometry_authority=False,
+-                motion_authorized=False)
++                motion_authorized=False, appearance_identity=deepcopy(self.last_appearance_evidence))
+             staged = TargetTracker(self.config)
+             staged.anchor, staged.last = self.anchor, raw
+             staged.plane_base = self.plane.copy()
+             return bool(confirmed), candidate, staged, deepcopy(self.last_evidence)
+         except Exception:
+-            self.clear()
++            self.clear(preserve_appearance=True)
+             raise
+--- before/src/alicia_grasp_modes/src/alicia_grasp_modes/arrival_fragment_group.py
++++ after/src/alicia_grasp_modes/src/alicia_grasp_modes/arrival_fragment_group.py
+@@ -10,10 +10,12 @@
+ from .tabletop import Candidate, _matching_candidates, _project, _measured_support_footprint
+ from .rgb_instance import _FrameRefinement, confidence_labels
+ from .rgb_observation_handoff import HandoffPolicy, _appearance, _mask
++from .observation_appearance import match_observation_appearance
+ 
+ 
+ def recover_arrival_fragment_group(result, rgb, depth, intrinsics, transform, config,
+-        anchor, last, spatial_reference, histogram, contour, minimum_quality, *, rgb_valid=None):
++        anchor, last, spatial_reference, histogram, contour, minimum_quality, *, rgb_valid=None,
++        appearance_context=None):
+     """Return same-frame final measured raw/refined pair, or unchanged old path."""
+     if spatial_reference is None or _matching_candidates(result.candidates, anchor, last, config):
+         return result, None
+@@ -99,18 +101,17 @@
+     if (not np.isfinite(refined.quality) or refined.quality < minimum_quality
+             or not _matching_candidates([refined],anchor,last,config)):
+         raise ValueError('arrival_fragment_group_final_geometry_required')
+-    current_hist,current_contour=_appearance(rgb,instance.astype(np.uint8))
+-    colour=float(np.sqrt(max(0.,1.-np.sum(np.sqrt(current_hist*histogram)))))
+-    shape=float(cv2.matchShapes(contour,current_contour,cv2.CONTOURS_MATCH_I1,0.))
+-    policy=HandoffPolicy()
+-    if (not np.isfinite(colour+shape) or colour>policy.max_colour_distance or shape>policy.max_contour_distance):
++    appearance = match_observation_appearance(rgb,instance.astype(np.uint8),histogram,contour,
++        rgb_valid=rgb_valid,appearance_context=appearance_context)
++    colour,shape=appearance['colour_distance'],appearance['contour_distance']
++    if not appearance['appearance_match']:
+         raise ValueError('arrival_fragment_group_original_rgb_identity_required')
+     # Even the tracker raw reference excludes every point discarded by RGB.
+     # This is measured depth, not a completed silhouette or a synthetic hull.
+     audit=dict(policy='current_fragments_in_frozen_observation_footprint',original_metric_matches=0,
+         original_candidate_count=len(candidates),members=member_rows,provisional_measured_points=len(xyz),
+         final_measured_points=len(fx),colour_distance=colour,contour_distance=shape,
+-        final_original_geometry_passed=True,historical_depth_points=0)
++        final_original_geometry_passed=True,historical_depth_points=0,appearance_identity=appearance)
+     refined=replace(refined,metrics=dict(refined.metrics,observation_fragment_group=audit))
+     final_raw=replace(refined,mask=final_measured.astype(np.uint8)*255,
+         center_uv=np.array([fx.mean(),fy.mean()]),bbox=(int(fx.min()),int(fy.min()),int(fx.max()-fx.min()+1),int(fy.max()-fy.min()+1)))
+@@ -118,7 +119,8 @@
+ 
+ 
+ def recover_arrival_matching_fragments(result, rgb, depth, intrinsics, transform, config,
+-        anchor, last, spatial_reference, histogram, contour, minimum_quality, *, rgb_valid=None):
++        anchor, last, spatial_reference, histogram, contour, minimum_quality, *, rgb_valid=None,
++        appearance_context=None):
+     """Prove every original match observes the same current RGB instance.
+ 
+     Unlike the raw-zero proposal above, no union seed is sent to GrabCut.
+@@ -135,7 +137,7 @@
+     try:
+         return _recover_matching_fragments(result, rgb, depth, intrinsics, transform,
+             config, anchor, last, spatial_reference, histogram, contour,
+-            minimum_quality, matches, rgb_valid=rgb_valid)
++            minimum_quality, matches, rgb_valid=rgb_valid, appearance_context=appearance_context)
+     except ValueError as exc:
+         if str(exc).startswith('matching_fragment_'):
+             raise
+@@ -144,7 +146,7 @@
+ 
+ def _recover_matching_fragments(result, rgb, depth, intrinsics, transform, config,
+         anchor, last, spatial_reference, histogram, contour, minimum_quality,
+-        matches, *, rgb_valid):
++        matches, *, rgb_valid, appearance_context=None):
+     policy = HandoffPolicy()
+     if not isinstance(result.candidates, (list, tuple)) or len(result.candidates) > policy.maximum_candidates:
+         raise ValueError('matching_fragment_candidate_budget')
+@@ -184,11 +186,10 @@
+         fullcore[sl] = core
+         if np.count_nonzero(fullcore) < 25:  # Original first-search core gate.
+             raise ValueError('matching_fragment_native_core_unproven')
+-        current_hist, current_contour = _appearance(rgb, instance.astype(np.uint8))
+-        colour = float(np.sqrt(max(0., 1.-np.sum(np.sqrt(current_hist*histogram)))))
+-        shape = float(cv2.matchShapes(contour, current_contour, cv2.CONTOURS_MATCH_I1, 0.))
+-        if (not np.isfinite(colour+shape) or colour > policy.max_colour_distance
+-                or shape > policy.max_contour_distance):
++        appearance = match_observation_appearance(rgb,instance.astype(np.uint8),histogram,contour,
++            rgb_valid=rgb_valid,appearance_context=appearance_context)
++        colour,shape=appearance['colour_distance'],appearance['contour_distance']
++        if not appearance['appearance_match']:
+             raise ValueError('matching_fragment_independent_rgb_identity_required')
+         index = next(i for i, c in enumerate(result.candidates) if c is candidate)
+         independent.append(dict(candidate_index=index, native_pixels=int(native.sum()),
+@@ -196,7 +197,7 @@
+             trusted_core_pixels=int(fullcore.sum()),
+             trusted_core_outside_domain_pixels=int(np.count_nonzero(fullcore & ~frame.spatial['domain_mask'])),
+             rgb_pixels=int(instance.sum()), colour_distance=colour, contour_distance=shape,
+-            rgb_metrics=dict(refined.metrics)))
++            rgb_metrics=dict(refined.metrics), appearance_identity=appearance))
+         cores.append(fullcore)
+         instances.append(instance)
+     pairwise = []
+@@ -236,11 +237,12 @@
+         raise ValueError('matching_fragment_consensus_extent_too_large')
+     residual = max(float(c.metrics['support_residual_m']) for _, c in matches)
+     quality = .65*max(0., 1.-residual/(2*config.support_threshold_m))+.35*min(1., len(xyz)/400.)
+-    current_hist, current_contour = _appearance(rgb, instance.astype(np.uint8))
+-    colour = float(np.sqrt(max(0., 1.-np.sum(np.sqrt(current_hist*histogram)))))
+-    shape = float(cv2.matchShapes(contour, current_contour, cv2.CONTOURS_MATCH_I1, 0.))
+-    if (not np.isfinite(colour+shape+quality) or quality < minimum_quality
+-            or colour > policy.max_colour_distance or shape > policy.max_contour_distance):
++    if not np.isfinite(quality) or quality < minimum_quality:
++        raise ValueError('matching_fragment_consensus_rgb_identity_required')
++    appearance = match_observation_appearance(rgb,instance.astype(np.uint8),histogram,contour,
++        rgb_valid=rgb_valid,appearance_context=appearance_context)
++    colour,shape=appearance['colour_distance'],appearance['contour_distance']
++    if not appearance['appearance_match']:
+         raise ValueError('matching_fragment_consensus_rgb_identity_required')
+     audit = dict(policy='all_native_matches_independently_own_current_rgb_instance',
+         original_metric_matches=len(matches), original_candidate_count=len(result.candidates),
+@@ -250,7 +252,8 @@
+         current_measured_support_pixels=support_count,
+         colour_distance=colour, contour_distance=shape, historical_depth_points=0,
+         historical_rgb_pixels=0,
+-        all_original_matches_accounted_for=True, final_original_geometry_passed=True)
++        all_original_matches_accounted_for=True, final_original_geometry_passed=True,
++        appearance_identity=appearance)
+     metrics = dict(matches[0][1].metrics, valid_points=len(xyz),
+         median_height_m=float(np.median(heights[measured])), support_residual_m=residual,
+         observed_surface_extent_m=extent.tolist(), observation_fragment_group=audit)
+--- before/src/alicia_grasp_modes/src/alicia_grasp_modes/station_compute_wait_producer.py
++++ after/src/alicia_grasp_modes/src/alicia_grasp_modes/station_compute_wait_producer.py
+@@ -264,15 +264,23 @@
+             if not np.isfinite(value) or not low <= value <= high:
+                 raise ValueError('station_compute_recovery_support_evidence_invalid')
+         rgb = self.bridge.imgmsg_to_cv2(source[0], desired_encoding='bgr8')
+-        hist, contour = _appearance(rgb, candidate.mask)
+-        colour = float(np.sqrt(max(0., 1.-np.sum(np.sqrt(hist*marker['fragment_histogram'])))))
+-        shape = float(cv2.matchShapes(marker['fragment_contour'], contour, cv2.CONTOURS_MATCH_I1, 0.))
+         previous, current = reference['mask'] > 0, candidate.mask > 0
+         iou = float(np.count_nonzero(previous & current)/np.count_nonzero(previous | current))
+-        policy = HandoffPolicy()
+-        if not (iou >= .85 and colour <= policy.max_colour_distance and shape <= policy.max_contour_distance):
++        if not iou >= .85:
+             raise ValueError('station_compute_recovery_rgb_identity_required')
+-        frame['recovery_evidence'] = dict(mask_iou=iou, colour_distance=colour, contour_distance=shape)
++        from .observation_appearance import match_observation_appearance
++        from alicia_flexible_grasp.vision.rgbd_rectification import rectification_rgb_valid_mask
++        def check_appearance_source():
++            self._station_compute_scope(registration, camera)
++            require_fresh_source(source[0].header.stamp.to_nsec(),rospy.Time.now().to_nsec(),min(self.max_age,.8))
++        appearance = match_observation_appearance(rgb,candidate.mask,
++            marker['fragment_histogram'],marker['fragment_contour'],
++            rgb_valid=rectification_rgb_valid_mask(camera,candidate.mask.shape),
++            appearance_context=self._observation_marker_appearance_context(source,marker,check_appearance_source))
++        if not appearance['appearance_match']:
++            raise ValueError('station_compute_recovery_rgb_identity_required')
++        frame['recovery_evidence'] = dict(mask_iou=iou, colour_distance=appearance['colour_distance'],
++            contour_distance=appearance['contour_distance'], appearance_identity=appearance)
+ 
+     def _station_compute_commit_check(self, source, camera, result, candidate):
+         frame = getattr(self, '_station_compute_frame', None)
+--- before/src/alicia_grasp_modes/tests/test_arrival_dense_identity_recorded.py
++++ after/src/alicia_grasp_modes/tests/test_arrival_dense_identity_recorded.py
+@@ -0,0 +1,238 @@
++"""Offline GEN22 recorded-adjacent-frame checks and explicit synthetic challenges."""
++from dataclasses import asdict
++import json
++from pathlib import Path
++import time
++
++import cv2
++import numpy as np
++import pytest
++
++from alicia_grasp_modes import arrival_dense_identity as candidate
++
++
++BASE = Path('/media/zhuyupei/SanStand/实验记录/Robot-Controller/ros_log/full_latest_restart_20261010T002347Z/gen22_analysis')
++if not (BASE/"replay_inputs/manifest.json").exists():
++    pytest.skip("GEN22 external recorded inputs are unavailable", allow_module_level=True)
++MANIFEST = json.loads((BASE/'replay_inputs/manifest.json').read_text())
++FILES = {row['source_stamp_ns']: row for row in MANIFEST['files']}
++LAST = next(row for row in MANIFEST['files'] if row['role'] == 'last_pre_motion')
++REFERENCE_INPUT = dict(np.load(LAST['path']))
++H_ROWS = [row for row in json.loads((BASE/'orb_texture_correspondence_diagnostic.json').read_text())['results'] if row['variant'] == 'recorded_object']
++SOURCES = [row['source_ns'] for row in H_ROWS]
++H_MAP = {row['source_ns']: np.array(row['homography']) for row in H_ROWS}
++EXPECTED_REJECT = {1791638841807271480, 1791638843276834011}
++
++
++@pytest.fixture(scope='module')
++def reference():
++    return candidate.freeze_reference(REFERENCE_INPUT['color'], REFERENCE_INPUT['recorded_refined_mask'],
++                                      REFERENCE_INPUT['rgb_valid'], LAST['source_stamp_ns'])
++
++
++def load_frame(source):
++    frame = dict(np.load(FILES[source]['path']))
++    frame['mask'] = cv2.imread(str(BASE/('crop_ab_production_'+str(source)+'_mask.png')), 0)
++    return frame
++
++
++def run(reference, source, frame, *, matrix=None, clock=lambda: 0., deadline=1.):
++    proposal = candidate.propose_homography(reference, source, H_MAP[source] if matrix is None else matrix)
++    return candidate.evaluate_appearance(reference, frame['color'], frame['mask'], frame['rgb_valid'],
++                                         source, proposal, deadline_monotonic=deadline, clock=clock)
++
++
++def challenge(frame, name):
++    image = frame['color'].copy()
++    mask = frame['mask'].copy()
++    x, y, w, h = cv2.boundingRect(mask)
++    selected = mask > 0
++    if name == 'central_logo_peripheral_permutation':
++        yy, xx = np.indices(mask.shape)
++        central = selected & (xx >= x+.25*w) & (xx < x+.75*w) & (yy >= y+.25*h) & (yy < y+.75*h)
++        outside = selected & ~central
++        pixels = image[outside].copy()
++        image[outside] = pixels[np.random.RandomState(1729).permutation(len(pixels))]
++        # Exact BGR tuple multiset, not merely independent per-channel bins.
++        before = np.ascontiguousarray(frame['color'][selected]).view('V3').ravel()
++        after = np.ascontiguousarray(image[selected]).view('V3').ravel()
++        assert np.array_equal(np.sort(before), np.sort(after))
++    elif name == 'different_lettering_same_palette':
++        paper = np.empty((h, w, 3), np.uint8)
++        paper[:] = np.median(image[selected], axis=0).astype(np.uint8)
++        ink = np.percentile(image[selected], 15, axis=0).astype(np.uint8)
++        for i, text in enumerate(('OTHER', 'ABCD', '2026')):
++            cv2.putText(paper, text, (3, 25+i*32), cv2.FONT_HERSHEY_SIMPLEX, .65, tuple(map(int, ink)), 2, cv2.LINE_AA)
++        image[y:y+h, x:x+w][selected[y:y+h, x:x+w]] = paper[selected[y:y+h, x:x+w]]
++    elif name == 'hue_shift':
++        hsv = cv2.cvtColor(image, cv2.COLOR_BGR2HSV)
++        hsv[:, :, 0] = (hsv[:, :, 0].astype(int)+60) % 180
++        image[selected] = cv2.cvtColor(hsv, cv2.COLOR_HSV2BGR)[selected]
++    elif name == 'brightness_inversion':
++        lab = cv2.cvtColor(image, cv2.COLOR_BGR2LAB)
++        lab[:, :, 0] = 255-lab[:, :, 0]
++        image[selected] = cv2.cvtColor(lab, cv2.COLOR_LAB2BGR)[selected]
++    elif name == 'textureless':
++        image[selected] = np.median(image[selected], axis=0).astype(np.uint8)
++    elif name == 'mask_intrusion':
++        mask[max(0, y-30):y+h, max(0, x-30):x+w] = 255
++    elif name == 'empty_mask':
++        mask[:] = 0
++    else:
++        raise AssertionError(name)
++    return dict(color=image, mask=mask, rgb_valid=frame['rgb_valid'])
++
++
++@pytest.mark.parametrize('source', SOURCES)
++def test_real_recorded_adjacent_sources_keep_two_unqualified(reference, source):
++    result = run(reference, source, load_frame(source))
++    assert result.appearance_match == (source not in EXPECTED_REJECT)
++    assert result.fallback_attempted
++    assert not result.motion_authorized and not result.metric_geometry_authority and not result.reference_refreshed
++    assert result.metrics['source_train_test_overlap_pixels'] == 0
++    assert result.metrics['current_train_test_overlap_pixels'] == 0
++    assert result.metrics['reference_preselected_test_cells'] == 48
++
++
++@pytest.mark.parametrize('source', SOURCES)
++@pytest.mark.parametrize('name', ['central_logo_peripheral_permutation', 'different_lettering_same_palette',
++                                  'hue_shift', 'brightness_inversion', 'textureless', 'mask_intrusion', 'empty_mask'])
++def test_actual_h_proposal_cannot_admit_challenged_content(reference, source, name):
++    result = run(reference, source, challenge(load_frame(source), name))
++    assert not result.appearance_match, (name, result.code, result.metrics)
++
++
++@pytest.mark.parametrize('source', SOURCES)
++def test_independent_reference_texture_permutation_rejected(reference, source):
++    image = REFERENCE_INPUT['color'].copy()
++    selected = REFERENCE_INPUT['recorded_refined_mask'] > 0
++    image[selected] = image[selected][np.random.RandomState(901).permutation(np.count_nonzero(selected))]
++    other = candidate.freeze_reference(image, REFERENCE_INPUT['recorded_refined_mask'],
++                                       REFERENCE_INPUT['rgb_valid'], LAST['source_stamp_ns'])
++    assert other.digest != reference.digest
++    assert not run(other, source, load_frame(source)).appearance_match
++
++
++@pytest.mark.parametrize('source', SOURCES)
++def test_wrong_homography_rejected(reference, source):
++    wrong = H_MAP[source].copy()
++    shift = np.eye(3); shift[0, 2] = 30.
++    result = run(reference, source, load_frame(source), matrix=shift @ wrong)
++    assert not result.appearance_match
++    assert result.code == 'WHOLE_MASK_INCONSISTENT'
++
++
++def test_histogram_pass_preserves_original_path_and_ignores_fallback_proposal(reference):
++    result = candidate.evaluate_appearance(reference, reference.bgr, reference.mask, reference.valid,
++                                           reference.source_stamp_ns+1, None,
++                                           deadline_monotonic=1., clock=lambda: 0.)
++    assert result.appearance_match and not result.fallback_attempted
++    assert result.code == 'ORIGINAL_HISTOGRAM_PASS'
++    assert 'holdout_ncc' not in result.metrics
++
++
++def test_reference_is_immutable_and_detached():
++    image = REFERENCE_INPUT['color'].copy()
++    ref = candidate.freeze_reference(image, REFERENCE_INPUT['recorded_refined_mask'], REFERENCE_INPUT['rgb_valid'], LAST['source_stamp_ns'])
++    original = ref.bgr.copy()
++    image[:] = 0
++    assert np.array_equal(ref.bgr, original)
++    with pytest.raises(ValueError):
++        ref.bgr.setflags(write=True)
++
++
++@pytest.mark.parametrize('kind', ['missing', 'wrong_reference', 'wrong_source'])
++def test_proposal_binding_rejected(reference, kind):
++    source = SOURCES[1]; frame = load_frame(source)
++    proposal = candidate.propose_homography(reference, source, H_MAP[source])
++    if kind == 'missing': proposal = None
++    if kind == 'wrong_reference': proposal = candidate.HomographyProposal('0'*64, source, proposal.matrix)
++    if kind == 'wrong_source': proposal = candidate.HomographyProposal(reference.digest, source-1, proposal.matrix)
++    result = candidate.evaluate_appearance(reference, frame['color'], frame['mask'], frame['rgb_valid'], source,
++                                           proposal, deadline_monotonic=1., clock=lambda: 0.)
++    assert not result.appearance_match and result.code == 'HOMOGRAPHY_SOURCE_BINDING_MISMATCH'
++
++
++@pytest.mark.parametrize('stage', ['entry', 'before_dense', 'inside_fit', 'histogram_return'])
++def test_absolute_budget_never_accepts_late_result(reference, monkeypatch, stage):
++    source = SOURCES[1]; frame = load_frame(source)
++    now = [0.]
++    def expire_after(function):
++        def wrapped(*args, **kwargs):
++            value = function(*args, **kwargs)
++            now[0] = 2.
++            return value
++        return wrapped
++    if stage == 'entry': now[0] = 2.
++    if stage == 'before_dense':
++        monkeypatch.setattr(candidate, '_mask_geometry', expire_after(candidate._mask_geometry))
++    if stage == 'inside_fit':
++        monkeypatch.setattr(candidate.np.linalg, 'lstsq', expire_after(candidate.np.linalg.lstsq))
++    if stage == 'histogram_return':
++        frame = dict(color=reference.bgr, mask=reference.mask, rgb_valid=reference.valid)
++        monkeypatch.setattr(candidate.cv2, 'matchShapes', expire_after(candidate.cv2.matchShapes))
++    result = run(reference, source, frame, clock=lambda: now[0])
++    assert not result.appearance_match and result.code == 'DEADLINE_EXCEEDED'
++
++
++def test_invalid_current_mask_never_consumes_rgb(reference):
++    source = SOURCES[1]; frame = load_frame(source)
++    yy, xx = np.nonzero(frame['mask'])
++    frame['rgb_valid'][yy[0], xx[0]] = False
++    result = run(reference, source, frame)
++    assert not result.appearance_match and result.code == 'MASK_CONSUMES_INVALID_RGB'
++
++
++@pytest.mark.parametrize('matrix', [np.zeros((3, 3)), np.array([[-1.,0,840],[0,1,0],[0,0,1]]), np.array([[1.,0,0],[0,1,0],[.1,0,-40.]])])
++def test_singular_mirror_or_horizon_rejected(reference, matrix):
++    result = run(reference, SOURCES[1], load_frame(SOURCES[1]), matrix=matrix)
++    assert not result.appearance_match
++
++
++def test_identical_histogram_different_texture_original_path_limit_is_explicit(reference):
++    image = reference.bgr.copy()
++    selected = reference.mask > 0
++    image[selected] = image[selected][np.random.RandomState(901).permutation(np.count_nonzero(selected))]
++    result = candidate.evaluate_appearance(reference, image, reference.mask, reference.valid,
++                                           reference.source_stamp_ns+1, None,
++                                           deadline_monotonic=1., clock=lambda: 0.)
++    # Existing histogram pathway remains unchanged; this candidate must not be
++    # advertised as a universal rejection of all same-colour alternate objects.
++    assert result.appearance_match and result.code == 'ORIGINAL_HISTOGRAM_PASS'
++
++
++@pytest.mark.parametrize('value', [float('nan'), float('inf'), -float('inf')])
++def test_nonfinite_dense_correlation_cannot_pass(reference, monkeypatch, value):
++    monkeypatch.setattr(candidate, '_ncc', lambda x, y: value)
++    result = run(reference, SOURCES[1], load_frame(SOURCES[1]))
++    assert not result.appearance_match and result.code == 'NONFINITE_OR_DEGENERATE_DENSE_EVIDENCE'
++
++
++def test_good_texture_must_cover_three_quadrants(reference, monkeypatch):
++    from collections import Counter
++    from itertools import combinations
++    source = SOURCES[2]; frame = load_frame(source)
++    prior = run(reference, source, frame)
++    rows = prior.metrics['test_cell_metrics']
++    counts = Counter(tuple(row['quadrant']) for row in rows)
++    selected_pair = max(combinations(counts, 2), key=lambda pair: sum(counts[q] for q in pair))
++    values = iter([prior.metrics['holdout_ncc']] + [.9 if tuple(row['quadrant']) in selected_pair else .6 for row in rows])
++    monkeypatch.setattr(candidate, '_ncc', lambda x, y: next(values))
++    result = run(reference, source, frame)
++    assert result.metrics['observed_test_quadrants'] == 4
++    assert result.metrics['good_test_quadrants'] == 2
++    assert result.metrics['good_test_cells'] >= result.metrics['required_good_test_cells']
++    assert not result.appearance_match and result.code == 'DISTRIBUTED_TEXTURE_NOT_CONFIRMED'
++
++
++@pytest.mark.parametrize('policy,expected', [
++    (candidate.HandoffPolicy(max_colour_distance=.5), 'ORIGINAL_HISTOGRAM_PASS'),
++    (candidate.HandoffPolicy(max_colour_distance=.1), 'CHROMA_MISMATCH'),
++    (candidate.HandoffPolicy(max_contour_distance=.01), 'ORIGINAL_SHAPE_MISMATCH'),
++])
++def test_uses_existing_handoff_policy(reference, policy, expected):
++    source = SOURCES[1]; frame = load_frame(source)
++    proposal = candidate.propose_homography(reference, source, H_MAP[source])
++    result = candidate.evaluate_appearance(reference, frame['color'], frame['mask'], frame['rgb_valid'], source,
++                                           proposal, deadline_monotonic=1., clock=lambda: 0., policy=policy)
++    assert result.code == expected
+--- before/src/alicia_grasp_modes/tests/test_arrival_orb_proposal_recorded.py
++++ after/src/alicia_grasp_modes/tests/test_arrival_orb_proposal_recorded.py
+@@ -0,0 +1,54 @@
++import cv2
++import numpy as np
++import pytest
++
++from alicia_grasp_modes import arrival_orb_proposal as helper
++from alicia_grasp_modes import arrival_dense_identity as dense
++from test_arrival_dense_identity_recorded import reference, SOURCES, H_MAP, load_frame
++
++
++@pytest.mark.parametrize('source', SOURCES)
++def test_real_fixed_proposal_reproduces_saved_h_without_identity_authority(reference, source):
++    frame = load_frame(source)
++    proposal, evidence = helper.propose_orb_homography(reference, frame['color'], frame['mask'], frame['rgb_valid'], source,
++                                                      deadline_monotonic=1., clock=lambda: 0.)
++    assert evidence.code == 'H_PROPOSED_ONLY'
++    assert not evidence.appearance_match and not evidence.motion_authorized and not evidence.metric_geometry_authority
++    assert proposal.reference_digest == reference.digest and proposal.current_source_stamp_ns == source
++    assert np.allclose(proposal.matrix/proposal.matrix[2, 2], H_MAP[source]/H_MAP[source][2, 2], rtol=0., atol=1e-10)
++    result = dense.evaluate_appearance(reference, frame['color'], frame['mask'], frame['rgb_valid'], source,
++                                       proposal, deadline_monotonic=1., clock=lambda: 0.)
++    assert result.appearance_match == (source not in {1791638841807271480, 1791638843276834011})
++
++
++def test_flat_content_has_no_authorized_proposal(reference):
++    source = SOURCES[1]; frame = load_frame(source)
++    image = np.full_like(frame['color'], 180)
++    proposal, evidence = helper.propose_orb_homography(reference, image, frame['mask'], frame['rgb_valid'], source,
++                                                      deadline_monotonic=1., clock=lambda: 0.)
++    assert proposal is None and not evidence.appearance_match
++
++
++@pytest.mark.parametrize('stage', ['entry', 'ransac_return'])
++def test_proposal_budget_counts_actual_estimation_work(reference, monkeypatch, stage):
++    source = SOURCES[1]; frame = load_frame(source)
++    now = [2. if stage == 'entry' else 0.]
++    if stage == 'ransac_return':
++        original = helper.cv2.findHomography
++        def delayed(*args, **kwargs):
++            value = original(*args, **kwargs)
++            now[0] = 2.
++            return value
++        monkeypatch.setattr(helper.cv2, 'findHomography', delayed)
++    proposal, evidence = helper.propose_orb_homography(reference, frame['color'], frame['mask'], frame['rgb_valid'], source,
++                                                      deadline_monotonic=1., clock=lambda: now[0])
++    assert proposal is None and evidence.code == 'DEADLINE_EXCEEDED'
++
++
++def test_invalid_rgb_mask_does_not_produce_h(reference):
++    source = SOURCES[1]; frame = load_frame(source)
++    yy, xx = np.nonzero(frame['mask'])
++    frame['rgb_valid'][yy[0], xx[0]] = False
++    proposal, evidence = helper.propose_orb_homography(reference, frame['color'], frame['mask'], frame['rgb_valid'], source,
++                                                      deadline_monotonic=1., clock=lambda: 0.)
++    assert proposal is None and evidence.code == 'INVALID_PROPOSAL_INPUT'
+--- before/src/alicia_grasp_modes/tests/test_arrival_dense_sampling.py
++++ after/src/alicia_grasp_modes/tests/test_arrival_dense_sampling.py
+@@ -0,0 +1,45 @@
++"""Pure deterministic sampling tests; no external recordings or ROS required."""
++import cv2
++import numpy as np
++
++from alicia_grasp_modes import arrival_dense_identity as dense
++
++
++def test_reduced_h_cannot_count_same_current_pixel_in_multiple_test_cells():
++    yy, xx = np.indices((96, 96))
++    xy = np.c_[xx.ravel(), yy.ravel()]
++    cells = xy // 8
++    test = cells.sum(axis=1) % 2 == 1
++    mapped = np.rint(xy * .45).astype(int)
++    current_flat = mapped[:, 1] * 96 + mapped[:, 0]
++    kept, evidence = dense._unique_test_pixels(test, cells, current_flat)
++    assert evidence['test_duplicate_pairs_removed'] > 0
++    assert evidence['current_pixels_shared_by_test_cells_before_dedup'] > 0
++    assert evidence['current_pixels_shared_by_test_cells_after_dedup'] == 0
++    assert kept.sum() == len(np.unique(current_flat[kept]))
++    assert not np.any(kept & ~test)
++    # First source-order choice: pixel values play no part.
++    for target in np.unique(current_flat[test]):
++        assert np.flatnonzero(kept & (current_flat == target)).tolist() == [np.flatnonzero(test & (current_flat == target))[0]]
++
++
++def test_heavily_reduced_real_pixel_mapping_cannot_inflate_texture_support():
++    shape = (160, 160)
++    mask = np.zeros(shape, np.uint8)
++    mask[16:144, 16:144] = 1
++    yy, xx = np.indices(shape)
++    gray = np.where((xx//3 + yy//3) % 4 == 0, 20, 240).astype(np.uint8)
++    image = np.repeat(gray[:, :, None], 3, axis=2)
++    valid = np.ones(shape, bool)
++    reference = dense.freeze_reference(image, mask, valid, 100)
++    H = np.array([[.45, 0., 20.], [0., .45, 20.], [0., 0., 1.]])
++    current_mask = cv2.warpPerspective(mask, H, shape[::-1], flags=cv2.INTER_NEAREST)
++    current = cv2.warpPerspective((image.astype(float)*.6).astype(np.uint8), H, shape[::-1], flags=cv2.INTER_NEAREST)
++    proposal = dense.propose_homography(reference, 101, H)
++    result = dense.evaluate_appearance(reference, current, current_mask, valid, 101, proposal,
++                                       deadline_monotonic=1., clock=lambda: 0.)
++    assert result.fallback_attempted
++    assert result.metrics['test_duplicate_pairs_removed'] > 0
++    assert result.metrics['test_pairs'] == result.metrics['unique_current_test_pixels']
++    assert result.metrics['current_pixels_shared_by_test_cells_after_dedup'] == 0
++    assert not result.appearance_match
+--- before/src/alicia_grasp_modes/tests/test_observation_appearance_integration.py
++++ after/src/alicia_grasp_modes/tests/test_observation_appearance_integration.py
+@@ -0,0 +1,282 @@
++"""Real producer/geometry lifecycle with an explicitly stubbed appearance verdict.
++
++These tests isolate ownership, timing and stage routing. Separate recorded
++entry replays and pure-module tests exercise real ORB and dense photometry.
++"""
++from copy import deepcopy
++from dataclasses import replace
++from unittest.mock import Mock
++import numpy as np
++import pytest
++
++from test_observation_measurement_unknown import frozen, arrival, next_frame, send, ack
++from test_locked_rgb_hold import locked, custom_frame, latest_status, module
++from test_arrival_fragment_group import fragment_frame
++from test_arrival_same_instance_confirmation import matching_frame
++from alicia_grasp_modes import observation_appearance as appearance
++from alicia_grasp_modes import arrival_dense_identity as dense
++from alicia_grasp_modes import arrival_orb_proposal as orb
++
++
++def force_colour_failure(monkeypatch):
++    original = appearance._appearance
++    def measured(rgb, mask):
++        hist, contour = original(rgb, mask)
++        # Current-only synthetic luminance-bin change. AB and contour remain
++        # unchanged; reference extraction uses the real original function.
++        return np.roll(hist, 3, axis=0), contour
++    monkeypatch.setattr(appearance, '_appearance', measured)
++
++
++def typed_texture_stub(monkeypatch, effect=None):
++    calls = []
++    def proposal(reference, image, mask, valid, source, **kwargs):
++        calls.append((reference, source, kwargs['deadline_monotonic']))
++        if effect is not None:
++            effect()
++        return None, dict(code='TEST_PROPOSAL_ONLY', appearance_match=False)
++    def evaluate(reference, image, mask, valid, source, proposal, **kwargs):
++        return dense.AppearanceEvidence(True, True, 'TEST_DENSE_MATCH', reference.digest,
++            reference.source_stamp_ns, source,
++            dict(holdout_global_ncc=.8, unique_test_pixels=300,
++                 test_cell_metrics=[dict(large_diagnostic='must_not_reach_ros')]))
++    monkeypatch.setattr(orb, 'propose_orb_homography', proposal)
++    monkeypatch.setattr(dense, 'evaluate_appearance', evaluate)
++    return calls
++
++
++def complete(node, clock, request):
++    pending = node._observation_measurement
++    stamps = list(pending['qualified_stamps'])
++    terminal = deepcopy(request)
++    terminal.update(state='qualified', request_id='completed',
++        stamp_ns=module.rospy.Time.now().to_nsec(), source_stamps_ns=stamps)
++    send(node, terminal)
++    assert ack(node)['qualified'] and node._observation_measurement is None
++    return node._locked_rgb_hold_reference['observation_arrival_retry']
++
++
++def test_original_three_frame_path_never_freezes_texture_or_proposes_h(monkeypatch):
++    node, clock, _, joint, _, request = frozen(monkeypatch)
++    reference = node._observation_measurement['confirmation'].appearance_reference
++    monkeypatch.setattr(dense, 'freeze_reference', Mock(side_effect=AssertionError('unexpected freeze')))
++    monkeypatch.setattr(orb, 'propose_orb_homography', Mock(side_effect=AssertionError('unexpected ORB')))
++    request = arrival(node, clock, joint, request)
++    for _ in range(3):
++        next_frame(node, clock, joint)
++    assert ack(node)['qualified']
++    assert reference._features is None
++    assert latest_status(node)['observation_measurement']['appearance_identity'][-1]['code']=='ORIGINAL_HISTOGRAM_PASS'
++
++
++@pytest.mark.parametrize('frame', [next_frame, fragment_frame, matching_frame],
++                         ids=['single', 'zero_match_group', 'every_matching_fragment'])
++def test_typed_appearance_follows_real_three_frame_and_qualified_fragment_chain(monkeypatch, frame):
++    node, clock, _, joint, _, request = frozen(monkeypatch)
++    reference = node._observation_measurement['confirmation'].appearance_reference
++    source = reference.source_ns
++    freeze = Mock(wraps=dense.freeze_reference)
++    monkeypatch.setattr(dense, 'freeze_reference', freeze)
++    force_colour_failure(monkeypatch); calls = typed_texture_stub(monkeypatch)
++    request = arrival(node, clock, joint, request)
++    count = node.pubs['object'].publish.call_count
++    for index in range(3):
++        frame(node, clock, joint)
++        assert node.pubs['object'].publish.call_count == count+(index==2),latest_status(node)
++    assert ack(node)['qualified'], latest_status(node)
++    marker = complete(node,clock,request)
++    assert marker['fragment_appearance_reference'] is reference
++    assert reference.source_ns == source
++    assert freeze.call_count == 1
++    frame(node,clock,joint)
++    assert latest_status(node)['state']=='ready',latest_status(node)
++    assert node._locked_rgb_hold_reference['observation_arrival_retry'] is marker
++    assert marker['fragment_appearance_reference'] is reference
++    assert all(ref is reference._features and stamp>source for ref,stamp,_ in calls)
++    assert freeze.call_count==1
++    # Fragment audit must name the alternative evidence without claiming the
++    # actual color distance passed or publishing large per-cell diagnostics.
++    if frame is not next_frame:
++        audit=node.tracker.last.metrics['observation_fragment_group']
++        assert audit['appearance_identity']['code']=='TEST_DENSE_MATCH'
++        assert audit['colour_distance']>.4
++        assert 'test_cell_metrics' not in audit['appearance_identity']['dense_metrics']
++
++
++def test_failed_appearance_preserves_current_scores_but_resets_three_frames(monkeypatch):
++    node,clock,_,joint,_,request=frozen(monkeypatch)
++    force_colour_failure(monkeypatch); typed_texture_stub(monkeypatch)
++    request=arrival(node,clock,joint,request)
++    next_frame(node,clock,joint)
++    pending=node._observation_measurement
++    assert len(pending['confirmation'].source_stamps_ns)==1
++    positive=dense.evaluate_appearance
++    def rejected(*args,**kwargs):
++        return replace(positive(*args,**kwargs),appearance_match=False,code='HOLDOUT_REJECTED')
++    with monkeypatch.context() as change:
++        change.setattr(dense,'evaluate_appearance',rejected)
++        next_frame(node,clock,joint)
++    assert pending['confirmation'].source_stamps_ns==[]
++    report=latest_status(node)['observation_measurement']['appearance_identity'][-1]
++    assert report['code']=='HOLDOUT_REJECTED' and report['colour_distance']>.4
++    assert report['reference_source_stamp_ns']<report['current_source_stamp_ns']
++    assert not report['motion_authorized'] and not report['metric_geometry_authority']
++    next_frame(node,clock,joint)
++    assert len(pending['confirmation'].source_stamps_ns)==1 and not ack(node)['qualified']
++
++
++@pytest.mark.parametrize('mutation',['source_expired','epoch','manual','deadline'])
++def test_late_proposal_cannot_publish_or_qualify_after_owner_or_deadline_change(monkeypatch,mutation):
++    node,clock,_,joint,params,request=frozen(monkeypatch)
++    force_colour_failure(monkeypatch)
++    def effect():
++        if mutation=='source_expired':clock[0]+=1.
++        elif mutation=='epoch':node._rgb_interest_epoch+=1
++        elif mutation=='manual':params['/gui/joint_direct_mode']=True
++        else:node._observation_measurement['deadline_monotonic']=0.
++    typed_texture_stub(monkeypatch,effect)
++    arrival(node,clock,joint,request)
++    previous=node.last_good_source_stamp_ns
++    count=node.pubs['object'].publish.call_count
++    next_frame(node,clock,joint)
++    assert node.last_good_source_stamp_ns==previous
++    assert not ack(node).get('qualified')
++    assert node.pubs['object'].publish.call_count==count or not node.pubs['object'].publish.call_args[0][0].detected
++
++
++def test_reference_freeze_overrun_is_rejected_without_caching_or_renewing_source(monkeypatch):
++    node,clock,_,joint,_,request=frozen(monkeypatch)
++    ref=node._observation_measurement['confirmation'].appearance_reference
++    original=dense.freeze_reference
++    def late(*args):
++        result=original(*args);clock[0]+=1.;return result
++    monkeypatch.setattr(dense,'freeze_reference',late)
++    force_colour_failure(monkeypatch);calls=typed_texture_stub(monkeypatch)
++    arrival(node,clock,joint,request)
++    next_frame(node,clock,joint)
++    assert ref._features is None and not calls
++    assert not ack(node).get('qualified')
++    assert latest_status(node)['observation_measurement']['appearance_identity'][-1]['appearance_match'] is False
++
++
++def test_no_bound_reference_never_uses_texture(monkeypatch):
++    node,clock,_,joint,_,request=frozen(monkeypatch)
++    node._observation_measurement['confirmation'].appearance_reference=None
++    force_colour_failure(monkeypatch);calls=typed_texture_stub(monkeypatch)
++    arrival(node,clock,joint,request);next_frame(node,clock,joint)
++    assert not calls and not ack(node).get('qualified')
++    assert latest_status(node)['observation_measurement']['appearance_identity'][-1]['code']=='BOUND_OBSERVATION_REFERENCE_UNAVAILABLE'
++
++
++def test_snapshot_cannot_be_rebound_or_mutated(monkeypatch):
++    node,_,_,_,_,_=frozen(monkeypatch)
++    ref=node._observation_measurement['confirmation'].appearance_reference
++    with pytest.raises(AttributeError):ref.source_ns+=1
++    with pytest.raises(AttributeError):ref.bgr=ref.bgr.copy()
++    for value in (ref.bgr,ref.mask,ref.valid,ref.histogram,ref.contour):
++        with pytest.raises(ValueError):value.setflags(write=True)
++
++
++def test_original_reference_histogram_binding_mismatch_fails_closed(monkeypatch):
++    node,clock,_,joint,_,request=frozen(monkeypatch)
++    confirmation=node._observation_measurement['confirmation']
++    confirmation.histogram=np.roll(confirmation.histogram,1,axis=0)
++    force_colour_failure(monkeypatch);calls=typed_texture_stub(monkeypatch)
++    arrival(node,clock,joint,request);next_frame(node,clock,joint)
++    assert not calls and not ack(node).get('qualified')
++    assert latest_status(node)['observation_measurement']['appearance_identity'][-1]['code']=='REFERENCE_APPEARANCE_BINDING_MISMATCH'
++
++
++def test_station_identity_reacquisition_uses_same_bound_template_after_old_geometry_expires(monkeypatch):
++    from test_station_compute_wait_producer import armed,overrun
++    force_colour_failure(monkeypatch);calls=typed_texture_stub(monkeypatch)
++    node,clock,joint,params,marker,_=armed(monkeypatch)
++    fixed=marker['fragment_appearance_reference'];origin=fixed.source_ns
++    overrun(monkeypatch,node,clock,joint)
++    assert latest_status(node)['state']=='processing_deadline_pending'
++    clock[0]+=.2
++    custom_frame(node,clock,joint,target_depth=.35)
++    assert latest_status(node)['state']=='ready',latest_status(node)
++    assert node._locked_rgb_hold_reference['observation_arrival_retry']['fragment_appearance_reference'] is fixed
++    assert fixed.source_ns==origin and calls
++    assert latest_status(node)['station_compute_recovery']['source_ns']>origin
++
++
++@pytest.mark.parametrize('change',['manual','epoch','motion'])
++def test_retired_station_marker_cannot_reuse_cached_texture(monkeypatch,change):
++    node,clock,_,joint,params,request=frozen(monkeypatch)
++    force_colour_failure(monkeypatch);calls=typed_texture_stub(monkeypatch)
++    request=arrival(node,clock,joint,request)
++    for _ in range(3):fragment_frame(node,clock,joint)
++    marker=complete(node,clock,request);before=len(calls)
++    if change=='manual':params['/gui/joint_direct_mode']=True
++    elif change=='epoch':node._rgb_interest_epoch+=1
++    else:marker['arrival_q']=marker['arrival_q']+.02
++    fragment_frame(node,clock,joint)
++    assert len(calls)==before
++    assert latest_status(node)['state']!='ready'
++
++
++@pytest.mark.parametrize('rejected_call',[2,3],ids=['second_native_match','final_consensus'])
++def test_all_matching_fragments_must_match_no_best_of_positive_texture(monkeypatch,rejected_call):
++    node,clock,_,joint,_,request=frozen(monkeypatch)
++    force_colour_failure(monkeypatch);typed_texture_stub(monkeypatch)
++    original=dense.evaluate_appearance;calls=[]
++    def evaluate(*args,**kwargs):
++        calls.append(args[4])
++        result=original(*args,**kwargs)
++        return replace(result,appearance_match=False,code='ONE_REQUIRED_MEMBER_REJECTED') if len(calls)==rejected_call else result
++    monkeypatch.setattr(dense,'evaluate_appearance',evaluate)
++    arrival(node,clock,joint,request)
++    count=node.pubs['object'].publish.call_count
++    matching_frame(node,clock,joint)
++    assert len(calls)==rejected_call
++    assert node.pubs['object'].publish.call_count==count
++    assert node._observation_measurement['confirmation'].source_stamps_ns==[]
++    report=latest_status(node)['observation_measurement']['appearance_identity']
++    assert report[-1]['code']=='ONE_REQUIRED_MEMBER_REJECTED'
++    assert report[0]['appearance_match'] is True
++
++
++@pytest.mark.parametrize('change',['source_expired','manual','epoch'])
++def test_executing_snapshot_creation_rechecks_fresh_source_and_owner_before_ack(monkeypatch,change):
++    node,clock,_,_,params=locked(monkeypatch)
++    node._observation_measurement_ack_pub=Mock()
++    request=dict(version=1,state='executing',motion_kind='observation',lease_id='lease1',request_id='request1',session_id='session1',
++        selection=deepcopy(params['/grasp_mode/selection']),target_epoch=1,target_track_id='target1',origin_plan_id='plan1',
++        origin_snapshot_stamp_ns=node.anchor_source_stamp_ns,view_plan_id='plan2',view_source_stamp_ns=node.last_good_source_stamp_ns,
++        view_index=1,plan_sha256='a'*64,control_epoch_ns=node._rgb_interest_epoch,deadline_ns=int((clock[0]+60)*1e9),
++        stamp_ns=module.rospy.Time.now().to_nsec(),metric_geometry_authority=False,motion_authorized=False)
++    original=module.FrozenObservationAppearance
++    def snapshot(*args,**kwargs):
++        result=original(*args,**kwargs)
++        if change=='source_expired':clock[0]+=1.
++        elif change=='manual':params['/gui/joint_direct_mode']=True
++        else:node._rgb_interest_epoch+=1
++        return result
++    monkeypatch.setattr(module,'FrozenObservationAppearance',snapshot)
++    previous=node.last_good_source_stamp_ns
++    send(node,request)
++    assert ack(node)['accepted'] is False
++    assert getattr(node,'_observation_measurement',None) is None
++    assert node.last_good_source_stamp_ns==previous
++
++
++def test_late_qualified_notification_cannot_replace_current_frozen_template(monkeypatch):
++    node,clock,_,joint,_,request=frozen(monkeypatch)
++    force_colour_failure(monkeypatch);typed_texture_stub(monkeypatch)
++    request=arrival(node,clock,joint,request)
++    for _ in range(3):fragment_frame(node,clock,joint)
++    stamps=list(node._observation_measurement['qualified_stamps'])
++    marker=complete(node,clock,request);reference=marker['fragment_appearance_reference']
++    fragment_frame(node,clock,joint)
++    lastgood=node.last_good_source_stamp_ns
++    old=deepcopy(request)
++    old.update(state='qualified',request_id='late-completed',stamp_ns=module.rospy.Time.now().to_nsec(),source_stamps_ns=stamps)
++    receipt_count=node._observation_measurement_ack_pub.publish.call_count
++    send(node,old)
++    # Parser rejects this before binding a new request; it emits no new ACK.
++    assert node._observation_measurement_ack_pub.publish.call_count==receipt_count
++    assert node.last_good_source_stamp_ns==lastgood and not node.tracker.lost
++    assert node._locked_rgb_hold_reference['observation_arrival_retry'] is marker
++    assert marker['fragment_appearance_reference'] is reference

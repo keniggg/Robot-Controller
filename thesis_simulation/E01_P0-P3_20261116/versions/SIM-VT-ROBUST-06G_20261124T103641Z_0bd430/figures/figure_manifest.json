@@ -1,0 +1,86 @@
+[
+  {
+    "number": 1,
+    "title": "从源状态到单步退出",
+    "numerical_source": "figures/numerical_sources/01_transaction.json",
+    "numbers_sha256": "7191eb07253716ee8a683156ebe156a77314974b645ca41df41e3ba41be03127",
+    "plot_script": "figures/plot.py",
+    "plot_script_sha256": "698dd6546fa5571ff0343e466609e165c8956296c9e132d0676ce373f9cda23d",
+    "png": "figures/thesis_png/01_transaction.png",
+    "png_sha256": "82aff8fa8b9dd4ca2306a6e6920db57667e3a936b52c01205eae0875ac35e24d",
+    "pdf": "figures/thesis_pdf/01_transaction.pdf",
+    "pdf_sha256": "deafcaf6c2c83b9ac529d05c17bcb7749ee203a3fec150d2e489c5bbeeab2bf3"
+  },
+  {
+    "number": 2,
+    "title": "一次性预算何时用尽",
+    "numerical_source": "figures/numerical_sources/02_budget.json",
+    "numbers_sha256": "f3006d131e4fe25898ab99ad307e7254cdbf5796c259b336255f268d7f87935c",
+    "plot_script": "figures/plot.py",
+    "plot_script_sha256": "698dd6546fa5571ff0343e466609e165c8956296c9e132d0676ce373f9cda23d",
+    "png": "figures/thesis_png/02_budget.png",
+    "png_sha256": "92f703f15996d98b90896bde59b65542f82bc1e6434153cd0f57e67999fc6618",
+    "pdf": "figures/thesis_pdf/02_budget.pdf",
+    "pdf_sha256": "8e283005dbf214e3f0f8690fbe77d9bc8846eb19ba5488bd01aab67ae794725e"
+  },
+  {
+    "number": 3,
+    "title": "冻结后八路停稳与有限保持的诊断时序",
+    "numerical_source": "figures/numerical_sources/03_stop_hold.json",
+    "numbers_sha256": "85d02cfbfcec06c2600d28280126dfd9bc7247595e7bc618f35b7c106f2d3384",
+    "plot_script": "figures/plot.py",
+    "plot_script_sha256": "698dd6546fa5571ff0343e466609e165c8956296c9e132d0676ce373f9cda23d",
+    "png": "figures/thesis_png/03_stop_hold.png",
+    "png_sha256": "4c049000bb7ab4ea75fa1ef24317ffb34b397393c32bd3e3654fdaadf82eb231",
+    "pdf": "figures/thesis_pdf/03_stop_hold.pdf",
+    "pdf_sha256": "51694ec8021f476de5fcb7f642e7d3b2010f9fc4b609dbe27b3e65f89e883a66"
+  },
+  {
+    "number": 4,
+    "title": "108 槽证据中的实际坐标与求解器状态",
+    "numerical_source": "figures/numerical_sources/04_state.json",
+    "numbers_sha256": "f94e23fd532add45362b4233b80d23700f0da90c7fce1be0fd71e327c63c375f",
+    "plot_script": "figures/plot.py",
+    "plot_script_sha256": "698dd6546fa5571ff0343e466609e165c8956296c9e132d0676ce373f9cda23d",
+    "png": "figures/thesis_png/04_state.png",
+    "png_sha256": "ca4bcdea9a4740d7925146e3c4150f61558c918daa8b0144be9797bb2acc822d",
+    "pdf": "figures/thesis_pdf/04_state.pdf",
+    "pdf_sha256": "d800cc00a21d22fafa07f53b99b79e9013caf018f43f6e29715b8d18ee424bb9"
+  },
+  {
+    "number": 5,
+    "title": "85 对碰撞几何的净距与来源",
+    "numerical_source": "figures/numerical_sources/05_distances.json",
+    "numbers_sha256": "12c28eead75fa180070ce60014fccdd52b3dded9306330bffb7e1e91eb7ec47b",
+    "plot_script": "figures/plot.py",
+    "plot_script_sha256": "698dd6546fa5571ff0343e466609e165c8956296c9e132d0676ce373f9cda23d",
+    "png": "figures/thesis_png/05_distances.png",
+    "png_sha256": "590eb5b3844ff3a849c9236fc78dc59d045d276e5aa982fd8bf58a816d4287cc",
+    "pdf": "figures/thesis_pdf/05_distances.pdf",
+    "pdf_sha256": "8ca3f1b5d4651348ed4a383aefd6140017318a4a502c236e56010ff0ca093631"
+  },
+  {
+    "number": 6,
+    "title": "冻结行 0 的终端集与后继范数上界",
+    "numerical_source": "figures/numerical_sources/06_terminal.json",
+    "numbers_sha256": "380005ed23a116574b8f87061a49e06813db8bdb59050151353ffea912f4f9e1",
+    "plot_script": "figures/plot.py",
+    "plot_script_sha256": "698dd6546fa5571ff0343e466609e165c8956296c9e132d0676ce373f9cda23d",
+    "png": "figures/thesis_png/06_terminal.png",
+    "png_sha256": "0a1d719974a2f19f0e45b002efd209c3c6157c07c45bba29fc543a485660f433",
+    "pdf": "figures/thesis_pdf/06_terminal.pdf",
+    "pdf_sha256": "fe7795d53aadc5d99b967a5388ccf6f5a570881349fbd721cecd9dabf63968c3"
+  },
+  {
+    "number": 7,
+    "title": "历史断言与本轮验证的覆盖",
+    "numerical_source": "figures/numerical_sources/07_faults.json",
+    "numbers_sha256": "dd9d3a14e1311ec63affeec74bbc5db29cb4c601f3f6a5b8cdc0b63b4b3603c4",
+    "plot_script": "figures/plot.py",
+    "plot_script_sha256": "698dd6546fa5571ff0343e466609e165c8956296c9e132d0676ce373f9cda23d",
+    "png": "figures/thesis_png/07_faults.png",
+    "png_sha256": "ac74d0b3db1ffc2f55dd7d88b8d8ec10dc8d060aab93d9fe56d87af23c26ebea",
+    "pdf": "figures/thesis_pdf/07_faults.pdf",
+    "pdf_sha256": "63d8b9a122b8725d07a025cc10cef0c7ea4d74597fe953f44f6f70d6f5978294"
+  }
+]

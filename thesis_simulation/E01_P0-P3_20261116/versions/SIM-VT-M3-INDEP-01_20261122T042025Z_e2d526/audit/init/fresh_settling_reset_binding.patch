@@ -1,0 +1,27 @@
+--- frozen/research_carton_settling.py
++++ independent/research_carton_settling.py
+@@ -198,9 +198,22 @@
+     path=args.research_carton_settling_policy
+     policy=_policy(args,context,path)
+     before=read_json(policy['prior_physical_rejection'])
++    expected=before
++    if 'fresh_reset_geometry' in policy:
++        geometry=read_json(policy['fresh_reset_geometry'])
++        if (geometry.get('status')!='PRE_REGISTERED_GEOMETRY_PASS'
++                or geometry.get('new_mj_step_calls')!=0 or geometry.get('new_yolo_calls')!=0
++                or geometry.get('new_formal_attempts')!=0):
++            raise ValueError('SETTLING_FRESH_RESET_GEOMETRY_QUALIFICATION_MISSING')
++        expected=geometry['selected']
++        if (args.run_id!=policy['source_group_id'].rsplit('_physical_source_01',1)[0]+'_independent_settled'
++                or float(data.time)!=0. or np.any(data.qvel!=0)
++                or expected['in_scope_geometry'] is not True):
++            raise ValueError('SETTLING_FRESH_STATE_REQUIRED')
+     if (before['reason']!='RESEARCH_CARTON_INITIAL_TARGET_SUPPORT_MISSING'
+-            or not np.array_equal(data.qpos,before['initial_qpos']) or not np.array_equal(data.qvel,before['initial_qvel'])
+-            or not np.array_equal(data.ctrl,before['initial_ctrl'])):
++            or not np.array_equal(data.qpos,expected['initial_qpos'])
++            or not np.array_equal(data.qvel,expected['initial_qvel'])
++            or not np.array_equal(data.ctrl,expected['initial_ctrl'])):
+         raise ValueError('SETTLING_ORIGINAL_POSE_OR_SOURCE_REF_MISMATCH')
+     try:
+         research_carton_scene.check_initial(context,data,contacts(),aperture(),motion_contact_failure,args)

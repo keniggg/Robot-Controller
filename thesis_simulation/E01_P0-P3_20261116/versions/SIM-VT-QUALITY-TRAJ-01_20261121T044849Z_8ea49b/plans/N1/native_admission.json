@@ -1,0 +1,84 @@
+{
+  "status": "PASS",
+  "scenario": "N1",
+  "source_sha256": "ebfd21f0bb9df641f6f8080820014ed422e071406f9585381ac15d101138290f",
+  "model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+  "source_step": 228,
+  "source_time_s": 0.45600000000000035,
+  "physics_steps": 0,
+  "control_writes": 0,
+  "frozen_stimulus_sha256": "8916136f2e3df05353e1b93724faad78cb6b409f9d643bff9365c50cd4faac82",
+  "geometry_protocol_sha256": "2ea13396e00edfb51afda0c2f18a528396e187c1f0f7d32943daec6231a184ce",
+  "selected_goal_rad": [
+    -1.8607186864904408,
+    0.3344446628442415,
+    -0.11992654101238266,
+    -0.010729787277758125,
+    -0.292989932631185,
+    -0.006155182969231294
+  ],
+  "selected_delta_rad": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.08,
+    0.0
+  ],
+  "selection_did_not_use_inference": true,
+  "native_binary_sha256": "bae3dffaf58710f327dbd8eaf08c30824e85f166c53b6103328c6b3c31bfd3dc",
+  "reference_sha256": "541fa8e3c26bf79b20332886ebe3319da03f6cdef6e66984866894c67e38a50b",
+  "scenario_plan_sha256": "f64794a2b844a4a630ba604121acc0dff2b07aeda8c28b6d323c18f9f4640ac9",
+  "path_sha256": "14950bc23079b15ba3d35231fdcdad733ddd2001da688f415113d2ad2bb2f40d",
+  "reference_camera_fk_sha256": "96610a7a0deb9689e6a480637ba3dbbe1a4c2b3e6888a9a3bc3e15bfd78648f9",
+  "checked_reference_count": 1818,
+  "original_native_planned": true,
+  "original_native_retimed": true,
+  "post_transition_dense_fcl_pass": true,
+  "all_reference_fcl_valid": true,
+  "native_trajectory_duration_s": 2.133333333,
+  "budget_steps": 1817,
+  "duration_s": 3.634,
+  "min_world_distance_m": 0.07759102631752837,
+  "min_self_distance_m": 0.11116842294877821,
+  "original_native_dense_rad": 0.005,
+  "exact_reference_grid_s": 0.002,
+  "collision_scope": "discrete checks, no continuous collision claim",
+  "fixed_fixture_scope": "only original exact base_link / observed_support pair",
+  "branch_phase_evidence": {
+    "reference_reveal_marker_method": "nominal static FK; no detector, tracking or Q1 used",
+    "return_begin_source_step": null,
+    "planned_boundary_hold_begin_source_step": null,
+    "nominal_first_full_reveal_source_step": null,
+    "delivery_gap_source_step_start": 861,
+    "delivery_gap_source_step_end_exclusive": 1361,
+    "delivery_gap_marker_source_step": 1111,
+    "delivery_gap_steps": 500,
+    "detector_delivery_gap_branch": "assumed_detector_delivery_gap",
+    "interval": "left-inclusive, right-exclusive; discard covered detector results; no backfill"
+  },
+  "references_verified_batches": [
+    {
+      "name": "verify_exact_reference_01",
+      "first_reference_step": 0,
+      "last_reference_step": 1817,
+      "rows": 1818,
+      "request_sha256": "328d78d6c8ccff594fa3cd708bfcd03ce73ebd5b1fa202f992eaf066d3227341",
+      "result_sha256": "1eb85e426858497e9ec4d431e55306ac4a5b54a04a0b29052431b0fc9525e7b2",
+      "min_world_distance_m": 0.07759102631752837,
+      "min_self_distance_m": 0.11116842294877821
+    }
+  ],
+  "source_and_segment_result_sha256": {
+    "actual_source": "510cfbb3290cc8fd63f97b1387cbbfc29e0b3335fe95bb25bbc4943939c01c82",
+    "outbound": "73060f1d45d49849f1150ffa30e15070923d2a4bcc184c32208496ef4bda2a0f"
+  },
+  "actual_observed_finger_positions_m": [
+    -0.024999533422128625,
+    0.02500045704747647
+  ],
+  "control_finger_reference_m": [
+    -0.025,
+    0.025
+  ]
+}

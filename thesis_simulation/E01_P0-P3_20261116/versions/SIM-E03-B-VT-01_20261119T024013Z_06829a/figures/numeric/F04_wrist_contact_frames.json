@@ -1,0 +1,233 @@
+[
+  {
+    "frame_id": 95,
+    "source_step": 3000,
+    "source_time_s": 5.999999999999561,
+    "delivery_step": 3000,
+    "delivery_time_s": 5.999999999999561,
+    "delivery_scope": "archived_nominal_offline_release_schedule",
+    "real_online_inference_delivery_time_s": null,
+    "native_camera": "unknown_rgbd",
+    "regular_sample": true,
+    "camera_pose": {
+      "position_m": [
+        -0.05206217695712326,
+        -0.39339033149778047,
+        0.16708658583195432
+      ],
+      "quaternion_wxyz": [
+        -0.009342607891056016,
+        -0.22194518508018496,
+        0.9733182091304573,
+        -0.05748664429757282
+      ],
+      "R_world_from_optical": [
+        [
+          -0.9013061009950327,
+          -0.4331207304880367,
+          0.007331107054265672
+        ],
+        [
+          -0.43097242978145733,
+          0.8948712410942534,
+          -0.11605268902829043
+        ],
+        [
+          0.043704428578788555,
+          -0.10775850167824234,
+          -0.9932160028103965
+        ]
+      ],
+      "optical_axes": "x right y down z forward"
+    },
+    "camera_intrinsics": {
+      "fx": 395.7682863998875,
+      "fy": 395.6027697899764,
+      "cx": 324.99611179130596,
+      "cy": 250.83398266135788,
+      "width": 653,
+      "height": 489,
+      "depth_unit": "m"
+    },
+    "rgb": "datasets/raw/E02B/datasets/SIM_E02_B/raw_rgb/view_contact_01/000095.png",
+    "depth": "datasets/raw/E02B/datasets/SIM_E02_B/raw_depth/view_contact_01/000095.npy",
+    "support_mask": "datasets/raw/E02B/datasets/SIM_E02_B/depth_support/view_contact_01/support.npy",
+    "rgbd_available": true,
+    "full_depth_positive_finite_fraction": 1.0,
+    "raster_shape_hw": [
+      489,
+      653
+    ],
+    "detection_scheduled": true,
+    "detection_status": "detected",
+    "prediction_valid": true,
+    "prediction_mask": "datasets/raw/E02B/datasets/SIM_E02_B/yolo_predictions/view_contact_01/masks/000095.npy",
+    "bbox_xywh": [
+      341,
+      343,
+      107,
+      145
+    ],
+    "confidence": 0.8416394591331482,
+    "predicted_mask_pixels": 10317,
+    "predicted_support_depth_valid_ratio": 1.0,
+    "surface_centroid_camera_optical_m": [
+      0.026426696274948237,
+      0.06292512619055762,
+      0.15026863924440423
+    ],
+    "bbox_iou_to_previous_delivered_prediction": 0.7732755183413078,
+    "tracking_status": "observed",
+    "tracking_age_s": 0.0,
+    "inference_elapsed_wall_s": 0.12455155399948126,
+    "caption": "Pre-contact · detected"
+  },
+  {
+    "frame_id": 98,
+    "source_step": 3100,
+    "source_time_s": 6.199999999999539,
+    "delivery_step": 3100,
+    "delivery_time_s": 6.199999999999539,
+    "delivery_scope": "archived_nominal_offline_release_schedule",
+    "real_online_inference_delivery_time_s": null,
+    "native_camera": "unknown_rgbd",
+    "regular_sample": true,
+    "camera_pose": {
+      "position_m": [
+        -0.05093307703793314,
+        -0.39951995071230184,
+        0.1604771280436902
+      ],
+      "quaternion_wxyz": [
+        -0.0030650468625899106,
+        -0.24900297998604717,
+        0.967447426635288,
+        -0.04509543372179108
+      ],
+      "R_world_from_optical": [
+        [
+          -0.8759762428915956,
+          -0.48207102365933113,
+          0.016527251361520185
+        ],
+        [
+          -0.48151814518874675,
+          0.8719278356310224,
+          -0.0887813342194615
+        ],
+        [
+          0.028388338160436875,
+          -0.0857285110091344,
+          -0.9959140146903463
+        ]
+      ],
+      "optical_axes": "x right y down z forward"
+    },
+    "camera_intrinsics": {
+      "fx": 395.7682863998875,
+      "fy": 395.6027697899764,
+      "cx": 324.99611179130596,
+      "cy": 250.83398266135788,
+      "width": 653,
+      "height": 489,
+      "depth_unit": "m"
+    },
+    "rgb": "datasets/raw/E02B/datasets/SIM_E02_B/raw_rgb/view_contact_01/000098.png",
+    "depth": "datasets/raw/E02B/datasets/SIM_E02_B/raw_depth/view_contact_01/000098.npy",
+    "support_mask": "datasets/raw/E02B/datasets/SIM_E02_B/depth_support/view_contact_01/support.npy",
+    "rgbd_available": true,
+    "full_depth_positive_finite_fraction": 1.0,
+    "raster_shape_hw": [
+      489,
+      653
+    ],
+    "detection_scheduled": true,
+    "detection_status": "no_detection",
+    "prediction_valid": false,
+    "prediction_mask": null,
+    "bbox_xywh": null,
+    "confidence": null,
+    "predicted_mask_pixels": null,
+    "predicted_support_depth_valid_ratio": null,
+    "surface_centroid_camera_optical_m": null,
+    "bbox_iou_to_previous_delivered_prediction": null,
+    "tracking_status": "coasting",
+    "tracking_age_s": 0.19999999999997797,
+    "inference_elapsed_wall_s": 0.12835915300092893,
+    "caption": "Visible · scheduled miss"
+  },
+  {
+    "frame_id": 157,
+    "source_step": 4961,
+    "source_time_s": 9.921999999999983,
+    "delivery_step": 4961,
+    "delivery_time_s": 9.921999999999983,
+    "delivery_scope": "archived_nominal_offline_release_schedule",
+    "real_online_inference_delivery_time_s": null,
+    "native_camera": "unknown_rgbd",
+    "regular_sample": false,
+    "camera_pose": {
+      "position_m": [
+        -0.046815168331343866,
+        -0.4141299879041742,
+        0.11165873914934402
+      ],
+      "quaternion_wxyz": [
+        0.02313026063548341,
+        -0.34018848332591917,
+        0.9400571597548922,
+        -0.005415094543048426
+      ],
+      "R_world_from_optical": [
+        [
+          -0.7674735737106905,
+          -0.6393427337370832,
+          0.047171839834098055
+        ],
+        [
+          -0.6398437439296691,
+          0.7684849451270009,
+          0.005556299777151986
+        ],
+        [
+          -0.03980322863543364,
+          -0.025918293360921264,
+          -0.9988713355880485
+        ]
+      ],
+      "optical_axes": "x right y down z forward"
+    },
+    "camera_intrinsics": {
+      "fx": 395.7682863998875,
+      "fy": 395.6027697899764,
+      "cx": 324.99611179130596,
+      "cy": 250.83398266135788,
+      "width": 653,
+      "height": 489,
+      "depth_unit": "m"
+    },
+    "rgb": "datasets/raw/E02B/datasets/SIM_E02_B/raw_rgb/view_contact_01/000157.png",
+    "depth": "datasets/raw/E02B/datasets/SIM_E02_B/raw_depth/view_contact_01/000157.npy",
+    "support_mask": "datasets/raw/E02B/datasets/SIM_E02_B/depth_support/view_contact_01/support.npy",
+    "rgbd_available": true,
+    "full_depth_positive_finite_fraction": 1.0,
+    "raster_shape_hw": [
+      489,
+      653
+    ],
+    "detection_scheduled": false,
+    "detection_status": "not_scheduled",
+    "prediction_valid": false,
+    "prediction_mask": null,
+    "bbox_xywh": null,
+    "confidence": null,
+    "predicted_mask_pixels": null,
+    "predicted_support_depth_valid_ratio": null,
+    "surface_centroid_camera_optical_m": null,
+    "bbox_iou_to_previous_delivered_prediction": null,
+    "tracking_status": "lost",
+    "tracking_age_s": null,
+    "inference_elapsed_wall_s": null,
+    "caption": "Contact · not scheduled"
+  }
+]

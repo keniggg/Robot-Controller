@@ -1,0 +1,344 @@
+[
+  {
+    "case": "NORMAL_CAUSAL_SEQUENCE",
+    "source": "synthetic",
+    "expected": "ALLOW",
+    "reason": null,
+    "observed": "ALLOW",
+    "passed": true,
+    "events": 5
+  },
+  {
+    "case": "JOINT2",
+    "source": "synthetic",
+    "expected": "STOP",
+    "reason": "JOINT2_ERROR",
+    "observed": "STOP",
+    "passed": true,
+    "events": 1
+  },
+  {
+    "case": "JOINT3",
+    "source": "synthetic",
+    "expected": "STOP",
+    "reason": "JOINT3_ERROR",
+    "observed": "STOP",
+    "passed": true,
+    "events": 1
+  },
+  {
+    "case": "LEFT_FINGER",
+    "source": "synthetic",
+    "expected": "STOP",
+    "reason": "LEFT_FINGER_ERROR",
+    "observed": "STOP",
+    "passed": true,
+    "events": 1
+  },
+  {
+    "case": "RIGHT_FINGER",
+    "source": "synthetic",
+    "expected": "STOP",
+    "reason": "RIGHT_FINGER_ERROR",
+    "observed": "STOP",
+    "passed": true,
+    "events": 1
+  },
+  {
+    "case": "COMMON",
+    "source": "synthetic",
+    "expected": "STOP",
+    "reason": "FINGER_COMMON_DRIFT",
+    "observed": "STOP",
+    "passed": true,
+    "events": 1
+  },
+  {
+    "case": "DIFFERENTIAL",
+    "source": "synthetic",
+    "expected": "STOP",
+    "reason": "FINGER_DIFFERENTIAL_DRIFT",
+    "observed": "STOP",
+    "passed": true,
+    "events": 1
+  },
+  {
+    "case": "CLEARANCE_DROP",
+    "source": "synthetic",
+    "expected": "REJECT_COLLISION_RISK",
+    "reason": "CLEARANCE_INSUFFICIENT",
+    "observed": "REJECT_COLLISION_RISK",
+    "passed": true,
+    "events": 2
+  },
+  {
+    "case": "CLEARANCE_BOUNDARY",
+    "source": "synthetic",
+    "expected": "REJECT_COLLISION_RISK",
+    "reason": "CLEARANCE_INSUFFICIENT",
+    "observed": "REJECT_COLLISION_RISK",
+    "passed": true,
+    "events": 1
+  },
+  {
+    "case": "VISUAL_STALE",
+    "source": "synthetic",
+    "expected": "REJECT_STALE",
+    "reason": "VISION_STALE",
+    "observed": "REJECT_STALE",
+    "passed": true,
+    "events": 1
+  },
+  {
+    "case": "TACTILE_STALE",
+    "source": "synthetic",
+    "expected": "REJECT_STALE",
+    "reason": "TACTILE_STALE",
+    "observed": "REJECT_STALE",
+    "passed": true,
+    "events": 1
+  },
+  {
+    "case": "FEEDBACK_LOSS",
+    "source": "synthetic",
+    "expected": "REJECT_STALE",
+    "reason": "FEEDBACK_MISSING",
+    "observed": "REJECT_STALE",
+    "passed": true,
+    "events": 1
+  },
+  {
+    "case": "CLOCK_SKIPPED",
+    "source": "synthetic",
+    "expected": "REJECT_STALE",
+    "reason": "CLOCK_DISCONTINUITY",
+    "observed": "REJECT_STALE",
+    "passed": true,
+    "events": 2
+  },
+  {
+    "case": "PATH_HASH_CHANGE",
+    "source": "synthetic",
+    "expected": "REJECT_INVALID",
+    "reason": "PATH_HASH_MISMATCH",
+    "observed": "REJECT_INVALID",
+    "passed": true,
+    "events": 2
+  },
+  {
+    "case": "FINGER_MAPPING",
+    "source": "synthetic",
+    "expected": "REJECT_INVALID",
+    "reason": "AXIS_FINGER_ORDER_MISMATCH",
+    "observed": "REJECT_INVALID",
+    "passed": true,
+    "events": 1
+  },
+  {
+    "case": "WRONG_FINGER_REFERENCE",
+    "source": "synthetic",
+    "expected": "REJECT_INVALID",
+    "reason": "FINGER_REFERENCE_MISMATCH",
+    "observed": "REJECT_INVALID",
+    "passed": true,
+    "events": 1
+  },
+  {
+    "case": "SOURCE_CLOCK_MISMATCH",
+    "source": "synthetic",
+    "expected": "REJECT_INVALID",
+    "reason": "VISION_CLOCK_DOMAIN_OR_STAMP",
+    "observed": "REJECT_INVALID",
+    "passed": true,
+    "events": 1
+  },
+  {
+    "case": "FUTURE_DELIVERY",
+    "source": "synthetic",
+    "expected": "REJECT_INVALID",
+    "reason": "VISION_NONCAUSAL",
+    "observed": "REJECT_INVALID",
+    "passed": true,
+    "events": 1
+  },
+  {
+    "case": "STOP_NO_ACK",
+    "source": "synthetic",
+    "expected": "STOP",
+    "reason": "ACK_TIMEOUT",
+    "observed": "STOP",
+    "passed": true,
+    "events": 3
+  },
+  {
+    "case": "ACK_NO_FREEZE",
+    "source": "synthetic",
+    "expected": "STOP",
+    "reason": "REFERENCE_NOT_FROZEN",
+    "observed": "STOP",
+    "passed": true,
+    "events": 4
+  },
+  {
+    "case": "WRONG_ACK",
+    "source": "synthetic",
+    "expected": "REJECT_INVALID",
+    "reason": "WRONG_STOP_ACK_ID",
+    "observed": "REJECT_INVALID",
+    "passed": true,
+    "events": 2
+  },
+  {
+    "case": "FREEZE_NOT_PROVEN",
+    "source": "synthetic",
+    "expected": "REJECT_INVALID",
+    "reason": "UNVERIFIED_FROZEN_EIGHT_AXIS_REFERENCE",
+    "observed": "REJECT_INVALID",
+    "passed": true,
+    "events": 2
+  },
+  {
+    "case": "MOVING_AFTER_FREEZE",
+    "source": "synthetic",
+    "expected": "STOP",
+    "reason": "MOTION_AFTER_FREEZE_TIMEOUT",
+    "observed": "STOP",
+    "passed": true,
+    "events": 5
+  },
+  {
+    "case": "STATIONARY_ARM_CLOSING_FINGERS",
+    "source": "synthetic",
+    "expected": "STOP",
+    "reason": "FINGERS_CONTINUED_CLOSING",
+    "observed": "STOP",
+    "passed": true,
+    "events": 3
+  },
+  {
+    "case": "REFERENCE_ADVANCED",
+    "source": "synthetic",
+    "expected": "STOP",
+    "reason": "REFERENCE_OR_TRAJECTORY_ADVANCED_AFTER_FREEZE",
+    "observed": "STOP",
+    "passed": true,
+    "events": 3
+  },
+  {
+    "case": "CONFIRMED_HOLD",
+    "source": "synthetic",
+    "expected": "HOLD",
+    "reason": "STOP_LATCHED_HOLD",
+    "observed": "HOLD",
+    "passed": true,
+    "events": 3
+  },
+  {
+    "case": "POST_STOP_DRIFT",
+    "source": "synthetic",
+    "expected": "STOP",
+    "reason": "POST_STOP_DRIFT",
+    "observed": "STOP",
+    "passed": true,
+    "events": 4
+  },
+  {
+    "case": "VELOCITY_AFTER_STOP",
+    "source": "synthetic",
+    "expected": "STOP",
+    "reason": "VELOCITY_AFTER_STOP",
+    "observed": "STOP",
+    "passed": true,
+    "events": 4
+  },
+  {
+    "case": "REUSED_STOP_SAMPLE",
+    "source": "synthetic",
+    "expected": "STOP",
+    "reason": "WAITING_FOR_NEW_STOP_FEEDBACK",
+    "observed": "STOP",
+    "passed": true,
+    "events": 3
+  },
+  {
+    "case": "CLEARANCE_MISSING",
+    "source": "synthetic",
+    "expected": "UNKNOWN",
+    "reason": "CLEARANCE_UNOBSERVED",
+    "observed": "UNKNOWN",
+    "passed": true,
+    "events": 1
+  },
+  {
+    "case": "UNFROZEN_POLICY",
+    "source": "synthetic",
+    "expected": "UNKNOWN",
+    "reason": "UNFROZEN_CLEARANCE_BUDGET_M",
+    "observed": "UNKNOWN",
+    "passed": true,
+    "events": 1
+  },
+  {
+    "case": "NO_AUTO_REARM",
+    "source": "synthetic",
+    "expected": "HOLD",
+    "reason": "PREVIOUS_DENIAL_LATCHED",
+    "observed": "HOLD",
+    "passed": true,
+    "events": 2
+  },
+  {
+    "case": "NAN_INPUT",
+    "source": "synthetic",
+    "expected": "REJECT_INVALID",
+    "reason": "ACTUAL_INVALID_8AXIS",
+    "observed": "REJECT_INVALID",
+    "passed": true,
+    "events": 1
+  },
+  {
+    "case": "BAD_CONTROLLER",
+    "source": "synthetic",
+    "expected": "REJECT_INVALID",
+    "reason": "CONTROLLER_STATE_INVALID",
+    "observed": "REJECT_INVALID",
+    "passed": true,
+    "events": 1
+  },
+  {
+    "case": "NEGATIVE_CLEARANCE",
+    "source": "synthetic",
+    "expected": "REJECT_COLLISION_RISK",
+    "reason": "CLEARANCE_INSUFFICIENT",
+    "observed": "REJECT_COLLISION_RISK",
+    "passed": true,
+    "events": 1
+  },
+  {
+    "case": "BAD_AXIS_SCHEMA",
+    "source": "synthetic",
+    "expected": "REJECT_INVALID",
+    "reason": "AXIS_FINGER_ORDER_MISMATCH",
+    "observed": "REJECT_INVALID",
+    "passed": true,
+    "events": 1
+  },
+  {
+    "case": "LATE_ACK",
+    "source": "synthetic",
+    "expected": "STOP",
+    "reason": "ACK_LATE",
+    "observed": "STOP",
+    "passed": true,
+    "events": 3
+  },
+  {
+    "case": "LATE_FREEZE",
+    "source": "synthetic",
+    "expected": "STOP",
+    "reason": "REFERENCE_FREEZE_LATE",
+    "observed": "STOP",
+    "passed": true,
+    "events": 4
+  }
+]

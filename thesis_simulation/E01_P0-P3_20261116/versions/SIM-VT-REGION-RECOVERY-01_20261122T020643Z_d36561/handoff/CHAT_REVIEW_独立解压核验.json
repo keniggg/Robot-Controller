@@ -1,0 +1,21 @@
+{
+  "status": "INDEPENDENT_EXTRACTION_AND_READBACK_PASS",
+  "file": "CHAT_REVIEW_SIM-VT-REGION-RECOVERY-01_20261122T020643Z_d36561.zip",
+  "bytes": 1756183,
+  "sha256": "c0d48bdb20c2379ed2b84d341cabfec59a9fdac7f14bfdbea881036f0ee8cf46",
+  "payload_files": 52,
+  "total_members": 53,
+  "package_member_manifest_sha256": "9bbe6ca212f957ea5fbb726dd96b6ec30046c3bf6795aa37ae37bbd03f81123e",
+  "readonly_recount": {
+    "status": "READBACK_PASS",
+    "mode": "chat",
+    "rows": 22160,
+    "contact_arm_method_rows": 130,
+    "gates": 180,
+    "provenance_rows": 120,
+    "source_groups": 3,
+    "count_from_raster_derived_pixel_metrics_and_gate_states": true,
+    "complete_algorithm_replay_requires_frozen_parent_RGBD": true
+  },
+  "full_raw_algorithm_replay_requires_pinned_parent_RGBD": true
+}

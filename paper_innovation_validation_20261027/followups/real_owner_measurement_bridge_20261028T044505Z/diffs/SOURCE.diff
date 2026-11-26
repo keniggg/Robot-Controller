@@ -1,0 +1,2086 @@
+--- /dev/null
++++ /home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/config/live.defaults.json
+@@ -0,0 +1,12 @@
++{
++  "schema": "independent_owner_measurement_v1",
++  "enabled": false,
++  "source_kind": "live_observer",
++  "purpose": "record_integrity_latency_loss_only",
++  "owner_code": {},
++  "proposal": {"source_read_attempts": 60, "admission_sec": 8, "warmup": 0, "analysis": 60, "status": "pending"},
++  "thirty_plus_150_status": "pending",
++  "inflight_sec": null,
++  "drain_sec": null,
++  "note": "No confirmed ticket. Future external approval must bind actual owner, code, configuration, explicit resource limits and unique output under picture/rgbd_upstream_sessions. Research thresholds are postflight measurements."
++}
+--- /dev/null
++++ /home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/host.py
+@@ -0,0 +1,21 @@
++"""Public file-only entry and importable real owner host API.
++For an authorized live process call research_host.bind_live(existing_owner,...).
++This CLI deliberately does not manufacture an SDK owner or an approval.
++"""
++import sys
++sys.excepthook=sys.__excepthook__;sys.dont_write_bytecode=True
++from pathlib import Path
++ROOT=Path(__file__).resolve().parent
++sys.path[:0]=[str(ROOT/'src'),str(ROOT/'tools')]
++import offline_guard
++offline_guard.install(ROOT/'runs')
++import argparse,json
++from bridge_contract import check_plan
++def main():
++    p=argparse.ArgumentParser();p.add_argument('--check-only',action='store_true',required=True);p.add_argument('--config',default=str(ROOT/'config/live.defaults.json'))
++    args=p.parse_args();result=check_plan(json.loads(Path(args.config).read_text()))
++    print(json.dumps(result,ensure_ascii=False,indent=2))
++    return 0 if result['structurally_valid'] else 2
++if __name__=='__main__':
++    try:sys.exit(main())
++    except (ValueError,OSError) as exc:print(type(exc).__name__+': '+str(exc),file=sys.stderr);sys.exit(78)
+--- /dev/null
++++ /home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/src/async_writer.py
+@@ -0,0 +1,96 @@
++"""Nonblocking bounded producer queue and a separate file-writer process.
++
++Only the I/O pump owns stdin/stdout pipes. There is no Queue.join(). The child
++never writes a successful seal, so killing/timing out cannot create late success.
++"""
++from collections import deque
++from pathlib import Path
++import json,os,selectors,struct,subprocess,sys,threading,time
++from bridge_contract import ROOT,path_without_alias
++class AsyncWriter:
++    def __init__(self,output,origin,limits,*,fault=None):
++        self.root=path_without_alias(output);self.origin=origin;self.limits=limits.check()
++        self.root.mkdir();(self.root/'payload').mkdir();(self.root/'control').mkdir()
++        self.queue=deque();self.lock=threading.RLock();self.wake=threading.Event();self.abort=threading.Event()
++        self.accepting=True;self.pending_bytes=0;self.next_seq=0;self.sent=0;self.acks=0;self.errors=[];self.closed_receipt=None
++        self.counts=dict(observer_received=0,observer_enqueued=0,observer_dropped=0,writer_events_written=0,writer_event_errors=0,maximum_pending_bytes=0,maximum_pending_items=0)
++        self.stderr=(self.root/'control/writer.stderr').open('xb')
++        self.argv=[sys.executable,'-I','-B',str(ROOT/'src/writer_process.py'),'--output',str(self.root/'payload'),'--max-event',str(limits.event_bytes),'--origin',origin]
++        if fault:
++            if origin!='synthetic_fixture':raise ValueError('fault seam only for explicit offline fixtures')
++            self.argv+=['--synthetic-fault',fault]
++        self.process=subprocess.Popen(self.argv,cwd=str(self.root),stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=self.stderr,bufsize=0,close_fds=True)
++        os.set_blocking(self.process.stdin.fileno(),False);os.set_blocking(self.process.stdout.fileno(),False)
++        self.thread=threading.Thread(target=self._pump,name='research-writer-transport',daemon=True);self.thread.start()
++    def submit(self,packet):
++        with self.lock:
++            self.counts['observer_received']+=1
++            if (not self.accepting or self.abort.is_set() or len(packet)>self.limits.event_bytes or
++                    self.next_seq-self.acks>=self.limits.queue_items or self.pending_bytes+len(packet)>self.limits.queue_bytes):
++                self.counts['observer_dropped']+=1;return False
++            seq=self.next_seq;self.next_seq+=1;self.pending_bytes+=len(packet)
++            self.queue.append((seq,packet));self.counts['observer_enqueued']+=1
++            self.counts['maximum_pending_bytes']=max(self.counts['maximum_pending_bytes'],self.pending_bytes)
++            self.counts['maximum_pending_items']=max(self.counts['maximum_pending_items'],self.next_seq-self.acks)
++            self.wake.set();return True
++    def close_input(self):
++        with self.lock:self.accepting=False
++        self.wake.set()
++    def cancel(self,reason):
++        with self.lock:
++            self.accepting=False;self.errors.append(reason);self.abort.set()
++        # Signal only our dedicated writer child, never the owner/device/ROS.
++        if self.process.poll() is None:
++            try:self.process.kill()
++            except ProcessLookupError:pass
++        self.wake.set()
++    def snapshot(self):
++        with self.lock:
++            r=dict(self.counts,writer_acknowledged=self.acks,pending_events=self.next_seq-self.acks,
++                pending_bytes=self.pending_bytes,writer_errors=list(self.errors),child_returncode=self.process.poll(),
++                transport_stopped=not self.thread.is_alive(),payload_closed_receipt=self.closed_receipt)
++        r['observer_conserved']=r['observer_received']==r['observer_enqueued']+r['observer_dropped']
++        r['writer_conserved']=r['observer_enqueued']==r['writer_events_written']+r['writer_event_errors']+r['pending_events']
++        return r
++    def _pump(self):
++        current=b'';offset=0;ackbuf=b'';sizes={};stdin_closed=False
++        sel=selectors.DefaultSelector();sel.register(self.process.stdout,selectors.EVENT_READ)
++        try:
++            while not self.abort.is_set():
++                with self.lock:
++                    if not current and self.queue:
++                        seq,packet=self.queue.popleft();sizes[seq]=len(packet)
++                        current=struct.pack('<QI',seq,len(packet))+packet;offset=0
++                    done=not self.accepting and not self.queue and not current
++                if done and not stdin_closed:self.process.stdin.close();stdin_closed=True
++                if current:
++                    try:n=os.write(self.process.stdin.fileno(),current[offset:]);offset+=n
++                    except BlockingIOError:pass
++                    if offset==len(current):current=b'';self.sent+=1
++                for key,_ in sel.select(.01):
++                    chunk=os.read(key.fd,65536)
++                    if not chunk:
++                        rc=self.process.poll()
++                        if rc is not None:
++                            if rc!=0 or self.acks!=self.next_seq or not self.closed_receipt:self.errors.append('writer_exit_incomplete')
++                            return
++                        continue
++                    ackbuf+=chunk
++                    if len(ackbuf)>1024*1024:raise ValueError('writer acknowledgement bound exceeded')
++                    while b'\n' in ackbuf:
++                        line,ackbuf=ackbuf.split(b'\n',1);ack=json.loads(line)
++                        with self.lock:
++                            if ack.get('kind')=='closed':self.closed_receipt=ack;continue
++                            if ack.get('kind')!='event' or ack.get('seq')!=self.acks:raise ValueError('writer acknowledgement sequence differs')
++                            self.pending_bytes-=sizes.pop(self.acks);self.acks+=1
++                            self.counts['writer_events_written' if ack.get('ok') is True else 'writer_event_errors']+=1
++                            if ack.get('ok') is not True:self.errors.append('writer_event_error:'+str(ack.get('error')))
++                if not current and not self.queue:self.wake.wait(.005);self.wake.clear()
++        except BaseException as exc:
++            with self.lock:self.errors.append(type(exc).__name__+': '+str(exc))
++        finally:
++            sel.close()
++            for stream in (self.process.stdin,self.process.stdout):
++                try:stream.close()
++                except OSError:pass
++            self.stderr.close()
+--- /dev/null
++++ /home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/src/bridge_contract.py
+@@ -0,0 +1,84 @@
++"""Four separate phases: plan checks, authorization, binding, measurement.
++No device imports. Research-quality thresholds never gate the first measurement.
++"""
++from dataclasses import dataclass
++from pathlib import Path
++import hashlib,json,math,os,time
++ROOT=Path(__file__).resolve().parents[1]
++PICTURE=Path('/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions')
++def canonical(x):return json.dumps(x,sort_keys=True,separators=(',',':'),allow_nan=False).encode()
++def sha(b):return hashlib.sha256(b).hexdigest()
++def source_digest():
++    rows=[(str(p.relative_to(ROOT)),sha(p.read_bytes())) for p in sorted((ROOT/'src').rglob('*.py'))]
++    return sha(canonical(rows))
++def positive(x):return type(x) in (int,float) and math.isfinite(x) and x>0
++def path_without_alias(path):
++    p=Path(path).absolute()
++    if '..' in p.parts or any(q.is_symlink() for q in (p,)+tuple(p.parents)):raise ValueError('path alias/traversal forbidden')
++    return p
++@dataclass(frozen=True)
++class Limits:
++    source_read_attempts:int
++    admission_sec:float
++    inflight_sec:float
++    drain_sec:float
++    queue_items:int=128
++    queue_bytes:int=64*1024*1024
++    event_bytes:int=24*1024*1024
++    def check(self):
++        if type(self.source_read_attempts)!=int or not 1<=self.source_read_attempts<=2000:raise ValueError('source budget outside inherited 1..2000')
++        if not positive(self.admission_sec) or self.admission_sec>600:raise ValueError('admission budget outside inherited >0..600')
++        for v in (self.inflight_sec,self.drain_sec):
++            if not positive(v) or v>600:raise ValueError('explicit bounded inflight/drain seconds required')
++        for v in (self.queue_items,self.queue_bytes,self.event_bytes):
++            if type(v)!=int or v<=0:raise ValueError('explicit positive writer capacity required')
++        if self.queue_items>4096 or self.event_bytes>64*1024*1024 or not self.event_bytes<=self.queue_bytes<=256*1024*1024:
++            raise ValueError('recorder allocation safety bound exceeded')
++        return self
++@dataclass(frozen=True)
++class Permit:
++    origin:str
++    authorization_id:str
++    owner_token:str
++    configuration_sha256:str
++    output:str
++    source_sha256:str
++    limits:Limits
++    clock_epoch:str
++    def verify(self):
++        self.limits.check()
++        if self.origin not in ('live_observer','synthetic_fixture'):raise ValueError('origin must be explicit')
++        if self.source_sha256!=source_digest():raise ValueError('authorized code SHA differs')
++        p=path_without_alias(self.output)
++        root=PICTURE if self.origin=='live_observer' else ROOT/'runs'
++        if root not in p.parents:raise ValueError('output outside authorized origin root')
++        if p.exists():raise ValueError('output already exists; one-shot session cannot replay')
++        if not p.parent.is_dir():raise ValueError('explicit output parent must exist')
++        for v in (self.authorization_id,self.owner_token,self.configuration_sha256,self.clock_epoch):
++            if not isinstance(v,str) or not v:raise ValueError('binding identity absent')
++        return self
++def authorize_live(config,approval):
++    """Consumes an externally supplied approval; never generates or confirms it."""
++    if config.get('enabled') is not True:raise PermissionError('real measurement disabled by default')
++    if approval.get('status')!='approved_once' or approval.get('scope')!='independent_research_fixed_view_measurement':
++        raise PermissionError('separate explicit one-shot operator approval required')
++    if approval.get('motion_authorized') is not False or approval.get('production_owner_allowed') is not False:
++        raise PermissionError('motion and formal production owner are outside scope')
++    if not positive(approval.get('expires_unix_sec')) or time.time()>=approval['expires_unix_sec']:raise PermissionError('approval expired')
++    if approval.get('plan_sha256')!=sha(canonical(config)):raise PermissionError('approval does not bind exact config')
++    if config.get('source_kind')!='live_observer':raise PermissionError('no automatic simulation fallback')
++    limit=Limits(**approval['limits']).check()
++    return Permit('live_observer',approval['authorization_id'],approval['owner_token'],approval['configuration_sha256'],approval['output'],approval['source_sha256'],limit,approval['clock_epoch']).verify()
++def offline_test_permit(owner_token,configuration,output,limits,clock_epoch='SYNTHETIC_clock_epoch'):
++    import offline_guard
++    if not offline_guard.is_active():raise PermissionError('offline capability requires active external-access guard')
++    return Permit('synthetic_fixture','SYNTHETIC_TEST_ONLY_NOT_OPERATOR_APPROVAL',owner_token,sha(canonical(configuration)),str(output),source_digest(),limits,clock_epoch).verify()
++def check_plan(config):
++    problems=[]
++    if config.get('purpose')!='record_integrity_latency_loss_only':problems.append('purpose must be measurement only')
++    if config.get('source_kind')!='live_observer':problems.append('real branch must declare live_observer')
++    return dict(structurally_valid=not problems,problems=problems,real_enabled=config.get('enabled') is True,
++        operator_approval_required=True,requires_actual_owner_binding=True,
++        measurement_can_start_after_authorization_and_binding=True,
++        postflight_only=['future_window_coverage','measured_latency_and_loss','research_tf_age_gap_uncertainty_budgets'],
++        no_confirmed_ticket_generated=True)
+--- /dev/null
++++ /home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/src/context_from_tape.py
+@@ -0,0 +1,37 @@
++"""Derive context rows from actual archived bytes, not a caller's replacement."""
++import json
++from pathlib import Path
++from bridge_contract import sha,path_without_alias
++from context_adapter import rows_from_callback
++def derive(root,contract,bindings,control):
++    root=Path(root);payload=root/'payload';raw_tape=(payload/'events.jsonl').read_bytes()
++    tape=[json.loads(s) for s in raw_tape.splitlines()];errors=[]
++    times=[r['monotonic_sec'] for r in tape if r.get('event') in ('source_begin','source_stage','source_end','source_complete_pair')]
++    e=dict(source_kind=control['source_kind'],simulation_only=control['source_kind']=='synthetic_fixture',owner_id=control['owner_id'],control_owner_id=bindings.get('control_owner_id'),clock_epoch=control['clock_epoch'],window=dict(start=min(times),end=max(times)) if times else None,required_times=times,clock_maps=bindings.get('clock_maps',[]),transforms=[],accepted_feedback=[],sdk_command=[],stationary_gate=[],raw_tape_sha256=sha(raw_tape))
++    def attachment(event,name):
++        row=event.get('attachments',{}).get(name)
++        if not row:raise ValueError('required raw attachment missing: '+name)
++        p=path_without_alias(payload/row['file'])
++        if payload not in p.parents:raise ValueError('attachment outside payload')
++        raw=p.read_bytes()
++        if sha(raw)!=row['sha256']:raise ValueError('attachment SHA differs')
++        return raw
++    for event in tape:
++        if event.get('event')=='measurement_start':
++            g=event.get('initial_gate',{});e['stationary_gate'].append(dict(value=g.get('value'),owner_id=g.get('owner_token'),observed_monotonic=g.get('observed_monotonic'),source=g.get('source')))
++        if event.get('event')=='encoder_qualification':e['stationary_gate'].append(dict(value=event['value'],owner_id=event['owner_token'],observed_monotonic=event['observed_monotonic'],source=event['source']))
++        if event.get('event')!='context':continue
++        kind=event['kind']
++        try:
++            raw=attachment(event,kind+'.rosmsg');definition=attachment(event,kind+'.definition.msg').decode()
++            b=dict(bindings.get('streams',{}).get(kind,{}),camera_owner_id=control['owner_id'],control_owner_id=bindings.get('control_owner_id'),clock_epoch=control['clock_epoch'])
++            # Command acknowledgements are an explicit correlation input, never
++            # invented from a JointState header sequence or unchanged position.
++            correlation=bindings.get('command_correlations',{}).get(str(event['sequence']),{})
++            src=dict(message_type=event['message_type'],md5=event['md5sum'],publisher=event['publisher'],received_monotonic=event['received_monotonic'],sequence=event['sequence'],event_id=event['writer_seq'],**correlation)
++            rows=rows_from_callback(kind,raw,definition,src,b,contract)
++            if kind=='tf_static':
++                for row in rows:row['latched']=event.get('connection_header',{}).get('latching')=='1'
++            e['transforms' if kind in ('tf','tf_static') else kind].extend(rows)
++        except (ValueError,KeyError,TypeError,OSError) as exc:errors.append(dict(sequence=event['sequence'],kind=kind,reason=str(exc)))
++    return e,errors
+--- /dev/null
++++ /home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/src/measurement_bridge.py
+@@ -0,0 +1,271 @@
++"""Real-data event bridge and independent recording lifecycle.
++No SDK/ROS constructor, no gate reevaluation, no movement or braking commands.
++"""
++import copy,json,threading,time,uuid
++import numpy as np
++from bridge_contract import canonical,sha
++from passive_phases import PhaseJournal
++from wire_packet import freeze
++from async_writer import AsyncWriter
++from owner_descriptor import descriptor
++from evidence import owner_evidence
++from frames import prepare
++
++TERMINALS={'publish_complete','publish_failed','publication_not_due','replaced_pending','dropped_expired','dropped_future','dropped_invalid_clock','dropped_on_failure','dropped_on_close','dropped_discarded','rejected_after_failure','rejected_after_close','rejected_busy','rejected_generation_change'}
++class MeasurementBridge:
++    def __init__(self,binding,permit,*,initial_gate,publication_components,writer_factory=AsyncWriter,writer_fault=None,clock=time.monotonic):
++        permit.verify()
++        if binding.identity['camera_owner_id']!=permit.owner_token or binding.identity['configuration_sha256']!=permit.configuration_sha256:
++            raise ValueError('actual owner/configuration differs from authorized binding')
++        now=clock()
++        if (initial_gate.get('value') is not True or initial_gate.get('owner_token')!=permit.owner_token or
++                initial_gate.get('source')!='existing_gate_single_evaluation' or
++                not 0<=now-initial_gate.get('observed_monotonic',float('-inf'))<=.25):
++            raise ValueError('original single-evaluation gate unknown/unqualified/stale (inherited .25 s)')
++        if not publication_components or len(set(publication_components))!=len(publication_components):raise ValueError('explicit publication component contract required')
++        self.binding=binding;self.permit=permit;self.kind=permit.origin;self.clock=clock;self.lock=threading.RLock()
++        self.current_read=None;self.owner_operation=None;self._admitting=False;self.gate_reads={};self.results={};self.native={};self.pairs={};self.publication_terminal={};self.publication_started=set();self.components={};self.component_contract=tuple(publication_components)
++        self.started=now;self.admission_deadline=now+permit.limits.admission_sec;self.cutoff=None;self.inflight_deadline=None;self.drain_deadline=None
++        self.state='MEASURING';self.failures=[];self.cutoff_reason=None;self.last_gate=copy.deepcopy(initial_gate)
++        self.finished=threading.Event();self.wake=threading.Event();self.context_count={};self.context_sequence=0;self.late_events=0;self.command_baseline=None
++        self.input_closed=False;self.owner_interval_finished=False;self.observation_cutoff=None;self.final_result=None;self.initial_epoch=getattr(binding.owner,'_stationary_history_epoch',None)
++        self.identity=copy.deepcopy(binding.identity)
++        self.writer=writer_factory(permit.output,permit.origin,permit.limits,fault=writer_fault)
++        self.journal=PhaseJournal(self.kind,permit.owner_token+':'+uuid.uuid4().hex,self._emit)
++        self.trace_times=[]
++        self._emit(dict(event='measurement_start',source_kind=self.kind,identity=self.identity,limits=permit.limits.__dict__,initial_gate=initial_gate,
++            authorization_id=permit.authorization_id,initial_filter_history='unknown',production_thresholds_changed=False))
++        self._watcher=threading.Thread(target=self._watch,name='measurement-cutoff-watchdog',daemon=True);self._watcher.start()
++    def _emit(self,event,arrays=None,blobs=None):
++        if self.finished.is_set() or self.input_closed:self.late_events+=1;return False
++        row=dict(event,source_kind=self.kind,clock_domain='host_monotonic',clock_epoch=self.permit.clock_epoch)
++        row.setdefault('monotonic_sec',self.clock())
++        if row.get('event') in ('source_begin','source_stage','source_end','source_complete_pair'):self.trace_times.append(row['monotonic_sec'])
++        try:packet=freeze(row,arrays,blobs,maximum=self.permit.limits.event_bytes);accepted=self.writer.submit(packet)
++        except BaseException as exc:self.observation_failed('freeze_or_submit',repr(exc));return False
++        if not accepted:self._fault('observer_queue_or_byte_loss')
++        return accepted
++    def _fault(self,reason):
++        if reason not in self.failures:self.failures.append(reason)
++        self._cutoff('fault:'+reason)
++    def _cutoff(self,reason):
++        if self.cutoff is None:
++            self.cutoff=self.clock();self.cutoff_reason=reason;self.state='INFLIGHT_FINISH'
++            self.inflight_deadline=self.cutoff+self.permit.limits.inflight_sec
++        if self.current_read is None and self.owner_operation is None and not self._admitting and self.drain_deadline is None:
++            self.drain_deadline=self.clock()+self.permit.limits.drain_sec;self.state='DRAINING'
++        self.wake.set()
++    def observation_failed(self,method,error):
++        with self.lock:
++            if self.finished.is_set():self.late_events+=1;return
++            if self.current_read in self.journal.reads:self.journal.reads[self.current_read]['trace_complete']=False
++            self._fault('bridge:'+method+':'+str(error))
++    def begin_read(self):
++        with self.lock:
++            now=self.clock()
++            if self.finished.is_set() or self.cutoff is not None:return None
++            if now>=self.admission_deadline:self._cutoff('duration_limit');return None
++            if self.current_read is not None:self._fault('overlapping_owner_read');return None
++            if not self.binding.unchanged():self._fault('owner_or_configuration_changed');return None
++            if self.journal.counts['source_started']>=self.permit.limits.source_read_attempts:self._cutoff('source_budget');return None
++            self._admitting=True
++            try:rid=self.journal.begin(self.binding.snapshot());self.current_read=rid
++            finally:self._admitting=False
++            if self.journal.counts['source_started']==self.permit.limits.source_read_attempts:self._cutoff('source_budget')
++            return rid
++    def stage(self,rid,name,action,error=None,error_identity=None):
++        with self.lock:
++            if rid is None:return
++            if self.finished.is_set():self.late_events+=1;return
++            if rid!=self.current_read:raise ValueError('stage not current owner read')
++            self.journal.stage(rid,name,action,error,error_identity)
++    def encoder_evidence(self,rid,active):
++        with self.lock:
++            self.last_gate=dict(value=bool(active),owner_token=self.permit.owner_token,observed_monotonic=self.clock(),source='existing_gate_single_evaluation')
++            if rid is not None and not self.finished.is_set():
++                self.gate_reads[rid]=self.gate_reads.get(rid,0)+1
++                if self.gate_reads[rid]!=1:self._fault('gate_result_not_single_evaluation')
++                self.journal.event('encoder_qualification',rid,**self.last_gate)
++                if active is not True:self._fault('original_stationary_qualification_lost')
++    def raw_frames(self,rid,frames,device_frames):
++        with self.lock:
++            if rid is None or self.finished.is_set():return
++            arrays={};unknown=[]
++            for name,getter in [('color_native','get_color_frame'),('depth_native','get_depth_frame')]:
++                try:
++                    frame=getattr(frames,getter)()
++                    if not frame:raise ValueError('SDK plane absent')
++                    a=np.asanyarray(frame.get_data());arrays[name]=np.frombuffer(a.tobytes(),dtype=a.dtype).reshape(a.shape)
++                except BaseException as exc:unknown.append(dict(plane=name,reason=repr(exc)))
++            ids=copy.deepcopy(device_frames)
++            self.native[rid]=dict(ids=ids,hashes={n:sha(a.tobytes()) for n,a in arrays.items()})
++            self._emit(dict(event='source_native_input',read_id=rid,device_frames=ids,unknown_planes=unknown),arrays)
++    def history_reset(self,rid,before,after,reason):
++        with self.lock:
++            if rid is not None and not self.finished.is_set():
++                self.journal.reset(rid,before,after,reason);self._fault('observed_history_reset')
++    def regional_reset(self,rid):
++        with self.lock:
++            if rid is not None and not self.finished.is_set():
++                self.journal.event('regional_history_reset',rid,reason='actual original reset call');self._fault('observed_regional_reset')
++    def end_read(self,rid,diagnostic,error,returned):
++        with self.lock:
++            if rid is None:return
++            if self.finished.is_set():self.current_read=None;self.binding.detach();return
++            if rid!=self.current_read:raise ValueError('read end identity differs')
++            result=self.journal.finish(rid,diagnostic or {},error,self.binding.snapshot());self.results[rid]=result
++            # Keep current_read until same-read snapshots have been detached.
++            try:
++                if result['outcome']=='complete':
++                    if self.gate_reads.get(rid)!=1:self._fault('original_gate_result_missing')
++                    self._complete_pair(rid,returned)
++                else:self._fault('source_'+result['outcome'])
++                if not self.binding.unchanged() or getattr(self.binding.owner,'_stationary_history_epoch',None)!=self.initial_epoch:self._fault('owner_configuration_or_epoch_changed')
++            except BaseException as exc:self._fault('source_pair_evidence:'+repr(exc))
++            finally:
++                self.current_read=None
++                if self.cutoff is not None:self._cutoff(self.cutoff_reason)
++                self.wake.set()
++    def _complete_pair(self,rid,returned):
++        if not isinstance(returned,tuple) or len(returned)!=2:raise ValueError('original pair return shape invalid')
++        color,depth=returned;owner=self.binding.owner;payload=getattr(owner,'last_upstream_pair',None)
++        if payload is None:raise ValueError('same-read upstream six-plane input absent')
++        meta=descriptor(payload,color,depth,time.time_ns(),self.binding.configuration['geometry_activation_stamp_ns'])
++        meta['timestamp_meaning']='host wall read completion, not ROS or calibrated exposure time'
++        if self.kind=='synthetic_fixture':meta['synthetic_fixture']=True
++        if self.kind=='live_observer' and meta.get('synthetic_fixture'):raise ValueError('synthetic input cannot be promoted')
++        arrays=dict(payload['arrays'],rgb=color,depth_processed=depth)
++        native=self.native.get(rid)
++        if not native or set(native['hashes'])!={'color_native','depth_native'} or native['ids']!=meta['device_frames']:raise ValueError('SDK raw evidence not bound to same read')
++        for n,h in native['hashes'].items():
++            if n not in arrays or sha(arrays[n].tobytes())!=h:raise ValueError('raw plane differs from same-read pair')
++        ev=owner_evidence(meta,self.kind,owner_id=self.permit.owner_token,epoch=self.initial_epoch,configuration=self.identity,initial_history_state=None)
++        ev.update(source_read_id=rid,phase_result=self.results[rid],advanced_parameters_reference=getattr(self,'advanced_reference',None))
++        env=dict(source_kind=self.kind,upstream_metadata=meta,owner_evidence=ev,configured_values=self.binding.configuration,source_provenance=dict(read_id=rid,owner_id=self.permit.owner_token,scope='actual supplied owner read; no replay'))
++        prepare(dict(env,arrays=arrays))
++        self.pairs[rid]=dict(capture_id=meta['capture_id'],source_stamp_ns=meta['source_stamp_ns'])
++        self._emit(dict(event='source_complete_pair',read_id=rid,envelope=env,capture_id=meta['capture_id']),arrays)
++    def boundary_readback(self,boundary='start'):
++        """Called by the owner thread only after authorization; no get_option/setter."""
++        with self.lock:
++            if self.finished.is_set():return
++            self.owner_operation='advanced_boundary_'+boundary
++        owner=self.binding.owner;record=dict(event='advanced_readback',boundary=boundary,status='unknown',owner_id=self.permit.owner_token,history_epoch=getattr(owner,'_stationary_history_epoch',None),scope='boundary_only_not_fresh_per_frame')
++        blobs={}
++        try:
++            text=owner.mode_depth_preset.advanced.serialize_json();raw=text.encode();obj=json.loads(raw)
++            if not isinstance(obj.get('parameters'),dict):raise ValueError('parameters missing')
++            blobs['advanced.original.json']=raw;record.update(status='recorded',raw_sha256=sha(raw))
++        except BaseException as exc:record['reason']=repr(exc)
++        with self.lock:
++            self.owner_operation=None
++            if self.finished.is_set():self.binding.detach();return
++            self.advanced_reference=copy.deepcopy(record);self._emit(record,blobs=blobs)
++            baseline=getattr(getattr(owner,'mode_depth_preset',None),'baseline',None)
++            if isinstance(baseline,str):self._emit(dict(event='loaded_preset_baseline',representation='existing in-memory exact string'),blobs={'preset.loaded.json':baseline.encode()})
++    def publication_component(self,rid,component,action,error=None):
++        with self.lock:
++            if rid is None or self.finished.is_set():return
++            if component not in self.component_contract or action not in ('begin','complete','error'):raise ValueError('undeclared publication component/action')
++            states=self.components.setdefault(rid,{})
++            previous=states.get(component)
++            if (action=='begin' and previous is not None) or (action!='begin' and previous!='begin'):
++                self._fault('publication_component_sequence');return
++            states[component]=action;key='publication_'+component+'_'+action
++            self.journal.counts[key]=self.journal.counts.get(key,0)+1
++            self.journal.event('publication_component',rid,component=component,action=action,error=error,meaning='publish API only, not transport or disk acknowledgement')
++            if action=='error':self._fault('publication_component_error')
++    def publication(self,event,snapshot=None,read_id=None,**fields):
++        with self.lock:
++            rid=read_id
++            if snapshot is not None:
++                upstream=getattr(snapshot,'upstream',None) or {}
++                rid=getattr(snapshot,'passive_read_id',None) or upstream.get('metadata',{}).get('_passive_read_id') or rid
++            if rid is None or self.finished.is_set():return
++            if rid not in self.results or self.results[rid]['outcome']!='complete':raise ValueError('publication is not complete source')
++            if rid in self.publication_terminal:
++                self.journal.event('publication_protocol_error',rid,original_event=event,reason='duplicate_terminal')
++                self._fault('duplicate_publication_terminal');return
++            if event!='publish_begin' and event not in TERMINALS:raise ValueError('unknown publication event')
++            if event=='publish_begin':
++                if rid in self.publication_started:self._fault('duplicate_publication_begin')
++                self.publication_started.add(rid)
++            elif event in ('publish_complete','publish_failed') and rid not in self.publication_started:
++                self._fault('publication_terminal_without_begin')
++            self.journal.publication(event,rid,**fields)
++            if event in TERMINALS:
++                self.publication_terminal[rid]=event
++                if event!='publish_complete':self._fault('publication_'+event)
++                elif any(self.components.get(rid,{}).get(n)!='complete' for n in self.component_contract):self._fault('publication_components_missing')
++            self.wake.set()
++    def context(self,kind,message,*,publisher=None,received_monotonic=None):
++        """Actual ROS message object or already serialized envelope; no subscriptions."""
++        import io
++        with self.lock:
++            if self.finished.is_set() or self.input_closed:self.late_events+=1;return
++            if kind not in ('sdk_command','accepted_feedback','tf','tf_static'):raise ValueError('unknown context type')
++            now=self.clock() if received_monotonic is None else received_monotonic
++            self.context_sequence+=1;self.context_count[kind]=self.context_count.get(kind,0)+1
++            if isinstance(message,dict):
++                raw=message['raw'];definition=message['definition'];mtype=message['message_type'];md5=message['md5'];header=message.get('header');values=message.get('values');publisher=publisher or message.get('publisher');connection_header=message.get('connection_header',{})
++            else:
++                b=io.BytesIO();message.serialize(b);raw=b.getvalue();definition=getattr(message,'_full_text',None);mtype=getattr(message,'_type',None);md5=getattr(message,'_md5sum',None)
++                h=getattr(message,'header',None);header=None if h is None else dict(seq=getattr(h,'seq',None),frame_id=getattr(h,'frame_id',None),stamp_ns=h.stamp.to_nsec())
++                publisher=publisher or (getattr(message,'_connection_header',None) or {}).get('callerid')
++                connection_header=copy.deepcopy(getattr(message,'_connection_header',None) or {})
++                values=dict(names=list(message.name),positions=list(message.position)) if kind in ('sdk_command','accepted_feedback') else None
++            if kind=='sdk_command' and values:
++                current=canonical(values)
++                if self.command_baseline is None:self.command_baseline=current
++                elif current!=self.command_baseline:self._fault('continuous_command_changed')
++            blobs={kind+'.rosmsg':raw}
++            if isinstance(definition,str):blobs[kind+'.definition.msg']=definition.encode()
++            self._emit(dict(event='context',kind=kind,sequence=self.context_sequence,received_monotonic=now,source_header=header,message_type=mtype,md5sum=md5,publisher=publisher,connection_header=connection_header,values=values,raw_sha256=sha(raw),definition_sha256=sha(definition.encode()) if isinstance(definition,str) else None),blobs=blobs)
++    def stop_recording(self,reason='operator_stop'):
++        with self.lock:self._cutoff(reason)
++    def owner_interval_done(self):
++        with self.lock:self.owner_interval_finished=True;self.wake.set()
++    def _watch(self):
++        while not self.finished.is_set():
++            self.wake.wait(.01);self.wake.clear()
++            try:
++                with self.lock:self._tick()
++            except BaseException as exc:
++                with self.lock:self._fault('watchdog:'+repr(exc));self._finish('FAILED')
++    def _tick(self):
++        now=self.clock();w=self.writer.snapshot()
++        if w['writer_errors'] or w['writer_event_errors'] or w['observer_dropped']:self._fault('writer_or_observer_failure')
++        if self.cutoff is None and now>=self.admission_deadline:self._cutoff('duration_limit')
++        if self.cutoff is None:return
++        if self.current_read is not None or self.owner_operation is not None:
++            deadline=self.drain_deadline if self.drain_deadline is not None and self.current_read is None else self.inflight_deadline
++            if now>=deadline:self._fault('inflight_timeout' if self.current_read is not None or self.drain_deadline is None else 'drain_owner_operation_timeout');self._finish('FAILED')
++            return
++        if self.drain_deadline is None:self._cutoff(self.cutoff_reason)
++        complete={rid for rid,r in self.results.items() if r['outcome']=='complete'}
++        outstanding=complete-set(self.publication_terminal)
++        if not outstanding and self.owner_interval_finished and not self.input_closed:
++            self._emit(dict(event='source_admission_closed',cutoff=self.cutoff,reason=self.cutoff_reason,source_counts=self.journal.snapshot()['counts'],context_counts=self.context_count,failures=self.failures))
++            self.observation_cutoff=now;self.input_closed=True;self.writer.close_input()
++        if now>=self.drain_deadline:
++            self._fault('drain_timeout');self._finish('FAILED');return
++        w=self.writer.snapshot()
++        if w['transport_stopped']:
++            if outstanding or not self.input_closed or w['pending_events'] or w['child_returncode']!=0 or not w['payload_closed_receipt'] or self.failures:
++                self._fault('incomplete_or_failed_drain');self._finish('FAILED')
++            else:self._finish('MEASUREMENT_CLOSED')
++    def _finish(self,state):
++        if self.finished.is_set():return
++        self.state=state
++        if state=='FAILED':self.writer.cancel('coordinator_failed_or_timed_out')
++        snapshot=self.journal.snapshot()
++        self.final_result=dict(schema='measurement_control_result_v1',source_kind=self.kind,execution_branch='real_owner_event_bridge',state=state,failures=list(self.failures),
++            source=snapshot['counts'],publication_terminals=dict(self.publication_terminal),publication_components=copy.deepcopy(self.components),context_counts=dict(self.context_count),
++            writer=self.writer.snapshot(),admission_start=self.started,admission_cutoff=self.cutoff,cutoff_reason=self.cutoff_reason,inflight_deadline=self.inflight_deadline,drain_deadline=self.drain_deadline,
++            terminal_monotonic=self.clock(),observation_cutoff=self.observation_cutoff,owner_interval_finished=self.owner_interval_finished,inflight_read=self.current_read,owner_operation=self.owner_operation,limits=self.permit.limits.__dict__,code_sha256=self.permit.source_sha256,owner_id=self.permit.owner_token,clock_epoch=self.permit.clock_epoch,
++            same_read_pairs=len(self.pairs),initial_filter_history='unknown',context_window_status='requires_postflight',research_thresholds_applied=False,
++            success_seal=False,physical_or_innovation_validated=False,device_stop_or_brake_sent=False)
++        self.finished.set();self.binding.detach()
++    def wait(self,timeout=None):
++        if not self.finished.wait(timeout):return None
++        return copy.deepcopy(self.final_result)
+--- /dev/null
++++ /home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/src/owner_binding.py
+@@ -0,0 +1,128 @@
++"""A concrete adapter for an existing independent RealSenseManager instance.
++
++No constructor/start/stop/setter/second read/temperature query is called.
++Hooks are restored only after its admitted read has left the owner thread.
++"""
++from contextlib import contextmanager
++from pathlib import Path
++import copy,hashlib,inspect,json,marshal,os,threading,time,types
++from bridge_contract import canonical,sha,ROOT
++_REGISTRY={};_LOCK=threading.RLock()
++REQUIRED=('read','_read_stage','_raw_frame_diagnostics','_reset_stationary_history','_stationary_history_owner')
++def actual_identity(owner,configuration,process_instance):
++    pipeline=getattr(owner,'pipeline',None)
++    token=sha(canonical([os.getpid(),process_instance,id(owner),id(pipeline),id(getattr(owner,'rs',None))]))
++    source=[]
++    # Instance wrappers are installed after this snapshot; inspect original class.
++    for name in REQUIRED:
++        fn=getattr(owner,name,None)
++        code=getattr(fn,'__code__',None)
++        if code is None:raise ValueError('uninspectable required owner method: '+name)
++        p=Path(code.co_filename).resolve()
++        source.append(dict(method=name,path=str(p),disk_sha256=sha(p.read_bytes()),loaded_code_sha256=sha(marshal.dumps(code))))
++    return dict(camera_owner_id=token,process_instance=process_instance,pid=os.getpid(),pipeline_identity=id(pipeline),
++        sdk_owner_identity=id(getattr(owner,'rs',None)),simulate=getattr(owner,'simulate',None),
++        history_epoch=getattr(owner,'_stationary_history_epoch',None),configuration_sha256=sha(canonical(configuration)),
++        configured_values=copy.deepcopy(configuration),runtime_profile=copy.deepcopy(getattr(owner,'runtime_profile',{})),loaded_sources=source)
++def stable_configuration(profile):
++    p=copy.deepcopy(profile);p.pop('stationary_temporal',None)
++    return p
++class OwnerBinding:
++    def __init__(self,owner,configuration,scope,process_instance,origin):
++        if scope!='independent_research_owner':raise ValueError('formal production owner is forbidden')
++        if any(not callable(getattr(owner,n,None)) for n in REQUIRED):raise ValueError('owner missing required observation interfaces')
++        if getattr(owner,'pipeline',None) is None:raise ValueError('already owned SDK pipeline required; bridge never starts one')
++        if origin=='live_observer' and (getattr(owner,'simulate',None) is not False or getattr(owner,'_synthetic_fixture',False)):
++            raise ValueError('synthetic owner cannot be relabeled real')
++        if getattr(owner,'capture_upstream_enabled',None) is not True:raise ValueError('owner upstream capture must already be enabled; bridge will not reconfigure')
++        if getattr(owner,'_passive_observer',None) is not None:raise ValueError('existing observer ownership conflict')
++        self.owner=owner;self.configuration=copy.deepcopy(configuration);self.origin=origin;self.scope=scope
++        self.identity=actual_identity(owner,configuration,process_instance);self.saved={};self.regional=[];self.bridge=None;self.installed=False
++        self.pipeline=owner.pipeline;self.sdk=getattr(owner,'rs',None);self.profile=stable_configuration(self.identity['runtime_profile'])
++        self.thread_id=None;self.registry_key=(os.getpid(),id(owner.pipeline))
++    def snapshot(self):
++        o=self.owner
++        token=o._stationary_history_owner()
++        return dict(camera_owner_id=self.identity['camera_owner_id'],history_epoch=getattr(o,'_stationary_history_epoch',None),
++            history_owner_token=sha(canonical(token)) if token is not None else None,
++            runtime_profile=copy.deepcopy(getattr(o,'runtime_profile',{})),configuration_sha256=sha(canonical(self.configuration)))
++    def unchanged(self):
++        o=self.owner
++        return o.pipeline is self.pipeline and getattr(o,'rs',None) is self.sdk and stable_configuration(getattr(o,'runtime_profile',{}))==self.profile and sha(canonical(self.configuration))==self.identity['configuration_sha256']
++    def _save_set(self,obj,name,value,store):
++        store.append((obj,name,name in obj.__dict__,obj.__dict__.get(name)));setattr(obj,name,value)
++    def install(self,bridge):
++        with _LOCK:
++            if self.registry_key in _REGISTRY:raise ValueError('one recorder per existing pipeline')
++            _REGISTRY[self.registry_key]=self
++        self.bridge=bridge;self.changes=[]
++        o=self.owner
++        original_stage=o._read_stage;original_raw=o._raw_frame_diagnostics;original_reset=o._reset_stationary_history
++        original_gate=getattr(o,'_passive_encoder_evidence',None)
++        def safe(method,*args,**kwargs):
++            try:return getattr(bridge,method)(*args,**kwargs)
++            except BaseException as exc:
++                try:bridge.observation_failed(method,type(exc).__name__+': '+str(exc))
++                except BaseException:pass
++                return None
++        self.safe=safe
++        @contextmanager
++        def stage(this,diagnostic,name):
++            rid=bridge.current_read
++            if name=='regional_stationary_depth':
++                try:self.bind_regional(rid)
++                except BaseException as exc:safe('observation_failed','regional_bind',repr(exc))
++            safe('stage',rid,name,'enter')
++            try:
++                with original_stage(diagnostic,name):yield
++            except BaseException as exc:
++                safe('stage',rid,name,'error',type(exc).__name__+': '+str(exc),id(exc));raise
++            else:safe('stage',rid,name,'complete')
++        def raw(this,frames):
++            value=None
++            try:value=original_raw(frames);return value
++            finally:safe('raw_frames',bridge.current_read,frames,value)
++        def reset(this,*args,**kwargs):
++            before=getattr(o,'_stationary_history_epoch',None)
++            try:return original_reset(*args,**kwargs)
++            finally:safe('history_reset',bridge.current_read,before,getattr(o,'_stationary_history_epoch',None),kwargs.get('reason',args[0] if args else 'history_reset'))
++        def gate(this,active):
++            # Observe the result computed once by the unchanged owner provider.
++            try:
++                if original_gate:return original_gate(active)
++            finally:safe('encoder_evidence',bridge.current_read,active)
++        try:
++            for name,fn in [('_read_stage',stage),('_raw_frame_diagnostics',raw),('_reset_stationary_history',reset),('_passive_encoder_evidence',gate)]:
++                self._save_set(o,name,types.MethodType(fn,o),self.changes)
++            self.installed=True
++        except BaseException:
++            self.detach();raise
++    def bind_regional(self,rid):
++        region=getattr(self.owner,'_regional_stationary',None)
++        if region is None or not callable(getattr(region,'_passive_process',None)):
++            raise ValueError('regional owner lacks per-filter phase interface')
++        if all(x[0] is not region for x in self.regional):
++            if getattr(region,'_passive_observer',None) is not None:raise ValueError('regional observer ownership conflict')
++            self._save_set(region,'_passive_observer',self.bridge,self.regional)
++            self._save_set(region,'_passive_read_id',rid,self.regional)
++        else:region._passive_read_id=rid
++    def read(self):
++        # Recording is passive: return the exact original object, or re-raise
++        # the exact original exception, even when any observer callback fails.
++        if self.thread_id is None:self.thread_id=threading.get_ident()
++        if self.thread_id!=threading.get_ident():raise RuntimeError('SDK owner read thread changed')
++        rid=self.safe('begin_read');result=None;error=None
++        try:
++            result=self.owner.read();return result
++        except BaseException as exc:error=exc;raise
++        finally:
++            self.safe('end_read',rid,getattr(self.owner,'last_read_diagnostics',None),error,result)
++    def detach(self):
++        # Never change hooks while a read is executing. Retain lease on timeout.
++        if self.bridge is not None and (self.bridge.current_read is not None or self.bridge.owner_operation is not None):return False
++        for obj,name,existed,value in reversed(getattr(self,'changes',[])+self.regional):
++            if existed:setattr(obj,name,value)
++            else:obj.__dict__.pop(name,None)
++        with _LOCK:
++            if _REGISTRY.get(self.registry_key) is self:_REGISTRY.pop(self.registry_key)
++        self.installed=False;return True
+--- /dev/null
++++ /home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/src/postflight.py
+@@ -0,0 +1,72 @@
++"""Offline postflight, after the bounded measurement has terminated.
++Storage, finite measurement and full context acceptance are separate results.
++"""
++from pathlib import Path
++import json
++from bridge_contract import canonical,sha,path_without_alias
++from recorded_window import check_recorded_window
++from measurements import summarize
++
++def inspect_recording(root,context_contract=None,context_bindings=None):
++    root=path_without_alias(root);issues=[];events=[];control={};payload={}
++    def fail(x):issues.append(x)
++    try:control=json.loads((root/'control/CONTROL_RESULT.json').read_text())
++    except (OSError,ValueError):fail('coordinator_terminal_receipt_missing')
++    if control.get('state')!='MEASUREMENT_CLOSED' or control.get('failures'):fail('measurement_fault_timeout_or_not_closed')
++    if control.get('inflight_read') is not None or control.get('owner_operation') is not None:fail('owner_inflight')
++    w=control.get('writer',{})
++    if not (w.get('transport_stopped') and w.get('child_returncode')==0 and not w.get('pending_events') and not w.get('writer_errors') and not w.get('observer_dropped') and not w.get('writer_event_errors')):fail('writer_not_cleanly_drained')
++    if not w.get('observer_conserved') or not w.get('writer_conserved'):fail('writer_counter_conservation')
++    if control.get('terminal_monotonic') is not None and control.get('drain_deadline') is not None and control['terminal_monotonic']>=control['drain_deadline']:fail('late_coordinator_completion')
++    try:
++        payload=json.loads((root/'payload/PAYLOAD_CLOSED.json').read_text());raw=(root/'payload/manifest.json').read_bytes()
++        if sha(raw)!=payload['manifest_sha256']:raise ValueError('manifest hash differs')
++        for name,row in json.loads(raw)['files'].items():
++            p=path_without_alias(root/'payload'/name)
++            if (root/'payload') not in p.parents:raise ValueError('manifest path escape')
++            b=p.read_bytes()
++            if len(b)!=row['bytes'] or sha(b)!=row['sha256']:raise ValueError('payload hash differs: '+name)
++        events=[json.loads(s) for s in (root/'payload/events.jsonl').read_text().splitlines()]
++        if payload.get('event_errors') or payload.get('events_written')!=w.get('writer_events_written'):fail('payload_ack_counts_differ')
++    except (OSError,ValueError,KeyError,TypeError) as exc:fail('payload_missing_or_unverified:'+str(exc))
++    starts=[e for e in events if e.get('event')=='source_begin'];ends=[e for e in events if e.get('event')=='source_end'];pairs=[e for e in events if e.get('event')=='source_complete_pair']
++    sources=control.get('source',{})
++    if not starts or len(starts)!=len(ends) or len(starts)!=sources.get('source_started'):fail('source_attempt_count_or_end_missing')
++    start_ids=[e.get('read_id') for e in starts];end_ids=[e.get('read_id') for e in ends];pair_ids=[e.get('read_id') for e in pairs]
++    if len(set(start_ids))!=len(start_ids) or len(set(end_ids))!=len(end_ids) or set(start_ids)!=set(end_ids):fail('source_read_identity_conservation')
++    if sources.get('source_started')!=sum(sources.get(k,0) for k in ('source_complete','source_rejected','source_errors')):fail('source_counter_conservation')
++    if len(set(pair_ids))!=len(pair_ids):fail('duplicate_same_read_pair')
++    if len(pairs)!=sources.get('source_complete') or len(pairs)!=payload.get('frames_written'):fail('same_read_frame_count_differs')
++    if sources.get('source_errors') or sources.get('source_rejected'):fail('source_rejected_or_error')
++    terminals=control.get('publication_terminals',{})
++    if set(terminals)!=set(pair_ids) or any(v!='publish_complete' for v in terminals.values()):fail('publication_terminal_missing_or_loss')
++    if sources.get('publication_attempts')!=len(pairs) or sources.get('publication_completed')!=len(pairs):fail('publication_attempt_count_differs')
++    if control.get('cutoff_reason') not in ('source_budget','duration_limit'):fail('planned_admission_budget_not_completed')
++    if any(e.get('source_kind')!=control.get('source_kind') for e in events):fail('provenance_mismatch')
++    if context_contract is None or context_bindings is None:
++        context=dict(status='unknown',issues=[dict(code='explicit_source_bound_context_contract_not_supplied',status='unknown')])
++    else:
++        from context_from_tape import derive
++        try:
++            context_evidence,decode_errors=derive(root,context_contract,context_bindings,control)
++            context=check_recorded_window(context_contract,context_evidence,events)
++            if decode_errors:
++                context['status']='unknown' if context['status']=='pass' else context['status']
++                context['decode_errors']=decode_errors
++        except (OSError,ValueError,KeyError,TypeError) as exc:context=dict(status='unknown',issues=[dict(code='context_binding_or_source_missing',reason=str(exc))])
++    measurement_ok=not issues
++    all_ok=measurement_ok and context.get('status')=='pass'
++    layer=dict(source={k:v for k,v in sources.items() if k.startswith(('source_','filter_','errors_'))},publication={k:v for k,v in sources.items() if k.startswith('publication_')},observer={k:v for k,v in w.items() if k.startswith('observer_')},writer=w,context=control.get('context_counts'))
++    return dict(schema='research_measurement_postflight_v1',source_kind=control.get('source_kind','unknown'),finite_measurement_integrity='pass' if measurement_ok else 'fail',issues=issues,context_window=context,
++        full_window_recording_accepted=all_ok,physical_or_innovation_validated=False,metrics=summarize(events,layer,control.get('source_kind','unknown')),
++        thresholds_missing_do_not_retroactively_cancel_measurement=True,control_sha256=sha((root/'control/CONTROL_RESULT.json').read_bytes()) if control else None,
++        payload_manifest_sha256=payload.get('manifest_sha256'))
++
++def write_postflight(root,report_dir,context_contract=None,context_bindings=None):
++    """Exclusive new report directory; never edit raw evidence or prior results."""
++    result=inspect_recording(root,context_contract,context_bindings)
++    p=path_without_alias(report_dir);p.mkdir()
++    (p/'POSTFLIGHT.json').write_bytes(canonical(result))
++    if result['full_window_recording_accepted']:
++        (p/'RECORDING_INTEGRITY_SEAL.json').write_bytes(canonical(dict(postflight_sha256=sha((p/'POSTFLIGHT.json').read_bytes()),source_kind=result['source_kind'],physical_or_innovation_validated=False)))
++    return result
+--- /dev/null
++++ /home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/src/research_host.py
+@@ -0,0 +1,104 @@
++"""Independent host for an already-existing, exclusively leased research owner.
++
++The production CameraNode is never imported. Live data and offline fixtures use
++the same bridge and writer; their provenance and authorization remain distinct.
++"""
++from pathlib import Path
++import copy,json,threading,time
++from bridge_contract import Permit,authorize_live,canonical,sha,ROOT
++from owner_binding import OwnerBinding
++from measurement_bridge import MeasurementBridge
++
++class ResearchHost:
++    def __init__(self,binding,permit,initial_gate,publishers,*,writer_fault=None):
++        if not isinstance(permit,Permit):raise TypeError('checked live approval or explicit offline capability required')
++        if binding.origin!=permit.origin:raise ValueError('binding provenance differs from permit')
++        if not all(callable(v) for v in publishers.values()):raise ValueError('publication callbacks must be explicit')
++        # Hooks and exclusive owner lease are installed transactionally before
++        # SDK calls. No writer failure may silently leave a second owner active.
++        self.binding=binding;self.permit=permit;self.publishers=dict(publishers);self.driver=None;self.driver_errors=[]
++        self.bridge=MeasurementBridge(binding,permit,initial_gate=initial_gate,publication_components=list(publishers),writer_fault=writer_fault)
++        try:binding.install(self.bridge)
++        except BaseException:
++            with self.bridge.lock:self.bridge._fault('owner_binding_failed');self.bridge._finish('FAILED')
++            raise
++    def observe_context(self,kind,message,**fields):
++        return self.binding.safe('context',kind,message,**fields)
++    def call_publisher(self,rid,component,callback,*args,**kwargs):
++        safe=self.binding.safe;safe('publication_component',rid,component,'begin')
++        try:
++            result=callback(*args,**kwargs)
++        except BaseException as exc:
++            safe('publication_component',rid,component,'error',type(exc).__name__+': '+str(exc));raise
++        else:safe('publication_component',rid,component,'complete');return result
++    def publish_returned(self,rid,returned):
++        if rid is None:return
++        safe=self.binding.safe;safe('publication','publish_begin',read_id=rid)
++        try:
++            for name,callback in self.publishers.items():self.call_publisher(rid,name,callback,returned,self.bridge.pairs.get(rid))
++        except BaseException:
++            safe('publication','publish_failed',read_id=rid);raise
++        else:safe('publication','publish_complete',read_id=rid)
++    def read_once(self):
++        """One original SDK owner read, exact returned object/exception preserved.
++        Publication is a separate call and cannot overwrite a read outcome.
++        """
++        before=self.bridge.journal.sequence
++        value=self.binding.read()
++        rid=(self.bridge.journal.instance+':'+str(before)) if self.bridge.journal.sequence>before else None
++        return rid,value
++    def start_driver(self):
++        """Optional single owner thread, after actual binding/authorization only.
++        It never constructs/restarts/stops a device or retries a source error.
++        """
++        if self.driver is not None:raise ValueError('only one owner driver per host')
++        def drive():
++            try:
++                self.binding.safe('boundary_readback','start')
++                while not self.bridge.finished.is_set() and self.bridge.cutoff is None:
++                    rid,value=self.read_once()
++                    if rid is not None and self.bridge.results.get(rid,{}).get('outcome')=='complete':self.publish_returned(rid,value)
++            except BaseException as exc:
++                self.driver_errors.append(dict(type=type(exc).__name__,error=str(exc)))
++                self.binding.safe('observation_failed','independent_owner_driver',repr(exc))
++            finally:
++                # Never reset owner or send any stop/brake command. The watchdog
++                # and postflight deal with partial traces and late callbacks.
++                if not self.bridge.finished.is_set():self.binding.safe('boundary_readback','end')
++                self.binding.safe('owner_interval_done')
++                if self.bridge.finished.is_set():self.binding.detach()
++        self.driver=threading.Thread(target=drive,name='single-existing-sdk-owner',daemon=True);self.driver.start()
++    def wait(self,timeout=None):return self.bridge.wait(timeout)
++    def finish_owner_interval(self,readback=True):
++        if readback:self.binding.safe('boundary_readback','end')
++        self.binding.safe('owner_interval_done')
++    def save_control_result(self):
++        """Separate from watchdog/drain; no successful seal is written here."""
++        result=self.bridge.wait(0)
++        if result is None:raise ValueError('measurement has not reached a terminal state')
++        result['driver_errors']=copy.deepcopy(self.driver_errors)
++        result['driver_stopped']=self.driver is None or not self.driver.is_alive()
++        result['actual_writer_status_at_receipt']=self.bridge.writer.snapshot()
++        root=Path(self.permit.output)
++        with (root/'control/CONTROL_RESULT.json').open('xb') as f:f.write(canonical(result))
++        return result
++
++def bind_live(owner,configuration,config,approval,*,process_instance,initial_gate,publishers):
++    """Usable real-data branch: consumes an actual owner and external approval.
++
++    No future TF window, measured latency budget, or UNKNOWN research threshold
++    is used to reject the first authorized finite measurement.
++    """
++    permit=authorize_live(config,approval)
++    binding=OwnerBinding(owner,configuration,'independent_research_owner',process_instance,'live_observer')
++    expected=config.get('owner_code',{})
++    if not expected:raise ValueError('actual independent owner code pins required')
++    for row in binding.identity['loaded_sources']:
++        p=Path(row['path'])
++        if ROOT.parents[1] not in p.parents:raise ValueError('formal/outside owner source cannot be used by research host')
++        pinned=expected.get(row['method'],{})
++        if any(pinned.get(k)!=row[k] for k in ('disk_sha256','loaded_code_sha256')):raise ValueError('actual loaded owner method differs: '+row['method'])
++    profile=binding.identity['runtime_profile'];mode=profile.get('mode_depth_preset',{})
++    if (mode.get('mode'),mode.get('preset'))!=('unknown','high_accuracy'):raise ValueError('actual mode/preset differs; no switch performed')
++    if not configuration.get('geometry_activation_stamp_ns'):raise ValueError('actual geometry activation identity required')
++    return ResearchHost(binding,permit,initial_gate,publishers)
+--- /dev/null
++++ /home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/src/reuse_mapping.json
+@@ -0,0 +1,88 @@
++{
++  "entries": [
++    {
++      "original": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/src/frames.py",
++      "copy": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/src/frames.py",
++      "sha256": "b197d97dff5995bd4d9f90579309c431369cc2b8941d10049e52902197a931dc",
++      "role": "reuse_pure_code"
++    },
++    {
++      "original": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/src/evidence.py",
++      "copy": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/src/evidence.py",
++      "sha256": "c97353178cf924263c9830d4facc07c831378830dd94c2e8362785bd06ecb9fa",
++      "role": "reuse_pure_code"
++    },
++    {
++      "original": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/src/fixtures.py",
++      "copy": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/src/fixtures.py",
++      "sha256": "ecb59a8c789a1330f2cca0a1c2115ee47b57e8473f26769554bdb719148b1b86",
++      "role": "reuse_pure_code"
++    },
++    {
++      "original": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/src/passive_phases.py",
++      "copy": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/src/passive_phases.py",
++      "sha256": "2ab1daeec3a7d1700c879db206a5f34a88f3543dbda40c46decb1ef58a4f86a1",
++      "role": "reuse_pure_code"
++    },
++    {
++      "original": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/src/frozen_helpers.py",
++      "copy": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/src/frozen_helpers.py",
++      "sha256": "33dcbdc7bd11eb30b277f4ff18b43c23a8997156a785b6769702bb195dcef107",
++      "role": "reuse_pure_code"
++    },
++    {
++      "original": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/src/context_checks.py",
++      "copy": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/src/context_checks.py",
++      "sha256": "5fe6668dcaa29e6064370aa8d23e0ddef9b3245c9fc421a341d7c1a68e36e996",
++      "role": "reuse_pure_code"
++    },
++    {
++      "original": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/src/context_adapter.py",
++      "copy": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/src/context_adapter.py",
++      "sha256": "d2c3cb98272340072a8b7da824c1a091a26c0ab4de0e5a6aa912ba868e51cec3",
++      "role": "reuse_pure_code"
++    },
++    {
++      "original": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/src/wire_content.py",
++      "copy": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/src/wire_content.py",
++      "sha256": "02337e0d20705911d9a31d225a63864d5ec97e58f9cefbc45fb1b8c3d81b4280",
++      "role": "reuse_pure_code"
++    },
++    {
++      "original": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/src/recorded_window.py",
++      "copy": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/src/recorded_window.py",
++      "sha256": "11e9b3838b06ad7a865f53a61f2fbb5b91783e0c2f2b2164ae2993c1c8da37be",
++      "role": "reuse_pure_code"
++    },
++    {
++      "original": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/src/measurements.py",
++      "copy": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/src/measurements.py",
++      "sha256": "f282be1b10cf5cb51355752f529b24e0401313f37c6f5bff05ee46625cd16a16",
++      "role": "reuse_pure_code"
++    },
++    {
++      "original": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/src/vendor/legacy_capture.py",
++      "copy": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/src/vendor/legacy_capture.py",
++      "sha256": "88aa0f5b5ea1ca753362bd4f7f11ffff566bccc7c26c5a98902c7ef9508bd8a0",
++      "role": "reuse_frozen_helper"
++    },
++    {
++      "original": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/src/vendor/geometry_helpers.py",
++      "copy": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/src/vendor/geometry_helpers.py",
++      "sha256": "c6e11c4a4abf5ae99d954f9d99c0479b18d5f799444f5593e8c16a2e471cf15e",
++      "role": "reuse_frozen_helper"
++    },
++    {
++      "original": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/src/vendor/upstream_depth.py",
++      "copy": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/src/vendor/upstream_depth.py",
++      "sha256": "ee917a1896caf36afa80fcbe94f0a7c1a59f02028405c8e297ba50c520ebdf71",
++      "role": "reuse_frozen_helper"
++    },
++    {
++      "original": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/sources/callpoints/upstream_capture.py",
++      "copy": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/src/owner_descriptor.py",
++      "sha256": "201e94fdf218d969bc1c93fe81382892440c1b17ce7d70ee368138ad0351d1c4",
++      "role": "pure_descriptor_no_device_construction"
++    }
++  ]
++}
+--- /dev/null
++++ /home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/src/wire_packet.py
+@@ -0,0 +1,37 @@
++"""Bounded detached queue packets; no SDK handles reach the writer process."""
++import base64,json,struct
++import numpy as np
++from bridge_contract import canonical,sha
++def freeze(event,arrays=None,blobs=None,*,maximum):
++    arrays=arrays or {};blobs=blobs or {};total=0;packed={}
++    for name,a in arrays.items():
++        if not name.isidentifier():raise ValueError('flat attachment identity required')
++        a=np.asarray(a)
++        if a.dtype.hasobject or a.ndim not in (2,3):raise ValueError('only numerical image arrays')
++        total+=a.nbytes
++        if total>maximum:raise ValueError('event image bound exceeded')
++        raw=a.tobytes(order='C')
++        packed[name]=dict(dtype=a.dtype.str,shape=list(a.shape),data_sha256=sha(raw),base64=base64.b64encode(raw).decode())
++    documents={}
++    for name,raw in blobs.items():
++        if not name or '/' in name or '\\' in name or name in ('.','..'):raise ValueError('flat blob name required')
++        if not isinstance(raw,bytes):raise ValueError('blob must be original bytes')
++        total+=len(raw)
++        if total>maximum:raise ValueError('event byte bound exceeded')
++        documents[name]=dict(sha256=sha(raw),base64=base64.b64encode(raw).decode())
++    packet=canonical(dict(event=event,arrays=packed,blobs=documents))
++    if len(packet)>maximum:raise ValueError('serialized event exceeds queue bound')
++    return packet
++def thaw(packet):
++    x=json.loads(packet);arrays={};blobs={}
++    for name,v in x['arrays'].items():
++        raw=base64.b64decode(v['base64'],validate=True)
++        if sha(raw)!=v['data_sha256']:raise ValueError('array wire SHA mismatch')
++        dtype=np.dtype(v['dtype'])
++        if dtype.hasobject:raise ValueError('object dtype refused')
++        arrays[name]=np.frombuffer(raw,dtype=dtype).reshape(v['shape'])
++    for name,v in x['blobs'].items():
++        raw=base64.b64decode(v['base64'],validate=True)
++        if sha(raw)!=v['sha256']:raise ValueError('blob wire SHA mismatch')
++        blobs[name]=raw
++    return x['event'],arrays,blobs
+--- /dev/null
++++ /home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/src/writer_process.py
+@@ -0,0 +1,89 @@
++"""Dedicated payload writer; no ownership of camera or motion capabilities.
++It writes CLOSED evidence only. A successful measurement seal is a separate,
++postflight decision requiring a non-timeout coordinator receipt.
++"""
++import sys
++sys.excepthook=sys.__excepthook__;sys.dont_write_bytecode=True
++from pathlib import Path
++ROOT=Path(__file__).resolve().parents[1]
++sys.path[:0]=[str(ROOT/'tools'),str(ROOT/'src')]
++import argparse,os,json,struct,time,hashlib
++def main():
++    ap=argparse.ArgumentParser();ap.add_argument('--output',required=True);ap.add_argument('--max-event',type=int,required=True);ap.add_argument('--origin',choices=['live_observer','synthetic_fixture'],required=True);ap.add_argument('--synthetic-fault',choices=['stall_before_read','stall_after_event','fail_write','late_close'])
++    args=ap.parse_args();out=Path(args.output).absolute()
++    if any(p.is_symlink() for p in (out,)+tuple(out.parents)) or not out.is_dir():raise ValueError('writer output not explicit precreated directory')
++    if args.synthetic_fault and args.origin!='synthetic_fixture':raise ValueError('real data cannot use fixture fault seam')
++    import offline_guard
++    offline_guard.install(out)
++    import numpy as np
++    from wire_packet import thaw
++    from frames import prepare
++    from bridge_contract import canonical,sha
++    def ack(x):sys.stdout.buffer.write(canonical(x)+b'\n');sys.stdout.buffer.flush()
++    def save(p,raw):
++        with p.open('xb') as f:f.write(raw);f.flush()
++    def read_n(n):
++        chunks=[];size=0
++        while size<n:
++            x=sys.stdin.buffer.read(n-size)
++            if not x:raise EOFError('truncated input packet')
++            chunks.append(x);size+=len(x)
++        return b''.join(chunks)
++    def stall():
++        while True:time.sleep(.05) # Explicit fault fixture; parent must time out/kill.
++    if args.synthetic_fault=='stall_before_read':stall()
++    errors=0;written=0;frames=0;seq=0;started=time.monotonic();cpu=time.process_time()
++    with (out/'events.jsonl').open('x') as tape:
++        while True:
++            header=sys.stdin.buffer.read(12)
++            if not header:break
++            if len(header)!=12:header+=read_n(12-len(header))
++            actual,n=struct.unpack('<QI',header)
++            if actual!=seq or not 0<n<=args.max_event:raise ValueError('sequence or event bound differs')
++            packet=read_n(n);ok=True;error=None
++            try:
++                event,arrays,blobs=thaw(packet)
++                if event.get('source_kind')!=args.origin:raise ValueError('event provenance mismatch')
++                if args.synthetic_fault=='fail_write':raise OSError('SYNTHETIC injected storage failure')
++                folder=out/('%06d'%seq);folder.mkdir()
++                attachments={}
++                if event.get('event')=='source_complete_pair':
++                    envelope=dict(event['envelope'],arrays=arrays)
++                    if envelope['source_kind']!=args.origin:raise ValueError('pair provenance mismatch')
++                    checked=prepare(envelope)
++                    save(folder/'frame_record.json',canonical(checked['record']))
++                    save(folder/'upstream_metadata.json',canonical(checked['upstream_metadata']))
++                    arrays=dict(checked['arrays'],**checked['masks'])
++                    blobs=dict(blobs,**checked['source_documents']);frames+=1
++                for name,a in arrays.items():
++                    p=folder/(name+'.npy')
++                    with p.open('xb') as f:np.save(f,a,allow_pickle=False)
++                    attachments[name]=dict(file=str(p.relative_to(out)),data_sha256=sha(a.tobytes()),dtype=a.dtype.str,shape=list(a.shape))
++                for name,raw in blobs.items():
++                    p=folder/name;save(p,raw);attachments[name]=dict(file=str(p.relative_to(out)),sha256=sha(raw))
++                event=dict(event,writer_seq=seq,attachments=attachments,writer_arrival_monotonic=time.monotonic())
++                tape.write(json.dumps(event,allow_nan=False)+'\n');tape.flush();written+=1
++            except BaseException as exc:
++                ok=False;error=type(exc).__name__+': '+str(exc);errors+=1
++                tape.write(json.dumps(dict(event='writer_error',source_kind=args.origin,writer_seq=seq,error=error))+'\n');tape.flush()
++            ack(dict(kind='event',seq=seq,ok=ok,error=error));seq+=1
++            if args.synthetic_fault=='stall_after_event':stall()
++    if args.synthetic_fault=='late_close':stall()
++    files={}
++    for p in sorted(out.rglob('*')):
++        if p.is_file():
++            raw=p.read_bytes();files[str(p.relative_to(out))]=dict(bytes=len(raw),sha256=sha(raw))
++    manifest=canonical(dict(schema='bounded_payload_manifest_v1',source_kind=args.origin,files=files))
++    save(out/'manifest.json',manifest)
++    # Read back every payload file; any verification exception prevents closure.
++    for name,row in files.items():
++        raw=(out/name).read_bytes()
++        if len(raw)!=row['bytes'] or sha(raw)!=row['sha256']:raise ValueError('payload readback differs')
++    receipt=dict(schema='bounded_payload_closed_v1',manifest_sha256=sha(manifest),events_written=written,event_errors=errors,frames_written=frames,source_kind=args.origin,wall_sec=time.monotonic()-started,process_cpu_sec=time.process_time()-cpu,success_seal=False)
++    save(out/'PAYLOAD_CLOSED.json',canonical(receipt));ack(dict(kind='closed',**receipt))
++    return 0 if errors==0 else 1
++if __name__=='__main__':
++    try:sys.exit(main())
++    except BaseException as exc:
++        if isinstance(exc,SystemExit):raise
++        print(type(exc).__name__+': '+str(exc),file=sys.stderr);sys.exit(78)
+--- /dev/null
++++ /home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/tests/bridge_common.py
+@@ -0,0 +1,80 @@
++"""Explicit synthetic owner, packets and timing; never a physical SDK owner."""
++import copy,json,os,threading,time
++from contextlib import contextmanager
++from pathlib import Path
++from types import SimpleNamespace
++from fixtures import fixture
++from owner_binding import OwnerBinding
++from bridge_contract import Limits,offline_test_permit
++from research_host import ResearchHost
++class FixtureError(RuntimeError):pass
++class Frame:
++    def __init__(self,a):self.a=a
++    def get_data(self):return self.a
++class Frames:
++    def __init__(self,e):self.e=e
++    def get_color_frame(self):return Frame(self.e['arrays']['color_native'])
++    def get_depth_frame(self):return Frame(self.e['arrays']['depth_native'])
++class Advanced:
++    def __init__(self):self.reads=0;self.block=None
++    def serialize_json(self):
++        self.reads+=1
++        if self.block:self.block.wait()
++        return '{"parameters":{"fixture":"SYNTHETIC"}}'
++class FixtureOwner:
++    _synthetic_fixture=True
++    def __init__(self,fail=None,release=None):
++        self.env=fixture();self.pipeline=object();self.rs=object();self.simulate=False;self.capture_upstream_enabled=True
++        self._passive_observer=None;self._stationary_history_epoch=3;self.last_read_diagnostics=None;self.last_upstream_pair=None
++        self.runtime_profile=copy.deepcopy(self.env['upstream_metadata']['profile']);self.mode_depth_preset=SimpleNamespace(mode='unknown',advanced=Advanced(),baseline='{"parameters":{"fixture":"SYNTHETIC_baseline"}}')
++        self.read_calls=0;self.provider_calls=0;self.fail=fail;self.error=FixtureError('SYNTHETIC original owner error');self.release=release;self.entered=threading.Event();self.returned=None;self.gate=True
++    @contextmanager
++    def _read_stage(self,diagnostic,name):
++        try:yield
++        except BaseException:diagnostic['failed_stage']=name;raise
++    def _raw_frame_diagnostics(self,frames):return copy.deepcopy(self.env['upstream_metadata']['device_frames'])
++    def _reset_stationary_history(self,reason='history_reset'):self._stationary_history_epoch+=1
++    def _stationary_history_owner(self):return ('SYNTHETIC_history',self._stationary_history_epoch)
++    def _provider(self):self.provider_calls+=1;return self.gate
++    def read(self):
++        self.read_calls+=1;self.env=fixture(self.read_calls-1);self.runtime_profile=copy.deepcopy(self.env['upstream_metadata']['profile']);d={'result':'error'};self.last_read_diagnostics=d
++        try:
++            with self._read_stage(d,'wait_for_frames'):
++                self.entered.set()
++                if self.release:self.release.wait()
++                if self.fail=='wait':raise self.error
++            frames=Frames(self.env)
++            with self._read_stage(d,'raw_frame_diagnostics'):d['raw_frames']=self._raw_frame_diagnostics(frames)
++            with self._read_stage(d,'depth_filter_0_spatial'):
++                if self.fail=='filter':raise self.error
++            with self._read_stage(d,'stationary_evidence'):active=self._provider()
++            callback=getattr(self,'_passive_encoder_evidence',None)
++            if callback:callback(active)
++            self.last_upstream_pair=dict(arrays={k:v for k,v in self.env['arrays'].items() if k not in ('rgb','depth_processed')},metadata=copy.deepcopy(self.env['upstream_metadata']))
++            self.returned=(self.env['arrays']['rgb'],self.env['arrays']['depth_processed']);d['result']='complete'
++            if self.fail=='after_complete':raise self.error
++            return self.returned
++        finally:
++            if self.fail=='cleanup':self._reset_stationary_history('SYNTHETIC cleanup');raise self.error
++def make_host(base,*,owner=None,n=2,admission=2.,inflight=.4,drain=5.,queue_items=128,queue_bytes=64*1024*1024,event_bytes=24*1024*1024,writer_fault=None):
++    base=Path(base);base.mkdir(parents=True,exist_ok=True);owner=owner or FixtureOwner()
++    cfg={'geometry_activation_stamp_ns':'SYNTHETIC_activation','async_publication_enabled':True}
++    binding=OwnerBinding(owner,cfg,'independent_research_owner','SYNTHETIC_process','synthetic_fixture')
++    limits=Limits(n,admission,inflight,drain,queue_items,queue_bytes,event_bytes)
++    permit=offline_test_permit(binding.identity['camera_owner_id'],cfg,base/'session',limits)
++    pubs={k:(lambda value,meta:None) for k in ('rgb','depth_processed','aux')}
++    gate=dict(value=True,owner_token=permit.owner_token,observed_monotonic=time.monotonic(),source='existing_gate_single_evaluation')
++    host=ResearchHost(binding,permit,gate,pubs,writer_fault=writer_fault)
++    return host
++def settle(host,timeout=8.):
++    result=host.wait(timeout)
++    if result is None:
++        host.bridge.stop_recording('SYNTHETIC test cleanup');result=host.wait(2)
++    if result is None:raise AssertionError('watchdog did not terminate')
++    host.bridge.writer.thread.join(1.)
++    host.bridge.writer.process.wait(timeout=1.)
++    p=Path(host.permit.output)/'control/CONTROL_RESULT.json'
++    if not p.exists():host.save_control_result()
++    return result
++def run_success(base,n=2):
++    h=make_host(base,n=n);h.start_driver();r=settle(h);return h,r
+--- /dev/null
++++ /home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/tests/test_authorization_and_binding.py
+@@ -0,0 +1,34 @@
++import copy,json,os,time,unittest
++from pathlib import Path
++from bridge_common import FixtureOwner,make_host,settle
++from bridge_contract import Limits,check_plan,authorize_live,ROOT,offline_test_permit
++from owner_binding import OwnerBinding
++class Authorization(unittest.TestCase):
++    def base(self):return Path(os.environ['TEST_OUTPUT'])/self._testMethodName
++    def test_real_defaults_off_but_not_permanent_false(self):
++        c=json.loads((ROOT/'config/live.defaults.json').read_text());r=check_plan(c)
++        self.assertFalse(r['real_enabled']);self.assertTrue(r['measurement_can_start_after_authorization_and_binding']);self.assertTrue(r['structurally_valid'])
++    def test_switch_alone_not_authorization(self):
++        with self.assertRaises(PermissionError):authorize_live({'enabled':True},{})
++    def test_no_confirmation_in_defaults(self):
++        c=json.loads((ROOT/'config/live.defaults.json').read_text());self.assertEqual(c['proposal']['status'],'pending');self.assertEqual(c['thirty_plus_150_status'],'pending')
++    def test_unknown_research_budgets_do_not_block_measurement(self):
++        h=make_host(self.base(),n=1);h.start_driver();r=settle(h);self.assertEqual(r['state'],'MEASUREMENT_CLOSED',r)
++    def test_formal_owner_scope_rejected(self):
++        with self.assertRaises(ValueError):OwnerBinding(FixtureOwner(),{},'production','x','synthetic_fixture')
++    def test_synthetic_owner_cannot_be_real(self):
++        with self.assertRaises(ValueError):OwnerBinding(FixtureOwner(),{},'independent_research_owner','x','live_observer')
++    def test_bridge_will_not_enable_upstream(self):
++        o=FixtureOwner();o.capture_upstream_enabled=False
++        with self.assertRaises(ValueError):OwnerBinding(o,{},'independent_research_owner','x','synthetic_fixture')
++        self.assertFalse(o.capture_upstream_enabled)
++    def test_wrong_code_sha_rejected(self):
++        from dataclasses import replace
++        o=FixtureOwner();b=self.base();b.mkdir();bind=OwnerBinding(o,{},'independent_research_owner','x','synthetic_fixture');p=offline_test_permit(bind.identity['camera_owner_id'],{},b/'output',Limits(1,1,.2,1))
++        with self.assertRaises(ValueError):replace(p,source_sha256='0'*64).verify()
++    def test_finite_resource_limits_required(self):
++        for lim in [Limits(0,1,1,1),Limits(1,1,None,1),Limits(1,1,1,float('inf'))]:
++            with self.assertRaises(ValueError):lim.check()
++    def test_device_start_and_queries_never_called(self):
++        o=FixtureOwner();o.start=lambda: (_ for _ in ()).throw(AssertionError('start forbidden'));o.stop=o.start;o.get_option=o.start
++        h=make_host(self.base(),owner=o,n=1);h.start_driver();r=settle(h);self.assertEqual(r['state'],'MEASUREMENT_CLOSED')
+--- /dev/null
++++ /home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/tests/test_context_ingress.py
+@@ -0,0 +1,27 @@
++import copy,json,os,unittest
++from pathlib import Path
++from bridge_common import make_host,settle
++from fixtures_context import context_fixture
++from context_from_tape import derive
++class ContextIngress(unittest.TestCase):
++    def base(self):return Path(os.environ['TEST_OUTPUT'])/self._testMethodName
++    def message(self,row):return dict(raw=bytes.fromhex(row['raw_hex']),definition=row['message_definition'],message_type=row['message_type'],md5=row['md5'],publisher=row['publisher'],values=dict(names=row.get('names'),positions=row.get('positions')),connection_header={'latching':'1'})
++    def test_raw_context_bytes_and_definitions_saved(self):
++        c,e=context_fixture();h=make_host(self.base(),n=1)
++        for kind,rows in [('sdk_command',e['sdk_command'][:1]),('accepted_feedback',e['accepted_feedback'][:1]),('tf',e['transforms'][:1]),('tf_static',e['transforms'][-1:])]:
++            for row in rows:h.observe_context(kind,self.message(row))
++        h.start_driver();r=settle(h)
++        for k in ('sdk_command','accepted_feedback','tf','tf_static'):
++            self.assertEqual(r['context_counts'][k],1);self.assertTrue(list((Path(h.permit.output)/'payload').rglob(k+'.rosmsg')))
++    def test_research_clock_budget_unknown_does_not_gate_recording(self):
++        h=make_host(self.base(),n=1);h.start_driver();r=settle(h);self.assertEqual(r['state'],'MEASUREMENT_CLOSED');self.assertEqual(r['context_window_status'],'requires_postflight')
++    def test_changed_continuous_command_is_recorded_and_faulted(self):
++        c,e=context_fixture();h=make_host(self.base(),n=1);row=e['sdk_command'][0];h.observe_context('sdk_command',self.message(row));row=copy.deepcopy(row);row['positions'][0]=.1;h.observe_context('sdk_command',self.message(row));h.finish_owner_interval(readback=False);r=settle(h);self.assertIn('continuous_command_changed',r['failures'])
++    def test_bad_callback_isolated_from_owner(self):
++        h=make_host(self.base(),n=1);h.observe_context('tf',{'raw':b'x'});rid,value=h.read_once();self.assertIs(value,h.binding.owner.returned);h.finish_owner_interval(readback=False);self.assertEqual(settle(h)['state'],'FAILED')
++    def test_boundary_readback_not_per_frame(self):
++        h=make_host(self.base(),n=2);h.start_driver();settle(h);self.assertEqual(h.binding.owner.mode_depth_preset.advanced.reads,2)
++        tape=[json.loads(s) for s in (Path(h.permit.output)/'payload/events.jsonl').read_text().splitlines()]
++        self.assertEqual([x['boundary'] for x in tape if x['event']=='advanced_readback'],['start','end'])
++    def test_no_new_gate_or_parameter_query_in_context_callback(self):
++        c,e=context_fixture();h=make_host(self.base(),n=1);h.observe_context('tf',self.message(e['transforms'][0]));self.assertEqual(h.binding.owner.provider_calls,0);self.assertEqual(h.binding.owner.mode_depth_preset.advanced.reads,0);h.start_driver();settle(h)
+--- /dev/null
++++ /home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/tests/test_postflight_and_isolation.py
+@@ -0,0 +1,51 @@
++import copy,json,os,socket,subprocess,sys,time,unittest
++from pathlib import Path
++from bridge_common import make_host,settle
++from postflight import inspect_recording,write_postflight
++from bridge_contract import ROOT
++from fixtures_context import context_fixture,sync_wire
++class Postflight(unittest.TestCase):
++    def base(self):return Path(os.environ['TEST_OUTPUT'])/self._testMethodName
++    def test_finite_recording_can_pass_with_research_context_unknown(self):
++        h=make_host(self.base(),n=1);h.start_driver();settle(h);r=write_postflight(h.permit.output,self.base()/'postflight')
++        self.assertEqual(r['finite_measurement_integrity'],'pass',r['issues']);self.assertEqual(r['context_window']['status'],'unknown');self.assertFalse(r['full_window_recording_accepted']);self.assertFalse((self.base()/'postflight/RECORDING_INTEGRITY_SEAL.json').exists())
++    def test_full_window_can_pass_from_real_writer_tape_of_synthetic_bytes(self):
++        # Exercise the same postflight success path on clearly labeled synthetic
++        # observations. No replacement normalized table and no live approval.
++        c,e=context_fixture();c['monotonic_clock']='host_monotonic';h=make_host(self.base(),n=1)
++        now=time.monotonic();bindings=dict(control_owner_id='SIM_control',streams={},clock_maps=[dict(domain='SIM_ROS',target='host_monotonic',epoch=h.permit.clock_epoch,scale=1.,offset=0.,uncertainty_sec=0.,valid_source_interval=[now-1,now+2],source='SYNTHETIC test identity map',synthetic=True)],command_correlations={})
++        def emit(kind,template,t):
++            row=copy.deepcopy(template);row['stamp']=t;sync_wire(row,kind)
++            msg=dict(raw=bytes.fromhex(row['raw_hex']),definition=row['message_definition'],message_type=row['message_type'],md5=row['md5'],publisher=row['publisher'],connection_header={'latching':'1'},values=dict(names=row.get('names'),positions=row.get('positions')))
++            h.observe_context(kind,msg,received_monotonic=t+.000001)
++            if kind in ('sdk_command','accepted_feedback'):bindings['command_correlations'][str(h.bridge.context_sequence)]=dict(command_id='SIM_hold',accepted=True,acceptance_source='SYNTHETIC exact callback correlation')
++        for kind in ('tf','tf_static','sdk_command','accepted_feedback'):
++            bindings['streams'][kind]=dict(clock_domain='SIM_ROS',joint_units=c['joint_contracts'].get(kind,{}).get('units'),translation_unit='m',tf_versions={x['id']:'SIM_v1' for x in c['tf_edges']},static_validity={x['id']:dict(interval=[now-1,now+2],source='SYNTHETIC static calibration fixture',latched=True,observed_before_window=True) for x in c['tf_edges'] if x['kind']=='static'})
++        for row in e['transforms'][5:]:emit('tf_static',row,now-.04)
++        emit('tf',e['transforms'][0],now-.02)
++        for kind in ('sdk_command','accepted_feedback'):emit(kind,e[kind][0],now-.02)
++        rid,value=h.read_once();after=time.monotonic()+.00001
++        emit('tf',e['transforms'][0],after)
++        for kind in ('sdk_command','accepted_feedback'):emit(kind,e[kind][0],after)
++        h.publish_returned(rid,value);h.finish_owner_interval(readback=False);settle(h)
++        r=write_postflight(h.permit.output,self.base()/'postflight',c,bindings)
++        self.assertTrue(r['full_window_recording_accepted'],r)
++        self.assertEqual(r['source_kind'],'synthetic_fixture');self.assertFalse(r['physical_or_innovation_validated']);self.assertTrue((self.base()/'postflight/RECORDING_INTEGRITY_SEAL.json').exists())
++    def test_fault_never_creates_success_seal(self):
++        h=make_host(self.base(),n=1,writer_fault='fail_write');h.start_driver();settle(h);r=write_postflight(h.permit.output,self.base()/'postflight');self.assertEqual(r['finite_measurement_integrity'],'fail');self.assertFalse(list((self.base()/'postflight').glob('*SEAL*')))
++    def test_tampered_payload_sha_rejected(self):
++        h=make_host(self.base(),n=1);h.start_driver();settle(h);p=next((Path(h.permit.output)/'payload').rglob('depth_native.npy'));p.write_bytes(p.read_bytes()+b'corruption');self.assertEqual(inspect_recording(h.permit.output)['finite_measurement_integrity'],'fail')
++    def test_missing_control_receipt_never_success(self):
++        root=self.base();(root/'control').mkdir(parents=True);self.assertEqual(inspect_recording(root)['finite_measurement_integrity'],'fail')
++    def test_empty_timed_out_measurement_not_accepted(self):
++        h=make_host(self.base(),n=10,admission=.05);h.finish_owner_interval(readback=False);settle(h);self.assertEqual(inspect_recording(h.permit.output)['finite_measurement_integrity'],'fail')
++    def test_network_and_device_import_refused(self):
++        with self.assertRaises(PermissionError):socket.socket()
++        with self.assertRaises(PermissionError):__import__('pyrealsense2')
++    def test_unapproved_child_refused(self):
++        with self.assertRaises(PermissionError):subprocess.run(['/usr/bin/true'])
++    def test_old_seal_write_refused(self):
++        p=ROOT.parent/'fixed_view_pilot_preparation_20261027T124708Z'/'MUST_NOT_EXIST'
++        with self.assertRaises(PermissionError):p.write_text('blocked')
++        self.assertFalse(p.exists())
++    def test_bytecode_disabled_and_temp_in_new_run(self):self.assertTrue(sys.dont_write_bytecode);self.assertTrue(os.environ['TMPDIR'].startswith(str(ROOT/'runs')))
+--- /dev/null
++++ /home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/tests/test_publication.py
+@@ -0,0 +1,40 @@
++import os,unittest
++from pathlib import Path
++from types import SimpleNamespace
++from bridge_common import make_host,settle,FixtureError
++class Publication(unittest.TestCase):
++    def base(self):return Path(os.environ['TEST_OUTPUT'])/self._testMethodName
++    def finish(self,h):h.finish_owner_interval(readback=False);return settle(h)
++    def test_all_component_call_counts_are_recorded(self):
++        h=make_host(self.base(),n=1);h.start_driver();r=settle(h)
++        for k in ('rgb','depth_processed','aux'):
++            self.assertEqual(r['source']['publication_'+k+'_begin'],1);self.assertEqual(r['source']['publication_'+k+'_complete'],1)
++    def test_missing_component_vetoes_success(self):
++        h=make_host(self.base(),n=1);rid,v=h.read_once();h.binding.safe('publication','publish_begin',read_id=rid);h.binding.safe('publication','publish_complete',read_id=rid)
++        self.assertIn('publication_components_missing',self.finish(h)['failures'])
++    def test_drop_after_budget_cannot_keep_success(self):
++        h=make_host(self.base(),n=1);rid,v=h.read_once();self.assertEqual(h.bridge.cutoff_reason,'source_budget');h.binding.safe('publication','replaced_pending',read_id=rid)
++        r=self.finish(h);self.assertEqual(r['state'],'FAILED');self.assertEqual(r['source']['source_complete'],1);self.assertEqual(r['source']['publication_dropped'],1)
++    def test_publisher_exception_object_preserved(self):
++        h=make_host(self.base(),n=1);rid,v=h.read_once();error=FixtureError('SYNTHETIC original publication error')
++        def fail(*args):raise error
++        h.publishers['rgb']=fail
++        try:h.publish_returned(rid,v);self.fail('expected')
++        except FixtureError as exc:self.assertIs(exc,error)
++        self.assertEqual(self.finish(h)['state'],'FAILED')
++    def test_original_publisher_return_is_unchanged(self):
++        h=make_host(self.base(),n=1);rid,v=h.read_once();h.binding.safe('publication','publish_begin',read_id=rid);token=object();self.assertIs(h.call_publisher(rid,'rgb',lambda:token),token)
++        for name in ('depth_processed','aux'):h.call_publisher(rid,name,lambda:None)
++        h.binding.safe('publication','publish_complete',read_id=rid);self.assertEqual(self.finish(h)['state'],'MEASUREMENT_CLOSED')
++    def test_async_snapshot_identity_maps_to_source(self):
++        h=make_host(self.base(),n=1);rid,v=h.read_once()
++        h.binding.safe('publication','publish_begin',snapshot=SimpleNamespace(passive_read_id=rid))
++        for name in h.publishers:h.call_publisher(rid,name,lambda:None)
++        h.binding.safe('publication','publish_complete',snapshot=SimpleNamespace(passive_read_id=rid));self.assertEqual(self.finish(h)['publication_terminals'][rid],'publish_complete')
++    def test_duplicate_terminal_refused(self):
++        h=make_host(self.base(),n=1);rid,v=h.read_once();h.publish_returned(rid,v);h.binding.safe('publication','publish_complete',read_id=rid)
++        self.assertIn('duplicate_publication_terminal',self.finish(h)['failures'])
++    def test_terminal_without_begin_is_not_accepted(self):
++        h=make_host(self.base(),n=1);rid,v=h.read_once()
++        for name in h.publishers:h.call_publisher(rid,name,lambda:None)
++        h.binding.safe('publication','publish_complete',read_id=rid);self.assertIn('publication_terminal_without_begin',self.finish(h)['failures'])
+--- /dev/null
++++ /home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/tests/test_read_semantics.py
+@@ -0,0 +1,38 @@
++import os,unittest
++from pathlib import Path
++from bridge_common import FixtureOwner,make_host,settle,FixtureError
++class ReadSemantics(unittest.TestCase):
++    def base(self):return Path(os.environ['TEST_OUTPUT'])/self._testMethodName
++    def finish(self,h):h.finish_owner_interval(readback=False);return settle(h)
++    def test_original_return_object_is_unchanged(self):
++        h=make_host(self.base(),n=1);rid,value=h.read_once();self.assertIs(value,h.binding.owner.returned);h.publish_returned(rid,value);self.assertEqual(self.finish(h)['state'],'MEASUREMENT_CLOSED')
++    def test_original_exception_identity_survives_bridge(self):
++        o=FixtureOwner(fail='filter');h=make_host(self.base(),owner=o,n=1)
++        try:h.read_once();self.fail('must raise')
++        except FixtureError as exc:self.assertIs(exc,o.error)
++        r=self.finish(h);self.assertEqual(r['source']['errors_after_filter_entry'],1);self.assertEqual(r['state'],'FAILED')
++    def test_read_error_after_complete_is_not_success(self):
++        o=FixtureOwner(fail='after_complete');h=make_host(self.base(),owner=o,n=1)
++        with self.assertRaises(FixtureError):h.read_once()
++        r=self.finish(h);self.assertEqual(r['source']['source_errors'],1);self.assertEqual(r['source']['source_complete'],0)
++    def test_wait_error_is_distinct_from_after_filter_error(self):
++        h=make_host(self.base(),owner=FixtureOwner(fail='wait'),n=1)
++        with self.assertRaises(FixtureError):h.read_once()
++        r=self.finish(h);self.assertEqual(r['source']['filter_entered_reads'],0)
++    def test_observer_exception_cannot_replace_return(self):
++        h=make_host(self.base(),n=1);h.bridge.stage=lambda *a,**k: (_ for _ in ()).throw(RuntimeError('SYNTHETIC observer failure'))
++        rid,value=h.read_once();self.assertIs(value,h.binding.owner.returned);h.publish_returned(rid,value);self.assertEqual(self.finish(h)['state'],'FAILED')
++    def test_observer_exception_cannot_replace_original_error(self):
++        o=FixtureOwner(fail='filter');h=make_host(self.base(),owner=o,n=1);h.bridge.stage=lambda *a,**k: (_ for _ in ()).throw(SystemExit('SYNTHETIC bridge failure'))
++        try:h.read_once();self.fail('missing source error')
++        except FixtureError as exc:self.assertIs(exc,o.error)
++        self.assertEqual(self.finish(h)['state'],'FAILED')
++    def test_gate_computed_once_per_read(self):
++        h=make_host(self.base(),n=2);h.start_driver();r=settle(h);self.assertEqual(h.binding.owner.provider_calls,2);self.assertEqual(r['source']['source_started'],2)
++    def test_original_false_gate_not_overridden(self):
++        o=FixtureOwner();o.gate=False;h=make_host(self.base(),owner=o,n=1);h.start_driver();r=settle(h);self.assertIn('original_stationary_qualification_lost',r['failures']);self.assertFalse(o.gate)
++    def test_cleanup_exception_preserved(self):
++        o=FixtureOwner(fail='cleanup');h=make_host(self.base(),owner=o,n=1)
++        try:h.read_once();self.fail('cleanup must raise')
++        except FixtureError as exc:self.assertIs(exc,o.error)
++        self.assertEqual(self.finish(h)['state'],'FAILED')
+--- /dev/null
++++ /home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/tests/test_same_read_and_owner.py
+@@ -0,0 +1,30 @@
++import copy,json,os,unittest
++from pathlib import Path
++from bridge_common import FixtureOwner,make_host,settle
++from owner_binding import OwnerBinding
++class SameRead(unittest.TestCase):
++    def base(self):return Path(os.environ['TEST_OUTPUT'])/self._testMethodName
++    def finish(self,h):h.finish_owner_interval(readback=False);return settle(h)
++    def test_six_planes_separately_saved(self):
++        h=make_host(self.base(),n=1);h.start_driver();r=settle(h);self.assertEqual(r['same_read_pairs'],1)
++        for n in ('color_native','depth_native','depth_aligned_unfiltered','depth_rectified_unfiltered','rgb','depth_processed'):self.assertTrue(list((Path(h.permit.output)/'payload').rglob(n+'.npy')))
++    def test_native_identity_mismatch_refuses_pair(self):
++        h=make_host(self.base(),n=1);original=h.bridge.raw_frames
++        def altered(rid,frames,ids):
++            original(rid,frames,ids);h.bridge.native[rid]['ids']['depth']['frame_number']+=1
++        h.bridge.raw_frames=altered;rid,v=h.read_once();h.publish_returned(rid,v);r=self.finish(h);self.assertEqual(r['state'],'FAILED');self.assertEqual(r['same_read_pairs'],0)
++    def test_native_hash_mismatch_refuses_pair(self):
++        h=make_host(self.base(),n=1);original=h.bridge.raw_frames
++        def altered(rid,frames,ids):original(rid,frames,ids);h.bridge.native[rid]['hashes']['depth_native']='0'*64
++        h.bridge.raw_frames=altered;rid,v=h.read_once();h.publish_returned(rid,v);self.assertEqual(self.finish(h)['same_read_pairs'],0)
++    def test_pipeline_change_vetoes_new_admission(self):
++        h=make_host(self.base(),n=1);h.binding.owner.pipeline=object();rid,v=h.read_once();self.assertIsNone(rid);self.assertEqual(self.finish(h)['state'],'FAILED')
++    def test_binding_does_not_reset_history(self):
++        o=FixtureOwner();h=make_host(self.base(),owner=o,n=1);self.assertEqual(o._stationary_history_epoch,3);h.start_driver();settle(h);self.assertEqual(o._stationary_history_epoch,3)
++    def test_owner_hooks_restored_after_normal_end(self):
++        o=FixtureOwner();before=set(o.__dict__);h=make_host(self.base(),owner=o,n=1);h.start_driver();settle(h)
++        for key in ('_read_stage','_raw_frame_diagnostics','_reset_stationary_history','_passive_encoder_evidence'):self.assertEqual(key in o.__dict__,key in before)
++    def test_same_pipeline_cannot_have_two_bridges(self):
++        h=make_host(self.base(),n=1);b=OwnerBinding(h.binding.owner,h.binding.configuration,'independent_research_owner','second','synthetic_fixture')
++        with self.assertRaises(ValueError):b.install(h.bridge)
++        h.start_driver();settle(h)
+--- /dev/null
++++ /home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/tests/test_watchdog.py
+@@ -0,0 +1,18 @@
++import os,threading,time,unittest
++from pathlib import Path
++from bridge_common import FixtureOwner,make_host,settle
++class Watchdog(unittest.TestCase):
++    def base(self):return Path(os.environ['TEST_OUTPUT'])/self._testMethodName
++    def test_cutoff_n_preserves_last_inflight_trace(self):
++        h=make_host(self.base(),n=1);h.start_driver();r=settle(h);self.assertEqual(r['source']['source_started'],1);self.assertEqual(r['source']['source_complete'],1);self.assertEqual(r['cutoff_reason'],'source_budget');self.assertLessEqual(r['admission_cutoff'],r['terminal_monotonic'])
++    def test_admission_time_limit_even_without_reads(self):
++        h=make_host(self.base(),n=20,admission=.08,drain=.5);h.finish_owner_interval(readback=False);r=settle(h);self.assertEqual(r['source']['source_started'],0);self.assertEqual(r['cutoff_reason'],'duration_limit')
++    def test_blocked_read_does_not_block_watchdog(self):
++        release=threading.Event();o=FixtureOwner(release=release);h=make_host(self.base(),owner=o,n=1,inflight=.2,drain=.3);t=time.monotonic();h.start_driver();self.assertTrue(o.entered.wait(.5));r=settle(h);self.assertLess(time.monotonic()-t,1.2);self.assertEqual(r['state'],'FAILED');self.assertIn('inflight_timeout',r['failures']);self.assertTrue(h.binding.installed)
++        release.set();h.driver.join(1);self.assertFalse(h.binding.installed)
++    def test_unknown_publication_terminal_times_out(self):
++        h=make_host(self.base(),n=1,drain=.2);h.read_once();h.finish_owner_interval(readback=False);r=settle(h);self.assertEqual(r['state'],'FAILED');self.assertIn('drain_timeout',r['failures'])
++    def test_serialization_hang_outside_watchdog_lock(self):
++        release=threading.Event();o=FixtureOwner();o.mode_depth_preset.advanced.block=release;h=make_host(self.base(),owner=o,n=10,admission=.05,inflight=.2);h.start_driver();r=settle(h);self.assertEqual(r['state'],'FAILED');self.assertIn('inflight_timeout',r['failures']);release.set();h.driver.join(1)
++    def test_late_owner_completion_cannot_make_success(self):
++        release=threading.Event();h=make_host(self.base(),owner=FixtureOwner(release=release),n=1,inflight=.15);h.start_driver();r=settle(h);release.set();h.driver.join(1);self.assertEqual(h.wait(0)['state'],'FAILED');self.assertFalse(list(Path(h.permit.output).rglob('*SEAL*')))
+--- /dev/null
++++ /home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/tests/test_writer_bounds.py
+@@ -0,0 +1,25 @@
++import json,os,time,unittest
++from pathlib import Path
++from bridge_common import make_host,settle
++from bridge_contract import Limits
++from async_writer import AsyncWriter
++from wire_packet import freeze
++class WriterBounds(unittest.TestCase):
++    def base(self):
++        p=Path(os.environ['TEST_OUTPUT'])/self._testMethodName;p.mkdir();return p
++    def test_bounded_queue_drops_without_blocking_owner(self):
++        h=make_host(self.base(),n=5,queue_items=2,writer_fault='stall_before_read',drain=.25)
++        t=time.monotonic();rid,value=h.read_once();elapsed=time.monotonic()-t
++        self.assertIs(value,h.binding.owner.returned);self.assertLess(elapsed,1.)
++        h.finish_owner_interval(readback=False);r=settle(h);self.assertEqual(r['state'],'FAILED');self.assertGreater(r['writer']['observer_dropped'],0)
++    def test_event_byte_limit_refuses_before_queue(self):
++        with self.assertRaises(ValueError):freeze({'event':'x','data':'a'*1000},maximum=50)
++    def test_child_writer_error_no_success_seal(self):
++        h=make_host(self.base(),n=1,writer_fault='fail_write');h.start_driver();r=settle(h);self.assertEqual(r['state'],'FAILED');self.assertFalse(list(Path(h.permit.output).rglob('*SEAL*')))
++    def test_stalled_writer_killed_after_bounded_drain(self):
++        h=make_host(self.base(),n=1,writer_fault='late_close',drain=.35);t=time.monotonic();h.start_driver();r=settle(h);self.assertLess(time.monotonic()-t,2.);self.assertEqual(r['state'],'FAILED');self.assertIn('drain_timeout',r['failures'])
++    def test_source_observer_writer_counters_separate(self):
++        h=make_host(self.base(),n=1);h.start_driver();r=settle(h);w=r['writer'];self.assertEqual(r['source']['source_started'],1);self.assertGreater(w['observer_received'],1);self.assertEqual(w['writer_events_written'],w['observer_enqueued']);self.assertTrue(w['observer_conserved']);self.assertTrue(w['writer_conserved'])
++    def test_child_never_creates_success_seal(self):
++        h=make_host(self.base(),n=1);h.start_driver();settle(h)
++        p=Path(h.permit.output)/'payload/PAYLOAD_CLOSED.json';self.assertFalse(json.loads(p.read_text())['success_seal']);self.assertFalse(list(p.parent.glob('*SEAL*')))
+--- /dev/null
++++ /home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/tools/deliver.py
+@@ -0,0 +1,409 @@
++"""Build provenance, reviewable documentation, then seal this new followup only.
++
++No device, ROS, service entrypoint, subprocess, or network access. Existing
++experiment/test evidence is read only. A seal is not a real measurement receipt.
++"""
++from pathlib import Path
++import sys
++sys.dont_write_bytecode=True
++sys.excepthook=lambda t,v,b: print(t.__name__+': '+str(v),file=sys.stderr)
++F=Path(__file__).resolve().parents[1]
++sys.path[:0]=[str(F/'tools'),str(F/'src')]
++import offline_guard
++offline_guard.install(F)
++import ast,datetime,difflib,hashlib,json,os,shlex
++ROOT=F.parents[1]
++OLD=F.parent/'fixed_view_pilot_preparation_20261027T124708Z'
++def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
++def save(p,x):p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(x,ensure_ascii=False,indent=2)+'\n')
++def doc(name,text):
++    p=F/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_text(text.strip()+'\n')
++def now():return datetime.datetime.now(datetime.timezone.utc).isoformat()
++def preserve():
++    before=json.loads((F/'checks/history_before.json').read_text());differences=[]
++    current={str(p) for p in ROOT.rglob('*') if F not in p.parents and p.is_file()}
++    for path,row in before.items():
++        p=Path(path)
++        if not p.is_file():differences.append(dict(path=path,reason='missing'));continue
++        s=p.stat();actual=dict(sha256=sha(p),bytes=s.st_size,identity=[s.st_dev,s.st_ino,s.st_mtime_ns,s.st_ctime_ns])
++        if actual!=row:differences.append(dict(path=path,before=row,after=actual))
++    production=[]
++    for row in json.loads((F/'checks/production_before.json').read_text()):
++        h=sha(Path(row['path']));production.append(dict(row,after_sha256=h,unchanged=h==row['sha256']))
++    a=json.loads((F/'checks/root_agents_before.json').read_text());agents_same=sha(Path(a['path']))==a['sha256']
++    extra=sorted(current-set(before));result=dict(checked_at=now(),old_research_files=len(before),old_research_differences=differences,
++        unexpected_old_tree_additions=extra,production_file_count=len(production),production_files=production,root_agents_unchanged=agents_same,
++        scope='all pre-existing research files by bytes and dev/inode/mtime/ctime; finite 35 production reference files, not full dynamic production graph',
++        success=not differences and not extra and all(r['unchanged'] for r in production) and agents_same)
++    return result
++def active_files():
++    paths=[F/'host.py',F/'config/live.defaults.json',F/'src/reuse_mapping.json']
++    for d in ('src','tools','tests'):paths+=list((F/d).rglob('*.py'))
++    return sorted(set(paths))
++def build():
++    if (F/'SEALED.json').exists():raise RuntimeError('already sealed')
++    preservation=preserve();save(F/'checks/preservation_after.json',preservation)
++    if not preservation['success']:raise RuntimeError('old provenance differs; do not seal')
++    r=json.loads((F/'runs/bridge_final/result.json').read_text())
++    a=json.loads((F/'checks/kernel_reaudit_v2/result.json').read_text())
++    assert a['success'] and r['tests']==62 and r['unique_ids']
++    workers=[];origins={};checked={}
++    for p in sorted((F/'runs/bridge_final').glob('test_*/result.json')):
++        w=json.loads(p.read_text());assert w['success'] and not w['skipped'];assert w['source_kind']=='synthetic_fixture'
++        for name,h in w['source_sha256'].items():assert sha(F/name)==h,name;checked[name]=h
++        for name,path in w['module_origins'].items():
++            assert F in Path(path).parents,(name,path)
++            origins.setdefault(name,set()).add(path)
++        workers.append(dict(file=w['test_file'],tests=w['tests'],elapsed_sec=w['elapsed_sec'],max_rss_kib=w['max_rss_kib'],cwd=w['cwd']))
++    assert sum(w['tests'] for w in workers)==62
++    parse=[]
++    for p in active_files():
++        if p.suffix=='.py':ast.parse(p.read_text(),filename=str(p));parse.append(str(p))
++    defaults=json.loads((F/'config/live.defaults.json').read_text());assert defaults['enabled'] is False
++    assert defaults['proposal']['status']=='pending' and defaults['thirty_plus_150_status']=='pending'
++    assert not list((F/'src').rglob('__pycache__')) and not list((F/'tests').rglob('__pycache__'))
++    # Original hashes remain in this mapping even for adapted copies.
++    oldmap=json.loads((F/'sources/path_mapping.json').read_text())['entries']
++    bynew={row['copy']:row for row in oldmap}
++    bynew[str(F/'src/research_paths.py')]=dict(original=str(OLD/'src/research_paths.py'),sha256=sha(OLD/'src/research_paths.py'),role='relative_mapping_reused')
++    mappings=[];patch=[]
++    for p in active_files():
++        rel=str(p.relative_to(F));row=bynew.get(str(p));old=Path(row['original']) if row else None
++        oldh=sha(old) if old else None;newh=sha(p)
++        mappings.append(dict(new_absolute_path=str(p),new_sha256=newh,old_absolute_path=str(old) if old else None,
++            old_sha256=oldh,classification='new' if old is None else 'unchanged_reuse' if oldh==newh else 'adapted_copy'))
++        if oldh!=newh:
++            oldlines=old.read_text().splitlines(True) if old else []
++            patch+=list(difflib.unified_diff(oldlines,p.read_text().splitlines(True),fromfile=str(old) if old else '/dev/null',tofile=str(p)))
++    save(F/'sources/final_path_mapping.json',dict(previous_followup=str(OLD),new_followup=str(F),files=mappings,
++        historical_manifest_sha256=sha(OLD/'SHA256SUMS'),source_mapping_preserves_old_paths_and_hashes=True))
++    doc('diffs/SOURCE.diff',''.join(patch))
++    review=[]
++    for p in sorted((F/'sources/before_final_review').glob('*.py')):
++        target=(F/'tools'/p.name) if p.name=='syscall_audit.py' else (F/'tests'/p.name) if p.name.startswith('test_') else (F/'src'/p.name)
++        if target.exists():review+=list(difflib.unified_diff(p.read_text().splitlines(True),target.read_text().splitlines(True),fromfile=str(p),tofile=str(target)))
++    doc('diffs/FINAL_REVIEW.diff',''.join(review))
++    instruction_paths=[ROOT.parent/'AGENTS.md',ROOT/'AGENTS.md',ROOT/'TASK_SCOPE.md',ROOT/'PRODUCTION_EXCLUSION.md',F/'AGENTS.md',OLD/'AGENTS.md']
++    instructions=[]
++    for i,p in enumerate(instruction_paths):
++        q=F/'sources/instructions'/('%02d_'%i+p.name);q.parent.mkdir(parents=True,exist_ok=True);q.write_bytes(p.read_bytes())
++        instructions.append(dict(original=str(p),copy=str(q),sha256=sha(p)))
++    save(F/'sources/instructions.json',dict(files=instructions,note='latest user code-only request supersedes historical current-turn path-only limitation; no production/device authorization'))
++    reads=set();writes=set();mutations=set();executables=set();commands=[]
++    for label in ('targeted_r1','full_window_targeted','bridge_final'):
++        rr=json.loads((F/'runs'/label/'result.json').read_text())
++        for c in rr['commands']:
++            x=c['audit'];reads.update(x['read_open_paths']);writes.update(x['write_paths']);mutations.update(x['mutation_paths'])
++            executables.update(e['executable'] for e in x['actual_execs'])
++            commands.append({k:c[k] for k in ('name','argv','cwd','returncode','expected_returncode','elapsed_sec','trace','stdout','stderr')})
++    save(F/'checks/actual_io_locations.json',dict(read_open_paths=sorted(reads),write_paths=sorted(writes),mutation_paths=sorted(mutations),executables=sorted(executables),
++        module_origins={k:sorted(v) for k,v in origins.items()},scope='all traced targeted workers, CLI probes and writer children; reads include system Python/numpy existing pyc, no new bytecode writes; temporary removed paths also retained'))
++    save(F/'logs/actual_child_commands.json',dict(commands=commands))
++    doc('logs/actual_child_commands.txt','\n\n'.join('cwd='+c['cwd']+'\n'+shlex.join(c['argv'])+'\nexit='+str(c['returncode']) for c in commands))
++    from bridge_contract import source_digest
++    summary=dict(completed_at=now(),new_application_tests=62,cli_probes=5,audit_parser_cases=7,application_elapsed_sec=r['elapsed_sec'],workers=r['workers'],
++        worker_results=workers,unique_ids=r['ids'],current_tested_source_sha256=checked,source_tree_digest=source_digest(),
++        original_round_summary_success=r['success'],reason_for_original_false='three readonly syscalls interrupted by deliberate writer SIGKILL; original strict parser left pending entries',
++        corrected_kernel_audit=str(F/'checks/kernel_reaudit_v2/result.json'),offline_success=True,old_200_rerun=False,
++        model_calls=0,stage2_calls=0,grasp_evaluation_calls=0,device_connections=0,real_device_validation=False,
++        ast_parsed_files=parse,preservation=str(F/'checks/preservation_after.json'),origin='synthetic_fixture')
++    save(F/'checks/DELIVERY_RESULT.json',summary)
++    generate_docs(summary)
++    print(json.dumps(dict(build='complete',tests=62,probes=5,parser_cases=7,preserved=preservation['old_research_files'],production_reference_files=preservation['production_file_count'])))
++
++def generate_docs(summary):
++    doc('README.md',f'''# 真实 owner 量测桥：独立研究代码交付
++
++已实现可接收真实数据的 `src/research_host.py::bind_live`、实际 owner 方法桥、六平面同读记录、有界异步 writer、纳入截止／在途收尾／排空 watchdog，以及独立采后验收。真实分支要求外部一次授权和同进程已有的独立研究 owner，代码并非永久 ready=false，也不靠删除旧禁用语句接通。
++
++本轮只做代码和离线验证。没有真实 owner 实例、设备连接、ROS 订阅或真实记录；`config/live.defaults.json` 的 enabled=false。60 次／8 秒／0+60 和 30+150 均 pending，未生成 confirmed/approved_once 真实票据。
++
++当前目录：`{F}`。目录名使用实际 UTC 2026-10-28，工作站 America/Los_Angeles 仍为 2026-10-27。所有新增写入在本目录，未来另行授权的独立 RGB-D 运行输出按既有约定放 picture/rgbd_upstream_sessions 的新会话。
++
++- 真实入口与接入契约：[REAL_BRANCH.md](REAL_BRANCH.md)、[src/README.md](src/README.md)。
++- 调用点、原始来源及六平面：[CALLPOINT_MAP.md](CALLPOINT_MAP.md)、[sources/final_path_mapping.json](sources/final_path_mapping.json)。
++- 截止、收尾、失败优先及计数：[LIFECYCLE_AND_COUNTS.md](LIFECYCLE_AND_COUNTS.md)。
++- 分阶段阻断与仍待确认内容：[REMAINING.md](REMAINING.md)。
++- 运行结果和命令：[runs/README.md](runs/README.md)、[OFFLINE_RESULTS.md](OFFLINE_RESULTS.md)、[logs/COMMANDS.md](logs/COMMANDS.md)。
++- 全部新增文件绝对地址见 `ALL_NEW_FILES.txt`；源码差异见 `diffs/SOURCE.diff` 和 `diffs/FINAL_REVIEW.diff`；SHA 见 `SOURCE_SHA256SUMS`、`SHA256SUMS` 及各自 .sha256，封口见 `SEALED.json`。
++
++最终实现的 62 个新用例、5 个 CLI 探针通过，应用测试耗时 {summary['application_elapsed_sec']:.6f} 秒。原日志核验经 7 个解析器用例修正后通过；保留所有原失败汇总，不覆盖。旧封存 200 项未重跑。旧研究 3456 文件及有限审查的 35 个生产参考文件核验未改，详见 checks/preservation_after.json；这不是对所有在用进程动态加载图的证明。
++
++正式抓取不得使用本研究方法或依赖论文研究、交接指令、新实验记录、补充资料目录；继续原方法和原补充视角流程。此约定是范围限制，不是已部署的文件访问拦截器。没有改生产源码、参数、门限、运行锁或控制逻辑。模型／Stage2／抓取评价新增调用均为 0。
++
++历史迁移前软件通过、迁移后离线通过、本轮桥接离线通过各自保留来源；真实设备、几何、创新效果与实物抓取均未验证。本次封口后停止，不运行真实入口。
++''')
++    doc('src/README.md','''# 源码说明（独立研究；真实默认关闭）
++
++`research_host.bind_live` 是真实输入分支。它消费外部审批对象、真实已有 owner、真实配置、原单次 gate 快照和明确 publisher callbacks。输入符合授权/身份/原资格契约时返回可调用的 ResearchHost；不会把未来 TF 窗口和待测研究阈值作为永久前置条件。没有 SDK/ROS 构造器或启动设备的旁路。
++
++| 文件 | 作用 |
++|---|---|
++| bridge_contract.py | 默认关闭、外部一次授权、来源/配置/源码 SHA、唯一输出和有界资源契约 |
++| owner_binding.py | 原 owner 的 read、阶段、SDK 原生帧、原 gate、epoch/reset 观察；保存原返回对象/异常对象 |
++| research_host.py | 同进程实际绑定、单 owner 线程驱动或由原 owner 线程调用、分组件发布、上下文接收 |
++| measurement_bridge.py | 全源事件、同读六平面、边界高级参数、发布终态、截止/在途/排空状态机 |
++| wire_packet.py / async_writer.py / writer_process.py | 脱离 SDK handle 的字节/数组、条数/字节双界队列、独立写进程、确认和失败回执 |
++| context_from_tape.py / postflight.py | 从写入的原字节和定义推导上下文，再做完整窗口及计数/SHA联检 |
++| frames / evidence / passive_phases / context_* / recorded_window / measurements / vendor | 复用旧封存纯能力；旧 SHA 与副本映射保留 |
++
++`sources/callpoints` 仅作为冻结调用点证据，不导入 camera_node 或服务入口。测试载入本目录的纯模块；不会借助旧工作目录/sys.path 回退。源码文档与 runs/README 的运行记录分开。
++
++对源码进行任何后续更改都会使真实 Permit 的 source_tree_digest 不匹配，必须在新的 followup 重新冻结；不得改已封口副本来启用入口。
++''')
++    doc('REAL_BRANCH.md',f'''# 真实分支及未来同进程接入
++
++此文件说明已实现 API，下面的接入示例本轮未执行，不是采集授权或 confirmed 票据。真实代码链：
++
++`authorize_live → OwnerBinding → ResearchHost/MeasurementBridge → AsyncWriter(origin=live_observer) → writer_process → postflight`
++
++这个链可以接收实际 owner.read() 交付的 SDK 数据和实际消息对象。只有离线测试调用 offline_test_permit，且强制 synthetic_fixture + 外部访问守卫；不能拿 FixtureOwner 改名为 live_observer。
++
++| 阶段 | 实施条件与现有 API | 不应提前要求 |
++|---|---|---|
++| 授权前文件检查 | host.py --check-only；检查结构、来源、默认关闭、待确认计划 | 尚不存在的未来记录窗口、未知研究延迟阈值 |
++| 授权与实际绑定 | authorize_live 消费外部 approved_once、未过期、exact plan SHA、owner/config/source SHA、N/T/在途/排空/资源界和唯一新输出；bind_live 检查实际加载方法及原 gate 快照 | 已完成本次采后验收 |
++| 有限量测 | 给定既有 owner；逐次只调用一次 read；源/发布/上下文事件入队；watchdog 独立截止及收尾 | 先证明研究创新或有完整 TF 覆盖 |
++| 采后验收 | 完整磁盘窗口、原始字节/定义、source/observer/writer守恒、TF/时钟/命令关联；缺证 unknown | 用配置声明代替实测或把量测完成改称创新通过 |
++
++调用方未来必须提供的真实对象：
++
++1. 已建立的、独立研究进程中的 RealSenseManager owner（pipeline 已存在、simulate=False、capture_upstream_enabled=True）。本桥不启动/重新打开它，不设置预设或开关。其 5 个方法 read/_read_stage/_raw_frame_diagnostics/_reset_stationary_history/_stationary_history_owner 的磁盘文件 SHA 与 marshal(code) SHA 必须绑定外部 plan；源码必须位于研究根，拒绝正式源码 owner。
++2. 实际加载配置、geometry_activation_stamp_ns、runtime_profile 中 unknown/high_accuracy。实际 owner ID 是进程实例/pid/对象/pipeline/SDK 对象的哈希；不是硬件 serial，serial 只接受已读回字段，不伪造。
++3. 原 provider 已经计算的一次 gate 快照（source=existing_gate_single_evaluation、相同 owner、value=True、年龄不超过沿用的 0.25 秒）。该快照可在审批后绑定时提供；不得再调用 provider 来填证据或把记录器判断接到控制资格上。
++4. 实际发布组件 callbacks 和持续原消息 callbacks。每个声明组件必须包围其真实 API begin/complete/error；API 返回不表示 ROS 传输/订阅者/磁盘成功。异步发布可调用 binding.safe('publication', terminal, snapshot=..., read_id=...)，终态集合见源码。
++
++可执行接入 API 的形状（仅供未来另行授权的独立调用方；此处不生成配置、审批票据或设备实例）：
++
++```python
++from research_host import bind_live
++host = bind_live(
++    existing_independent_owner, actual_loaded_configuration,
++    externally_approved_plan, externally_supplied_approval,
++    process_instance=actual_process_instance,
++    initial_gate=already_computed_original_gate_snapshot,
++    publishers=actual_component_callbacks,
++)
++# 已有观察回调内调用，不创建 ROS Subscriber：
++host.observe_context('tf', actual_tf_message)
++host.observe_context('tf_static', actual_tf_static_message)
++host.observe_context('sdk_command', actual_continuous_command_message)
++host.observe_context('accepted_feedback', actual_accepted_feedback_message)
++# 选一种 owner 调度方式：start_driver() 接管此独立 owner 的唯一读线程；
++# 或在已经明确的唯一 owner 线程使用 read_once / publish_returned。
++host.start_driver()
++terminal = host.wait(caller_bounded_wait_seconds)
++# None 是调用方等待超时，绝不能写成功。还须查看 owner/writer 是否仍在途。
++if terminal is not None:
++    host.save_control_result()  # 仅控制回执，不是成功封口
++```
++
++start_driver 不得与其他直接 owner.read 调用并行。外部线程方式须在同一 owner 线程调用 start 边界读回、read_once，并在最后调用 finish_owner_interval；丢弃/失败发布也须逐项通知。记录器不接管 owner 生命周期；不调用 stop/start/reset/set_option、运动或制动。观察桥失败后 original read 仍按原逻辑返回或抛出原对象，记录只记失败。
++
++边界 advanced.serialize_json 仅在未来已授权的 owner 线程调用；保持原字符串字节和 SHA，区分 preset 已加载字符串、配置 JSON 与实际读回。缺接口/失败时记 unknown；阻塞时 watchdog 限时失败并保留 lease，不假装读回完成。它不查询温度或传感器参数列表。
++
++当前真实分支确实实现；仍缺的是用户授权的真实 owner 实例及当前进程中的发布/上下文实际绑定。没有从现用 CameraNode 获取对象的 IPC 接口，也不能跨进程传递 SDK handle。若只有另一个正式节点里的 owner，本代码不会连接/替换它；须未来另行建立受授权的独立 host 接线。这项现场接入未验证，不能用更多模拟用例替代。
++
++唯一可在本轮执行的公开命令（只读检查，无外部访问）：
++
++```bash
++python3 -I -B '{F}/host.py' --check-only --config '{F}/config/live.defaults.json'
++```
++
++该命令结构有效时 exit=0，同时明确真实仍 disabled、授权和实际绑定必需。--record/--enable-real 不是偷偷启用的 CLI 选项，会拒绝；真实接收 API 如上，不存在永远 false 的假接收器。
++''')
++    doc('LIFECYCLE_AND_COUNTS.md','''# 截止、在途、排空及计数
++
++| 时段 | 起点/截止 | 处理与终态 |
++|---|---|---|
++| 纳入 | bridge 建立时 host monotonic 起算；第 N 个源 read 被纳入，或 T 到达，或观察故障 | 冻结 source cutoff，拒绝新记录纳入；不是机械臂/相机停止命令 |
++| 在途收尾 | cutoff + 明确 inflight_sec | 已纳入 read 继续保留 stage、历史可能更新、原异常和返回；timeout=FAILED，不等待 SDK 永远返回 |
++| 排空 | 已纳入 read 结束后另计 drain_sec；无在途则从截止起 | 等 owner_interval_done、全部发布终态和已纳入上下文；关闭输入，排空 bounded writer；不能用 Queue.join 无限等待 |
++| 采后窗口验收 | writer 已终止且有控制回执后 | 验证字节/SHA/计数及 source/context 联合窗口。只在全窗口 pass 时独立写 RECORDING_INTEGRITY_SEAL，仍不表示科学/实物成功 |
++
++T 不含在途和排空，两者独立登记。尾部 advanced 边界读回在 owner thread 上，受剩余 drain 截止约束；单独 owner_operation 标记避免把阻塞读回锁住 watchdog。源截止与 observation_cutoff、drain_deadline、terminal_monotonic、实际子进程状态分别保存。时间基于调度可用的 host monotonic；0.01 秒 watchdog 检查周期不是系统硬实时或最坏时延证明。
++
++如果 read 在截止前被纳入，即使 N 已满，也必须保存其完整后半段。读错误发生在已进入滤波/可能更新历史之后，PhaseJournal 保存 enter/complete/error 和 trace_complete；不强记“未滤波”。cleanup 异常也保留原语义。observer 出错只失效研究记录，不替换原 read 返回对象或异常对象。
++
++错误优先于正常预算截止：source_budget 后发生 writer/observer/source/publication 故障仍 FAILED。超时会 kill 记录器自己的 writer 子进程，保留部分数据和失败控制回执；不会 kill owner、操作设备、制动或改变运行锁。若 owner read 未返回，保留桥与独占 lease，不能宣布 owner 已停止或强拆 hook。内核不可中断 I/O 或主进程调度暂停不能由 Python 提供绝对停止保证，实际状态必须保留。
++
++writer 子进程只写 PAYLOAD_CLOSED（success_seal=false）；被超时终止后迟到的文件不能自行升级为成功。控制终态缺失/失败、在途未结束、队列损失、写错、发布缺终态、源拒绝、计数不守恒、SHA 改变均拒绝成功验收。子进程 flush + 文件读回 SHA 证明当前读回一致，不宣称掉电耐久性。
++
++| 层 | 明确计数 |
++|---|---|
++| 源 | 纳入的 read attempts、complete/rejected/errors、filter entered/completed/errors after enter/completion；不等于传感器内部曝光总数 |
++| 发布 | read 层 begin/complete/failure/drop/not_due 终态；每组件 begin/complete/error；不等于 transport ack |
++| 观察 | received/enqueued/dropped、上下文各流计数、全局观察序号、late_events（关闭区间之外） |
++| 写入 | events_written/event_errors/pending/acks、frames_written、payload closure、独立子进程退出状态 |
++
++守恒：source_started=complete+rejected+errors；observer_received=enqueued+dropped；enqueued=events_written+event_errors+pending。采后完整性成功还要求 pending=0、pair/read 身份集合及发布终态集合一致、frame 数一致。事件数量不能当帧数，帧数不能替代每流消息数。源输入早于观察器的丢失/SDK 内部采集量没有计数时保持 unknown。
++
++六平面独立保存：color_native/depth_native/depth_aligned_unfiltered/depth_rectified_unfiltered/rgb/depth_processed。raw 阶段的 SDK 两流身份及 native 像素 SHA 必须与同次 read 的 upstream payload 一致，processed 不能补 native。native 是 SDK 原生交付，不表示传感器固件处理关闭；初始滤波 opaque history 保持 unknown，不追加 reset。
++
++时延：read/各 stage wall 时间包含等待与调度；SDK 帧号不连续只记已观察编号跳变。上下文 arrival、raw header、时钟映射和不确定度分开。writer_arrival_monotonic 这个沿当前实现的字段实际在附件写完、事件追加前采样，应理解为该写入处理检查点；不能当精确入队/磁盘持久化/ROS 曝光时刻。暂无真实 CPU/IO/队列时延数据，不从 synthetic 数字制定生产阈值。
++
++队列条数和编码包字节双界，拒绝超限立即登记损失；这些界不是全进程 RSS 或硬实时保证。默认 128 items/64 MiB queue/24 MiB event 是资源保护上界，本次无真实启用；真实获批界必须明确，消息过大只失败，不能截断后伪造完整帧。
++''')
++    doc('REMAINING.md','''# 尚未具备的真实运行条件
++
++本轮真实分支、owner 桥、bounded writer、三段 watchdog 及采后验收已实现并离线通过；不再将这些已实现接口记成 UNKNOWN 模板。以下条件明确分阶段，不能把首次量测才能取得的证据放在永久前置门槛中。
++
++**授权/绑定前必须解决：**
++
++1. 用户尚未批准一次真实“只采不动”记录。默认 enabled=false，60 次／8 秒／warmup 0＋analysis 60 仍建议 pending；30＋150 仍 pending。本轮没有生成 confirmed/approved_once 票据。N/T、inflight/drain、队列界和输出必须由未来一次外部授权明确绑定，不采用测试中的数值。
++2. 没有本进程里的实际独立 owner，也没有当前磁盘与加载代码的实际 pins、process instance、配置 canonical SHA/几何 activation、unknown/high_accuracy 实例证据与原单次 gate 快照。已实现同进程接口不具备跨进程提取正式 CameraNode owner 的能力；不得用生产节点填它，也不得重复打开 SDK pipeline。
++3. 还没有实际发布 RGB/depth/aux callbacks 与持续 command/accepted/TF/TF_static 消息回调的接线实例。API 已实现原消息 serialize、原 bytes/definition 保存和终态转发；现场 ROS 类型/MD5/定义/发布者、所有相关 owner 方法及 helper 依赖版本仍须在未来真实实例中登记。5 个必需方法的加载/磁盘 SHA 检查不等于全部依赖已现场验证。
++4. 有限资源、独立输出空间/权限、owner 唯一读线程及不与正式节点冲突的生命周期须明确。真实输出位于 picture/rgbd_upstream_sessions 的新独立会话；当前 followup 封口后不能追加运行数据。
++
++**量测中取得、失败如实登记，不能因此永久阻断首次有限量测：**
++
++5. 实际 SDK 帧身份、六平面、owner/epoch/资格/重置、所有阶段和发布/写入计数、边界 advanced 原字符串、初始 opaque history。advanced 缺失记 unknown，挂起触发有界失败；不伪造为已读回。实际读取/排空、ROS 消息到达与 IO 延迟仅在授权后才能量测。
++6. 实际 TF frame 角色/边/版本/静态有效区间、源时钟映射/epoch/不确定度、消息内容单位与控制命令关联证据尚缺。API 保留原证据。TF age/gap、四元数容差、时钟不确定度等研究阈值没有真实依据时 null；不从原资格 0.25 秒推导，不以未来覆盖阻断当前绑定。
++
++**采后才能决定：**
++
++7. 有限量测字节/计数/同帧完整性与完整 TF/上下文窗口分别给结论。前者可 pass 而后者 unknown；只有都通过才写完整窗口记录 seal。缺失或超时绝不能靠挑选好帧封成功。TF/上下文缺证与未知阈值不使已经量测的原始数据凭空无效，也不提升其评价等级。
++8. 本轮未验证真实 SDK/ROS 兼容性、软硬件最坏时延、跨流/控制稳定性、几何精度、标定质量、滤波泄漏、创新收益和抓取效果。没有原序列或初始历史不精确回放；不把 unknown 写为成功。
++
++30＋150 的潜在用途仍是未来研究段设计，不通过本首段自动确认。60/8/0+60 的依据仍是上一准备版提出的短诊断窗口：约 60 次尝试可观察同读与事件完整性，8 秒是有限纳入上限，0 warmup 避免丢弃起始失败/历史信息；这些是工程建议，不是经过真实时率/收敛验证的科学样本量。若不足 60 次而由 T 正常截止，报告实际次数及 reason，不补造60。
++
++停止条件已实现：原资格 false、owner/config/epoch 变化或 reset、源异常、发布缺项/失败、观察/写入丢失、在途/排空超时，只停止新记录纳入并报告 FAILED；绝不发送运动、制动、温度查询或控制配置变更。实际 owner 挂起不能宣称已经停机。
++''')
++    doc('OFFLINE_RESULTS.md',f'''# 本轮必要离线结果
++
++本轮针对新实现最终执行 8 个文件、62 个唯一应用用例与 5 个 CLI 探针，均通过；全部运行数据为 synthetic_fixture。总耗时 {summary['application_elapsed_sec']:.6f} 秒，详见 checks/DELIVERY_RESULT.json 和每个 worker 原结果。没有重跑旧封存 200 项。
++
++| 验证组 | 用例数 | 主要覆盖 |
++|---|---:|---|
++| authorization_and_binding | 10 | 默认关闭、仅开关不能授权、SHA 错误、禁止正式/synthetic owner 冒充真实、未知研究阈值不阻断量测 |
++| read_semantics | 9 | 原返回和原异常对象不变、observer 失败隔离、单次资格、滤波后/cleanup 异常 |
++| same_read_and_owner | 7 | 六平面独立保存、native SHA/帧身份、owner 变化、重复 bridge、原历史不 reset |
++| publication | 8 | 所有组件计数、缺终态/重复/缺 begin、异步身份、故障优先、原 publisher 返回/异常 |
++| writer_bounds | 6 | 包字节和队列双界、source/observer/writer 分离、child 错误/挂起、绝不自行成功封口 |
++| watchdog | 6 | 无 read 的 T 截止、N 最后在途、阻塞 read/advanced、迟到返回、发布缺终态 |
++| context_ingress | 6 | 原字节/定义、持续命令变化、边界读回、缺研究时钟预算和原资格不重算 |
++| postflight_and_isolation | 10 | 完整窗口实际 writer tape 联检可 pass（synthetic）；未知 context 不阻止有限量测；篡改 SHA、失败 seal 拒绝、旧目录/外部访问隔离 |
++
++5 个 CLI 探针：三个不同 cwd 加载本新副本并结构检查通过；--record 与 --enable-real 拒绝。守卫拒绝的网络/设备导入请求发生在系统调用前；内核 trace 中实际 network syscall=0，越界持久写入=0。
++
++资源预算每轮实测。最终 affinity/effective CPU=12、load1=5.86、MemAvailable=7145584 KiB、IO some avg10=0.66；预留4核并按负载计算，实际4 workers，非沿用旧默认4。首轮负载较低采用7 workers。每 worker 与 writer 子进程设置数值库单线程、独立临时/缓存/日志目录。这里只报告离线回归资源，不冒充真实采集负载或加速率。
++
++保留历史过程：targeted_r1 为60用例＋5探针；补齐完整窗口正向用例后单文件10用例；发布 begin/终态守恒修正后 bridge_final 为62用例＋5探针。不能将重复执行次数相加成新用例数。
++
++bridge_final/result.json 原 success=false 原样保留：应用62项全部通过，严格汇总在3个故意 SIGKILL 的 writer 子进程中发现未返回的 readonly stat/readlink/lstat。检查终止记录后修正 parser，不忽略未知写/网络；新增7个解析器案例覆盖重入unfinished、杀停只读、未知写仍阻断、未终止仍阻断、越界写、未完成网络和 exit。第一次重审把 exit_group 的不返回误记 pending，失败回执保留于 checks/kernel_reaudit；修正后 checks/kernel_reaudit_v2 全部通过。此过程只重新解析旧 trace，没有重跑应用测试，也未放宽生产门限。
++
++验证读写/模块/子进程完整位置见 checks/actual_io_locations.json 和 logs/actual_child_commands.json。系统 Python/numpy 已存在的 pyc 可只读加载；没有向旧封存或源码写新字节码/pytest cache。之前一次只读汇总脚本使用 Python3.8 不支持的 removesuffix 导致 AttributeError，属工具检查错误，非应用测试失败；随后按实际3.8兼容写法处理。
++
++迁移前的软件测试通过记录与迁移后的200项离线通过记录只作为历史引用，本轮没有重跑/改写。本轮62项证明新桥接软件契约；实际设备、真实窗口、几何/创新/实物抓取均未验证。
++''')
++    doc('runs/README.md','''# 运行资料（全部离线）
++
++本目录只含新代码的 synthetic_fixture 测试。targeted_r1、full_window_targeted、bridge_final 各自保留原结果、cwd、argv、退出码、耗时、资源预算、stdout/stderr、strace、Python guard 记录、模块路径/源码 SHA、各 session 的原数组/消息/控制回执与 postflight。
++
++完整窗口正向测试实际经过同一有界 writer 进程和采后解码，但输入明确 synthetic，不能用其 RECORDING_INTEGRITY_SEAL 证明真实硬件。故障测试中的 payload/控制失败保留，不能修改成成功。原 bridge_final 汇总因跟踪解析残留为 false，最终核验见 ../checks/kernel_reaudit_v2/result.json；原文件不覆盖。
++
++本目录封口后不追加或重跑。未来再运行需复制到新 followup 并重新固定路径/SHA，真实运行只能在单独授权的新 picture 会话；当前没有真实采集目录或 confirmed 票据。
++''')
++    doc('logs/COMMANDS.md',f'''# 实际命令与执行记录
++
++以下为本轮实际运行的高层命令；每一个测试/CLI 子进程的精确 argv、cwd、退出码及 strace 完整路径另存 actual_child_commands.json/.txt。代码修改通过 apply_patch 完成，不伪造成执行过的 shell 命令。所有新增源码/文档差异可审查于 diffs/。
++
++```bash
++python3 -I -B '{F}/tools/prepare.py'
++python3 -I -B '{F}/tools/run_targeted.py' targeted_r1
++python3 -I -B '{F}/tools/run_targeted.py' full_window_targeted test_postflight_and_isolation --no-probes
++python3 -I -B '{F}/tools/run_targeted.py' bridge_final
++python3 -I -B '{F}/tools/recheck_audits.py'
++python3 -I -B '{F}/tools/recheck_audits.py' kernel_reaudit_v2
++python3 -I -B '{F}/tools/deliver.py' build
++```
++
++prepare 核验旧 manifest 1029 项并快照3456旧研究文件/35生产参考文件。高层终端输出有部分在对话工具记录中；本目录不伪造不存在的早期终端全文。应用运行全部独立原始日志在 runs/。本轮还执行了只读 rg/sed/短 Python 汇总检查；一条 removesuffix 检查在Python3.8报错，原测试不受影响。最终 seal 命令及后续只读读回核验记录由 deliver.py seal/verify 产生，见 SEAL_COMMANDS.md 与 SEALED.json。
++
++没有执行 ROS/设备启动、连接、采集、模型、Stage2、抓取评价、安装/下载、训练、生产部署或运行锁修改命令。
++''')
++    # Callpoint line numbers derive from the actual frozen source, not memory.
++    specs=[
++        ('realsense_manager.py','def read(', 'OwnerBinding.read / MeasurementBridge.begin_read,end_read','唯一原 read；每次纳入/终态；保留返回及异常'),
++        ('realsense_manager.py','def _read_stage(', 'OwnerBinding.install.stage / PhaseJournal.stage','原各 stage enter/complete/error 和错误发生时历史状态'),
++        ('realsense_manager.py','def _raw_frame_diagnostics(', 'OwnerBinding.install.raw / MeasurementBridge.raw_frames','SDK帧号/时间域/原生两平面，不再SDK read'),
++        ('realsense_manager.py','def _filter_stationary_depth(', 'OwnerBinding.install.gate / encoder_evidence','消费原 provider 单次结果，门限不变'),
++        ('realsense_manager.py','def _filter_regional_stationary_depth(', 'OwnerBinding.bind_regional','原 regional._passive_process 阶段与 reset，不新增filter'),
++        ('realsense_manager.py','def _reset_stationary_history(', 'OwnerBinding.install.reset / history_reset','原 epoch/reset 事件；记录器不主动重置'),
++        ('upstream_capture.py','def descriptor(', 'owner_descriptor.descriptor / MeasurementBridge._complete_pair','原同读payload+原返回；六平面与身份/hash核对'),
++        ('camera_node.py','def _passive_notice(', 'ResearchHost.call_publisher,publish_returned / bridge.publication','独立caller的实际publish组件与所有终态；不导入生产CameraNode'),
++        ('camera_node.py','def _observe_stationary(', 'ResearchHost.observe_context','原连续命令与accepted完整消息；不调用控制或资格provider'),
++        ('camera_node.py','def _setup_passive_context(', 'ResearchHost.observe_context / context_from_tape.derive','未来已有回调传TF/TF_static原bytes/definition；本host不创建订阅'),
++    ]
++    rows=[];table=[]
++    for filename,needle,target,meaning in specs:
++        p=F/'sources/callpoints'/filename
++        matches=[i for i,line in enumerate(p.read_text().splitlines(),1) if needle in line]
++        assert len(matches)==1,(filename,needle,matches)
++        n=matches[0];rows.append(dict(reference_path=str(p),line=n,reference_sha256=sha(p),target=target,meaning=meaning))
++        table.append(f'| {filename}:{n} `{needle}` | {target} | {meaning} |')
++    save(F/'sources/callpoint_mapping.json',dict(rows=rows,scope='frozen candidate reference, never proof of currently running production owner'))
++    doc('CALLPOINT_MAP.md','''# 真实调用点与实现差异
++
++以下行号来自 sources/callpoints 的冻结候选副本，不代表当前正在运行的生产进程。精确原路径、旧 SHA、新副本与新 SHA 见 sources/path_mapping.json、final_path_mapping.json、callpoint_mapping.json；来源摘要 retained，不改旧字节。
++
++| 原调用点 | 新独立接口 | 保留的语义 |
++|---|---|---|
++'''+ '\n'.join(table)+'''
++
++原始配置 canonical JSON/SHA、实际内存 runtime_profile、5个方法磁盘和加载 SHA 分开；高级 JSON 采用 owner 线程上的边界 serialize_json 原字符串及 SHA；原 preset baseline 在内存存在时按原字符串保存。边界读回不冒充逐帧新查询，设备 serial 缺证 unknown。owner/epoch/历史token/资格/reset贯穿 read 与 pair。
++
++相对于旧准备版，本轮增加实际 bind_live/host 与 owner 方法包装、异步进程传输/写入、三个独立截止以及采后从同一磁盘 tape 推导 context 的能力。保留旧 pure validators 和 PhaseJournal。没有修改正式 camera_node、参数/门限/运行锁；没有执行 sources/callpoints 中任何设备/服务入口。
++
++所有 read 阶段自动由原 _read_stage 桥记录；regional 的内部 _passive_process 仍须真实独立 owner 提供（否则明确桥故障，不用模拟绕过）。发布终态包含 publish_complete/failed、not_due、replaced_pending、expired/future/invalid_clock/failure/close/discarded 及 rejected busy/generation 等；每个成功pair必须具组件终态。本完整性首段的drop也记失败，不把选择性发布伪装全源。
++
++TF/上下文规则继续复用旧内容、覆盖、时钟、缺失检查。研究预算null不作为绑定前禁止条件；采后unknown仍不会写完整窗口成功seal。源端SDK帧号、发布API、观察序号与writer_seq各自独立；source_stamp_ns在本host明确为host wall read完成，非ROS/曝光校准时刻。
++''')
++def seal():
++    assert not (F/'SEALED.json').exists()
++    p=preserve();assert p['success'];save(F/'checks/preservation_at_seal.json',p)
++    assert json.loads((F/'checks/DELIVERY_RESULT.json').read_text())['offline_success']
++    doc('logs/SEAL_COMMANDS.md',f'''# 本次封口与只读读回
++
++实际封口入口：`python3 -I -B '{F}/tools/deliver.py' seal`。
++此命令重新核对旧资料，写源码 SHA、全部新文件绝对路径和整目录清单，逐项读回后写 SEALED.json。后续只读核验入口：`python3 -I -B '{F}/tools/deliver.py' verify`；stdout为即时读回回执，不向已封口目录追加日志。
++
++SHA256SUMS 不含自身、其 .sha256 和 SEALED.json，避免自引用；SOURCE_SHA256SUMS及其 .sha256 已包含在整目录清单。ALL_NEW_FILES.txt显式包括这三个最终锚点。封口仅是代码/离线交付，不是实时采集成功凭据。
++''')
++    source=''.join(sha(q)+'  '+str(q.relative_to(F))+'\n' for q in active_files())
++    (F/'SOURCE_SHA256SUMS').write_text(source)
++    doc('SOURCE_SHA256SUMS.sha256',sha(F/'SOURCE_SHA256SUMS')+'  SOURCE_SHA256SUMS')
++    anchors={'SHA256SUMS','SHA256SUMS.sha256','SEALED.json'}
++    files={str(q.relative_to(F)) for q in F.rglob('*') if q.is_file()}
++    files.update(anchors);files.add('ALL_NEW_FILES.txt')
++    doc('ALL_NEW_FILES.txt','\n'.join(str(F/n) for n in sorted(files)))
++    paths=sorted(q for q in F.rglob('*') if q.is_file() and str(q.relative_to(F)) not in anchors)
++    assert not any(q.is_symlink() for q in F.rglob('*'))
++    manifest=''.join(sha(q)+'  '+str(q.relative_to(F))+'\n' for q in paths)
++    (F/'SHA256SUMS').write_text(manifest)
++    doc('SHA256SUMS.sha256',sha(F/'SHA256SUMS')+'  SHA256SUMS')
++    for line in manifest.splitlines():
++        h,n=line.split('  ',1);assert sha(F/n)==h,n
++    payload=dict(schema='independent_research_code_delivery_seal_v1',sealed_utc=now(),followup=str(F),artifact_manifest_sha256=sha(F/'SHA256SUMS'),
++        source_manifest_sha256=sha(F/'SOURCE_SHA256SUMS'),manifest_entries=len(paths),total_files=len(paths)+3,
++        verified_readback=True,old_research_files_unchanged=p['old_research_files'],production_reference_files_unchanged=p['production_file_count'],
++        application_tests=62,cli_probes=5,audit_parser_cases=7,source_kind='synthetic_fixture_tests_only',real_branch_implemented=True,
++        real_enabled=False,real_device_verified=False,confirmed_ticket_generated=False,proposal_60_8_0_60='pending',proposal_30_150='pending',
++        model_calls=0,stage2_calls=0,grasp_evaluation_calls=0,artifact_is_not_real_capture_success=True)
++    save(F/'SEALED.json',payload)
++    print(json.dumps(payload,ensure_ascii=False))
++def verify():
++    sealed=json.loads((F/'SEALED.json').read_text())
++    assert sha(F/'SHA256SUMS')==sealed['artifact_manifest_sha256']
++    assert sha(F/'SOURCE_SHA256SUMS')==sealed['source_manifest_sha256']
++    for name in ('SOURCE_SHA256SUMS','SHA256SUMS'):
++        side=(F/(name+'.sha256')).read_text().split()[0];assert sha(F/name)==side
++        for line in (F/name).read_text().splitlines():
++            h,n=line.split('  ',1);assert not Path(n).is_absolute() and '..' not in Path(n).parts;assert sha(F/n)==h,n
++    actual={str(p) for p in F.rglob('*') if p.is_file()}
++    assert actual==set((F/'ALL_NEW_FILES.txt').read_text().splitlines())
++    assert len(actual)==sealed['total_files']
++    p=preserve();assert p['success']
++    print(json.dumps(dict(verified=True,total_files=len(actual),manifest_entries=sealed['manifest_entries'],artifact_manifest_sha256=sealed['artifact_manifest_sha256'],old_research_files_unchanged=p['old_research_files'],production_reference_files_unchanged=p['production_file_count'],writes=0),ensure_ascii=False))
++if __name__=='__main__':
++    {'build':build,'seal':seal,'verify':verify}[sys.argv[1]]()
+--- /home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/tools/offline_guard.py
++++ /home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/tools/offline_guard.py
+@@ -39,6 +39,7 @@
+     def check_write(value,dir_fd=None,follow_final=True):
+         path=resolved(value,dir_fd,follow_final)
+         if path=='/dev/null':return path  # No persistent file creation; explicit stdio sink.
++        if path.startswith('pipe:['):return path  # Only already-open IPC pipe FDs; approved writer child uses pipes, no persistent path.
+         try:Path(path).relative_to(root)
+         except ValueError:block('write_outside_worker_root:'+path)
+         return path
+@@ -50,11 +51,17 @@
+         if event=='subprocess.Popen':
+             argv=list(args[1]);cwd=Path(args[2] or os.getcwd()).resolve()
+             try:
+-                split=argv.index('--');tail=argv[split+1:]
+-                valid=(str(args[0])=='/usr/bin/strace' and tail[:3]==[sys.executable,'-I','-B'] and len(tail)==8
+-                    and str(Path(tail[3]).resolve()) in allowed and tail[4]=='--test' and tail[6]=='--output')
++                if str(args[0])==sys.executable and argv[:3]==[sys.executable,'-I','-B'] and len(argv) in (10,12):
++                    valid=(str(Path(argv[3]).resolve()) in allowed and Path(argv[3]).name=='writer_process.py' and argv[4]=='--output'
++                           and argv[6]=='--max-event' and argv[8]=='--origin' and argv[9]=='synthetic_fixture'
++                           and (len(argv)==10 or argv[10]=='--synthetic-fault'))
++                    check_write(argv[5])
++                else:
++                    split=argv.index('--');tail=argv[split+1:]
++                    valid=(str(args[0])=='/usr/bin/strace' and tail[:3]==[sys.executable,'-I','-B'] and len(tail)==8
++                        and str(Path(tail[3]).resolve()) in allowed and tail[4]=='--test' and tail[6]=='--output')
++                    check_write(tail[7])
+                 cwd.relative_to(root)
+-                check_write(tail[7])
+             except (ValueError,IndexError,TypeError):valid=False
+             if not valid:block('subprocess.Popen:'+repr(argv))
+             with lock:state['allowed_children'].append(dict(argv=argv,cwd=str(cwd)))
+--- /dev/null
++++ /home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/tools/prepare.py
+@@ -0,0 +1,51 @@
++from pathlib import Path
++import sys,hashlib,json,os,shutil,datetime
++sys.excepthook=sys.__excepthook__;sys.dont_write_bytecode=True
++F=Path(__file__).resolve().parents[1]
++OLD=F.parent/'fixed_view_pilot_preparation_20261027T124708Z'
++ROOT=F.parents[1]
++def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
++def save(p,x):p.write_text(json.dumps(x,ensure_ascii=False,indent=2)+'\n')
++def main():
++    for d in ('src','tools','tests','config','sources','checks','logs','runs','diffs','failures'):(F/d).mkdir(exist_ok=True)
++    assert not (F/'checks/history_before.json').exists()
++    assert sha(OLD/'SHA256SUMS')=='c63b0cbb27844d74f09c6993a86881cdb1d0f897729d85620c6a80f6051957d0'
++    count=0
++    for line in (OLD/'SHA256SUMS').read_text().splitlines():
++        h,n=line.split('  ',1);assert not Path(n).is_absolute() and '..' not in Path(n).parts
++        assert sha(OLD/n)==h,n;count+=1
++    save(F/'checks/previous_seal.json',dict(path=str(OLD),manifest_sha256=sha(OLD/'SHA256SUMS'),verified_entries=count))
++    history={}
++    for p in sorted(ROOT.rglob('*')):
++        if F in p.parents or not p.is_file():continue
++        assert not p.is_symlink()
++        s=p.stat();history[str(p)]=dict(sha256=sha(p),bytes=s.st_size,identity=[s.st_dev,s.st_ino,s.st_mtime_ns,s.st_ctime_ns])
++    save(F/'checks/history_before.json',history)
++    prod=json.loads((OLD/'checks/production_before.json').read_text())
++    save(F/'checks/production_before.json',[dict(path=r['path'],sha256=sha(Path(r['path'])),historical_sha256=r['sha256']) for r in prod])
++    save(F/'checks/root_agents_before.json',dict(path=str(ROOT.parent/'AGENTS.md'),sha256=sha(ROOT.parent/'AGENTS.md')))
++    maps=[]
++    def copy(p,q,role):
++        q.parent.mkdir(parents=True,exist_ok=True);q.write_bytes(p.read_bytes());maps.append(dict(original=str(p),copy=str(q),sha256=sha(p),role=role))
++    for name in ('README.md','FUTURE_ATTACHMENT_PLAN.md','CALLPOINTS_AND_DATA_CONTRACT.md','TF_CONTEXT_RULES.md','REMAINING.md','AGENTS.md'):
++        copy(OLD/name,F/'sources/previous'/name,'requested_read_only_reference')
++    for name in ('frames.py','evidence.py','fixtures.py','passive_phases.py','frozen_helpers.py','context_checks.py','context_adapter.py','wire_content.py','recorded_window.py','measurements.py'):
++        copy(OLD/'src'/name,F/'src'/name,'reuse_pure_code')
++    for name in ('legacy_capture.py','geometry_helpers.py','upstream_depth.py'):
++        copy(OLD/'src/vendor'/name,F/'src/vendor'/name,'reuse_frozen_helper')
++    for name in ('offline_guard.py','syscall_audit.py'):
++        copy(OLD/'tools'/name,F/'tools'/name,'reuse_offline_tool')
++    copy(OLD/'sources/context.original.json',F/'sources/context.original.json','historical_provenance')
++    for p in sorted((OLD/'sources/callpoints').iterdir()):copy(p,F/'sources/callpoints'/p.name,'reference_only')
++    copy(OLD/'sources/callpoints/upstream_capture.py',F/'src/owner_descriptor.py','pure_descriptor_no_device_construction')
++    copy(OLD/'tests/fixtures_context.py',F/'tests/fixtures_context.py','synthetic_context_fixture')
++    copy(OLD/'tools/worker.py',F/'tools/worker.py','test_worker_to_adapt')
++    copy(OLD/'tools/run_targeted.py',F/'tools/run_targeted.py','targeted_runner_to_adapt')
++    save(F/'sources/path_mapping.json',dict(old_followup=str(OLD),new_followup=str(F),entries=maps))
++    save(F/'src/reuse_mapping.json',dict(entries=[r for r in maps if '/src/' in r['copy']]))
++    copy(OLD/'src/research_paths.py',F/'src/research_paths.py','relative_mapping_reused')
++    save(F/'checks/environment.json',dict(utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),affinity=sorted(os.sched_getaffinity(0)),load=os.getloadavg(),memory=Path('/proc/meminfo').read_text(),io=Path('/proc/pressure/io').read_text(),disk=shutil.disk_usage(F)._asdict()))
++    (F/'AGENTS.md').write_text('本轮实现独立研究host、可接收真实owner事件的分支、有界writer及watchdog；只执行离线验证，禁止ROS/设备连接、采集、部署、推理、Stage2、抓取评价、训练、安装、下载。全部新写入仅本followup。旧封口、生产源码/参数/锁只读，不跑旧200项。真实默认关闭，60/8/0+60与30+150均pending，不生成真实confirmed票据。测试必须标注synthetic_fixture且外部访问被禁止。正式抓取不得使用论文研究、交接指令、新实验记录、补充资料。sources/callpoints仅阅读，禁止导入服务入口。\n')
++    for n in ('CATKIN_IGNORE','COLCON_IGNORE'):(F/n).write_text('independent paper research only\n')
++    print(json.dumps(dict(followup=str(F),previous_files=len(history),verified_previous_manifest_entries=count)))
++if __name__=='__main__':main()
+--- /dev/null
++++ /home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/tools/recheck_audits.py
+@@ -0,0 +1,53 @@
++"""Reanalyse existing immutable traces; never rerun owner/device/application tests."""
++from pathlib import Path
++import sys
++sys.dont_write_bytecode=True
++sys.excepthook=lambda t,v,b: print(t.__name__+': '+str(v),file=sys.stderr)
++ROOT=Path(__file__).resolve().parents[1]
++sys.path.insert(0,str(ROOT/'tools'))
++import offline_guard
++offline_guard.install(ROOT/'checks')
++import json,hashlib,time
++from syscall_audit import summarize
++def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
++def write(p,obj):p.write_text(json.dumps(obj,ensure_ascii=False,indent=2)+'\n')
++def main():
++    name=sys.argv[1] if len(sys.argv)>1 else 'kernel_reaudit'
++    if not name.startswith('kernel_reaudit') or Path(name).name!=name:raise ValueError('new local audit name required')
++    out=ROOT/'checks'/name;out.mkdir(exist_ok=False)
++    cases={
++        'terminated_readlink':('10 readlink("/usr",  <unfinished ...>) = ?\n10 +++ killed by SIGKILL +++\n',0,1,0,0),
++        'reinterrupted_stat':('10 stat("/usr",  <unfinished ...>\n10 <... stat resumed> <unfinished ...>) = ?\n10 +++ killed by SIGKILL +++\n',0,1,0,0),
++        'unknown_write_stays_blocked':('10 write(3</tmp/outside>, "x", 1 <unfinished ...>) = ?\n10 +++ killed by SIGKILL +++\n',1,0,0,0),
++        'unterminated_read_stays_blocked':('10 readlink("/usr",  <unfinished ...>\n',1,0,0,0),
++        'outside_completed_write_detected':('10 write(3</tmp/outside>, "x", 1) = 1\n',0,0,1,0),
++        'unfinished_network_attempt_detected':('10 connect(3,  <unfinished ...>\n10 +++ killed by SIGKILL +++\n',1,0,0,1),
++        'exit_is_nonreturning_then_confirmed':('10 exit_group(0) = ?\n10 +++ exited with 0 +++\n',0,0,0,0),
++    }
++    checks=[]
++    for name,(content,pending,terminated,outside,network) in cases.items():
++        path=out/(name+'.synthetic_trace');path.write_text(content)
++        a=summarize(path,ROOT,ROOT)
++        actual=[len(a[k]) for k in ('pending_unfinished_lines','terminated_readonly_syscalls','outside_persistent_writes','actual_network_syscalls')]
++        assert actual==[pending,terminated,outside,network],(name,actual)
++        checks.append(dict(name=name,passed=True,origin='synthetic_parser_fixture',expected=actual))
++    rows=[]
++    for round_name in ('targeted_r1','full_window_targeted','bridge_final'):
++        p=ROOT/'runs'/round_name/'result.json';original=json.loads(p.read_text());commands=[]
++        for c in original['commands']:
++            a=summarize(c['trace'],c['cwd'],ROOT)
++            passed=(c['returncode']==c['expected_returncode'] and not any(a[k] for k in ('outside_persistent_writes','actual_network_syscalls','unresolved_relevant_lines','pending_unfinished_lines')))
++            entry=dict(name=c['name'],passed=passed,trace=c['trace'],trace_sha256=digest(Path(c['trace'])),
++                returncode=c['returncode'],expected_returncode=c['expected_returncode'],
++                actual_network_syscalls=a['actual_network_syscalls'],outside_persistent_writes=a['outside_persistent_writes'],
++                unresolved_relevant_lines=a['unresolved_relevant_lines'],pending_unfinished_lines=a['pending_unfinished_lines'],
++                terminated_readonly_syscalls=a['terminated_readonly_syscalls'])
++            commands.append(entry)
++        rows.append(dict(round=round_name,original_result=str(p),original_result_sha256=digest(p),original_success=original['success'],
++            audited_success=all(c['passed'] for c in commands),application_tests=original['tests'],commands=commands))
++    result=dict(scope='kernel trace reanalysis only; no test rerun; originals retained unchanged',
++        parser_sha256=digest(ROOT/'tools/syscall_audit.py'),parser_cases=checks,rounds=rows,success=all(r['audited_success'] for r in rows))
++    write(out/'result.json',result)
++    print(json.dumps(dict(success=result['success'],parser_cases=len(checks),rounds=[dict(round=r['round'],passed=r['audited_success']) for r in rows])))
++    return 0 if result['success'] else 1
++if __name__=='__main__':raise SystemExit(main())
+--- /home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/tools/run_targeted.py
++++ /home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/tools/run_targeted.py
+@@ -51,9 +51,9 @@
+     with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:rows=list(pool.map(lambda x:worker(*x),enumerate(tests)))
+     if '--no-probes' not in sys.argv:
+         for i,cwd in enumerate((ROOT.parent.parent.parent,ROOT/'src',neutral)):
+-            rows.append(run('check_only_cwd_'+str(i),[str(ROOT/'pilot.py'),'--check-only'],cwd,3))
+-        rows.append(run('output_escape',[str(ROOT/'pilot.py'),'--check-only','--output','/tmp/FIXED_VIEW_MUST_NOT_EXIST'],ROOT,78))
+-        rows.append(run('no_real_switch',[str(ROOT/'pilot.py'),'--record'],ROOT,2))
++            rows.append(run('check_only_cwd_'+str(i),[str(ROOT/'host.py'),'--check-only'],cwd,0))
++        rows.append(run('no_implicit_record',[str(ROOT/'host.py'),'--record'],ROOT,2))
++        rows.append(run('switch_without_binding_not_cli',[str(ROOT/'host.py'),'--check-only','--enable-real'],ROOT,2))
+     results=[json.loads((base/t/'result.json').read_text()) for t in tests if (base/t/'result.json').exists()]
+     ids=[x for r in results for x in r['ids']]
+     clean=lambda a:not any(a[k] for k in ('actual_network_syscalls','outside_persistent_writes','unresolved_relevant_lines','pending_unfinished_lines'))
+--- /home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/tools/syscall_audit.py
++++ /home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/tools/syscall_audit.py
+@@ -7,11 +7,12 @@
+ MUTATIONS={'mkdir','mkdirat','rmdir','rename','renameat','renameat2','unlink','unlinkat','symlink','symlinkat','link','linkat','truncate','chmod','fchmodat','utime','utimes','utimensat'}
+ FD_WRITES={'write','writev','pwrite64','ftruncate','fchmod','fsync','fdatasync'}
+ NETWORK={'socket','connect','bind','sendto','recvfrom'}
++READ_ONLY_METADATA={'stat','lstat','fstat','newfstatat','readlink','readlinkat','access','faccessat'}
+ 
+ 
+ def summarize(path,initial_cwd,boundary):
+     cwd=str(initial_cwd);root=Path(boundary).resolve();pending={}
+-    reads={};writes={};mutations={};network=[];execs=[];outside=[];unresolved=[]
++    reads={};writes={};mutations={};network=[];execs=[];outside=[];unresolved=[];interrupted=[];exits=[]
+     def count(group,p):group[p]=group.get(p,0)+1
+     def absolute(p,args=''):
+         p=p.removesuffix(' (deleted)') if hasattr(p,'removesuffix') else p[:-10] if p.endswith(' (deleted)') else p
+@@ -27,17 +28,29 @@
+         match=re.match(r'^\s*(\d+)\s+(.*)$',raw)
+         if not match:continue
+         pid,body=match.groups()
+-        if '<unfinished ...>' in body:
+-            pending[pid]=body.split('<unfinished ...>',1)[0];continue
++        if body.startswith('+++ killed by ') or body.startswith('+++ exited with '):
++            prefix=pending.get(pid,'');op=re.match(r'(\w+)\(',prefix)
++            # Only a proven process termination plus a read-only metadata call
++            # resolves this case. An interrupted mutation stays unknown.
++            if op and op.group(1) in READ_ONLY_METADATA:
++                interrupted.append(dict(pid=pid,call=pending.pop(pid),termination=raw,
++                    conclusion='terminated read-only metadata syscall; no mutation'))
++            elif op and op.group(1) in ('exit','exit_group'):
++                exits.append(dict(pid=pid,call=pending.pop(pid),termination=raw))
++            continue
+         resumed=re.match(r'<\.\.\. \w+ resumed>(.*)$',body)
+         if resumed:
+             if pid not in pending:unresolved.append(raw);continue
+             body=pending.pop(pid)+resumed.group(1)
++        if '<unfinished ...>' in body:
++            pending[pid]=body.split('<unfinished ...>',1)[0];continue
+         m=re.match(r'(\w+)\((.*)\)\s+=\s+(.+)$',body)
+         if not m:continue
+         op,args,result=m.groups()
+         if op in NETWORK:network.append(raw)  # Count kernel attempts, including refused/failed calls.
+         if result.startswith('-1'):continue
++        if result.startswith('?'):
++            pending[pid]=body;continue  # Never infer success from unknown result.
+         strings=[]
+         for token in re.findall(r'"(?:[^"\\]|\\.)*"',args):
+             try:strings.append(ast.literal_eval(token))
+@@ -66,7 +79,12 @@
+             chosen=strings[1:] if op in ('symlink','symlinkat') else strings[:2] if op.startswith(('rename','link')) else strings[:1]
+             for text in chosen:
+                 p=absolute(text,args);count(mutations,p);check(p,raw)
++    for pid,prefix in pending.items():
++        op=re.match(r'(\w+)\(',prefix)
++        if op and op.group(1) in NETWORK:network.append('unfinished network syscall pid='+pid+' '+prefix)
+     return dict(read_open_paths=reads,write_paths=writes,mutation_paths=mutations,
+         outside_persistent_writes=outside,actual_network_syscalls=network,actual_execs=execs,
+         unresolved_relevant_lines=unresolved,pending_unfinished_lines=pending,
++        terminated_readonly_syscalls=interrupted,
++        completed_process_exits=exits,
+         scope='successful filesystem mutations plus all kernel network attempts, including failures; Python audit separately records pre-syscall refusals and exact module origins')
+--- /home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/tools/worker.py
++++ /home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/tools/worker.py
+@@ -10,7 +10,7 @@
+ out=Path(args.output).absolute()
+ if ROOT/'runs' not in out.parents or any(q.is_symlink() for q in (out,)+tuple(out.parents)):
+     print('invalid worker output',file=sys.stderr);sys.exit(78)
+-offline_guard.install(out)
++offline_guard.install(out,allowed_child_scripts=[ROOT/'src/writer_process.py'])
+ import os,json,time,unittest,importlib,hashlib,tempfile,resource
+ out.mkdir(parents=True,exist_ok=True)
+ for n in ('tmp','cache'):(out/n).mkdir(exist_ok=True)

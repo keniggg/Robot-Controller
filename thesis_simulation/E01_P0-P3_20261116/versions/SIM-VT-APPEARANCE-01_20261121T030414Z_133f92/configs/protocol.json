@@ -1,0 +1,243 @@
+{
+  "schema": 1,
+  "task": "SIM-VT-APPEARANCE-01",
+  "freeze_before_inference": true,
+  "states": [
+    {
+      "id": "D0",
+      "path": "evidence/static_sources/D0/state.json",
+      "sha256": "ebfd21f0bb9df641f6f8080820014ed422e071406f9585381ac15d101138290f",
+      "baseline_rgb": {
+        "path": "evidence/static_sources/D0/baseline.png",
+        "sha256": "d562972dc9656809237a0a64a5b91eeb74d6e15761f61d5cc6b982a9bf771e9e"
+      },
+      "baseline_depth": {
+        "path": "evidence/static_sources/D0/baseline_depth.npy",
+        "sha256": "007f69c888df38d7d73ca62f6a6f4d686a9fd01c672fab91ce658f907593874a"
+      },
+      "source_step": 228,
+      "simulation_time_s": 0.45600000000000035,
+      "source_run_id": "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002",
+      "physical_source_group_id": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+      "diagnostic_only": false
+    },
+    {
+      "id": "D1",
+      "path": "evidence/static_sources/D1/state.json",
+      "sha256": "b835a59d5a6b5e4266bff66ff16015fa489087a936bde98ca64a6a220a747b01",
+      "baseline_rgb": {
+        "path": "evidence/static_sources/D1/baseline.png",
+        "sha256": "496921cb3d31e1e5626df6886f61edb58311a7924a79619875330239346764b9"
+      },
+      "baseline_depth": {
+        "path": "evidence/static_sources/D1/baseline_depth.npy",
+        "sha256": "7c7cf14b4b524542a7dac7686c3a19a6d7cf570ad91a7130287814ab717f38c0"
+      },
+      "source_step": 228,
+      "simulation_time_s": 0.45600000000000035,
+      "source_run_id": "ANCHOR-01_candidate_01_static_preview",
+      "physical_source_group_id": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+      "diagnostic_only": true
+    },
+    {
+      "id": "D2",
+      "path": "evidence/static_sources/D2/state.json",
+      "sha256": "9f0d20d2578d6eb9435cf1beda843ea6e64bb49c4f12a80096093e4e9e3e7f23",
+      "baseline_rgb": {
+        "path": "evidence/static_sources/D2/baseline.png",
+        "sha256": "97a174e62fe916ad26c91232558bce19003304c2fa1aa09ecc44e7436eefe3c4"
+      },
+      "baseline_depth": {
+        "path": "evidence/static_sources/D2/baseline_depth.npy",
+        "sha256": "97f68ba83967ce636c7b923bf6676717ea31d3716eb90fd7812ef0e844b832bb"
+      },
+      "source_step": 228,
+      "simulation_time_s": 0.45600000000000035,
+      "source_run_id": "ANCHOR-01_candidate_02_static_preview",
+      "physical_source_group_id": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+      "diagnostic_only": true
+    }
+  ],
+  "conditions": [
+    {
+      "id": "A",
+      "label": "Current gray · current alpha",
+      "rgba": [
+        0.6499999761581421,
+        0.6499999761581421,
+        0.6499999761581421,
+        0.3499999940395355
+      ],
+      "appearance_config": {
+        "path": "configs/appearances/A.json",
+        "sha256": "ea2882f2cffdcaa3a425948a1ede418687b21a0d6559cf4a65d40a71bf164629"
+      }
+    },
+    {
+      "id": "B",
+      "label": "Black · current alpha",
+      "rgba": [
+        0.0,
+        0.0,
+        0.0,
+        0.3499999940395355
+      ],
+      "appearance_config": {
+        "path": "configs/appearances/B.json",
+        "sha256": "9ce5069b35df1dd068fa5d0f368af3b6f570dee8616c6581b97293c666e2fa6b"
+      }
+    },
+    {
+      "id": "C",
+      "label": "Gray · historical alpha",
+      "rgba": [
+        0.6499999761581421,
+        0.6499999761581421,
+        0.6499999761581421,
+        1.0
+      ],
+      "appearance_config": {
+        "path": "configs/appearances/C.json",
+        "sha256": "27bc1939e596e08dd081749cd4d648282dda4c3d1780cb7abd232e3a8b3e1b85"
+      }
+    },
+    {
+      "id": "D",
+      "label": "Historical opaque black",
+      "rgba": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "appearance_config": {
+        "path": "configs/appearances/D.json",
+        "sha256": "149dc951c059921aec66a1fc1410a800fc3aefb7bdae0f325200902b2f9ebe25"
+      }
+    }
+  ],
+  "cells": [
+    {
+      "cell_id": "D0__A",
+      "state_id": "D0",
+      "condition_id": "A"
+    },
+    {
+      "cell_id": "D0__B",
+      "state_id": "D0",
+      "condition_id": "B"
+    },
+    {
+      "cell_id": "D0__C",
+      "state_id": "D0",
+      "condition_id": "C"
+    },
+    {
+      "cell_id": "D0__D",
+      "state_id": "D0",
+      "condition_id": "D"
+    },
+    {
+      "cell_id": "D1__A",
+      "state_id": "D1",
+      "condition_id": "A"
+    },
+    {
+      "cell_id": "D1__B",
+      "state_id": "D1",
+      "condition_id": "B"
+    },
+    {
+      "cell_id": "D1__C",
+      "state_id": "D1",
+      "condition_id": "C"
+    },
+    {
+      "cell_id": "D1__D",
+      "state_id": "D1",
+      "condition_id": "D"
+    },
+    {
+      "cell_id": "D2__A",
+      "state_id": "D2",
+      "condition_id": "A"
+    },
+    {
+      "cell_id": "D2__B",
+      "state_id": "D2",
+      "condition_id": "B"
+    },
+    {
+      "cell_id": "D2__C",
+      "state_id": "D2",
+      "condition_id": "C"
+    },
+    {
+      "cell_id": "D2__D",
+      "state_id": "D2",
+      "condition_id": "D"
+    }
+  ],
+  "paired_contrasts": [
+    {
+      "before": "A",
+      "after": "B",
+      "factor": "RGB"
+    },
+    {
+      "before": "C",
+      "after": "D",
+      "factor": "RGB"
+    },
+    {
+      "before": "A",
+      "after": "C",
+      "factor": "alpha"
+    },
+    {
+      "before": "B",
+      "after": "D",
+      "factor": "alpha"
+    }
+  ],
+  "baseline_condition": "A",
+  "reference_condition": "D",
+  "reference_state": "D0",
+  "reference_cell": "D0__D",
+  "static_iou_min": 0.5,
+  "alpha_factor_distinct": true,
+  "equivalent_conditions": {},
+  "max_unique_cells": 12,
+  "current_effective_rgba": [
+    0.6499999761581421,
+    0.6499999761581421,
+    0.6499999761581421,
+    0.3499999940395355
+  ],
+  "historical_effective_rgba": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+  ],
+  "rendered_optics_receipt": {
+    "path": "configs/effective_render_config.json",
+    "sha256": "ddce9a5d2461d1c6e2b72508f56aaa214191c3f3d7807fa78e079ff760342c03"
+  },
+  "frozen_algorithms": {
+    "vision_config_sha256": "616b5561150507ea28ad5480ab5836181e50a55d848deebb1f675c2c4d2ddcae",
+    "weight_sha256": "8aa5ff5112ac9912471323feaba61d3ecc955b91959233d57ba6c41857853ef6",
+    "renderer_sha256": "4ddd520cb54c097c882c2cacd463cafde7e2213b6068a9e098e28550172566f3"
+  },
+  "physical_protocol": {
+    "max_physical_trials": 1,
+    "measured_steps_max": 859,
+    "reference_trajectory_sha256": "a9ea47ddf345f25a30705c15283221d96a8434e398e85a6a27dc2e0324f3e99f",
+    "source_snapshot_sha256": "ebfd21f0bb9df641f6f8080820014ed422e071406f9585381ac15d101138290f",
+    "model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+    "runs_require_fresh_index_zero": true,
+    "stop_before_writes_if_no_fresh_anchor": true
+  },
+  "order": "state-major, then appearance order, every frozen cell is evaluated",
+  "truth_scope": "separate sealed-predictions offline process only"
+}

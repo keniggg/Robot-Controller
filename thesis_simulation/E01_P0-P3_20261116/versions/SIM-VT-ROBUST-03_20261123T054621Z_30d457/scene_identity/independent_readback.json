@@ -1,0 +1,10 @@
+{
+  "all_three_outputs_byte_identical": true,
+  "sha256": {
+    "file_sha256.csv": "239cb9ea5ddbd473cd93ed6c28be7095c0022db1e016811dfdd8f15f48e59a91",
+    "identity_fields.json": "c595dbc22143341c1c7aaaed3dc127cfd25a954748c5bf29fbf4fd180abcad08",
+    "receipt.json": "11bb5fa9413f1bad749a6a599d63f4f59a70fc09d44c30aff22d87ad97d73998"
+  },
+  "sim_queries": 0,
+  "planner_queries": 0
+}

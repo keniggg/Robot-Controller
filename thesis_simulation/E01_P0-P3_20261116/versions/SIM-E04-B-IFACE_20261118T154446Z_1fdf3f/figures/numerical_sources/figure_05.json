@@ -1,0 +1,24 @@
+{
+  "title": "独立运动许可证书字段",
+  "caption": "字段直接读取证书数据结构。仅有软件构造的验证用例，真实运动许可未生成。",
+  "data": {
+    "fields": [
+      "certificate_id",
+      "model_hash",
+      "robot_state_hash",
+      "action_type",
+      "target_scope",
+      "valid_from",
+      "valid_until",
+      "allowed_joint_range",
+      "maximum_joint_velocity",
+      "maximum_gripper_increment",
+      "maximum_gripper_velocity",
+      "collision_clearance",
+      "kinematics_check",
+      "continuous_collision_check",
+      "generation_source",
+      "verification_status"
+    ]
+  }
+}

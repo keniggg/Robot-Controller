@@ -1,0 +1,10 @@
+{
+  "gate_source": "configs/geometric_match_protocol.json",
+  "model": "conditional upper bound for the A pose in the archived f1391 record, and reusable for proposals",
+  "max_pair_range_difference_m": 0.003,
+  "max_pair_view_ray_deg": 1,
+  "max_pair_camera_rotation_deg": 1,
+  "desired_inframe_fraction": 0.9,
+  "independence": "no detector outputs in projection math; same rigid target including skin",
+  "limitations": "Upper bound for cameras near specified A under given constraints only; no workspace impossibility claim."
+}

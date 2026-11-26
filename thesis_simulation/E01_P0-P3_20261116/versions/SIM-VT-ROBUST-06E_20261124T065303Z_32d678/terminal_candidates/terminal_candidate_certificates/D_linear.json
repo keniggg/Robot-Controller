@@ -1,0 +1,16 @@
+{
+  "forms": {
+    "D": {
+      "pivot_P": 0.9999999999999997,
+      "pivot_loss": 0.9925140624999996,
+      "pivot_48": 0.9925140624999996,
+      "radius": 1.0000000000000002,
+      "defect_budget": 0.00748593750000006,
+      "qvwarmsize": 24,
+      "shape_sha256": "f31a50f45352eef2970a1bad3afa0f31fee349acd279c8632fd7637554ff9497"
+    }
+  },
+  "cap_proof": "V0<=1, t=bz/sigma, u=P^-1 b/sigma; |t|<=1, (z+-u/5)^T P(z+-u/5)=V0+1/25+-2t/5. t<=1/20 or t>=-1/20 implies shifted norm <=53/50. Both caps contain center; union equals original whole 24D ellipsoid. Sign guard independently evaluated on successor. Any transition may remain in the same cap.",
+  "native_obligation": "two independent successor tests per source region; sign of successor chooses region in one mathematical edge only if global V0 bound proved",
+  "center_common_support": 2.428205001900165e-06
+}

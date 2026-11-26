@@ -1,0 +1,165 @@
+{
+  "cases": [
+    {
+      "id": 37,
+      "name": "closed_output_replaced",
+      "expected": "OUTPUT_FILE_REPLACED",
+      "observed": "OUTPUT_FILE_REPLACED",
+      "pass": true,
+      "raw": "requalification_orchestrator/software_attempt/closed_output_replaced/summary.json"
+    },
+    {
+      "id": 38,
+      "name": "wrong_expected_mjb_digest",
+      "expected": "OUTPUT_DIGEST_MISMATCH",
+      "observed": "OUTPUT_DIGEST_MISMATCH",
+      "pass": true,
+      "raw": "requalification_orchestrator/software_attempt/wrong_expected_mjb_digest/summary.json"
+    },
+    {
+      "id": 39,
+      "name": "late_validator_input_missing",
+      "expected": "ValueError: MISSING_RAW_TIMING_493",
+      "observed": "ValueError: MISSING_RAW_TIMING_493",
+      "pass": true,
+      "raw": "requalification_orchestrator/software_attempt/late_validator_input_missing/summary.json"
+    }
+  ],
+  "runs": [
+    {
+      "name": "same_bundle_11_gates",
+      "mode": "positive",
+      "status": "SOFTWARE_CHAIN_COMPLETE",
+      "returncode": 0,
+      "observed": "SOFTWARE_CHAIN_COMPLETE",
+      "expected": "SOFTWARE_CHAIN_COMPLETE",
+      "completed": 11,
+      "reserved_stages": [
+        "input_identity",
+        "model_structure",
+        "state_108",
+        "geometry_136",
+        "fcl_85",
+        "local_continuous_geometry",
+        "terminal_set",
+        "leaves_32",
+        "prefix_247",
+        "timing_493",
+        "inflight_986"
+      ],
+      "actual_validator_child_returns": 8,
+      "chain_verified": true,
+      "real_model_calls": 0,
+      "xml_loads": 0,
+      "formal_grants": 0,
+      "pass": true,
+      "repeated_identical_run": "ORCHESTRATOR_ALREADY_RESERVED"
+    },
+    {
+      "name": "closed_output_replaced",
+      "mode": "replace",
+      "status": "FAILED_CLOSED",
+      "returncode": 3,
+      "observed": "OUTPUT_FILE_REPLACED",
+      "expected": "OUTPUT_FILE_REPLACED",
+      "completed": 0,
+      "reserved_stages": [
+        "input_identity"
+      ],
+      "actual_validator_child_returns": 0,
+      "chain_verified": true,
+      "real_model_calls": 0,
+      "xml_loads": 0,
+      "formal_grants": 0,
+      "pass": true
+    },
+    {
+      "name": "wrong_expected_mjb_digest",
+      "mode": "hash",
+      "status": "FAILED_CLOSED",
+      "returncode": 3,
+      "observed": "OUTPUT_DIGEST_MISMATCH",
+      "expected": "OUTPUT_DIGEST_MISMATCH",
+      "completed": 0,
+      "reserved_stages": [
+        "input_identity"
+      ],
+      "actual_validator_child_returns": 0,
+      "chain_verified": true,
+      "real_model_calls": 0,
+      "xml_loads": 0,
+      "formal_grants": 0,
+      "pass": true
+    },
+    {
+      "name": "late_validator_input_missing",
+      "mode": "missing",
+      "status": "FAILED_CLOSED",
+      "returncode": 3,
+      "observed": "ValueError: MISSING_RAW_TIMING_493",
+      "expected": "ValueError: MISSING_RAW_TIMING_493",
+      "completed": 9,
+      "reserved_stages": [
+        "input_identity",
+        "model_structure",
+        "state_108",
+        "geometry_136",
+        "fcl_85",
+        "local_continuous_geometry",
+        "terminal_set",
+        "leaves_32",
+        "prefix_247",
+        "timing_493"
+      ],
+      "actual_validator_child_returns": 7,
+      "chain_verified": true,
+      "real_model_calls": 0,
+      "xml_loads": 0,
+      "formal_grants": 0,
+      "pass": true
+    },
+    {
+      "name": "continuous_bound_nonpositive",
+      "mode": "lower",
+      "status": "FAILED_CLOSED",
+      "returncode": 3,
+      "observed": "LOCAL_CONTINUOUS_LOWER_BOUND",
+      "expected": "LOCAL_CONTINUOUS_LOWER_BOUND",
+      "completed": 5,
+      "reserved_stages": [
+        "input_identity",
+        "model_structure",
+        "state_108",
+        "geometry_136",
+        "fcl_85",
+        "local_continuous_geometry"
+      ],
+      "actual_validator_child_returns": 4,
+      "chain_verified": true,
+      "real_model_calls": 0,
+      "xml_loads": 0,
+      "formal_grants": 0,
+      "pass": true
+    },
+    {
+      "name": "fixture_in_new_model_domain",
+      "mode": "domain",
+      "status": "FAILED_CLOSED",
+      "returncode": 3,
+      "observed": "FROZEN_INPUT_CONTEXT",
+      "expected": "FROZEN_INPUT_CONTEXT",
+      "completed": 0,
+      "reserved_stages": [
+        "input_identity"
+      ],
+      "actual_validator_child_returns": 0,
+      "chain_verified": true,
+      "real_model_calls": 0,
+      "xml_loads": 0,
+      "formal_grants": 0,
+      "pass": true
+    }
+  ],
+  "passed": 6,
+  "total": 6
+}

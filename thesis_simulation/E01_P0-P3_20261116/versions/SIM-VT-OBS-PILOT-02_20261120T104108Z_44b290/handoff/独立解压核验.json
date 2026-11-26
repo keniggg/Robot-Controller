@@ -1,0 +1,18 @@
+{
+  "status": "INDEPENDENT_EXTRACTION_AND_READBACK_PASS",
+  "zip_name": "Windows_手动交接_SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290.zip",
+  "zip_bytes": 29462217,
+  "zip_sha256": "39aa97161f121bebae78256331f93a4c25a6579cbe7baf46ccae58031e67feba",
+  "embedded_file_listing_sha256": "04285d907d4b0e052d1871ff779e6d8faa8ed2e7b8edb0b9f5f1ebdff4b33262",
+  "payload_files_verified": 291,
+  "zip_members_including_listing": 292,
+  "utf8_bom": true,
+  "original_integration_steps_verified": 859,
+  "control_writes_verified": 859,
+  "physical_new_steps_during_audit": 0,
+  "inference_during_audit": 0,
+  "online_frames_verified": 26,
+  "online_detector_calls_verified": 9,
+  "online_qualified_anchors_verified": 0,
+  "matches_authoritative_archive_readback": true
+}

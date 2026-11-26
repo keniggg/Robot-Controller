@@ -1,0 +1,44 @@
+{
+  "purpose": "reproducibility on common archived physical values, excluding process times and changed guard policy",
+  "historical": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-SETTLE-01_20261119T104528Z_adc61f/settling/preparation/trajectory.jsonl",
+    "sha256": "2f21c544b8d15fb5560dcdbc779e9333e8d4bce100a3e1b7fa8313b76e1b6d7f"
+  },
+  "characterization": {
+    "path": "characterization/physical/trajectory.jsonl",
+    "sha256": "d41ee1ea50f78ba8eb3fcd429ab3d8db5e52d2bf343b51974fe789edf00e5a5f"
+  },
+  "historical_nominal_row_included": true,
+  "samples_compared": 18,
+  "physical_increments_compared": 17,
+  "all_common_fields_equal": true,
+  "unequal_steps_by_field": {
+    "target_pos_m": [],
+    "target_quaternion_wxyz": [],
+    "target_linear_velocity_m_s": [],
+    "target_angular_velocity_rad_s": [],
+    "target_qacc_world_m_s2": [],
+    "support_force_up_n": [],
+    "support_penetration_m": [],
+    "robot_qpos": [],
+    "robot_qvel": [],
+    "opening_m": [],
+    "actuator_position_reference": [],
+    "actuator_force": [],
+    "active_support": [],
+    "constraint_count": [],
+    "warning_counts": [],
+    "unexpected_pairs": [],
+    "simulated_seconds": []
+  },
+  "new_physical_steps": 128,
+  "new_changed_reference_steps": [],
+  "new_max_arm_tracking_error_rad": 0.005688948189398288,
+  "new_max_finger_tracking_error_m": 1.3046644302024124e-06,
+  "new_opening_m": {
+    "start": 0.049999493996214055,
+    "end": 0.049999484467285665,
+    "min": 0.049999484467285665,
+    "max": 0.049999493996214055
+  }
+}

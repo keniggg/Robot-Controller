@@ -1,0 +1,89 @@
+{
+  "figure_id": "figure_02",
+  "scope": "static_mesh_probes_and_historical_configuration",
+  "units_as_in_source": true,
+  "sources": [
+    {
+      "path": "results/model_constraint_audit.json",
+      "sha256": "e052aabae35b52a6936d4f342ac7ed817c91c0c9d65cf6176cf8cc68bea149e1"
+    },
+    {
+      "path": "scripts/figures_p0.py",
+      "sha256": "28557c63aac157f74d2cd2a32cf95c6e24f8ed1f6538d7d9fd699c618de6591f"
+    }
+  ],
+  "data": {
+    "command_gap": "u_right-u_left",
+    "feedback_gap": "q_right-q_left",
+    "feedback_velocity_gap": "v_right-v_left",
+    "geometry_gap_definition": "signed gap between projected support intervals of static collision meshes Link7/Link8 along right slide axis; excludes skins and does not provide swept clearance",
+    "geometry_probes": [
+      {
+        "frame_id": 177,
+        "geometry_offset_to_q_gap_m": -5.060037440093867e-07,
+        "historical_command_gap_m": 0.01956,
+        "left_q_m": -0.011336849778326942,
+        "physics_step": 5534,
+        "q_gap_m": 0.022675103210549656,
+        "q_gap_rate_m_s": 0.0005103007811269965,
+        "right_q_m": 0.011338253432222715,
+        "slot": 166,
+        "static_projected_collision_mesh_gap_m": 0.022674597206805647,
+        "timestamp_sim": 11.068000000000366,
+        "trial_id": "view_contact_01"
+      },
+      {
+        "frame_id": 42,
+        "geometry_offset_to_q_gap_m": -5.060042360810479e-07,
+        "historical_command_gap_m": 0.05,
+        "left_q_m": -0.025000028393802592,
+        "physics_step": 1367,
+        "q_gap_m": 0.049999989326028074,
+        "q_gap_rate_m_s": 1.1260902405359845e-15,
+        "right_q_m": 0.024999960932225482,
+        "slot": 41,
+        "static_projected_collision_mesh_gap_m": 0.04999948332179199,
+        "timestamp_sim": 2.7339999999999205,
+        "trial_id": "left_02"
+      },
+      {
+        "frame_id": 67,
+        "geometry_offset_to_q_gap_m": -5.060042359283923e-07,
+        "historical_command_gap_m": 0.05,
+        "left_q_m": -0.02500065130722416,
+        "physics_step": 2067,
+        "q_gap_m": 0.05000203248368068,
+        "q_gap_rate_m_s": 3.5876253485304233e-07,
+        "right_q_m": 0.02500138117645652,
+        "slot": 62,
+        "static_projected_collision_mesh_gap_m": 0.05000152647944475,
+        "timestamp_sim": 4.133999999999767,
+        "trial_id": "view_clip_01"
+      }
+    ],
+    "mimic_equality": {
+      "joint1": "left_finger",
+      "joint2": "right_finger",
+      "name": "A_urdf_finger_mimic",
+      "polycoef": "0 -1 0 0 0",
+      "solref": "0.004 1"
+    },
+    "nominal_algebraic_joint_range_gap_m": [
+      0.0,
+      0.1
+    ],
+    "physical_opening_verified": false,
+    "position_target_gap_range_m": [
+      0.0,
+      0.05
+    ],
+    "previous_working_opening_m": [
+      0,
+      0.0501
+    ],
+    "public_observed_feedback_gap_range_m": [
+      0.022675103210549656,
+      0.05000203248368068
+    ]
+  }
+}

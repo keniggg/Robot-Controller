@@ -1,0 +1,11 @@
+{
+  "start_utc": "2026-11-17T16:16:54+00:00",
+  "deadline_utc": "2026-11-17T17:06:54+00:00",
+  "deadline_epoch": 1794935214.0,
+  "active": false,
+  "user_authorization": "50分钟后如果本会话窗口还在运行就保存并暂停",
+  "single_use": true,
+  "no_automatic_resume": true,
+  "retired_because": "current limited task finished before fixed deadline; no automatic resume",
+  "retired_at_utc": "2026-11-17T16:49:13.951648+00:00"
+}

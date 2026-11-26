@@ -1,0 +1,136 @@
+{
+  "status": "FROZEN_BEFORE_MOTION_BRANCH_EXECUTION_AND_SUPERVISION",
+  "development_scope": "sealed, previously seen archives; equal Q1/Q2 and propagation",
+  "legacy_float_pool": "previous and current finite, forward and forward/backward-consistent float32 as produced by original code; before RANSAC",
+  "intervention": "drop if at least one endpoint has a Q2 context vote; target and unknown otherwise survive",
+  "reference": "latest causally delivered and admitted detector mask, identical Q2 Lab anchor and separability test; no predicted masks and no final Q2 decision",
+  "endpoint_sampling": "original frame validity and numpy.rint nearest-even per axis, outside/nonfinite unknown; full BGR frame Lab via Q2 lab_bins",
+  "fitting": "unchanged cv2.estimateAffinePartial2D/RANSAC, guards and V2 post-fit depth",
+  "randomness": "original cv2 seed at tracker initialization; fixed pool A0/A1 set identical seed before each pair",
+  "ransac_seed": 13,
+  "iou_min": 0.5,
+  "scope": [
+    "same pool A0/A1",
+    "full causal 9 branch",
+    "CONTACT prefix through 1006"
+  ],
+  "source_files": {
+    "source_snapshot/motion_variant/tracker_motion_hook.py": "e9e3aee196ac074830b4bab53381aedae744032195d606f26c0e79afe4950948",
+    "source_snapshot/motion_variant/tracker_motion_hook.patch": "d1052cdaebbbe380052ea2d0e73813744a8f0d13f808576e2ffe600f3b1bbf60",
+    "configs/causal_mask_prop_freeze.json": "987326279b1b20ecd52319be19568c1410c058d825da658473245356f2a0f3d5",
+    "source/motion_context_veto.py": "29b7f368b4443ed29454b85d2664cd0249dd8c4a76f5c26709c848064cbf2d29",
+    "source/prepare_motion_runtime.py": "48628106c8a206d7b2652e4d0c0313ba3cee2b85649eb48f7519eda6da5b9265",
+    "source/replay_motion.py": "6bd59de4c56948370f5faed913b0b9554a87d1d4fd6cefde1057485c5a5012c3",
+    "source/test_motion_context_veto.py": "34f9c80a8f63836f08abc4b96959c055627b3df8ef34a8a85427cffec6e99564",
+    "source/replay_legacy_mask_prop.py": "12dab682cae566068d8e3cc3f737eb5242635aa4622f1b788f81430d546e6145",
+    "configs/legacy_observation_contract.json": "205e48a08a4f009109269a689d958c7f74c54f8c054811a41b36d7c8ad67f286",
+    "audit/visual_source_recovery.json": "45de3fdb8ee7bd55c4e2c71c83479d60f96ea028f995f31728d452c51b0a870c"
+  },
+  "inputs": {
+    "CONTACT__nominal": {
+      "path": "configs/candidate_inputs/CONTACT__nominal.json",
+      "sha256": "ddc2865cd0572c19501aa75bd8a3f7589364838441a54c401e4fa09bad9053ca",
+      "archive_schedule": {
+        "path": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508/raw/contact_attempt_001/vision/frames.jsonl",
+        "sha256": "85d736587e5d14272a722010fb8ade533109ac66ddb337d359a8ba3d56b47956"
+      },
+      "original_observation_manifest_sha256": "6dbb788343e640f5b07d37f94315a20113820effc7dd7f745470ecd44731578d",
+      "exposures": 1013
+    },
+    "N1__assumed_detector_delivery_gap": {
+      "path": "configs/candidate_inputs/N1__assumed_detector_delivery_gap.json",
+      "sha256": "26a3ea00a0c736b5d2012ed7fa4a5454b36465d7e145884ccc74406c1c165d5f",
+      "archive_schedule": {
+        "path": "SIM-VT-QUALITY-TRAJ-01_20261121T044849Z_8ea49b/replays/N1/branches/assumed_detector_delivery_gap/delivery_rows.jsonl",
+        "sha256": "a5c2d4fda01962772800cf8ce12d471f7d76b61eadacf23755bf1286c2666e9a"
+      },
+      "original_observation_manifest_sha256": "de67871f460f684cb09854366cc1bbcadaf9083b2e969f110064770c5235cd87",
+      "exposures": 55
+    },
+    "N1__native": {
+      "path": "configs/candidate_inputs/N1__native.json",
+      "sha256": "0c62beb71a209540c5c03779b1b885071fbf9ba9eaa381fe0f988c1a3b98bc74",
+      "archive_schedule": {
+        "path": "SIM-VT-QUALITY-TRAJ-01_20261121T044849Z_8ea49b/replays/N1/branches/native/delivery_rows.jsonl",
+        "sha256": "4b4cc122acbb1800df8e93559ffedfae6fa124936fed959e3728100d968266a1"
+      },
+      "original_observation_manifest_sha256": "1749f6e892a180696d4df5bc825c54459fcb500ea72a65a3a512950236222d3b",
+      "exposures": 55
+    },
+    "N2__assumed_detector_delivery_gap": {
+      "path": "configs/candidate_inputs/N2__assumed_detector_delivery_gap.json",
+      "sha256": "a0bef4822f3fb66b9d95bfc0582ab8d60171610839d843b457c007f63d5ffd85",
+      "archive_schedule": {
+        "path": "SIM-VT-QUALITY-TRAJ-01_20261121T044849Z_8ea49b/replays/N2/branches/assumed_detector_delivery_gap/delivery_rows.jsonl",
+        "sha256": "c522d0267a67613234aea1f4a16f99a472d911aff56ff3287bb7bfbcf6e3c982"
+      },
+      "original_observation_manifest_sha256": "40906f9f6c38707257aa5d77a52692dc3894fe7c27533432fae542e0d5d730b8",
+      "exposures": 277
+    },
+    "N2__native": {
+      "path": "configs/candidate_inputs/N2__native.json",
+      "sha256": "0bbd9ebba60fbf7db551839df4f44b434dd97e0eb0762a30aa9c5d662349e348",
+      "archive_schedule": {
+        "path": "SIM-VT-QUALITY-TRAJ-01_20261121T044849Z_8ea49b/replays/N2/branches/native/delivery_rows.jsonl",
+        "sha256": "c80f6830dcc240bee0af332a3cf124de23b3f4f0351684ebd5353562ba5c4eee"
+      },
+      "original_observation_manifest_sha256": "ac286a8f5e632307fff977b0cebee0be7224fde4f0ff84353eebe6743f48ba90",
+      "exposures": 277
+    },
+    "N3__assumed_detector_delivery_gap": {
+      "path": "configs/candidate_inputs/N3__assumed_detector_delivery_gap.json",
+      "sha256": "c7ea16e18142eddb42a6af9142d8305c9ed8d95d466420027d56a4292e2ba373",
+      "archive_schedule": {
+        "path": "SIM-VT-QUALITY-TRAJ-01_20261121T044849Z_8ea49b/replays/N3/branches/assumed_detector_delivery_gap/delivery_rows.jsonl",
+        "sha256": "f9830578be0984a0b220b53564ab209a855c49a2605186480855f42670ed0b37"
+      },
+      "original_observation_manifest_sha256": "420ddfa9afe70fe05e245afc960d453cefad6a740276310e468cfa45fe32f768",
+      "exposures": 143
+    },
+    "N3__native": {
+      "path": "configs/candidate_inputs/N3__native.json",
+      "sha256": "04eadd50b693a3258f39db23bfbfbb10add6974925a4fd45a3595bf7beac3359",
+      "archive_schedule": {
+        "path": "SIM-VT-QUALITY-TRAJ-01_20261121T044849Z_8ea49b/replays/N3/branches/native/delivery_rows.jsonl",
+        "sha256": "a19d5b003b9a0dcf97f2868d7803937bd176bf27146aac1b356d5f3b4b54aa0e"
+      },
+      "original_observation_manifest_sha256": "3d318504a3a25c20fe2aa0ac5ce49069b8e21dba9ac7c8dd6e4d5ac0dee710c1",
+      "exposures": 143
+    },
+    "view_clip_01__nominal_archive": {
+      "path": "configs/candidate_inputs/view_clip_01__nominal_archive.json",
+      "sha256": "dd86f6eac05f9baf5a7a9d07d3dc895a7e39046a966bc9d42b1165c132f70276",
+      "archive_schedule": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/tracker_approved_index/view_clip_01.jsonl",
+        "sha256": "6c0e78a121175d2f9120560c405e9f3d700a69e26368526198270b170e63a4e3"
+      },
+      "original_observation_manifest_sha256": "4eaa1008549f62ee0fe58f2c57d6577c3adf0d31f869c3025f788b642b2dda54",
+      "exposures": 77
+    },
+    "view_contact_01__nominal_archive": {
+      "path": "configs/candidate_inputs/view_contact_01__nominal_archive.json",
+      "sha256": "cdeaa66c6d5ea6afdada1e46513c0791e3abc82b143a9532f48cafa884d5bfeb",
+      "archive_schedule": {
+        "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/tracker_approved_index/view_contact_01.jsonl",
+        "sha256": "0cef8ec9ed50ad8908c234e18ebb6407b02abb296f0f631bf21485204cf1461a"
+      },
+      "original_observation_manifest_sha256": "52053e5ed396e0479e35bd9014310aae065c4b3a9b1bdfecb56e6e594f05f9a0",
+      "exposures": 176
+    },
+    "CONTACT__nominal_prefix1007": {
+      "path": "configs/candidate_inputs/CONTACT__nominal_prefix1007.json",
+      "sha256": "c6280cb1cb41ca8d523f5980cd292195914398e31a0d9c7153e4fcc4b48bc5bb",
+      "archive_schedule": {
+        "path": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508/raw/contact_attempt_001/vision/frames.jsonl",
+        "sha256": "85d736587e5d14272a722010fb8ade533109ac66ddb337d359a8ba3d56b47956"
+      },
+      "original_observation_manifest_sha256": "6dbb788343e640f5b07d37f94315a20113820effc7dd7f745470ecd44731578d",
+      "exposures": 1007
+    }
+  },
+  "supervision": false,
+  "physics_trials": 0,
+  "mujoco_steps": 0,
+  "yolo_calls": 0,
+  "renders": 0
+}

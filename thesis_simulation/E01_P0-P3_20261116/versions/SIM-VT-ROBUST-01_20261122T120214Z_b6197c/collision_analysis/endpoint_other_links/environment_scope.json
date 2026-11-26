@@ -1,0 +1,822 @@
+{
+  "poses": {
+    "ORIGINAL_A": {
+      "nominal_minimum_nonfinger_m": 0.04688760501515675,
+      "nominal_minimum_pair": [
+        "Grasp_base",
+        "diagnostic_target"
+      ],
+      "checked_names": [
+        "Grasp_base",
+        "Link1",
+        "Link2",
+        "Link3",
+        "Link4",
+        "Link5",
+        "Link6"
+      ],
+      "world_objects": [
+        "carton_work_support",
+        "diagnostic_target",
+        "observed_support"
+      ],
+      "archived_input_fingers_m": [
+        -0.02499954624715729,
+        0.02500044422391421
+      ],
+      "all_others_upstream_of_finger_prismatic_joints": true,
+      "selected_signed_box_motion_upper_m": 0.017262107044351334,
+      "other_links_entire_box_lower_bound_m": 0.029625487970805414,
+      "max_empirical_motion_upper_m": 0.015224859169646802,
+      "other_links_all_history_lower_bound_m": 0.031662735845509944,
+      "relations": [
+        {
+          "pair": [
+            "Link2",
+            "diagnostic_target"
+          ],
+          "nominal_m": 0.319094823072607,
+          "conservative_entire_box_lower_m": 0.3018327060282557
+        },
+        {
+          "pair": [
+            "Link2",
+            "carton_work_support"
+          ],
+          "nominal_m": 0.23997371390428243,
+          "conservative_entire_box_lower_m": 0.2227115968599311
+        },
+        {
+          "pair": [
+            "Link2",
+            "observed_support"
+          ],
+          "nominal_m": 0.1567337534407951,
+          "conservative_entire_box_lower_m": 0.13947163639644378
+        },
+        {
+          "pair": [
+            "Link6",
+            "diagnostic_target"
+          ],
+          "nominal_m": 0.12281747755100286,
+          "conservative_entire_box_lower_m": 0.10555536050665154
+        },
+        {
+          "pair": [
+            "Link6",
+            "carton_work_support"
+          ],
+          "nominal_m": 0.13495324867050137,
+          "conservative_entire_box_lower_m": 0.11769113162615005
+        },
+        {
+          "pair": [
+            "Link6",
+            "observed_support"
+          ],
+          "nominal_m": 0.3048766526281061,
+          "conservative_entire_box_lower_m": 0.28761453558375477
+        },
+        {
+          "pair": [
+            "Link3",
+            "diagnostic_target"
+          ],
+          "nominal_m": 0.23652895577110175,
+          "conservative_entire_box_lower_m": 0.21926683872675043
+        },
+        {
+          "pair": [
+            "Link3",
+            "carton_work_support"
+          ],
+          "nominal_m": 0.234275661688368,
+          "conservative_entire_box_lower_m": 0.21701354464401668
+        },
+        {
+          "pair": [
+            "Link3",
+            "observed_support"
+          ],
+          "nominal_m": 0.28786771897450025,
+          "conservative_entire_box_lower_m": 0.27060560193014893
+        },
+        {
+          "pair": [
+            "Link1",
+            "diagnostic_target"
+          ],
+          "nominal_m": 0.3007075200100317,
+          "conservative_entire_box_lower_m": 0.2834454029656804
+        },
+        {
+          "pair": [
+            "Link1",
+            "carton_work_support"
+          ],
+          "nominal_m": 0.1670504001078539,
+          "conservative_entire_box_lower_m": 0.1497882830635026
+        },
+        {
+          "pair": [
+            "Link1",
+            "observed_support"
+          ],
+          "nominal_m": 0.10490000081062317,
+          "conservative_entire_box_lower_m": 0.08763788376627185
+        },
+        {
+          "pair": [
+            "Link5",
+            "diagnostic_target"
+          ],
+          "nominal_m": 0.11737214344246912,
+          "conservative_entire_box_lower_m": 0.10011002639811778
+        },
+        {
+          "pair": [
+            "Link5",
+            "carton_work_support"
+          ],
+          "nominal_m": 0.12891890448363408,
+          "conservative_entire_box_lower_m": 0.11165678743928276
+        },
+        {
+          "pair": [
+            "Link5",
+            "observed_support"
+          ],
+          "nominal_m": 0.2971537421472147,
+          "conservative_entire_box_lower_m": 0.27989162510286336
+        },
+        {
+          "pair": [
+            "Grasp_base",
+            "diagnostic_target"
+          ],
+          "nominal_m": 0.04688760501515675,
+          "conservative_entire_box_lower_m": 0.029625487970805414
+        },
+        {
+          "pair": [
+            "Grasp_base",
+            "carton_work_support"
+          ],
+          "nominal_m": 0.05681855923884846,
+          "conservative_entire_box_lower_m": 0.039556442194497124
+        },
+        {
+          "pair": [
+            "Grasp_base",
+            "observed_support"
+          ],
+          "nominal_m": 0.235663210229835,
+          "conservative_entire_box_lower_m": 0.21840109318548367
+        },
+        {
+          "pair": [
+            "Link4",
+            "diagnostic_target"
+          ],
+          "nominal_m": 0.16618005898895502,
+          "conservative_entire_box_lower_m": 0.1489179419446037
+        },
+        {
+          "pair": [
+            "Link4",
+            "carton_work_support"
+          ],
+          "nominal_m": 0.17831583010845353,
+          "conservative_entire_box_lower_m": 0.1610537130641022
+        },
+        {
+          "pair": [
+            "Link4",
+            "observed_support"
+          ],
+          "nominal_m": 0.294151440386476,
+          "conservative_entire_box_lower_m": 0.2768893233421247
+        }
+      ]
+    },
+    "STRICT_LOCAL": {
+      "nominal_minimum_nonfinger_m": 0.04948339027504012,
+      "nominal_minimum_pair": [
+        "Grasp_base",
+        "diagnostic_target"
+      ],
+      "checked_names": [
+        "Grasp_base",
+        "Link1",
+        "Link2",
+        "Link3",
+        "Link4",
+        "Link5",
+        "Link6"
+      ],
+      "world_objects": [
+        "carton_work_support",
+        "diagnostic_target",
+        "observed_support"
+      ],
+      "archived_input_fingers_m": [
+        -0.02499954624715729,
+        0.02500044422391421
+      ],
+      "all_others_upstream_of_finger_prismatic_joints": true,
+      "selected_signed_box_motion_upper_m": 0.017262107044351334,
+      "other_links_entire_box_lower_bound_m": 0.03222127323068878,
+      "max_empirical_motion_upper_m": 0.015224859169646802,
+      "other_links_all_history_lower_bound_m": 0.03425852110539331,
+      "relations": [
+        {
+          "pair": [
+            "Link2",
+            "diagnostic_target"
+          ],
+          "nominal_m": 0.31912174993133574,
+          "conservative_entire_box_lower_m": 0.3018596328869844
+        },
+        {
+          "pair": [
+            "Link2",
+            "carton_work_support"
+          ],
+          "nominal_m": 0.2399886315566023,
+          "conservative_entire_box_lower_m": 0.22272651451225098
+        },
+        {
+          "pair": [
+            "Link2",
+            "observed_support"
+          ],
+          "nominal_m": 0.15673375798860995,
+          "conservative_entire_box_lower_m": 0.13947164094425862
+        },
+        {
+          "pair": [
+            "Link6",
+            "diagnostic_target"
+          ],
+          "nominal_m": 0.1253625394913089,
+          "conservative_entire_box_lower_m": 0.10810042244695758
+        },
+        {
+          "pair": [
+            "Link6",
+            "carton_work_support"
+          ],
+          "nominal_m": 0.13749831061080742,
+          "conservative_entire_box_lower_m": 0.1202361935664561
+        },
+        {
+          "pair": [
+            "Link6",
+            "observed_support"
+          ],
+          "nominal_m": 0.30753729174373556,
+          "conservative_entire_box_lower_m": 0.29027517469938424
+        },
+        {
+          "pair": [
+            "Link3",
+            "diagnostic_target"
+          ],
+          "nominal_m": 0.23732983924096093,
+          "conservative_entire_box_lower_m": 0.2200677221966096
+        },
+        {
+          "pair": [
+            "Link3",
+            "carton_work_support"
+          ],
+          "nominal_m": 0.23540575740299854,
+          "conservative_entire_box_lower_m": 0.21814364035864722
+        },
+        {
+          "pair": [
+            "Link3",
+            "observed_support"
+          ],
+          "nominal_m": 0.28905456326788487,
+          "conservative_entire_box_lower_m": 0.27179244622353355
+        },
+        {
+          "pair": [
+            "Link1",
+            "diagnostic_target"
+          ],
+          "nominal_m": 0.3007143083971829,
+          "conservative_entire_box_lower_m": 0.28345219135283156
+        },
+        {
+          "pair": [
+            "Link1",
+            "carton_work_support"
+          ],
+          "nominal_m": 0.1670472622652105,
+          "conservative_entire_box_lower_m": 0.14978514522085917
+        },
+        {
+          "pair": [
+            "Link1",
+            "observed_support"
+          ],
+          "nominal_m": 0.10490000081062317,
+          "conservative_entire_box_lower_m": 0.08763788376627185
+        },
+        {
+          "pair": [
+            "Link5",
+            "diagnostic_target"
+          ],
+          "nominal_m": 0.11983570149279835,
+          "conservative_entire_box_lower_m": 0.10257358444844702
+        },
+        {
+          "pair": [
+            "Link5",
+            "carton_work_support"
+          ],
+          "nominal_m": 0.13154298542912823,
+          "conservative_entire_box_lower_m": 0.11428086838477691
+        },
+        {
+          "pair": [
+            "Link5",
+            "observed_support"
+          ],
+          "nominal_m": 0.29981355710846125,
+          "conservative_entire_box_lower_m": 0.2825514400641099
+        },
+        {
+          "pair": [
+            "Grasp_base",
+            "diagnostic_target"
+          ],
+          "nominal_m": 0.04948339027504012,
+          "conservative_entire_box_lower_m": 0.03222127323068878
+        },
+        {
+          "pair": [
+            "Grasp_base",
+            "carton_work_support"
+          ],
+          "nominal_m": 0.059609580045561994,
+          "conservative_entire_box_lower_m": 0.04234746300121066
+        },
+        {
+          "pair": [
+            "Grasp_base",
+            "observed_support"
+          ],
+          "nominal_m": 0.23777445262106858,
+          "conservative_entire_box_lower_m": 0.22051233557671726
+        },
+        {
+          "pair": [
+            "Link4",
+            "diagnostic_target"
+          ],
+          "nominal_m": 0.16880625569600574,
+          "conservative_entire_box_lower_m": 0.15154413865165442
+        },
+        {
+          "pair": [
+            "Link4",
+            "carton_work_support"
+          ],
+          "nominal_m": 0.18094202681550425,
+          "conservative_entire_box_lower_m": 0.16367990977115293
+        },
+        {
+          "pair": [
+            "Link4",
+            "observed_support"
+          ],
+          "nominal_m": 0.29586480119524583,
+          "conservative_entire_box_lower_m": 0.2786026841508945
+        }
+      ]
+    },
+    "SMALL_CORRECTION": {
+      "nominal_minimum_nonfinger_m": 0.05479606350717324,
+      "nominal_minimum_pair": [
+        "Grasp_base",
+        "diagnostic_target"
+      ],
+      "checked_names": [
+        "Grasp_base",
+        "Link1",
+        "Link2",
+        "Link3",
+        "Link4",
+        "Link5",
+        "Link6"
+      ],
+      "world_objects": [
+        "carton_work_support",
+        "diagnostic_target",
+        "observed_support"
+      ],
+      "archived_input_fingers_m": [
+        -0.02499954624715729,
+        0.02500044422391421
+      ],
+      "all_others_upstream_of_finger_prismatic_joints": true,
+      "selected_signed_box_motion_upper_m": 0.017262107044351334,
+      "other_links_entire_box_lower_bound_m": 0.037533946462821904,
+      "max_empirical_motion_upper_m": 0.015224859169646802,
+      "other_links_all_history_lower_bound_m": 0.039571194337526434,
+      "relations": [
+        {
+          "pair": [
+            "Link2",
+            "diagnostic_target"
+          ],
+          "nominal_m": 0.32208986002566015,
+          "conservative_entire_box_lower_m": 0.3048277429813088
+        },
+        {
+          "pair": [
+            "Link2",
+            "carton_work_support"
+          ],
+          "nominal_m": 0.24044827192770446,
+          "conservative_entire_box_lower_m": 0.22318615488335314
+        },
+        {
+          "pair": [
+            "Link2",
+            "observed_support"
+          ],
+          "nominal_m": 0.15673528416913016,
+          "conservative_entire_box_lower_m": 0.13947316712477884
+        },
+        {
+          "pair": [
+            "Link6",
+            "diagnostic_target"
+          ],
+          "nominal_m": 0.13053881657814462,
+          "conservative_entire_box_lower_m": 0.1132766995337933
+        },
+        {
+          "pair": [
+            "Link6",
+            "carton_work_support"
+          ],
+          "nominal_m": 0.14267458769764313,
+          "conservative_entire_box_lower_m": 0.1254124706532918
+        },
+        {
+          "pair": [
+            "Link6",
+            "observed_support"
+          ],
+          "nominal_m": 0.3101007486922252,
+          "conservative_entire_box_lower_m": 0.2928386316478739
+        },
+        {
+          "pair": [
+            "Link3",
+            "diagnostic_target"
+          ],
+          "nominal_m": 0.2408106584206627,
+          "conservative_entire_box_lower_m": 0.2235485413763114
+        },
+        {
+          "pair": [
+            "Link3",
+            "carton_work_support"
+          ],
+          "nominal_m": 0.23887888146091907,
+          "conservative_entire_box_lower_m": 0.22161676441656775
+        },
+        {
+          "pair": [
+            "Link3",
+            "observed_support"
+          ],
+          "nominal_m": 0.2908846429645176,
+          "conservative_entire_box_lower_m": 0.2736225259201663
+        },
+        {
+          "pair": [
+            "Link1",
+            "diagnostic_target"
+          ],
+          "nominal_m": 0.3007023368002943,
+          "conservative_entire_box_lower_m": 0.28344021975594297
+        },
+        {
+          "pair": [
+            "Link1",
+            "carton_work_support"
+          ],
+          "nominal_m": 0.16705533049494098,
+          "conservative_entire_box_lower_m": 0.14979321345058966
+        },
+        {
+          "pair": [
+            "Link1",
+            "observed_support"
+          ],
+          "nominal_m": 0.10490000081062317,
+          "conservative_entire_box_lower_m": 0.08763788376627185
+        },
+        {
+          "pair": [
+            "Link5",
+            "diagnostic_target"
+          ],
+          "nominal_m": 0.12551685850701066,
+          "conservative_entire_box_lower_m": 0.10825474146265934
+        },
+        {
+          "pair": [
+            "Link5",
+            "carton_work_support"
+          ],
+          "nominal_m": 0.13725506394283277,
+          "conservative_entire_box_lower_m": 0.11999294689848145
+        },
+        {
+          "pair": [
+            "Link5",
+            "observed_support"
+          ],
+          "nominal_m": 0.30238901175390187,
+          "conservative_entire_box_lower_m": 0.28512689470955055
+        },
+        {
+          "pair": [
+            "Grasp_base",
+            "diagnostic_target"
+          ],
+          "nominal_m": 0.05479606350717324,
+          "conservative_entire_box_lower_m": 0.037533946462821904
+        },
+        {
+          "pair": [
+            "Grasp_base",
+            "carton_work_support"
+          ],
+          "nominal_m": 0.06563389402639502,
+          "conservative_entire_box_lower_m": 0.04837177698204369
+        },
+        {
+          "pair": [
+            "Grasp_base",
+            "observed_support"
+          ],
+          "nominal_m": 0.2410288140230681,
+          "conservative_entire_box_lower_m": 0.2237666969787168
+        },
+        {
+          "pair": [
+            "Link4",
+            "diagnostic_target"
+          ],
+          "nominal_m": 0.17357181038543135,
+          "conservative_entire_box_lower_m": 0.15630969334108002
+        },
+        {
+          "pair": [
+            "Link4",
+            "carton_work_support"
+          ],
+          "nominal_m": 0.18570758150492986,
+          "conservative_entire_box_lower_m": 0.16844546446057854
+        },
+        {
+          "pair": [
+            "Link4",
+            "observed_support"
+          ],
+          "nominal_m": 0.29762143499245336,
+          "conservative_entire_box_lower_m": 0.28035931794810204
+        }
+      ]
+    },
+    "MAX_MARGIN": {
+      "nominal_minimum_nonfinger_m": 0.10490000081062317,
+      "nominal_minimum_pair": [
+        "Link1",
+        "observed_support"
+      ],
+      "checked_names": [
+        "Grasp_base",
+        "Link1",
+        "Link2",
+        "Link3",
+        "Link4",
+        "Link5",
+        "Link6"
+      ],
+      "world_objects": [
+        "carton_work_support",
+        "diagnostic_target",
+        "observed_support"
+      ],
+      "archived_input_fingers_m": [
+        -0.02499954624715729,
+        0.02500044422391421
+      ],
+      "all_others_upstream_of_finger_prismatic_joints": true,
+      "selected_signed_box_motion_upper_m": 0.017262107044351334,
+      "other_links_entire_box_lower_bound_m": 0.08763788376627185,
+      "max_empirical_motion_upper_m": 0.015224859169646802,
+      "other_links_all_history_lower_bound_m": 0.08967513164097637,
+      "relations": [
+        {
+          "pair": [
+            "Link2",
+            "diagnostic_target"
+          ],
+          "nominal_m": 0.35803602804751217,
+          "conservative_entire_box_lower_m": 0.34077391100316085
+        },
+        {
+          "pair": [
+            "Link2",
+            "carton_work_support"
+          ],
+          "nominal_m": 0.24158476900164177,
+          "conservative_entire_box_lower_m": 0.22432265195729045
+        },
+        {
+          "pair": [
+            "Link2",
+            "observed_support"
+          ],
+          "nominal_m": 0.15702249619354655,
+          "conservative_entire_box_lower_m": 0.13976037914919523
+        },
+        {
+          "pair": [
+            "Link6",
+            "diagnostic_target"
+          ],
+          "nominal_m": 0.22911962194329258,
+          "conservative_entire_box_lower_m": 0.21185750489894126
+        },
+        {
+          "pair": [
+            "Link6",
+            "carton_work_support"
+          ],
+          "nominal_m": 0.2412553930627911,
+          "conservative_entire_box_lower_m": 0.22399327601843977
+        },
+        {
+          "pair": [
+            "Link6",
+            "observed_support"
+          ],
+          "nominal_m": 0.3679007979601781,
+          "conservative_entire_box_lower_m": 0.3506386809158268
+        },
+        {
+          "pair": [
+            "Link3",
+            "diagnostic_target"
+          ],
+          "nominal_m": 0.3017307704871559,
+          "conservative_entire_box_lower_m": 0.2844686534428046
+        },
+        {
+          "pair": [
+            "Link3",
+            "carton_work_support"
+          ],
+          "nominal_m": 0.2999770240384108,
+          "conservative_entire_box_lower_m": 0.2827149069940595
+        },
+        {
+          "pair": [
+            "Link3",
+            "observed_support"
+          ],
+          "nominal_m": 0.3284801001489887,
+          "conservative_entire_box_lower_m": 0.3112179831046374
+        },
+        {
+          "pair": [
+            "Link1",
+            "diagnostic_target"
+          ],
+          "nominal_m": 0.3007043361559201,
+          "conservative_entire_box_lower_m": 0.2834422191115688
+        },
+        {
+          "pair": [
+            "Link1",
+            "carton_work_support"
+          ],
+          "nominal_m": 0.16708959876806828,
+          "conservative_entire_box_lower_m": 0.14982748172371696
+        },
+        {
+          "pair": [
+            "Link1",
+            "observed_support"
+          ],
+          "nominal_m": 0.10490000081062317,
+          "conservative_entire_box_lower_m": 0.08763788376627185
+        },
+        {
+          "pair": [
+            "Link5",
+            "diagnostic_target"
+          ],
+          "nominal_m": 0.222938823953908,
+          "conservative_entire_box_lower_m": 0.20567670690955667
+        },
+        {
+          "pair": [
+            "Link5",
+            "carton_work_support"
+          ],
+          "nominal_m": 0.2350745950734065,
+          "conservative_entire_box_lower_m": 0.21781247802905518
+        },
+        {
+          "pair": [
+            "Link5",
+            "observed_support"
+          ],
+          "nominal_m": 0.3600104979362199,
+          "conservative_entire_box_lower_m": 0.3427483808918686
+        },
+        {
+          "pair": [
+            "Grasp_base",
+            "diagnostic_target"
+          ],
+          "nominal_m": 0.15598498316658602,
+          "conservative_entire_box_lower_m": 0.1387228661222347
+        },
+        {
+          "pair": [
+            "Grasp_base",
+            "carton_work_support"
+          ],
+          "nominal_m": 0.16551186901807097,
+          "conservative_entire_box_lower_m": 0.14824975197371965
+        },
+        {
+          "pair": [
+            "Grasp_base",
+            "observed_support"
+          ],
+          "nominal_m": 0.2917115115384923,
+          "conservative_entire_box_lower_m": 0.27444939449414096
+        },
+        {
+          "pair": [
+            "Link4",
+            "diagnostic_target"
+          ],
+          "nominal_m": 0.2667051170519247,
+          "conservative_entire_box_lower_m": 0.24944300000757336
+        },
+        {
+          "pair": [
+            "Link4",
+            "carton_work_support"
+          ],
+          "nominal_m": 0.27884088817142316,
+          "conservative_entire_box_lower_m": 0.26157877112707184
+        },
+        {
+          "pair": [
+            "Link4",
+            "observed_support"
+          ],
+          "nominal_m": 0.342637993723567,
+          "conservative_entire_box_lower_m": 0.3253758766792157
+        }
+      ]
+    }
+  },
+  "radii_applied_m": [
+    0.7714102459445998,
+    0.7285402167866905,
+    0.5037321489510365,
+    0.4051093721700109,
+    0.28235928052035064,
+    0.22492901846279076
+  ],
+  "radii_recalculated_at_exact_experimental_fingers_m": [
+    0.7714098169667624,
+    0.728539787808853,
+    0.503731719973199,
+    0.40510894319217344,
+    0.28235885154251317,
+    0.2249285894849533
+  ],
+  "all_selected_radii_safe": true,
+  "motion": false
+}

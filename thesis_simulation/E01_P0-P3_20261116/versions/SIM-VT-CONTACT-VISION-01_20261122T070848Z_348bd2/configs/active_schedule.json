@@ -1,0 +1,27 @@
+{
+  "rule": "once on first regular exposure in the terminal_hold of the preplanned approach with prior accepted detector anchor age > 0.200 s; consume trigger even if regular schedule already calls. No retry.",
+  "phase": "terminal_hold",
+  "phase_start_local_step": 46365,
+  "phase_end_exclusive_local_step": 46700,
+  "source_step_origin": 128,
+  "age_threshold_steps": 100,
+  "age_threshold_s": 0.2,
+  "age_comparison": ">",
+  "physics_dt_s": 0.002,
+  "age_basis": "source_step minus previous delivered accepted YOLO sample source_step; no anchor = not eligible",
+  "on_collision_with_regular": "consume one trigger using original message, zero extra calls",
+  "schedule_A": "original detector messages and recorded scheduling",
+  "schedule_B": "A plus at most one eligible exposure",
+  "rationale": "接近轨迹末端的 terminal_hold 是原计划在运动结束后、闭合之前的固定停留窗。选其首个符合条件的曝光以减小运动模糊风险并尽可能贴近后续操作。沿用 q_age 的 0.20 s 历史诊断界限，未用评价帧调参。",
+  "prefix": "replay from first exposure through first regular exposure after terminal_hold, inclusive, in each branch",
+  "scope": "one physical source, two isolated schedules, archived input clocks, simulated branch publication/consume",
+  "parent": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877",
+  "sources": {
+    "plans/approach/scenario_plan.json": "4309cd5eb24a4218a4056bd1952f7fd91ced6af687ddf8f483fdd2f4d87d0424",
+    "plans/approach/reference_trajectory.json": "28e22b1211a2a7c6c7a00cd6371aedccba7c86cdff931624f63d8fdbfcc2eccf",
+    "configs/observation_vision.json": "0fd4d5cb46756887a16a7221d19d90e9ed8b0538e4b58c72ec56c270bea120dd",
+    "source_snapshot/frozen_visual/quality_protocol.json": "6db34c40b6d1e652c37dd4a863ee57f04b028a17e43cc3933f14fcb5cd78b4a5",
+    "configs/reappearance_design.json": "9911494c3bbc6b57708f8a34fdd77ce0895442dff59dcc27c2a9d0937803de41"
+  },
+  "frozen_utc": "2026-11-22T07:10:08.716160+00:00"
+}

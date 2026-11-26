@@ -1,0 +1,10 @@
+{
+  "status": "STOPPED_AFTER_P3R_REVIEW",
+  "finished_at_utc": "2026-11-17T16:49:13.951648+00:00",
+  "fixed_user_deadline_utc": "2026-11-17T17:06:54+00:00",
+  "elapsed_seconds_from_user_timer_start": 1939.9516479969025,
+  "P3R_limited_supplement_finished": true,
+  "full_P3_accepted": false,
+  "automatic_progress": false,
+  "next_action_requires_user_instruction": true
+}

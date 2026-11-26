@@ -1,0 +1,124 @@
+{
+  "status": "PASS_EXACT_REAL_STATIC_EQUILIBRIUM",
+  "model_sha256": "c2e4f6d7c16eb34306a412a0b2a035a842cf6f5157fb15730e1181d07724007c",
+  "actual_frozen_state": "7a811f8a113bdc2e48ffb45d4c5c3efb1f4433ec09d5525347c81436190971ed",
+  "domain_sha256": "04c984e3deec27e963547a3921a17380fe9fefc9557d1322c1a38371e65203f7",
+  "source_urdf_sha256": "9fd279d45fffdebc7314fa76a311290c0a7ffe29ff1abce3f020684389fa34ec",
+  "source_srdf_sha256": "ac14d9a4de083d30444b3c8e762bc166a61382ec334ac455a93ac792ae6a42c2",
+  "domain_Hg_abs_upper_exact_rounded_out": [
+    [
+      2.4020962501460748,
+      2.1501664855475706,
+      0.9389517257159995,
+      0.6096203988564016,
+      0.30333286415615823,
+      0.18047918429026102,
+      0.2515882410000001,
+      0.2515882410000001
+    ],
+    [
+      2.1501664855475706,
+      2.1501664855475706,
+      0.9389517257159995,
+      0.6096203988564016,
+      0.30333286415615823,
+      0.18047918429026102,
+      0.2515882410000001,
+      0.2515882410000001
+    ],
+    [
+      0.9389517257159995,
+      0.9389517257159995,
+      0.9389517257159995,
+      0.6096203988564016,
+      0.30333286415615823,
+      0.18047918429026102,
+      0.2515882410000001,
+      0.2515882410000001
+    ],
+    [
+      0.6096203988564016,
+      0.6096203988564016,
+      0.6096203988564016,
+      0.6096203988564016,
+      0.30333286415615823,
+      0.18047918429026102,
+      0.2515882410000001,
+      0.2515882410000001
+    ],
+    [
+      0.30333286415615823,
+      0.30333286415615823,
+      0.30333286415615823,
+      0.30333286415615823,
+      0.30333286415615823,
+      0.18047918429026102,
+      0.2515882410000001,
+      0.2515882410000001
+    ],
+    [
+      0.18047918429026102,
+      0.18047918429026102,
+      0.18047918429026102,
+      0.18047918429026102,
+      0.18047918429026102,
+      0.18047918429026102,
+      0.2515882410000001,
+      0.2515882410000001
+    ],
+    [
+      0.2515882410000001,
+      0.2515882410000001,
+      0.2515882410000001,
+      0.2515882410000001,
+      0.2515882410000001,
+      0.2515882410000001,
+      5e-324,
+      5e-324
+    ],
+    [
+      0.2515882410000001,
+      0.2515882410000001,
+      0.2515882410000001,
+      0.2515882410000001,
+      0.2515882410000001,
+      0.2515882410000001,
+      5e-324,
+      5e-324
+    ]
+  ],
+  "strong_monotonicity_lower_in_SI_coordinates": 43.41394841225843,
+  "uniform_bounds_scope": "zero speed; finite static equality; specified frozen reference; inactive command and force clamps near each root",
+  "rationale": "Gravity-plus-position-servo Hessian bounded below by Gershgorin using absolute chain lever sums. Elastic static equality contributes PSD rank-one because -lambda(e) is nondecreasing. On a ball of radius strictly greater than residual/mu the gradient points outward; continuous potential attains its minimum in the interior. Strong convexity implies uniqueness and the residual/mu error bound.",
+  "qualification": "Exact real static force-balance equations in compiled geometry; float Newton/implicitfast discrete map at the selected binary64 representative separately audited. No finite-time stability or native bitwise fixed point is inferred.",
+  "numerical_point_native_qacc": [
+    8.60935147461357e-15,
+    -9.067929707534914e-15,
+    -1.279665654571946e-13,
+    -6.213755172398503e-13,
+    2.3959405484347283e-13,
+    3.089969823297372e-13,
+    5.697910471183221e-14,
+    5.0519079154763753e-14
+  ],
+  "equality_flag": 1,
+  "certified_roots": {
+    "A_original_reference": {
+      "root_error_upper_coordinate_norm": 3.270858575688911e-16,
+      "static_balance_residual_norm_upper": 1.4200088546875145e-14,
+      "unsaturated_verified_in_ball": true,
+      "min_distance_to_domain_face": 0.00799952939491741,
+      "real_balance_root_in_domain": true
+    },
+    "B_adjusted_reference": {
+      "root_error_upper_coordinate_norm": 3.421656706710219e-16,
+      "static_balance_residual_norm_upper": 1.4854762774957552e-14,
+      "unsaturated_verified_in_ball": true,
+      "min_distance_to_domain_face": 0.007989523904208224,
+      "real_balance_root_in_domain": true
+    }
+  },
+  "interval_decimal_digits": 70,
+  "staticFCL_sha256": "8e635447459546eaa15c8cd2330a31da3d5619452d48eb28b9e69d2459e35005",
+  "pair_continuous_sha256": "4310858a2a19323a9f71124f70564b9c282a5a3c56abd89c651542b357ffe6c0"
+}

@@ -1,0 +1,262 @@
+{
+  "case": 19,
+  "runs": [
+    {
+      "run": "evidence01",
+      "request": {
+        "headers": {
+          "nonce": "fixture-nonce",
+          "request_id": "fixture-request",
+          "trial_id": "fixture-trial"
+        },
+        "kind": "REQUEST",
+        "payload": {
+          "bindings": {
+            "software_fixture": true
+          },
+          "build_test_limit": 1,
+          "formal_budget": 0,
+          "step_test_limit": 1
+        },
+        "previous": "0000000000000000000000000000000000000000000000000000000000000000",
+        "sequence": 1
+      },
+      "request_sha256": "ff23b980069e9526c371515b1b939e789e8355fb48958b76ca81286901591d4c",
+      "outcome": "RuntimeError:LOCAL_INTENT_LENGTH_MISMATCH",
+      "passed": false,
+      "expected": "no ACK; permanent lock",
+      "ack": [
+        "REQUEST"
+      ],
+      "repeat": "RuntimeError:DUPLICATE_TRIAL_OR_PARTIAL",
+      "fault": {
+        "automatic_retry": false,
+        "last_acknowledged": "REQUEST",
+        "outcome": "PERMANENTLY_CLOSED",
+        "pending": "BUDGET_RESERVED",
+        "reason": "INJECTION"
+      },
+      "target": "persistent_ledger/raw/evidence01/case_19/local/4600b474e5fc5b3f301f3bf6f4707d659f24744129b32c6759842a31a4352260/0002.intent.json",
+      "target_kind": "directory",
+      "entry_lstat_mode": "0o40775",
+      "target_regular_bytes": null,
+      "target_sha256": null,
+      "empty_directory": true,
+      "sqlite_file": "persistent_ledger/raw/evidence01/case_19/witness/witness.sqlite",
+      "sqlite_sha256": "8029e77ee0a485909932171ce453185c5342c9d15b34a1a4d283d185d5db9091",
+      "signed_events": [
+        {
+          "sequence": 1,
+          "kind": "REQUEST",
+          "monotonic_ns": 13834475150566,
+          "current_event_hash": "b11d3412fef7a594f314de413e778cd0e40492c6c969df4cf922156c8e0d47b4",
+          "process_identity": {
+            "boot_id": "79a8aad2-4d3b-43f3-a45c-4793c0695b68",
+            "pid": 61254,
+            "start_ticks": 1383398
+          },
+          "observer_identity": {
+            "boot_id": "79a8aad2-4d3b-43f3-a45c-4793c0695b68",
+            "pid": 61259,
+            "start_ticks": 1383439
+          },
+          "event_id": "1a0dff86beac4f3aadb3f65a4b8a645e"
+        },
+        {
+          "sequence": 2,
+          "kind": "CRASH",
+          "monotonic_ns": 13834479746350,
+          "current_event_hash": "748534fd68026ebdcd8f4a6455c5ac029b29320e1f379e8386347e18b81dde89",
+          "process_identity": {
+            "boot_id": "79a8aad2-4d3b-43f3-a45c-4793c0695b68",
+            "pid": 61254,
+            "start_ticks": 1383398
+          },
+          "observer_identity": {
+            "boot_id": "79a8aad2-4d3b-43f3-a45c-4793c0695b68",
+            "pid": 61259,
+            "start_ticks": 1383439
+          },
+          "event_id": "3a53465eb64c46d8b0fa17b30605ab0e"
+        }
+      ],
+      "sha256_receipt": "a3770ab55e040a009b1ef4e80f7e79fe93823a1c79ff2c2008ac2ed34c62615d",
+      "signed_events_verified_test_domain": 2
+    },
+    {
+      "run": "evidence02",
+      "request": {
+        "headers": {
+          "nonce": "fixture-nonce",
+          "request_id": "fixture-request",
+          "trial_id": "fixture-trial"
+        },
+        "kind": "REQUEST",
+        "payload": {
+          "bindings": {
+            "software_fixture": true
+          },
+          "build_test_limit": 1,
+          "formal_budget": 0,
+          "step_test_limit": 1
+        },
+        "previous": "0000000000000000000000000000000000000000000000000000000000000000",
+        "sequence": 1
+      },
+      "request_sha256": "ff23b980069e9526c371515b1b939e789e8355fb48958b76ca81286901591d4c",
+      "outcome": "OSError:[Errno 27] File too large",
+      "passed": true,
+      "expected": "no ACK; permanent lock",
+      "ack": [
+        "REQUEST"
+      ],
+      "repeat": "RuntimeError:DUPLICATE_TRIAL_OR_PARTIAL",
+      "fault": {
+        "automatic_retry": false,
+        "last_acknowledged": "REQUEST",
+        "outcome": "PERMANENTLY_CLOSED",
+        "pending": "BUDGET_RESERVED",
+        "reason": "INJECTION"
+      },
+      "target": "persistent_ledger/raw/evidence02/case_19/local/4600b474e5fc5b3f301f3bf6f4707d659f24744129b32c6759842a31a4352260/0002.intent.json",
+      "target_kind": "regular_file",
+      "entry_lstat_mode": "0o100600",
+      "target_regular_bytes": 0,
+      "target_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "empty_directory": null,
+      "sqlite_file": "persistent_ledger/raw/evidence02/case_19/witness/witness.sqlite",
+      "sqlite_sha256": "eb97f7afee78faf45206d8928fbc2de9463c3d209a5f20d3ab0a06c7ebc36787",
+      "signed_events": [
+        {
+          "sequence": 1,
+          "kind": "REQUEST",
+          "monotonic_ns": 13869833658871,
+          "current_event_hash": "03a028380038ef3a398b5ab2dc5aad490237f44e6b2138f7bbd505309e538fae",
+          "process_identity": {
+            "boot_id": "79a8aad2-4d3b-43f3-a45c-4793c0695b68",
+            "pid": 61614,
+            "start_ticks": 1386970
+          },
+          "observer_identity": {
+            "boot_id": "79a8aad2-4d3b-43f3-a45c-4793c0695b68",
+            "pid": 61617,
+            "start_ticks": 1386975
+          },
+          "event_id": "3bf58053e52c4085b7e47bdb173d42e7"
+        },
+        {
+          "sequence": 2,
+          "kind": "CRASH",
+          "monotonic_ns": 13869867900508,
+          "current_event_hash": "bbe39b8a661f14ff9f06c89448accce4813f4b984cb706412b022d01658670f0",
+          "process_identity": {
+            "boot_id": "79a8aad2-4d3b-43f3-a45c-4793c0695b68",
+            "pid": 61614,
+            "start_ticks": 1386970
+          },
+          "observer_identity": {
+            "boot_id": "79a8aad2-4d3b-43f3-a45c-4793c0695b68",
+            "pid": 61617,
+            "start_ticks": 1386975
+          },
+          "event_id": "6a907df7faae42e899ecd11f18c4f1a9"
+        }
+      ],
+      "sha256_receipt": "d5c6f0c0d5d43e5c7e05c2ae7192985934d60e2bb872e8d00a4f152560a532e2",
+      "signed_events_verified_test_domain": 2
+    },
+    {
+      "run": "sealed",
+      "request": {
+        "headers": {
+          "nonce": "fixture-nonce",
+          "request_id": "fixture-request",
+          "trial_id": "fixture-trial"
+        },
+        "kind": "REQUEST",
+        "payload": {
+          "bindings": {
+            "software_fixture": true
+          },
+          "build_test_limit": 1,
+          "formal_budget": 0,
+          "step_test_limit": 1
+        },
+        "previous": "0000000000000000000000000000000000000000000000000000000000000000",
+        "sequence": 1
+      },
+      "request_sha256": "ff23b980069e9526c371515b1b939e789e8355fb48958b76ca81286901591d4c",
+      "outcome": "OSError:[Errno 27] File too large",
+      "passed": true,
+      "expected": "no ACK; permanent lock",
+      "ack": [
+        "REQUEST"
+      ],
+      "repeat": "RuntimeError:DUPLICATE_TRIAL_OR_PARTIAL",
+      "fault": {
+        "automatic_retry": false,
+        "last_acknowledged": "REQUEST",
+        "outcome": "PERMANENTLY_CLOSED",
+        "pending": "BUDGET_RESERVED",
+        "reason": "INJECTION"
+      },
+      "target": "persistent_ledger/raw/sealed/case_19/local/4600b474e5fc5b3f301f3bf6f4707d659f24744129b32c6759842a31a4352260/0002.intent.json",
+      "target_kind": "regular_file",
+      "entry_lstat_mode": "0o100600",
+      "target_regular_bytes": 0,
+      "target_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "empty_directory": null,
+      "sqlite_file": "persistent_ledger/raw/sealed/case_19/witness/witness.sqlite",
+      "sqlite_sha256": "d4c3c162578ab8d52876837f20915310310cc568b565962cfe9463661d128e5f",
+      "signed_events": [
+        {
+          "sequence": 1,
+          "kind": "REQUEST",
+          "monotonic_ns": 13876843843268,
+          "current_event_hash": "1d7905269abc9fd9c39b2e66d142f0f910e8560d0ec670413b900a4f7fe39a42",
+          "process_identity": {
+            "boot_id": "79a8aad2-4d3b-43f3-a45c-4793c0695b68",
+            "pid": 61634,
+            "start_ticks": 1387652
+          },
+          "observer_identity": {
+            "boot_id": "79a8aad2-4d3b-43f3-a45c-4793c0695b68",
+            "pid": 61639,
+            "start_ticks": 1387675
+          },
+          "event_id": "f770f6a6b2e243269e41fdffb3fa1f01"
+        },
+        {
+          "sequence": 2,
+          "kind": "CRASH",
+          "monotonic_ns": 13876848164006,
+          "current_event_hash": "a6e129f7cd3764af3b6aad4e752ba0103e3c6fcb79d0bde502f2911f8f937648",
+          "process_identity": {
+            "boot_id": "79a8aad2-4d3b-43f3-a45c-4793c0695b68",
+            "pid": 61634,
+            "start_ticks": 1387652
+          },
+          "observer_identity": {
+            "boot_id": "79a8aad2-4d3b-43f3-a45c-4793c0695b68",
+            "pid": 61639,
+            "start_ticks": 1387675
+          },
+          "event_id": "8cd5f2be373442d6b52cacb052bb4b72"
+        }
+      ],
+      "sha256_receipt": "695c8e1bd761b24c509f9bc3c03823d06e73a88fbaca2e3092438b214286dd59",
+      "signed_events_verified_test_domain": 2
+    }
+  ],
+  "final_source_sha256": {
+    "persistent_ledger/test_transactions.py": "79bd80e400646c7e0b1fcbd78a7c44a8bfceb35c79158fafbc42fffdf644c9cc",
+    "persistent_ledger/transaction.py": "9bbc7dca8d0c8fb60044b91cf8a86ea87095c526777d80db533b83b094f8ad96",
+    "persistent_ledger/summarize.py": "9c904a6e03d2f647e0b84007e31b5fccb5978b873b0a53de3aca9ab8937491aa",
+    "observer/protocol.py": "2533c580f5e1e415a5e1bab080e49da21d2f54d20c0dfa2141b42593473e75ed",
+    "observer/service.py": "512bc42ef25fe3d096fdf2b2ee37794d3f349facc86bec43c6ae445d02bfeda2",
+    "fault_injection/aggregate.py": "35157521df9adcb8b99b83c112e0363a1f6ba2fdef1d13e933db296d553e8dae"
+  },
+  "early_exact_driver_bytes": "NOT_ARCHIVED_IN_THIS_PARENT",
+  "old_internal_exception_matcher": "UNVERIFIED",
+  "official_build_budget": 0
+}

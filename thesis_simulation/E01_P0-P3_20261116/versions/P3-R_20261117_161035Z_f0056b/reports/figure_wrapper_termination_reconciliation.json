@@ -1,0 +1,10 @@
+{
+  "observed_tool_wrapper_exit_code": 143,
+  "validator_committed_receipt_status": "PASS",
+  "validated_now_files": 20,
+  "child_process_status_after_receipt": "not_present",
+  "receipt_sha256": "9cc136459af3c2acfe362851bae8bfdb5a00f2131782e4cbc743410f229f2a39",
+  "at_utc": "2026-11-17T16:38:51.645402+00:00",
+  "interpretation": "outer monitoring termination after child committed PASS; canonical and regenerated files independently rechecked; do not claim outer wrapper exit0",
+  "work_rerun": false
+}

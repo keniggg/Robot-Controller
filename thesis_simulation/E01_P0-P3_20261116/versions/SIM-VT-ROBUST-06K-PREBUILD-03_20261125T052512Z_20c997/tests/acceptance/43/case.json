@@ -1,0 +1,9 @@
+{
+  "case": 43,
+  "fixture_authority_domain": "PREBUILD03/NO_MODEL_ONLY/1",
+  "trial": "9c213abf-d2f6-439f-91a8-5e4966a4c91b",
+  "real_grants": 0,
+  "raw_result": "tests/acceptance/43/parent_result.json",
+  "outcome": "PERMANENTLY_CLOSED",
+  "observation": "CHILD_FINAL_PROOF_MISSING"
+}

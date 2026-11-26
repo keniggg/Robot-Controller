@@ -1,0 +1,9 @@
+[Unit]
+Description=Approved current-assembly MuJoCo companion (no robot interfaces)
+[Service]
+Type=exec
+WorkingDirectory=/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade
+Environment=PYTHONNOUSERSITE=1
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/usr/bin/python3 /home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/.runtime/candidate_simulation_current_assembly_20261124_a01/current_startup.py --serve
+Restart=no

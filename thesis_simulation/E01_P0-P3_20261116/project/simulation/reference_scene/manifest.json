@@ -1,0 +1,70 @@
+{
+  "calibrated_to_current_robot": false,
+  "camera_mount_source": "recorded_measured_handeye",
+  "candidate_height_policy": "original",
+  "capture_kind": "isolated_original_task_graph",
+  "complete_task_end_to_end": false,
+  "configuration_criteria": {
+    "path": "/home/zhuyupei/ssd_data/实验记录/Robot-Controller/maintenance/simulation_supplement_completion_20261109T041430Z/link_r1581/experiments/clock_full_r1583/physics/configuration_criteria.json",
+    "sha256": "07e65e0dc46c8c3e49aceca57748a0746bd940c5ea4df6f239c45b9d71facf7a"
+  },
+  "files": {
+    "assets/Grasp_base.STL": "ac32d9d5aada7ef2d49a76fefa06fc0c5262567488192020260bbce6475cff48",
+    "assets/Grasp_base_measured_camera.STL": "07e4d4e1438f859511e38f6978e03347dda50ef204312dd1e5cfb4220f8036e7",
+    "assets/Link1.STL": "00ebc589d18069853db01988083deddad2f8f4544df2c4cd10d5fc56da403cc8",
+    "assets/Link2.STL": "52720425532822c71f0c71c4372f3a198e21095b4238f2dac3cc75a4013ec740",
+    "assets/Link3.STL": "ac7a05ab3b75e8f244a28d0ca886338e45acd30e992f5489ae033573f590b62f",
+    "assets/Link4.STL": "d71631f2276387d6f096388edaabf2cf6b6ad081f78768ab72ad02cd31b33d07",
+    "assets/Link5.STL": "d96dc8d494f05feac03b1f22f749f951542dd521b1c8a3234646a2c1035f9f2c",
+    "assets/Link6.STL": "4a27d9c31bce70799bda15268007741ef18b0f929aa3d5e810f90edc51e940ac",
+    "assets/Link7.STL": "ff006151147d25c431d868fc6a0f46b96275690d30526d13c741ffe51ac6fcea",
+    "assets/Link8.STL": "fd49b1a4c9ecf39854d0de1ee3645239aae2427cca6ce7a24b195bf041c6098e",
+    "assets/base_link.STL": "32310d1b2a556da303235b6bb322cac9854ab942554993df50bc81dfc6e3751f",
+    "frames.json": "a456528a5d0c5279dac10232a74f0ee9f2ad6eeaf176ae95d93416ba41232fce",
+    "model.xml": "2f7b9f6f3d5226adaa7f3b6eb83c9042592a870ecafd141da13bc647f7a808ea"
+  },
+  "gripper_max_gap_m": 0.05,
+  "hardware_connected": false,
+  "initial_target_policy": "unique_interior",
+  "measured_camera_audit": {
+    "path": "/home/zhuyupei/ssd_data/实验记录/Robot-Controller/maintenance/simulation_supplement_completion_20261109T041430Z/link_r1581/experiments/clock_full_r1583/physics/measured_camera_audit.json",
+    "sha256": "d34812ccb25377f92ac7cf9b90f173361bbfd1ba66cc094d5af5adbc5aa14c24"
+  },
+  "mimic_solver_contrast": {
+    "path": "/home/zhuyupei/ssd_data/实验记录/Robot-Controller/maintenance/simulation_supplement_completion_20261109T041430Z/link_r1581/experiments/clock_full_r1583/physics/mimic_solver_contrast.json",
+    "sha256": "cb2c98b60ceee1fcdf446c36d00598675d2cd52ec0400dc843360280f7854a9e"
+  },
+  "model_audit": {
+    "path": "/home/zhuyupei/ssd_data/实验记录/Robot-Controller/maintenance/simulation_supplement_completion_20261109T041430Z/link_r1581/experiments/clock_full_r1583/physics/model_audit.json",
+    "sha256": "3746c5360ead4b306f807804365a62112b1897033e9b6ffd8645e3891f6e645f"
+  },
+  "model_sha256": "2f7b9f6f3d5226adaa7f3b6eb83c9042592a870ecafd141da13bc647f7a808ea",
+  "mujoco_version": "3.2.3",
+  "nominal_camera_audit": {
+    "path": "/home/zhuyupei/ssd_data/实验记录/Robot-Controller/maintenance/simulation_supplement_completion_20261109T041430Z/link_r1581/experiments/clock_full_r1583/physics/nominal_camera_audit.json",
+    "sha256": "c5cb4c6489c3109d63a3d57732721bce78cc15299bd237384469eba66b89bc89"
+  },
+  "nq": 15,
+  "nu": 8,
+  "nv": 14,
+  "optical_profile": "measured_mount_ideal_D405_A_optics",
+  "prediction_budget_stop": true,
+  "recorded_frames_scope": "one actual initialized derived-model mj_getState before baseline; zero steps in this frame",
+  "rgb_search_policy": "same_frame_measured_prism",
+  "run_id": "mujoco-3479c627d310495e97573cf4e10a5e9b",
+  "schema": 1,
+  "sensor_fault": {
+    "path": "/home/zhuyupei/ssd_data/实验记录/Robot-Controller/maintenance/simulation_supplement_completion_20261109T041430Z/transient_depth_speed_plan_r1181/fault.json",
+    "sha256": "07fcfd6fe16b04356d4dfc1cc746047a3b933efe326be239be49f2fbc6ac448d"
+  },
+  "source_static_model_sha256": "cc2cf099ce36a5e02f6e8d43939f3cb8a1d61c92cf8c9cfba7a7007994ea0c3f",
+  "source_static_run_id": "mujoco-52e0885f9ada4c02bc3637370d7edf99",
+  "state_size": 140,
+  "state_spec": 8191,
+  "timestep_sec": 0.002,
+  "view_label": "A / isolated production task graph / original gates required / outcome not accepted",
+  "world_object_audit": {
+    "path": "/home/zhuyupei/ssd_data/实验记录/Robot-Controller/maintenance/simulation_supplement_completion_20261109T041430Z/link_r1581/experiments/clock_full_r1583/physics/world_object_audit.json",
+    "sha256": "f3ad5a19085092ef20ab25987425365f75cba4ff8a703b2b08c37e411830371a"
+  }
+}

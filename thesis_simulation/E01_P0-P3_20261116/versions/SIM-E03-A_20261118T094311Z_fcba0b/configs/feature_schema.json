@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "tactile_features": [
+    "left",
+    "right",
+    "valid_left",
+    "valid_right",
+    "missing",
+    "expired",
+    "age_s"
+  ],
+  "feature_partition": "observations only; no absolute time, trial ID, force, contact label, scene, or robot feature",
+  "valid_mask_status": "the source provides a shared pair mask; both mirrored values preserve the source availability",
+  "raw_age_s": "actual simulation decision time minus accepted-past packet's sample time, inclusive 40 ms boundary",
+  "age_placeholder_when_no_history": 0,
+  "response_placeholder_when_unusable": 0,
+  "missing_includes_expired": true,
+  "expired_has_last_past_provenance": true,
+  "diagnostic_robot_features": [
+    "opening_m",
+    "commanded_gap_m",
+    "backward_opening_rate_m_s"
+  ],
+  "robot_clock": "strictly as-of 15 Hz sealed public gripper feedback",
+  "tactile_sampling_hz": 100,
+  "sampling_assumed": true,
+  "source_type": "abstract_simulation",
+  "channel_count": 2,
+  "calibration_valid": false,
+  "physical_channel_mapping_valid": false
+}

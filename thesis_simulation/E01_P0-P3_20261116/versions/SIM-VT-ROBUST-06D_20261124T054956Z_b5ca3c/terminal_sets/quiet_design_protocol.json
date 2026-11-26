@@ -1,0 +1,6 @@
+{
+  "source": "settling_criteria/policy.json",
+  "design": "Qii=(state_scale / scale_i)^2 with each position scaled by half allowed hold drift; each velocity by its policy limit; warmstart weights retained at 1 in existing normalized coordinates. Discount 0.9925, gamma 0.99625. Unit radius fixed by limit normalization. No fitted threshold. Selected after discovering 06C and unweighted candidate overspeed witnesses. Check all fibers, hold policy and domain before ranking.",
+  "q0_and_reference": "unchanged",
+  "additional_probes": 591
+}

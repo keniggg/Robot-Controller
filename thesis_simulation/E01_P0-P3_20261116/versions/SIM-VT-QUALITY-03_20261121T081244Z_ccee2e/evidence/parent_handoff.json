@@ -1,0 +1,15 @@
+{
+  "status": "BOTH_PACKAGES_VERIFIED",
+  "full": {
+    "zip_name": "Windows_手动交接_SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508.zip",
+    "zip_bytes": 787841772,
+    "zip_sha256": "ad0483708a7840978bd86a5f0c91a1dabdb49a9a89e9ba2f377d5d987a430ff2",
+    "payload_files_verified": 9704
+  },
+  "chat": {
+    "zip_name": "CHAT_REVIEW_SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508.zip",
+    "zip_bytes": 3202091,
+    "zip_sha256": "1b1cca75b356aaada381c327cf47e0a01edb688afd2a50b8e9acc1dc105cdb31",
+    "payload_files_verified": 48
+  }
+}

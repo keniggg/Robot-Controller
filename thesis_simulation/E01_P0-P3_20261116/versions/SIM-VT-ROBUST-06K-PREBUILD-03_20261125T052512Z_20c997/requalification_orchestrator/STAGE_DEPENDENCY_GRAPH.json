@@ -1,0 +1,215 @@
+{
+  "stages": [
+    {
+      "id": "input_identity",
+      "ordinal": 0,
+      "expected_future_evidence": "static_file",
+      "invocation": "gate",
+      "previous": null,
+      "software_status": "COMPLETED",
+      "real_model_status": "NOT_RUN",
+      "software_elapsed_ms": 35.062064,
+      "source": "software_attempt/same_bundle_11_gates/ledger/synthetic-aa82b7df1fc17d585ebbbab4c7bcdeecc0132f94c753bb1508c740332b5a9607/00_input_identity/result.json",
+      "source_sha256": "f96ef8d769692b7b181827b5aabdc3faf61cd8892868614e13a8c549744e23d4"
+    },
+    {
+      "id": "model_structure",
+      "ordinal": 1,
+      "expected_future_evidence": "new_native_result",
+      "invocation": "model_structure_check.py",
+      "previous": "input_identity",
+      "software_status": "COMPLETED",
+      "real_model_status": "NOT_RUN",
+      "software_elapsed_ms": 69.374453,
+      "source": "software_attempt/same_bundle_11_gates/ledger/synthetic-aa82b7df1fc17d585ebbbab4c7bcdeecc0132f94c753bb1508c740332b5a9607/01_model_structure/result.json",
+      "source_sha256": "8ed600674eee296ea5908305dfcf6fb462066aaf2968740873110f7d9ec624e7"
+    },
+    {
+      "id": "state_108",
+      "ordinal": 2,
+      "expected_future_evidence": "new_native_result",
+      "invocation": "state_108_check.py",
+      "previous": "model_structure",
+      "software_status": "COMPLETED",
+      "real_model_status": "NOT_RUN",
+      "software_elapsed_ms": 69.610622,
+      "source": "software_attempt/same_bundle_11_gates/ledger/synthetic-aa82b7df1fc17d585ebbbab4c7bcdeecc0132f94c753bb1508c740332b5a9607/02_state_108/result.json",
+      "source_sha256": "ce4d1d9acf764982c5262273d22a0789f7074d06c5bc6bf7d867578b5adbd038"
+    },
+    {
+      "id": "geometry_136",
+      "ordinal": 3,
+      "expected_future_evidence": "new_native_result",
+      "invocation": "geometry_136_check.py",
+      "previous": "state_108",
+      "software_status": "COMPLETED",
+      "real_model_status": "NOT_RUN",
+      "software_elapsed_ms": 74.586676,
+      "source": "software_attempt/same_bundle_11_gates/ledger/synthetic-aa82b7df1fc17d585ebbbab4c7bcdeecc0132f94c753bb1508c740332b5a9607/03_geometry_136/result.json",
+      "source_sha256": "36965b463dce63d249f043eeb0898ea82d1d8ac3fbf0f18318f142abf3e20b00"
+    },
+    {
+      "id": "fcl_85",
+      "ordinal": 4,
+      "expected_future_evidence": "new_native_result",
+      "invocation": "fcl_85_check.py",
+      "previous": "geometry_136",
+      "software_status": "COMPLETED",
+      "real_model_status": "NOT_RUN",
+      "software_elapsed_ms": 127.298125,
+      "source": "software_attempt/same_bundle_11_gates/ledger/synthetic-aa82b7df1fc17d585ebbbab4c7bcdeecc0132f94c753bb1508c740332b5a9607/04_fcl_85/result.json",
+      "source_sha256": "f4905c52b7b2407f4c9dcd7fb6f021affd2f9b3842e4e0afbd2f4591aa9bd33d"
+    },
+    {
+      "id": "local_continuous_geometry",
+      "ordinal": 5,
+      "expected_future_evidence": "new_math_proof",
+      "invocation": "gate",
+      "previous": "fcl_85",
+      "software_status": "COMPLETED",
+      "real_model_status": "NOT_RUN",
+      "software_elapsed_ms": 9.59517,
+      "source": "software_attempt/same_bundle_11_gates/ledger/synthetic-aa82b7df1fc17d585ebbbab4c7bcdeecc0132f94c753bb1508c740332b5a9607/05_local_continuous_geometry/result.json",
+      "source_sha256": "7d87f7c1502994c29e382befb77328dadf13f0606733bfcda0a67e3fac82b154"
+    },
+    {
+      "id": "terminal_set",
+      "ordinal": 6,
+      "expected_future_evidence": "new_math_proof",
+      "invocation": "terminal_set_check.py",
+      "previous": "local_continuous_geometry",
+      "software_status": "COMPLETED",
+      "real_model_status": "NOT_RUN",
+      "software_elapsed_ms": 69.341503,
+      "source": "software_attempt/same_bundle_11_gates/ledger/synthetic-aa82b7df1fc17d585ebbbab4c7bcdeecc0132f94c753bb1508c740332b5a9607/06_terminal_set/result.json",
+      "source_sha256": "dedcba2d89d78c89a077ef7ca690e940de3237797ee4632f84bc6cbbfd310877"
+    },
+    {
+      "id": "leaves_32",
+      "ordinal": 7,
+      "expected_future_evidence": "new_math_proof",
+      "invocation": "gate",
+      "previous": "terminal_set",
+      "software_status": "COMPLETED",
+      "real_model_status": "NOT_RUN",
+      "software_elapsed_ms": 4.227116,
+      "source": "software_attempt/same_bundle_11_gates/ledger/synthetic-aa82b7df1fc17d585ebbbab4c7bcdeecc0132f94c753bb1508c740332b5a9607/07_leaves_32/result.json",
+      "source_sha256": "b0d4ab79bdb90b071383ba83282495088335b2cac5a5ad65381d3ed6bc05c83d"
+    },
+    {
+      "id": "prefix_247",
+      "ordinal": 8,
+      "expected_future_evidence": "new_math_proof",
+      "invocation": "prefix_247_check.py",
+      "previous": "leaves_32",
+      "software_status": "COMPLETED",
+      "real_model_status": "NOT_RUN",
+      "software_elapsed_ms": 318.801586,
+      "source": "software_attempt/same_bundle_11_gates/ledger/synthetic-aa82b7df1fc17d585ebbbab4c7bcdeecc0132f94c753bb1508c740332b5a9607/08_prefix_247/result.json",
+      "source_sha256": "0aba88e6cb98a426cbd590a315a1cfed9e76aea4c7cf2aab532d87be56532e74"
+    },
+    {
+      "id": "timing_493",
+      "ordinal": 9,
+      "expected_future_evidence": "new_math_proof",
+      "invocation": "timing_493_check.py",
+      "previous": "prefix_247",
+      "software_status": "COMPLETED",
+      "real_model_status": "NOT_RUN",
+      "software_elapsed_ms": 320.409422,
+      "source": "software_attempt/same_bundle_11_gates/ledger/synthetic-aa82b7df1fc17d585ebbbab4c7bcdeecc0132f94c753bb1508c740332b5a9607/09_timing_493/result.json",
+      "source_sha256": "de3f8009ffe482364c20ebf9d8581cb0da8f7b19bb784dcc691fb788d899da69"
+    },
+    {
+      "id": "inflight_986",
+      "ordinal": 10,
+      "expected_future_evidence": "new_math_proof",
+      "invocation": "inflight_986_check.py",
+      "previous": "timing_493",
+      "software_status": "COMPLETED",
+      "real_model_status": "NOT_RUN",
+      "software_elapsed_ms": 420.341554,
+      "source": "software_attempt/same_bundle_11_gates/ledger/synthetic-aa82b7df1fc17d585ebbbab4c7bcdeecc0132f94c753bb1508c740332b5a9607/10_inflight_986/result.json",
+      "source_sha256": "dcb9a2365dd9d1e3c7794a2c9e380ee37bb8d789c015f18c55ca297d533e9043"
+    }
+  ],
+  "nodes": [
+    "input_identity",
+    "model_structure",
+    "state_108",
+    "geometry_136",
+    "fcl_85",
+    "local_continuous_geometry",
+    "terminal_set",
+    "leaves_32",
+    "prefix_247",
+    "timing_493",
+    "inflight_986"
+  ],
+  "edges": [
+    {
+      "source": "input_identity",
+      "target": "model_structure",
+      "relation": "previous durable receipt SHA256 required"
+    },
+    {
+      "source": "model_structure",
+      "target": "state_108",
+      "relation": "previous durable receipt SHA256 required"
+    },
+    {
+      "source": "state_108",
+      "target": "geometry_136",
+      "relation": "previous durable receipt SHA256 required"
+    },
+    {
+      "source": "geometry_136",
+      "target": "fcl_85",
+      "relation": "previous durable receipt SHA256 required"
+    },
+    {
+      "source": "fcl_85",
+      "target": "local_continuous_geometry",
+      "relation": "previous durable receipt SHA256 required"
+    },
+    {
+      "source": "local_continuous_geometry",
+      "target": "terminal_set",
+      "relation": "previous durable receipt SHA256 required"
+    },
+    {
+      "source": "terminal_set",
+      "target": "leaves_32",
+      "relation": "previous durable receipt SHA256 required"
+    },
+    {
+      "source": "leaves_32",
+      "target": "prefix_247",
+      "relation": "previous durable receipt SHA256 required"
+    },
+    {
+      "source": "prefix_247",
+      "target": "timing_493",
+      "relation": "previous durable receipt SHA256 required"
+    },
+    {
+      "source": "timing_493",
+      "target": "inflight_986",
+      "relation": "previous durable receipt SHA256 required"
+    }
+  ],
+  "ordinal_names": [
+    "input_identity",
+    "model_structure",
+    "state_108",
+    "geometry_136",
+    "fcl_85",
+    "local_continuous_geometry",
+    "terminal_set",
+    "leaves_32",
+    "prefix_247",
+    "timing_493",
+    "inflight_986"
+  ],
+  "native_validator_cli_count": 8
+}

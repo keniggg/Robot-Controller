@@ -1,0 +1,13 @@
+### 2026-10-12 观察后失败复核：GEN12 已安装待联合验证，固定站位外观修复继续暂存
+
+本段沿用 `ros_log/full_latest_contact_admission_20261013T011103Z` 会话与重启后首轮封口失败记录。原 `source_exceeds_existing_frame_limit` 不能解释为当前图像已经过期或现场目标消失：失败时当前 RGB-D source 为1791854972438854694，年龄约0.466秒；被检查的旧测量参考为1791854972104432344，到1791854972904886245时为0.800454秒，超过原0.8秒门约0.454毫秒。首个phase在该帧开始处理之后到达；原在途帧没有首阶段交接归属，随后多分量身份回退又继续使用旧参考时间窗。这是阶段交接和外观参考两个相邻问题，不能只修阶段时序便声称整类失败已解决。
+
+GEN12 将真实到位、endpoint／settle、原三帧身份检查和 qualified 双ACK完成后的时点作为 PLAN_PREGRASP 与规划phase起点；后续原 envelope、range、碰撞、冻结和动作校验继续执行。同一 lease／plan 精确复用同一phase，不重复递增或延长截止。receipt、ACK与选择、session、epoch、phase状态在原锁下交叉校验。生产者仅在原0.8秒内、同站位与上下文仍有效时，于明确计算检查点取消被首个合法phase接替的旧帧；不捕获真实计算异常来冒充取消，不更新旧参考。仅允许原第三qualified帧或当前已测参考两种确切phase来源，任意夹在其间的时间戳不能获得该取消资格。实际线程覆盖回调在最终提交锁之前／之后的次序，原first／supplement envelope和range拒绝仍没有接触动作。
+
+最终暂存组合214项通过、0失败／错误／跳过，其中包括独立52项，不能再叠加计数；证据为 `verification/gen12_phase_owner_focused_r5/result.json`。候选绑定的原BAD图像完整process反例仍保留：提前phase但原计算时间表仍拒绝旧参考过期；将身份检查提前的诊断时间表仍拒绝 `metric_ambiguity_no_unique_complete_rgb_identity`；两者随后原NEXT帧均不复活已失效目标。见 `verification/gen12_registered_bad_negative/validation_receipt.json`；这是保留拒绝证据，不是实物成功。交付 `.runtime/gen12_phase_entry_frame_owner_20261012/delivery_manifest.json` SHA256为 `ce409f20b3e58a066a5b10845632304a7a124bc98d60fba1954a82786aba846b`，独立审核 `verification/gen12_phase_delivery_seal/independent_review.json` SHA256为 `3044c283888bcf072fe27ee2eb4771f4a9311da0257e60ec0d3de425ebdc77ea`。4份生产源码与3份新增测试已实际安装，备份和回执为 `verification/gen12_phase_integrated_install/result.json`；885份来源、121个测试文件等待后续最终实际组合验证。**GEN12 尚未重载到运行节点，本段不将磁盘安装写成在线部署。**
+
+原图像、深度和TF独立诊断进一步说明BAD仍有目标：两个原生深度分量细化出的完整RGB轮廓属于同一物体；旧逻辑要求每个分量对运动前视角外观逐个通过，第二分量colour distance约0.404757超过原0.4门，之后把同一完整物体的两份细化结果当作两名身份竞争者。采用到位时已经独立完成原三帧确认的第三qualified来源1791854971572257757作为固定同站外观，BAD与真实下一帧均可通过原fragment几何方法；BAD各次完整mask与该固定参考的IoU约0.994565／0.940653／0.940495，均高于原0.85门。见 `verification/attempt1_qualified_and_origin_identity_candidates/result.json` 及 `attempt1_first_phase_with_qualified_source/`。这仍是离线诊断，不是完整运行链或计算期限验收。只替换native分量外观而让最终consensus继续使用运动前外观，BAD依然失败，不能把这种部分修改当成根因已修复。
+
+GEN13 正在另一个隔离目录准备固定第三qualified帧外观方案：原到位三帧确认仍用原运动前证据，确认完成后固定同站外观随该站位继承，不从本帧候选自举，不随后续READY滚动更新；原几何、支持平面、SDK位姿、0.8秒来源期限、session／phase合同和外观阈值继续保留。仍须完成原BAD→NEXT连续process正例、真歧义及上下文变化反例，并计入新成功分支的真实计算耗时。**GEN13 未完成、未部署，实物抓取仍未成功。**
+
+为补足后续定位的完整原始帧证据，主代理已验证独立只读录制sidecar：`full_frame_sidecar_readonly_check/` 用 `--duration=3`录得41对同原stamp的完整RGB-D，包含TF、非温度SDK及任务状态；录制自然关闭、任务未活跃、未发送运动或温度查询。`validation.json` 为passed，bag共71,303,386字节，SHA256为 `4ff41ec1e3cc6adbce3d48a882358c99fafa96e984e4ad3cfb5d35bdc1e1ec91`。这是录制链检查，不是新抓取实验，也不以新静止画面替换旧失败图像。新旧失败、审计和验证均继续保存在SanStand，local_only与温度约定不变。

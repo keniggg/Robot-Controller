@@ -1,0 +1,9 @@
+{
+  "build_id": "synthetic-postbuild-interface",
+  "mode": "new_model",
+  "manifest_sha256": "7d09f759cbe4b3f532f8f724fa42e5763e46a9592bfe828a9e618687eb724c45",
+  "custody_claim_sha256": "d59e8c5204bead433d187462da61ff0516e685ba343aa096af58abdad6eee715",
+  "pid": 60837,
+  "monotonic_ns": 13707893861079,
+  "automatic_retry": false
+}

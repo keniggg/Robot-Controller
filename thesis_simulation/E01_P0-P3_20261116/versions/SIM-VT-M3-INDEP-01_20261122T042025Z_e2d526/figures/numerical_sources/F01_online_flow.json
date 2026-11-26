@@ -1,0 +1,96 @@
+{
+  "figure": "F01_online_flow",
+  "scope": "Simulation-derived · online-in-loop MuJoCo · abstract tactile · independent initialization · same carton instance",
+  "source_receipts": [
+    {
+      "path": "results/coobs/exposure_evaluation.csv",
+      "sha256": "6de5455a88a4105d8c31c696bcd471809ef44eea4ac482bb2fb4b0bacc6c8a7e"
+    },
+    {
+      "path": "results/coobs/contact_exposure_evaluation.csv",
+      "sha256": "fd3fade9c37c389f10e435ce33702954497e05519a814c1af5a284a6c09522e5"
+    },
+    {
+      "path": "results/coobs/online_latency_by_exposure.csv",
+      "sha256": "a795338ae53a52d111bca9afee811c7a4d6310e375bee28ac06e0fb25e31db00"
+    },
+    {
+      "path": "results/coobs/coobservation_segments.csv",
+      "sha256": "a9dc4fbb4ce4e1b6aa57a14cbed86c99c27208b91832ee81caec640ab3be9631"
+    },
+    {
+      "path": "results/coobs/events_timeline.json",
+      "sha256": "64921c855b8e808f450b89c56c303acff7538a493bdc2f8b6b66bf2ea1ace81d"
+    },
+    {
+      "path": "results/coobs/coobservation_summary.json",
+      "sha256": "3d005b70274b82b1da17a1de4bc20d690d42179425fe62b4c9d879a1558a2cff"
+    },
+    {
+      "path": "raw/contact_attempt_001/tactile/abstract_deliveries.jsonl",
+      "sha256": "0c4b3c5e5187eec58520af87dde3d5a2f4da55956a8a201674b34b816961d5d2"
+    },
+    {
+      "path": "raw/contact_attempt_001/vision/frames.jsonl",
+      "sha256": "90d35b0dfba2e2dec96f1e6654b3c0fb7adb1fa6fca2d0164b59c422be738159"
+    }
+  ],
+  "online_prediction_seal": {
+    "path": "audit/online_prediction_seal.json",
+    "sha256": "4b74b23e370065a51d6cd81c21053071b75bdf0ee7b5c10ba82c618fb91fec26"
+  },
+  "numerical": {
+    "actual_exposure": {
+      "raw_rgb": {
+        "path": "raw/contact_attempt_001/vision/raw_rgb/000998.png",
+        "sha256": "aef89555dfb8a8908117ade9f03ecd41d7b3cd413c4b5f477dfaac055ea7a9c8"
+      },
+      "m0": {
+        "path": "raw/contact_attempt_001/vision/base_masks/000998_V1.npy",
+        "sha256": "8c4aca6bc232a2762702159e04c30acb808168670fac27ba99b4485272059f7a"
+      },
+      "m3": {
+        "path": "raw/contact_attempt_001/vision/track_masks/000998_V1.npy",
+        "sha256": "58ac01604c13d9e64e75dd80074b6c95358848816503827d4d5776d6a4394634"
+      },
+      "visible_truth": {
+        "path": "supervision/visibility_001_02/visible/000998.npy",
+        "sha256": "c0b906daf48242f89b110ab9ee5a406f3a272cd01a5379b15e7323a9847d4a41"
+      },
+      "added_px": 978,
+      "added_correct_px": 978,
+      "added_error_px": 0,
+      "frame_uid": "SIM-VT-M3-INDEP-01_20261122T042025Z_e2d526_formal:RUN:998",
+      "source_step": 33395,
+      "source_time_s": 66.79000000002574,
+      "m0_iou": 0.5158827122785583,
+      "m3_iou": 0.6154551007941356,
+      "phase": "finite_closure"
+    },
+    "panels": [
+      {
+        "title": "Raw RGB crop",
+        "complete": true
+      },
+      {
+        "title": "Frozen tracker M0",
+        "complete": true
+      },
+      {
+        "title": "M3 additions",
+        "complete": true
+      },
+      {
+        "title": "M3 and visible truth",
+        "complete": true
+      }
+    ],
+    "display_crop_xyxy": [
+      318,
+      381,
+      471,
+      489
+    ],
+    "clock_capture_to_consume_end_ms": 264.929467
+  }
+}

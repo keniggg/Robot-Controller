@@ -1,0 +1,54 @@
+--- observation_pilot_vision.PILOT-02.py
++++ observation_pilot_vision.APPEARANCE-01.py
+@@ -207,7 +207,7 @@
+ 
+ class ObservationVision:
+     """Uses only copied integration states and publishes no commands."""
+-    def __init__(self, output_dir, run_id, model_path, vision_config_path, mj, *, preflight_dir=None):
++    def __init__(self, output_dir, run_id, model_path, vision_config_path, mj, *, preflight_dir=None, appearance_config=None):
+         t0 = time.monotonic_ns()
+         self.cfg = prepare_vision_runtime(vision_config_path)
+         self.mj, self.run_id = mj, run_id
+@@ -232,6 +232,12 @@
+         self.full_size = mj.mj_stateSize(self.model, self.state_spec)
+         before_renderer = time.monotonic_ns()
+         self.camera = self.renderer_method.Capture(mj, self.model, self.d, self.cv2)
++        self.appearance = None
++        self.last_appearance = None
++        if appearance_config is not None:
++            from .appearance_support import WorktopAppearance
++            self.appearance = WorktopAppearance(self.camera, appearance_config, self.model_path,
++                                                cfg['dependencies']['renderer']['path'])
+         self.renderer_init_ns = time.monotonic_ns() - before_renderer
+         from OpenGL import GL
+         gl_renderer = GL.glGetString(GL.GL_RENDERER)
+@@ -328,7 +334,11 @@
+         groups = self.model.geom_group[camera.display_marker_ids].copy()
+         self.model.geom_group[camera.display_marker_ids] = 5
+         try:
++            if self.appearance is not None:
++                self.appearance.before_render()
+             camera.r.update_scene(self.d,camera=self.cam_name,scene_option=camera.actual)
++            if self.appearance is not None:
++                self.last_appearance = self.appearance.record()
+             rgb = camera.r.render().copy()
+             depth = camera.depth().copy()
+             intrinsic = self.renderer_method.camera_intrinsics(camera.r.scene.camera[0], self.w, self.h)
+@@ -381,6 +391,8 @@
+                       integration_state_path=self.ref(state_path),integration_state_sha256=sha(state_path),
+                       camera_id=self.cam_name,camera_pose=pose,camera_intrinsics=intrinsic,
+                       detection=detection,formal_run_exposure=False,consumer_called=False,native_integrations=0)
++        if self.appearance is not None:
++            result['appearance'] = self.last_appearance
+         write(warmup/'receipt.json',result)
+         self.warmup_result = result
+         for event in ('warmup_started_ns','capture_complete_ns','inference_started_ns','inference_complete_ns','warmup_completed_ns'):
+@@ -458,6 +470,8 @@
+                    camera_intrinsics=intrinsic,camera_pose=pose,
+                    capture_model_sha256=self.cfg['model_sha256'],
+                    detection_scheduled=scheduled)
++        if self.appearance is not None:
++            row['appearance'] = self.last_appearance
+         row['enqueue_ns'] = time.monotonic_ns()
+         self.inference_bus.append((rgb_path,depth,self.support,intrinsic,scheduled))
+         detection, mask = self.c.infer(*self.inference_bus.popleft())

@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "decision_clock": "100_Hz_abstract_tactile",
+  "fixed_event_horizon_s": 0.3,
+  "consecutive_valid_decisions_required": 2,
+  "event_names": [
+    "first_contact",
+    "second_side_contact",
+    "contact_loss",
+    "contact_recovery"
+  ],
+  "event_truth": "first/second distinct-side physical onsets and explicit physical loss/recovery markers, with dense per-step target contact state",
+  "phase_bound": "Each event's target phase ends at its next observed change in dense contact state. Search is limited to the prespecified horizon and [event, phase_end).",
+  "short_state_observability": "Separately count scheduled acquisition, legal delivered sample reaching an in-phase valid decision, and a run of at least two legal in-phase decision opportunities.",
+  "relevant_tactile_observation": "Most recent causal, valid delivered sample used at the decision, whose source physical step is in the event target phase.",
+  "robot_diagnostic_relevant_signal": "The independently aligned 15 Hz public-feedback source timestamp must be available by the 100 Hz decision time and acquired inside the physical target phase. Use its first source/delivery timestamp, retain tactile opportunity separately.",
+  "onset_match": "Two consecutive accepted predictions of the target class, with the first neither pre-event nor already active immediately before the phase. After a pre-existing target prediction, require an accepted different state and a new target-state onset. Rejected decisions break confirmation.",
+  "latency_definition": "Report physical-event-to-model confirmation, first-relevant-delivery-to-confirmation, and optional onset delays separately. Matched model confirmation never precedes the first relevant modality observation.",
+  "false_trigger": "Any contiguous accepted wrong-state run against dense decision truth with at least two consecutive accepted decisions; distinguish false contact, false release and wrong side.",
+  "reject_accounting": "Invalid predictions get their own confusion column. All-time correct-and-valid divides by all scored decisions. Accepted-only accuracy excludes rejected rows and is secondary.",
+  "no_test_parameter_selection": true,
+  "short_states_and_unsupported_classes_are_reported": true,
+  "secondary_event_names": [
+    "contact_recovery_any_contact"
+  ],
+  "secondary_recovery_definition": "Using the same recorded physical contact_recovery timestamp, define a supplementary binary contact-restoration endpoint. Its target phase is the uninterrupted nonzero-contact interval, including right-only to bilateral transitions, until the next no-contact step or end of recording. Accepted output can be either single side or bilateral. All primary 300 ms horizon, post-evidence onset, non-preexisting target, and two consecutive decision rules apply. Report separately from exact-state recovery and do not infer stable grasp."
+}

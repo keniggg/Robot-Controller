@@ -1,0 +1,119 @@
+{
+  "id": "04_domain_separation",
+  "title": "四个签名域的证据与用途",
+  "subtitle": "已登记的测试密钥和历史发布密钥各自绑定特定用途。正式审批和机外见证仍缺独立来源。",
+  "kind": "blocks",
+  "footnote": "图内适用范围来自各域登记及验签回执。完整公钥指纹、时效和吊销要求见随图数值源。",
+  "sources": [
+    {
+      "path": "trust_domains/KEY_BINDING_AUDIT.csv",
+      "bytes": 1049,
+      "sha256": "31bb561e21623d6e0c5fed97cb74f0722936c11c407c6020aee98a9d87a8de7a"
+    },
+    {
+      "path": "trust_domains/SIGNATURE_DOMAIN_TESTS.csv",
+      "bytes": 2867,
+      "sha256": "25f47f023d588898794c82314aae4335f4097237daaee9f3f6be78ea493d90ee"
+    },
+    {
+      "path": "trust_domains/raw/T01.json",
+      "bytes": 1726,
+      "sha256": "9113014c96103fce9c5d6f4f0c190f4d08adf36622630e5f1cfe6f1c7c5c71e0"
+    },
+    {
+      "path": "trust_domains/historical_release_check.json",
+      "bytes": 2103,
+      "sha256": "f7f83e546c9c316e9bc0691e7597bb238bffb023be63bcdb889f54db0211e335"
+    },
+    {
+      "path": "trust_domains/current_binding_review.json",
+      "bytes": 731,
+      "sha256": "488b4db369108a37546b9cbbd2587fec10c79fca1d143a789f5420ff28bea4b8"
+    }
+  ],
+  "cards": [
+    {
+      "name": "软件替身签名",
+      "lines": [
+        "TEST_SIGNING",
+        "仅软件域 fixture_attestation",
+        "测试用有效期和吊销清单"
+      ],
+      "color": "#146c80"
+    },
+    {
+      "name": "历史候选发布",
+      "lines": [
+        "RELEASE_CANDIDATE",
+        "已复核历史 06H manifest",
+        "当前正式票据数量为 0"
+      ],
+      "color": "#146c80"
+    },
+    {
+      "name": "正式构建授权",
+      "lines": [
+        "PRODUCTION_AUTHORIZATION",
+        "独立审批主体、公钥及来源未绑定",
+        "正式审批回执 NOT_FOUND"
+      ],
+      "color": "#96601a"
+    },
+    {
+      "name": "机外见证",
+      "lines": [
+        "OFF_GUEST_WITNESS",
+        "独立服务公钥及部署来源未绑定",
+        "本机测试见证使用隔离签名域"
+      ],
+      "color": "#96601a"
+    }
+  ],
+  "domains": [
+    {
+      "domain": "TEST_SIGNING",
+      "verification_status": "VERIFIED_FOR_FIXTURE_ONLY",
+      "key_sha256": "f1e63fbe3a8e38ba4a0962f860624aa29453bf7ad4fd5f9cde45f27fae55f128",
+      "subject": "software fixture",
+      "purpose": "software only",
+      "validity": "2026-11-23T00:00:00Z .. 2026-11-26T00:00:00Z (synthetic clock)",
+      "revocation": "fixture-list",
+      "signed_object": "fixture_attestation",
+      "source": "trust_domains/raw/T01.json"
+    },
+    {
+      "domain": "RELEASE_CANDIDATE",
+      "verification_status": "HISTORICAL_SIGNATURE_VERIFIED",
+      "key_sha256": "2f9edc7d660b270efa74136efb52cbd4b54c15313e6b90059f8013ab33b77a08",
+      "subject": "06H local qualification signer",
+      "purpose": "archived release only",
+      "validity": "historical evidence only; no current term established",
+      "revocation": "not enrolled for current operation",
+      "signed_object": "06H manifest",
+      "source": "trust_domains/historical_release_check.json"
+    },
+    {
+      "domain": "PRODUCTION_AUTHORIZATION",
+      "verification_status": "UNBOUND",
+      "key_sha256": "",
+      "subject": "independent operator pending",
+      "purpose": "isolated_build_receipt",
+      "validity": "not provided",
+      "revocation": "fresh external record required",
+      "signed_object": "isolated_build_receipt",
+      "source": "trust_domains/current_binding_review.json"
+    },
+    {
+      "domain": "OFF_GUEST_WITNESS",
+      "verification_status": "UNBOUND",
+      "key_sha256": "",
+      "subject": "independent operator pending",
+      "purpose": "external_reservation",
+      "validity": "not provided",
+      "revocation": "fresh external record required",
+      "signed_object": "external_reservation",
+      "source": "trust_domains/current_binding_review.json"
+    }
+  ],
+  "domain_test_count": 18
+}

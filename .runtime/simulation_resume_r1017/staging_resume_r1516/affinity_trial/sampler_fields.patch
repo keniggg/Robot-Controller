@@ -1,0 +1,41 @@
+--- .runtime/simulation_resume_r1017/load_rgb_valid_caller_full_r1512.py
++++ load_affinity_full_r1532.py (before identity renaming)
+@@ -9,6 +9,7 @@
+ W=Path('/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade');sys.path.insert(0,str(W))
+ from simulation_validation.evidence import checked_path,reference,write_new
+ from simulation_validation.isolation import _storage
++from affinity_runtime_evidence_r1532 import capture_process
+ C=Path('/home/zhuyupei/ssd_data/实验记录/Robot-Controller/maintenance/simulation_supplement_completion_20261109T041430Z')
+ batch_ref=reference(C/'rgb_valid_caller_full_plan_r1505/criteria.json');batch=json.loads(checked_path(batch_ref).read_bytes())
+ assert [x['case_id'] for x in batch['cases']]==['A'] and batch['maximum_complete_task_entries']==1
+@@ -34,8 +35,11 @@
+  absolute_budget_plan=budget_ref,launch_criteria=launch_ref,launch_available_bytes=launch_available,
+  stop_available_bytes=stop_available,absolute_task_growth_budget_bytes=12*1024**3,resource_stop_is_not_hard_byte_ceiling=True,
+  filesystem_growth_includes_unrelated_writers=True,storage_stop_file_is_original_shutdown_contract=True,own_unit_only=True,
++ affinity_helper=reference(Path(__file__).with_name('affinity_runtime_evidence_r1532.py')),
++ affinity_measurement='bounded read-only all-current-thread masks; descriptive 2s coverage',
++ process_bound=64,thread_bound=256,baseline_sampler_has_affinity_measurement=False,
+  physical_state_modified=False,event_read_policy='incremental bytes,4MiB per sample,action records only',storage_binding=binding,helper=reference(__file__)))
+-ROLES=['simulation_validation.graph_process','simulation_validation.a_physics_worker','simulation_validation.perception_process','simulation_validation.prediction_process','simulation_validation.sensor_process']
++ROLES=['simulation_validation.graph_process','simulation_validation.a_physics_worker','simulation_validation.perception_process','simulation_validation.prediction_process','simulation_validation.sensor_process','simulation_validation.observation_search_process']
+ 
+ def unit_state():
+  r=subprocess.run(['systemctl','--user','show',unit,'-p','ActiveState','-p','MainPID','-p','ExecStart','-p','ControlGroup','-p','InvocationID'],capture_output=True,text=True,timeout=5)
+@@ -91,14 +95,12 @@
+    for pf in base.rglob('cgroup.procs'):
+     try:pids.update(pf.read_text().split())
+     except FileNotFoundError:continue
+-   for value in sorted(pids,key=int):
++   sample['owned_pid_count']=len(pids);sample['owned_pid_bound_exceeded']=len(pids)>64
++   for value in (sorted(pids,key=int) if len(pids)<=64 else []):
+     try:
+      proc=Path('/proc')/value;argv=proc.joinpath('cmdline').read_bytes().split(b'\0');role=next((r for r in ROLES if r.encode() in argv),None)
+      if role is None or Path(argv[0].decode()).name!='python3':continue
+-     threads=[]
+-     for task in proc.joinpath('task').iterdir():
+-      fields=task.joinpath('stat').read_text().rsplit(')',1)[1].split();threads.append(dict(tid=int(task.name),cpu_ticks=int(fields[11])+int(fields[12]),state=fields[0],schedstat=task.joinpath('schedstat').read_text().strip()))
+-     sample['processes'].append(dict(pid=int(value),role=role,threads=threads))
++     sample['processes'].append(capture_process(int(value),role))
+     except (FileNotFoundError,ProcessLookupError):continue
+   f=P/'progress.json'
+   if f.exists():sample['physics']=json.loads(f.read_bytes())

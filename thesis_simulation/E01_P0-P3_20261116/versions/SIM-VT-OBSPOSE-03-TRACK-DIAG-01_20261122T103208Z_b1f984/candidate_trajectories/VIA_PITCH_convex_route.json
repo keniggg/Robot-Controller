@@ -1,0 +1,43 @@
+{
+  "candidate": "VIA_PITCH",
+  "nominal_sample_min_m": 0.003180729906864007,
+  "nominal_weakest_ref_index": 33864,
+  "empirical_probes": 7700,
+  "empirical_perturbed_min_m": -0.002051245414643103,
+  "sampled_counterexamples": 133,
+  "lowest_perturbation": {
+    "reference_index": 34440,
+    "history_source_step": 22835,
+    "q": [
+      -1.871040606692354,
+      -0.6996587778818683,
+      1.118011474421077,
+      0.13192564878150603,
+      -1.184920651692421,
+      0.9477074689232972,
+      -0.024999713360423146,
+      0.02500027922432938
+    ],
+    "nominal_q": [
+      -1.8711237636318008,
+      -0.6867000820197364,
+      1.1271578596237988,
+      0.13158146574339888,
+      -1.1861803775200346,
+      0.9504519997978221,
+      -0.025,
+      0.025
+    ],
+    "q_error": [
+      8.315693944682678e-05,
+      -0.01295869586213183,
+      -0.009146385202721818,
+      0.00034418303810716117,
+      0.0012597258276136891,
+      -0.0027445308745249752,
+      2.86639576855402e-07,
+      2.7922432938032316e-07
+    ]
+  },
+  "method": "MuJoCo hull reference FK at each 8th row; finite observed-error probes on every 120th row + bottleneck; full-path conservative guarantee is evaluated separately through original FCL."
+}

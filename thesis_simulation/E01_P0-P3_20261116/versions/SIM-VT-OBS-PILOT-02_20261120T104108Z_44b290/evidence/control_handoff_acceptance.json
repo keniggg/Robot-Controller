@@ -1,0 +1,82 @@
+{
+  "task_id": "SIM-VT-CONTROL-HANDOFF-01",
+  "status": "FIXED_REFERENCE_HOLD_PASS",
+  "acceptance": {
+    "CONTROL_STATE_INTERFACE": {
+      "status": "PASS",
+      "full_state_elements": 146,
+      "reference_legal_channels": 8,
+      "source_clock_s": 0.25600000000000017,
+      "first_command_matches_source": true,
+      "ctrl_write_calls_in_hold": 100,
+      "ctrl_value_changes": 0,
+      "evidence": "raw/preflight/hold_preflight.json"
+    },
+    "BOUNDED_PHYSICS_RUN": {
+      "status": "PASS",
+      "trial_count": 1,
+      "new_steps": 100,
+      "start_source_step": 128,
+      "end_source_step": 228,
+      "end_simulation_time_s": 0.45600000000000035,
+      "elapsed_simulation_s": 0.20000000000000018,
+      "termination": "HOLD_STATIONARY_WINDOW_COMPLETE",
+      "midpoint_500_reached": false,
+      "evidence": "raw/hold/hold_result.json"
+    },
+    "WHOLE_ROBOT_STATIONARITY": {
+      "status": "PASS",
+      "samples": 101,
+      "window_s": 0.20000000000000018,
+      "engineering_diagnostic": {
+        "duration_s": 0.2,
+        "samples": 101,
+        "arm_speed_rad_s": 0.01,
+        "arm_window_drift_rad": 0.002,
+        "finger_speed_m_s": 0.00025,
+        "finger_window_drift_m": 5e-05
+      },
+      "max_arm_speed_rad_s": 0.007200298356479171,
+      "max_finger_speed_m_s": 1.221654648511931e-07,
+      "arm_window_drift_rad": 0.000723014519446924,
+      "finger_window_drift_m": 1.2825028664065208e-08,
+      "max_arm_tracking_error_rad": 0.006411962708845212,
+      "max_finger_tracking_error_m": 4.6657787137679985e-07,
+      "evidence": "results/saved_hold_trace_independent_audit.json"
+    },
+    "TARGET_SUPPORT": {
+      "status": "PASS",
+      "sample_boundaries_with_support": 101,
+      "support_force_up_n_range": [
+        0.05149415459592432,
+        0.051498575133247
+      ],
+      "support_solver_penetration_m_max": 0.00018402094109523214,
+      "center_displacement_m_max": 3.813001688973694e-06,
+      "evidence": "raw/hold/trajectory.jsonl"
+    },
+    "COLLISION_AND_RUNTIME_GUARDS": {
+      "status": "PASS",
+      "fcl_discrete_queries": 2,
+      "checked_mujoco_state_boundaries": 101,
+      "runtime_rejected_boundaries": 0,
+      "continuous_collision_proof": false,
+      "evidence": "results/native_fcl_independent_audit.json"
+    },
+    "NEXT_PLANNING_START": {
+      "status": "PASS",
+      "scope": "readable input snapshot; no planning or execution authority",
+      "snapshot": {
+        "path": "raw/hold/end_snapshot.json",
+        "sha256": "ebfd21f0bb9df641f6f8080820014ed422e071406f9585381ac15d101138290f",
+        "bytes": 6293
+      },
+      "first_new_independent_source_groups": 0
+    }
+  },
+  "formal_m0_m6": "HOLD",
+  "t1_t6_started": false,
+  "c0_c4_started": false,
+  "hardware_connected": false,
+  "q1_frozen": true
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "candidate_id": "candidate_01",
+    "status": "REJECT",
+    "reason": "ORIGINAL_NATIVE_PLANNER_REJECTED"
+  },
+  {
+    "candidate_id": "candidate_02",
+    "status": "REJECT",
+    "reason": "ORIGINAL_NATIVE_PLANNER_REJECTED"
+  },
+  {
+    "candidate_id": "candidate_03",
+    "status": "REJECT",
+    "reason": "ORIGINAL_NATIVE_PLANNER_REJECTED"
+  },
+  {
+    "candidate_id": "candidate_04",
+    "status": "REJECT",
+    "reason": "ORIGINAL_NATIVE_PLANNER_REJECTED"
+  },
+  {
+    "candidate_id": "candidate_05",
+    "status": "REJECT",
+    "reason": "ORIGINAL_NATIVE_PLANNER_REJECTED"
+  },
+  {
+    "candidate_id": "candidate_06",
+    "status": "REJECT",
+    "reason": "ORIGINAL_NATIVE_PLANNER_REJECTED"
+  }
+]

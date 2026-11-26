@@ -1,0 +1,9 @@
+{
+  "case": 4,
+  "fixture_authority_domain": "PREBUILD03/NO_MODEL_ONLY/1",
+  "trial": "42132e60-27b2-43ef-a2ed-be1edde8e4b4",
+  "real_grants": 0,
+  "role": "xml",
+  "replaced_sha256": "1bca89d61f724d265db08c22e976befee9393c44359322af68ffb43a84f3e0ee",
+  "observation": "XML_IDENTITY"
+}

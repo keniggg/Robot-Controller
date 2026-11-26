@@ -1,0 +1,447 @@
+{
+  "schema": 1,
+  "figures": [
+    {
+      "id": "F01_contact_observability",
+      "scope": "Carton proxy, offline geometry and contact force",
+      "dependencies": [
+        {
+          "path": "figures/numeric/F01_contact_observability.json",
+          "sha256": "8a8d4628368a513157e78d0a8abf201371af8e35d5739d250cee97c103782b02"
+        },
+        {
+          "path": "scripts/figures_vt.py",
+          "sha256": "b749d81c1dedad91513cf7cc87c980333ae33a0f5b315844a33ebc342921ccdd"
+        },
+        {
+          "path": "configs/diagnostic_protocol.json",
+          "sha256": "992cf2959b7b95866de0ea6b3d4bccbdb84c19a33ff5203edec7a46bb30b999e"
+        },
+        {
+          "path": "datasets/observations/E02B__view_contact_01__nominal/visual_events.jsonl",
+          "sha256": "7a9a0ba1c3f5d689e3538cd188b8696933d3a664873d48f70c33cca88cea3965"
+        },
+        {
+          "path": "datasets/supervision/per_source/E02B__view_contact_01/geometry_frames.jsonl",
+          "sha256": "b4c2e6f52dad4be84d2021286eb415cf5f5f8a43e86caa73aaa9c45ba53bdc71"
+        },
+        {
+          "path": "datasets/supervision/per_source/E02B__view_contact_01/physics_labels.jsonl",
+          "sha256": "29c5bcb0eff2873a6e196f38bd0751d8ec697ce7ddb3d229fe1d13ab6ecce6f9"
+        }
+      ],
+      "artifacts": [
+        {
+          "path": "figures/thesis_png/F01_contact_observability.png",
+          "sha256": "45a8049599ada49b45b6d0e274cbc87c123641dc2464ebbc5945a5aa8d251744"
+        },
+        {
+          "path": "figures/thesis_pdf/F01_contact_observability.pdf",
+          "sha256": "49e3e3c641a7afac888968fe7334368507f6a8ea9583dd12b06066b8d5d891c0"
+        }
+      ]
+    },
+    {
+      "id": "F02_visibility_detection_depth",
+      "scope": "Simulated sensor and offline scene geometry on separate axes",
+      "dependencies": [
+        {
+          "path": "figures/numeric/F02_visibility_detection_depth.json",
+          "sha256": "6ebf234644a3ece4ffa6b8ba7918fb766b57e80cb245675148e21fddd93f37a5"
+        },
+        {
+          "path": "scripts/figures_vt.py",
+          "sha256": "b749d81c1dedad91513cf7cc87c980333ae33a0f5b315844a33ebc342921ccdd"
+        },
+        {
+          "path": "configs/diagnostic_protocol.json",
+          "sha256": "992cf2959b7b95866de0ea6b3d4bccbdb84c19a33ff5203edec7a46bb30b999e"
+        },
+        {
+          "path": "datasets/observations/E02B__left_01__nominal/visual_events.jsonl",
+          "sha256": "c5f4878d3efaac303093d8b7e1684934afc76a9050b7a0d4b032b552d6e82f87"
+        },
+        {
+          "path": "datasets/supervision/per_source/E02B__left_01/geometry_frames.jsonl",
+          "sha256": "ca9ebd14e92d98c9be1cdde6936d131e3b2c827169dd465b2038945fec469800"
+        },
+        {
+          "path": "datasets/observations/E02B__left_02__nominal/visual_events.jsonl",
+          "sha256": "83c5889f2854e73a11d6fa52812c7e0dc9242bd840d4d15528174f594e5229ea"
+        },
+        {
+          "path": "datasets/supervision/per_source/E02B__left_02/geometry_frames.jsonl",
+          "sha256": "184fe4a53b9412b59ea07559c210fbe61296aae7e7ac70d134db1480b06682af"
+        },
+        {
+          "path": "datasets/observations/E02B__loss_left_01__nominal/visual_events.jsonl",
+          "sha256": "d2f36c271cc5906d180e773b1978e74c6cd87ff1a460f8fa3fa8739671c894f0"
+        },
+        {
+          "path": "datasets/supervision/per_source/E02B__loss_left_01/geometry_frames.jsonl",
+          "sha256": "08fe585ce3d3c3a6f9b30b103a2aaf7bb56a9ebcb99d0c2c868754febfcac267"
+        },
+        {
+          "path": "datasets/observations/E02B__loss_right_01__nominal/visual_events.jsonl",
+          "sha256": "cfe9609bf80397233e6c109d4ebcbcfe065663fcfd219ad804af2d16502b1cb5"
+        },
+        {
+          "path": "datasets/supervision/per_source/E02B__loss_right_01/geometry_frames.jsonl",
+          "sha256": "bf3b252293b7e39196ab1d70d9d7746b69e9ef5b4e34fc23e1303bc4c3d7c3b9"
+        },
+        {
+          "path": "datasets/observations/E02B__near_01__nominal/visual_events.jsonl",
+          "sha256": "263d55307a9a2a66a2192c22217f8ca39d43f155fc14b22be564195676b4d0a2"
+        },
+        {
+          "path": "datasets/supervision/per_source/E02B__near_01/geometry_frames.jsonl",
+          "sha256": "26066189fe351329d34710d48e8e44ed49595367d7dc4ffc42ef470547b736a4"
+        },
+        {
+          "path": "datasets/observations/E02B__right_01__nominal/visual_events.jsonl",
+          "sha256": "18e6046e13df1ca35293b08091fe8488537e16069c5cb1feaf1b08b37f317ae9"
+        },
+        {
+          "path": "datasets/supervision/per_source/E02B__right_01/geometry_frames.jsonl",
+          "sha256": "bfef735a4e0496b502063aaff6c72761479531368b7f08f51c28ea8e420d3017"
+        },
+        {
+          "path": "datasets/observations/E02B__right_02__nominal/visual_events.jsonl",
+          "sha256": "9c4de188402a96491bf2bb2c13ef1d47c8793955b7e35b01589dae8feed27659"
+        },
+        {
+          "path": "datasets/supervision/per_source/E02B__right_02/geometry_frames.jsonl",
+          "sha256": "112d99462d8359e2cc6375925de2ba8846c9b948d6cce52f639e0cfd5f32966f"
+        },
+        {
+          "path": "datasets/observations/E02B__view_a_01__nominal/visual_events.jsonl",
+          "sha256": "5ac6a8406bbd7243081ce69db0f4034e3f3fb6708b9a17bf1d67adcad0990df9"
+        },
+        {
+          "path": "datasets/supervision/per_source/E02B__view_a_01/geometry_frames.jsonl",
+          "sha256": "484d34bb70758ee64c6c4014a713e015199caf70c91e4157690602c1a0abe552"
+        },
+        {
+          "path": "datasets/observations/E02B__view_a_02__nominal/visual_events.jsonl",
+          "sha256": "43570f01b4b1359ef5cb98718233fa8ef7340fd7a340ce8f13dda2b1bea990d9"
+        },
+        {
+          "path": "datasets/supervision/per_source/E02B__view_a_02/geometry_frames.jsonl",
+          "sha256": "df419faf9332046c5898294076b39377e238e28da040c7917844e620e7d60989"
+        },
+        {
+          "path": "datasets/observations/E02B__view_clip_01__nominal/visual_events.jsonl",
+          "sha256": "5a664b02a51c9ccf666f41b00a47b0cbd2ab902c5a8ed08386472431d542e1c1"
+        },
+        {
+          "path": "datasets/supervision/per_source/E02B__view_clip_01/geometry_frames.jsonl",
+          "sha256": "c015782d374b9c2912fefd2510a0babe49cf3e77918fe905e5a6a8c224abc7f8"
+        },
+        {
+          "path": "datasets/observations/E02B__view_contact_01__nominal/visual_events.jsonl",
+          "sha256": "7a9a0ba1c3f5d689e3538cd188b8696933d3a664873d48f70c33cca88cea3965"
+        },
+        {
+          "path": "datasets/supervision/per_source/E02B__view_contact_01/geometry_frames.jsonl",
+          "sha256": "b4c2e6f52dad4be84d2021286eb415cf5f5f8a43e86caa73aaa9c45ba53bdc71"
+        }
+      ],
+      "artifacts": [
+        {
+          "path": "figures/thesis_png/F02_visibility_detection_depth.png",
+          "sha256": "2f2633cbde5e1bff88ebd45c8f661b36954face763272e1ed01051d93499c732"
+        },
+        {
+          "path": "figures/thesis_pdf/F02_visibility_detection_depth.pdf",
+          "sha256": "3a9e402eefd1386de9b1723c9866709f94fef71811376b2583c2aa7301658bac"
+        }
+      ]
+    },
+    {
+      "id": "F03_sampling_delivery_timeline",
+      "scope": "Archive exposures and diagnostic releases; YOLO online latency unobserved",
+      "dependencies": [
+        {
+          "path": "figures/numeric/F03_sampling_delivery_timeline.json",
+          "sha256": "b395f191c132d2a6b4a1f024df0180917d621e86e8339cf58300e6f49650868a"
+        },
+        {
+          "path": "scripts/figures_vt.py",
+          "sha256": "b749d81c1dedad91513cf7cc87c980333ae33a0f5b315844a33ebc342921ccdd"
+        },
+        {
+          "path": "configs/diagnostic_protocol.json",
+          "sha256": "992cf2959b7b95866de0ea6b3d4bccbdb84c19a33ff5203edec7a46bb30b999e"
+        },
+        {
+          "path": "datasets/observations/E02B__view_contact_01__nominal/visual_events.jsonl",
+          "sha256": "7a9a0ba1c3f5d689e3538cd188b8696933d3a664873d48f70c33cca88cea3965"
+        },
+        {
+          "path": "datasets/observations/E02B__view_contact_01__assumed_rgbd_delay/visual_events.jsonl",
+          "sha256": "975f763f718ec30f216da2f14d6c558d95b288ff0819d8b545e4e8c7b4d3d073"
+        },
+        {
+          "path": "datasets/observations/E02B__view_contact_01__nominal/abstract_deliveries.jsonl",
+          "sha256": "e847e27078ee9a5ea289df9c4a09df56bbc9130288024d7360bbcd344b4061ab"
+        },
+        {
+          "path": "datasets/observations/E02B__view_contact_01__nominal/paired_decisions.jsonl",
+          "sha256": "440a768685bf195c21dca02ad073a00c999b024c0abaa3c166c5accdb5bf1d11"
+        }
+      ],
+      "artifacts": [
+        {
+          "path": "figures/thesis_png/F03_sampling_delivery_timeline.png",
+          "sha256": "b9660cad29def91c30892210a185fbb73d0c074f66d9dc6076bf94bd43348f8c"
+        },
+        {
+          "path": "figures/thesis_pdf/F03_sampling_delivery_timeline.pdf",
+          "sha256": "6b93f018138b07658e53c718b35a3336ec729ecca9d060524c870b7399899f78"
+        }
+      ]
+    },
+    {
+      "id": "F04_wrist_contact_frames",
+      "scope": "Unmodified wrist RGB with separately drawn frozen prediction contour when available",
+      "dependencies": [
+        {
+          "path": "figures/numeric/F04_wrist_contact_frames.json",
+          "sha256": "554ffce77e770e52ff013ba9e456e090e0556c5b416979870650a843f574b8f3"
+        },
+        {
+          "path": "scripts/figures_vt.py",
+          "sha256": "b749d81c1dedad91513cf7cc87c980333ae33a0f5b315844a33ebc342921ccdd"
+        },
+        {
+          "path": "configs/diagnostic_protocol.json",
+          "sha256": "992cf2959b7b95866de0ea6b3d4bccbdb84c19a33ff5203edec7a46bb30b999e"
+        },
+        {
+          "path": "datasets/observations/E02B__view_contact_01__nominal/visual_events.jsonl",
+          "sha256": "7a9a0ba1c3f5d689e3538cd188b8696933d3a664873d48f70c33cca88cea3965"
+        },
+        {
+          "path": "datasets/supervision/per_source/E02B__view_contact_01/geometry_frames.jsonl",
+          "sha256": "b4c2e6f52dad4be84d2021286eb415cf5f5f8a43e86caa73aaa9c45ba53bdc71"
+        },
+        {
+          "path": "datasets/raw/E02B/datasets/SIM_E02_B/raw_rgb/view_contact_01/000095.png",
+          "sha256": "5191a2e7b56933f1a4b600ea2f7e561d7312217810478ddd9160929c49d0ae76"
+        },
+        {
+          "path": "datasets/raw/E02B/datasets/SIM_E02_B/raw_depth/view_contact_01/000095.npy",
+          "sha256": "244bca026ad0723e31bc1f771b2120988c4866c3aca655e2d40ad6daeaaa8ec2"
+        },
+        {
+          "path": "datasets/raw/E02B/datasets/SIM_E02_B/yolo_predictions/view_contact_01/masks/000095.npy",
+          "sha256": "88ef5ca91e6a621a345b377ffc7c6812086919e2702ecfebcf4f48a471065ca1"
+        },
+        {
+          "path": "datasets/raw/E02B/datasets/SIM_E02_B/raw_rgb/view_contact_01/000098.png",
+          "sha256": "9511697591e7d6a8e6a7acce0283d75bb6d273449a82435f1c8c21b3e9a322dc"
+        },
+        {
+          "path": "datasets/raw/E02B/datasets/SIM_E02_B/raw_depth/view_contact_01/000098.npy",
+          "sha256": "68be98f107c63c910e070cd2dcd7f2c429b4a19763167bad59424be2435ef47a"
+        },
+        {
+          "path": "datasets/raw/E02B/datasets/SIM_E02_B/raw_rgb/view_contact_01/000157.png",
+          "sha256": "c219f5eecf1450edc589839da49173d33374c1177565ee06924531edf96f660a"
+        },
+        {
+          "path": "datasets/raw/E02B/datasets/SIM_E02_B/raw_depth/view_contact_01/000157.npy",
+          "sha256": "58c03d75397c87704c25a220991a086f2842e91ba343516b88e8e1684db398ac"
+        }
+      ],
+      "artifacts": [
+        {
+          "path": "figures/thesis_png/F04_wrist_contact_frames.png",
+          "sha256": "729784eb7e1d1de20baa657341668639cff819342646c25d1e3b39fcbf3c145b"
+        },
+        {
+          "path": "figures/thesis_pdf/F04_wrist_contact_frames.pdf",
+          "sha256": "a17c8baedc1d30286b7e7190cb6d109bde31ad2e3e58913430ccce7cfdf33b6c"
+        }
+      ]
+    },
+    {
+      "id": "F05_quality_time_series",
+      "scope": "Components of diagnostic quality vector and archived drop-burst sensitivity",
+      "dependencies": [
+        {
+          "path": "figures/numeric/F05_quality_time_series.json",
+          "sha256": "dc97d9698d889d46e90d2ec0ec740aa07aacc8ff8d958772efc6a5f94362d882"
+        },
+        {
+          "path": "scripts/figures_vt.py",
+          "sha256": "b749d81c1dedad91513cf7cc87c980333ae33a0f5b315844a33ebc342921ccdd"
+        },
+        {
+          "path": "configs/diagnostic_protocol.json",
+          "sha256": "992cf2959b7b95866de0ea6b3d4bccbdb84c19a33ff5203edec7a46bb30b999e"
+        },
+        {
+          "path": "datasets/observations/E02B__view_contact_01__nominal/paired_decisions.jsonl",
+          "sha256": "440a768685bf195c21dca02ad073a00c999b024c0abaa3c166c5accdb5bf1d11"
+        },
+        {
+          "path": "datasets/observations/E02B__view_contact_01__drop_burst/paired_decisions.jsonl",
+          "sha256": "7a6fbe8365f0a456fbacaa5686d536b93b9f47204ad10a3a3497e16d77bca76d"
+        }
+      ],
+      "artifacts": [
+        {
+          "path": "figures/thesis_png/F05_quality_time_series.png",
+          "sha256": "3d26f5e1347ad48948b792d9c83abb7cfaea349c4d813fb3a46efd9341bdcde3"
+        },
+        {
+          "path": "figures/thesis_pdf/F05_quality_time_series.pdf",
+          "sha256": "586fad8b298cfa2a668d62b591394e47cdf5eceaf34e11e27bd19c2bebf08a44"
+        }
+      ]
+    },
+    {
+      "id": "F06_joint_validity_coverage",
+      "scope": "Nominal carton archive only; no same-source fault variants pooled",
+      "dependencies": [
+        {
+          "path": "figures/numeric/F06_joint_validity_coverage.json",
+          "sha256": "479b998f72aaab2834cefd09e894a2d1adbcac63283bd33425c2922af637ab61"
+        },
+        {
+          "path": "scripts/figures_vt.py",
+          "sha256": "b749d81c1dedad91513cf7cc87c980333ae33a0f5b315844a33ebc342921ccdd"
+        },
+        {
+          "path": "configs/diagnostic_protocol.json",
+          "sha256": "992cf2959b7b95866de0ea6b3d4bccbdb84c19a33ff5203edec7a46bb30b999e"
+        },
+        {
+          "path": "results/coverage_rows.csv",
+          "sha256": "475b10f9812ba8f599f06c25a80bef415c874c35c744400e8ee7096a80e2ee9e"
+        },
+        {
+          "path": "results/aggregate_coverage.json",
+          "sha256": "aeb00da017a619dc6c795f8bb961344bee00741ce350b60077fa93d10b08635a"
+        }
+      ],
+      "artifacts": [
+        {
+          "path": "figures/thesis_png/F06_joint_validity_coverage.png",
+          "sha256": "5cb66f2ae9395029507f0240a608126e1f6c227e1c64d2f53b7e63ec4ba33833"
+        },
+        {
+          "path": "figures/thesis_pdf/F06_joint_validity_coverage.pdf",
+          "sha256": "5821adf01458930c7c27888bbea71482be05912be7a405625d6c58f3997839e8"
+        }
+      ]
+    },
+    {
+      "id": "F07_heterogeneous_failure_examples",
+      "scope": "Separate physical sources; left prediction outline, center offline polygon",
+      "dependencies": [
+        {
+          "path": "figures/numeric/F07_heterogeneous_failure_examples.json",
+          "sha256": "171679dc12f5fe107b0ac5820077d05954aba7bb1c0b1a3bbc26af055db3754d"
+        },
+        {
+          "path": "scripts/figures_vt.py",
+          "sha256": "b749d81c1dedad91513cf7cc87c980333ae33a0f5b315844a33ebc342921ccdd"
+        },
+        {
+          "path": "configs/diagnostic_protocol.json",
+          "sha256": "992cf2959b7b95866de0ea6b3d4bccbdb84c19a33ff5203edec7a46bb30b999e"
+        },
+        {
+          "path": "datasets/raw/E02B/datasets/SIM_E02_B/raw_rgb/view_contact_01/000095.png",
+          "sha256": "5191a2e7b56933f1a4b600ea2f7e561d7312217810478ddd9160929c49d0ae76"
+        },
+        {
+          "path": "datasets/raw/E02B/datasets/SIM_E02_B/yolo_predictions/view_contact_01/masks/000095.npy",
+          "sha256": "88ef5ca91e6a621a345b377ffc7c6812086919e2702ecfebcf4f48a471065ca1"
+        },
+        {
+          "path": "screenshots/real_carton_B_000000.png",
+          "sha256": "67b6a74cd3360612489f6a0363ae29d7e6beea9d07ae3f7ff3790accc64ce31f"
+        },
+        {
+          "path": "datasets/raw/REUSE/native_runs/fixed_close/physics/rgbd/000000.jpg",
+          "sha256": "cd5d483fb10aedf364146068a50ff5bfce2382a74262b8ba1fe9de0f9d18ccc8"
+        },
+        {
+          "path": "datasets/raw/REUSE/native_runs/fixed_close/physics/rgbd/000000.depth.npy",
+          "sha256": "369e7b01f87c299110069d31d215dc0e9f23bb8add012705410734342c138715"
+        },
+        {
+          "path": "results/r27_wrist_camera_summary.json",
+          "sha256": "a1349050966cdf62039f5beed8ef1234b7233c6a512b78fcaad11463a7e0781f"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-03_20261118T031827Z_1f0e8b/annotations/round_01/B_000000.json",
+          "sha256": "057a0f35119a4d230453c714e165a12894906251a43a954339836e2f8c9d9101"
+        }
+      ],
+      "artifacts": [
+        {
+          "path": "figures/thesis_png/F07_heterogeneous_failure_examples.png",
+          "sha256": "c10ec570413dd158d08dc8ff5b031f64962c4fc9328b9d5e3629e543b119c02d"
+        },
+        {
+          "path": "figures/thesis_pdf/F07_heterogeneous_failure_examples.pdf",
+          "sha256": "c6ba9bd7dcc05014eb07631677ed34adf7320d031f7f5874016d48c8fdfd5b21"
+        }
+      ]
+    }
+  ],
+  "copied_media": [
+    {
+      "copy": "screenshots/view_contact_01_frame_000095.png",
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-B-VT-01_20261119T024013Z_06829a/datasets/raw/E02B/datasets/SIM_E02_B/raw_rgb/view_contact_01/000095.png",
+      "sha256": "5191a2e7b56933f1a4b600ea2f7e561d7312217810478ddd9160929c49d0ae76",
+      "archive_digest_compared": false
+    },
+    {
+      "copy": "screenshots/view_contact_01_frame_000098.png",
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-B-VT-01_20261119T024013Z_06829a/datasets/raw/E02B/datasets/SIM_E02_B/raw_rgb/view_contact_01/000098.png",
+      "sha256": "9511697591e7d6a8e6a7acce0283d75bb6d273449a82435f1c8c21b3e9a322dc",
+      "archive_digest_compared": false
+    },
+    {
+      "copy": "screenshots/view_contact_01_frame_000157.png",
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-B-VT-01_20261119T024013Z_06829a/datasets/raw/E02B/datasets/SIM_E02_B/raw_rgb/view_contact_01/000157.png",
+      "sha256": "c219f5eecf1450edc589839da49173d33374c1177565ee06924531edf96f660a",
+      "archive_digest_compared": false
+    },
+    {
+      "copy": "screenshots/real_carton_B_000000.png",
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/datasets/carton_real/B_20261024T021643Z_9c020ce9/000000/rgb.png",
+      "sha256": "67b6a74cd3360612489f6a0363ae29d7e6beea9d07ae3f7ff3790accc64ce31f",
+      "archive_digest_compared": true
+    },
+    {
+      "copy": "screenshots/r27_reuse_frame_000000.jpg",
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-B-VT-01_20261119T024013Z_06829a/datasets/raw/REUSE/native_runs/fixed_close/physics/rgbd/000000.jpg",
+      "sha256": "cd5d483fb10aedf364146068a50ff5bfce2382a74262b8ba1fe9de0f9d18ccc8",
+      "archive_digest_compared": false
+    },
+    {
+      "copy": "videos/view_contact_01_frozen_vision_preview.mp4",
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/videos/SIM_E02_B/view_contact_01_frozen_vision_preview.mp4",
+      "sha256": "725301a8db03da79be8395585f9b9b443c02f10f9165406e8d8c166d4d2d3cef",
+      "archive_digest_compared": true
+    },
+    {
+      "copy": "videos/view_contact_01_preview_timestamps.csv",
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/videos/SIM_E02_B/view_contact_01_preview_timestamps.csv",
+      "sha256": "b91d507c2f0f25b1c7a9ca6edd786fc51212a8b5834d700458c38af935446072",
+      "archive_digest_compared": true
+    },
+    {
+      "copy": "videos/view_contact_01_preview_manifest.json",
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/videos/SIM_E02_B/view_contact_01_preview_manifest.json",
+      "sha256": "27901e468db0dca3b2bf48a33ae3d10b133f8df1a6481d19c8c2805e84636890",
+      "archive_digest_compared": true
+    }
+  ]
+}

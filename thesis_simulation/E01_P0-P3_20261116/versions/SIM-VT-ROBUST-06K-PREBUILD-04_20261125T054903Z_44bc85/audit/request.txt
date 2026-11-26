@@ -1,0 +1,717 @@
+# 任务：SIM-VT-ROBUST-06K-PREBUILD-04
+
+# 独立机外见证、防虚拟机快照回滚、正式信任根绑定及一次性构建预算最终集成
+
+## 一、任务背景
+
+接续：
+
+SIM-VT-ROBUST-06K-PREBUILD-03_20261125T052512Z_20c997
+
+当前结论：
+
+BUILD_BLOCKED_NO_APPROVAL。
+
+有效构建预算：
+
+0。
+
+独立审批：
+
+NOT_FOUND。
+
+06K-PREBUILD-03已完成：
+
+- 23个真实SDK停点注册，命中0；
+- 无模型原生子进程ACK/GRANT；
+- 模拟计数器一次进入、一次返回；
+- 入口后崩溃OUTCOME_UNKNOWN；
+- 43项新增故障测试；
+- 8个构建后验证器串联；
+- 最终构建前闭锁。
+
+但仍存在三个关键问题：
+
+1. 两份同机持久存储同时回滚后，软件替身能够再次预留预算；
+2. 机外见证UNBOUND；
+3. 正式生产信任根UNBOUND。
+
+另有case_19首次失败、补测通过的原始记录需要完整对账。
+
+本轮目标：
+
+**完成一次性构建预算系统的机外信任闭环设计、接口实现、回滚防护、完整故障验证和最终技术准入审查。**
+
+不要重复06K-PREBUILD-03已通过的全部测试。
+
+## 二、固定职责
+
+Ubuntu只负责：
+
+代码、C/C++、Python、SDK接口、系统测试、数值分析、实验、数据处理、科研图、技术报告及交接。
+
+禁止Ubuntu进行任何论文正文写作、英文润色、LaTeX或Word论文编辑。
+
+论文全部由Windows Codex完成。
+
+## 三、输入版本
+
+项目根目录：
+
+/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116
+
+读取：
+
+SIM-VT-ROBUST-06K-PREBUILD-03_20261125T052512Z_20c997
+
+SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29
+
+SIM-VT-ROBUST-06K-APPROVAL_20261125T043209Z_e720da
+
+新建：
+
+versions/SIM-VT-ROBUST-06K-PREBUILD-04_<UTC时间戳>_<唯一标识>/
+
+所有父版本只读。
+
+不得覆盖已有失败回执。
+
+## 四、全局执行边界
+
+本轮：
+
+XML加载0次；
+
+XML编译0次；
+
+真实TryCompile0次；
+
+mj_step实际调用0次；
+
+新MJB0个；
+
+正式主状态积分0步；
+
+正式物理试次0次；
+
+运动0次；
+
+执行器派发0次；
+
+真实硬件连接0次；
+
+RGB-D曝光0次；
+
+YOLO推理0次；
+
+正式授权0份。
+
+不得使用XML加载接口。
+
+不得触发真实TryCompile。
+
+不得调用真实mj_step。
+
+不得签发正式执行票据。
+
+允许：
+
+- 纯软件服务开发；
+- 无模型测试；
+- 网络协议测试；
+- 外部见证接口测试；
+- 签名验证；
+- 台账回滚模拟；
+- ELF静态审计；
+- 真实SDK只读加载及停点注册；
+- GDB软件替身；
+- 故障注入；
+- 零预算资格测试。
+
+如果需要真实外部主机或独立审批人的配合，必须明确标记待外部接入，不得用本机替身冒充。
+
+## 五、P0：历史证据完整对账
+
+先读取PREBUILD-03全部原始证据。
+
+重点：
+
+persistent_ledger/raw/evidence01；
+
+persistent_ledger/raw/evidence02；
+
+observer；
+
+parent_supervisor；
+
+counter_integration；
+
+fault_injection；
+
+admission。
+
+特别审计：
+
+case_19。
+
+第一次结果：
+
+pass=false。
+
+补充结果：
+
+pass=true。
+
+必须回答：
+
+1. 第一次失败的具体代码位置；
+2. 第二次修复的具体差异；
+3. 两次测试输入是否一致；
+4. 是否存在更改预期以制造PASS；
+5. 最终源码哈希；
+6. 最终运行记录；
+7. 原始失败是否保留；
+8. 是否存在其他同类问题。
+
+输出：
+
+HISTORICAL_FAILURE_RECONCILIATION.md；
+
+FAULT_EVIDENCE_INDEX.csv。
+
+不得删除原失败记录。
+
+## 六、P1：机外见证服务接口
+
+这是本轮最重要的工作。
+
+建立：
+
+off_guest_witness_server；
+
+off_guest_witness_client；
+
+off_guest_witness_verifier。
+
+### 设计要求
+
+外部见证必须位于Ubuntu虚拟机快照之外。
+
+独立保存：
+
+- request_id；
+- trial_id；
+- nonce；
+- build_id；
+- XML哈希；
+- 配方哈希；
+- SDK哈希；
+- 工具链哈希；
+- 已消耗预算；
+- 当前单调序号；
+- 前一事件哈希；
+- 当前事件哈希；
+- 外部启动代次；
+- challenge；
+- 签名；
+- 有效期。
+
+### 外部见证流程
+
+1. Ubuntu提出唯一请求；
+2. 外部见证生成新鲜challenge；
+3. 外部见证查询自己的持久台账；
+4. 核对此前是否已经使用该trial和nonce；
+5. 核对请求身份；
+6. 独立持久化预算预留；
+7. 外部签名确认；
+8. Ubuntu验证签名；
+9. 才能返回软件层预算预留成功。
+
+必须保证：
+
+同一请求只能成功一次。
+
+旧challenge拒绝。
+
+旧签名拒绝。
+
+重复nonce拒绝。
+
+回放历史响应拒绝。
+
+外部序号倒退拒绝。
+
+外部服务身份变化拒绝。
+
+网络断开永久闭锁当前事务。
+
+### 本轮边界
+
+如果没有真正独立的外部服务：
+
+先完成协议、服务器和客户端代码；
+
+可以在不同进程中使用测试服务器；
+
+但不得标记OFF_GUEST_WITNESS_PASS。
+
+正式状态保持UNBOUND。
+
+输出：
+
+OFF_GUEST_WITNESS_PROTOCOL.md；
+
+OFF_GUEST_WITNESS_API.json；
+
+OFF_GUEST_WITNESS_STATE_MACHINE.json；
+
+OFF_GUEST_WITNESS_TESTS.csv。
+
+## 七、P2：虚拟机双存储回滚防护
+
+现有漏洞：
+
+两份同机存储同时恢复旧快照后，替身可以再次预留。
+
+本轮必须构造完整回滚测试。
+
+测试场景：
+
+1. 首次预留；
+2. observer提交；
+3. 父端提交；
+4. 关闭两个进程；
+5. 同时恢复两个本地存储的旧快照；
+6. 使用相同trial；
+7. 使用相同nonce；
+8. 使用新PID；
+9. 重新请求预算。
+
+预期：
+
+必须由机外见证拒绝。
+
+### 防回滚机制
+
+设计：
+
+- 外部单调序号；
+- 外部账本头；
+- 新鲜challenge；
+- 事件哈希链；
+- 独立密钥；
+- 恢复代次；
+- 快照身份；
+- 事务一次性标识。
+
+不能依赖本地文件时间戳作为防回滚依据。
+
+不能依赖两份同机数据库相互校验来证明机外独立。
+
+输出：
+
+SNAPSHOT_ROLLBACK_THREAT_MODEL.md；
+
+DUAL_STORE_ROLLBACK_RESULTS.csv；
+
+ANTI_ROLLBACK_DESIGN.md。
+
+## 八、P3：正式信任根和签名域
+
+明确区分：
+
+TEST_SIGNING；
+
+RELEASE_CANDIDATE；
+
+PRODUCTION_AUTHORIZATION；
+
+OFF_GUEST_WITNESS。
+
+每个域独立：
+
+公钥；
+
+指纹；
+
+用途；
+
+有效期；
+
+签名对象；
+
+吊销规则；
+
+审批身份。
+
+不得使用测试私钥签署生产授权。
+
+不得让执行器自动创建生产信任根。
+
+建立正式公钥接入接口。
+
+没有真实独立公钥时：
+
+PRODUCTION_TRUST=UNBOUND。
+
+没有外部服务时：
+
+OFF_GUEST_WITNESS=UNBOUND。
+
+输出：
+
+TRUST_DOMAIN_SEPARATION.md；
+
+PRODUCTION_TRUST_SCHEMA.json；
+
+KEY_BINDING_AUDIT.csv；
+
+SIGNATURE_DOMAIN_TESTS.csv。
+
+## 九、P4：父子监督链重新集成
+
+将以下组件集成到同一软件工作流：
+
+parent_supervisor；
+
+counter_stream；
+
+persistent_ledger；
+
+observer；
+
+off_guest_witness；
+
+execution_lock。
+
+最终顺序：
+
+身份核验；
+
+外部challenge；
+
+独立预算预留；
+
+本地事务预留；
+
+PREPARED；
+
+父端ACK；
+
+子端FINAL_CHECK；
+
+GRANT；
+
+计数器ARM；
+
+未来构建入口；
+
+进入记录；
+
+返回记录；
+
+STOP；
+
+最终对账；
+
+退出。
+
+每一步均绑定：
+
+同一个request_id；
+
+同一个trial_id；
+
+同一个nonce；
+
+同一个build_id；
+
+同一个进程身份；
+
+同一个SDK身份；
+
+同一个外部账本序号。
+
+任何组件缺失均拒绝。
+
+## 十、P5：真实SDK只读计数覆盖审计
+
+复用06K-PREBUILD-03已经注册的23个真实SDK停点。
+
+不得重新进行XML编译。
+
+不得运行TryCompile。
+
+检查：
+
+mj_step；
+
+mj_step1；
+
+mj_step2；
+
+mj_stepSkip；
+
+mj_Euler；
+
+mj_RungeKutta；
+
+mj_implicit；
+
+mj_advance；
+
+mj_makeRawData；
+
+mj_deleteData；
+
+mj_loadXML；
+
+mj_compile；
+
+mj_loadModel；
+
+mj_parseXML；
+
+TryCompile及已知调用点。
+
+重点回答：
+
+1. 是否存在绕过mj_step直接调用积分内核的入口；
+2. 是否存在函数指针调用；
+3. 是否存在动态符号调用；
+4. 是否存在其他积分器入口；
+5. 是否存在未被计数器覆盖的临时数据积分；
+6. 是否存在模型编译期间的回调积分；
+7. 最终worker运行时映射能否绑定已审计库。
+
+本轮只做静态分析和零预算停点注册。
+
+不得把0命中说成所有调用路径已经验证。
+
+输出：
+
+SDK_INTEGRATION_COVERAGE.md；
+
+INTEGRATOR_ENTRYPOINT_AUDIT.csv；
+
+UNMONITORED_PATH_ANALYSIS.md。
+
+## 十一、P6：一次性预算和持久化完整性
+
+重新检查：
+
+- REQUEST；
+- BUDGET_RESERVED；
+- PREPARED；
+- PARENT_ACK；
+- FINAL_CHECK；
+- GRANT；
+- COUNTER_ARMED；
+- STEP_ENTRY；
+- STEP_RETURN；
+- COMPLETED；
+- EXIT。
+
+新增检查：
+
+1. 外部见证提交后本地崩溃；
+2. 本地提交后外部断开；
+3. 外部序号落后；
+4. 外部账本头变化；
+5. 同机双回滚；
+6. 同时两个Ubuntu进程竞争；
+7. 新PID重复请求；
+8. 同trial新nonce；
+9. 新trial复用旧nonce；
+10. 旧challenge；
+11. observer密钥变化；
+12. 父端身份变化；
+13. 运行库变化；
+14. 外部服务恢复；
+15. 外部服务重启；
+16. 快照恢复后重新连接；
+17. 旧ACK重放；
+18. 旧GRANT重放；
+19. observer失联；
+20. 预算预留后崩溃。
+
+失败后：
+
+OUTCOME_UNKNOWN；
+
+PERMANENTLY_CLOSED；
+
+NO_AUTOMATIC_RETRY。
+
+## 十二、P7：完整集成故障测试
+
+新增至少30项。
+
+不要重复执行PREBUILD-03全部43项。
+
+重点验证：
+
+- 机外回滚；
+- 外部challenge；
+- 外部签名；
+- 正式信任根；
+- 父子身份；
+- 计数器绑定；
+- SDK入口覆盖；
+- 预算事务；
+- 崩溃；
+- 持久化；
+- 恢复；
+- 第二次请求；
+- 生产密钥缺失；
+- 外部服务不可用。
+
+所有测试必须提供原始回执。
+
+## 十三、P8：最终构建资格矩阵
+
+更新12项准入矩阵。
+
+至少包括：
+
+1. 临时MjData识别；
+2. SDK入口计数；
+3. 正常返回；
+4. 入口后崩溃；
+5. 正式审批；
+6. 双向握手；
+7. 计数器全覆盖；
+8. 一次性预算；
+9. observer；
+10. 机外防回滚；
+11. 生产信任；
+12. 最终构建资格。
+
+明确区分：
+
+PASS；
+
+PARTIAL；
+
+BLOCKED；
+
+UNBOUND；
+
+NOT_TESTED。
+
+不得把软件替身PASS当作生产PASS。
+
+## 十四、P9：交付和科研图
+
+生成：
+
+- 机外见证架构图；
+- 双存储回滚攻击时序图；
+- 外部challenge与预算事务图；
+- 四个签名域分离图；
+- 父子监督完整时序图；
+- SDK积分入口覆盖图；
+- 故障测试统计图；
+- 最终准入矩阵图。
+
+每张图附：
+
+PNG；
+
+PDF；
+
+数值源；
+
+绘图脚本。
+
+Ubuntu只生成技术图和技术报告，不写论文正文。
+
+## 十五、交付目录
+
+historical_failure_reconciliation/
+
+off_guest_witness/
+
+anti_rollback/
+
+trust_domains/
+
+parent_supervisor/
+
+counter_integration/
+
+persistent_ledger/
+
+observer/
+
+sdk_coverage/
+
+fault_injection/
+
+admission/
+
+figures/thesis_png/
+
+figures/thesis_pdf/
+
+figures/numerical_sources/
+
+reports/
+
+handoff/
+
+必须交付：
+
+1. case_19历史失败与补测对账；
+2. 机外见证服务代码；
+3. 机外见证客户端；
+4. 防双存储回滚设计；
+5. 四个签名域隔离；
+6. 父子监督链；
+7. SDK积分入口审计；
+8. 一次性预算；
+9. 至少30项新增测试；
+10. 最终准入矩阵；
+11. 技术总报告；
+12. SHA256SUMS；
+13. Windows完整交接ZIP；
+14. 不超过5MB的CHAT_REVIEW小包。
+
+## 十六、最终执行边界
+
+本轮：
+
+XML加载0次；
+
+XML编译0次；
+
+真实TryCompile0次；
+
+mj_step实际调用0次；
+
+新MJB0个；
+
+正式积分0步；
+
+运动0次；
+
+执行器派发0次；
+
+真实硬件0次；
+
+正式授权0份。
+
+没有真实外部见证服务时，不能报告机外见证PASS。
+
+没有正式审批回执时，不能报告构建授权通过。
+
+不得自行签发生产密钥。
+
+不得自动构建。
+
+不得自动执行积分。
+
+正式M0–M6保持HOLD。
+
+完成所有可独立推进的工作后统一封存。

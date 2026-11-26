@@ -1,0 +1,135 @@
+{
+  "VE": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/virtual_execution.py",
+    "sha256": "1d2dca57a0b64586f68dd4d65101a07f93bceeb2581b5caad9265c04fa700c92",
+    "manifest": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/SHA256SUMS",
+    "live_worktree_path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/simulation_validation/virtual_execution.py",
+    "live_sha256": "1d2dca57a0b64586f68dd4d65101a07f93bceeb2581b5caad9265c04fa700c92"
+  },
+  "SG": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/production_sensor_graph.py",
+    "sha256": "871aee2631d1c6c6c271dac88b206f741dd31fb2b4b510cc8144c103082f0d29",
+    "manifest": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/SHA256SUMS",
+    "live_worktree_path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/simulation_validation/production_sensor_graph.py",
+    "live_sha256": "9ccce216abf041c8d37dec91c27f117e3ea9d385b50193a1f196af6cb9eb194d"
+  },
+  "WK": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/a_physics_worker.py",
+    "sha256": "6b5c0d329fe58573420c5bc083436ac8b962b66327f77a7707129e2e3376735d",
+    "manifest": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/SHA256SUMS",
+    "live_worktree_path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/simulation_validation/a_physics_worker.py",
+    "live_sha256": "c4781cf057538c02ed3b8c16442580b574c0cd2c0659cb0fb4a22fb61e506850"
+  },
+  "BE": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/tools/mujoco_digital_twin_server.py",
+    "sha256": "47b5cccd1ee6620f2bee1aad6137e49d601998eb3b1742bab7c3ac67cc8dc24d",
+    "manifest": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/SHA256SUMS",
+    "live_worktree_path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/tools/mujoco_digital_twin_server.py",
+    "live_sha256": "47b5cccd1ee6620f2bee1aad6137e49d601998eb3b1742bab7c3ac67cc8dc24d"
+  },
+  "MG": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/scripts/motion_gateway_node.py",
+    "sha256": "ab8515aa7a7a4c5174f5408e70ab0b6a4143abe9b95bf1a5b18d45c1d273c323",
+    "manifest": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/SHA256SUMS",
+    "live_worktree_path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/scripts/motion_gateway_node.py",
+    "live_sha256": "ab8515aa7a7a4c5174f5408e70ab0b6a4143abe9b95bf1a5b18d45c1d273c323"
+  },
+  "MC": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/native_commander.py",
+    "sha256": "dab39e50e3648e26cec231a116109a5d55cdcf760f22ea793d8b787b4cf54f03",
+    "manifest": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/SHA256SUMS",
+    "live_worktree_path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/simulation_validation/native_commander.py",
+    "live_sha256": "dab39e50e3648e26cec231a116109a5d55cdcf760f22ea793d8b787b4cf54f03"
+  },
+  "TC": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/trajectory_component.py",
+    "sha256": "9f594f2330623aace3af35e71de86597b02544a6d05b75410f5b25e9f5231e16",
+    "manifest": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/SHA256SUMS",
+    "live_worktree_path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/simulation_validation/trajectory_component.py",
+    "live_sha256": "9f594f2330623aace3af35e71de86597b02544a6d05b75410f5b25e9f5231e16"
+  },
+  "PG": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/robot/observation_path_guard.py",
+    "sha256": "ae1b1d540663aa6404742e78afbc5889b8713c757335eda49fd9034fdd08c3a9",
+    "manifest": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/SHA256SUMS",
+    "live_worktree_path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/robot/observation_path_guard.py",
+    "live_sha256": "ae1b1d540663aa6404742e78afbc5889b8713c757335eda49fd9034fdd08c3a9"
+  },
+  "YC": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/src/real-arm/alicia_d_driver/config/controllers.yaml",
+    "sha256": "92f6ef279c0ace2fb1fa56e34fa4c3dc62d8789cbaf4724b25cbf15c1ed549c1",
+    "manifest": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/SHA256SUMS",
+    "live_worktree_path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/src/real-arm/alicia_d_driver/config/controllers.yaml",
+    "live_sha256": "92f6ef279c0ace2fb1fa56e34fa4c3dc62d8789cbaf4724b25cbf15c1ed549c1"
+  },
+  "YL": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/src/real-arm/alicia_d_moveit/config/joint_limits.yaml",
+    "sha256": "c9679c5920de40a40aa0736c9ecfc33cc576aa86ba1d568b696831e8e2a781cd",
+    "manifest": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/SHA256SUMS",
+    "live_worktree_path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/src/real-arm/alicia_d_moveit/config/joint_limits.yaml",
+    "live_sha256": "c9679c5920de40a40aa0736c9ecfc33cc576aa86ba1d568b696831e8e2a781cd"
+  },
+  "G1": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-ONLINE-01_20261122T030453Z_7399a9/source/worktree/simulation_validation/grip01_stop.py",
+    "sha256": "0d2377848f65144ccf897a3e89fb2cc7e3ce0f3357c499b057ddfda0d51c025b",
+    "manifest": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-ONLINE-01_20261122T030453Z_7399a9/SHA256SUMS",
+    "live_worktree_path": null,
+    "live_sha256": null
+  },
+  "GT": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-ONLINE-01_20261122T030453Z_7399a9/source/worktree/simulation_validation/research_contact_tactile.py",
+    "sha256": "ace86ac0b60ef924a3b485ce9d444c1dcdb7edc12f0c4d5fc1fc405610d3f17c",
+    "manifest": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-ONLINE-01_20261122T030453Z_7399a9/SHA256SUMS",
+    "live_worktree_path": null,
+    "live_sha256": null
+  },
+  "GP": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-ONLINE-01_20261122T030453Z_7399a9/source/worktree/simulation_validation/research_contact_coobs.py",
+    "sha256": "3f40eff3df3297905bfa35bd368250edcc63621bde900add86da4b1f2b07bb4f",
+    "manifest": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-ONLINE-01_20261122T030453Z_7399a9/SHA256SUMS",
+    "live_worktree_path": null,
+    "live_sha256": null
+  },
+  "MD": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-ONLINE-01_20261122T030453Z_7399a9/models/frozen_scene/model.xml",
+    "sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+    "manifest": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-ONLINE-01_20261122T030453Z_7399a9/SHA256SUMS",
+    "live_worktree_path": null,
+    "live_sha256": null
+  },
+  "GR": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E04-B-GRIP-01_20261119T015908Z_784150/scripts/eval_grip01.py",
+    "sha256": "e672a8f6806cecbd004cd044e8764491ef230b56f45f994812110405cdfa221f",
+    "manifest": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E04-B-GRIP-01_20261119T015908Z_784150/SHA256SUMS",
+    "live_worktree_path": null,
+    "live_sha256": null
+  },
+  "S5": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-05_20261123T073404Z_744712/safety_supervisor/supervisor.py",
+    "sha256": "99d05968db0ead05d788200c724bfa0f48ce03a9e2012ffe71ff892e756e33e9",
+    "manifest": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-05_20261123T073404Z_744712/SHA256SUMS",
+    "live_worktree_path": null,
+    "live_sha256": null
+  },
+  "A5": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-05_20261123T073404Z_744712/controller_audit/source_evidence_with_config.csv",
+    "sha256": "152b7fffb586c494793df13d998e10d246c4a10c2e771514fdf3ac174ee03581",
+    "manifest": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-05_20261123T073404Z_744712/SHA256SUMS",
+    "live_worktree_path": null,
+    "live_sha256": null
+  },
+  "A4": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-04A_20261123T070016Z_173aff/experiment_manifest.json",
+    "sha256": "7ff403fc0468b250b69becaab504c61860411a0b1fe1e066f437060f07bd71dc",
+    "manifest": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-04A_20261123T070016Z_173aff/SHA256SUMS",
+    "live_worktree_path": null,
+    "live_sha256": null
+  },
+  "C4": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-04A_20261123T070016Z_173aff/state_readback/CTRL.csv",
+    "sha256": "9ee9f624fffb4b9428f877070fbf5495f56b5fd47cc32acd5b267cdad72510e5",
+    "manifest": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-04A_20261123T070016Z_173aff/SHA256SUMS",
+    "live_worktree_path": null,
+    "live_sha256": null
+  }
+}

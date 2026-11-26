@@ -1,0 +1,12 @@
+{
+  "schema": "independent_owner_measurement_v1",
+  "enabled": false,
+  "source_kind": "live_observer",
+  "purpose": "record_integrity_latency_loss_only",
+  "owner_code": {},
+  "proposal": {"source_read_attempts": 60, "admission_sec": 8, "warmup": 0, "analysis": 60, "status": "pending"},
+  "thirty_plus_150_status": "pending",
+  "inflight_sec": null,
+  "drain_sec": null,
+  "note": "No confirmed ticket. Future external approval must bind actual owner, code, configuration, explicit resource limits and unique output under picture/rgbd_upstream_sessions. Research thresholds are postflight measurements."
+}

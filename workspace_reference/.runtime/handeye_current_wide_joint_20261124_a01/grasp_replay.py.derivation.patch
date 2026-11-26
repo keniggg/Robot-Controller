@@ -1,0 +1,13 @@
+--- /home/zhuyupei/alicia_wa_full/.runtime/handeye_effective_model8_external_20261124_a01/grasp_replay.py
++++ /home/zhuyupei/alicia_wa_full/.runtime/handeye_current_wide_joint_20261124_a01/grasp_replay.py
+@@ -14,8 +14,8 @@
+ sys.addaudithook(offline)
+ original=M/'gen36_offline_resume_20261121_a02/refit_canonical_board.py'
+ assert sha(original)=='207d665f641af73dd4844552ffae1fb9fbc0e74613ec9d83a0d7a4bccd75b8b3'
+-frozen=R/'.runtime/handeye_effective_model8_20261124_a01/result/candidate_frozen.json'
+-assert sha(frozen)=='1af8082209e221409818ba6de9c44176b90a8b94cf26d448dcf54518f59b59af'
++frozen=R/'.runtime/handeye_current_wide_joint_20261124_a01/candidate_frozen.json'
++assert sha(frozen)=='70a195ab40b40386d463bd5ffa094988cd467dc8483384e432f7e366e5c6cbe7'
+ c=read(frozen);src=original.read_text().splitlines(True);selected=''.join(src[:41]+src[49:84])
+ assert not any(isinstance(n,ast.Call) and isinstance(n.func,ast.Name) and n.func.id=='least_squares' for n in ast.walk(ast.parse(selected)))
+ ns={};exec(compile(selected,str(original),'exec'),ns)

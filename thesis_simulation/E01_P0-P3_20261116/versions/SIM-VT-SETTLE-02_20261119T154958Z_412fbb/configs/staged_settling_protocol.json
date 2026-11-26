@@ -1,0 +1,81 @@
+{
+  "status": "PARTIAL_NOT_RUNNABLE",
+  "registration": "事前结构性登记；空值不可用于真实积分或恢复",
+  "physics": {
+    "dt_s": 0.002,
+    "max_steps_ceiling": 500,
+    "max_wall_s": null,
+    "model_mutation_allowed": false,
+    "support_pair": [
+      "target_obb",
+      "carton_work_support_geom"
+    ],
+    "robot_reference": "original immutable position reference",
+    "original_worker_guards": "unchanged and required",
+    "actual_native_worker_wiring": "not implemented or exercised in this version",
+    "historical_wall_limit_s": 15.0,
+    "historical_step_limit_s": 2.0,
+    "historical_progress_watchdog_s": 5.0,
+    "historical_limits_source": "SIM-VT-SETTLE-01_20261119T104528Z_adc61f/configs/settling_policy.json"
+  },
+  "phase_A": {
+    "name": "PREPARATION_SETTLING",
+    "start": "same frozen nominal pose at step 0, no alternate checkpoint",
+    "historic_center_displacement_diagnostic_m": 0.00025,
+    "next_phase": "exact pair with active solver constraint, actual upward force and valid geometry; all original guards remain in force",
+    "force_floor_historical_diagnostic_n": 1e-06
+  },
+  "phase_B": {
+    "name": "STATIONARY_QUALIFICATION",
+    "linear_speed_max_m_s": 0.00125,
+    "angular_speed_max_rad_s": 0.03030029084417448,
+    "duration_s": 0.2,
+    "intervals": 100,
+    "boundary_samples": 101,
+    "restates": "active, legal support at every boundary; restart observation window on recoverable speed/drift violation; stop on support loss or physical bound violation"
+  },
+  "unresolved_required_bounds": {
+    "horizontal_m": {
+      "value": null,
+      "basis_needed": "独立的允许平移与预留承托余量；使用完整投影轮廓"
+    },
+    "down_m": {
+      "value": null,
+      "basis_needed": "冻结有限台面场景中可解释的重力沉降与约束压缩范围"
+    },
+    "up_m": {
+      "value": null,
+      "basis_needed": "可解释的反弹/离台边界及支撑丢失规则"
+    },
+    "orientation_rad": {
+      "value": null,
+      "basis_needed": "完整投影与支撑区域、倾覆边界及其几何余量"
+    },
+    "support_clearance_m": {
+      "value": null,
+      "basis_needed": "经审查的边界余量与几何不确定度"
+    },
+    "support_penetration_m": {
+      "value": null,
+      "basis_needed": "该盒体对经独立验证的模型压缩范围；求解深度与几何重叠分开"
+    },
+    "first_support_step": {
+      "value": null,
+      "basis_needed": "重力与模型接触时序的独立界，不能由父版首步观测直接认证"
+    },
+    "window_position_diameter_m": {
+      "value": null,
+      "basis_needed": "和任务允许漂移、模型或测量不确定度关联的窗口漂移上限"
+    },
+    "force_up_min_n": {
+      "value": null,
+      "basis_needed": "由载荷、加速度和力数值可信范围支持的向上分量判据"
+    }
+  },
+  "stop_rules": [
+    "缺任一有依据的运行界限，或未核验原保护接线：积分前停止",
+    "碰撞、离开有效承托区域、位置姿态或穿透超界、支撑在建立后丢失、原守卫/时钟/数值/看门狗异常：停止并保留不合格记录",
+    "预算用完无连续 0.200 s 合格窗口：停止，不加时、不改阈值、不重试",
+    "恢复后原守卫、固定安装契约、同姿同场景 FCL 或原生零位移轨迹有任一失败：不启动静止保持"
+  ]
+}

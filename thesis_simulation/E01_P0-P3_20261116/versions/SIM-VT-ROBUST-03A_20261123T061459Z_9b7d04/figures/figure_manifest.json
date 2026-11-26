@@ -1,0 +1,23 @@
+[
+  {
+    "figure": "fig01_state_layout",
+    "sha256": {
+      "state_semantics/state_fields.csv": "1967f83f1344e257ef6586acf8f36807fca52c653625f70618521663dce2fb83",
+      "figures/numerical_sources/state_layout.csv": "110498eedd80f5fc9c5bd7ef425ec53a8af257ea21741dbab4d7ba822a534760",
+      "figures/plot_evidence.py": "c718a7494025b8068b64e63c3df82d3a54f5e3fc5e76fc0adc2d21d2b5ce058d",
+      "figures/thesis_png/fig01_state_layout.png": "18f9827f6c4c5f3753972e7985288199790ccfee44873e995529343a1436a93a",
+      "figures/thesis_pdf/fig01_state_layout.pdf": "b0cdda0769de12b48893362d07ef25111577e60c15c41c59eb8975b0700c837e"
+    }
+  },
+  {
+    "figure": "fig02_paired_FCL",
+    "sha256": {
+      "finger_certificate/paired_distance_changes.csv": "bd7241206ba53442674637b464be5d72007c72ef07b32480c8703a1e9781ed40",
+      "finger_certificate/paired_sample_receipt.json": "90e0d9ac162b8d62ffff78707f947d9f5f7aa7eb3cd8aaafb15f2c14d0ee0972",
+      "figures/numerical_sources/world_distance_change_by_station.csv": "542e5747877a68ee2b3fc031cba44f412d8c2e1f9af25dac2a32b4420a6969e5",
+      "figures/plot_evidence.py": "c718a7494025b8068b64e63c3df82d3a54f5e3fc5e76fc0adc2d21d2b5ce058d",
+      "figures/thesis_png/fig02_paired_FCL.png": "68e52be2d92a1a708b98bb47112d6fa3deda670902a536bc4788069e951b09db",
+      "figures/thesis_pdf/fig02_paired_FCL.pdf": "0ca8fa1b0a74c4c426dd31d74dff950d87e5366e24723476fec6436975042051"
+    }
+  }
+]

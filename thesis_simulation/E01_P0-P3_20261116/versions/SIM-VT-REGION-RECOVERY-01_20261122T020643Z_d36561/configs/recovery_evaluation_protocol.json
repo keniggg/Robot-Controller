@@ -1,0 +1,62 @@
+{
+  "status": "FROZEN_BEFORE_REGION_RECOVERY_SCORING",
+  "task_attachment_sha256": "51cbaed095bb7948e7d2962b9fea294f385bc6e2a55b9fa56a10b8616bfbb82f",
+  "dataset_scope": "seen archived physical source groups; CONTACT development, legacy/regression archives",
+  "baseline": "MASK-PROP-01 float64 cumulative causal output",
+  "baseline_main_per_method": {
+    "good": 964,
+    "bad": 49,
+    "frames": 1013
+  },
+  "iou_min": 0.5,
+  "windows": {
+    "whole": [
+      0,
+      1012
+    ],
+    "original_bad49": [
+      964,
+      1012
+    ],
+    "contact13": [
+      1000,
+      1012
+    ]
+  },
+  "arms": {
+    "M0": "unchanged base",
+    "M1": "base union purely appearance additions",
+    "M2": "base union purely geometry additions",
+    "M3": "base union appearance AND geometry additions",
+    "M4": "all reject with absent candidate"
+  },
+  "primary": "M3; keep M1/M2 as diagnostic ablations and do not select after outcome",
+  "provenance": {
+    "labels": {
+      "1": "R1",
+      "2": "R2",
+      "3": "R3",
+      "4": "UNKNOWN",
+      "0": "not base FN"
+    },
+    "metric": "unique pixels within each exposure; report per-method occurrence counts; no pooling as independent samples",
+    "unknown_rule": "retain missing/unproved provenance, never use provenance in algorithm"
+  },
+  "evaluation": {
+    "ordering": "verify frozen prediction and per-arm gate seals before pixel scoring",
+    "storage": "separate prediction assets, raw hashes, supervision and offline pixel error maps",
+    "empty_candidate": "separate absence, no IoU/FP/FN score",
+    "coobs": "eligible current predicted mask, IoU>=.50, frozen gate VALID, old tactile ID causal usable nonzero",
+    "hold": "archived decision grid and input clocks, stop at replacement, reject/unknown, expiry or terminal; 0.20 s vision and 0.040 s tactile",
+    "timing_scope": "offline runtime monotonic measured separately; not online delivery"
+  },
+  "zero_request": [
+    "physical runs",
+    "MuJoCo steps",
+    "RGB-D render",
+    "YOLO inference",
+    "planning",
+    "training",
+    "hardware"
+  ]
+}

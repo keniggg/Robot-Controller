@@ -1,0 +1,47 @@
+{
+  "schema": "isolated_paper_research_relocation_v1",
+  "mappings": [
+    {
+      "kind": "source",
+      "original_path": "/home/zhuyupei/alicia_wa_full/tools/experiments/rgbd_recorder_prep_20261027T030256Z",
+      "new_path": "/home/zhuyupei/alicia_ws_full/paper_innovation_validation_20261027/sources/rgbd_recorder_prep_20261027T030256Z",
+      "files": 42,
+      "bytes": 312003,
+      "all_file_sha256_preserved": true,
+      "old_path_absent": true,
+      "no_symlink_or_alias_left": true
+    },
+    {
+      "kind": "source",
+      "original_path": "/home/zhuyupei/alicia_wa_full/tools/experiments/rgbd_passive_wiring_20261027T062204Z",
+      "new_path": "/home/zhuyupei/alicia_ws_full/paper_innovation_validation_20261027/sources/rgbd_passive_wiring_20261027T062204Z",
+      "files": 173,
+      "bytes": 2179267,
+      "all_file_sha256_preserved": true,
+      "old_path_absent": true,
+      "no_symlink_or_alias_left": true
+    },
+    {
+      "kind": "run_record",
+      "original_path": "/media/zhuyupei/SanStand/实验记录/Robot-Controller/maintenance/rgbd_recorder_prep_20261027T030256Z",
+      "new_path": "/home/zhuyupei/alicia_ws_full/paper_innovation_validation_20261027/run_records/rgbd_recorder_prep_20261027T030256Z",
+      "files": 788,
+      "bytes": 150453132,
+      "all_file_sha256_preserved": true,
+      "old_path_absent": true,
+      "no_symlink_or_alias_left": true
+    },
+    {
+      "kind": "run_record",
+      "original_path": "/media/zhuyupei/SanStand/实验记录/Robot-Controller/maintenance/rgbd_passive_wiring_20261027T062204Z",
+      "new_path": "/home/zhuyupei/alicia_ws_full/paper_innovation_validation_20261027/run_records/rgbd_passive_wiring_20261027T062204Z",
+      "files": 679,
+      "bytes": 3508014,
+      "all_file_sha256_preserved": true,
+      "old_path_absent": true,
+      "no_symlink_or_alias_left": true
+    }
+  ],
+  "content_policy": "Original sealed bytes, README, commands, SHA and results are unchanged; historical absolute paths map by longest matching original_path prefix. Historical deployment/capture instructions are superseded by PRODUCTION_EXCLUSION.md.",
+  "historical_commands_not_authorized_for_production": true
+}

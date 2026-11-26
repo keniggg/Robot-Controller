@@ -1,0 +1,243 @@
+{
+  "schema_version": 1,
+  "pilot": true,
+  "stage": "pilot",
+  "frozen_utc": "2026-11-18T08:31:35.345315+00:00",
+  "trial_seed_convention": "independent reserved deterministic initialization IDs; simulator and setpoints do not draw random numbers",
+  "physical_model_grade": "assumed",
+  "time_domain": "MuJoCo simulation time in seconds from independent step zero",
+  "near_simultaneous_max_s": 0.02,
+  "release_assessment": "after established bilateral, first return to zero side forces during release followed by positive force during reclose",
+  "step_limit_per_trial": 6000,
+  "simulation_dt_s": 0.002,
+  "regular_camera_nominal_hz": 15,
+  "protections": "frozen joint, collision, object motion, opening and pregrasp guards preserved",
+  "trials": [
+    {
+      "trial_id": "p_x00",
+      "condition_id": "p_x00",
+      "profile": "contact",
+      "rng_seed": 51701,
+      "object_offset_xyz_m": [
+        -0.007,
+        0.0,
+        0.0
+      ],
+      "object_yaw_delta_deg": 0.0,
+      "approach_source_start_index": 7750,
+      "observe_steps": 150,
+      "pregrasp_dwell_steps": 240,
+      "hold_steps": 410,
+      "close_profile": "frozen"
+    },
+    {
+      "trial_id": "p_x01",
+      "condition_id": "p_x01",
+      "profile": "contact",
+      "rng_seed": 51702,
+      "object_offset_xyz_m": [
+        -0.004,
+        0.0,
+        0.0
+      ],
+      "object_yaw_delta_deg": 0.0,
+      "approach_source_start_index": 7750,
+      "observe_steps": 150,
+      "pregrasp_dwell_steps": 240,
+      "hold_steps": 410,
+      "close_profile": "frozen"
+    },
+    {
+      "trial_id": "p_x02",
+      "condition_id": "p_x02",
+      "profile": "contact",
+      "rng_seed": 51703,
+      "object_offset_xyz_m": [
+        -0.003,
+        0.0,
+        0.0
+      ],
+      "object_yaw_delta_deg": 0.0,
+      "approach_source_start_index": 7750,
+      "observe_steps": 150,
+      "pregrasp_dwell_steps": 240,
+      "hold_steps": 410,
+      "close_profile": "frozen"
+    },
+    {
+      "trial_id": "p_x03",
+      "condition_id": "p_x03",
+      "profile": "contact",
+      "rng_seed": 51704,
+      "object_offset_xyz_m": [
+        -0.002,
+        0.0,
+        0.0
+      ],
+      "object_yaw_delta_deg": 0.0,
+      "approach_source_start_index": 7750,
+      "observe_steps": 150,
+      "pregrasp_dwell_steps": 240,
+      "hold_steps": 410,
+      "close_profile": "frozen"
+    },
+    {
+      "trial_id": "p_x04",
+      "condition_id": "p_x04",
+      "profile": "contact",
+      "rng_seed": 51705,
+      "object_offset_xyz_m": [
+        -0.001,
+        0.0,
+        0.0
+      ],
+      "object_yaw_delta_deg": 0.0,
+      "approach_source_start_index": 7750,
+      "observe_steps": 150,
+      "pregrasp_dwell_steps": 240,
+      "hold_steps": 410,
+      "close_profile": "frozen"
+    },
+    {
+      "trial_id": "p_x05",
+      "condition_id": "p_x05",
+      "profile": "contact",
+      "rng_seed": 51706,
+      "object_offset_xyz_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "object_yaw_delta_deg": 0.0,
+      "approach_source_start_index": 7750,
+      "observe_steps": 150,
+      "pregrasp_dwell_steps": 240,
+      "hold_steps": 410,
+      "close_profile": "frozen"
+    },
+    {
+      "trial_id": "p_x06",
+      "condition_id": "p_x06",
+      "profile": "contact",
+      "rng_seed": 51707,
+      "object_offset_xyz_m": [
+        0.002,
+        0.0,
+        0.0
+      ],
+      "object_yaw_delta_deg": 0.0,
+      "approach_source_start_index": 7750,
+      "observe_steps": 150,
+      "pregrasp_dwell_steps": 240,
+      "hold_steps": 410,
+      "close_profile": "frozen"
+    },
+    {
+      "trial_id": "p_x07",
+      "condition_id": "p_x07",
+      "profile": "contact",
+      "rng_seed": 51708,
+      "object_offset_xyz_m": [
+        0.004,
+        0.0,
+        0.0
+      ],
+      "object_yaw_delta_deg": 0.0,
+      "approach_source_start_index": 7750,
+      "observe_steps": 150,
+      "pregrasp_dwell_steps": 240,
+      "hold_steps": 410,
+      "close_profile": "frozen"
+    },
+    {
+      "trial_id": "p_release",
+      "condition_id": "p_release",
+      "profile": "contact",
+      "rng_seed": 51710,
+      "object_offset_xyz_m": [
+        -0.004,
+        0.0,
+        0.0
+      ],
+      "object_yaw_delta_deg": 0.0,
+      "approach_source_start_index": 7750,
+      "observe_steps": 150,
+      "pregrasp_dwell_steps": 240,
+      "hold_steps": 410,
+      "close_profile": "linear",
+      "close_speed_m_s": 0.031,
+      "release": {
+        "open_gap_m": 0.038,
+        "open_speed_m_s": 0.028,
+        "dwell_steps": 180,
+        "close_speed_m_s": 0.022,
+        "post_hold_steps": 410
+      }
+    },
+    {
+      "trial_id": "p_view_a",
+      "condition_id": "p_view_a",
+      "profile": "observation",
+      "rng_seed": 51711,
+      "arm_initial_rad": [
+        -1.8607186957052828,
+        0.3390097541227267,
+        -0.11351457830353745,
+        -0.010737865515199488,
+        -0.3712233506683252,
+        -0.006135923151542565
+      ],
+      "object_initial_xyz_m": [
+        -0.10774454,
+        -0.35981311,
+        0.00625
+      ],
+      "object_initial_quat_wxyz": [
+        0.39502887597476455,
+        0.0,
+        0.0,
+        0.9186687036936189
+      ],
+      "observe_steps": 200,
+      "waypoints": [
+        {
+          "delta_rad": [
+            0.06,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "steps": 425,
+          "hold_steps": 40
+        },
+        {
+          "delta_rad": [
+            -0.06,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "steps": 620,
+          "hold_steps": 40
+        },
+        {
+          "delta_rad": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "steps": 415,
+          "hold_steps": 65
+        }
+      ],
+      "pose_source": "CARTON-01 A preserved camera registration; level carton proxy at same XY"
+    }
+  ]
+}

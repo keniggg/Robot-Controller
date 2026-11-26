@@ -1,0 +1,500 @@
+{
+  "figures": [
+    {
+      "figure_id": "figure_A_trajectory",
+      "scope": "Simulation-derived | abstract tactile | r27 component object",
+      "assumed_transport_included": true,
+      "trial_sources": {
+        "G0": {
+          "step_range": [
+            1,
+            4000
+          ],
+          "time_range_s": [
+            0.002,
+            7.999999999999341
+          ],
+          "model_sha256": "8bde742a3ac455140d1aa447b3d757b80fe2740b010fa316bb5083207275f940",
+          "run_id": "mujoco-19e28e4d3d6d45858add08d9f84c10ee"
+        },
+        "G1": {
+          "step_range": [
+            1,
+            4000
+          ],
+          "time_range_s": [
+            0.002,
+            7.999999999999341
+          ],
+          "model_sha256": "8bde742a3ac455140d1aa447b3d757b80fe2740b010fa316bb5083207275f940",
+          "run_id": "mujoco-567fe8c8738c477eb8fcc7b2d65720bb"
+        },
+        "G2": {
+          "step_range": [
+            1,
+            4000
+          ],
+          "time_range_s": [
+            0.002,
+            7.999999999999341
+          ],
+          "model_sha256": "8bde742a3ac455140d1aa447b3d757b80fe2740b010fa316bb5083207275f940",
+          "run_id": "mujoco-d58aa3a71ecf4033a1e97e5007279591"
+        },
+        "G3": {
+          "step_range": [
+            1,
+            4000
+          ],
+          "time_range_s": [
+            0.002,
+            7.999999999999341
+          ],
+          "model_sha256": "8bde742a3ac455140d1aa447b3d757b80fe2740b010fa316bb5083207275f940",
+          "run_id": "mujoco-fa1b38c782864b70b6f26eeef518166f"
+        },
+        "G4": {
+          "step_range": [
+            1,
+            4000
+          ],
+          "time_range_s": [
+            0.002,
+            7.999999999999341
+          ],
+          "model_sha256": "8bde742a3ac455140d1aa447b3d757b80fe2740b010fa316bb5083207275f940",
+          "run_id": "mujoco-98553fa395164b579977ce7b967f58f1"
+        }
+      },
+      "numeric_source": {
+        "path": "figures/figure_A_trajectory.csv",
+        "sha256": "949289b4def0b8528536ea576c4d34fe7928056a36bafec5e3c4e49696cb82da"
+      },
+      "inputs": [
+        {
+          "path": "runs/G0/physics/round_00/trajectory.jsonl",
+          "sha256": "4d642fc1e14d6a6d4436a8fe1b7965cc6dc65745ce8fc54cc6772f68e715ef28"
+        },
+        {
+          "path": "runs/G0/physics/scene/model.xml",
+          "sha256": "8bde742a3ac455140d1aa447b3d757b80fe2740b010fa316bb5083207275f940"
+        },
+        {
+          "path": "evaluation/G0.json",
+          "sha256": "e3e2519797e00ba0c33f64fddd2e67fabf636d1a2f6d5ecb5bb8a065f5cc70c9"
+        },
+        {
+          "path": "runs/G1/physics/round_00/trajectory.jsonl",
+          "sha256": "dbe2ef48a285a5cbca8612623be8e88b5c4e9d7bb068977af445e69d03253695"
+        },
+        {
+          "path": "runs/G1/physics/scene/model.xml",
+          "sha256": "8bde742a3ac455140d1aa447b3d757b80fe2740b010fa316bb5083207275f940"
+        },
+        {
+          "path": "evaluation/G1.json",
+          "sha256": "9818d8f21e4f426ece508a6942426003129b22a95364e8108e47aa679bded0b5"
+        },
+        {
+          "path": "runs/G2/physics/round_00/trajectory.jsonl",
+          "sha256": "36bf0df947a8a3bf297ef83cb5660d84a57e109ea849ff352bdc6fdfea798796"
+        },
+        {
+          "path": "runs/G2/physics/scene/model.xml",
+          "sha256": "8bde742a3ac455140d1aa447b3d757b80fe2740b010fa316bb5083207275f940"
+        },
+        {
+          "path": "evaluation/G2.json",
+          "sha256": "2764e43d79bb847f1f7377c3700224d892d075292e36291dc046eac02bc2c7f1"
+        },
+        {
+          "path": "runs/G3/physics/round_00/trajectory.jsonl",
+          "sha256": "987e3e1a16ac590c1a6be6fe031bd35bbfd6a3032216091792703fac64e8ac08"
+        },
+        {
+          "path": "runs/G3/physics/scene/model.xml",
+          "sha256": "8bde742a3ac455140d1aa447b3d757b80fe2740b010fa316bb5083207275f940"
+        },
+        {
+          "path": "evaluation/G3.json",
+          "sha256": "51ab8603df72c26ffdc50cbfe295cfa01d0c4d545f584d9704e56b0675b28ec4"
+        },
+        {
+          "path": "runs/G4/physics/round_00/trajectory.jsonl",
+          "sha256": "33bf5c5a1cea5a7eb0b95c5b193d5c4566018a7969a852a52cdb15ae97a519f9"
+        },
+        {
+          "path": "runs/G4/physics/scene/model.xml",
+          "sha256": "8bde742a3ac455140d1aa447b3d757b80fe2740b010fa316bb5083207275f940"
+        },
+        {
+          "path": "evaluation/G4.json",
+          "sha256": "f43ec5b802114e062ca20d3e87c21d3a3f9fbfdc8bb382f049e53f4cab238fda"
+        }
+      ],
+      "outputs": {
+        "png": {
+          "path": "figures/figure_A_trajectory.png",
+          "sha256": "2979a4aba1a8ad4438bcaeab6d8297bcdb9dd0fe1dd2842ffe78c0e37c5f29e0"
+        },
+        "pdf": {
+          "path": "figures/figure_A_trajectory.pdf",
+          "sha256": "1fdc6bbc9f21288b16fd2b9139bb9ac85ccd7271ecd7a1d91c1cec25da88f9b2"
+        }
+      },
+      "protocol": {
+        "path": "configs/protocol.json",
+        "sha256": "006f692ed02bdc9d811ad935b1a2965aa3123d26a4a20a8b3145d6b7c1182e31"
+      },
+      "execution_source": {
+        "path": "source/execution_manifest.json",
+        "sha256": "c9f1db55e5dab8ae8b538620ea5fafb7944391bc6b9aaba3e684b4bc38975778"
+      },
+      "plotter": {
+        "path": "scripts/report_grip01.py",
+        "sha256": "2be86e45bf1b6b0cb3887402973b6ec55937bae2565258eead9c876defcff671"
+      },
+      "evaluator": {
+        "path": "scripts/eval_grip01.py",
+        "sha256": "e672a8f6806cecbd004cd044e8764491ef230b56f45f994812110405cdfa221f"
+      }
+    },
+    {
+      "figure_id": "figure_B_timeline",
+      "scope": "Simulation-derived | abstract tactile | r27 component object",
+      "assumed_transport_included": true,
+      "trial_sources": {
+        "G1": {
+          "step_range": [
+            1,
+            4000
+          ],
+          "time_range_s": [
+            0.002,
+            7.999999999999341
+          ],
+          "model_sha256": "8bde742a3ac455140d1aa447b3d757b80fe2740b010fa316bb5083207275f940",
+          "run_id": "mujoco-567fe8c8738c477eb8fcc7b2d65720bb"
+        },
+        "G2": {
+          "step_range": [
+            1,
+            4000
+          ],
+          "time_range_s": [
+            0.002,
+            7.999999999999341
+          ],
+          "model_sha256": "8bde742a3ac455140d1aa447b3d757b80fe2740b010fa316bb5083207275f940",
+          "run_id": "mujoco-d58aa3a71ecf4033a1e97e5007279591"
+        },
+        "G3": {
+          "step_range": [
+            1,
+            4000
+          ],
+          "time_range_s": [
+            0.002,
+            7.999999999999341
+          ],
+          "model_sha256": "8bde742a3ac455140d1aa447b3d757b80fe2740b010fa316bb5083207275f940",
+          "run_id": "mujoco-fa1b38c782864b70b6f26eeef518166f"
+        },
+        "G4": {
+          "step_range": [
+            1,
+            4000
+          ],
+          "time_range_s": [
+            0.002,
+            7.999999999999341
+          ],
+          "model_sha256": "8bde742a3ac455140d1aa447b3d757b80fe2740b010fa316bb5083207275f940",
+          "run_id": "mujoco-98553fa395164b579977ce7b967f58f1"
+        }
+      },
+      "numeric_source": {
+        "path": "figures/figure_B_timeline.csv",
+        "sha256": "60ccebd312872affbfee9da5ae05f322ca93d8a971bac685e0e421af629af957"
+      },
+      "inputs": [
+        {
+          "path": "evaluation/G1.json",
+          "sha256": "9818d8f21e4f426ece508a6942426003129b22a95364e8108e47aa679bded0b5"
+        },
+        {
+          "path": "runs/G1/physics/research/grip_receipts.jsonl",
+          "sha256": "feb0ba963f607bb17bb00d932984fa180ed933cdcdb6295c6d7745e4b7f54564"
+        },
+        {
+          "path": "evaluation/G2.json",
+          "sha256": "2764e43d79bb847f1f7377c3700224d892d075292e36291dc046eac02bc2c7f1"
+        },
+        {
+          "path": "runs/G2/physics/research/grip_receipts.jsonl",
+          "sha256": "6b10d5088e9b7d625e716a91f0c184a1a10cdf029df521b3aeade603678c12ca"
+        },
+        {
+          "path": "evaluation/G3.json",
+          "sha256": "51ab8603df72c26ffdc50cbfe295cfa01d0c4d545f584d9704e56b0675b28ec4"
+        },
+        {
+          "path": "runs/G3/physics/research/grip_receipts.jsonl",
+          "sha256": "c234d138ec03bdae2755e724c68bc104be45513883db4f76594400a8e20da403"
+        },
+        {
+          "path": "evaluation/G4.json",
+          "sha256": "f43ec5b802114e062ca20d3e87c21d3a3f9fbfdc8bb382f049e53f4cab238fda"
+        },
+        {
+          "path": "runs/G4/physics/research/grip_receipts.jsonl",
+          "sha256": "b7cfdd823c575f00b6f353759385ca41833cf9972510d0fded2a2389f30cc2ce"
+        }
+      ],
+      "outputs": {
+        "png": {
+          "path": "figures/figure_B_timeline.png",
+          "sha256": "d5c876b0b3d3674d4c9f7d43cf41a174b9385ed509b19f33515cf930bb4b2f73"
+        },
+        "pdf": {
+          "path": "figures/figure_B_timeline.pdf",
+          "sha256": "bf3006cb9e00e35720faa6ab63e3dfbd84666cdfc6560fc050c7b91dc1331d49"
+        }
+      },
+      "protocol": {
+        "path": "configs/protocol.json",
+        "sha256": "006f692ed02bdc9d811ad935b1a2965aa3123d26a4a20a8b3145d6b7c1182e31"
+      },
+      "execution_source": {
+        "path": "source/execution_manifest.json",
+        "sha256": "c9f1db55e5dab8ae8b538620ea5fafb7944391bc6b9aaba3e684b4bc38975778"
+      },
+      "plotter": {
+        "path": "scripts/report_grip01.py",
+        "sha256": "2be86e45bf1b6b0cb3887402973b6ec55937bae2565258eead9c876defcff671"
+      },
+      "evaluator": {
+        "path": "scripts/eval_grip01.py",
+        "sha256": "e672a8f6806cecbd004cd044e8764491ef230b56f45f994812110405cdfa221f"
+      }
+    },
+    {
+      "figure_id": "figure_C_stop_hold",
+      "scope": "Simulation-derived | abstract tactile | r27 component object",
+      "assumed_transport_included": true,
+      "trial_sources": {
+        "G1": {
+          "step_range": [
+            1,
+            4000
+          ],
+          "time_range_s": [
+            0.002,
+            7.999999999999341
+          ],
+          "model_sha256": "8bde742a3ac455140d1aa447b3d757b80fe2740b010fa316bb5083207275f940",
+          "run_id": "mujoco-567fe8c8738c477eb8fcc7b2d65720bb"
+        },
+        "G2": {
+          "step_range": [
+            1,
+            4000
+          ],
+          "time_range_s": [
+            0.002,
+            7.999999999999341
+          ],
+          "model_sha256": "8bde742a3ac455140d1aa447b3d757b80fe2740b010fa316bb5083207275f940",
+          "run_id": "mujoco-d58aa3a71ecf4033a1e97e5007279591"
+        },
+        "G3": {
+          "step_range": [
+            1,
+            4000
+          ],
+          "time_range_s": [
+            0.002,
+            7.999999999999341
+          ],
+          "model_sha256": "8bde742a3ac455140d1aa447b3d757b80fe2740b010fa316bb5083207275f940",
+          "run_id": "mujoco-fa1b38c782864b70b6f26eeef518166f"
+        },
+        "G4": {
+          "step_range": [
+            1,
+            4000
+          ],
+          "time_range_s": [
+            0.002,
+            7.999999999999341
+          ],
+          "model_sha256": "8bde742a3ac455140d1aa447b3d757b80fe2740b010fa316bb5083207275f940",
+          "run_id": "mujoco-98553fa395164b579977ce7b967f58f1"
+        }
+      },
+      "numeric_source": {
+        "path": "figures/figure_C_stop_hold.csv",
+        "sha256": "ab3f7d3015e3d2612c61466a3bfbec2d8a335e5d201f5092c438e91982e20027"
+      },
+      "inputs": [
+        {
+          "path": "evaluation/G1.json",
+          "sha256": "9818d8f21e4f426ece508a6942426003129b22a95364e8108e47aa679bded0b5"
+        },
+        {
+          "path": "evaluation/G2.json",
+          "sha256": "2764e43d79bb847f1f7377c3700224d892d075292e36291dc046eac02bc2c7f1"
+        },
+        {
+          "path": "evaluation/G3.json",
+          "sha256": "51ab8603df72c26ffdc50cbfe295cfa01d0c4d545f584d9704e56b0675b28ec4"
+        },
+        {
+          "path": "evaluation/G4.json",
+          "sha256": "f43ec5b802114e062ca20d3e87c21d3a3f9fbfdc8bb382f049e53f4cab238fda"
+        }
+      ],
+      "outputs": {
+        "png": {
+          "path": "figures/figure_C_stop_hold.png",
+          "sha256": "28855521209571b9a25d1814ac0e234540c6966cb0db2e694e7afee9ea690b79"
+        },
+        "pdf": {
+          "path": "figures/figure_C_stop_hold.pdf",
+          "sha256": "abe810472e2c9ed71e93e37a34ec84d8284c05a6cb71009252734e27bf86f862"
+        }
+      },
+      "protocol": {
+        "path": "configs/protocol.json",
+        "sha256": "006f692ed02bdc9d811ad935b1a2965aa3123d26a4a20a8b3145d6b7c1182e31"
+      },
+      "execution_source": {
+        "path": "source/execution_manifest.json",
+        "sha256": "c9f1db55e5dab8ae8b538620ea5fafb7944391bc6b9aaba3e684b4bc38975778"
+      },
+      "plotter": {
+        "path": "scripts/report_grip01.py",
+        "sha256": "2be86e45bf1b6b0cb3887402973b6ec55937bae2565258eead9c876defcff671"
+      },
+      "evaluator": {
+        "path": "scripts/eval_grip01.py",
+        "sha256": "e672a8f6806cecbd004cd044e8764491ef230b56f45f994812110405cdfa221f"
+      }
+    },
+    {
+      "figure_id": "figure_D_faults",
+      "scope": "Simulation-derived | abstract tactile | r27 component object",
+      "assumed_transport_included": true,
+      "trial_sources": {
+        "G2": {
+          "step_range": [
+            1,
+            4000
+          ],
+          "time_range_s": [
+            0.002,
+            7.999999999999341
+          ],
+          "model_sha256": "8bde742a3ac455140d1aa447b3d757b80fe2740b010fa316bb5083207275f940",
+          "run_id": "mujoco-d58aa3a71ecf4033a1e97e5007279591"
+        },
+        "G3": {
+          "step_range": [
+            1,
+            4000
+          ],
+          "time_range_s": [
+            0.002,
+            7.999999999999341
+          ],
+          "model_sha256": "8bde742a3ac455140d1aa447b3d757b80fe2740b010fa316bb5083207275f940",
+          "run_id": "mujoco-fa1b38c782864b70b6f26eeef518166f"
+        },
+        "G4": {
+          "step_range": [
+            1,
+            4000
+          ],
+          "time_range_s": [
+            0.002,
+            7.999999999999341
+          ],
+          "model_sha256": "8bde742a3ac455140d1aa447b3d757b80fe2740b010fa316bb5083207275f940",
+          "run_id": "mujoco-98553fa395164b579977ce7b967f58f1"
+        }
+      },
+      "numeric_source": {
+        "path": "figures/figure_D_faults.csv",
+        "sha256": "05fe7430a0aa5119a5980af6e2248e437302af10bb56e24348cb34cabbbdb379"
+      },
+      "inputs": [
+        {
+          "path": "runs/G2/physics/research/online_decisions.jsonl",
+          "sha256": "8c7a949077c0e79368351e30f57d33a4296d6ba3fafafc8c770e706c089df7a7"
+        },
+        {
+          "path": "runs/G2/physics/research/grip_receipts.jsonl",
+          "sha256": "6b10d5088e9b7d625e716a91f0c184a1a10cdf029df521b3aeade603678c12ca"
+        },
+        {
+          "path": "evaluation/G2.json",
+          "sha256": "2764e43d79bb847f1f7377c3700224d892d075292e36291dc046eac02bc2c7f1"
+        },
+        {
+          "path": "runs/G3/physics/research/online_decisions.jsonl",
+          "sha256": "f60cc7a700955896bf88472cfab1539115ca8aad7c24fcf2b89f3abe7df78090"
+        },
+        {
+          "path": "runs/G3/physics/research/grip_receipts.jsonl",
+          "sha256": "c234d138ec03bdae2755e724c68bc104be45513883db4f76594400a8e20da403"
+        },
+        {
+          "path": "evaluation/G3.json",
+          "sha256": "51ab8603df72c26ffdc50cbfe295cfa01d0c4d545f584d9704e56b0675b28ec4"
+        },
+        {
+          "path": "runs/G4/physics/research/online_decisions.jsonl",
+          "sha256": "02080d21961d9d3704bc48d180404017fc04c35bfb7e8e6ebb7b14a0bf9d960a"
+        },
+        {
+          "path": "runs/G4/physics/research/grip_receipts.jsonl",
+          "sha256": "b7cfdd823c575f00b6f353759385ca41833cf9972510d0fded2a2389f30cc2ce"
+        },
+        {
+          "path": "evaluation/G4.json",
+          "sha256": "f43ec5b802114e062ca20d3e87c21d3a3f9fbfdc8bb382f049e53f4cab238fda"
+        }
+      ],
+      "outputs": {
+        "png": {
+          "path": "figures/figure_D_faults.png",
+          "sha256": "35bcf4db2d614a9e741785606eac496657749a208f63d8008db8836d7cb29a22"
+        },
+        "pdf": {
+          "path": "figures/figure_D_faults.pdf",
+          "sha256": "4ad7c7026594123155ac84aa5fdc4d97fade76ab7128c018ed1c369cb3018f58"
+        }
+      },
+      "protocol": {
+        "path": "configs/protocol.json",
+        "sha256": "006f692ed02bdc9d811ad935b1a2965aa3123d26a4a20a8b3145d6b7c1182e31"
+      },
+      "execution_source": {
+        "path": "source/execution_manifest.json",
+        "sha256": "c9f1db55e5dab8ae8b538620ea5fafb7944391bc6b9aaba3e684b4bc38975778"
+      },
+      "plotter": {
+        "path": "scripts/report_grip01.py",
+        "sha256": "2be86e45bf1b6b0cb3887402973b6ec55937bae2565258eead9c876defcff671"
+      },
+      "evaluator": {
+        "path": "scripts/eval_grip01.py",
+        "sha256": "e672a8f6806cecbd004cd044e8764491ef230b56f45f994812110405cdfa221f"
+      }
+    }
+  ],
+  "configuration": {
+    "path": "configs/protocol.json",
+    "sha256": "006f692ed02bdc9d811ad935b1a2965aa3123d26a4a20a8b3145d6b7c1182e31"
+  }
+}

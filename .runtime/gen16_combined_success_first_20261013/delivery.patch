@@ -1,0 +1,2594 @@
+--- a/src/alicia_flexible_grasp_supervisor/scripts/remote_grasp6d_node.py
++++ b/src/alicia_flexible_grasp_supervisor/scripts/remote_grasp6d_node.py
+@@ -696,9 +696,10 @@
+ # RGB-D windows, followed by the unchanged current-snapshot hard recheck. This
+ # is ten distinct source frames, not a target-specific pose or geometry value.
+ NEAR_FIELD_STABILITY_MIN_HITS = 2
+-# Additional search after a fully validated incumbent, within (never beyond)
+-# the task-owned phase deadline. Leave time to rebuild/revalidate publication.
+-DIRECT_NEAR_FIELD_COMPARISON_SEC = 8.0
++# Success-first contact policy: after one completely validated incumbent,
++# spend no additional time comparing alternatives. Rebuild/revalidate publication
++# within the unchanged task-owned deadline and publication reserve below.
++DIRECT_NEAR_FIELD_COMPARISON_SEC = 0.0
+ DIRECT_NEAR_FIELD_PUBLICATION_RESERVE_SEC = 2.0
+ DIRECT_NEAR_FIELD_RESOLVER_BUDGET_SEC = 4.0
+ DIRECT_NEAR_FIELD_SEARCH_WIDTH_BIN_M = 0.001
+@@ -10993,12 +10994,14 @@
+         )
+ 
+     def _direct_near_field_comparison_search(self, prepared, candidates=None):
+-        """Bound additional comparisons without spending a valid incumbent.
++        """Stop comparisons after the first complete hard-safe incumbent.
+ 
+         Reserve publication time even before finding the first incumbent.
+-        After a complete hard-safe result exists we cap further comparisons. The
+-        same cutoff reaches both strict sequence calls and the IK resolver.
+-        No plan is published by this checker.
++        A complete hard-safe result sets the comparison cutoff to now; the
++        unchanged selection driver checks that cutoff before another call.
++        The same deadline reaches strict sequence calls and the IK resolver.
++        No plan is published by this checker: current owner and publication
++        geometry checks still run afterward.
+         """
+         phase_gate = self._direct_near_field_deadline_gate(prepared)
+         phase_deadline = self._direct_near_field_deadline_sec(prepared)
+@@ -14712,6 +14715,7 @@
+ 
+         runtime.pop('final_registered_geometry_gate', None)
+         runtime.pop('registration_support_lift_m', None)
++        runtime.pop('final_contact_height_recenter', None)
+         runtime.pop('final_contact_geometry_evidence', None)
+         adjusted = deepcopy(plan)
+         geometry = prepared.geometry
+@@ -14781,7 +14785,88 @@
+                         evidence['contact_height_axis_base'], evidence['minimum_contact_overlap_m']))
+                 runtime['final_contact_height_margin'] = report
+                 if report['ok'] is not True:
++                    if self._recenter_final_registered_contact_height(
++                            plan, prepared, runtime, limit, evidence):
++                        return
+                     raise CandidateContractError('CONTACT_HEIGHT_REGISTRATION_MARGIN', report['reason'])
++
++    def _recenter_final_registered_contact_height(self, plan, prepared, runtime, limit, evidence):
++        """Place the registered family within its existing measured interval.
++
++        Registration can consume the margin established in snapshot coordinates.
++        This is one bounded planning proposal, not execution authority: the caller
++        still hashes the changed family and performs the complete strict check.
++        """
++        if (str(plan.candidate_source) != 'tabletop_geometry'
++                or str(plan.refinement_status) != 'VALID_3D'
++                or str(plan.model_choice) != 'unknown_tabletop'
++                or str(plan.diagnostic) != CONTACT_EXECUTION_PLAN):
++            return False
++        if (self._direct_near_field_active(prepared)
++                and not self._direct_near_field_deadline_gate(prepared)()):
++            return False
++        geometry = prepared.geometry
++        original = pose_matrix(self._rich_plan_execution_sequence(plan).grasp)
++        proposed, audit = place_contact_height(
++            translation_evidence_limit_m=limit,
++            **self._contact_height_geometry(original, geometry,
++                evidence['contact_center_base'], evidence['contact_height_bounds_m'],
++                evidence['contact_height_axis_base'], evidence['minimum_contact_overlap_m']))
++        audit.update(scope='final_registered_contact_family_planning',
++            geometry_rechecked=False, strict_sequence_recheck_required=True,
++            deadline_extended=False, applied=False)
++        runtime['final_contact_height_recenter'] = audit
++        if proposed is None:
++            return False
++        delta = float(audit['normal_translation_m'])
++        total = float(plan.refinement_translation_m) + abs(delta)
++        policy = refinement_registration_policy(getattr(
++            self, 'multiview_registration_config', RegistrationConfig()))
++        if float32_wire_value(total) > float32_wire_value(policy['maximum_translation_m']):
++            audit['reason'] = 'registration and height recenter exceed the unchanged correction bound'
++            return False
++        trial_plan = deepcopy(plan)
++        displacement = proposed[:3, 3] - original[:3, 3]
++        for pose in trial_plan.poses:
++            pose.position.x += float(displacement[0])
++            pose.position.y += float(displacement[1])
++            pose.position.z += float(displacement[2])
++        trial_plan.refinement_translation_m = total
++        trial_runtime = dict(runtime)
++        trial_runtime.pop('final_contact_geometry_evidence', None)
++        sequence = self._rich_plan_execution_sequence(trial_plan)
++        gate = self._registered_sequence_geometry_gate(
++            trial_plan, prepared, trial_runtime, sequence)
++        audit['geometry_rechecked'] = True
++        audit['geometry_gate'] = asdict(gate) if isinstance(gate, CandidateGateResult) else None
++        if not isinstance(gate, CandidateGateResult) or not gate.ok:
++            audit['reason'] = 'recentered family failed complete frozen geometry: %s' % str(
++                getattr(gate, 'failure_reason', '') or 'missing evidence')
++            return False
++        trial_plan.required_open_width_m = float(gate.required_open_width_m)
++        self._freeze_final_contact_evidence(trial_plan, trial_runtime)
++        fresh = decode_contact_evidence(trial_plan, required=True)
++        after = evaluate_contact_height_margin(translation_evidence_limit_m=limit,
++            **self._contact_height_geometry(pose_matrix(sequence.grasp), geometry,
++                fresh['contact_center_base'], fresh['contact_height_bounds_m'],
++                fresh['contact_height_axis_base'], fresh['minimum_contact_overlap_m']))
++        audit['after_geometry_recheck'] = after
++        if after['ok'] is not True:
++            audit['reason'] = after['reason']
++            return False
++        if (self._direct_near_field_active(prepared)
++                and not self._direct_near_field_deadline_gate(prepared)()):
++            audit['reason'] = 'original near-field phase expired during height recenter'
++            return False
++        plan.poses = trial_plan.poses
++        plan.refinement_translation_m = total
++        plan.required_open_width_m = trial_plan.required_open_width_m
++        plan.contact_geometry_evidence = trial_plan.contact_geometry_evidence
++        runtime['final_contact_geometry_evidence'] = trial_plan.contact_geometry_evidence
++        runtime['final_registered_geometry_gate'] = asdict(gate)
++        runtime['final_contact_height_margin'] = after
++        audit['applied'] = True
++        return True
+ 
+     def _registered_sequence_geometry_gate(self, plan, prepared, runtime, sequence):
+         """Use the exact corrected object/contact coordinates for final gates."""
+@@ -15691,6 +15776,8 @@
+                 'final_registered_geometry_gate'),
+             'registration_support_lift_m': float(runtime.get(
+                 'registration_support_lift_m', 0.0)),
++            'final_contact_height_recenter': deepcopy(runtime.get(
++                'final_contact_height_recenter')),
+             'refinement_continuity': deepcopy(runtime.get('refinement_continuity')),
+             'strict_sequence_stages': (
+                 ['pregrasp', 'approach', 'grasp', 'lift']
+@@ -16364,6 +16451,8 @@
+                         candidate_runtime.get('contact_height_window_search')),
+                 'final_contact_height_margin': deepcopy(
+                     candidate_runtime.get('final_contact_height_margin')),
++                'final_contact_height_recenter': deepcopy(
++                    candidate_runtime.get('final_contact_height_recenter')),
+                 'contact_sequence_precheck': deepcopy(
+                     candidate_runtime.get('contact_sequence_precheck')),
+                 'contact_goal_necessary_check': deepcopy(
+@@ -16567,6 +16656,7 @@
+         }
+         if self._direct_near_field_active(prepared):
+             report['moveit_selection'].update({
++                'selection_policy': 'first_complete_hard_safe_candidate',
+                 'comparison_budget_after_incumbent_sec': DIRECT_NEAR_FIELD_COMPARISON_SEC,
+                 'publication_reserve_sec': DIRECT_NEAR_FIELD_PUBLICATION_RESERVE_SEC,
+                 'motion_metric': 'strict_sequence_hardware_duration_lower_bound',
+@@ -18895,12 +18985,16 @@
+         """Stage, validate, and atomically publish the full runtime contract."""
+ 
+         staged = copy(self)
++        # Parameter reads may overlap input/session callbacks. Commit only
++        # values assigned by staging, never the old callback state captured
++        # by the shallow copy (for example an observation cancellation flag).
++        staged_before = dict(staged.__dict__)
+         continuous_config = self._stage_runtime_params(staged)
+         missing = object()
+         staged_updates = {
+             name: value
+             for name, value in staged.__dict__.items()
+-            if self.__dict__.get(name, missing) is not value
++            if staged_before.get(name, missing) is not value
+         }
+         condition = getattr(self, '_stream_condition', None)
+         if condition is None:
+--- a/src/alicia_flexible_grasp_supervisor/tests/fixtures/gen16_r4_final_height_boundaries.json
++++ b/src/alicia_flexible_grasp_supervisor/tests/fixtures/gen16_r4_final_height_boundaries.json
+@@ -0,0 +1,595 @@
++{
++  "limitation": "The rejected final plans and fused 1694-point cloud were not saved; contact bands are algebraically reconstructed from both saved exact contact-interval endpoints and independently cross-checked against every saved numeric margin field. No full measured-surface or executable-path success is claimed.",
++  "rows": [
++    {
++      "geometry": {
++        "actual_T_base_tool0": [
++          [
++            -0.8747061658140561,
++            0.44596045886898467,
++            -0.1897587747964202,
++            -0.11956389803727614
++          ],
++          [
++            0.44414981810783255,
++            0.8942998414284357,
++            0.054394234031322215,
++            -0.3499133981973438
++          ],
++          [
++            0.19395891977852867,
++            -0.03670235341826496,
++            -0.9803228420739315,
++            0.013193259712290194
++          ],
++          [
++            0.0,
++            0.0,
++            0.0,
++            1.0
++          ]
++        ],
++        "contact_center_base": [
++          -0.11248222284272966,
++          -0.3531666151344342,
++          0.011798137414064217
++        ],
++        "contact_height_axis_base": [
++          -0.1897587747964202,
++          0.054394234031322215,
++          -0.9803228420739315
++        ],
++        "contact_height_bounds_m": [
++          -0.013441940862940642,
++          -0.01097995009247433
++        ],
++        "minimum_contact_overlap_m": 0.002,
++        "opening_width_m": 0.05,
++        "planned_T_base_tool0": [
++          [
++            -0.8747061658140561,
++            0.44596045886898467,
++            -0.1897587747964202,
++            -0.11956389803727614
++          ],
++          [
++            0.44414981810783255,
++            0.8942998414284357,
++            0.054394234031322215,
++            -0.3499133981973438
++          ],
++          [
++            0.19395891977852867,
++            -0.03670235341826496,
++            -0.9803228420739315,
++            0.013193259712290194
++          ],
++          [
++            0.0,
++            0.0,
++            0.0,
++            1.0
++          ]
++        ],
++        "support_normal_base": [
++          -0.04799710587768983,
++          0.06594048587936752,
++          0.9966685156807948
++        ],
++        "support_offset_m": 0.01594363470512258
++      },
++      "maximum_numeric_reconstruction_error": 4.85722573273506e-17,
++      "original_report": {
++        "algorithm": "finite_nonconvex_patch_piecewise_linear_projection",
++        "allowed_normal_translation_intervals_m": [
++          [
++            -0.002524949958033527,
++            0.003012685512951276
++          ]
++        ],
++        "code": "CONTACT_HEIGHT_NORMAL_MARGIN_INSUFFICIENT",
++        "contact_normal_translation_intervals_m": [
++          [
++            -0.04362152663841985,
++            0.003012685512951276
++          ]
++        ],
++        "covers_entire_normal_translation_interval": false,
++        "diagnostic_only": true,
++        "endpoint_diagnostics": [
++          {
++            "actual_overlap_m": 0.0024619907704663026,
++            "code": "MEASURED_CONTACT_SUPPORT_CLEARANCE",
++            "minimum_contact_overlap_m": 0.002,
++            "minimum_support_clearance_m": 0.002848182344787167,
++            "normal_translation_m": -0.0026767676132463574,
++            "ok": false,
++            "planned_overlap_m": 0.0024619907704663026,
++            "reason": "measured CAD support clearance 0.002848m is below unchanged 0.003000m requirement",
++            "support_clearances_m": [
++              [
++                "left_finger",
++                0.002925656368399093
++              ],
++              [
++                "right_finger",
++                0.002848182344787167
++              ],
++              [
++                "palm",
++                0.03585211231594136
++              ]
++            ]
++          },
++          {
++            "actual_overlap_m": 0.0024619907704663026,
++            "code": "MEASURED_CONTACT_GEOMETRY_OK",
++            "minimum_contact_overlap_m": 0.002,
++            "minimum_support_clearance_m": 0.008201717571279889,
++            "normal_translation_m": 0.0026767676132463574,
++            "ok": true,
++            "planned_overlap_m": 0.0024619907704663026,
++            "reason": "measured modelled contact overlap and support clearance passed; physical grip unverified",
++            "support_clearances_m": [
++              [
++                "left_finger",
++                0.008279191594891815
++              ],
++              [
++                "right_finger",
++                0.008201717571279889
++              ],
++              [
++                "palm",
++                0.04120564754243408
++              ]
++            ]
++          }
++        ],
++        "evaluated": true,
++        "evidence_limit_semantics": "caller_supplied_empirical_translation_evidence",
++        "full_3d_robustness_proven": false,
++        "maximum_symmetric_normal_translation_m": 0.002524949958033527,
++        "minimum_contact_overlap_m": 0.002,
++        "minimum_support_clearance_m": 0.003,
++        "motion_authorized": false,
++        "nominal": {
++          "actual_overlap_m": 0.0024619907704663026,
++          "code": "MEASURED_CONTACT_GEOMETRY_OK",
++          "minimum_contact_overlap_m": 0.002,
++          "minimum_support_clearance_m": 0.005524949958033527,
++          "ok": true,
++          "planned_overlap_m": 0.0024619907704663026,
++          "reason": "measured modelled contact overlap and support clearance passed; physical grip unverified",
++          "support_clearances_m": [
++            [
++              "left_finger",
++              0.005602423981645451
++            ],
++            [
++              "right_finger",
++              0.005524949958033527
++            ],
++            [
++              "palm",
++              0.03852887992918773
++            ]
++          ]
++        },
++        "ok": false,
++        "physical_grip_verified": false,
++        "reason": "support-normal translation evidence limit +/-2.676768 mm; maximum symmetric contact/support margin 2.524950 mm. Registration calibration/evidence must resolve a tighter normal-direction error budget; a historical maximum error is not a certified bound on future error.",
++        "scope": "support_normal_translation_1d_necessary_condition",
++        "support_minimum_normal_translation_m": -0.002524949958033527,
++        "translation_convention": "positive_gripper_translation_along_support_normal",
++        "translation_evidence_limit_m": 0.0026767676132463574,
++        "uncertainty_is_certified_bound": false
++      },
++      "registered_sequence": [
++        [
++          [
++            -0.8747061658140561,
++            0.44596045886898467,
++            -0.1897587747964202,
++            -0.12241010024741064
++          ],
++          [
++            0.44414981810783255,
++            0.8942998414284357,
++            0.054394234031322215,
++            -0.3461782992539696
++          ],
++          [
++            0.19395891977852867,
++            -0.03670235341826496,
++            -0.9803228420739315,
++            0.06962028839658524
++          ],
++          [
++            0.0,
++            0.0,
++            0.0,
++            1.0
++          ]
++        ],
++        [
++          [
++            -0.8747061658140561,
++            0.44596045886898467,
++            -0.1897587747964202,
++            -0.11217780046936567
++          ],
++          [
++            0.44414981810783255,
++            0.8942998414284357,
++            0.054394234031322215,
++            -0.3520306184424583
++          ],
++          [
++            0.19395891977852867,
++            -0.03670235341826496,
++            -0.9803228420739315,
++            0.05135096897963503
++          ],
++          [
++            0.0,
++            0.0,
++            0.0,
++            1.0
++          ]
++        ],
++        [
++          [
++            -0.8747061658140561,
++            0.44596045886898467,
++            -0.1897587747964202,
++            -0.11956389803727614
++          ],
++          [
++            0.44414981810783255,
++            0.8942998414284357,
++            0.054394234031322215,
++            -0.3499133981973438
++          ],
++          [
++            0.19395891977852867,
++            -0.03670235341826496,
++            -0.9803228420739315,
++            0.013193259712290194
++          ],
++          [
++            0.0,
++            0.0,
++            0.0,
++            1.0
++          ]
++        ],
++        [
++          [
++            -0.8747061658140561,
++            0.44596045886898467,
++            -0.1897587747964202,
++            -0.1218610068331515
++          ],
++          [
++            0.44414981810783255,
++            0.8942998414284357,
++            0.054394234031322215,
++            -0.3468988799014409
++          ],
++          [
++            0.19395891977852867,
++            -0.03670235341826496,
++            -0.9803228420739315,
++            0.05873430505835526
++          ],
++          [
++            0.0,
++            0.0,
++            0.0,
++            1.0
++          ]
++        ]
++      ],
++      "track_id": 26,
++      "variant_index": 1
++    },
++    {
++      "geometry": {
++        "actual_T_base_tool0": [
++          [
++            -0.8559109781334768,
++            0.42090874518494376,
++            0.3004200821140796,
++            -0.10476743329393651
++          ],
++          [
++            0.38264131789703737,
++            0.9062745707365518,
++            -0.17958848591793716,
++            -0.3569495655737795
++          ],
++          [
++            -0.3478534452159603,
++            -0.03875862050066417,
++            -0.9367474312685754,
++            0.014864051558534937
++          ],
++          [
++            0.0,
++            0.0,
++            0.0,
++            1.0
++          ]
++        ],
++        "contact_center_base": [
++          -0.11248222284272966,
++          -0.3531666151344342,
++          0.011798137414064217
++        ],
++        "contact_height_axis_base": [
++          0.3004200821140796,
++          -0.17958848591793716,
++          -0.9367474312685754
++        ],
++        "contact_height_bounds_m": [
++          -0.015182610571007775,
++          -0.0036161162621616717
++        ],
++        "minimum_contact_overlap_m": 0.002,
++        "opening_width_m": 0.05,
++        "planned_T_base_tool0": [
++          [
++            -0.8559109781334768,
++            0.42090874518494376,
++            0.3004200821140796,
++            -0.10476743329393651
++          ],
++          [
++            0.38264131789703737,
++            0.9062745707365518,
++            -0.17958848591793716,
++            -0.3569495655737795
++          ],
++          [
++            -0.3478534452159603,
++            -0.03875862050066417,
++            -0.9367474312685754,
++            0.014864051558534937
++          ],
++          [
++            0.0,
++            0.0,
++            0.0,
++            1.0
++          ]
++        ],
++        "support_normal_base": [
++          -0.04799710587768983,
++          0.06594048587936752,
++          0.9966685156807948
++        ],
++        "support_offset_m": 0.01594363470512258
++      },
++      "maximum_numeric_reconstruction_error": 1.43982048506075e-16,
++      "original_report": {
++        "algorithm": "finite_nonconvex_patch_piecewise_linear_projection",
++        "allowed_normal_translation_intervals_m": [
++          [
++            -0.0024506165441608536,
++            0.002967824662253547
++          ]
++        ],
++        "code": "CONTACT_HEIGHT_NORMAL_MARGIN_INSUFFICIENT",
++        "contact_normal_translation_intervals_m": [
++          [
++            -0.05621365433266503,
++            0.002967824662253547
++          ]
++        ],
++        "covers_entire_normal_translation_interval": false,
++        "diagnostic_only": true,
++        "endpoint_diagnostics": [
++          {
++            "actual_overlap_m": 0.011566494308845997,
++            "code": "MEASURED_CONTACT_SUPPORT_CLEARANCE",
++            "minimum_contact_overlap_m": 0.002,
++            "minimum_support_clearance_m": 0.0027738489309144902,
++            "normal_translation_m": -0.0026767676132463574,
++            "ok": false,
++            "planned_overlap_m": 0.00817727538976191,
++            "reason": "measured CAD support clearance 0.002774m is below unchanged 0.003000m requirement",
++            "support_clearances_m": [
++              [
++                "left_finger",
++                0.002846812301907734
++              ],
++              [
++                "right_finger",
++                0.0027738489309144902
++              ],
++              [
++                "palm",
++                0.056591691449685816
++              ]
++            ]
++          },
++          {
++            "actual_overlap_m": 0.002605810568500235,
++            "code": "MEASURED_CONTACT_GEOMETRY_OK",
++            "minimum_contact_overlap_m": 0.002,
++            "minimum_support_clearance_m": 0.00812738415740721,
++            "normal_translation_m": 0.0026767676132463574,
++            "ok": true,
++            "planned_overlap_m": 0.00817727538976191,
++            "reason": "measured modelled contact overlap and support clearance passed; physical grip unverified",
++            "support_clearances_m": [
++              [
++                "left_finger",
++                0.008200347528400456
++              ],
++              [
++                "right_finger",
++                0.00812738415740721
++              ],
++              [
++                "palm",
++                0.061945226676178536
++              ]
++            ]
++          }
++        ],
++        "evaluated": true,
++        "evidence_limit_semantics": "caller_supplied_empirical_translation_evidence",
++        "full_3d_robustness_proven": false,
++        "maximum_symmetric_normal_translation_m": 0.0024506165441608536,
++        "minimum_contact_overlap_m": 0.002,
++        "minimum_support_clearance_m": 0.003,
++        "motion_authorized": false,
++        "nominal": {
++          "actual_overlap_m": 0.00817727538976191,
++          "code": "MEASURED_CONTACT_GEOMETRY_OK",
++          "minimum_contact_overlap_m": 0.002,
++          "minimum_support_clearance_m": 0.005450616544160854,
++          "ok": true,
++          "planned_overlap_m": 0.00817727538976191,
++          "reason": "measured modelled contact overlap and support clearance passed; physical grip unverified",
++          "support_clearances_m": [
++            [
++              "left_finger",
++              0.005523579915154099
++            ],
++            [
++              "right_finger",
++              0.005450616544160854
++            ],
++            [
++              "palm",
++              0.05926845906293218
++            ]
++          ]
++        },
++        "ok": false,
++        "physical_grip_verified": false,
++        "reason": "support-normal translation evidence limit +/-2.676768 mm; maximum symmetric contact/support margin 2.450617 mm. Registration calibration/evidence must resolve a tighter normal-direction error budget; a historical maximum error is not a certified bound on future error.",
++        "scope": "support_normal_translation_1d_necessary_condition",
++        "support_minimum_normal_translation_m": -0.0024506165441608536,
++        "translation_convention": "positive_gripper_translation_along_support_normal",
++        "translation_evidence_limit_m": 0.0026767676132463574,
++        "uncertainty_is_certified_bound": false
++      },
++      "registered_sequence": [
++        [
++          [
++            -0.8559109781334768,
++            0.42090874518494376,
++            0.3004200821140796,
++            -0.107613635504071
++          ],
++          [
++            0.38264131789703737,
++            0.9062745707365518,
++            -0.17958848591793716,
++            -0.3532144666304053
++          ],
++          [
++            -0.3478534452159603,
++            -0.03875862050066417,
++            -0.9367474312685754,
++            0.07129108024283
++          ],
++          [
++            0.0,
++            0.0,
++            0.0,
++            1.0
++          ]
++        ],
++        [
++          [
++            -0.8559109781334768,
++            0.42090874518494376,
++            0.3004200821140796,
++            -0.11646086902693396
++          ],
++          [
++            0.38264131789703737,
++            0.9062745707365518,
++            -0.17958848591793716,
++            -0.3499593324186262
++          ],
++          [
++            -0.3478534452159603,
++            -0.03875862050066417,
++            -0.9367474312685754,
++            0.05132564829503407
++          ],
++          [
++            0.0,
++            0.0,
++            0.0,
++            1.0
++          ]
++        ],
++        [
++          [
++            -0.8559109781334768,
++            0.42090874518494376,
++            0.3004200821140796,
++            -0.10476743329393651
++          ],
++          [
++            0.38264131789703737,
++            0.9062745707365518,
++            -0.17958848591793716,
++            -0.3569495655737795
++          ],
++          [
++            -0.3478534452159603,
++            -0.03875862050066417,
++            -0.9367474312685754,
++            0.014864051558534937
++          ],
++          [
++            0.0,
++            0.0,
++            0.0,
++            1.0
++          ]
++        ],
++        [
++          [
++            -0.8559109781334768,
++            0.42090874518494376,
++            0.3004200821140796,
++            -0.10706454208981186
++          ],
++          [
++            0.38264131789703737,
++            0.9062745707365518,
++            -0.17958848591793716,
++            -0.35393504727787656
++          ],
++          [
++            -0.3478534452159603,
++            -0.03875862050066417,
++            -0.9367474312685754,
++            0.0604050969046
++          ],
++          [
++            0.0,
++            0.0,
++            0.0,
++            1.0
++          ]
++        ]
++      ],
++      "track_id": 29,
++      "variant_index": 0
++    }
++  ],
++  "schema": 1,
++  "scope": "R4 original analytic boundary reconstruction, not raw fused-cloud replay",
++  "source_path": "/media/zhuyupei/SanStand/\u5b9e\u9a8c\u8bb0\u5f55/Robot-Controller/grasp_records/20261013T094326.672604Z_0b39e4a7c8514b43b66ae320b8aaeea8/keyframes_audits/9e12828cc1e87b1d0ab9cdc2ff824ec9b1863d544266c9857599a9c5b7b48105.json",
++  "source_sha256": "9e12828cc1e87b1d0ab9cdc2ff824ec9b1863d544266c9857599a9c5b7b48105"
++}
+--- a/src/alicia_flexible_grasp_supervisor/tests/test_contact_success_first_selection.py
++++ b/src/alicia_flexible_grasp_supervisor/tests/test_contact_success_first_selection.py
+@@ -0,0 +1,133 @@
++"""Exercise the real selection loop; only strict service replies are synthetic."""
++from dataclasses import replace
++from types import SimpleNamespace as NS
++
++import pytest
++
++from test_remote_grasp6d_streaming import remote_node, MutableClock, MoveItResult
++from test_grasp6d_pipeline import scored_candidate
++from alicia_flexible_grasp.grasp.grasp6d_pipeline import bounded_moveit_select
++
++
++def context():
++    node = remote_node.RemoteGrasp6DNode.__new__(remote_node.RemoteGrasp6DNode)
++    node.near_field_planning_active = True
++    node._near_field_phase_id = 1
++    node._near_field_phase_deadline_sec = 100.
++    node.candidate_max_joint_delta_rad = 1.
++    clock = MutableClock(21.)
++    node._execution_plan_validity_now_sec = clock
++    prepared = NS(near_field=True, near_field_phase_id=1, near_field_phase_deadline_sec=100.)
++    candidates = [scored_candidate(i, float(i)) for i in (1, 2, 3)]
++    node._stable_variant_runtime = {(c.track_id, c.variant_index): {} for c in candidates}
++    result = MoveItResult(True, .2, .1, collision_free=True, within_joint_limits=True,
++                         ik_valid=True, planning_success=True, reason='synthetic strict reply')
++    return node, clock, prepared, candidates, result
++
++
++def select(node, prepared, candidates):
++    checker, gate = node._direct_near_field_comparison_search(prepared, candidates)
++    return bounded_moveit_select(candidates, checker, exhaustive=True,
++        ranking_key=lambda c: (c.track_id, c.variant_index),
++        max_joint_delta_rad=node.candidate_max_joint_delta_rad,
++        continue_checking=gate, continuation_stop_reason='NEAR_FIELD_DIRECT_TIMEOUT')
++
++
++def test_real_driver_stops_before_another_strict_call_and_preserves_unchecked_tail():
++    node, clock, prepared, candidates, result = context()
++    calls = []
++    def strict(candidate):
++        calls.append(candidate.track_id)
++        if len(calls) > 1:
++            pytest.fail('additional comparison started after a complete incumbent')
++        clock.value += 1.
++        return result
++    node._check_direct_registered_candidate = strict
++    chosen = select(node, prepared, candidates)
++    assert calls == [1]
++    assert chosen.selected.track_id == 1
++    assert len(chosen.checked) == len(chosen.reachable) == 1
++    assert chosen.shortlist_count == 3 and chosen.terminated_early
++    assert node._near_field_phase_deadline_sec == prepared.near_field_phase_deadline_sec == 100.
++    assert node._direct_near_field_deadline_gate(prepared)() is True
++    assert all('selection_deadline_sec' not in runtime for runtime in node._stable_variant_runtime.values())
++
++
++@pytest.mark.parametrize('change', [
++    {'reachable': False}, {'collision_free': False}, {'within_joint_limits': False},
++    {'ik_valid': False}, {'planning_success': False}, {'collision_free': None},
++    {'joint_path_cost': float('nan')}, {'joint_path_cost': -1.},
++    {'joint_max_delta_rad': float('inf')}, {'joint_max_delta_rad': 1.1},
++])
++def test_incomplete_or_failed_first_result_continues_to_actual_next_candidate(change):
++    node, clock, prepared, candidates, result = context()
++    calls = []
++    def strict(candidate):
++        calls.append(candidate.track_id)
++        clock.value += .1
++        return replace(result, **change) if candidate.track_id == 1 else result
++    node._check_direct_registered_candidate = strict
++    chosen = select(node, prepared, candidates)
++    assert calls == [1, 2]
++    assert chosen.selected.track_id == 2
++    assert len(chosen.checked) == 2 and chosen.shortlist_count == 3
++
++
++def test_phase_expiry_prevents_starting_any_candidate():
++    node, clock, prepared, candidates, result = context()
++    clock.value = 100.
++    node._check_direct_registered_candidate = lambda _: pytest.fail('expired phase ran strict call')
++    chosen = select(node, prepared, candidates)
++    assert chosen.selected is None and not chosen.checked
++
++
++def test_no_solution_never_creates_an_incumbent():
++    node, clock, prepared, candidates, result = context()
++    calls = []
++    def strict(candidate):
++        calls.append(candidate.track_id)
++        clock.value += .1
++        return replace(result, reachable=False, collision_free=False)
++    node._check_direct_registered_candidate = strict
++    chosen = select(node, prepared, candidates)
++    assert calls == [1, 2, 3] and chosen.selected is None and not chosen.reachable
++
++
++
++@pytest.mark.parametrize('state', ['live', 'expired', 'inactive'])
++def test_actual_postselection_ast_keeps_live_incumbent_and_retires_invalid_phase(state):
++    """Execute both unchanged production post-selection branches, not a copy."""
++    import ast
++    from pathlib import Path
++    tree = ast.parse(Path(remote_node.__file__).read_text())
++    method = next(n for n in ast.walk(tree)
++                  if isinstance(n, ast.FunctionDef) and n.name == '_accept_prediction')
++    branches = []
++    for statement in method.body:
++        if not isinstance(statement, ast.If):
++            continue
++        reasons = [n.value for n in ast.walk(statement)
++                   if isinstance(n, ast.Constant) and isinstance(n.value, str)]
++        if ('NEAR_FIELD_COMPARISON_BUDGET_REACHED' in reasons
++                or 'NEAR_FIELD_DIRECT_TIMEOUT' in reasons):
++            if len(statement.body) == 1 and isinstance(statement.body[0], ast.Assign):
++                branches.append(statement)
++    assert len(branches) == 2
++    node, clock, prepared, candidates, result = context()
++    node._check_direct_registered_candidate = lambda _: result
++    selection = select(node, prepared, candidates)
++    assert selection.selected is not None
++    if state == 'expired':
++        clock.value = 100.
++    elif state == 'inactive':
++        node.near_field_planning_active = False
++    namespace = dict(self=node, prepared=prepared, selection=selection,
++                     direct_near_field=True, replace=replace)
++    exec(compile(ast.Module(body=branches, type_ignores=[]), remote_node.__file__, 'exec'), namespace)
++    final = namespace['selection']
++    if state == 'live':
++        assert final.selected is selection.selected
++        assert final.termination_reason == 'NEAR_FIELD_COMPARISON_BUDGET_REACHED'
++    else:
++        assert final.selected is None
++        assert final.termination_reason == 'NEAR_FIELD_DIRECT_TIMEOUT'
+--- a/src/alicia_flexible_grasp_supervisor/tests/test_final_registered_contact_height_recenter.py
++++ b/src/alicia_flexible_grasp_supervisor/tests/test_final_registered_contact_height_recenter.py
+@@ -0,0 +1,240 @@
++"""Final measured-height placement; no ROS, planner or physical execution.
++
++R4 fixture is algebraic reconstruction of persisted analytic boundaries, not a
++replay of the unavailable fused cloud. Complete geometry uses a separate real
++synthetic measured surface; strict RPC outcomes below test admission control.
++"""
++import ast
++from copy import deepcopy
++from dataclasses import replace
++import inspect
++import json
++from pathlib import Path
++from types import SimpleNamespace as NS
++
++import numpy as np
++import pytest
++from tf.transformations import quaternion_from_matrix
++
++from alicia_flexible_grasp.grasp.contact_evidence import decode_contact_evidence, encode_contact_evidence
++from alicia_flexible_grasp.grasp.contact_height_margin import evaluate_contact_height_margin
++from alicia_flexible_grasp.grasp.contact_height_placement import place_contact_height
++from test_contact_geometry_evidence import final_family_fixture, remote
++from test_remote_grasp6d_streaming import tabletop_gripper, MoveItResult
++from test_rich_plan_candidate_source import valid_refined_ros_plan
++
++LIMIT = .0026767676132463574
++R4 = json.loads((Path(__file__).parent/'fixtures/gen16_r4_final_height_boundaries.json').read_text())
++
++
++def real_fixture():
++    node, prepared, runtime, plan, candidate = final_family_fixture()
++    prepared.target_observation = node._latest_target_observation
++    plan.refinement_status = 'VALID_3D'
++    plan.refinement_translation_m = .001
++    # Inside the connected nominal component, with insufficient stress margin.
++    for pose in plan.poses:
++        pose.position.z += .0005
++    node.grasp_config.update(contact_height_registration_margin_enabled=True,
++                             handeye_translation_max_error_m=LIMIT)
++    return node, prepared, runtime, plan
++
++
++def positions(plan):
++    return np.array([[p.position.x,p.position.y,p.position.z] for p in plan.poses])
++
++
++@pytest.mark.parametrize('row', R4['rows'], ids=lambda r:'R4_track_%s'%r['track_id'])
++def test_r4_original_boundary_reconstruction_and_centering(row):
++    g = dict(deepcopy(row['geometry']),gripper=tabletop_gripper())
++    before = evaluate_contact_height_margin(translation_evidence_limit_m=LIMIT, **g)
++    original = row['original_report']
++    assert not before['ok'] and before['nominal']['ok']
++    np.testing.assert_allclose(before['allowed_normal_translation_intervals_m'],
++        original['allowed_normal_translation_intervals_m'],rtol=0,atol=2e-12)
++    for key in ('actual_overlap_m','minimum_support_clearance_m'):
++        assert before['nominal'][key] == pytest.approx(original['nominal'][key],abs=2e-12)
++        for a,b in zip(before['endpoint_diagnostics'],original['endpoint_diagnostics']):
++            assert a[key] == pytest.approx(b[key],abs=2e-12)
++    moved,audit = place_contact_height(translation_evidence_limit_m=LIMIT, **g)
++    assert moved is not None and audit['after']['ok']
++    lo,hi = original['allowed_normal_translation_intervals_m'][0]
++    assert audit['normal_translation_m'] == pytest.approx((lo+hi)/2,abs=2e-12)
++    assert lo+LIMIT <= audit['normal_translation_m'] <= hi-LIMIT
++    assert audit['after']['translation_evidence_limit_m'] == LIMIT
++    assert audit['after']['minimum_support_clearance_m'] == .003
++    assert audit['after']['minimum_contact_overlap_m'] == .002
++    assert not audit['after']['uncertainty_is_certified_bound']
++    assert not audit['motion_authorized'] and not audit['target_relocated']
++    np.testing.assert_array_equal(moved[:3,:3],np.asarray(g['actual_T_base_tool0'])[:3,:3])
++
++
++@pytest.mark.parametrize('row',R4['rows'],ids=lambda r:'R4_track_%s'%r['track_id'])
++def test_r4_narrower_than_unchanged_stress_interval_still_rejects(row):
++    g = dict(deepcopy(row['geometry']),gripper=tabletop_gripper())
++    lo,hi = row['original_report']['allowed_normal_translation_intervals_m'][0]
++    moved,audit=place_contact_height(translation_evidence_limit_m=(hi-lo)/2+1e-6,**g)
++    assert moved is None and not audit['before']['ok']
++
++
++def test_real_measured_surface_rechecks_complete_four_pose_geometry_and_rebinds_evidence():
++    node,p,r,plan=real_fixture(); original=deepcopy(plan); calls=[]
++    real=node._registered_sequence_geometry_gate
++    def checked(trial,prepared,runtime,sequence):
++        calls.append(deepcopy(sequence))
++        return real(trial,prepared,runtime,sequence)
++    node._registered_sequence_geometry_gate=checked
++    node._prepare_final_registered_contact_plan(plan,p,r)
++    audit=r['final_contact_height_recenter']
++    assert len(calls)==2 and audit['geometry_rechecked'] and audit['applied']
++    assert not audit['motion_authorized'] and audit['strict_sequence_recheck_required']
++    assert not audit['deadline_extended']
++    delta=audit['normal_translation_m']
++    np.testing.assert_allclose(positions(plan)-positions(original),np.tile([0.,0.,delta],(4,1)),atol=1e-15)
++    for i,stage in enumerate(('pregrasp','approach','grasp','lift')):
++        assert getattr(calls[-1],stage).pose==plan.poses[i]
++        assert plan.poses[i].orientation==original.poses[i].orientation
++    assert plan.object_geometry==original.object_geometry
++    assert plan.refinement_translation_m==pytest.approx(.001+abs(delta))
++    fresh=decode_contact_evidence(plan,required=True)
++    np.testing.assert_allclose(fresh['grasp_tool_pose_base'][:3],positions(plan)[2])
++    assert r['final_contact_height_margin']['ok']
++    assert r['final_contact_height_margin']['translation_evidence_limit_m']==LIMIT
++    assert 'final_strict_plan_id' not in r and 'final_execution_sequence' not in r
++
++
++@pytest.mark.parametrize('field,value', [('candidate_source','graspnet'),
++    ('refinement_status','NOT_EVALUATED'),('model_choice','carton_segment'),
++    ('diagnostic','FAR_FIELD_OBSERVATION_PLAN')])
++def test_ineligible_plan_cannot_enter_recenter(field,value):
++    node,p,r,plan=real_fixture();setattr(plan,field,value);original=deepcopy(plan)
++    node._registered_sequence_geometry_gate=lambda *a:pytest.fail('ineligible geometry call')
++    assert not node._recenter_final_registered_contact_height(plan,p,r,LIMIT,{})
++    assert plan==original and 'final_contact_height_recenter' not in r
++
++
++def test_already_robust_registered_family_does_not_change_again():
++    node,p,r,plan=real_fixture();node._prepare_final_registered_contact_plan(plan,p,r)
++    original=deepcopy(plan)
++    node._recenter_final_registered_contact_height=lambda *a:pytest.fail('already robust')
++    node._prepare_final_registered_contact_plan(plan,p,r)
++    assert plan==original and 'final_contact_height_recenter' not in r
++
++
++def test_translation_correction_bound_rejects_without_running_proposed_geometry():
++    node,p,r,plan=real_fixture()
++    bound=remote.refinement_registration_policy(remote.RegistrationConfig())['maximum_translation_m']
++    plan.refinement_translation_m=bound
++    real=node._registered_sequence_geometry_gate;calls=[]
++    def gate(*a):calls.append(1);return real(*a)
++    node._registered_sequence_geometry_gate=gate
++    with pytest.raises(remote.CandidateContractError,match='support-normal translation'):
++        node._prepare_final_registered_contact_plan(plan,p,r)
++    assert len(calls)==1 and not r['final_contact_height_recenter']['applied']
++    assert 'unchanged correction bound' in r['final_contact_height_recenter']['reason']
++
++
++@pytest.mark.parametrize('lost', ['surface','registration','collision'])
++def test_proposed_family_must_pass_fresh_full_geometry(lost):
++    node,p,r,plan=real_fixture();original=positions(plan);real=node._registered_sequence_geometry_gate;calls=[]
++    def gate(trial,prepared,state,sequence):
++        calls.append(1)
++        if len(calls)==2:
++            if lost=='surface':node._active_multiview_surface=lambda:(None,None)
++            elif lost=='registration':node._latest_registration_evidence=None
++            else:
++                # Genuine complete geometry sees an invalid palm/support pose.
++                sequence.pregrasp.pose.position.z-=1.
++        return real(trial,prepared,state,sequence)
++    node._registered_sequence_geometry_gate=gate
++    with pytest.raises(remote.CandidateContractError):node._prepare_final_registered_contact_plan(plan,p,r)
++    assert len(calls)==2 and not r['final_contact_height_recenter']['applied']
++    np.testing.assert_array_equal(positions(plan),original)
++    assert 'final_strict_plan_id' not in r
++
++
++def test_fresh_measurement_cannot_reuse_preproposal_margin():
++    node,p,r,plan=real_fixture();original=positions(plan);real=node._registered_sequence_geometry_gate;calls=[]
++    def gate(trial,prepared,state,sequence):
++        result=real(trial,prepared,state,sequence);calls.append(1)
++        if len(calls)==2:
++            evidence=json.loads(state['final_contact_geometry_evidence'])
++            lo,hi=evidence['contact_height_bounds_m'];evidence['contact_height_bounds_m']=[lo,lo+.0001]
++            state['final_contact_geometry_evidence']=json.dumps(evidence,sort_keys=True,separators=(',',':'))
++        return result
++    node._registered_sequence_geometry_gate=gate
++    with pytest.raises(remote.CandidateContractError):node._prepare_final_registered_contact_plan(plan,p,r)
++    assert len(calls)==2 and not r['final_contact_height_recenter']['applied']
++    assert not r['final_contact_height_recenter']['after_geometry_recheck']['ok']
++    np.testing.assert_array_equal(positions(plan),original)
++
++
++@pytest.mark.parametrize('expire_at',[0,1,2])
++def test_original_phase_deadline_or_stop_rejects_before_commit(expire_at):
++    node,p,r,plan=real_fixture();original=positions(plan)
++    node.near_field_strategy='single_snapshot_direct';node.near_field_planning_active=True
++    p.near_field_phase_id=4;p.near_field_phase_deadline_sec=100.
++    now=[100. if expire_at==0 else 99.]
++    node._execution_plan_validity_now_sec=lambda:now[0]
++    real=node._registered_sequence_geometry_gate;calls=[]
++    def gate(*args):
++        result=real(*args);calls.append(1)
++        if len(calls)==2:
++            if expire_at==2:node.near_field_planning_active=False
++            else:now[0]=100.
++        return result
++    node._registered_sequence_geometry_gate=gate
++    with pytest.raises(remote.CandidateContractError):node._prepare_final_registered_contact_plan(plan,p,r)
++    np.testing.assert_array_equal(positions(plan),original)
++    assert len(calls)==(1 if expire_at==0 else 2)
++    assert p.near_field_phase_deadline_sec==100.
++
++
++@pytest.mark.parametrize('fault',['unreachable','collision_free','within_joint_limits','ik_valid','planning_success','complete'])
++def test_real_strict_entry_rechecks_changed_family_and_cannot_authorize_incomplete_result(fault):
++    node,p,r,plan=real_fixture()
++    template=valid_refined_ros_plan()
++    for field in ('header','target_track_id','object_geometry','refinement_inlier_count',
++                  'refinement_overlap_fraction','refinement_rmse_m','fused_view_count'):
++        setattr(plan,field,deepcopy(getattr(template,field)))
++    plan.candidate_source_lineage=['tabletop_geometry']
++    before_id=remote.compute_plan_id(plan)
++    node._prepare_final_registered_contact_plan(plan,p,r)
++    plan.plan_id=remote.compute_plan_id(plan);assert plan.plan_id!=before_id
++    node._direct_near_field_active=lambda p:True
++    node._direct_near_field_candidate_deadline_sec=lambda p,r:123.
++    node._reject_inevitable_contact_goal=lambda *a:None
++    good=MoveItResult(True,0.,0.,'test IPC response',collision_free=True,
++                     within_joint_limits=True,ik_valid=True,planning_success=True)
++    result=good if fault=='complete' else (replace(good,reachable=False,failure_code='MOVEIT_TIMEOUT') if fault=='unreachable' else replace(good,**{fault:None}))
++    seen=[]
++    def strict(candidate,stages,prepared,state,operation,deadline_sec):
++        seen.append(operation)
++        assert deadline_sec==123. and candidate.plan_id==remote.compute_plan_id(candidate)
++        assert [name for name,_ in stages]==['pregrasp','approach','grasp','lift']
++        for (_,pose),expected in zip(stages,plan.poses):assert pose.pose==expected
++        return result,{}
++    node._final_contact_sequence_evaluation=strict
++    # Old success cannot survive the real strict entry's clearing and failure.
++    r['final_strict_plan_id']='old';r['final_execution_sequence']='old'
++    if fault=='complete':
++        sequence,result,_=node._strict_check_final_near_field_plan(plan,p,r)
++        assert result.reachable and sequence.grasp.pose==plan.poses[2]
++        assert r['final_strict_plan_id']==plan.plan_id
++    else:
++        with pytest.raises(remote.CandidateContractError):node._strict_check_final_near_field_plan(plan,p,r)
++        assert 'final_strict_plan_id' not in r and 'final_execution_sequence' not in r
++    assert seen==['final_registered_strict_sequence']
++
++
++def test_caller_keeps_recenter_before_rehash_continuity_and_strict_entry():
++    tree=ast.parse(inspect.getsource(remote.RemoteGrasp6DNode._build_selected_preview_bundle).lstrip())
++    calls=[]
++    for item in ast.walk(tree):
++        if isinstance(item,ast.Call):
++            name=item.func.attr if isinstance(item.func,ast.Attribute) else getattr(item.func,'id','')
++            if name in {'_prepare_final_registered_contact_plan','compute_plan_id','_check_refinement_candidate_continuity','_strict_check_final_near_field_plan'}:calls.append((item.lineno,name))
++    names=[name for line,name in sorted(calls)]
++    assert names==['_prepare_final_registered_contact_plan','compute_plan_id',
++        '_check_refinement_candidate_continuity','_strict_check_final_near_field_plan',
++        '_check_refinement_candidate_continuity']
+--- a/src/alicia_flexible_grasp_supervisor/tests/test_remote_grasp6d_streaming.py
++++ b/src/alicia_flexible_grasp_supervisor/tests/test_remote_grasp6d_streaming.py
+@@ -11638,8 +11638,8 @@
+     assert min([unknown, known], key=node._direct_near_field_execution_rank_key) is known
+ 
+ 
+-@pytest.mark.parametrize('first_time, cutoff', [(21.0, 29.0), (95.0, 98.0)])
+-def test_contact_comparison_bounds_later_calls_and_preserves_phase(first_time, cutoff):
++@pytest.mark.parametrize('first_time', [21.0, 95.0])
++def test_contact_first_complete_candidate_stops_comparison_and_preserves_phase(first_time):
+     node = remote_node.RemoteGrasp6DNode.__new__(remote_node.RemoteGrasp6DNode)
+     node.near_field_planning_active = True
+     node._near_field_phase_id = 1
+@@ -11660,11 +11660,10 @@
+     checker, gate = node._direct_near_field_comparison_search(prepared)
+     assert gate()
+     checker(candidate)
++    assert gate() is False
++    assert deadlines == [98.0]
++    assert 'selection_deadline_sec' not in runtime
+     clock.value += 0.1
+-    checker(candidate)
+-    assert deadlines == [98.0, cutoff]
+-    assert 'selection_deadline_sec' not in runtime
+-    clock.value = cutoff
+     assert gate() is False
+     assert node._direct_near_field_deadline_gate(prepared)() is True
+     assert node._direct_near_field_candidate_deadline_sec(prepared, runtime) == 100.0
+--- a/src/alicia_flexible_grasp_supervisor/tests/test_runtime_refresh_callback_transaction.py
++++ b/src/alicia_flexible_grasp_supervisor/tests/test_runtime_refresh_callback_transaction.py
+@@ -0,0 +1,116 @@
++"""Real parameter staging must not rewind concurrent callback-owned state."""
++from copy import deepcopy
++import threading
++import types
++
++import pytest
++
++from test_remote_grasp6d_node import make_processing_node, remote_node
++
++
++def runtime_node():
++    node = make_processing_node()
++    node._initialize_streaming_state(start_worker=False)
++    node.execution_plan_controller = remote_node.ExecutionPlanController()
++    node.rate_hz = 1.5
++    node.target_instance_association_threshold_m = .08
++    node.target_absolute_sanity_distance_m = .15
++    node.moveit_top_n = 5
++    node.candidate_frame_convention = 'opencv_optical'
++    node.tabletop_geometry_enabled = True
++    node.tabletop_geometry_config = remote_node.TabletopGeometryConfig()
++    node.hybrid_merge_config = remote_node.MergeConfig()
++    # Constructor defaults required by successful late-stage parameter reads.
++    node.candidate_max_target_distance_m = .04
++    node.candidate_min_relative_z_m = -.015
++    node.candidate_max_relative_z_m = .08
++    node._refresh_runtime_params = types.MethodType(
++        remote_node.RemoteGrasp6DNode._refresh_runtime_params, node)
++    return node
++
++
++CALLBACK_CHANGES = (
++    ('_observe_return_paused', False, True),
++    ('_mode_ready', True, False),
++    ('_observe_return_session', {'stamp_ns': 1}, {'stamp_ns': 2}),
++    ('_mode_selection', {'generation': 5}, {'generation': 6}),
++    ('_stream_generation', 9, 10),
++    ('latest_joint_state', {'stamp_ns': 1}, {'stamp_ns': 2}),
++    ('latest_object', {'detected': True}, {'detected': False}),
++    ('_execution_authority_ticket', {'owner': 'old'}, None),
++    ('robot_execution_active', True, False),
++    ('_measurement_remote_epoch_ns', 1, 2),
++    ('_station_compute_reference', {'source_ns': 1}, None),
++    ('_latest_target_observation', {'source_ns': 1}, {'source_ns': 2}),
++)
++
++
++@pytest.mark.parametrize('field,old,new', CALLBACK_CHANGES)
++@pytest.mark.parametrize('block_at', ['/grasp_6d/remote', '/grasp_6d/remote/max_candidates'])
++def test_full_valid_stage_preserves_callback_changes_and_commits_configuration(
++        monkeypatch, field, old, new, block_at):
++    node = runtime_node()
++    setattr(node, field, deepcopy(old))
++    replacement = deepcopy(new)
++    blocked, release = threading.Event(), threading.Event()
++    errors = []
++    remote_config = {'request_hz': 2., 'geometry_min_size_m': .008}
++    before_grasp = dict(node.grasp_config)
++
++    def get_param(name, default=None):
++        if name == block_at:
++            blocked.set()
++            if not release.wait(2.):
++                raise RuntimeError('test release was not signaled')
++        return {'/grasp_6d/remote': remote_config}.get(name, default)
++
++    monkeypatch.setattr(remote_node.rospy, 'get_param', get_param)
++    def refresh():
++        try:
++            node._refresh_runtime_params()
++        except Exception as exc:
++            errors.append(exc)
++    worker = threading.Thread(target=refresh)
++    try:
++        worker.start()
++        assert blocked.wait(2.)
++        with node._stream_condition:
++            assert node.rate_hz == 1.5
++            assert node.grasp_config == before_grasp
++            setattr(node, field, replacement)
++        release.set()
++        worker.join(2.)
++        assert not worker.is_alive()
++        assert not errors, errors
++        assert getattr(node, field) is replacement
++        assert node.rate_hz == 2.
++        assert node.geometry_min_size_m == .008
++    finally:
++        release.set()
++        worker.join(2.)
++        node.shutdown_streaming_worker()
++
++
++@pytest.mark.parametrize('remote_config', [
++    {'request_hz': 2., 'tracking_position_threshold_m': float('nan')},
++    {'request_hz': 2., 'geometry_min_size_m': 'invalid'},
++    {'request_hz': 2., 'camera_visibility_margin_px': 'invalid'},
++])
++def test_actual_invalid_stage_keeps_callback_changes_without_partial_config(monkeypatch, remote_config):
++    node = runtime_node()
++    node._observe_return_paused = False
++    before = node.gripper_geometry
++    def get_param(name, default=None):
++        if name == '/grasp_6d/remote':
++            node._observe_return_paused = True
++            return remote_config
++        return default
++    monkeypatch.setattr(remote_node.rospy, 'get_param', get_param)
++    try:
++        with pytest.raises((ValueError, remote_node.CandidateContractError)):
++            node._refresh_runtime_params()
++        assert node._observe_return_paused
++        assert node.rate_hz == 1.5
++        assert node.gripper_geometry is before
++    finally:
++        node.shutdown_streaming_worker()
+--- a/src/alicia_grasp_modes/src/alicia_grasp_modes/contact_search_yield.py
++++ b/src/alicia_grasp_modes/src/alicia_grasp_modes/contact_search_yield.py
+@@ -1,7 +1,9 @@
+ """Typed, non-authorizing evidence for an incomplete contact search yield.
+ 
+-This proof says only that two original candidate families were checked and a
+-same-request compensated grasp collided. Independent measured missing sides,
++Legacy v1 keeps the exact two-family wire meaning. Version 2 waits for the
++30-second scheduling checkpoint and retains every listed family with a bound
++failed precheck. Neither version claims all height alternatives were exhausted.
++Both require a same-request compensated grasp collision. Independent measured missing sides,
+ registered gain, live ownership, and complete observation planning remain
+ separate requirements. Ordinary timeout and completed-search codes never
+ acquire this meaning.
+@@ -21,6 +23,20 @@
+ 
+ 
+ def contact_search_yield_proof_valid(proof):
++    """Accept preserved v1 history or explicit v2; unknown versions fail closed."""
++    if not isinstance(proof, dict):
++        return False
++    version = proof.get('proof_version', 1)
++    if type(version) is not int:
++        return False
++    if version == 1:
++        return _legacy_contact_search_yield_proof_valid(proof)
++    if version == 2:
++        return _budget_checkpoint_proof_valid(proof)
++    return False
++
++
++def _legacy_contact_search_yield_proof_valid(proof):
+     """Validate wire structure and exact request/time bindings, never motion."""
+     try:
+         if (proof['contact_search_code'] != CODE
+@@ -98,3 +114,106 @@
+         return True
+     except (AttributeError, KeyError, TypeError, ValueError, OverflowError):
+         return False
++
++
++def _budget_checkpoint_proof_valid(proof):
++    """Validate wire structure and exact request/time bindings, never motion."""
++    try:
++        if (proof['contact_search_code'] != CODE
++                or proof['selected'] is not False
++                or proof['terminated_early'] is not True
++                or proof['contact_or_motion_authorized'] is not False
++                or not _integer(proof['request_id'], 1)
++                or not _integer(proof['generation'])
++                or not _integer(proof['target_epoch'])
++                or not _integer(proof['snapshot_stamp_ns'], 1)
++                or any(not _integer(proof[key]) for key in
++                       ('checked_count', 'shortlist_count', 'reachable_count'))
++                or not 0 < proof['checked_count'] < proof['shortlist_count']
++                or proof['reachable_count'] != 0):
++            return False
++        local = proof['locally_valid']
++        if (any(not _integer(local[key]) for key in ('entered', 'passed', 'rejected'))
++                or local['entered'] != local['passed'] + local['rejected']
++                or local['passed'] < proof['checked_count']):
++            return False
++        evidence = proof['yield_evidence']
++        if (evidence['policy'] != 'contact_search_budget_checkpoint_v2'
++                or evidence['family_evidence_scope'] != 'at_least_one_bound_failed_precheck_not_exhaustive'
++                or evidence['unchecked_count_scope'] != 'original_shortlist_candidates'
++                or evidence['height_search_exhaustiveness_claimed'] is not False
++                or not _integer(evidence['phase_id'], 1)
++                or any(not _integer(evidence[key], 1) for key in
++                       ('original_phase_deadline_ns', 'started_ns', 'yielded_ns', 'budget_deadline_ns'))
++                or not proof['snapshot_stamp_ns'] <= evidence['started_ns']
++                    < evidence['yielded_ns'] < evidence['original_phase_deadline_ns']
++                or not evidence['started_ns'] < evidence['budget_deadline_ns']
++                    <= min(evidence['original_phase_deadline_ns'] - 2_000_000_000,
++                           evidence['started_ns'] + 30_000_000_000)
++                or evidence['budget_deadline_ns'] != min(
++                    evidence['original_phase_deadline_ns'] - 2_000_000_000,
++                    evidence['started_ns'] + 30_000_000_000)
++                or type(evidence['maximum_duration_sec']) not in (int, float)
++                or evidence['maximum_duration_sec'] != 30.
++                or 'maximum_original_families' in evidence
++                or type(evidence['minimum_completed_families']) is not int
++                or evidence['minimum_completed_families'] != 1
++                or evidence['incumbent_found'] is not False
++                or evidence['exhausted_by'] != 'budget_checkpoint'):
++            return False
++        if ('transition_ns' in evidence and (
++                not _integer(evidence['transition_ns'], 1)
++                or not evidence['yielded_ns'] <= evidence['transition_ns']
++                    < evidence['original_phase_deadline_ns'])):
++            return False
++        families = evidence['original_families']
++        if not isinstance(families, (list, tuple)) or len(families) < 1:
++            return False
++        if any(not _integer(family['track_id']) or not _integer(family['variant_index'])
++               or not _hex(family['family_sha256'], 64) for family in families):
++            return False
++        if (len({family['family_sha256'] for family in families}) != len(families)
++                or len({(family['track_id'], family['variant_index']) for family in families}) != len(families)
++                or proof['checked_count'] < len(families)
++                or evidence['yielded_ns'] < evidence['budget_deadline_ns']):
++            return False
++        attempted = evidence['attempted_families']
++        if (any(not _integer(evidence[key]) for key in
++                ('completed_family_count', 'attempted_family_count', 'unchecked_count'))
++                or evidence['completed_family_count'] != len(families)
++                or not isinstance(attempted, (list, tuple))
++                or evidence['attempted_family_count'] != len(attempted)
++                or not len(families) <= len(attempted) <= proof['checked_count']
++                or evidence['unchecked_count'] != proof['shortlist_count'] - proof['checked_count']):
++            return False
++        if any(not _integer(f['track_id']) or not _integer(f['variant_index'])
++               or not _hex(f['family_sha256'], 64) for f in attempted):
++            return False
++        if (len({f['family_sha256'] for f in attempted}) != len(attempted)
++                or len({(f['track_id'], f['variant_index']) for f in attempted}) != len(attempted)
++                or any(f['family_sha256'] not in {a['family_sha256'] for a in attempted}
++                       for f in families)):
++            return False
++        receipts = evidence['collision_receipts']
++        if not isinstance(receipts, (list, tuple)) or not receipts:
++            return False
++        for receipt in receipts:
++            if (any(type(receipt[key]) is not int or receipt[key] != proof[key] for key in
++                    ('request_id', 'generation', 'target_epoch', 'snapshot_stamp_ns'))
++                    or not _hex(receipt['plan_id'], 24)
++                    or receipt['scope'] != 'read_only_candidate_constant_bias_prediction'
++                    or receipt['success'] is not False
++                    or receipt['execution_authorized'] is not False
++                    or receipt['failed_stage'] != 'grasp'
++                    or receipt['failure_code'] != 'CONTACT_SEQUENCE_PRECHECK_FAILED'
++                    or not isinstance(receipt['reason'], str)
++                    or not receipt['reason'].startswith(_COLLISION_PREFIX)
++                    or len(receipt['reason']) <= len(_COLLISION_PREFIX)
++                    or not _hex(receipt['evidence_sha256'], 64)
++                    or any(not _integer(receipt[key], 1)
++                           or not proof['snapshot_stamp_ns'] <= receipt[key] <= evidence['yielded_ns']
++                           for key in ('sdk_stamp_ns', 'accepted_stamp_ns'))):
++                return False
++        return True
++    except (AttributeError, KeyError, TypeError, ValueError, OverflowError):
++        return False
+--- a/src/alicia_grasp_modes/src/alicia_grasp_modes/observe_return_remote.py
++++ b/src/alicia_grasp_modes/src/alicia_grasp_modes/observe_return_remote.py
+@@ -181,11 +181,11 @@
+                     family_sha256=evidence_digest(sequence))
+ 
+     def _contact_yield_begin(self, prepared, candidates):
+-        if not candidates or not self._contact_yield_measured_opportunity(prepared):
++        if not candidates or len(candidates) < 2 or not self._contact_yield_measured_opportunity(prepared):
+             return None
+         try:
+             families = [self._contact_yield_family(c) for c in candidates]
+-            if len({f['family_sha256'] for f in families}) < 2:
++            if not families:
+                 return None
+             key = self._contact_yield_request_key(prepared)
+             previous = getattr(self, '_contact_yield_search', None)
+@@ -271,18 +271,18 @@
+             if state['incumbent_found']:
+                 return True
+             now = int(self._ros_source_clock_ns())
+-            # Only independently bound completed precheck failures consume
+-            # the two-family proof budget. A local height/IK rejection or a
+-            # missing/late receipt remains an attempt, never collision proof.
+-            # The unchanged time budget and finite shortlist still bound work.
+-            count_limit = len(state['original_families']) >= 2
++            # Two completed families are a progress milestone, never an early
++            # stop. Keep trying the same-station height alternatives and tail
++            # until the fixed child scheduling checkpoint. A wall-only expiry
++            # cannot fabricate the original ROS-time proof below.
+             timed = now >= state['budget_deadline_ns'] or time.monotonic() >= state['wall_deadline']
+-            if (len(state['original_families']) == 2 and state['collision_receipts']
++            if (timed and now >= state['budget_deadline_ns']
++                    and len(state['original_families']) >= 1 and state['collision_receipts']
+                     and self._contact_yield_measured_opportunity(prepared)):
+-                state.update(stopped=True, exhausted_by='original_family_limit', yielded_ns=now)
+-                return False
+-            # An elapsed sub-budget alone is not a measured-view certificate.
+-            return not (timed or count_limit)
++                state.update(stopped=True, exhausted_by='budget_checkpoint', yielded_ns=now)
++            # No valid certificate means the existing original-phase fallback,
++            # not a fake claim that the remaining candidates were rejected.
++            return not timed
+         return checked, continuing
+ 
+     def _direct_near_field_candidate_deadline_sec(self, prepared, runtime):
+@@ -296,20 +296,8 @@
+ 
+     def _contact_height_window_retry(self, plan, prepared, runtime, result, deadline_sec,
+                                      preferred_recipe=None, skip_proposal_indices=()):
+-        state = getattr(self, '_contact_yield_search', None)
+-        if (state is not None and state['key'] == self._contact_yield_request_key(prepared)
+-                and not state['incumbent_found'] and not state['fallback']
+-                and self._contact_yield_measured_opportunity(prepared)):
+-            # Keep the alternatives explicitly unsearched. Another original
+-            # orientation gets its first check before this family's two retries.
+-            runtime['contact_height_window_search'] = dict(
+-                policy='deferred_for_distinct_original_contact_families',
+-                original_plan_id=str(plan.plan_id), proposals=[], deferred=True,
+-                unchecked_is_not_rejected=True, deadline_sec=deadline_sec,
+-                deadline_extended=False, motion_authorized=False)
+-            if str(plan.plan_id) not in state['deferred_height_families']:
+-                state['deferred_height_families'].append(str(plan.plan_id))
+-            return None
++        # Height alternatives keep their ordinary strict revalidation and the
++        # caller's unchanged deadline. A two-family heuristic cannot defer them.
+         if preferred_recipe is None and not skip_proposal_indices:
+             return super()._contact_height_window_retry(plan, prepared, runtime, result, deadline_sec)
+         return super()._contact_height_window_retry(
+@@ -338,7 +326,7 @@
+                 return replace(selection, termination_reason=CONTACT_VIEW_YIELD)
+         # A child scheduling budget is never the task's absolute deadline.
+         # If it did not yield a valid certificate, retain every original family
+-        # and its deferred height alternatives under the remaining ORIGINAL
++        # and its ordinary height alternatives under the remaining ORIGINAL
+         # phase. This is a single fallback, not a renewed 30-second budget.
+         if (not state['incumbent_found'] and not state['fallback']
+                 and candidates and self._direct_near_field_deadline_gate(prepared)()
+@@ -379,15 +367,21 @@
+                     or not self._contact_yield_measured_opportunity(prepared)):
+                 return None
+             proof = {k: report[k] for k in ('request_id','generation','target_epoch','snapshot_stamp_ns')}
+-            proof.update(contact_search_code=CONTACT_VIEW_YIELD, selected=False, terminated_early=True,
++            proof.update(proof_version=2, contact_search_code=CONTACT_VIEW_YIELD, selected=False, terminated_early=True,
+                 checked_count=search['checked_count'], shortlist_count=search['shortlist_count'],
+                 reachable_count=search['reachable_count'], contact_or_motion_authorized=False,
+                 locally_valid=deepcopy(report['pipeline_funnel']['stage_counts']['locally_valid']))
+             proof['yield_evidence'] = {k: deepcopy(state[k]) for k in ('started_ns',
+                 'original_phase_deadline_ns','budget_deadline_ns','yielded_ns','exhausted_by',
+-                'original_families','collision_receipts','incumbent_found')}
+-            proof['yield_evidence'].update(policy='bounded_contact_search_for_measured_view',
+-                phase_id=prepared.near_field_phase_id, maximum_duration_sec=30.,maximum_original_families=2)
++                'original_families','attempted_families','collision_receipts','incumbent_found')}
++            proof['yield_evidence'].update(policy='contact_search_budget_checkpoint_v2',
++                phase_id=prepared.near_field_phase_id, maximum_duration_sec=30.,
++                minimum_completed_families=1,
++                family_evidence_scope='at_least_one_bound_failed_precheck_not_exhaustive',
++                unchecked_count_scope='original_shortlist_candidates', height_search_exhaustiveness_claimed=False,
++                completed_family_count=len(state['original_families']),
++                attempted_family_count=len(state['attempted_families']),
++                unchecked_count=search['shortlist_count']-search['checked_count'])
+             return proof if contact_search_yield_proof_valid(proof) else None
+         except (AttributeError, KeyError, TypeError, ValueError, OverflowError):
+             return None
+--- a/src/alicia_grasp_modes/src/alicia_grasp_modes/observe_return_task.py
++++ b/src/alicia_grasp_modes/src/alicia_grasp_modes/observe_return_task.py
+@@ -60,6 +60,7 @@
+         self._contact_station_retired_measurement = None
+         with self._observe_return_condition:
+             self._observe_return_session = None
++            self._observe_return_session_clock = None
+             self._observe_return_entry_phase = None
+             self._observe_return_origin_proof = None
+             self._observe_return_origin_plan = None
+@@ -719,15 +720,97 @@
+ 
+     def _observe_return_publish(self, message):
+         self._observe_return_live()
++        # This ACK completes an inference/session handoff, not a robot action.
++        # A slow drain may wait within its existing contract; it must not
++        # manufacture a new lease or bypass the later source/action checks.
++        request = deepcopy(message)
++        selection = deepcopy(self._mode_bound_selection)
++        owner = self._observe_return_session
++        previous = deepcopy(owner)
++        started = time.monotonic()
++        last_now = rospy.Time.now().to_nsec()
++        normalized = parse_session(request, selection, last_now,
++            previous if previous != request else None)
++        cutoff = normalized['deadline_ns']
++        # One wall-clock cap per session, anchored on its first publication.
++        # Later view/return handoffs do not renew it if ROS time stalls.
++        session_clock = getattr(self, '_observe_return_session_clock', None)
++        clock_binding = (normalized['session_id'], normalized['deadline_ns'])
++        if session_clock is None:
++            session_clock = (*clock_binding, started + (cutoff-last_now)/1e9)
++            self._observe_return_session_clock = session_clock
++        elif session_clock[:2] != clock_binding:
++            raise ValueError('OBSERVE_RETURN_ACK_SESSION_CLOCK_CHANGED')
++        if normalized['phase'] == 'returned':
++            cutoff = min(cutoff, normalized['contact_deadline_ns'])
++        epoch = getattr(self, '_following_epoch_ns', None)
++        # Initial observing has no reached contact station. Subsequent view
++        # and return transitions retain a current station when one exists;
++        # a retired historical handoff is not a new phase requirement.
++        station_transition = (normalized['phase'] != 'observing'
++            or normalized.get('view_index', 1) > 1)
++        phase = (deepcopy(getattr(self, '_published_near_field_phase', None))
++            if station_transition and getattr(self, '_near_field_active', False) else None)
++        if station_transition and getattr(self, '_near_field_active', False) and phase is None:
++            raise ValueError('OBSERVE_RETURN_ACK_CONTACT_PHASE_CHANGED')
++        qualified = (getattr(self, '_qualified_station_phase', None)
++            if phase is not None else None)
++        handoff = getattr(self, '_station_task_handoff', None)
++        if not (station_transition and normalized['phase'] == 'observing'
++                and isinstance(handoff, dict) and handoff.get('cutoff_ns') is None
++                and handoff.get('next_session') == request):
++            handoff = None
++        deadline = min(session_clock[2], started + max(0., (cutoff-last_now)/1e9))
++        if phase is not None:
++            cutoff = min(cutoff, positive_ns(phase.deadline.to_nsec()))
++            deadline = min(deadline, started + max(0., (cutoff-last_now)/1e9))
++            if isinstance(qualified, dict) and qualified.get('phase') == phase:
++                deadline = min(deadline, qualified['monotonic_deadline'])
++        if handoff is not None:
++            cutoff = min(cutoff, handoff['phase_deadline_ns'])
++            deadline = min(deadline, handoff['phase_mono'],
++                started + max(0., (cutoff-last_now)/1e9))
++
++        def wait_live():
++            nonlocal last_now
++            self._observe_return_live()
++            now = rospy.Time.now().to_nsec()
++            wall = time.monotonic()
++            if now < last_now or wall < started:
++                raise ValueError('OBSERVE_RETURN_ACK_CLOCK_REWOUND')
++            last_now = now
++            if (self._mode_bound_selection != selection
++                    or self._observe_return_session is not owner
++                    or self._observe_return_session != previous or message != request
++                    or getattr(self, '_following_epoch_ns', None) != epoch
++                    or getattr(self, '_execution_authority_revoked', False)):
++                raise ValueError('OBSERVE_RETURN_ACK_OWNER_CHANGED_OR_REVOKED')
++            if phase is not None and (not getattr(self, '_near_field_active', False)
++                    or self._published_near_field_phase != phase or not phase.active):
++                raise ValueError('OBSERVE_RETURN_ACK_CONTACT_PHASE_CHANGED')
++            if now >= cutoff or wall >= deadline:
++                raise ValueError('OBSERVE_RETURN_REMOTE_ACK_TIMEOUT: original contract expired')
++            if handoff is not None:
++                if self._station_task_handoff is not handoff:
++                    raise ValueError('OBSERVE_RETURN_ACK_STATION_HANDOFF_CHANGED')
++                self._station_handoff_live(handoff)
++            return wall
++
++        wait_live()
+         key = (message['session_id'], message['phase'], positive_ns(message['stamp_ns']))
+-        self._observe_return_pub.publish(String(data=json.dumps(message, allow_nan=False)))
+-        deadline = time.monotonic() + 5.
+-        while time.monotonic() < deadline:
+-            self._observe_return_live()
++        self._observe_return_pub.publish(String(data=json.dumps(request, allow_nan=False)))
++        warned = False
++        while True:
++            wall = wait_live()
+             with self._observe_return_condition:
+-                ack = self._observe_return_acks.get(key)
++                ack = deepcopy(self._observe_return_acks.get(key))
+                 if ack is None:
+-                    self._observe_return_condition.wait(.05)
++                    if not warned and wall-started >= 5.:
++                        rospy.logwarn('OBSERVE_RETURN_REMOTE_ACK_WAITING: session=%s phase=%s '
++                            'stamp_ns=%s; waiting for original handoff, no action submitted; deadline_ns=%d',
++                            key[0], key[1], key[2], cutoff)
++                        warned = True
++                    self._observe_return_condition.wait(min(.05, max(0., deadline-wall)))
+                     continue
+             if ack['accepted'] is not True:
+                 raise ValueError('OBSERVE_RETURN_REMOTE_REJECTED: ' + str(ack.get('reason', '')))
+@@ -753,9 +836,8 @@
+                     same = False
+             if not same:
+                 raise ValueError('OBSERVE_RETURN_REMOTE_ACK_BINDING_INVALID')
+-            self._observe_return_live()
++            wait_live()
+             return ack
+-        raise ValueError('OBSERVE_RETURN_REMOTE_ACK_TIMEOUT')
+ 
+     def _observe_return_gateway(self, name, plan, *, bound_plan=None, gcfg=None):
+         self._observe_return_live()
+--- a/src/alicia_grasp_modes/tests/test_contact_budget_checkpoint_v2.py
++++ b/src/alicia_grasp_modes/tests/test_contact_budget_checkpoint_v2.py
+@@ -0,0 +1,227 @@
++"""Success-first scheduling, retained v1 wire history, and exact v2 evidence."""
++from copy import deepcopy
++from types import SimpleNamespace as NS
++import pytest
++
++from test_contact_search_yield import fixture_proof
++from test_contact_search_yield_remote import ready, search, base
++from test_remote_modes import configured
++from alicia_grasp_modes.contact_search_yield import CODE, contact_search_yield_proof_valid
++
++
++def v2_proof():
++    p=fixture_proof();p['proof_version']=2
++    p.update(checked_count=4,shortlist_count=5,locally_valid=dict(entered=5,passed=5,rejected=0))
++    e=p['yield_evidence'];e.pop('maximum_original_families')
++    e['original_families'].append(dict(track_id=3,variant_index=0,family_sha256='f'*64))
++    e.update(policy='contact_search_budget_checkpoint_v2',minimum_completed_families=1,
++             exhausted_by='budget_checkpoint',yielded_ns=e['budget_deadline_ns'],
++             transition_ns=e['budget_deadline_ns']+1,completed_family_count=3,
++             attempted_family_count=4,unchecked_count=1,
++             family_evidence_scope='at_least_one_bound_failed_precheck_not_exhaustive',
++             unchecked_count_scope='original_shortlist_candidates',height_search_exhaustiveness_claimed=False)
++    e['attempted_families']=deepcopy(e['original_families'])+[dict(track_id=4,variant_index=0,family_sha256='1'*64)]
++    return p
++
++
++def test_v2_preserves_more_than_two_completed_families_and_incomplete_counts():
++    p=v2_proof()
++    assert contact_search_yield_proof_valid(p)
++    assert len(p['yield_evidence']['original_families'])==3
++    assert p['yield_evidence']['unchecked_count']==1
++    assert p['contact_or_motion_authorized'] is False
++
++
++@pytest.mark.parametrize('version',[None,True,False,0,3,'2',2.,-1])
++def test_unknown_or_ambiguous_version_cannot_reinterpret_legacy_proof(version):
++    p=fixture_proof();p['proof_version']=version
++    assert not contact_search_yield_proof_valid(p)
++
++
++def test_legacy_absent_or_explicit_version_one_keeps_original_wire_rules():
++    p=fixture_proof();assert contact_search_yield_proof_valid(p)
++    p['proof_version']=1;assert contact_search_yield_proof_valid(p)
++    p['yield_evidence']['original_families'].append(dict(track_id=3,variant_index=0,family_sha256='f'*64))
++    assert not contact_search_yield_proof_valid(p)
++
++
++@pytest.mark.parametrize('fault',[
++ 'early','forged_early_budget','wrong_exhaustion','legacy_limit','wrong_completed_count','wrong_attempted_count',
++ 'wrong_unchecked','bool_count','unattempted_completed','duplicate_attempt','zero_completed',
++ 'wrong_scope','claims_height_exhaustive','selected','no_collision','foreign_receipt',
++ 'missing_feedback','expired','duration_extended','no_reserve','v1_disguised_as_v2'])
++def test_v2_rejects_unproven_checkpoint_or_ownership_or_counts(fault):
++    p=v2_proof();e=p['yield_evidence'];r=e['collision_receipts'][0]
++    if fault=='early':e['yielded_ns']=e['budget_deadline_ns']-1
++    elif fault=='forged_early_budget':e['budget_deadline_ns']-=1;e['yielded_ns']=e['budget_deadline_ns']
++    elif fault=='wrong_exhaustion':e['exhausted_by']='original_family_limit'
++    elif fault=='legacy_limit':e['maximum_original_families']=2
++    elif fault=='wrong_completed_count':e['completed_family_count']-=1
++    elif fault=='wrong_attempted_count':e['attempted_family_count']-=1
++    elif fault=='wrong_unchecked':e['unchecked_count']+=1
++    elif fault=='bool_count':e['completed_family_count']=True
++    elif fault=='unattempted_completed':e['attempted_families'][2]['family_sha256']='2'*64
++    elif fault=='duplicate_attempt':e['attempted_families'][3]=deepcopy(e['attempted_families'][0])
++    elif fault=='zero_completed':e['original_families']=[];e['completed_family_count']=0
++    elif fault=='wrong_scope':e['unchecked_count_scope']='all_height_alternatives'
++    elif fault=='claims_height_exhaustive':e['height_search_exhaustiveness_claimed']=True
++    elif fault=='selected':p['selected']=True
++    elif fault=='no_collision':e['collision_receipts']=[]
++    elif fault=='foreign_receipt':r['request_id']+=1
++    elif fault=='missing_feedback':r.pop('accepted_stamp_ns')
++    elif fault=='expired':e['yielded_ns']=e['original_phase_deadline_ns']
++    elif fault=='duration_extended':e['maximum_duration_sec']=31.
++    elif fault=='no_reserve':e['original_phase_deadline_ns']=e['budget_deadline_ns']+1
++    elif fault=='v1_disguised_as_v2':p=fixture_proof();p['proof_version']=2
++    assert not contact_search_yield_proof_valid(p)
++
++
++def test_fast_two_families_are_only_milestone_and_all_height_calls_remain(configured,monkeypatch):
++    node,p,clock,candidates=ready(configured,monkeypatch,candidate_count=5)
++    selection,calls,retries=search(node,p,clock,candidates,monkeypatch)
++    assert calls==[1,2,3,4,5] and len(retries)==5
++    assert not selection.terminated_early and selection.termination_reason!=CODE
++    assert not node._contact_yield_search['fallback']
++    assert node._contact_yield_search['deferred_height_families']==[]
++
++
++def test_checkpoint_keeps_all_three_families_and_real_two_unchecked_then_prepares_view(configured,monkeypatch):
++    node,p,clock,candidates=ready(configured,monkeypatch,candidate_count=5)
++    selection,calls,retries=search(node,p,clock,candidates,monkeypatch,seconds=[10.,10.,10.])
++    assert calls==[1,2,3] and len(retries)==3
++    assert selection.termination_reason==CODE
++    proof=node._observe_return_completed_contact_failure(p,CODE)
++    assert contact_search_yield_proof_valid(proof)
++    e=proof['yield_evidence']
++    assert e['completed_family_count']==e['attempted_family_count']==3
++    assert e['unchecked_count']==2 and len(e['original_families'])==3
++    assert e['yielded_ns']==e['budget_deadline_ns']
++    assert node._observe_return_prepare_supplement(p,CODE)
++    assert node._observe_return_pending_supplement['failed_search']['proof_version']==2
++    assert node._observe_return_pending_supplement['contact_or_motion_authorized'] is False
++
++
++def test_normal_height_retry_forwards_recipe_and_skip_indices_without_success_stub(configured,monkeypatch):
++    node,p,clock,candidates=ready(configured,monkeypatch)
++    node._contact_yield_begin(p,candidates)
++    calls=[];sentinel=object()
++    def original(self,*args,**kwargs):
++        calls.append((args,kwargs));return sentinel
++    monkeypatch.setattr(base.RemoteGrasp6DNode,'_contact_height_window_retry',original)
++    plan=NS(plan_id='a'*24);runtime=node._stable_variant_runtime[(1,0)]
++    result=node._contact_height_window_retry(plan,p,runtime,None,31.,preferred_recipe={'i':2},skip_proposal_indices=(0,))
++    assert result is sentinel and len(calls)==1
++    assert calls[0][1]==dict(preferred_recipe={'i':2},skip_proposal_indices=(0,))
++    assert 'contact_height_window_search' not in runtime
++
++
++def test_height_trial_clearing_receipt_cannot_be_counted_as_completed(configured,monkeypatch):
++    node,p,clock,candidates=ready(configured,monkeypatch)
++    def clear_actual_runtime(runtime):
++        runtime.pop('validated_contact_precheck_failure',None)
++        runtime.pop('validated_contact_precheck_plan_id',None)
++    selection,calls,retries=search(node,p,clock,candidates,monkeypatch,
++        seconds=[15.,15.],height_hook=clear_actual_runtime)
++    state=node._contact_yield_search
++    assert state['fallback'] and state['first_pass_checked']==2
++    assert not state['original_families'] and not state['collision_receipts']
++    assert selection.termination_reason!=CODE and len(retries)==len(calls)
++
++
++def test_multiple_variants_of_one_family_can_yield_at_checkpoint(configured,monkeypatch):
++    node,p,clock,candidates=ready(configured,monkeypatch,candidate_count=4)
++    original=deepcopy(node._stable_variant_runtime[(1,0)]['sequence'])
++    for runtime in node._stable_variant_runtime.values():
++        runtime['sequence']=deepcopy(original)
++    selection,calls,retries=search(node,p,clock,candidates,monkeypatch,seconds=[30.])
++    assert calls==[1] and len(retries)==1 and selection.termination_reason==CODE
++    proof=node._observe_return_completed_contact_failure(p,CODE)
++    assert contact_search_yield_proof_valid(proof)
++    assert len(proof['yield_evidence']['original_families'])==1
++    assert proof['yield_evidence']['unchecked_count']==3
++
++
++def test_one_family_before_checkpoint_keeps_searching_and_complete_shortlist_is_not_yield(configured,monkeypatch):
++    node,p,clock,candidates=ready(configured,monkeypatch,candidate_count=2)
++    selection,calls,retries=search(node,p,clock,candidates,monkeypatch,seconds=[15.,15.])
++    assert calls==[1,2] and len(retries)==2
++    assert not selection.terminated_early and selection.termination_reason!=CODE
++    assert node._observe_return_completed_contact_failure(p,CODE) is None
++
++
++def test_zero_bound_failure_receipts_at_checkpoint_preserve_original_phase_fallback(configured,monkeypatch):
++    node,p,clock,candidates=ready(configured,monkeypatch)
++    selection,calls,retries=search(node,p,clock,candidates,monkeypatch,results=['timeout']*6,seconds=[30.])
++    assert node._contact_yield_search['fallback']
++    assert not node._contact_yield_search['original_families']
++    assert not node._contact_yield_search['collision_receipts']
++    assert selection.termination_reason!=CODE
++    assert p.near_field_phase_deadline_sec>clock[0]*1e-9
++
++
++from test_observe_return_task import context as task_context
++
++
++@pytest.mark.parametrize('family_count',[1,3])
++def test_real_preview_builder_runner_and_task_consume_version_two(
++        configured,task_context,monkeypatch,tmp_path,family_count):
++    """Consumer transaction uses a phase-reserve-limited synthetic checkpoint.
++
++    The real producer's full 30-second schedule is tested above. This separate
++    builder fixture's next RGBD sample is 100ms later, so keep its old phase
++    reserve boundary before that new source; never move a checkpoint after its
++    supplemental preview. Geometry and strict transport are existing unit inputs.
++    """
++    import test_contact_search_yield as transaction
++    from alicia_grasp_modes.runner_contract import supplemental_observation_audit_error
++    old_typed=transaction.typed_proof
++    def typed(proof):
++        p=old_typed(proof);p['proof_version']=2
++        p.update(checked_count=family_count,shortlist_count=family_count+1,
++                 locally_valid=dict(entered=family_count+1,passed=family_count+1,rejected=0))
++        e=p['yield_evidence'];e.pop('maximum_original_families')
++        e['original_families']=[dict(track_id=i+1,variant_index=0,family_sha256=('%064x'%(i+1))) for i in range(family_count)]
++        checkpoint=p['snapshot_stamp_ns']+10_000_000
++        e.update(policy='contact_search_budget_checkpoint_v2',minimum_completed_families=1,
++                 family_evidence_scope='at_least_one_bound_failed_precheck_not_exhaustive',
++                 unchecked_count_scope='original_shortlist_candidates',height_search_exhaustiveness_claimed=False,
++                 completed_family_count=family_count,attempted_family_count=family_count,
++                 attempted_families=deepcopy(e['original_families']),unchecked_count=1,
++                 exhausted_by='budget_checkpoint',budget_deadline_ns=checkpoint,
++                 original_phase_deadline_ns=checkpoint+2_000_000_000,
++                 yielded_ns=checkpoint,transition_ns=checkpoint+1)
++        assert contact_search_yield_proof_valid(p)
++        return p
++    monkeypatch.setattr(transaction,'typed_proof',typed)
++    node,prepared,report,proof=transaction.build_typed(configured,monkeypatch,tmp_path)
++    assert proof['yield_evidence']['transition_ns']<report['observe_return']['view_source_stamp_ns']
++    assert supplemental_observation_audit_error(report,session=node._observe_return_session,
++        pending_request=node._observe_return_pending_supplement,now_ns=int(node._ros_source_clock_ns()))==''
++    consumer=task_context.node
++    consumer._mode_bound_selection=deepcopy(node._mode_selection)
++    consumer._observe_return_session=deepcopy(node._observe_return_session)
++    consumer._observe_return_audit_cb(node.gate_audit_pub.messages[-1])
++    plan=node.latest_preview_rich_plan
++    loaded=consumer._observe_return_reports[plan.plan_id]
++    assert loaded==report
++    assert consumer._observe_return_supplement_report(plan,loaded)['failed_search']==proof
++    assert not task_context.gateways
++    assert not any(plan.valid for plan in node.rich_plan_pub.messages)
++
++
++def test_same_geometry_later_variant_receipt_belongs_to_attempted_family(configured,monkeypatch):
++    node,p,clock,candidates=ready(configured,monkeypatch,candidate_count=4)
++    original=deepcopy(node._stable_variant_runtime[(1,0)]['sequence'])
++    for runtime in node._stable_variant_runtime.values():
++        runtime['sequence']=deepcopy(original)
++    selection,calls,retries=search(node,p,clock,candidates,monkeypatch,
++        results=['margin','collision'],seconds=[15.,15.])
++    assert calls==[1,2] and len(retries)==2 and selection.termination_reason==CODE
++    proof=node._observe_return_completed_contact_failure(p,CODE)
++    assert contact_search_yield_proof_valid(proof)
++    e=proof['yield_evidence']
++    assert e['attempted_family_count']==e['completed_family_count']==1
++    assert e['attempted_families'][0]['track_id']==1
++    assert e['original_families'][0]['track_id']==2
++    assert e['attempted_families'][0]['family_sha256']==e['original_families'][0]['family_sha256']
++    assert proof['checked_count']==e['unchecked_count']==2
+--- a/src/alicia_grasp_modes/tests/test_contact_search_yield_accept.py
++++ b/src/alicia_grasp_modes/tests/test_contact_search_yield_accept.py
+@@ -21,9 +21,10 @@
+     prepared.ticket.snapshot_stamp_sec = prepared.snapshot.stamp_ns * 1e-9
+     base_report = deepcopy(node._active_gate_audit_report)
+     selection, calls, retries = search(node, prepared, clock, candidates, monkeypatch,
+-        results=['margin', 'collision', 'collision'] if early_rejection else None)
++        results=['margin', 'collision', 'collision'] if early_rejection else None,
++        seconds=[1.,14.,15.] if early_rejection else [15.,15.])
+     expected_calls = [1, 2, 3] if early_rejection else [1, 2]
+-    assert calls == expected_calls and retries == []
++    assert calls == expected_calls and len(retries) == len(calls)
+     assert selection.termination_reason == CODE
+     # The prior report lacks a typed proof. Only the actual builder/writer's
+     # commit below may establish the report consumed by the terminal override.
+--- a/src/alicia_grasp_modes/tests/test_contact_search_yield_reached_gain.py
++++ b/src/alicia_grasp_modes/tests/test_contact_search_yield_reached_gain.py
+@@ -88,8 +88,8 @@
+     node,p,clock,before,candidates=reached_gain_context(configured,monkeypatch)
+     actual_gain=deepcopy(node._observe_return_step_gain)
+     original_deadline=node._observe_return_session['deadline_ns']
+-    selection,calls,retries=search(node,p,clock,candidates,monkeypatch)
+-    assert calls==[1,2] and retries==[], (selection,calls,retries,node._contact_yield_search, node._direct_near_field_deadline_sec(p), clock[0], node._near_field_phase_id, p.near_field_phase_id)
++    selection,calls,retries=search(node,p,clock,candidates,monkeypatch,seconds=[15.,15.])
++    assert calls==[1,2] and len(retries)==2, (selection,calls,retries,node._contact_yield_search, node._direct_near_field_deadline_sec(p), clock[0], node._near_field_phase_id, p.near_field_phase_id)
+     assert selection.termination_reason==CODE and selection.terminated_early
+     assert node._observe_return_prepare_supplement(p,CODE)
+     pending=node._observe_return_pending_supplement
+--- a/src/alicia_grasp_modes/tests/test_contact_search_yield_remote.py
++++ b/src/alicia_grasp_modes/tests/test_contact_search_yield_remote.py
+@@ -59,13 +59,15 @@
+                            accepted_stamp_ns=clock[0]-90_000_000))
+ 
+ 
+-def search(node,p,clock,candidates,monkeypatch, *, results=None, seconds=None, gap_after=None):
++def search(node,p,clock,candidates,monkeypatch, *, results=None, seconds=None, gap_after=None, height_hook=None):
+     calls=[];retry_calls=[]
+     failure=MoveItResult(False,0.,0.,reason='contact rejected',failure_code='MOVEIT_CHECK_ERROR')
+     success=MoveItResult(True,.1,.1,reason="strict test success",collision_free=True,within_joint_limits=True,
+                         ik_valid=True,planning_success=True)
+     def height(self,plan,*args):
+         retry_calls.append(plan.plan_id)
++        if height_hook is not None:
++            height_hook(args[1])
+         return None
+     monkeypatch.setattr(base.RemoteGrasp6DNode,'_contact_height_window_retry',height)
+     def strict(c):
+@@ -103,14 +105,16 @@
+     return selection,calls,retry_calls
+ 
+ 
+-def test_two_complete_original_families_yield_to_real_measured_supplement(configured,monkeypatch):
++def test_two_completed_families_at_checkpoint_yield_to_real_measured_supplement(configured,monkeypatch):
+     node,p,clock,candidates=ready(configured,monkeypatch)
+     original_deadline=p.near_field_phase_deadline_sec
+-    selection,calls,retries=search(node,p,clock,candidates,monkeypatch)
+-    assert calls==[1,2] and retries==[]
++    selection,calls,retries=search(node,p,clock,candidates,monkeypatch,seconds=[15.,15.])
++    assert calls==[1,2] and len(retries)==2
+     assert selection.termination_reason==CODE and selection.terminated_early
+     proof=node._observe_return_completed_contact_failure(p,CODE)
+     assert contact_search_yield_proof_valid(proof)
++    assert proof['proof_version']==2
++    assert proof['yield_evidence']['exhausted_by']=='budget_checkpoint'
+     assert proof['checked_count']==2 and proof['shortlist_count']==4
+     assert len(proof['yield_evidence']['original_families'])==2
+     assert node._observe_return_prepare_supplement(p,CODE)
+@@ -126,26 +130,33 @@
+ @pytest.mark.parametrize('kinds',[
+     ['collision','timeout'],['collision','wrong_plan'],['timeout','timeout'],
+     ['ik','collision'],['transport','collision']])
+-def test_incomplete_second_family_or_unbound_receipt_uses_original_remaining_phase(configured,monkeypatch,kinds):
++def test_incomplete_second_family_or_unbound_receipt_exhausts_only_finite_shortlist(configured,monkeypatch,kinds):
+     node,p,clock,candidates=ready(configured,monkeypatch)
+     # No later candidate supplies the missing second completed receipt.
+     # Early local failure alone no longer exhausts the completed-family budget.
+     selection,calls,retries=search(node,p,clock,candidates,monkeypatch,results=kinds+['timeout']*6)
+-    assert node._contact_yield_search['fallback']
+-    assert calls[:4]==[1,2,3,4]  # Distinct unchecked families precede deferred retries.
++    assert not node._contact_yield_search['fallback']
++    assert calls==[1,2,3,4]  # No two-family stop or redundant completed-shortlist fallback.
+     assert retries and set(calls)=={1,2,3,4}
+     assert selection.termination_reason!=CODE
+     assert not node._observe_return_prepare_supplement(p,CODE)
+-    assert node._direct_near_field_candidate_deadline_sec(p,{})==p.near_field_phase_deadline_sec
+-
+-
+-def test_one_family_consumes_child_time_but_does_not_create_phase_timeout(configured,monkeypatch):
++    assert node._direct_near_field_candidate_deadline_sec(p,{})<=p.near_field_phase_deadline_sec
++
++
++def test_one_bound_failed_family_at_child_checkpoint_can_request_measured_view(configured,monkeypatch):
+     node,p,clock,candidates=ready(configured,monkeypatch)
+     selection,calls,retries=search(node,p,clock,candidates,monkeypatch,seconds=[31.])
+-    assert node._contact_yield_search['fallback']
+-    assert calls[0]==1 and calls[1:4]==[2,3,4]
+-    assert len(selection.checked)==4 and not selection.terminated_early
+-    assert retries and clock[0]*1e-9 < p.near_field_phase_deadline_sec
++    assert not node._contact_yield_search['fallback']
++    assert calls==[1] and len(retries)==1
++    assert selection.termination_reason==CODE and selection.terminated_early
++    proof=node._observe_return_completed_contact_failure(p,CODE)
++    assert contact_search_yield_proof_valid(proof)
++    assert proof['yield_evidence']['completed_family_count']==1
++    assert proof['yield_evidence']['minimum_completed_families']==1
++    assert proof['yield_evidence']['unchecked_count']==3
++    assert node._observe_return_prepare_supplement(p,CODE)
++    assert clock[0]*1e-9 < p.near_field_phase_deadline_sec
++
+ 
+ 
+ def test_actual_phase_expiry_never_yields_or_restarts(configured,monkeypatch):
+@@ -168,7 +179,7 @@
+ def test_loss_of_same_source_gain_restores_height_opportunities(configured,monkeypatch):
+     node,p,clock,candidates=ready(configured,monkeypatch)
+     selection,calls,retries=search(node,p,clock,candidates,monkeypatch,gap_after=1)
+-    assert node._contact_yield_search['fallback'] and retries
++    assert not node._contact_yield_search['fallback'] and len(retries)==4
+     assert selection.termination_reason!=CODE
+ 
+ 
+@@ -201,7 +212,7 @@
+         runtime['validated_contact_precheck_plan_id']=plan_id
+     selection,calls,retries=search(node,p,clock,candidates,monkeypatch,
+                                   results=['timeout']*8)
+-    assert node._contact_yield_search['fallback'] and retries
++    assert not node._contact_yield_search['fallback'] and len(retries)==4
+     assert not node._contact_yield_search['original_families']
+     assert not node._contact_yield_search['collision_receipts']
+     assert selection.termination_reason!=CODE
+@@ -209,7 +220,7 @@
+ 
+ def test_fallback_same_request_reentry_retains_original_budget_and_height_search(configured,monkeypatch):
+     node,p,clock,candidates=ready(configured,monkeypatch)
+-    search(node,p,clock,candidates,monkeypatch,results=['timeout']*8)
++    search(node,p,clock,candidates,monkeypatch,results=['timeout']*8,seconds=[31.])
+     state=node._contact_yield_search
+     started,deadline=state['started_ns'],state['budget_deadline_ns']
+     selection,calls,retries=search(node,p,clock,candidates,monkeypatch)
+--- a/src/alicia_grasp_modes/tests/test_gen17_wire_selection_service_ingress.py
++++ b/src/alicia_grasp_modes/tests/test_gen17_wire_selection_service_ingress.py
+@@ -66,15 +66,15 @@
+         ranking_key=lambda c: (c.track_id, c.variant_index), continue_checking=gate,
+         continuation_stop_reason='NEAR_FIELD_DIRECT_TIMEOUT')
+     state = node._contact_yield_search
+-    assert len(calls) == len(selection.checked) == 2, results
++    assert len(calls) == len(selection.checked) == 4, results
+     assert all(request.deadline.to_sec() <= prepared.near_field_phase_deadline_sec for request in calls)
+-    expected = 2 if fault == 'none' else 0
++    expected = 4 if fault == 'none' else 0
+     assert len(state['original_families']) == len(state['collision_receipts']) == expected, {
+         'results': results,
+         'marker_keys': [sorted(k for k in runtime if k.startswith('validated'))
+                         for runtime in node._stable_variant_runtime.values()],
+     }
+-    assert state['stopped'] is (fault == 'none')
++    assert state['stopped'] is False  # Completed families do not end a fast search.
+     for receipt in state['collision_receipts']:
+         assert receipt['plan_id'] in {request.plan.plan_id for request in calls}
+         assert receipt['snapshot_stamp_ns'] == prepared.snapshot.stamp_ns
+--- a/src/alicia_grasp_modes/tests/test_gen17_wire_selection_yield.py
++++ b/src/alicia_grasp_modes/tests/test_gen17_wire_selection_yield.py
+@@ -63,9 +63,9 @@
+ def test_recorded_gateway_selection_normalizes_both_directions(configured,monkeypatch,local_wire):
+     wire_context(monkeypatch,local_wire=local_wire)
+     node,p,clock,_,candidates=reached_gain_context(configured,monkeypatch)
+-    selection,calls,retries=search_module.search(node,p,clock,candidates,monkeypatch)
++    selection,calls,retries=search_module.search(node,p,clock,candidates,monkeypatch,seconds=[15.,15.])
+     state=node._contact_yield_search
+-    assert calls==[1,2] and retries==[]
++    assert calls==[1,2] and len(retries)==2
+     assert len(state['original_families'])==len(state['collision_receipts'])==2
+     assert not state['fallback']
+     assert selection.termination_reason==CODE
+@@ -76,7 +76,7 @@
+ def test_nonmatching_or_invalid_wire_selection_never_yields(configured,monkeypatch,fault):
+     wire_context(monkeypatch,fault=fault)
+     node,p,clock,_,candidates=reached_gain_context(configured,monkeypatch)
+-    selection,calls,retries=search_module.search(node,p,clock,candidates,monkeypatch)
++    selection,calls,retries=search_module.search(node,p,clock,candidates,monkeypatch,seconds=[15.,15.])
+     state=node._contact_yield_search
+     assert state['fallback'] and retries
+     assert not state['original_families'] and not state['collision_receipts']
+--- a/src/alicia_grasp_modes/tests/test_gen7_contact_yield_completed_budget.py
++++ b/src/alicia_grasp_modes/tests/test_gen7_contact_yield_completed_budget.py
+@@ -48,38 +48,35 @@
+     selection, calls, retries = search(node, p, clock, candidates, monkeypatch,
+         results=['margin', 'collision', 'collision'], seconds=durations)
+     state = node._contact_yield_search
+-    assert calls == [1, 2, 3] and retries == []
+-    assert len(state['attempted_families']) == 3 and len(state['original_families']) == 2
+-    assert [f['track_id'] for f in state['original_families']] == [2, 3]
+-    assert not state['fallback'] and selection.termination_reason == CODE
+-    proof = node._observe_return_completed_contact_failure(p, CODE)
+-    assert contact_search_yield_proof_valid(proof)
+-    assert proof['checked_count'] == 3 < proof['shortlist_count'] == 4
+-    assert proof['yield_evidence']['budget_deadline_ns'] - proof['yield_evidence']['started_ns'] == 30_000_000_000
++    assert calls == [1, 2, 3, 4] and len(retries) == 4
++    assert len(state['attempted_families']) == 4 and len(state['original_families']) == 3
++    assert [f['track_id'] for f in state['original_families']] == [2, 3, 4]
++    assert not state['fallback'] and selection.termination_reason != CODE
++    assert not selection.terminated_early and len(selection.checked) == 4
++    assert node._observe_return_completed_contact_failure(p, CODE) is None
++    assert state['budget_deadline_ns'] - state['started_ns'] == 30_000_000_000
+     assert p.near_field_phase_deadline_sec == phase_deadline
+-    assert node._observe_return_prepare_supplement(p, CODE)
+-    assert node._observe_return_pending_supplement['view_index'] == 2
+-    assert not node._observe_return_pending_supplement['contact_or_motion_authorized']
++
+ 
+ 
+ @pytest.mark.parametrize('early', [['margin'], ['ik', 'transport'], ['margin', 'ik', 'wrong_plan']])
+ def test_multiple_early_rejections_are_not_completed_collision_evidence(configured, monkeypatch, early):
+     node, p, clock, candidates = ready(configured, monkeypatch, candidate_count=len(early)+3)
+-    kinds = early + ['collision', 'collision']
++    kinds = early + ['collision', 'collision', 'timeout']
+     selection, calls, retries = search(node, p, clock, candidates, monkeypatch, results=kinds)
+     state = node._contact_yield_search
+-    assert calls == list(range(1, len(kinds)+1)) and retries == []
++    assert calls == list(range(1, len(kinds)+1)) and len(retries) == len(kinds)
+     assert [f['track_id'] for f in state['original_families']] == [len(early)+1, len(early)+2]
+     assert len(state['collision_receipts']) == 2 and not state['fallback']
+-    assert selection.termination_reason == CODE
+-    assert contact_search_yield_proof_valid(node._observe_return_completed_contact_failure(p, CODE))
++    assert selection.termination_reason != CODE and not selection.terminated_early
++    assert node._observe_return_completed_contact_failure(p, CODE) is None
+ 
+ 
+ def test_duplicate_geometry_family_cannot_supply_two_completed_directions(configured, monkeypatch):
+     node, p, clock, candidates = ready(configured, monkeypatch)
+     node._stable_variant_runtime[(2, 0)]['sequence'] = deepcopy(node._stable_variant_runtime[(1, 0)]['sequence'])
+-    selection, calls, retries = search(node, p, clock, candidates, monkeypatch)
+-    assert calls == [1, 2, 3] and retries == []
++    selection, calls, retries = search(node, p, clock, candidates, monkeypatch, seconds=[10.,10.,10.])
++    assert calls == [1, 2, 3] and len(retries) == 3
+     state = node._contact_yield_search
+     assert len(state['attempted_families']) == len(state['original_families']) == 2
+     assert [f['track_id'] for f in state['original_families']] == [1, 3]
+@@ -91,8 +88,8 @@
+     node, p, clock, candidates = ready(configured, monkeypatch, candidate_count=7)
+     phase = p.near_field_phase_deadline_sec
+     selection, calls, retries = search(node, p, clock, candidates, monkeypatch, results=['margin']*14)
+-    assert calls == list(range(1, 8))*2
+-    assert node._contact_yield_search['fallback'] and len(retries) == 7
++    assert calls == list(range(1, 8))
++    assert not node._contact_yield_search['fallback'] and len(retries) == 7
+     assert not node._contact_yield_search['original_families']
+     assert not node._contact_yield_search['collision_receipts']
+     assert selection.termination_reason != CODE
+@@ -142,7 +139,7 @@
+         results=['margin', 'collision', 'collision'], seconds=[1., 14., 15.])
+     state = node._contact_yield_search
+     assert clock[0] == state['budget_deadline_ns']
+-    assert calls == [1, 2, 3] and retries == []
++    assert calls == [1, 2, 3] and len(retries) == 3
+     assert not state['fallback'] and selection.termination_reason == CODE
+     assert contact_search_yield_proof_valid(node._observe_return_completed_contact_failure(p, CODE))
+ 
+@@ -176,7 +173,7 @@
+     monkeypatch.setattr(search_module, 'receipt', no_grasp_collision)
+     selection, calls, retries = search(node, p, clock, candidates, monkeypatch)
+     state = node._contact_yield_search
+-    assert len(state['original_families']) == 2 and not state['collision_receipts']
+-    assert state['fallback'] and retries
++    assert len(state['original_families']) == 4 and not state['collision_receipts']
++    assert not state['fallback'] and len(retries) == 4
+     assert selection.termination_reason != CODE
+     assert not node._observe_return_prepare_supplement(p, CODE)
+--- a/src/alicia_grasp_modes/tests/test_observe_return_task.py
++++ b/src/alicia_grasp_modes/tests/test_observe_return_task.py
+@@ -226,9 +226,12 @@
+ def test_exact_ack_keys_do_not_match_an_old_or_different_session(context, monkeypatch):
+     c = context
+     c.transport['mutate_ack'] = lambda ack: ack.update(session_id='old-session')
+-    ticks = iter((0., 0., 0., 0., 6.))
+-    monkeypatch.setattr(task.time, 'monotonic', lambda: next(ticks))
+-    monkeypatch.setattr(c.node._observe_return_condition, 'wait', lambda _seconds: None)
++    # Wrong lookup keys remain unacknowledged through the original session
++    # lifetime; five seconds now emits a warning, not a task failure.
++    clock = [0.]
++    monkeypatch.setattr(task.time, 'monotonic', lambda: clock[0])
++    monkeypatch.setattr(c.node._observe_return_condition, 'wait',
++                        lambda _seconds: clock.__setitem__(0, clock[0] + 30.))
+     with pytest.raises(ValueError, match='ACK_TIMEOUT'):
+         begin(c)
+     assert len(c.gateways) == 1
+--- a/src/alicia_grasp_modes/tests/test_runtime_refresh_session_handoff.py
++++ b/src/alicia_grasp_modes/tests/test_runtime_refresh_session_handoff.py
+@@ -0,0 +1,93 @@
++"""A real session callback cancels real runtime staging, without ROS or motion."""
++import json
++import threading
++import types
++
++from test_remote_modes import configured, module, base
++from test_observe_return_remote import setup_observe_return, deficit, prefix_session
++from test_observe_return_session_handoff_concurrency import ObservedLock
++from test_remote_grasp6d_node import make_processing_node
++
++
++def test_parameter_refresh_cannot_undo_real_session_pause(configured, monkeypatch):
++    node, params, clock = setup_observe_return(configured)
++    assert node._observe_return_fallback(types.SimpleNamespace(remote_diagnostics=deficit()))
++    session = prefix_session(node)
++    clock[0] = 15_000_000_000
++    # Complete the ordinary constructor-free fixture with existing runtime
++    # configuration defaults, retaining every actual session/stream lock.
++    defaults = make_processing_node()
++    for name, value in defaults.__dict__.items():
++        if name != '_refresh_runtime_params':
++            node.__dict__.setdefault(name, value)
++    node.rate_hz = 1.5
++    node.target_instance_association_threshold_m = .08
++    node.target_absolute_sanity_distance_m = .15
++    node.moveit_top_n = 5
++    node.candidate_frame_convention = 'opencv_optical'
++    node.tabletop_geometry_enabled = True
++    node.tabletop_geometry_config = base.TabletopGeometryConfig()
++    node.hybrid_merge_config = base.MergeConfig()
++    node.candidate_max_target_distance_m = .04
++    node.candidate_min_relative_z_m = -.015
++    node.candidate_max_relative_z_m = .08
++    identity = node._current_stream_target_identity()
++    surface = node._observe_return_saved[0]
++    ticket = types.SimpleNamespace(generation=node._stream_generation,
++        target_epoch=node.target_instance_epoch)
++    events = {}
++    node._mode_work_lock = ObservedLock(node._mode_work_lock, events, 'work')
++    blocked, release, cancelled = threading.Event(), threading.Event(), threading.Event()
++    errors = []
++    original_get = module.rospy.get_param
++
++    def get_param(name, default=None):
++        if threading.current_thread().name == 'refresh-worker' and name == '/grasp_6d/remote/max_candidates':
++            blocked.set()
++            if not release.wait(2.):
++                raise RuntimeError('runtime staging not released')
++        return original_get(name, default)
++    monkeypatch.setattr(module.rospy, 'get_param', get_param)
++    def work():
++        try:
++            with node._mode_work_lock:
++                node._refresh_runtime_params()
++                node._require_stream_ticket_current(ticket)
++                errors.append('obsolete worker entered next planning stage')
++        except base.StreamResultCancelled as exc:
++            errors.append(exc.code)
++            cancelled.set()
++        except Exception as exc:
++            errors.append(repr(exc))
++    worker = threading.Thread(target=work, name='refresh-worker')
++    receiver = threading.Thread(target=lambda: node._observe_return_session_cb(
++        types.SimpleNamespace(data=json.dumps(session))), name='session-receiver')
++    try:
++        worker.start()
++        assert blocked.wait(2.), errors
++        receiver.start()
++        # Poll only until the callback reaches its actual work-drain barrier;
++        # the worker remains blocked in the real get_param staging call.
++        import time
++        end = time.monotonic() + 2.
++        while ('session-receiver', 'work', 'waiting') not in events and time.monotonic() < end:
++            threading.Event().wait(.001)
++        assert events[('session-receiver', 'work', 'waiting')].is_set()
++        assert node._observe_return_paused
++        release.set()
++        worker.join(2.); receiver.join(2.)
++        assert not worker.is_alive() and not receiver.is_alive(), errors
++        assert cancelled.is_set(), errors
++        assert errors == ['OBSERVE_RETURN_PHASE_PAUSED']
++        ack = json.loads(node._observe_return_ack_pub.messages[-1].data)
++        assert ack['accepted'], ack
++        assert node._observe_return_paused
++        assert node._current_stream_target_identity() == identity
++        assert node._observe_return_saved[0] is surface
++        assert not node._poll_stream_snapshot()
++        assert not node.submit_stream_snapshot(object())
++    finally:
++        release.set()
++        worker.join(2.)
++        if receiver.ident is not None:
++            receiver.join(2.)
+--- a/src/alicia_grasp_modes/tests/test_session_ack_contract_wait.py
++++ b/src/alicia_grasp_modes/tests/test_session_ack_contract_wait.py
+@@ -0,0 +1,309 @@
++"""Deterministic elapsed-time tests of the actual task ACK and callback path."""
++from copy import deepcopy
++import json
++from types import SimpleNamespace as NS
++
++import pytest
++
++from test_observe_return_task import context, begin, at_ns, task, module
++from alicia_grasp_modes.observe_return_session import parse_session
++
++
++@pytest.fixture(autouse=True)
++def zero_wall(monkeypatch):
++    monkeypatch.setattr(task.time, 'monotonic', lambda: 0.)
++
++
++def transition(c, kind):
++    begin(c)
++    c.now[0] += 1_000_000_000
++    old = c.node._observe_return_session
++    if kind == 'initial':
++        request = deepcopy(old)
++    elif kind == 'supplement':
++        request = dict(old, stamp_ns=str(c.now[0]), view_index=2,
++            view_plan_id='next-view', view_source_stamp_ns=str(c.now[0]-1),
++            view_request_id='next-request', previous_gain_sha256='a'*64)
++    elif kind == 'returning':
++        request = dict(old, phase='returning', stamp_ns=str(c.now[0]))
++    else:
++        old = dict(old, phase='returning', stamp_ns=str(c.now[0]-1_000_000))
++        c.node._observe_return_session = old
++        request = dict(old, phase='returned', stamp_ns=str(c.now[0]),
++            return_verified_stamp_ns=str(c.now[0]-1),
++            contact_deadline_ns=str(c.now[0]+20_000_000_000))
++    normalized = parse_session(request, c.selection, c.now[0], old if old != request else None)
++    c.node._observe_return_acks.clear()
++    return request, dict(normalized, accepted=True, reason='OK')
++
++
++class WaitingTransport:
++    def __init__(self, c, monkeypatch, request, ack, *, after=5.97, frozen_ros=False, mutate=None):
++        self.elapsed = 0.
++        self.c = c
++        self.origin = c.now[0]
++        self.ack, self.after = ack, after
++        self.warns, self.sent = [], []
++        self.done = False
++        self.mutate = mutate
++        self.frozen_ros = frozen_ros
++        monkeypatch.setattr(task.time, 'monotonic', lambda: self.elapsed)
++        monkeypatch.setattr(module.rospy, 'logwarn', lambda *a, **kw: self.warns.append(a))
++        monkeypatch.setattr(c.node._observe_return_condition, 'wait', self.wait)
++        c.node._observe_return_pub = NS(publish=lambda message: self.sent.append(json.loads(message.data)))
++
++    def wait(self, seconds):
++        self.elapsed = round(self.elapsed + seconds, 9)
++        if not self.frozen_ros:
++            self.c.now[0] = self.origin + round(self.elapsed*1e9)
++        if self.mutate is not None and self.elapsed >= 1.:
++            action, self.mutate = self.mutate, None
++            action()
++        if not self.done and self.after is not None and self.elapsed >= self.after:
++            self.done = True
++            self.c.node._observe_return_ack_cb(NS(data=json.dumps(self.ack)))
++
++
++def phase(c, remaining=12.):
++    p = NS(active=True, planning_stage='contact_replan', phase_id=7,
++        header=NS(frame_id='base_link', stamp=at_ns(c.now[0]-1)),
++        deadline=at_ns(c.now[0]+round(remaining*1e9)))
++    c.node._published_near_field_phase = p
++    c.node._near_field_active = True
++    c.node._near_field_phase_id = p.phase_id
++    c.node._near_field_phase_started_ns = p.header.stamp.to_nsec()
++    c.node._near_field_phase_deadline_ns = p.deadline.to_nsec()
++    return p
++
++
++@pytest.mark.parametrize('kind', ['initial', 'supplement', 'returning', 'returned'])
++@pytest.mark.parametrize('frozen_ros', [False, True])
++def test_597_second_real_ack_succeeds_once_warned_without_renewal_or_motion(context, monkeypatch, kind, frozen_ros):
++    c = context
++    request, ack = transition(c, kind)
++    if kind != 'initial':
++        phase(c)
++    old_session = c.node._observe_return_session
++    old_value = deepcopy(old_session)
++    prior_gateways = list(c.gateways)
++    transport = WaitingTransport(c, monkeypatch, request, ack, frozen_ros=frozen_ros)
++    accepted = c.node._observe_return_publish(request)
++    assert accepted == ack
++    assert 5.97 <= transport.elapsed < 6.03
++    assert len(transport.warns) == 1
++    assert transport.sent == [request]
++    assert c.node._observe_return_session is old_session and old_session == old_value
++    assert c.gateways == prior_gateways and not c.replans
++
++
++@pytest.mark.parametrize('field', ['selection', 'target_track_id', 'target_epoch',
++    'deadline_ns', 'view_request_id', 'previous_gain_sha256', 'view_plan_id'])
++def test_same_key_ack_with_wrong_binding_is_terminal(context, monkeypatch, field):
++    c = context
++    request, ack = transition(c, 'supplement')
++    if field == 'selection':
++        ack[field]['generation'] += 1
++    elif isinstance(ack[field], int):
++        ack[field] += 1
++    else:
++        ack[field] = 'foreign'
++    transport = WaitingTransport(c, monkeypatch, request, ack, after=1.)
++    with pytest.raises(ValueError, match='ACK_BINDING_INVALID'):
++        c.node._observe_return_publish(request)
++    assert transport.elapsed < 1.06
++
++
++def test_explicit_rejection_is_terminal_even_after_warning(context, monkeypatch):
++    c = context
++    request, ack = transition(c, 'supplement')
++    ack.update(accepted=False, reason='actual target changed')
++    transport = WaitingTransport(c, monkeypatch, request, ack)
++    with pytest.raises(ValueError, match='REMOTE_REJECTED: actual target changed'):
++        c.node._observe_return_publish(request)
++    assert len(transport.warns) == 1
++
++
++@pytest.mark.parametrize('fault', ['manual', 'stop', 'shutdown', 'selection', 'bound_selection',
++    'session_replaced', 'session_mutated', 'request_mutated', 'epoch', 'revoked', 'ros_rewind'])
++def test_waiting_stops_on_real_owner_or_clock_change(context, monkeypatch, fault):
++    c = context
++    request, ack = transition(c, 'supplement')
++    c.node._following_epoch_ns = 10
++    def mutate():
++        if fault == 'manual': c.params['/gui/joint_direct_mode'] = True
++        elif fault == 'stop': c.node.active = False
++        elif fault == 'shutdown': monkeypatch.setattr(module.rospy, 'is_shutdown', lambda: True)
++        elif fault == 'selection': c.params[module.SELECTION_PARAM]['generation'] += 1
++        elif fault == 'bound_selection': c.node._mode_bound_selection['generation'] += 1
++        elif fault == 'session_replaced': c.node._observe_return_session = deepcopy(c.node._observe_return_session)
++        elif fault == 'session_mutated': c.node._observe_return_session['view_plan_id'] = 'other'
++        elif fault == 'request_mutated': request['view_request_id'] = 'other'
++        elif fault == 'epoch': c.node._following_epoch_ns += 1
++        elif fault == 'revoked': c.node._execution_authority_revoked = True
++        else: c.now[0] -= 1_000_000_000
++    transport = WaitingTransport(c, monkeypatch, request, ack, mutate=mutate)
++    with pytest.raises(ValueError, match='OWNER_CHANGED|REVOKED|CLOCK_REWOUND'):
++        c.node._observe_return_publish(request)
++    assert transport.elapsed < 1.06
++
++
++@pytest.mark.parametrize('kind', ['initial', 'supplement', 'returned'])
++@pytest.mark.parametrize('frozen_ros', [False, True])
++def test_no_ack_is_bounded_by_original_contract_even_with_frozen_ros(context, monkeypatch, kind, frozen_ros):
++    c = context
++    request, ack = transition(c, kind)
++    remaining = (int(request['deadline_ns'])-c.now[0])/1e9
++    if kind == 'supplement':
++        phase(c, 6.25)
++        remaining = 6.25
++    elif kind == 'returned':
++        remaining = 20.
++    transport = WaitingTransport(c, monkeypatch, request, ack, after=None, frozen_ros=frozen_ros)
++    with pytest.raises(ValueError, match='ACK_TIMEOUT|SESSION_EXPIRED'):
++        c.node._observe_return_publish(request)
++    assert remaining <= transport.elapsed <= remaining+.051
++    assert len(transport.warns) == 1
++
++
++@pytest.mark.parametrize('key', ['session_id', 'phase', 'stamp_ns'])
++def test_stale_or_foreign_ack_does_not_extend_wait_or_become_accepted(context, monkeypatch, key):
++    c = context
++    request, ack = transition(c, 'supplement')
++    phase(c, 7.)
++    ack[key] = ack[key]-1 if key == 'stamp_ns' else 'foreign'
++    transport = WaitingTransport(c, monkeypatch, request, ack)
++    with pytest.raises(ValueError, match='ACK_TIMEOUT'):
++        c.node._observe_return_publish(request)
++    assert 7. <= transport.elapsed < 7.06 and len(transport.warns) == 1
++
++
++@pytest.mark.parametrize('fault', ['inactive', 'phase_id', 'start_ns', 'deadline_ns', 'reference'])
++def test_original_active_phase_must_remain_exact(context, monkeypatch, fault):
++    c = context
++    request, ack = transition(c, 'supplement')
++    p = phase(c)
++    def mutate():
++        if fault == 'inactive': c.node._near_field_active = False
++        elif fault == 'phase_id': p.phase_id += 1
++        elif fault == 'start_ns': p.header.stamp = at_ns(p.header.stamp.to_nsec()+1)
++        elif fault == 'deadline_ns': p.deadline = at_ns(p.deadline.to_nsec()+1)
++        else: p.header.frame_id = 'different'
++    transport = WaitingTransport(c, monkeypatch, request, ack, mutate=mutate)
++    with pytest.raises(ValueError, match='CONTACT_PHASE_CHANGED'):
++        c.node._observe_return_publish(request)
++    assert transport.elapsed < 1.06
++
++
++def test_original_qualified_wall_deadline_is_not_restarted(context, monkeypatch):
++    c = context
++    request, ack = transition(c, 'supplement')
++    p = phase(c, 50.)
++    c.node._qualified_station_phase = dict(phase=deepcopy(p), monotonic_deadline=6.25)
++    transport = WaitingTransport(c, monkeypatch, request, ack, after=6.3, frozen_ros=True)
++    with pytest.raises(ValueError, match='ACK_TIMEOUT'):
++        c.node._observe_return_publish(request)
++    assert 6.25 <= transport.elapsed < 6.3
++
++
++def test_initial_observation_ignores_unrelated_old_phase_and_retired_handoff(context, monkeypatch):
++    c = context
++    request, ack = transition(c, 'initial')
++    phase(c, -1.)
++    c.node._qualified_station_phase = dict(phase=object(), monotonic_deadline=-1.)
++    c.node._station_task_handoff = dict(cutoff_ns=1, next_session={}, phase_mono=-1.)
++    transport = WaitingTransport(c, monkeypatch, request, ack)
++    assert c.node._observe_return_publish(request) == ack
++    assert len(transport.warns) == 1
++
++
++def test_frozen_ros_cannot_renew_session_wall_cap_at_next_transition(context, monkeypatch):
++    c = context
++    request, ack = transition(c, 'initial')
++    transport = WaitingTransport(c, monkeypatch, request, ack, frozen_ros=True)
++    assert c.node._observe_return_publish(request) == ack
++    clock = c.node._observe_return_session_clock
++    old = c.node._observe_return_session
++    request = dict(old, stamp_ns=str(c.now[0]), phase='returning')
++    ack = dict(parse_session(request, c.selection, c.now[0], old), accepted=True, reason='OK')
++    transport.ack, transport.after, transport.done = ack, None, False
++    with pytest.raises(ValueError, match='ACK_TIMEOUT'):
++        c.node._observe_return_publish(request)
++    assert transport.elapsed == 180.
++    assert c.node._observe_return_session_clock == clock
++    assert transport.sent[-1] == request
++
++
++from test_qualified_station_phase import qualified_context, finish
++
++
++def test_real_qualified_setter_and_ensure_owner_accept_delayed_supplement(qualified_context, monkeypatch):
++    c = qualified_context
++    finish(c)
++    original_phase = deepcopy(c.node._ensure_qualified_station_phase(c.plan, c.cfg))
++    original_qualified = c.node._qualified_station_phase
++    c.now[0] += 1_000_000
++    old = c.node._observe_return_session
++    request = dict(old, stamp_ns=str(c.now[0]), view_index=2, view_plan_id='next',
++        view_source_stamp_ns=str(c.now[0]-1), view_request_id='next', previous_gain_sha256='a'*64)
++    ack = dict(parse_session(request, c.selection, c.now[0], old), accepted=True, reason='OK')
++    transport = WaitingTransport(c, monkeypatch, request, ack)
++    assert c.node._observe_return_publish(request) == ack
++    assert len(transport.warns) == 1
++    assert c.node._qualified_station_phase is original_qualified
++    assert c.node._published_near_field_phase == original_phase
++    assert c.node._ensure_qualified_station_phase(c.plan, c.cfg) == original_phase
++    assert len(c.phases) == 1
++
++
++from test_gen10_handoff_authority_independent import ready, station, configured, feedback
++
++
++@pytest.mark.parametrize('fault', [None, 'camera', 'feedback_stale', 'feedback_motion'])
++def test_real_station_wrapper_and_live_owner_continue_after_five_seconds(station, monkeypatch, fault):
++    station.plan.header.stamp = at_ns(22_000_000_000)
++    c, source = ready(station)
++    old = c.node._observe_return_session
++    old.update(stamp_ns=30_000_000_000, origin_plan_id='origin',
++        origin_snapshot_stamp_ns=21_000_000_000, return_verified_stamp_ns=0,
++        max_observations=3, view_source_stamp_ns=22_000_000_000,
++        view_request_id='view-2', previous_gain_sha256='a'*64)
++    request = dict(old, stamp_ns=c.now[0], view_index=3, view_plan_id='next',
++        view_source_stamp_ns=c.now[0]-1, view_request_id='view-3', previous_gain_sha256='b'*64)
++    ack = dict(parse_session(request, c.selection, c.now[0], old), accepted=True, reason='OK')
++    c.node._observe_return_acks.clear()
++    c.node._observe_return_pub = NS(publish=lambda message: sent.append(json.loads(message.data)))
++    start, wall = c.now[0], c.mono[0]
++    sent, warns = [], []
++    monkeypatch.setattr(module.rospy, 'logwarn', lambda *args: warns.append(args))
++    def wait(seconds):
++        elapsed = round(c.mono[0] - wall + seconds, 9)
++        c.mono[0] = wall + elapsed
++        c.now[0] = start + round(elapsed*1e9)
++        if fault == 'camera' and elapsed >= 1.:
++            c.params['/camera']['fx'] += 1
++        if fault != 'feedback_stale':
++            feedback(c, c.now[0], .01 if fault == 'feedback_motion' and elapsed >= 1. else 0.)
++        if elapsed >= 5.97:
++            c.node._observe_return_ack_cb(NS(data=json.dumps(ack)))
++    monkeypatch.setattr(c.node._observe_return_condition, 'wait', wait)
++    if fault is not None:
++        expected = {'camera': 'station_task_camera_changed', 'feedback_stale': 'station_task_feedback_stale',
++                    'feedback_motion': 'station_task_pose_changed'}[fault]
++        with pytest.raises(ValueError, match=expected):
++            c.node._observe_return_publish(request)
++        assert c.node._station_task_handoff is None
++        assert c.mono[0] - wall < 1.1
++    else:
++        assert c.node._observe_return_publish(request) == ack
++        assert 5.97 <= c.mono[0] - wall < 6.03 and len(warns) == 1
++        handoff = c.node._station_task_handoff
++        assert c.node._station_handoff_live() is handoff
++        assert handoff['next_session'] == request and handoff['old_session'] == old
++        assert handoff['phase_deadline_ns'] == source['status']['station_compute_wait']['phase_deadline_ns']
++        assert handoff['cutoff_ns'] is None and not handoff['rebound']
++        assert c.node._station_task_record is None and not c.node._execution_authority_revoked
++        # ACK completes only metadata transport. Old source and plan have
++        # not been refreshed, nor has any action/rebind been called here.
++        assert c.node._bound_execution_plan.plan_id == c.plan.plan_id
++        assert c.node._observe_return_session == old
++    assert sent == [request]

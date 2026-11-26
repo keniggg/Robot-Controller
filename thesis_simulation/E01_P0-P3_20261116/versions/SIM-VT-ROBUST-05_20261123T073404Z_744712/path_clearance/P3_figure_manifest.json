@@ -1,0 +1,19 @@
+{
+  "figure_id": "P3_AW_native_finger_diagnostic",
+  "quantity": "Link8-carton separation in static native queries and isolated mesh readback",
+  "sources": {
+    "path_clearance/native_registered/actual_fcl.npz": "e4ae8ce6671cd13bc846f172e55828f236ccb5cc858927ffb13400a17145037c",
+    "path_clearance/native_primary_resume01/actual_fcl.npz": "ca486dfe8b9ae2692df69775f9156defd72d75baca831bd55b16c9f958086318",
+    "path_clearance/nominal_all_nodes.npz": "2de0c7b9946248ea7720ea07bc98975873b80ea26dd0f54d5a229470b57bcae9",
+    "path_clearance/finger_pair_triangle_audit.csv": "d7429981f12898f126430f047092508c9caf31352ec546b725c55d39e8f3e048"
+  },
+  "files": {
+    "figures/numerical_sources/P3_AW_native_finger_diagnostic.csv": "7b6d23c072f2c319ad8ca7eed4ae77b24118912e0008301e313c1d604013decf",
+    "figures/thesis_png/P3_AW_native_finger_diagnostic.png": "400b5198e638fe286c5d40efed77ebd2cec95de909f32464d58a26e49d29c729",
+    "figures/thesis_pdf/P3_AW_native_finger_diagnostic.pdf": "e67837d90c606a3666c1c16cc9d97d2fbef4a506fcb7567d5d193b7388d786b2",
+    "path_clearance/plot_finger_readback.py": "6021d731fd954ea2630ddcdc6e77ff72c6993008c6b3dcf2dac82fc101801228"
+  },
+  "rows": 2083,
+  "source_group_count": 1,
+  "formal_motion": false
+}

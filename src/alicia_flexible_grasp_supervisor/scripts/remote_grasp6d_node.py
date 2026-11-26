@@ -128,6 +128,7 @@ from alicia_flexible_grasp.grasp.grasp6d_stability import (
 from alicia_flexible_grasp.grasp.grasp6d_pipeline import (
     CandidateStageFunnel,
     ExecutionPlanController,
+    MoveItCheckDiagnostic,
     MoveItResult,
     PromotionDecision,
     SafetyGateInput,
@@ -136,6 +137,8 @@ from alicia_flexible_grasp.grasp.grasp6d_pipeline import (
     SoftScoreWeights,
     bounded_moveit_select,
     mandatory_safety_gate,
+    moveit_check_accounting,
+    moveit_check_failure_summary,
     soft_candidate_cost,
     source_neutral_candidate_cost,
 )
@@ -17647,6 +17650,10 @@ class RemoteGrasp6DNode:
                 'pre_moveit_score': float(evaluated.pre_moveit_score),
                 'final_score': final_score,
                 'moveit': moveit,
+                'moveit_check_diagnostic': (
+                    asdict(evaluated.moveit_check_diagnostic)
+                    if isinstance(getattr(evaluated, 'moveit_check_diagnostic', None),
+                                  MoveItCheckDiagnostic) else None),
                     'contact_height_placement': deepcopy(
                         candidate_runtime.get('contact_height_placement')),
                     'contact_height_window_search': deepcopy(
@@ -17855,6 +17862,8 @@ class RemoteGrasp6DNode:
                 getattr(selection, 'termination_reason', '') or ''
             ),
             'unchecked_tail_is_not_rejected': True,
+            'checked_count_semantics': 'checker_invoked',
+            'check_accounting': moveit_check_accounting(selection),
         }
         if self._direct_near_field_active(prepared):
             report['moveit_selection'].update({
@@ -18515,6 +18524,7 @@ class RemoteGrasp6DNode:
                             if self._information_driven_observation_comparison()
                             else 'OBSERVATION_START_FOLLOWING_SUPPORT_INVALID'))
             ),
+            cancellation_exceptions=(StreamResultCancelled,),
         )
         if (not near_field and self._information_driven_observation_comparison()
                 and selection.terminated_early):
@@ -18574,6 +18584,7 @@ class RemoteGrasp6DNode:
                 selection,
             )
         moveit_funnel = selection.funnel.to_dict()
+        check_accounting = moveit_check_accounting(selection)
         preview_count = 0
         promotion_count = 0
         promotion_proposal = None
@@ -18616,7 +18627,9 @@ class RemoteGrasp6DNode:
                 and status == 'NEAR_FIELD_NO_REACHABLE_CANDIDATE'
                 and not remote_failure_code):
             ledger = self._stable_recheck_audit_for(prepared)
-            if ((isinstance(ledger, dict) and ledger.get('incomplete_count', 0) > 0)
+            if check_accounting['completed_count'] != check_accounting['attempted_count']:
+                status = 'NEAR_FIELD_MOVEIT_CHECK_INCOMPLETE'
+            elif ((isinstance(ledger, dict) and ledger.get('incomplete_count', 0) > 0)
                     or len(selection.checked) != selection.shortlist_count):
                 # A checked subset cannot establish exhaustion of variants
                 # lost to exceptions. Preserve any actual successful selection.
@@ -18752,6 +18765,15 @@ class RemoteGrasp6DNode:
             self._observe_execution_candidate_invalid(ticket=ticket)
         if direct_near_field and preview_count == 0:
             terminal_reason = (
+                ('strict checker outcomes are incomplete (%d attempted, %d completed, '
+                 '%d exceptions, %d invalid results, %d incomplete responses); '
+                 'reachability is unproven; %s') % (
+                     check_accounting['attempted_count'], check_accounting['completed_count'],
+                     check_accounting['exception_count'], check_accounting['invalid_result_count'],
+                     check_accounting['incomplete_result_count'],
+                     moveit_check_failure_summary(selection))
+                if status == 'NEAR_FIELD_MOVEIT_CHECK_INCOMPLETE'
+                else
                 'all current stable variants failed measured contact-height placement; '
                 'no candidate reached MoveIt; observation recovery requires independent view evidence'
                 if status == STABLE_RECHECK_REJECTED

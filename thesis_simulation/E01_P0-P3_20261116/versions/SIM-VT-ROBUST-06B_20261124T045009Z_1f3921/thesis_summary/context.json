@@ -1,0 +1,26 @@
+{
+  "reappearance": {
+    "topic": "完全出画和重新入画",
+    "study": "M3-REAPPEAR-01",
+    "denominator": "110 个完全出画曝光；1 个连续出画事件",
+    "physical_groups": "1",
+    "baseline": "完全出画时要求拒识",
+    "result": "错发可用掩码 0；f269 重新入画，f303 新锚，f304 首帧恢复",
+    "failure": "首次重新入画与成功检测之间存在延迟",
+    "scope": "与上一行同组；一次重显事件"
+  },
+  "source_sha256": "8cd77b8bd25019ae018aa9b55b726c65ac01a7be47b063dc0707a8ae893753c0",
+  "robust02_B": 0.0027061693122033235,
+  "robust02_number_of_historical_sources": 1,
+  "robust04a_static": "ZERO_MOTION_RESTORE_AND_STATIC_POSE_CHECK_PASS",
+  "robust04a_motion": "BLOCKED",
+  "robust05_history": {
+    "records": 14,
+    "lineages": 5,
+    "integrated_rows": 191951
+  },
+  "prep_source": "SIM-VT-ROBUST-06-PREP geometry/range_receipt.json",
+  "prep_hash": "d538e438a306217e61f730dc46f5f21a0cee58c2f2022508896c4f92dd594401",
+  "robust06a_continuous_lower_m": 0.043497049349250014,
+  "new_study_physical_sources": 0
+}

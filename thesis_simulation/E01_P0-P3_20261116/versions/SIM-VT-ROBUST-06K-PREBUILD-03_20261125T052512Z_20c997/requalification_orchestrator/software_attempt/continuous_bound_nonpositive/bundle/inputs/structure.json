@@ -1,0 +1,1155 @@
+{
+  "build_id": "synthetic-postbuild-interface",
+  "model_sha256": "97a48c9e391622cbe5ff114c12e9ec1968f2ade36cf88d79a7ebd677c617ac48",
+  "fields": {
+    "nq": 8,
+    "nv": 8,
+    "nu": 8,
+    "nbody": 11,
+    "njnt": 8,
+    "nplugin": 0,
+    "neq": 1,
+    "nmesh": 10,
+    "dt_s": 0.002,
+    "gravity_m_s2": [
+      0,
+      0,
+      -9.81
+    ],
+    "iterations": 100,
+    "solver": 2,
+    "integrator": 3,
+    "joints": [
+      {
+        "name": "Joint1",
+        "qpos_address": 0,
+        "velocity_address": 0,
+        "type": 3,
+        "limited": 1,
+        "joint_actuator_force_limited": 1,
+        "body_id": 1,
+        "range": [
+          -2.16,
+          2.16
+        ],
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "joint_actuator_force_range": [
+          -12.0,
+          12.0
+        ]
+      },
+      {
+        "name": "Joint2",
+        "qpos_address": 1,
+        "velocity_address": 1,
+        "type": 3,
+        "limited": 1,
+        "joint_actuator_force_limited": 1,
+        "body_id": 2,
+        "range": [
+          -1.57,
+          1.57
+        ],
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "joint_actuator_force_range": [
+          -12.0,
+          12.0
+        ]
+      },
+      {
+        "name": "Joint3",
+        "qpos_address": 2,
+        "velocity_address": 2,
+        "type": 3,
+        "limited": 1,
+        "joint_actuator_force_limited": 1,
+        "body_id": 3,
+        "range": [
+          -0.5,
+          2.35619
+        ],
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "joint_actuator_force_range": [
+          -12.0,
+          12.0
+        ]
+      },
+      {
+        "name": "Joint4",
+        "qpos_address": 3,
+        "velocity_address": 3,
+        "type": 3,
+        "limited": 1,
+        "joint_actuator_force_limited": 1,
+        "body_id": 4,
+        "range": [
+          -3.14,
+          3.14
+        ],
+        "axis": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "joint_actuator_force_range": [
+          -12.0,
+          12.0
+        ]
+      },
+      {
+        "name": "Joint5",
+        "qpos_address": 4,
+        "velocity_address": 4,
+        "type": 3,
+        "limited": 1,
+        "joint_actuator_force_limited": 1,
+        "body_id": 5,
+        "range": [
+          -1.57,
+          1.5
+        ],
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "joint_actuator_force_range": [
+          -12.0,
+          12.0
+        ]
+      },
+      {
+        "name": "Joint6",
+        "qpos_address": 5,
+        "velocity_address": 5,
+        "type": 3,
+        "limited": 1,
+        "joint_actuator_force_limited": 1,
+        "body_id": 6,
+        "range": [
+          -3.14,
+          3.14
+        ],
+        "axis": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "joint_actuator_force_range": [
+          -12.0,
+          12.0
+        ]
+      },
+      {
+        "name": "left_finger",
+        "qpos_address": 6,
+        "velocity_address": 6,
+        "type": 2,
+        "limited": 1,
+        "joint_actuator_force_limited": 1,
+        "body_id": 7,
+        "range": [
+          -0.05,
+          0.0
+        ],
+        "axis": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "joint_actuator_force_range": [
+          -5.0,
+          5.0
+        ]
+      },
+      {
+        "name": "right_finger",
+        "qpos_address": 7,
+        "velocity_address": 7,
+        "type": 2,
+        "limited": 1,
+        "joint_actuator_force_limited": 1,
+        "body_id": 8,
+        "range": [
+          0.0,
+          0.05
+        ],
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "joint_actuator_force_range": [
+          -5.0,
+          5.0
+        ]
+      }
+    ],
+    "servos": [
+      {
+        "name": "Joint1_act",
+        "joint_id": 0,
+        "transmission": 0,
+        "dynamic_type": 0,
+        "gain_type": 0,
+        "bias_type": 1,
+        "control_limited": 1,
+        "force_limited": 1,
+        "control_range": [
+          -2.16,
+          2.16
+        ],
+        "force_range": [
+          -12.0,
+          12.0
+        ],
+        "gain_parameters": [
+          90.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "bias_parameters": [
+          0.0,
+          -90.0,
+          -12.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "Joint2_act",
+        "joint_id": 1,
+        "transmission": 0,
+        "dynamic_type": 0,
+        "gain_type": 0,
+        "bias_type": 1,
+        "control_limited": 1,
+        "force_limited": 1,
+        "control_range": [
+          -1.57,
+          1.57
+        ],
+        "force_range": [
+          -12.0,
+          12.0
+        ],
+        "gain_parameters": [
+          90.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "bias_parameters": [
+          0.0,
+          -90.0,
+          -12.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "Joint3_act",
+        "joint_id": 2,
+        "transmission": 0,
+        "dynamic_type": 0,
+        "gain_type": 0,
+        "bias_type": 1,
+        "control_limited": 1,
+        "force_limited": 1,
+        "control_range": [
+          -0.5,
+          2.35619
+        ],
+        "force_range": [
+          -12.0,
+          12.0
+        ],
+        "gain_parameters": [
+          90.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "bias_parameters": [
+          0.0,
+          -90.0,
+          -12.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "Joint4_act",
+        "joint_id": 3,
+        "transmission": 0,
+        "dynamic_type": 0,
+        "gain_type": 0,
+        "bias_type": 1,
+        "control_limited": 1,
+        "force_limited": 1,
+        "control_range": [
+          -3.14,
+          3.14
+        ],
+        "force_range": [
+          -12.0,
+          12.0
+        ],
+        "gain_parameters": [
+          70.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "bias_parameters": [
+          0.0,
+          -70.0,
+          -10.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "Joint5_act",
+        "joint_id": 4,
+        "transmission": 0,
+        "dynamic_type": 0,
+        "gain_type": 0,
+        "bias_type": 1,
+        "control_limited": 1,
+        "force_limited": 1,
+        "control_range": [
+          -1.57,
+          1.5
+        ],
+        "force_range": [
+          -12.0,
+          12.0
+        ],
+        "gain_parameters": [
+          70.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "bias_parameters": [
+          0.0,
+          -70.0,
+          -10.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "Joint6_act",
+        "joint_id": 5,
+        "transmission": 0,
+        "dynamic_type": 0,
+        "gain_type": 0,
+        "bias_type": 1,
+        "control_limited": 1,
+        "force_limited": 1,
+        "control_range": [
+          -3.14,
+          3.14
+        ],
+        "force_range": [
+          -12.0,
+          12.0
+        ],
+        "gain_parameters": [
+          45.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "bias_parameters": [
+          0.0,
+          -45.0,
+          -7.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "left_finger_act",
+        "joint_id": 6,
+        "transmission": 0,
+        "dynamic_type": 0,
+        "gain_type": 0,
+        "bias_type": 1,
+        "control_limited": 1,
+        "force_limited": 1,
+        "control_range": [
+          -0.025,
+          0.0
+        ],
+        "force_range": [
+          -5.0,
+          5.0
+        ],
+        "gain_parameters": [
+          200.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "bias_parameters": [
+          0.0,
+          -200.0,
+          -7.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "right_finger_act",
+        "joint_id": 7,
+        "transmission": 0,
+        "dynamic_type": 0,
+        "gain_type": 0,
+        "bias_type": 1,
+        "control_limited": 1,
+        "force_limited": 1,
+        "control_range": [
+          0.0,
+          0.025
+        ],
+        "force_range": [
+          -5.0,
+          5.0
+        ],
+        "gain_parameters": [
+          200.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "bias_parameters": [
+          0.0,
+          -200.0,
+          -7.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "equalities": [
+      {
+        "name": "A_urdf_finger_mimic",
+        "type": 2,
+        "obj1": 6,
+        "obj2": 7,
+        "active_at_reset": 1,
+        "data": [
+          0.0,
+          -1,
+          0,
+          0,
+          0
+        ],
+        "solref": [
+          0.004,
+          1.0
+        ]
+      }
+    ],
+    "meshes": [
+      {
+        "name": "base_link",
+        "faces": 95998,
+        "vertices": 3
+      },
+      {
+        "name": "Link1",
+        "faces": 75520,
+        "vertices": 3
+      },
+      {
+        "name": "Link2",
+        "faces": 76706,
+        "vertices": 3
+      },
+      {
+        "name": "Link3",
+        "faces": 46072,
+        "vertices": 3
+      },
+      {
+        "name": "Link4",
+        "faces": 41918,
+        "vertices": 3
+      },
+      {
+        "name": "Link5",
+        "faces": 13000,
+        "vertices": 3
+      },
+      {
+        "name": "Link6",
+        "faces": 6034,
+        "vertices": 3
+      },
+      {
+        "name": "Grasp_base",
+        "faces": 17564,
+        "vertices": 3
+      },
+      {
+        "name": "Link7",
+        "faces": 2650,
+        "vertices": 3
+      },
+      {
+        "name": "Link8",
+        "faces": 2650,
+        "vertices": 3
+      }
+    ],
+    "geometries": [
+      {
+        "contype": 0,
+        "conaffinity": 0,
+        "type": 7,
+        "name": null,
+        "resource": 0,
+        "body": 0,
+        "size_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pos_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "contype": 1,
+        "conaffinity": 1,
+        "type": 7,
+        "name": null,
+        "resource": 0,
+        "body": 0,
+        "size_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pos_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "contype": 0,
+        "conaffinity": 0,
+        "type": 7,
+        "name": null,
+        "resource": 1,
+        "body": 1,
+        "size_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pos_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "contype": 1,
+        "conaffinity": 1,
+        "type": 7,
+        "name": null,
+        "resource": 1,
+        "body": 1,
+        "size_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pos_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "contype": 0,
+        "conaffinity": 0,
+        "type": 7,
+        "name": null,
+        "resource": 2,
+        "body": 2,
+        "size_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pos_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "contype": 1,
+        "conaffinity": 1,
+        "type": 7,
+        "name": null,
+        "resource": 2,
+        "body": 2,
+        "size_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pos_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "contype": 0,
+        "conaffinity": 0,
+        "type": 7,
+        "name": null,
+        "resource": 3,
+        "body": 3,
+        "size_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pos_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "contype": 1,
+        "conaffinity": 1,
+        "type": 7,
+        "name": null,
+        "resource": 3,
+        "body": 3,
+        "size_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pos_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "contype": 0,
+        "conaffinity": 0,
+        "type": 7,
+        "name": null,
+        "resource": 4,
+        "body": 4,
+        "size_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pos_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "contype": 1,
+        "conaffinity": 1,
+        "type": 7,
+        "name": null,
+        "resource": 4,
+        "body": 4,
+        "size_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pos_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "contype": 0,
+        "conaffinity": 0,
+        "type": 7,
+        "name": null,
+        "resource": 5,
+        "body": 5,
+        "size_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pos_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "contype": 1,
+        "conaffinity": 1,
+        "type": 7,
+        "name": null,
+        "resource": 5,
+        "body": 5,
+        "size_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pos_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "contype": 0,
+        "conaffinity": 0,
+        "type": 7,
+        "name": null,
+        "resource": 6,
+        "body": 6,
+        "size_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pos_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "contype": 1,
+        "conaffinity": 1,
+        "type": 7,
+        "name": null,
+        "resource": 6,
+        "body": 6,
+        "size_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pos_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "contype": 0,
+        "conaffinity": 0,
+        "type": 7,
+        "name": null,
+        "resource": 7,
+        "body": 6,
+        "size_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pos_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "contype": 1,
+        "conaffinity": 1,
+        "type": 7,
+        "name": null,
+        "resource": 7,
+        "body": 6,
+        "size_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pos_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "contype": 0,
+        "conaffinity": 0,
+        "type": 6,
+        "name": null,
+        "resource": -1,
+        "body": 6,
+        "size_m": [
+          0.005
+        ],
+        "pos_m": [
+          -0.0002,
+          -0.0003,
+          0.13118
+        ]
+      },
+      {
+        "contype": 0,
+        "conaffinity": 0,
+        "type": 7,
+        "name": null,
+        "resource": 8,
+        "body": 7,
+        "size_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pos_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "contype": 1,
+        "conaffinity": 1,
+        "type": 7,
+        "name": null,
+        "resource": 8,
+        "body": 7,
+        "size_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pos_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "contype": 0,
+        "conaffinity": 0,
+        "type": 7,
+        "name": null,
+        "resource": 9,
+        "body": 8,
+        "size_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pos_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "contype": 1,
+        "conaffinity": 1,
+        "type": 7,
+        "name": null,
+        "resource": 9,
+        "body": 8,
+        "size_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pos_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "contype": 1,
+        "conaffinity": 1,
+        "type": 6,
+        "name": "fixed_base_mount_geom",
+        "resource": -1,
+        "body": 9,
+        "size_m": [
+          0.07750000059604645,
+          0.07750000059604645,
+          0.02
+        ],
+        "pos_m": [
+          0.0,
+          0.0,
+          -0.02
+        ]
+      },
+      {
+        "contype": 1,
+        "conaffinity": 1,
+        "type": 6,
+        "name": "boundary_x_pos",
+        "resource": -1,
+        "body": 10,
+        "size_m": [
+          0.01,
+          2.02,
+          2.02
+        ],
+        "pos_m": [
+          2.01,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "contype": 1,
+        "conaffinity": 1,
+        "type": 6,
+        "name": "boundary_x_neg",
+        "resource": -1,
+        "body": 10,
+        "size_m": [
+          0.01,
+          2.02,
+          2.02
+        ],
+        "pos_m": [
+          -2.01,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "contype": 1,
+        "conaffinity": 1,
+        "type": 6,
+        "name": "boundary_y_pos",
+        "resource": -1,
+        "body": 10,
+        "size_m": [
+          2.02,
+          0.01,
+          2.02
+        ],
+        "pos_m": [
+          0.0,
+          2.01,
+          0.0
+        ]
+      },
+      {
+        "contype": 1,
+        "conaffinity": 1,
+        "type": 6,
+        "name": "boundary_y_neg",
+        "resource": -1,
+        "body": 10,
+        "size_m": [
+          2.02,
+          0.01,
+          2.02
+        ],
+        "pos_m": [
+          0.0,
+          -2.01,
+          0.0
+        ]
+      },
+      {
+        "contype": 1,
+        "conaffinity": 1,
+        "type": 6,
+        "name": "boundary_z_pos",
+        "resource": -1,
+        "body": 10,
+        "size_m": [
+          2.02,
+          2.02,
+          0.01
+        ],
+        "pos_m": [
+          0.0,
+          0.0,
+          2.01
+        ]
+      },
+      {
+        "contype": 1,
+        "conaffinity": 1,
+        "type": 6,
+        "name": "boundary_z_neg",
+        "resource": -1,
+        "body": 10,
+        "size_m": [
+          2.02,
+          2.02,
+          0.01
+        ],
+        "pos_m": [
+          0.0,
+          0.0,
+          -2.01
+        ]
+      }
+    ],
+    "ngeom_render_and_collision": 28
+  },
+  "body_names": [
+    "world",
+    "Link1",
+    "Link2",
+    "Link3",
+    "Link4",
+    "Link5",
+    "Link6",
+    "Link7",
+    "Link8",
+    "fixed_base_mount",
+    "bench_fixed_boundary"
+  ],
+  "excluded_bodies": [
+    [
+      "world",
+      "Link1"
+    ]
+  ],
+  "fixed_camera": {
+    "name": "unknown_rgbd",
+    "body": "Link6",
+    "mode": 0,
+    "resolution": [
+      653,
+      489
+    ],
+    "pos": [
+      -0.08144712569175624,
+      0.00811861168770786,
+      0.022852750825838028
+    ],
+    "quat": [
+      -0.01278820930846443,
+      0.7141247149430427,
+      -0.6997340264445554,
+      0.015318141071655642
+    ]
+  }
+}

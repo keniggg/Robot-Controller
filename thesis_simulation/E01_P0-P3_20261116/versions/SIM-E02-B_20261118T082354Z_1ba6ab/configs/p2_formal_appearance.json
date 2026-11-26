@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "frozen_utc": "2026-11-18T08:46:19.793176+00:00",
+  "geometry": "identical opaque physical collider for support and arm/camera/target",
+  "experimental_change_only": "support geom RGBA rendering property, grayscale matte black instead of original translucent gray",
+  "fixed_camera_mount_changed": false,
+  "same_intrinsics": true,
+  "no_rgb_pixel_edits": true,
+  "no_yolo_threshold_change": true,
+  "physical_source_states_unchanged": true,
+  "reference_state_scope": "SIM-E02-B formal guarded physical trial sample states, matching step/time",
+  "target_and_texture_unchanged": true,
+  "geom_name": "detected_support_plane",
+  "support_rgba": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+  ],
+  "formal_trial_groups": [
+    "view_a_01",
+    "view_a_02",
+    "view_clip_01",
+    "view_contact_01"
+  ],
+  "pilot_evidence_path": "results/SIM_E02_B/vision/pilot_appearance/pilot_appearance_screen.json",
+  "pilot_evidence_sha256": "e500c1d82fe2ff42b49853a73dfaf93bd5cacbc35c379403ce624e8ba2c48116"
+}

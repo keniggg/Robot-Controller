@@ -1,0 +1,122 @@
+{
+  "inputs": {
+    "static_manifest": {
+      "path": "/home/zhuyupei/ssd_data/实验记录/Robot-Controller/maintenance/simulation_automation_20261104_r1/static_A_display_r1/capture/scene/manifest.json",
+      "sha256": "255d1b8f8a991661d2b3c4fd25df700dba7975637822d9f05503f84c26f3aa09"
+    },
+    "static_zip": {
+      "path": "/home/zhuyupei/ssd_data/实验记录/Robot-Controller/maintenance/simulation_automation_20261104_r1/static_A_display_r1/package_r2/viewer.zip",
+      "sha256": "930af8c6713eb164214e201c8d80462fab226411075bedf938a665fa8e445ed2"
+    },
+    "motion_stage": {
+      "path": "/home/zhuyupei/ssd_data/实验记录/Robot-Controller/maintenance/simulation_dynamic_execution_20261106T012653Z/prepare_close_r27/results.json",
+      "sha256": "5ec7cd2b38e0fbbe0b4d4980488113282ff5d3af228b5031afef6d1527a109e2"
+    },
+    "nominal_camera_registration": {
+      "path": "/home/zhuyupei/ssd_data/实验记录/Robot-Controller/maintenance/simulation_task_loop_20261105T094923Z/official_cad_registration_r1/results.json",
+      "sha256": "7f49d9467241b1ec9cd1cf682cc017ee83640648271d74c2d1195124858ae0bd"
+    },
+    "geometry_proof": {
+      "path": "/home/zhuyupei/ssd_data/实验记录/Robot-Controller/maintenance/simulation_dynamic_execution_20261106T012653Z/close_geometry_r26/results.json",
+      "sha256": "7f23014f339a4ab0e231d546bb1c649530d13aba4b5d78ca44311d081511768b"
+    },
+    "baseline": {
+      "path": "/home/zhuyupei/ssd_data/实验记录/Robot-Controller/maintenance/simulation_dynamic_execution_20261106T012653Z/descent_stage_r26/physics/round_00/results.json",
+      "sha256": "2555d992ef0117dc216a0770ce96781385cf834209bc41210ef460bc2e02f3af"
+    },
+    "checkpoint": {
+      "path": "/home/zhuyupei/ssd_data/实验记录/Robot-Controller/maintenance/simulation_dynamic_execution_20261106T012653Z/descent_stage_r26/physics/latest.json",
+      "sha256": "e40b3f672e0f58729ddeca4b238524d8fdbd27ce861a571de6e157fefc3ac02c"
+    },
+    "configuration": {
+      "path": "/home/zhuyupei/ssd_data/实验记录/Robot-Controller/ros_log/full_latest_r29_contact_wire_manual_20261104_r1/startup_configuration.json",
+      "sha256": "f68c99307b9bc289e49f1ffa67e43172fd619537321adaf7762a88ac2835ea23"
+    },
+    "source": {
+      "path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/simulation_validation/close_stage_component.py",
+      "sha256": "a8b7b8be8ca765183dcede97f8a37d2fa73f2c2122ba7c5ab47b6d8c21b33100"
+    },
+    "original_physics_evaluator": {
+      "path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/tools/mujoco_digital_twin_server.py",
+      "sha256": "47b5cccd1ee6620f2bee1aad6137e49d601998eb3b1742bab7c3ac67cc8dc24d"
+    },
+    "source_preparation": {
+      "path": "/home/zhuyupei/ssd_data/实验记录/Robot-Controller/maintenance/simulation_dynamic_execution_20261106T012653Z/prepare_pregrasp_r23/results.json",
+      "sha256": "7d3665ce05d5ca6d0dfd2b798adebf6276c89c50da2c3389a553f0ecf3e167dc"
+    },
+    "moveit_binary": {
+      "path": "/home/zhuyupei/ssd_data/实验记录/Robot-Controller/maintenance/simulation_cuda_campaign_20261107T093118Z/native_build_r217/moveit_native_core",
+      "sha256": "f73fd46496ecf73e6c5731ac5c3a90a868495dc5228a2d3fccce314e138df671"
+    },
+    "moveit_source": {
+      "path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/simulation_validation/moveit_native_core.cpp",
+      "sha256": "fe8b965026e206e98352843704a6b0587a166678806b23b5455e09bd78e94315"
+    },
+    "moveit_native_parameters": {
+      "path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/simulation_validation/native_parameters.hpp",
+      "sha256": "5cad71f6049d95a685c58f8fcce8ed28cafbf1dbbfda5ff1f64f9f087c9ecda3"
+    },
+    "moveit_vendor_sources": {
+      "path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/simulation_validation/vendor/moveit_1_1_16/SOURCES.json",
+      "sha256": "d21a7d1f92202cbcc6abcff1e98971dbdef8cbc4a4c8edb42adf83cae1ef4831"
+    },
+    "moveit_original_parameter_header": {
+      "path": "/opt/ros/noetic/include/moveit/kinematics_base/kinematics_base.h",
+      "sha256": "af4ba3d36160c75e2972c3577117b996b5898e3fced2aa699317e0b13de6f7b3"
+    },
+    "moveit_generated_parameter_header": {
+      "path": "/home/zhuyupei/ssd_data/实验记录/Robot-Controller/maintenance/simulation_cuda_campaign_20261107T093118Z/native_build_r217/include/moveit/kinematics_base/kinematics_base.h",
+      "sha256": "cdc0c64712bd1facb0a86ceb0724d9cb8d3b146aa7bfabe686903fa8408282b9"
+    },
+    "moveit_generated_kdl_source": {
+      "path": "/home/zhuyupei/ssd_data/实验记录/Robot-Controller/maintenance/simulation_cuda_campaign_20261107T093118Z/native_build_r217/kdl_seeded_transport.cpp",
+      "sha256": "22ecda6192d87f844d339bad3ac4948b09d0c1ee77185c705bbb64d7f9834d80"
+    },
+    "moveit_transport_seed_patch": {
+      "path": "/home/zhuyupei/ssd_data/实验记录/Robot-Controller/maintenance/simulation_cuda_campaign_20261107T093118Z/native_build_r217/transport_seed_only.patch",
+      "sha256": "b13cbc360b98d8414222d3793ea4f04733e3821229d9e0a0e68ad60c98832c59"
+    },
+    "moveit_build": {
+      "path": "/home/zhuyupei/ssd_data/实验记录/Robot-Controller/maintenance/simulation_cuda_campaign_20261107T093118Z/native_build_r217/results.json",
+      "sha256": "16f6c3edeb9866bcc2b1c8a368021c7ee0e48874973cd55ebfde040ca0341679"
+    },
+    "accepted_component_result": {
+      "path": "/home/zhuyupei/ssd_data/实验记录/Robot-Controller/maintenance/simulation_dynamic_execution_20261106T012653Z/close_stage_r27/physics/round_00/results.json",
+      "sha256": "2a6def92a4dc9e219c94c10b27e0e6bc99764f6d51aa88e4b043177625ac9f5f"
+    },
+    "accepted_component_plan": {
+      "path": "/home/zhuyupei/ssd_data/实验记录/Robot-Controller/maintenance/simulation_dynamic_execution_20261106T012653Z/close_stage_r27/plan.json",
+      "sha256": "ffe0e6151ff4cd53cbcc7104b66faaaf30ffe736b5b8930c056e2de6442726d9"
+    },
+    "accepted_1583_plan": {
+      "path": "/home/zhuyupei/ssd_data/实验记录/Robot-Controller/maintenance/simulation_supplement_completion_20261109T041430Z/link_r1581/experiments/clock_full_r1583/plan.json",
+      "sha256": "667bde82ce54015015ba69a9ce0fc071132a4bcffe64f33b03be6e04faa78cd3"
+    }
+  },
+  "rounds": 1,
+  "round_sim_sec": 8.0,
+  "max_wall_sec": 45.0,
+  "profile": "mimic_adjacent_implicit",
+  "historically_accepted_trial": "/home/zhuyupei/ssd_data/实验记录/Robot-Controller/maintenance/simulation_dynamic_execution_20261106T012653Z/close_stage_r27",
+  "frozen_model_sha256": "8bde742a3ac455140d1aa447b3d757b80fe2740b010fa316bb5083207275f940",
+  "required_start_model_sha256": "8bde742a3ac455140d1aa447b3d757b80fe2740b010fa316bb5083207275f940",
+  "physical_command_source": "original fixed-close component only",
+  "autonomous_task_graph": false,
+  "research_actuation": false,
+  "pcpu_affinity_available": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "cpu_count_selected": 2,
+  "fixed_closure_run_id": "mujoco-398a81c74d6c40f5ad977c2c91e6c406"
+}

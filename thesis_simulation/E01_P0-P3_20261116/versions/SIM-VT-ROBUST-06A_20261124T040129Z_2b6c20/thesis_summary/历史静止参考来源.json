@@ -1,0 +1,80 @@
+[
+  {
+    "series": "M3_INDEP_SETTLE",
+    "group": "SIM-VT-M3-INDEP-01_20261122T042025Z_e2d526_physical_source_01",
+    "trial": "SIM-VT-M3-INDEP-01_20261122T042025Z_e2d526_independent_settled",
+    "initialization": "SIM-VT-M3-INDEP-01_20261122T042025Z_e2d526_fresh_init_01",
+    "source_model": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+    "samples": 128,
+    "times_s": [
+      0.002,
+      0.25600000000000017
+    ],
+    "max_ref_difference": [
+      0.01745329251994332,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "bitwise_ref_match": false,
+    "source_npz_sha256": "3b963d3af5df9c3bcc3769ba82a9a80efa2689f214f00499ea493b0dffe1d087",
+    "source_index_sha256": "d4e096da26297b5979bc4a57f1fabaf40eed925fd0714fa4d49bfca8ec361b06",
+    "trajectory_digest": "3b963d3af5df9c3bcc3769ba82a9a80efa2689f214f00499ea493b0dffe1d087"
+  },
+  {
+    "series": "M3_REAPPEAR_SETTLE",
+    "group": "SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877_physical_source_01",
+    "trial": "SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877_independent_settled",
+    "initialization": "SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877_fresh_init_01",
+    "source_model": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+    "samples": 128,
+    "times_s": [
+      0.002,
+      0.25600000000000017
+    ],
+    "max_ref_difference": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "bitwise_ref_match": true,
+    "source_npz_sha256": "8314be4c17ab1c9bf7f048f4998b2558a99916a202b3e048fc89cc57e39fa983",
+    "source_index_sha256": "e789b5c0f905f6890b8140ff560bdadf0589eff0ca3ec18e5723b35b7a1c9d86",
+    "trajectory_digest": "8314be4c17ab1c9bf7f048f4998b2558a99916a202b3e048fc89cc57e39fa983"
+  },
+  {
+    "series": "OBSPOSE03_SETTLE",
+    "group": "SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228_physical_source_01",
+    "trial": "SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228_independent_settled",
+    "initialization": "SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228_fresh_init_01",
+    "source_model": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+    "samples": 128,
+    "times_s": [
+      0.002,
+      0.25600000000000017
+    ],
+    "max_ref_difference": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "bitwise_ref_match": true,
+    "source_npz_sha256": "60909956f268356c7782096b3723bbb0eb50672480d3dfcc27c1c0ad1402c7d3",
+    "source_index_sha256": "aeaff4ff0a0260bd7eb778b142ef37996962a76b23a7788a1ed230b5b46c7a1d",
+    "trajectory_digest": "60909956f268356c7782096b3723bbb0eb50672480d3dfcc27c1c0ad1402c7d3"
+  }
+]

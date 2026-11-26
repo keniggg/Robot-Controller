@@ -1,0 +1,74 @@
+{
+  "methods": {
+    "A": {
+      "decision_lower_source": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-02_20261123T031125Z_069836/collision_analysis/precision_frontier_A.json",
+        "sha256": "8b8c47664cef3dc654bd3c6ed68c88f59a710a4522046cc2483a570b116995e7"
+      },
+      "final_all_cells_at_target": false,
+      "final_cells_below_target": 27584,
+      "initial_floor_m": 0.0010212089012290402,
+      "refinement_target_m": 0.003245505,
+      "precision_certified": false,
+      "precision_undecided": 27584,
+      "precision_native": 70534,
+      "precision_positive_leaves": 21476,
+      "whole_signed_box_upper_probe_m": 0.003345505444020733,
+      "other_links_transition_m": 0.03482727170837608
+    },
+    "B": {
+      "decision_lower_source": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-02_20261123T031125Z_069836/collision_analysis/precision_frontier_B.json",
+        "sha256": "36a7c65d8199feff4a48a653d46fb76860de17e6631c1260a449d1e9888f4b93"
+      },
+      "final_all_cells_at_target": false,
+      "final_cells_below_target": 19200,
+      "initial_floor_m": 0.001032130250306908,
+      "refinement_target_m": 0.003245505,
+      "precision_certified": false,
+      "precision_undecided": 19200,
+      "precision_native": 61126,
+      "precision_positive_leaves": 20964,
+      "whole_signed_box_upper_probe_m": 0.003345505444020733,
+      "other_links_transition_m": 0.03513262978510424
+    },
+    "C": {
+      "other_links_transition_m": 0.033804372788260505
+    }
+  },
+  "common_lower_m": [
+    0.003130912315327431,
+    0.07667224412724799,
+    0.004996857520784201,
+    0.004745643591678204,
+    0.003130912315327431,
+    0.003254479757345575
+  ],
+  "limit_radii": [
+    0.7714111439213568,
+    0.7285411147634474,
+    0.5037330469277934,
+    0.4051102701467678,
+    0.28236017849710754,
+    0.22492991643954768
+  ],
+  "common_strong_source": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-02_20261123T031125Z_069836/continuous_certificates/common_tighter/isolated/strengthened_common.npz",
+    "sha256": "a468656405e63ef6c81c9870d491564836d758256ce646b0e405f10dd1c44559"
+  },
+  "same_clock_grid": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-02_20261123T031125Z_069836/continuous_certificates/final_path_binding.json",
+    "sha256": "7dab91f0abb415067b03ff9971931347fa4f11accd86a2f6c4300d4ee22ba23b"
+  },
+  "compare": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-02_20261123T031125Z_069836/collision_analysis/certificate_comparison.csv",
+    "sha256": "5cf2409897ddf14420773d09a971e35ec5bf8a64deb8a8f78ee8a52a92401b69"
+  },
+  "direct_figures": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-02_20261123T031125Z_069836/collision_analysis/station_profile_final.csv",
+    "sha256": "17b07b7b182b21b786e679876f8673789115de201db2ed61ae159991c14a973d"
+  },
+  "physical_error_source_groups": 1,
+  "physics_steps": 0,
+  "control_writes": 0
+}

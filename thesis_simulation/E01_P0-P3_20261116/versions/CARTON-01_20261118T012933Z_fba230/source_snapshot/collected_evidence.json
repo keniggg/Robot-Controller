@@ -1,0 +1,67 @@
+[
+  {
+    "path": "results/geometry/geometry_config.json",
+    "source": "/tmp/carton01_geometry/geometry_config.json",
+    "sha256": "43b39fca8026d098cdda0061bfe3905d549cbe196e7244c82ea79518101f6d8b"
+  },
+  {
+    "path": "results/geometry/geometry_results.json",
+    "source": "/tmp/carton01_geometry/geometry_results.json",
+    "sha256": "a44101d81616f7d1b6a78930d5b934fe191b2bf21869773cfd14a59bc5ae9dc9"
+  },
+  {
+    "path": "results/geometry/geometry_summary.json",
+    "source": "/tmp/carton01_geometry/geometry_summary.json",
+    "sha256": "5cc98b9904deab943d925d57e7227dc19b54e47e67c8e42a7febcf4afd7e319c"
+  },
+  {
+    "path": "results/geometry/measure_visible_geometry.py",
+    "source": "/tmp/carton01_geometry/measure_visible_geometry.py",
+    "sha256": "ebeb81ee8704a19fa1437388d0f4d422315f9f39b7fb6183fa8452af767e28af"
+  },
+  {
+    "path": "results/geometry/A_manual_top_corners.png",
+    "source": "/tmp/carton01_geometry/A_manual_top_corners.png",
+    "sha256": "36a18e65415b177073e4918381bc149005b519bfff4da997aabfc28aebfa35a7"
+  },
+  {
+    "path": "results/geometry/B_manual_top_corners.png",
+    "source": "/tmp/carton01_geometry/B_manual_top_corners.png",
+    "sha256": "03c732a127332bf3f1e06da993a5a157f724e223aa80edf2eb3520243ff2cfd0"
+  },
+  {
+    "path": "results/geometry/A_planes_camera_m.npz",
+    "source": "/tmp/carton01_geometry/A_planes_camera_m.npz",
+    "sha256": "5eb7b0ff33ecb1074841d11917995a0cf10faea90932ddaeb4b986552277448d"
+  },
+  {
+    "path": "results/geometry/B_planes_camera_m.npz",
+    "source": "/tmp/carton01_geometry/B_planes_camera_m.npz",
+    "sha256": "d0b521c5f6f5a5b94349fce2d38d36504fd23ce1481273d17d399b6d5b61c9c9"
+  },
+  {
+    "path": "results/model_source/model_source_audit.json",
+    "source": "/tmp/carton01_model_source/model_source_audit.json",
+    "sha256": "c9231b8e2441947891d0b46f3ab14250c8c2439be6326b8a072abde805a3673c"
+  },
+  {
+    "path": "results/model_source/model_source_audit.md",
+    "source": "/tmp/carton01_model_source/model_source_audit.md",
+    "sha256": "732d532c259ad5da30ae17dd309f63753e0265c8de27ec9d40a449c255e97b1d"
+  },
+  {
+    "path": "results/model_source/candidate_rgb_inventory.csv",
+    "source": "/tmp/carton01_model_source/candidate_rgb_inventory.csv",
+    "sha256": "a630c8b368751f643e53a9ad5e73bdc3ffb5682efa9751967ac51b25dd354c45"
+  },
+  {
+    "path": "results/model_source/audit_model_sources.py",
+    "source": "/tmp/carton01_model_source/audit_model_sources.py",
+    "sha256": "286ce185f8665ed7d32b1371116b9243e8efd43c8e77321f6862bde1425150e1"
+  },
+  {
+    "path": "source_snapshot/historical_pair_REC_20261024_RESULT_zh.md",
+    "source": "/home/zhuyupei/alicia_wa_full/新实验记录/vmware_offline_handoff/prior_experiment/pair_run_20261024T031525_908621Z/verification_20261024T031945_494127Z/RESULT_zh.md",
+    "sha256": "abc1dfa279fb267f48048a040f6753c59bc0a166af9ec5b40006210a7b7a6477"
+  }
+]

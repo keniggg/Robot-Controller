@@ -1,0 +1,173 @@
+{
+  "actual_aperture_m": 0.049999493996214055,
+  "contacts": [
+    {
+      "body1": "detected_support",
+      "body2": "diagnostic_target",
+      "distance_m": 0.0,
+      "force_torque_contact_frame": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "geom1": 23,
+      "geom2": 21,
+      "normal_contact_frame": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "normal_force_n": 0.0,
+      "position_m": [
+        -0.0714485124199691,
+        -0.37942151143687486,
+        0.0
+      ],
+      "target_finger": false,
+      "target_support": true
+    },
+    {
+      "body1": "detected_support",
+      "body2": "diagnostic_target",
+      "distance_m": 0.0,
+      "force_torque_contact_frame": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "geom1": 23,
+      "geom2": 21,
+      "normal_contact_frame": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "normal_force_n": 0.0,
+      "position_m": [
+        -0.1253802153644798,
+        -0.3225186871000719,
+        0.0
+      ],
+      "target_finger": false,
+      "target_support": true
+    },
+    {
+      "body1": "detected_support",
+      "body2": "diagnostic_target",
+      "distance_m": 0.0,
+      "force_torque_contact_frame": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "geom1": 23,
+      "geom2": 21,
+      "normal_contact_frame": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "normal_force_n": 0.0,
+      "position_m": [
+        -0.0901088646355202,
+        -0.39710753289992806,
+        0.0
+      ],
+      "target_finger": false,
+      "target_support": true
+    },
+    {
+      "body1": "detected_support",
+      "body2": "diagnostic_target",
+      "distance_m": 0.0,
+      "force_torque_contact_frame": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "geom1": 23,
+      "geom2": 21,
+      "normal_contact_frame": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "normal_force_n": 0.0,
+      "position_m": [
+        -0.1440405675800309,
+        -0.3402047085631251,
+        0.0
+      ],
+      "target_finger": false,
+      "target_support": true
+    }
+  ],
+  "initial_ctrl": [
+    -1.8607186957052828,
+    0.3390097541227267,
+    -0.11351457830353745,
+    -0.010737865515199488,
+    -0.3712233506683252,
+    -0.006135923151542565,
+    -0.025,
+    0.025
+  ],
+  "initial_qpos": [
+    -1.8607186957052828,
+    0.3390097541227267,
+    -0.11351457830353745,
+    -0.010737865515199488,
+    -0.3712233506683252,
+    -0.006135923151542565,
+    -0.025,
+    0.025,
+    -0.10774454,
+    -0.35981311,
+    0.00625,
+    0.39502887597476455,
+    0.0,
+    0.0,
+    0.9186687036936189
+  ],
+  "initial_qvel": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "initial_scene": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-CARTON-BIND-01_20261119T083830Z_b870d6/configs/initial_scene.json",
+    "sha256": "9a9c8158c9df470a0c251f663ee4883a7e999f6da3e768472fafaa9e64b40c18"
+  },
+  "mj_step_calls": 0,
+  "model_sha256": "e2821dfa90f275170b9acef6eb8cd2cf41e436f9d12b4a1df5171b83af205dc0",
+  "passed": true,
+  "reason": null,
+  "requested_opening_m": 0.05,
+  "schema": 1,
+  "scope": "same-model original worker reset and contact classifier, no path or closure",
+  "simulation_time_s": 0.0,
+  "source_group_id": "SIM-VT-CARTON-BIND-01_pilot_stationary_01"
+}

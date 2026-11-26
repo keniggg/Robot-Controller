@@ -1,0 +1,1002 @@
+--- a/simulation_validation/production_sensor_graph.py
++++ b/simulation_validation/production_sensor_graph.py
+@@ -17,6 +17,7 @@
+ from .replay import original_module
+ from .transport import UnavailableBoundary
+ from .virtual_feedback import VirtualFeedback
++from .production_candidate_loader import audit_status as production_candidate_audit_status
+ 
+ 
+ class ProductionSensorGraph:
+@@ -34,6 +35,14 @@
+                  contact_linear_tolerance_candidate=False,arm_write_barrier_candidate=False,
+                  quiesce_idle_drain_candidate=False,closure_endpoint_handshake_candidate=False,
+                  completion_source_poll_candidate=False):
++        from . import production_candidate_loader as production_candidate
++        self.production_candidate_binding = None
++        self.production_candidate_import = None
++        if production_candidate.selected():
++            if not (closure_phase_qualification and virtual_execution and task_clock_mode == 'physics'):
++                raise ValueError('production candidate requires qualified isolated physical-time closure task')
++            if contact_geometry_baseline_candidate:
++                raise ValueError('ordinary production candidate and old baseline derivative are mutually exclusive')
+         from .actuation_response_candidate import validate_scope
+         validate_scope(actuation_response_candidate,qualified_phase=bool(closure_phase_qualification),
+                        virtual_execution=virtual_execution,task_clock=task_clock_mode)
+@@ -158,6 +167,10 @@
+                 monotonic_origin_ns=time.monotonic_ns()),task_clock_output=self.output/'task_clock')
+         self.bus=transport(params,meta['stamp_ns'],
+             minimum_delivery_delay_ns=round(message_latency_ms*1e6),**task_clock_options).install()
++        # Install ordinary candidate modules only after the local ROS transport
++        # exists and before evaluator/gateway imports can capture original code.
++        self.production_candidate_binding = production_candidate.install_from_manifest()
++        self.production_candidate_import = production_candidate.import_receipt()
+         self.buslogs=self.bus.logs
+         self.epoch=meta['stamp_ns'];self.run_id=meta['run_id'];self.restore=[]
+         self.native=None;self.diagnostics=None;self.twin_boundary=None;self.execution=None
+@@ -262,6 +275,14 @@
+                 with self.bus.node('/'+name,remaps):
+                     module=original_module('_simulation_original_'+name,path)
+                     self.bus.bind_module_clocks();self.nodes[key]=getattr(module,klass)()
++            if self.production_candidate_binding is not None:
++                actual_gateway = production_candidate.verify_gateway(self.nodes['gateway'])
++                write_new(self.output/'production_candidate_gateway_import.json', dict(
++                    binding=self.production_candidate_binding,
++                    import_receipt=self.production_candidate_import,
++                    actual_gateway=actual_gateway,
++                    old_contact_geometry_baseline_candidate=False,
++                    module_import_is_not_execution_proof=True))
+             if graph_source_speed_profiles:
+                 from .execution_speed_profile import GatewaySpeedProfiles
+                 self.execution.speed_profiles=GatewaySpeedProfiles(self.nodes['gateway'],params)
+@@ -396,6 +417,8 @@
+                 real_time_sensor_delivery_qualified=False,
+                 task_clock_mode=task_clock_mode,
+                 contact_geometry_baseline_candidate=contact_geometry_baseline_candidate,
++                production_candidate_binding=self.production_candidate_binding,
++                production_candidate_import=self.production_candidate_import,
+                 post_commit_stationary_candidate=post_commit_stationary_candidate,
+                 contact_linear_tolerance_candidate=contact_linear_tolerance_candidate,
+                 arm_write_barrier_candidate=arm_write_barrier_candidate,
+@@ -573,6 +596,9 @@
+             initial_target_policy=self.initial_target_policy,
+             candidate_height_policy=self.candidate_height_policy,
+             contact_geometry_baseline_candidate=self.contact_geometry_baseline_candidate,
++            production_candidate_binding=self.production_candidate_binding,
++            production_candidate_import=self.production_candidate_import,
++            production_candidate_audit_status=production_candidate_audit_status(),
+             post_commit_stationary_candidate=self.post_commit_stationary_candidate,
+             contact_linear_tolerance_candidate=self.contact_linear_tolerance_candidate,
+             arm_write_barrier_candidate=getattr(self,'arm_write_barrier_candidate',False),
+--- a/simulation_validation/a_twin_evaluator.py
++++ b/simulation_validation/a_twin_evaluator.py
+@@ -234,6 +234,9 @@
+     """
+     def __init__(self, *, scene_manifest, parameter_record, qualification_record=None,
+                  allow_measured_policy_derivation=False):
++        from . import production_candidate_loader
++        self.production_candidate_binding = production_candidate_loader.install_from_manifest()
++        self._production_candidate_loader = production_candidate_loader
+         self.mj, self.np, self.engine = load_engine()
+         self.manifest_ref = dict(scene_manifest)
+         self.parameter_ref = dict(parameter_record)
+@@ -300,6 +303,10 @@
+                 'observation_path_guard.py', 'stationary_following.py', 'following_model.py',
+                 'contact_linear_compensation.py', 'pregrasp_compensation.py', 'moveit_planner.py')))}
+         self.source_hashes.update({r['path']: r['sha256'] for r in self.server_contract['sources']})
++        # Retain original source pins as original-file evidence. The actual
++        # imported candidate modules, manifest record and loader are additional
++        # source identities; old qualification cannot qualify this binding.
++        self.source_hashes.update(production_candidate_loader.source_bindings())
+         self.binding = qualification_binding(self.model_ref['sha256'], self.parameter_ref['sha256'], self.source_hashes)
+         self.qualification_ref = dict(qualification_record) if qualification_record else None
+         self._verified_trace_sequences = {}
+@@ -361,6 +368,7 @@
+         return qualification_checks(reports)['qualified']
+ 
+     def assert_sources_current(self):
++        self._production_candidate_loader.assert_current(self.production_candidate_binding)
+         for path, sha in self.source_hashes.items():
+             checked_path(dict(path=path, sha256=sha))
+         checked_path(self.model_ref)
+@@ -380,7 +388,7 @@
+             require_lift_success=require_lift)
+ 
+     def configuration(self):
+-        return dict(kind='request_derived_A_dynamic_predictor', binding=self.binding,
++        result = dict(kind='request_derived_A_dynamic_predictor', binding=self.binding,
+             scene_manifest=self.manifest_ref, parameter_record=self.parameter_ref,
+             qualification=self.qualification_ref, qualified_for_gate=self.qualified_for_gate,
+             original_server_contract=self.server_contract, bare_backend_default_snapshot_age_sec=self.engine.MAX_SNAPSHOT_AGE_SEC,
+@@ -389,6 +397,10 @@
+             controller='original Noetic segment coefficients and ctrl-only source command',
+             physical_fidelity='ideal A servo/material model; no hardware calibration',
+             result_scope='prediction only; never world rollout or complete-task success')
++        if getattr(self, 'production_candidate_binding', None) is not None:
++            result.update(production_candidate_binding=deepcopy(self.production_candidate_binding),
++                          production_candidate_import=self._production_candidate_loader.import_receipt())
++        return result
+ 
+     def _compiled_contract(self, model):
+         np, mj, original = self.np, self.mj, self.source_model
+--- /dev/null
++++ b/simulation_validation/production_candidate_loader.py
+@@ -0,0 +1,450 @@
++"""Hash-bound ordinary production-module candidates in isolated simulations.
++
++No candidate is selected by default. Selection is data in the frozen isolated
++source manifest, not a command or deployment channel. The only supported
++candidate replaces the two reviewed mapped-contact robot modules. Its helper
++is observed transparently: actual arguments, return objects and exceptions
++are never replaced, and an audit failure never changes a helper's outcome.
++"""
++import functools
++from copy import deepcopy
++import hashlib
++import importlib
++import inspect
++import json
++import os
++from pathlib import Path
++import re
++import sys
++import threading
++
++from .evidence import checked_path, digest, plain, reference, write_new
++from .isolation import WORKSPACE
++
++
++MANIFEST_KEY = 'production_candidate_record'
++KIND = 'isolated_production_module_candidate'
++POLICY = 'mapped_contact_geometry_baseline_v1'
++PACKAGE = 'alicia_flexible_grasp.robot'
++NAMES = ('contact_geometry_baseline', 'contact_linear_compensation')
++MAX_CALL_RECORDS = 128
++_ACTIVE = None
++_SELECTION_CACHE = None
++_SELECTION_LOCK = threading.RLock()
++_INSTALL_LOCK = threading.RLock()
++
++
++def _require(ok, message):
++    if not ok:
++        raise ValueError(message)
++
++
++def _kernel():
++    _require(os.environ.get('INTEGRATED_SANDBOX') == '1',
++             'production candidate requires kernel isolation')
++    host = os.environ.get('INTEGRATED_HOST_NET_NS')
++    current = os.readlink('/proc/self/ns/net')
++    _require(host and current and current != host,
++             'production candidate requires a private network namespace')
++
++
++def _ref(value, manifest=None):
++    _require(isinstance(value, dict) and set(value) == {'path', 'sha256'},
++             'production candidate requires exact path/SHA references')
++    _require(isinstance(value['path'], str) and isinstance(value['sha256'], str)
++             and re.fullmatch('[0-9a-f]{64}', value['sha256']) is not None,
++             'canonical path and SHA256 strings required')
++    preliminary = Path(value['path'])
++    _require(preliminary.is_absolute() and preliminary.resolve(strict=True) == preliminary
++             and preliminary.is_file(), 'canonical regular-file reference required')
++    path = checked_path(value)
++    _require(path.is_file(), 'production candidate reference is not a regular file')
++    if manifest is not None:
++        _require(manifest.get('canonical_source_sha256', {}).get(str(path)) == value['sha256'],
++                 'production candidate file is not bound by this source manifest')
++    return path
++
++
++def _selection():
++    # Selection is process-local and normally read only at construction/source
++    # assertions, never at every graph update. Keep parsed immutable evidence,
++    # but verify bytes again: inode/mtime alone is not source authority.
++    with _SELECTION_LOCK:
++        return _selection_locked()
++
++
++def _selection_locked():
++    global _SELECTION_CACHE
++    path = os.environ.get('INTEGRATED_SOURCE_MANIFEST')
++    if path is None:
++        _require(_ACTIVE is None, 'active candidate source manifest disappeared')
++        return None
++    manifest_path = Path(path)
++    _require(manifest_path.is_absolute() and manifest_path.resolve(strict=True) == manifest_path,
++             'canonical isolated source manifest required')
++    _require(manifest_path.stat().st_size <= 16*1024*1024,
++             'bounded isolated source manifest required')
++    raw = manifest_path.read_bytes()
++    manifest_sha = hashlib.sha256(raw).hexdigest()
++    cached = _SELECTION_CACHE
++    if (cached is not None and cached['path'] == str(manifest_path)
++            and cached['sha256'] == manifest_sha):
++        selection = cached['selection']
++        if selection is None:
++            _require(_ACTIVE is None, 'active candidate selection disappeared')
++            return None
++        _kernel()
++        for ref, bound in cached['refs']:
++            _ref(ref, cached['manifest'] if bound else None)
++        return selection
++    manifest = json.loads(raw)
++    _require(isinstance(manifest, dict)
++             and isinstance(manifest.get('canonical_source_sha256', {}), dict),
++             'source manifest must contain a canonical source map')
++    ref = manifest.get(MANIFEST_KEY)
++    if ref is None:
++        _require(_ACTIVE is None, 'active candidate selection disappeared')
++        _SELECTION_CACHE = dict(path=str(manifest_path), sha256=manifest_sha,
++                                manifest=manifest, selection=None, refs=[])
++        return None
++    _kernel()
++    record_path = _ref(ref, manifest)
++    _require(record_path.stat().st_size <= 65536, 'bounded production candidate record required')
++    record = json.loads(record_path.read_bytes())
++    expected = {'schema', 'kind', 'policy', 'candidate_root', 'modules',
++                'original_sources', 'patch', 'targeted_checks',
++                'hardware_connected', 'production_applied'}
++    _require(isinstance(record, dict) and set(record) == expected
++             and type(record['schema']) is int and record['schema'] == 1
++             and record['kind'] == KIND and record['policy'] == POLICY
++             and record['hardware_connected'] is False and record['production_applied'] is False,
++             'unsupported or out-of-scope production candidate record')
++    _require(isinstance(record['candidate_root'], str) and isinstance(record['modules'], dict),
++             'candidate root and module map have invalid types')
++    root = Path(record['candidate_root'])
++    _require(root.is_absolute() and root.resolve(strict=True) == root
++             and (WORKSPACE/'.runtime') in root.parents,
++             'candidate root must be a canonical reviewed workspace runtime directory')
++    robot = root/'src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/robot'
++    _require(set(record['modules']) == {PACKAGE+'.'+n for n in NAMES},
++             'only the two declared mapped-contact modules may be substituted')
++    modules = {}
++    for name in NAMES:
++        full = PACKAGE+'.'+name
++        path = _ref(record['modules'][full], manifest)
++        _require(path == robot/(name+'.py'), 'candidate module path differs from its fixed role')
++        modules[full] = dict(record['modules'][full])
++    original = WORKSPACE/'src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/robot/contact_linear_compensation.py'
++    originals = record['original_sources']
++    _require(isinstance(originals, dict) and set(originals) == {str(original)},
++             'one retained original contact-linear source must be declared')
++    _ref(dict(path=str(original), sha256=originals[str(original)]), manifest)
++    _ref(record['patch'])
++    checks_path = _ref(record['targeted_checks'])
++    _require(checks_path.stat().st_size <= 8*1024*1024,
++             'bounded candidate directed checks required')
++    checks = json.loads(checks_path.read_bytes())
++    _require(checks.get('all_passed') is True and checks.get('exact_collected_test_coverage') is True
++             and type(checks.get('total_collected')) is int and checks['total_collected'] > 0
++             and checks['total_collected'] == checks.get('total_executed')
++             and all(checks.get(k) == 0 for k in ('total_failures', 'total_errors', 'total_skipped'))
++             and checks.get('candidate_patch_applied') is False
++             and checks.get('production_deployed') is False,
++             'complete source-bound candidate directed checks required')
++    criteria_path = _ref(checks['criteria'])
++    _require(criteria_path.stat().st_size <= 8*1024*1024,
++             'bounded candidate directed-check criteria required')
++    criteria = json.loads(criteria_path.read_bytes())
++    _require(criteria.get('candidate_patch') == record['patch'], 'checks bind another production patch')
++    for bound in modules.values():
++        _require(criteria.get('candidate_sources', {}).get(bound['path']) == bound['sha256'],
++                 'candidate module bytes differ from the directed checks')
++    executed = [r for r in checks.get('records', []) if r.get('stage') == 'run']
++    _require(executed and all(r.get('complete') is True and r.get('isolation', {}).get('passed') is True
++             and r.get('modules') == {n: modules[PACKAGE+'.'+n] for n in NAMES} for r in executed),
++             'directed checks did not actually import both candidate modules')
++    loader_ref = reference(__file__)
++    _require(manifest.get('canonical_source_sha256', {}).get(loader_ref['path']) == loader_ref['sha256'],
++             'candidate loader must bind this frozen source manifest')
++    selection = dict(record_ref=dict(ref), record=record, modules=modules,
++                original=dict(path=str(original), sha256=originals[str(original)]),
++                loader_ref=loader_ref, robot=robot)
++    refs = [(dict(ref), True), (selection['original'], True), (loader_ref, True)]
++    refs += [(value, True) for value in modules.values()]
++    refs += [(record['patch'], False), (record['targeted_checks'], False), (checks['criteria'], False)]
++    _SELECTION_CACHE = dict(path=str(manifest_path), sha256=manifest_sha,
++                            manifest=manifest, selection=selection, refs=refs)
++    return selection
++
++
++def selected():
++    """Read-only preflight; does not import or replace a production module."""
++    value = _selection()
++    return value is not None
++
++
++def _snapshot(arguments):
++    context = arguments['context']
++    trajectory = arguments['trajectory']
++    sample = arguments['sample']
++    domain = arguments['reference_domain']
++    node = arguments['node']
++    model = getattr(context.get('physical_reference_episode'), 'model', None)
++    joint = trajectory.joint_trajectory
++    from alicia_flexible_grasp.robot.observation_path_guard import wire_digest
++    key = 'accepted_positions_rad' if domain == 'physical' else 'sdk_positions_rad'
++    return dict(reference_domain=domain, trajectory_sha256=wire_digest(trajectory),
++        sample_sha256=digest(sample), source_bias_sha256=getattr(model, 'digest', None),
++        binding_id=getattr(model, 'binding_id', None), epoch_ns=getattr(model, 'epoch_ns', None),
++        context_epoch_ns=context.get('epoch'), live_control_epoch_ns=getattr(node, '_control_reference_epoch_ns', None),
++        joint_names=list(joint.joint_names), first_waypoint_positions=plain(joint.points[0].positions),
++        first_waypoint_velocities=plain(joint.points[0].velocities),
++        first_waypoint_accelerations=plain(joint.points[0].accelerations),
++        frozen_source_start=plain(sample[key]), original_start_tolerance_rad=1e-9,
++        source_stamps={k: plain(v) for k, v in sample.items()
++                       if 'stamp' in k or k.endswith('_ns') or k.endswith('_sec')},
++        provider='_observation_reference_for_domain')
++
++
++def _hold(value):
++    return dict(hold={k: plain(getattr(value, k)) for k in ('positions', 'velocities', 'accelerations')},
++        provider_metadata={k: plain(getattr(value, k)) for k in (
++            'controller_stamp_sec', 'sdk_stamp_sec', 'reference_domain', 'physical_positions',
++            'physical_binding_id', 'source_bias_sha256') if hasattr(value, k)})
++
++
++def _atomic(path, value):
++    data = (json.dumps(plain(value), sort_keys=True, indent=2, allow_nan=False)+'\n').encode()
++    temporary = path.with_name('.'+path.name+'.tmp')
++    with temporary.open('wb') as stream:
++        stream.write(data)
++    os.replace(temporary, path)
++    _require(path.read_bytes() == data, 'candidate audit readback differs')
++
++
++class _Audit:
++    def __init__(self, binding, original):
++        root = Path(os.environ['SIMULATION_VALIDATION_OUTPUT'])
++        _require(root.is_absolute() and root.resolve(strict=True) == root,
++                 'candidate audit requires the actual isolated output root')
++        self.root = root/'production_candidate_calls'/str(os.getpid())
++        self.root.mkdir(parents=True)
++        self.binding = binding
++        self.original = original
++        self.signature = inspect.signature(original)
++        self.lock = threading.RLock()
++        self.calls = self.recorded = self.successful = self.rejected = 0
++        self.completed = 0
++        self.errors = []
++        self.import_ref = None
++
++    def seal_import(self):
++        original = self.original
++        binding = self.binding
++        self.import_ref = write_new(self.root/'import.json', dict(schema=1,
++            kind='actual_production_candidate_import', pid=os.getpid(), **binding,
++            original_function_code_filename=original.__code__.co_filename,
++            original_function_source_sha256=hashlib.sha256(inspect.getsource(original).encode()).hexdigest(),
++            actual_helper_module=original.__module__, maximum_call_records=MAX_CALL_RECORDS,
++            import_is_not_execution_proof=True, observer_modifies_arguments=False))
++        self._summary()
++
++    def status(self):
++        with self.lock:
++            return dict(schema=1, kind='transparent_production_candidate_call_summary',
++                pid=os.getpid(), record=self.binding['record'], import_receipt=self.import_ref,
++                calls_seen=self.calls, recorded_calls=self.recorded,
++                completed_calls=self.completed, inflight_calls=self.calls-self.completed,
++                successful_calls=self.successful, rejected_calls=self.rejected,
++                maximum_call_records=MAX_CALL_RECORDS, overflow=self.calls > MAX_CALL_RECORDS,
++                audit_errors=list(self.errors), audit_error=bool(self.errors),
++                complete=(self.calls <= MAX_CALL_RECORDS and not self.errors
++                    and self.calls == self.completed == self.recorded
++                    and self.successful+self.rejected == self.completed))
++
++    def _summary(self):
++        _atomic(self.root/'summary.json', self.status())
++
++    def _error(self, exc):
++        with self.lock:
++            if len(self.errors) < 16:
++                self.errors.append(dict(type=type(exc).__name__, message=str(exc)[:1000]))
++
++    def _diagnostic(self, row, name, exc):
++        row[name] = dict(type=type(exc).__name__, message=str(exc)[:1000])
++        self._error(exc)
++
++    def wrap(self):
++        audit = self
++        original = self.original
++
++        @functools.wraps(original)
++        def observed(*args, **kwargs):
++            with audit.lock:
++                audit.calls += 1
++                sequence = audit.calls
++                try:
++                    audit._summary()
++                except BaseException as diagnostic:
++                    audit._error(diagnostic)
++            row = dict(schema=1, kind='transparent_production_candidate_call',
++                pid=os.getpid(), thread_id=threading.get_ident(), call_sequence=sequence,
++                record=audit.binding['record'], observer_source=audit.binding['loader_source'],
++                callee_source=audit.binding['actual_module_sources'][PACKAGE+'.contact_geometry_baseline'],
++                original_function_code_filename=original.__code__.co_filename,
++                original_invocations=0, accepted=False, observer_modified_arguments=False,
++                returned_value_is_original_result=False, same_exception_rethrown=False,
++                trajectory_modified=None, sample_modified=None, source_timestamps_changed=None)
++            arguments = before = None
++            try:
++                arguments = audit.signature.bind(*args, **kwargs).arguments
++                before = _snapshot(arguments)
++                row.update(before)
++            except BaseException as diagnostic:
++                audit._diagnostic(row, 'before_snapshot_error', diagnostic)
++            try:
++                row['original_invocations'] = 1
++                result = original(*args, **kwargs)
++                row.update(accepted=True, returned_value_is_original_result=True)
++                try:
++                    row.update(_hold(result))
++                except BaseException as diagnostic:
++                    audit._diagnostic(row, 'hold_snapshot_error', diagnostic)
++                return result
++            except BaseException as exc:
++                row.update(exception_type=type(exc).__name__, exception_module=type(exc).__module__,
++                           reason=str(exc)[:2000], same_exception_rethrown=True)
++                raise
++            finally:
++                try:
++                    if arguments is not None:
++                        try:
++                            after = _snapshot(arguments)
++                            row['after'] = after
++                            if before is not None:
++                                row.update(trajectory_modified=before['trajectory_sha256'] != after['trajectory_sha256'],
++                                    sample_modified=before['sample_sha256'] != after['sample_sha256'],
++                                    source_timestamps_changed=before['source_stamps'] != after['source_stamps'])
++                        except BaseException as diagnostic:
++                            audit._diagnostic(row, 'after_snapshot_error', diagnostic)
++                    with audit.lock:
++                        audit.completed += 1
++                        audit.successful += int(row['accepted'])
++                        audit.rejected += int(not row['accepted'])
++                        if sequence <= MAX_CALL_RECORDS:
++                            write_new(audit.root/('call_%06d.json'%sequence), row)
++                            audit.recorded += 1
++                        audit._summary()
++                except BaseException as diagnostic:
++                    with audit.lock:
++                        audit._error(diagnostic)
++                        try:
++                            audit._summary()
++                        except BaseException as summary_error:
++                            audit._error(summary_error)
++        return observed
++
++
++def _verify_active(selection):
++    _require(_ACTIVE is not None and selection['record_ref'] == _ACTIVE['binding']['record'],
++             'candidate record changed within this process')
++    _require(_ACTIVE['binding']['actual_module_sources'] == selection['modules']
++             and _ACTIVE['binding']['loader_source'] == selection['loader_ref']
++             and _ACTIVE['binding']['retained_original_mixin'] == selection['original'],
++             'active candidate binding was changed')
++    for name in NAMES:
++        full = PACKAGE+'.'+name
++        module = sys.modules.get(full)
++        _require(module is not None and reference(module.__file__) == selection['modules'][full],
++                 'candidate module identity changed: '+full)
++    helper = sys.modules[PACKAGE+'.contact_geometry_baseline']
++    mixin = sys.modules[PACKAGE+'.contact_linear_compensation']
++    _require(helper.geometry_baseline is _ACTIVE['observed']
++             and mixin.geometry_baseline is _ACTIVE['observed']
++             and _ACTIVE['observed'].__wrapped__ is _ACTIVE['original']
++             and _ACTIVE['original'].__code__ is _ACTIVE['original_code']
++             and mixin.ContactLinearCompensationGateway._handle_contact_linear is _ACTIVE['handler']
++             and _ACTIVE['handler'].__code__ is _ACTIVE['handler_code'],
++             'candidate helper or observation wrapper was replaced')
++    return deepcopy(_ACTIVE['binding'])
++
++
++def install_from_manifest():
++    """Default-off, once per isolated process; import only the two fixed roles."""
++    with _INSTALL_LOCK:
++        return _install_locked()
++
++
++def _install_locked():
++    global _ACTIVE
++    selection = _selection()
++    if selection is None:
++        return None
++    if _ACTIVE is not None:
++        return _verify_active(selection)
++    for name in NAMES:
++        _require(PACKAGE+'.'+name not in sys.modules,
++                 'production candidate must load before either original robot module')
++    package = importlib.import_module(PACKAGE)
++    package.__path__.insert(0, str(selection['robot']))
++    helper = importlib.import_module(PACKAGE+'.contact_geometry_baseline')
++    _require(reference(helper.__file__) == selection['modules'][PACKAGE+'.contact_geometry_baseline'],
++             'helper import bypassed candidate source')
++    original = helper.geometry_baseline
++    _require(Path(original.__code__.co_filename).resolve(strict=True)
++             == Path(selection['modules'][PACKAGE+'.contact_geometry_baseline']['path']),
++             'candidate helper code filename differs')
++    binding = dict(policy=POLICY, record=selection['record_ref'],
++        actual_module_sources=selection['modules'], retained_original_mixin=selection['original'],
++        loader_source=selection['loader_ref'])
++    audit = _Audit(binding, original)
++    observed = audit.wrap()
++    helper.geometry_baseline = observed
++    mixin = importlib.import_module(PACKAGE+'.contact_linear_compensation')
++    _require(reference(mixin.__file__) == selection['modules'][PACKAGE+'.contact_linear_compensation'],
++             'mixin import bypassed candidate source')
++    handler = mixin.ContactLinearCompensationGateway._handle_contact_linear
++    _require(Path(handler.__code__.co_filename).resolve(strict=True)
++             == Path(selection['modules'][PACKAGE+'.contact_linear_compensation']['path']),
++             'candidate handler code filename differs')
++    audit.seal_import()
++    _ACTIVE = dict(binding=binding, audit=audit, observed=observed, original=original,
++                   original_code=original.__code__, handler=handler, handler_code=handler.__code__)
++    return _verify_active(selection)
++
++
++def source_bindings():
++    selection = _selection()
++    if selection is None:
++        return {}
++    binding = _verify_active(selection)
++    refs = [binding['record'], binding['loader_source'], *binding['actual_module_sources'].values()]
++    return {r['path']: r['sha256'] for r in refs}
++
++
++def assert_current(expected):
++    actual = install_from_manifest()
++    _require(actual == expected, 'production candidate selection or active modules changed')
++
++
++def audit_status():
++    return _ACTIVE['audit'].status() if _ACTIVE is not None else None
++
++
++def import_receipt():
++    return dict(_ACTIVE['audit'].import_ref) if _ACTIVE is not None else None
++
++
++def verify_gateway(node):
++    if _ACTIVE is None:
++        return None
++    _verify_active(_selection())
++    module = sys.modules[PACKAGE+'.contact_linear_compensation']
++    actual = getattr(node._handle_contact_linear, '__func__', None)
++    _require(actual is module.ContactLinearCompensationGateway._handle_contact_linear,
++             'gateway did not inherit the actual candidate contact-linear handler')
++    _require(actual.__globals__.get('geometry_baseline') is _ACTIVE['observed'],
++             'gateway candidate handler captured another baseline helper')
++    return dict(handler_module=actual.__module__, handler_code_filename=actual.__code__.co_filename,
++                source=_ACTIVE['binding']['actual_module_sources'][PACKAGE+'.contact_linear_compensation'],
++                helper_is_observed_production_function=actual.__globals__.get('geometry_baseline') is _ACTIVE['observed'])
+--- /dev/null
++++ b/simulation_validation/test_production_candidate_loader.py
+@@ -0,0 +1,425 @@
++"""Explicit Mock loader/observer contracts; no devices, ROS or physical steps.
++
++The selection tests use inert temporary module files, never execute them, and
++declare a Mock workspace and kernel identity. Install tests inject imports;
++they are not actual production import acceptance. The real whole-task entry
++must separately prove candidate imports and physical/wire calls.
++"""
++from copy import deepcopy
++import hashlib
++import importlib.util
++import json
++import os
++from pathlib import Path
++import sys
++import threading
++from types import FunctionType, ModuleType, SimpleNamespace as NS
++
++import pytest
++
++
++def _json(path, value):
++    path.parent.mkdir(parents=True, exist_ok=True)
++    path.write_text(json.dumps(value, sort_keys=True, indent=2)+'\n')
++
++
++@pytest.fixture
++def subject(monkeypatch):
++    # Works both in the reviewed staging directory and after root applies the
++    # same bytes beside the new runtime loader in simulation_validation.
++    path = Path(__file__).with_name('production_candidate_loader.py')
++    name = 'simulation_validation._production_loader_unit_subject'
++    spec = importlib.util.spec_from_file_location(name, path)
++    module = importlib.util.module_from_spec(spec)
++    monkeypatch.setitem(sys.modules, name, module)
++    spec.loader.exec_module(module)
++    monkeypatch.delenv('INTEGRATED_SOURCE_MANIFEST', raising=False)
++    return module
++
++
++@pytest.fixture
++def selection_case(subject, monkeypatch, tmp_path):
++    m = subject
++    workspace = tmp_path/'mock_workspace'
++    root = workspace/'.runtime/reviewed_mock_candidate'
++    robot = root/'src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/robot'
++    robot.mkdir(parents=True)
++    original = workspace/'src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/robot/contact_linear_compensation.py'
++    original.parent.mkdir(parents=True)
++    original.write_text('# retained Mock original, never imported\n')
++    modules = {}
++    for name in m.NAMES:
++        path = robot/(name+'.py')
++        path.write_text('# inert Mock '+name+', never executed\n')
++        modules[m.PACKAGE+'.'+name] = m.reference(path)
++    patch = root/'candidate.patch'
++    patch.write_text('Mock source-bound patch evidence\n')
++    criteria_path, checks_path = tmp_path/'criteria.json', tmp_path/'checks.json'
++    record_path, manifest_path = tmp_path/'record.json', tmp_path/'manifest.json'
++    criteria = dict(candidate_patch=m.reference(patch),
++        candidate_sources={r['path']: r['sha256'] for r in modules.values()})
++    checks = dict(all_passed=True, exact_collected_test_coverage=True,
++        total_collected=2, total_executed=2, total_failures=0,
++        total_errors=0, total_skipped=0, candidate_patch_applied=False,
++        production_deployed=False, records=[dict(stage='run',complete=True,
++            isolation=dict(passed=True),modules={n: modules[m.PACKAGE+'.'+n] for n in m.NAMES})])
++    record = dict(schema=1, kind=m.KIND, policy=m.POLICY, candidate_root=str(root),
++        modules=modules, original_sources={str(original):m.reference(original)['sha256']},
++        patch=m.reference(patch), targeted_checks={}, hardware_connected=False,
++        production_applied=False)
++    manifest = dict(canonical_source_sha256={
++        str(original):m.reference(original)['sha256'],
++        str(Path(m.__file__).resolve()):m.reference(m.__file__)['sha256'],
++        **{r['path']:r['sha256'] for r in modules.values()}})
++    c = NS(m=m, workspace=workspace, root=root, robot=robot, original=original,
++        modules=modules, patch=patch, criteria=criteria, checks=checks,
++        record=record, manifest=manifest, criteria_path=criteria_path,
++        checks_path=checks_path, record_path=record_path, manifest_path=manifest_path)
++
++    def refresh():
++        _json(criteria_path, criteria)
++        checks['criteria'] = m.reference(criteria_path)
++        _json(checks_path, checks)
++        record['targeted_checks'] = m.reference(checks_path)
++        _json(record_path, record)
++        manifest[m.MANIFEST_KEY] = m.reference(record_path)
++        manifest['canonical_source_sha256'][str(record_path)] = m.reference(record_path)['sha256']
++        _json(manifest_path, manifest)
++
++    c.refresh = refresh
++    monkeypatch.setattr(m, 'WORKSPACE', workspace)
++    monkeypatch.setenv('INTEGRATED_SOURCE_MANIFEST', str(manifest_path))
++    monkeypatch.setenv('INTEGRATED_SANDBOX','1')
++    monkeypatch.setenv('INTEGRATED_HOST_NET_NS','net:[explicit-mock-host]')
++    real_readlink = os.readlink
++    monkeypatch.setattr(m.os,'readlink',lambda p: 'net:[explicit-mock-private]'
++        if p == '/proc/self/ns/net' else real_readlink(p))
++    refresh()
++    return c
++
++
++def test_no_manifest_is_default_off_without_import_or_audit(subject):
++    assert subject.selected() is False
++    assert subject.install_from_manifest() is None
++    assert subject.source_bindings() == {}
++    assert subject.audit_status() is None
++    assert subject.import_receipt() is None
++
++
++@pytest.mark.parametrize('value', ({}, {'canonical_source_sha256':{}}))
++def test_manifest_without_selection_is_default_off(subject,monkeypatch,tmp_path,value):
++    path=tmp_path/'default.json';_json(path,value)
++    monkeypatch.setenv('INTEGRATED_SOURCE_MANIFEST',str(path))
++    monkeypatch.delenv('INTEGRATED_SANDBOX',raising=False)
++    assert subject.selected() is False
++
++
++def test_valid_source_bound_mock_record_selects_only_fixed_roles(selection_case):
++    c=selection_case
++    before={name:sys.modules.get(name) for name in c.modules}
++    value=c.m._selection()
++    assert value['record_ref'] == c.m.reference(c.record_path)
++    assert value['modules'] == c.modules
++    assert value['original'] == c.m.reference(c.original)
++    assert c.m.selected() is True
++    assert {name:sys.modules.get(name) for name in c.modules} == before
++
++
++@pytest.mark.parametrize('key,value', (
++    ('schema',True),('schema',2),('kind','other'),('policy','other'),
++    ('hardware_connected',True),('production_applied',True),('unexpected',0),
++))
++def test_record_scope_or_schema_cannot_authorize_a_candidate(selection_case,key,value):
++    c=selection_case;c.record[key]=value;c.refresh()
++    with pytest.raises(ValueError):c.m._selection()
++
++
++@pytest.mark.parametrize('fault', ('not_sandbox','no_host_namespace','same_namespace','no_namespace'))
++def test_selected_candidate_requires_declared_kernel_boundary(selection_case,monkeypatch,fault):
++    c=selection_case
++    if fault=='not_sandbox':monkeypatch.setenv('INTEGRATED_SANDBOX','0')
++    elif fault=='no_host_namespace':monkeypatch.delenv('INTEGRATED_HOST_NET_NS')
++    elif fault=='same_namespace':monkeypatch.setattr(c.m.os,'readlink',lambda p:'net:[explicit-mock-host]')
++    else:monkeypatch.setattr(c.m.os,'readlink',lambda p:'')
++    with pytest.raises(ValueError):c.m._selection()
++
++
++@pytest.mark.parametrize('fault', ('extra_module','missing_module','outside_root','wrong_module_path','extra_original'))
++def test_role_and_canonical_root_whitelists_remain_mandatory(selection_case,fault,tmp_path):
++    c=selection_case
++    if fault=='extra_module':c.record['modules'][c.m.PACKAGE+'.other']=c.modules[next(iter(c.modules))]
++    elif fault=='missing_module':del c.record['modules'][c.m.PACKAGE+'.contact_geometry_baseline']
++    elif fault=='outside_root':c.record['candidate_root']=str(tmp_path)
++    elif fault=='wrong_module_path':
++        c.record['modules'][c.m.PACKAGE+'.contact_geometry_baseline']=c.m.reference(c.original)
++    else:c.record['original_sources'][str(c.patch)]=c.m.reference(c.patch)['sha256']
++    c.refresh()
++    with pytest.raises((ValueError,KeyError)):c.m._selection()
++
++
++@pytest.mark.parametrize('fault', ('relative','sha','extra_ref_field','record_unbound','loader_unbound','module_unbound'))
++def test_every_selected_reference_is_exact_and_bound(selection_case,fault):
++    c=selection_case
++    if fault=='relative':c.manifest[c.m.MANIFEST_KEY]['path']='record.json'
++    elif fault=='sha':c.manifest[c.m.MANIFEST_KEY]['sha256']='0'*64
++    elif fault=='extra_ref_field':c.manifest[c.m.MANIFEST_KEY]['unexpected']=True
++    elif fault=='record_unbound':del c.manifest['canonical_source_sha256'][str(c.record_path)]
++    elif fault=='loader_unbound':del c.manifest['canonical_source_sha256'][str(Path(c.m.__file__).resolve())]
++    else:del c.manifest['canonical_source_sha256'][next(iter(c.modules.values()))['path']]
++    _json(c.manifest_path,c.manifest)
++    with pytest.raises((ValueError,KeyError)):c.m._selection()
++
++
++@pytest.mark.parametrize('key,value', (
++    ('all_passed',False),('exact_collected_test_coverage',False),
++    ('total_executed',1),('total_failures',1),('total_errors',1),
++    ('total_skipped',1),('production_deployed',True),('candidate_patch_applied',True),
++))
++def test_incomplete_or_deployed_directed_proof_is_rejected(selection_case,key,value):
++    c=selection_case;c.checks[key]=value;c.refresh()
++    with pytest.raises(ValueError):c.m._selection()
++
++
++@pytest.mark.parametrize('fault', ('no_run','wrong_import','wrong_patch','wrong_source'))
++def test_proof_must_have_exercised_this_exact_candidate(selection_case,fault):
++    c=selection_case
++    if fault=='no_run':c.checks['records']=[]
++    elif fault=='wrong_import':c.checks['records'][0]['modules']['contact_geometry_baseline']=c.m.reference(c.original)
++    elif fault=='wrong_patch':c.criteria['candidate_patch']=c.m.reference(c.original)
++    else:c.criteria['candidate_sources'][next(iter(c.modules.values()))['path']]='0'*64
++    c.refresh()
++    with pytest.raises(ValueError):c.m._selection()
++
++
++def test_cached_selection_does_not_reparse_large_proof_but_still_checks_bytes(selection_case,monkeypatch):
++    c=selection_case
++    raw=c.checks_path.read_bytes();original_loads=c.m.json.loads;proof_parses=[]
++    def loads(value,*args,**kwargs):
++        if value==raw:proof_parses.append(True)
++        return original_loads(value,*args,**kwargs)
++    monkeypatch.setattr(c.m.json,'loads',loads)
++    one=c.m._selection();two=c.m._selection()
++    assert one['record_ref']==two['record_ref'] and len(proof_parses)==1
++    c.checks_path.write_bytes(raw+b' ')
++    with pytest.raises(ValueError):c.m._selection()
++
++
++@pytest.mark.parametrize('which', ('record','criteria','patch','original','helper','mixin'))
++def test_cached_selection_does_not_accept_mutated_source_or_evidence(selection_case,which):
++    c=selection_case;c.m._selection()
++    path={'record':c.record_path,'criteria':c.criteria_path,'patch':c.patch,
++        'original':c.original,'helper':Path(c.modules[c.m.PACKAGE+'.contact_geometry_baseline']['path']),
++        'mixin':Path(c.modules[c.m.PACKAGE+'.contact_linear_compensation']['path'])}[which]
++    path.write_bytes(path.read_bytes()+b'\n')
++    with pytest.raises(ValueError):c.m._selection()
++
++
++@pytest.fixture
++def installed_case(subject,monkeypatch,tmp_path):
++    """Mock imports only; real observer/files and identity state machine."""
++    m=subject
++    out=tmp_path/'audit';out.mkdir()
++    monkeypatch.setenv('SIMULATION_VALIDATION_OUTPUT',str(out))
++    def callee(node,context,trajectory,sample,reference_domain):
++        return NS(positions=[0.]*6,velocities=[0.]*6,accelerations=[0.]*6)
++    # Clone inert stdlib code with private globals as a Mock handler identity;
++    # it is never called and does not change the stdlib module's globals. No
++    # generated executable source file is needed by this component test.
++    handler=FunctionType(Path.read_text.__code__,dict(Path.read_text.__globals__),
++        name='mock_contact_handler',argdefs=Path.read_text.__defaults__)
++    class MockHandler:
++        _handle_contact_linear=handler
++    helper=ModuleType(m.PACKAGE+'.contact_geometry_baseline')
++    helper.__file__=str(Path(callee.__code__.co_filename).resolve())
++    helper.geometry_baseline=callee
++    mixin=ModuleType(m.PACKAGE+'.contact_linear_compensation')
++    mixin.__file__=str(Path(Path.read_text.__code__.co_filename).resolve())
++    mixin.ContactLinearCompensationGateway=MockHandler
++    record=tmp_path/'import-record.json';_json(record,{'explicit_mock':True})
++    original=tmp_path/'retained-original.py';original.write_text('# inert original\n')
++    robot=tmp_path/'mock-robot';robot.mkdir()
++    selection=dict(record_ref=m.reference(record),modules={
++        m.PACKAGE+'.contact_geometry_baseline':m.reference(helper.__file__),
++        m.PACKAGE+'.contact_linear_compensation':m.reference(mixin.__file__)},
++        original=m.reference(original),loader_ref=m.reference(m.__file__),robot=robot)
++    package=ModuleType(m.PACKAGE);package.__path__=[]
++    calls=[]
++    real_import=m.importlib.import_module
++    for name in m.NAMES:monkeypatch.delitem(sys.modules,m.PACKAGE+'.'+name,raising=False)
++    def import_module(name,*args,**kwargs):
++        calls.append(name)
++        if name==m.PACKAGE:return package
++        if name==helper.__name__:
++            monkeypatch.setitem(sys.modules,name,helper);return helper
++        if name==mixin.__name__:
++            mixin.geometry_baseline=helper.geometry_baseline
++            handler.__globals__['geometry_baseline']=helper.geometry_baseline
++            monkeypatch.setitem(sys.modules,name,mixin);return mixin
++        return real_import(name,*args,**kwargs)
++    monkeypatch.setattr(m.importlib,'import_module',import_module)
++    monkeypatch.setattr(m,'_selection',lambda:selection)
++    return NS(m=m,selection=selection,helper=helper,mixin=mixin,package=package,
++              handler=MockHandler,callee=callee,import_calls=calls,out=out)
++
++
++@pytest.mark.parametrize('name', ('contact_geometry_baseline','contact_linear_compensation'))
++def test_loading_after_an_original_module_is_present_is_rejected(installed_case,monkeypatch,name):
++    c=installed_case
++    monkeypatch.setitem(sys.modules,c.m.PACKAGE+'.'+name,ModuleType('explicit_old_module'))
++    with pytest.raises(ValueError):c.m.install_from_manifest()
++    assert c.import_calls==[]
++
++
++def test_install_is_idempotent_and_source_binding_includes_four_actual_refs(installed_case):
++    c=installed_case
++    one=c.m.install_from_manifest();two=c.m.install_from_manifest()
++    assert one==two
++    assert c.import_calls.count(c.m.PACKAGE+'.contact_geometry_baseline')==1
++    assert c.import_calls.count(c.m.PACKAGE+'.contact_linear_compensation')==1
++    refs=c.m.source_bindings()
++    assert refs=={r['path']:r['sha256'] for r in [one['record'],one['loader_source'],*one['actual_module_sources'].values()]}
++    assert len(refs)==4
++    assert c.m.import_receipt() and c.m.audit_status()['calls_seen']==0
++    assert c.m.verify_gateway(c.handler())['helper_is_observed_production_function'] is True
++    c.m.assert_current(one)
++
++
++def test_returned_binding_cannot_mutate_active_authority(installed_case):
++    c=installed_case;one=c.m.install_from_manifest();expected=deepcopy(one)
++    one['actual_module_sources'][c.m.PACKAGE+'.contact_geometry_baseline']['sha256']='0'*64
++    assert c.m.install_from_manifest()==expected
++
++
++@pytest.mark.parametrize('fault', ('helper','mixin_alias','handler','record'))
++def test_active_code_or_selection_swap_is_rejected(installed_case,fault):
++    c=installed_case;c.m.install_from_manifest()
++    if fault=='helper':c.helper.geometry_baseline=lambda *a:None
++    elif fault=='mixin_alias':c.mixin.geometry_baseline=lambda *a:None
++    elif fault=='handler':c.handler._handle_contact_linear=lambda *a:None
++    else:c.selection['record_ref']=dict(c.selection['record_ref'],sha256='0'*64)
++    with pytest.raises(ValueError):c.m.source_bindings()
++
++
++@pytest.fixture
++def observer_case(subject,monkeypatch,tmp_path):
++    m=subject;counter=[]
++    def snapshot(args):
++        sample=args['sample'];trajectory=args['trajectory']
++        return dict(reference_domain=args['reference_domain'],
++            trajectory_sha256=m.digest(trajectory),sample_sha256=m.digest(sample),
++            source_stamps={k:v for k,v in sample.items() if 'stamp' in k or k.endswith('_ns')})
++    monkeypatch.setattr(m,'_snapshot',snapshot)
++    def make(original):
++        root=tmp_path/('observer_%d'%len(counter));root.mkdir();counter.append(root)
++        monkeypatch.setenv('SIMULATION_VALIDATION_OUTPUT',str(root))
++        ref=m.reference(__file__)
++        binding=dict(record=ref,loader_source=m.reference(m.__file__),
++            actual_module_sources={m.PACKAGE+'.contact_geometry_baseline':ref})
++        audit=m._Audit(binding,original);audit.seal_import()
++        inputs=dict(node=object(),context={},trajectory={'positions':[0.]*6},
++            sample={'sdk_stamp_ns':123,'epoch_ns':99,'note':'unchanged'},reference_domain='physical')
++        return NS(audit=audit,observed=audit.wrap(),inputs=inputs,root=root,
++            read=lambda n:json.loads((audit.root/('call_%06d.json'%n)).read_text()))
++    return NS(m=m,make=make)
++
++
++@pytest.mark.parametrize('domain', ('physical','wire'))
++def test_observer_calls_once_with_original_objects_and_returns_same_object(observer_case,domain):
++    c=observer_case;calls=[];result=NS(positions=[0.]*6,velocities=[0.]*6,accelerations=[0.]*6)
++    def original(node,context,trajectory,sample,reference_domain):
++        calls.append((node,context,trajectory,sample,reference_domain));return result
++    x=c.make(original);x.inputs['reference_domain']=domain;before=deepcopy({k:v for k,v in x.inputs.items() if k!='node'})
++    assert x.observed(**x.inputs) is result and len(calls)==1
++    for i,key in enumerate(('node','context','trajectory','sample')):assert calls[0][i] is x.inputs[key]
++    assert {k:v for k,v in x.inputs.items() if k!='node'}==before
++    row=x.read(1);status=x.audit.status()
++    assert row['accepted'] and row['original_invocations']==1 and row['returned_value_is_original_result']
++    assert row['trajectory_modified'] is False and row['sample_modified'] is False
++    assert row['source_timestamps_changed'] is False
++    assert status['complete'] and status['inflight_calls']==0 and status['recorded_calls']==1
++
++
++def test_observer_rethrows_identical_exception_after_one_original_call(observer_case):
++    c=observer_case;error=ValueError('explicit original refusal');calls=[]
++    def original(node,context,trajectory,sample,reference_domain):
++        calls.append(True);raise error
++    x=c.make(original)
++    with pytest.raises(ValueError) as caught:x.observed(**x.inputs)
++    assert caught.value is error and calls==[True]
++    row=x.read(1);assert row['same_exception_rethrown'] and not row['accepted']
++    assert row['reason']==str(error) and x.audit.status()['rejected_calls']==1
++    assert x.audit.status()['complete']
++
++
++@pytest.mark.parametrize('kind', ('nonstamp','stamp'))
++def test_observer_distinguishes_input_change_from_timestamp_change_without_rewriting_it(observer_case,kind):
++    c=observer_case;result=NS(positions=[0.]*6,velocities=[0.]*6,accelerations=[0.]*6)
++    def original(node,context,trajectory,sample,reference_domain):
++        sample['note' if kind=='nonstamp' else 'sdk_stamp_ns']='changed' if kind=='nonstamp' else 124
++        return result
++    x=c.make(original);assert x.observed(**x.inputs) is result
++    row=x.read(1);assert row['sample_modified'] is True
++    assert row['source_timestamps_changed'] is (kind=='stamp')
++
++
++@pytest.mark.parametrize('stage', ('before','after','hold'))
++def test_diagnostic_failure_cannot_replace_a_real_return_but_prevents_complete_audit(observer_case,monkeypatch,stage):
++    c=observer_case;result=NS(positions=[0.]*6,velocities=[0.]*6,accelerations=[0.]*6);calls=[]
++    def original(node,context,trajectory,sample,reference_domain):calls.append(True);return result
++    x=c.make(original);snapshot=c.m._snapshot;seen=[]
++    if stage=='hold':
++        monkeypatch.setattr(c.m,'_hold',lambda value:(_ for _ in ()).throw(RuntimeError('hold snapshot')))
++    else:
++        def failing_snapshot(args):
++            seen.append(True)
++            if (stage=='before' and len(seen)==1) or (stage=='after' and len(seen)==2):raise RuntimeError(stage+' snapshot')
++            return snapshot(args)
++        monkeypatch.setattr(c.m,'_snapshot',failing_snapshot)
++    assert x.observed(**x.inputs) is result and calls==[True]
++    assert x.audit.status()['audit_error'] is True and x.audit.status()['complete'] is False
++
++
++def test_record_write_failure_does_not_replace_an_original_exception(observer_case,monkeypatch):
++    c=observer_case;error=LookupError('original refusal');calls=[]
++    def original(node,context,trajectory,sample,reference_domain):calls.append(True);raise error
++    x=c.make(original)
++    monkeypatch.setattr(c.m,'write_new',lambda *a:(_ for _ in ()).throw(OSError('injected audit disk failure')))
++    with pytest.raises(LookupError) as caught:x.observed(**x.inputs)
++    assert caught.value is error and calls==[True]
++    status=x.audit.status();assert status['audit_error'] and not status['complete'] and status['recorded_calls']==0
++
++
++def test_inflight_call_is_not_complete_and_out_of_order_returns_are_all_sealed(observer_case):
++    c=observer_case;entered=threading.Event();release=threading.Event();returns=[];errors=[]
++    result=NS(positions=[0.]*6,velocities=[0.]*6,accelerations=[0.]*6)
++    def original(node,context,trajectory,sample,reference_domain):
++        if threading.current_thread().name=='explicit-delayed-callee':
++            entered.set()
++            if not release.wait(3):raise RuntimeError('test release was not delivered')
++        return result
++    x=c.make(original)
++    def call():
++        try:returns.append(x.observed(**x.inputs))
++        except BaseException as exc:errors.append(exc)
++    thread=threading.Thread(target=call,name='explicit-delayed-callee');thread.start()
++    try:
++        assert entered.wait(3)
++        assert x.observed(**x.inputs) is result
++        status=x.audit.status()
++        assert status['calls_seen']==2 and status['completed_calls']==1 and status['inflight_calls']==1
++        assert status['recorded_calls']==1 and status['complete'] is False
++    finally:
++        release.set();thread.join(4)
++    assert not thread.is_alive() and not errors and returns==[result]
++    status=x.audit.status();assert status['complete'] and status['recorded_calls']==2 and status['inflight_calls']==0
++    assert x.read(1)['call_sequence']==1 and x.read(2)['call_sequence']==2
++
++
++def test_bounded_record_overflow_never_suppresses_the_real_callee(observer_case,monkeypatch):
++    c=observer_case;calls=[];result=NS(positions=[0.]*6,velocities=[0.]*6,accelerations=[0.]*6)
++    monkeypatch.setattr(c.m,'MAX_CALL_RECORDS',1)
++    def original(node,context,trajectory,sample,reference_domain):calls.append(True);return result
++    x=c.make(original)
++    assert x.observed(**x.inputs) is result and x.observed(**x.inputs) is result
++    status=x.audit.status();assert calls==[True,True] and status['overflow'] is True
++    assert status['recorded_calls']==1 and status['completed_calls']==2 and not status['complete']

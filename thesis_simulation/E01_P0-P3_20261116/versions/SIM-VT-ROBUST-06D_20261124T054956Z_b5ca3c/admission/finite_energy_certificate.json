@@ -1,0 +1,26 @@
+{
+  "scope": "fixed binary and initial state; directional bounds for concrete trajectories, at most 447 frozen-reference edges after final index; positive increments, reference jumps separately budgeted",
+  "parent_edges": 61255,
+  "new_edges": 49400,
+  "total_primary_and_extended_math_edges": 110655,
+  "source_state_sha256": "7a811f8a113bdc2e48ffb45d4c5c3efb1f4433ec09d5525347c81436190971ed",
+  "path_sha256": "99fe4dd38fa36777366bf976fa217bf81d9b5b6076796a985817a89e7544a3e2",
+  "parent_energy_J": 1.2622079014492168e-05,
+  "extended_energy_J": 1.2702481529290166e-05,
+  "largest_bound_row": 170,
+  "remaining_conditional_J": 0.004654039055370812,
+  "numeric_sources": {
+    "moving_body_bounds.py": "cd1a7e7bb89faa7aebdbc828cac9f9487649674844878d0e2533e7c70c94d250",
+    "ancestor_bounds.py": "3b36892b1297fbb7206c04b9d9b0b599bfcdf1c314841bdd766c34caf6fe41d0",
+    "shared.py": "7ee6b5bd6b9e2b23a149943fbe510270aea27f7feae2e2ad4132e68eb5d24585",
+    "energy_budget.json": "7a40bc169c02c021a16735cf922981f770e29b64da2ec918e8f10e668d6ee8ae",
+    "moving_body_graph_certificate.json": "11750413a1089d03691bd3268054114a5441f528d377121e07d4edca017dd700",
+    "final_energy_certificate.json": "f5afe3020cdce539da70ae420d31c00dabe67f16da1f1511a5aefb1cc5ec9e25",
+    "final_edge_bounds.npz": "e586885479d3ea65ef3e7d8d29fc6c9be762c4fdb7d80496e6e1f6707c1f81fe",
+    "extended_graph.npz": "b15da53b94edff94a2c5c043b0b380cf1ffba9244b1e3312ecd7b20bb01a6679",
+    "finite_energy_bounds.npz": "e1d1094a965f5add544772fa61ef21b25ef534f7b5642359a30f485ba81e26a8"
+  },
+  "physical_steps": 0,
+  "static_forwards": 0,
+  "bound_to_indefinite_horizon": null
+}

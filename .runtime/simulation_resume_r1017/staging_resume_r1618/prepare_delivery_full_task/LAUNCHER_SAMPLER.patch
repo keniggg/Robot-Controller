@@ -1,0 +1,202 @@
+--- /home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/.runtime/simulation_resume_r1017/launch_support_diagnostic_full_r1596.py
++++ /home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/.runtime/simulation_resume_r1017/staging_resume_r1618/prepare_delivery_full_task/launch_prepare_delivery_full_r1625.py
+@@ -22,18 +22,19 @@
+ DEADLINE=None
+ PAUSE_REQUEST=None
+ B=W/'.runtime/simulation_resume_r1017'
+-MASTER=C/'support_diagnostic_full_plan_r1595/criteria.json'
+-MANIFEST=C/'source_manifest_r1592.json'
++MASTER=C/'prepare_delivery_full_plan_r1624/criteria.json'
++MANIFEST=C/'source_manifest_r1621.json'
+ BASE_SOURCE=C/'source_manifest_r1403.json'
+ CONTROL_SOURCE=C/'source_manifest_r1562.json'
++ARGUMENT_SOURCE=C/'source_manifest_r1592.json'
+ QROOT=C/'affinity_requalification_r1523'
+ QUALIFICATION_SOURCE=C/'source_manifest_r1521.json'
+ CHECKS=C/'production_loader_checks_r1404/results.json'
+-SUPPORT=B/'support_diagnostic_trial_support_r1595.py'
+-LOAD_UNIT='simulation-support-diagnostic-load-r1601.service'
+-SAMPLER=B/'load_support_diagnostic_full_r1601.py'
++SUPPORT=B/'prepare_delivery_trial_support_r1624.py'
++LOAD_UNIT='simulation-prepare-delivery-load-r1630.service'
++SAMPLER=B/'load_prepare_delivery_full_r1630.py'
+ sys.path.insert(0,str(Path(__file__).parent))
+-from support_diagnostic_trial_support_r1595 import prerequisite_records
++from prepare_delivery_trial_support_r1624 import prerequisite_records
+ LIVE=('active','activating','deactivating')
+ prerequisites=prerequisite_records()
+ assert prerequisites['absolute_budget_evidence']['budget_frozen'] is True
+@@ -44,11 +45,11 @@
+ assert master['maximum_complete_task_entries']==1 and master['automatic_retry'] is False
+ assert master['manual_case_launch_only'] is True and [x['case_id'] for x in master['cases']]==['A']
+ case=master['cases'][0]
+-expected=dict(launch_root=str(C/'support_diagnostic_full_r1596'),link_root=str(C/'link_r1597'),
+-    render_root=str(C/'render_task_r1598'),task_name='support_diagnostic_full_r1599',
+-    task_unit='simulation-support-diagnostic-full-r1599.service',render_unit='simulation-render-data-r1598.service',
+-    load_unit=LOAD_UNIT,load_output=str(C/'performance_r1601'),
+-    review_output=str(C/'runtime_review_r1600'),runtime_plan=str(MASTER.parent/'runtime_criteria.json'))
++expected=dict(launch_root=str(C/'prepare_delivery_full_r1625'),link_root=str(C/'link_r1626'),
++    render_root=str(C/'render_task_r1627'),task_name='prepare_delivery_full_r1628',
++    task_unit='simulation-prepare-delivery-full-r1628.service',render_unit='simulation-render-data-r1627.service',
++    load_unit=LOAD_UNIT,load_output=str(C/'performance_r1630'),
++    review_output=str(C/'runtime_review_r1629'),runtime_plan=str(MASTER.parent/'runtime_criteria.json'))
+ assert all(case[k]==v for k,v in expected.items())
+ root=Path(case['launch_root']);link=Path(case['link_root']);render=Path(case['render_root'])
+ unit=case['task_unit'];render_unit=case['render_unit'];name=case['task_name']
+@@ -93,6 +94,12 @@
+ assert previous['original30_checks_passed'] is True and len(previous['checks'])==32
+ assert previous['candidate_full_phase_passed'] is True and previous['retained_thread_switch_binding']['passed'] is True
+ assert previous['clock_publication_candidate_full_phase_passed'] is True and previous['diagnostic_dataset_accepted'] is False
++observed_ref=reference(C/'runtime_review_r1600/results.json')
++observed=json.loads(checked_path(observed_ref).read_bytes())
++assert observed['cleanup_complete'] is True and observed.get('review_error') is None
++assert observed['source_manifest']==reference(ARGUMENT_SOURCE) and observed['simulation_phase_success'] is False
++assert master['observed_control_review']==runtime['observed_control_review']==observed_ref
++assert master['prepare_delivery_candidate'] is runtime['prepare_delivery_candidate'] is True
+ initial=checked_path(case['initial_scene']);world=checked_path(case['world_object'])
+ assert initial==C/'rectangular_box_r873/box/catalog/centered_004/results.json'
+ assert world==C/'rectangular_box_r873/box/world.json'
+@@ -103,6 +110,7 @@
+ def current_control(minimum_remaining_sec=0.):
+     control=json.loads((C/'checkpoint/PAUSED.json').read_bytes())
+     assert control.get('user_paused') is False and control.get('resume')==resume_ref
++    assert control.get('continuation')==reference(C/'continue_r1578/authorization.json')
+     assert control.get('new_user_deadline')==DEADLINE and control.get('timed_pause_request')==PAUSE_REQUEST
+     return control
+ 
+@@ -110,15 +118,19 @@
+ for u in (unit,render_unit,LOAD_UNIT,BROKER,DISPATCH):assert unit_info(u).get('ActiveState') not in LIVE,u
+ resource=resources();assert resource['memory']['MemAvailable']>6*1024**3
+ absolute_budget=prerequisites['absolute_budget_evidence']
++assert absolute_budget['absolute_task_growth_budget_bytes']==7*1024**3
++assert absolute_budget['ssd_available_floor_bytes']==11*1024**3//2
++assert absolute_budget['minimum_available_before_start_bytes']==25*1024**3//2
+ launch_available_bytes=shutil.disk_usage(C).free
+ assert launch_available_bytes>=absolute_budget['minimum_available_before_start_bytes']
+ stop_available_bytes=max(absolute_budget['ssd_available_floor_bytes'],launch_available_bytes-absolute_budget['absolute_task_growth_budget_bytes'])
+ storage,binding=_storage(root,'ssd');root.mkdir()
+-old_ref=reference(C/'clock_full_r1580/criteria.json')
++old_ref=reference(C/'support_diagnostic_full_r1596/criteria.json')
+ old=json.loads(checked_path(old_ref).read_bytes());argv=list(old['argv'])
+ assert argv[:5]==['/usr/bin/python3','-B','-m','simulation_validation.a_physics_run','run']
+ assert '--contact-geometry-baseline-candidate' not in argv
+-assert old['source_manifest']==reference(CONTROL_SOURCE) and old['production_candidate_record']==record_ref
++assert old['source_manifest']==reference(ARGUMENT_SOURCE) and old['production_candidate_record']==record_ref
++assert old['previous_task']==old['baseline_review']==previous_ref
+ assert old['phase_qualification']==reference(qualification)
+ assert qreview['process_affinity_record']==source['process_affinity_record']==prerequisites['process_affinity_record']
+ for flag,value in (('--output',link/'experiments'/name),('--source-manifest',MANIFEST),
+@@ -135,21 +147,25 @@
+         '--quiesce-idle-drain-candidate','--post-commit-stationary-candidate','--contact-linear-tolerance-candidate',
+         '--reference-write-barrier-candidate','--actuation-response-candidate'):
+     assert argv.count(flag)==1
+-assert master['selected_single_factor']==runtime['selected_single_factor']=='support_diagnostic_codec_only'
++assert '--prepare-delivery-candidate' not in argv
++argv.append('--prepare-delivery-candidate')
++assert master['selected_single_factor']==runtime['selected_single_factor']=='prepare_delivery_candidate_only'
+ assert master['buffered_reader_candidate_enabled'] is runtime['buffered_reader_candidate_enabled'] is False
+-assert master['continuation']==runtime['continuation']==reference(C/'continue_r1578/authorization.json')
++assert master['continuation']==runtime['continuation']==reference(C/'continue_r1618/authorization.json')
+ assert master['standing_user_request_reference']==runtime['standing_user_request_reference']==master['continuation']
+-assert master['new_explicit_user_request_received'] is runtime['new_explicit_user_request_received'] is False
++assert master['new_explicit_user_request_received'] is runtime['new_explicit_user_request_received'] is True
+ assert argv.count('--graph-thread-switch-ms')==1 and argv[argv.index('--graph-thread-switch-ms')+1]=='0.1'
+ argv[argv.index('--graph-thread-switch-ms')+1]='0.1'
+ normalized_old=list(old['argv']);normalized_new=list(argv)
++assert normalized_new.count('--prepare-delivery-candidate')==1
++normalized_new.remove('--prepare-delivery-candidate')
+ for flag in ('--output','--source-manifest','--gpu-inference-channel','--render-session','--closure-phase-qualification'):
+     normalized_old[normalized_old.index(flag)+1]='<bound-new-run>'
+     normalized_new[normalized_new.index(flag)+1]='<bound-new-run>'
+ assert normalized_old==normalized_new,'single-factor launch changed an undeclared physical argument'
+ launch_doc=copy.deepcopy(old)
+ launch_doc.update(standing_user_request_reference=master['standing_user_request_reference'],
+-    new_explicit_user_request_received=False,independent_diagnostic_factor_entry=True,continuation=master['continuation'],selected_single_factor=master['selected_single_factor'],
++    new_explicit_user_request_received=True,independent_diagnostic_factor_entry=False,independent_prepare_delivery_factor_entry=True,continuation=master['continuation'],selected_single_factor=master['selected_single_factor'],
+     buffered_reader_candidate_enabled=False,graph_thread_switch_ms=.1,previous_graph_thread_switch_ms=.1,argv=argv,source_manifest=reference(MANIFEST),runtime_plan=reference(runtime_path),batch_plan=master_ref,
+     case_id='A',batch_declared_task_entries=1,maximum_task_entries=1,maximum_correction_repeat_entries=0,
+     contrast_total_task_entries=1,automatic_retry=False,only_new_factor=case['only_new_factor'],
+@@ -177,11 +193,12 @@
+     arrival_source_plan=master['arrival_source_plan'],arrival_input_capture_record=master['arrival_input_capture_record'],arrival_checks=master['arrival_checks'],
+     perception_candidate_record=master['perception_candidate_record'],perception_candidate_plan=master['perception_candidate_plan'],retained_caller_checks=master['retained_caller_checks'],
+     absolute_budget_plan=master['absolute_budget_plan'],absolute_budget_start_available_bytes=launch_available_bytes,
+-    absolute_budget_stop_available_bytes=stop_available_bytes,absolute_task_growth_budget_bytes=8*1024**3,
+-    ssd_available_floor_bytes=20*1024**3,resource_stop_is_not_hard_byte_ceiling=True,old_relative_disk_gate_passed=False,
+-    paired_control_review=master['baseline_review'])
+-launch_doc.update(**{k:prerequisites[k] for k in ('process_affinity_record','affinity_source_plan','affinity_checks','affinity_requalification','affinity_evidence_helper','arm_owner_review_helper','cpu_evidence_checks','arm_owner_evidence_checks','arm_owner_execution_receipt','clock_publication_plan','clock_publication_checks','support_diagnostic_plan','support_diagnostic_component','support_diagnostic_checks','support_diagnostic_validation','support_diagnostic_source_transition')})
+-for field in ('codec_source_plan','sensor_stream_codec_record','codec_checks','codec_benchmark','absolute_budget_plan','arrival_source_plan','arrival_input_capture_record','arrival_checks','perception_candidate_record','perception_candidate_plan','retained_caller_checks','process_affinity_record','affinity_source_plan','affinity_checks','affinity_requalification','affinity_evidence_helper','arm_owner_review_helper','cpu_evidence_checks','arm_owner_evidence_checks','arm_owner_execution_receipt','clock_publication_plan','clock_publication_checks','support_diagnostic_plan','support_diagnostic_component','support_diagnostic_checks','support_diagnostic_validation','support_diagnostic_source_transition'):
++    absolute_budget_stop_available_bytes=stop_available_bytes,absolute_task_growth_budget_bytes=7*1024**3,
++    ssd_available_floor_bytes=11*1024**3//2,resource_stop_is_not_hard_byte_ceiling=True,old_relative_disk_gate_passed=False,
++    paired_control_review=master['baseline_review'],observed_control_review=observed_ref,
++    prepare_delivery_candidate=True,legacy_control_continuation=reference(C/'continue_r1578/authorization.json'))
++launch_doc.update(**{k:prerequisites[k] for k in ('process_affinity_record','affinity_source_plan','affinity_checks','affinity_requalification','affinity_evidence_helper','arm_owner_review_helper','cpu_evidence_checks','arm_owner_evidence_checks','arm_owner_execution_receipt','clock_publication_plan','clock_publication_checks','support_diagnostic_plan','support_diagnostic_component','support_diagnostic_checks','support_diagnostic_validation','support_diagnostic_source_transition','prepare_delivery_plan','prepare_delivery_checks','prepare_delivery_source_transition')})
++for field in ('codec_source_plan','sensor_stream_codec_record','codec_checks','codec_benchmark','absolute_budget_plan','arrival_source_plan','arrival_input_capture_record','arrival_checks','perception_candidate_record','perception_candidate_plan','retained_caller_checks','process_affinity_record','affinity_source_plan','affinity_checks','affinity_requalification','affinity_evidence_helper','arm_owner_review_helper','cpu_evidence_checks','arm_owner_evidence_checks','arm_owner_execution_receipt','clock_publication_plan','clock_publication_checks','support_diagnostic_plan','support_diagnostic_component','support_diagnostic_checks','support_diagnostic_validation','support_diagnostic_source_transition','prepare_delivery_plan','prepare_delivery_checks','prepare_delivery_source_transition'):
+     assert master[field]==runtime[field]==launch_doc[field]==prerequisites[field]
+ assert master['codec_support']==reference(SUPPORT)
+ write_new(root/'criteria.json',launch_doc)
+@@ -192,7 +209,7 @@
+     physics_output=str(link/'experiments'/name/'physics'),source_manifest=reference(MANIFEST),review_output=case['review_output']))
+ registry['owned_renders'].append(dict(case_id='A',unit=render_unit,session=str(render/'session.json'),output=str(render/'broker')))
+ registry['owned_cuda'].append(dict(case_id='A',session=str(link/'session.json')))
+-registry['owned_observers'].append(dict(case_id='A',unit=LOAD_UNIT,output=str(C/'performance_r1601'),helper=master['load_helper']))
++registry['owned_observers'].append(dict(case_id='A',unit=LOAD_UNIT,output=str(C/'performance_r1630'),helper=master['load_helper']))
+ current_control();atomic_json(registry_path,registry)
+ write_new(root/'ownership_registration.json',dict(batch_plan=master_ref,case_id='A',user_resume=resume_ref,
+     registry=reference(registry_path),pause_helper=owner['pause_helper'],new_task=unit,
+@@ -259,8 +276,8 @@
+     assert master['load_helper']==reference(SAMPLER)
+     write_new(root/'load_start.json',launch(LOAD_UNIT,['/usr/bin/python3','-B',str(SAMPLER)],2050.))
+     load_ready=time.monotonic()+5.
+-    while time.monotonic()<load_ready and not (C/'performance_r1601/criteria.json').exists():time.sleep(.1)
+-    assert (C/'performance_r1601/criteria.json').exists() and unit_info(LOAD_UNIT).get('ActiveState')=='active','owned resource observer failed to start'
++    while time.monotonic()<load_ready and not (C/'performance_r1630/criteria.json').exists():time.sleep(.1)
++    assert (C/'performance_r1630/criteria.json').exists() and unit_info(LOAD_UNIT).get('ActiveState')=='active','owned resource observer failed to start'
+     final_status=status();final_worker=json.loads((render/'broker/worker_status.json').read_bytes())
+     assert final_status['activation']['session_id']==h['activation']['session_id'] and final_status['worker_fresh']
+     assert final_status['activation']['service_deadline_epoch_sec']-time.time()>1700
+--- /home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/.runtime/simulation_resume_r1017/load_support_diagnostic_full_r1601.py
++++ /home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/.runtime/simulation_resume_r1017/staging_resume_r1618/prepare_delivery_full_task/load_prepare_delivery_full_r1630.py
+@@ -11,31 +11,31 @@
+ from simulation_validation.isolation import _storage
+ from affinity_runtime_evidence_r1532 import capture_process
+ C=Path('/home/zhuyupei/ssd_data/实验记录/Robot-Controller/maintenance/simulation_supplement_completion_20261109T041430Z')
+-batch_ref=reference(C/'support_diagnostic_full_plan_r1595/criteria.json');batch=json.loads(checked_path(batch_ref).read_bytes())
++batch_ref=reference(C/'prepare_delivery_full_plan_r1624/criteria.json');batch=json.loads(checked_path(batch_ref).read_bytes())
+ actual_affinity_helper=reference(capture_process.__code__.co_filename)
+ assert actual_affinity_helper==batch['affinity_evidence_helper']
+ assert [x['case_id'] for x in batch['cases']]==['A'] and batch['maximum_complete_task_entries']==1
+ case=batch['cases'][0]
+-unit='simulation-support-diagnostic-full-r1599.service';assert case['task_unit']==unit and case['task_name']=='support_diagnostic_full_r1599'
+-assert case['load_unit']=='simulation-support-diagnostic-load-r1601.service' and case['load_output']==str(C/'performance_r1601')
+-P=C/'link_r1597/experiments/support_diagnostic_full_r1599/physics';assert case['link_root']==str(P.parents[2])
+-assert batch['source_manifest']==reference(C/'source_manifest_r1592.json')
++unit='simulation-prepare-delivery-full-r1628.service';assert case['task_unit']==unit and case['task_name']=='prepare_delivery_full_r1628'
++assert case['load_unit']=='simulation-prepare-delivery-load-r1630.service' and case['load_output']==str(C/'performance_r1630')
++P=C/'link_r1626/experiments/prepare_delivery_full_r1628/physics';assert case['link_root']==str(P.parents[2])
++assert batch['source_manifest']==reference(C/'source_manifest_r1621.json')
+ budget_ref=batch['absolute_budget_plan'];budget=json.loads(checked_path(budget_ref).read_bytes())
+-assert budget_ref==reference(C/'support_diagnostic_absolute_budget_plan_r1595/criteria.json')
+-assert budget['absolute_task_growth_budget_bytes']==8*1024**3 and budget['ssd_available_floor_bytes']==20*1024**3
++assert budget_ref==reference(C/'prepare_delivery_budget_r1624/criteria.json')
++assert budget['absolute_task_growth_budget_bytes']==7*1024**3 and budget['ssd_available_floor_bytes']==11*1024**3//2
+ launch_path=Path(case['launch_root'])/'criteria.json';launch_wait=time.monotonic()+95
+ while not launch_path.exists() and time.monotonic()<launch_wait:time.sleep(.25)
+ launch_ref=reference(launch_path);launch_doc=json.loads(checked_path(launch_ref).read_bytes())
+ assert launch_doc['batch_plan']==batch_ref and launch_doc['absolute_budget_plan']==budget_ref
+ assert launch_doc['source_manifest']==batch['source_manifest']
+ launch_available=launch_doc['absolute_budget_start_available_bytes'];stop_available=launch_doc['absolute_budget_stop_available_bytes']
+-assert type(launch_available) is int and launch_available>=28*1024**3
+-assert stop_available==max(20*1024**3,launch_available-8*1024**3)
+-out=C/'performance_r1601';storage,binding=_storage(out,'ssd');out.mkdir()
++assert type(launch_available) is int and launch_available>=25*1024**3//2
++assert stop_available==max(11*1024**3//2,launch_available-7*1024**3)
++out=C/'performance_r1630';storage,binding=_storage(out,'ssd');out.mkdir()
+ write_new(out/'criteria.json',dict(schema=1,batch_plan=batch_ref,case_id='A',unit=unit,physics_output=str(P),
+- samples=1000,period_sec=2,initial_worker_wait_sec=140,storage_reserve_bytes=20*1024**3,
++ samples=1000,period_sec=2,initial_worker_wait_sec=140,storage_reserve_bytes=11*1024**3//2,
+  absolute_budget_plan=budget_ref,launch_criteria=launch_ref,launch_available_bytes=launch_available,
+- stop_available_bytes=stop_available,absolute_task_growth_budget_bytes=8*1024**3,resource_stop_is_not_hard_byte_ceiling=True,
++ stop_available_bytes=stop_available,absolute_task_growth_budget_bytes=7*1024**3,resource_stop_is_not_hard_byte_ceiling=True,
+  filesystem_growth_includes_unrelated_writers=True,storage_stop_file_is_original_shutdown_contract=True,own_unit_only=True,
+  affinity_helper=actual_affinity_helper,
+  affinity_measurement='bounded read-only all-current-thread masks; descriptive 2s coverage',

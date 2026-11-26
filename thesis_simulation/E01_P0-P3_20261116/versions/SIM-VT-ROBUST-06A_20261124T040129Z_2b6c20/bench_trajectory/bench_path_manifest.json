@@ -1,0 +1,103 @@
+{
+  "scope": "conditional geometric reference; zero executed rows",
+  "format": "t_s float64, ref float64 [N,8]",
+  "files": {
+    "bench_path.csv": "77cc447b94a2b75e9cd6ff9ee3f74b9ca997bda5f528e2756b39fb13f27908a1",
+    "bench_path.npz": "0522144d17e17bde57a9116a20d62f8bbd6e83b9f2644fb2f535090c014ebb83"
+  },
+  "q_reference": [
+    -1.8258121106653962,
+    0.3390097541227267,
+    -0.11351457830353745,
+    -0.010737865515199488,
+    -0.3712233506683252,
+    -0.006135923151542565,
+    -0.025,
+    0.025
+  ],
+  "nominal_halfgap_m": 0.025,
+  "axis_order": [
+    "q1_rad",
+    "q2_rad",
+    "q3_rad",
+    "q4_rad",
+    "q5_rad",
+    "q6_rad",
+    "left_m",
+    "right_m"
+  ],
+  "varying_axis": "Joint1",
+  "dt_s": 0.002,
+  "rows": 247,
+  "sim_reference_span_s": 0.492,
+  "hold_ticks_at_each_end": 1,
+  "reference_indices": {
+    "start": 0,
+    "end_initial_hold": 1,
+    "safe_waypoint_1": 76,
+    "safe_waypoint_2": 170,
+    "return": 245,
+    "end": 246
+  },
+  "curves": "rest-to-rest quintic, C2 including the two holds",
+  "legs": [
+    {
+      "leg": 1,
+      "start_index": 1,
+      "end_index": 76,
+      "duration_s": 0.15,
+      "J1_abs_max_v_a_j": [
+        0.0018750000000011813,
+        0.03849001794599931,
+        2.666666666668347
+      ]
+    },
+    {
+      "leg": 2,
+      "start_index": 76,
+      "end_index": 170,
+      "duration_s": 0.188,
+      "J1_abs_max_v_a_j": [
+        0.00299202127659763,
+        0.04900551175786467,
+        2.7089373260277316
+      ]
+    },
+    {
+      "leg": 3,
+      "start_index": 170,
+      "end_index": 245,
+      "duration_s": 0.15,
+      "J1_abs_max_v_a_j": [
+        0.0018750000000011813,
+        0.03849001794599931,
+        2.666666666668347
+      ]
+    }
+  ],
+  "amplitude_rad": 0.00015000000000000001,
+  "maximum_conditional_amplitude_rad": 0.00031615533725476484,
+  "selection": "half of ideal positive amplitude cap rounded down to 10 microradian grid",
+  "minimum_ideal_face_barrier_J": 0.0021700320374885454,
+  "energy_upper_J": 0.0010206000000000002,
+  "remaining_energy_J": 0.0011494320374885452,
+  "continuous_gravity_stiffness_beta": 0.9508502302637059,
+  "ideal_axis_face_barriers_J": [
+    0.00633525286069446,
+    0.0039785393235621715,
+    0.003914438174690319,
+    0.004187027529475888,
+    0.0032714459838954087,
+    0.0021700320374885454,
+    0.002749159485055955,
+    0.0027491745750759197
+  ],
+  "evidence": "ideal continuous unsaturated passive dynamics, no positive unaccounted work; physical coverage separately reviewed",
+  "input_hashes": {
+    "local_safe_domain/local_safe_domain_certificate.json": "104f4d400f88885ceb99e91e77b98d435bc68149f6eb2e60949ac8b96d549a09",
+    "reachable_sets/zero_step_dynamics.json": "990531c5ae2b2953b4c85bab7ae62de048e005bbd3deee4e0d8923bd36e16204",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06-PREP_20261124T033231Z_7b6315/configs/planning_limit_provenance.json": "1902ecf156fff641e263ddf3c0db48a0db23ca10c9216835419eec59eb4e0b7e",
+    "bench_trajectory/path_design.py": "a9142d73bbf1d8cf7b874d7ea81a89bdc532f7e67911e63d04c37b79a90d4e4e",
+    "bench_trajectory/freeze_path.py": "757a234e76f1444a9422bc5bd5573f3258062d1bc22ef6b6d8806e6b8801df4f"
+  }
+}

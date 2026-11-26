@@ -3455,6 +3455,8 @@ class UnknownTabletopPerception(SupplementMeasurementAdmissionMixin,
                     measured_face = None
                     valid = rectification_rgb_valid_mask(
                         rospy.get_param_cached('/camera'), reference['image_shape'])
+                    if valid is None:
+                        valid = np.ones(reference['image_shape'], dtype=bool)
                     if measured_source is not None:
                         try:
                             measured_face = freeze_measured_face(measured_source,

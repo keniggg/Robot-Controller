@@ -1,0 +1,22 @@
+{
+  "production": {
+    "function": "parent_supervisor.approval.formal(receipt, trust_record, independently_confirmed_hash)",
+    "callable_from": "prebuild_final_gate.py",
+    "return": "review status, scopes, always DENY",
+    "worker": null
+  },
+  "fixture": {
+    "class": "FixtureParent",
+    "backend": "native_counter.run_fixture(strict_child=True)",
+    "inputs": "pinned fixture profile, fixture only domain signature, expected host and input identities, trial, nonce, independent witness transaction",
+    "events": [
+      "READY",
+      "FINAL_CHECK",
+      "STEP_ENTRY",
+      "STEP_RETURN",
+      "FINAL",
+      "FAULT"
+    ],
+    "formal_budget": 0
+  }
+}

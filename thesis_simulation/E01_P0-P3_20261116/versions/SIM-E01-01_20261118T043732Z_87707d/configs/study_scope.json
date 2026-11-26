@@ -1,0 +1,15 @@
+{
+  "research_stage": "SIM-E01-01",
+  "object_id": "CARTON_REAL_001",
+  "new_trials": ["nominal_01","nominal_02"],
+  "same_config_independent_resets": true,
+  "physics_before_static_gate": false,
+  "max_regular_camera_hz": 15,
+  "render": {"depth":"ideal MuJoCo optical axis, metres", "D405_template_used":false,"software_threads_per_trial":2},
+  "inference": {"every_regular_frames":3, "source":"saved unmodified RGB", "GT_used_by_inference":false},
+  "ground_truth_only_for_offline_evaluation": true,
+  "real_hardware_off":true,
+  "tactile_placeholder":{"available":false,"source":"not_generated"},
+  "pose_flow_scope":"only nominal simulation; same configuration repeated, no lifting",
+  "sensitivity_branch": "conditional on isolated physical limitation; no parameter adjustment after seeing results"
+}

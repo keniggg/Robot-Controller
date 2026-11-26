@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "kind": "private_opaque_box_world",
+  "dimensions_m": [
+    0.0784,
+    0.02571,
+    0.0125
+  ],
+  "mass_policy": "preserve_reference_density"
+}

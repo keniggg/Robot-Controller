@@ -1,0 +1,8 @@
+{
+  "build_id": "synthetic-postbuild-interface",
+  "model_sha256": "97a48c9e391622cbe5ff114c12e9ec1968f2ade36cf88d79a7ebd677c617ac48",
+  "terminal_sha256": "8dce1c4b2ed0b0958d8025ca79c56da4225714941fb960b6f84195f80ae05fa7",
+  "terminal_shape_sha256": "585f49ef47d36c77131c8cffc0fd24b56de5cf83505167774e0ceca5ae025f7a",
+  "source_state_sha256": "b258e1cd0cb33c9ff255d898053056a7f83480f5f36fba584705d216b1de7dc6",
+  "reference_csv_sha256": "3253c432c779cf42c609059c00d7c77757ec2c7bc472a7e3a6f7daaf36044900"
+}

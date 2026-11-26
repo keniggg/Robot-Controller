@@ -1,0 +1,48 @@
+{
+  "status": "PASS",
+  "arithmetic_abi": "78f5455cbcbc2b4c1452f09a096aaa1d79893d63bbeb0bad93f610ddde19d264",
+  "component_tests": 3712,
+  "helper_families": {
+    "quat2Mat": {
+      "checked": 1152,
+      "max_relative_budget_use": 0.184424847878645,
+      "max_abs_error": 1.736396637804013e-16,
+      "fails": 0
+    },
+    "rotVecQuat": {
+      "checked": 384,
+      "max_relative_budget_use": 0.11712446646584047,
+      "max_abs_error": 1.9096271330376659e-16,
+      "fails": 0
+    },
+    "inertCom": {
+      "checked": 1280,
+      "max_relative_budget_use": 0.948370781463861,
+      "max_abs_error": 6.7884278900813034e-18,
+      "fails": 0
+    },
+    "mulInertVec": {
+      "checked": 768,
+      "max_relative_budget_use": 0.1456750826244007,
+      "max_abs_error": 4.4708557381183044e-17,
+      "fails": 0
+    },
+    "six_term_SIMD_dot": {
+      "checked": 128,
+      "max_relative_budget_use": 0.05786461248603298,
+      "max_abs_error": 1.996143424757345e-16,
+      "fails": 0
+    }
+  },
+  "hand_constructed_cancellation": {
+    "native": 1.1102230246251565e-16,
+    "scalar_left_associated": 0.0,
+    "exact": "1/9007199254740992",
+    "native_grouping_differs": true
+  },
+  "private_arithmetic_symbol_source": "ELF local text symbol address from the hash-verified object; 2 numerical helper functions have hidden linkage; all calls only use detached arrays",
+  "source": "1f23f088ce92124223587054246f06c3ce15a8a413b1a1e48bd114f79a224136",
+  "original_guard_state": "unchanged",
+  "native_forwards": 0,
+  "steps": 0
+}

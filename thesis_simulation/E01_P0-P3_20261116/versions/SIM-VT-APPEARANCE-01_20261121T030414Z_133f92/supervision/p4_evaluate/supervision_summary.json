@@ -1,0 +1,11 @@
+{
+  "status": "SUPERVISION_GENERATED",
+  "exposures": 26,
+  "new_integrations": 0,
+  "evaluated_model": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+  "reconciliation_seal_sha256": "321e9d02d9a070127a373296b93c680035647687b4cad556acb3d28c13e583c5",
+  "appearance_config_sha256": "149dc951c059921aec66a1fc1410a800fc3aefb7bdae0f325200902b2f9ebe25",
+  "predictor_or_quality_gate_truth_reads": 0,
+  "matched_online_rgb_frames": 26,
+  "matched_online_depth_frames": 26
+}

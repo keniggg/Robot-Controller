@@ -1,0 +1,15 @@
+{
+  "status": "plan_only_not_executed",
+  "confirmation": "pending",
+  "suggested_warmup_pairs": 30,
+  "suggested_analysis_pairs": 150,
+  "warmup_pairs": null,
+  "analysis_pairs": null,
+  "target_mode": "unknown",
+  "target_preset": "high_accuracy",
+  "preserved_alternatives": ["carton", "saved_baseline"],
+  "frame_quality_selection": false,
+  "independent_samples_claimed": false,
+  "live_producer_evidence_integration_verified": false,
+  "hardware_or_ROS_execution_authorized_by_this_file": false
+}

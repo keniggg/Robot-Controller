@@ -1,0 +1,121 @@
+{
+  "id": "02_rollback",
+  "title": "两个本地账本回滚后的重复请求",
+  "subtitle": "案例 W05。首次预留已由测试见证持久化，父端与本地观察者随后恢复到旧副本。",
+  "kind": "timeline",
+  "footnote": "尾部未取得新签名序号。服务保存一份预留，第二个父进程收到 USED_REQUEST_ID。此次恢复的是本机软件副本。",
+  "sources": [
+    {
+      "path": "anti_rollback/raw/case_05.json",
+      "bytes": 5895,
+      "sha256": "c1c057f7a6a696d423e1cf5056d69a71f8f076e283f5a44819379e1c8af946b9"
+    },
+    {
+      "path": "anti_rollback/ROLLBACK_TIMELINE.csv",
+      "bytes": 2099,
+      "sha256": "243af640726894dd941bc6977cbe0d76864dc38a16d7060428f469c141a0389d"
+    }
+  ],
+  "rows": [
+    {
+      "name": "保存父端及观察者副本",
+      "ms": 0.0,
+      "annotation": "签名序号 0",
+      "negative": false,
+      "reported_sequence": "0",
+      "pid": "70129",
+      "event": "SNAPSHOT_BOTH_STORES"
+    },
+    {
+      "name": "启动父进程",
+      "ms": 2.094413,
+      "annotation": "",
+      "negative": false,
+      "reported_sequence": null,
+      "pid": "70151",
+      "event": "NEW_PARENT"
+    },
+    {
+      "name": "见证预留",
+      "ms": 17.195885,
+      "annotation": "签名序号 1",
+      "negative": false,
+      "reported_sequence": "1",
+      "pid": "70151",
+      "event": "EXTERNAL_RESERVED"
+    },
+    {
+      "name": "观察者签名提交",
+      "ms": 97.416349,
+      "annotation": "签名序号 1",
+      "negative": false,
+      "reported_sequence": "1",
+      "pid": "70151",
+      "event": "SIGNED_OBSERVER_COMMITTED"
+    },
+    {
+      "name": "父端提交",
+      "ms": 97.539659,
+      "annotation": "签名序号 1",
+      "negative": false,
+      "reported_sequence": "1",
+      "pid": "70151",
+      "event": "PARENT_COMMITTED"
+    },
+    {
+      "name": "首次观察者退出",
+      "ms": 116.625163,
+      "annotation": "签名序号 1",
+      "negative": false,
+      "reported_sequence": "1",
+      "pid": "70151",
+      "event": "OBSERVER_EXITED"
+    },
+    {
+      "name": "首个父进程退出",
+      "ms": 119.568525,
+      "annotation": "签名序号 1",
+      "negative": false,
+      "reported_sequence": "1",
+      "pid": "70129",
+      "event": "FIRST_PARENT_EXIT"
+    },
+    {
+      "name": "恢复两份旧本地副本",
+      "ms": 120.797222,
+      "annotation": "签名序号 1",
+      "negative": false,
+      "reported_sequence": "1",
+      "pid": "70129",
+      "event": "RESTORE_PARENT_AND_OBSERVER_FROM_SNAPSHOT"
+    },
+    {
+      "name": "启动父进程",
+      "ms": 122.838681,
+      "annotation": "",
+      "negative": false,
+      "reported_sequence": null,
+      "pid": "70156",
+      "event": "NEW_PARENT"
+    },
+    {
+      "name": "重复请求被拒绝",
+      "ms": 127.689439,
+      "annotation": "",
+      "negative": true,
+      "reported_sequence": null,
+      "pid": "70156",
+      "event": "DENY"
+    }
+  ],
+  "deferred_db_readback": {
+    "case_id": "5",
+    "event": "EXTERNAL_DB_READBACK",
+    "monotonic_ns": "15673622203405",
+    "reporter_pid": "73867",
+    "witnessed_sequence": "1",
+    "detail": "b70144f2497cf5bea1d0a9f59f527b4077617c727b4a1b0fc765f66aa1a5efe3"
+  },
+  "observed": "REMOTE_DENY:USED_REQUEST_ID",
+  "scope": "copy of both software stores; same host, no live VM snapshot"
+}

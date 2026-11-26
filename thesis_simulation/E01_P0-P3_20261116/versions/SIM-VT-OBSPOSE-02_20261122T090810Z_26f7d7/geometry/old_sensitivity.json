@@ -1,0 +1,32 @@
+{
+  "terminal_height_m": 0.00588577111949851,
+  "initial_height_m": 0.00625,
+  "observed_center_v_change_px": -0.7143831087267927,
+  "derivative_at_terminal": {
+    "A": {
+      "pp_per_mm": -7.773821256028268,
+      "center_v_px_per_mm": 1.9597183693349507
+    },
+    "B": {
+      "pp_per_mm": -5.836209529558323,
+      "center_v_px_per_mm": 1.898536652419125
+    }
+  },
+  "symmetric_step_halved": {
+    "A": {
+      "pp_per_mm": -7.77382125679571,
+      "center_v_px_per_mm": 1.9597183693349507
+    },
+    "B": {
+      "pp_per_mm": -5.83620912811833,
+      "center_v_px_per_mm": 1.8985366523907032
+    }
+  },
+  "counterfactual_height_for_A22_m": 0.006262897432987549,
+  "delta_world_z_for_A22_mm": 0.37712631348903963,
+  "center_v_shift_px": 0.7397014982652763,
+  "actual_camera_motion_in_sensitivity_m": 0,
+  "numeric_definition": "continuous box+skin hull; image boundary at half pixels; no per-vertex rounding",
+  "camera_alternative_file": "geometry/aux_far.json",
+  "fully_verified_input_files": 21
+}

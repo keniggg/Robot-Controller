@@ -1,0 +1,26 @@
+{
+  "frame_id": 1391,
+  "frame_uid": "SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877_formal:RUN:1391",
+  "source_step": 46495,
+  "input_sha256": "bcba166cb46bddc1d7f1e8bddf66564edfc69580fc1f330bb963965bc5ef87a5",
+  "result": {
+    "scheduled": true,
+    "status": "no_detection",
+    "frozen_accepted": false,
+    "accepted_detector_anchor": false,
+    "detector": null,
+    "prediction_depth": null,
+    "model_output_counts": {
+      "boxes_after_threshold_and_nms": 0,
+      "masks_before_wrapper_acceptance": 0
+    },
+    "input_sha256": "bcba166cb46bddc1d7f1e8bddf66564edfc69580fc1f330bb963965bc5ef87a5",
+    "error": null,
+    "exception_chain": null,
+    "inference_started_ns": 935923288875,
+    "inference_complete_ns": 937339842293
+  },
+  "saved_mask": null,
+  "mask_sha256": null,
+  "clock": "monotonic_ns in offline process; first freshly invoked detector call"
+}

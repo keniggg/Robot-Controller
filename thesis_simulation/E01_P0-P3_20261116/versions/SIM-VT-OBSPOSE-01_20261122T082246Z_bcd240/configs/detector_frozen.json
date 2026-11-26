@@ -1,0 +1,42 @@
+{
+  "environment": {
+    "weight_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/source_snapshot/active_worktree/carton_segment_model/best.pt",
+    "weight_sha256": "8aa5ff5112ac9912471323feaba61d3ecc955b91959233d57ba6c41857853ef6",
+    "wrapper_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/source_snapshot/yolov8_detector.py",
+    "wrapper_sha256": "4323749c24eeb044df4ecbd14c379c156fc0c4382c2a392f76ea723ee00df619",
+    "parameters": {
+      "conf": 0.5,
+      "iou": 0.45,
+      "imgsz": 640,
+      "device": "cpu",
+      "target_class": "carton",
+      "expected_task": "segment",
+      "require_instance_mask": true
+    },
+    "torch_version": "2.4.1+cpu",
+    "ultralytics_version": "8.4.80",
+    "opencv_version": "4.13.0",
+    "model_load_wall_s": 0.18128184200031683,
+    "input": "saved full raster PNG decoded to original-size uint8 BGR once",
+    "class_map": {
+      "0": "carton"
+    },
+    "model_task": "segment",
+    "model_role": "frozen semantic predictor, no prefill or training",
+    "ultralytics_counts_scope": "after configured conf and NMS, before wrapper selection"
+  },
+  "nms_source_file": "/home/zhuyupei/.local/lib/python3.8/site-packages/ultralytics/utils/nms.py",
+  "strict_conf": "score > 0.50",
+  "task": "segment",
+  "mask_restore": "YOLOv8ObjectDetector._instance_mask, _restore_mask, _mask_is_consistent",
+  "depth_range_m": [
+    0.03,
+    2.0
+  ],
+  "depth_accept": "valid_depth_ratio >= 0.5",
+  "prediction_domain": "eligible native depth support cells inside candidate mask",
+  "roi": "full exposure",
+  "runtime": "CPU",
+  "new_warmup": 0,
+  "new_inference": 0
+}

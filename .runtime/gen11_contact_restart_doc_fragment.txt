@@ -1,0 +1,26 @@
+### 2026-10-12 再次恢复：接触交接修复通过回归并全节点重启，首轮在观察后来源新鲜度检查失败
+
+用户最新明确要求“你重新启动各节点和上位机然后继续处理没处理完的，然后进行抓取任务”，覆盖此前暂停要求。本次恢复包括各 ROS 节点与上位机的完整启动，而不再仅重载三个计算节点。恢复检查确认旧进程已经退出，不能将上一次部署的进程身份、控制 epoch、现场图或对准快照直接当作本次启动证据。新记录目录为 `ros_log/full_latest_contact_admission_20261013T011103Z`；本节日期按 America/Los_Angeles 为2026-10-12，目录名按 UTC 为2026-10-13。`startup.json` 保留本次用户原话及上一会话索引。
+
+第11轮失败根因已用原始消息和实际 ModeAware 继承链复现：原始接触预览 `2b1ab71f0919c17e5d6ce5bb` 的几何、配准、目标偏移和相机视野检查通过，但观测站外层要求候选来源晚于测量恢复 cutoff。计算侧仍在同一观测站上处理原始快照，任务侧却没有可独立核验的计算来源凭证，因而一直返回 `contact source predates measured recovery`，最后耗尽原90秒阶段期限。正常的 `EXECUTION_FROZEN` 预览模式不是此故障原因；第11轮未执行接近或闭爪，仍为已封口失败。
+
+修复在原审计报告中加入 `registered_station_computation_provenance`，绑定完整最终方案摘要、原始三组实际准入的 RGB-D 来源、请求和代次、目标 epoch，以及当前观测站证据。任务侧用自己的来源记录独立交叉核验，不以远端报告直接授予运动权限。原始图像、几何和方案时间戳保持原值；记录只包含有界的合同和摘要。候选复制、冻结前、元数据重新绑定及原子冻结使用同一核验，冻结成功后保存精确方案摘要，后续动作仍经过原冻结权限和上下文检查。真正的目标失效、来源矛盾、身份或 epoch 改变、手动、停止及截止均继续拒绝。
+
+远端只有实际发布且通过原子审计提交的方案，才可作为接触观测站退出交接时的精确方案依据。这一凭证不代表当前几何有效；原生产者的新帧、任务真实关节反馈、请求有效期、阶段上下文以及双方精确 ACK 仍分别生效。审计计算及文件同步放在输入流锁之外，发布与原子提交保持短临界区，避免把整个报告写盘时间阻塞在输入接收路径内。原0.8秒新鲜度、5秒注册身份期限、90秒近场期限、会话上限、求解迭代、碰撞采样、最大两次观察及不自动抬升约定均未放宽。
+
+隔离最终任务侧393项、远端144项、独立整链40项均通过，测试范围重叠，不能相加。独立整链通过实际生产者、remote 和任务的原回调与真实继承链，覆盖测量三帧握手、审计和预览到达次序、任务候选准入、冻结、接触观测站双 ACK 与动作入口；缺失或伪造凭证、来源和上下文变化、手动、截止及锁等待期间的切换继续拒绝。动作提交使用无硬件作用的哨兵；录制几何被平移到合成 RGB-D 场景，不构成新的实机碰撞路径验证或抓取验收。另以最终任务源码回放第11轮没有新凭证的旧消息，18次原外层检查继续拒绝、动作哨兵调用为0，未把旧失效证据改判为可执行。
+
+交付清单 `.runtime/gen11_contact_compute_admission_20261012/delivery_manifest.json` 的 SHA256 为 `cc4a202555e3baeb06a4c4ce3ac8ab83f17dfd39cbaf2f80f17730509a23cd02`，包含5份生产源码、3份测试和1份压缩录制夹具。独立评审 `verification/gen11_contact_admission_independent_review.json` 的 SHA256 为 `2115fad112d8c3ffa4ef516f62c0d4670a8dad55b0af7f270e6fd51474ca75d7`，位于上一会话并精确绑定该交付。夹具两条消息与密封 wire 完整逐字节一致，13项报告字段与原审计一致。历史独立测试结果只记录了5份生产源码哈希，未记录测试和夹具当时的哈希；当前交付与原独立复核目录逐字节相同，本次实际工作树组合回归已同时绑定测试和夹具；历史结果未绑定两项哈希这一事实仍保留。
+
+实际工作树已安装9份交付文件，并在本次会话 `verification/gen11_contact_integrated_install/` 保存原文件备份和安装回执；来源清单由877增至882份，实际组合回归范围由114增至117个测试文件。首次实际组合为3214通过、1失败，原始结果 `verification/gen11_contact_actual_integrated/result.json` 保留。唯一失败来自旧 `test_remote_modes.py` 的 prepared 测试夹具缺少生产类型本来必需的 ticket，真实生产构造一直提供该字段。仅向夹具补入请求 ticket，同时增加 direct 模式不产生 station-contact receipt 的断言，原正例结构、所有来源比较和反例结构变更断言保留；未为此改生产代码。该单文件80项通过并经独立复核，追加安装及备份见 `verification/gen11_contact_fixture_integrated_install/`。
+
+修正后的实际117文件完整组合 **3215项通过、0失败、0错误、0跳过**，882份来源前后SHA256一致。结果为 `verification/gen11_contact_actual_integrated_r2/result.json`，SHA256 `bc4c71454e0e00231940b34f06655881ec29b7ae59fea345899276fd9ad883b6`；统一发布 `verification/gen11_contact_release_manifest.json`，SHA256 `5d7363f1b46764a9d209bc09d0b175e179ff37a21683ebaf5894ddefba965137`，绑定两次安装、独立审核、夹具修订与最终组合。首次失败及此前历史均未改写。
+
+各节点与上位机已完整重启，非仅计算节点重载。`startup.json` 记录启动前无旧节点及监听者，记录本次 core/simulation 新运行单元，并补充顶层清单以外的启动依赖哈希；`node_registration.json` 记录11个必需节点均已注册。独立只读验收 `full_restart_acceptance/result.json` 的SHA256为 `146fa78db080061bfcc0d6841ab0fe5c603af5a9a7612a54c168a84e6dddde63`，确认11个节点均属新 core 进程组、进程身份全部替换、GUI窗口可见、两个轨迹控制器running、MuJoCo 8002监听归属当前仿真单元且模型身份匹配、URDF与手眼配对一致、882份来源匹配统一发布。验收工具只订阅非温度反馈并调用只读控制器查询，未发控制、温度或失能命令。
+
+重新取得本次现场图和20条实际SDK反馈后，`attempt_1_readiness/result.json` 通过，与当前场景采样姿态最大关节差为0；这不是沿用暂停前的对准姿态。`attempt_1_scene/operator_observation.json` 绑定当前图像及就绪回执，记录同一目标可见且当前图中没有相冲突的手部；没有声称用户提供了新的确认。新控制epoch为1791854771428479964。既有持续授权加上本次明确恢复要求生效后，录制先就绪再启动自动抓取，selection generation2/stamp1791854923890747785，初始方案 `06d4e542f38ada725d5f23c1` 已进入MOVE_PREGRASP；本次重启后首轮记录为 `grasp_records/20261013T012841.933029Z_8537e8805ca34fa9be2d153cdbc37b25`。第一观察位已到达，1791854971.937测量重新取得qualified，1791854972.502进入near-field等待；随后1791854972.908约0.466秒的来源年龄被原新鲜度检查拒绝。最终 `GRASP_RESULT success=False`，原错误为 `TARGET_LOST: perception_failure: source_exceeds_existing_frame_limit (generation=2 observed_stamp_ns=1791854972904923677)`。本轮未到接触预览、接近或闭爪，因此不能据此声称GEN11新凭证路径已实机验收通过，也没有实物抓取成功。
+
+录制于UTC2026-10-13T01:29:37.217797封口，`manifest.json` 为complete、result=failure、recorder_closed=true，`recorder_outcome.json` 记录bag_closed=true；manifest的SHA256为 `c8d5461f752b6d9ea70e2e89bb83b896318ba2b6901ee7fd8aa169066e02f3ce`。失败分类同时依据实际任务终态与StartGrasp响应，不依据runner单一非零退出码。主代理正在恢复手动模式及封口只读观察器，保留新启动节点继续诊断来源时间窗及回调时序；本节不提前记录尚未产生的收尾核验结果。第11轮及此前失败记录保持原分类并受保护。
+
+新实验及运行日志直接写 SanStand，继续 `local_only`，不上传、不启用通用归档删除。机械臂温度查询和软件温度反应保持关闭，不发送关节失能命令。本次抓取启动使用重启后的实际来源、进程、控制epoch、任务与动作空闲、当前现场及反馈核验，未沿用暂停前的现场确认快照。
+

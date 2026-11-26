@@ -1,0 +1,60 @@
+{
+  "calibrated_to_current_robot": false,
+  "camera_mount_source": "recorded_measured_handeye",
+  "capture_kind": "a_dynamic_component",
+  "complete_task_end_to_end": false,
+  "configuration_criteria": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-CARTON-BIND-01_20261119T083830Z_b870d6/models/worker_preflight_03/configuration_criteria.json",
+    "sha256": "7f7b3d4674fdf2db3282137cba61502f6eec154a32edc1e9e2e46e498c32d974"
+  },
+  "files": {
+    "assets/Grasp_base.STL": "ac32d9d5aada7ef2d49a76fefa06fc0c5262567488192020260bbce6475cff48",
+    "assets/Grasp_base_measured_camera.STL": "07e4d4e1438f859511e38f6978e03347dda50ef204312dd1e5cfb4220f8036e7",
+    "assets/Link1.STL": "00ebc589d18069853db01988083deddad2f8f4544df2c4cd10d5fc56da403cc8",
+    "assets/Link2.STL": "52720425532822c71f0c71c4372f3a198e21095b4238f2dac3cc75a4013ec740",
+    "assets/Link3.STL": "ac7a05ab3b75e8f244a28d0ca886338e45acd30e992f5489ae033573f590b62f",
+    "assets/Link4.STL": "d71631f2276387d6f096388edaabf2cf6b6ad081f78768ab72ad02cd31b33d07",
+    "assets/Link5.STL": "d96dc8d494f05feac03b1f22f749f951542dd521b1c8a3234646a2c1035f9f2c",
+    "assets/Link6.STL": "4a27d9c31bce70799bda15268007741ef18b0f929aa3d5e810f90edc51e940ac",
+    "assets/Link7.STL": "ff006151147d25c431d868fc6a0f46b96275690d30526d13c741ffe51ac6fcea",
+    "assets/Link8.STL": "fd49b1a4c9ecf39854d0de1ee3645239aae2427cca6ce7a24b195bf041c6098e",
+    "assets/base_link.STL": "32310d1b2a556da303235b6bb322cac9854ab942554993df50bc81dfc6e3751f",
+    "frames.json": "58385d8e3b886738ac3ef1f7f4820874f801c0c44f7a1f35e91ebe5f239a3efe",
+    "model.xml": "e2821dfa90f275170b9acef6eb8cd2cf41e436f9d12b4a1df5171b83af205dc0",
+    "source_rgb_texture.png": "ee26edc2818d59c889f1acd0efae2e7f7f16925573f973209c2a345a84cca1fd"
+  },
+  "gripper_max_gap_m": 0.05,
+  "hardware_connected": false,
+  "measured_camera_audit": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-CARTON-BIND-01_20261119T083830Z_b870d6/models/worker_preflight_03/measured_camera_audit.json",
+    "sha256": "2df9f2dd1c47ec6ddf31ce3c973242d608c038d1f48f48c8f9d42ed30092696e"
+  },
+  "model_audit": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-CARTON-BIND-01_20261119T083830Z_b870d6/models/worker_preflight_03/model_audit.json",
+    "sha256": "203dd3011cd5669e2a4a7c34dacb94c1b0cb537c9b5dcfa368e98f81963fd7fb"
+  },
+  "model_sha256": "e2821dfa90f275170b9acef6eb8cd2cf41e436f9d12b4a1df5171b83af205dc0",
+  "mujoco_version": "3.2.3",
+  "nominal_camera_audit": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-CARTON-BIND-01_20261119T083830Z_b870d6/models/worker_preflight_03/nominal_camera_audit.json",
+    "sha256": "69a99fef72313732d39aaa801f6ec1d346f49885bf5b526ea1c9ca7696d8079d"
+  },
+  "nq": 15,
+  "nu": 8,
+  "nv": 14,
+  "optical_profile": "measured_mount_ideal_D405_A_optics",
+  "recorded_frames_scope": "one actual initialized derived-model mj_getState before baseline; zero steps in this frame",
+  "research_carton_scene": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-CARTON-BIND-01_20261119T083830Z_b870d6/models/worker_preflight_03/research_carton_model.json",
+    "sha256": "6e7b3ccd5fa99373e7cb51f2f1391c265c36aa9bdc27f754502f9f96571f6016"
+  },
+  "run_id": "mujoco-carton-bind-preflight-03",
+  "schema": 1,
+  "source_group_id": "SIM-VT-CARTON-BIND-01_pilot_stationary_01",
+  "source_static_model_sha256": "cc2cf099ce36a5e02f6e8d43939f3cb8a1d61c92cf8c9cfba7a7007994ea0c3f",
+  "source_static_run_id": "mujoco-52e0885f9ada4c02bc3637370d7edf99",
+  "state_size": 140,
+  "state_spec": 8191,
+  "timestep_sec": 0.002,
+  "view_label": "A dynamic gravity/held-arm baseline; autonomous grasp and lift BLOCKED"
+}

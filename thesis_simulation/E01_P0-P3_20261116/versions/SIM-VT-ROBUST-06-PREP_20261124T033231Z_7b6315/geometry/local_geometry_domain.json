@@ -1,0 +1,83 @@
+{
+  "interpretation": "Conditional local triangle-FCL clearance bound only if measured q stays in the full specified rectangle. No stop or velocity evidence.",
+  "source_receipt": "range_receipt.json",
+  "source_fcl": "static_fcl_pairs.csv",
+  "pairs": 85,
+  "reference_q8": [
+    -1.8258121106653962,
+    0.3390097541227267,
+    -0.11351457830353745,
+    -0.010737865515199488,
+    -0.3712233506683252,
+    -0.006135923151542565,
+    -0.025,
+    0.025
+  ],
+  "observed_q_rectangle": [
+    {
+      "name": "Joint1",
+      "unit": "rad",
+      "lo": -1.8278121106653962,
+      "hi": -1.8238121106653962
+    },
+    {
+      "name": "Joint2",
+      "unit": "rad",
+      "lo": 0.3370097541227267,
+      "hi": 0.3410097541227267
+    },
+    {
+      "name": "Joint3",
+      "unit": "rad",
+      "lo": -0.11551457830353745,
+      "hi": -0.11151457830353745
+    },
+    {
+      "name": "Joint4",
+      "unit": "rad",
+      "lo": -0.012737865515199488,
+      "hi": -0.008737865515199488
+    },
+    {
+      "name": "Joint5",
+      "unit": "rad",
+      "lo": -0.3732233506683252,
+      "hi": -0.3692233506683252
+    },
+    {
+      "name": "Joint6",
+      "unit": "rad",
+      "lo": -0.008135923151542565,
+      "hi": -0.004135923151542565
+    },
+    {
+      "name": "left_finger",
+      "unit": "m",
+      "lo": -0.0251,
+      "hi": -0.024900000000000002
+    },
+    {
+      "name": "right_finger",
+      "unit": "m",
+      "lo": 0.024900000000000002,
+      "hi": 0.0251
+    }
+  ],
+  "reference_control_limits": "unchanged, separate from q rectangle",
+  "lever_arm_upper_m": 0.945951337618239,
+  "joint_angle_halfwidth_rad": 0.002,
+  "independent_observed_finger_halfwidth_m": 0.0001,
+  "point_displacement_upper_m": 0.011451416051418868,
+  "reference_fcl_min_distance_m": 0.10490000077442663,
+  "pair_displacement_upper_m": 0.022902832102837736,
+  "engineering_roundoff_allowance_m": 0.0001,
+  "local_all_pairs_lower_m": 0.08189716867158889,
+  "assumptions": [
+    "original compiled collision meshes and transforms, double precision native FCL at the anchor, zero joint-origin offsets, fixed walls and mount",
+    "A surface point on a finger is affected by at most one slider; a rotation moves it at most radius times the absolute angular change; the descendant lever is bounded by the same sum of chain offsets as the world envelope.",
+    "Triangle-pair separation is 1-Lipschitz with respect to each surface displacement. Frozen mask of pair relations is required.",
+    "qerr during stopping is not bounded by this choice of geometry box. Source historical state and soft-limit overshoot are not automatically covered.",
+    "The bookkeeping reserve is not an independent bound on numeric/model error. Compliance with additional native execution guards is a separate obligation."
+  ],
+  "integration_permission": "BLOCKED"
+}

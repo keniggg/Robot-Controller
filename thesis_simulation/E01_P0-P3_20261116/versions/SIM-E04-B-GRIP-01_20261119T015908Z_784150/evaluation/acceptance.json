@@ -1,0 +1,282 @@
+{
+  "status": "PASS_LIMITED_R27_SIMULATION",
+  "scope": "simulation-derived abstract tactile r27 component object",
+  "executed": 5,
+  "passed": 5,
+  "trials": {
+    "G0": {
+      "status": "PASS",
+      "run_id": "mujoco-19e28e4d3d6d45858add08d9f84c10ee",
+      "model_sha256": "8bde742a3ac455140d1aa447b3d757b80fe2740b010fa316bb5083207275f940",
+      "physical_steps": 4000,
+      "wall_timing_s": 26.925487759000134,
+      "original_guard_termination": "completed",
+      "original_stability_guard_qualified": true,
+      "original_positive_closure_result": true,
+      "original_arm_target_unchanged": true,
+      "max_measured_arm_range_rad": 1.0553014219594203e-05,
+      "native_isolation_passed": true,
+      "observer_counts": {
+        "scheduled": 800,
+        "delivered": 800,
+        "decisions": 800,
+        "valid": 800
+      },
+      "observer_wall_s": 0.545876212,
+      "online_offline_match": {
+        "status": "PASS",
+        "rows": 800,
+        "exact_online_r0": 800,
+        "exact_online_advice": 800,
+        "prefix_exact_matches": 400,
+        "prefix_advice_exact_matches": 400
+      },
+      "trigger_reason": null,
+      "first_process_wall_s_from_e04_to_write": null,
+      "first_reference_applied_step": null,
+      "request_time_s": null,
+      "confirmed_stop_delay_s": null,
+      "stop_candidate_delay_s": null,
+      "additional_closure_m": null,
+      "hold_drift_m": null,
+      "first_contact_step_evaluation_only": 695,
+      "first_bilateral_step_evaluation_only": 698,
+      "contact_sides_at_stop_request_evaluation_only": null,
+      "contact_sides_at_confirmation_evaluation_only": null,
+      "contact_loss_step_evaluation_only": null,
+      "fault_latch_recovery_events": []
+    },
+    "G1": {
+      "status": "PASS",
+      "run_id": "mujoco-567fe8c8738c477eb8fcc7b2d65720bb",
+      "model_sha256": "8bde742a3ac455140d1aa447b3d757b80fe2740b010fa316bb5083207275f940",
+      "physical_steps": 4000,
+      "wall_timing_s": 28.149883180999495,
+      "original_guard_termination": "completed",
+      "original_stability_guard_qualified": true,
+      "original_positive_closure_result": null,
+      "original_arm_target_unchanged": true,
+      "max_measured_arm_range_rad": 3.0003721729343624e-11,
+      "native_isolation_passed": true,
+      "observer_counts": {
+        "scheduled": 800,
+        "delivered": 800,
+        "decisions": 800,
+        "valid": 800
+      },
+      "observer_wall_s": 0.66851077,
+      "online_offline_match": {
+        "status": "PASS",
+        "rows": 800,
+        "exact_online_r0": 800,
+        "exact_online_advice": 800,
+        "prefix_exact_matches": 400,
+        "prefix_advice_exact_matches": 400
+      },
+      "trigger_reason": "predeclared_contact_free_interface_trial",
+      "first_process_wall_s_from_e04_to_write": null,
+      "first_reference_applied_step": 501,
+      "request_time_s": 1.0000000000000007,
+      "confirmed_stop_delay_s": 0.198,
+      "stop_candidate_delay_s": 0.148,
+      "additional_closure_m": 0.0004118331896433569,
+      "hold_drift_m": 5.151887169929648e-07,
+      "first_contact_step_evaluation_only": null,
+      "first_bilateral_step_evaluation_only": null,
+      "contact_sides_at_stop_request_evaluation_only": [],
+      "contact_sides_at_confirmation_evaluation_only": [],
+      "contact_loss_step_evaluation_only": null,
+      "fault_latch_recovery_events": []
+    },
+    "G2": {
+      "status": "PASS",
+      "run_id": "mujoco-d58aa3a71ecf4033a1e97e5007279591",
+      "model_sha256": "8bde742a3ac455140d1aa447b3d757b80fe2740b010fa316bb5083207275f940",
+      "physical_steps": 4000,
+      "wall_timing_s": 18.363253846999214,
+      "original_guard_termination": "completed",
+      "original_stability_guard_qualified": true,
+      "original_positive_closure_result": null,
+      "original_arm_target_unchanged": true,
+      "max_measured_arm_range_rad": 9.93634536738952e-06,
+      "native_isolation_passed": true,
+      "observer_counts": {
+        "scheduled": 800,
+        "delivered": 800,
+        "decisions": 800,
+        "valid": 800
+      },
+      "observer_wall_s": 0.593214297,
+      "online_offline_match": {
+        "status": "PASS",
+        "rows": 800,
+        "exact_online_r0": 800,
+        "exact_online_advice": 800,
+        "prefix_exact_matches": 400,
+        "prefix_advice_exact_matches": 400
+      },
+      "trigger_reason": "R0_E04_STOP_CLOSING",
+      "first_process_wall_s_from_e04_to_write": 0.000900812,
+      "first_reference_applied_step": 701,
+      "request_time_s": 1.400000000000001,
+      "confirmed_stop_delay_s": 0.162,
+      "stop_candidate_delay_s": 0.112,
+      "additional_closure_m": 0.00018579938299778664,
+      "hold_drift_m": 2.2603678787036507e-07,
+      "first_contact_step_evaluation_only": 695,
+      "first_bilateral_step_evaluation_only": 698,
+      "contact_sides_at_stop_request_evaluation_only": [
+        "Link7",
+        "Link8"
+      ],
+      "contact_sides_at_confirmation_evaluation_only": [
+        "Link7",
+        "Link8"
+      ],
+      "contact_loss_step_evaluation_only": null,
+      "fault_latch_recovery_events": []
+    },
+    "G3": {
+      "status": "PASS",
+      "run_id": "mujoco-fa1b38c782864b70b6f26eeef518166f",
+      "model_sha256": "8bde742a3ac455140d1aa447b3d757b80fe2740b010fa316bb5083207275f940",
+      "physical_steps": 4000,
+      "wall_timing_s": 17.97436975800065,
+      "original_guard_termination": "completed",
+      "original_stability_guard_qualified": true,
+      "original_positive_closure_result": null,
+      "original_arm_target_unchanged": true,
+      "max_measured_arm_range_rad": 1.035561891837844e-05,
+      "native_isolation_passed": true,
+      "observer_counts": {
+        "scheduled": 800,
+        "delivered": 797,
+        "decisions": 800,
+        "missing": 3,
+        "valid": 797
+      },
+      "observer_wall_s": 0.535589682,
+      "online_offline_match": {
+        "status": "PASS",
+        "rows": 800,
+        "exact_online_r0": 800,
+        "exact_online_advice": 800,
+        "prefix_exact_matches": 400,
+        "prefix_advice_exact_matches": 400
+      },
+      "trigger_reason": "R0_E04_STOP_CLOSING",
+      "first_process_wall_s_from_e04_to_write": 0.00039435,
+      "first_reference_applied_step": 716,
+      "request_time_s": 1.430000000000001,
+      "confirmed_stop_delay_s": 0.132,
+      "stop_candidate_delay_s": 0.082,
+      "additional_closure_m": 0.00011928346736267414,
+      "hold_drift_m": 5.804993768177003e-07,
+      "first_contact_step_evaluation_only": 695,
+      "first_bilateral_step_evaluation_only": 698,
+      "contact_sides_at_stop_request_evaluation_only": [
+        "Link7",
+        "Link8"
+      ],
+      "contact_sides_at_confirmation_evaluation_only": [
+        "Link7",
+        "Link8"
+      ],
+      "contact_loss_step_evaluation_only": null,
+      "fault_latch_recovery_events": [
+        {
+          "event": "observation_fault",
+          "step": 5,
+          "time_s": 0.01,
+          "wall_ns": 4477213342245,
+          "run_id": "mujoco-fa1b38c782864b70b6f26eeef518166f",
+          "trial_id": "G3",
+          "quality": "missing",
+          "active_closure": false
+        }
+      ]
+    },
+    "G4": {
+      "status": "PASS",
+      "run_id": "mujoco-98553fa395164b579977ce7b967f58f1",
+      "model_sha256": "8bde742a3ac455140d1aa447b3d757b80fe2740b010fa316bb5083207275f940",
+      "physical_steps": 4000,
+      "wall_timing_s": 17.96522187500068,
+      "original_guard_termination": "completed",
+      "original_stability_guard_qualified": true,
+      "original_positive_closure_result": null,
+      "original_arm_target_unchanged": true,
+      "max_measured_arm_range_rad": 5.917710765857009e-12,
+      "native_isolation_passed": true,
+      "observer_counts": {
+        "scheduled": 777,
+        "delivered": 777,
+        "decisions": 800,
+        "valid": 781,
+        "dropped_assumed": 23,
+        "expired": 19
+      },
+      "observer_wall_s": 0.534691442,
+      "online_offline_match": {
+        "status": "PASS",
+        "rows": 800,
+        "exact_online_r0": 800,
+        "exact_online_advice": 800,
+        "prefix_exact_matches": 400,
+        "prefix_advice_exact_matches": 400
+      },
+      "trigger_reason": "supervisory_tactile_expired",
+      "first_process_wall_s_from_e04_to_write": 0.000475971,
+      "first_reference_applied_step": 446,
+      "request_time_s": 0.8900000000000007,
+      "confirmed_stop_delay_s": 0.15,
+      "stop_candidate_delay_s": 0.1,
+      "additional_closure_m": 7.95411738330476e-05,
+      "hold_drift_m": 5.116933535498358e-07,
+      "first_contact_step_evaluation_only": null,
+      "first_bilateral_step_evaluation_only": null,
+      "contact_sides_at_stop_request_evaluation_only": [],
+      "contact_sides_at_confirmation_evaluation_only": [],
+      "contact_loss_step_evaluation_only": null,
+      "fault_latch_recovery_events": [
+        {
+          "event": "observation_fault",
+          "step": 445,
+          "time_s": 0.8900000000000007,
+          "wall_ns": 4497491126878,
+          "run_id": "mujoco-98553fa395164b579977ce7b967f58f1",
+          "trial_id": "G4",
+          "quality": "expired",
+          "active_closure": true
+        },
+        {
+          "event": "observation_recovered_while_latched",
+          "step": 540,
+          "time_s": 1.0800000000000007,
+          "wall_ns": 4497780364861,
+          "run_id": "mujoco-98553fa395164b579977ce7b967f58f1",
+          "trial_id": "G4",
+          "clock": {
+            "decision_step": 540,
+            "decision_time_s": 1.0800000000000007,
+            "source_step": 540,
+            "delivery_step": 540,
+            "source_time_s": 1.0800000000000007,
+            "delivery_time_s": 1.0800000000000007,
+            "r0_produced_monotonic_ns": 4497780176925,
+            "e04_produced_monotonic_ns": 4497780249324
+          },
+          "original_close_will_not_restart": true
+        }
+      ]
+    }
+  },
+  "full_scene_permit": "BLOCKED",
+  "hardware_connected": false,
+  "calibrated_skin": false,
+  "grasp_success": null,
+  "slip_tested": false,
+  "max_allowed_trials": 6,
+  "repetition_or_tuning": false,
+  "production_or_previous_artifacts_written": false
+}

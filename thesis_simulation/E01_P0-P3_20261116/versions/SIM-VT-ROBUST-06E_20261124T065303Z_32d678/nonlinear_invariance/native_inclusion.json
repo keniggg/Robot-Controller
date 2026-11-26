@@ -1,0 +1,84 @@
+{
+  "candidate": "A_R/32",
+  "terminal_set_hash": "15fc234dad4ca7cc2358f863064cf12a348a57aa1c0b809e1fe38a0531dae4d7",
+  "selected_candidate": "A_R/32",
+  "model_hash": "c2e4f6d7c16eb34306a412a0b2a035a842cf6f5157fb15730e1181d07724007c",
+  "native_full_domain_status": "BLOCKED",
+  "status": "BLOCKED",
+  "full_native_invariance_proved": false,
+  "terminal_invariance_proved": false,
+  "permitted_native_steps": 0,
+  "native_remainder_upper": null,
+  "native_containment_margin": null,
+  "real_map": "2 ms implicitfast-shaped discrete real arithmetic, exact constrained quadratic optimum, exact arithmetic mass/bias; constant yaw-reference translation",
+  "global_real_status": "PASS",
+  "real_remainder_cost_upper": 1.8466656328951242e-06,
+  "real_budget_lower": 7.31048583984381e-06,
+  "original_eight_strips": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "selected_nonempty_strip": 5,
+  "selected_unresolved_full_dimension_cells": 1,
+  "selected_full_dimensional_native_cells_certified": 0,
+  "selected_native_equality_geometry": "[9.144242648739085e-07, 9.710275493510947e-07]",
+  "all_eight_servos_unsaturated": true,
+  "exhaustive_native_microtiles": {
+    "tiles_in_selected_domain": 9,
+    "total_tiles": 18,
+    "all_inputs_per_tile": 256,
+    "fixed_axes": 16,
+    "moving_axes": 8
+  },
+  "warm_only_native_fiber_inclusions_larger_A": 12,
+  "simplification_counterexamples": [
+    {
+      "claim": "unconditional X1 to X2 on a single native edge",
+      "pair": "66",
+      "evidence": "0.9850552722114025",
+      "meaning": "actual contained X1 image above X2 squared radius 0.88235879300300668; scheduled C uses 50 edges",
+      "second_pair": ""
+    },
+    {
+      "claim": "one scalar qL+qR uniquely determines native common/differential slider output",
+      "pair": "3",
+      "evidence": "1.7906810492860442e-05",
+      "meaning": "same finger positions, velocities and warmstart, different arm state; resulting finger warmstart differs",
+      "second_pair": "4"
+    },
+    {
+      "claim": "warmstart may be deleted without changing native binary successor",
+      "pair": "39",
+      "evidence": "5.330757939685049e-15",
+      "meaning": "identical reference, q, v; only warmstart sign differs",
+      "second_pair": "40"
+    }
+  ],
+  "true_escape_of_selected_A_R32_confirmed": false,
+  "unknown_does_not_imply_escape": true,
+  "missing": [
+    "all-input transfer from compiled mass, bias, servo, and constraint generation to the real enclosure",
+    "rounding and all finite Newton Cholesky/line-search/exit alternatives across the 24-dimensional domain",
+    "a joint W-norm bound covering coefficient, solver and detached 2 ms update together"
+  ],
+  "evidence": {
+    "terminal_candidates/terminal_selection.json": "23e310b95564d2783bbff05d062e72e36284a94cfa897dfe767d0eed82629727",
+    "terminal_candidates/terminal_counterexamples.csv": "528ee878d430eef92e4566674e0af703bdea03dff6bef3f7af69b4c4ab2a4324",
+    "terminal_candidates/solver_channel_budget.json": "1e3bf1c5fa86a8a606ac57d3c1218b7535462ab074cc4b95a7806434f626fe94",
+    "terminal_candidates/warm_selector_conditional.json": "d9cebce10e7c9138ad9ee07da8916deedafbf94514f50b3d8310c48c3ed8b8a5",
+    "terminal_candidates/terminal_candidate_certificates/A_linear.json": "00b388654b7bfec5baaddbad5dcb0ca88c459ec4136a0a0b82fe2bfaa7f30559",
+    "nonlinear_invariance/compiled.json": "e6f754d8c6fecf624cc9017067e261710f6e2b2f70660e97ccd26c5387dcc741",
+    "nonlinear_invariance/native_slice_extended.json": "3d9812723c2a99eabe3e8198ce5ab4ac38541e50702491e7a540e29481083d3a",
+    "nonlinear_invariance/native_binary_tiles.json": "91ce8d91ecb4d2c408778c60055fafcb4d62d40209a66b9e026894e05bc5c3a6",
+    "interval_branch_bound/branch_summary.json": "663bcba40e2c6f926004a5e88e8ffae814bf4dcbfd6bc4fbbc5c44bf9b670f50",
+    "interval_branch_bound/native_cell_bounds.csv": "4aac50f50e4b3414f72a38a194bb806541c6727e1735e745e6cf240c611b94a1",
+    "interval_branch_bound/generators.json": "d18e07774f646fb889aac2afff298b069ad90ded0bebacf7b757636fdcb70409",
+    "terminal_candidates/selected_shape_definition.json": "15fc234dad4ca7cc2358f863064cf12a348a57aa1c0b809e1fe38a0531dae4d7"
+  }
+}

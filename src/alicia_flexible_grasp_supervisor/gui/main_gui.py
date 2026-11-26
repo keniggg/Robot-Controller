@@ -12,7 +12,9 @@ import rospy
 from PyQt5 import QtWidgets, QtCore
 from alicia_flexible_grasp_supervisor.srv import SetJointCommand
 from gui.widgets.camera_widget import CameraWidget
+from gui.widgets.image_capture_widget import ImageCaptureWidget
 from gui.widgets.tactile_widget import TactileWidget
+from gui.widgets.tactile_calibration_widget import TactileCalibrationWidget
 from gui.widgets.robot_state_widget import RobotStateWidget
 from gui.widgets.joint_control_widget import JointControlWidget
 from gui.widgets.cartesian_control_widget import CartesianControlWidget
@@ -55,6 +57,11 @@ class MainWindow(QtWidgets.QMainWindow):
 
         tabs = QtWidgets.QTabWidget()
         tabs.setDocumentMode(True)
+        # Keep all ten pages accessible at the supported minimum width.
+        tabs.tabBar().setObjectName('MainNavigation')
+        tabs.tabBar().setStyleSheet(
+            'QTabBar#MainNavigation::tab { min-width: 72px; padding: 10px 10px; }'
+        )
         shell.addWidget(tabs, 1)
         self.setCentralWidget(root)
         color_topic = rospy.get_param('/gui/camera_topic', rospy.get_param('/camera/color_topic', '/supervisor/camera/color/image_raw'))
@@ -71,7 +78,7 @@ class MainWindow(QtWidgets.QMainWindow):
         right.setContentsMargins(0, 0, 0, 0)
         right.setSpacing(14)
         self.robot = RobotStateWidget(rospy.get_param('/gui/joint_state_topic','/joint_states'))
-        self.tactile = TactileWidget(rospy.get_param('/gui/tactile_topic','/tactile/state'))
+        self.tactile = TactileWidget(rospy.get_param('/gui/tactile_topic','/tactile/state'), show_arrays=False)
         self.grasp = Grasp6DControlWidget(
             rospy.get_param('/gui/grasp6d_status_topic', '/grasp_6d/status'),
             rospy.get_param('/gui/grasp6d_plan_topic', rospy.get_param('/grasp/grasp6d_plan_topic', '/grasp_6d/plan')),
@@ -90,6 +97,9 @@ class MainWindow(QtWidgets.QMainWindow):
         )
         tabs.addTab(home, '总览监控')
 
+        self.image_capture = ImageCaptureWidget(color_topic)
+        tabs.addTab(self.image_capture, '图像采集')
+
         tabs.addTab(JointControlWidget(color_topic, depth_topic, show_feedback_angles=True), '关节控制')
         tabs.addTab(CartesianControlWidget(color_topic, depth_topic), '笛卡尔控制')
         tabs.addTab(TcpCalibrationWidget(), 'TCP标定')
@@ -100,8 +110,17 @@ class MainWindow(QtWidgets.QMainWindow):
             rospy.get_param('/gui/grasp6d_plan_topic', rospy.get_param('/grasp/grasp6d_plan_topic', '/grasp_6d/plan')),
             rospy.get_param('/gui/grasp_state_topic','/grasp/state'),
         ), '6D抓取')
-        tabs.addTab(TactileWidget(rospy.get_param('/gui/tactile_topic','/tactile/state')), '电子皮肤')
+        tactile_page = QtWidgets.QTabWidget()
+        tactile_feedback = TactileWidget(rospy.get_param('/gui/tactile_topic', '/tactile/state'))
+        tactile_page.addTab(make_vertical_scroll_area(tactile_feedback, 'TactileFeedbackScroll'), '力反馈')
+        tactile_page.addTab(make_vertical_scroll_area(TactileCalibrationWidget(), 'TactileCalibrationScroll'), '标定与原始阵列')
+        tabs.addTab(tactile_page, '电子皮肤')
+        if rospy.get_param('/gui/start_on_tactile_calibration', False):
+            tactile_page.setCurrentIndex(1)
+            tabs.setCurrentIndex(tabs.count() - 1)
         tabs.addTab(LogWidget(), '日志')
+        if rospy.get_param('/gui/start_on_image_capture', False):
+            tabs.setCurrentWidget(self.image_capture)
 
     def _build_top_bar(self, title):
         bar = HudFrame()

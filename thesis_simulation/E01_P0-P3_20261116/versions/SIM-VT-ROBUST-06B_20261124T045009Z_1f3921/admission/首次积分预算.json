@@ -1,0 +1,18 @@
+{
+  "permitted_native_steps": 0,
+  "permitted_simulation_seconds": 0.0,
+  "approved_dynamic_wall_timeout_s": null,
+  "approved_dynamic_hold_duration_s": null,
+  "approved_dynamic_storage_bytes": null,
+  "watchdog_qualified_termination_deadline_s": null,
+  "planned_run_intervals": 246,
+  "approved_execution_intervals": 0,
+  "qualified_arm_deceleration_steps": null,
+  "qualified_finger_deceleration_steps": null,
+  "qualified_hold_intervals": null,
+  "physical_criteria": null,
+  "physical_trial_id": null,
+  "retries": 0,
+  "require_separate_future_execution_authorization": true,
+  "reason": "原生全时域停止证书未闭合，未签发任何正预算，未调用积分权限。"
+}

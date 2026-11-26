@@ -1,0 +1,699 @@
+{
+  "schema_version": 1,
+  "scope": "simulation-derived and abstract synthetic tactile",
+  "exact_rebuild_files": 14,
+  "model": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/models/SIM_E01/carton_nominal/model.xml",
+    "sha256": "e2821dfa90f275170b9acef6eb8cd2cf41e436f9d12b4a1df5171b83af205dc0"
+  },
+  "primary": {
+    "figures": [
+      {
+        "figure_id": "SIM-E02-A-F01",
+        "trial_id": "nominal_01",
+        "title": "S0–S4 交互标签与左右抽象触觉",
+        "caption": "数据源 SIM-E01-01 nominal_01 冻结记录及 SIM-E02-A 派生数据\nsimulation-derived ground truth 与 abstract synthetic tactile。抽象响应为无量纲相对值。\n时间线使用冻结 nominal_01。保持组件标签在连续保持门槛实际通过后才生效。",
+        "output_count": 2,
+        "outputs": [
+          {
+            "path": "figures/SIM_E02_A/thesis_png/figure_01.png",
+            "sha256": "0b42765c14a3f121f91d63cce5536ce001680c86d48fefe781d1516b20dc0d8c"
+          },
+          {
+            "path": "figures/SIM_E02_A/thesis_pdf/figure_01.pdf",
+            "sha256": "93e9e0d5cf4f8081a6b6ade45c09a8c9e1c1f42090a44ca14205eb6bacd4ea59"
+          }
+        ],
+        "sources": [
+          {
+            "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/datasets/SIM_E01/physics_truth/nominal_01/steps.jsonl",
+            "sha256": "426dc35f698ac17e77346ec1d4d4554893c526f3a89427c1a8186b449805506f",
+            "roles": [
+              "immutable SIM-E01 original dense physics source"
+            ]
+          },
+          {
+            "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/models/SIM_E01/carton_nominal/model.xml",
+            "sha256": "e2821dfa90f275170b9acef6eb8cd2cf41e436f9d12b4a1df5171b83af205dc0",
+            "roles": [
+              "immutable SIM-E01 model XML"
+            ]
+          },
+          {
+            "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/models/SIM_E01/carton_nominal/physics_config.json",
+            "sha256": "0d8d3768da66ec639590944e7bb7deb0d145dab432273ab91fb1722bf01dea53",
+            "roles": [
+              "immutable SIM-E01 model and physics settings"
+            ]
+          },
+          {
+            "path": "configs/abstract_tactile_v1.json",
+            "sha256": "547f797cff095a0511cddf88dc7654a724e68b45e8d4275f06cfec07cbc8db01",
+            "roles": [
+              "frozen analysis and response configuration"
+            ]
+          },
+          {
+            "path": "datasets/SIM_E02_A/research_labels/nominal_01.jsonl",
+            "sha256": "401495a3be7fb3e65ff5b8a81022e15db8f17a31bf86f7897d669a001722a82a",
+            "roles": [
+              "independent research label rows"
+            ]
+          },
+          {
+            "path": "datasets/SIM_E02_A/sensor_observation/nominal/nominal_01/tactile_samples.jsonl",
+            "sha256": "2a32cd9658f78be638aa32eb1b6274a83a6c49226cca19d3bfccb87dd25410ae",
+            "roles": [
+              "causal tactile_samples in condition nominal"
+            ]
+          },
+          {
+            "path": "datasets/SIM_E02_A/simulation_ground_truth/nominal_01.jsonl",
+            "sha256": "b99a96b9452ddd1a7d4a80ea84238ded809d9cbf2c7dbffc87d3b324fb1db444",
+            "roles": [
+              "physics truth readback"
+            ]
+          },
+          {
+            "path": "scripts/build_observations.py",
+            "sha256": "11ad46a5399b967e99a5327525d000dcdc075fd0de40bf1ce984e1d79aeaa357",
+            "roles": [
+              "upstream observation generator"
+            ]
+          },
+          {
+            "path": "scripts/extract_interaction_labels.py",
+            "sha256": "702fd858f2aba8861add6af51b9054dddece9da8ab6596f7d9be8aca1c461375",
+            "roles": [
+              "upstream truth and label extractor"
+            ]
+          },
+          {
+            "path": "scripts/rebuild_e02a_figures.py",
+            "sha256": "1d6e08bd3626860cf3bb8ec36b33e90388a6ea2cb229b4434be2fc05615cdfd1",
+            "roles": [
+              "figure generator"
+            ]
+          }
+        ]
+      },
+      {
+        "figure_id": "SIM-E02-A-F02",
+        "trial_id": "nominal_01",
+        "title": "同侧接触法向力与抽象响应",
+        "caption": "数据源 SIM-E01-01 nominal_01 冻结记录及 SIM-E02-A 派生数据\nsimulation-derived ground truth 与 abstract synthetic tactile。抽象响应为无量纲相对值。\n力属于离线真值。仿真前向函数只将其转换为同侧的一个抽象响应。双轴单位分别标注。",
+        "output_count": 2,
+        "outputs": [
+          {
+            "path": "figures/SIM_E02_A/thesis_png/figure_02.png",
+            "sha256": "db408099f40660ce76a86b2da64e6b1e2eafd5319e1a6ff37d5601b7ddd316dd"
+          },
+          {
+            "path": "figures/SIM_E02_A/thesis_pdf/figure_02.pdf",
+            "sha256": "26cfac17f3f83cc59ddc8efc97ea2f21cfd32250c4cdd85a4540529c4c5d0aec"
+          }
+        ],
+        "sources": [
+          {
+            "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/datasets/SIM_E01/physics_truth/nominal_01/steps.jsonl",
+            "sha256": "426dc35f698ac17e77346ec1d4d4554893c526f3a89427c1a8186b449805506f",
+            "roles": [
+              "immutable SIM-E01 original dense physics source"
+            ]
+          },
+          {
+            "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/models/SIM_E01/carton_nominal/model.xml",
+            "sha256": "e2821dfa90f275170b9acef6eb8cd2cf41e436f9d12b4a1df5171b83af205dc0",
+            "roles": [
+              "immutable SIM-E01 model XML"
+            ]
+          },
+          {
+            "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/models/SIM_E01/carton_nominal/physics_config.json",
+            "sha256": "0d8d3768da66ec639590944e7bb7deb0d145dab432273ab91fb1722bf01dea53",
+            "roles": [
+              "immutable SIM-E01 model and physics settings"
+            ]
+          },
+          {
+            "path": "configs/abstract_tactile_v1.json",
+            "sha256": "547f797cff095a0511cddf88dc7654a724e68b45e8d4275f06cfec07cbc8db01",
+            "roles": [
+              "frozen analysis and response configuration"
+            ]
+          },
+          {
+            "path": "datasets/SIM_E02_A/sensor_observation/nominal/nominal_01/tactile_samples.jsonl",
+            "sha256": "2a32cd9658f78be638aa32eb1b6274a83a6c49226cca19d3bfccb87dd25410ae",
+            "roles": [
+              "causal tactile_samples in condition nominal"
+            ]
+          },
+          {
+            "path": "datasets/SIM_E02_A/simulation_ground_truth/nominal_01.jsonl",
+            "sha256": "b99a96b9452ddd1a7d4a80ea84238ded809d9cbf2c7dbffc87d3b324fb1db444",
+            "roles": [
+              "physics truth readback"
+            ]
+          },
+          {
+            "path": "scripts/build_observations.py",
+            "sha256": "11ad46a5399b967e99a5327525d000dcdc075fd0de40bf1ce984e1d79aeaa357",
+            "roles": [
+              "upstream observation generator"
+            ]
+          },
+          {
+            "path": "scripts/extract_interaction_labels.py",
+            "sha256": "702fd858f2aba8861add6af51b9054dddece9da8ab6596f7d9be8aca1c461375",
+            "roles": [
+              "upstream truth and label extractor"
+            ]
+          },
+          {
+            "path": "scripts/rebuild_e02a_figures.py",
+            "sha256": "1d6e08bd3626860cf3bb8ec36b33e90388a6ea2cb229b4434be2fc05615cdfd1",
+            "roles": [
+              "figure generator"
+            ]
+          }
+        ]
+      },
+      {
+        "figure_id": "SIM-E02-A-F03",
+        "trial_id": "nominal_01",
+        "title": "无接触、单侧及双侧事件",
+        "caption": "数据源 SIM-E01-01 nominal_01 冻结记录及 SIM-E02-A 派生数据\nsimulation-derived ground truth 与 abstract synthetic tactile。抽象响应为无量纲相对值。\n计数来自同一物理试次。仅右接触不在该抓取轨迹中出现。事件表采用实际保存数据。",
+        "output_count": 2,
+        "outputs": [
+          {
+            "path": "figures/SIM_E02_A/thesis_png/figure_03.png",
+            "sha256": "a5ac636ac97a26380620221b20d7bb088ae254a99a6507de47335b56413920d6"
+          },
+          {
+            "path": "figures/SIM_E02_A/thesis_pdf/figure_03.pdf",
+            "sha256": "1140e73e81ee5e7fa5e45680e8cbe93512d63979f279622b19b7ead70de3ee61"
+          }
+        ],
+        "sources": [
+          {
+            "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/datasets/SIM_E01/physics_truth/nominal_01/steps.jsonl",
+            "sha256": "426dc35f698ac17e77346ec1d4d4554893c526f3a89427c1a8186b449805506f",
+            "roles": [
+              "immutable SIM-E01 original dense physics source"
+            ]
+          },
+          {
+            "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/models/SIM_E01/carton_nominal/model.xml",
+            "sha256": "e2821dfa90f275170b9acef6eb8cd2cf41e436f9d12b4a1df5171b83af205dc0",
+            "roles": [
+              "immutable SIM-E01 model XML"
+            ]
+          },
+          {
+            "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/models/SIM_E01/carton_nominal/physics_config.json",
+            "sha256": "0d8d3768da66ec639590944e7bb7deb0d145dab432273ab91fb1722bf01dea53",
+            "roles": [
+              "immutable SIM-E01 model and physics settings"
+            ]
+          },
+          {
+            "path": "configs/abstract_tactile_v1.json",
+            "sha256": "547f797cff095a0511cddf88dc7654a724e68b45e8d4275f06cfec07cbc8db01",
+            "roles": [
+              "frozen analysis and response configuration"
+            ]
+          },
+          {
+            "path": "datasets/SIM_E02_A/research_labels/nominal_01.jsonl",
+            "sha256": "401495a3be7fb3e65ff5b8a81022e15db8f17a31bf86f7897d669a001722a82a",
+            "roles": [
+              "independent research label rows"
+            ]
+          },
+          {
+            "path": "datasets/SIM_E02_A/sensor_observation/nominal/nominal_01/tactile_samples.jsonl",
+            "sha256": "2a32cd9658f78be638aa32eb1b6274a83a6c49226cca19d3bfccb87dd25410ae",
+            "roles": [
+              "causal tactile_samples in condition nominal"
+            ]
+          },
+          {
+            "path": "datasets/SIM_E02_A/simulation_ground_truth/nominal_01.jsonl",
+            "sha256": "b99a96b9452ddd1a7d4a80ea84238ded809d9cbf2c7dbffc87d3b324fb1db444",
+            "roles": [
+              "physics truth readback"
+            ]
+          },
+          {
+            "path": "results/SIM_E02_A/interactions/nominal_01_events.json",
+            "sha256": "2b01036b79265522c434b478073ed30766511816f6e90560afbb98cc81a3140d",
+            "roles": [
+              "independent contact event audit"
+            ]
+          },
+          {
+            "path": "scripts/build_observations.py",
+            "sha256": "11ad46a5399b967e99a5327525d000dcdc075fd0de40bf1ce984e1d79aeaa357",
+            "roles": [
+              "upstream observation generator"
+            ]
+          },
+          {
+            "path": "scripts/extract_interaction_labels.py",
+            "sha256": "702fd858f2aba8861add6af51b9054dddece9da8ab6596f7d9be8aca1c461375",
+            "roles": [
+              "upstream truth and label extractor"
+            ]
+          },
+          {
+            "path": "scripts/rebuild_e02a_figures.py",
+            "sha256": "1d6e08bd3626860cf3bb8ec36b33e90388a6ea2cb229b4434be2fc05615cdfd1",
+            "roles": [
+              "figure generator"
+            ]
+          }
+        ]
+      },
+      {
+        "figure_id": "SIM-E02-A-F04",
+        "trial_id": "nominal_01",
+        "title": "视觉持续未检出时的抽象触觉观测",
+        "caption": "数据源 SIM-E01-01 nominal_01 冻结记录及 SIM-E02-A 派生数据\nsimulation-derived ground truth 与 abstract synthetic tactile。抽象响应为无量纲相对值。\n仅使用原有常规相机帧。灰点表示该行不可用或未检出。RGB-D 来源可读，YOLO 检测输出持续缺失。",
+        "output_count": 2,
+        "outputs": [
+          {
+            "path": "figures/SIM_E02_A/thesis_png/figure_04.png",
+            "sha256": "fb178b5fdd4de458bc1fd8606db6aebbd3dddedc493d4489ba4dc504c95758ea"
+          },
+          {
+            "path": "figures/SIM_E02_A/thesis_pdf/figure_04.pdf",
+            "sha256": "8712e6cedfb2c97f7b59fcad5194fc84fa3c061a633e3bf5952a7ddcf6376072"
+          }
+        ],
+        "sources": [
+          {
+            "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/datasets/SIM_E01/annotations/nominal_01/multimodal_frames.jsonl",
+            "sha256": "d7dc6e0bae1f42f94a4b4f65ea0d6b190b1b963704b61c3b391ec2be3563ae41",
+            "roles": [
+              "immutable SIM-E01 original RGB-D and robot frame source"
+            ]
+          },
+          {
+            "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/datasets/SIM_E01/physics_truth/nominal_01/steps.jsonl",
+            "sha256": "426dc35f698ac17e77346ec1d4d4554893c526f3a89427c1a8186b449805506f",
+            "roles": [
+              "immutable SIM-E01 original dense physics source"
+            ]
+          },
+          {
+            "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/models/SIM_E01/carton_nominal/model.xml",
+            "sha256": "e2821dfa90f275170b9acef6eb8cd2cf41e436f9d12b4a1df5171b83af205dc0",
+            "roles": [
+              "immutable SIM-E01 model XML"
+            ]
+          },
+          {
+            "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/models/SIM_E01/carton_nominal/physics_config.json",
+            "sha256": "0d8d3768da66ec639590944e7bb7deb0d145dab432273ab91fb1722bf01dea53",
+            "roles": [
+              "immutable SIM-E01 model and physics settings"
+            ]
+          },
+          {
+            "path": "configs/abstract_tactile_v1.json",
+            "sha256": "547f797cff095a0511cddf88dc7654a724e68b45e8d4275f06cfec07cbc8db01",
+            "roles": [
+              "frozen analysis and response configuration"
+            ]
+          },
+          {
+            "path": "datasets/SIM_E02_A/sensor_observation/nominal/nominal_01/camera_aligned.jsonl",
+            "sha256": "6cff8f855f91ca70ce91b0114aed8a436c60810158520ce5f27e7f9d940decb0",
+            "roles": [
+              "causal camera_aligned in condition nominal"
+            ]
+          },
+          {
+            "path": "datasets/SIM_E02_A/simulation_ground_truth/nominal_01.jsonl",
+            "sha256": "b99a96b9452ddd1a7d4a80ea84238ded809d9cbf2c7dbffc87d3b324fb1db444",
+            "roles": [
+              "physics truth readback"
+            ]
+          },
+          {
+            "path": "scripts/build_observations.py",
+            "sha256": "11ad46a5399b967e99a5327525d000dcdc075fd0de40bf1ce984e1d79aeaa357",
+            "roles": [
+              "upstream observation generator"
+            ]
+          },
+          {
+            "path": "scripts/extract_interaction_labels.py",
+            "sha256": "702fd858f2aba8861add6af51b9054dddece9da8ab6596f7d9be8aca1c461375",
+            "roles": [
+              "upstream truth and label extractor"
+            ]
+          },
+          {
+            "path": "scripts/rebuild_e02a_figures.py",
+            "sha256": "1d6e08bd3626860cf3bb8ec36b33e90388a6ea2cb229b4434be2fc05615cdfd1",
+            "roles": [
+              "figure generator"
+            ]
+          }
+        ]
+      },
+      {
+        "figure_id": "SIM-E02-A-F05",
+        "trial_id": "nominal_01",
+        "title": "固定延迟与成段丢样敏感性",
+        "caption": "数据源 SIM-E01-01 nominal_01 冻结记录及 SIM-E02-A 派生数据\nsimulation-derived ground truth 与 abstract synthetic tactile。抽象响应为无量纲相对值。\n以常规相机帧时刻选取最近已送达样本。叉号为未取得有效观测。仿真故障均为假设。\n全程统计（画面仅显示接触附近） · 基线 0/308 缺失帧，0 预设丢样；假设延迟 30 ms 1/308 缺失帧，0 预设丢样；假设成段丢样 20/308 缺失帧，246 预设丢样",
+        "output_count": 2,
+        "outputs": [
+          {
+            "path": "figures/SIM_E02_A/thesis_png/figure_05.png",
+            "sha256": "f8d55554e28dc6698b08fda9aaa674301f3d5cc1f1390f168d40d797a81485d0"
+          },
+          {
+            "path": "figures/SIM_E02_A/thesis_pdf/figure_05.pdf",
+            "sha256": "ee32d97c703c4853ddd2bfc0d5f0b7eb9584ad756c2a2f315f41a68542d1bf1c"
+          }
+        ],
+        "sources": [
+          {
+            "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/datasets/SIM_E01/annotations/nominal_01/multimodal_frames.jsonl",
+            "sha256": "d7dc6e0bae1f42f94a4b4f65ea0d6b190b1b963704b61c3b391ec2be3563ae41",
+            "roles": [
+              "immutable SIM-E01 original RGB-D and robot frame source"
+            ]
+          },
+          {
+            "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/datasets/SIM_E01/physics_truth/nominal_01/steps.jsonl",
+            "sha256": "426dc35f698ac17e77346ec1d4d4554893c526f3a89427c1a8186b449805506f",
+            "roles": [
+              "immutable SIM-E01 original dense physics source"
+            ]
+          },
+          {
+            "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/models/SIM_E01/carton_nominal/model.xml",
+            "sha256": "e2821dfa90f275170b9acef6eb8cd2cf41e436f9d12b4a1df5171b83af205dc0",
+            "roles": [
+              "immutable SIM-E01 model XML"
+            ]
+          },
+          {
+            "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/models/SIM_E01/carton_nominal/physics_config.json",
+            "sha256": "0d8d3768da66ec639590944e7bb7deb0d145dab432273ab91fb1722bf01dea53",
+            "roles": [
+              "immutable SIM-E01 model and physics settings"
+            ]
+          },
+          {
+            "path": "configs/abstract_tactile_v1.json",
+            "sha256": "547f797cff095a0511cddf88dc7654a724e68b45e8d4275f06cfec07cbc8db01",
+            "roles": [
+              "frozen analysis and response configuration"
+            ]
+          },
+          {
+            "path": "datasets/SIM_E02_A/sensor_observation/delay30/nominal_01/camera_aligned.jsonl",
+            "sha256": "877a9111b767aa5f25ac4c9e3cfd1a4cb688a0d8c876542099eec7492ce5fb41",
+            "roles": [
+              "causal camera_aligned in condition delay30"
+            ]
+          },
+          {
+            "path": "datasets/SIM_E02_A/sensor_observation/delay30/nominal_01/tactile_attempts.jsonl",
+            "sha256": "0d9fd267cd619822b5464a2ab4afbe8adcbb993ffb83c6e6cb6cbe08e189d045",
+            "roles": [
+              "causal tactile_attempts in condition delay30"
+            ]
+          },
+          {
+            "path": "datasets/SIM_E02_A/sensor_observation/drop_burst/nominal_01/camera_aligned.jsonl",
+            "sha256": "fdce7c4aa72dbf01d9fa3aa58ab37c11041044d33ab397e5f6ad002e440860d7",
+            "roles": [
+              "causal camera_aligned in condition drop_burst"
+            ]
+          },
+          {
+            "path": "datasets/SIM_E02_A/sensor_observation/drop_burst/nominal_01/tactile_attempts.jsonl",
+            "sha256": "50b8d544e01f11906d8fd46a71b8619378de2f6395d37acaa559e0d5e7a685ea",
+            "roles": [
+              "causal tactile_attempts in condition drop_burst"
+            ]
+          },
+          {
+            "path": "datasets/SIM_E02_A/sensor_observation/nominal/nominal_01/camera_aligned.jsonl",
+            "sha256": "6cff8f855f91ca70ce91b0114aed8a436c60810158520ce5f27e7f9d940decb0",
+            "roles": [
+              "causal camera_aligned in condition nominal"
+            ]
+          },
+          {
+            "path": "datasets/SIM_E02_A/sensor_observation/nominal/nominal_01/tactile_attempts.jsonl",
+            "sha256": "2e91407e6398fbcec8d2a7207dfdba2c8d6d29edfad091db5268ca83ca293eea",
+            "roles": [
+              "causal tactile_attempts in condition nominal"
+            ]
+          },
+          {
+            "path": "datasets/SIM_E02_A/simulation_ground_truth/nominal_01.jsonl",
+            "sha256": "b99a96b9452ddd1a7d4a80ea84238ded809d9cbf2c7dbffc87d3b324fb1db444",
+            "roles": [
+              "physics truth readback"
+            ]
+          },
+          {
+            "path": "scripts/build_observations.py",
+            "sha256": "11ad46a5399b967e99a5327525d000dcdc075fd0de40bf1ce984e1d79aeaa357",
+            "roles": [
+              "upstream observation generator"
+            ]
+          },
+          {
+            "path": "scripts/extract_interaction_labels.py",
+            "sha256": "702fd858f2aba8861add6af51b9054dddece9da8ab6596f7d9be8aca1c461375",
+            "roles": [
+              "upstream truth and label extractor"
+            ]
+          },
+          {
+            "path": "scripts/rebuild_e02a_figures.py",
+            "sha256": "1d6e08bd3626860cf3bb8ec36b33e90388a6ea2cb229b4434be2fc05615cdfd1",
+            "roles": [
+              "figure generator"
+            ]
+          }
+        ]
+      },
+      {
+        "figure_id": "SIM-E02-A-F06",
+        "trial_id": "nominal_01",
+        "title": "仿真真值、抽象观测与研究标签",
+        "caption": "数据源 SIM-E01-01 nominal_01 冻结记录及 SIM-E02-A 派生数据\nsimulation-derived ground truth 与 abstract synthetic tactile。抽象响应为无量纲相对值。\n上方路径用于生成观测，底层路径用于监督或离线评价。三层通过保存的主键与时间戳关联。",
+        "output_count": 2,
+        "outputs": [
+          {
+            "path": "figures/SIM_E02_A/thesis_png/figure_06.png",
+            "sha256": "ff042cc336169ba7f32bd13ba2949a43de298c00ac9198f01238a23c4a4e75a1"
+          },
+          {
+            "path": "figures/SIM_E02_A/thesis_pdf/figure_06.pdf",
+            "sha256": "9c1c489852b4c9918960bd754ba58583894724658d5c345d6a371d2d98699028"
+          }
+        ],
+        "sources": [
+          {
+            "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/datasets/SIM_E01/annotations/nominal_01/multimodal_frames.jsonl",
+            "sha256": "d7dc6e0bae1f42f94a4b4f65ea0d6b190b1b963704b61c3b391ec2be3563ae41",
+            "roles": [
+              "immutable SIM-E01 original RGB-D and robot frame source"
+            ]
+          },
+          {
+            "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/datasets/SIM_E01/physics_truth/nominal_01/steps.jsonl",
+            "sha256": "426dc35f698ac17e77346ec1d4d4554893c526f3a89427c1a8186b449805506f",
+            "roles": [
+              "immutable SIM-E01 original dense physics source"
+            ]
+          },
+          {
+            "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/models/SIM_E01/carton_nominal/model.xml",
+            "sha256": "e2821dfa90f275170b9acef6eb8cd2cf41e436f9d12b4a1df5171b83af205dc0",
+            "roles": [
+              "immutable SIM-E01 model XML"
+            ]
+          },
+          {
+            "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/models/SIM_E01/carton_nominal/physics_config.json",
+            "sha256": "0d8d3768da66ec639590944e7bb7deb0d145dab432273ab91fb1722bf01dea53",
+            "roles": [
+              "immutable SIM-E01 model and physics settings"
+            ]
+          },
+          {
+            "path": "configs/abstract_tactile_v1.json",
+            "sha256": "547f797cff095a0511cddf88dc7654a724e68b45e8d4275f06cfec07cbc8db01",
+            "roles": [
+              "frozen analysis and response configuration"
+            ]
+          },
+          {
+            "path": "datasets/SIM_E02_A/research_labels/nominal_01.jsonl",
+            "sha256": "401495a3be7fb3e65ff5b8a81022e15db8f17a31bf86f7897d669a001722a82a",
+            "roles": [
+              "independent research label rows"
+            ]
+          },
+          {
+            "path": "datasets/SIM_E02_A/sensor_observation/nominal/nominal_01/camera_aligned.jsonl",
+            "sha256": "6cff8f855f91ca70ce91b0114aed8a436c60810158520ce5f27e7f9d940decb0",
+            "roles": [
+              "causal camera_aligned in condition nominal"
+            ]
+          },
+          {
+            "path": "datasets/SIM_E02_A/simulation_ground_truth/nominal_01.jsonl",
+            "sha256": "b99a96b9452ddd1a7d4a80ea84238ded809d9cbf2c7dbffc87d3b324fb1db444",
+            "roles": [
+              "physics truth readback"
+            ]
+          },
+          {
+            "path": "scripts/build_observations.py",
+            "sha256": "11ad46a5399b967e99a5327525d000dcdc075fd0de40bf1ce984e1d79aeaa357",
+            "roles": [
+              "upstream observation generator"
+            ]
+          },
+          {
+            "path": "scripts/extract_interaction_labels.py",
+            "sha256": "702fd858f2aba8861add6af51b9054dddece9da8ab6596f7d9be8aca1c461375",
+            "roles": [
+              "upstream truth and label extractor"
+            ]
+          },
+          {
+            "path": "scripts/rebuild_e02a_figures.py",
+            "sha256": "1d6e08bd3626860cf3bb8ec36b33e90388a6ea2cb229b4434be2fc05615cdfd1",
+            "roles": [
+              "figure generator"
+            ]
+          }
+        ]
+      },
+      {
+        "figure_id": "SIM-E02-A-F07",
+        "trial_id": "nominal_01",
+        "title": "抽象响应对 F_ref 的敏感性",
+        "caption": "数据源 SIM-E01-01 nominal_01 冻结记录及 SIM-E02-A 派生数据\nsimulation-derived ground truth 与 abstract synthetic tactile。抽象响应为无量纲相对值。\n三组仅改变人为参考尺度。图中离散点来自保存的同一物理轨迹，横轴力为生成机理中的仿真真值。",
+        "output_count": 2,
+        "outputs": [
+          {
+            "path": "figures/SIM_E02_A/thesis_png/figure_07.png",
+            "sha256": "9fbfef710924abaacf5aba7eea65dc521916f8eabeb5f44d27f030452db88148"
+          },
+          {
+            "path": "figures/SIM_E02_A/thesis_pdf/figure_07.pdf",
+            "sha256": "797e291d93deb4c97cf839dc21977ada59905c87bb4319e6527d84c0359fb477"
+          }
+        ],
+        "sources": [
+          {
+            "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/datasets/SIM_E01/physics_truth/nominal_01/steps.jsonl",
+            "sha256": "426dc35f698ac17e77346ec1d4d4554893c526f3a89427c1a8186b449805506f",
+            "roles": [
+              "immutable SIM-E01 original dense physics source"
+            ]
+          },
+          {
+            "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/models/SIM_E01/carton_nominal/model.xml",
+            "sha256": "e2821dfa90f275170b9acef6eb8cd2cf41e436f9d12b4a1df5171b83af205dc0",
+            "roles": [
+              "immutable SIM-E01 model XML"
+            ]
+          },
+          {
+            "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/models/SIM_E01/carton_nominal/physics_config.json",
+            "sha256": "0d8d3768da66ec639590944e7bb7deb0d145dab432273ab91fb1722bf01dea53",
+            "roles": [
+              "immutable SIM-E01 model and physics settings"
+            ]
+          },
+          {
+            "path": "configs/abstract_tactile_v1.json",
+            "sha256": "547f797cff095a0511cddf88dc7654a724e68b45e8d4275f06cfec07cbc8db01",
+            "roles": [
+              "frozen analysis and response configuration"
+            ]
+          },
+          {
+            "path": "datasets/SIM_E02_A/sensor_observation/nominal/nominal_01/tactile_samples.jsonl",
+            "sha256": "2a32cd9658f78be638aa32eb1b6274a83a6c49226cca19d3bfccb87dd25410ae",
+            "roles": [
+              "causal tactile_samples in condition nominal"
+            ]
+          },
+          {
+            "path": "datasets/SIM_E02_A/sensor_observation/ref_high/nominal_01/tactile_samples.jsonl",
+            "sha256": "8c2e34f765037a9fb7481a961a0c71f484d888d8af834f83586f0ebf8e5d2a5d",
+            "roles": [
+              "causal tactile_samples in condition ref_high"
+            ]
+          },
+          {
+            "path": "datasets/SIM_E02_A/sensor_observation/ref_low/nominal_01/tactile_samples.jsonl",
+            "sha256": "95351c66b30d553ab70176fcb6d2e4396db02bc8a1dedd9ede0e68202dcfdb2f",
+            "roles": [
+              "causal tactile_samples in condition ref_low"
+            ]
+          },
+          {
+            "path": "datasets/SIM_E02_A/simulation_ground_truth/nominal_01.jsonl",
+            "sha256": "b99a96b9452ddd1a7d4a80ea84238ded809d9cbf2c7dbffc87d3b324fb1db444",
+            "roles": [
+              "physics truth readback"
+            ]
+          },
+          {
+            "path": "scripts/build_observations.py",
+            "sha256": "11ad46a5399b967e99a5327525d000dcdc075fd0de40bf1ce984e1d79aeaa357",
+            "roles": [
+              "upstream observation generator"
+            ]
+          },
+          {
+            "path": "scripts/extract_interaction_labels.py",
+            "sha256": "702fd858f2aba8861add6af51b9054dddece9da8ab6596f7d9be8aca1c461375",
+            "roles": [
+              "upstream truth and label extractor"
+            ]
+          },
+          {
+            "path": "scripts/rebuild_e02a_figures.py",
+            "sha256": "1d6e08bd3626860cf3bb8ec36b33e90388a6ea2cb229b4434be2fc05615cdfd1",
+            "roles": [
+              "figure generator"
+            ]
+          }
+        ]
+      }
+    ],
+    "count": 7,
+    "output_count": 14,
+    "matplotlib_version": "3.7.5",
+    "deterministic_pdf_metadata_utc": "2000-01-01T00:00:00+00:00",
+    "script": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-A_20261118T074737Z_40d724/scripts/rebuild_e02a_figures.py",
+    "no_mj_step": true
+  },
+  "rebuild_index": {
+    "path": "results/SIM_E02_A/figure_rebuild/figure_index.json",
+    "sha256": "9912e1149b75a6086cab3c51cfea26392c773bbfe5f43eef942d23559e1e7b3b"
+  },
+  "lineage": {
+    "path": "sim_e02a_data_lineage.csv",
+    "sha256": "3b4f970d11970672e6934fe04c808fd24281693a64ed4050228d51c9e9f69146"
+  }
+}

@@ -1,0 +1,26 @@
+--- a/src/alicia_grasp_modes/tests/test_initial_preflight_task.py
++++ b/src/alicia_grasp_modes/tests/test_initial_preflight_task.py
+@@ -16,7 +16,6 @@
+ from test_contact_linear_compensation import recorded
+ from alicia_flexible_grasp.grasp.rich_plan_integrity import compute_plan_id
+ from alicia_grasp_modes.initial_preflight_task import _StillPending
+-from alicia_grasp_modes.observe_return_task import ObserveReturnTask
+ 
+ 
+ def feed(c,row,order=('object','mask','status')):
+@@ -255,7 +254,14 @@
+         events.append('commit')
+         if phase=='after_begin_pending':raise _StillPending()
+         n._initial_preflight_token['state']='committed'
+-    monkeypatch.setattr(ObserveReturnTask,'_observation_measurement_begin',begin)
++    # Collection can reimport the namespace after this node's class was built.
++    # Patch the owner actually used by its super() chain, not the latest name.
++    owners = [cls for cls in type(n).__mro__
++              if cls.__module__ == 'alicia_grasp_modes.observe_return_task'
++              and cls.__name__ == 'ObserveReturnTask'
++              and '_observation_measurement_begin' in cls.__dict__]
++    assert len(owners) == 1
++    monkeypatch.setattr(owners[0],'_observation_measurement_begin',begin)
+     monkeypatch.setattr(n,'_initial_preflight_commit',commit)
+     if phase=='commit_accepted':
+         n._observation_measurement_begin(c.plan)

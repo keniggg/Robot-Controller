@@ -1,0 +1,16 @@
+{
+  "files": {
+    "CONTACT__nominal.json": "6dbb788343e640f5b07d37f94315a20113820effc7dd7f745470ecd44731578d",
+    "N1__assumed_detector_delivery_gap.json": "de67871f460f684cb09854366cc1bbcadaf9083b2e969f110064770c5235cd87",
+    "N1__native.json": "1749f6e892a180696d4df5bc825c54459fcb500ea72a65a3a512950236222d3b",
+    "N2__assumed_detector_delivery_gap.json": "40906f9f6c38707257aa5d77a52692dc3894fe7c27533432fae542e0d5d730b8",
+    "N2__native.json": "ac286a8f5e632307fff977b0cebee0be7224fde4f0ff84353eebe6743f48ba90",
+    "N3__assumed_detector_delivery_gap.json": "420ddfa9afe70fe05e245afc960d453cefad6a740276310e468cfa45fe32f768",
+    "N3__native.json": "3d318504a3a25c20fe2aa0ac5ce49069b8e21dba9ac7c8dd6e4d5ac0dee710c1",
+    "view_clip_01__nominal_archive.json": "4eaa1008549f62ee0fe58f2c57d6577c3adf0d31f869c3025f788b642b2dda54",
+    "view_contact_01__nominal_archive.json": "52053e5ed396e0479e35bd9014310aae065c4b3a9b1bdfecb56e6e594f05f9a0"
+  },
+  "truth_opened": false,
+  "archive_format": "path relative to versions/",
+  "new_detector_calls": 0
+}

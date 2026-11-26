@@ -1,0 +1,71 @@
+{
+  "status": "CONTACT_PROTOCOL_FROZEN",
+  "task": "SIM-VT-M3-ONLINE-01",
+  "version": "SIM-VT-M3-ONLINE-01_20261122T030453Z_7399a9",
+  "run_id": "SIM-VT-M3-ONLINE-01_20261122T030453Z_7399a9_formal",
+  "policy_sha256": "0eb1cf2518be9cf3b571f50d55ffd06988f11cd71f72e28c4523d9db0a5982bb",
+  "sources": {
+    "native_admission": {
+      "path": "plans/approach/native_admission.json",
+      "sha256": "a781e5b19202e86db71446292956221986afdcbc1755e02658df452d8e0d5332"
+    },
+    "closure_admission": {
+      "path": "plans/approach/closure_admission.json",
+      "sha256": "6e840ff44ef75d91ad1b06a0b9ebf1b90d7150c895e80da4c4e3b618cd9d1b9c"
+    },
+    "native_isolation": {
+      "path": "plans/approach/isolation_result.json",
+      "sha256": "2348b90aad3b8c0137edfb1f1e5983d60c8a12aec40c988e800646e8726b4585"
+    },
+    "region_validation": {
+      "path": "audit/contact_region_regression.json",
+      "sha256": "6f7836c09bf95b7873b539a8eda6473dc4e5c9b153c1afb1e7648f0778177209"
+    },
+    "reference_trajectory": {
+      "path": "plans/approach/reference_trajectory.json",
+      "sha256": "147823affe49e76ddf7ac1a03e36c395c71a4152cb1b916ca2a48e601fb00f24"
+    },
+    "contact_regions": {
+      "path": "configs/contact_regions.json",
+      "sha256": "b7782e6c0d808a2ff39ce6a4b3f3c491331ae9b6a2d866af183d618bd1592174"
+    },
+    "contact_limits": {
+      "path": "configs/contact_limits.json",
+      "sha256": "2382047f3e0cbd8ae5a9156822abbb8c78d1332eafe288c93cbbab12bbc76415"
+    },
+    "tactile_protocol": {
+      "path": "configs/tactile_contact_protocol.json",
+      "sha256": "71c1dc41256ea3a3e0ea0b490b441225e0ba563ca327908c9b420eaf4e7d77aa"
+    },
+    "vision_config": {
+      "path": "configs/observation_vision.json",
+      "sha256": "0fd4d5cb46756887a16a7221d19d90e9ed8b0538e4b58c72ec56c270bea120dd"
+    },
+    "m3_online_dependencies": {
+      "path": "configs/m3_online_dependencies.json",
+      "sha256": "1e61a1700c50666e60673e45066d3472fd076002127930db9a481b4385296f12"
+    }
+  },
+  "isolator_wall_limit_s": 1224,
+  "source_snapshot_id": "ebfd21f0bb9df641f6f8080820014ed422e071406f9585381ac15d101138290f",
+  "independent_initializations_new": 0,
+  "stage_scope": "observation / original no-contact approach / guarded arrival / bounded closure / original hold reference",
+  "formal_trial_with_steps_max": 1,
+  "diagnostic_iou_min": 0.5,
+  "minimum_consecutive_unique_exposures": 5,
+  "minimum_exposure_span_s": 0.25,
+  "post_stop_target_s": 0.5,
+  "post_stop_cap_s": 1.0,
+  "applies_only_to": "this simulation-derived single carton proxy",
+  "hardware_connected": false,
+  "echo_original_quality_trajectory_acceptance": {
+    "path": "evidence/quality_trajectory_acceptance.json",
+    "sha256": "cdfe4a8a8cf66c1e6bb7e46099fa8e59253a769910736ea7fbdd5617878d8089"
+  },
+  "online_modalities": "lockstep RGB-D with frozen M3/Q1/Q2 and nominal 100 Hz abstract tactile with frozen R0",
+  "parent_contact_trajectory_unchanged": true,
+  "native_requalified_in_this_version": true,
+  "historical_weights_frozen": true,
+  "stimulus_truth_sensors_separated": true,
+  "formal_m0_m6": "HOLD"
+}

@@ -1,0 +1,224 @@
+{
+  "id": "05_supervision",
+  "title": "父子监督与见证复核的完整顺序",
+  "subtitle": "正常无模型事务，共 31 个事件。按列自上而下阅读，时间从父端绑定身份起算。",
+  "kind": "table",
+  "footnote": "trial 8fadc3151175  ·  替身入口 1 次，正常返回 1 次，真实 mj_step 0 次。",
+  "sources": [
+    {
+      "path": "integration/accepted_timeline.csv",
+      "bytes": 6777,
+      "sha256": "a9e3bf79d8b1b38746ae09b98cc8ddabe5fec203d658403f77a02d2c5b7ddc8c"
+    },
+    {
+      "path": "integration/qualification/normal/external_reservation.json",
+      "bytes": 1856,
+      "sha256": "6a6ff412616cfc8f5cb0e2af6b6365635e35ff7e7547d5ede1e7b0a35a68ec1b"
+    },
+    {
+      "path": "integration/qualification/normal/parent_result.json",
+      "bytes": 5659,
+      "sha256": "0039fb29a1d735b3980cfbaf681fb4e79776e1904c670539873cb28e8f085b54"
+    },
+    {
+      "path": "integration/qualification/normal/integrated_exit.json",
+      "bytes": 1554,
+      "sha256": "483c13b3f3a056ab133806084139f915a817375f9bca2d500aaf3244e1ccb1c2"
+    },
+    {
+      "path": "integration/qualification/normal/integration.jsonl",
+      "bytes": 49942,
+      "sha256": "69f526038ed082e183f6d758fc2669802225f5f923e35a9b0378888acca97b38"
+    }
+  ],
+  "rows": [
+    {
+      "seq": 1,
+      "name": "绑定模型摘要与进程身份",
+      "ms": 0.0,
+      "stage": "IDENTITY_VERIFIED"
+    },
+    {
+      "seq": 2,
+      "name": "取得见证 challenge",
+      "ms": 11.107626,
+      "stage": "EXTERNAL_CHALLENGE"
+    },
+    {
+      "seq": 3,
+      "name": "见证账本预留",
+      "ms": 17.611099,
+      "stage": "EXTERNAL_BUDGET_RESERVED"
+    },
+    {
+      "seq": 4,
+      "name": "确认 本地持久化请求",
+      "ms": 93.095042,
+      "stage": "CONFIRMED_BEFORE_REQUEST"
+    },
+    {
+      "seq": 5,
+      "name": "本地持久化请求",
+      "ms": 97.470957,
+      "stage": "REQUEST"
+    },
+    {
+      "seq": 6,
+      "name": "确认 本地持久化预留",
+      "ms": 100.743541,
+      "stage": "CONFIRMED_BEFORE_BUDGET_RESERVED"
+    },
+    {
+      "seq": 7,
+      "name": "本地持久化预留",
+      "ms": 105.587355,
+      "stage": "BUDGET_RESERVED"
+    },
+    {
+      "seq": 8,
+      "name": "确认 子端准备就绪",
+      "ms": 108.96454,
+      "stage": "CONFIRMED_BEFORE_PREPARED"
+    },
+    {
+      "seq": 9,
+      "name": "子端准备就绪",
+      "ms": 113.799029,
+      "stage": "PREPARED"
+    },
+    {
+      "seq": 10,
+      "name": "确认 父端应答",
+      "ms": 118.551856,
+      "stage": "CONFIRMED_BEFORE_PARENT_ACK"
+    },
+    {
+      "seq": 11,
+      "name": "父端应答",
+      "ms": 123.424479,
+      "stage": "PARENT_ACK"
+    },
+    {
+      "seq": 12,
+      "name": "确认 子端最终检查",
+      "ms": 242.71892,
+      "stage": "CONFIRMED_BEFORE_FINAL_CHECK"
+    },
+    {
+      "seq": 13,
+      "name": "子端最终检查",
+      "ms": 249.587087,
+      "stage": "FINAL_CHECK"
+    },
+    {
+      "seq": 14,
+      "name": "确认 授予替身一次性额度",
+      "ms": 253.489386,
+      "stage": "CONFIRMED_BEFORE_GRANT"
+    },
+    {
+      "seq": 15,
+      "name": "授予替身一次性额度",
+      "ms": 259.268915,
+      "stage": "GRANT"
+    },
+    {
+      "seq": 16,
+      "name": "确认 计数器就绪",
+      "ms": 262.692059,
+      "stage": "CONFIRMED_BEFORE_COUNTER_ARMED"
+    },
+    {
+      "seq": 17,
+      "name": "计数器就绪",
+      "ms": 274.577383,
+      "stage": "COUNTER_ARMED"
+    },
+    {
+      "seq": 18,
+      "name": "确认替身入口前账本",
+      "ms": 363.850336,
+      "stage": "CONFIRMED_ENTRY_GATE"
+    },
+    {
+      "seq": 19,
+      "name": "无模型入口复核",
+      "ms": 364.518488,
+      "stage": "NO_MODEL_FIXTURE_ENTRY_GATE"
+    },
+    {
+      "seq": 20,
+      "name": "确认 替身入口",
+      "ms": 371.291571,
+      "stage": "CONFIRMED_BEFORE_STEP_ENTRY"
+    },
+    {
+      "seq": 21,
+      "name": "替身入口",
+      "ms": 379.311315,
+      "stage": "STEP_ENTRY"
+    },
+    {
+      "seq": 22,
+      "name": "确认 替身正常返回",
+      "ms": 389.867854,
+      "stage": "CONFIRMED_BEFORE_STEP_RETURN"
+    },
+    {
+      "seq": 23,
+      "name": "替身正常返回",
+      "ms": 397.030478,
+      "stage": "STEP_RETURN"
+    },
+    {
+      "seq": 24,
+      "name": "确认停止时账本",
+      "ms": 408.291136,
+      "stage": "CONFIRMED_COUNTER_STOP"
+    },
+    {
+      "seq": 25,
+      "name": "计数器停止",
+      "ms": 409.103689,
+      "stage": "STOP"
+    },
+    {
+      "seq": 26,
+      "name": "确认最终对账前账本",
+      "ms": 423.583297,
+      "stage": "CONFIRMED_FINAL_RECONCILIATION"
+    },
+    {
+      "seq": 27,
+      "name": "外部与本地最终对账",
+      "ms": 424.117606,
+      "stage": "FINAL_RECONCILIATION"
+    },
+    {
+      "seq": 28,
+      "name": "确认 本地完成",
+      "ms": 427.438416,
+      "stage": "CONFIRMED_BEFORE_COMPLETED"
+    },
+    {
+      "seq": 29,
+      "name": "本地完成",
+      "ms": 434.499379,
+      "stage": "COMPLETED"
+    },
+    {
+      "seq": 30,
+      "name": "确认 持久化退出",
+      "ms": 437.941377,
+      "stage": "CONFIRMED_BEFORE_EXIT"
+    },
+    {
+      "seq": 31,
+      "name": "持久化退出",
+      "ms": 445.520279,
+      "stage": "EXIT"
+    }
+  ],
+  "trial_id": "8fadc31511754f3fb01132f4f0d4f364",
+  "separate_clock": "同一采集日志 MONOTONIC；未用服务端 UTC 差计算时延"
+}

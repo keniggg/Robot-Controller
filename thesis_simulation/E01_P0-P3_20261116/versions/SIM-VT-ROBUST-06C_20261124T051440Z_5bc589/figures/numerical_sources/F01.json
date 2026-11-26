@@ -1,0 +1,34 @@
+{
+  "title": "静态参考补偿与局部碰撞几何",
+  "note": "右图列出 85 对中下界最小的五对。所有数值来自新锚点的静态核验。",
+  "values": {
+    "old_offset_mrad": [
+      -4.70573545085845,
+      -6.603822906267403
+    ],
+    "new_reference_change_mrad": [
+      4.720596870068539,
+      6.67705684140768
+    ],
+    "pairs": [
+      "Link8 / fixed_base_mount_geom",
+      "Link1 / Grasp_base",
+      "Link1 / Link8",
+      "base_link / Link7",
+      "base_link / Link8"
+    ],
+    "clearance_mm": [
+      72.10417503302249,
+      68.45859931117123,
+      66.95157406665436,
+      58.22955781745111,
+      43.488100258862666
+    ]
+  },
+  "inputs": {
+    "equilibrium/three_equilibria.json": "a5838fb3a802f1fa52b7461050225c4832486eb4bbb6297cfc2441c8c07bdbc2",
+    "equilibrium/bound_candidate.json": "337cba22bc0a9f22287dcd752f44dbcb6f41219e8326d75390481955d90e03cd",
+    "geometry_binding/local_safe_domain.json": "04c984e3deec27e963547a3921a17380fe9fefc9557d1322c1a38371e65203f7",
+    "geometry_binding/pair_interval_separators.csv": "993aaa363040156ed484ff05af4e6e9495815fbaf4b15279edea778ac5b6f899"
+  }
+}

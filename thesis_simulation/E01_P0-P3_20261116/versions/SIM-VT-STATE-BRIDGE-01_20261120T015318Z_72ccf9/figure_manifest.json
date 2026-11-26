@@ -1,0 +1,69 @@
+{
+  "version": "SIM-VT-STATE-BRIDGE-01_20261120T015318Z_72ccf9",
+  "figures": [
+    {
+      "scope": "archived evidence only; no new results or FCL checks",
+      "inputs": [
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-SETTLE-03_20261119T161332Z_970a5b/characterization/physical/trajectory.jsonl",
+          "sha256": "d41ee1ea50f78ba8eb3fcd429ab3d8db5e52d2bf343b51974fe789edf00e5a5f"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-SETTLE-03_20261119T161332Z_970a5b/characterization/physical/settling_result.json",
+          "sha256": "cdb13c63a4788437a6c0acbeaf060f11d429a019f3b9e3f0a0e4a674514fd593"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "figures/numerical_sources/STATE-BRIDGE-01_archived_opening_semantics.csv",
+          "sha256": "7a046aeb0926f03c42bcd093cc8d30234adb4d85422696332a2a1d4f43ebdce9"
+        },
+        {
+          "path": "figures/thesis_png/STATE-BRIDGE-01_archived_opening_semantics.png",
+          "sha256": "077009a1ea84fb21f76d01286504d4cdb06a91effc6ddd87ee0dbe163262bbcf"
+        },
+        {
+          "path": "figures/thesis_pdf/STATE-BRIDGE-01_archived_opening_semantics.pdf",
+          "sha256": "baa4cdd33d921643f88196f997f6ada245766b25caec3560a61fda5845bcf6fd"
+        }
+      ],
+      "source_group_id": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+      "new_physics_steps": 0,
+      "archived_source_steps": [
+        0,
+        128
+      ],
+      "endpoint": {
+        "source_step": 128,
+        "simulated_seconds": 0.25600000000000017,
+        "left_qpos_m": -0.02499954624715729,
+        "right_qpos_m": 0.02500044422391421,
+        "left_minus_reference_um": 0.45375284271273464,
+        "right_minus_reference_um": 0.4442239142088411,
+        "left_outward_minus_limit_um": -0.45375284271273464,
+        "right_outward_minus_limit_um": 0.4442239142088411,
+        "joint_coordinate_span_m": 0.049999990471071495,
+        "archived_cad_aperture_m": 0.049999484467285665,
+        "joint_coordinate_span_minus_50mm_um": -0.009528928507362977,
+        "archived_cad_aperture_minus_50mm_um": -0.5155327143374633,
+        "native_mimic_residual_um": 0.8979767569215757
+      },
+      "generator": {
+        "path": "source/plot_archived_gripper_state.py",
+        "sha256": "7c1d0a1e4c36def8dbfd0349b5bb9bfcd6281cea011153d362873b5d990c1477"
+      },
+      "portable_inputs": [
+        {
+          "path": "evidence/parent/trajectory.jsonl",
+          "size_bytes": 892855,
+          "sha256": "d41ee1ea50f78ba8eb3fcd429ab3d8db5e52d2bf343b51974fe789edf00e5a5f"
+        },
+        {
+          "path": "evidence/parent/settling_result.json",
+          "size_bytes": 12536,
+          "sha256": "cdb13c63a4788437a6c0acbeaf060f11d429a019f3b9e3f0a0e4a674514fd593"
+        }
+      ]
+    }
+  ]
+}

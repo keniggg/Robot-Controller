@@ -1,0 +1,30 @@
+{
+  "task": "SIM-VT-DETECTOR-DIAG-01",
+  "version": "SIM-VT-DETECTOR-DIAG-01_20261122T073507Z_f57910",
+  "physical_sources": 1,
+  "diagnostic_forwards": 24,
+  "new_mujoco_steps": 0,
+  "new_renders": 0,
+  "new_physical_trials": 0,
+  "hardware_connections": 0,
+  "formal_M0_M6": "HOLD",
+  "scope": "offline diagnostic on frozen source frames",
+  "sources": {
+    "configs/fixed_exposures.json": "4bcda71931d1a1f2225d77fe1969e7832bf33f44903f3fc573af3b4d433100db",
+    "audit/input_gate.json": "1cac1d69713384b51b6df6e448a0d5f00afec000ed6d63965448976d25938bf7",
+    "audit/inputs.csv": "b69ebe01279a1233cf8d062a167f06def02b33198897af91333b11957e6883ab",
+    "audit/detector_prediction_seal.json": "8c7633e82a232c23548ccf8ff4a09d5fe066fd3dc0865774eaadda2194f737a0",
+    "frame_manifest.csv": "6487e70466b140f6cc93903db15ac4e67dc46a473a177fe43cbf5f3e18c48b2b",
+    "detector_stage_audit.csv": "4fd4cb91af2e65ba264462cecaeb4e97cc6a33601ea28439859b856e69a7e5a0",
+    "detector_candidates.csv": "001846cc987521d50ab327e88d1c4ef8c76ea675a76c3b088f5552b9a9c09440",
+    "detection_score_vs_visibility.csv": "bbf909ff28f052e525849df8cee0314d40214a9e28e4fec04046e9394b4f21e0",
+    "contact_q2_pixel_audit.csv": "8a653a1c9fc1c696079fb9b5755a9d074d18f5b75f7d49531382e7cf68587e21",
+    "anchor_age_timeline.csv": "0a8dc4dd212811ac9cd6c735183e068b1a6400f52e4e7a9a48822311064a7eae",
+    "latency_audit.csv": "fbbceb84edecfcf5bbb73ef6c3aceb4658c311c24e6dd6e24d84f34263167905",
+    "results/mechanisms_by_frame.csv": "610cb2072dc8a70fe8d9613896ab2e34d8985b1609fb2a8f7b8d0798bd5311f8",
+    "results/diagnostic_readback.json": "c8af584d60b59945108157f67b9bacc05c8dec1086471c33ec0bcf287b68a14c",
+    "results/q2/offline_score_receipt.json": "42fb27a4e8e14b9f6842d6a66b840b4b91de5e0118f154f5fabbde2a16742fde",
+    "results/visibility/metric_provenance.json": "a1ba5571902ca5b3d339c3fadfd8ebfdb44b611e7145a08fe6d08addb1b4e6b4",
+    "figures/figure_manifest.json": "a7892cbf763cdbbb1d5937a611587acb1460e3f94e49fa1b07b73130c2ff5b62"
+  }
+}

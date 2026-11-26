@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "purpose": "bounded dynamic input replay: initialize once at source pregrasp, then ctrl only with real mj_step; no state prescription during stepping",
+  "source_path": "/home/zhuyupei/ssd_data/实验记录/Robot-Controller/maintenance/simulation_supplement_completion_20261109T041430Z/link_r1581/experiments/clock_full_r1583/physics/round_00/trajectory.jsonl",
+  "source_sha256": "8f1cfc1f00a34831a43fdb8cff3417482349c0eb1e856f71692487f7ec9f970c",
+  "source_model_sha256": "2f7b9f6f3d5226adaa7f3b6eb83c9042592a870ecafd141da13bc647f7a808ea",
+  "source_line_count": 124324,
+  "initial_source_line": 115000,
+  "initial_source_line_sha256": "5aea71973524a26ea8f2ccaa504bc5450b63d509a96b1a06c31767a544c68801",
+  "initial_source_time": 230.0000000003701,
+  "final_source_time": 248.64800000045915,
+  "actuator_steps": 9324,
+  "dt_s": 0.002,
+  "state_spec": 8191,
+  "state_size": 140,
+  "control_fields": [
+    "Joint1",
+    "Joint2",
+    "Joint3",
+    "Joint4",
+    "Joint5",
+    "Joint6",
+    "left_finger",
+    "right_finger"
+  ],
+  "phase_names": [
+    "APPROACH_TARGET",
+    "COMPLIANT_CLOSE",
+    "HOLDING",
+    "MOVE_PREGRASP"
+  ],
+  "source_is_historical_control_not_new_prediction": true,
+  "inputs_path": "inputs/dynamic_controls/actuator_inputs.npz",
+  "inputs_sha256": "d5ab62d0bc5d38a0d41a3d8715f8e921a3da51f582b365658f3164b7ae6f5293",
+  "full_state_restores_allowed": 1,
+  "wall_seconds": 2.997688014002051,
+  "created_at_utc": "2026-11-17T16:13:20.548735+00:00",
+  "hardware_connected": false,
+  "new_physics_steps_executed_by_extractor": 0
+}

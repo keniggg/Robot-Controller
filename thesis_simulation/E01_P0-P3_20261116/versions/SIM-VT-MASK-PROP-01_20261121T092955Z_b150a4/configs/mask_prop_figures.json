@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "scope": "simulation-derived RGB-D; offline causal replay and fixed-transform controls",
+  "figure_freeze_scope": "contact audit windows chosen from task attachment before examining new candidate results",
+  "contact_parent": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508",
+  "quality_parent": "SIM-VT-QUALITY-03_20261121T081244Z_ccee2e",
+  "diagnostic_iou_min": 0.5,
+  "overlay_frames": [341, 345, 803, 815, 1000, 1012],
+  "overlay_method": "V1",
+  "local_mechanism_method": "V1",
+  "local_mechanism_frames": [790, 815],
+  "local_mechanism_orig_frame": 789,
+  "local_mechanism_domains": ["full_archived_reference", "interior_reference_32px"],
+  "contact_exposure_frames": [1000, 1012],
+  "overlay_context_padding_px": 26,
+  "dpi": 170
+}

@@ -1,0 +1,1 @@
+更正：此前审阅将 core 的直接时间戳比较泛化到了完整 ROS 端点，结论过强。真实 service 先按最新观察计算 pending，再按请求时间戳查 SDK/encoder 历史重绑定准备证据；新 SDK 已真实交付、字码相同且旧请求引用仍满足新鲜度时，同字节请求可能通过。保留原审阅与本更正，1608 按完整原 C++ endpoint 验证，不预设 core-only 的 BINDING_INVALID 结论。

@@ -1,0 +1,7 @@
+{
+  "manifest": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-CARTON-BIND-01_20261119T083830Z_b870d6/models/worker_preflight_03/scene/manifest.json",
+    "sha256": "7c0c0d6e48baa333f0708e3f01fe3108f635928fe99864043d1709825b71d7cd"
+  },
+  "run_id": "mujoco-carton-bind-preflight-03"
+}

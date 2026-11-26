@@ -1,0 +1,29 @@
+--- /home/zhuyupei/ssd_data/实验记录/Robot-Controller/maintenance/bounded_joint_response_20261122T130748Z_486295/bootstrap_current.py
++++ /home/zhuyupei/alicia_wa_full/.runtime/handeye_bootstrap_2deg_20261124_a01/bootstrap_current.py
+@@ -2,7 +2,7 @@
+ 
+ Original diagnostic owns every command, feedback condition and stop-on-error
+ path. Only its continuous plane-clearance arithmetic dependency is replaced;
+-same 4.8 degree L1 domain, 40 mm plane, 20 px board, limits and MoveIt checks.
++original supported 2 degree L1 domain, 40 mm plane, 20 px board, limits and MoveIt checks.
+ No enable or disable publisher; no retries. Live model bindings are mandatory.
+ """
+ import hashlib
+@@ -24,7 +24,7 @@
+ assert sha(HERE/'signed_plane_enclosure.py')==bind['helper_sha256']
+ assert (EVIDENCE/'geometry_tests_v2_exit_code.txt').read_text().strip()=='0'
+ assert subprocess.check_output(['findmnt','-n','-T',str(SSD),'-o','UUID,FSTYPE'],text=True).split()==['32eb02e3-31f1-42c4-9b1a-6af81f5751e3','ext4']
+-assert sys.argv[1:]==['--execute','--bootstrap-pending','--joint','5','--step-deg','2']
++assert sys.argv[1:]==['--execute','--bootstrap-pending','--bootstrap-sync-bound-deg','2','--joint','5','--step-deg','2']
+ sys.path.insert(0,str(RUNTIME));sys.path.insert(0,str(HERE))
+ spec=importlib.util.spec_from_file_location('bootstrap_signed_candidate',HERE/'bootstrap_signed_candidate.py')
+ candidate=importlib.util.module_from_spec(spec);spec.loader.exec_module(candidate)
+@@ -42,7 +42,7 @@
+ 
+ class BoundDiagnostic(parent):
+     def __init__(self,args,directory):
+-        assert args.bootstrap_sync_bound_deg==4.8
++        assert args.bootstrap_sync_bound_deg==2.
+         assert original.rospy.get_param('/alicia_d_driver_node/software_temperature_monitoring_enabled') is False
+         assert original.rospy.get_param('/alicia_d_driver_node/temperature_poll_rate_hz')==0.0
+         for name in ('bootstrap_current.py','bootstrap_binding.json','bootstrap_signed.patch',

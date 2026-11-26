@@ -1,0 +1,26 @@
+{
+  "full": {
+    "status": "INDEPENDENT_EXTRACTION_AND_READBACK_PASS",
+    "mode": "full",
+    "file": "Windows_手动交接_SIM-VT-QUALITY-03_20261121T081244Z_ccee2e.zip",
+    "bytes": 7755625,
+    "sha256": "2f0daceb07e31fe42dd74477638dc54651827f4a9f8e4a44701f2e26945be9bf",
+    "payload_files": 113,
+    "embedded_listing_sha256": "d09500e6888c33d534dc608d704bbc06068df447d97ef64acb3d8eb3bde30cec",
+    "requires_parent_provenance_for_raw_sensor_replay": true,
+    "new_simulation_inference_or_hardware": 0
+  },
+  "chat": {
+    "status": "INDEPENDENT_EXTRACTION_AND_READBACK_PASS",
+    "mode": "chat",
+    "file": "CHAT_REVIEW_SIM-VT-QUALITY-03_20261121T081244Z_ccee2e.zip",
+    "bytes": 2682111,
+    "sha256": "b6990ec2b0fd0452c13560ef4d11ae695f43598a54961617df201014a9901883",
+    "payload_files": 44,
+    "embedded_listing_sha256": "fd0e02261462f1e092d805f9fa64e9926e2f88b239e7f124b87f780ad76b2ef2",
+    "requires_parent_provenance_for_raw_sensor_replay": true,
+    "new_simulation_inference_or_hardware": 0
+  },
+  "both_audits_passed": true,
+  "raw_parent_data_packaged": false
+}

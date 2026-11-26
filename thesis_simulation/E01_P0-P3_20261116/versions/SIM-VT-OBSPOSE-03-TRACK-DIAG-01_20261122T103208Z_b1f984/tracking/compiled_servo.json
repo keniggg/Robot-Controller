@@ -1,0 +1,370 @@
+{
+  "model_path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877/models/frozen_scene/model.xml",
+  "model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+  "mujoco_version": "3.2.3",
+  "compiled_nu": 8,
+  "compiled_na": 0,
+  "dt": 0.002,
+  "integrator": "mjINT_IMPLICITFAST",
+  "gravity_m_s2": [
+    0.0,
+    0.0,
+    -9.81
+  ],
+  "actuators": [
+    {
+      "name": "Joint1_act",
+      "joint": "Joint1",
+      "i": 0,
+      "gain_type": "mjGAIN_FIXED",
+      "bias_type": "mjBIAS_AFFINE",
+      "dyn_type": "mjDYN_NONE",
+      "gear": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kp": 90.0,
+      "bias": [
+        0.0,
+        -90.0,
+        -12.0
+      ],
+      "kv": 12.0,
+      "ctrlrange": [
+        -2.16,
+        2.16
+      ],
+      "forcerange": [
+        -12.0,
+        12.0
+      ],
+      "ctrl_limited": true,
+      "force_limited": true,
+      "joint_actuator_force_range": [
+        -12.0,
+        12.0
+      ],
+      "joint_range": [
+        -2.16,
+        2.16
+      ],
+      "dof_damping": 0.0,
+      "dof_armature": 0.0,
+      "force_unit": "Nm"
+    },
+    {
+      "name": "Joint2_act",
+      "joint": "Joint2",
+      "i": 1,
+      "gain_type": "mjGAIN_FIXED",
+      "bias_type": "mjBIAS_AFFINE",
+      "dyn_type": "mjDYN_NONE",
+      "gear": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kp": 90.0,
+      "bias": [
+        0.0,
+        -90.0,
+        -12.0
+      ],
+      "kv": 12.0,
+      "ctrlrange": [
+        -1.57,
+        1.57
+      ],
+      "forcerange": [
+        -12.0,
+        12.0
+      ],
+      "ctrl_limited": true,
+      "force_limited": true,
+      "joint_actuator_force_range": [
+        -12.0,
+        12.0
+      ],
+      "joint_range": [
+        -1.57,
+        1.57
+      ],
+      "dof_damping": 0.0,
+      "dof_armature": 0.0,
+      "force_unit": "Nm"
+    },
+    {
+      "name": "Joint3_act",
+      "joint": "Joint3",
+      "i": 2,
+      "gain_type": "mjGAIN_FIXED",
+      "bias_type": "mjBIAS_AFFINE",
+      "dyn_type": "mjDYN_NONE",
+      "gear": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kp": 90.0,
+      "bias": [
+        0.0,
+        -90.0,
+        -12.0
+      ],
+      "kv": 12.0,
+      "ctrlrange": [
+        -0.5,
+        2.35619
+      ],
+      "forcerange": [
+        -12.0,
+        12.0
+      ],
+      "ctrl_limited": true,
+      "force_limited": true,
+      "joint_actuator_force_range": [
+        -12.0,
+        12.0
+      ],
+      "joint_range": [
+        -0.5,
+        2.35619
+      ],
+      "dof_damping": 0.0,
+      "dof_armature": 0.0,
+      "force_unit": "Nm"
+    },
+    {
+      "name": "Joint4_act",
+      "joint": "Joint4",
+      "i": 3,
+      "gain_type": "mjGAIN_FIXED",
+      "bias_type": "mjBIAS_AFFINE",
+      "dyn_type": "mjDYN_NONE",
+      "gear": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kp": 70.0,
+      "bias": [
+        0.0,
+        -70.0,
+        -10.0
+      ],
+      "kv": 10.0,
+      "ctrlrange": [
+        -3.14,
+        3.14
+      ],
+      "forcerange": [
+        -12.0,
+        12.0
+      ],
+      "ctrl_limited": true,
+      "force_limited": true,
+      "joint_actuator_force_range": [
+        -12.0,
+        12.0
+      ],
+      "joint_range": [
+        -3.14,
+        3.14
+      ],
+      "dof_damping": 0.0,
+      "dof_armature": 0.0,
+      "force_unit": "Nm"
+    },
+    {
+      "name": "Joint5_act",
+      "joint": "Joint5",
+      "i": 4,
+      "gain_type": "mjGAIN_FIXED",
+      "bias_type": "mjBIAS_AFFINE",
+      "dyn_type": "mjDYN_NONE",
+      "gear": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kp": 70.0,
+      "bias": [
+        0.0,
+        -70.0,
+        -10.0
+      ],
+      "kv": 10.0,
+      "ctrlrange": [
+        -1.57,
+        1.5
+      ],
+      "forcerange": [
+        -12.0,
+        12.0
+      ],
+      "ctrl_limited": true,
+      "force_limited": true,
+      "joint_actuator_force_range": [
+        -12.0,
+        12.0
+      ],
+      "joint_range": [
+        -1.57,
+        1.5
+      ],
+      "dof_damping": 0.0,
+      "dof_armature": 0.0,
+      "force_unit": "Nm"
+    },
+    {
+      "name": "Joint6_act",
+      "joint": "Joint6",
+      "i": 5,
+      "gain_type": "mjGAIN_FIXED",
+      "bias_type": "mjBIAS_AFFINE",
+      "dyn_type": "mjDYN_NONE",
+      "gear": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kp": 45.0,
+      "bias": [
+        0.0,
+        -45.0,
+        -7.0
+      ],
+      "kv": 7.0,
+      "ctrlrange": [
+        -3.14,
+        3.14
+      ],
+      "forcerange": [
+        -12.0,
+        12.0
+      ],
+      "ctrl_limited": true,
+      "force_limited": true,
+      "joint_actuator_force_range": [
+        -12.0,
+        12.0
+      ],
+      "joint_range": [
+        -3.14,
+        3.14
+      ],
+      "dof_damping": 0.0,
+      "dof_armature": 0.0,
+      "force_unit": "Nm"
+    },
+    {
+      "name": "left_finger_act",
+      "joint": "left_finger",
+      "i": 6,
+      "gain_type": "mjGAIN_FIXED",
+      "bias_type": "mjBIAS_AFFINE",
+      "dyn_type": "mjDYN_NONE",
+      "gear": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kp": 200.0,
+      "bias": [
+        0.0,
+        -200.0,
+        -7.0
+      ],
+      "kv": 7.0,
+      "ctrlrange": [
+        -0.025,
+        0.0
+      ],
+      "forcerange": [
+        -5.0,
+        5.0
+      ],
+      "ctrl_limited": true,
+      "force_limited": true,
+      "joint_actuator_force_range": [
+        -5.0,
+        5.0
+      ],
+      "joint_range": [
+        -0.05,
+        0.0
+      ],
+      "dof_damping": 0.0,
+      "dof_armature": 0.0,
+      "force_unit": "N"
+    },
+    {
+      "name": "right_finger_act",
+      "joint": "right_finger",
+      "i": 7,
+      "gain_type": "mjGAIN_FIXED",
+      "bias_type": "mjBIAS_AFFINE",
+      "dyn_type": "mjDYN_NONE",
+      "gear": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kp": 200.0,
+      "bias": [
+        0.0,
+        -200.0,
+        -7.0
+      ],
+      "kv": 7.0,
+      "ctrlrange": [
+        0.0,
+        0.025
+      ],
+      "forcerange": [
+        -5.0,
+        5.0
+      ],
+      "ctrl_limited": true,
+      "force_limited": true,
+      "joint_actuator_force_range": [
+        -5.0,
+        5.0
+      ],
+      "joint_range": [
+        0.0,
+        0.05
+      ],
+      "dof_damping": 0.0,
+      "dof_armature": 0.0,
+      "force_unit": "N"
+    }
+  ],
+  "integrations": 0,
+  "origin": "compiled fixed model and native actuator arrays"
+}

@@ -1,0 +1,15 @@
+--- source/research_carton_post_settle.py	2026-11-19 08:11:36.408434439 -0800
++++ source/worktree/simulation_validation/research_carton_post_settle.py	2026-11-19 08:12:37.208289888 -0800
+@@ -110,7 +110,11 @@
+         spec = int(mj.mjtState.mjSTATE_INTEGRATION)
+         if (src.name != 'physically_settled_initial_state.json' or
+                 snapshot['kind'] != 'physically_settled_initial_state'
+-                or snapshot['passed'] is not True or snapshot['state_spec'] != spec
++                or snapshot['passed'] is not True or result['passed'] is not True
++                or snapshot.get('mode') != 'SETTLING_CHARACTERIZATION'
++                or snapshot.get('characterization_profile') != reference(args.research_carton_characterization_profile)
++                or result.get('characterization_profile') != snapshot['characterization_profile']
++                or snapshot['state_spec'] != spec
+                 or int(context['spec']) != spec or result['snapshot'] != reference(src)
+                 or result['trajectory'] != snapshot['source_trajectory']
+                 or result['policy'] != snapshot['policy']

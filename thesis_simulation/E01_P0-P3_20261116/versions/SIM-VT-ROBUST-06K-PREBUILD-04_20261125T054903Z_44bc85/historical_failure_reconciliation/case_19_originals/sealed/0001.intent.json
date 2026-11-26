@@ -1,0 +1,1 @@
+{"headers":{"nonce":"fixture-nonce","request_id":"fixture-request","trial_id":"fixture-trial"},"kind":"REQUEST","payload":{"bindings":{"software_fixture":true},"build_test_limit":1,"formal_budget":0,"step_test_limit":1},"previous":"0000000000000000000000000000000000000000000000000000000000000000","sequence":1}

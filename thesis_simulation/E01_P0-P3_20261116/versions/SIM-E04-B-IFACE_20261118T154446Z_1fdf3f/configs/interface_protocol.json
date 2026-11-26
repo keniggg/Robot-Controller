@@ -1,0 +1,35 @@
+{
+  "study": "SIM-E04-B-IFACE",
+  "schema_version": 1,
+  "execution_mode": "SHADOW_ONLY",
+  "actuation_enabled": false,
+  "physics_stepping_enabled": false,
+  "hardware_transport_enabled": false,
+  "motion_certificate_generation": "unavailable",
+  "physical_closed_loop": "HOLD",
+  "actuation_topic_or_endpoint": null,
+  "production_model_scope": "exact SIM-E02-B research carton proxy copy; packaged and referenced resources SHA256 bound",
+  "model_state_use": "state adapter reads only public robot joint slots from already saved states; isolated fresh MjData with optional static mj_forward; do not change ctrl or restore object truth",
+  "controller_use": "reuse all declared E04-A predictions and advice byte-sealed; no model fitting, ranking, new inference or policy re-scoring",
+  "public_replay_scope": {
+    "source_groups": 11,
+    "estimator_streams": 33,
+    "estimators": ["R0_quality", "M0_prototype", "M1_prototype"],
+    "decisions": 21000,
+    "advisories": 63000,
+    "repair_estimator_failures": false,
+    "target_pose_from_hidden_truth": false
+  },
+  "safety_source": "source states and gripper feedback from verified public fields, E04-A source ages and legal advice, independent allow policy absent, no fabricated clearance or motion bounds",
+  "clock_scopes": {
+    "simulation": "frozen state and decision timestamps",
+    "software": "explicit clock for fixture command lifecycle and watchdog; never report these as physical latency",
+    "physical_execution": "null on this release; no acceptance at real executor, no feedback from executing motion",
+    "observational_state": "static mj_forward public feedback from exact archived robot pose, separate from command execution and external actual hardware telemetry"
+  },
+  "shadow_intents": ["STOP", "HOLD", "REQUEST_NEW_OBSERVATION", "REJECT", "FAULT_LATCH"],
+  "available_output_sink": "shadow_command_log",
+  "software_fixture_scope": "constructed certificates, command callbacks and source labels only verify interfaces; both physical actuation and generating actual certificates remain unavailable",
+  "prohibitions": ["mj_step", "mj_step1", "mj_step2", "data.ctrl writes", "live discovery or communication", "any arm or gripper motion", "opening", "closing", "lift", "transport"],
+  "next_experiment_gate": "PHYSICAL_CLOSED_LOOP=HOLD. Requires independent collision/kinematic authorization and trusted feedback connector, tested guards, then separately authorized stage-by-stage procedure."
+}

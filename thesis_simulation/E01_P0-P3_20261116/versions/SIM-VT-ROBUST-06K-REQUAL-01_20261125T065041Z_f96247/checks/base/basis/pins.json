@@ -1,0 +1,38 @@
+{
+  "structure.json": {
+    "sha256": "b8832398361e3f2c240e35b32bd643bca4986df8628fa21bee7d9013b001d80f",
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K_20261125T033326Z_ba3d6e/model_structure/expected_from_source.json"
+  },
+  "pairs.csv": {
+    "sha256": "81988fb031f0bb2dfdfbcbffec4fb67d4d66992fb590f574cbabfc1e90bf8e96",
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K_20261125T033326Z_ba3d6e/geometry_136/pair_classification.csv"
+  },
+  "reference.csv": {
+    "sha256": "3253c432c779cf42c609059c00d7c77757ec2c7bc472a7e3a6f7daaf36044900",
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K_20261125T033326Z_ba3d6e/tests/math/input_snapshot/bench_evidence/reference_247.csv"
+  },
+  "policy.json": {
+    "sha256": "c4d41b65ed1392d051f2bcd85d2be57fc4e1c80fc50d85afbaba18c0d570733d",
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K_20261125T033326Z_ba3d6e/tests/math/input_snapshot/certificate_inputs/D/settling_criteria/policy.json"
+  },
+  "boundary_criteria.py": {
+    "sha256": "ecaf7df55d9ddd4f6726b82f88ba3a881119a711dcf43818a2acf4759bd31f14",
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06E_20261124T065303Z_32d678/prefix_final_audit/boundary_criteria.py"
+  },
+  "same_state.cpp": {
+    "sha256": "2f293446447f95e17a0c9ddcd5726568a16426cadbe1430891968c801377bf18",
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K_20261125T033326Z_ba3d6e/fcl_85/same_state.cpp"
+  },
+  "pair_roster.hpp": {
+    "sha256": "b211e21341c33c68cd8256a3c58f2873e60a381230ea0b50860535e8da0f057c",
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K_20261125T033326Z_ba3d6e/fcl_85/pair_roster.hpp"
+  },
+  "model_fields.c": {
+    "sha256": "484ea4fab976cb721e511a8b73e4d7e960f4c6928a215d54093d2a2337992174",
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K_20261125T033326Z_ba3d6e/new_mjb/model_fields.c"
+  },
+  "meshes.csv": {
+    "sha256": "0f58315349a9b1f6ead2ce18c4b1955153ded41ca1c45874e853fc0350d9e0c7",
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K_20261125T033326Z_ba3d6e/source_freeze/reproduced/model_sources/mesh_inventory.csv"
+  }
+}

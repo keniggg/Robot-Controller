@@ -1,0 +1,325 @@
+{
+  "status": "DEVELOPMENT_ARCHIVE_SCORED",
+  "run_id": "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical",
+  "source_group_id": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+  "simulation_derived": true,
+  "independent_rejection_validation": false,
+  "scope": "separate offline visible-mask annotations",
+  "iou_threshold": 0.5,
+  "camera_motion_rule": "motion; actual consecutive transform changes above numerical tolerance",
+  "motion_numeric_tolerance": 1e-10,
+  "online_formal_frames": 26,
+  "completed_formal_frames": 26,
+  "terminal_incomplete_formal_frames": 0,
+  "scheduled_yolo": 9,
+  "actual_yolo_calls": 9,
+  "supervised_frame_count": 26,
+  "supervised_raster_mismatches": [],
+  "anchors": [
+    {
+      "frame_uid": "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:0",
+      "frame_id": 0,
+      "source_step": 228,
+      "sim_time_s": 0.45600000000000035,
+      "iou": 0.904387482308539,
+      "matched_carton": true
+    },
+    {
+      "frame_uid": "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:3",
+      "frame_id": 3,
+      "source_step": 328,
+      "sim_time_s": 0.6560000000000005,
+      "iou": 0.9079484762802388,
+      "matched_carton": true
+    },
+    {
+      "frame_uid": "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:6",
+      "frame_id": 6,
+      "source_step": 428,
+      "sim_time_s": 0.8560000000000006,
+      "iou": 0.8968216690151871,
+      "matched_carton": true
+    },
+    {
+      "frame_uid": "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:9",
+      "frame_id": 9,
+      "source_step": 528,
+      "sim_time_s": 1.0560000000000007,
+      "iou": 0.9073094867807154,
+      "matched_carton": true
+    },
+    {
+      "frame_uid": "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:12",
+      "frame_id": 12,
+      "source_step": 628,
+      "sim_time_s": 1.256000000000001,
+      "iou": 0.9084408518576093,
+      "matched_carton": true
+    },
+    {
+      "frame_uid": "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:15",
+      "frame_id": 15,
+      "source_step": 728,
+      "sim_time_s": 1.456000000000001,
+      "iou": 0.9035439137134053,
+      "matched_carton": true
+    },
+    {
+      "frame_uid": "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:18",
+      "frame_id": 18,
+      "source_step": 828,
+      "sim_time_s": 1.6560000000000012,
+      "iou": 0.8979373567608862,
+      "matched_carton": true
+    },
+    {
+      "frame_uid": "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:21",
+      "frame_id": 21,
+      "source_step": 928,
+      "sim_time_s": 1.8560000000000014,
+      "iou": 0.9063458001226241,
+      "matched_carton": true
+    },
+    {
+      "frame_uid": "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:24",
+      "frame_id": 24,
+      "source_step": 1028,
+      "sim_time_s": 2.055999999999995,
+      "iou": 0.896926135494724,
+      "matched_carton": true
+    }
+  ],
+  "correct_anchor_count": 9,
+  "runtime_anchor_gate_status": "PASS",
+  "runtime_anchor_gate_frame": {
+    "frame_uid": "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:0",
+    "frame_id": 0,
+    "source_step": 228,
+    "sim_time_s": 0.45600000000000035,
+    "iou": 0.904387482308539,
+    "matched_carton": true
+  },
+  "tracker_and_quality": {
+    "V1": {
+      "status": {
+        "detector_seed": 9,
+        "tracker_update": 17,
+        "tracker_updates_without_yolo_dispatch": 17,
+        "tracker_updates_with_iou_pass": 17,
+        "valid_update_after_verified_anchor": 17,
+        "valid_update_without_yolo_after_verified_anchor": 17,
+        "moving_valid_update_with_iou_pass": 6
+      },
+      "q1_decision": {
+        "VALID": 26
+      },
+      "q1_confusion": {
+        "VALID_good": 26
+      },
+      "q1_reasons": {
+        "genuine_frozen_detector_anchor": 9,
+        "no_admitted_coverage_risk_cue": 17
+      },
+      "tracking_reasons": {},
+      "iou": {
+        "n": 26,
+        "min": 0.8874212870526801,
+        "median": 0.9008384739464964,
+        "p95": 0.9084408518576093,
+        "max": 0.9103056366149593
+      },
+      "span_s": 0.5280000000000005,
+      "moving_span_s": 0.13200000000000012,
+      "moving_updates": [
+        11,
+        14,
+        16,
+        17,
+        19,
+        20
+      ],
+      "operational_moving_updates": [
+        11,
+        14,
+        16,
+        17,
+        19,
+        20
+      ],
+      "q1_state_span_s": {
+        "VALID": 1.717999999999982
+      },
+      "q1_good_denominator": 26,
+      "q1_bad_denominator": 0,
+      "q1_false_accept_rate": null,
+      "q1_reject_good_rate": 0.0,
+      "q1_withhold_good_rate": 0.0,
+      "q1_by_time_coverage": {
+        "time_basis": "left-held RUN evidence between sealed exposure boundaries through terminal simulation time",
+        "assessed_duration_s": 1.717999999999982,
+        "valid_duration_s": 1.717999999999982,
+        "valid_fraction": 1.0
+      }
+    },
+    "V2": {
+      "status": {
+        "detector_seed": 9,
+        "tracker_update": 17,
+        "tracker_updates_without_yolo_dispatch": 17,
+        "tracker_updates_with_iou_pass": 17,
+        "valid_update_after_verified_anchor": 17,
+        "valid_update_without_yolo_after_verified_anchor": 17,
+        "moving_valid_update_with_iou_pass": 6
+      },
+      "q1_decision": {
+        "VALID": 26
+      },
+      "q1_confusion": {
+        "VALID_good": 26
+      },
+      "q1_reasons": {
+        "genuine_frozen_detector_anchor": 9,
+        "no_admitted_coverage_risk_cue": 17
+      },
+      "tracking_reasons": {},
+      "iou": {
+        "n": 26,
+        "min": 0.8874212870526801,
+        "median": 0.9008384739464964,
+        "p95": 0.9084408518576093,
+        "max": 0.9103056366149593
+      },
+      "span_s": 0.5280000000000005,
+      "moving_span_s": 0.13200000000000012,
+      "moving_updates": [
+        11,
+        14,
+        16,
+        17,
+        19,
+        20
+      ],
+      "operational_moving_updates": [
+        11,
+        14,
+        16,
+        17,
+        19,
+        20
+      ],
+      "q1_state_span_s": {
+        "VALID": 1.717999999999982
+      },
+      "q1_good_denominator": 26,
+      "q1_bad_denominator": 0,
+      "q1_false_accept_rate": null,
+      "q1_reject_good_rate": 0.0,
+      "q1_withhold_good_rate": 0.0,
+      "q1_by_time_coverage": {
+        "time_basis": "left-held RUN evidence between sealed exposure boundaries through terminal simulation time",
+        "assessed_duration_s": 1.717999999999982,
+        "valid_duration_s": 1.717999999999982,
+        "valid_fraction": 1.0
+      }
+    }
+  },
+  "latency_by_detector_scheduling": {
+    "scheduled_yolo": {
+      "sample_to_publish_ms": {
+        "n": 9,
+        "min": 408.757546,
+        "median": 703.921297,
+        "p95": 924.118642,
+        "max": 924.118642
+      },
+      "sample_to_receive_ms": {
+        "n": 9,
+        "min": 408.766745,
+        "median": 703.930897,
+        "p95": 924.128843,
+        "max": 924.128843
+      },
+      "sample_to_consumer_start_ms": {
+        "n": 9,
+        "min": 408.771145,
+        "median": 703.935597,
+        "p95": 924.133443,
+        "max": 924.133443
+      },
+      "sample_to_consumer_finish_ms": {
+        "n": 9,
+        "min": 436.594124,
+        "median": 733.854459,
+        "p95": 952.140219,
+        "max": 952.140219
+      },
+      "lockstep_wait_ms": {
+        "n": 9,
+        "min": 436.594124,
+        "median": 733.854459,
+        "p95": 952.140219,
+        "max": 952.140219
+      },
+      "simulation_age_at_use_s": {
+        "n": 9,
+        "min": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      }
+    },
+    "unscheduled_yolo": {
+      "sample_to_publish_ms": {
+        "n": 17,
+        "min": 124.084411,
+        "median": 143.23086,
+        "p95": 201.284798,
+        "max": 201.284798
+      },
+      "sample_to_receive_ms": {
+        "n": 17,
+        "min": 124.092411,
+        "median": 143.24186,
+        "p95": 201.294098,
+        "max": 201.294098
+      },
+      "sample_to_consumer_start_ms": {
+        "n": 17,
+        "min": 124.097011,
+        "median": 143.24666,
+        "p95": 201.299198,
+        "max": 201.299198
+      },
+      "sample_to_consumer_finish_ms": {
+        "n": 17,
+        "min": 169.241153,
+        "median": 189.886088,
+        "p95": 366.718281,
+        "max": 366.718281
+      },
+      "lockstep_wait_ms": {
+        "n": 17,
+        "min": 169.241153,
+        "median": 189.886088,
+        "p95": 366.718281,
+        "max": 366.718281
+      },
+      "simulation_age_at_use_s": {
+        "n": 17,
+        "min": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      }
+    }
+  },
+  "source_sha256": {
+    "frames": "7744ea08e79ba7ca6e4730343081920799c660aeb49c71e349623dbf65ad7bcf",
+    "predictions": "31b745201edc06799b979d58b140eec4ac0a1d536c5206be301941ee05d272a4",
+    "tracker": "69ee74dc9c01e5a9c1b60b6d0f3f318381aefedda70883ec8c283c037f6f4571",
+    "visible_evaluation": "3620b99fb079a2fbb88537a1f0fec014c44098ce3c0508aa52f19b118e6e9718",
+    "origin_worker": "95b02fd4bee4dec91e1e6214fffec42c544d6ef57b42234147268459b6071a3c",
+    "anchor_gate": "463ad5a9508f9eadd93ffe272cc3edf6bee6431536a6cffacf71174429200d95"
+  },
+  "new_integrations": 0
+}

@@ -1,0 +1,75 @@
+--- before/grasp_task_node.py
++++ after/grasp_task_node.py
+@@ -5099,6 +5099,7 @@
+                         if clear_view_pending
+                         else 0
+                     ),
++                    preview_stage='final_refinement',
+                 )
+             )
+             if preview_result.code == 'CLEAR_VIEW_REQUIRED':
+@@ -5271,6 +5272,23 @@
+                 if clear_view_pending and preview_result.code not in _CLEAR_VIEW_WAITING_CODES:
+                     break
+ 
++            if (getattr(last_result, 'terminal_for_request', False)
++                    or (self._direct_near_field_enabled(gcfg)
++                        and (last_result.code in _DIRECT_NEAR_FIELD_TERMINAL_CODES
++                             or (preview_result.ok and not last_result.ok)))):
++                # A fresh one-shot Preview cannot repair its failed geometry
++                # or sequence by polling the same snapshot again. Cached old
++                # previews and missing frames still wait for this request.
++                if clear_view_pending:
++                    break
++                self._set_near_field_preview_stream(gcfg, False)
++                message = '%s: %s' % (last_result.code, last_result.reason)
++                if required or last_result.code == 'FINAL_REFINE_PHASE_INVALID':
++                    self.set_state(GraspStages.FAILED, message)
++                    return None
++                rospy.logwarn('%s; keeping existing bound plan', message)
++                return current_plan
++
+             elapsed = time.monotonic() - start
+             rospy.sleep(poll_sec)
+ 
+@@ -5301,7 +5319,20 @@
+         minimum_stamp_ns,
+         gcfg,
+         minimum_observation_stamp_ns=0,
++        *,
++        preview_stage='observation',
+     ):
++        # The observation view has its own planned camera standoff. After
++        # pregrasp arrival, a registered close-range refinement must retain
++        # contact authority, not return to the observation standoff interval.
++        if (preview_stage not in ('observation', 'final_refinement')
++                or (preview_stage == 'final_refinement'
++                    and _plan_phase(current_plan) != _CONTACT_EXECUTION_PLAN)):
++            return PlanValidationResult(
++                False, 'FINAL_REFINE_PHASE_INVALID',
++                'final refinement requires a bound contact execution plan',
++                terminal_for_request=True,
++            ), None
+         with self._grasp6d_plan_guard():
+             preview = deepcopy(
+                 getattr(self, 'latest_grasp6d_preview_plan', None)
+@@ -5437,12 +5468,13 @@
+         )
+         if not drift.ok:
+             return reject_current(drift)
+-        observation_range = self._observation_camera_target_range_result(
+-            preview,
+-            gcfg,
+-        )
+-        if not observation_range.ok:
+-            return reject_current(observation_range)
++        if preview_stage == 'observation':
++            observation_range = self._observation_camera_target_range_result(
++                preview,
++                gcfg,
++            )
++            if not observation_range.ok:
++                return reject_current(observation_range)
+         return validation, preview
+ 
+     def _confirm_final_center_alignment(self, plan, gcfg):

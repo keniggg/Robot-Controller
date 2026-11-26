@@ -1,0 +1,36 @@
+{
+  "scope": "offline comparison between independent fresh restore and hashed archive",
+  "fresh_receipt_sha256": "f61a1752937fb71651da8b536e14f76636de6a586edf3c9315242c12716cdbfe",
+  "archived_snapshot_sha256": "842f4a92b8be32bf86d3b13a89c1d37fd0b4742e0a0ba429d48b5a97977a090f",
+  "archived_previous_restore_sha256": "2e2e642e1fe5832dbf600dfe07b668fa7eb9405864c11601579802a5fc7c95ac",
+  "checks": {
+    "full_source_and_fresh_readback_match_float64_bits": true,
+    "same_step_source_and_clock": true,
+    "source_model_scene_fixture": true,
+    "qualifying_window_unchanged": true,
+    "all_qpos_qvel_ctrl": true,
+    "no_authority_or_new_steps": true,
+    "carton_world_geometry_same_as_prior_revalidation": true,
+    "raw_finger_coordinate_exact_and_separate_from_cad": true,
+    "derived_cad_projection_replicated_to_8_binary64_ulp": true,
+    "same_solved_support": true,
+    "left_finger_same_binding": true,
+    "left_finger_same_signed_state_and_command": true,
+    "left_finger_same_model_and_control_bounds_and_local_axis": true,
+    "right_finger_same_binding": true,
+    "right_finger_same_signed_state_and_command": true,
+    "right_finger_same_model_and_control_bounds_and_local_axis": true
+  },
+  "derived_cad_projection": {
+    "archived_m": 0.049999484467285665,
+    "fresh_m": 0.04999948446728564,
+    "difference_m": -2.7755575615628914e-17,
+    "binary64_ulp_distance": 4,
+    "maximum_ulp_distance_for_derived_readback_only": 8,
+    "used_as_joint_limit_or_collision_tolerance": false
+  },
+  "passes": 16,
+  "total": 16,
+  "status": "PASS",
+  "native_authority": false
+}

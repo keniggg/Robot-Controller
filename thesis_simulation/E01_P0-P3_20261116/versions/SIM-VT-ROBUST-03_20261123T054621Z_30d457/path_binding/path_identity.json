@@ -1,0 +1,123 @@
+{
+  "status": "PASS_ARCHIVED_PATH_BINDING",
+  "parent_sha256sums": "fa39580e4772432b14d86cd5436f8d657322e246b1788e1d0faf12930a8d5683",
+  "parent_files_verified": 416,
+  "parent_total_listed_bytes": 244566605,
+  "path_sha256": "cd6873963546a6f20a8bc1ab1658e129e1de216ec6e506404a0891d24428c1fe",
+  "array_identities": {
+    "ref": {
+      "shape": [
+        37617,
+        8
+      ],
+      "dtype": "<f8",
+      "raw_c_order_sha256": "27bf8940689a48781f8bd1dff72dccf0a73bd12e2a67b5bd8b6697437eed5948"
+    },
+    "phase": {
+      "shape": [
+        37617
+      ],
+      "dtype": "<U11",
+      "raw_c_order_sha256": "37b5817836928b6f4ed2a2426bee19dd1c8bd608bfcf4eea0706b9b1c27e0aca"
+    },
+    "t_s": {
+      "shape": [
+        37617
+      ],
+      "dtype": "<f8",
+      "raw_c_order_sha256": "36563df4c5d778d55fe99de80e20c2b026f222de03f816df3100b7173335813e"
+    },
+    "v_ref": {
+      "shape": [
+        37617,
+        8
+      ],
+      "dtype": "<f8",
+      "raw_c_order_sha256": "4dfcf04217e636532a777d94dd27f1dd5fe167eb2d19bc0914c9deddf3c64f01"
+    },
+    "a_ref": {
+      "shape": [
+        37617,
+        8
+      ],
+      "dtype": "<f8",
+      "raw_c_order_sha256": "ee45816bc65c59955c7981994fa3af07722a8bd7144c2e7b70969a675e124a59"
+    },
+    "jerk_ref": {
+      "shape": [
+        37617,
+        8
+      ],
+      "dtype": "<f8",
+      "raw_c_order_sha256": "59d231ae993ba6c6c9a1c22f7e57463c342f6ffd9fec23c1086e3baeafa263d0"
+    }
+  },
+  "dt_s": 0.002,
+  "rows": 37617,
+  "path_duration_s": 75.232,
+  "leg_checks": [
+    {
+      "leg": 0,
+      "start": 31681,
+      "end": 33764,
+      "start_s": 63.362,
+      "end_s": 67.528,
+      "duration_s": 4.166,
+      "max_abs_rebuilt_position_velocity_acceleration": [
+        6.661338147750939e-16,
+        3.469446951953614e-16,
+        3.0184188481996443e-16
+      ]
+    },
+    {
+      "leg": 1,
+      "start": 33764,
+      "end": 36950,
+      "start_s": 67.528,
+      "end_s": 73.9,
+      "duration_s": 6.372,
+      "max_abs_rebuilt_position_velocity_acceleration": [
+        4.996003610813204e-16,
+        2.2085198253529725e-16,
+        1.249000902703301e-16
+      ]
+    }
+  ],
+  "prefix_rows": 31681,
+  "hold_B_rows": 667,
+  "all_rows_fixed_fingers_m": [
+    -0.025,
+    0.025
+  ],
+  "source_measured_q8": [
+    -1.825812095499217,
+    0.3349661807422812,
+    -0.11920352649293574,
+    -0.010730818460017506,
+    -0.37276890309543714,
+    -0.006152439222218725,
+    -0.02499954624715729,
+    0.02500044422391421
+  ],
+  "source_ctrl": [
+    -1.8258121106653962,
+    0.3390097541227267,
+    -0.11351457830353745,
+    -0.010737865515199488,
+    -0.3712233506683252,
+    -0.006135923151542565,
+    -0.025,
+    0.025
+  ],
+  "initial_control_and_state_distinct": true,
+  "source_q6_is_reference_at_index_350": true,
+  "source_physical_time_s": 0.25600000000000017,
+  "projection_check_camera_pos_max_abs_m": 8.326672684688674e-17,
+  "projection_check_camera_rotation_max_abs": 5.551115123125783e-16,
+  "current_native_queries": 0,
+  "current_physics_steps": 0,
+  "states_audited": 10,
+  "new_exposures": 0,
+  "source_model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+  "station_table": "path_binding/historical_stations.csv"
+}

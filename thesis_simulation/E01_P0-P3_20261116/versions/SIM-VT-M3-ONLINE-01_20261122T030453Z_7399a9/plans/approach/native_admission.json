@@ -1,0 +1,152 @@
+{
+  "scenario": "CONTACT_COOBS_01",
+  "source_sha256": "ebfd21f0bb9df641f6f8080820014ed422e071406f9585381ac15d101138290f",
+  "model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+  "source_step": 228,
+  "source_time_s": 0.45600000000000035,
+  "candidate_protocol_sha256": "ceb5ba58e84112ac947a1744b35da248a5eb646a2044843a1b8a1b503db21711",
+  "candidate_geometry_sha256": "b66caaca56d85231e590e56c4df5fa86868ea0d926bd3fbd02cca230a16f586a",
+  "historical_source_sha256": "e99f98f1911c9c1436398086e52689ca6715ea95cfd7810bc13f6f8665da4cf7",
+  "native_binary_sha256": "bae3dffaf58710f327dbd8eaf08c30824e85f166c53b6103328c6b3c31bfd3dc",
+  "physics_steps": 0,
+  "control_writes": 0,
+  "hardware_connected": false,
+  "selection_did_not_use_inference": true,
+  "status": "PASS",
+  "chosen_candidate": "C01",
+  "reference_sha256": "147823affe49e76ddf7ac1a03e36c395c71a4152cb1b916ca2a48e601fb00f24",
+  "scenario_plan_sha256": "da2b6660cf2ded79aaa178eac1a63f03e99d4dbbee5c80e49408a3349e7d4ae9",
+  "path_sha256": "866cde55463efcc258afab2c6022072257e3396abee264c4dc243238b0c644d2",
+  "reference_camera_fk_sha256": "49bf892783badb5cd86ea6db38f5012a2833e3b128caf5f67daa1518321a9bed",
+  "checked_reference_count": 32986,
+  "original_native_planned": true,
+  "original_native_retimed": true,
+  "post_transition_dense_fcl_pass": true,
+  "all_reference_fcl_valid": true,
+  "native_trajectory_duration_s": 36.676197501999994,
+  "budget_steps": 32985,
+  "duration_s": 65.97,
+  "min_world_distance_m": 0.009633686088638072,
+  "min_self_distance_m": 0.11116842294877821,
+  "original_native_dense_rad": 0.005,
+  "exact_reference_grid_s": 0.002,
+  "collision_scope": "discrete checks with measured camera collision and unchanged scene ACM",
+  "fixed_fixture_scope": "only original base_link / observed_support pair",
+  "references_verified_batches": [
+    {
+      "name": "verify_exact_reference_01",
+      "first_reference_step": 0,
+      "last_reference_step": 3999,
+      "rows": 4000,
+      "request_sha256": "7db2d7d2d3a0eb76a844e26e379ec26bd42f2a8e70f20e8748ef9828af825336",
+      "result_sha256": "0065f81c3fca78771c695ef52f445d77c5658f6e749177cc14cb30a5bb2037ab",
+      "min_world_distance_m": 0.07759102631752837,
+      "min_self_distance_m": 0.11116842294877821,
+      "directory": "C01"
+    },
+    {
+      "name": "verify_exact_reference_02",
+      "first_reference_step": 3999,
+      "last_reference_step": 7998,
+      "rows": 4000,
+      "request_sha256": "47396317b1aac686841c41a683fee4c93cf16908a3e08e5d1aa29bfc7c5c2ec4",
+      "result_sha256": "db51ee160a8c6245247cf2128b8b425704fa5d6a556498cda608673b44c8db13",
+      "min_world_distance_m": 0.07830438847697624,
+      "min_self_distance_m": 0.11466878673696623,
+      "directory": "C01"
+    },
+    {
+      "name": "verify_exact_reference_03",
+      "first_reference_step": 7998,
+      "last_reference_step": 11997,
+      "rows": 4000,
+      "request_sha256": "1e8da34f4ea4f761950da853a00ce80d6785cce2f785d02110ce9c0ef81b6b38",
+      "result_sha256": "c342364403bc0c1c9508a1f2969ad7c77556842ed6743ed0190d93e7e8182295",
+      "min_world_distance_m": 0.07979480051465865,
+      "min_self_distance_m": 0.13659619629400818,
+      "directory": "C01"
+    },
+    {
+      "name": "verify_exact_reference_04",
+      "first_reference_step": 11997,
+      "last_reference_step": 15996,
+      "rows": 4000,
+      "request_sha256": "15ab0de37286187ecd56f50650ee56acde27e2324ccb59616608b231b6d328ef",
+      "result_sha256": "f746e4f649301541f79edc96da02062abcbe4487e5aeb89c15afabe47c69db0d",
+      "min_world_distance_m": 0.0681330859918375,
+      "min_self_distance_m": 0.16650878348485196,
+      "directory": "C01"
+    },
+    {
+      "name": "verify_exact_reference_05",
+      "first_reference_step": 15996,
+      "last_reference_step": 19995,
+      "rows": 4000,
+      "request_sha256": "a33740aecbce8f85a5c43ab5631988864290c760c16f4d5f9a3ed9b3159a9ffc",
+      "result_sha256": "28fa7229b5172cda4ea43142531b0ae026f15b1300234ed1144d600619b56b11",
+      "min_world_distance_m": 0.049283848283509894,
+      "min_self_distance_m": 0.19536615821903236,
+      "directory": "C01"
+    },
+    {
+      "name": "verify_exact_reference_06",
+      "first_reference_step": 19995,
+      "last_reference_step": 23994,
+      "rows": 4000,
+      "request_sha256": "0ff3dd45fcb78bedbd582cb931185e18e93558e8d6274d26e7145f2385843b4a",
+      "result_sha256": "8b93cf5a1a02e4882e4c9aa53eef50703fea21bab23e035582d356ca0349d152",
+      "min_world_distance_m": 0.03303038802577948,
+      "min_self_distance_m": 0.1953971600126966,
+      "directory": "C01"
+    },
+    {
+      "name": "verify_exact_reference_07",
+      "first_reference_step": 23994,
+      "last_reference_step": 27993,
+      "rows": 4000,
+      "request_sha256": "2954ce796435951824184c4bfabad5bdd52023739fb7d5ccbd49c40c157e53a3",
+      "result_sha256": "2a3d04faa1f77b883f065932eb1a67cc7fcb1a4a8b43032031bf4ec7c5b3fa14",
+      "min_world_distance_m": 0.02645374853595914,
+      "min_self_distance_m": 0.19535814326655065,
+      "directory": "C01"
+    },
+    {
+      "name": "verify_exact_reference_08",
+      "first_reference_step": 27993,
+      "last_reference_step": 31992,
+      "rows": 4000,
+      "request_sha256": "3bf197232054d9d26d6ab3eb236e0dd4f0a7fa5b272ebd38f3ab63bab816299f",
+      "result_sha256": "9cf602c23d35639f1638529783071485bde7537042cb0b35bff89fc21c39053c",
+      "min_world_distance_m": 0.0112699426733475,
+      "min_self_distance_m": 0.19535863411964,
+      "directory": "C01"
+    },
+    {
+      "name": "verify_exact_reference_09",
+      "first_reference_step": 31992,
+      "last_reference_step": 32985,
+      "rows": 994,
+      "request_sha256": "383cabf577fd2f76feb13082bec2870ee7069156a48637b7fc6d553d6ddff4ad",
+      "result_sha256": "61a4a346375a6afa837b797c2334bf3285b6cb70ac79bf4ca188145e555aabaa",
+      "min_world_distance_m": 0.009633686088638072,
+      "min_self_distance_m": 0.19536898361576543,
+      "directory": "C01"
+    }
+  ],
+  "native_request_result_sha256": {
+    "actual_source_request.json": "f37f07a069cfa7b64bce8783bcb7c1cb3ab714da801fb8cf0b4162255cc7521f",
+    "C01_to_high_request.json": "30caf3748577a446f38bc44b129d9a78086120df39beb48593825836ba2f9976",
+    "C01_to_grasp_request.json": "f2e001a5f28b4c8da3230e3759b6a063b4858a62e52206eec6b762c394e3d7a3",
+    "actual_source_result.json": "83ba77fa936cd6da40a2d9f93f23c3ebe05e33145d4f45b550b40f4fd8834391",
+    "C01_to_grasp_result.json": "422f05b673083aec3aedd3571914a5d81a681591b980ae9d547267c1bd055dc8",
+    "C01_to_high_result.json": "c282737c009797655c4a9e689ab8fdc16edeab4d5ceb53619d10c058e07f1bca"
+  },
+  "actual_observed_finger_positions_m": [
+    -0.024999533422128625,
+    0.02500045704747647
+  ],
+  "control_finger_reference_m": [
+    -0.025,
+    0.025
+  ]
+}

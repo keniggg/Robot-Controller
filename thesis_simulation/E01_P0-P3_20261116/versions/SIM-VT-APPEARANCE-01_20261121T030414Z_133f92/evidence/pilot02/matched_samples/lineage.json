@@ -1,0 +1,57 @@
+{
+  "files": [
+    {
+      "path": "evidence/pilot02/trajectory.jsonl",
+      "sha256": "c5c7a3ce6e9a44459a7f9e1cbd86c80ab1ba36871076bf9c968f8c8b51ffc1d2",
+      "original": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290/raw/physical_attempt_002/trajectory.jsonl"
+    },
+    {
+      "path": "evidence/pilot02/matched_samples/raw_rgb/000000.png",
+      "sha256": "d562972dc9656809237a0a64a5b91eeb74d6e15761f61d5cc6b982a9bf771e9e",
+      "original": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290/raw/physical_attempt_002/vision/raw_rgb/000000.png"
+    },
+    {
+      "path": "evidence/pilot02/matched_samples/raw_depth/000000.npy",
+      "sha256": "007f69c888df38d7d73ca62f6a6f4d686a9fd01c672fab91ce658f907593874a",
+      "original": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290/raw/physical_attempt_002/vision/raw_depth/000000.npy"
+    },
+    {
+      "path": "evidence/pilot02/matched_samples/raw_rgb/000011.png",
+      "sha256": "21f8a6fd6131f755da752c09edaf404883bd3a5141d7fe025ef39356a98fe043",
+      "original": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290/raw/physical_attempt_002/vision/raw_rgb/000011.png"
+    },
+    {
+      "path": "evidence/pilot02/matched_samples/raw_depth/000011.npy",
+      "sha256": "a29702858b3546feadca2d9aa1394597b85f3f00ce2ff91740a89460b33e5093",
+      "original": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290/raw/physical_attempt_002/vision/raw_depth/000011.npy"
+    }
+  ],
+  "selected_same_state_exposure_pairs": [
+    {
+      "source_step": "228",
+      "black_frame": "0",
+      "gray_frame": "0",
+      "capture_state_sha_equal": "True",
+      "depth_npy_sha_equal": "True",
+      "rgb_png_sha_equal": "False",
+      "time_equal_bitwise": "True",
+      "camera_pose_equal": "True",
+      "black_detection_status": "qualified_anchor",
+      "gray_detection_status": "no_detection",
+      "same_state_appearance_pair": "True"
+    },
+    {
+      "source_step": "595",
+      "black_frame": "11",
+      "gray_frame": "11",
+      "capture_state_sha_equal": "True",
+      "depth_npy_sha_equal": "True",
+      "rgb_png_sha_equal": "False",
+      "time_equal_bitwise": "True",
+      "camera_pose_equal": "True",
+      "black_detection_status": "not_scheduled",
+      "gray_detection_status": "not_scheduled",
+      "same_state_appearance_pair": "True"
+    }
+  ]
+}

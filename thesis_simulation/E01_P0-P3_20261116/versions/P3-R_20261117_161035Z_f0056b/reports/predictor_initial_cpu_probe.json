@@ -1,0 +1,27 @@
+{
+  "task": "offline single existing RGB predictor availability only",
+  "hardware_connected": false,
+  "training": false,
+  "network_download_requested": false,
+  "torch": "2.4.1+cpu",
+  "ultralytics": "8.4.80",
+  "cv2": "4.13.0",
+  "weight_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/source_snapshot/active_worktree/carton_segment_model/best.pt",
+  "weight_sha256": "8aa5ff5112ac9912471323feaba61d3ecc955b91959233d57ba6c41857853ef6",
+  "image_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/datasets/raw/E01/E01_pilot_20261117T115246Z_8668fee6_A_long_box/frames/000_rgb.png",
+  "image_sha256": "e9491aee5b13457efe257e11eabc6143b6fd2f62b1257a6b46adfd8a757c3415",
+  "model_task": "segment",
+  "model_names": {
+    "0": "carton"
+  },
+  "load_seconds": 0.19143631100450875,
+  "inference_seconds": 1.4892204429997946,
+  "status": "predictor_available_executed",
+  "predictions": [
+    {
+      "boxes": 0,
+      "masks": 0,
+      "confidences": []
+    }
+  ]
+}

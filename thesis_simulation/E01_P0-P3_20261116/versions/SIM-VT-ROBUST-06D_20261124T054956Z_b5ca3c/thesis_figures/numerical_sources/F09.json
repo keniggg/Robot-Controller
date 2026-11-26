@@ -1,0 +1,28 @@
+{
+  "values": {
+    "new_diag": 986,
+    "hold_ns": 200000000,
+    "dwell_ns": 200000000,
+    "owner": "EightAxisOwner",
+    "old_unbound_refusals": 493,
+    "prefixes": 247,
+    "states": [
+      "RUNNING",
+      "STOP_REQUESTED",
+      "STOP_LATCHED",
+      "REFERENCE_FROZEN",
+      "DECELERATING",
+      "ARM_SETTLED",
+      "FINGER_SETTLED",
+      "ALL_SETTLED",
+      "HOLDING",
+      "FAULT"
+    ]
+  },
+  "sources": {
+    "SIM-VT-ROBUST-06-PREP_20261124T033231Z_7b6315/source/stop_owner.py": "6c75fed297597d0ba307e76c5c40b5d9d16a617165af1af5aea14c467b3f9542",
+    "SIM-VT-ROBUST-06C_20261124T051440Z_5bc589/prefix_coverage/policy_counterexample.json": "e2175251afdb38bdc43b4a6cecd8545ea673689e8f0117b09d61dcca50fffe56",
+    "SIM-VT-ROBUST-06D_20261124T054956Z_b5ca3c/prefix_coverage/owner_replay.json": "9bed3f87be4e74c1fffa1ce9d555ac2866248db814bdffc7995afd079c9e5b34",
+    "SIM-VT-ROBUST-06D_20261124T054956Z_b5ca3c/settling_criteria/policy.json": "c4d41b65ed1392d051f2bcd85d2be57fc4e1c80fc50d85afbaba18c0d570733d"
+  }
+}

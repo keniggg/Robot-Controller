@@ -1,0 +1,1 @@
+本轮实现独立研究host、可接收真实owner事件的分支、有界writer及watchdog；只执行离线验证，禁止ROS/设备连接、采集、部署、推理、Stage2、抓取评价、训练、安装、下载。全部新写入仅本followup。旧封口、生产源码/参数/锁只读，不跑旧200项。真实默认关闭，60/8/0+60与30+150均pending，不生成真实confirmed票据。测试必须标注synthetic_fixture且外部访问被禁止。正式抓取不得使用论文研究、交接指令、新实验记录、补充资料。sources/callpoints仅阅读，禁止导入服务入口。

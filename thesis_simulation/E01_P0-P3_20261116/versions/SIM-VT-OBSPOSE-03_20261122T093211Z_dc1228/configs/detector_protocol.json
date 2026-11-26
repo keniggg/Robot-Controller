@@ -1,0 +1,67 @@
+{
+  "name": "SIM-VT-OBSPOSE-03_frozen_full_frame_once",
+  "sequence": [
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "B",
+    "B",
+    "B",
+    "B",
+    "B"
+  ],
+  "exposure_limits_per_pose": 5,
+  "native_worker_in_process": true,
+  "archived_warmup": {
+    "parent": "SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877",
+    "id": 411,
+    "tracker_reference_initialized_from_warmup": false,
+    "model_forward_count": "observed"
+  },
+  "detector": {
+    "torch_version": "2.4.1+cpu",
+    "opencv_version": "4.13.0",
+    "ultralytics_version": "8.4.80",
+    "parameters": {
+      "conf": 0.5,
+      "iou": 0.45,
+      "imgsz": 640,
+      "device": "cpu",
+      "target_class": "carton",
+      "expected_task": "segment",
+      "require_instance_mask": true
+    },
+    "model_task": "segment"
+  },
+  "source": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/carton_segment_model/best.pt",
+  "weight_sha256": "8aa5ff5112ac9912471323feaba61d3ecc955b91959233d57ba6c41857853ef6",
+  "mask_pipeline": "original full image; native NMS; instance mask; prediction_depth",
+  "temporal_processing": "same original frozen InferenceConsumer and M3/Q1/Q2, V1 and V2; algorithm inputs only RGB-D, public calibration/state and accepted mask",
+  "supervision": "post-seal independent segmentation and full projected box+skin hull; matched candidate maximum among decoded boxes with visible target bbox IoU>=0.50; visible-mask IoU/precision/recall; pixel-level valid depth = support & finite & 0.03<=depth<=2.0 m",
+  "measurement_scope": "monotonic native worker same process; lockstep pause during observation; includes diagnostic trace persistence",
+  "outcome_without_exposures": "zero exposure denominators; missing metrics not applicable",
+  "calibration_recovery": {
+    "prior": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/audit/camera_reuse.json",
+    "sha256": "c4615fa5f6d5a2bba6efe43313920e5dd0fe2227b3afea11a0ce501ca3c09cf7",
+    "measured_mount": {
+      "calibration": {
+        "path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/.runtime/candidate_models/expanded_metric_20260929/d405_expanded_metric_candidate_eye_on_hand.yaml",
+        "sha256": "637701accca5eb5042075c213c5e00e9b189d3cd7788d916c8c06bf89f7b1a0c"
+      },
+      "paired_urdf": {
+        "path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/.runtime/candidate_models/expanded_metric_20260929/alicia_expanded_metric_candidate.urdf",
+        "sha256": "7812d6b69e854ed9f37b4e3cbd813ecd53dab3504065b2d04d287abc6fd852e0"
+      },
+      "mounting_source": "actual recorded startup configuration and its paired measured calibration; user requested applying to simulation",
+      "limitations": [
+        "camera housing follows registered optical-to-mechanical transform; not fresh installation metrology",
+        "original lumped Link6 mass/inertia retained; separate camera inertia unavailable",
+        "ideal optical plate and pinhole; lens/stereo noise not calibrated",
+        "MuJoCo collision mesh hull changes with the explicitly requested camera installation correction",
+        "production planner still has its original CAD; this derivative is not full planning/collision validation"
+      ]
+    }
+  }
+}

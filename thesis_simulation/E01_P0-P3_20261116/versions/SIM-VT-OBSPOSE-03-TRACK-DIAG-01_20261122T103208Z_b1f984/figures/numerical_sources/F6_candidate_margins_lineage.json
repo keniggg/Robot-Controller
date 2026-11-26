@@ -1,0 +1,44 @@
+{
+  "figure": "F6_candidate_margins",
+  "title": "Candidate margins on four paths to the same observation poses",
+  "script": {
+    "path": "source_snapshot/candidate_figure.py",
+    "sha256": "e59e04e34c8cd76b1647a975f30156322d9de133b45579f920b0e0578fc54c15"
+  },
+  "numeric": {
+    "path": "figures/numerical_sources/F6_candidate_margins.csv",
+    "sha256": "aec3df1055b598245d77d8c2395beeb105d04ee0c8107b0d19299972705a95d3"
+  },
+  "sources": [
+    {
+      "path": "candidate_trajectories/nominal/all_nominal.json",
+      "sha256": "b1e860e7ee0889e6ccf332aebbc62c4900e65705435f0062283bcee828ec8c41"
+    },
+    {
+      "path": "candidate_trajectories/envelope/yaw_refinement.json",
+      "sha256": "1db6c5ca6631a77ca2180cffa52724f84bf716a2cd1f4675e9a438aa3391bd85"
+    },
+    {
+      "path": "candidate_trajectories/convex_all_route.json",
+      "sha256": "f5539e575baae7a39f1943a82568569f7aa8ff08e6f75616e4ab4444c4c9fc6a"
+    },
+    {
+      "path": "candidate_trajectories/error_bounds.json",
+      "sha256": "d8df95d975da6a217c7f9c3915439d171a81c85f43f1dd12e439293727a6078a"
+    },
+    {
+      "path": "candidate_trajectories/candidate_comparison.csv",
+      "sha256": "6937fb178b25284759dd35c45ab9d9e1b8333d9be33618577141b8c00015bba4"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "figures/thesis_png/F6_candidate_margins.png",
+      "sha256": "a43f6c1ff5c6c36a302e1defcbf5a7ffc5d5ad878f5e21d3a2c640e8ed17429c"
+    },
+    {
+      "path": "figures/thesis_pdf/F6_candidate_margins.pdf",
+      "sha256": "2d32b83fea6d750e5f41c559020fae9dfc8ef5baaf70e8d7578dd6da27f9ac8a"
+    }
+  ]
+}

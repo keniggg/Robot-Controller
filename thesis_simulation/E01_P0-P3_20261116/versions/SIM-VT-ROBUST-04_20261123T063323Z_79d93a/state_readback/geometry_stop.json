@@ -1,0 +1,25 @@
+{
+  "status": "BLOCKED_UPSTREAM_P2",
+  "script_status": "PREPARED_SYNTAX_CHECKED_NOT_EXECUTED",
+  "prepared_script_sha256": "65ef45bd9c07f3ad6d2952ee40c0065920949cfeff58e6d6eca600dc97fb809f",
+  "upstream_evidence": {
+    "restored_state/restore_attempt.json": "676492b0908f23739eecf97dbbb600c5a864a4c74bfa3e9075c0fb8eadebb0c0",
+    "isolation/child.log": "d96302f139c1ce3bb9ae8b341906ea73205108fab6e20e9aef31ed12f0956397",
+    "isolation/process_exit.json": "167c10ad9f879f717bbcec2ddd25d6d846fd21c9803e47c2ad103800e734482c"
+  },
+  "planned_rows": [
+    "SOURCE_S",
+    "A_N",
+    "A_S",
+    "W_N",
+    "W_S",
+    "B_N",
+    "B_S"
+  ],
+  "completed_rows": 0,
+  "fk_queries": 0,
+  "projection_queries": 0,
+  "new_pixels": 0,
+  "new_fcl_calls_by_geometry_module": 0,
+  "reason": "Single restore attempt consumed; binding rejected readonly NumPy input before native state import. No downstream state query authorized."
+}

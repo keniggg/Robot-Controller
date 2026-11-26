@@ -1,0 +1,26 @@
+{
+  "strict_modes": [
+    {
+      "id": "strict_max",
+      "cap_factor": 0.99999
+    },
+    {
+      "id": "strict_margin",
+      "cap_factor": 0.9
+    }
+  ],
+  "strict_optimizer_after_upper_bound": "SLSQP, maximize original analytic area fraction with six bounded original-model joints, 13 deterministic starts on each cap, max 120 iterations; evaluate environment/target contacts, all frozen similarity terms and original near range. Check 101 observed stable target states. Exact optimum under ideal poses is not claimed.",
+  "operational_B_design_fov": [
+    0.9,
+    0.925
+  ],
+  "operational_families": [
+    "perpendicular sensor-plane translation",
+    "spherical constant range translation",
+    "camera pitch at stationary center",
+    "six-joint bounded compromise using same geometry and minimized mean squared normalized deviations"
+  ],
+  "operational_score": "mean squared normalized deviations in Euclidean distance, axial distance, camera rotation, viewing direction, equivalent linear scale and horizontal center; report per-variable figures. Rank among .925 targets with actual FK FOV>=.90 across all stable states and no unexpected static contacts. Native final two paths, plus near-boundary strict reference if distinct.",
+  "stable_selection": "Strict max with all same-step original matching terms feasible throughout the stable window is distinguished from final-step best. A separate 90% margin caps candidate serves as an alternative. All operational candidates are separately scored, never promoted to strict.",
+  "normalization": "strict original units; ensure actual analytic projection even for achieved fov exactly .90 differs by float precision; require >=.90 exactly for reported FOV pass"
+}

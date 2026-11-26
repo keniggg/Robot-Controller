@@ -1,0 +1,56 @@
+[
+  {
+    "filename": "SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29_CHAT_REVIEW.zip",
+    "bytes": 314918,
+    "sha256": "13571e36e634d2724e4e78f91bb8f2178585c2dd117a7c1d2e760f2abf64fc9a",
+    "files_with_manifest": 69,
+    "independent_extraction": true,
+    "crc": "PASS",
+    "verification": [
+      {
+        "status": "PASS",
+        "verified_regular_files": 68,
+        "manifest_sha256": "332b33f7a9acfe8d295c52913178d91dbbc38c3c6a05540e224daaf8958dbd16"
+      },
+      {
+        "status": "PASS",
+        "format": "review",
+        "source_rows": 54,
+        "new_required_controls": 20,
+        "certificate_items": 14,
+        "figures_verified": 3,
+        "portable_precheck_executed": false,
+        "approval": "NOT_FOUND",
+        "effective_budget": 0
+      }
+    ],
+    "file_list": "CHAT_REVIEW_文件清单.csv"
+  },
+  {
+    "filename": "SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29_WINDOWS_HANDOFF.zip",
+    "bytes": 12512893,
+    "sha256": "b7a51ab9131def5781ba77a116b18493eb16f12ebdaeb59b7910461a1d39ea74",
+    "files_with_manifest": 699,
+    "independent_extraction": true,
+    "crc": "PASS",
+    "verification": [
+      {
+        "status": "PASS",
+        "verified_regular_files": 698,
+        "manifest_sha256": "bedf46053a8a6679ca95d706aabb0de86d733ca05d0dd5d5edef1d9e5a8fd157"
+      },
+      {
+        "status": "PASS",
+        "format": "complete",
+        "source_rows": 54,
+        "new_required_controls": 20,
+        "certificate_items": 14,
+        "figures_verified": 3,
+        "portable_precheck_executed": true,
+        "approval": "NOT_FOUND",
+        "effective_budget": 0
+      }
+    ],
+    "file_list": "WINDOWS_HANDOFF_文件清单.csv"
+  }
+]

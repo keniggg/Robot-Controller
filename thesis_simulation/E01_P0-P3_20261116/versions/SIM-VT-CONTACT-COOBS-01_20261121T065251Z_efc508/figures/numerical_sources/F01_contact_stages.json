@@ -1,0 +1,220 @@
+{
+  "selected": [
+    {
+      "name": "observation",
+      "label": "Observation seed",
+      "frame_id": 0,
+      "frame_uid": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508_formal:RUN:0",
+      "trial_id": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508_formal",
+      "source_step": 228,
+      "simulation_time_s": 0.45600000000000035,
+      "phase": "initial_observe",
+      "state": {
+        "path": "raw/contact_attempt_001/vision/capture_states/000000.npy",
+        "sha256": "c258b9237545e11b5b09fa4056e52162c3d5ce53d4dd75c4ded0443333d6dcc0"
+      },
+      "rgb": {
+        "path": "raw/contact_attempt_001/vision/raw_rgb/000000.png",
+        "sha256": "84b9a567aecd50c72b26dcf6c0a6cfb4d08225f0e380024cb938d5be6d1f5e3b"
+      }
+    },
+    {
+      "name": "arrival",
+      "label": "Arrival-near exposure",
+      "frame_id": 989,
+      "frame_uid": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508_formal:RUN:989",
+      "trial_id": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508_formal",
+      "source_step": 33195,
+      "simulation_time_s": 66.39000000002667,
+      "phase": "terminal_hold",
+      "state": {
+        "path": "raw/contact_attempt_001/vision/capture_states/000989.npy",
+        "sha256": "0bcfda4987f220217afc1a42362b5cbc6a43141a475a5b4aa064dc239e2ce741"
+      },
+      "rgb": {
+        "path": "raw/contact_attempt_001/vision/raw_rgb/000989.png",
+        "sha256": "8cb534cd615581b9ad311b9c47be78e60467f48deba8343041f2896835cdaaea"
+      }
+    },
+    {
+      "name": "contact",
+      "label": "First contact-period exposure",
+      "frame_id": 1000,
+      "frame_uid": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508_formal:RUN:1000",
+      "trial_id": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508_formal",
+      "source_step": 33562,
+      "simulation_time_s": 67.12400000002496,
+      "phase": "post_stop_observe",
+      "state": {
+        "path": "raw/contact_attempt_001/vision/capture_states/001000.npy",
+        "sha256": "fa771eab8b2ecc2eb54e8987287586d4cd5bdf4af9b39ae87836a2ef2ee41dd7"
+      },
+      "rgb": {
+        "path": "raw/contact_attempt_001/vision/raw_rgb/001000.png",
+        "sha256": "a620954c87a999dc05775265ea61324c56d6ef33999c51614a4e9380ea043c17"
+      }
+    },
+    {
+      "name": "hold",
+      "label": "Post-stop observation",
+      "frame_id": 1012,
+      "frame_uid": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508_formal:RUN:1012",
+      "trial_id": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508_formal",
+      "source_step": 33962,
+      "simulation_time_s": 67.9240000000231,
+      "phase": "post_stop_observe",
+      "state": {
+        "path": "raw/contact_attempt_001/vision/capture_states/001012.npy",
+        "sha256": "f8664ffc92f73ba51984fcae4ddd71b15d86cf46eda2496cc937b6f56720bdab"
+      },
+      "rgb": {
+        "path": "raw/contact_attempt_001/vision/raw_rgb/001012.png",
+        "sha256": "01c0df27647d99809fb8d0f4d348921c75ca01037355f77f7eb7718461348a6a"
+      }
+    }
+  ],
+  "external": [
+    {
+      "name": "observation",
+      "label": "Observation seed",
+      "frame_id": 0,
+      "frame_uid": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508_formal:RUN:0",
+      "trial_id": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508_formal",
+      "source_step": 228,
+      "simulation_time_s": 0.45600000000000035,
+      "phase": "initial_observe",
+      "state": {
+        "path": "raw/contact_attempt_001/vision/capture_states/000000.npy",
+        "sha256": "c258b9237545e11b5b09fa4056e52162c3d5ce53d4dd75c4ded0443333d6dcc0"
+      },
+      "rgb": {
+        "path": "raw/contact_attempt_001/vision/raw_rgb/000000.png",
+        "sha256": "84b9a567aecd50c72b26dcf6c0a6cfb4d08225f0e380024cb938d5be6d1f5e3b"
+      },
+      "image": "observation_external_raw.png",
+      "sha256": "9435d64e7483852e8b06aa8bdb3ad5dd588586f42f2f387e8dea101058417c02",
+      "backend": "llvmpipe (LLVM 12.0.0, 256 bits)",
+      "camera": "external free camera, simulation-derived; never observer input",
+      "camera_values": {
+        "lookat_m": [
+          -0.08962901444035334,
+          -0.3023171894282459,
+          0.05082148388222814
+        ],
+        "distance_m": 0.4162019635799064,
+        "azimuth_deg": 118.0,
+        "elevation_deg": -25.0
+      },
+      "new_mj_steps": 0,
+      "physical_model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+      "appearance_config_sha256": "149dc951c059921aec66a1fc1410a800fc3aefb7bdae0f325200902b2f9ebe25"
+    },
+    {
+      "name": "arrival",
+      "label": "Arrival-near exposure",
+      "frame_id": 989,
+      "frame_uid": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508_formal:RUN:989",
+      "trial_id": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508_formal",
+      "source_step": 33195,
+      "simulation_time_s": 66.39000000002667,
+      "phase": "terminal_hold",
+      "state": {
+        "path": "raw/contact_attempt_001/vision/capture_states/000989.npy",
+        "sha256": "0bcfda4987f220217afc1a42362b5cbc6a43141a475a5b4aa064dc239e2ce741"
+      },
+      "rgb": {
+        "path": "raw/contact_attempt_001/vision/raw_rgb/000989.png",
+        "sha256": "8cb534cd615581b9ad311b9c47be78e60467f48deba8343041f2896835cdaaea"
+      },
+      "image": "arrival_external_raw.png",
+      "sha256": "09cd924c3658d2e9492603475de767fe8757a4fb94ccd39e1559a80d4971e7f7",
+      "backend": "llvmpipe (LLVM 12.0.0, 256 bits)",
+      "camera": "external free camera, simulation-derived; never observer input",
+      "camera_values": {
+        "lookat_m": [
+          -0.10633607320818175,
+          -0.3576944982270186,
+          0.020200003733941603
+        ],
+        "distance_m": 0.29493843697835953,
+        "azimuth_deg": 118.0,
+        "elevation_deg": -25.0
+      },
+      "new_mj_steps": 0,
+      "physical_model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+      "appearance_config_sha256": "149dc951c059921aec66a1fc1410a800fc3aefb7bdae0f325200902b2f9ebe25"
+    },
+    {
+      "name": "contact",
+      "label": "First contact-period exposure",
+      "frame_id": 1000,
+      "frame_uid": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508_formal:RUN:1000",
+      "trial_id": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508_formal",
+      "source_step": 33562,
+      "simulation_time_s": 67.12400000002496,
+      "phase": "post_stop_observe",
+      "state": {
+        "path": "raw/contact_attempt_001/vision/capture_states/001000.npy",
+        "sha256": "fa771eab8b2ecc2eb54e8987287586d4cd5bdf4af9b39ae87836a2ef2ee41dd7"
+      },
+      "rgb": {
+        "path": "raw/contact_attempt_001/vision/raw_rgb/001000.png",
+        "sha256": "a620954c87a999dc05775265ea61324c56d6ef33999c51614a4e9380ea043c17"
+      },
+      "image": "contact_external_raw.png",
+      "sha256": "5490e9539360e8d4a49506697fa605b8aa2386f31c1aab8ad61df8cc0d189726",
+      "backend": "llvmpipe (LLVM 12.0.0, 256 bits)",
+      "camera": "external free camera, simulation-derived; never observer input",
+      "camera_values": {
+        "lookat_m": [
+          -0.10628356587685936,
+          -0.3576474619221063,
+          0.020201725287387055
+        ],
+        "distance_m": 0.294840401545681,
+        "azimuth_deg": 118.0,
+        "elevation_deg": -25.0
+      },
+      "new_mj_steps": 0,
+      "physical_model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+      "appearance_config_sha256": "149dc951c059921aec66a1fc1410a800fc3aefb7bdae0f325200902b2f9ebe25"
+    },
+    {
+      "name": "hold",
+      "label": "Post-stop observation",
+      "frame_id": 1012,
+      "frame_uid": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508_formal:RUN:1012",
+      "trial_id": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508_formal",
+      "source_step": 33962,
+      "simulation_time_s": 67.9240000000231,
+      "phase": "post_stop_observe",
+      "state": {
+        "path": "raw/contact_attempt_001/vision/capture_states/001012.npy",
+        "sha256": "f8664ffc92f73ba51984fcae4ddd71b15d86cf46eda2496cc937b6f56720bdab"
+      },
+      "rgb": {
+        "path": "raw/contact_attempt_001/vision/raw_rgb/001012.png",
+        "sha256": "01c0df27647d99809fb8d0f4d348921c75ca01037355f77f7eb7718461348a6a"
+      },
+      "image": "hold_external_raw.png",
+      "sha256": "3eb70f436e164c5e9634439c5d058ddf349ddf5885d9799905e3de29da1f0d04",
+      "backend": "llvmpipe (LLVM 12.0.0, 256 bits)",
+      "camera": "external free camera, simulation-derived; never observer input",
+      "camera_values": {
+        "lookat_m": [
+          -0.10617426192683724,
+          -0.3575478451371597,
+          0.020200005738122754
+        ],
+        "distance_m": 0.2946828317433577,
+        "azimuth_deg": 118.0,
+        "elevation_deg": -25.0
+      },
+      "new_mj_steps": 0,
+      "physical_model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+      "appearance_config_sha256": "149dc951c059921aec66a1fc1410a800fc3aefb7bdae0f325200902b2f9ebe25"
+    }
+  ],
+  "camera_input_scope": "external render display only",
+  "physical_first_contact_step": 33530
+}

@@ -1,0 +1,339 @@
+{
+  "generator": "scripts/plot_quality.py",
+  "generator_sha256": "cb05ad07316bc67d264a7943d4770d92861ac607ac1218a865ed076527680748",
+  "scope": "post-seal independent evaluation of archived data only",
+  "figures": [
+    {
+      "figure": "F01_reveal_mask_comparison",
+      "scope": "Observed archive crops with independently overlaid labels, no reconstruction or new rendering.",
+      "numeric_rows": 26,
+      "artifacts": {
+        "png": {
+          "path": "figures/thesis_png/F01_reveal_mask_comparison.png",
+          "sha256": "6328eb78c5dc015f9b89005639ebd004bb937747b76041cb0f4e961187105178"
+        },
+        "pdf": {
+          "path": "figures/thesis_pdf/F01_reveal_mask_comparison.pdf",
+          "sha256": "783e2ebfc637b6a503826df9c663b987e0a4ba63d4f3f62435f71387980abec4"
+        },
+        "numbers": {
+          "path": "figures/numerical_sources/F01_reveal_mask_comparison.csv",
+          "sha256": "72e1aa9131d1c38aaf8c61e31eb45fa7047020e028ca564839cf4846e49b887f"
+        }
+      },
+      "source_paths_and_sha256": [
+        {
+          "path": "audit/online_decision_seal.json",
+          "sha256": "192def6ef489f5b66164c8bfdd6020463e90a644f86594a7d89b223c043522fd"
+        },
+        {
+          "path": "evaluation/frame_metrics.csv",
+          "sha256": "acedce839e4aec446b8e39ccc348c51deb5b5f75bc6d3b9db5f258df45971f7a"
+        },
+        {
+          "path": "evaluation/contact_timeline.csv",
+          "sha256": "194650f2332f8f368d25331f672e21bef2198e6b8d5dae34bf208854dda58e0f"
+        },
+        {
+          "path": "evaluation/policy_summary.csv",
+          "sha256": "cc04d4dabc48e67407211c68e5b3983d134eec65f296f1f03f75675e88b32f44"
+        },
+        {
+          "path": "results/quality_decisions.jsonl",
+          "sha256": "c4b6d89e0b070329992871aa9331886b5b41a60e4d9dbdfc9f07d863be291c57"
+        },
+        {
+          "path": "configs/quality_protocol.json",
+          "sha256": "6db34c40b6d1e652c37dd4a863ee57f04b028a17e43cc3933f14fcb5cd78b4a5"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-TRACK-01_20261119T072254Z_4f4936/evaluation/summary.json",
+          "sha256": "e09dc9dcd4e6254fa59f6e325dac160b887f24a3b5c30403e2b4420e590d721f"
+        },
+        {
+          "path": "evaluation/evaluation_input_lineage.json",
+          "sha256": "3cd502a43c27f0d6524d47c2b80506d28eb188507a57f51f19b3e0f829b0e2d0"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/observation_index/view_clip_01.jsonl",
+          "sha256": "a77e6559da0710252549745811f2548be140e82e1bfcd5b8797d6d8459953ed4"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/observation_index/view_contact_01.jsonl",
+          "sha256": "287ebc39c03bd0d2b448421a8bfba8d3e510a7a472ccf645bf978887059f98ba"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000056/rgb.png",
+          "sha256": "7d481eb38b9759e6b5b75c1a951241a9e83422b196187cf24e1e6746494d2633"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000056/depth.npy",
+          "sha256": "58eab22f9e53f3040dbc70334c5dd44a38ab3bbdf1456e89225c55b04413b5ba"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-B-VT-01_20261119T024013Z_06829a/datasets/supervision/assets/E02B/datasets/SIM_E02_B/gt_visible_mask/view_clip_01/000056.npy",
+          "sha256": "3a186e054baa44f4910e4486bfc7d0c8c6af8fc3db3aabc252cc6dfd31915fa1"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-TRACK-01_20261119T072254Z_4f4936/predictions/masks/view_clip_01/V1/000056.npy",
+          "sha256": "6af32fccd84ab73b6773f700a5e378020ad9c99d7c0b46e7f24320ac9a8d7641"
+        },
+        {
+          "path": "results/outside_support_masks/view_clip_01/V1/000056.npy",
+          "sha256": "f2d652aa803eceb4d6eea262b34d3b813bdd250e26e7efa53a3ffc3e123764fd"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000059/rgb.png",
+          "sha256": "e86b55e69f9c64e2c9834e6bae155233c06d222050331a0686f8a547528d3833"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000059/depth.npy",
+          "sha256": "093da52a567224942bc0bba5c7e49f3f73e891aba850bc9a6450bca4b78ab5fd"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-B-VT-01_20261119T024013Z_06829a/datasets/supervision/assets/E02B/datasets/SIM_E02_B/gt_visible_mask/view_clip_01/000059.npy",
+          "sha256": "98e40e3ba33875fc4a7f6bed363381c92dd5c586b646f19230c4085b270275b7"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-TRACK-01_20261119T072254Z_4f4936/predictions/masks/view_clip_01/V1/000059.npy",
+          "sha256": "18a06cc9b8785e1b03dbe7b94b449128daa4922890d66825683d07ec7c4ab376"
+        },
+        {
+          "path": "results/outside_support_masks/view_clip_01/V1/000059.npy",
+          "sha256": "ba5a7776e55281d7d764c598983edaf2dec485a6fb10fe0fa195e31d70ec7e64"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000064/rgb.png",
+          "sha256": "2a47a8a519d6064b3c207f4ef48b88688fd889a894d49a946f86c537eed57e86"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000064/depth.npy",
+          "sha256": "eaa722fa61035ba5fb72e35ae292433e78e125ef6ea43782eee85fac7840c4d5"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-B-VT-01_20261119T024013Z_06829a/datasets/supervision/assets/E02B/datasets/SIM_E02_B/gt_visible_mask/view_clip_01/000064.npy",
+          "sha256": "c8f58a97771fccc715cf75a11b31098dfd5355eb1253f69cf7d10f8ed261a459"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-TRACK-01_20261119T072254Z_4f4936/predictions/masks/view_clip_01/V1/000064.npy",
+          "sha256": "18347403c7e80c120c61ca5d1ea2c993ef234b2784acbd20e7eb326789aec37d"
+        },
+        {
+          "path": "results/outside_support_masks/view_clip_01/V1/000064.npy",
+          "sha256": "375e8ade7f0c8ac160b3ff3e7343938ea166e62b87774b2387996946fd3bb0b1"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000065/rgb.png",
+          "sha256": "e0c2c809b21a134b5339c987b4520b49abbb67c77b65d9208b0cb200beea7cd6"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_clip_01/000065/depth.npy",
+          "sha256": "ba4cd94180588cca63e46c1ea3b0d3eca96036668798572a06641dd08ed9bfa8"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-B-VT-01_20261119T024013Z_06829a/datasets/supervision/assets/E02B/datasets/SIM_E02_B/gt_visible_mask/view_clip_01/000065.npy",
+          "sha256": "f1173c05502af474732d0dab1eca49413d97f7e0f6282ecda4869bddaaf625c7"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-TRACK-01_20261119T072254Z_4f4936/predictions/masks/view_clip_01/V1/000065.npy",
+          "sha256": "824f9b5504f3bd1aef167c32a67d41d02fb78d3f61653bac5c772aae27027fa6"
+        },
+        {
+          "path": "results/outside_support_masks/view_clip_01/V1/000065.npy",
+          "sha256": "7340839b6be7b3bf2d6d289d015b3491234e1afc2f86c1355554e6f614907f1f"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_contact_01/000158/rgb.png",
+          "sha256": "b54ab85e374e7d258b70fdf9488dadcfe271691579cac229d32050a06879f633"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/input_assets/view_contact_01/000158/depth.npy",
+          "sha256": "91ea504b38bc8915e73b94d78a736cf58c0cad98cfd615704afe9b5380e784ef"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-B-VT-01_20261119T024013Z_06829a/datasets/supervision/assets/E02B/datasets/SIM_E02_B/gt_visible_mask/view_contact_01/000158.npy",
+          "sha256": "ac305436f4f5039a1e0beb6ba9bf4bfc6f43e06ebae20f7e786b9a83f05c3b95"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-TRACK-01_20261119T072254Z_4f4936/predictions/masks/view_contact_01/V1/000158.npy",
+          "sha256": "14560e73675235a78b72ea293798a43ddcd340b49cd52b2b5b78dd604fda12d1"
+        },
+        {
+          "path": "results/outside_support_masks/view_contact_01/V1/000158.npy",
+          "sha256": "5953656ebe44faea50a8b1f67347c0fa234f9fc6c1e3935cf78c6468c865592e"
+        }
+      ]
+    },
+    {
+      "figure": "F02_local_consistency_vs_coverage",
+      "scope": "Complete main interval after its last YOLO plus the original stress failure and recovery.",
+      "numeric_rows": 196,
+      "artifacts": {
+        "png": {
+          "path": "figures/thesis_png/F02_local_consistency_vs_coverage.png",
+          "sha256": "5b4a02121d5a7405fa3aeb5415b7208f0e8c6c4486d3ad7a0cb488a3b5f9f56c"
+        },
+        "pdf": {
+          "path": "figures/thesis_pdf/F02_local_consistency_vs_coverage.pdf",
+          "sha256": "f74ebd736be0a66d2095418bd2b6c8130eb759169dca9b3ca99b3fdfa79ef3a5"
+        },
+        "numbers": {
+          "path": "figures/numerical_sources/F02_local_consistency_vs_coverage.csv",
+          "sha256": "096f4184ca614f8273d8293078317f1cfb872ad97bc3897ed54efd66b947b8f2"
+        }
+      },
+      "source_paths_and_sha256": [
+        {
+          "path": "audit/online_decision_seal.json",
+          "sha256": "192def6ef489f5b66164c8bfdd6020463e90a644f86594a7d89b223c043522fd"
+        },
+        {
+          "path": "evaluation/frame_metrics.csv",
+          "sha256": "acedce839e4aec446b8e39ccc348c51deb5b5f75bc6d3b9db5f258df45971f7a"
+        },
+        {
+          "path": "evaluation/contact_timeline.csv",
+          "sha256": "194650f2332f8f368d25331f672e21bef2198e6b8d5dae34bf208854dda58e0f"
+        },
+        {
+          "path": "evaluation/policy_summary.csv",
+          "sha256": "cc04d4dabc48e67407211c68e5b3983d134eec65f296f1f03f75675e88b32f44"
+        },
+        {
+          "path": "results/quality_decisions.jsonl",
+          "sha256": "c4b6d89e0b070329992871aa9331886b5b41a60e4d9dbdfc9f07d863be291c57"
+        },
+        {
+          "path": "configs/quality_protocol.json",
+          "sha256": "6db34c40b6d1e652c37dd4a863ee57f04b028a17e43cc3933f14fcb5cd78b4a5"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-TRACK-01_20261119T072254Z_4f4936/evaluation/summary.json",
+          "sha256": "e09dc9dcd4e6254fa59f6e325dac160b887f24a3b5c30403e2b4420e590d721f"
+        },
+        {
+          "path": "evaluation/evaluation_input_lineage.json",
+          "sha256": "3cd502a43c27f0d6524d47c2b80506d28eb188507a57f51f19b3e0f829b0e2d0"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-TRACK-01_20261119T072254Z_4f4936/evaluation/frame_metrics.csv",
+          "sha256": "9432d03608667a8ef675e4b1a88e3c320f49be2fe780abe5ec7f43eb6309a405"
+        }
+      ]
+    },
+    {
+      "figure": "F03_policy_risk_and_coverage",
+      "scope": "Tracker-update exposure denominators. No threshold sweep or independent-generalization claim.",
+      "numeric_rows": 24,
+      "artifacts": {
+        "png": {
+          "path": "figures/thesis_png/F03_policy_risk_and_coverage.png",
+          "sha256": "da374c384846e16319fecd8e2f7949ce2b76fd952d2cd85ce87dda9212073fd1"
+        },
+        "pdf": {
+          "path": "figures/thesis_pdf/F03_policy_risk_and_coverage.pdf",
+          "sha256": "c42393c670a5d44fd5f51e164ed72f009f98c6a8dc78c4c8a55a127fe5b0a887"
+        },
+        "numbers": {
+          "path": "figures/numerical_sources/F03_policy_risk_and_coverage.csv",
+          "sha256": "e4569831cd92f6e36e1a3a4233b7651487b5b46e263e90fa19ef88bc7831290c"
+        }
+      },
+      "source_paths_and_sha256": [
+        {
+          "path": "audit/online_decision_seal.json",
+          "sha256": "192def6ef489f5b66164c8bfdd6020463e90a644f86594a7d89b223c043522fd"
+        },
+        {
+          "path": "evaluation/frame_metrics.csv",
+          "sha256": "acedce839e4aec446b8e39ccc348c51deb5b5f75bc6d3b9db5f258df45971f7a"
+        },
+        {
+          "path": "evaluation/contact_timeline.csv",
+          "sha256": "194650f2332f8f368d25331f672e21bef2198e6b8d5dae34bf208854dda58e0f"
+        },
+        {
+          "path": "evaluation/policy_summary.csv",
+          "sha256": "cc04d4dabc48e67407211c68e5b3983d134eec65f296f1f03f75675e88b32f44"
+        },
+        {
+          "path": "results/quality_decisions.jsonl",
+          "sha256": "c4b6d89e0b070329992871aa9331886b5b41a60e4d9dbdfc9f07d863be291c57"
+        },
+        {
+          "path": "configs/quality_protocol.json",
+          "sha256": "6db34c40b6d1e652c37dd4a863ee57f04b028a17e43cc3933f14fcb5cd78b4a5"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-TRACK-01_20261119T072254Z_4f4936/evaluation/summary.json",
+          "sha256": "e09dc9dcd4e6254fa59f6e325dac160b887f24a3b5c30403e2b4420e590d721f"
+        },
+        {
+          "path": "evaluation/evaluation_input_lineage.json",
+          "sha256": "3cd502a43c27f0d6524d47c2b80506d28eb188507a57f51f19b3e0f829b0e2d0"
+        }
+      ]
+    },
+    {
+      "figure": "F04_contact_visual_tactile_timing",
+      "scope": "All policies and both methods retained in numeric sources. Plot shows the three tested retention policies, excluding the trivial all-reject strip.",
+      "numeric_rows": 4584,
+      "artifacts": {
+        "png": {
+          "path": "figures/thesis_png/F04_contact_visual_tactile_timing.png",
+          "sha256": "d69fbd3c18b33b0a4ccdf1fe691002d4bb3ba8d72b73a66a18d13d27cd2a30c2"
+        },
+        "pdf": {
+          "path": "figures/thesis_pdf/F04_contact_visual_tactile_timing.pdf",
+          "sha256": "a4b313cfccda17c35621cbbd53a5471d28c29baa0f581ab83ff6690d53beee6e"
+        },
+        "numbers": {
+          "path": "figures/numerical_sources/F04_contact_visual_tactile_timing.csv",
+          "sha256": "9892eb92f77fdaf2a00abdacd1f2d24c7d240aa9797729b4b961721a3dd0279f"
+        }
+      },
+      "source_paths_and_sha256": [
+        {
+          "path": "audit/online_decision_seal.json",
+          "sha256": "192def6ef489f5b66164c8bfdd6020463e90a644f86594a7d89b223c043522fd"
+        },
+        {
+          "path": "evaluation/frame_metrics.csv",
+          "sha256": "acedce839e4aec446b8e39ccc348c51deb5b5f75bc6d3b9db5f258df45971f7a"
+        },
+        {
+          "path": "evaluation/contact_timeline.csv",
+          "sha256": "194650f2332f8f368d25331f672e21bef2198e6b8d5dae34bf208854dda58e0f"
+        },
+        {
+          "path": "evaluation/policy_summary.csv",
+          "sha256": "cc04d4dabc48e67407211c68e5b3983d134eec65f296f1f03f75675e88b32f44"
+        },
+        {
+          "path": "results/quality_decisions.jsonl",
+          "sha256": "c4b6d89e0b070329992871aa9331886b5b41a60e4d9dbdfc9f07d863be291c57"
+        },
+        {
+          "path": "configs/quality_protocol.json",
+          "sha256": "6db34c40b6d1e652c37dd4a863ee57f04b028a17e43cc3933f14fcb5cd78b4a5"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-TRACK-01_20261119T072254Z_4f4936/evaluation/summary.json",
+          "sha256": "e09dc9dcd4e6254fa59f6e325dac160b887f24a3b5c30403e2b4420e590d721f"
+        },
+        {
+          "path": "evaluation/evaluation_input_lineage.json",
+          "sha256": "3cd502a43c27f0d6524d47c2b80506d28eb188507a57f51f19b3e0f829b0e2d0"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-B-VT-01_20261119T024013Z_06829a/datasets/supervision/per_source/E02B__view_contact_01/physics_labels.jsonl",
+          "sha256": "29c5bcb0eff2873a6e196f38bd0751d8ec697ce7ddb3d229fe1d13ab6ecce6f9"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-TRACK-01_20261119T072254Z_4f4936/evaluation/decision_timeline.csv",
+          "sha256": "32cddc8f45d2237352314dae750c2c13c8ba162e89e1c2cc9ccae78da3c37dac"
+        }
+      ]
+    }
+  ]
+}

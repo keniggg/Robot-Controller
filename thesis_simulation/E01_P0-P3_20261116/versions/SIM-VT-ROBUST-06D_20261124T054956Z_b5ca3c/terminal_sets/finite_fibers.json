@@ -1,0 +1,13 @@
+{
+  "selection": "provisional B_policy_scaled pending exact positive matrix, domain and eight-axis limit checks",
+  "rows": 247,
+  "boundaries": 448,
+  "P_directions": 24,
+  "finite_sources": {
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06C_20261124T051440Z_5bc589/interval_transition/finite_states.npz": "d4e67cb7f4e552bd2df59ad0e116456c3da20745d1781fce4e62bc207ca440b4",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06D_20261124T054956Z_b5ca3c/nonlinear_invariance/extended_graph.npz": "b15da53b94edff94a2c5c043b0b380cf1ffba9244b1e3312ecd7b20bb01a6679",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06D_20261124T054956Z_b5ca3c/nonlinear_invariance/quiet_parameters.npz": "3b75257f76c94c0f21a9ea090e20226a2f5b74d472f53c4791a40ab25357fc63",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06D_20261124T054956Z_b5ca3c/terminal_sets/selected_membership.npz": "9ebd6dcbb8d4c5afa5cc8d9bd5351182e5522f52688e55babcdbee8ad1b82c11"
+  },
+  "mathematical_steps_through_last_index": 447
+}

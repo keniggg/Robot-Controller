@@ -1,0 +1,25 @@
+{
+  "experiment": "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92",
+  "simulation_derived": true,
+  "figure_count": 5,
+  "manifests": [
+    {
+      "path": "figures/static_figure_manifest.json",
+      "sha256": "8c70a82188f6409ea4bf5a852e7066b1b2292194be72308beec06e9abb7fc119"
+    },
+    {
+      "path": "figures/dynamic_figure_manifest.json",
+      "sha256": "36a11484d68ed6c50eceef7a5e07ab8fc1a821f4f01a4ebbb35f0f570941bb25"
+    }
+  ],
+  "rebuilds": [
+    {
+      "path": "audit/static_figure_rebuild.json",
+      "sha256": "71d253941096f3f3e3a27d06044f3707c75fffbedb86c6f26ed79d5d1e369deb"
+    },
+    {
+      "path": "audit/dynamic_figure_rebuild_receipt.json",
+      "sha256": "1e743afbe64523671b6488da1de74a03e73b3987f34b7435db6702add960dbfd"
+    }
+  ]
+}

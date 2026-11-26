@@ -1,0 +1,10 @@
+{
+  "status": "sealed_relocation",
+  "manifest_sha256": "c6f4ec084991e3aa3d2c4e20db1ac80c5c05186259a49f6deffcddd4f05a72ae",
+  "files_readback_verified": 1702,
+  "moved_original_files_sha_preserved": 1682,
+  "production_source_sha_unchanged": true,
+  "formal_grasp_experimental_method_forbidden": true,
+  "conversation_scope": "paper_innovation_validation",
+  "device_operations": 0
+}

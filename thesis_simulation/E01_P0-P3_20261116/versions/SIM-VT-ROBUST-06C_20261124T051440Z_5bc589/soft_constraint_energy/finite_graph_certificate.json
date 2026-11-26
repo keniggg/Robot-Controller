@@ -1,0 +1,117 @@
+{
+  "identities": {
+    "model_sha256": "c2e4f6d7c16eb34306a412a0b2a035a842cf6f5157fb15730e1181d07724007c",
+    "scene_sha256": "bc73d823248d5f0edf23d71af8d9b2578e05cd4ecdd0ca6d7b9e5f85ef35bf0a",
+    "path_sha256": "99fe4dd38fa36777366bf976fa217bf81d9b5b6076796a985817a89e7544a3e2",
+    "state_vector_sha256": "7a811f8a113bdc2e48ffb45d4c5c3efb1f4433ec09d5525347c81436190971ed"
+  },
+  "finite_graph_sha256": "d4e67cb7f4e552bd2df59ad0e116456c3da20745d1781fce4e62bc207ca440b4",
+  "energy_budget_sha256": "7a40bc169c02c021a16735cf922981f770e29b64da2ec918e8f10e668d6ee8ae",
+  "interval_AR_source_sha256": "3c506aa4cbcd1fb9abca8931bfb0b0ab9fa204e5341af1c876b2cadcbc5bc96e",
+  "bounds_array_sha256": "1ccf06dc42f1e5e2a8aa5f163317b7b6bd6814722a105cae165b4e5b1f78cc44",
+  "reference_rows": 247,
+  "requests": 247,
+  "timing_choices": 493,
+  "dated_edges_normal": 246,
+  "frozen_rows": 247,
+  "frozen_edges_per_row": 246,
+  "finite_freeze_duration_sim_s": 0.492,
+  "local_analytic_storage_global_J": 0.10133179598855781,
+  "full_graph_max_kinetic_upper_J": 0.0074223239513989386,
+  "largest_single_positive_defect_upper_J": 0.007422482376446913,
+  "finite_horizon_largest_sum_positive_defect_upper_J": 0.5914443027919684,
+  "maximizing_certified_upper_row": 170,
+  "worst_actual_energy_prefix": "unknown; maximizer is of the conservative bound",
+  "conditional_remaining_after_worst_finite_bound_J": -0.5867775612550684,
+  "outside_after_qualified_hold_cumulative_upper_J": null,
+  "qualified_finite_stop_or_hold_time_s": null,
+  "proof": "v-based global rigid kinetic bound; directional gravity Hessian majorant + exact affine servo potential around equilibrium; soft storage e and y derivative bounds; every binary64 abs, multiply and add rounded outward; per-edge stored energy evaluated at fixed r; boundary changes of reference are independently charged",
+  "scope": "only registered deterministic binary, state, schedule, edges and fixed diagnostic duration. No terminal invariance or unlimited-time implication.",
+  "gravity_hessian_abs_majorant": [
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      2.15016648554757,
+      0.9389517257159994,
+      0.6096203988564016,
+      0.3033328641561582,
+      0.180479184290261,
+      0.25158824100000005,
+      0.25158824100000005
+    ],
+    [
+      0.0,
+      0.9389517257159994,
+      0.9389517257159994,
+      0.6096203988564016,
+      0.3033328641561582,
+      0.180479184290261,
+      0.25158824100000005,
+      0.25158824100000005
+    ],
+    [
+      0.0,
+      0.6096203988564016,
+      0.6096203988564016,
+      0.6096203988564016,
+      0.3033328641561582,
+      0.180479184290261,
+      0.25158824100000005,
+      0.25158824100000005
+    ],
+    [
+      0.0,
+      0.3033328641561582,
+      0.3033328641561582,
+      0.3033328641561582,
+      0.3033328641561582,
+      0.180479184290261,
+      0.25158824100000005,
+      0.25158824100000005
+    ],
+    [
+      0.0,
+      0.180479184290261,
+      0.180479184290261,
+      0.180479184290261,
+      0.180479184290261,
+      0.180479184290261,
+      0.25158824100000005,
+      0.25158824100000005
+    ],
+    [
+      0.0,
+      0.25158824100000005,
+      0.25158824100000005,
+      0.25158824100000005,
+      0.25158824100000005,
+      0.25158824100000005,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.25158824100000005,
+      0.25158824100000005,
+      0.25158824100000005,
+      0.25158824100000005,
+      0.25158824100000005,
+      0.0,
+      0.0
+    ]
+  ],
+  "total_moving_mass_bound": 1959.3706785000002,
+  "sum_max_principal_inertia_bound": 8827.244421019079,
+  "maximum_lever_m": 0.9229425297088001,
+  "mj_steps": 0,
+  "new_static_forwards": 0
+}

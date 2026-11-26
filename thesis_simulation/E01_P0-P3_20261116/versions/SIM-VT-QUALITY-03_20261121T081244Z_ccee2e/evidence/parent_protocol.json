@@ -1,0 +1,61 @@
+{
+  "status": "CONTACT_PROTOCOL_FROZEN",
+  "task": "SIM-VT-CONTACT-COOBS-01",
+  "version": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508",
+  "run_id": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508_formal",
+  "policy_sha256": "5e4739441293b3716b85632a2fec131c87d3a867bc7aa4029b7184bb73dd79e5",
+  "sources": {
+    "native_admission": {
+      "path": "plans/approach/native_admission.json",
+      "sha256": "9945a38145ebda442de13596d7a905cac6f9bfce623ee3b64f18d3778a3e96ec"
+    },
+    "closure_admission": {
+      "path": "plans/approach/closure_admission.json",
+      "sha256": "3fc22d8f0fa068f5b8495bb528ab6b329ad9350b2e6399f773de7b1e48e85b52"
+    },
+    "native_isolation": {
+      "path": "plans/approach/isolation_result.json",
+      "sha256": "7875c08218c099aaf83b6fc4dcf6f30d88578f678f24168ed44185533d502c29"
+    },
+    "region_validation": {
+      "path": "audit/contact_region_regression.json",
+      "sha256": "6f7836c09bf95b7873b539a8eda6473dc4e5c9b153c1afb1e7648f0778177209"
+    },
+    "reference_trajectory": {
+      "path": "plans/approach/reference_trajectory.json",
+      "sha256": "147823affe49e76ddf7ac1a03e36c395c71a4152cb1b916ca2a48e601fb00f24"
+    },
+    "contact_regions": {
+      "path": "configs/contact_regions.json",
+      "sha256": "b7782e6c0d808a2ff39ce6a4b3f3c491331ae9b6a2d866af183d618bd1592174"
+    },
+    "contact_limits": {
+      "path": "configs/contact_limits.json",
+      "sha256": "2382047f3e0cbd8ae5a9156822abbb8c78d1332eafe288c93cbbab12bbc76415"
+    },
+    "tactile_protocol": {
+      "path": "configs/tactile_contact_protocol.json",
+      "sha256": "71c1dc41256ea3a3e0ea0b490b441225e0ba563ca327908c9b420eaf4e7d77aa"
+    }
+  },
+  "isolator_wall_limit_s": 1224,
+  "source_snapshot_id": "ebfd21f0bb9df641f6f8080820014ed422e071406f9585381ac15d101138290f",
+  "independent_initializations_new": 0,
+  "stage_scope": "observation / original no-contact approach / guarded arrival / bounded closure / original hold reference",
+  "formal_trial_with_steps_max": 1,
+  "diagnostic_iou_min": 0.5,
+  "minimum_consecutive_unique_exposures": 5,
+  "minimum_exposure_span_s": 0.25,
+  "post_stop_target_s": 0.5,
+  "post_stop_cap_s": 1.0,
+  "applies_only_to": "this simulation-derived single carton proxy",
+  "hardware_connected": false,
+  "echo_original_quality_trajectory_acceptance": {
+    "path": "evidence/quality_trajectory_acceptance.json",
+    "sha256": "cdfe4a8a8cf66c1e6bb7e46099fa8e59253a769910736ea7fbdd5617878d8089"
+  },
+  "online_modalities": "lockstep RGB-D and nominal 100 Hz abstract tactile, frozen Q1 and R0",
+  "historical_weights_frozen": true,
+  "stimulus_truth_sensors_separated": true,
+  "formal_m0_m6": "HOLD"
+}

@@ -1,0 +1,996 @@
+--- a/src/alicia_flexible_grasp_supervisor/scripts/grasp_task_node.py
++++ b/src/alicia_flexible_grasp_supervisor/scripts/grasp_task_node.py
+@@ -3617,11 +3617,15 @@
+                     'must be finite and positive',
+                 )
+                 return False
+-            self._set_near_field_active(
+-                True,
+-                budget_sec=phase_budget_sec,
+-                reference_plan=far_field_reference_plan,
+-            )
++            station_phase_hook = getattr(self, '_ensure_qualified_station_phase', None)
++            station_phase = (station_phase_hook(far_field_reference_plan, gcfg)
++                             if callable(station_phase_hook) else None)
++            if station_phase is None:
++                self._set_near_field_active(
++                    True,
++                    budget_sec=phase_budget_sec,
++                    reference_plan=far_field_reference_plan,
++                )
+ 
+         rebound = self._maybe_rebind_near_field_grasp6d_plan(
+             gcfg,
+--- a/src/alicia_grasp_modes/scripts/unknown_tabletop_perception.py
++++ b/src/alicia_grasp_modes/scripts/unknown_tabletop_perception.py
+@@ -3145,6 +3145,7 @@
+                 self._metric_ambiguity_status = None
+                 generation = self.generation
+                 contact_station_version = getattr(self, '_contact_station_version', 0)
++                self._arrival_phase_begin_frame(source)
+                 receive_wall = self.last_receive_wall
+                 if source is not None:
+                     self.last_consumed_ns = source[0].header.stamp.to_nsec()
+@@ -3254,6 +3255,9 @@
+             transform = self.buffer.lookup_transform(self.base_frame, self.camera_frame,
+                                                      color.header.stamp, rospy.Duration(wait))
+             self._frame_timing_stage('post_tf')
++            with self.lock:
++                if self._arrival_phase_checkpoint(source, camera):
++                    return
+             # TF waiting never permits a stale source, even if a slow callback
+             # or a clock jump returns after the bounded lookup deadline.
+             exact_tf_wait_budget(
+@@ -3302,6 +3306,10 @@
+                     raise
+                 support_gap_reason, result = str(exc), None
+             self._frame_timing_stage('post_segment')
++            if support_gap_reason is None:
++                with self.lock:
++                    if self._arrival_phase_checkpoint(source, camera):
++                        return
+             if support_gap_reason is not None:
+                 self._arrival_frame_completion = None
+             with self.lock:
+@@ -3430,6 +3438,8 @@
+                     and all(isinstance(candidate, Candidate) for candidate in metric_candidates)
+                     and len(_matching_candidates(metric_candidates,
+                         self.tracker.anchor, self.tracker.last, self.config)) > 1)
++                if self._arrival_phase_checkpoint(source, camera):
++                    return
+                 if ambiguity_pending is not None or ambiguity_entry:
+                     self._arrival_frame_completion = None
+                     self._frame_timing_stage('metric_ambiguity_rgb_identity')
+@@ -3556,6 +3566,8 @@
+                             or hold_reference['source_id'] != initial_station_reference['source_id']):
+                         raise ValueError('initial_station_new_reference_unavailable')
+                 with self.input_lock:
++                    if self._arrival_phase_checkpoint(source, camera):
++                        return
+                     if contact_spatial_context is not None:
+                         self._contact_spatial_reference(source, camera, expected=contact_spatial_context)
+                     self._station_compute_commit_check(source, camera, result, candidate)
+@@ -3714,6 +3726,7 @@
+                 self._supplement_admission_cancel('SUPPLEMENT_MEASUREMENT_ADMISSION_FRAME_NOT_READY')
+             self._arrival_frame_completion = None
+             self._station_compute_frame = None
++            self._arrival_phase_frame = None
+             self._processing_timing_thread_ident = None
+ 
+ 
+--- a/src/alicia_grasp_modes/src/alicia_grasp_modes/observe_return_task.py
++++ b/src/alicia_grasp_modes/src/alicia_grasp_modes/observe_return_task.py
+@@ -72,6 +72,8 @@
+             self._observation_measurement_acks.clear()
+             self._observation_measurement_request = None
+             self._observation_measurement_prepared = None
++            self._qualified_station_phase = None
++            self._qualified_station_receipt = None
+ 
+     def _setup_observe_return_io(self):
+         self._setup_contact_station_io()
+@@ -289,7 +291,109 @@
+         done = dict(request, state='qualified', request_id=previous['lease_id']+':qualified',
+             stamp_ns=now, source_stamps_ns=sources)
+         done = parse_measurement_request(done, self._mode_bound_selection, now, request)
+-        self._observation_measurement_publish(done)
++        completed_acks = self._observation_measurement_publish(done)
++        self._qualified_station_receipt = dict(request=deepcopy(done), acks=deepcopy(completed_acks),
++            observed=deepcopy(obj))
++        self._ensure_qualified_station_phase(plan, gcfg)
++
++    def _ensure_qualified_station_phase(self, plan, gcfg):
++        """Begin planning at the real qualified arrival, before the next RGB-D.
++
++        The later envelope/range checks and all action gates remain mandatory.
++        Reusing this exact lease's phase never renews its original deadline.
++        """
++        direct = getattr(self, '_direct_near_field_enabled', None)
++        if not callable(direct) or not direct(gcfg):
++            return None
++        selection = getattr(self, '_mode_bound_selection', None) or {}
++        session = getattr(self, '_observe_return_session', None) or {}
++        if (selection.get('mode') != 'unknown' or selection.get('strategy') != 'observe_return'
++                or session.get('version') != 2 or session.get('phase') not in ('observing', 'returning', 'returned')
++                or getattr(plan, 'model_choice', '') != 'unknown_tabletop'
++                or getattr(plan, 'diagnostic', '') != 'FAR_FIELD_OBSERVATION_PLAN'):
++            return None
++        try:
++            with self._grasp6d_plan_guard(), self._observe_return_condition:
++                receipt = getattr(self, '_qualified_station_receipt', None)
++                request = getattr(self, '_observation_measurement_request', None)
++                now = rospy.Time.now().to_nsec()
++                if (receipt is None or request is None or request.get('state') != 'qualified'
++                        or receipt['request'] != request or request['view_plan_id'] != plan.plan_id
++                        or request['plan_sha256'] != committed_plan_digest(plan)):
++                    raise ValueError('QUALIFIED_STATION_PHASE_RECEIPT_REQUIRED')
++                self._observation_measurement_live(request)
++                selection = getattr(self, '_mode_bound_selection', None) or {}
++                session = getattr(self, '_observe_return_session', None) or {}
++                if (selection != request['selection'] or session.get('selection') != selection
++                        or session.get('version') != 2
++                        or session.get('phase') not in ('observing', 'returning', 'returned')
++                        or any(session.get(key) != request[key] for key in
++                               ('session_id', 'target_epoch', 'target_track_id', 'origin_plan_id',
++                                'view_plan_id', 'view_index'))
++                        or any(positive_ns(session.get(key)) != positive_ns(request[key]) for key in
++                               ('deadline_ns', 'origin_snapshot_stamp_ns', 'view_source_stamp_ns'))):
++                    raise ValueError('QUALIFIED_STATION_PHASE_SESSION_BINDING_CHANGED')
++                if len(receipt['acks']) != len(PARTICIPANTS):
++                    raise ValueError('QUALIFIED_STATION_PHASE_DUAL_ACK_REQUIRED')
++                for participant, ack in zip(PARTICIPANTS, receipt['acks']):
++                    validate_measurement_ack(ack, request, participant, now)
++                    with self._observe_return_condition:
++                        if self._observation_measurement_acks.get((request['request_id'], participant)) != ack:
++                            raise ValueError('QUALIFIED_STATION_PHASE_ACK_CHANGED')
++                existing = getattr(self, '_qualified_station_phase', None)
++                if existing is not None and existing['request']['lease_id'] == request['lease_id']:
++                    phase = getattr(self, '_published_near_field_phase', None)
++                    if (existing['request'] != request or existing['plan_sha256'] != committed_plan_digest(plan)
++                            or phase != existing['phase'] or not phase.active
++                            or not self._near_field_active or self._near_field_phase_id != phase.phase_id
++                            or self._near_field_phase_started_sec != phase.header.stamp.to_sec()
++                            or self._near_field_phase_deadline_sec != phase.deadline.to_sec()
++                            or not phase.header.stamp.to_nsec() <= now < phase.deadline.to_nsec()
++                            or time.monotonic() >= existing['monotonic_deadline']):
++                        raise ValueError('QUALIFIED_STATION_PHASE_OWNER_CHANGED_OR_EXPIRED')
++                    return deepcopy(phase)
++                budget = gcfg.get('near_field_replan_timeout_sec', 60.)
++                if (type(budget) not in (int, float) or not math.isfinite(budget) or not 0. < budget <= 300.):
++                    raise ValueError('QUALIFIED_STATION_PHASE_BUDGET_INVALID')
++                deadline = min(positive_ns(request['deadline_ns']), positive_ns(session['deadline_ns']),
++                    now + int(budget*1e9))
++                with self._grasp6d_plan_guard(), self._observe_return_condition:
++                    self._observation_measurement_live(request)
++                    if (self._observation_measurement_request != request
++                            or self._qualified_station_receipt != receipt
++                            or any(self._observation_measurement_acks.get((request['request_id'], participant)) != ack
++                                   for participant, ack in zip(PARTICIPANTS, receipt['acks']))):
++                        raise ValueError('QUALIFIED_STATION_PHASE_RECEIPT_CHANGED_BEFORE_PUBLICATION')
++                    now = rospy.Time.now().to_nsec()
++                    if now >= deadline:
++                        raise ValueError('QUALIFIED_STATION_PHASE_EXPIRED_BEFORE_PUBLICATION')
++                    observed = deepcopy(receipt['observed'])
++                    source_ns = 0 if observed is None else self._object_source_stamp(observed).to_nsec()
++                    if (not getattr(observed, 'detected', False)
++                            or source_ns != request['source_stamps_ns'][-1]
++                            or not 0 <= now-source_ns < 800_000_000
++                            or not self._observed_target_matches_plan(plan, observed, gcfg)):
++                        raise ValueError('QUALIFIED_STATION_PHASE_FRESH_COMPLETED_SOURCE_REQUIRED')
++                    self.set_state(GraspStages.PLAN_PREGRASP,
++                        'qualified observation station; checking range before contact planning')
++                    self._set_near_field_active(True, force=True, budget_sec=budget,
++                        reference_plan=plan, reference_object=observed, absolute_deadline_ns=deadline)
++                    phase = deepcopy(self._published_near_field_phase)
++                    if (not phase.active or phase.planning_stage != 'contact_replan'
++                            or not phase.reference_center_valid
++                            or phase.reference_target_track_id != request['target_track_id']
++                            or phase.reference_source_stamp.to_nsec() != source_ns
++                            or not source_ns <= phase.header.stamp.to_nsec() < phase.deadline.to_nsec() <= deadline):
++                        raise ValueError('QUALIFIED_STATION_PHASE_REFERENCE_INVALID')
++                    self._observation_measurement_live(request)
++                    self._qualified_station_phase = dict(request=deepcopy(request), phase=phase,
++                        plan_sha256=request['plan_sha256'],
++                        monotonic_deadline=time.monotonic()+(phase.deadline.to_nsec()-rospy.Time.now().to_nsec())*1e-9)
++                    return deepcopy(phase)
++        except Exception:
++            self._qualified_station_phase = None
++            self._set_near_field_active(False)
++            raise
+ 
+     def _compensate_observation_before_measurement(self, plan, gcfg):
+         """Keep any checked correction inside the existing executing lease.
+@@ -933,8 +1037,12 @@
+             deadline = min(positive_ns(session['deadline_ns']), now + int(budget * 1e9))
+             if deadline <= now:
+                 raise ValueError('OBSERVE_RETURN_SESSION_EXPIRED')
+-            self._set_near_field_active(True, force=True, budget_sec=(deadline-now)/1e9,
+-                reference_plan=frozen, absolute_deadline_sec=deadline/1e9)
++            station_phase = self._ensure_qualified_station_phase(frozen, gcfg)
++            if station_phase is None:
++                self._set_near_field_active(True, force=True, budget_sec=(deadline-now)/1e9,
++                    reference_plan=frozen, absolute_deadline_sec=deadline/1e9)
++            else:
++                deadline = min(deadline, station_phase.deadline.to_nsec())
+             self.set_state(GraspStages.PLAN_PREGRASP,
+                 'supplemental observation sampled; requiring measured registration and fresh contact evidence')
+             rospy.loginfo('Supplemental observation completed: %s', json.dumps(dict(
+@@ -1217,12 +1325,16 @@
+             contact_deadline = min(positive_ns(session['deadline_ns']), now + int(budget * 1e9))
+             if contact_deadline <= now:
+                 raise ValueError('OBSERVE_RETURN_SESSION_EXPIRED')
++            station_phase = self._ensure_qualified_station_phase(current_plan, gcfg)
++            if station_phase is not None:
++                contact_deadline = min(contact_deadline, station_phase.deadline.to_nsec())
+             returned = dict(returning, phase='returned', stamp_ns=str(now),
+                 return_verified_stamp_ns=str(verified), contact_deadline_ns=str(contact_deadline))
+             self._observe_return_publish(returned)
+             self._observe_return_session = returned
+-            self._set_near_field_active(True, force=True, budget_sec=(contact_deadline-now)/1e9,
+-                reference_plan=current_plan, absolute_deadline_sec=contact_deadline/1e9)
++            if station_phase is None:
++                self._set_near_field_active(True, force=True, budget_sec=(contact_deadline-now)/1e9,
++                    reference_plan=current_plan, absolute_deadline_sec=contact_deadline/1e9)
+             self.set_state(GraspStages.PLAN_PREGRASP,
+                 'initial pose measured; replanning complete grasp from returned state')
+             rospy.loginfo('Observe-return measured arrival: %s', json.dumps(proof))
+--- a/src/alicia_grasp_modes/src/alicia_grasp_modes/station_compute_wait_producer.py
++++ b/src/alicia_grasp_modes/src/alicia_grasp_modes/station_compute_wait_producer.py
+@@ -267,6 +267,8 @@
+             if (not message.active or message.planning_stage != 'contact_replan'
+                     or (previous is not None and previous != message)):
+                 self._station_compute_retire_registration()
++            if previous != message:
++                self._station_compute_phase_received_ns = rospy.Time.now().to_nsec()
+             self._station_compute_phase = deepcopy(message)
+ 
+     def _station_compute_state_cb(self, message):
+@@ -399,6 +401,71 @@
+         except (ValueError, KeyError, TypeError, AttributeError, tf2_ros.LookupException,
+                 tf2_ros.ConnectivityException, tf2_ros.ExtrapolationException):
+             return False
++
++    def _arrival_phase_begin_frame(self, source):
++        """Snapshot a pre-contact owner; never enroll geometry or renew identity."""
++        self._arrival_phase_frame = None
++        reference = getattr(self, '_locked_rgb_hold_reference', None)
++        marker = (reference or {}).get('observation_arrival_retry')
++        previous = getattr(self, '_station_compute_phase', None)
++        if (source is None or marker is None
++                or getattr(self, '_station_compute_registration', None) is not None
++                or (previous is not None and previous.active)):
++            return
++        self._arrival_phase_frame = dict(source=source, reference=reference, marker=marker,
++            previous_phase=deepcopy(previous), entry_ns=rospy.Time.now().to_nsec())
++
++    def _arrival_phase_checkpoint(self, source, camera):
++        """Cancel only timely old-owner work, before another fallible operation.
++
++        This is not exception recovery: known input/identity failures retain
++        their original rejection. A later frame still needs its own complete
++        measurement and a source strictly after the new phase start.
++        """
++        with self.input_lock:
++            frame = getattr(self, '_arrival_phase_frame', None)
++            if frame is None or frame['source'] is not source:
++                return False
++            phase = getattr(self, '_station_compute_phase', None)
++            if phase is None or phase == frame['previous_phase']:
++                return False
++            state = getattr(self, '_station_compute_task_state', None)
++            reference, marker = frame['reference'], frame['marker']
++            now = rospy.Time.now().to_nsec()
++            received = getattr(self, '_station_compute_phase_received_ns', 0)
++            source_ns = source[0].header.stamp.to_nsec()
++            request = marker['measurement_binding']
++            if (not phase.active or phase.planning_stage != 'contact_replan'
++                    or state is None or not state.active or state.state != 'PLAN_PREGRASP'
++                    or not frame['entry_ns'] <= received <= now
++                    or not reference['source_stamp_ns'] < source_ns < phase.header.stamp.to_nsec() <= received
++                    or not now < phase.deadline.to_nsec()
++                    or phase.reference_source_stamp.to_nsec() not in
++                       (reference['source_stamp_ns'], marker['qualified_source_ns'])
++                    or phase.reference_target_track_id != request['target_track_id']
++                    or self._locked_rgb_hold_reference is not reference
++                    or reference.get('observation_arrival_retry') is not marker
++                    or getattr(self, '_locked_source_pending', None) is not None
++                    or getattr(self, '_metric_ambiguity_pending', None) is not None
++                    or getattr(self, '_observation_measurement', None) is not None):
++                return False
++            # Cancellation itself stays inside the ORIGINAL .8s clock. It
++            # cannot create a pending identity or resurrect an expired frame.
++            require_fresh_source(reference['source_stamp_ns'], now, min(self.max_age, .8))
++            require_fresh_source(source_ns, now, min(self.max_age, .8))
++            if (parse_selection(rospy.get_param_cached('/grasp_mode/selection')) != request['selection']
++                    or self._observation_arrival_retry_reference(source, camera, expected=reference) is not reference):
++                raise ValueError('arrival_phase_changed_with_invalid_station')
++            require_fresh_source(reference['source_stamp_ns'], rospy.Time.now().to_nsec(), min(self.max_age, .8))
++            timing = getattr(self, '_processing_timing', None)
++            if timing is not None:
++                timing['arrival_phase_frame_cancelled'] = dict(source_stamp_ns=source_ns,
++                    phase_id=phase.phase_id, phase_started_ns=phase.header.stamp.to_nsec(),
++                    phase_received_ns=received, reference_refreshed=False,
++                    metric_geometry_authority=False, motion_authorized=False)
++            rospy.loginfo('Discarded first-phase predecessor source=%s phase=%s; reference unchanged',
++                source_ns, phase.phase_id)
++            return True
+ 
+     def _station_compute_begin_frame(self, source):
+         # Registration and frame enrollment share the callback retirement lock.
+--- a/src/alicia_grasp_modes/tests/test_arrival_phase_frame_owner.py
++++ b/src/alicia_grasp_modes/tests/test_arrival_phase_frame_owner.py
+@@ -0,0 +1,225 @@
++"""A timely first phase retires only unfinished work owned by its predecessor."""
++from copy import deepcopy
++
++import pytest
++from alicia_flexible_grasp_supervisor.msg import NearFieldPlanningPhase, GraspState
++from test_observation_arrival_station import completed
++from test_locked_rgb_hold import custom_frame, latest_status, module
++
++
++def enter_phase(node, clock):
++    phase = NearFieldPlanningPhase(active=True, phase_id=1, planning_stage='contact_replan')
++    phase.header.stamp = module.rospy.Time.now()
++    ns = node.last_good_source_stamp_ns
++    phase.reference_source_stamp = module.rospy.Time(ns//10**9, ns%10**9)
++    phase.reference_target_track_id = 'target1'
++    phase.deadline = module.rospy.Time.from_sec(clock[0]+30.)
++    node._station_compute_state_cb(GraspState(state='PLAN_PREGRASP', active=True))
++    node._station_compute_phase_cb(phase)
++    return phase
++
++
++@pytest.mark.parametrize('stage', ['post_tf', 'post_segment', 'post_refine'])
++def test_first_phase_during_old_frame_discards_without_publication_then_measures_new_frame(monkeypatch, stage):
++    n, clock, _, joint, _, marker = completed(monkeypatch)
++    old, oldlast = n._locked_rgb_hold_reference, n.tracker.last
++    original = n._frame_timing_stage
++    called = []
++    def timing(value):
++        original(value)
++        if value == stage and not called:
++            called.append(enter_phase(n, clock))
++    monkeypatch.setattr(n, '_frame_timing_stage', timing)
++    count = n.pubs['object'].publish.call_count
++    status_count = n.pubs['detector_status'].publish.call_count
++    clock[0] += .2
++    source = custom_frame(n, clock, joint, target_depth=.35)
++    assert called
++    assert n.pubs['object'].publish.call_count == count
++    assert n.pubs['detector_status'].publish.call_count == status_count
++    assert n._locked_rgb_hold_reference is old and n.tracker.last is oldlast
++    assert n.last_good_source_stamp_ns == old['source_stamp_ns'] and n.first_loss is None
++    assert n._station_compute_registration is None and n._arrival_phase_frame is None
++    assert old['observation_arrival_retry'] is marker
++    clock[0] += .2
++    fresh = custom_frame(n, clock, joint, target_depth=.35)
++    status = latest_status(n)
++    assert status['state'] == 'ready', status
++    contract = status['station_compute_wait']
++    assert contract['source_ns'] == fresh[0].header.stamp.to_nsec()
++    assert contract['binding']['phase_started_ns'] < contract['source_ns']
++    assert contract['binding']['phase_reference_source_ns'] == old['source_stamp_ns']
++    assert source[0].header.stamp.to_nsec() < called[0].header.stamp.to_nsec()
++    assert n.last_good_source_stamp_ns == fresh[0].header.stamp.to_nsec()
++
++
++@pytest.mark.parametrize('fault', ['manual', 'epoch', 'selection', 'pose', 'camera', 'source',
++    'anchor', 'plane', 'expired_reference', 'session_deadline'])
++def test_first_phase_never_hides_actual_station_invalidity(monkeypatch, fault):
++    n, clock, _, joint, params, marker = completed(monkeypatch)
++    old = n.last_good_source_stamp_ns
++    original = n._frame_timing_stage
++    def timing(value):
++        original(value)
++        if value != 'post_tf': return
++        enter_phase(n, clock)
++        if fault == 'manual': params['/gui/joint_direct_mode'] = True
++        elif fault == 'epoch': n._rgb_interest_epoch += 1
++        elif fault == 'selection': params['/grasp_mode/selection']['stamp_ns'] += 1
++        elif fault == 'pose': joint(clock[0], [.005, 0., 0., 0., 0., 0.]); joint(clock[0]+.001)
++        elif fault == 'camera': params['/camera']['fx'] += 1.
++        elif fault == 'source': params['/handeye']['changed'] = True
++        elif fault == 'anchor': n.tracker.anchor.position_base[0] += .001
++        elif fault == 'plane': n.tracker.plane_base[3] += .001
++        elif fault == 'expired_reference': clock[0] = old*1e-9+.800001; joint(clock[0])
++        elif fault == 'session_deadline': marker['session_deadline_ns'] = module.rospy.Time.now().to_nsec()
++    monkeypatch.setattr(n, '_frame_timing_stage', timing)
++    clock[0] += .2
++    custom_frame(n, clock, joint, target_depth=.35)
++    assert n.last_good_source_stamp_ns == old
++    assert n.first_loss is not None and n.tracker.lost
++    assert not n.pubs['object'].publish.call_args[0][0].detected
++    assert n._station_compute_registration is None
++
++
++def test_phase_before_frame_and_duplicate_phase_are_not_retirement(monkeypatch):
++    n, clock, _, joint, _, _ = completed(monkeypatch)
++    phase = enter_phase(n, clock)
++    original = n._frame_timing_stage
++    def timing(value):
++        original(value)
++        if value == 'post_tf': n._station_compute_phase_cb(deepcopy(phase))
++    monkeypatch.setattr(n, '_frame_timing_stage', timing)
++    clock[0] += .2
++    pair = custom_frame(n, clock, joint, target_depth=.35)
++    assert latest_status(n)['state'] == 'ready'
++    assert n.last_good_source_stamp_ns == pair[0].header.stamp.to_nsec()
++
++
++def test_late_next_unique_frame_cannot_inherit_expired_arrival_or_register_station(monkeypatch):
++    n, clock, _, joint, _, _ = completed(monkeypatch)
++    old = n.last_good_source_stamp_ns
++    original = n._frame_timing_stage
++    def timing(value):
++        original(value)
++        if value == 'post_tf': enter_phase(n, clock)
++    monkeypatch.setattr(n, '_frame_timing_stage', timing)
++    clock[0] += .2
++    custom_frame(n, clock, joint, target_depth=.35)
++    assert n.last_good_source_stamp_ns == old and n.first_loss is None
++    clock[0] = old*1e-9 + .8173
++    fresh = custom_frame(n, clock, joint, target_depth=.35)
++    # The original unique ordinary tracker may accept this new measurement,
++    # but expired station authority does not survive with it.
++    assert n.last_good_source_stamp_ns == fresh[0].header.stamp.to_nsec()
++    assert n._locked_rgb_hold_reference.get('observation_arrival_retry') is None
++    assert n._station_compute_registration is None
++    assert 'station_compute_wait' not in latest_status(n)
++
++
++@pytest.mark.parametrize('operation', ['refine_candidate', 'segment_with_support_fallback'])
++def test_true_processing_error_after_phase_message_is_not_reclassified_as_cancellation(monkeypatch, operation):
++    n, clock, _, joint, _, _ = completed(monkeypatch)
++    old = n.last_good_source_stamp_ns
++    original = getattr(module, operation)
++    def failed_refinement(*args, **kwargs):
++        original(*args, **kwargs)
++        enter_phase(n, clock)
++        raise ValueError('deliberate_original_identity_rejection')
++    monkeypatch.setattr(module, operation, failed_refinement)
++    clock[0] += .2
++    custom_frame(n, clock, joint, target_depth=.35)
++    if operation == 'segment_with_support_fallback':
++        assert n.tracker.lost and n.first_loss is not None
++    else:
++        # Ordinary native refinement already has an explicit lose=False
++        # failure path; preserve that behavior rather than inventing loss.
++        assert not n.tracker.lost and n.first_loss is None
++    assert not (n._processing_timing or {}).get('arrival_phase_frame_cancelled')
++    assert n.last_good_source_stamp_ns == old
++    assert 'deliberate_original_identity_rejection' in latest_status(n)['detail']
++    assert not n.pubs['object'].publish.call_args[0][0].detected
++
++
++@pytest.mark.parametrize('callback_first', [False, True])
++def test_real_callback_thread_and_commit_lock_define_publication_order(monkeypatch, callback_first):
++    import threading
++    n, clock, _, joint, _, _ = completed(monkeypatch)
++    old, old_last = n._locked_rgb_hold_reference, n.tracker.last
++    phase = NearFieldPlanningPhase(active=True, phase_id=1, planning_stage='contact_replan')
++    phase.reference_source_stamp = module.rospy.Time(old['source_stamp_ns']//10**9, old['source_stamp_ns']%10**9)
++    phase.reference_target_track_id = 'target1'
++    started, finished = threading.Event(), threading.Event()
++    errors, threads = [], []
++    def callback():
++        started.set()
++        try:
++            n._station_compute_state_cb(GraspState(state='PLAN_PREGRASP', active=True))
++            n._station_compute_phase_cb(phase)
++        except Exception as exc: errors.append(exc)
++        finally: finished.set()
++    original_timing = n._frame_timing_stage
++    original_commit = n._station_compute_commit_check
++    def begin_thread():
++        phase.header.stamp = module.rospy.Time.now()
++        phase.deadline = module.rospy.Time.from_sec(clock[0]+30.)
++        thread = threading.Thread(target=callback)
++        threads.append(thread); thread.start()
++        assert started.wait(1.)
++    def timing(value):
++        original_timing(value)
++        if value == 'post_refine' and callback_first:
++            begin_thread()
++            assert finished.wait(1.)
++    def commit(*args, **kwargs):
++        if not callback_first:
++            # Real callback blocks behind process's final input lock, rather
++            # than a same-thread recursive RLock pretending to be a race.
++            begin_thread()
++            assert not finished.wait(.01)
++        return original_commit(*args, **kwargs)
++    monkeypatch.setattr(n, '_frame_timing_stage', timing)
++    monkeypatch.setattr(n, '_station_compute_commit_check', commit)
++    count = n.pubs['object'].publish.call_count
++    clock[0] += .2
++    source = custom_frame(n, clock, joint, target_depth=.35)
++    for thread in threads: thread.join(1.)
++    assert finished.is_set() and not errors
++    if callback_first:
++        assert n.pubs['object'].publish.call_count == count
++        assert n._locked_rgb_hold_reference is old and n.tracker.last is old_last
++    else:
++        assert n.pubs['object'].publish.call_count == count+1
++        assert n.last_good_source_stamp_ns == source[0].header.stamp.to_nsec()
++        assert latest_status(n)['state'] == 'ready'
++        assert 'station_compute_wait' not in latest_status(n)
++    assert n.first_loss is None and n._arrival_phase_frame is None
++
++
++@pytest.mark.parametrize('phase_reference', ['qualified', 'unmeasured_between'])
++def test_phase_keeps_original_qualified_reference_when_a_new_ready_arrived(monkeypatch, phase_reference):
++    n, clock, _, joint, _, marker = completed(monkeypatch)
++    qualified = marker['qualified_source_ns']
++    clock[0] += .2
++    custom_frame(n, clock, joint, target_depth=.35)
++    old = n._locked_rgb_hold_reference
++    assert old['source_stamp_ns'] > qualified
++    count = n.pubs['object'].publish.call_count
++    original = n._frame_timing_stage
++    def timing(value):
++        original(value)
++        if value == 'post_tf':
++            phase = enter_phase(n, clock)
++            ns = qualified if phase_reference == 'qualified' else qualified+1
++            phase.reference_source_stamp = module.rospy.Time(ns//10**9, ns%10**9)
++            n._station_compute_phase_cb(phase)
++    monkeypatch.setattr(n, '_frame_timing_stage', timing)
++    clock[0] += .2
++    pair = custom_frame(n, clock, joint, target_depth=.35)
++    if phase_reference == 'qualified':
++        assert n.pubs['object'].publish.call_count == count
++        assert n._locked_rgb_hold_reference is old
++    else:
++        assert n.pubs['object'].publish.call_count == count+1
++        assert n.last_good_source_stamp_ns == pair[0].header.stamp.to_nsec()
++    assert n._station_compute_registration is None and n.first_loss is None
+--- a/src/alicia_grasp_modes/tests/test_qualified_phase_caller_gates.py
++++ b/src/alicia_grasp_modes/tests/test_qualified_phase_caller_gates.py
+@@ -0,0 +1,77 @@
++"""Early planning has no authority to skip the existing reached-view gates.
++
++Physical observation submission is an inert sentinel. The first-view CAD gate
++and the original first/supplement caller control flow execute unchanged.
++"""
++from unittest import mock
++from types import SimpleNamespace as NS
++
++import pytest
++import test_grasp_task_sequence as sequence
++from test_observe_return_supplement_task import context, prepare, supplement, install, invoke
++
++
++@pytest.mark.parametrize('fault', ['envelope', 'range'])
++def test_first_view_reached_gate_still_prevents_contact_after_planning_started(fault):
++    fixture = sequence.GraspTaskSequenceTest()
++    n, plan, actual = fixture._measured_observation_fixture(z=.13414 if fault == 'envelope' else .20)
++    base = sequence.grasp_task_node
++    plan.poses[0] = base.deepcopy(actual.pose)
++    plan.plan_id = sequence.compute_plan_id(plan)
++    n._freeze_execution_plan(plan)
++    n._near_field_active = False
++    n._position_only_execute_globally_enabled = lambda: False
++    n._execution_checkpoint = mock.Mock(return_value=True)
++    n._command_gripper_position = mock.Mock(return_value=True)
++    n._wait_for_motion_settle = mock.Mock(return_value=True)
++    n._current_observation_view_reusable = mock.Mock(return_value=False)
++    # This sentinel represents only completed observation motion. The exact
++    # qualified dual-ACK/phase construction is independently tested with MRO.
++    def observation_done(*args, **kwargs):
++        n._near_field_active = True
++        return True
++    n._plan_and_execute_pose = mock.Mock(side_effect=observation_done)
++    n._wait_for_fresh_observation_camera_target_range = mock.Mock(
++        return_value=base.PlanValidationResult(False, 'RGBD_INVALID', 'original range rejection'))
++    n._maybe_execute_observation_camera_retreat = mock.Mock(return_value=None)
++    n._maybe_rebind_near_field_grasp6d_plan = mock.Mock(side_effect=AssertionError('contact planning reached'))
++    n._ensure_qualified_station_phase = mock.Mock(side_effect=AssertionError('failed range cannot reuse phase'))
++    strict = mock.Mock(side_effect=AssertionError('contact motion reached'))
++    with mock.patch.object(base.rospy.Time, 'now', return_value=base.rospy.Time.from_sec(10.)), \
++            mock.patch.object(base.rospy, 'get_param', side_effect=lambda name, default=None: default):
++        result = n._execute_grasp6d_plan(dict(near_field_replan_enabled=True,
++            near_field_replan_required=True, observation_reuse_position_tolerance_m=0.,
++            measured_endpoint_check_enabled=False), {'open_position_m':.05}, .05,
++            mock.Mock(), object(), object(), None, plan, strict_execute_pose=strict)
++    assert result is False and n._near_field_active is True
++    assert n._plan_and_execute_pose.call_count == 1
++    assert not strict.called and not n._maybe_rebind_near_field_grasp6d_plan.called
++    assert not n._ensure_qualified_station_phase.called
++    if fault == 'envelope':
++        assert n._last_measured_observation_envelope_sample['code'] == 'OBSERVATION_SUPPORT_COLLISION'
++        assert not n._wait_for_fresh_observation_camera_target_range.called
++    else:
++        assert n._wait_for_fresh_observation_camera_target_range.call_count == 1
++
++
++@pytest.mark.parametrize('fault', ['envelope', 'range'])
++def test_supplement_reached_gate_still_prevents_contact_after_planning_started(context, monkeypatch, fault):
++    c = context
++    calls, bound = prepare(c, monkeypatch)
++    c.now[0] += 2_000_000_000
++    plan, report = supplement(c, 2)
++    install(c, plan, report)
++    original = c.node._plan_and_execute_pose
++    def observation_done(*args, **kwargs):
++        result = original(*args, **kwargs)
++        c.node._near_field_active = True
++        return result
++    c.node._plan_and_execute_pose = observation_done
++    c.node._ensure_qualified_station_phase = mock.Mock(side_effect=AssertionError('failed gate cannot reuse phase'))
++    if fault == 'envelope': c.node._validate_measured_observation_envelope = lambda *args: False
++    else: c.node._wait_for_fresh_observation_camera_target_range = lambda *args: NS(ok=False, code='RGBD_INVALID', reason='')
++    assert invoke(c, c.plan) == {'failed': True}
++    assert len([event for event in calls if event[0] == 'move']) == 1
++    assert c.node._near_field_active is True  # start_cb finally owns deactivation.
++    assert not c.node._ensure_qualified_station_phase.called
++    assert not c.replans
+--- a/src/alicia_grasp_modes/tests/test_qualified_station_phase.py
++++ b/src/alicia_grasp_modes/tests/test_qualified_station_phase.py
+@@ -0,0 +1,366 @@
++"""Independent qualified-station phase lifecycle through the real task MRO.
++
++Only transport, clock and the pre-existing origin fixture are synthetic.
++Measurement parsing/ACK validation, target association, phase construction and
++new phase ownership checks execute normally. This is not physical validation.
++"""
++from copy import deepcopy
++import json
++import threading
++from types import SimpleNamespace as NS
++
++import pytest
++
++from test_observe_return_task import context, begin, at_ns, module, base
++from alicia_grasp_modes import observe_return_measurement as contract
++from alicia_grasp_modes.observe_return_task import committed_plan_digest
++from alicia_flexible_grasp_supervisor.msg import ObjectPose, Grasp6DPlan
++from geometry_msgs.msg import Pose
++
++
++def actual_plan(source):
++    def fill(target, value):
++        for key, item in vars(value).items():
++            if not hasattr(target, key):
++                continue
++            current = getattr(target, key)
++            if isinstance(item, NS) and hasattr(current, '__slots__'):
++                fill(current, item)
++            elif key == 'poses':
++                target.poses = [fill(Pose(), pose) for pose in item]
++            else:
++                setattr(target, key, deepcopy(item))
++        return target
++    plan = fill(Grasp6DPlan(), source)
++    # The source fixture was audit-only and has no embedded geometry. Supply
++    # explicit synthetic geometry, then run the original association gate.
++    plan.object_geometry.header = deepcopy(plan.header)
++    plan.object_geometry.valid = True
++    plan.object_geometry.target_track_id = plan.target_track_id
++    plan.object_geometry.pose_base.position.x = .1
++    plan.object_geometry.pose_base.position.y = .02
++    plan.object_geometry.pose_base.position.z = .3
++    plan.object_geometry.pose_base.orientation.w = 1.
++    plan.object_geometry.size_xyz_m.x = .03
++    plan.object_geometry.size_xyz_m.y = .03
++    plan.object_geometry.size_xyz_m.z = .04
++    plan.object_geometry.support_normal_base.z = 1.
++    return plan
++
++
++@pytest.fixture
++def qualified_context(context, monkeypatch):
++    c = context
++    n = c.node
++    c.plan = actual_plan(c.plan)
++    begin(c)
++    n.__dict__.pop('_observation_measurement_scope')
++    n.__dict__.pop('_set_near_field_active')
++    n.__dict__.pop('set_state')
++    c.events = []
++    c.phases = []
++    c.requests = []
++    c.ack_filter = lambda participant, request: True
++    c.after_ack = lambda participant, request: None
++    c.cfg = dict(near_field_replan_enabled=True, near_field_replan_required=True,
++                 near_field_strategy='single_snapshot_direct', near_field_replan_timeout_sec=12.)
++    monkeypatch.setattr(module.rospy, 'get_param_cached',
++                        lambda name, default=None: c.params.get(name, default))
++    n._following_evidence_lock = threading.RLock()
++    n._following_epoch_ns = c.proof['epoch_ns']
++    n.stage = base.GraspStages.MOVE_PREGRASP
++    n._bound_execution_plan = deepcopy(c.plan)
++    n._bound_execution_plan_id = c.plan.plan_id
++    n._bound_execution_plan_digest = committed_plan_digest(c.plan)
++    n._execution_authority_revoked = False
++    n.latest_target_geometry = None
++    n._near_field_active = False
++    n._near_field_phase_id = 0
++    n.pub = NS(publish=lambda message: c.events.append(('state', message.state)))
++    n.near_field_pub = NS(publish=lambda message: c.events.append(('active', message.data)))
++
++    def phase_publish(message):
++        c.events.append(('phase', message.active))
++        c.phases.append(deepcopy(message))
++    n.near_field_phase_pub = NS(publish=phase_publish)
++
++    def publish(message):
++        payload = json.loads(message.data)
++        c.requests.append(payload)
++        c.events.append(('request', payload['state']))
++        stamps = []
++        if payload['state'] == 'requalifying':
++            stamps = [payload['arrival_stamp_ns'] + i*100_000_000 for i in (1, 2, 3)]
++            c.now[0] = stamps[-1] + 1
++            obj = ObjectPose()
++            obj.header.stamp = at_ns(stamps[-1]); obj.header.frame_id = 'base_link'
++            obj.pose_base.header = deepcopy(obj.header)
++            obj.pose_base.pose.position = deepcopy(c.plan.object_geometry.pose_base.position)
++            obj.detected = True; obj.label = 'unknown_small'; obj.confidence = .99
++            n.latest_obj = obj
++            assert n._observed_target_matches_plan(c.plan, obj, c.cfg)
++        for participant in contract.PARTICIPANTS:
++            if not c.ack_filter(participant, payload):
++                continue
++            ack = contract.measurement_ack(payload, participant, accepted=True,
++                qualified=payload['state'] == 'requalifying', source_stamps_ns=stamps)
++            n._observation_measurement_ack_cb(NS(data=json.dumps(ack)))
++            c.events.append(('ack', payload['state'], participant))
++            c.after_ack(participant, payload)
++    n._observation_measurement_pub = NS(publish=publish)
++    return c
++
++
++def finish(c, view='first'):
++    n = c.node
++    if view == 'supplement':
++        n._observe_return_session['view_index'] = 2
++    elif view == 'return':
++        n._observe_return_session['phase'] = 'returning'
++    req = n._observation_measurement_begin(c.plan, 'return' if view == 'return' else 'observation')
++    c.now[0] += 200_000_000
++    n._last_motion_settle_sample = dict(epoch_ns=n._following_epoch_ns,
++        stationary_window_start_ns=req['stamp_ns']+10_000_000,
++        stationary_window_end_ns=req['stamp_ns']+100_000_000)
++    n._observation_measurement_finish(c.plan, c.cfg)
++    return deepcopy(n._observation_measurement_request)
++
++
++@pytest.mark.parametrize('view', ['first', 'supplement', 'return'])
++def test_qualified_pair_precedes_actual_phase_creation_and_reuse_never_renews(qualified_context, view):
++    c = qualified_context
++    done = finish(c, view)
++    assert len(c.phases) == 1
++    phase = c.phases[0]
++    assert phase.active and phase.planning_stage == 'contact_replan'
++    assert phase.reference_source_stamp.to_nsec() == done['source_stamps_ns'][-1]
++    assert phase.reference_target_track_id == c.plan.target_track_id
++    assert phase.reference_center_valid
++    state_i = c.events.index(('state', 'PLAN_PREGRASP'))
++    phase_i = c.events.index(('phase', True))
++    for participant in contract.PARTICIPANTS:
++        assert c.events.index(('ack', 'qualified', participant)) < state_i < phase_i
++    assert phase.deadline.to_nsec() == min(done['deadline_ns'], phase.header.stamp.to_nsec()+12_000_000_000)
++    c.now[0] += 1_000_000_000
++    reused = c.node._ensure_qualified_station_phase(c.plan, c.cfg)
++    assert reused == phase
++    assert len(c.phases) == 1 and c.node._near_field_phase_id == 1
++    assert c.node._observation_measurement_request == done
++    assert len(c.gateways) == 1  # Only the fixture's pre-existing origin capture.
++
++
++@pytest.mark.parametrize('change', ['lease', 'request', 'plan_digest', 'source', 'qualified_missing',
++                                  'ack_missing', 'ack_replaced', 'phase_id', 'phase_deadline',
++                                  'phase_reference', 'phase_inactive', 'internal_phase_id',
++                                  'internal_phase_inactive', 'session_view', 'session_deadline'])
++def test_reuse_rejects_changed_binding_without_new_phase(qualified_context, change):
++    c = qualified_context; n = c.node
++    done = finish(c)
++    plan = deepcopy(c.plan)
++    if change == 'lease': n._observation_measurement_request['lease_id'] += '-wrong'
++    elif change == 'request': n._observation_measurement_request['request_id'] += '-wrong'
++    elif change == 'plan_digest': plan.poses[0].position.x += .001
++    elif change == 'source': n._observation_measurement_request['source_stamps_ns'][-1] += 1
++    elif change == 'qualified_missing': n._observation_measurement_request['state'] = 'requalifying'
++    elif change == 'ack_missing': n._observation_measurement_acks.pop((done['request_id'], 'remote'))
++    elif change == 'ack_replaced': n._observation_measurement_acks[(done['request_id'], 'unknown')]['accepted'] = False
++    elif change == 'phase_id': n._published_near_field_phase.phase_id += 1
++    elif change == 'phase_deadline': n._published_near_field_phase.deadline += module.rospy.Duration(1.)
++    elif change == 'phase_reference': n._published_near_field_phase.reference_source_stamp += module.rospy.Duration(.001)
++    elif change == 'internal_phase_id': n._near_field_phase_id += 1
++    elif change == 'internal_phase_inactive': n._near_field_active = False
++    elif change == 'session_view': n._observe_return_session = dict(n._observe_return_session, view_index=2)
++    elif change == 'session_deadline': n._observe_return_session = dict(n._observe_return_session, deadline_ns=str(c.now[0]+1_000_000_000))
++    else: n._published_near_field_phase.active = False
++    with pytest.raises((ValueError, RuntimeError)):
++        n._ensure_qualified_station_phase(plan, c.cfg)
++    assert len([phase for phase in c.phases if phase.active]) == 1
++
++
++@pytest.mark.parametrize('fault', ['manual', 'inactive', 'shutdown', 'epoch', 'session_deadline',
++                                 'phase_deadline', 'selection'])
++def test_reuse_rechecks_current_owner_and_deadline(qualified_context, monkeypatch, fault):
++    c = qualified_context; n = c.node
++    finish(c)
++    if fault == 'manual': c.params['/gui/joint_direct_mode'] = True
++    elif fault == 'inactive': n.active = False
++    elif fault == 'shutdown': monkeypatch.setattr(module.rospy, 'is_shutdown', lambda: True)
++    elif fault == 'epoch': n._following_epoch_ns += 1
++    elif fault == 'session_deadline': c.now[0] = int(n._observe_return_session['deadline_ns'])
++    elif fault == 'phase_deadline': c.now[0] = c.phases[0].deadline.to_nsec()
++    else: c.params[module.SELECTION_PARAM]['generation'] += 1
++    with pytest.raises((ValueError, RuntimeError)):
++        n._ensure_qualified_station_phase(c.plan, c.cfg)
++    assert len([phase for phase in c.phases if phase.active]) == 1
++
++
++def test_final_qualified_ack_owner_loss_does_not_publish_phase(qualified_context):
++    c = qualified_context
++    def invalidate(participant, request):
++        if participant == 'remote' and request['state'] == 'qualified':
++            c.params['/gui/joint_direct_mode'] = True
++    c.after_ack = invalidate
++    with pytest.raises((ValueError, RuntimeError)):
++        finish(c)
++    assert not c.phases and not any(event == ('state', 'PLAN_PREGRASP') for event in c.events)
++
++
++def test_failed_qualification_never_publishes_phase(qualified_context):
++    c = qualified_context
++    def invalidate(participant, request):
++        if participant == 'remote' and request['state'] == 'requalifying':
++            c.node._observation_measurement_acks[(request['request_id'], participant)]['accepted'] = False
++    c.after_ack = invalidate
++    with pytest.raises((ValueError, RuntimeError)):
++        finish(c)
++    assert not c.phases
++
++
++def test_original_finally_phase_deactivation_prevents_reuse(qualified_context):
++    c = qualified_context
++    finish(c)
++    # The original start_cb finally owns deactivation; raw set_state never
++    # claimed to retire a phase. Exercise that unchanged terminal operation.
++    c.node._set_near_field_active(False)
++    assert c.node._near_field_active is False
++    with pytest.raises((ValueError, RuntimeError)):
++        c.node._ensure_qualified_station_phase(c.plan, c.cfg)
++    assert len([phase for phase in c.phases if phase.active]) == 1
++
++
++def test_new_ready_between_actual_qualified_ack_and_phase_keeps_original_stamp(qualified_context):
++    c = qualified_context
++    def newer_frame(participant, request):
++        if participant == 'remote' and request['state'] == 'qualified':
++            newer = deepcopy(c.node.latest_obj)
++            newer.header.stamp += module.rospy.Duration(0, 1)
++            newer.pose_base.header.stamp = newer.header.stamp
++            c.node.latest_obj = newer
++            c.now[0] += 2
++    c.after_ack = newer_frame
++    done = finish(c)
++    assert c.node.latest_obj.header.stamp.to_nsec() > done['source_stamps_ns'][-1]
++    assert c.phases[0].reference_source_stamp.to_nsec() == done['source_stamps_ns'][-1]
++
++
++@pytest.mark.parametrize('fault', ['request', 'ack', 'manual', 'epoch', 'expired', 'session_view', 'session_deadline'])
++@pytest.mark.parametrize('existing', [False, True])
++def test_owner_change_while_waiting_for_real_plan_lock_never_creates_or_reuses(
++        qualified_context, monkeypatch, fault, existing):
++    c = qualified_context; n = c.node
++    if existing:
++        done = finish(c)
++    else:
++        # Isolate construction after an actual completed measurement exchange;
++        # automatic finish-to-phase ordering has separate unmodified tests.
++        with monkeypatch.context() as delay_phase:
++            delay_phase.setattr(n, '_ensure_qualified_station_phase', lambda *a: None)
++            done = finish(c)
++        assert not c.phases
++    active_before = len([phase for phase in c.phases if phase.active])
++    real = n._grasp6d_plan_guard()
++    waiting = threading.Event()
++    main_ident = threading.get_ident()
++    class WaitingGuard:
++        def __enter__(self):
++            if threading.get_ident() != main_ident:
++                waiting.set()
++            real.acquire()
++            return self
++        def __exit__(self, *args):
++            real.release()
++    n._grasp6d_plan_lock = WaitingGuard()
++    outcomes = []
++    def worker():
++        try:
++            outcomes.append(('returned', n._ensure_qualified_station_phase(c.plan, c.cfg)))
++        except Exception as error:
++            outcomes.append(('rejected', str(error)))
++    real.acquire()
++    thread = threading.Thread(target=worker)
++    thread.start()
++    try:
++        assert waiting.wait(2.)
++        if fault == 'request':
++            n._observation_measurement_request = dict(done, lease_id='new-lease')
++        elif fault == 'ack':
++            with n._observe_return_condition:
++                n._observation_measurement_acks.pop((done['request_id'], 'remote'))
++        elif fault == 'manual': c.params['/gui/joint_direct_mode'] = True
++        elif fault == 'epoch': n._following_epoch_ns += 1
++        elif fault == 'session_view': n._observe_return_session = dict(n._observe_return_session, view_index=2)
++        elif fault == 'session_deadline': n._observe_return_session = dict(n._observe_return_session, deadline_ns=str(c.now[0]+1_000_000_000))
++        else: c.now[0] = (c.phases[0].deadline.to_nsec() if existing else int(done['deadline_ns']))
++    finally:
++        real.release()
++        thread.join(3.)
++    assert not thread.is_alive()
++    assert len(outcomes) == 1 and outcomes[0][0] == 'rejected', outcomes
++    assert len([phase for phase in c.phases if phase.active]) == active_before
++
++
++@pytest.mark.parametrize('kind', ['ros', 'monotonic'])
++def test_phase_budget_cannot_be_renewed_after_clock_expiry(qualified_context, monkeypatch, kind):
++    c = qualified_context; n = c.node
++    finish(c)
++    phase = deepcopy(c.phases[0])
++    if kind == 'ros':
++        c.now[0] = phase.deadline.to_nsec()
++    else:
++        import alicia_grasp_modes.observe_return_task as task
++        expired_monotonic = n._qualified_station_phase['monotonic_deadline']
++        monkeypatch.setattr(task.time, 'monotonic', lambda: expired_monotonic)
++    with pytest.raises((ValueError, RuntimeError)):
++        n._ensure_qualified_station_phase(c.plan, dict(c.cfg, near_field_replan_timeout_sec=300.))
++    assert len([p for p in c.phases if p.active]) == 1
++    assert c.phases[0].deadline == phase.deadline
++
++
++def test_returned_session_reuses_exact_returning_measurement_phase(qualified_context):
++    c = qualified_context; n = c.node
++    finish(c, 'return')
++    phase = deepcopy(c.phases[0])
++    n._observe_return_session = dict(n._observe_return_session, phase='returned',
++        return_verified_stamp_ns=str(c.now[0]-1), contact_deadline_ns=str(phase.deadline.to_nsec()))
++    c.now[0] += 200_000_000
++    assert n._ensure_qualified_station_phase(c.plan, c.cfg) == phase
++    assert len(c.phases) == 1 and n._near_field_phase_id == 1
++
++
++@pytest.mark.parametrize('age_ns', [800_000_000, 800_000_001])
++def test_newer_ready_cannot_refresh_expired_qualified_source_before_first_phase(
++        qualified_context, monkeypatch, age_ns):
++    c = qualified_context; n = c.node
++    with monkeypatch.context() as delay_phase:
++        delay_phase.setattr(n, '_ensure_qualified_station_phase', lambda *a: None)
++        done = finish(c)
++    c.now[0] = done['source_stamps_ns'][-1] + age_ns
++    n.latest_obj = deepcopy(n.latest_obj)
++    n.latest_obj.header.stamp = at_ns(c.now[0]-1)
++    n.latest_obj.pose_base.header.stamp = at_ns(c.now[0]-1)
++    with pytest.raises(ValueError, match='FRESH_COMPLETED_SOURCE_REQUIRED'):
++        n._ensure_qualified_station_phase(c.plan, c.cfg)
++    assert not any(p.active for p in c.phases)
++    assert n._near_field_active is False
++
++
++@pytest.mark.parametrize('fault', ['manual', 'inactive', 'epoch', 'selection'])
++def test_owner_loss_during_actual_phase_publication_retires_phase(
++        qualified_context, fault):
++    c = qualified_context; n = c.node
++    publish = n.near_field_phase_pub.publish
++    def publish_then_invalidate(message):
++        publish(message)
++        if not message.active:
++            return
++        if fault == 'manual': c.params['/gui/joint_direct_mode'] = True
++        elif fault == 'inactive': n.active = False
++        elif fault == 'epoch': n._following_epoch_ns += 1
++        else: c.params[module.SELECTION_PARAM]['generation'] += 1
++    n.near_field_phase_pub.publish = publish_then_invalidate
++    with pytest.raises((ValueError, RuntimeError)):
++        finish(c)
++    assert [p.active for p in c.phases] == [True, False]
++    assert n._near_field_active is False
++    assert n._qualified_station_phase is None
++    assert len(c.gateways) == 1  # Original fixture capture only; no contact action.

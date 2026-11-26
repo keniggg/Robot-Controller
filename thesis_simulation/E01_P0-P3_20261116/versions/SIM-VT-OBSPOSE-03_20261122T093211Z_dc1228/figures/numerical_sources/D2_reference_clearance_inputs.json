@@ -1,0 +1,14 @@
+{
+  "inputs": [
+    {
+      "path": "plans/fcl_actual_references/reference_coverage.json",
+      "sha256": "d123b1ebd9a4159faafc9ce38043c11eaa77948549cbf86095a89411a68f87dd"
+    }
+  ],
+  "csv": {
+    "path": "figures/numerical_sources/D2_reference_clearance.csv",
+    "sha256": "3eb771a6ad849b5e324985c10374aa8ab6e464494580f77272a6719c3f532731"
+  },
+  "trial": "SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228",
+  "formal_exposures": 0
+}

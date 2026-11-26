@@ -1,0 +1,173 @@
+{
+  "actual_aperture_m": 0.049999484467285665,
+  "contacts": [
+    {
+      "body1": "diagnostic_target",
+      "body2": "detected_support",
+      "distance_m": -0.0001821144402507453,
+      "force_torque_contact_frame": [
+        0.012874643783311747,
+        5.204170427930421e-19,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "geom1": 21,
+      "geom2": 23,
+      "normal_contact_frame": [
+        -0.0,
+        -0.0,
+        -1.0
+      ],
+      "normal_force_n": 0.012874643783311747,
+      "position_m": [
+        -0.1253802153644798,
+        -0.3225186871000719,
+        -0.00018211444025074616
+      ],
+      "target_finger": false,
+      "target_support": true
+    },
+    {
+      "body1": "diagnostic_target",
+      "body2": "detected_support",
+      "distance_m": -0.0001821144402507453,
+      "force_torque_contact_frame": [
+        0.01287464378331174,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "geom1": 21,
+      "geom2": 23,
+      "normal_contact_frame": [
+        -0.0,
+        -0.0,
+        -1.0
+      ],
+      "normal_force_n": 0.01287464378331174,
+      "position_m": [
+        -0.0714485124199691,
+        -0.37942151143687486,
+        -0.00018211444025074616
+      ],
+      "target_finger": false,
+      "target_support": true
+    },
+    {
+      "body1": "diagnostic_target",
+      "body2": "detected_support",
+      "distance_m": -0.00018211444025074497,
+      "force_torque_contact_frame": [
+        0.012874643783311763,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "geom1": 21,
+      "geom2": 23,
+      "normal_contact_frame": [
+        -0.0,
+        -0.0,
+        -1.0
+      ],
+      "normal_force_n": 0.012874643783311763,
+      "position_m": [
+        -0.14404056758003086,
+        -0.3402047085631251,
+        -0.00018211444025074616
+      ],
+      "target_finger": false,
+      "target_support": true
+    },
+    {
+      "body1": "diagnostic_target",
+      "body2": "detected_support",
+      "distance_m": -0.00018211444025074497,
+      "force_torque_contact_frame": [
+        0.012874643783311756,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "geom1": 21,
+      "geom2": 23,
+      "normal_contact_frame": [
+        -0.0,
+        -0.0,
+        -1.0
+      ],
+      "normal_force_n": 0.012874643783311756,
+      "position_m": [
+        -0.09010886463552019,
+        -0.39710753289992806,
+        -0.00018211444025074616
+      ],
+      "target_finger": false,
+      "target_support": true
+    }
+  ],
+  "initial_ctrl": [
+    -1.8607186957052828,
+    0.3390097541227267,
+    -0.11351457830353745,
+    -0.010737865515199488,
+    -0.3712233506683252,
+    -0.006135923151542565,
+    -0.025,
+    0.025
+  ],
+  "initial_qpos": [
+    -1.8607186805391034,
+    0.3349661807422812,
+    -0.11920352649293574,
+    -0.010730818460017506,
+    -0.37276890309543714,
+    -0.006152439222218723,
+    -0.02499954624715729,
+    0.02500044422391421,
+    -0.10774454,
+    -0.35981311,
+    0.00588577111949851,
+    0.39502887597476455,
+    4.78871835842223e-18,
+    1.1435166924985936e-17,
+    0.9186687036936189
+  ],
+  "initial_qvel": [
+    1.855797897709434e-08,
+    -0.005169658581046486,
+    -0.007200298356479171,
+    9.848614307305672e-06,
+    -0.0021228161750501953,
+    -2.504094196311669e-05,
+    1.221654648511931e-07,
+    1.2208278182663422e-07,
+    -2.3133501930012435e-18,
+    -1.982871594001062e-18,
+    -6.0634029504010227e-05,
+    -4.928342268722697e-16,
+    -1.966257504590277e-17,
+    0.0
+  ],
+  "initial_scene": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-FIXTURE-02_20261119T095348Z_f41a80/configs/initial_scene.json",
+    "sha256": "4cc89fca247f0ceea9a0e99bd9711d3be1acaf23447564df0af79212a67c7f8d"
+  },
+  "mj_step_calls": 0,
+  "model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+  "passed": false,
+  "reason": "RESEARCH_CARTON_INITIAL_STATE_CLOCK_OR_NONFINITE",
+  "requested_opening_m": 0.05,
+  "schema": 1,
+  "scope": "same-model original worker reset and contact classifier, no path or closure",
+  "simulation_time_s": 0.25600000000000017,
+  "source_group_id": "SIM-VT-FIXTURE-02_carton_fixed_scene_development_01"
+}

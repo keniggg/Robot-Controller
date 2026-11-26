@@ -1,0 +1,185 @@
+{
+  "trial_id": "G0",
+  "verdict": "PASS",
+  "run_id": "mujoco-19e28e4d3d6d45858add08d9f84c10ee",
+  "model_sha256": "8bde742a3ac455140d1aa447b3d757b80fe2740b010fa316bb5083207275f940",
+  "physical_steps": 4000,
+  "time_range_s": [
+    0.002,
+    7.999999999999341
+  ],
+  "qualification_scope": "r27 component object; simulation-derived; abstract tactile",
+  "frozen_policy": {
+    "gap_speed_m_s": 0.0001,
+    "side_speed_m_s": 0.0001,
+    "dwell_s": 0.05,
+    "stop_deadline_s": 1.0,
+    "hold_s": 1.0,
+    "definition": "predeclared engineering observation only; not hardware limits"
+  },
+  "trial_settings": {
+    "trigger": "shadow",
+    "delay_steps": 0,
+    "drop_source_ticks": [],
+    "fault_stop": false
+  },
+  "original_guard_and_bounds": {
+    "guarded_numeric_limits_completed": true,
+    "original_termination": "completed",
+    "original_error": null,
+    "original_stage_component_passed": true,
+    "original_qpos_write_after_reset": false,
+    "native_isolation_passed": true,
+    "arm_target_unchanged": true,
+    "arm_joint_range_during_run_rad": [
+      1.0553014219594203e-05,
+      2.9026353089989243e-06,
+      7.402379467169595e-06,
+      3.070549675892459e-06,
+      5.376043895610749e-06,
+      5.10600660297289e-06
+    ],
+    "physical_opening_limits_respected": true,
+    "command_gap_limits_respected": true,
+    "first_finger_contact_step_offline_only": 695,
+    "first_bilateral_step_offline_only": 698,
+    "raw_finger_contact_steps_offline_only": 3306,
+    "cad_minus_joint_gap_range_m": [
+      -5.060037860590838e-07,
+      -5.060036895043751e-07
+    ],
+    "display_rgbd_frame_count": 41
+  },
+  "receipts": {
+    "request": null,
+    "accepted": null,
+    "first_reference_change": null,
+    "first_write": null,
+    "first_feedback_confirmation": null
+  },
+  "receipt_lifecycle_found_and_causal": null,
+  "request_origin": null,
+  "online_physical_stop_confirmation": null,
+  "online_hold_end": null,
+  "runtime_summary": {
+    "trial_id": "G0",
+    "run_id": "mujoco-19e28e4d3d6d45858add08d9f84c10ee",
+    "termination": "completed",
+    "actual_total_steps": 4000,
+    "protocol_sha256": "006f692ed02bdc9d811ad935b1a2965aa3123d26a4a20a8b3145d6b7c1182e31",
+    "case": {
+      "trigger": "shadow",
+      "delay_steps": 0,
+      "drop_source_ticks": [],
+      "fault_stop": false
+    },
+    "request_step": null,
+    "stop_confirm_step": null,
+    "hold_end_step": null,
+    "observer_inline_wait_wall_ns": 558504736,
+    "max_single_inline_observer_wall_ns": 4839271,
+    "decisions": 800,
+    "original_arm_only_reference": true,
+    "live_research_realtime_claim": false,
+    "stop_contract": {
+      "run_id": "mujoco-19e28e4d3d6d45858add08d9f84c10ee",
+      "trial_id": "G0",
+      "curve_id": "5ec7cd2b38e0fbbe0b4d4980488113282ff5d3af228b5031afef6d1527a109e2",
+      "source_initial_reference": [
+        -1.9828302047587534,
+        -0.3902132484560647,
+        0.5923973012857365,
+        0.014882787224008995,
+        -0.8096691931095594,
+        -0.7133565878225044,
+        -0.025,
+        0.025
+      ],
+      "source_final_reference": [
+        -1.9828302047587534,
+        -0.3902132484560647,
+        0.5923973012857365,
+        0.014882787224008995,
+        -0.8096691931095594,
+        -0.7133565878225044,
+        -0.018977945460576053,
+        0.018977945460576053
+      ],
+      "opening_scope_m": [
+        0.037955890921152105,
+        0.05
+      ],
+      "preparation_steps": 400,
+      "closing_steps": 400,
+      "stop_latched": false,
+      "original_closing_steps": 400,
+      "verified_held_steps": 0,
+      "last_feedback_step": 4000,
+      "frozen_reference": null,
+      "pending_step": null,
+      "old_curve_resumed_count": 0,
+      "blocked_old_curve_attempts": 0,
+      "stop_request": null,
+      "first_hold_reference": null,
+      "first_hold_write": null,
+      "first_hold_feedback": null,
+      "physical_stop_claimed_by_interface": false,
+      "reference_selection_scope": "terminate owned fixed closure; retain applied reference"
+    },
+    "independent_full_scene_permit": "BLOCKED",
+    "private_raw_contact_made_available_to_controller": false,
+    "post_step_semantics": "integrated qpos/qvel at n, contacts recalculated by existing mj_forward at n using previous interval ctrl"
+  },
+  "fault_latch_recovery_events": [],
+  "retention_receipts": [],
+  "metrics": null,
+  "units": {
+    "time": "s",
+    "aperture": "m",
+    "finger_position": "m",
+    "finger_speed": "m/s",
+    "arm_position": "rad"
+  },
+  "source_files": {
+    "trajectory": {
+      "path": "runs/G0/physics/round_00/trajectory.jsonl",
+      "sha256": "4d642fc1e14d6a6d4436a8fe1b7965cc6dc65745ce8fc54cc6772f68e715ef28"
+    },
+    "original_result": {
+      "path": "runs/G0/physics/round_00/results.json",
+      "sha256": "4b10619ed4f5518b47f82e39402c8e5d1c74e369b260e1068ffe351fa2bd9027"
+    },
+    "isolation": {
+      "path": "runs/G0/physics/isolation_result.json",
+      "sha256": "faf006599d232cc8367aed13fda383c572a7a744605c17b23e79f0d76c070c52"
+    },
+    "model": {
+      "path": "runs/G0/physics/scene/model.xml",
+      "sha256": "8bde742a3ac455140d1aa447b3d757b80fe2740b010fa316bb5083207275f940"
+    },
+    "scene": {
+      "path": "runs/G0/physics/scene/manifest.json",
+      "sha256": "eca76d10bbe9eb056d2285eec7a1dd2ce4873928dfb3402618f78a4346c45996"
+    },
+    "receipts": {
+      "path": "runs/G0/physics/research/grip_receipts.jsonl",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "research_runtime": {
+      "path": "runs/G0/physics/research/grip_summary.json",
+      "sha256": "cc1dabbcd5e2d2700b00253fdb2b4f505704571cb4ae50ef88de268693b8efa1"
+    },
+    "online_observer": {
+      "path": "runs/G0/physics/research/observer_summary.json",
+      "sha256": "a2df831e9b4e0616c58e58fa97db8ea6af35501dc2ed216d6f517f8d93e13a47"
+    },
+    "online_decisions": {
+      "path": "runs/G0/physics/research/online_decisions.jsonl",
+      "sha256": "dc58745cd528d69a31f1844e2148b301debb3a9ebc8174c403b895bed009022b"
+    },
+    "protocol": {
+      "path": "configs/protocol.json",
+      "sha256": "006f692ed02bdc9d811ad935b1a2965aa3123d26a4a20a8b3145d6b7c1182e31"
+    }
+  }
+}

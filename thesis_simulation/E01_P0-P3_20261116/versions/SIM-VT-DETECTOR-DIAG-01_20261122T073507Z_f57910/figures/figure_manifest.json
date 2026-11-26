@@ -1,0 +1,56 @@
+{
+  "plots": {
+    "F01": {
+      "script": "source_snapshot/visibility_figures.py",
+      "script_sha256": "de5cf89fe4f475ed6b4a4193815f7ebe0fbccc202d84608cf0a541e488ba6337",
+      "outputs": {
+        "figures/thesis_png/F01_archived_rgb.png": "b44103a536098a9c946748e4c3d7b3ecadede977cba9a415444224a09fc4f74c",
+        "figures/thesis_pdf/F01_archived_rgb.pdf": "d96ac42060302a3a02ea2675998ec2cfadbdb6ce3c3958bfc40ec404fbd989fa",
+        "figures/numerical_sources/F01_archived_rgb.json": "4551007358f06d779c5736817727236f18d58369ac65a8f6e324e32c2d6db92a"
+      }
+    },
+    "F02": {
+      "script": "source_snapshot/visibility_figures.py",
+      "script_sha256": "de5cf89fe4f475ed6b4a4193815f7ebe0fbccc202d84608cf0a541e488ba6337",
+      "outputs": {
+        "figures/thesis_png/F02_candidate_stages.png": "0634bdfffffaab13fa317e5e5d9ac4d1c632211fa8543ed44700deafd915fa87",
+        "figures/thesis_pdf/F02_candidate_stages.pdf": "25ba91e7dc28112ad2ee06f23ab79d549a32b5876ba0af05423bc38d9dae8efc",
+        "figures/numerical_sources/F02_candidate_stages.json": "5fffea7fd3d3f2ba80d29906da787187076547d063df252f03590f2f7834bf61"
+      }
+    },
+    "F03": {
+      "script": "source_snapshot/visibility_figures.py",
+      "script_sha256": "de5cf89fe4f475ed6b4a4193815f7ebe0fbccc202d84608cf0a541e488ba6337",
+      "outputs": {
+        "figures/thesis_png/F03_score_and_visibility.png": "d6c92cf5c0f34a7fc77205e77d4ad3cfefa59ea20852c8c91f6dfb0c0f76871d",
+        "figures/thesis_pdf/F03_score_and_visibility.pdf": "7c224d47645bf2d5f4551d9f743213d238630740c37b6e1740851d9da4f86d9c",
+        "figures/numerical_sources/F03_score_and_visibility.json": "dc9abc703a3360da82239e9f389576021b332b83cf84189def7fe79a8535ebdd"
+      }
+    },
+    "F04": {
+      "script": "source_snapshot/q2_plot.py",
+      "script_sha256": "4c1311f4e936df0c80b68b6147fd0ff3d5cfc76e3f1fddf55b4ec181f9c857a8",
+      "outputs": {
+        "figures/thesis_png/F04_m3_q2_support.png": "5956b01b324f02525c53856ad462fb932adeeeb4e052657ba31e072b6964a09c",
+        "figures/thesis_pdf/F04_m3_q2_support.pdf": "4d299c65e32a4d434b8e7074736ad58781cc572e298820618911c14d53f443e6",
+        "figures/numerical_sources/F04_m3_q2_support.json": "07aae7d07e6978197c0ace5269eb999229c02a523220fb1540d47e2956fb5d0e"
+      }
+    },
+    "F05": {
+      "script": "source_snapshot/plot_timeline.py",
+      "script_sha256": "072986c9b5779339274446a79cdd846917cd78be1df8b8758513c24386de99db",
+      "outputs": {
+        "figures/thesis_png/F05_anchor_and_touch.png": "a03d770a90ceb73adde13f53fe48d9157fe50f65e6c33217dabd62249297c06e",
+        "figures/thesis_pdf/F05_anchor_and_touch.pdf": "b80c49f4eb9aa505e129119529bda0cd8ff3562f2ee87304887233cde7f8fae1",
+        "figures/numerical_sources/F05.json": "b4c2605c1efcfacd9a8d35f85aa275300edd8db675c7386a9def95ab47359db8"
+      }
+    }
+  },
+  "original_exposure_hashes": "audit/input_frames.csv",
+  "diagnostic_seal": "audit/detector_prediction_seal.json",
+  "rebuild_evidence": [
+    "results/visibility/figure_manifest.json",
+    "results/q2/figure_receipt.json",
+    "F05 independently reproduced from numerical source within figure_manifest.py"
+  ]
+}

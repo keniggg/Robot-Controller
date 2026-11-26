@@ -1,0 +1,657 @@
+{
+  "schema": 1,
+  "scope": "Read-only actual new P3-R figure review; no regeneration/physics/inference started",
+  "reviewed_at_utc": "2026-11-17T16:41:16.868683+00:00",
+  "root": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b",
+  "canonical_file_count": 20,
+  "canonical_sha_checks": [
+    {
+      "figure_id": "p3r_figure_01",
+      "kind": "png",
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/figures/thesis_png/p3r_figure_01_platform.png",
+      "sha256": "4ad4984a75d6723534dd8276d3102443eee0e3c6a1abda00bbfe245dbf202164",
+      "matches_manifest": true
+    },
+    {
+      "figure_id": "p3r_figure_01",
+      "kind": "pdf",
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/figures/thesis_pdf/p3r_figure_01_platform.pdf",
+      "sha256": "82208c5dc3cb4722fc558ba36f016a024c9203f6e2d1661951eb65016a0ef31d",
+      "matches_manifest": true
+    },
+    {
+      "figure_id": "p3r_figure_02",
+      "kind": "png",
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/figures/thesis_png/p3r_figure_02_observed_stages.png",
+      "sha256": "d14fd673f0c2f69df73124dc60642d984a23889a4357c5b5d075e759c0f08b90",
+      "matches_manifest": true
+    },
+    {
+      "figure_id": "p3r_figure_02",
+      "kind": "pdf",
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/figures/thesis_pdf/p3r_figure_02_observed_stages.pdf",
+      "sha256": "0ef5495ec962e65a48f42f34b46e186dc0e6d7592cdd9c0ecbea2a1bc7cebac6",
+      "matches_manifest": true
+    },
+    {
+      "figure_id": "p3r_figure_03",
+      "kind": "png",
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/figures/thesis_png/p3r_figure_03_dynamics_contact.png",
+      "sha256": "3a424cd552c3a5745fed972a71c8b95d49c4d47622648283c9cef2c4f2409143",
+      "matches_manifest": true
+    },
+    {
+      "figure_id": "p3r_figure_03",
+      "kind": "pdf",
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/figures/thesis_pdf/p3r_figure_03_dynamics_contact.pdf",
+      "sha256": "5974265a3d5831cbdd5115aada9f5a6173dcd9e32122f268152967204da787f9",
+      "matches_manifest": true
+    },
+    {
+      "figure_id": "p3r_figure_04",
+      "kind": "png",
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/figures/thesis_png/p3r_figure_04_visibility_fov.png",
+      "sha256": "d0b80b3b1781f09814a60525b14e84fa2de2284b136f2218983f91dd14da714a",
+      "matches_manifest": true
+    },
+    {
+      "figure_id": "p3r_figure_04",
+      "kind": "pdf",
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/figures/thesis_pdf/p3r_figure_04_visibility_fov.pdf",
+      "sha256": "66cb7bfcf74effbf75c0bea91a46b82d3189531f603803988988d963afd5d438",
+      "matches_manifest": true
+    },
+    {
+      "figure_id": "p3r_figure_05",
+      "kind": "png",
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/figures/thesis_png/p3r_figure_05_depth_quality.png",
+      "sha256": "9debfbbe00ee4312f7ab09c811a03efbe04a614d0f7276c9a944d520174e9a21",
+      "matches_manifest": true
+    },
+    {
+      "figure_id": "p3r_figure_05",
+      "kind": "pdf",
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/figures/thesis_pdf/p3r_figure_05_depth_quality.pdf",
+      "sha256": "182ecdddc731087c35c8804ef2b75c37a72b06e3f3cbd4502cb4515960569d2c",
+      "matches_manifest": true
+    },
+    {
+      "figure_id": "p3r_figure_06",
+      "kind": "png",
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/figures/thesis_png/p3r_figure_06_predicted_masks.png",
+      "sha256": "efe420a950f51c487e8ff36c4a43893abc49e4dd9cd93967983b8e05b205a7a0",
+      "matches_manifest": true
+    },
+    {
+      "figure_id": "p3r_figure_06",
+      "kind": "pdf",
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/figures/thesis_pdf/p3r_figure_06_predicted_masks.pdf",
+      "sha256": "3b7f28ea57454fabad78d398bf822ef3b5b6b11ce9f1278e9f4d959e25aab895",
+      "matches_manifest": true
+    },
+    {
+      "figure_id": "p3r_figure_07",
+      "kind": "png",
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/figures/thesis_png/p3r_figure_07_segmentation_pose.png",
+      "sha256": "09f3a0870173b7694c9bdeddaec8e36b668ac0c5de66bb07e608b0670502d9ff",
+      "matches_manifest": true
+    },
+    {
+      "figure_id": "p3r_figure_07",
+      "kind": "pdf",
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/figures/thesis_pdf/p3r_figure_07_segmentation_pose.pdf",
+      "sha256": "10bed0fbe563f3e71eb2c7af06733e2d94481829a1ecbc9482a64dc407194185",
+      "matches_manifest": true
+    },
+    {
+      "figure_id": "p3r_figure_08",
+      "kind": "png",
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/figures/thesis_png/p3r_figure_08_age_loss.png",
+      "sha256": "36d32e89d4383d8ecc5d4c3949c696e06e9122f1ceddc25065a94b565f67653d",
+      "matches_manifest": true
+    },
+    {
+      "figure_id": "p3r_figure_08",
+      "kind": "pdf",
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/figures/thesis_pdf/p3r_figure_08_age_loss.pdf",
+      "sha256": "27b020bdad545a5f1e683705221e8788abb6769c8e6fa7497da1686c3282f59d",
+      "matches_manifest": true
+    },
+    {
+      "figure_id": "p3r_figure_09",
+      "kind": "png",
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/figures/thesis_png/p3r_figure_09_degradation_scope.png",
+      "sha256": "bf3819126b8d3c30d82bae58188650b34dcd8d5887de56647d59f8eb86f5d04d",
+      "matches_manifest": true
+    },
+    {
+      "figure_id": "p3r_figure_09",
+      "kind": "pdf",
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/figures/thesis_pdf/p3r_figure_09_degradation_scope.pdf",
+      "sha256": "76a6cf8673dbb56154e9fe8e0fa39a2670c5ac11972c916df20b6bb3fd141399",
+      "matches_manifest": true
+    },
+    {
+      "figure_id": "p3r_figure_10",
+      "kind": "png",
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/figures/thesis_png/p3r_figure_10_phase_coverage.png",
+      "sha256": "83e04c8ed05235c7325fbd030470c41e72be10c3f7feee89e968b6f57cd77e10",
+      "matches_manifest": true
+    },
+    {
+      "figure_id": "p3r_figure_10",
+      "kind": "pdf",
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/figures/thesis_pdf/p3r_figure_10_phase_coverage.pdf",
+      "sha256": "f412aea3308d31bf0983359d7efaf1ef89dac0d03b3a4133c0cef6a21e1d7541",
+      "matches_manifest": true
+    }
+  ],
+  "all_20_match": true,
+  "rebuild_report_status": "PASS",
+  "rebuild_manifest_sha_current_match": true,
+  "rebuild_engine_sha_current_match": true,
+  "rebuild_validator_sha_current_match": true,
+  "rebuild_comparison_count": 20,
+  "all_rebuild_comparisons_equal": true,
+  "old_anchor_count": 37,
+  "old_anchors_all_unchanged": true,
+  "old_anchor_checks": [
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/experiment_manifest.json",
+      "matches": true
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/figure_manifest.json",
+      "matches": true
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/data_lineage.csv",
+      "matches": true
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/final_delivery_manifest.json",
+      "matches": true
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/reports/毕业设计_E01_P0-P3阶段总报告.md",
+      "matches": true
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/reports/P3_数据采集和论文追溯系统验收报告.md",
+      "matches": true
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/reports/毕业设计_E01仿真任务执行清单.md",
+      "matches": true
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/documentation/复现实验说明.md",
+      "matches": true
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/reports/D405历史数据充分性结论.md",
+      "matches": true
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/reports/isolated_contract_tests.json",
+      "matches": true
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/reports/figure_rebuild_validation.json",
+      "matches": true
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/reports/source_and_history_integrity.json",
+      "matches": true
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/reports/source_and_history_integrity_resolution.json",
+      "matches": true
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/logs/E01/incidental_log_relocation_receipt.json",
+      "matches": true
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/logs/E01/mujoco_warning_log_from_initial_cwd.txt",
+      "matches": true
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/figures/thesis_png/figure_01_simulation_platform.png",
+      "matches": true
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/figures/thesis_png/figure_05_valid_depth_curve.png",
+      "matches": true
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/figures/thesis_png/figure_08_visibility_heatmap.png",
+      "matches": true
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/figures/thesis_png/figure_D405_history_evidence.png",
+      "matches": true
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/figures/thesis_png/figure_06_tracking_performance.png",
+      "matches": true
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/figures/thesis_png/figure_09_degradation_comparison.png",
+      "matches": true
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/figures/thesis_png/figure_10_failure_cases.png",
+      "matches": true
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/figures/thesis_png/figure_02_camera_view.png",
+      "matches": true
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/figures/thesis_png/figure_07_pose_error.png",
+      "matches": true
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/figures/thesis_png/figure_04_visibility_curve.png",
+      "matches": true
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/figures/thesis_png/figure_03_rgbd_visibility_stages.png",
+      "matches": true
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/figures/thesis_pdf/figure_10_failure_cases.pdf",
+      "matches": true
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/figures/thesis_pdf/figure_06_tracking_performance.pdf",
+      "matches": true
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/figures/thesis_pdf/figure_09_degradation_comparison.pdf",
+      "matches": true
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/figures/thesis_pdf/figure_D405_history_evidence.pdf",
+      "matches": true
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/figures/thesis_pdf/figure_07_pose_error.pdf",
+      "matches": true
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/figures/thesis_pdf/figure_08_visibility_heatmap.pdf",
+      "matches": true
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/figures/thesis_pdf/figure_01_simulation_platform.pdf",
+      "matches": true
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/figures/thesis_pdf/figure_04_visibility_curve.pdf",
+      "matches": true
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/figures/thesis_pdf/figure_02_camera_view.pdf",
+      "matches": true
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/figures/thesis_pdf/figure_05_valid_depth_curve.pdf",
+      "matches": true
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/figures/thesis_pdf/figure_03_rgbd_visibility_stages.pdf",
+      "matches": true
+    }
+  ],
+  "wrapper_process_state": {
+    "recorded_pid": 56431,
+    "proc_path_exists_now": false,
+    "registry_finished": false,
+    "recorded_start_utc": "2026-11-17T16:36:11.801441+00:00",
+    "host_namespace_check": {
+      "method": "approved require_escalated pgrep with exact leading python validation-script pattern",
+      "pattern": "^[^ ]*python[^ ]* .*validate_figure_rebuild.py",
+      "exit_code": 1,
+      "matching_live_validation_processes": 0,
+      "interpretation": "No matching validation child is alive at review time; original exit code is not reconstructed.",
+      "sandbox_proc_absence_alone_not_used_as_host_evidence": true
+    }
+  },
+  "wrapper_child_log_has_PASS": true,
+  "outer_143_is_not_child_exit0_evidence": true,
+  "vision_gt_separation_review": [
+    {
+      "trial_id": "P3R_dynamic_20261117T162413Z_bc4c25bf_A_long_box",
+      "frames": 301,
+      "pure_prediction_evaluation_key_count": 0,
+      "combined_evaluation_count": 301,
+      "prediction_status_counts": {
+        "no_detection": 59,
+        "not_scheduled": 242
+      },
+      "full_object_pose_error_finite_count": 0,
+      "first_pure_keys": [
+        "frame_id",
+        "acquisition_sim",
+        "delivery_sim",
+        "frame_age_sim_s",
+        "time_domain",
+        "prediction_scheduled",
+        "prediction_status",
+        "prediction_is_fresh",
+        "inference_wall_s",
+        "predictor_error",
+        "tracking_status",
+        "track_id",
+        "tracking_confidence",
+        "predicted_class",
+        "predicted_bbox_xywh",
+        "predicted_mask_pixels",
+        "depth_support_pixels",
+        "depth_support_ratio",
+        "depth_support_source",
+        "valid_depth_pixels_in_prediction",
+        "valid_depth_ratio_in_prediction",
+        "valid_depth_denominator",
+        "continuous_visual_loss_sim_s",
+        "longest_visual_loss_sim_s",
+        "loss_semantics",
+        "pose_estimation_status",
+        "pose_estimate",
+        "uses_hidden_ground_truth",
+        "processing_wall_s",
+        "trial_id",
+        "object_id",
+        "phase",
+        "regular_sample",
+        "source_rgb_path",
+        "source_depth_path",
+        "source_rgb_sha256",
+        "source_depth_sha256",
+        "source_support_path",
+        "source_support_sha256",
+        "predicted_mask_path",
+        "predicted_mask_sha256"
+      ]
+    },
+    {
+      "trial_id": "P3R_dynamic_20261117T162413Z_bc4c25bf_A_small_box",
+      "frames": 297,
+      "pure_prediction_evaluation_key_count": 0,
+      "combined_evaluation_count": 297,
+      "prediction_status_counts": {
+        "no_detection": 59,
+        "not_scheduled": 238
+      },
+      "full_object_pose_error_finite_count": 0,
+      "first_pure_keys": [
+        "frame_id",
+        "acquisition_sim",
+        "delivery_sim",
+        "frame_age_sim_s",
+        "time_domain",
+        "prediction_scheduled",
+        "prediction_status",
+        "prediction_is_fresh",
+        "inference_wall_s",
+        "predictor_error",
+        "tracking_status",
+        "track_id",
+        "tracking_confidence",
+        "predicted_class",
+        "predicted_bbox_xywh",
+        "predicted_mask_pixels",
+        "depth_support_pixels",
+        "depth_support_ratio",
+        "depth_support_source",
+        "valid_depth_pixels_in_prediction",
+        "valid_depth_ratio_in_prediction",
+        "valid_depth_denominator",
+        "continuous_visual_loss_sim_s",
+        "longest_visual_loss_sim_s",
+        "loss_semantics",
+        "pose_estimation_status",
+        "pose_estimate",
+        "uses_hidden_ground_truth",
+        "processing_wall_s",
+        "trial_id",
+        "object_id",
+        "phase",
+        "regular_sample",
+        "source_rgb_path",
+        "source_depth_path",
+        "source_rgb_sha256",
+        "source_depth_sha256",
+        "source_support_path",
+        "source_support_sha256",
+        "predicted_mask_path",
+        "predicted_mask_sha256"
+      ]
+    },
+    {
+      "trial_id": "P3R_dynamic_20261117T162413Z_bc4c25bf_A_cylinder",
+      "frames": 297,
+      "pure_prediction_evaluation_key_count": 0,
+      "combined_evaluation_count": 297,
+      "prediction_status_counts": {
+        "no_detection": 59,
+        "not_scheduled": 238
+      },
+      "full_object_pose_error_finite_count": 0,
+      "first_pure_keys": [
+        "frame_id",
+        "acquisition_sim",
+        "delivery_sim",
+        "frame_age_sim_s",
+        "time_domain",
+        "prediction_scheduled",
+        "prediction_status",
+        "prediction_is_fresh",
+        "inference_wall_s",
+        "predictor_error",
+        "tracking_status",
+        "track_id",
+        "tracking_confidence",
+        "predicted_class",
+        "predicted_bbox_xywh",
+        "predicted_mask_pixels",
+        "depth_support_pixels",
+        "depth_support_ratio",
+        "depth_support_source",
+        "valid_depth_pixels_in_prediction",
+        "valid_depth_ratio_in_prediction",
+        "valid_depth_denominator",
+        "continuous_visual_loss_sim_s",
+        "longest_visual_loss_sim_s",
+        "loss_semantics",
+        "pose_estimation_status",
+        "pose_estimate",
+        "uses_hidden_ground_truth",
+        "processing_wall_s",
+        "trial_id",
+        "object_id",
+        "phase",
+        "regular_sample",
+        "source_rgb_path",
+        "source_depth_path",
+        "source_rgb_sha256",
+        "source_depth_sha256",
+        "source_support_path",
+        "source_support_sha256",
+        "predicted_mask_path",
+        "predicted_mask_sha256"
+      ]
+    }
+  ],
+  "degradation_scope_review": [
+    {
+      "trial_id": "P3R_dynamic_20261117T162413Z_bc4c25bf_A_long_box",
+      "condition_counts": {
+        "A_ideal": 59,
+        "B1_local_template_transfer": 59,
+        "C_spatial_assumed": 59,
+        "C_temporal_assumed": 59
+      },
+      "B1_transfer_flags_all_correct": true,
+      "B1_rows": 59,
+      "metric_domains": [
+        "valid_depth_ratio_in_support",
+        "valid_depth_ratio_visible_target_gt"
+      ],
+      "example_source_fields": {
+        "condition_id": "B1_local_template_transfer",
+        "source_frame_id": 0,
+        "depth_source_frame_id": 0,
+        "source_rgb_path": "datasets/raw/P3R_dynamic_20261117T162413Z_bc4c25bf_A_long_box/frames/000000_rgb.png",
+        "source_depth_path": "datasets/raw/P3R_dynamic_20261117T162413Z_bc4c25bf_A_long_box/frames/000000_depth.npy",
+        "source_depth_sha256": "a713b185aaf053cc157872d9ff24af7b901ed3eaec917f0af0ffec8dc752fadc",
+        "RGB_unchanged_under_depth_only_conditions": true,
+        "transfer_assumption": true,
+        "calibrated_for_dynamic_scene": false,
+        "validity_threshold_source": "recorded software operating interval, not calibrated hardware accuracy"
+      }
+    },
+    {
+      "trial_id": "P3R_dynamic_20261117T162413Z_bc4c25bf_A_small_box",
+      "condition_counts": {
+        "A_ideal": 59,
+        "B1_local_template_transfer": 59,
+        "C_spatial_assumed": 59,
+        "C_temporal_assumed": 59
+      },
+      "B1_transfer_flags_all_correct": true,
+      "B1_rows": 59,
+      "metric_domains": [
+        "valid_depth_ratio_in_support",
+        "valid_depth_ratio_visible_target_gt"
+      ],
+      "example_source_fields": {
+        "condition_id": "B1_local_template_transfer",
+        "source_frame_id": 0,
+        "depth_source_frame_id": 0,
+        "source_rgb_path": "datasets/raw/P3R_dynamic_20261117T162413Z_bc4c25bf_A_small_box/frames/000000_rgb.png",
+        "source_depth_path": "datasets/raw/P3R_dynamic_20261117T162413Z_bc4c25bf_A_small_box/frames/000000_depth.npy",
+        "source_depth_sha256": "00ece28274c1abf9c75cb076b2215c61a740bd5ce2069ac58ed99ea1e1bc3775",
+        "RGB_unchanged_under_depth_only_conditions": true,
+        "transfer_assumption": true,
+        "calibrated_for_dynamic_scene": false,
+        "validity_threshold_source": "recorded software operating interval, not calibrated hardware accuracy"
+      }
+    },
+    {
+      "trial_id": "P3R_dynamic_20261117T162413Z_bc4c25bf_A_cylinder",
+      "condition_counts": {
+        "A_ideal": 59,
+        "B1_local_template_transfer": 59,
+        "C_spatial_assumed": 59,
+        "C_temporal_assumed": 59
+      },
+      "B1_transfer_flags_all_correct": true,
+      "B1_rows": 59,
+      "metric_domains": [
+        "valid_depth_ratio_in_support",
+        "valid_depth_ratio_visible_target_gt"
+      ],
+      "example_source_fields": {
+        "condition_id": "B1_local_template_transfer",
+        "source_frame_id": 0,
+        "depth_source_frame_id": 0,
+        "source_rgb_path": "datasets/raw/P3R_dynamic_20261117T162413Z_bc4c25bf_A_cylinder/frames/000000_rgb.png",
+        "source_depth_path": "datasets/raw/P3R_dynamic_20261117T162413Z_bc4c25bf_A_cylinder/frames/000000_depth.npy",
+        "source_depth_sha256": "787e4d46996a91c443481c3c2d6279e628bc6bd4b1c2c2ff5c36fbe0114cfb60",
+        "RGB_unchanged_under_depth_only_conditions": true,
+        "transfer_assumption": true,
+        "calibrated_for_dynamic_scene": false,
+        "validity_threshold_source": "recorded software operating interval, not calibrated hardware accuracy"
+      }
+    }
+  ],
+  "figure9_unavailability": [
+    {
+      "trial_id": "P3R_dynamic_20261117T162413Z_bc4c25bf_A_long_box",
+      "metric": "degradation_comparison",
+      "status": "recorded_conditions",
+      "condition_ids": [
+        "A_ideal",
+        "B1_local_template_transfer",
+        "C_spatial_assumed",
+        "C_temporal_assumed"
+      ]
+    },
+    {
+      "trial_id": "P3R_dynamic_20261117T162413Z_bc4c25bf_A_small_box",
+      "metric": "degradation_comparison",
+      "status": "recorded_conditions",
+      "condition_ids": [
+        "A_ideal",
+        "B1_local_template_transfer",
+        "C_spatial_assumed",
+        "C_temporal_assumed"
+      ]
+    },
+    {
+      "trial_id": "P3R_dynamic_20261117T162413Z_bc4c25bf_A_cylinder",
+      "metric": "degradation_comparison",
+      "status": "recorded_conditions",
+      "condition_ids": [
+        "A_ideal",
+        "B1_local_template_transfer",
+        "C_spatial_assumed",
+        "C_temporal_assumed"
+      ]
+    }
+  ],
+  "figure7_unavailability": [
+    {
+      "trial_id": "P3R_dynamic_20261117T162413Z_bc4c25bf_A_long_box",
+      "metric": "fullobject_pose_error",
+      "status": "unavailable"
+    },
+    {
+      "trial_id": "P3R_dynamic_20261117T162413Z_bc4c25bf_A_small_box",
+      "metric": "fullobject_pose_error",
+      "status": "unavailable"
+    },
+    {
+      "trial_id": "P3R_dynamic_20261117T162413Z_bc4c25bf_A_cylinder",
+      "metric": "fullobject_pose_error",
+      "status": "unavailable"
+    }
+  ],
+  "notes": [
+    "S4 stage first candidate is not 0.5s bilateral-hold confirmation; observed-stages image currently labels observed phase only.",
+    "Small-object/cylinder no-projection loss is out of FOV, not full gripper occlusion.",
+    "Outer registry remains unfinished and wrapper exit143 must be kept separately from artifact PASS; no rebuild rerun performed."
+  ],
+  "status": "PASS_ARTIFACT_INTEGRITY_WITH_SCOPE_LIMITATIONS_AND_OUTER_EXIT_ANOMALY",
+  "plots_regenerated_in_this_review": false,
+  "plots_modified_in_this_review": false,
+  "visual_inspection": [
+    {
+      "figure": "p3r_figure_02",
+      "result": "Labels and actual images readable; missing S2-S4 on small/cylinder remain NOT OBSERVED.",
+      "scope_note": "Long-box first S4 frame is candidate at248.646s; accepted 0.5s hold event is separate249.144s S4_confirmed screenshot. Figure2 alone is not hold-acceptance evidence."
+    },
+    {
+      "figure": "p3r_figure_03",
+      "result": "Actual opening and dense left/right simulated force curves drawn; axes explicitly not real skin force. Small/cylinder have zero target contact."
+    },
+    {
+      "figure": "p3r_figure_06",
+      "result": "All three center panels show NO PREDICTED MASK / no_detection; GT visible masks are a separate hidden/offline column, never substituted into predictions."
+    },
+    {
+      "figure": "p3r_figure_09",
+      "result": "Distinct whole-support and visible-target-GT denominators are readable; B1 marked transfer_assumption=true and calibrated_for_dynamic_scene=false, explicitly not new-object measured failure rate. B0 remains separate."
+    }
+  ],
+  "scope_limitations": [
+    "177 real YOLO calls (59 each) produced no detection; do not claim successful synthetic-instance segmentation/tracking/pose estimation.",
+    "None of the pure prediction records has evaluation; combined metrics contain offline evaluation separately. Complete object pose error remains null.",
+    "Small/cylinder loss is out of FOV, not fully occluded with a positive target projection.",
+    "Long-box first S4 candidate image does not establish 0.5-second confirmed hold; use S4_confirmed event evidence.",
+    "Outer wrapper exit143 and unfinished registry remain anomalies; artifact PASS does not prove wrapper exited0."
+  ]
+}

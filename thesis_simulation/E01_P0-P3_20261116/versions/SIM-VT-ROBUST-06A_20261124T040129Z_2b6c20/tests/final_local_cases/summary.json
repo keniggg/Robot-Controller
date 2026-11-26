@@ -1,0 +1,36 @@
+{
+  "count": 19,
+  "passed": 19,
+  "assay": "signed synthetic feedback with exact bench trajectory rows and original writer operating only on Python array",
+  "held_finger_m": [
+    -0.025,
+    0.025
+  ],
+  "path_rows": 247,
+  "path_sha256": "0522144d17e17bde57a9116a20d62f8bbd6e83b9f2644fb2f535090c014ebb83",
+  "waypoint_1_index": 76,
+  "waypoint_2_index": 170,
+  "case_ids": [
+    "mid_leg_stop",
+    "safe_waypoint_1_stop",
+    "safe_waypoint_2_stop",
+    "freeze_all_eight",
+    "fingers_fixed_stop",
+    "fenced_old_command",
+    "local_domain_exit",
+    "stop_tube_hits_boundary",
+    "clearance_below_floor",
+    "one_FCL_pair_missing",
+    "FCL_wrong_step",
+    "late_feedback",
+    "motion_after_settled",
+    "position_drift_in_hold",
+    "arm_still_fingers_closing",
+    "fingers_still_arm_moving",
+    "one_inflight_publication",
+    "same_boundary_no_extra_interval",
+    "identity_mismatch"
+  ],
+  "physical_steps": 0,
+  "native_writes": 0
+}

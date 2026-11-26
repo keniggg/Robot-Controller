@@ -1,0 +1,113 @@
+{
+  "type": "DOCUMENTARY_PROPOSAL_ONLY",
+  "edge": "row 0 frozen reference at the original private equilibrium; first 2 ms transition only, then exit",
+  "reference_index": 0,
+  "reference_8": [
+    -1.8258121106653962,
+    0.34373035099279525,
+    -0.10683752146212977,
+    -0.010746258104686001,
+    -0.3693631357105486,
+    -0.00611540748881013,
+    -0.02499,
+    0.02499
+  ],
+  "archival_edge_sha256": "713b67b72678efbd79b28f5e886ba0c541d6ef8181743d894c2141a8b8f219c4",
+  "source_state_sha256": "7a811f8a113bdc2e48ffb45d4c5c3efb1f4433ec09d5525347c81436190971ed",
+  "bound_path_sha256": "99fe4dd38fa36777366bf976fa217bf81d9b5b6076796a985817a89e7544a3e2",
+  "source_model_sha256": "c2e4f6d7c16eb34306a412a0b2a035a842cf6f5157fb15730e1181d07724007c",
+  "theorem_sha256": "b2f43eb04e437aa8f3bc5699edcb51b1eef97614adc60fb84cf1c78421ea153a",
+  "whole_state_fingerprint": "a9653a04d543b3ad48d46f71739db4347934e91e40852cd76bc165f6324e308c",
+  "expected_q_at_end": [
+    [
+      -1.8258121106653962,
+      -1.825812110665396
+    ],
+    [
+      0.33900975412272666,
+      0.3390097541227267
+    ],
+    [
+      -0.11351457830353746,
+      -0.11351457830353745
+    ],
+    [
+      -0.01073786551519949,
+      -0.010737865515199488
+    ],
+    [
+      -0.37122335066832524,
+      -0.3712233506683252
+    ],
+    [
+      -0.0061359231515425655,
+      -0.006135923151542565
+    ],
+    [
+      -0.024989523904208225,
+      -0.024989523904208222
+    ],
+    [
+      0.024990466630115338,
+      0.02499046663011534
+    ]
+  ],
+  "expected_dq_at_end": [
+    [
+      9.205282855130752e-18,
+      9.205282855130792e-18
+    ],
+    [
+      -1.7205036352169705e-17,
+      -1.72050363521696e-17
+    ],
+    [
+      -5.995880054342986e-17,
+      -5.995880054342967e-17
+    ],
+    [
+      -5.65893198525275e-18,
+      -5.6589319852527336e-18
+    ],
+    [
+      -9.927393033259563e-18,
+      -9.927393033259412e-18
+    ],
+    [
+      -1.6447273646932192e-18,
+      -1.6447273646932123e-18
+    ],
+    [
+      3.394795482766619e-17,
+      3.3947954827666267e-17
+    ],
+    [
+      2.559075248733066e-17,
+      2.559075248733071e-17
+    ]
+  ],
+  "expected_warm_center": [
+    8.60935147461357e-15,
+    -9.067929707534914e-15,
+    -1.279665654571946e-13,
+    -6.213755172398503e-13,
+    2.3959405484347283e-13,
+    3.089969823297372e-13,
+    5.697910471183221e-14,
+    5.0519079154763753e-14
+  ],
+  "time_domain": "simulation, independent from monotonic process deadline",
+  "proposed_max_steps_for_independent_review": 1,
+  "proposed_sim_seconds": 0.002,
+  "currently_permitted_steps": 0,
+  "currently_permitted_sim_seconds": 0,
+  "write_permission": false,
+  "retry_permitted": false,
+  "stop_conditions": [
+    "identity, CPU math backend, rollback or sensor/observer inconsistency",
+    "nonpositive clearance, new contact, solver warning or nonfinite state",
+    "missing or late feedback, stale receipt, missing owner or log persistence",
+    "reference changed, mismatched step/clock or numeric result outside registered enclosure",
+    "normal end after the first proposed step"
+  ]
+}

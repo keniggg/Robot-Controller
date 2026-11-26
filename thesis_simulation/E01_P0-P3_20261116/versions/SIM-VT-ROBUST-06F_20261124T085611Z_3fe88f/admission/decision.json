@@ -1,0 +1,33 @@
+{
+  "review": "APPLICATION_READY_ONLY",
+  "current_version": "SIM-VT-ROBUST-06F_20261124T085611Z_3fe88f",
+  "scope": "J1-only local bench; terminal inclusion at fixed reference in the frozen ABI; software checks in zero-step mode",
+  "matrix_sha256": "2208e0ba1a8e98e39ae293e7e7a585da1705f4b7534c4efed38be3b5efe34438",
+  "passed": 15,
+  "total": 15,
+  "formal_motion_allowed": false,
+  "permitted_native_steps": 0,
+  "permitted_simulation_seconds": 0,
+  "permitted_actuator_dispatch": 0,
+  "permitted_hardware": 0,
+  "future_application": "Requires separate review of an isolated future single-axis first-integration experiment, numerical/runtime fingerprint, trace, independent STOP authority and explicitly granted budget. No reusable ticket issued here.",
+  "ordinary_linux_worst_wall_latency": null,
+  "measured_dynamic_braking": null,
+  "formal_M0_M6": "HOLD",
+  "C0_C4": "HOLD",
+  "actual": {
+    "native_steps": 0,
+    "simulation_seconds": 0,
+    "physical_trials": 0,
+    "actuator_dispatch": 0,
+    "hardware": 0,
+    "ROS_motion": 0,
+    "RGBD_exposures": 0,
+    "YOLO_forwards": 0,
+    "renders": 0,
+    "training": 0,
+    "carton_contacts": 0,
+    "gripper_closure_trials": 0,
+    "method_B_motion": 0
+  }
+}

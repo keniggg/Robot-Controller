@@ -1,0 +1,25 @@
+{
+  "samples": 65536,
+  "unique_encoded_q_positions": 256,
+  "unique_encoded_velocities": 256,
+  "grid_order": "q index then velocity index; bit j picks that component upper; closed positive zero endpoint encoded 0x0000000000000000, negative zero excluded by total order",
+  "parent": "7adebab0724f75a5805badb9ae9370d5f26c00be724d5ba3e1f82fafe1fd4426",
+  "shape": "15fc234dad4ca7cc2358f863064cf12a348a57aa1c0b809e1fe38a0531dae4d7",
+  "parent_row": 0,
+  "warm_radius": 1.4551915228366852e-11,
+  "nominal_solver_iterations": [
+    1
+  ],
+  "input_qv_stream": "4eec481abe905cb66807350e0e0eeec6c4ef2a781368744c52af21d7376bcce5",
+  "coefficient_stream": "6c32e73d3a88229ae9d2fe253a4ffc748f14498ab49c5c5867196ebdf9e03523",
+  "packed_coefficients": "4438837ae4b9162a3bfc9a6bb7480c46f51d2a67b1f5c2b5bcaefc6b97786acb",
+  "qblock_digests": "5b38080e92be57334fe20ce55c9cfd40f3eb0e9b8329ee35e2726df507be2a78",
+  "source_model": "c2e4f6d7c16eb34306a412a0b2a035a842cf6f5157fb15730e1181d07724007c",
+  "native_abi": "78f5455cbcbc2b4c1452f09a096aaa1d79893d63bbeb0bad93f610ddde19d264",
+  "native_static_forward_calls": 65536,
+  "physical_integrations": 0,
+  "control_dispatches": 0,
+  "wall_limit_s": 240,
+  "elapsed_s": 4.2905756030013436,
+  "zero_velocity_lower_endpoint_count": 7
+}

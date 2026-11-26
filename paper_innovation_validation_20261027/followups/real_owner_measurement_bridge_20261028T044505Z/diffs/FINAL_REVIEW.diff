@@ -1,0 +1,131 @@
+--- /home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/sources/before_final_review/measurement_bridge.py
++++ /home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/src/measurement_bridge.py
+@@ -24,7 +24,7 @@
+             raise ValueError('original single-evaluation gate unknown/unqualified/stale (inherited .25 s)')
+         if not publication_components or len(set(publication_components))!=len(publication_components):raise ValueError('explicit publication component contract required')
+         self.binding=binding;self.permit=permit;self.kind=permit.origin;self.clock=clock;self.lock=threading.RLock()
+-        self.current_read=None;self.owner_operation=None;self._admitting=False;self.gate_reads={};self.results={};self.native={};self.pairs={};self.publication_terminal={};self.components={};self.component_contract=tuple(publication_components)
++        self.current_read=None;self.owner_operation=None;self._admitting=False;self.gate_reads={};self.results={};self.native={};self.pairs={};self.publication_terminal={};self.publication_started=set();self.components={};self.component_contract=tuple(publication_components)
+         self.started=now;self.admission_deadline=now+permit.limits.admission_sec;self.cutoff=None;self.inflight_deadline=None;self.drain_deadline=None
+         self.state='MEASURING';self.failures=[];self.cutoff_reason=None;self.last_gate=copy.deepcopy(initial_gate)
+         self.finished=threading.Event();self.wake=threading.Event();self.context_count={};self.context_sequence=0;self.late_events=0;self.command_baseline=None
+@@ -183,8 +183,15 @@
+                 rid=getattr(snapshot,'passive_read_id',None) or upstream.get('metadata',{}).get('_passive_read_id') or rid
+             if rid is None or self.finished.is_set():return
+             if rid not in self.results or self.results[rid]['outcome']!='complete':raise ValueError('publication is not complete source')
+-            if rid in self.publication_terminal:self._fault('duplicate_publication_terminal');return
++            if rid in self.publication_terminal:
++                self.journal.event('publication_protocol_error',rid,original_event=event,reason='duplicate_terminal')
++                self._fault('duplicate_publication_terminal');return
+             if event!='publish_begin' and event not in TERMINALS:raise ValueError('unknown publication event')
++            if event=='publish_begin':
++                if rid in self.publication_started:self._fault('duplicate_publication_begin')
++                self.publication_started.add(rid)
++            elif event in ('publish_complete','publish_failed') and rid not in self.publication_started:
++                self._fault('publication_terminal_without_begin')
+             self.journal.publication(event,rid,**fields)
+             if event in TERMINALS:
+                 self.publication_terminal[rid]=event
+--- /home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/sources/before_final_review/postflight.py
++++ /home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/src/postflight.py
+@@ -32,10 +32,16 @@
+     starts=[e for e in events if e.get('event')=='source_begin'];ends=[e for e in events if e.get('event')=='source_end'];pairs=[e for e in events if e.get('event')=='source_complete_pair']
+     sources=control.get('source',{})
+     if not starts or len(starts)!=len(ends) or len(starts)!=sources.get('source_started'):fail('source_attempt_count_or_end_missing')
++    start_ids=[e.get('read_id') for e in starts];end_ids=[e.get('read_id') for e in ends];pair_ids=[e.get('read_id') for e in pairs]
++    if len(set(start_ids))!=len(start_ids) or len(set(end_ids))!=len(end_ids) or set(start_ids)!=set(end_ids):fail('source_read_identity_conservation')
++    if sources.get('source_started')!=sum(sources.get(k,0) for k in ('source_complete','source_rejected','source_errors')):fail('source_counter_conservation')
++    if len(set(pair_ids))!=len(pair_ids):fail('duplicate_same_read_pair')
+     if len(pairs)!=sources.get('source_complete') or len(pairs)!=payload.get('frames_written'):fail('same_read_frame_count_differs')
+     if sources.get('source_errors') or sources.get('source_rejected'):fail('source_rejected_or_error')
+     terminals=control.get('publication_terminals',{})
+-    if len(terminals)!=len(pairs) or any(v!='publish_complete' for v in terminals.values()):fail('publication_terminal_missing_or_loss')
++    if set(terminals)!=set(pair_ids) or any(v!='publish_complete' for v in terminals.values()):fail('publication_terminal_missing_or_loss')
++    if sources.get('publication_attempts')!=len(pairs) or sources.get('publication_completed')!=len(pairs):fail('publication_attempt_count_differs')
++    if control.get('cutoff_reason') not in ('source_budget','duration_limit'):fail('planned_admission_budget_not_completed')
+     if any(e.get('source_kind')!=control.get('source_kind') for e in events):fail('provenance_mismatch')
+     if context_contract is None or context_bindings is None:
+         context=dict(status='unknown',issues=[dict(code='explicit_source_bound_context_contract_not_supplied',status='unknown')])
+--- /home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/sources/before_final_review/syscall_audit.py
++++ /home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/tools/syscall_audit.py
+@@ -7,11 +7,12 @@
+ MUTATIONS={'mkdir','mkdirat','rmdir','rename','renameat','renameat2','unlink','unlinkat','symlink','symlinkat','link','linkat','truncate','chmod','fchmodat','utime','utimes','utimensat'}
+ FD_WRITES={'write','writev','pwrite64','ftruncate','fchmod','fsync','fdatasync'}
+ NETWORK={'socket','connect','bind','sendto','recvfrom'}
++READ_ONLY_METADATA={'stat','lstat','fstat','newfstatat','readlink','readlinkat','access','faccessat'}
+ 
+ 
+ def summarize(path,initial_cwd,boundary):
+     cwd=str(initial_cwd);root=Path(boundary).resolve();pending={}
+-    reads={};writes={};mutations={};network=[];execs=[];outside=[];unresolved=[]
++    reads={};writes={};mutations={};network=[];execs=[];outside=[];unresolved=[];interrupted=[];exits=[]
+     def count(group,p):group[p]=group.get(p,0)+1
+     def absolute(p,args=''):
+         p=p.removesuffix(' (deleted)') if hasattr(p,'removesuffix') else p[:-10] if p.endswith(' (deleted)') else p
+@@ -27,17 +28,29 @@
+         match=re.match(r'^\s*(\d+)\s+(.*)$',raw)
+         if not match:continue
+         pid,body=match.groups()
+-        if '<unfinished ...>' in body:
+-            pending[pid]=body.split('<unfinished ...>',1)[0];continue
++        if body.startswith('+++ killed by ') or body.startswith('+++ exited with '):
++            prefix=pending.get(pid,'');op=re.match(r'(\w+)\(',prefix)
++            # Only a proven process termination plus a read-only metadata call
++            # resolves this case. An interrupted mutation stays unknown.
++            if op and op.group(1) in READ_ONLY_METADATA:
++                interrupted.append(dict(pid=pid,call=pending.pop(pid),termination=raw,
++                    conclusion='terminated read-only metadata syscall; no mutation'))
++            elif op and op.group(1) in ('exit','exit_group'):
++                exits.append(dict(pid=pid,call=pending.pop(pid),termination=raw))
++            continue
+         resumed=re.match(r'<\.\.\. \w+ resumed>(.*)$',body)
+         if resumed:
+             if pid not in pending:unresolved.append(raw);continue
+             body=pending.pop(pid)+resumed.group(1)
++        if '<unfinished ...>' in body:
++            pending[pid]=body.split('<unfinished ...>',1)[0];continue
+         m=re.match(r'(\w+)\((.*)\)\s+=\s+(.+)$',body)
+         if not m:continue
+         op,args,result=m.groups()
+         if op in NETWORK:network.append(raw)  # Count kernel attempts, including refused/failed calls.
+         if result.startswith('-1'):continue
++        if result.startswith('?'):
++            pending[pid]=body;continue  # Never infer success from unknown result.
+         strings=[]
+         for token in re.findall(r'"(?:[^"\\]|\\.)*"',args):
+             try:strings.append(ast.literal_eval(token))
+@@ -66,7 +79,12 @@
+             chosen=strings[1:] if op in ('symlink','symlinkat') else strings[:2] if op.startswith(('rename','link')) else strings[:1]
+             for text in chosen:
+                 p=absolute(text,args);count(mutations,p);check(p,raw)
++    for pid,prefix in pending.items():
++        op=re.match(r'(\w+)\(',prefix)
++        if op and op.group(1) in NETWORK:network.append('unfinished network syscall pid='+pid+' '+prefix)
+     return dict(read_open_paths=reads,write_paths=writes,mutation_paths=mutations,
+         outside_persistent_writes=outside,actual_network_syscalls=network,actual_execs=execs,
+         unresolved_relevant_lines=unresolved,pending_unfinished_lines=pending,
++        terminated_readonly_syscalls=interrupted,
++        completed_process_exits=exits,
+         scope='successful filesystem mutations plus all kernel network attempts, including failures; Python audit separately records pre-syscall refusals and exact module origins')
+--- /home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/sources/before_final_review/test_publication.py
++++ /home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/tests/test_publication.py
+@@ -23,13 +23,18 @@
+         except FixtureError as exc:self.assertIs(exc,error)
+         self.assertEqual(self.finish(h)['state'],'FAILED')
+     def test_original_publisher_return_is_unchanged(self):
+-        h=make_host(self.base(),n=1);rid,v=h.read_once();token=object();self.assertIs(h.call_publisher(rid,'rgb',lambda:token),token)
++        h=make_host(self.base(),n=1);rid,v=h.read_once();h.binding.safe('publication','publish_begin',read_id=rid);token=object();self.assertIs(h.call_publisher(rid,'rgb',lambda:token),token)
+         for name in ('depth_processed','aux'):h.call_publisher(rid,name,lambda:None)
+         h.binding.safe('publication','publish_complete',read_id=rid);self.assertEqual(self.finish(h)['state'],'MEASUREMENT_CLOSED')
+     def test_async_snapshot_identity_maps_to_source(self):
+         h=make_host(self.base(),n=1);rid,v=h.read_once()
++        h.binding.safe('publication','publish_begin',snapshot=SimpleNamespace(passive_read_id=rid))
+         for name in h.publishers:h.call_publisher(rid,name,lambda:None)
+         h.binding.safe('publication','publish_complete',snapshot=SimpleNamespace(passive_read_id=rid));self.assertEqual(self.finish(h)['publication_terminals'][rid],'publish_complete')
+     def test_duplicate_terminal_refused(self):
+         h=make_host(self.base(),n=1);rid,v=h.read_once();h.publish_returned(rid,v);h.binding.safe('publication','publish_complete',read_id=rid)
+         self.assertIn('duplicate_publication_terminal',self.finish(h)['failures'])
++    def test_terminal_without_begin_is_not_accepted(self):
++        h=make_host(self.base(),n=1);rid,v=h.read_once()
++        for name in h.publishers:h.call_publisher(rid,name,lambda:None)
++        h.binding.safe('publication','publish_complete',read_id=rid);self.assertIn('publication_terminal_without_begin',self.finish(h)['failures'])

@@ -1,0 +1,35 @@
+# One subsequent diagnostic-codec comparison: minimal lineage wiring
+
+Preparation only. No new complete-task helper, source change, test execution, service, or physical entry has been made. Storage admission is being assessed separately; this document does not authorize starting below the retained 20 GiB floor.
+
+## Actual baseline and new source
+
+- Baseline is completed physics1583, reviewed by immutable `runtime_review_r1589/results.json`, executed with source1562. Its original 30 physical checks and clock-candidate check passed; its arrival recording dataset check failed (84 durable / 30 dropped). Do not reclassify baseline as all32 passed.
+- Current source1592 differs from source1562 only by `planning_diagnostics.py` and added `support_diagnostic_codec.py`. All non-source-map manifest fields are identical. `support_diagnostic_plan_r1592/criteria.json` and its application bind this transition; exact old diagnostic bytes remain in its `before/` directory.
+- Component1588 is 26 checks and two derived frozen-input recorder comparisons, not a full-task speed measurement. Canonical1593 is the adapted original 12 checks with actual package-path/module/co_filename/import SHA proof. Keep these outcomes separate from complete-task predicates.
+- New full-task input should retain A initialization, source-time mode, 0.1 ms graph switch setting, CPU 2/4/2, existing speed/model/contact limits, observer queue8, and original algorithm. Only source1592 diagnostic recording changes. Source choice, fresh activation IDs, new output paths, and bound helper identities must be the only corresponding launch differences.
+
+## Minimal changes to existing custody helpers
+
+1. Keep separate constants for current `SOURCE1592`, `CLOCK_SOURCE1562`, and qualification `AFFINITY_SOURCE1521`; do not globally replace every source1562 occurrence.
+2. `clock_trial_support_r1579.py:clock_source_transition` must continue checking the historical exact1521→1562 clock delta and its application against source1562. Append a separate exact1562→1592 diagnostic transition. The asynchronous clock file is unchanged at1592, so its existing live-file check still applies. `actual_clock_publication_binding` binds actual new graph/perception runtimes to current1592.
+3. `arrival_checks_evidence` must retain actual1571 execution manifest1562 and derive its default-off manifest from1562, not1592. Its project-import check can still compare observed imported bytes against current1592: all seven actual run audits were reread and all imports remain byte-identical; neither diagnostic source is imported. Return execution_manifest1562, retained61, fresh0, reexecuted=false. Do not mislabel1571 as fresh1592 regression.
+4. `revision_archive_sources` must retain the corrected1589 explicit archive list including `CLOCK_PLAN` and append `SUPPORT_DIAGNOSTIC_PLAN1592`. Match each requested historical source against that historical manifest and the plan's predecessor SHA before using `before/`. This covers old diagnostic imports while preserving the earlier async archive fix. Do not accept arbitrary archive filenames or weaken frozen SHA checks.
+5. Append diagnostic plan/component26/canonical12 references to prerequisites, master/runtime plan and launch records. Do not overwrite existing sensor-codec1443 or clock1562 fields; those are different changes. Qualification and old loader/sensor/observer checks keep their actual execution manifests.
+6. Use baseline1589/physics1583 for the new pair; do not retain the old full helper's baseline1555 or its expected physical-failure assertions. Preserve1589 as an immutable historical reference. Do not mechanically clone the1589 correction-only CLI/report fields into a new runtime reviewer.
+
+## Qualification reuse
+
+`affinity_requalification_r1523` remains seven actual cases under source1521. All 47 qualified source bindings were reread and are current; neither diagnostic file belongs to this qualification. Keep retained_case_count=7, fresh_case_count=0, qualification_reexecuted=false, execution_manifest1521. The actual qualification used CPUs[8,9] and did not exercise the selected role policy; live task role receipts remain separate.
+
+The existing dependency-scope addendum binds actual1404 loader246,1445 sensor200,1571 wiring61 and1523 qualification7 imports and contains no planning-diagnostic import. It provides a reason not to rerun those groups solely for this diagnostic-only change. It does not turn historical checks into newly executed1592 checks. No additional regression was executed for this note.
+
+## New live diagnostic evidence: separate from original32
+
+- After seal, bind `production_graph_process/runtime.json` PID to that process's actual `imports.<pid>.json`. Require the exact canonical diagnostic and codec project paths once each, expected/actual/source1592 hashes equal, audit complete and without violations. Baseline1583's diagnostic source was actually imported by graph PID51; do not hardcode that PID for the new run. Canonical1593 already proved normal imports/co_filename, but cannot substitute for the new live import record.
+- Enumerate main reports with exact `observation_support_[0-9][0-9][0-9][0-9].json`; a broad `observation_support_*.json` also catches metrics/errors and is unsuitable. Pair each main report with its exact `_metrics.json`; retain any `_error.json` and counter evidence. Require schema2, codec identifier, unchanged authority/verdict flags and matching metrics.record path/SHA. Do not demand the same number of algorithm calls or identical state inputs as baseline.
+- Host review may read JSON and validate referenced file bytes without importing the isolation-only decoder. Restrict every array reference to the same bound planning-diagnostics output root, exact content-addressed filename, nonsymlink and declared size bound, then verify SHA. Do not spoof isolation environment to call `read_record`; do not claim host value/layout decoding if only references were checked. A later need for decoded values would require a separately reviewed read-only interface or an isolated decoder.
+- Report actual original-call wall/thread CPU, lock wait, recorder wall, codec stage metrics, blob writes/reuse and storage separately. Nested timing totals are nonadditive; file write timing is neither fsync nor device latency. Baseline lacks matching per-call breakdown, so compare observable total instrumentation/phase durations descriptively and do not assign all residual wall time to I/O or CPU.
+- Keep the existing 32 check names and predicates unchanged. Expose new fields such as `support_diagnostic_runtime_evidence` and `support_diagnostic_codec_contrast`; a failed observer dataset remains failed independently. Queue32 is not enabled, and codec speed does not prove zero recording drops or full real-time acceptance.
+
+The adjacent `FULL_TASK_LINEAGE.json` freezes exact source, application, baseline, qualification, canonical12 and retained61 audit references. This note is sufficient for a later small wiring patch; no eight-helper copy is prepared now.

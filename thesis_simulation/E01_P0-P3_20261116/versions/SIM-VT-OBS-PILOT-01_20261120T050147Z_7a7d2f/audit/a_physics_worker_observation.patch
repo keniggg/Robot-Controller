@@ -1,0 +1,27 @@
+--- "/home/zhuyupei/ssd_data/\345\244\247\350\256\272\346\226\207/E01_P0-P3_20261116/versions/SIM-VT-CONTROL-HANDOFF-01_20261120T042421Z_0b18bf/source/worktree/simulation_validation/a_physics_worker.py"	2026-11-19 20:26:40.054542149 -0800
++++ /tmp/obspilot01/worker/a_physics_worker.py	2026-11-19 21:02:00.857207496 -0800
+@@ -90,12 +90,22 @@
+     # The extra entrypoint exists only in this SSD research copy. Dispatch
+     # before any nominal reset/controller write, and refuse mixed CLI modes.
+     import sys
+-    if '--research-control-handoff' in sys.argv[1:]:
+-        from .research_control_handoff import run
++    handoff = '--research-control-handoff' in sys.argv[1:]
++    observation = '--research-observation-pilot' in sys.argv[1:]
++    if handoff or observation:
++        if handoff and observation:
++            raise SystemExit('RESEARCH_WORKER_MIXED_MODES')
++        if observation:
++            from .research_observation_pilot import run
++        else:
++            from .research_control_handoff import run
++
+         def original_owner_step(mj, model, data):
+             mj.mj_step(model, data)
++
+         def original_owner_reference(backend, model, data, joints, actuators, targets):
+             backend._command_arm_joint_positions(model, data, joints, actuators, targets)
++
+         return run(sys.argv[1:], step_engine=original_owner_step,
+                    write_reference=original_owner_reference, check_stop_deadline=check_stop_deadline)
+     parser=argparse.ArgumentParser(description=__doc__)

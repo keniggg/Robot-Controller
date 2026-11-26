@@ -1,0 +1,13 @@
+{
+  "fixed_trigger_m": 0.0027061693122033235,
+  "source": "ROBUST-04A exact predecessor nominal-finger joint-box global lower bound",
+  "pair_logic": "both six and eight; active source row and path identity kept",
+  "mapped_weak_cases": 68158,
+  "paired_queries_requested": 136316,
+  "existing_native_hits": 10440,
+  "new_unique_rows": 89958,
+  "other_requests_reused": 35918,
+  "closed_rows_only": true,
+  "nearest_witness_extrapolation_used": false,
+  "reason": "CONTACT_COOBS/B_hold/align_end nearby-anchor extrapolation exceeded a direct native pair response by 0.001812 mm. Its interpolation bounds are excluded. Native direct evidence is kept."
+}

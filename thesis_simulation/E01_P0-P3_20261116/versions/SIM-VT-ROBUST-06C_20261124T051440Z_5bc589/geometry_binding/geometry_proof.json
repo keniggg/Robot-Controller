@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "cells": 1,
+  "unresolved_cells": 0,
+  "unresolved_pairs": 0,
+  "scope": "exact rigid-body geometry of the frozen compiled meshes and collision boxes only",
+  "cell_pair_certificates": 85,
+  "conservative_minimum_m": 0.04348810025886266,
+  "limiting_pair": [
+    "base_link",
+    "Link8"
+  ],
+  "anchor_crosscheck_rotation_abs_max": 4.551914400963142e-15,
+  "anchor_crosscheck_position_abs_max_m": 1.8041124150158794e-16,
+  "anchor_fk_interval_decimal_digits": 50,
+  "mpmath_version": "1.3.0",
+  "unverified_empirical_margin_m": 0,
+  "numerical_method": "outward mpmath interval at anchor; binary64 directed dot product bounds at all vertices; exact rational norm test and joint-displacement sum; final bound rounded downward",
+  "input_hashes": {
+    "domain_config.json": "c98ab636f5471ce96912a98c2e1424aebd5bbbfff2f115d5aba553d284bace74",
+    "local_safe_domain.json": "04c984e3deec27e963547a3921a17380fe9fefc9557d1322c1a38371e65203f7",
+    "pair_interval_separators.csv": "993aaa363040156ed484ff05af4e6e9495815fbaf4b15279edea778ac5b6f899",
+    "common.py": "0f146ff5872a9a062795b87af49396236613d398eb94c43e696147e24f62d776",
+    "prove_domain.py": "a5adbfbc34e2fb7885a7a127a9d1c40d150eb112ea812fd4e5b33e83b8530226"
+  },
+  "integration_permission": false
+}

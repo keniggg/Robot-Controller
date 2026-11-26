@@ -1,0 +1,2372 @@
+{
+  "status": "BLOCKED",
+  "model_package_hash": "8ca4b71d7babe06a29414deaabdc3388550678127aafec7ab1cdf30aadff4b73",
+  "scene_hash": "191d086ca52156219b8d4fff266494cb4d3cf95fe97154685da44c842982b2a4",
+  "scene_config_file_sha256": "70eea9823bd3cd3a677f684c6e1f86cf26c7cbfdb48e44a392b47eaeee2189a6",
+  "local_environment": {
+    "packages": {
+      "exit_code": 1,
+      "output": "libbullet2.88:amd64\t2.88+dfsg-2build2\nlibccd2:amd64\t2.1-1\nlibfcl-dev\t0.5.0-5build1\nlibfcl0.5\t0.5.0-5build1\nros-noetic-fcl\t0.6.1-3focal.20250426.060139",
+      "error": "dpkg-query: no packages found matching libhpp-fcl-dev"
+    },
+    "default_pkg_config_fcl": {
+      "exit_code": 0,
+      "output": "0.6.1",
+      "error": ""
+    },
+    "python_module_available": {
+      "fcl": false,
+      "hppfcl": false,
+      "coal": false,
+      "pybullet": false
+    },
+    "usage": "Existing C++ FCL used only in independent rigid-translation software fixture",
+    "package_changes": false
+  },
+  "fcl_rigid_translation_probe": {
+    "kind": "software_fixture",
+    "fcl_version": "0.6.1",
+    "motion": "rigid_translation",
+    "solver": "conservative_advancement",
+    "collision": true,
+    "reported_first_contact": 0.375,
+    "expected_first_contact": 0.375,
+    "native_return": 0.375
+  },
+  "coverage": {
+    "geometry": {
+      "1": {
+        "name": "base_link",
+        "body": "world",
+        "type": "mesh",
+        "vertex_count": 49020,
+        "local_enclosing_radius_m": 0.11542612771480208,
+        "body_displacement_bound_per_coordinate": {
+          "Joint1": 0.0,
+          "Joint2": 0.0,
+          "Joint3": 0.0,
+          "Joint4": 0.0,
+          "Joint5": 0.0,
+          "Joint6": 0.0,
+          "left_finger": 0.0,
+          "right_finger": 0.0
+        },
+        "contype": 1,
+        "conaffinity": 1
+      },
+      "3": {
+        "name": "Link1",
+        "body": "Link1",
+        "type": "mesh",
+        "vertex_count": 38048,
+        "local_enclosing_radius_m": 0.07128252863692752,
+        "body_displacement_bound_per_coordinate": {
+          "Joint1": 0.08002999653416946,
+          "Joint2": 0.0,
+          "Joint3": 0.0,
+          "Joint4": 0.0,
+          "Joint5": 0.0,
+          "Joint6": 0.0,
+          "left_finger": 0.0,
+          "right_finger": 0.0
+        },
+        "contype": 1,
+        "conaffinity": 1
+      },
+      "5": {
+        "name": "Link2",
+        "body": "Link2",
+        "type": "mesh",
+        "vertex_count": 46850,
+        "local_enclosing_radius_m": 0.17795601409543793,
+        "body_displacement_bound_per_coordinate": {
+          "Joint1": 0.38693156550106117,
+          "Joint2": 0.3440615363431518,
+          "Joint3": 0.0,
+          "Joint4": 0.0,
+          "Joint5": 0.0,
+          "Joint6": 0.0,
+          "left_finger": 0.0,
+          "right_finger": 0.0
+        },
+        "contype": 1,
+        "conaffinity": 1
+      },
+      "7": {
+        "name": "Link3",
+        "body": "Link3",
+        "type": "mesh",
+        "vertex_count": 23529,
+        "local_enclosing_radius_m": 0.07525143143993403,
+        "body_displacement_bound_per_coordinate": {
+          "Joint1": 0.4049181521454531,
+          "Joint2": 0.36204812298754374,
+          "Joint3": 0.13724005515188978,
+          "Joint4": 0.0,
+          "Joint5": 0.0,
+          "Joint6": 0.0,
+          "left_finger": 0.0,
+          "right_finger": 0.0
+        },
+        "contype": 1,
+        "conaffinity": 1
+      },
+      "9": {
+        "name": "Link4",
+        "body": "Link4",
+        "type": "mesh",
+        "vertex_count": 21117,
+        "local_enclosing_radius_m": 0.08015187164752215,
+        "body_displacement_bound_per_coordinate": {
+          "Joint1": 0.5264448334241946,
+          "Joint2": 0.4835748042662852,
+          "Joint3": 0.2587667364306312,
+          "Joint4": 0.16014395964960565,
+          "Joint5": 0.0,
+          "Joint6": 0.0,
+          "left_finger": 0.0,
+          "right_finger": 0.0
+        },
+        "contype": 1,
+        "conaffinity": 1
+      },
+      "11": {
+        "name": "Link5",
+        "body": "Link5",
+        "type": "mesh",
+        "vertex_count": 6527,
+        "local_enclosing_radius_m": 0.05500487587441506,
+        "body_displacement_bound_per_coordinate": {
+          "Joint1": 0.5805630197158272,
+          "Joint2": 0.5376929905579179,
+          "Joint3": 0.31288492272226387,
+          "Joint4": 0.21426214594123832,
+          "Joint5": 0.09151205429157803,
+          "Joint6": 0.0,
+          "left_finger": 0.0,
+          "right_finger": 0.0
+        },
+        "contype": 1,
+        "conaffinity": 1
+      },
+      "13": {
+        "name": "Link6",
+        "body": "Link6",
+        "type": "mesh",
+        "vertex_count": 3070,
+        "local_enclosing_radius_m": 0.010075559872283903,
+        "body_displacement_bound_per_coordinate": {
+          "Joint1": 0.558087242285716,
+          "Joint2": 0.5152172131278067,
+          "Joint3": 0.29040914529215267,
+          "Joint4": 0.19178636851112713,
+          "Joint5": 0.06903627686146682,
+          "Joint6": 0.011606014803906963,
+          "left_finger": 0.0,
+          "right_finger": 0.0
+        },
+        "contype": 1,
+        "conaffinity": 1
+      },
+      "15": {
+        "name": "Grasp_base",
+        "body": "Link6",
+        "type": "mesh",
+        "vertex_count": 8870,
+        "local_enclosing_radius_m": 0.09357128252653824,
+        "body_displacement_bound_per_coordinate": {
+          "Joint1": 0.6797366387274543,
+          "Joint2": 0.6368666095695449,
+          "Joint3": 0.4120585417338909,
+          "Joint4": 0.3134357649528653,
+          "Joint5": 0.190685673303205,
+          "Joint6": 0.13325541124564513,
+          "left_finger": 0.0,
+          "right_finger": 0.0
+        },
+        "contype": 1,
+        "conaffinity": 1
+      },
+      "18": {
+        "name": "Link7",
+        "body": "Link7",
+        "type": "mesh",
+        "vertex_count": 1313,
+        "local_enclosing_radius_m": 0.044570400639682026,
+        "body_displacement_bound_per_coordinate": {
+          "Joint1": 0.816451337618239,
+          "Joint2": 0.7735813084603296,
+          "Joint3": 0.5487732406246756,
+          "Joint4": 0.45015046384365004,
+          "Joint5": 0.32740037219398976,
+          "Joint6": 0.2699701101364299,
+          "left_finger": 1.0,
+          "right_finger": 0.0
+        },
+        "contype": 1,
+        "conaffinity": 1
+      },
+      "20": {
+        "name": "Link8",
+        "body": "Link8",
+        "type": "mesh",
+        "vertex_count": 1313,
+        "local_enclosing_radius_m": 0.044570400639682026,
+        "body_displacement_bound_per_coordinate": {
+          "Joint1": 0.8164513223721415,
+          "Joint2": 0.7735812932142321,
+          "Joint3": 0.5487732253785781,
+          "Joint4": 0.45015044859755254,
+          "Joint5": 0.32740035694789227,
+          "Joint6": 0.2699700948903324,
+          "left_finger": 0.0,
+          "right_finger": 1.0
+        },
+        "contype": 1,
+        "conaffinity": 1
+      },
+      "21": {
+        "name": "target_obb",
+        "body": "diagnostic_target",
+        "type": "box",
+        "vertex_count": 8,
+        "local_enclosing_radius_m": 0.04172473516992049,
+        "body_displacement_bound_per_coordinate": {
+          "Joint1": 0.0,
+          "Joint2": 0.0,
+          "Joint3": 0.0,
+          "Joint4": 0.0,
+          "Joint5": 0.0,
+          "Joint6": 0.0,
+          "left_finger": 0.0,
+          "right_finger": 0.0
+        },
+        "contype": 1,
+        "conaffinity": 1
+      },
+      "23": {
+        "name": "detected_support_plane",
+        "body": "detected_support",
+        "type": "plane",
+        "vertex_count": 1,
+        "local_enclosing_radius_m": 0.0,
+        "body_displacement_bound_per_coordinate": {
+          "Joint1": 0.0,
+          "Joint2": 0.0,
+          "Joint3": 0.0,
+          "Joint4": 0.0,
+          "Joint5": 0.0,
+          "Joint6": 0.0,
+          "left_finger": 0.0,
+          "right_finger": 0.0
+        },
+        "contype": 1,
+        "conaffinity": 1
+      }
+    },
+    "pair_counts": {
+      "robot_self": 44,
+      "arm_tabletop_plane": 8,
+      "finger_tabletop_plane": 2,
+      "finger_target_proxy": 2,
+      "arm_target_proxy": 8
+    },
+    "evaluated_pairs": [
+      "robot_self:base_link~Link1",
+      "robot_self:base_link~Link2",
+      "robot_self:base_link~Link3",
+      "robot_self:base_link~Link4",
+      "robot_self:base_link~Link5",
+      "robot_self:base_link~Link6",
+      "robot_self:base_link~Grasp_base",
+      "robot_self:base_link~Link7",
+      "robot_self:base_link~Link8",
+      "robot_self:Link1~Link2",
+      "robot_self:Link1~Link3",
+      "robot_self:Link1~Link4",
+      "robot_self:Link1~Link5",
+      "robot_self:Link1~Link6",
+      "robot_self:Link1~Grasp_base",
+      "robot_self:Link1~Link7",
+      "robot_self:Link1~Link8",
+      "robot_self:Link2~Link3",
+      "robot_self:Link2~Link4",
+      "robot_self:Link2~Link5",
+      "robot_self:Link2~Link6",
+      "robot_self:Link2~Grasp_base",
+      "robot_self:Link2~Link7",
+      "robot_self:Link2~Link8",
+      "robot_self:Link3~Link4",
+      "robot_self:Link3~Link5",
+      "robot_self:Link3~Link6",
+      "robot_self:Link3~Grasp_base",
+      "robot_self:Link3~Link7",
+      "robot_self:Link3~Link8",
+      "robot_self:Link4~Link5",
+      "robot_self:Link4~Link6",
+      "robot_self:Link4~Grasp_base",
+      "robot_self:Link4~Link7",
+      "robot_self:Link4~Link8",
+      "robot_self:Link5~Link6",
+      "robot_self:Link5~Grasp_base",
+      "robot_self:Link5~Link7",
+      "robot_self:Link5~Link8",
+      "robot_self:Link6~Link7",
+      "robot_self:Link6~Link8",
+      "robot_self:Grasp_base~Link7",
+      "robot_self:Grasp_base~Link8",
+      "robot_self:Link7~Link8",
+      "arm_tabletop_plane:base_link~detected_support_plane",
+      "arm_target_proxy:base_link~target_obb",
+      "arm_tabletop_plane:Link1~detected_support_plane",
+      "arm_target_proxy:Link1~target_obb",
+      "arm_tabletop_plane:Link2~detected_support_plane",
+      "arm_target_proxy:Link2~target_obb",
+      "arm_tabletop_plane:Link3~detected_support_plane",
+      "arm_target_proxy:Link3~target_obb",
+      "arm_tabletop_plane:Link4~detected_support_plane",
+      "arm_target_proxy:Link4~target_obb",
+      "arm_tabletop_plane:Link5~detected_support_plane",
+      "arm_target_proxy:Link5~target_obb",
+      "arm_tabletop_plane:Link6~detected_support_plane",
+      "arm_target_proxy:Link6~target_obb",
+      "arm_tabletop_plane:Grasp_base~detected_support_plane",
+      "arm_target_proxy:Grasp_base~target_obb",
+      "finger_tabletop_plane:Link7~detected_support_plane",
+      "finger_target_proxy:Link7~target_obb",
+      "finger_tabletop_plane:Link8~detected_support_plane",
+      "finger_target_proxy:Link8~target_obb"
+    ],
+    "same_rigid_body_pairs_excluded": [
+      {
+        "pair": "robot_self:Link6~Grasp_base",
+        "reason": "same_rigid_body"
+      }
+    ],
+    "frozen_model_body_contact_exclude_count": 1,
+    "frozen_model_contact_filters_are_not_used_to_omit_diagnostic_pairs": true,
+    "frozen_model_parent_filter_enabled": true,
+    "remaining_scene_unknowns": [
+      "support_table_edges_legs_surrounds_and_mount_interface",
+      "independent_finger_electronic_skin_geometry",
+      "independent_target_pose_uncertainty_from_vision",
+      "controller_path_tracking_and_dynamic_clearance"
+    ]
+  },
+  "archived_state_source": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E04-B-IFACE_20261118T154446Z_1fdf3f/results/mujoco_static_public_states.jsonl",
+  "archived_state_sha256": "af1ee187b2f96dcd957d44b1d0964063a0d547ddb1a0a372014a70dd581b6d37",
+  "archived_static_snapshots": [
+    {
+      "trial_id": "left_01",
+      "frame_id": 0,
+      "source_group_id": "525957d1ce80af971772a459d4c555b0111511be887531071dc28cdbfd06de3e",
+      "time_s": 0.0,
+      "joint_position": {
+        "Joint1": -0.0015341608712098548,
+        "Joint2": -0.46341394034402345,
+        "Joint3": 0.7052147770571122,
+        "Joint4": 0.013397831796517632,
+        "Joint5": -0.8742923829794069,
+        "Joint6": -1.5646542770469245,
+        "left_finger": -0.024984244130178447,
+        "right_finger": 0.02501574613061327
+      },
+      "native_overlap_counts": {
+        "robot_self": 9
+      },
+      "pair_observations": [
+        {
+          "pair": "robot_self:base_link~Link1",
+          "projection_clearance_lower_m": -0.012600036375825283,
+          "native_penetration_m": 0.012599944724887457,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.0
+        },
+        {
+          "pair": "robot_self:base_link~Link2",
+          "projection_clearance_lower_m": 0.038125787480095166,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.038125787480095166
+        },
+        {
+          "pair": "robot_self:base_link~Link3",
+          "projection_clearance_lower_m": 0.21676234656898138,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.21676234656898138
+        },
+        {
+          "pair": "robot_self:base_link~Link4",
+          "projection_clearance_lower_m": 0.2159134287473051,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.2159134287473051
+        },
+        {
+          "pair": "robot_self:base_link~Link5",
+          "projection_clearance_lower_m": 0.23084737126993296,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.23084737126993296
+        },
+        {
+          "pair": "robot_self:base_link~Link6",
+          "projection_clearance_lower_m": 0.2401087567152616,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.2401087567152616
+        },
+        {
+          "pair": "robot_self:base_link~Grasp_base",
+          "projection_clearance_lower_m": 0.1532898668356501,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.1532898668356501
+        },
+        {
+          "pair": "robot_self:base_link~Link7",
+          "projection_clearance_lower_m": 0.2576534943811275,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.2576534943811275
+        },
+        {
+          "pair": "robot_self:base_link~Link8",
+          "projection_clearance_lower_m": 0.1812602199302641,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.1812602199302641
+        },
+        {
+          "pair": "robot_self:Link1~Link2",
+          "projection_clearance_lower_m": -0.027633198503487805,
+          "native_penetration_m": 0.027618077795885654,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.0
+        },
+        {
+          "pair": "robot_self:Link1~Link3",
+          "projection_clearance_lower_m": 0.19273815868634225,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.19273815868634225
+        },
+        {
+          "pair": "robot_self:Link1~Link4",
+          "projection_clearance_lower_m": 0.18941119864862702,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.18941119864862702
+        },
+        {
+          "pair": "robot_self:Link1~Link5",
+          "projection_clearance_lower_m": 0.23669141158961354,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.23669141158961354
+        },
+        {
+          "pair": "robot_self:Link1~Link6",
+          "projection_clearance_lower_m": 0.24269048081185907,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.24269048081185907
+        },
+        {
+          "pair": "robot_self:Link1~Grasp_base",
+          "projection_clearance_lower_m": 0.1723195043461342,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.1723195043461342
+        },
+        {
+          "pair": "robot_self:Link1~Link7",
+          "projection_clearance_lower_m": 0.27621757315233786,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.27621757315233786
+        },
+        {
+          "pair": "robot_self:Link1~Link8",
+          "projection_clearance_lower_m": 0.1982699994392781,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.1982699994392781
+        },
+        {
+          "pair": "robot_self:Link2~Link3",
+          "projection_clearance_lower_m": -0.027834130451023426,
+          "native_penetration_m": 0.03154552898480123,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.0
+        },
+        {
+          "pair": "robot_self:Link2~Link4",
+          "projection_clearance_lower_m": 0.08185441467551986,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.08185441467551986
+        },
+        {
+          "pair": "robot_self:Link2~Link5",
+          "projection_clearance_lower_m": 0.19443208626253022,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.19443208626253022
+        },
+        {
+          "pair": "robot_self:Link2~Link6",
+          "projection_clearance_lower_m": 0.2322376663104565,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.2322376663104565
+        },
+        {
+          "pair": "robot_self:Link2~Grasp_base",
+          "projection_clearance_lower_m": 0.21729867112578932,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.21729867112578932
+        },
+        {
+          "pair": "robot_self:Link2~Link7",
+          "projection_clearance_lower_m": 0.30267607568941945,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.30267607568941945
+        },
+        {
+          "pair": "robot_self:Link2~Link8",
+          "projection_clearance_lower_m": 0.23870723112900044,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.23870723112900044
+        },
+        {
+          "pair": "robot_self:Link3~Link4",
+          "projection_clearance_lower_m": -0.009473826220888187,
+          "native_penetration_m": 0.010975135546300585,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.0
+        },
+        {
+          "pair": "robot_self:Link3~Link5",
+          "projection_clearance_lower_m": 0.10151201344829838,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.10151201344829838
+        },
+        {
+          "pair": "robot_self:Link3~Link6",
+          "projection_clearance_lower_m": 0.14667716947646736,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.14667716947646736
+        },
+        {
+          "pair": "robot_self:Link3~Grasp_base",
+          "projection_clearance_lower_m": 0.14191635744263317,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.14191635744263317
+        },
+        {
+          "pair": "robot_self:Link3~Link7",
+          "projection_clearance_lower_m": 0.2269574140512421,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.2269574140512421
+        },
+        {
+          "pair": "robot_self:Link3~Link8",
+          "projection_clearance_lower_m": 0.194038368503569,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.194038368503569
+        },
+        {
+          "pair": "robot_self:Link4~Link5",
+          "projection_clearance_lower_m": -0.02023793648009478,
+          "native_penetration_m": 0.022126737252558648,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.0
+        },
+        {
+          "pair": "robot_self:Link4~Link6",
+          "projection_clearance_lower_m": 0.03860787154645584,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.03860787154645584
+        },
+        {
+          "pair": "robot_self:Link4~Grasp_base",
+          "projection_clearance_lower_m": 0.03533271504355001,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.03533271504355001
+        },
+        {
+          "pair": "robot_self:Link4~Link7",
+          "projection_clearance_lower_m": 0.11636600971394055,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.11636600971394055
+        },
+        {
+          "pair": "robot_self:Link4~Link8",
+          "projection_clearance_lower_m": 0.11420776172236505,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.11420776172236505
+        },
+        {
+          "pair": "robot_self:Link5~Link6",
+          "projection_clearance_lower_m": -0.009400066926102013,
+          "native_penetration_m": 0.017060479034725518,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.0
+        },
+        {
+          "pair": "robot_self:Link5~Grasp_base",
+          "projection_clearance_lower_m": -0.013956207703821166,
+          "native_penetration_m": 0.013909089447497358,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.0
+        },
+        {
+          "pair": "robot_self:Link5~Link7",
+          "projection_clearance_lower_m": 0.061396451636801824,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.061396451636801824
+        },
+        {
+          "pair": "robot_self:Link5~Link8",
+          "projection_clearance_lower_m": 0.06484295553550704,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.06484295553550704
+        },
+        {
+          "pair": "robot_self:Link6~Link7",
+          "projection_clearance_lower_m": 0.07182888805578663,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.07182888805578663
+        },
+        {
+          "pair": "robot_self:Link6~Link8",
+          "projection_clearance_lower_m": 0.07182735255327538,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.07182735255327538
+        },
+        {
+          "pair": "robot_self:Grasp_base~Link7",
+          "projection_clearance_lower_m": -0.013644827857493075,
+          "native_penetration_m": 0.036648190826180205,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.0
+        },
+        {
+          "pair": "robot_self:Grasp_base~Link8",
+          "projection_clearance_lower_m": -0.015368165179256876,
+          "native_penetration_m": 0.038984455051707556,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.0
+        },
+        {
+          "pair": "robot_self:Link7~Link8",
+          "projection_clearance_lower_m": 0.049999428585519756,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.049999428585519756
+        },
+        {
+          "pair": "arm_tabletop_plane:base_link~detected_support_plane",
+          "projection_clearance_lower_m": -2.8079369523981157e-09,
+          "native_penetration_m": 2.8079369523981157e-09,
+          "native_evidence": "static_all_vertices_to_plane",
+          "supports_separation_m": 0.0
+        },
+        {
+          "pair": "arm_target_proxy:base_link~target_obb",
+          "projection_clearance_lower_m": 0.21995810165316632,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.21995810165316632
+        },
+        {
+          "pair": "arm_tabletop_plane:Link1~detected_support_plane",
+          "projection_clearance_lower_m": 0.10490000077442636,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_all_vertices_to_plane",
+          "supports_separation_m": 0.10490000077442636
+        },
+        {
+          "pair": "arm_target_proxy:Link1~target_obb",
+          "projection_clearance_lower_m": 0.2563763639417094,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.2563763639417094
+        },
+        {
+          "pair": "arm_tabletop_plane:Link2~detected_support_plane",
+          "projection_clearance_lower_m": 0.15725554295744334,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_all_vertices_to_plane",
+          "supports_separation_m": 0.15725554295744334
+        },
+        {
+          "pair": "arm_target_proxy:Link2~target_obb",
+          "projection_clearance_lower_m": 0.3092616229223973,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.3092616229223973
+        },
+        {
+          "pair": "arm_tabletop_plane:Link3~detected_support_plane",
+          "projection_clearance_lower_m": 0.26432519823058154,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_all_vertices_to_plane",
+          "supports_separation_m": 0.26432519823058154
+        },
+        {
+          "pair": "arm_target_proxy:Link3~target_obb",
+          "projection_clearance_lower_m": 0.2673305711309144,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.2673305711309144
+        },
+        {
+          "pair": "arm_tabletop_plane:Link4~detected_support_plane",
+          "projection_clearance_lower_m": 0.19022404848768598,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_all_vertices_to_plane",
+          "supports_separation_m": 0.19022404848768598
+        },
+        {
+          "pair": "arm_target_proxy:Link4~target_obb",
+          "projection_clearance_lower_m": 0.17772404848768597,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.17772404848768597
+        },
+        {
+          "pair": "arm_tabletop_plane:Link5~detected_support_plane",
+          "projection_clearance_lower_m": 0.14193683582400843,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_all_vertices_to_plane",
+          "supports_separation_m": 0.14193683582400843
+        },
+        {
+          "pair": "arm_target_proxy:Link5~target_obb",
+          "projection_clearance_lower_m": 0.12943683582400842,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.12943683582400842
+        },
+        {
+          "pair": "arm_tabletop_plane:Link6~detected_support_plane",
+          "projection_clearance_lower_m": 0.14703340665684927,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_all_vertices_to_plane",
+          "supports_separation_m": 0.14703340665684927
+        },
+        {
+          "pair": "arm_target_proxy:Link6~target_obb",
+          "projection_clearance_lower_m": 0.13453340665684926,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.13453340665684926
+        },
+        {
+          "pair": "arm_tabletop_plane:Grasp_base~detected_support_plane",
+          "projection_clearance_lower_m": 0.07092662417107351,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_all_vertices_to_plane",
+          "supports_separation_m": 0.07092662417107351
+        },
+        {
+          "pair": "arm_target_proxy:Grasp_base~target_obb",
+          "projection_clearance_lower_m": 0.05842662417107351,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.05842662417107351
+        },
+        {
+          "pair": "finger_tabletop_plane:Link7~detected_support_plane",
+          "projection_clearance_lower_m": 0.015715979801030087,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_all_vertices_to_plane",
+          "supports_separation_m": 0.015715979801030087
+        },
+        {
+          "pair": "finger_target_proxy:Link7~target_obb",
+          "projection_clearance_lower_m": 0.008855922443092912,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.008855922443092912
+        },
+        {
+          "pair": "finger_tabletop_plane:Link8~detected_support_plane",
+          "projection_clearance_lower_m": 0.016081371059349633,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_all_vertices_to_plane",
+          "supports_separation_m": 0.016081371059349633
+        },
+        {
+          "pair": "finger_target_proxy:Link8~target_obb",
+          "projection_clearance_lower_m": 0.013548617264281693,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.013548617264281693
+        }
+      ]
+    },
+    {
+      "trial_id": "left_01",
+      "frame_id": 1,
+      "source_group_id": "525957d1ce80af971772a459d4c555b0111511be887531071dc28cdbfd06de3e",
+      "time_s": 0.06800000000000005,
+      "joint_position": {
+        "Joint1": -0.001534207841920275,
+        "Joint2": -0.4648430753077773,
+        "Joint3": 0.7050641338386723,
+        "Joint4": 0.013399553585143791,
+        "Joint5": -0.8720424778360603,
+        "Joint6": -1.5646548744526028,
+        "left_finger": -0.024985359780255546,
+        "right_finger": 0.025014630443003623
+      },
+      "native_overlap_counts": {
+        "robot_self": 9
+      },
+      "pair_observations": [
+        {
+          "pair": "robot_self:base_link~Link1",
+          "projection_clearance_lower_m": -0.012600036375816151,
+          "native_penetration_m": 0.012599944724898116,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.0
+        },
+        {
+          "pair": "robot_self:base_link~Link2",
+          "projection_clearance_lower_m": 0.038120812187919254,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.038120812187919254
+        },
+        {
+          "pair": "robot_self:base_link~Link3",
+          "projection_clearance_lower_m": 0.216608024611188,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.216608024611188
+        },
+        {
+          "pair": "robot_self:base_link~Link4",
+          "projection_clearance_lower_m": 0.2157636771207832,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.2157636771207832
+        },
+        {
+          "pair": "robot_self:base_link~Link5",
+          "projection_clearance_lower_m": 0.23079248572764643,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.23079248572764643
+        },
+        {
+          "pair": "robot_self:base_link~Link6",
+          "projection_clearance_lower_m": 0.24005494931245716,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.24005494931245716
+        },
+        {
+          "pair": "robot_self:base_link~Grasp_base",
+          "projection_clearance_lower_m": 0.15341911230203503,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.15341911230203503
+        },
+        {
+          "pair": "robot_self:base_link~Link7",
+          "projection_clearance_lower_m": 0.2578319139943108,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.2578319139943108
+        },
+        {
+          "pair": "robot_self:base_link~Link8",
+          "projection_clearance_lower_m": 0.18133284617982343,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.18133284617982343
+        },
+        {
+          "pair": "robot_self:Link1~Link2",
+          "projection_clearance_lower_m": -0.02763428410435409,
+          "native_penetration_m": 0.02761920093772474,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.0
+        },
+        {
+          "pair": "robot_self:Link1~Link3",
+          "projection_clearance_lower_m": 0.19274128098342622,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.19274128098342622
+        },
+        {
+          "pair": "robot_self:Link1~Link4",
+          "projection_clearance_lower_m": 0.1892583036724108,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.1892583036724108
+        },
+        {
+          "pair": "robot_self:Link1~Link5",
+          "projection_clearance_lower_m": 0.2367162254640251,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.2367162254640251
+        },
+        {
+          "pair": "robot_self:Link1~Link6",
+          "projection_clearance_lower_m": 0.24271527780508112,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.24271527780508112
+        },
+        {
+          "pair": "robot_self:Link1~Grasp_base",
+          "projection_clearance_lower_m": 0.17247673824008394,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.17247673824008394
+        },
+        {
+          "pair": "robot_self:Link1~Link7",
+          "projection_clearance_lower_m": 0.276391231947303,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.276391231947303
+        },
+        {
+          "pair": "robot_self:Link1~Link8",
+          "projection_clearance_lower_m": 0.19847276619974058,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.19847276619974058
+        },
+        {
+          "pair": "robot_self:Link2~Link3",
+          "projection_clearance_lower_m": -0.027835550355457706,
+          "native_penetration_m": 0.031545582121355054,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.0
+        },
+        {
+          "pair": "robot_self:Link2~Link4",
+          "projection_clearance_lower_m": 0.08185167185580035,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.08185167185580035
+        },
+        {
+          "pair": "robot_self:Link2~Link5",
+          "projection_clearance_lower_m": 0.19443035998345945,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.19443035998345945
+        },
+        {
+          "pair": "robot_self:Link2~Link6",
+          "projection_clearance_lower_m": 0.23231220209360587,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.23231220209360587
+        },
+        {
+          "pair": "robot_self:Link2~Grasp_base",
+          "projection_clearance_lower_m": 0.21750043347771214,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.21750043347771214
+        },
+        {
+          "pair": "robot_self:Link2~Link7",
+          "projection_clearance_lower_m": 0.30285922622275846,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.30285922622275846
+        },
+        {
+          "pair": "robot_self:Link2~Link8",
+          "projection_clearance_lower_m": 0.23898603444857636,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.23898603444857636
+        },
+        {
+          "pair": "robot_self:Link3~Link4",
+          "projection_clearance_lower_m": -0.009473826098494786,
+          "native_penetration_m": 0.010975135353681331,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.0
+        },
+        {
+          "pair": "robot_self:Link3~Link5",
+          "projection_clearance_lower_m": 0.10151075601373344,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.10151075601373344
+        },
+        {
+          "pair": "robot_self:Link3~Link6",
+          "projection_clearance_lower_m": 0.14675830047350674,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.14675830047350674
+        },
+        {
+          "pair": "robot_self:Link3~Grasp_base",
+          "projection_clearance_lower_m": 0.14201863202865436,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.14201863202865436
+        },
+        {
+          "pair": "robot_self:Link3~Link7",
+          "projection_clearance_lower_m": 0.22706224662606173,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.22706224662606173
+        },
+        {
+          "pair": "robot_self:Link3~Link8",
+          "projection_clearance_lower_m": 0.19422323768925723,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.19422323768925723
+        },
+        {
+          "pair": "robot_self:Link4~Link5",
+          "projection_clearance_lower_m": -0.020238347403209192,
+          "native_penetration_m": 0.022118443682238365,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.0
+        },
+        {
+          "pair": "robot_self:Link4~Link6",
+          "projection_clearance_lower_m": 0.03861085695896971,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.03861085695896971
+        },
+        {
+          "pair": "robot_self:Link4~Grasp_base",
+          "projection_clearance_lower_m": 0.0353909493438616,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.0353909493438616
+        },
+        {
+          "pair": "robot_self:Link4~Link7",
+          "projection_clearance_lower_m": 0.11638551848632835,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.11638551848632835
+        },
+        {
+          "pair": "robot_self:Link4~Link8",
+          "projection_clearance_lower_m": 0.11421158430978874,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.11421158430978874
+        },
+        {
+          "pair": "robot_self:Link5~Link6",
+          "projection_clearance_lower_m": -0.009400066926102013,
+          "native_penetration_m": 0.017060478576769178,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.0
+        },
+        {
+          "pair": "robot_self:Link5~Grasp_base",
+          "projection_clearance_lower_m": -0.013956209166155004,
+          "native_penetration_m": 0.013909090914253852,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.0
+        },
+        {
+          "pair": "robot_self:Link5~Link7",
+          "projection_clearance_lower_m": 0.06139645713136253,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.06139645713136253
+        },
+        {
+          "pair": "robot_self:Link5~Link8",
+          "projection_clearance_lower_m": 0.06484266789468252,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.06484266789468252
+        },
+        {
+          "pair": "robot_self:Link6~Link7",
+          "projection_clearance_lower_m": 0.07182918357692575,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.07182918357692575
+        },
+        {
+          "pair": "robot_self:Link6~Link8",
+          "projection_clearance_lower_m": 0.07182706160170255,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.07182706160170255
+        },
+        {
+          "pair": "robot_self:Grasp_base~Link7",
+          "projection_clearance_lower_m": -0.013644803370999818,
+          "native_penetration_m": 0.0366480744420743,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.0
+        },
+        {
+          "pair": "robot_self:Grasp_base~Link8",
+          "projection_clearance_lower_m": -0.015368140683156485,
+          "native_penetration_m": 0.038984644714485484,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.0
+        },
+        {
+          "pair": "robot_self:Link7~Link8",
+          "projection_clearance_lower_m": 0.049999428547986835,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.049999428547986835
+        },
+        {
+          "pair": "arm_tabletop_plane:base_link~detected_support_plane",
+          "projection_clearance_lower_m": -2.8079369523981157e-09,
+          "native_penetration_m": 2.8079369523981157e-09,
+          "native_evidence": "static_all_vertices_to_plane",
+          "supports_separation_m": 0.0
+        },
+        {
+          "pair": "arm_target_proxy:base_link~target_obb",
+          "projection_clearance_lower_m": 0.21995810165316632,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.21995810165316632
+        },
+        {
+          "pair": "arm_tabletop_plane:Link1~detected_support_plane",
+          "projection_clearance_lower_m": 0.10490000077442638,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_all_vertices_to_plane",
+          "supports_separation_m": 0.10490000077442638
+        },
+        {
+          "pair": "arm_target_proxy:Link1~target_obb",
+          "projection_clearance_lower_m": 0.25637636162957256,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.25637636162957256
+        },
+        {
+          "pair": "arm_tabletop_plane:Link2~detected_support_plane",
+          "projection_clearance_lower_m": 0.1572503478321532,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_all_vertices_to_plane",
+          "supports_separation_m": 0.1572503478321532
+        },
+        {
+          "pair": "arm_target_proxy:Link2~target_obb",
+          "projection_clearance_lower_m": 0.3091966612048364,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.3091966612048364
+        },
+        {
+          "pair": "arm_tabletop_plane:Link3~detected_support_plane",
+          "projection_clearance_lower_m": 0.26401594501060766,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_all_vertices_to_plane",
+          "supports_separation_m": 0.26401594501060766
+        },
+        {
+          "pair": "arm_target_proxy:Link3~target_obb",
+          "projection_clearance_lower_m": 0.2670016812965862,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.2670016812965862
+        },
+        {
+          "pair": "arm_tabletop_plane:Link4~detected_support_plane",
+          "projection_clearance_lower_m": 0.1897601460583453,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_all_vertices_to_plane",
+          "supports_separation_m": 0.1897601460583453
+        },
+        {
+          "pair": "arm_target_proxy:Link4~target_obb",
+          "projection_clearance_lower_m": 0.17726014605834528,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.17726014605834528
+        },
+        {
+          "pair": "arm_tabletop_plane:Link5~detected_support_plane",
+          "projection_clearance_lower_m": 0.14149854944682883,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_all_vertices_to_plane",
+          "supports_separation_m": 0.14149854944682883
+        },
+        {
+          "pair": "arm_target_proxy:Link5~target_obb",
+          "projection_clearance_lower_m": 0.12899854944682881,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.12899854944682881
+        },
+        {
+          "pair": "arm_tabletop_plane:Link6~detected_support_plane",
+          "projection_clearance_lower_m": 0.14657601105701884,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_all_vertices_to_plane",
+          "supports_separation_m": 0.14657601105701884
+        },
+        {
+          "pair": "arm_target_proxy:Link6~target_obb",
+          "projection_clearance_lower_m": 0.13407601105701883,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.13407601105701883
+        },
+        {
+          "pair": "arm_tabletop_plane:Grasp_base~detected_support_plane",
+          "projection_clearance_lower_m": 0.07051275505685116,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_all_vertices_to_plane",
+          "supports_separation_m": 0.07051275505685116
+        },
+        {
+          "pair": "arm_target_proxy:Grasp_base~target_obb",
+          "projection_clearance_lower_m": 0.05801275505685116,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.05801275505685116
+        },
+        {
+          "pair": "finger_tabletop_plane:Link7~detected_support_plane",
+          "projection_clearance_lower_m": 0.015272057142904388,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_all_vertices_to_plane",
+          "supports_separation_m": 0.015272057142904388
+        },
+        {
+          "pair": "finger_target_proxy:Link7~target_obb",
+          "projection_clearance_lower_m": 0.008969290231774896,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.008969290231774896
+        },
+        {
+          "pair": "finger_tabletop_plane:Link8~detected_support_plane",
+          "projection_clearance_lower_m": 0.015599926937915023,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_all_vertices_to_plane",
+          "supports_separation_m": 0.015599926937915023
+        },
+        {
+          "pair": "finger_target_proxy:Link8~target_obb",
+          "projection_clearance_lower_m": 0.01343616563855482,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.01343616563855482
+        }
+      ]
+    },
+    {
+      "trial_id": "left_01",
+      "frame_id": 50,
+      "source_group_id": "525957d1ce80af971772a459d4c555b0111511be887531071dc28cdbfd06de3e",
+      "time_s": 3.2679999999998617,
+      "joint_position": {
+        "Joint1": -0.0015339807852161776,
+        "Joint2": -0.49171567248837944,
+        "Joint3": 0.7003545845818273,
+        "Joint4": 0.01341139401674728,
+        "Joint5": -0.8361806763806637,
+        "Joint6": -1.5646590740639967,
+        "left_finger": -0.025000028446592087,
+        "right_finger": 0.02499996087943609
+      },
+      "native_overlap_counts": {
+        "robot_self": 9
+      },
+      "pair_observations": [
+        {
+          "pair": "robot_self:base_link~Link1",
+          "projection_clearance_lower_m": -0.012600036375856952,
+          "native_penetration_m": 0.012599944724843049,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.0
+        },
+        {
+          "pair": "robot_self:base_link~Link2",
+          "projection_clearance_lower_m": 0.038032995447101606,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.038032995447101606
+        },
+        {
+          "pair": "robot_self:base_link~Link3",
+          "projection_clearance_lower_m": 0.2134934359528199,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.2134934359528199
+        },
+        {
+          "pair": "robot_self:base_link~Link4",
+          "projection_clearance_lower_m": 0.21275027009607486,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.21275027009607486
+        },
+        {
+          "pair": "robot_self:base_link~Link5",
+          "projection_clearance_lower_m": 0.2290527288848832,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.2290527288848832
+        },
+        {
+          "pair": "robot_self:base_link~Link6",
+          "projection_clearance_lower_m": 0.23842044489941866,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.23842044489941866
+        },
+        {
+          "pair": "robot_self:base_link~Grasp_base",
+          "projection_clearance_lower_m": 0.15400616608533385,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.15400616608533385
+        },
+        {
+          "pair": "robot_self:base_link~Link7",
+          "projection_clearance_lower_m": 0.25923001988511574,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.25923001988511574
+        },
+        {
+          "pair": "robot_self:base_link~Link8",
+          "projection_clearance_lower_m": 0.18125716400150463,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.18125716400150463
+        },
+        {
+          "pair": "robot_self:Link1~Link2",
+          "projection_clearance_lower_m": -0.027641724690974062,
+          "native_penetration_m": 0.027626511939295106,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.0
+        },
+        {
+          "pair": "robot_self:Link1~Link3",
+          "projection_clearance_lower_m": 0.19282666161534942,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.19282666161534942
+        },
+        {
+          "pair": "robot_self:Link1~Link4",
+          "projection_clearance_lower_m": 0.18713680394835086,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.18713680394835086
+        },
+        {
+          "pair": "robot_self:Link1~Link5",
+          "projection_clearance_lower_m": 0.2365038869524159,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.2365038869524159
+        },
+        {
+          "pair": "robot_self:Link1~Link6",
+          "projection_clearance_lower_m": 0.24249071180295675,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.24249071180295675
+        },
+        {
+          "pair": "robot_self:Link1~Grasp_base",
+          "projection_clearance_lower_m": 0.1743956393510248,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.1743956393510248
+        },
+        {
+          "pair": "robot_self:Link1~Link7",
+          "projection_clearance_lower_m": 0.27831554944660153,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.27831554944660153
+        },
+        {
+          "pair": "robot_self:Link1~Link8",
+          "projection_clearance_lower_m": 0.20101585150740564,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.20101585150740564
+        },
+        {
+          "pair": "robot_self:Link2~Link3",
+          "projection_clearance_lower_m": -0.027879806502349974,
+          "native_penetration_m": 0.031547155614718214,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.0
+        },
+        {
+          "pair": "robot_self:Link2~Link4",
+          "projection_clearance_lower_m": 0.08176480416837059,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.08176480416837059
+        },
+        {
+          "pair": "robot_self:Link2~Link5",
+          "projection_clearance_lower_m": 0.19434966280418461,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.19434966280418461
+        },
+        {
+          "pair": "robot_self:Link2~Link6",
+          "projection_clearance_lower_m": 0.23374657396491635,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.23374657396491635
+        },
+        {
+          "pair": "robot_self:Link2~Grasp_base",
+          "projection_clearance_lower_m": 0.22088357066201228,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.22088357066201228
+        },
+        {
+          "pair": "robot_self:Link2~Link7",
+          "projection_clearance_lower_m": 0.3054765323233898,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.3054765323233898
+        },
+        {
+          "pair": "robot_self:Link2~Link8",
+          "projection_clearance_lower_m": 0.24305564328275178,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.24305564328275178
+        },
+        {
+          "pair": "robot_self:Link3~Link4",
+          "projection_clearance_lower_m": -0.009473825256814922,
+          "native_penetration_m": 0.010975134028528899,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.0
+        },
+        {
+          "pair": "robot_self:Link3~Link5",
+          "projection_clearance_lower_m": 0.10149759405240302,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.10149759405240302
+        },
+        {
+          "pair": "robot_self:Link3~Link6",
+          "projection_clearance_lower_m": 0.14810914946258927,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.14810914946258927
+        },
+        {
+          "pair": "robot_self:Link3~Grasp_base",
+          "projection_clearance_lower_m": 0.14395098888742047,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.14395098888742047
+        },
+        {
+          "pair": "robot_self:Link3~Link7",
+          "projection_clearance_lower_m": 0.22869172709396346,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.22869172709396346
+        },
+        {
+          "pair": "robot_self:Link3~Link8",
+          "projection_clearance_lower_m": 0.197134807380681,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.197134807380681
+        },
+        {
+          "pair": "robot_self:Link4~Link5",
+          "projection_clearance_lower_m": -0.020238063833243045,
+          "native_penetration_m": 0.02200045898957903,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.0
+        },
+        {
+          "pair": "robot_self:Link4~Link6",
+          "projection_clearance_lower_m": 0.03866812751923335,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.03866812751923335
+        },
+        {
+          "pair": "robot_self:Link4~Grasp_base",
+          "projection_clearance_lower_m": 0.03587834958412335,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.03587834958412335
+        },
+        {
+          "pair": "robot_self:Link4~Link7",
+          "projection_clearance_lower_m": 0.11667687626593658,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.11667687626593658
+        },
+        {
+          "pair": "robot_self:Link4~Link8",
+          "projection_clearance_lower_m": 0.11437844895016289,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.11437844895016289
+        },
+        {
+          "pair": "robot_self:Link5~Link6",
+          "projection_clearance_lower_m": -0.009400066926102069,
+          "native_penetration_m": 0.017060475349074622,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.0
+        },
+        {
+          "pair": "robot_self:Link5~Grasp_base",
+          "projection_clearance_lower_m": -0.013956219446135454,
+          "native_penetration_m": 0.013909101225298315,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.0
+        },
+        {
+          "pair": "robot_self:Link5~Link7",
+          "projection_clearance_lower_m": 0.06139651982470065,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.06139651982470065
+        },
+        {
+          "pair": "robot_self:Link5~Link8",
+          "projection_clearance_lower_m": 0.06483888679328695,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.06483888679328695
+        },
+        {
+          "pair": "robot_self:Link6~Link7",
+          "projection_clearance_lower_m": 0.07183307055894474,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.07183307055894474
+        },
+        {
+          "pair": "robot_self:Link6~Link8",
+          "projection_clearance_lower_m": 0.07182323742708163,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.07182323742708163
+        },
+        {
+          "pair": "robot_self:Grasp_base~Link7",
+          "projection_clearance_lower_m": -0.013644481420410207,
+          "native_penetration_m": 0.03664654115618404,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.0
+        },
+        {
+          "pair": "robot_self:Grasp_base~Link8",
+          "projection_clearance_lower_m": -0.015367818597386826,
+          "native_penetration_m": 0.03898712534111848,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.0
+        },
+        {
+          "pair": "robot_self:Link7~Link8",
+          "projection_clearance_lower_m": 0.049999427650741446,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.049999427650741446
+        },
+        {
+          "pair": "arm_tabletop_plane:base_link~detected_support_plane",
+          "projection_clearance_lower_m": -2.8079369523981157e-09,
+          "native_penetration_m": 2.8079369523981157e-09,
+          "native_evidence": "static_all_vertices_to_plane",
+          "supports_separation_m": 0.0
+        },
+        {
+          "pair": "arm_target_proxy:base_link~target_obb",
+          "projection_clearance_lower_m": 0.21995810165316632,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.21995810165316632
+        },
+        {
+          "pair": "arm_tabletop_plane:Link1~detected_support_plane",
+          "projection_clearance_lower_m": 0.10490000077442636,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_all_vertices_to_plane",
+          "supports_separation_m": 0.10490000077442636
+        },
+        {
+          "pair": "arm_target_proxy:Link1~target_obb",
+          "projection_clearance_lower_m": 0.25637637280672715,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.25637637280672715
+        },
+        {
+          "pair": "arm_tabletop_plane:Link2~detected_support_plane",
+          "projection_clearance_lower_m": 0.15715842272548516,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_all_vertices_to_plane",
+          "supports_separation_m": 0.15715842272548516
+        },
+        {
+          "pair": "arm_target_proxy:Link2~target_obb",
+          "projection_clearance_lower_m": 0.3078475968544063,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.3078475968544063
+        },
+        {
+          "pair": "arm_tabletop_plane:Link3~detected_support_plane",
+          "projection_clearance_lower_m": 0.25804963469262343,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_all_vertices_to_plane",
+          "supports_separation_m": 0.25804963469262343
+        },
+        {
+          "pair": "arm_target_proxy:Link3~target_obb",
+          "projection_clearance_lower_m": 0.260762184557649,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.260762184557649
+        },
+        {
+          "pair": "arm_tabletop_plane:Link4~detected_support_plane",
+          "projection_clearance_lower_m": 0.18074130131249797,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_all_vertices_to_plane",
+          "supports_separation_m": 0.18074130131249797
+        },
+        {
+          "pair": "arm_target_proxy:Link4~target_obb",
+          "projection_clearance_lower_m": 0.16824130131249795,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.16824130131249795
+        },
+        {
+          "pair": "arm_tabletop_plane:Link5~detected_support_plane",
+          "projection_clearance_lower_m": 0.13260544067763969,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_all_vertices_to_plane",
+          "supports_separation_m": 0.13260544067763969
+        },
+        {
+          "pair": "arm_target_proxy:Link5~target_obb",
+          "projection_clearance_lower_m": 0.12010544067763967,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.12010544067763967
+        },
+        {
+          "pair": "arm_tabletop_plane:Link6~detected_support_plane",
+          "projection_clearance_lower_m": 0.13756013234286346,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_all_vertices_to_plane",
+          "supports_separation_m": 0.13756013234286346
+        },
+        {
+          "pair": "arm_target_proxy:Link6~target_obb",
+          "projection_clearance_lower_m": 0.12506013234286345,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.12506013234286345
+        },
+        {
+          "pair": "arm_tabletop_plane:Grasp_base~detected_support_plane",
+          "projection_clearance_lower_m": 0.061776811852155306,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_all_vertices_to_plane",
+          "supports_separation_m": 0.061776811852155306
+        },
+        {
+          "pair": "arm_target_proxy:Grasp_base~target_obb",
+          "projection_clearance_lower_m": 0.04927681185215531,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.04927681185215531
+        },
+        {
+          "pair": "finger_tabletop_plane:Link7~detected_support_plane",
+          "projection_clearance_lower_m": 0.006344833870668275,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_all_vertices_to_plane",
+          "supports_separation_m": 0.006344833870668275
+        },
+        {
+          "pair": "finger_target_proxy:Link7~target_obb",
+          "projection_clearance_lower_m": 0.009582015385437015,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.009582015385437015
+        },
+        {
+          "pair": "finger_tabletop_plane:Link8~detected_support_plane",
+          "projection_clearance_lower_m": 0.006433082255976615,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_all_vertices_to_plane",
+          "supports_separation_m": 0.006433082255976615
+        },
+        {
+          "pair": "finger_target_proxy:Link8~target_obb",
+          "projection_clearance_lower_m": 0.012824111176414021,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.012824111176414021
+        }
+      ]
+    },
+    {
+      "trial_id": "left_01",
+      "frame_id": 105,
+      "source_group_id": "525957d1ce80af971772a459d4c555b0111511be887531071dc28cdbfd06de3e",
+      "time_s": 6.46799999999951,
+      "joint_position": {
+        "Joint1": -0.0015339816943217752,
+        "Joint2": -0.491714882711621,
+        "Joint3": 0.7003550625745371,
+        "Joint4": 0.013411507431144555,
+        "Joint5": -0.8361799007249112,
+        "Joint6": -1.5646589513044478,
+        "left_finger": -0.011457407785684123,
+        "right_finger": 0.011457399978708597
+      },
+      "native_overlap_counts": {
+        "robot_self": 9,
+        "finger_target_proxy": 2
+      },
+      "pair_observations": [
+        {
+          "pair": "robot_self:base_link~Link1",
+          "projection_clearance_lower_m": -0.012600036375857215,
+          "native_penetration_m": 0.012599944724843049,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.0
+        },
+        {
+          "pair": "robot_self:base_link~Link2",
+          "projection_clearance_lower_m": 0.03803299786786919,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.03803299786786919
+        },
+        {
+          "pair": "robot_self:base_link~Link3",
+          "projection_clearance_lower_m": 0.21349356266973596,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.21349356266973596
+        },
+        {
+          "pair": "robot_self:base_link~Link4",
+          "projection_clearance_lower_m": 0.2127503934122808,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.2127503934122808
+        },
+        {
+          "pair": "robot_self:base_link~Link5",
+          "projection_clearance_lower_m": 0.2290529572962755,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.2290529572962755
+        },
+        {
+          "pair": "robot_self:base_link~Link6",
+          "projection_clearance_lower_m": 0.2384206649224488,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.2384206649224488
+        },
+        {
+          "pair": "robot_self:base_link~Grasp_base",
+          "projection_clearance_lower_m": 0.1540065292299213,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.1540065292299213
+        },
+        {
+          "pair": "robot_self:base_link~Link7",
+          "projection_clearance_lower_m": 0.24569344441226743,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.24569344441226743
+        },
+        {
+          "pair": "robot_self:base_link~Link8",
+          "projection_clearance_lower_m": 0.1947797280070453,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.1947797280070453
+        },
+        {
+          "pair": "robot_self:Link1~Link2",
+          "projection_clearance_lower_m": -0.0276417243515317,
+          "native_penetration_m": 0.027626511546992916,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.0
+        },
+        {
+          "pair": "robot_self:Link1~Link3",
+          "projection_clearance_lower_m": 0.1928266679383968,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.1928266679383968
+        },
+        {
+          "pair": "robot_self:Link1~Link4",
+          "projection_clearance_lower_m": 0.18713691178053254,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.18713691178053254
+        },
+        {
+          "pair": "robot_self:Link1~Link5",
+          "projection_clearance_lower_m": 0.23650407006945234,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.23650407006945234
+        },
+        {
+          "pair": "robot_self:Link1~Link6",
+          "projection_clearance_lower_m": 0.2424908845509266,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.2424908845509266
+        },
+        {
+          "pair": "robot_self:Link1~Grasp_base",
+          "projection_clearance_lower_m": 0.17439589589781976,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.17439589589781976
+        },
+        {
+          "pair": "robot_self:Link1~Link7",
+          "projection_clearance_lower_m": 0.26492323552794056,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.26492323552794056
+        },
+        {
+          "pair": "robot_self:Link1~Link8",
+          "projection_clearance_lower_m": 0.21428826021835332,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.21428826021835332
+        },
+        {
+          "pair": "robot_self:Link2~Link3",
+          "projection_clearance_lower_m": -0.02787980202381797,
+          "native_penetration_m": 0.03154715546361686,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.0
+        },
+        {
+          "pair": "robot_self:Link2~Link4",
+          "projection_clearance_lower_m": 0.08176481309119346,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.08176481309119346
+        },
+        {
+          "pair": "robot_self:Link2~Link5",
+          "projection_clearance_lower_m": 0.1943496714687285,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.1943496714687285
+        },
+        {
+          "pair": "robot_self:Link2~Link6",
+          "projection_clearance_lower_m": 0.23374643335799106,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.23374643335799106
+        },
+        {
+          "pair": "robot_self:Link2~Grasp_base",
+          "projection_clearance_lower_m": 0.2208837639453007,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.2208837639453007
+        },
+        {
+          "pair": "robot_self:Link2~Link7",
+          "projection_clearance_lower_m": 0.29470793913425697,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.29470793913425697
+        },
+        {
+          "pair": "robot_self:Link2~Link8",
+          "projection_clearance_lower_m": 0.25382454548174205,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.25382454548174205
+        },
+        {
+          "pair": "robot_self:Link3~Link4",
+          "projection_clearance_lower_m": -0.009473825248752815,
+          "native_penetration_m": 0.010975134015833277,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.0
+        },
+        {
+          "pair": "robot_self:Link3~Link5",
+          "projection_clearance_lower_m": 0.10149759351752324,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.10149759351752324
+        },
+        {
+          "pair": "robot_self:Link3~Link6",
+          "projection_clearance_lower_m": 0.14810917840484006,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.14810917840484006
+        },
+        {
+          "pair": "robot_self:Link3~Grasp_base",
+          "projection_clearance_lower_m": 0.14395102558402445,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.14395102558402445
+        },
+        {
+          "pair": "robot_self:Link3~Link7",
+          "projection_clearance_lower_m": 0.22176880329382123,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.22176880329382123
+        },
+        {
+          "pair": "robot_self:Link3~Link8",
+          "projection_clearance_lower_m": 0.2010462048804919,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.2010462048804919
+        },
+        {
+          "pair": "robot_self:Link4~Link5",
+          "projection_clearance_lower_m": -0.02023806368803309,
+          "native_penetration_m": 0.02200045648663984,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.0
+        },
+        {
+          "pair": "robot_self:Link4~Link6",
+          "projection_clearance_lower_m": 0.03866812895478042,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.03866812895478042
+        },
+        {
+          "pair": "robot_self:Link4~Grasp_base",
+          "projection_clearance_lower_m": 0.0358783601830269,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.0358783601830269
+        },
+        {
+          "pair": "robot_self:Link4~Link7",
+          "projection_clearance_lower_m": 0.11330588458814878,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.11330588458814878
+        },
+        {
+          "pair": "robot_self:Link4~Link8",
+          "projection_clearance_lower_m": 0.11158830131392608,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.11158830131392608
+        },
+        {
+          "pair": "robot_self:Link5~Link6",
+          "projection_clearance_lower_m": -0.009400066926102069,
+          "native_penetration_m": 0.017060475443637202,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.0
+        },
+        {
+          "pair": "robot_self:Link5~Grasp_base",
+          "projection_clearance_lower_m": -0.0139562191456373,
+          "native_penetration_m": 0.013909100923893192,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.0
+        },
+        {
+          "pair": "robot_self:Link5~Link7",
+          "projection_clearance_lower_m": 0.06261079380200008,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.06261079380200008
+        },
+        {
+          "pair": "robot_self:Link5~Link8",
+          "projection_clearance_lower_m": 0.06245172266895138,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.06245172266895138
+        },
+        {
+          "pair": "robot_self:Link6~Link7",
+          "projection_clearance_lower_m": 0.07117983267452564,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.07117983267452564
+        },
+        {
+          "pair": "robot_self:Link6~Link8",
+          "projection_clearance_lower_m": 0.07117983267455814,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.07117983267455814
+        },
+        {
+          "pair": "robot_self:Grasp_base~Link7",
+          "projection_clearance_lower_m": -0.01394171735217039,
+          "native_penetration_m": 0.034504245881707085,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.0
+        },
+        {
+          "pair": "robot_self:Grasp_base~Link8",
+          "projection_clearance_lower_m": -0.015070477362205618,
+          "native_penetration_m": 0.035732588364264295,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.0
+        },
+        {
+          "pair": "robot_self:Link7~Link8",
+          "projection_clearance_lower_m": 0.022914246170277264,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.022914246170277264
+        },
+        {
+          "pair": "arm_tabletop_plane:base_link~detected_support_plane",
+          "projection_clearance_lower_m": -2.8079369523981157e-09,
+          "native_penetration_m": 2.8079369523981157e-09,
+          "native_evidence": "static_all_vertices_to_plane",
+          "supports_separation_m": 0.0
+        },
+        {
+          "pair": "arm_target_proxy:base_link~target_obb",
+          "projection_clearance_lower_m": 0.21995810165316632,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.21995810165316632
+        },
+        {
+          "pair": "arm_tabletop_plane:Link1~detected_support_plane",
+          "projection_clearance_lower_m": 0.10490000077442638,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_all_vertices_to_plane",
+          "supports_separation_m": 0.10490000077442638
+        },
+        {
+          "pair": "arm_target_proxy:Link1~target_obb",
+          "projection_clearance_lower_m": 0.25637637276198894,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.25637637276198894
+        },
+        {
+          "pair": "arm_tabletop_plane:Link2~detected_support_plane",
+          "projection_clearance_lower_m": 0.15715842526603374,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_all_vertices_to_plane",
+          "supports_separation_m": 0.15715842526603374
+        },
+        {
+          "pair": "arm_target_proxy:Link2~target_obb",
+          "projection_clearance_lower_m": 0.3078476400312159,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.3078476400312159
+        },
+        {
+          "pair": "arm_tabletop_plane:Link3~detected_support_plane",
+          "projection_clearance_lower_m": 0.258049833084236,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_all_vertices_to_plane",
+          "supports_separation_m": 0.258049833084236
+        },
+        {
+          "pair": "arm_target_proxy:Link3~target_obb",
+          "projection_clearance_lower_m": 0.26076237657438794,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.26076237657438794
+        },
+        {
+          "pair": "arm_tabletop_plane:Link4~detected_support_plane",
+          "projection_clearance_lower_m": 0.18074162195753474,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_all_vertices_to_plane",
+          "supports_separation_m": 0.18074162195753474
+        },
+        {
+          "pair": "arm_target_proxy:Link4~target_obb",
+          "projection_clearance_lower_m": 0.16824162195753473,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.16824162195753473
+        },
+        {
+          "pair": "arm_tabletop_plane:Link5~detected_support_plane",
+          "projection_clearance_lower_m": 0.13260584866316363,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_all_vertices_to_plane",
+          "supports_separation_m": 0.13260584866316363
+        },
+        {
+          "pair": "arm_target_proxy:Link5~target_obb",
+          "projection_clearance_lower_m": 0.12010584866316362,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.12010584866316362
+        },
+        {
+          "pair": "arm_tabletop_plane:Link6~detected_support_plane",
+          "projection_clearance_lower_m": 0.13756048007554844,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_all_vertices_to_plane",
+          "supports_separation_m": 0.13756048007554844
+        },
+        {
+          "pair": "arm_target_proxy:Link6~target_obb",
+          "projection_clearance_lower_m": 0.12506048007554843,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.12506048007554843
+        },
+        {
+          "pair": "arm_tabletop_plane:Grasp_base~detected_support_plane",
+          "projection_clearance_lower_m": 0.06177729459128592,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_all_vertices_to_plane",
+          "supports_separation_m": 0.06177729459128592
+        },
+        {
+          "pair": "arm_target_proxy:Grasp_base~target_obb",
+          "projection_clearance_lower_m": 0.04927729459128592,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.04927729459128592
+        },
+        {
+          "pair": "finger_tabletop_plane:Link7~detected_support_plane",
+          "projection_clearance_lower_m": 0.006366488641316517,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_all_vertices_to_plane",
+          "supports_separation_m": 0.006366488641316517
+        },
+        {
+          "pair": "finger_target_proxy:Link7~target_obb",
+          "projection_clearance_lower_m": -0.003947506653897759,
+          "native_penetration_m": 0.007966861139325765,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.0
+        },
+        {
+          "pair": "finger_tabletop_plane:Link8~detected_support_plane",
+          "projection_clearance_lower_m": 0.006411981965821233,
+          "native_penetration_m": 0.0,
+          "native_evidence": "static_all_vertices_to_plane",
+          "supports_separation_m": 0.006411981965821233
+        },
+        {
+          "pair": "finger_target_proxy:Link8~target_obb",
+          "projection_clearance_lower_m": -0.000705993779744285,
+          "native_penetration_m": 0.005034828633388777,
+          "native_evidence": "static_mujoco_signed_distance",
+          "supports_separation_m": 0.0
+        }
+      ]
+    }
+  ],
+  "archived_candidate": {
+    "source": "first_two_unmodified_joint_samples_of_first_archived_trial",
+    "interpolation": "piecewise_affine_joint_coordinates",
+    "path": [
+      {
+        "time_s": 0.0,
+        "joint_position": {
+          "Joint1": -0.0015341608712098548,
+          "Joint2": -0.46341394034402345,
+          "Joint3": 0.7052147770571122,
+          "Joint4": 0.013397831796517632,
+          "Joint5": -0.8742923829794069,
+          "Joint6": -1.5646542770469245,
+          "left_finger": -0.024984244130178447,
+          "right_finger": 0.02501574613061327
+        }
+      },
+      {
+        "time_s": 0.06800000000000005,
+        "joint_position": {
+          "Joint1": -0.001534207841920275,
+          "Joint2": -0.4648430753077773,
+          "Joint3": 0.7050641338386723,
+          "Joint4": 0.013399553585143791,
+          "Joint5": -0.8720424778360603,
+          "Joint6": -1.5646548744526028,
+          "left_finger": -0.024985359780255546,
+          "right_finger": 0.025014630443003623
+        }
+      }
+    ]
+  },
+  "articulated_displacement_sanity_check": [
+    {
+      "geom": "base_link",
+      "max_observed_vertex_endpoint_motion_m": 0.0,
+      "geometric_bound_m": 0.0,
+      "observations_consistent_with_bound": true
+    },
+    {
+      "geom": "Link1",
+      "max_observed_vertex_endpoint_motion_m": 2.962507972848684e-09,
+      "geometric_bound_m": 3.759065792128483e-09,
+      "observations_consistent_with_bound": true
+    },
+    {
+      "geom": "Link2",
+      "max_observed_vertex_endpoint_motion_m": 0.0003441344602126318,
+      "geometric_bound_m": 0.0004917285457213807,
+      "observations_consistent_with_bound": true
+    },
+    {
+      "geom": "Link3",
+      "max_observed_vertex_endpoint_motion_m": 0.0004063845321262458,
+      "geometric_bound_m": 0.0005381089340231774,
+      "observations_consistent_with_bound": true
+    },
+    {
+      "geom": "Link4",
+      "max_observed_vertex_endpoint_motion_m": 0.0004888938095960559,
+      "geometric_bound_m": 0.0007303755759045794,
+      "observations_consistent_with_bound": true
+    },
+    {
+      "geom": "Link5",
+      "max_observed_vertex_endpoint_motion_m": 0.00047902239104434145,
+      "geometric_bound_m": 0.0010218594695441223,
+      "observations_consistent_with_bound": true
+    },
+    {
+      "geom": "Link6",
+      "max_observed_vertex_endpoint_motion_m": 0.00047459665059991176,
+      "geometric_bound_m": 0.0009357515387494364,
+      "observations_consistent_with_bound": true
+    },
+    {
+      "geom": "Grasp_base",
+      "max_observed_vertex_endpoint_motion_m": 0.0005298766561341813,
+      "geometric_bound_m": 0.0014019180464103585,
+      "observations_consistent_with_bound": true
+    },
+    {
+      "geom": "Link7",
+      "max_observed_vertex_endpoint_motion_m": 0.0004724696478670351,
+      "geometric_bound_m": 0.0019269311887233098,
+      "observations_consistent_with_bound": true
+    },
+    {
+      "geom": "Link8",
+      "max_observed_vertex_endpoint_motion_m": 0.0005148560979444224,
+      "geometric_bound_m": 0.0019269311678320562,
+      "observations_consistent_with_bound": true
+    },
+    {
+      "geom": "target_obb",
+      "max_observed_vertex_endpoint_motion_m": 0.0,
+      "geometric_bound_m": 0.0,
+      "observations_consistent_with_bound": true
+    }
+  ],
+  "archived_candidate_check": {
+    "trial_kind": "frozen_model_offline_geometry_query",
+    "proof_scope": "frozen_MuJoCo_convex_collision_geometries_piecewise_affine_configuration",
+    "model_package_hash": "8ca4b71d7babe06a29414deaabdc3388550678127aafec7ab1cdf30aadff4b73",
+    "scene_hash": "191d086ca52156219b8d4fff266494cb4d3cf95fe97154685da44c842982b2a4",
+    "start_state_hash": "cb562a07bb6d3a380bd276bb37cb8c79a5b3adc885341d525d0eb0df20a6b021",
+    "path_hash": "8f5335e0c6a59b9d0e476cda160f649894f216968aeb350a67bba4db69bb2415",
+    "minimum_collision_clearance": null,
+    "collision_uncertainty_margin": 0.001,
+    "full_scene_coverage": false,
+    "motion_permission_granted": false,
+    "status": "COLLISION",
+    "reason": "START_COLLISION",
+    "witness": {
+      "time_s": 0.0,
+      "pair": "robot_self:base_link~Link1",
+      "penetration_m": 0.012599944724887457,
+      "evidence": "static_mujoco_signed_distance"
+    },
+    "numerical_allowance_m": 1e-07,
+    "maximum_pair_motion_bound_m": 0.0,
+    "query_count": 1,
+    "certified_interval_count": 0,
+    "sample_trace": [
+      {
+        "time_s": 0.0,
+        "pointwise_lower_m": -0.027834130451023426,
+        "limiting_pair": "robot_self:Link2~Link3"
+      }
+    ],
+    "interval_proof": []
+  },
+  "static_native_kinematic_calls": 7,
+  "static_native_state_protection_check_count": 7,
+  "motion_permission_granted": false
+}

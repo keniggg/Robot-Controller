@@ -1,0 +1,154 @@
+1 .M N... 100644 100644 100644 5bbf029c1b028c0127dd71e0fcc6c0831b960703 5bbf029c1b028c0127dd71e0fcc6c0831b960703 .vscode/settings.json
+1 .M N... 100644 100644 100644 79ea7a8ffb1a3c1239dde3e0505280f2d217cd7d 79ea7a8ffb1a3c1239dde3e0505280f2d217cd7d docs/verification/config/2026-09-24-close-hold-session.launch
+1 .M N... 100644 100644 100644 c38ed62bd340fb7b02aa800d5bffd1ef24dc8243 c38ed62bd340fb7b02aa800d5bffd1ef24dc8243 src/alicia_flexible_grasp_supervisor/CMakeLists.txt
+1 .M N... 100644 100644 100644 632bcc357f9ce011b9aaffddc5f0e0c4c1b793ff 632bcc357f9ce011b9aaffddc5f0e0c4c1b793ff src/alicia_flexible_grasp_supervisor/README.md
+1 .M N... 100644 100644 100644 30ce9aa74c7021544690523000bc7304afa900a1 30ce9aa74c7021544690523000bc7304afa900a1 src/alicia_flexible_grasp_supervisor/config/gui_config.yaml
+1 .M N... 100755 100755 100755 47f8b04e20283816972ee04d6e87cfdb382163f3 47f8b04e20283816972ee04d6e87cfdb382163f3 src/alicia_flexible_grasp_supervisor/gui/main_gui.py
+1 .M N... 100644 100644 100644 5bfb057d1cb78cbdc881d08d64df7d85dca802c4 5bfb057d1cb78cbdc881d08d64df7d85dca802c4 src/alicia_flexible_grasp_supervisor/launch/tactile_calibration.launch
+1 .M N... 100644 100644 100644 1614b301ebb071b1c02c96858c36264d651e0929 1614b301ebb071b1c02c96858c36264d651e0929 src/alicia_flexible_grasp_supervisor/scripts/grasp_task_node.py
+1 .M N... 100644 100644 100644 99e3e741c1ce8357acc87ac1f97c4f3cb98b03ea 99e3e741c1ce8357acc87ac1f97c4f3cb98b03ea src/alicia_flexible_grasp_supervisor/scripts/remote_grasp6d_node.py
+1 .M N... 100644 100644 100644 1c40204ba842a9f6fd3bed0ad86d8e8f4fc28f28 1c40204ba842a9f6fd3bed0ad86d8e8f4fc28f28 src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/grasp/contact_evidence_wire.py
+1 .M N... 100644 100644 100644 d1299984a6efc4c28b82cdfe8cbeed7bb096d66a d1299984a6efc4c28b82cdfe8cbeed7bb096d66a src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/grasp/grasp6d_pipeline.py
+1 .M N... 100644 100644 100644 a533b4d4bedd61700db3a0cfb595a00a01100067 a533b4d4bedd61700db3a0cfb595a00a01100067 src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/robot/physical_reference_contract.py
+1 .M N... 100644 100644 100644 aa697473174e4cbdfc5682dfcf0de384a5c6eadb aa697473174e4cbdfc5682dfcf0de384a5c6eadb src/alicia_flexible_grasp_supervisor/tests/test_gen38_contact_evidence_wire.py
+1 .M N... 100644 100644 100644 944091fbb469bd66076f2610c72c701348c904c5 944091fbb469bd66076f2610c72c701348c904c5 src/alicia_flexible_grasp_supervisor/tests/test_grasp_task_sequence.py
+1 .M N... 100644 100644 100644 b79a1ea0daeaf5b721aca253fae270012e238c7d b79a1ea0daeaf5b721aca253fae270012e238c7d src/alicia_flexible_grasp_supervisor/tests/test_gui_layout_contract.py
+1 .M N... 100644 100644 100644 5bb7edb0654f32c31e284910d4672b0369ae6a32 5bb7edb0654f32c31e284910d4672b0369ae6a32 src/alicia_flexible_grasp_supervisor/tests/test_remote_grasp6d_streaming.py
+1 .M N... 100644 100644 100644 9b816986256e31441af2e38c55bb19f2c7938f3f 9b816986256e31441af2e38c55bb19f2c7938f3f src/alicia_flexible_grasp_supervisor/tests/test_tactile_launch_sdk_path.py
+1 .M N... 100644 100644 100644 be04bece2cfff4a17555f64dcceccf663276366c be04bece2cfff4a17555f64dcceccf663276366c src/alicia_grasp_modes/src/alicia_grasp_modes/observe_return_remote.py
+? MUJOCO_LOG.TXT
+? deployment/
+? docs/operations/2026-09-27-support-height-planning.md
+? docs/operations/2026-09-28-task-pose-handeye-validation.md
+? docs/operations/2026-09-28-unknown-pregrasp-speed.md
+? docs/operations/2026-09-30-observe-return-and-contact-precheck.md
+? docs/operations/2026-09-30-vscode-extension-host-heap-repair.md
+? docs/operations/2026-10-02-information-driven-observation.md
+? docs/operations/2026-10-08-full-latest-ros-startup.md
+? docs/operations/2026-10-08-source-snapshot.md
+? docs/operations/2026-10-11-code-snapshot-and-grasp-issues.md
+? docs/operations/2026-10-11-frozen-grasp-acceptance.md
+? docs/operations/2026-10-13-gen18-restart-manual-idle.md
+? docs/operations/2026-10-13-gen19-handoff-clock-repair.md
+? docs/operations/2026-10-13-gen20-observation-search-repair.md
+? docs/operations/2026-10-13-grasp-gate-rationality.md
+? docs/operations/2026-10-13-minimal-experiment-history.md
+? docs/operations/2026-10-13-offline-stable-recheck-recovery.md
+? docs/operations/2026-10-13-r6-recorded-recheck-evidence.md
+? docs/operations/2026-10-14-gen21-bootstrap-measurement-handoff.md
+? docs/operations/2026-10-14-gen22-arrival-input-recovery.md
+? docs/operations/2026-10-15-repeated-observation-failures-review.md
+? docs/operations/2026-10-16-minimal-observation-chain.md
+? docs/operations/2026-11-05-tactile-calibration.md
+? docs/operations/staged-grasp-validation.md
+? docs/verification/2026-09-25-contact-following-continuity.md
+? docs/verification/2026-09-26-measured-contact-height.md
+? docs/verification/2026-09-27-external-storage-runtime-dependencies.md
+? docs/verification/2026-09-27-held-axis-approach.md
+? docs/verification/2026-09-27-hover-height-and-timing.md
+? docs/verification/2026-09-28-board-local-grasp-recovery-design.md
+? docs/verification/2026-09-28-bootstrap-mixed-response-bound.md
+? docs/verification/2026-09-28-bounded-envelope-repair.md
+? docs/verification/2026-09-28-bounded-joint23-counterrotation.md
+? docs/verification/2026-09-28-bounded-motor-centering-client.md
+? docs/verification/2026-09-28-camera-intrinsics-sensitivity.md
+? docs/verification/2026-09-28-counterrotation-encoder-quantization.md
+? docs/verification/2026-09-28-counterrotation-translation-diagnostic.md
+? docs/verification/2026-09-28-depth-supported-board-motion.md
+? docs/verification/2026-09-28-empty-grasp-video-diagnosis.md
+? docs/verification/2026-09-28-expanded-metric-independent-review.md
+? docs/verification/2026-09-28-explicit-joint-box-geometry.md
+? docs/verification/2026-09-28-failed-grasp-metric-domain-holdout.md
+? docs/verification/2026-09-28-final-confirmation-post-arrival-reference.md
+? docs/verification/2026-09-28-j1-axis-frozen-metric-holdout.md
+? docs/verification/2026-09-28-joint-metric-identifiability.md
+? docs/verification/2026-09-28-joint-scale-rotation-sensitivity.md
+? docs/verification/2026-09-28-joint-zero-rotation-sensitivity.md
+? docs/verification/2026-09-28-lift-path-continuity-offline.md
+? docs/verification/2026-09-28-lift-production-wiring.md
+? docs/verification/2026-09-28-local-observed-pregrasp-design.md
+? docs/verification/2026-09-28-local-visual-recovery-interface-design.md
+? docs/verification/2026-09-28-motor-adjacent-table-diagnosis.md
+? docs/verification/2026-09-28-near-field-pregrasp-timing.md
+? docs/verification/2026-09-28-new-fixed-board-small-angle-diagnosis.md
+? docs/verification/2026-09-28-nonparallel-wrist-candidates.md
+? docs/verification/2026-09-28-pose-chain-identifiability.md
+? docs/verification/2026-09-28-production-lock-recovery-bridge-design.md
+? docs/verification/2026-09-28-restart-camera-cpu-latency.md
+? docs/verification/2026-09-28-restored-devices-and-grasp-repair.md
+? docs/verification/2026-09-28-settling-and-pose-chain.md
+? docs/verification/2026-09-28-support-visibility-audit.md
+? docs/verification/2026-09-28-tabletop-sdk-ray-numeric-audit.md
+? docs/verification/2026-09-28-wrist-depth-motion-validation.md
+? docs/verification/2026-09-28-wrist-nonparallel-response.md
+? docs/verification/2026-09-29-bounded-board-centering.md
+? docs/verification/2026-09-29-box-motion-support-contradiction.md
+? docs/verification/2026-09-29-camera-feedback-stall.md
+? docs/verification/2026-09-29-final-refine-stage-repair.md
+? docs/verification/2026-09-29-grasp-height-repair-status.md
+? docs/verification/2026-09-29-j4-held-axis-transient.md
+? docs/verification/2026-09-29-lift-pad-cad-narrow-phase-scope.md
+? docs/verification/2026-09-29-old-target-wrist-workspace.md
+? docs/verification/2026-09-29-refinement-continuity.md
+? docs/verification/2026-09-29-replacement-box-rgb-boundary.md
+? docs/verification/2026-09-29-restart-static-target-diagnosis.md
+? docs/verification/2026-09-29-small-j3-raw-response.md
+? docs/verification/2026-09-29-stall-offline-closeout.md
+? docs/verification/2026-10-03-cross-view-support-root-cause.md
+? docs/verification/2026-10-03-fixed-board-return-validation.md
+? docs/verification/2026-10-03-rgb-only-acquisition-design.md
+? docs/verification/2026-10-04-multiview-support-audit.md
+? docs/verification/2026-10-04-thin-target-rgb-observation.md
+? docs/verification/2026-10-08-independent-observation-recovery.md
+? docs/verification/2026-10-08-initial-view-grasp-regression.md
+? docs/verification/2026-10-08-locked-support-plane-identity.md
+? docs/verification/2026-10-08-reachable-observation-views.md
+? docs/verification/2026-10-20-gen57-missing-depth-rgb-prior.md
+? docs/verification/2026-10-21-gen58-real-handoff.md
+? docs/verification/2026-10-22-depth-validity-dropout.md
+? docs/verification/2026-10-22-gen59-observation-pose.md
+? docs/verification/2026-10-22-gen60-held-lattice.md
+? docs/verification/2026-10-22-gen61-station-seed-wait.md
+? docs/verification/2026-10-22-gen62-contact-handoff.md
+? docs/verification/2026-10-23-contact-lateral-placement.md
+? docs/verification/2026-10-23-feasible-observation-exposure.md
+? docs/verification/2026-10-23-idle-epoch-contact-handoff.md
+? docs/verification/2026-10-23-initial-station-pending.md
+? docs/verification/2026-10-23-manual-contact-plan-handoff.md
+? docs/verification/2026-10-23-observation-arrival-reserve.md
+? docs/verification/2026-10-23-observation-held-view.md
+? docs/verification/2026-10-23-observation-joint-reserve.md
+? docs/verification/2026-10-23-pregrasp-arrival-margin.md
+? docs/verification/2026-10-23-supplement-view-search.md
+? docs/verification/2026-10-23-supplemental-grasp-24h-review.md
+? docs/verification/2026-10-23-supplemental-grasp-integrated-repair.md
+? docs/verification/2026-10-26-r10-grasp-resume.md
+? docs/verification/2026-10-26-software-gate-relaxation.md
+? docs/verification/2026-10-27-planning-view-repair.md
+? simulation_validation/
+? src/alicia_flexible_grasp_supervisor/docs/image_capture_gui.md
+? src/alicia_flexible_grasp_supervisor/gui/image_capture_store.py
+? src/alicia_flexible_grasp_supervisor/gui/widgets/image_capture_widget.py
+? src/alicia_flexible_grasp_supervisor/gui/widgets/tactile_array_view.py
+? src/alicia_flexible_grasp_supervisor/gui/widgets/tactile_calibration_widget.py
+? src/alicia_flexible_grasp_supervisor/launch/image_capture.launch
+? src/alicia_flexible_grasp_supervisor/scripts/tactile_calibration_node.py
+? src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/tactile/calibration_mask.py
+? src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/tactile/calibration_session.py
+? src/alicia_flexible_grasp_supervisor/tests/test_image_capture_store.py
+? src/alicia_flexible_grasp_supervisor/tests/test_image_capture_widget.py
+? src/alicia_flexible_grasp_supervisor/tests/test_moveit_check_diagnostics.py
+? src/alicia_flexible_grasp_supervisor/tests/test_r28_dual_reference_validation_cache.py
+? src/alicia_flexible_grasp_supervisor/tests/test_r28_mapped_dispatch_timing.py
+? src/alicia_flexible_grasp_supervisor/tests/test_tactile_ad_mask_probe.py
+? src/alicia_flexible_grasp_supervisor/tests/test_tactile_array_view.py
+? src/alicia_flexible_grasp_supervisor/tests/test_tactile_calibration_mask.py
+? src/alicia_flexible_grasp_supervisor/tests/test_tactile_calibration_node.py
+? src/alicia_flexible_grasp_supervisor/tests/test_tactile_calibration_session.py
+? src/alicia_flexible_grasp_supervisor/tests/test_tactile_calibration_widget.py
+? tools/analyze_official_tactile_csv.py
+? tools/monitor_tactile_calibration.py
+? tools/start_tactile_calibration.py
+? tools/start_tactile_manual_arm.py
+? tools/tactile_ad_mask_probe.py
+? tools/verify_tactile_calibration.py

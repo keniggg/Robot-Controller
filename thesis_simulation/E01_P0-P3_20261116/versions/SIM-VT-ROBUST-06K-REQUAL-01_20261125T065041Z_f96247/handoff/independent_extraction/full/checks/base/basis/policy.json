@@ -1,0 +1,77 @@
+{
+  "scope": "research simulation diagnostic only; finite discrete boundaries and unchanged native feedback convention",
+  "dt_ns": 2000000,
+  "arm_speed_rad_s": [
+    0.01,
+    0.01,
+    0.01,
+    0.01,
+    0.01,
+    0.01
+  ],
+  "finger_speed_m_s": [
+    0.00025,
+    0.00025
+  ],
+  "common_speed_m_s": 0.00025,
+  "differential_speed_m_s": 0.00025,
+  "relative_slider_speed_m_s": 0.0005,
+  "coupling_residual_m": 0.0005,
+  "dwell_ns": 200000000,
+  "additional_hold_ns": 200000000,
+  "maximum_drift_by_axis": [
+    0.002,
+    0.002,
+    0.002,
+    0.002,
+    0.002,
+    0.002,
+    5e-05,
+    5e-05
+  ],
+  "maximum_feedback_skips": 0,
+  "source_to_decision_sim_steps": 0,
+  "ack_timeout_ns": 2000000000,
+  "feedback_timeout_ns": 5000000000,
+  "origin_files": {
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-CONTROL-HANDOFF-01_20261120T042421Z_0b18bf/configs/control_handoff_policy.json": "7620b40f9e6e766b9ba54862358aa022ba4aea2f91c7fa85acb4f3ebb8866e19",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-CONTROL-HANDOFF-01_20261120T042421Z_0b18bf/source/worktree/simulation_validation/a_physics_worker.py": "c4c72d2749981ea321b8436502a84b13762a9b0c022af82b656e03f4fe7337af",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-CONTROL-HANDOFF-01_20261120T042421Z_0b18bf/raw/hold/trajectory.jsonl": "04a98f43ed61be3e788c95e76f95d13bb9a24e6d0f612c12c34affa3617467da",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-CONTROL-HANDOFF-01_20261120T042421Z_0b18bf/raw/hold/hold_result.json": "cca9fe4d209cf3938d14e3919413fa3a7ed06bd4380ec438117a347de0887bc7",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06-PREP_20261124T033231Z_7b6315/source/stop_owner.py": "6c75fed297597d0ba307e76c5c40b5d9d16a617165af1af5aea14c467b3f9542"
+  },
+  "historical_control_handoff": {
+    "continuation": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_physical",
+    "samples": 101,
+    "per_axis_observed_max_speed": [
+      4.235745329860358e-08,
+      0.005169658581046486,
+      0.007200298356479171,
+      9.848614307305672e-06,
+      0.0021228161750501953,
+      2.504094196311669e-05,
+      1.221654648511931e-07,
+      1.2208278182663422e-07
+    ],
+    "per_axis_observed_position_span": [
+      6.09829209352597e-09,
+      0.0005215178980396695,
+      0.000723014519446924,
+      1.031182259381494e-06,
+      0.0002210295357478742,
+      2.7437470125710878e-06,
+      1.2825028664065208e-08,
+      1.2823562260677601e-08
+    ]
+  },
+  "source_explanation": {
+    "arm": "Original worker engineering_stability_criteria across all six joints. Research transfer to a different isolated bench; no hardware validation.",
+    "finger": "Prior CONTROL-HANDOFF protocol fixed 50 micrometres per 200 ms (5% of original 1 mm tracking band).",
+    "mode": "Common=(L+R)/2, differential=(R-L)/2. Triangle bounds use the same per-slider speed. Absolute link equality residual |L+R| uses the original 0.5 mm compiled-worker diagnostic limit.",
+    "drift": "Actual per-axis span throughout dwell and hold separately plus original owner drift from its dwell endpoint; no pad gap measurement.",
+    "additional_hold": "Independent research design: require a second non-overlapping 200 ms window after dwell, same span limits as the previously frozen hold window. Thresholds not fitted to 06C graphs.",
+    "freshness": "one sample on the identified source step, with exact ordering, no missing, no future or interpolation. Wall timeouts inherited from prior engineering budgets as software fail conditions, not guaranteed deadlines.",
+    "terminal": "Independent finite diagnostic may pass with no invariant proof. Complete admissibility requires certified terminal membership throughout the evaluated HOLD and proven all-set invariance; log both.",
+    "input": "No hardware. Evaluate both origin offsets 0 and 1 for possible in-flight native interval. Time since accepted freeze only; request/accept CPU ordering label separately."
+  }
+}

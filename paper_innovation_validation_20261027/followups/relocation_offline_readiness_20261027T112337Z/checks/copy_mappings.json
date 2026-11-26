@@ -1,0 +1,20 @@
+[
+  {
+    "version": "prep",
+    "original_root": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/sources/rgbd_recorder_prep_20261027T030256Z",
+    "new_root": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/prep",
+    "historical_code_dir": "/home/zhuyupei/alicia_wa_full/tools/experiments/rgbd_recorder_prep_20261027T030256Z",
+    "new_run_root": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/runs/prep",
+    "mapping": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/prep/path_mapping.json",
+    "vendor_sha_preserved": true
+  },
+  {
+    "version": "passive",
+    "original_root": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/sources/rgbd_passive_wiring_20261027T062204Z",
+    "new_root": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/passive",
+    "historical_code_dir": "/home/zhuyupei/alicia_wa_full/tools/experiments/rgbd_passive_wiring_20261027T062204Z",
+    "new_run_root": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/runs/passive",
+    "mapping": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/passive/path_mapping.json",
+    "vendor_sha_preserved": true
+  }
+]

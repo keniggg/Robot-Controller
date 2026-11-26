@@ -1,0 +1,9 @@
+{
+  "case": 0,
+  "fixture_authority_domain": "PREBUILD03/NO_MODEL_ONLY/1",
+  "trial": "793a01ac-e823-4979-ae0d-2e07b37bc66a",
+  "real_grants": 0,
+  "raw_result": "tests/parent_final/0/parent_result.json",
+  "outcome": "COMPLETED_SOFTWARE_FIXTURE",
+  "observation": "COMPLETED_SOFTWARE_FIXTURE"
+}

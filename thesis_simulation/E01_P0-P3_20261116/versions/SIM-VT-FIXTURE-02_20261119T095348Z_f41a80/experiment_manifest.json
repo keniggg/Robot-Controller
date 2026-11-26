@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "task": "SIM-VT-FIXTURE-02_20261119T095348Z_f41a80",
+  "state": {
+    "scope": "one_candidate_static_observation_only",
+    "stopped_at": "P4_PHYSICAL_INITIAL_SUPPORT_GUARD",
+    "native_plan_passed": true,
+    "native_plan_type": "zero_displacement_and_zero_trajectory_time",
+    "controller_authorized": false,
+    "physical_support_guard": "RESEARCH_CARTON_INITIAL_TARGET_SUPPORT_MISSING",
+    "model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+    "source_group_candidate": "SIM-VT-FIXTURE-02_carton_fixed_scene_development_01",
+    "dynamic_trial_id": null,
+    "dynamic_trials": 0,
+    "mj_step_calls": 0,
+    "source_groups_admitted": 0,
+    "cameras_captured": 0,
+    "tactile_samples": 0,
+    "online_delivery_samples": 0,
+    "new_yolo_inferences": 0,
+    "hardware_connections": 0,
+    "t1_t6_runs": 0,
+    "M0_M6": "HOLD",
+    "automatic_retry": false,
+    "candidate_budget": {
+      "maximum_trials": 1,
+      "sim_s": 4.0,
+      "dt_s": 0.002,
+      "wall_s": 45.0
+    },
+    "sealed_utc": "2026-11-19T10:07:36.212009+00:00"
+  },
+  "acceptance": {
+    "FIXED_FIXTURE_CONTRACT": {
+      "status": "PASS",
+      "evidence": {
+        "path": "configs/fixed_fixture_contract.json",
+        "sha256": "fdbcce44300b443f5b23293dc5218bf2914850c80388d558842f826b4752c9eb"
+      }
+    },
+    "FCL_COLLISION_REGRESSION": {
+      "status": "PASS",
+      "evidence": {
+        "path": "tests/native_fcl_regression_v02/results.json",
+        "sha256": "0b94545a46ed9cec24d5479713a262d74126015e4d0ccb99c6bdfc2ac4a6acb0"
+      }
+    },
+    "NATIVE_PLANNING": {
+      "status": "PASS",
+      "evidence": {
+        "path": "plans/native_stationary/results.json",
+        "sha256": "ce1b5b179aa895daa7a249b806b16889f3ed0dafb4687a3f3b7b12a05ba6dbd0"
+      }
+    },
+    "EXECUTION_ADMISSION": {
+      "status": "BLOCKED",
+      "evidence": {
+        "path": "models/worker_fixture_preflight/research_carton_initial.json",
+        "sha256": "12ee1ca6dc9880d5d4d0eef9b1c344ff73c187ca1dd2aaa70775614ce9b8f301"
+      }
+    },
+    "CARTON_DYNAMIC_PILOT": {
+      "status": "BLOCKED",
+      "evidence": {
+        "path": "runs/status.json",
+        "sha256": "474f763f99475c276d9f614ba88ea2044e43bc76b8eb10a2aa5d9280d455a01a"
+      }
+    },
+    "RGBD_TACTILE_CAPTURE": {
+      "status": "BLOCKED",
+      "evidence": {
+        "path": "reports/SIM-VT-FIXTURE-02_carton动态先导.md",
+        "sha256": "42cbae7e52e9dc9d806b27b762ac6848f258b8a07174813ecfcf68db374b896a"
+      }
+    },
+    "ONLINE_DELIVERY": {
+      "status": "BLOCKED",
+      "evidence": {
+        "path": "reports/SIM-VT-FIXTURE-02_后续独立Q1测试准入.md",
+        "sha256": "95ceed347a947f94512cdb2e6fb36393baa24516dd738cb73e9328b53b469a4d"
+      }
+    }
+  },
+  "contract": {
+    "path": "configs/fixed_fixture_contract.json",
+    "sha256": "fdbcce44300b443f5b23293dc5218bf2914850c80388d558842f826b4752c9eb"
+  },
+  "scene": {
+    "path": "configs/scene.json",
+    "sha256": "71ba37dce03b4dc57d86ef98e5728574159c7225a005e98a7ec3efabecd7636d"
+  },
+  "model": {
+    "path": "models/fixture_scene/model.xml",
+    "sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57"
+  },
+  "source": {
+    "path": "audit/source_manifest_checks_v02.json",
+    "sha256": "e825e608547a208f18f1f2fae107c1a2064c85cb110df837f848ecf81927b714"
+  },
+  "lineage": {
+    "path": "data_lineage.csv",
+    "sha256": "1b1034ca86953da1511145c6a3152857c0780d3c8bf882a974625e08bb94cae0"
+  },
+  "decisions": {
+    "path": "audit/decision_log.jsonl",
+    "sha256": "fa5ed07c773f97386007b703b05022147ea434cf81d21bc79f9abd8cdfa29acf"
+  },
+  "figures": {
+    "path": "figures/figure_manifest.json",
+    "sha256": "d8eb38c2e458a44451e8a7be094d4841b9884e02500b852c8e342c2f5edaf660"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "build_id": "SIM-VT-ROBUST-06K-REQUAL-01_20261125T065041Z_f96247",
+  "model_sha256": "d552981ff54d2c32d0db776b0d26658778e6f424652b55d996681e5da097f645",
+  "stage": "model_structure",
+  "mode": "new_model",
+  "producer_instance": "fb3b465c48f629a6de5f9ce33d07f4d5814e9099be2b575b20847371e17ffa31",
+  "postbuild_step_calls": 0,
+  "raw_capture_manifest_sha256": "4d6f18e3d8b9a2ece77cee3fbbdc1c3b28ec25ca540aa7a59b795cf089fe6f80"
+}

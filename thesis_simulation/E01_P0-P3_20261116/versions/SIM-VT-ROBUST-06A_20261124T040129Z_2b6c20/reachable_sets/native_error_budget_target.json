@@ -1,0 +1,20 @@
+{
+  "remaining_J": 0.0011494310365663177,
+  "first_positive_sample_whose_equality_storage_slice_exceeds_remaining": {
+    "path": "q_arm=q_ref and opposed opening fixed; common residual displaced statically",
+    "signed_residual_m": "0.0025",
+    "lambda_position_N": "-0.9553976420933469",
+    "lambda_free_accel_coupling_N": "0.24255768217662457",
+    "position_storage_slice_J": "0.0011895798642681996",
+    "quad_2h_vs_h_abs_diff_J": "3.100496837483285e-08",
+    "quadrature_step_m": "6.25e-05"
+  },
+  "per_transition_allowance_if_all_unspent_budget_allocated_to_positive_energy_defect_J": {
+    "246": 4.672483888480966e-06,
+    "296": 3.883212961372695e-06,
+    "496": 2.317401283399834e-06,
+    "1000": 1.1494310365663176e-06
+  },
+  "qualification": "Upper target only; reserve a separately proven term for soft-storage/coupling, solver and initialization variation. Hold duration presently unbounded.",
+  "proposed_quantity": "Bound S(q,e)=integral_0^e[-lambda_position(q,z)]dz and its cross work with other q; include free-acceleration coupling, soft damping, actuator saturation and S endpoint terms. Then verify interval upper residual of the extended energy over EACH native implicitfast transition including soft constraint solve, warmstart, and roundoff. Sum positive parts plus delayed-reference work before certifying finite time and settle."
+}

@@ -1,0 +1,6 @@
+{
+  "schema": "06K/output-reservation/v1",
+  "expected_claim_sha256": "b94c41246657cac61613a985e802935655aa4198d3ab1be04d8356dd600c433f",
+  "claim_sha256": "b94c41246657cac61613a985e802935655aa4198d3ab1be04d8356dd600c433f",
+  "retry": false
+}

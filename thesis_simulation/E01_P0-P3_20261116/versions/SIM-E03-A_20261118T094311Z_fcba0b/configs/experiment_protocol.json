@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "task": "SIM-E03-A",
+  "status": "design frozen before fit",
+  "population": "single CARTON_REAL_001 MuJoCo proxy, 11 SIM-E02-B guarded physical source groups",
+  "history": "SIM-E01 and SIM-E02-A deterministic repeats excluded from fit, selection and test",
+  "measurement": {
+    "source_type": "abstract_simulation",
+    "channels": ["abstract_left", "abstract_right"],
+    "unit": "dimensionless relative response",
+    "nominal_decision_rate_hz": 100,
+    "nominal_physics_dt_s": 0.002,
+    "physical_channel_mapping_valid": false,
+    "calibration_valid": false,
+    "units_are_not_device_parameters": true
+  },
+  "truth_classes": ["no_contact", "left_only_contact", "right_only_contact", "bilateral_contact"],
+  "annotation_axes_outside_class_prediction": ["physical_hold_component", "slip", "stability", "loss_recovery_events"],
+  "model_selection": "Fit and select independently by training and validation source groups on nominal only. Evaluate each held-out group once per condition with the fixed fold model. Diagnostics share splits and are kept out of tactile input.",
+  "aggregation": "per class, trial, fold, and pooled tested decisions. Adjacent rows depend on the same physical trajectory and do not increase the number of independent groups. Rejection is an outcome column, not a target class.",
+  "evaluation_conditions": ["nominal", "delay30", "drop_burst"],
+  "clock_order": "Consume acquisition-ordered packets only as delivered by this decision and before expiry. Same-clock delivery is observed before decision.",
+  "forbidden_main_features": ["absolute_time", "frame_number", "trial_id", "phase", "YOLO", "hidden_pose", "contact_flag", "force", "label", "robot_state"],
+  "tactile_quality": "Physical channel calibration absent. Channel validity derives from original shared packet validity. Missing response and age placeholders are distinguishable by explicit validity and expiry fields.",
+  "allowed_robot_diagnostic": "Only public opening, commanded gap, and causal backward opening rate, as-of the public recorded feedback, no hidden pose or absolute clock as feature.",
+  "test_folds_maximum": 3,
+  "performance_boundaries": ["same proxy only", "no independent real electronic skin", "no justified visual-tactile fusion comparison", "no independent slip or stable grasp ground truth"],
+  "new_mujoco_steps": 0,
+  "physical_device_io": false,
+  "closed_loop_controller_started": false,
+  "formal_M0_M6": "HOLD",
+  "real_calibration_P0": "BLOCKED"
+}

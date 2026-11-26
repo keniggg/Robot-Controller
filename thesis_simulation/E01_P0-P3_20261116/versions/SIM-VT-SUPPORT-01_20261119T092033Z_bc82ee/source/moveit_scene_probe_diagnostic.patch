@@ -1,0 +1,79 @@
+--- a/simulation_validation/moveit_scene_probe.cpp
++++ b/simulation_validation/moveit_scene_probe.cpp
+@@ -2,6 +2,9 @@
+ // services, subscriptions, controllers, or execution authority.
+ #include <moveit/planning_scene/planning_scene.h>
+ #include <moveit/collision_detection_fcl/collision_detector_allocator_fcl.h>
++#include <moveit/collision_detection_fcl/collision_common.h>
++#include <fcl/geometry/bvh/BVH_model.h>
++#include <fcl/math/bv/OBBRSS.h>
+ #include <urdf_parser/urdf_parser.h>
+ #include <srdfdom/model.h>
+ #include <geometric_shapes/shapes.h>
+@@ -25,6 +28,18 @@
+     out.push_back(a);
+   }
+   if(out.size()!=n) throw std::runtime_error("query dimensions differ");
++  return out;
++}
++ptree vector_json(const Eigen::Vector3d& vector) {
++  ptree out;
++  for(int i=0;i<3;++i) {ptree v;v.put_value(vector[i]);out.push_back({"",v});}
++  return out;
++}
++ptree transform_json(const Eigen::Isometry3d& transform) {
++  ptree out;
++  for(int i=0;i<4;++i) for(int j=0;j<4;++j) {
++    ptree v;v.put_value(transform.matrix()(i,j));out.push_back({"",v});
++  }
+   return out;
+ }
+ int main(int argc,char** argv) {
+@@ -68,16 +83,47 @@
+       for(const auto& pair:result.contacts) {
+         for(const auto& contact:pair.second) {
+           ptree r;r.put("first",pair.first.first);r.put("second",pair.first.second);r.put("depth_m",contact.depth);
++          r.put("fcl_body_name_1",contact.body_name_1);
++          r.put("fcl_body_name_2",contact.body_name_2);
++          r.add_child("position_in_planning_frame_m",vector_json(contact.pos));
++          r.add_child("normal_in_planning_frame",vector_json(contact.normal));
+           contacts.push_back(std::make_pair("",r));
+         }
+       }
+       row.add_child("contacts",contacts);
++      row.add_child("base_link_in_planning_frame_row_major",
++                    transform_json(state.getGlobalLinkTransform("base_link")));
++      row.add_child("base_collision_in_planning_frame_row_major",
++                    transform_json(state.getCollisionBodyTransform("base_link",0)));
+       const auto tool=state.getGlobalLinkTransform("tool0");ptree transform;
+       for(int i=0;i<4;i++)for(int j=0;j<4;j++){ptree v;v.put_value(tool.matrix()(i,j));transform.push_back(std::make_pair("",v));}
+       row.add_child("tool0_transform_row_major",transform);rows.push_back(std::make_pair("",row));
+     }
+     results.put("schema",1);results.put("ros_connections",0);results.put("state_count",count);
+     results.put("scope","actual MoveIt RobotModel/PlanningScene/FCL evaluation, no planning or execution");
++    results.put("diagnostic_only",true);
++    results.put("contact_normal_convention","raw FCL direction from fcl_body_name_1 to fcl_body_name_2");
++    results.put("planning_frame",scene.getPlanningFrame());
++    results.put("fcl_header_version",FCL_VERSION);
++    const auto support_object=scene.getWorld()->getObject("observed_support");
++    results.add_child("support_shape_in_planning_frame_row_major",
++                      transform_json(support_object->global_shape_poses_.at(0)));
++    const auto base=model->getLinkModel("base_link");
++    const auto env=scene.getCollisionEnv();
++    const double scale=env->getLinkScale("base_link"), padding=env->getLinkPadding("base_link");
++    results.put("base_link_collision_scale",scale);
++    results.put("base_link_collision_padding_m",padding);
++    const auto base_fcl=collision_detection::createCollisionGeometry(base->getShapes().at(0),scale,padding,base,0);
++    const auto support_fcl=collision_detection::createCollisionGeometry(support_object->shapes_.at(0),support_object.get());
++    const auto* bvh=dynamic_cast<const fcl::BVHModel<fcl::OBBRSSd>*>(base_fcl->collision_geometry_.get());
++    results.put("base_link_factory_node_type",static_cast<int>(base_fcl->collision_geometry_->getNodeType()));
++    results.put("support_factory_node_type",static_cast<int>(support_fcl->collision_geometry_->getNodeType()));
++    results.put("support_factory_plane",support_fcl->collision_geometry_->getNodeType()==fcl::GEOM_PLANE);
++    results.put("base_link_factory_bvh_obbrss_double",bvh!=nullptr);
++    if(bvh) {
++      results.put("base_link_factory_vertex_count",bvh->num_vertices);
++      results.put("base_link_factory_triangle_count",bvh->num_tris);
++    }
+     results.add_child("states",rows);boost::property_tree::write_json(argv[4],results);
+     return 0;
+   } catch(const std::exception& e){std::cerr<<e.what()<<std::endl;return 2;}

@@ -1,0 +1,60 @@
+[
+  {
+    "filename": "SIM-VT-ROBUST-06G_20261124T103641Z_0bd430_CHAT_REVIEW.zip",
+    "bytes": 1964512,
+    "sha256": "0d5b738497fe1205bb4b3ae5cdf1ce496265de0811077f1fc4d7428ff1522d20",
+    "files_with_manifest": 196,
+    "independent_extraction": true,
+    "crc": "PASS",
+    "verification": [
+      {
+        "status": "PASS",
+        "verified_regular_files": 195,
+        "manifest_sha256": "e78230fc6e0134a3efafba77355624054b682452578daad73d7f5fdf7a11fb1b"
+      },
+      {
+        "status": "PASS",
+        "scope": "review",
+        "new_cases": 153,
+        "historical_replayed": 45,
+        "windows_payload_hashes": 73,
+        "synthetic_packet": "PASS",
+        "fcl_pairs_per_state": 85,
+        "terminal_leaves": 32,
+        "figures": 7,
+        "native_steps": 0,
+        "native_permission": false
+      }
+    ],
+    "file_list": "CHAT_REVIEW_文件清单.csv"
+  },
+  {
+    "filename": "SIM-VT-ROBUST-06G_20261124T103641Z_0bd430_WINDOWS_HANDOFF.zip",
+    "bytes": 137109265,
+    "sha256": "d045e67ef8185e084f7021a07b93ccea1ca5a014f67f272c752be5bb967b7be6",
+    "files_with_manifest": 1502,
+    "independent_extraction": true,
+    "crc": "PASS",
+    "verification": [
+      {
+        "status": "PASS",
+        "verified_regular_files": 1501,
+        "manifest_sha256": "b181a4c034c720967ef1a53d90e0bd3852ae763c181affacada32966c55c43b6"
+      },
+      {
+        "status": "PASS",
+        "scope": "full",
+        "new_cases": 153,
+        "historical_replayed": 45,
+        "windows_payload_hashes": 73,
+        "synthetic_packet": "PASS",
+        "fcl_pairs_per_state": 85,
+        "terminal_leaves": 32,
+        "figures": 7,
+        "native_steps": 0,
+        "native_permission": false
+      }
+    ],
+    "file_list": "WINDOWS_HANDOFF_文件清单.csv"
+  }
+]

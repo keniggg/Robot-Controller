@@ -1,0 +1,40 @@
+--- /home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/.runtime/bootstrap_mixed_geometry.py
++++ /home/zhuyupei/alicia_wa_full/.runtime/gen36_visual_pose_audit_20261121/bootstrap_signed_candidate.py
+@@ -6,6 +6,7 @@
+ """
+ import math
+ import numpy as np
++from signed_plane_enclosure import clearance_enclosure
+ 
+ from alicia_flexible_grasp.grasp.gripper_geometry import _stage_boxes, _box_corners
+ from alicia_flexible_grasp.robot.observation_path_guard import _axis_rotation
+@@ -184,7 +185,10 @@
+     nominal = (local@tool[:3, :3].T+tool[:3, 3])@normal+d
+     point_allowances = np.asarray([rho*max(fk.corner_motion_radii(p)) for p in local])
+     # This numerical padding tightens physical gates; it never expands them.
+-    clearance = float(np.min(nominal-point_allowances)-1e-9)
++    old_lower = nominal-point_allowances-1e-9
++    signed = clearance_enclosure(fk, measured[:6], local, normal, d, rho)
++    chosen = np.maximum(old_lower, np.asarray(signed['lower_per_corner_m']))
++    clearance = float(np.min(chosen))
+     camera_translation_bound = rho*max(fk.corner_motion_radii(x[:3, 3]))
+     taylor = board_camera_taylor_box(fk, measured[:6], x, y, rho)
+     a, b = np.asarray(taylor['lower_xyz_m']), np.asarray(taylor['upper_xyz_m'])
+@@ -202,6 +206,8 @@
+                            '(lower bounds %.6f m, %.3f px)' % (clearance, edge))
+     return dict(kind='continuous_six_axis_L1_initial_sync_geometry',
+         response_total_l1_bound_deg=float(bound_deg),
++        signed_plane_certificate=signed,
++        original_radial_lower_bound_m=float(np.min(old_lower)),
+         minimum_plane_clearance_lower_bound_m=clearance,
+         minimum_full_board_edge_lower_bound_px=edge,
+         minimum_board_depth_lower_bound_m=float(a[0]),
+@@ -211,7 +217,7 @@
+         camera_coordinate_taylor_bound=taylor,
+         robot_description_sha256=fk.model_sha256,
+         camera_model_fingerprint=geometry['model'].fingerprint,
+-        proof='global CAD radii + cornerwise inverse-chain Taylor bounds + positive-depth normalized convex hull + outward SDK polynomial intervals',
++        proof='maximum of global CAD-radius and signed-plane Taylor lower bounds + cornerwise inverse-chain Taylor bounds + positive-depth normalized convex hull + outward SDK polynomial intervals',
+         whole_arm_collision_certified=False, hardware_tracking_or_stopping_certified=False)
+ 
+ 

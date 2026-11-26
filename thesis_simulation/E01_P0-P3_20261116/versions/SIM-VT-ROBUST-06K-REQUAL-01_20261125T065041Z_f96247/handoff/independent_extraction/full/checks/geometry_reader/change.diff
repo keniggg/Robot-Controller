@@ -1,0 +1,26 @@
+--- checks/base/evaluate.py
++++ checks/geometry_reader/evaluate.py
+@@ -69,14 +69,21 @@
+     active=[]
+     for g,r in zip(gs,frozen['geom_records']):
+         a=r['at']; is_mesh='mesh' in a
++        # The frozen MJCF uses mesh inference, explicit boxes and an unnamed default sphere.
++        # Reject any other primitive until its type and dimensions have a defined comparison.
++        source_type=a.get('type','mesh' if is_mesh else 'sphere')
++        mj_type={'mesh':7,'box':6,'sphere':2}[source_type]
++        require(is_mesh==(source_type=='mesh'),'GEOM_RESOURCE')
+         matches(g,dict(contype=int(a.get('contype',1)),conaffinity=int(a.get('conaffinity',1)),
+-                       type=7 if is_mesh else 6),'GEOM_MASK_TYPE')
++                       type=mj_type),'GEOM_MASK_TYPE')
+         name=meshes[g['resource']]['name'] if is_mesh else g['name']
+         body=next((name for kind,name in reversed(r['parents']) if kind=='body'),'world')
+         require(name==a.get('mesh',a.get('name')) and bodies[g['body']]==body,'GEOM_BINDING')
+         if not is_mesh:
+             numbers(g['pos_m'],nums(a.get('pos','0 0 0')),'BOX_POS')
+-            numbers(g['size_m'],nums(a['size']),'BOX_SIZE')
++            sizes=nums(a['size'])
++            require(len(sizes)=={'box':3,'sphere':1}[source_type],'PRIMITIVE_SIZE_DIMENSION')
++            numbers(g['size_m'],sizes+[0.]*(3-len(sizes)),'PRIMITIVE_SIZE')
+         if g['contype'] or g['conaffinity']:active.append((name,body))
+     require([a for a,b in active]==frozen['collision_geometries'],'ACTIVE_GEOMETRY_ORDER')
+     if e.m['mode']=='new_model':

@@ -1,0 +1,12 @@
+"""Apply the reviewed local-only changes to the pre-pause supervisor exactly once."""
+from pathlib import Path
+p=Path(__file__).with_name('supervisor.py')
+s=p.read_text()
+edits=[
+("if not integer(ix) or ix>=policy.reference_count:flag('REJECT_INVALID','PATH_INDEX_INVALID')","if ix is None:flag('UNKNOWN','PATH_INDEX_UNOBSERVED')\n        elif not integer(ix) or ix>=policy.reference_count:flag('REJECT_INVALID','PATH_INDEX_INVALID')"),
+("if r.get('feedback_stamp') is None or r['feedback_stamp'].get('sample_ns',0)<self.freeze_sim:\n            flag", "if r.get('feedback_stamp') is None or r['feedback_stamp'].get('sample_ns',0)<self.freeze_sim:\n            self.quiet_from=None\n            flag"),
+("        self.last_stop_feedback=sample\n        quiet=", "        if self.last_stop_feedback is not None and sample-self.last_stop_feedback!=p.step_ns:\n            self.quiet_from=None\n            flag('UNKNOWN','STOP_DWELL_FEEDBACK_GAP')\n        self.last_stop_feedback=sample\n        quiet=")]
+for previous,new in edits:
+    assert s.count(previous)==1,previous
+    s=s.replace(previous,new)
+p.write_text(s)

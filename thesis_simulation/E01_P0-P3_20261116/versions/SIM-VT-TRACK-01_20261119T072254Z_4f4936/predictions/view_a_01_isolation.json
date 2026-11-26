@@ -1,0 +1,15 @@
+{
+  "trial": "view_a_01",
+  "whitelisted_asset_count": 182,
+  "assets_actually_read": 182,
+  "non_observation_open_refused_in_diagnostic": true,
+  "other_non_observation_opens": 0,
+  "supervision_assets_consulted": 0,
+  "regular_input_rows": 55,
+  "event_only_rows_ingested": 0,
+  "wall_compute_s": 1.409186814998975,
+  "python": "3.8.10",
+  "numpy": "1.24.4",
+  "opencv": "4.13.0",
+  "opencv_threads": 1
+}

@@ -1,0 +1,13 @@
+{
+  "build_id": "synthetic-postbuild-interface",
+  "model_sha256": "97a48c9e391622cbe5ff114c12e9ec1968f2ade36cf88d79a7ebd677c617ac48",
+  "model_object": "fixture-m",
+  "data_object": "fixture-d",
+  "process_instance": "fixture-p",
+  "state_before_sha256": "b258e1cd0cb33c9ff255d898053056a7f83480f5f36fba584705d216b1de7dc6",
+  "state_after_sha256": "b258e1cd0cb33c9ff255d898053056a7f83480f5f36fba584705d216b1de7dc6",
+  "state_spec": 8191,
+  "state_size": 108,
+  "time_before": 0,
+  "time_after": 0
+}

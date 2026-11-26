@@ -1,0 +1,110 @@
+{
+  "status": "PASS_COUNTEREXAMPLE_EXACT_REAL_EQUATIONS_ONLY",
+  "claim_refuted": "Every state in the geometric box dissipates extended mechanical energy at a fixed reference after one original-form implicitfast update in exact arithmetic.",
+  "frozen_model_sha256": "c2e4f6d7c16eb34306a412a0b2a035a842cf6f5157fb15730e1181d07724007c",
+  "frozen_reference_sha256": "0522144d17e17bde57a9116a20d62f8bbd6e83b9f2644fb2f535090c014ebb83",
+  "joint_positions": [
+    -1.8333121106653962,
+    0.3300097541227267,
+    -0.12351457830353745,
+    -0.018237865515199486,
+    -0.3792233506683252,
+    -0.014135923151542565,
+    -0.025,
+    0.025
+  ],
+  "joint_velocities": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.05,
+    0.05
+  ],
+  "physically_reachable_from_frozen_initial": "UNKNOWN",
+  "independent_physical_trial_count": 0,
+  "new_native_integrations": 0,
+  "input_basis": "Directed interval rigid FK and COM Jacobians, Gram mass, gravity virtual work, scalar soft equality and exact implicitfast linear solve. State chosen by prior static diagnostic.",
+  "source_state_id": "mathematical_counterexample_only",
+  "reference_work_J": 0,
+  "external_work_J": 0,
+  "mpmath_iv_decimal_digits": 70,
+  "A_per_kg": [
+    167.86496911209636,
+    167.86496911209642
+  ],
+  "lambda_mathematical_N": [
+    1.5155896616034592,
+    1.5155896616034596
+  ],
+  "cases": [
+    {
+      "extra_assumed_lambda_interval_halfwidth_N": 0.0,
+      "interval_total_defect_J": [
+        6.966104613213202e-05,
+        0.00013443443272403137
+      ],
+      "interval_delta_J": {
+        "kinetic": [
+          0.00024704412502513405,
+          0.00024704412502513415
+        ],
+        "gravity": [
+          2.5826464850900004e-05,
+          2.582646485090001e-05
+        ],
+        "spring": [
+          -0.00022325562142650897,
+          -0.00022325562142650891
+        ],
+        "soft_position": [
+          2.0046077682606862e-05,
+          8.48194642745062e-05
+        ]
+      },
+      "first_image_e_m": [
+        0.0004629082012553511,
+        0.0004629082012553512
+      ],
+      "both_input_and_output_inside_geometric_box": true
+    },
+    {
+      "extra_assumed_lambda_interval_halfwidth_N": 1e-06,
+      "interval_total_defect_J": [
+        6.966047932374569e-05,
+        0.00013443505862546708
+      ],
+      "interval_delta_J": {
+        "kinetic": [
+          0.0002470437814703526,
+          0.00024704446858010986
+        ],
+        "gravity": [
+          2.5826301511700582e-05,
+          2.5826628190099436e-05
+        ],
+        "spring": [
+          -0.00022325566305286086,
+          -0.0002232555798001525
+        ],
+        "soft_position": [
+          2.0046059394553275e-05,
+          8.481954165541033e-05
+        ]
+      },
+      "first_image_e_m": [
+        0.0004629079900995316,
+        0.00046290841241117064
+      ],
+      "both_input_and_output_inside_geometric_box": true
+    }
+  ],
+  "limits": "No claim of actual binary64 state lineage or nonlinear solver residual enclosure at this hypothetical point; the 1 microN tolerance exercise shows sensitivity only.",
+  "evidence": {
+    "discrete_energy_defect/prove_first_energy.py": "b4b86646abd3d8e05af84c73b10c56227c83f6e0b0b5911ab5b12ab49b837ae8",
+    "discrete_energy_defect/isolated_map_diagnostics.json": "5506f3223c19c4498994047570ce19b409015cabddc499b9cdd6badb8d21ebb7",
+    "soft_constraint_energy/whole_domain_storage.json": "3026e71a7003721fa8fde25ac8e2acd7184e8a5e8f52b9b2af8db2ad8181aef7"
+  }
+}

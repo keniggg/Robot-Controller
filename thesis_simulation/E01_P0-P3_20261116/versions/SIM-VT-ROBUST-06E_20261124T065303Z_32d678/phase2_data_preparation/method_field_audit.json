@@ -1,0 +1,237 @@
+{
+  "formal_definition": "PROPOSAL_PENDING_FREEZE",
+  "source_sha256": "620485fa7dbce509708cfd0945fd04b90cc8f046957e62abaa33d89cf3b34c00",
+  "field_checks": [
+    {
+      "name": "M0",
+      "proposed_definition": "causal tactile statistics + multinomial linear classifier",
+      "observed_fields": [
+        "observations/tactile.csv.gz:left,right,valid_left,valid_right",
+        "observations/decisions.csv.gz:tactile_sample_id,tactile_use_ns",
+        "independent_evaluation_only/contact_by_step.csv.gz:source_step,contact_label"
+      ],
+      "status": "HOLD",
+      "execution_count": 0,
+      "limitations": [
+        "no unseen holdout",
+        "class left-only and bilateral absent",
+        "formal feature calibration and model freeze pending"
+      ]
+    },
+    {
+      "name": "M1",
+      "proposed_definition": "tactile-only unidirectional GRU",
+      "observed_fields": [
+        "observations/tactile.csv.gz:left,right,valid_left,valid_right",
+        "observations/decisions.csv.gz:tactile_sample_id,tactile_use_ns",
+        "independent_evaluation_only/contact_by_step.csv.gz:source_step,contact_label"
+      ],
+      "status": "HOLD",
+      "execution_count": 0,
+      "limitations": [
+        "no unseen holdout",
+        "class left-only and bilateral absent",
+        "formal feature calibration and model freeze pending"
+      ]
+    },
+    {
+      "name": "M2",
+      "proposed_definition": "visual-only unidirectional GRU",
+      "observed_fields": [
+        "observations/exposures.csv.gz:frame_uid,rgb_rel,depth_rel",
+        "observations/decision_visual_refs.csv.gz:frame_uid,available",
+        "independent_evaluation_only/contact_by_step.csv.gz:source_step,contact_label"
+      ],
+      "status": "HOLD",
+      "execution_count": 0,
+      "limitations": [
+        "no unseen holdout",
+        "class left-only and bilateral absent",
+        "formal feature calibration and model freeze pending"
+      ]
+    },
+    {
+      "name": "M3",
+      "proposed_definition": "unweighted concatenated visual+tactile unidirectional GRU",
+      "observed_fields": [
+        "observations/exposures.csv.gz:frame_uid,rgb_rel,depth_rel",
+        "observations/decision_visual_refs.csv.gz:frame_uid,available",
+        "observations/tactile.csv.gz:left,right,valid_left,valid_right",
+        "observations/decisions.csv.gz:tactile_sample_id,tactile_use_ns",
+        "independent_evaluation_only/contact_by_step.csv.gz:source_step,contact_label"
+      ],
+      "status": "HOLD",
+      "execution_count": 0,
+      "limitations": [
+        "no unseen holdout",
+        "class left-only and bilateral absent",
+        "formal feature calibration and model freeze pending"
+      ]
+    },
+    {
+      "name": "M4",
+      "proposed_definition": "same fused GRU with causal per-modality availability and ages",
+      "observed_fields": [
+        "observations/exposures.csv.gz:frame_uid,rgb_rel,depth_rel",
+        "observations/decision_visual_refs.csv.gz:frame_uid,available",
+        "observations/tactile.csv.gz:left,right,valid_left,valid_right",
+        "observations/decisions.csv.gz:tactile_sample_id,tactile_use_ns",
+        "observations/visual_quality.csv.gz:q1_state,q2_state",
+        "observations/decision_visual_refs.csv.gz:age_s,wall_receipt_causal",
+        "independent_evaluation_only/contact_by_step.csv.gz:source_step,contact_label"
+      ],
+      "status": "HOLD",
+      "execution_count": 0,
+      "limitations": [
+        "no unseen holdout",
+        "class left-only and bilateral absent",
+        "formal feature calibration and model freeze pending"
+      ]
+    },
+    {
+      "name": "M5",
+      "proposed_definition": "same fused GRU with continuous frozen quality vectors and explicit missingness",
+      "observed_fields": [
+        "observations/exposures.csv.gz:frame_uid,rgb_rel,depth_rel",
+        "observations/decision_visual_refs.csv.gz:frame_uid,available",
+        "observations/tactile.csv.gz:left,right,valid_left,valid_right",
+        "observations/decisions.csv.gz:tactile_sample_id,tactile_use_ns",
+        "observations/visual_quality.csv.gz:q1_state,q2_state",
+        "observations/decision_visual_refs.csv.gz:age_s,wall_receipt_causal",
+        "independent_evaluation_only/contact_by_step.csv.gz:source_step,contact_label"
+      ],
+      "status": "HOLD",
+      "execution_count": 0,
+      "limitations": [
+        "no unseen holdout",
+        "class left-only and bilateral absent",
+        "formal feature calibration and model freeze pending"
+      ]
+    },
+    {
+      "name": "M6",
+      "proposed_definition": "quality-gated causal cross-modal temporal fusion with the same inputs as M5",
+      "observed_fields": [
+        "observations/exposures.csv.gz:frame_uid,rgb_rel,depth_rel",
+        "observations/decision_visual_refs.csv.gz:frame_uid,available",
+        "observations/tactile.csv.gz:left,right,valid_left,valid_right",
+        "observations/decisions.csv.gz:tactile_sample_id,tactile_use_ns",
+        "observations/visual_quality.csv.gz:q1_state,q2_state",
+        "observations/decision_visual_refs.csv.gz:age_s,wall_receipt_causal",
+        "independent_evaluation_only/contact_by_step.csv.gz:source_step,contact_label"
+      ],
+      "status": "HOLD",
+      "execution_count": 0,
+      "limitations": [
+        "no unseen holdout",
+        "class left-only and bilateral absent",
+        "formal feature calibration and model freeze pending"
+      ]
+    },
+    {
+      "name": "C0",
+      "proposed_definition": "same bounded closure reference and original physical guards only; no added adaptive advice",
+      "observed_fields": [
+        "observations/robot_feedback.csv.gz:actual_q1_rad,actual_left_m,actual_right_m",
+        "observations/historical_stop_events.csv.gz:event,step,wall_ns",
+        "independent_evaluation_only/contact_by_step.csv.gz:source_step,contact_label"
+      ],
+      "status": "HOLD",
+      "execution_count": 0,
+      "limitations": [
+        "no matched assigned controller rollout",
+        "no measured dynamic stop envelope for proposed path",
+        "synchronized effective command/feedback transport not verified"
+      ]
+    },
+    {
+      "name": "C1",
+      "proposed_definition": "R0 tactile contact advice",
+      "observed_fields": [
+        "observations/robot_feedback.csv.gz:actual_q1_rad,actual_left_m,actual_right_m",
+        "observations/tactile.csv.gz:left,right,valid_left,valid_right",
+        "observations/decisions.csv.gz:tactile_sample_id,tactile_use_ns",
+        "observations/advisory_only.csv.gz:e04_requested,e04_proposed,e04_permitted,advisory_only",
+        "observations/historical_stop_events.csv.gz:event,step,wall_ns",
+        "independent_evaluation_only/contact_by_step.csv.gz:source_step,contact_label"
+      ],
+      "status": "HOLD",
+      "execution_count": 0,
+      "limitations": [
+        "no matched assigned controller rollout",
+        "no measured dynamic stop envelope for proposed path",
+        "synchronized effective command/feedback transport not verified"
+      ]
+    },
+    {
+      "name": "C2",
+      "proposed_definition": "full fused estimator advice without learned quality weighting in estimator",
+      "observed_fields": [
+        "observations/robot_feedback.csv.gz:actual_q1_rad,actual_left_m,actual_right_m",
+        "observations/exposures.csv.gz:frame_uid,rgb_rel,depth_rel",
+        "observations/decision_visual_refs.csv.gz:frame_uid,available",
+        "observations/tactile.csv.gz:left,right,valid_left,valid_right",
+        "observations/decisions.csv.gz:tactile_sample_id,tactile_use_ns",
+        "observations/visual_quality.csv.gz:q1_state,q2_state",
+        "observations/decision_visual_refs.csv.gz:age_s,wall_receipt_causal",
+        "observations/advisory_only.csv.gz:e04_requested,e04_proposed,e04_permitted,advisory_only",
+        "observations/historical_stop_events.csv.gz:event,step,wall_ns",
+        "independent_evaluation_only/contact_by_step.csv.gz:source_step,contact_label"
+      ],
+      "status": "HOLD",
+      "execution_count": 0,
+      "limitations": [
+        "no matched assigned controller rollout",
+        "no measured dynamic stop envelope for proposed path",
+        "synchronized effective command/feedback transport not verified"
+      ]
+    },
+    {
+      "name": "C3",
+      "proposed_definition": "quality-aware estimator; fixed bounded action table",
+      "observed_fields": [
+        "observations/robot_feedback.csv.gz:actual_q1_rad,actual_left_m,actual_right_m",
+        "observations/exposures.csv.gz:frame_uid,rgb_rel,depth_rel",
+        "observations/decision_visual_refs.csv.gz:frame_uid,available",
+        "observations/tactile.csv.gz:left,right,valid_left,valid_right",
+        "observations/decisions.csv.gz:tactile_sample_id,tactile_use_ns",
+        "observations/visual_quality.csv.gz:q1_state,q2_state",
+        "observations/decision_visual_refs.csv.gz:age_s,wall_receipt_causal",
+        "observations/advisory_only.csv.gz:e04_requested,e04_proposed,e04_permitted,advisory_only",
+        "observations/historical_stop_events.csv.gz:event,step,wall_ns",
+        "independent_evaluation_only/contact_by_step.csv.gz:source_step,contact_label"
+      ],
+      "status": "HOLD",
+      "execution_count": 0,
+      "limitations": [
+        "no matched assigned controller rollout",
+        "no measured dynamic stop envelope for proposed path",
+        "synchronized effective command/feedback transport not verified"
+      ]
+    },
+    {
+      "name": "C4",
+      "proposed_definition": "same full estimator as C3; causal quality-adaptive bounded decision rule",
+      "observed_fields": [
+        "observations/robot_feedback.csv.gz:actual_q1_rad,actual_left_m,actual_right_m",
+        "observations/exposures.csv.gz:frame_uid,rgb_rel,depth_rel",
+        "observations/decision_visual_refs.csv.gz:frame_uid,available",
+        "observations/tactile.csv.gz:left,right,valid_left,valid_right",
+        "observations/decisions.csv.gz:tactile_sample_id,tactile_use_ns",
+        "observations/visual_quality.csv.gz:q1_state,q2_state",
+        "observations/decision_visual_refs.csv.gz:age_s,wall_receipt_causal",
+        "observations/advisory_only.csv.gz:e04_requested,e04_proposed,e04_permitted,advisory_only",
+        "observations/historical_stop_events.csv.gz:event,step,wall_ns",
+        "independent_evaluation_only/contact_by_step.csv.gz:source_step,contact_label"
+      ],
+      "status": "HOLD",
+      "execution_count": 0,
+      "limitations": [
+        "no matched assigned controller rollout",
+        "no measured dynamic stop envelope for proposed path",
+        "synchronized effective command/feedback transport not verified"
+      ]
+    }
+  ],
+  "feature_namespace": "M3 region-estimation mask and proposed M3 multimodal estimator are different fields and codepaths"
+}

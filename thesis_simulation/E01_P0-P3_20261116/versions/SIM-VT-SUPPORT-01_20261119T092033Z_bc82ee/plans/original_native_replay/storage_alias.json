@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "isolated_path": "/tmp/simulation_output",
+  "host_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-SUPPORT-01_20261119T092033Z_bc82ee/plans/original_native_replay",
+  "physical_storage_binding": {
+    "backend": "ssd",
+    "experiment_root": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-SUPPORT-01_20261119T092033Z_bc82ee",
+    "archive_root": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-SUPPORT-01_20261119T092033Z_bc82ee/archive_placeholder",
+    "ros_log_root": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-SUPPORT-01_20261119T092033Z_bc82ee/ros",
+    "config_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-SUPPORT-01_20261119T092033Z_bc82ee/source/worktree/.runtime/experiment_storage.json",
+    "config_sha256": "a8f4eee5fa2b9b4b0788d283717da9026c276cabb9d1c579cecb0f1037f35e4b",
+    "mount_id": 187,
+    "device": "8:17",
+    "filesystem_uuid": "32eb02e3-31f1-42c4-9b1a-6af81f5751e3",
+    "filesystem_type": "ext4",
+    "mount_point": "/home/zhuyupei/ssd_data"
+  },
+  "device": 2065,
+  "inode": 15733972,
+  "same_physical_output": true,
+  "copy_or_fallback": false
+}

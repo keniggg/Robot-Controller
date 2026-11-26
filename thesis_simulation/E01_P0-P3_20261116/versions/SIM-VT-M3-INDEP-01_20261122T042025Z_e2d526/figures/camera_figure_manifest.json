@@ -1,0 +1,45 @@
+{
+  "scope": "Simulation-derived · online-in-loop MuJoCo study · abstract tactile · independent initialization · same carton instance",
+  "figure_count": 2,
+  "figures": [
+    {
+      "figure": "F00_independent_camera_condition",
+      "artifacts": [
+        {
+          "path": "thesis_png/F00_independent_camera_condition.png",
+          "sha256": "dd347886fac41c1774343394709bf5b7ac9ab45fc44793ce1fcae6916dcec748"
+        },
+        {
+          "path": "thesis_pdf/F00_independent_camera_condition.pdf",
+          "sha256": "744ae42ccfed5f1fa29f0dfaed13e93a986681f2ae9adcc7a6f29a7c25fb4e71"
+        },
+        {
+          "path": "numerical_sources/F00_independent_camera_condition.json",
+          "sha256": "988d583b9de1066455c64793d8b847d212d2064809909d0f9bd1f070304ee72c"
+        }
+      ]
+    },
+    {
+      "figure": "F05_first_formal_yolo_anchor",
+      "artifacts": [
+        {
+          "path": "thesis_png/F05_first_formal_yolo_anchor.png",
+          "sha256": "af7059ade6d4943951e25b489eef5f3932251f1007c4bf8d1c54c789e35ce3b4"
+        },
+        {
+          "path": "thesis_pdf/F05_first_formal_yolo_anchor.pdf",
+          "sha256": "a44e93666e2fbdde036f1072cdaa2ea78343117048f5c4b36a6fe7641ec207b0"
+        },
+        {
+          "path": "numerical_sources/F05_first_formal_yolo_anchor.json",
+          "sha256": "e2dad68616002fb36fe4a1a9e9b178d74f2a809ead644ca9e91b1e89f70a37b3"
+        }
+      ]
+    }
+  ],
+  "script": {
+    "path": "source/plot_indep_camera.py",
+    "sha256": "11cd70100f5fc44779acbe47e318ae9eb61d02cea00633d46d117752a0594f07"
+  },
+  "new_detector_or_physical_calls": 0
+}

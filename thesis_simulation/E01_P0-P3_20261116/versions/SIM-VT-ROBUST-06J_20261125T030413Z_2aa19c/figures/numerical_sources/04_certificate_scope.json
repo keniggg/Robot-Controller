@@ -1,0 +1,80 @@
+{
+  "kind": "cert",
+  "title": "更换模型身份后的证书处置",
+  "rows": [
+    {
+      "id": 1,
+      "label": "A_R/32 浮点全域包含结论",
+      "status": "RECOMPUTE_REQUIRED"
+    },
+    {
+      "id": 2,
+      "label": "32 个叶节点的全覆盖",
+      "status": "RECOMPUTE_REQUIRED"
+    },
+    {
+      "id": 3,
+      "label": "247 个停止前缀的可达结论",
+      "status": "RECOMPUTE_REQUIRED"
+    },
+    {
+      "id": 4,
+      "label": "493 种参考时序的分支枚举",
+      "status": "REBOUND_REQUIRED"
+    },
+    {
+      "id": 5,
+      "label": "986 个在途子情况的有限包络",
+      "status": "RECOMPUTE_REQUIRED"
+    },
+    {
+      "id": 6,
+      "label": "85 对连续碰撞几何",
+      "status": "RECOMPUTE_REQUIRED"
+    },
+    {
+      "id": 7,
+      "label": "108 槽完整主状态",
+      "status": "REBOUND_REQUIRED"
+    },
+    {
+      "id": 8,
+      "label": "双指联动及边界",
+      "status": "REBOUND_REQUIRED"
+    },
+    {
+      "id": 9,
+      "label": "J1 单轴台架及八路参考",
+      "status": "REBOUND_REQUIRED"
+    },
+    {
+      "id": 10,
+      "label": "STOP/HOLD 八路所有权协议",
+      "status": "REUSABLE"
+    },
+    {
+      "id": 11,
+      "label": "独立看门狗协议",
+      "status": "REUSABLE"
+    },
+    {
+      "id": 12,
+      "label": "旧发布的一次性执行器资格",
+      "status": "INVALID_UNDER_NEW_IDENTITY"
+    },
+    {
+      "id": 13,
+      "label": "旧生产信任链/授权状态",
+      "status": "INVALID_UNDER_NEW_IDENTITY"
+    },
+    {
+      "id": 14,
+      "label": "首步后独立审计",
+      "status": "REBOUND_REQUIRED"
+    }
+  ],
+  "note": "每项的适用范围、冻结来源、验收条件及停止判据见证书重绑定矩阵。",
+  "sources": {
+    "certificate_rebinding_matrix.csv": "bc3849ff69c3b2b69516ec6e69445a2f193e319cf5c309527233a3fbf52af97e"
+  }
+}

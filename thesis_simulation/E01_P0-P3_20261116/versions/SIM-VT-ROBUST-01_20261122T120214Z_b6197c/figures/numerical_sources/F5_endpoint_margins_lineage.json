@@ -1,0 +1,40 @@
+{
+  "id": "F5_endpoint_margins",
+  "title": "Only full error-box coverage qualifies an endpoint",
+  "script": {
+    "path": "scripts/paper_figures.py",
+    "sha256": "2313854269cb3e56b204215212efca99beaa7845103d759fb4a163dc3d8a4e3c"
+  },
+  "numerical": {
+    "path": "figures/numerical_sources/F5_endpoint_margins.csv",
+    "sha256": "73d7b7994daf7e1c7b87e1053b4ab5053394c857e258291f6833344de79c62c2"
+  },
+  "sources": [
+    {
+      "path": "collision_analysis/endpoint_runs/ORIGINAL_A/endpoint_summary.json",
+      "sha256": "969c35d04e8409a99c56717bb2ee5a9b114da7d05c3e15b55fbcf6f60e53b078"
+    },
+    {
+      "path": "collision_analysis/endpoint_runs/STRICT_LOCAL/endpoint_summary.json",
+      "sha256": "e37c4e98cec75f52d0cd656767b1633afb0f8873c2cbce0002c1e5471b65f70d"
+    },
+    {
+      "path": "collision_analysis/endpoint_runs/SMALL_CORRECTION/endpoint_summary.json",
+      "sha256": "75220d25c9e43cb0c391eb8bd3f5f125a1b689740fd3bec849d60be7200f2f66"
+    },
+    {
+      "path": "collision_analysis/endpoint_runs/MAX_MARGIN/endpoint_summary.json",
+      "sha256": "9e667a0b8321bc68a66c65c9af6b268561d031c44eb71c9ea3bbe3ed9f44f2aa"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "figures/thesis_png/F5_endpoint_margins.png",
+      "sha256": "6348de8d4d99f16bf4cd355a1e796f229d9b11ff7a5f7c2a41250e20f2a156a4"
+    },
+    {
+      "path": "figures/thesis_pdf/F5_endpoint_margins.pdf",
+      "sha256": "99d93a6c209c6b2fa1de3071236c65d26a319215e7b90b4f6886cdd05e3485be"
+    }
+  ]
+}

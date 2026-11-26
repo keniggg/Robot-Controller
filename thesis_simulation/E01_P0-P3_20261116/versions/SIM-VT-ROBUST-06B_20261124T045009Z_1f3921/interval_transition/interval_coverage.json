@@ -1,0 +1,63 @@
+{
+  "status": "PARTIAL_FIRST_NATIVE_EDGE_ONLY",
+  "route_B_full_stop": "BLOCKED",
+  "initial_hash": "4726805ea5c0015349a5de63e800414118ce784242769af51835e2758083bdf3",
+  "path_hash": "0522144d17e17bde57a9116a20d62f8bbd6e83b9f2644fb2f535090c014ebb83",
+  "continuous_geometry_lower_m": 0.043497049349250014,
+  "input_sha256": {
+    "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06B_20261124T045009Z_1f3921/interval_transition/first_boundary.json": "d8150375489b1bcb726b3cd7b752ffbbae4d52438350678069b91ad7b8c3fc97",
+    "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06B_20261124T045009Z_1f3921/soft_constraint_energy/whole_domain_storage.json": "3026e71a7003721fa8fde25ac8e2acd7184e8a5e8f52b9b2af8db2ad8181aef7",
+    "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06A_20261124T040129Z_2b6c20/reachable_sets/zero_step_dynamics.json": "990531c5ae2b2953b4c85bab7ae62de048e005bbd3deee4e0d8923bd36e16204",
+    "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06A_20261124T040129Z_2b6c20/local_safe_domain/local_safe_domain_certificate.json": "104f4d400f88885ceb99e91e77b98d435bc68149f6eb2e60949ac8b96d549a09"
+  },
+  "native_covered_boundaries": [
+    0,
+    1
+  ],
+  "native_covered_edges": 1,
+  "first_nonpoint_edge": [
+    1,
+    2
+  ],
+  "primary_obstruction": "For the next non-singleton, the exact Schur result does not bound native warmstart/finite-Newton residual and floating-point formation of new mass and right-hand side. No effective resistance residual was assumed zero.",
+  "accepted_reference_prefix_count": 247,
+  "distinct_timing_rows": 493,
+  "full_native_stop_covered_prefix_count": 0,
+  "all_prefix_coverage": "one shared edge, no certified braking/hold horizon",
+  "conditional_exact_solve_stages": [
+    {
+      "edge": [
+        1,
+        2
+      ],
+      "exact_elimination_inside": true,
+      "limiting_axis": "left_finger",
+      "worst_face_remaining_normalized": 0.002741924055235278,
+      "maximum_additional_rhs_norm_if_all_other_defects_zero": 9.596734193323472,
+      "lam_N": 11.071343711489884,
+      "rhs_norm": 18.40208872232508,
+      "acceleration_norm_bound": 1314.4349087375056
+    },
+    {
+      "edge": [
+        2,
+        3
+      ],
+      "exact_elimination_inside": false,
+      "limiting_axis": "left_finger",
+      "worst_face_remaining_normalized": -1.2798314494063785,
+      "maximum_additional_rhs_norm_if_all_other_defects_zero": null,
+      "lam_N": 3120.2932136099917,
+      "rhs_norm": 4470.604129851146,
+      "acceleration_norm_bound": 319328.866417939
+    }
+  ],
+  "first_conditional_overwide_destination": 3,
+  "physical_collision_counterexample": null,
+  "subdivision_limitation": "The reported out-of-domain box is a wrapping/remainder limitation. One cannot label a corner as a reachable collision.",
+  "real_model_assumptions": "frozen eight hinge/slide model; only one joint equality active on local box; real SPD matrices and exact equality minimizer; force clipping preserved; no binary64 solver error put to zero in native claim",
+  "actual_steps": 0,
+  "physical_groups": 0,
+  "wall_deadline": null,
+  "steps_granted": 0
+}

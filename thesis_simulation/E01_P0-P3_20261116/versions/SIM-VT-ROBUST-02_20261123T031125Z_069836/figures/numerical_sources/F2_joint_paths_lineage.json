@@ -1,0 +1,36 @@
+{
+  "numerical": {
+    "path": "figures/numerical_sources/F2_joint_paths.csv",
+    "bytes": 129026,
+    "sha256": "4bc3aa5528c0ef5fe8262d375e5e71a6b127ac4df73fed198565f47a8ff6c176"
+  },
+  "script": {
+    "path": "source_snapshot/plot_paths.py",
+    "bytes": 5373,
+    "sha256": "69a81e657893f86fbb6cab81aa18fbd86309acfaf3385d0da2fd8ed4fc69ca46"
+  },
+  "style": {
+    "path": "source_snapshot/plot_io.py",
+    "bytes": 1741,
+    "sha256": "0dcb0752f86ac959ab63912b1380822e544b9b2709bc8a9f3804c7f1e3f585d5"
+  },
+  "sources": [
+    {
+      "path": "candidate_paths/legs.json",
+      "bytes": 19630,
+      "sha256": "7e62af7d5c8b85da2f42b6ff0461b2e7285b9adadb09e984bc3deb13eea22d28"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "figures/thesis_png/F2_joint_paths.png",
+      "bytes": 195684,
+      "sha256": "8990d7826eb3842f1ebf7d1cc7889ddac52e5e7e4fbba337650c569b3fac08a6"
+    },
+    {
+      "path": "figures/thesis_pdf/F2_joint_paths.pdf",
+      "bytes": 26269,
+      "sha256": "49920afa5d10b65d0c3ded0c987cc74d880f6a65e8ea068c331c213f23412a1c"
+    }
+  ]
+}

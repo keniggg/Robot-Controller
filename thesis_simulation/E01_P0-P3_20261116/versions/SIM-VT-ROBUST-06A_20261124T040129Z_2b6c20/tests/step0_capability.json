@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "software_grid": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "initial_reference_already_equal": true,
+  "step0_synthetic_writes": 0,
+  "last_selected_index": 8,
+  "accepted_shadow_writes": 8,
+  "accepted_shadow_intervals": 16,
+  "terminal_owner_state": "HOLDING",
+  "direct_write_and_step_withheld": [
+    "missing_control_owner_capability",
+    "missing_control_owner_capability"
+  ],
+  "native_MjData_writes": 0,
+  "physics_steps": 0
+}

@@ -1,0 +1,2453 @@
+--- /dev/null
++++ FIELDS_AFTER.md
+@@ -0,0 +1,14 @@
++# 离线适配后字段状态
++
++|字段|状态|说明|
++|---|---|---|
++|six_same_capture_planes|离线完成|复用upstream.validate，同源stamp/activation/SDK帧号/像素hash；逐平面capture_id；原生与实际处理后分开|
++|K_distortion_units_frames_domains|离线完成|每平面K、畸变、米/单位、光学轴与ROS header分列；数值有效掩码与可观察画布分列；缺域明确unknown|
++|SDK_identity_and_time|离线完成|原SDK帧号、时间戳、域、实际fps与宿主源戳含义保留，不推断曝光校准|
++|configuration_and_advanced_readback|适配格式完成；真实生产者接入未完成|配置值与同次owner读回分列；高级JSON保留原字节/文件SHA及独立语义SHA；无证据unknown|
++|filter_owner_epoch_reset_qualification|适配格式完成；真实生产者接入未完成|evidence.py校验capture/SDK帧号绑定；资格按已有同读regional证据保存；不由activation推断epoch，不执行reset|
++|all_input_drop_write_counts|观察端离线完成；源端接入未完成|有限队列溢出、孤立/重复消息、坏绑定、写失败全部记账；ProducerJournal接收接受/拒绝/read_error/发布drop；源计数不由已写帧数推断|
++|file_hash_and_seal|离线完成|复用原Writer排他写与读回SHA；逐帧manifest、会话manifest与SEALED独立核验；写失败无成功封口|
++|budget_30_150|保持待确认|不自动使用180；原提案只保留建议，真实入口在确认前返回NOT_STARTED；模拟小预算不是实际预算|
++|same_input_comparison|保留契约|只记录/校验冻结输入；未调用任何比较模型、Stage2或抓取评价器|
++|live_context_and_performance|未完成|未来观察入口还需接回原采集器TF/实际反馈/连续命令等伴随证据，并验证实时吞吐/反馈/UI预算；本次不运行该入口|
+--- /dev/null
++++ FIELDS_BEFORE.md
+@@ -0,0 +1,16 @@
++# Existing collector fields, before implementation
++
++|Field|Status|Existing evidence|Adapter scope|
++|---|---|---|---|
++|capture_id + six_planes|supported|upstream_depth.validate binds source_stamp/activation/SDK frames and six payload hashes|preserve exact binding; reject duplicate or mixed identities|
++|per_plane_K_distortion_units|supported_partial|native/color/geometry K and SDK unit in profile; output geometry and mask distinct|write one descriptor per plane; no geometry-model guessing|
++|geometric_domain_and_numerical_validity|supported_partial|rgb_observed bitmap and selected valid_depth masks|save observed-domain and numerical-valid masks separately for every plane; unknown if absent|
++|SDK_frame_number_and_time|supported|device_frames includes color/depth frame numbers and device timestamps/domains|preserve whole per-stream record and source clock meaning|
++|actual_configuration|supported_partial|profile is saved runtime; before/after /camera are asynchronous configuration|retain configured values separately from same-read owner evidence|
++|advanced_parameters_raw_JSON|missing|no complete advanced JSON in self-captured metadata|accept explicitly capture/owner-bound raw UTF8 readback plus SHA; absent remains unknown|
++|filter_owner_epoch|missing_partial|per-read regional qualifications exist; complete private owner/epoch not in normal upstream descriptor|new passive evidence input, same capture binding; cannot infer from activation stamp|
++|filter_qualifications_reset_reason|supported_partial|regional same-read evidence available; some reasons/epochs absent|preserve exact evidence, record unknown rather than false or default reset|
++|all_source_inputs_and_drops|missing_partial|burst counts are selected subscriber events; publisher/SDK rejects not fully connected|separate source counters from observer counts; gaps/evictions/rejections explicit|
++|writer_counts_and_seal|supported_partial|Writer is exclusive and SHA-readback verified; bounded buffers may evict|stream bounded snapshots, count every observed event/rejection/overflow, immutable seal|
++|longer_capture_budget|not_confirmed|30 warmup +150 analysis is a proposal|keep pending; no default180, quality selection or sample-independence claim|
++|precise_temporal_replay|unavailable|old sequences/state incomplete|no replay; frozen processed output preserved; completeness stays unknown|
+--- /dev/null
++++ FUTURE_SINGLE_CAPTURE.md
+@@ -0,0 +1,15 @@
++# 未来单次实际采集命令：本次不执行
++
++前提：用户另行授权ROS订阅/实际采集，确认预算，并补齐UNFINISHED.md中的生产侧证据与伴随流接线。当前入口是待验收原型；既有节点必须由用户既定流程准备，命令不启动相机或机械臂、不切预设。来源模式不同只记录差异，不改设置。
++
++将确认后的整数预算另存为capture_plan.confirmed.json，字段至少包含confirmation="confirmed"、warmup_pairs、analysis_pairs、target_mode和target_preset。不要直接将建议30/150写成已确认。准备全新场景父目录和SanStand日志目录；这些准备步骤本次也不执行。
++
++```bash
++OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 /usr/bin/python3 -I -B "/home/zhuyupei/alicia_wa_full/tools/experiments/rgbd_recorder_prep_20261027T030256Z/live_once.py" \
++  --plan "/home/zhuyupei/alicia_wa_full/tools/experiments/rgbd_recorder_prep_20261027T030256Z/capture_plan.confirmed.json" \
++  --output "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_NEW_CONFIRMED_ID/view_A" \
++  --log-root "/media/zhuyupei/SanStand/实验记录/Robot-Controller/maintenance/NEW_CONFIRMED_CAPTURE/ros_log" \
++  --allow-existing-ros-subscription --timeout-sec 60
++```
++
++代码中的pending计划会在任何ROS导入前返回NOT_STARTED；不自动取180帧。确认后按首批收到的RGB事件固定边界，保留预热和分析全部输入，未完整匹配不挑后续容易帧替代。原生/处理后分开，实际source counters和初始状态缺失时unknown。失败停止，不自动改条件再试。不声称帧或相邻像素独立。
+--- /dev/null
++++ README.md
+@@ -0,0 +1,15 @@
++# 离线RGB-D记录适配器（未部署）
++
++本目录独立于生产入口，仅准备/验证记录字段。实验结果见[准备报告](/media/zhuyupei/SanStand/实验记录/Robot-Controller/maintenance/rgbd_recorder_prep_20261027T030256Z/PREPARATION_REPORT.md)。
++
++- [实现前字段](FIELDS_BEFORE.md) / [实现后字段](FIELDS_AFTER.md)
++- [六平面/模型/同读证据绑定](frames.py) / [冻结的原采集器工具](frozen_helpers.py)
++- [计数、排他写入和封口](recorder.py) / [接受与拒绝事件日志边界](producer_events.py)
++- [owner与高级参数字段输入](evidence.py) / [有界同戳组帧](transport.py)
++- [明确标注的模拟夹具](fixtures.py) / [8文件离线回归](tests/)
++- [待确认采集预算](capture_plan.json) / [未来单次命令，仅计划](FUTURE_SINGLE_CAPTURE.md)
++- [未完成项](UNFINISHED.md) / [源码SHA清单](SOURCE_SHA256SUMS)
++
++复用的旧采集器未修改；原生、对齐未滤波、未滤波校正与实际处理后输入分开。缺owner/epoch/高级参数或源端总计数时保留unknown，绝不反推或填零。30预热+150分析仍待确认。未来live_once.py入口未运行，其生产侧证据及伴随流仍待接线/实际验收；当前不能据离线通过认定现场协议已完成。
++
++离线复查只使用run_offline_suite.py或check_existing_samples.py，输出新名称且日志直接SanStand。worker内禁止ROS/SDK/模型导入、网络及子进程，文件写入仅限独立外盘worker目录。保存的历史源码/参考入口不执行。模拟不是实物数据、滤波回放或精度验收。
+--- /dev/null
++++ UNFINISHED.md
+@@ -0,0 +1,13 @@
++# 未完成项：仅列计划，不执行
++
++1. 生产camera owner同读观察接口尚未接入或部署。完整高级参数真实读回、owner/epoch/reset及当前实例配置在缺证时仍unknown；evidence.py只绑定明确提供的字段。
++
++2. 现有ROS发布前的SDK拒绝/错误/异步发布丢弃及其原始输入不能由订阅器恢复。ProducerJournal边界已离线验证，实际生产者事件/全部输入接口尚未接入。
++
++3. 完整初始SDK滤波状态与连续历史未证明，既有稀疏资料没有变成精确滤波回放。本次也未实现或执行该回放。
++
++4. 未来live_once观察入口需要与原采集器TF、实际反馈、连续命令及标定副本的伴随流完整接线；现有旧帧的这些原文已保留。不能把当前原型当作已完成全部现场协议。
++
++5. 30预热+150分析仍是待确认建议；实际确认帧数、场景/视角及日志目录在后续授权时另定。本次没有预建真实采集会话。
++
++6. 15fps真实采集、磁盘/队列压力、相机和反馈到达时效、上位机流畅度、实际SDK高级参数查询代价均未做硬件验收。模拟结果不算物理精度或部署通过。
+--- /dev/null
++++ capture_plan.json
+@@ -0,0 +1,15 @@
++{
++  "status": "plan_only_not_executed",
++  "confirmation": "pending",
++  "suggested_warmup_pairs": 30,
++  "suggested_analysis_pairs": 150,
++  "warmup_pairs": null,
++  "analysis_pairs": null,
++  "target_mode": "unknown",
++  "target_preset": "high_accuracy",
++  "preserved_alternatives": ["carton", "saved_baseline"],
++  "frame_quality_selection": false,
++  "independent_samples_claimed": false,
++  "live_producer_evidence_integration_verified": false,
++  "hardware_or_ROS_execution_authorized_by_this_file": false
++}
+--- /dev/null
++++ check_contract_fixture.py
+@@ -0,0 +1,78 @@
++"""Persist inspectable, explicitly simulated recording and failure examples."""
++import argparse
++import datetime
++import json
++import os
++from pathlib import Path
++import resource
++import sys
++import time
++
++HERE = Path(__file__).resolve().parent
++sys.path.insert(0,str(HERE)); sys.dont_write_bytecode=True
++CONTEXT=json.loads((HERE/'context.json').read_text()); RUN=Path(CONTEXT['run_dir'])
++
++
++def main():
++    parser=argparse.ArgumentParser();parser.add_argument('--name',default='synthetic_contract_r1');args=parser.parse_args()
++    if not os.path.ismount('/media/zhuyupei/SanStand'):raise SystemExit('SanStand missing; no fallback')
++    output=RUN/'results'/args.name;output.mkdir()
++    from offline_guard import install
++    blocked=install(RUN)
++    import numpy as np
++    from frames import PLANES
++    from fixtures import fixture
++    from frozen_helpers import legacy
++    from recorder import RecordingSession, verify_session
++    from producer_events import ProducerJournal
++    start,cpu=time.monotonic(),time.process_time()
++    session=RecordingSession(output/'SIMULATED_complete_local_recording','synthetic_fixture')
++    journal=ProducerJournal('synthetic_fixture','SIMULATED_owner',3)
++    for seq,outcome,publication in [(0,'accepted','published'),(1,'rejected','not_applicable'),
++                                     (2,'read_error','not_applicable'),(3,'accepted','dropped')]:
++        e=fixture(seq,shape=(5,7),unit=.00037)
++        journal.observe(dict(source_kind='synthetic_fixture',owner_id='SIMULATED_owner',epoch=3,
++            input_seq=seq,read_id='SIMULATED_read_%s'%seq,outcome=outcome,publication_outcome=publication,
++            filter_processed=outcome=='accepted',capture_id=e['upstream_metadata']['capture_id'] if outcome=='accepted' else None,
++            input_pixels_available=outcome=='accepted',
++            reason='SIMULATED explicit recorded outcome; no SDK/filter execution'))
++        if outcome=='accepted':
++            if not session.submit(e):raise AssertionError('simulated nominal input rejected')
++            session.q.join()
++    producer=journal.finish();session.attach_document('producer_journal.json',legacy.json_bytes(producer))
++    summary=session.close(source_counts=producer['counts']);closed=verify_session(session.root)
++    overflow=RecordingSession(output/'SIMULATED_queue_overflow','synthetic_fixture',capacity=1,start_worker=False)
++    assert overflow.submit(fixture(0));assert not overflow.submit(fixture(1));overflow_summary=overflow.close()
++    missing=RecordingSession(output/'SIMULATED_missing_owner_readback','synthetic_fixture')
++    assert missing.submit(fixture(with_evidence=False));missing_summary=missing.close()
++    checks=[]
++    for row in json.loads((session.root/'frames_index.json').read_text()):
++        frame=session.root/row['folder'];record=json.loads((frame/'record.json').read_text())
++        source=fixture(0 if row['input_index']==0 else 3,shape=(5,7),unit=.00037)
++        for n in PLANES:
++            saved=np.load(str(frame/(n+'.npy')),allow_pickle=False)
++            assert saved.dtype==source['arrays'][n].dtype and saved.tobytes()==source['arrays'][n].tobytes()
++        assert record['advanced_parameters']['status']=='recorded'
++        checks.append(dict(capture_id=record['capture_id'],all_six_planes_identical=True,
++                           raw_advanced_readback_preserved=True,owner_epoch_bound=True))
++    result=dict(status='passed',source_kind='synthetic_fixture',actual_hardware_data=False,
++        recorded_checks=checks,source_counts=producer['counts'],observer_counts=summary['counts'],
++        source_sequence_complete=summary['source_sequence_complete'],
++        file_integrity=closed,overflow_is_explicit=overflow_summary['counts']['queue_overflow_dropped']==1,
++        overflow_not_complete=not overflow_summary['observer_capture_complete'],
++        missing_state_remains_unknown=missing_summary['unresolved_record_fields'],
++        warmup_30_analysis_150_not_selected=True,physical_accuracy_verified=False,
++        precise_temporal_replay_performed=False,guard_actions=blocked,
++        wall_elapsed_sec=time.monotonic()-start,process_cpu_sec=time.process_time()-cpu,
++        maximum_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
++        finished_utc=datetime.datetime.now(datetime.timezone.utc).isoformat())
++    assert result['overflow_is_explicit'] and result['overflow_not_complete']
++    (output/'result.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
++    with (RUN/'logs/commands.jsonl').open('a',encoding='utf-8') as f:
++        f.write(json.dumps({'argv':[sys.executable,'-I','-B',str(Path(__file__).resolve()),'--name',args.name],
++            'cwd':os.getcwd(),'result':str(output/'result.json')},ensure_ascii=False)+'\n')
++    print(json.dumps({k:result[k] for k in ('status','source_counts','observer_counts','overflow_is_explicit','missing_state_remains_unknown','wall_elapsed_sec')},ensure_ascii=False))
++    return 0
++
++
++if __name__=='__main__':raise SystemExit(main())
+--- /dev/null
++++ check_existing_samples.py
+@@ -0,0 +1,116 @@
++"""Finite saved-data acceptance only; no physical accuracy or filter replay."""
++import argparse
++import datetime
++import hashlib
++import json
++import os
++from pathlib import Path
++import resource
++import sys
++import time
++
++HERE = Path(__file__).resolve().parent
++sys.path.insert(0, str(HERE)); sys.dont_write_bytecode = True
++CONTEXT = json.loads((HERE/'context.json').read_text())
++RUN = Path(CONTEXT['run_dir'])
++
++
++def identity(p):
++    s = p.stat()
++    return [s.st_dev, s.st_ino, s.st_size, s.st_mtime_ns, s.st_ctime_ns]
++
++
++def main():
++    parser = argparse.ArgumentParser(); parser.add_argument('--name', default='existing_r1')
++    args = parser.parse_args()
++    if not os.path.ismount('/media/zhuyupei/SanStand'): raise SystemExit('SanStand unavailable; no fallback')
++    output = RUN/'results'/args.name; output.mkdir()
++    from offline_guard import install
++    blocked = install(RUN)
++    import numpy as np
++    from frames import PLANES, ContractError, digest, from_saved
++    from recorder import RecordingSession, verify_session
++    start, cpu = time.monotonic(), time.process_time()
++    archive_manifest = json.loads((RUN/'sources/audit/source_manifest.json').read_text())
++    indexed = {r['path']: r for r in archive_manifest['rows']}
++    scene = Path('/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be')
++    bursts = [p for p in sorted(scene.iterdir()) if p.is_dir() and (p/'summary.json').is_file()]
++    plan = []
++    for burst in bursts:
++        folders = sorted(p for p in (burst/'frames').iterdir() if p.is_dir())
++        plan.append({'burst': str(burst), 'frames': [str(folders[i]) for i in (0, len(folders)//2, len(folders)-1)]})
++    (output/'input_plan.json').write_text(json.dumps({'selection':'predeclared first/middle/last by original index; no quality selection',
++        'scope':'finite sparse historical inputs; not complete filter history', 'sessions':plan},ensure_ascii=False,indent=2)+'\n')
++    sources, results, failures = {}, [], []
++    for i, row in enumerate(plan):
++        session = RecordingSession(output/('historical_%02d'%i), 'legacy_saved')
++        try:
++            for name in row['frames']:
++                folder = Path(name)
++                manifest_path = folder/'manifest.json'
++                original = manifest_path.read_bytes()
++                if digest(original) != indexed[str(manifest_path)]['sha256']:
++                    raise ContractError('historical manifest does not match frozen audit source')
++                manifest = json.loads(original)
++                for f in list(manifest['files']) + ['manifest.json']:
++                    p = folder/f; sources[str(p)] = identity(p)
++                envelope = from_saved(folder)
++                if envelope['source_kind'] != 'legacy_saved': raise ContractError('historical source unexpectedly simulated')
++                if not session.submit(envelope): raise ContractError('saved input unexpectedly rejected')
++                session.q.join()  # Offline bounded check; not a live throughput claim.
++                frame = session.written[-1]
++                saved = session.root/frame['folder']
++                record = json.loads((saved/'record.json').read_text())
++                for plane in PLANES:
++                    array = np.load(str(saved/(plane+'.npy')),allow_pickle=False)
++                    if array.dtype != envelope['arrays'][plane].dtype or array.tobytes() != envelope['arrays'][plane].tobytes():
++                        raise ContractError('plane pixels/dtype changed: '+plane)
++                    if array.ndim == 2 and record['planes'][plane]['zero_count'] != int((array == 0).sum()):
++                        raise ContractError('zero value preservation mismatch: '+plane)
++                mode = record['actual_profile']['value'].get('mode_depth_preset', {})
++                results.append(dict(original_frame=str(folder), capture_id=record['capture_id'],
++                    original_manifest_sha256=digest(original), six_planes_byte_identical=True,
++                    zero_values_preserved=True, original_mode=mode.get('mode'), original_preset=mode.get('preset'),
++                    owner_status=record['filter_state']['owner_id']['status'],
++                    advanced_status=record['advanced_parameters']['status'],
++                    exact_filter_replay_claimed=record['exact_filter_replay_claimed'],
++                    physical_accuracy_verified=False))
++            summary = session.close()
++            check = verify_session(session.root)
++            if not summary['all_observed_inputs_accounted'] or not check['passed']:
++                raise ContractError('closed historical observation failed accounting/seal')
++        except Exception as exc:
++            failures.append({'burst': row['burst'],'error':type(exc).__name__+': '+str(exc)})
++            if session.accepting:
++                session.close()
++    changed = [p for p, old in sources.items() if identity(Path(p)) != old]
++    old = Path('/home/zhuyupei/alicia_wa_full/picture/rgbd_diagnostics_tool/sessions/scene_20261023T024247Z_40205936/A_20261023T025623Z_43db5d52/frames/000000')
++    processed_only = dict(path=str(old), tested=False)
++    if old.is_dir():
++        try:
++            from_saved(old)
++            processed_only.update(tested=True, rejected_as_expected=False)
++            failures.append({'path':str(old),'error':'processed-only input unexpectedly acquired native planes'})
++        except ContractError as exc:
++            processed_only.update(tested=True, rejected_as_expected='processed-only' in str(exc), reason=str(exc))
++            if not processed_only['rejected_as_expected']: failures.append(processed_only)
++    record = dict(status='passed' if len(results)==9 and not failures and not changed else 'failed',
++        selected_frames=9, checked_frames=len(results), source_identity_changes=changed,
++        input_metadata_files_verified_against_frozen_audit=True,
++        all_frame_files_verified_using_original_anchored_manifests=True,
++        source_file_count=len(sources), files=sources, results=results, failures=failures,
++        processed_only=processed_only,
++        old_preset_not_renamed=True, exact_temporal_replay_performed=False, physical_accuracy_verified=False,
++        actual_capture_performed=False, forbidden_guard_actions=blocked,
++        wall_elapsed_sec=time.monotonic()-start, process_cpu_sec=time.process_time()-cpu,
++        peak_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
++        finished_utc=datetime.datetime.now(datetime.timezone.utc).isoformat())
++    (output/'result.json').write_text(json.dumps(record,ensure_ascii=False,indent=2)+'\n')
++    with (RUN/'logs/commands.jsonl').open('a',encoding='utf-8') as f:
++        f.write(json.dumps({'argv':[sys.executable,'-I','-B',str(Path(__file__).resolve()),'--name',args.name],
++            'cwd':os.getcwd(),'result':str(output/'result.json')},ensure_ascii=False)+'\n')
++    print(json.dumps({k:record[k] for k in ('status','checked_frames','source_file_count','source_identity_changes','processed_only','wall_elapsed_sec','process_cpu_sec')},ensure_ascii=False))
++    return 0 if record['status']=='passed' else 1
++
++
++if __name__=='__main__':raise SystemExit(main())
+--- /dev/null
++++ context.json
+@@ -0,0 +1,101 @@
++{
++  "code_dir": "/home/zhuyupei/alicia_wa_full/tools/experiments/rgbd_recorder_prep_20261027T030256Z",
++  "run_dir": "/media/zhuyupei/SanStand/实验记录/Robot-Controller/maintenance/rgbd_recorder_prep_20261027T030256Z",
++  "archive_path": "/media/zhuyupei/SanStand/实验记录/Robot-Controller/maintenance/ab_input_delivery_20261027T022607Z_0c3cdd/ab_input_audit.tar.gz",
++  "archive_sha256": "3d3bb637987353c487895b90e5dd1195a82c762f379089dbf9d388322f1f68e4",
++  "audit_manifest_sha256": "a1ebe79f37df75f910b668200236cc3699dc96a292fec1aa5134d7799a569709",
++  "created_utc": "2026-10-27T03:02:59.437180+00:00",
++  "storage_policy": "source and adapter code in project; all offline experiment logs/results directly SanStand",
++  "target_condition": {
++    "mode": "unknown",
++    "preset": "high_accuracy"
++  },
++  "budget": {
++    "warmup_suggested": 30,
++    "analysis_suggested": 150,
++    "confirmation": "pending",
++    "used_for_frame_selection": false
++  },
++  "source_provenance": [
++    {
++      "original_path": "/home/zhuyupei/alicia_wa_full/tools/dual_view_rgbd_capture.py",
++      "copied_path": "/home/zhuyupei/alicia_wa_full/tools/experiments/rgbd_recorder_prep_20261027T030256Z/vendor/legacy_capture.py",
++      "role": "reused_python_helpers",
++      "bytes": 35819,
++      "sha256": "88aa0f5b5ea1ca753362bd4f7f11ffff566bccc7c26c5a98902c7ef9508bd8a0",
++      "source_identity": {
++        "dev": 2053,
++        "ino": 919024,
++        "size": 35819,
++        "mtime_ns": 1792810091893685229,
++        "ctime_ns": 1792810091893685229
++      }
++    },
++    {
++      "original_path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_diagnostics_tool/upstream_depth.py",
++      "copied_path": "/home/zhuyupei/alicia_wa_full/tools/experiments/rgbd_recorder_prep_20261027T030256Z/vendor/upstream_depth.py",
++      "role": "reused_python_helpers",
++      "bytes": 15372,
++      "sha256": "ee917a1896caf36afa80fcbe94f0a7c1a59f02028405c8e297ba50c520ebdf71",
++      "source_identity": {
++        "dev": 2053,
++        "ino": 678314,
++        "size": 15372,
++        "mtime_ns": 1792733744332511561,
++        "ctime_ns": 1792733744332511561
++      }
++    },
++    {
++      "original_path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_diagnostics_tool/analysis.py",
++      "copied_path": "/home/zhuyupei/alicia_wa_full/tools/experiments/rgbd_recorder_prep_20261027T030256Z/vendor/geometry_helpers.py",
++      "role": "validity_bitmap_helpers_only",
++      "bytes": 16787,
++      "sha256": "c6e11c4a4abf5ae99d954f9d99c0479b18d5f799444f5593e8c16a2e471cf15e",
++      "source_identity": {
++        "dev": 2053,
++        "ino": 674825,
++        "size": 16787,
++        "mtime_ns": 1792729056696368505,
++        "ctime_ns": 1792729056696368505
++      }
++    },
++    {
++      "original_path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_diagnostics_tool/staged_capture.py",
++      "copied_path": "/home/zhuyupei/alicia_wa_full/tools/experiments/rgbd_recorder_prep_20261027T030256Z/reference/staged_capture_source.py",
++      "role": "read_only_reference_not_imported",
++      "bytes": 73246,
++      "sha256": "38775a3ea0594a9324b421d571ea8e371e732565779561893a8337f1bd348fb2",
++      "source_identity": {
++        "dev": 2053,
++        "ino": 674827,
++        "size": 73246,
++        "mtime_ns": 1792810091897685229,
++        "ctime_ns": 1792810091897685229
++      }
++    },
++    {
++      "original_path": "/home/zhuyupei/alicia_wa_full/交接指令/NEXT_CODEX_zh.txt",
++      "copied_path": "/home/zhuyupei/alicia_wa_full/tools/experiments/rgbd_recorder_prep_20261027T030256Z/reference/NEXT_CODEX_zh.txt",
++      "role": "user_invoked_request",
++      "bytes": 1319,
++      "sha256": "38e1c42e6afc422007b01695c755bd7b3c9bfcbf79f5508274c5e9f568670c0b",
++      "source_identity": {
++        "dev": 2053,
++        "ino": 929278,
++        "size": 1319,
++        "mtime_ns": 1793069025099845000,
++        "ctime_ns": 1793069729625582043
++      }
++    }
++  ],
++  "forbidden_actions": {
++    "ROS_started": 0,
++    "devices_started": 0,
++    "new_network_calls": 0,
++    "Stage2_calls": 0,
++    "grasp_evaluator_calls": 0,
++    "old_data_modified": 0,
++    "runtime_locks_changed": 0,
++    "deployments": 0
++  }
++}
+--- /dev/null
++++ evidence.py
+@@ -0,0 +1,22 @@
++"""Caller-supplied, same-read diagnostic evidence; no SDK access or reset."""
++from frames import bind_evidence, clone
++
++
++def owner_evidence(metadata, source_kind, owner_id=None, epoch=None, configuration=None,
++                   reset_reason=None, initial_history_state=None,
++                   advanced_json_text=None, advanced_readback_monotonic_sec=None):
++    """Wrap only fields actually observed by a future owner-thread hook.
++
++    Missing values remain None. This function never calls an owner method,
++    touches a filter, reads temperature, changes qualification or sets a preset.
++    Actual producer integration is a separate, unperformed step.
++    """
++    record = dict(schema='rgbd_owner_evidence_v1', source_kind=source_kind,
++        capture_id=metadata['capture_id'], source_stamp_ns=metadata['source_stamp_ns'],
++        geometry_activation_stamp_ns=metadata['geometry_activation_stamp_ns'],
++        device_frame_numbers={k: v['frame_number'] for k, v in metadata['device_frames'].items()},
++        owner_id=owner_id, epoch=epoch, configuration=configuration, reset_reason=reset_reason,
++        initial_history_state=initial_history_state, advanced_json_text=advanced_json_text,
++        advanced_readback_monotonic_sec=advanced_readback_monotonic_sec)
++    bind_evidence(metadata, record, source_kind)
++    return clone(record)
+--- /dev/null
++++ finish_preparation.py
+@@ -0,0 +1,203 @@
++"""Write the offline preparation report, exact source diff and hash receipts."""
++from pathlib import Path
++import ast
++import datetime
++import difflib
++import hashlib
++import json
++import os
++import sys
++import tarfile
++import time
++
++HERE=Path(__file__).resolve().parent
++CONTEXT=json.loads((HERE/'context.json').read_text());RUN=Path(CONTEXT['run_dir'])
++
++
++def sha(b):return hashlib.sha256(b).hexdigest()
++
++
++def write(path,value):
++    with path.open('x',encoding='utf-8') as f:
++        f.write(value if isinstance(value,str) else json.dumps(value,ensure_ascii=False,indent=2)+'\n')
++
++
++def main():
++    assert os.path.ismount('/media/zhuyupei/SanStand'),'SanStand unavailable; no fallback'
++    start=time.monotonic()
++    full=json.loads((RUN/'workers/full_r5/result.json').read_text())
++    existing=json.loads((RUN/'results/existing_r2/result.json').read_text())
++    synthetic=json.loads((RUN/'results/synthetic_contract_r1/result.json').read_text())
++    assert full['status']=='passed' and full['test_files']==8 and full['executed_cases']==53
++    assert not full['missing_cases'] and not full['duplicate_case_count']
++    assert existing['status']==synthetic['status']=='passed' and existing['checked_frames']==9
++    assert not existing['source_identity_changes']
++    assert len(existing['files'])==324
++    changed=[]
++    for r in CONTEXT['source_provenance']:
++        if sha(Path(r['original_path']).read_bytes())!=r['sha256'] or sha(Path(r['copied_path']).read_bytes())!=r['sha256']:
++            changed.append(r['original_path'])
++    assert not changed,'original collector/request source changed; no replacement'
++    assert sha(Path(CONTEXT['archive_path']).read_bytes())==CONTEXT['archive_sha256']
++    for name,value in full['code_sha256'].items():
++        assert sha((HERE/name).read_bytes())==value,'tested code changed: '+name
++    workers=[json.loads((Path(r['output'])/'result.json').read_text()) for r in full['worker_runs']]
++    assert not any(r['prohibited_modules_loaded'] for r in workers)
++    worker_cpu=sum(r['process_cpu_sec'] for r in workers)
++    memory=[r['process_status_memory']['VmHWM'] for r in workers]
++    histories=[]
++    for p in sorted((RUN/'workers').glob('full_r*/result.json')):
++        d=json.loads(p.read_text());histories.append({k:d[k] for k in ('status','expected_cases','executed_cases','failed_test_files','measured_wall_sec')})
++        histories[-1]['run']=p.parent.name
++    write(RUN/'checks/validation_history.json',histories)
++    write(RUN/'checks/guard_diagnostic_note.json',dict(
++        issue='Python3.8 uuid/platform optionally attempts local uname -p; initial devnull refusal masked it. After devnull was allowed, RuntimeError denied process creation and caused full_r3 import errors.',
++        correction='Guard denies process creation with OS-style PermissionError; platform treats optional processor-name probe as unavailable. No subprocess is allowed by this correction.',
++        failed_run='full_r3',failed_run_did_not_execute_requested_test_cases=True,
++        final_run='full_r5',old_files_modified=False,hardware_or_network_action_executed=False))
++    fields=[
++      ('six_same_capture_planes','离线完成','复用upstream.validate，同源stamp/activation/SDK帧号/像素hash；逐平面capture_id；原生与实际处理后分开'),
++      ('K_distortion_units_frames_domains','离线完成','每平面K、畸变、米/单位、光学轴与ROS header分列；数值有效掩码与可观察画布分列；缺域明确unknown'),
++      ('SDK_identity_and_time','离线完成','原SDK帧号、时间戳、域、实际fps与宿主源戳含义保留，不推断曝光校准'),
++      ('configuration_and_advanced_readback','适配格式完成；真实生产者接入未完成','配置值与同次owner读回分列；高级JSON保留原字节/文件SHA及独立语义SHA；无证据unknown'),
++      ('filter_owner_epoch_reset_qualification','适配格式完成；真实生产者接入未完成','evidence.py校验capture/SDK帧号绑定；资格按已有同读regional证据保存；不由activation推断epoch，不执行reset'),
++      ('all_input_drop_write_counts','观察端离线完成；源端接入未完成','有限队列溢出、孤立/重复消息、坏绑定、写失败全部记账；ProducerJournal接收接受/拒绝/read_error/发布drop；源计数不由已写帧数推断'),
++      ('file_hash_and_seal','离线完成','复用原Writer排他写与读回SHA；逐帧manifest、会话manifest与SEALED独立核验；写失败无成功封口'),
++      ('budget_30_150','保持待确认','不自动使用180；原提案只保留建议，真实入口在确认前返回NOT_STARTED；模拟小预算不是实际预算'),
++      ('same_input_comparison','保留契约','只记录/校验冻结输入；未调用任何比较模型、Stage2或抓取评价器'),
++      ('live_context_and_performance','未完成','未来观察入口还需接回原采集器TF/实际反馈/连续命令等伴随证据，并验证实时吞吐/反馈/UI预算；本次不运行该入口')]
++    after=[dict(field=a,status=b,detail=c) for a,b,c in fields]
++    write(RUN/'checks/fields_after_implementation.json',after)
++    write(HERE/'FIELDS_AFTER.md','# 离线适配后字段状态\n\n|字段|状态|说明|\n|---|---|---|\n'+
++        '\n'.join('|%s|%s|%s|'%x for x in fields)+'\n')
++    unfinished=[
++      '生产camera owner同读观察接口尚未接入或部署。完整高级参数真实读回、owner/epoch/reset及当前实例配置在缺证时仍unknown；evidence.py只绑定明确提供的字段。',
++      '现有ROS发布前的SDK拒绝/错误/异步发布丢弃及其原始输入不能由订阅器恢复。ProducerJournal边界已离线验证，实际生产者事件/全部输入接口尚未接入。',
++      '完整初始SDK滤波状态与连续历史未证明，既有稀疏资料没有变成精确滤波回放。本次也未实现或执行该回放。',
++      '未来live_once观察入口需要与原采集器TF、实际反馈、连续命令及标定副本的伴随流完整接线；现有旧帧的这些原文已保留。不能把当前原型当作已完成全部现场协议。',
++      '30预热+150分析仍是待确认建议；实际确认帧数、场景/视角及日志目录在后续授权时另定。本次没有预建真实采集会话。',
++      '15fps真实采集、磁盘/队列压力、相机和反馈到达时效、上位机流畅度、实际SDK高级参数查询代价均未做硬件验收。模拟结果不算物理精度或部署通过。']
++    write(HERE/'UNFINISHED.md','# 未完成项：仅列计划，不执行\n\n'+'\n\n'.join(str(i+1)+'. '+x for i,x in enumerate(unfinished))+'\n')
++    command='''# 未来单次实际采集命令：本次不执行
++
++前提：用户另行授权ROS订阅/实际采集，确认预算，并补齐UNFINISHED.md中的生产侧证据与伴随流接线。当前入口是待验收原型；既有节点必须由用户既定流程准备，命令不启动相机或机械臂、不切预设。来源模式不同只记录差异，不改设置。
++
++将确认后的整数预算另存为capture_plan.confirmed.json，字段至少包含confirmation="confirmed"、warmup_pairs、analysis_pairs、target_mode和target_preset。不要直接将建议30/150写成已确认。准备全新场景父目录和SanStand日志目录；这些准备步骤本次也不执行。
++
++```bash
++OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 /usr/bin/python3 -I -B "CODE/live_once.py" \\
++  --plan "CODE/capture_plan.confirmed.json" \\
++  --output "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_NEW_CONFIRMED_ID/view_A" \\
++  --log-root "/media/zhuyupei/SanStand/实验记录/Robot-Controller/maintenance/NEW_CONFIRMED_CAPTURE/ros_log" \\
++  --allow-existing-ros-subscription --timeout-sec 60
++```
++
++代码中的pending计划会在任何ROS导入前返回NOT_STARTED；不自动取180帧。确认后按首批收到的RGB事件固定边界，保留预热和分析全部输入，未完整匹配不挑后续容易帧替代。原生/处理后分开，实际source counters和初始状态缺失时unknown。失败停止，不自动改条件再试。不声称帧或相邻像素独立。
++'''.replace('CODE',str(HERE))
++    write(HERE/'FUTURE_SINGLE_CAPTURE.md',command)
++    write(RUN/'future_single_capture_command.md',command)
++    report='''# unknown + high_accuracy 统一采集：离线记录器准备
++
++2026-10-26（America/Los_Angeles）。任务来自用户明确要求执行的NEXT_CODEX_zh.txt；采用项目新独立目录，不改旧分支或生产入口。原完整审查包SHA为{archive_sha}，564个成员均按原562项SHA及两个原校验文件读回；既有审查和协议未改写。
++
++源码目录：{code}
++
++实验、命令、日志及验收目录：{run}
++
++已先输出实现前字段清单，再实现记录适配器。复用现有dual_view_rgbd_capture.py的Writer/精度保留解析和upstream_depth.validate/save_array；仅调用既有geometry_helpers的有效性/画布位图函数。原staged采集器以文本留档，其2..30等原约束没有被修改。没有导入执行ROS/SDK节点入口、生产控制、拟合/感知或评价服务。
++
++新增字段和流程：同一capture_id的四个上游平面及实际processed RGB/深度、逐平面模型/畸变/单位/坐标与有效域、原SDK帧号/时钟、配置与实际读回分列、可选且严格绑定的原字节高级JSON、owner/epoch/资格/reset记录，以及观察端和生产者端分离的计数。缺完整证据保留unknown。私有owner标记不被写成硬件精度依据。
++
++当前完整离线适配器回归：8文件、8个独立worker、{cases}/{cases}项通过；用例无遗漏、无重复、无跳过。实测总耗时{wall:.6f}s，worker进程CPU总计{cpu:.6f}s，逐worker VmHWM为{memory}。每进程BLAS/OMP1线程，nice10；启动前核验CPU配额、内存、IO压力及既有在线节点负载并预留4个可用CPU。这不是8核占满、提速倍数或整仓库回归/现场反馈时效结论。
++
++有限真实旧资料验收：按原索引预声明first/middle/last，共三段9帧；324个原文件身份保持不变，原帧manifest锚定于审查清单并逐文件核验。六个平面逐字节/原ROS消息/NPY一致，零值和dtype原样保留。实测离线耗时{saved_wall:.6f}s、进程CPU{saved_cpu:.6f}s。原模式carton + saved_baseline保留，没有改成unknown/high_accuracy；owner/高级参数缺失保持unknown。更早processed-only旧帧被拒绝，没有替代成native。
++
++模拟验收全部明确标记synthetic_fixture。可检查示例含4个源端事件（2接受、1拒绝、1read_error；1发布、1发布drop）和两个直接记录的接受输入，另含队列溢出和缺状态样例；源计数不由写入数反推。模拟输入不得重新标为真实/旧实采，精确滤波回放与物理精度字段始终false。零值保留验收是记录前后数据一致性，不是SDK滤波性能试验。
++
++验证历史均保留。full_r3因加严守卫时Python3.8可选uname探测被RuntimeError阻断而导入失败，没有执行其52个目标用例；未记为通过。现守卫以OS式PermissionError拒绝同一个可选探测，外部进程仍未创建；/dev/null仅是进程内输出汇，不是存储回退。最终full_r5通过。较早full_r1/r2/r4仅按各自冻结版本保留，不覆盖最终结论。
++
++生产侧真实同读owner/高级参数/全源事件，以及未来入口的完整TF/反馈/命令伴随流尚未接入或部署；实际连续采集与时效仍未验收。见UNFINISHED.md及字段前后表。30+150保持待确认；只提供未来单次命令，当前pending计划在ROS导入前停止。没有使用该建议选帧，也没有独立样本声明。
++
++新增完整网络推理、网络访问、Stage2、抓取评价器、训练/安装/下载、节点/设备启动、运行锁修改、配置修改及部署均0。已有运行节点保持运行，未被本任务重启、失能或改温度策略。所有离线实验资料直接SanStand，不回退系统盘。完成后停止。
++'''.format(archive_sha=CONTEXT['archive_sha256'],code=HERE,run=RUN,cases=full['executed_cases'],
++        wall=full['measured_wall_sec'],cpu=worker_cpu,memory=', '.join(memory),
++        saved_wall=existing['wall_elapsed_sec'],saved_cpu=existing['process_cpu_sec'])
++    write(RUN/'PREPARATION_REPORT.md',report)
++    write(HERE/'README.md','''# 离线RGB-D记录适配器（未部署）
++
++本目录独立于生产入口，仅准备/验证记录字段。实验结果见[准备报告](REPORT)。
++
++- [实现前字段](FIELDS_BEFORE.md) / [实现后字段](FIELDS_AFTER.md)
++- [六平面/模型/同读证据绑定](frames.py) / [冻结的原采集器工具](frozen_helpers.py)
++- [计数、排他写入和封口](recorder.py) / [接受与拒绝事件日志边界](producer_events.py)
++- [owner与高级参数字段输入](evidence.py) / [有界同戳组帧](transport.py)
++- [明确标注的模拟夹具](fixtures.py) / [8文件离线回归](tests/)
++- [待确认采集预算](capture_plan.json) / [未来单次命令，仅计划](FUTURE_SINGLE_CAPTURE.md)
++- [未完成项](UNFINISHED.md) / [源码SHA清单](SOURCE_SHA256SUMS)
++
++复用的旧采集器未修改；原生、对齐未滤波、未滤波校正与实际处理后输入分开。缺owner/epoch/高级参数或源端总计数时保留unknown，绝不反推或填零。30预热+150分析仍待确认。未来live_once.py入口未运行，其生产侧证据及伴随流仍待接线/实际验收；当前不能据离线通过认定现场协议已完成。
++
++离线复查只使用run_offline_suite.py或check_existing_samples.py，输出新名称且日志直接SanStand。worker内禁止ROS/SDK/模型导入、网络及子进程，文件写入仅限独立外盘worker目录。保存的历史源码/参考入口不执行。模拟不是实物数据、滤波回放或精度验收。
++'''.replace('REPORT',str(RUN/'PREPARATION_REPORT.md')))
++    diffs=[]
++    for p in sorted(HERE.rglob('*')):
++        if p.is_file() and p.suffix in ('.py','.json','.md') and p.parts[len(HERE.parts)] not in ('vendor','reference'):
++            diffs.extend(difflib.unified_diff([],p.read_text().splitlines(True),fromfile='/dev/null',tofile=str(p.relative_to(HERE))))
++    write(RUN/'adapter_changes.patch',''.join(diffs))
++    for p in HERE.rglob('*.py'):ast.parse(p.read_text(),filename=str(p))
++    entries=[]
++    for p in sorted(HERE.rglob('*')):
++        if p.is_file():entries.append((str(p.relative_to(HERE)),sha(p.read_bytes())))
++    write(HERE/'SOURCE_SHA256SUMS',''.join(h+'  '+n+'\n' for n,h in entries))
++    source_seal=sha((HERE/'SOURCE_SHA256SUMS').read_bytes())
++    write(HERE/'SOURCE_SHA256SUMS.sha256',source_seal+'  SOURCE_SHA256SUMS\n')
++    archive=RUN/'adapter_source.tar.gz'
++    with tarfile.open(archive,'w:gz') as t:t.add(HERE,arcname=HERE.name)
++    archive_sha=sha(archive.read_bytes())
++    write(RUN/'adapter_source.tar.gz.sha256',archive_sha+'  adapter_source.tar.gz\n')
++    with tarfile.open(archive,'r:gz') as t:
++        members=[m for m in t if m.isfile()]
++        for m in members:
++            relative=m.name[len(HERE.name)+1:]
++            assert sha(t.extractfile(m).read())==sha((HERE/relative).read_bytes())
++    write(RUN/'checks/source_snapshot_verification.json',dict(files_verified=len(members),source_SHA256SUMS_sha256=source_seal,
++         adapter_archive_sha256=archive_sha,all_member_bytes_match=True))
++    receipt=dict(status='offline_preparation_complete',code_dir=str(HERE),run_dir=str(RUN),
++        source_archive=str(archive),source_archive_sha256=archive_sha,source_SHA256SUMS_sha256=source_seal,
++        complete_adapter_suite=dict(run='full_r5',workers=8,files=8,passed_cases=53,missing=0,duplicates=0,
++            wall_sec=full['measured_wall_sec'],worker_process_cpu_sec=worker_cpu),
++        saved_data_check=dict(run='existing_r2',frames=9,source_files=324,source_changes=0),
++        simulation_marking_verified=True,missing_fields_remain_unknown=True,
++        budget_30_150='pending_not_used_for_selection',producer_integration_deployed=False,
++        actual_capture_performed=False,physical_accuracy_verified=False,exact_filter_replay_performed=False,
++        global_repository_regression_claimed=False,prior_failed_import_run_preserved=True,
++        unfinished_items=unfinished,old_collector_sources_unchanged=True,old_audit_archive_unchanged=True,
++        forbidden_actions=CONTEXT['forbidden_actions'],finished_utc=datetime.datetime.now(datetime.timezone.utc).isoformat())
++    write(RUN/'FINAL_RECEIPT.json',receipt)
++    write(RUN/'README.md','# 离线记录器准备交付\n\n'+
++        '- [报告](PREPARATION_REPORT.md) / [最终回执](FINAL_RECEIPT.json)\n'+
++        '- [源码目录]('+str(HERE/'README.md')+') / [可转存源码快照](adapter_source.tar.gz) / [SHA](adapter_source.tar.gz.sha256)\n'+
++        '- [实现前字段](checks/fields_before_implementation.json) / [实现后字段](checks/fields_after_implementation.json)\n'+
++        '- [最终完整离线回归](workers/full_r5/result.json) / [9帧旧资料验收](results/existing_r2/result.json)\n'+
++        '- [明确模拟示例](results/synthetic_contract_r1/result.json) / [差异](adapter_changes.patch)\n'+
++        '- [未来单次命令，未执行](future_single_capture_command.md) / [命令日志](logs/commands.jsonl)\n'+
++        '- [验证历史](checks/validation_history.json) / [守卫问题及修正](checks/guard_diagnostic_note.json)\n\n'+
++        '离线准备已完成；生产端真实证据接入、预算确认和硬件验收仍按报告列为未完成。没有部署、补采或精确滤波回放。\n')
++    with (RUN/'logs/commands.jsonl').open('a',encoding='utf-8') as f:
++        f.write(json.dumps({'argv':[sys.executable,'-I','-B',str(Path(__file__).resolve())],
++            'cwd':os.getcwd(),'result':str(RUN/'FINAL_RECEIPT.json')},ensure_ascii=False)+'\n')
++    artifact_entries=[]
++    for p in sorted(RUN.rglob('*')):
++        if p.is_file():artifact_entries.append((str(p.relative_to(RUN)),sha(p.read_bytes())))
++    write(RUN/'ARTIFACT_SHA256SUMS',''.join(h+'  '+n+'\n' for n,h in artifact_entries))
++    artifact_seal=sha((RUN/'ARTIFACT_SHA256SUMS').read_bytes())
++    write(RUN/'ARTIFACT_SHA256SUMS.sha256',artifact_seal+'  ARTIFACT_SHA256SUMS\n')
++    assert all(sha((RUN/n).read_bytes())==h for n,h in artifact_entries)
++    assert all(sha((HERE/n).read_bytes())==h for n,h in entries)
++    print(json.dumps(dict(status='offline_preparation_complete',code_dir=str(HERE),run_dir=str(RUN),
++        passed_cases=53,workers=8,saved_frames_checked=9,artifact_files=len(artifact_entries),
++        artifact_SHA256SUMS_sha256=artifact_seal,source_snapshot_sha256=archive_sha,
++        finalization_wall_sec=time.monotonic()-start,actual_capture_performed=False),ensure_ascii=False))
++
++
++if __name__=='__main__':main()
+--- /dev/null
++++ fixtures.py
+@@ -0,0 +1,99 @@
++"""Explicit SIMULATED input fixtures, never hardware data or filter replay."""
++import base64
++import hashlib
++import io
++import json
++from pathlib import Path
++import struct
++import zlib
++
++import numpy as np
++from evidence import owner_evidence
++from frames import PLANES, digest, image_message
++from frozen_helpers import legacy, upstream
++
++
++def fixture(index=0, shape=(3, 4), unit=.00037, mode='unknown', preset='high_accuracy', with_evidence=True):
++    h, w = shape
++    native = np.resize(np.array([0, 1, 299, 300, 20000, 20001, 65535], np.uint16), h*w).reshape(h, w)
++    color = np.arange(h*w*3, dtype=np.uint8).reshape(h, w, 3)
++    aligned = np.roll(native, 1, axis=1)
++    rect = np.zeros((h+1, w+2), np.uint16)
++    rect[1:, 1:w+1] = aligned
++    rgb = np.zeros((h+1, w+2, 3), np.uint8)
++    rgb[1:, 1:w+1] = color
++    processed = rect.copy()
++    valid = processed > 0
++    processed[valid] = np.minimum(processed[valid].astype(np.uint32)+2, 65535).astype(np.uint16)
++    domain = np.zeros(rect.shape, bool); domain[1:, 1:w+1] = True
++    native_k = dict(width=w, height=h, fx=100., fy=101., cx=(w-1)/2., cy=(h-1)/2.,
++                    model='inverse_brown_conrady', coeffs=[.01, -.01, .001, 0., 0.])
++    depth_k = dict(native_k, fx=80., model='brown_conrady', coeffs=[0.]*5)
++    rect_k = dict(native_k, width=w+2, height=h+1, cx=native_k['cx']+1, cy=native_k['cy']+1,
++                  model='none', coeffs=[0.]*5)
++    arrays = dict(color_native=color, depth_native=native, depth_aligned_unfiltered=aligned,
++                  depth_rectified_unfiltered=rect, rgb=rgb, depth_processed=processed)
++    source_stamp = 1792807897584093093 + index*66666667
++    raw_frames = {s: dict(present=True, frame_number=(100 if s == 'color' else 200)+index,
++        device_timestamp_ms=1000.+index*1000./15., timestamp_domain='SIMULATED_time', stream_fps=15.)
++        for s in ('color', 'depth')}
++    identity = {'stamp': source_stamp, 'activation': 'SIMULATED_camera_activation',
++                'frames': {k: v['frame_number'] for k, v in raw_frames.items()}}
++    capture_id = digest(json.dumps(identity, sort_keys=True).encode())
++    profile = dict(source='realsense_active_profile', sdk_version='SIMULATED_no_SDK',
++        device={'name': 'SIMULATED_fixture'}, color_intrinsics=native_k, native_depth_intrinsics=depth_k,
++        geometry_intrinsics=rect_k, alignment={'enabled': True, 'target_stream': 'color'},
++        depth_scale_m_per_unit=unit, depth_scale_source='sdk_depth_sensor',
++        depth_to_color_extrinsics=dict(rotation_column_major=[1., 0., 0., 0., 1., 0., 0., 0., 1.], translation_m=[0., 0., 0.]),
++        rectification=dict(enabled=True, rgb_valid_mask_sha256=digest(domain.tobytes()),
++            rgb_valid_mask_zlib_base64=base64.b64encode(zlib.compress(np.packbits(domain.ravel()).tobytes())).decode()),
++        mode_depth_preset=dict(mode=mode, preset=preset, configured_unknown_preset=preset,
++                              depth_scale_m_per_unit=unit, baseline_sha256='SIMULATED_not_a_device_baseline'))
++    metadata = dict(schema=upstream.SCHEMA, synthetic_fixture=True, capture_id=capture_id,
++        source_stamp_ns=source_stamp, geometry_activation_stamp_ns=identity['activation'],
++        profile=profile, depth_scale_m_per_unit=unit, depth_scale_source='sdk_depth_sensor',
++        device_frames=raw_frames, pair_timing={'accepted': True}, upstream_history_dependency=False,
++        timestamp_meaning='SIMULATED host-read completion, not exposure time',
++        regional_stationary_evidence_for_processed_comparison_only=dict(active=mode == 'unknown',
++            alpha=.4, delta_depth_units=100, persistence=0, reason='SIMULATED_gate_evidence_not_a_filter_run'))
++    metadata['planes'] = {n: dict(width=arrays[n].shape[1], height=arrays[n].shape[0],
++        frame_id=upstream.PLANES[n][1], encoding=upstream.PLANES[n][0], dtype=arrays[n].dtype.str,
++        data_sha256=digest(arrays[n].tobytes())) for n in upstream.PLANES}
++    metadata['processed_comparison_hashes'] = {n: digest(arrays[n].tobytes()) for n in ('rgb', 'depth_processed')}
++    envelope = dict(source_kind='synthetic_fixture', arrays=arrays, upstream_metadata=metadata,
++                    source_provenance={'kind': 'SIMULATED_fixture', 'physical_accuracy_verified': False})
++    if with_evidence:
++        envelope['owner_evidence'] = owner_evidence(metadata, 'synthetic_fixture',
++            owner_id='SIMULATED_owner', epoch=3, reset_reason='SIMULATED_explicit_history_start',
++            initial_history_state='SIMULATED_empty', configuration={'mode': mode, 'preset': preset},
++            advanced_json_text=' {"parameters": {"depthunits": "SIMULATED"}, "fixture": true}\n',
++            advanced_readback_monotonic_sec=10. + index)
++    return envelope
++
++
++def messages(envelope):
++    meta, arrays = envelope['upstream_metadata'], envelope['arrays']
++    return {n: image_message(arrays[n], *(upstream.PLANES[n] if n in upstream.PLANES else
++             ('bgr8' if n == 'rgb' else '16UC1', 'camera_link')), meta['source_stamp_ns']) for n in PLANES}
++
++
++def ros_bytes(message):
++    def string(raw):
++        b = raw.encode(); return struct.pack('<I', len(b)) + b
++    ns = message.header.stamp.to_nsec()
++    return (struct.pack('<III', message.header.seq, ns//10**9, ns % 10**9) + string(message.header.frame_id) +
++        struct.pack('<II', message.height, message.width) + string(message.encoding) +
++        struct.pack('<BI', message.is_bigendian, message.step) + struct.pack('<I', len(message.data)) + bytes(message.data))
++
++
++def save_fixture(folder, envelope):
++    p = Path(folder); p.mkdir()
++    writer = legacy.Writer(p)
++    for n, message in messages(envelope).items():
++        writer.write(n + '.rosmsg', ros_bytes(message))
++        upstream.save_array(writer, n + '.npy', envelope['arrays'][n])
++    writer.write('upstream_metadata.json', legacy.json_bytes(envelope['upstream_metadata']))
++    writer.write('metadata.json', legacy.json_bytes(dict(source_kind='synthetic_fixture',
++        rgb={'frame_id': 'camera_link'}, depth_processed={'frame_id': 'camera_link'})))
++    writer.write('manifest.json', legacy.json_bytes({'files': writer.files.copy()}))
++    return p
+--- /dev/null
++++ frames.py
+@@ -0,0 +1,300 @@
++"""Lossless per-capture field adapter. No ROS, SDK, filtering or inference."""
++import copy
++import hashlib
++import io
++import json
++import math
++from pathlib import Path
++import struct
++from types import SimpleNamespace
++
++import numpy as np
++from frozen_helpers import geometry, legacy, upstream
++
++PLANES = tuple(upstream.PLANES) + ('rgb', 'depth_processed')
++SOURCE_KINDS = ('synthetic_fixture', 'legacy_saved', 'live_observer')
++MAX_PAIR_BYTES = 16 * 1024**2
++
++
++class ContractError(ValueError):
++    pass
++
++
++def digest(data):
++    return hashlib.sha256(data).hexdigest()
++
++
++def clone(value):
++    return json.loads(json.dumps(value, allow_nan=False))
++
++
++def unknown(reason):
++    return dict(status='unknown', value=None, reason=reason)
++
++
++def observed(value, provenance):
++    return dict(status='recorded', value=clone(value), provenance=provenance)
++
++
++def stamp(value):
++    return SimpleNamespace(to_nsec=lambda: value, secs=value // 10**9, nsecs=value % 10**9)
++
++
++def image_message(array, encoding, frame_id, stamp_ns, seq=0):
++    a = np.asarray(array)
++    if a.ndim not in (2, 3):
++        raise ContractError('image dimensions invalid')
++    payload = a.tobytes(order='C')
++    return SimpleNamespace(data=payload, width=a.shape[1], height=a.shape[0],
++        step=len(payload) // a.shape[0], encoding=encoding, is_bigendian=int(a.dtype.byteorder == '>'),
++        header=SimpleNamespace(stamp=stamp(stamp_ns), frame_id=frame_id, seq=seq),
++        _connection_header={'callerid': '/supervisor_camera'})
++
++
++def decode_ros_image(data):
++    """Parse saved sensor_msgs/Image wire bytes without importing ROS packages."""
++    if len(data) > MAX_PAIR_BYTES:
++        raise ContractError('saved ROS image exceeds bound')
++    offset = 0
++
++    def take(fmt):
++        nonlocal offset
++        n = struct.calcsize(fmt)
++        if offset + n > len(data):
++            raise ContractError('truncated ROS Image')
++        value = struct.unpack_from(fmt, data, offset)
++        offset += n
++        return value
++
++    def blob():
++        nonlocal offset
++        n = take('<I')[0]
++        if offset + n > len(data):
++            raise ContractError('truncated ROS Image blob')
++        value = data[offset:offset+n]
++        offset += n
++        return value
++
++    seq, secs, nsecs = take('<III')
++    if nsecs >= 10**9:
++        raise ContractError('ROS nanosecond field invalid')
++    frame_id = blob().decode('utf-8')
++    height, width = take('<II')
++    encoding = blob().decode('utf-8')
++    endian = take('<B')[0]
++    step = take('<I')[0]
++    payload = blob()
++    if offset != len(data):
++        raise ContractError('ROS Image has trailing bytes')
++    msg = SimpleNamespace(data=payload, width=width, height=height, step=step,
++        encoding=encoding, is_bigendian=endian,
++        header=SimpleNamespace(stamp=stamp(secs*10**9+nsecs), frame_id=frame_id, seq=seq))
++    legacy.image_array(msg)  # Existing row-stride/encoding/byte-order checks.
++    return msg
++
++
++def bind_evidence(metadata, evidence, source_kind):
++    if evidence is None:
++        return None
++    if evidence.get('schema') != 'rgbd_owner_evidence_v1' or evidence.get('source_kind') != source_kind:
++        raise ContractError('owner evidence schema or provenance differs')
++    for key in ('capture_id', 'source_stamp_ns', 'geometry_activation_stamp_ns'):
++        if evidence.get(key) != metadata.get(key):
++            raise ContractError('owner evidence is not bound to capture: ' + key)
++    expected_frames = {k: v['frame_number'] for k, v in metadata['device_frames'].items()}
++    if evidence.get('device_frame_numbers') != expected_frames:
++        raise ContractError('owner evidence SDK frame identity differs')
++    owner, epoch = evidence.get('owner_id'), evidence.get('epoch')
++    if owner is not None and (not isinstance(owner, str) or not owner):
++        raise ContractError('owner_id invalid')
++    if epoch is not None and (type(epoch) is not int or epoch < 0):
++        raise ContractError('history epoch invalid')
++    return clone(evidence)
++
++
++def advanced_record(evidence):
++    if not evidence or evidence.get('advanced_json_text') is None:
++        return unknown('complete capture-bound SDK advanced readback absent'), None
++    if not evidence.get('owner_id') or evidence.get('epoch') is None:
++        raise ContractError('advanced readback lacks owner/epoch binding')
++    text = evidence['advanced_json_text']
++    when = evidence.get('advanced_readback_monotonic_sec')
++    if (not isinstance(text, str) or len(text.encode()) > 1024**2 or
++            isinstance(when, bool) or not isinstance(when, (float, int)) or not math.isfinite(when) or when < 0):
++        raise ContractError('advanced readback text or timestamp invalid')
++
++    def pairs(rows):
++        result = {}
++        for k, v in rows:
++            if k in result:
++                raise ContractError('duplicate advanced JSON key')
++            result[k] = v
++        return result
++
++    def reject_constant(value):
++        raise ContractError('non-finite advanced JSON constant: ' + value)
++
++    try:
++        obj = json.loads(text, object_pairs_hook=pairs, parse_constant=reject_constant)
++    except (ValueError, TypeError) as exc:
++        raise ContractError('invalid advanced JSON: ' + str(exc))
++    if not isinstance(obj, dict) or not isinstance(obj.get('parameters'), dict):
++        raise ContractError('advanced readback parameters absent')
++    raw = text.encode('utf-8')
++    semantic = json.dumps(obj, sort_keys=True, separators=(',', ':'), ensure_ascii=True, allow_nan=False).encode()
++    return dict(status='recorded', raw_file='advanced_parameters.original.json', raw_sha256=digest(raw),
++        semantic_sha256=digest(semantic), semantic_hash_convention='sorted compact ASCII JSON object',
++        readback_monotonic_sec=when, owner_id=evidence['owner_id'], epoch=evidence['epoch'],
++        scope='caller-supplied same-capture readback; no SDK request performed by this adapter'), raw
++
++
++def prepare(envelope):
++    """Freeze/validate all six planes, preserving actual condition and unknowns."""
++    kind = envelope.get('source_kind')
++    if kind not in SOURCE_KINDS:
++        raise ContractError('explicit source_kind required')
++    metadata = clone(envelope['upstream_metadata'])
++    if metadata.get('synthetic_fixture') is True and kind != 'synthetic_fixture':
++        raise ContractError('explicit simulated metadata cannot be promoted to saved real or live capture')
++    if kind == 'synthetic_fixture' and metadata.get('synthetic_fixture') is not True:
++        raise ContractError('simulated fixture must carry its explicit metadata marker')
++    if set(envelope['arrays']) != set(PLANES):
++        raise ContractError('six exact plane names required; processed is never a native substitute')
++    arrays = {}
++    byte_count = 0
++    for name in PLANES:
++        a = np.asarray(envelope['arrays'][name])
++        expected = np.dtype('u1') if name in ('color_native', 'rgb') else np.dtype('<u2')
++        dims = 3 if name in ('color_native', 'rgb') else 2
++        if a.dtype != expected or a.ndim != dims or (dims == 3 and a.shape[2] != 3) or not a.size:
++            raise ContractError('plane dtype/shape invalid: ' + name)
++        byte_count += a.nbytes
++        if byte_count > MAX_PAIR_BYTES:
++            raise ContractError('pair memory budget exceeded')
++        # Detached immutable bytes; never retain a mutable SDK/transport array.
++        arrays[name] = np.frombuffer(a.tobytes(order='C'), dtype=a.dtype).reshape(a.shape)
++    profile = metadata['profile']
++    unit = metadata['depth_scale_m_per_unit']
++    source_stamp = metadata['source_stamp_ns']
++    if type(source_stamp) is not int or source_stamp <= 0:
++        raise ContractError('source_stamp_ns invalid')
++    images = {n: image_message(arrays[n], *upstream.PLANES[n], source_stamp) for n in upstream.PLANES}
++    processed = {'rgb': image_message(arrays['rgb'], 'bgr8', 'camera_link', source_stamp),
++                 'depth_processed': image_message(arrays['depth_processed'], '16UC1', 'camera_link', source_stamp)}
++    try:
++        upstream.validate(metadata, images, processed, metadata['geometry_activation_stamp_ns'], legacy.image_array, source_stamp)
++    except (KeyError, TypeError, ValueError, AttributeError) as exc:
++        raise ContractError('existing collector binding check: ' + str(exc))
++    K = profile['geometry_intrinsics']
++    for name in ('rgb', 'depth_processed'):
++        if arrays[name].shape[:2] != (K['height'], K['width']):
++            raise ContractError('processed plane does not match its geometry K: ' + name)
++    evidence = bind_evidence(metadata, envelope.get('owner_evidence'), kind)
++    advanced, raw_advanced = advanced_record(evidence)
++    regional = metadata.get('regional_stationary_evidence_for_processed_comparison_only')
++    owner_id = evidence.get('owner_id') if evidence else None
++    epoch = evidence.get('epoch') if evidence else None
++    reset = evidence.get('reset_reason') if evidence else None
++    model_keys = {'color_native': 'color_intrinsics', 'depth_native': 'native_depth_intrinsics',
++                  'depth_aligned_unfiltered': 'color_intrinsics', 'depth_rectified_unfiltered': 'geometry_intrinsics',
++                  'rgb': 'geometry_intrinsics', 'depth_processed': 'geometry_intrinsics'}
++    planes, masks = {}, {}
++    for name, a in arrays.items():
++        model = clone(profile[model_keys[name]])
++        depth = a.ndim == 2
++        valid = geometry.valid_depth(a) if depth else np.ones(a.shape[:2], bool)
++        masks['valid_' + name] = valid
++        domain = None
++        if name in ('depth_rectified_unfiltered', 'rgb', 'depth_processed'):
++            rect = profile.get('rectification', {})
++            if rect.get('enabled') is False:
++                domain = np.ones(a.shape[:2], bool)
++            elif rect.get('rgb_valid_mask_zlib_base64') is not None:
++                domain = geometry.rgb_observed_mask(rect, a.shape[:2])
++        else:
++            domain = np.ones(a.shape[:2], bool)
++        if domain is not None:
++            masks['domain_' + name] = domain
++        planes[name] = dict(capture_id=metadata['capture_id'], array=name + '.npy', data_sha256=digest(a.tobytes(order='C')),
++            dtype=a.dtype.str, shape=list(a.shape), encoding='16UC1' if depth else 'bgr8',
++            header_frame_id=upstream.PLANES[name][1] if name in upstream.PLANES else 'camera_link',
++            intrinsics_axes_frame='camera_depth_optical_frame' if name == 'depth_native' else 'camera_color_optical_frame',
++            intrinsics=model, K=[[model['fx'], 0, model['cx']], [0, model['fy'], model['cy']], [0, 0, 1]],
++            distortion=dict(model=model['model'], coeffs=model['coeffs']),
++            depth_scale_m_per_unit=unit if depth else None,
++            numerical_valid_mask='valid_' + name + '.npy',
++            domain_mask=('domain_' + name + '.npy') if domain is not None else None,
++            domain_status='recorded_grid' if domain is not None else 'unknown',
++            domain_meaning='image-ray grid; numerical depth validity separate; no semantic or physical-accuracy truth',
++            zero_count=int(np.count_nonzero(a == 0)) if depth else None,
++            processing_stage='actual_processed_output' if name in ('rgb', 'depth_processed') else 'upstream_unfiltered_host_stage')
++    record = dict(schema='rgbd_recording_frame_v1', capture_id=metadata['capture_id'], source_kind=kind,
++        source_stamp_ns=source_stamp, geometry_activation_stamp_ns=metadata['geometry_activation_stamp_ns'],
++        device_frames=metadata['device_frames'], pair_timing=metadata['pair_timing'],
++        timestamp_meaning=metadata.get('timestamp_meaning', 'unknown; not exposure calibrated'),
++        planes=planes, depth_to_color_extrinsics=profile.get('depth_to_color_extrinsics'),
++        actual_profile=observed(profile, 'same-capture upstream metadata; source_kind defines synthetic/saved/live'),
++        configured_values=(observed(envelope['configured_values'], 'configuration only; not effective SDK readback')
++                           if envelope.get('configured_values') is not None else unknown('no configuration snapshot supplied')),
++        owner_configuration=(observed(evidence['configuration'], 'capture-bound owner evidence')
++                             if evidence and evidence.get('configuration') is not None else unknown('capture-bound configuration readback absent')),
++        advanced_parameters=advanced,
++        filter_state=dict(owner_id=observed(owner_id, 'capture-bound private owner token; not hardware accuracy evidence') if owner_id is not None else unknown('same-read owner token absent'),
++            epoch=observed(epoch, 'capture-bound history epoch') if epoch is not None else unknown('same-read epoch absent'),
++            reset_reason=observed(reset, 'capture-bound reset event') if reset is not None else unknown('reset reason not recorded; no cold-start claim'),
++            qualification=observed(regional, 'exact upstream metadata read; legacy active bit not substituted') if regional is not None else unknown('same-read regional qualification absent'),
++            initial_history_state=(observed(evidence['initial_history_state'], 'explicit owner evidence')
++                if evidence and evidence.get('initial_history_state') is not None else unknown('initial SDK filter state absent'))),
++        source_provenance=clone(envelope.get('source_provenance', {})),
++        physical_accuracy_verified=False, exact_filter_replay_claimed=False, budget_assigns_independent_samples=False)
++    documents = dict(envelope.get('source_documents', {}))
++    if raw_advanced is not None:
++        documents['advanced_parameters.original.json'] = raw_advanced
++    for name, value in documents.items():
++        if name in ('.', '..') or Path(name).name != name or not isinstance(value, bytes):
++            raise ContractError('source document must be a flat filename and bytes')
++    return dict(record=record, arrays=arrays, masks=masks, source_documents=documents,
++                upstream_metadata=metadata, pair_bytes=byte_count)
++
++
++def from_saved(folder):
++    """Read one finite legacy frame, verifying all original manifest bytes."""
++    folder = Path(folder)
++    if folder.is_symlink():
++        raise ContractError('saved folder is a symlink')
++    manifest_bytes = (folder / 'manifest.json').read_bytes()
++    manifest = json.loads(manifest_bytes)
++    for name, item in manifest['files'].items():
++        p = folder / name
++        if Path(name).is_absolute() or '..' in Path(name).parts or any(q.is_symlink() for q in [p] + list(p.parents) if q != folder.parent):
++            raise ContractError('unsafe saved manifest path')
++        b = p.read_bytes()
++        if len(b) != item['bytes'] or digest(b) != item['sha256']:
++            raise ContractError('saved source file hash differs: ' + name)
++    if not (folder / 'upstream_metadata.json').is_file():
++        raise ContractError('legacy processed-only record has no upstream; no substitution')
++    mb = (folder / 'upstream_metadata.json').read_bytes()
++    metadata = json.loads(mb)
++    source_record_bytes = (folder / 'metadata.json').read_bytes()
++    source_record = json.loads(source_record_bytes)
++    arrays = {}
++    for name in PLANES:
++        msg = decode_ros_image((folder / (name + '.rosmsg')).read_bytes())
++        if msg.header.stamp.to_nsec() != metadata['source_stamp_ns']:
++            raise ContractError('saved ROS message stamp differs: ' + name)
++        expected_encoding, expected_frame = (upstream.PLANES[name] if name in upstream.PLANES
++            else ('bgr8' if name == 'rgb' else '16UC1', source_record[name]['frame_id']))
++        if msg.encoding != expected_encoding or msg.header.frame_id != expected_frame:
++            raise ContractError('saved ROS message frame or encoding differs: ' + name)
++        a = legacy.image_array(msg)
++        saved = np.load(str(folder / (name + '.npy')), allow_pickle=False, mmap_mode='r')
++        if a.shape != saved.shape or a.dtype != saved.dtype or a.tobytes() != saved.tobytes():
++            raise ContractError('saved NPY and original ROS message differ: ' + name)
++        arrays[name] = a
++    kind = 'synthetic_fixture' if metadata.get('synthetic_fixture') is True else 'legacy_saved'
++    return dict(source_kind=kind, upstream_metadata=metadata, arrays=arrays,
++        source_documents={'upstream_metadata.original.json': mb, 'metadata.original.json': source_record_bytes,
++                          'source_manifest.original.json': manifest_bytes},
++        source_provenance={'original_frame': str(folder), 'original_manifest_sha256': digest(manifest_bytes),
++                           'interpretation': 'explicit simulated saved fixture' if kind == 'synthetic_fixture' else
++                           'finite saved frame; original condition preserved; not live capture or temporal replay'})
+--- /dev/null
++++ frozen_helpers.py
+@@ -0,0 +1,24 @@
++"""Reuse frozen collector utilities; never instantiate their ROS collectors."""
++import hashlib
++import importlib.util
++import json
++from pathlib import Path
++
++HERE = Path(__file__).resolve().parent
++CONTEXT = json.loads((HERE / 'context.json').read_text())
++
++
++def load(name, filename):
++    p = HERE / 'vendor' / filename
++    row = next(r for r in CONTEXT['source_provenance'] if r['copied_path'] == str(p))
++    if hashlib.sha256(p.read_bytes()).hexdigest() != row['sha256']:
++        raise RuntimeError('frozen collector source hash differs: ' + filename)
++    spec = importlib.util.spec_from_file_location(name, str(p))
++    module = importlib.util.module_from_spec(spec)
++    spec.loader.exec_module(module)
++    return module
++
++
++legacy = load('recorder_frozen_legacy_helpers', 'legacy_capture.py')
++upstream = load('recorder_frozen_upstream_helpers', 'upstream_depth.py')
++geometry = load('recorder_frozen_bitmap_helpers', 'geometry_helpers.py')
+--- /dev/null
++++ live_once.py
+@@ -0,0 +1,138 @@
++"""Future single passive capture entry; NOT run in this offline preparation.
++
++The pending budget and absent explicit authorization stop before any ROS import.
++This subscribes to existing data only; never starts a camera/arm or configures it.
++Producer owner/advanced/source-counter integration is still a separate gap.
++"""
++import argparse
++import io
++import json
++import os
++from pathlib import Path
++import sys
++import threading
++import time
++
++
++def confirmed_budget(path):
++    value = json.loads(Path(path).read_text())
++    if value.get('confirmation') != 'confirmed':
++        raise ValueError('budget pending: 30+150 is a proposal, not a selected frame count')
++    for key in ('warmup_pairs', 'analysis_pairs'):
++        if type(value.get(key)) is not int or value[key] < 0:
++            raise ValueError('explicit confirmed integer counts required')
++    if not 1 <= value['warmup_pairs'] + value['analysis_pairs'] <= 2000:
++        raise ValueError('confirmed input budget outside recorder bounds')
++    return value
++
++
++def main(argv=None):
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument('--plan', type=Path, default=Path(__file__).with_name('capture_plan.json'))
++    parser.add_argument('--print-plan', action='store_true')
++    parser.add_argument('--allow-existing-ros-subscription', action='store_true')
++    parser.add_argument('--output', type=Path)
++    parser.add_argument('--log-root', type=Path)
++    parser.add_argument('--timeout-sec', type=float, default=60.)
++    args = parser.parse_args(argv)
++    if args.print_plan:
++        print(args.plan.read_text())
++        return 0
++    try:
++        budget = confirmed_budget(args.plan)
++        if not args.allow_existing_ros_subscription:
++            raise ValueError('future ROS subscription requires explicit authorization; offline task does not grant it')
++        if args.output is None or args.log_root is None or not 0 < args.timeout_sec <= 600:
++            raise ValueError('new output path, mounted SanStand log-root and finite timeout required')
++        mount = Path('/media/zhuyupei/SanStand')
++        if not os.path.ismount(mount):
++            raise ValueError('SanStand logs unavailable; no fallback')
++        args.log_root.absolute().relative_to(mount)
++        if not args.log_root.is_dir():
++            raise ValueError('explicit log-root must already exist')
++    except (OSError, ValueError, TypeError) as exc:
++        print('NOT_STARTED: ' + str(exc), file=sys.stderr)
++        return 78
++
++    # Only the future authorized command reaches this block. It is not executed
++    # by fixture tests, import checks, package verification or --print-plan.
++    os.environ['ROS_LOG_DIR'] = str(args.log_root)
++    sys.path.insert(0, str(Path(__file__).resolve().parent))
++    import rospy
++    from sensor_msgs.msg import Image
++    from std_msgs.msg import String
++    from recorder import RecordingSession
++    from transport import ExactJoiner, RGBBudgetWindow
++    from frozen_helpers import legacy, upstream
++    rospy.init_node('isolated_rgbd_recorder_once', anonymous=True, disable_rosout=True)
++    session = RecordingSession(args.output, 'live_observer', confirmed_budget=budget,
++        expected_condition={'mode': budget.get('target_mode', 'unknown'),
++                            'preset': budget.get('target_preset', 'high_accuracy')})
++    # Existing configuration is recorded separately; it is never written.
++    camera_configuration = rospy.get_param('/camera', {})
++    total = budget['warmup_pairs'] + budget['analysis_pairs']
++    window = RGBBudgetWindow(total)
++    def context(envelope):
++        envelope['source_input_index'] = window.indices[envelope['upstream_metadata']['source_stamp_ns']]
++        envelope['configured_values'] = camera_configuration
++        envelope['source_provenance'].update(
++            note='passive messages; complete owner state/source counters not assumed',
++            contextual_TF_feedback='not synthesized; owner/feedback integration remains an explicit readiness gap')
++    joiner = ExactJoiner(session, on_envelope=context)
++    gate = threading.RLock()
++    subscribers = []
++    def receive(message, name):
++        with gate:
++            if not session.accepting:
++                return
++            if (getattr(message, '_connection_header', None) or {}).get('callerid') != '/supervisor_camera':
++                session.note_transport(name)
++                session.transport_issue('publisher_owner_not_confirmed', stream=name)
++                return
++            try:
++                source_stamp = (json.loads(message.data)['source_stamp_ns'] if name == 'metadata'
++                                else message.header.stamp.to_nsec())
++            except Exception as exc:
++                session.note_transport(name)
++                session.transport_issue('invalid_input_stamp_before_join', stream=name, detail=str(exc))
++                return
++            if name == 'rgb':
++                if not window.receive_rgb(source_stamp):
++                    session.note_transport(name)
++                    session.event('outside_confirmed_input_interval', stream=name, source_stamp_ns=source_stamp)
++                    return
++                if window.duplicate_events:
++                    session.transport_issue('duplicate_RGB_in_confirmed_input_interval', source_stamp_ns=source_stamp)
++            elif window.received == total and source_stamp not in window.indices:
++                session.note_transport(name)
++                session.event('outside_confirmed_input_interval', stream=name, source_stamp_ns=source_stamp)
++                return
++            joiner.push(name, message)
++    for name in upstream.PLANES:
++        subscribers.append(rospy.Subscriber(upstream.BASE + name, Image, receive,
++            callback_args=name, queue_size=32, buff_size=4*1024**2))
++    subscribers.append(rospy.Subscriber(upstream.BASE + 'metadata', String, receive,
++        callback_args='metadata', queue_size=32))
++    for name, topic in [('rgb', camera_configuration.get('color_topic', '/supervisor/camera/color/image_raw')),
++                        ('depth_processed', camera_configuration.get('depth_topic', '/supervisor/camera/depth/image_raw'))]:
++        subscribers.append(rospy.Subscriber(topic, Image, receive, callback_args=name,
++            queue_size=32, buff_size=4*1024**2))
++    start = time.monotonic()
++    try:
++        while not rospy.is_shutdown() and time.monotonic()-start < args.timeout_sec:
++            with gate:
++                if window.finished(joiner.resolved_stamps):
++                    break
++            time.sleep(.01)
++    finally:
++        for subscriber in subscribers:
++            subscriber.unregister()
++        with gate:
++            joiner.close(selected_stamps=window.indices)
++            summary = session.close()  # Missing producer counters remain unknown.
++    print(json.dumps(summary, ensure_ascii=False))
++    return 0 if summary['observer_capture_complete'] else 2
++
++
++if __name__ == '__main__':
++    raise SystemExit(main())
+--- /dev/null
++++ offline_guard.py
+@@ -0,0 +1,51 @@
++"""Process-local offline test guard: forbid hardware imports/network/old writes."""
++from pathlib import Path
++import os
++import stat
++import sys
++
++
++def install(output_root):
++    root = Path(output_root).resolve()
++    blocked = []
++    forbidden = ('rospy', 'roslaunch', 'rosgraph', 'tf2_ros', 'pyrealsense2', 'torch', 'tensorflow', 'onnxruntime')
++    def write_path(path, dir_fd=None):
++        if isinstance(path, int):
++            return  # Already opened stdout/stderr/file descriptors.
++        p = Path(os.fsdecode(path))
++        if not p.is_absolute() and isinstance(dir_fd, int) and dir_fd >= 0:
++            p = Path(os.readlink('/proc/self/fd/' + str(dir_fd))) / p
++        p = p.absolute()
++        if p == Path('/dev/null') and stat.S_ISCHR(p.stat().st_mode):
++            return  # Process-local output sink; never an experiment-data fallback.
++        try:
++            p.resolve().relative_to(root)
++        except ValueError:
++            blocked.append('write_outside_worker_root:' + str(p))
++            raise PermissionError('offline worker may write only under its isolated external root: ' + str(p))
++    def audit(event, args):
++        if event == 'import' and any(args[0] == n or args[0].startswith(n + '.') for n in forbidden):
++            blocked.append('forbidden_import:' + args[0])
++            raise RuntimeError('offline guard refused hardware/model import: ' + args[0])
++        if event in ('socket.__new__', 'socket.connect', 'socket.bind', 'subprocess.Popen', 'os.system', 'os.exec'):
++            detail = (':' + repr(args[1])) if event == 'subprocess.Popen' else ''
++            blocked.append(event + detail)
++            # OS-style denial lets Python 3.8 platform/uuid treat its optional
++            # local `uname -p` probe as unavailable. No process is created.
++            raise PermissionError('offline guard refused external action: ' + event)
++        if event == 'open':
++            path, mode, flags = args
++            if (isinstance(mode, str) and any(c in mode for c in 'wax+')) or flags & (os.O_WRONLY | os.O_RDWR | os.O_CREAT | os.O_TRUNC | os.O_APPEND):
++                write_path(path)
++        elif event == 'os.mkdir':
++            write_path(args[0], args[2] if len(args) > 2 else None)
++        elif event in ('os.remove', 'os.rmdir'):
++            write_path(args[0], args[1] if len(args) > 1 else None)
++        elif event in ('os.chmod', 'os.utime'):
++            write_path(args[0], args[2] if len(args) > 2 else None)
++        elif event in ('os.rename', 'os.link', 'os.symlink'):
++            write_path(args[0], args[2] if len(args) > 2 else None)
++            write_path(args[1], args[3] if len(args) > 3 else None)
++    sys.dont_write_bytecode = True
++    sys.addaudithook(audit)
++    return blocked
+--- /dev/null
++++ producer_events.py
+@@ -0,0 +1,68 @@
++"""Record producer-supplied decisions; never decide validity or run filtering.
++
++This is an offline-testable hook boundary. No production owner hook is installed.
++It accepts rejected/error reads too, avoiding inference of inputs from outputs.
++"""
++import json
++from frames import ContractError, SOURCE_KINDS, clone, digest
++
++
++class ProducerJournal:
++    def __init__(self, source_kind, owner_id, epoch, max_events=10000):
++        if source_kind not in SOURCE_KINDS or not isinstance(owner_id, str) or not owner_id or type(epoch) is not int or epoch < 0:
++            raise ContractError('explicit producer kind/owner/epoch required')
++        if type(max_events) is not int or max_events <= 0:
++            raise ContractError('producer journal bound invalid')
++        self.kind, self.owner, self.epoch, self.maximum = source_kind, owner_id, epoch, max_events
++        self.events, self.ids, self.sequence_gaps, self.capture_ids = [], set(), [], set()
++        self.closed = False
++
++    def observe(self, event):
++        if self.closed:
++            raise ContractError('producer journal closed')
++        if len(self.events) >= self.maximum:
++            raise ContractError('producer journal full; stop explicitly, never silently evict')
++        e = clone(event)
++        if e.get('source_kind') != self.kind or e.get('owner_id') != self.owner or e.get('epoch') != self.epoch:
++            raise ContractError('producer event owner/epoch/provenance mismatch')
++        seq, read_id = e.get('input_seq'), e.get('read_id')
++        if type(seq) is not int or seq < 0 or not isinstance(read_id, str) or not read_id or read_id in self.ids:
++            raise ContractError('producer read ID or sequence invalid/duplicate')
++        if self.events and seq <= self.events[-1]['input_seq']:
++            raise ContractError('producer read sequence not increasing')
++        outcome, publication = e.get('outcome'), e.get('publication_outcome')
++        if outcome not in ('accepted', 'rejected', 'read_error') or type(e.get('filter_processed')) is not bool:
++            raise ContractError('producer decision fields invalid')
++        if outcome == 'accepted':
++            if (not isinstance(e.get('capture_id'), str) or len(e['capture_id']) != 64
++                    or any(c not in '0123456789abcdef' for c in e['capture_id']) or publication not in ('published', 'dropped')):
++                raise ContractError('accepted producer read missing capture/publication identity')
++            if publication == 'published' and not e['filter_processed']:
++                raise ContractError('published read cannot lack a completed processing stage')
++            if e['capture_id'] in self.capture_ids:
++                raise ContractError('accepted capture_id already recorded')
++        elif publication != 'not_applicable' or e['filter_processed']:
++            raise ContractError('rejected/error read cannot claim filtering/publication')
++        if self.events and seq != self.events[-1]['input_seq']+1:
++            self.sequence_gaps.append({'previous': self.events[-1]['input_seq'], 'current': seq})
++        self.ids.add(read_id)
++        if outcome == 'accepted': self.capture_ids.add(e['capture_id'])
++        self.events.append(e)
++
++    def finish(self):
++        self.closed = True
++        counts = dict(source_kind=self.kind, owner_id=self.owner, epoch=self.epoch,
++            inputs=len(self.events), accepted=sum(e['outcome']=='accepted' for e in self.events),
++            rejected=sum(e['outcome']!='accepted' for e in self.events),
++            read_errors=sum(e['outcome']=='read_error' for e in self.events),
++            filter_processed=sum(e['filter_processed'] for e in self.events),
++            published=sum(e['publication_outcome']=='published' for e in self.events),
++            publication_dropped=sum(e['publication_outcome']=='dropped' for e in self.events),
++            sequence_gaps=clone(self.sequence_gaps),
++            event_bytes_sha256=digest(json.dumps(self.events, sort_keys=True, separators=(',', ':')).encode()),
++            first_input_seq=self.events[0]['input_seq'] if self.events else None,
++            last_input_seq=self.events[-1]['input_seq'] if self.events else None,
++            first_sequence_is_not_proof_of_initial_filter_state=True,
++            complete_input_pixels_saved=None, precise_filter_replay_verified=False,
++            physical_accuracy_verified=False, scope='caller-supplied producer decisions; no sensor or algorithm queries')
++        return dict(events=clone(self.events), counts=counts)
+--- /dev/null
++++ recorder.py
+@@ -0,0 +1,317 @@
++"""Bounded recording and exact accounting, independent of production control."""
++from pathlib import Path
++import json
++import os
++import queue
++import threading
++import time
++
++from frames import ContractError, PLANES, SOURCE_KINDS, digest, prepare, unknown
++from frozen_helpers import legacy, upstream
++
++SANSTAND = Path('/media/zhuyupei/SanStand')
++OFFLINE_ROOT = SANSTAND / '实验记录/Robot-Controller/maintenance'
++LIVE_ROOT = Path('/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions')
++
++
++def beneath(path, parent):
++    try:
++        path.relative_to(parent)
++        return True
++    except ValueError:
++        return False
++
++
++class RecordingError(RuntimeError):
++    pass
++
++
++class RecordingSession:
++    def __init__(self, output, source_kind, capacity=4, expected_condition=None,
++                 confirmed_budget=None, start_worker=True, before_frame_write=None):
++        if source_kind not in SOURCE_KINDS or type(capacity) is not int or not 1 <= capacity <= 16:
++            raise ContractError('source kind or bounded queue capacity invalid')
++        self.root = Path(output).absolute()
++        allowed = LIVE_ROOT if source_kind == 'live_observer' else OFFLINE_ROOT
++        if not beneath(self.root, allowed) or any(p.is_symlink() for p in [self.root] + list(self.root.parents)):
++            raise ContractError('output must be a new directory under the explicit storage root, without symlinks')
++        if source_kind != 'live_observer' and not os.path.ismount(SANSTAND):
++            raise RecordingError('SanStand unavailable; no system disk fallback')
++        if not self.root.parent.is_dir():
++            raise ContractError('explicit output parent must already exist')
++        self.root.mkdir()  # Exclusive. Never reuse/overwrite a prior session.
++        (self.root / 'frames').mkdir()
++        self.device = self.root.stat().st_dev
++        self.kind, self.capacity = source_kind, capacity
++        self.condition = expected_condition
++        self.budget = confirmed_budget
++        if confirmed_budget is not None:
++            if confirmed_budget.get('confirmation') != 'confirmed':
++                raise ContractError('30+150 is pending; a confirmed budget is required before selection')
++            for key in ('warmup_pairs', 'analysis_pairs'):
++                if type(confirmed_budget.get(key)) is not int or confirmed_budget[key] < 0:
++                    raise ContractError('confirmed budget invalid')
++            if not 1 <= confirmed_budget['warmup_pairs'] + confirmed_budget['analysis_pairs'] <= 2000:
++                raise ContractError('confirmed total outside recorder bound')
++        self.lock = threading.RLock()
++        self.q = queue.Queue(maxsize=capacity)
++        self.accepting, self.sealed = True, False
++        self.seen, self.last_sources, self.written = set(), {}, []
++        self.issues, self.frame_files = [], {}
++        self.hook = before_frame_write
++        self.counts = dict(observer_input_events=0, validation_rejected=0, duplicate_rejected=0,
++            queue_overflow_dropped=0, enqueued=0, written=0, write_failed=0, condition_mismatches=0,
++            transport_messages=0, transport_evictions=0, incomplete_joins=0, source_gap_events=0)
++        self.transport_by_stream = {}
++        self.started = time.monotonic()
++        self.write_seconds = 0.
++        self.max_queue = 0
++        self.top = legacy.Writer(self.root, self.guard)
++        self.top.write('STARTED.json', legacy.json_bytes(dict(schema='rgbd_session_start_v1', source_kind=self.kind,
++            status='incomplete_until_verified_seal', confirmed_budget=confirmed_budget,
++            default_30_150_proposal_status='pending_in_preparation',
++            session_budget_provenance='explicitly_supplied_confirmation' if confirmed_budget is not None else 'no_sized_selection',
++            exact_replay_claimed=False, physical_accuracy_verified=False)))
++        self.ledger = (self.root / 'events.jsonl').open('x', encoding='utf-8')
++        self.worker = threading.Thread(target=self._writer, name='isolated-rgbd-writer', daemon=True)
++        self.worker_started = False
++        if start_worker:
++            self.worker.start()
++            self.worker_started = True
++
++    def guard(self):
++        if (self.kind != 'live_observer' and not os.path.ismount(SANSTAND)) or self.root.stat().st_dev != self.device:
++            raise RecordingError('output filesystem unavailable or changed; no fallback')
++
++    def event(self, kind, **values):
++        with self.lock:
++            self.ledger.write(json.dumps(dict(event=kind, host_monotonic_sec=time.monotonic(), **values),
++                                         ensure_ascii=False, allow_nan=False) + '\n')
++            self.ledger.flush()
++
++    def attach_document(self, name, data):
++        with self.lock:
++            reserved = {'STARTED.json','summary.json','frames_index.json','manifest.json','SEALED.json','FAILED.json','events.jsonl'}
++            if not self.accepting or name in reserved or name in ('.','..') or Path(name).name != name or not isinstance(data, bytes):
++                raise ContractError('only a new flat supplementary document may be attached before close')
++            self.top.write(name, data)
++            self.event('supplementary_document', filename=name, sha256=self.top.files[name]['sha256'])
++
++    def note_transport(self, stream):
++        with self.lock:
++            if not self.accepting:
++                raise RecordingError('session already closing; no mutation of sealed data')
++            self.counts['transport_messages'] += 1
++            self.transport_by_stream[stream] = self.transport_by_stream.get(stream, 0) + 1
++
++    def transport_issue(self, reason, evicted=False, incomplete=False, **details):
++        with self.lock:
++            if not self.accepting:
++                raise RecordingError('session already closing')
++            self.counts['transport_evictions'] += int(evicted)
++            self.counts['incomplete_joins'] += int(incomplete)
++            self.issues.append(reason)
++            self.event('transport_issue', reason=reason, **details)
++
++    def submit(self, envelope):
++        with self.lock:
++            if not self.accepting:
++                raise RecordingError('session closed; new input refused explicitly')
++            index = self.counts['observer_input_events']
++            self.counts['observer_input_events'] += 1
++            meta = envelope.get('upstream_metadata') if isinstance(envelope, dict) else None
++            capture = meta.get('capture_id') if isinstance(meta, dict) else None
++            try:
++                if envelope.get('source_kind') != self.kind:
++                    raise ContractError('mixed provenance in one session')
++                frame = prepare(envelope)
++            except Exception as exc:
++                self.counts['validation_rejected'] += 1
++                self.issues.append('input_validation_failed')
++                self.event('input_rejected', input_index=index, capture_id=capture,
++                           reason=type(exc).__name__ + ': ' + str(exc))
++                return False
++            capture = frame['record']['capture_id']
++            if capture in self.seen:
++                self.counts['duplicate_rejected'] += 1
++                self.issues.append('duplicate_capture_id')
++                self.event('duplicate_rejected', input_index=index, capture_id=capture)
++                return False
++            self.seen.add(capture)
++            for stream, source in frame['record']['device_frames'].items():
++                identity = (frame['record']['geometry_activation_stamp_ns'], source.get('timestamp_domain'))
++                now = source['frame_number']
++                old = self.last_sources.get(stream)
++                if old and old[0] == identity and now != old[1] + 1:
++                    self.counts['source_gap_events'] += 1
++                    self.event('source_sequence_gap', stream=stream, previous=old[1], current=now,
++                        scope='observed saved/published inputs only; not evidence of SDK drop cause')
++                self.last_sources[stream] = (identity, now)
++            actual = frame['record']['actual_profile']['value'].get('mode_depth_preset', {})
++            if self.condition and any(actual.get(k) != v for k, v in self.condition.items()):
++                self.counts['condition_mismatches'] += 1
++                self.issues.append('actual_condition_differs_from_requested')
++                self.event('condition_mismatch', capture_id=capture, actual=actual, expected=self.condition)
++            frame['record']['observer_input_index'] = index
++            source_index = envelope.get('source_input_index', index)
++            if type(source_index) is not int or source_index < 0:
++                self.counts['validation_rejected'] += 1
++                self.issues.append('invalid_source_input_index')
++                self.event('input_rejected', input_index=index, capture_id=capture, reason='source input index invalid')
++                return False
++            frame['record']['source_input_index'] = source_index
++            if self.budget:
++                frame['record']['budget_phase_label'] = ('warmup' if source_index < self.budget['warmup_pairs'] else 'analysis')
++                frame['record']['phase_label_is_not_quality_selection_or_independence'] = True
++            try:
++                self.q.put_nowait((index, frame))
++            except queue.Full:
++                self.counts['queue_overflow_dropped'] += 1
++                self.issues.append('bounded_writer_queue_overflow')
++                self.event('queue_overflow_dropped', input_index=index, capture_id=capture,
++                           byte_count=frame['pair_bytes'], plane_hashes={n: p['data_sha256'] for n, p in frame['record']['planes'].items()})
++                return False
++            self.counts['enqueued'] += 1
++            self.max_queue = max(self.max_queue, self.q.qsize())
++            self.event('enqueued', input_index=index, capture_id=capture)
++            return True
++
++    def _writer(self):
++        while True:
++            work = self.q.get()
++            try:
++                if work is None:
++                    return
++                index, frame = work
++                started = time.monotonic()
++                if self.hook:
++                    self.hook(index, frame)  # Explicit offline fault/latency fixture seam.
++                relative = 'frames/%06d_%s' % (index, frame['record']['capture_id'][:12])
++                folder = self.root / relative
++                folder.mkdir()
++                writer = legacy.Writer(folder, self.guard)
++                for name in PLANES:
++                    upstream.save_array(writer, name + '.npy', frame['arrays'][name])
++                for name, mask in frame['masks'].items():
++                    upstream.save_array(writer, name + '.npy', mask)
++                for name, data in frame['source_documents'].items():
++                    writer.write(name, data)
++                writer.write('upstream_metadata.json', legacy.json_bytes(frame['upstream_metadata']))
++                writer.write('record.json', legacy.json_bytes(frame['record']))
++                writer.write('frame_manifest.json', legacy.json_bytes(dict(schema='rgbd_frame_file_manifest_v1',
++                    capture_id=frame['record']['capture_id'], source_kind=self.kind, files=writer.files.copy())))
++                elapsed = time.monotonic() - started
++                with self.lock:
++                    self.frame_files.update({relative + '/' + n: r for n, r in writer.files.items()})
++                    missing = [k for k, v in frame['record']['filter_state'].items() if v.get('status') == 'unknown']
++                    if frame['record']['advanced_parameters']['status'] == 'unknown':
++                        missing.append('advanced_parameters')
++                    if any(p['domain_status'] == 'unknown' for p in frame['record']['planes'].values()):
++                        missing.append('plane_geometric_domain')
++                    self.written.append(dict(input_index=index, capture_id=frame['record']['capture_id'], folder=relative,
++                                             manifest_sha256=writer.files['frame_manifest.json']['sha256'], unresolved_fields=missing))
++                    self.counts['written'] += 1
++                    self.write_seconds += elapsed
++                    self.event('written', input_index=index, capture_id=frame['record']['capture_id'], write_wall_sec=elapsed)
++            except Exception as exc:
++                with self.lock:
++                    self.counts['write_failed'] += 1
++                    self.issues.append('writer_failure')
++                    self.event('writer_failure', reason=type(exc).__name__ + ': ' + str(exc))
++            finally:
++                self.q.task_done()
++
++    def close(self, source_counts=None):
++        with self.lock:
++            if self.sealed:
++                return self.summary
++            if not self.accepting:
++                raise RecordingError('a failed close cannot be retried as a successful seal')
++            self.accepting = False
++        if not self.worker_started:
++            self.worker.start()
++            self.worker_started = True
++        self.q.join()
++        self.q.put(None)
++        self.worker.join(timeout=30)
++        if self.worker.is_alive():
++            raise RecordingError('writer did not stop; no verified seal')
++        with self.lock:
++            terminal = sum(self.counts[k] for k in ('validation_rejected', 'duplicate_rejected', 'queue_overflow_dropped', 'enqueued'))
++            accounting = terminal == self.counts['observer_input_events'] and self.counts['enqueued'] == self.counts['written'] + self.counts['write_failed']
++            if not accounting:
++                self.issues.append('observer_counter_conservation_failed')
++            upstream_counts = unknown('SDK acquisition/filter/publication counters not supplied; observer totals are not source totals')
++            if source_counts is not None:
++                valid = isinstance(source_counts, dict) and source_counts.get('source_kind') == self.kind
++                fields = ('inputs', 'accepted', 'rejected', 'filter_processed', 'published', 'publication_dropped')
++                valid = valid and all(type(source_counts.get(k)) is int and source_counts[k] >= 0 for k in fields)
++                if valid:
++                    valid = (source_counts['inputs'] == source_counts['accepted'] + source_counts['rejected']
++                        and source_counts['accepted'] == source_counts['published'] + source_counts['publication_dropped']
++                        and source_counts['published'] <= source_counts['filter_processed'] <= source_counts['accepted'])
++                if not valid:
++                    self.issues.append('source_counter_contract_invalid')
++                    upstream_counts = dict(status='invalid', value=source_counts)
++                else:
++                    upstream_counts = dict(status='supplied_fixture_counts' if self.kind == 'synthetic_fixture' else 'supplied_producer_counts_not_independent_truth',
++                                           value=source_counts, exact_filter_replay_claimed=False)
++            if self.budget and self.counts['observer_input_events'] != self.budget['warmup_pairs'] + self.budget['analysis_pairs']:
++                self.issues.append('confirmed_input_budget_not_met')
++            self.summary = dict(schema='rgbd_recording_summary_v1', source_kind=self.kind,
++                counts=self.counts.copy(), transport_by_stream=self.transport_by_stream.copy(),
++                all_observed_inputs_accounted=accounting, upstream_counts=upstream_counts,
++                issues=sorted(set(self.issues)),
++                observer_capture_complete=accounting and not self.issues,
++                source_sequence_complete=unknown('complete producer inputs and initial SDK state not proven'),
++                file_seal_status='closed_payload_requires_valid_SEALED_json', writer_stopped=True,
++                queue_capacity=self.capacity, maximum_queued_pairs=self.max_queue,
++                actual_wall_sec=time.monotonic() - self.started, write_wall_sec=self.write_seconds,
++                confirmed_budget=self.budget, pending_proposal_30_plus_150_not_applied=True,
++                unresolved_record_fields=sorted({k for f in self.written for k in f['unresolved_fields']}),
++                live_producer_integration_verified=False,
++                physical_accuracy_verified=False, exact_filter_replay_claimed=False,
++                ROI_quality_or_error_based_selection=False)
++            self.event('close', counts=self.counts.copy(), writer_stopped=True)
++            self.ledger.close()
++        self.top.write('summary.json', legacy.json_bytes(self.summary))
++        self.top.write('frames_index.json', legacy.json_bytes(self.written))
++        if self.counts['write_failed']:
++            self.top.write('FAILED.json', legacy.json_bytes(dict(status='writer_failed_no_verified_seal', counts=self.counts)))
++            raise RecordingError('writer failed; retained evidence, no SEALED.json')
++        ledger = (self.root / 'events.jsonl').read_bytes()
++        files = dict(self.frame_files, **self.top.files)
++        files['events.jsonl'] = dict(bytes=len(ledger), sha256=digest(ledger))
++        self.top.write('manifest.json', legacy.json_bytes(dict(schema='rgbd_recording_manifest_v1', files=files)))
++        self.top.write('SEALED.json', legacy.json_bytes(dict(schema='rgbd_recording_seal_v1',
++            manifest_sha256=self.top.files['manifest.json']['sha256'], writer_stopped=True,
++            source_kind=self.kind, physical_accuracy_verified=False, exact_filter_replay_claimed=False)))
++        verify_session(self.root)
++        self.summary = dict(self.summary, file_seal_status='verified_closed')
++        self.sealed = True
++        return self.summary
++
++
++def verify_session(folder):
++    root = Path(folder)
++    seal = json.loads((root / 'SEALED.json').read_text())
++    data = (root / 'manifest.json').read_bytes()
++    if not seal.get('writer_stopped') or digest(data) != seal['manifest_sha256']:
++        raise RecordingError('manifest seal differs or writer not stopped')
++    files = json.loads(data)['files']
++    for name, expected in files.items():
++        p = root / name
++        if (Path(name).is_absolute() or '..' in Path(name).parts or
++                any(q.is_symlink() for q in [p] + list(p.parents))):
++            raise RecordingError('unsafe sealed file path')
++        raw = p.read_bytes()
++        if len(raw) != expected['bytes'] or digest(raw) != expected['sha256']:
++            raise RecordingError('sealed file size/hash differs: ' + name)
++    actual = {str(p.relative_to(root)) for p in root.rglob('*') if p.is_file()}
++    if actual != set(files) | {'manifest.json', 'SEALED.json'}:
++        raise RecordingError('unlisted or missing file in closed recording')
++    summary = json.loads((root / 'summary.json').read_text())
++    if summary['counts']['write_failed'] or not summary['all_observed_inputs_accounted']:
++        raise RecordingError('writer/accounting failure')
++    return dict(passed=True, files_verified=len(files), source_kind=seal['source_kind'],
++                writer_stopped=True, physical_accuracy_verified=False, exact_filter_replay_claimed=False)
+--- /dev/null
++++ run_offline_suite.py
+@@ -0,0 +1,107 @@
++"""Run the complete adapter-only suite with isolated external worker outputs."""
++import argparse
++import ast
++import concurrent.futures
++import datetime
++import hashlib
++import json
++import os
++from pathlib import Path
++import subprocess
++import sys
++import time
++
++HERE = Path(__file__).resolve().parent
++CONTEXT = json.loads((HERE/'context.json').read_text())
++RUN = Path(CONTEXT['run_dir'])
++
++
++def resource_budget():
++    memory = {k: int(v.split()[0]) for k, v in (line.split(':', 1)
++        for line in Path('/proc/meminfo').read_text().splitlines()) if k in ('MemTotal', 'MemAvailable')}
++    cpus = len(os.sched_getaffinity(0))
++    quota, period = -1, 100000
++    q, p = Path('/sys/fs/cgroup/cpu/cpu.cfs_quota_us'), Path('/sys/fs/cgroup/cpu/cpu.cfs_period_us')
++    if q.is_file() and p.is_file(): quota, period = int(q.read_text()), int(p.read_text())
++    if quota > 0: cpus = min(cpus, max(1, int(quota/period)))
++    load = os.getloadavg()
++    pressure = Path('/proc/pressure/io')
++    io_pressure = pressure.read_text() if pressure.is_file() else None
++    relevant = []
++    for d in Path('/proc').iterdir():
++        if not d.name.isdecimal(): continue
++        try:
++            argv = [x.decode('utf-8','replace') for x in (d/'cmdline').read_bytes().split(b'\0') if x]
++            if any(Path(x).name in ('camera_node.py','alicia_d_driver_node','main_gui.py','roslaunch','rosmaster') for x in argv[:4]):
++                relevant.append({'pid': int(d.name), 'argv': argv[:6]})
++        except OSError: pass
++    jobs = min(8, max(1, cpus-4))
++    reason = 'Reserve four available CPUs for existing control/camera/UI; offline processes nice10, BLAS/OMP threads1.'
++    if memory['MemAvailable'] < 3*1024**2 or load[0] > cpus*.85:
++        jobs = min(jobs, 2); reason += ' Reduced due to measured memory/load pressure.'
++    return dict(available_cpus=cpus, affinity_cpus=len(os.sched_getaffinity(0)),
++        quota_us=quota, period_us=period, memory_kib=memory, load_average=load,
++        io_pressure=io_pressure, passive_online_processes=relevant, selected_workers=jobs,
++        reason=reason, sample_kind='preflight baseline, not task utilization or feedback-latency measurement')
++
++
++def main():
++    parser = argparse.ArgumentParser(); parser.add_argument('--name', default='full_r1')
++    args = parser.parse_args()
++    if not os.path.ismount('/media/zhuyupei/SanStand'): raise SystemExit('SanStand absent; no fallback')
++    target = RUN/'workers'/args.name; target.mkdir()
++    logs = target/'launch_logs'; logs.mkdir()
++    budget = resource_budget()
++    tests = sorted((HERE/'tests').glob('test_*.py'))
++    expected = []
++    for p in tests:
++        tree = ast.parse(p.read_text())
++        for cls in tree.body:
++            if isinstance(cls, ast.ClassDef):
++                expected += [p.stem+'.'+cls.name+'.'+n.name for n in cls.body
++                             if isinstance(n, ast.FunctionDef) and n.name.startswith('test_')]
++    before = {str(p.relative_to(HERE)): hashlib.sha256(p.read_bytes()).hexdigest() for p in HERE.rglob('*.py')}
++    (target/'preflight.json').write_text(json.dumps(budget, ensure_ascii=False, indent=2)+'\n')
++    (target/'expected_cases.json').write_text(json.dumps(expected, indent=2)+'\n')
++    jobs = min(budget['selected_workers'], len(tests))
++    start = time.monotonic(); rows = []
++    def one(p):
++        output = target/p.stem
++        argv = ['nice','-n','10',sys.executable,'-I','-B',str(HERE/'worker_runner.py'),
++                '--test',p.name,'--output',str(output)]
++        env = dict(os.environ, OPENBLAS_NUM_THREADS='1', OMP_NUM_THREADS='1', PYTHONDONTWRITEBYTECODE='1')
++        t0 = time.monotonic()
++        with (logs/(p.stem+'.stdout.log')).open('xb') as out, (logs/(p.stem+'.stderr.log')).open('xb') as err:
++            process = subprocess.run(argv, cwd=str(HERE), env=env, stdin=subprocess.DEVNULL, stdout=out, stderr=err)
++        return dict(test_file=p.name, argv=argv, output=str(output), returncode=process.returncode,
++                    wall_elapsed_sec=time.monotonic()-t0)
++    with concurrent.futures.ThreadPoolExecutor(max_workers=jobs) as pool:
++        futures = [pool.submit(one, p) for p in tests]
++        for future in concurrent.futures.as_completed(futures): rows.append(future.result())
++    actual = []; failures = []
++    for r in rows:
++        p = Path(r['output'])/'result.json'
++        if p.is_file():
++            data = json.loads(p.read_text()); actual.extend(data['case_ids'])
++            if not data['passed'] or data['skipped'] or data['prohibited_modules_loaded']: failures.append(r['test_file'])
++        else: failures.append(r['test_file'])
++        if r['returncode'] != 0 and r['test_file'] not in failures: failures.append(r['test_file'])
++    after = {str(p.relative_to(HERE)): hashlib.sha256(p.read_bytes()).hexdigest() for p in HERE.rglob('*.py')}
++    result = dict(status='passed' if not failures and set(actual)==set(expected) and len(actual)==len(expected)==len(set(actual)) and before==after else 'failed',
++        actual_workers=jobs, test_files=len(tests), expected_cases=len(expected), executed_cases=len(actual),
++        missing_cases=sorted(set(expected)-set(actual)), unexpected_cases=sorted(set(actual)-set(expected)),
++        duplicate_case_count=len(actual)-len(set(actual)), failed_test_files=failures,
++        code_sha256=before, source_code_unchanged_during_run=before==after,
++        worker_runs=sorted(rows,key=lambda r:r['test_file']), measured_wall_sec=time.monotonic()-start,
++        complete_adapter_suite=True, complete_repository_suite=False, hardware_validation=False,
++        network_calls=0, Stage2_calls=0, grasp_evaluator_calls=0,
++        finished_utc=datetime.datetime.now(datetime.timezone.utc).isoformat())
++    (target/'result.json').write_text(json.dumps(result, ensure_ascii=False, indent=2)+'\n')
++    with (RUN/'logs/commands.jsonl').open('a',encoding='utf-8') as f:
++        f.write(json.dumps({'argv':[sys.executable,'-I','-B',str(Path(__file__).resolve()),'--name',args.name],
++            'cwd':os.getcwd(),'result':str(target/'result.json'),'worker_commands':rows}, ensure_ascii=False)+'\n')
++    print(json.dumps({k:result[k] for k in ('status','actual_workers','test_files','expected_cases','executed_cases','missing_cases','duplicate_case_count','failed_test_files','measured_wall_sec')},ensure_ascii=False))
++    return 0 if result['status']=='passed' else 1
++
++
++if __name__=='__main__': raise SystemExit(main())
+--- /dev/null
++++ tests/common.py
+@@ -0,0 +1,30 @@
++import json
++import os
++from pathlib import Path
++import tempfile
++import unittest
++
++from fixtures import fixture
++from recorder import RecordingSession
++
++
++class Case(unittest.TestCase):
++    def setUp(self):
++        self.temp = tempfile.TemporaryDirectory(dir=os.environ['RGBD_WORKER_ROOT'])
++        self.root = Path(self.temp.name)
++        self.sessions = []
++
++    def tearDown(self):
++        for session in self.sessions:
++            if session.accepting:
++                session.close()
++        self.temp.cleanup()
++
++    def session(self, name='recording', kind='synthetic_fixture', **kwargs):
++        value = RecordingSession(self.root / name, kind, **kwargs)
++        self.sessions.append(value)
++        return value
++
++    def read_record(self, session):
++        index = json.loads((session.root/'frames_index.json').read_text())
++        return json.loads((session.root/index[0]['folder']/'record.json').read_text())
+--- /dev/null
++++ tests/test_camera_models.py
+@@ -0,0 +1,44 @@
++import numpy as np
++from frames import ContractError, prepare
++from fixtures import fixture
++from common import Case
++
++
++class CameraModels(Case):
++    def test_each_plane_uses_own_model_and_original_unit(self):
++        for shape, unit in [((3, 4), .0001), ((6, 11), .00037), ((9, 7), .001)]:
++            f = prepare(fixture(shape=shape, unit=unit))
++            p = f['record']['planes']
++            self.assertNotEqual(p['depth_native']['K'], p['depth_aligned_unfiltered']['K'])
++            self.assertNotEqual(p['color_native']['shape'][:2], p['rgb']['shape'][:2])
++            self.assertEqual(p['color_native']['distortion']['model'], 'inverse_brown_conrady')
++            self.assertEqual(p['rgb']['distortion']['model'], 'none')
++            for name in ('depth_native', 'depth_aligned_unfiltered', 'depth_rectified_unfiltered', 'depth_processed'):
++                self.assertEqual(p[name]['depth_scale_m_per_unit'], unit)
++            self.assertEqual(p['depth_native']['header_frame_id'], 'camera_depth_optical_frame')
++            self.assertEqual(p['rgb']['header_frame_id'], 'camera_link')
++            self.assertEqual(p['rgb']['intrinsics_axes_frame'], 'camera_color_optical_frame')
++
++    def test_numerical_validity_and_observable_canvas_separate(self):
++        f = prepare(fixture())
++        domain, valid = f['masks']['domain_depth_processed'], f['masks']['valid_depth_processed']
++        self.assertFalse(domain[0].any())
++        self.assertGreater(int((domain & ~valid).sum()), 0)
++
++    def test_missing_domain_stays_unknown(self):
++        e = fixture(); e['upstream_metadata']['profile']['rectification'].pop('rgb_valid_mask_zlib_base64')
++        f = prepare(e)
++        self.assertEqual(f['record']['planes']['rgb']['domain_status'], 'unknown')
++        self.assertNotIn('domain_rgb', f['masks'])
++
++    def test_wrong_K_or_corrupt_domain_bitmap_rejected(self):
++        for field in ('model', 'bitmap'):
++            e = fixture()
++            if field == 'model': e['upstream_metadata']['profile']['geometry_intrinsics']['width'] += 1
++            else: e['upstream_metadata']['profile']['rectification']['rgb_valid_mask_sha256'] = '0'*64
++            with self.assertRaises((ContractError, ValueError)): prepare(e)
++
++    def test_wrong_or_non_finite_depth_units_rejected(self):
++        for unit in (0, -1, True, float('nan'), float('inf')):
++            e = fixture(); e['upstream_metadata']['depth_scale_m_per_unit'] = unit
++            with self.assertRaises((ContractError, ValueError)): prepare(e)
+--- /dev/null
++++ tests/test_capture_binding.py
+@@ -0,0 +1,47 @@
++import copy
++from frames import ContractError, prepare
++from fixtures import fixture
++from common import Case
++
++
++class CaptureBinding(Case):
++    def test_all_six_planes_share_original_identity(self):
++        e = fixture(); r = prepare(e)['record']
++        self.assertEqual(r['capture_id'], e['upstream_metadata']['capture_id'])
++        self.assertEqual(len(r['planes']), 6)
++        self.assertTrue(all(p['capture_id'] == r['capture_id'] for p in r['planes'].values()))
++        self.assertFalse(r['physical_accuracy_verified'])
++
++    def test_mixed_processed_pixels_rejected_even_with_same_stamp(self):
++        e = fixture(); e['arrays']['depth_processed'] = e['arrays']['depth_processed'].copy()
++        e['arrays']['depth_processed'][0, 0] = 99
++        with self.assertRaisesRegex(ContractError, 'same pair'):
++            prepare(e)
++
++    def test_wrong_capture_activation_or_sdk_frame_rejected(self):
++        for field in ('capture_id', 'geometry_activation_stamp_ns', 'frame_number'):
++            with self.subTest(field=field):
++                e = fixture()
++                if field == 'frame_number': e['upstream_metadata']['device_frames']['color'][field] += 1
++                else: e['upstream_metadata'][field] = 'incorrect'
++                with self.assertRaises(ContractError): prepare(e)
++
++    def test_no_processed_native_substitution_or_missing_plane(self):
++        for name in ('depth_native', 'depth_aligned_unfiltered', 'rgb'):
++            e = fixture(); del e['arrays'][name]
++            with self.assertRaises(ContractError): prepare(e)
++
++    def test_preserves_carton_and_saved_baseline_without_relabeling(self):
++        for mode, preset in [('carton', 'saved_baseline'), ('unknown', 'saved_baseline'), ('unknown', 'high_accuracy')]:
++            e = fixture(mode=mode, preset=preset)
++            r = prepare(e)['record']['actual_profile']['value']['mode_depth_preset']
++            self.assertEqual((r['mode'], r['preset']), (mode, preset))
++
++    def test_provenance_not_implicitly_promoted(self):
++        e = fixture(); e.pop('source_kind')
++        with self.assertRaises(ContractError): prepare(e)
++
++    def test_explicit_fixture_cannot_be_relabelled_saved_real_or_live(self):
++        for kind in ('legacy_saved','live_observer'):
++            e = fixture(with_evidence=False); e['source_kind'] = kind
++            with self.assertRaisesRegex(ContractError,'cannot be promoted'): prepare(e)
+--- /dev/null
++++ tests/test_evidence_binding.py
+@@ -0,0 +1,42 @@
++import json
++from frames import ContractError, prepare
++from fixtures import fixture
++from common import Case
++
++
++class EvidenceBinding(Case):
++    def test_raw_advanced_text_kept_with_its_own_hash(self):
++        e = fixture(); f = prepare(e); a = f['record']['advanced_parameters']
++        raw = e['owner_evidence']['advanced_json_text'].encode()
++        self.assertEqual(f['source_documents']['advanced_parameters.original.json'], raw)
++        self.assertEqual(a['status'], 'recorded')
++        self.assertNotEqual(a['raw_sha256'], a['semantic_sha256'])
++        self.assertEqual(f['record']['filter_state']['epoch']['value'], 3)
++
++    def test_absent_fields_are_unknown_not_zero_false_or_cold(self):
++        f = prepare(fixture(with_evidence=False))['record']
++        for key in ('owner_id', 'epoch', 'reset_reason', 'initial_history_state'):
++            self.assertEqual(f['filter_state'][key]['status'], 'unknown')
++            self.assertIsNone(f['filter_state'][key]['value'])
++        self.assertEqual(f['advanced_parameters']['status'], 'unknown')
++
++    def test_cross_capture_owner_or_advanced_evidence_refused(self):
++        for key in ('capture_id', 'source_stamp_ns', 'epoch', 'source_kind'):
++            e = fixture()
++            e['owner_evidence'][key] = -1 if key in ('epoch', 'source_stamp_ns') else 'incorrect'
++            with self.assertRaises(ContractError): prepare(e)
++
++    def test_sdk_frame_numbers_must_bind_evidence(self):
++        e = fixture(); e['owner_evidence']['device_frame_numbers']['depth'] += 1
++        with self.assertRaises(ContractError): prepare(e)
++
++    def test_invalid_advanced_JSON_not_silently_normalized(self):
++        for text in ('{}', '{"parameters":{},"parameters":{}}', '{"parameters":{"x":NaN}}', 'not json'):
++            e = fixture(); e['owner_evidence']['advanced_json_text'] = text
++            with self.assertRaises(ContractError): prepare(e)
++
++    def test_async_configuration_kept_separate_from_same_read(self):
++        e = fixture(with_evidence=False); e['configured_values'] = {'fps': 30}
++        r = prepare(e)['record']
++        self.assertIn('configuration only', r['configured_values']['provenance'])
++        self.assertEqual(r['owner_configuration']['status'], 'unknown')
+--- /dev/null
++++ tests/test_file_sealing.py
+@@ -0,0 +1,48 @@
++import json
++from fixtures import fixture
++from recorder import RecordingError, RecordingSession, verify_session
++from common import Case
++
++
++class FileSealing(Case):
++    def test_hash_manifest_seal_and_writer_shutdown(self):
++        s = self.session(); s.submit(fixture()); summary = s.close()
++        r = verify_session(s.root)
++        self.assertTrue(r['passed']); self.assertTrue(r['writer_stopped'])
++        self.assertEqual(summary['file_seal_status'], 'verified_closed')
++        self.assertFalse(s.worker.is_alive())
++
++    def test_tampered_payload_detected(self):
++        s = self.session(); s.submit(fixture()); s.close()
++        row = json.loads((s.root/'frames_index.json').read_text())[0]
++        p = s.root/row['folder']/'depth_native.npy'
++        b = bytearray(p.read_bytes()); b[-1] ^= 1; p.write_bytes(b)
++        with self.assertRaises(RecordingError): verify_session(s.root)
++
++    def test_unlisted_or_missing_payload_detected(self):
++        s = self.session(); s.submit(fixture()); s.close()
++        (s.root/'unlisted.txt').write_text('extra')
++        with self.assertRaises(RecordingError): verify_session(s.root)
++
++    def test_writer_failure_is_retained_and_no_success_seal(self):
++        def fail(index, frame): raise OSError('SIMULATED disk failure')
++        s = self.session(before_frame_write=fail); s.submit(fixture())
++        with self.assertRaises(RecordingError): s.close()
++        self.assertTrue((s.root/'FAILED.json').is_file())
++        self.assertFalse((s.root/'SEALED.json').exists())
++        self.assertIn('writer_failure', (s.root/'events.jsonl').read_text())
++
++    def test_never_overwrite_existing_or_mutate_seal_on_late_input(self):
++        s = self.session(); s.submit(fixture()); s.close()
++        before = (s.root/'manifest.json').read_bytes()
++        with self.assertRaises(RecordingError): s.submit(fixture(1))
++        with self.assertRaises(FileExistsError): RecordingSession(s.root, 'synthetic_fixture')
++        self.assertEqual((s.root/'manifest.json').read_bytes(), before)
++
++    def test_producer_journal_document_is_in_seal_and_reserved_paths_rejected(self):
++        s = self.session(); s.attach_document('producer_journal.json',b'{"source_kind":"synthetic_fixture"}\n')
++        for name in ('summary.json','..','../escape.json'):
++            with self.assertRaises(ValueError): s.attach_document(name,b'{}')
++        s.submit(fixture()); s.close()
++        manifest = json.loads((s.root/'manifest.json').read_text())
++        self.assertIn('producer_journal.json',manifest['files'])
+--- /dev/null
++++ tests/test_planes_integrity.py
+@@ -0,0 +1,39 @@
++import json
++import numpy as np
++from frames import ContractError, PLANES, prepare
++from fixtures import fixture
++from common import Case
++
++
++class PlaneIntegrity(Case):
++    def test_zero_values_precision_and_all_six_outputs_unchanged(self):
++        e = fixture(shape=(7, 9))
++        s = self.session(); self.assertTrue(s.submit(e)); s.close()
++        r = self.read_record(s)
++        index = json.loads((s.root/'frames_index.json').read_text())[0]
++        folder = s.root/index['folder']
++        for name in PLANES:
++            a = np.load(str(folder/(name+'.npy')), allow_pickle=False)
++            self.assertEqual(a.dtype, e['arrays'][name].dtype)
++            np.testing.assert_array_equal(a, e['arrays'][name])
++            if a.ndim == 2:
++                self.assertEqual(r['planes'][name]['zero_count'], int((a == 0).sum()))
++                np.testing.assert_array_equal(np.load(str(folder/('valid_'+name+'.npy')), allow_pickle=False), a > 0)
++        self.assertIn(65535, e['arrays']['depth_native'])
++
++    def test_snapshot_cannot_change_when_caller_mutates_input(self):
++        e = fixture(); f = prepare(e)
++        original = f['arrays']['depth_native'].copy()
++        e['arrays']['depth_native'][:] = 12
++        np.testing.assert_array_equal(f['arrays']['depth_native'], original)
++        with self.assertRaises(ValueError): f['arrays']['depth_native'].setflags(write=True)
++
++    def test_float_or_signed_depth_not_reinterpreted_as_z16(self):
++        for dtype in (np.float32, np.int16, np.uint8):
++            e = fixture(); e['arrays']['depth_native'] = e['arrays']['depth_native'].astype(dtype)
++            with self.assertRaises(ContractError): prepare(e)
++
++    def test_metadata_does_not_authorize_any_filter_replay(self):
++        e = fixture(); f = prepare(e)
++        self.assertFalse(f['record']['exact_filter_replay_claimed'])
++        self.assertFalse(f['record']['budget_assigns_independent_samples'])
+--- /dev/null
++++ tests/test_saved_compat.py
+@@ -0,0 +1,37 @@
++import json
++import numpy as np
++from fixtures import fixture, messages, ros_bytes, save_fixture
++from frames import ContractError, decode_ros_image, from_saved, prepare
++from frozen_helpers import legacy
++from common import Case
++
++
++class SavedCompatibility(Case):
++    def test_simulated_saved_ROS_NPY_round_trip_remains_simulated(self):
++        e = fixture(); p = save_fixture(self.root/'saved_fixture', e)
++        loaded = from_saved(p)
++        self.assertEqual(loaded['source_kind'], 'synthetic_fixture')
++        for n, a in loaded['arrays'].items(): np.testing.assert_array_equal(a, e['arrays'][n])
++        self.assertEqual(prepare(loaded)['record']['advanced_parameters']['status'], 'unknown')
++
++    def test_corrupt_original_ROS_file_refused_without_replacement(self):
++        p = save_fixture(self.root/'saved_fixture', fixture())
++        f = p/'depth_native.rosmsg'; f.write_bytes(b'broken')
++        with self.assertRaises(ContractError): from_saved(p)
++
++    def test_wire_parser_rejects_truncation_and_trailing_bytes(self):
++        raw = ros_bytes(messages(fixture())['depth_native'])
++        for bad in (raw[:10], raw[:-1], raw+b'x'):
++            with self.assertRaises((ContractError, ValueError)): decode_ros_image(bad)
++
++    def test_wire_parser_retains_padding_and_byte_order(self):
++        m = messages(fixture())['depth_native']
++        a = legacy.image_array(m); m.step += 2
++        m.data = b''.join(a[i].tobytes()+b'xy' for i in range(a.shape[0]))
++        observed = legacy.image_array(decode_ros_image(ros_bytes(m)))
++        np.testing.assert_array_equal(observed, a)
++
++    def test_unsafe_manifest_path_refused(self):
++        p = save_fixture(self.root/'saved_fixture', fixture())
++        (p/'manifest.json').write_text(json.dumps({'files': {'../outside': {'bytes': 0, 'sha256': '0'*64}}}))
++        with self.assertRaises(ContractError): from_saved(p)
+--- /dev/null
++++ tests/test_session_accounting.py
+@@ -0,0 +1,95 @@
++import json
++from fixtures import fixture
++from frames import ContractError
++from producer_events import ProducerJournal
++from common import Case
++
++
++class Accounting(Case):
++    def test_every_input_has_one_terminal_disposition(self):
++        s = self.session(capacity=4)
++        self.assertTrue(s.submit(fixture(0)))
++        self.assertFalse(s.submit(fixture(0)))
++        bad = fixture(1); bad['arrays'].pop('depth_native')
++        self.assertFalse(s.submit(bad))
++        s.q.join()
++        self.assertTrue(s.submit(fixture(2)))
++        r = s.close()
++        self.assertTrue(r['all_observed_inputs_accounted'])
++        self.assertEqual(r['counts']['observer_input_events'], 4)
++        self.assertEqual(r['counts']['written'], 2)
++        self.assertEqual(r['counts']['duplicate_rejected'], 1)
++        self.assertEqual(r['counts']['validation_rejected'], 1)
++        self.assertFalse(r['observer_capture_complete'])
++
++    def test_queue_overflow_explicit_and_cannot_become_complete(self):
++        s = self.session(capacity=1, start_worker=False)
++        self.assertTrue(s.submit(fixture(0)))
++        self.assertFalse(s.submit(fixture(1)))
++        r = s.close()
++        self.assertEqual(r['counts']['queue_overflow_dropped'], 1)
++        self.assertEqual(r['counts']['written'], 1)
++        self.assertFalse(r['observer_capture_complete'])
++        self.assertIn('queue_overflow_dropped', (s.root/'events.jsonl').read_text())
++
++    def test_source_counts_never_inferred_from_writer_counts(self):
++        s = self.session(); s.submit(fixture()); r = s.close()
++        self.assertEqual(r['upstream_counts']['status'], 'unknown')
++        self.assertIsNone(r['upstream_counts']['value'])
++        self.assertEqual(r['source_sequence_complete']['status'], 'unknown')
++
++    def test_source_counter_contract_and_synthetic_label(self):
++        s = self.session(); s.submit(fixture())
++        counts = dict(source_kind='synthetic_fixture', inputs=2, accepted=1, rejected=1,
++                      filter_processed=1, published=1, publication_dropped=0)
++        r = s.close(counts)
++        self.assertEqual(r['upstream_counts']['status'], 'supplied_fixture_counts')
++        self.assertFalse(r['physical_accuracy_verified'])
++
++    def test_bad_source_count_partition_is_reported(self):
++        s = self.session(); s.submit(fixture())
++        r = s.close(dict(source_kind='synthetic_fixture', inputs=3, accepted=2, rejected=2,
++                        filter_processed=2, published=2, publication_dropped=0))
++        self.assertIn('source_counter_contract_invalid', r['issues'])
++
++    def test_target_mismatch_recorded_without_changing_old_condition(self):
++        s = self.session(expected_condition={'mode': 'unknown', 'preset': 'high_accuracy'})
++        s.submit(fixture(mode='carton', preset='saved_baseline'))
++        r = s.close(); self.assertEqual(r['counts']['condition_mismatches'], 1)
++        self.assertEqual(self.read_record(s)['actual_profile']['value']['mode_depth_preset']['mode'], 'carton')
++
++    def test_malformed_envelope_counted_as_rejection(self):
++        s = self.session(); self.assertFalse(s.submit({'upstream_metadata': 'bad'}))
++        r = s.close(); self.assertEqual(r['counts']['validation_rejected'], 1)
++        self.assertTrue(r['all_observed_inputs_accounted'])
++
++    def test_producer_journal_includes_rejected_error_and_publication_drop(self):
++        j = ProducerJournal('synthetic_fixture', 'SIMULATED_owner', 3)
++        for seq, outcome, publication in [(0,'accepted','published'),(1,'rejected','not_applicable'),
++                                          (2,'read_error','not_applicable'),(3,'accepted','dropped')]:
++            j.observe(dict(source_kind='synthetic_fixture', owner_id='SIMULATED_owner', epoch=3,
++                input_seq=seq, read_id='SIMULATED_%s'%seq, outcome=outcome,
++                publication_outcome=publication, filter_processed=outcome=='accepted',
++                capture_id=fixture(seq)['upstream_metadata']['capture_id'] if outcome=='accepted' else None))
++        r = j.finish(); c = r['counts']
++        self.assertEqual((c['inputs'],c['accepted'],c['rejected'],c['read_errors'],c['publication_dropped']), (4,2,2,1,1))
++        self.assertIsNone(c['complete_input_pixels_saved'])
++        self.assertFalse(c['precise_filter_replay_verified'])
++
++    def test_producer_gap_unknown_and_capacity_never_silent(self):
++        j = ProducerJournal('synthetic_fixture', 'SIMULATED_owner', 3, max_events=2)
++        for seq in (3,5):
++            j.observe(dict(source_kind='synthetic_fixture', owner_id='SIMULATED_owner', epoch=3,
++                input_seq=seq, read_id='SIMULATED_%s'%seq, outcome='rejected',
++                publication_outcome='not_applicable', filter_processed=False))
++        with self.assertRaisesRegex(ContractError,'full'):
++            j.observe({})
++        r = j.finish(); self.assertEqual(r['counts']['sequence_gaps'], [{'previous':3,'current':5}])
++
++    def test_producer_owner_or_impossible_stage_mismatch_refused(self):
++        j = ProducerJournal('synthetic_fixture', 'SIMULATED_owner', 3)
++        e = dict(source_kind='synthetic_fixture', owner_id='wrong', epoch=3, input_seq=0,
++                 read_id='SIMULATED_0', outcome='rejected', publication_outcome='not_applicable', filter_processed=False)
++        with self.assertRaises(ContractError): j.observe(e)
++        e.update(owner_id='SIMULATED_owner', publication_outcome='published')
++        with self.assertRaises(ContractError): j.observe(e)
+--- /dev/null
++++ tests/test_transport_and_cli.py
+@@ -0,0 +1,84 @@
++import contextlib
++import copy
++import io
++import json
++from fixtures import fixture, messages
++from frames import ContractError, PLANES
++from live_once import confirmed_budget, main
++from transport import ExactJoiner, RGBBudgetWindow
++from common import Case
++
++
++class TransportAndCLI(Case):
++    def test_all_seven_streams_bind_and_count_without_silent_loss(self):
++        s = self.session(); e = fixture(); j = ExactJoiner(s, source_kind='synthetic_fixture')
++        meta = copy.deepcopy(e['upstream_metadata']); meta['recording_owner_evidence'] = e['owner_evidence']
++        j.push('metadata', json.dumps(meta))
++        for n, msg in messages(e).items(): j.push(n, msg)
++        j.close(); r = s.close()
++        self.assertEqual(r['counts']['transport_messages'], 7)
++        self.assertEqual(r['counts']['written'], 1)
++        self.assertTrue(r['observer_capture_complete'])
++
++    def test_incomplete_join_eviction_and_duplicate_stream_reported(self):
++        s = self.session(); j = ExactJoiner(s, capacity=1, source_kind='synthetic_fixture')
++        m0, m1 = messages(fixture()), messages(fixture(1))
++        j.push('rgb', m0['rgb']); self.assertFalse(j.push('rgb', m0['rgb']))
++        j.push('rgb', m1['rgb']); j.close(); r = s.close()
++        self.assertEqual(r['counts']['transport_evictions'], 1)
++        self.assertEqual(r['counts']['incomplete_joins'], 2)
++        self.assertFalse(r['observer_capture_complete'])
++
++    def test_same_stamp_wrong_optical_frame_refused(self):
++        s = self.session(); j = ExactJoiner(s, source_kind='synthetic_fixture'); e = fixture()
++        j.push('metadata', json.dumps(e['upstream_metadata'])); ms = messages(e)
++        ms['depth_native'].header.frame_id = 'camera_link'
++        for n in PLANES: j.push(n, ms[n])
++        j.close(); r = s.close(); self.assertEqual(r['counts']['written'], 0)
++        self.assertIn('same_pair_transport_validation_failed', r['issues'])
++
++    def test_30_150_budget_is_pending_and_stops_before_ROS_import(self):
++        with self.assertRaisesRegex(ValueError, 'pending'):
++            confirmed_budget(__import__('pathlib').Path(__file__).resolve().parents[1]/'capture_plan.json')
++        with contextlib.redirect_stderr(io.StringIO()) as err:
++            self.assertEqual(main([]), 78)
++        self.assertIn('budget pending', err.getvalue())
++
++    def test_even_confirmed_fixture_budget_requires_authorization(self):
++        p = self.root/'confirmed_fixture_budget.json'
++        p.write_text(json.dumps({'confirmation': 'confirmed', 'warmup_pairs': 1, 'analysis_pairs': 2}))
++        with contextlib.redirect_stderr(io.StringIO()) as err:
++            self.assertEqual(main(['--plan', str(p)]), 78)
++        self.assertIn('explicit authorization', err.getvalue())
++
++    def test_pending_plan_prints_without_ROS_or_any_recording(self):
++        with contextlib.redirect_stdout(io.StringIO()) as out:
++            self.assertEqual(main(['--print-plan']), 0)
++        self.assertEqual(json.loads(out.getvalue())['confirmation'], 'pending')
++
++    def test_budget_is_first_RGB_events_not_later_complete_or_good_frames(self):
++        w = RGBBudgetWindow(2)
++        self.assertTrue(w.receive_rgb(101)); self.assertTrue(w.receive_rgb(102))
++        self.assertFalse(w.receive_rgb(103))
++        self.assertFalse(w.finished({102,103}))
++        self.assertTrue(w.finished({101,102}))
++        self.assertEqual(w.indices, {101:0,102:1})
++
++    def test_out_of_order_join_does_not_change_warmup_labels(self):
++        s = self.session(confirmed_budget={'confirmation':'confirmed','warmup_pairs':1,'analysis_pairs':1})
++        e1, e0 = fixture(1), fixture(0)
++        e1['source_input_index'] = 1; e0['source_input_index'] = 0
++        self.assertTrue(s.submit(e1)); s.q.join(); self.assertTrue(s.submit(e0)); s.close()
++        index = json.loads((s.root/'frames_index.json').read_text())
++        phases = [json.loads((s.root/r['folder']/'record.json').read_text())['budget_phase_label'] for r in index]
++        self.assertEqual(phases, ['analysis','warmup'])
++
++    def test_duplicate_RGB_not_replaced_by_an_easier_later_frame(self):
++        w = RGBBudgetWindow(2); w.receive_rgb(101); w.receive_rgb(101)
++        self.assertEqual(w.duplicate_events,1); self.assertFalse(w.receive_rgb(102))
++
++    def test_offline_guard_refuses_writes_outside_worker_root(self):
++        from pathlib import Path
++        p = Path(__file__).resolve().parents[1]/'FORBIDDEN_WORKER_WRITE_PROBE.txt'
++        with self.assertRaises(PermissionError): p.write_text('guard must refuse before creating this new probe')
++        self.assertFalse(p.exists())
+--- /dev/null
++++ transport.py
+@@ -0,0 +1,129 @@
++"""Bounded exact-stamp ingress. All evictions, duplicates and joins counted."""
++from collections import OrderedDict
++import json
++import threading
++from types import SimpleNamespace
++
++from frames import ContractError, PLANES, legacy, upstream, stamp as frozen_stamp
++
++
++class RGBBudgetWindow:
++    """Only a confirmed budget may bound the first received RGB events.
++
++    Completeness/quality never chooses replacements. Duplicate RGB events are
++    retained as faults, and source indices survive out-of-order assembly.
++    """
++    def __init__(self, confirmed_total):
++        if type(confirmed_total) is not int or not 1 <= confirmed_total <= 2000:
++            raise ContractError('confirmed total required')
++        self.total = confirmed_total
++        self.received = 0
++        self.indices = {}
++        self.duplicate_events = 0
++
++    def receive_rgb(self, stamp):
++        if self.received >= self.total:
++            return False
++        if stamp in self.indices:
++            self.duplicate_events += 1
++        else:
++            self.indices[stamp] = self.received
++        self.received += 1
++        return True
++
++    def finished(self, resolved):
++        return self.received == self.total and set(self.indices) <= set(resolved)
++
++
++class ExactJoiner:
++    def __init__(self, session, capacity=4, source_kind='live_observer', on_envelope=None):
++        if type(capacity) is not int or not 1 <= capacity <= 16:
++            raise ContractError('join capacity invalid')
++        self.session, self.capacity, self.kind = session, capacity, source_kind
++        self.pending = OrderedDict()
++        self.lock = threading.RLock()
++        self.active = True
++        self.on_envelope = on_envelope
++        self.resolved_stamps = set()
++
++    def push(self, name, message):
++        with self.lock:
++            if not self.active:
++                raise ContractError('joiner closed')
++            self.session.note_transport(name)
++            try:
++                if name == 'metadata':
++                    raw = message.data if hasattr(message, 'data') else message
++                    if not isinstance(raw, str) or len(raw.encode()) > 1024**2:
++                        raise ContractError('metadata size/type invalid')
++                    value = json.loads(raw)
++                    stamp = value['source_stamp_ns']
++                elif name in PLANES:
++                    stamp = message.header.stamp.to_nsec()
++                    if len(message.data) > 16 * 1024**2:
++                        raise ContractError('transport image exceeds bound')
++                    value = SimpleNamespace(data=bytes(message.data), width=message.width, height=message.height,
++                        step=message.step, encoding=message.encoding, is_bigendian=message.is_bigendian,
++                        header=SimpleNamespace(stamp=frozen_stamp(stamp), seq=getattr(message.header, 'seq', 0),
++                                               frame_id=message.header.frame_id))
++                else:
++                    raise ContractError('unknown plane stream')
++                if type(stamp) is not int or stamp <= 0:
++                    raise ContractError('transport stamp invalid')
++            except Exception as exc:
++                self.session.transport_issue('invalid_transport_message', stream=name, detail=str(exc))
++                return False
++            if stamp not in self.pending and len(self.pending) == self.capacity:
++                old_stamp, old = self.pending.popitem(last=False)
++                self.session.transport_issue('bounded_joiner_eviction', evicted=True, incomplete=True,
++                    source_stamp_ns=old_stamp, present_streams=sorted(old))
++            row = self.pending.setdefault(stamp, {})
++            if name in row:
++                self.session.transport_issue('duplicate_exact_stamp_stream', stream=name, source_stamp_ns=stamp)
++                return False
++            row[name] = value
++            pair_bytes = sum(len(v.data) for k, v in row.items() if k != 'metadata')
++            if pair_bytes > 16 * 1024**2:
++                self.pending.pop(stamp)
++                self.session.transport_issue('join_pair_byte_budget_exceeded', evicted=True, incomplete=True,
++                    source_stamp_ns=stamp, pair_bytes=pair_bytes)
++                return False
++            if set(row) != set(PLANES) | {'metadata'}:
++                return None
++            self.pending.pop(stamp)
++            self.resolved_stamps.add(stamp)
++            metadata = row['metadata']
++            try:
++                images = {n: row[n] for n in upstream.PLANES}
++                processed = {n: row[n] for n in ('rgb', 'depth_processed')}
++                upstream.validate(metadata, images, processed, metadata['geometry_activation_stamp_ns'], legacy.image_array, stamp)
++                for n, encoding in (('rgb', 'bgr8'), ('depth_processed', '16UC1')):
++                    if row[n].encoding != encoding or row[n].header.frame_id != 'camera_link':
++                        raise ContractError('processed message encoding/frame differs')
++                envelope = dict(source_kind=self.kind, upstream_metadata=metadata,
++                    arrays={n: legacy.image_array(row[n]) for n in PLANES},
++                    owner_evidence=metadata.get('recording_owner_evidence'),
++                    source_provenance={'transport': 'seven exact-stamp streams; no nearest-frame substitution'})
++                if self.on_envelope:
++                    self.on_envelope(envelope)
++            except Exception as exc:
++                self.session.transport_issue('same_pair_transport_validation_failed', incomplete=True,
++                                             source_stamp_ns=stamp, detail=str(exc))
++                return False
++            return self.session.submit(envelope)
++
++    def close(self, selected_stamps=None):
++        with self.lock:
++            if not self.active:
++                return
++            for stamp, row in self.pending.items():
++                if selected_stamps is not None and stamp not in selected_stamps:
++                    with self.session.lock:
++                        self.session.event('outside_confirmed_input_interval', source_stamp_ns=stamp,
++                                           present_streams=sorted(row))
++                    continue
++                self.session.transport_issue('incomplete_join_at_stop', incomplete=True,
++                    source_stamp_ns=stamp, present_streams=sorted(row),
++                    missing_streams=sorted((set(PLANES) | {'metadata'}) - set(row)))
++            self.pending.clear()
++            self.active = False
+--- /dev/null
++++ worker_runner.py
+@@ -0,0 +1,56 @@
++"""One isolated test file per worker, with a persisted exact unittest case list."""
++import argparse
++import datetime
++import json
++import os
++from pathlib import Path
++import resource
++import sys
++import time
++import unittest
++
++HERE = Path(__file__).resolve().parent
++sys.path[:0] = [str(HERE), str(HERE/'tests')]
++sys.dont_write_bytecode = True
++
++
++def main():
++    parser = argparse.ArgumentParser()
++    parser.add_argument('--test', required=True)
++    parser.add_argument('--output', type=Path, required=True)
++    args = parser.parse_args()
++    root = args.output.resolve()
++    if not os.path.ismount('/media/zhuyupei/SanStand'):
++        raise SystemExit('SanStand unavailable, no fallback')
++    root.mkdir(exist_ok=False)
++    os.environ.update(RGBD_WORKER_ROOT=str(root), TMPDIR=str(root), OPENBLAS_NUM_THREADS='1', OMP_NUM_THREADS='1')
++    from offline_guard import install
++    blocked = install(root)
++    before = time.monotonic(); cpu = time.process_time()
++    loader = unittest.TestLoader()
++    suite = loader.discover(str(HERE/'tests'), pattern=args.test, top_level_dir=str(HERE/'tests'))
++    ids = []
++    def collect(item):
++        if isinstance(item, unittest.TestSuite):
++            for sub in item: collect(sub)
++        else: ids.append(item.id())
++    collect(suite)
++    with (root/'unittest.log').open('x', encoding='utf-8') as log:
++        result = unittest.TextTestRunner(stream=log, verbosity=2).run(suite)
++    status = dict(test_file=args.test, case_ids=ids, tests_run=result.testsRun,
++        failures=[(t.id(), s) for t, s in result.failures], errors=[(t.id(), s) for t, s in result.errors],
++        skipped=[(t.id(), s) for t, s in result.skipped], passed=result.wasSuccessful(),
++        process_cpu_sec=time.process_time()-cpu, wall_elapsed_sec=time.monotonic()-before,
++        maximum_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
++        process_status_memory={k: v.strip() for k, v in (line.split(':', 1) for line in Path('/proc/self/status').read_text().splitlines() if ':' in line)
++                               if k in ('VmHWM', 'VmRSS')},
++        guard_blocked_actions=blocked, prohibited_modules_loaded=[n for n in sys.modules if n.split('.')[0] in ('rospy','roslaunch','pyrealsense2','torch','tensorflow')],
++        physical_accuracy_verified=False, actual_capture_performed=False, complete_repo_regression=False,
++        finished_utc=datetime.datetime.now(datetime.timezone.utc).isoformat())
++    (root/'result.json').write_text(json.dumps(status, ensure_ascii=False, indent=2)+'\n')
++    print(json.dumps({k: status[k] for k in ('test_file','tests_run','passed','wall_elapsed_sec','process_cpu_sec')},ensure_ascii=False))
++    return 0 if result.wasSuccessful() and result.testsRun > 0 and not status['prohibited_modules_loaded'] else 1
++
++
++if __name__ == '__main__':
++    raise SystemExit(main())

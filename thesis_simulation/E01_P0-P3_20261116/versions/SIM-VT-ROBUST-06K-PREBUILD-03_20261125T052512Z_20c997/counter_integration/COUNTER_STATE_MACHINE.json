@@ -1,0 +1,70 @@
+{
+  "schema": "PREBUILD03/TryCompileCounter/1",
+  "states": [
+    "PREPARED",
+    "ARMED",
+    "COMPILER",
+    "TEMP_LIVE",
+    "ENTRY_STOPPED",
+    "STEP_RESERVED",
+    "STEP_RETURNED",
+    "RELEASED",
+    "FINISHED",
+    "FAULT",
+    "OUTCOME_UNKNOWN"
+  ],
+  "transitions": [
+    [
+      "PREPARED",
+      "ARMED",
+      "READY and separate FINAL_CHECK, verified child ACK/GRANT, live registered stops"
+    ],
+    [
+      "ARMED",
+      "COMPILER",
+      "observed begin marker"
+    ],
+    [
+      "COMPILER",
+      "TEMP_LIVE",
+      "pinned alloc call/return, SysV result read, no main or previous live object"
+    ],
+    [
+      "TEMP_LIVE",
+      "ENTRY_STOPPED",
+      "matching caller, body PC+stack and matching model/data/epoch"
+    ],
+    [
+      "ENTRY_STOPPED",
+      "STEP_RESERVED",
+      "unique signed receipt persisted by parent/observer before inferior resumes"
+    ],
+    [
+      "STEP_RESERVED",
+      "STEP_RETURNED",
+      "correct return PC, same model/data, normal simulated time and parent reservation ID"
+    ],
+    [
+      "STEP_RETURNED",
+      "RELEASED",
+      "registered free and return"
+    ],
+    [
+      "RELEASED",
+      "FINISHED",
+      "compile end, observed process exit, no unmatched reservation"
+    ],
+    [
+      "*",
+      "FAULT",
+      "unregistered stop, unknown or primary, multiple allocation, second admission, invalid identity or deadline"
+    ],
+    [
+      "STEP_RESERVED",
+      "OUTCOME_UNKNOWN",
+      "observer/process exit or missing normal return; consumption retained"
+    ]
+  ],
+  "real_policy": "pinned dlopen-only probe. All 23 model, integrator and TryCompile stops are forbidden to execute. No positive SDK binary or approval.",
+  "representation": "states TEMP_LIVE and STEP_RESERVED are derived from machine.live and machine.pending; these names do not claim a new physics state."
+}

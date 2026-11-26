@@ -1,0 +1,18 @@
+{
+  "status": "SUPERVISION_GENERATED",
+  "scenario": "N1",
+  "exposures": 55,
+  "new_integrations": 0,
+  "prediction_seal": {
+    "path": "replays/N1/prediction_seal.json",
+    "sha256": "7089762ac7c06ecf60510e529d7cae28d6327c54a065cebe82435943cfaef86c"
+  },
+  "index": {
+    "path": "supervision/N1/supervision/frames.jsonl",
+    "sha256": "96225ebb1575eb04937c0d77d5336e1bf4de060245a3cf4251f93d103bf40624"
+  },
+  "matched_online_rgb_frames": 55,
+  "matched_online_depth_frames": 55,
+  "predictor_or_quality_truth_reads": 0,
+  "mask_input_used_for_truth": false
+}

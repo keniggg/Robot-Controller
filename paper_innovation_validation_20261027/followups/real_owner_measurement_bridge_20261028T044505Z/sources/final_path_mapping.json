@@ -1,0 +1,316 @@
+{
+  "previous_followup": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z",
+  "new_followup": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z",
+  "files": [
+    {
+      "new_absolute_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/config/live.defaults.json",
+      "new_sha256": "cb5ffbedac1b2f545820f4faaf046638136125a5e95e78273724fb8dfa889918",
+      "old_absolute_path": null,
+      "old_sha256": null,
+      "classification": "new"
+    },
+    {
+      "new_absolute_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/host.py",
+      "new_sha256": "09eb47a9a3e1ed85bf3b932582bd04515417805f5b941480bf0e6fff19c85457",
+      "old_absolute_path": null,
+      "old_sha256": null,
+      "classification": "new"
+    },
+    {
+      "new_absolute_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/src/async_writer.py",
+      "new_sha256": "8248af915b28792183c398af38d34519602370450e7e14150cdfeb8fd4c46c84",
+      "old_absolute_path": null,
+      "old_sha256": null,
+      "classification": "new"
+    },
+    {
+      "new_absolute_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/src/bridge_contract.py",
+      "new_sha256": "fa5120dc0c3f22f7db60d4cd5a963f7d1750074b1e18d8587586f839807d3a15",
+      "old_absolute_path": null,
+      "old_sha256": null,
+      "classification": "new"
+    },
+    {
+      "new_absolute_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/src/context_adapter.py",
+      "new_sha256": "d2c3cb98272340072a8b7da824c1a091a26c0ab4de0e5a6aa912ba868e51cec3",
+      "old_absolute_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/src/context_adapter.py",
+      "old_sha256": "d2c3cb98272340072a8b7da824c1a091a26c0ab4de0e5a6aa912ba868e51cec3",
+      "classification": "unchanged_reuse"
+    },
+    {
+      "new_absolute_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/src/context_checks.py",
+      "new_sha256": "5fe6668dcaa29e6064370aa8d23e0ddef9b3245c9fc421a341d7c1a68e36e996",
+      "old_absolute_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/src/context_checks.py",
+      "old_sha256": "5fe6668dcaa29e6064370aa8d23e0ddef9b3245c9fc421a341d7c1a68e36e996",
+      "classification": "unchanged_reuse"
+    },
+    {
+      "new_absolute_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/src/context_from_tape.py",
+      "new_sha256": "667ada506986afac902d52641edd61829c464f501ff6b49cb6d7f2d26a263b0c",
+      "old_absolute_path": null,
+      "old_sha256": null,
+      "classification": "new"
+    },
+    {
+      "new_absolute_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/src/evidence.py",
+      "new_sha256": "c97353178cf924263c9830d4facc07c831378830dd94c2e8362785bd06ecb9fa",
+      "old_absolute_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/src/evidence.py",
+      "old_sha256": "c97353178cf924263c9830d4facc07c831378830dd94c2e8362785bd06ecb9fa",
+      "classification": "unchanged_reuse"
+    },
+    {
+      "new_absolute_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/src/fixtures.py",
+      "new_sha256": "ecb59a8c789a1330f2cca0a1c2115ee47b57e8473f26769554bdb719148b1b86",
+      "old_absolute_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/src/fixtures.py",
+      "old_sha256": "ecb59a8c789a1330f2cca0a1c2115ee47b57e8473f26769554bdb719148b1b86",
+      "classification": "unchanged_reuse"
+    },
+    {
+      "new_absolute_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/src/frames.py",
+      "new_sha256": "b197d97dff5995bd4d9f90579309c431369cc2b8941d10049e52902197a931dc",
+      "old_absolute_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/src/frames.py",
+      "old_sha256": "b197d97dff5995bd4d9f90579309c431369cc2b8941d10049e52902197a931dc",
+      "classification": "unchanged_reuse"
+    },
+    {
+      "new_absolute_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/src/frozen_helpers.py",
+      "new_sha256": "33dcbdc7bd11eb30b277f4ff18b43c23a8997156a785b6769702bb195dcef107",
+      "old_absolute_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/src/frozen_helpers.py",
+      "old_sha256": "33dcbdc7bd11eb30b277f4ff18b43c23a8997156a785b6769702bb195dcef107",
+      "classification": "unchanged_reuse"
+    },
+    {
+      "new_absolute_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/src/measurement_bridge.py",
+      "new_sha256": "8e564bd5c13ce1f19568dbb1941fd40d71dd24d28e88e010ddb514a413902464",
+      "old_absolute_path": null,
+      "old_sha256": null,
+      "classification": "new"
+    },
+    {
+      "new_absolute_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/src/measurements.py",
+      "new_sha256": "f282be1b10cf5cb51355752f529b24e0401313f37c6f5bff05ee46625cd16a16",
+      "old_absolute_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/src/measurements.py",
+      "old_sha256": "f282be1b10cf5cb51355752f529b24e0401313f37c6f5bff05ee46625cd16a16",
+      "classification": "unchanged_reuse"
+    },
+    {
+      "new_absolute_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/src/owner_binding.py",
+      "new_sha256": "4803de6349b0429b1696cdfeca7fee3b3cb51b7877fe8dd9375cca0776a36458",
+      "old_absolute_path": null,
+      "old_sha256": null,
+      "classification": "new"
+    },
+    {
+      "new_absolute_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/src/owner_descriptor.py",
+      "new_sha256": "201e94fdf218d969bc1c93fe81382892440c1b17ce7d70ee368138ad0351d1c4",
+      "old_absolute_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/sources/callpoints/upstream_capture.py",
+      "old_sha256": "201e94fdf218d969bc1c93fe81382892440c1b17ce7d70ee368138ad0351d1c4",
+      "classification": "unchanged_reuse"
+    },
+    {
+      "new_absolute_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/src/passive_phases.py",
+      "new_sha256": "2ab1daeec3a7d1700c879db206a5f34a88f3543dbda40c46decb1ef58a4f86a1",
+      "old_absolute_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/src/passive_phases.py",
+      "old_sha256": "2ab1daeec3a7d1700c879db206a5f34a88f3543dbda40c46decb1ef58a4f86a1",
+      "classification": "unchanged_reuse"
+    },
+    {
+      "new_absolute_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/src/postflight.py",
+      "new_sha256": "650730c45d3d839f490542e439ab199d98657187dbaf06f9bfdea09388187445",
+      "old_absolute_path": null,
+      "old_sha256": null,
+      "classification": "new"
+    },
+    {
+      "new_absolute_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/src/recorded_window.py",
+      "new_sha256": "11e9b3838b06ad7a865f53a61f2fbb5b91783e0c2f2b2164ae2993c1c8da37be",
+      "old_absolute_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/src/recorded_window.py",
+      "old_sha256": "11e9b3838b06ad7a865f53a61f2fbb5b91783e0c2f2b2164ae2993c1c8da37be",
+      "classification": "unchanged_reuse"
+    },
+    {
+      "new_absolute_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/src/research_host.py",
+      "new_sha256": "49ee7d1bf76181edd45f912891d35d639b098167992eda59eaa94229625e3e72",
+      "old_absolute_path": null,
+      "old_sha256": null,
+      "classification": "new"
+    },
+    {
+      "new_absolute_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/src/research_paths.py",
+      "new_sha256": "72fee22c937a2d0d2dd157e0eef3a3d27e77a8252c6185305306f129a4e70857",
+      "old_absolute_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/src/research_paths.py",
+      "old_sha256": "72fee22c937a2d0d2dd157e0eef3a3d27e77a8252c6185305306f129a4e70857",
+      "classification": "unchanged_reuse"
+    },
+    {
+      "new_absolute_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/src/reuse_mapping.json",
+      "new_sha256": "346801a9fce95513bc30db1f8c26a95863e8b86bd6348fc8036841ad928aae58",
+      "old_absolute_path": null,
+      "old_sha256": null,
+      "classification": "new"
+    },
+    {
+      "new_absolute_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/src/vendor/geometry_helpers.py",
+      "new_sha256": "c6e11c4a4abf5ae99d954f9d99c0479b18d5f799444f5593e8c16a2e471cf15e",
+      "old_absolute_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/src/vendor/geometry_helpers.py",
+      "old_sha256": "c6e11c4a4abf5ae99d954f9d99c0479b18d5f799444f5593e8c16a2e471cf15e",
+      "classification": "unchanged_reuse"
+    },
+    {
+      "new_absolute_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/src/vendor/legacy_capture.py",
+      "new_sha256": "88aa0f5b5ea1ca753362bd4f7f11ffff566bccc7c26c5a98902c7ef9508bd8a0",
+      "old_absolute_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/src/vendor/legacy_capture.py",
+      "old_sha256": "88aa0f5b5ea1ca753362bd4f7f11ffff566bccc7c26c5a98902c7ef9508bd8a0",
+      "classification": "unchanged_reuse"
+    },
+    {
+      "new_absolute_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/src/vendor/upstream_depth.py",
+      "new_sha256": "ee917a1896caf36afa80fcbe94f0a7c1a59f02028405c8e297ba50c520ebdf71",
+      "old_absolute_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/src/vendor/upstream_depth.py",
+      "old_sha256": "ee917a1896caf36afa80fcbe94f0a7c1a59f02028405c8e297ba50c520ebdf71",
+      "classification": "unchanged_reuse"
+    },
+    {
+      "new_absolute_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/src/wire_content.py",
+      "new_sha256": "02337e0d20705911d9a31d225a63864d5ec97e58f9cefbc45fb1b8c3d81b4280",
+      "old_absolute_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/src/wire_content.py",
+      "old_sha256": "02337e0d20705911d9a31d225a63864d5ec97e58f9cefbc45fb1b8c3d81b4280",
+      "classification": "unchanged_reuse"
+    },
+    {
+      "new_absolute_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/src/wire_packet.py",
+      "new_sha256": "c76eaaea71621d81cb690b26f61667a7332863a69ddec67e8a3fda75a14ebac1",
+      "old_absolute_path": null,
+      "old_sha256": null,
+      "classification": "new"
+    },
+    {
+      "new_absolute_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/src/writer_process.py",
+      "new_sha256": "52917313ec4c612a26f18b6936c6001f6cb4dde1f7f8151d461ecee67f81b65c",
+      "old_absolute_path": null,
+      "old_sha256": null,
+      "classification": "new"
+    },
+    {
+      "new_absolute_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/tests/bridge_common.py",
+      "new_sha256": "d1a30172545d31cbeb63aee0d88e5528ba6ebc755f0b998989b0ce0c25f713ec",
+      "old_absolute_path": null,
+      "old_sha256": null,
+      "classification": "new"
+    },
+    {
+      "new_absolute_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/tests/fixtures_context.py",
+      "new_sha256": "4cdf0c41f19737a4c3d4affc79d18ea053d9afa8036bc964542c0c2c4c8ad5a8",
+      "old_absolute_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/tests/fixtures_context.py",
+      "old_sha256": "4cdf0c41f19737a4c3d4affc79d18ea053d9afa8036bc964542c0c2c4c8ad5a8",
+      "classification": "unchanged_reuse"
+    },
+    {
+      "new_absolute_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/tests/test_authorization_and_binding.py",
+      "new_sha256": "9fbec5f589a60cc39c805a18d55d9f2b63e3dfb44b6bdb2e749c6473d32c065f",
+      "old_absolute_path": null,
+      "old_sha256": null,
+      "classification": "new"
+    },
+    {
+      "new_absolute_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/tests/test_context_ingress.py",
+      "new_sha256": "53a679a134cb7671b0f843ce786d77717c3972de552c3a09dd98376d1d9e69df",
+      "old_absolute_path": null,
+      "old_sha256": null,
+      "classification": "new"
+    },
+    {
+      "new_absolute_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/tests/test_postflight_and_isolation.py",
+      "new_sha256": "6f27565d646d4e408dd88505b620c72cab455f4b0574620fd91d537189525f57",
+      "old_absolute_path": null,
+      "old_sha256": null,
+      "classification": "new"
+    },
+    {
+      "new_absolute_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/tests/test_publication.py",
+      "new_sha256": "b3447955333a8ac822509596b6bf525f2421b0388b1a187e9b1c94e00d3fc344",
+      "old_absolute_path": null,
+      "old_sha256": null,
+      "classification": "new"
+    },
+    {
+      "new_absolute_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/tests/test_read_semantics.py",
+      "new_sha256": "2f87de6214f61311889828c4b88383b2ef1046910be0ac2c7ac45beca137b408",
+      "old_absolute_path": null,
+      "old_sha256": null,
+      "classification": "new"
+    },
+    {
+      "new_absolute_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/tests/test_same_read_and_owner.py",
+      "new_sha256": "0398367f23f20fcb2a5395451e75f81508ed9a8fabd85404a536041cddae1c60",
+      "old_absolute_path": null,
+      "old_sha256": null,
+      "classification": "new"
+    },
+    {
+      "new_absolute_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/tests/test_watchdog.py",
+      "new_sha256": "346792a877e260fe30ae10e4460aef42637f1e49df3eaee4b7e68e5e5f039c39",
+      "old_absolute_path": null,
+      "old_sha256": null,
+      "classification": "new"
+    },
+    {
+      "new_absolute_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/tests/test_writer_bounds.py",
+      "new_sha256": "f250bd219ca68f9e5cdd3241fa63f25085d0bed3421fcf276ccee2e6eb0fa182",
+      "old_absolute_path": null,
+      "old_sha256": null,
+      "classification": "new"
+    },
+    {
+      "new_absolute_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/tools/deliver.py",
+      "new_sha256": "0687d93dae0df6620b9b5881496f1ca87d3b4dc3dd2ec1ab66c2aa58fbf83ec0",
+      "old_absolute_path": null,
+      "old_sha256": null,
+      "classification": "new"
+    },
+    {
+      "new_absolute_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/tools/offline_guard.py",
+      "new_sha256": "20312b1c3f7c5965bca2979d6b740ad6bd3689e2f092b1b0f874abef90f7cf54",
+      "old_absolute_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/tools/offline_guard.py",
+      "old_sha256": "28f63389ff1462f3c10b50f6336e786886424b9a80c2bb75e64404caea409ca7",
+      "classification": "adapted_copy"
+    },
+    {
+      "new_absolute_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/tools/prepare.py",
+      "new_sha256": "34c3d41374e50b5da2d8acbdcd5b3c47a42cf0ded4d10871d7736d1e59343658",
+      "old_absolute_path": null,
+      "old_sha256": null,
+      "classification": "new"
+    },
+    {
+      "new_absolute_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/tools/recheck_audits.py",
+      "new_sha256": "08b62bea62cb4029f3a8e579a660b4b50f5d2b04c5f7d5f0adf4d4cf7638dda3",
+      "old_absolute_path": null,
+      "old_sha256": null,
+      "classification": "new"
+    },
+    {
+      "new_absolute_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/tools/run_targeted.py",
+      "new_sha256": "30fe1453a65ed74d86177d8e29d1fc84a73f3dc312a7ea1cfa055f12f82e75d7",
+      "old_absolute_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/tools/run_targeted.py",
+      "old_sha256": "0ec6323c52e5807fbf030012d7fded29ee6b9ad882e1d316d253fc8b1cad3899",
+      "classification": "adapted_copy"
+    },
+    {
+      "new_absolute_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/tools/syscall_audit.py",
+      "new_sha256": "01bd8d8fa933cf2fd273f6492b1c4bc82c8c5f2ffd184901a0ef25a4a06bd513",
+      "old_absolute_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/tools/syscall_audit.py",
+      "old_sha256": "6c45ceff534b9f077d34278fc00797709e11ad3f782af1d238651e33c9c9fcb2",
+      "classification": "adapted_copy"
+    },
+    {
+      "new_absolute_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/tools/worker.py",
+      "new_sha256": "d56e253c84761a69a2fbbb0f87206cc9143fafe3e43288ab44369c24304b4511",
+      "old_absolute_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/tools/worker.py",
+      "old_sha256": "32e5421ce3a7d445996bada41df7da74cef9c893b84f059579e5ac03c4957c02",
+      "classification": "adapted_copy"
+    }
+  ],
+  "historical_manifest_sha256": "c63b0cbb27844d74f09c6993a86881cdb1d0f897729d85620c6a80f6051957d0",
+  "source_mapping_preserves_old_paths_and_hashes": true
+}

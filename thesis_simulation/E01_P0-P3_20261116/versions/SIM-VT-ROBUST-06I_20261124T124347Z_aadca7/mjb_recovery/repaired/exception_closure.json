@@ -1,0 +1,7 @@
+{
+  "current_unresolved_exceptions": 0,
+  "original_rows": 69201,
+  "resolved_rows": 69201,
+  "resolved_container_count": 7081,
+  "check": "Each failed archive path and full member name matched a recovered read with multiplicity, and source bytes matched the canonical SHA256."
+}

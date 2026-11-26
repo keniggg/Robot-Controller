@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "returncode": 0,
+  "wall_sec": 11.774279273000502,
+  "source_changed": [],
+  "source_manifest_sha256": "fb599f2db06c8235af3ea4ea6251942b5024206b6c3b8b1fa343d69365182239",
+  "imported_source_audits": 1,
+  "import_violations": [],
+  "boundary_attempts": [],
+  "sandbox": {
+    "pid": 3,
+    "net_namespace": "net:[4026533083]",
+    "host_net_namespace": "net:[4026531840]",
+    "mount_namespace": "mnt:[4026533078]",
+    "pid_namespace": "pid:[4026533081]",
+    "private_namespace_verified": true,
+    "allow_own_loopback": false
+  },
+  "seccomp": {
+    "installed": true,
+    "no_new_privs": true,
+    "denied": [
+      "socket",
+      "socketpair",
+      "connect",
+      "bind",
+      "listen",
+      "accept",
+      "accept4",
+      "sendto",
+      "sendmsg",
+      "sendmmsg",
+      "setns",
+      "unshare",
+      "mount",
+      "umount2",
+      "ptrace",
+      "process_vm_writev",
+      "open_by_handle_at",
+      "bpf",
+      "io_uring_setup"
+    ],
+    "network_syscalls_permitted": false
+  },
+  "passed": true
+}

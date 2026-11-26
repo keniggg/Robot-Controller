@@ -1,0 +1,95 @@
+{
+  "status": "PASS",
+  "scenario": "N3",
+  "source_sha256": "ebfd21f0bb9df641f6f8080820014ed422e071406f9585381ac15d101138290f",
+  "model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+  "source_step": 228,
+  "source_time_s": 0.45600000000000035,
+  "physics_steps": 0,
+  "control_writes": 0,
+  "frozen_stimulus_sha256": "8916136f2e3df05353e1b93724faad78cb6b409f9d643bff9365c50cd4faac82",
+  "geometry_protocol_sha256": "2ea13396e00edfb51afda0c2f18a528396e187c1f0f7d32943daec6231a184ce",
+  "selected_goal_rad": [
+    -1.716718686490441,
+    0.4784446628442415,
+    -0.04792654101238267,
+    0.037270212722241874,
+    -0.22898993263118503,
+    -0.006155182969231294
+  ],
+  "selected_delta_rad": [
+    0.144,
+    0.144,
+    0.072,
+    0.048,
+    0.144,
+    0
+  ],
+  "selection_did_not_use_inference": true,
+  "native_binary_sha256": "bae3dffaf58710f327dbd8eaf08c30824e85f166c53b6103328c6b3c31bfd3dc",
+  "reference_sha256": "e19f3d7519a6ee7fa28591031e23115d4b7a2b9a67e863a3a15d9f5f4a16c655",
+  "scenario_plan_sha256": "b3e770ab3b48f9414e954f8dc97bbcb8a86e5406920f82cf51ea444cacf7961f",
+  "path_sha256": "f075e14fde08908e0fb55f621b4a2c9209de3d03c6e3e2a05469b0d8cd75b105",
+  "reference_camera_fk_sha256": "6b4b113bfbe01e9bb68b6d656fa7cc6b3b2b3a35775228fe0bc02a7e9492d56a",
+  "checked_reference_count": 4741,
+  "original_native_planned": true,
+  "original_native_retimed": true,
+  "post_transition_dense_fcl_pass": true,
+  "all_reference_fcl_valid": true,
+  "native_trajectory_duration_s": 7.68,
+  "budget_steps": 4740,
+  "duration_s": 9.48,
+  "min_world_distance_m": 0.07759102631752837,
+  "min_self_distance_m": 0.11116842294877821,
+  "original_native_dense_rad": 0.005,
+  "exact_reference_grid_s": 0.002,
+  "collision_scope": "discrete checks, no continuous collision claim",
+  "fixed_fixture_scope": "only original exact base_link / observed_support pair",
+  "branch_phase_evidence": {
+    "reference_reveal_marker_method": "nominal static FK; no detector, tracking or Q1 used",
+    "return_begin_source_step": 2648,
+    "planned_boundary_hold_begin_source_step": 2498,
+    "nominal_first_full_reveal_source_step": 3052,
+    "delivery_gap_source_step_start": 2802,
+    "delivery_gap_source_step_end_exclusive": 3302,
+    "delivery_gap_marker_source_step": 3052,
+    "delivery_gap_steps": 500,
+    "detector_delivery_gap_branch": "assumed_detector_delivery_gap",
+    "interval": "left-inclusive, right-exclusive; discard covered detector results; no backfill"
+  },
+  "references_verified_batches": [
+    {
+      "name": "verify_exact_reference_01",
+      "first_reference_step": 0,
+      "last_reference_step": 3999,
+      "rows": 4000,
+      "request_sha256": "732f00cd221089f8e3de100c495423e80fadbf07ae0cfbe62b55291ec36081d4",
+      "result_sha256": "cf4eda3c62ec7e1fc9aaaedabca6254c61c73ee7194d617671fe399792e327ef",
+      "min_world_distance_m": 0.07759102631752837,
+      "min_self_distance_m": 0.11116842294877821
+    },
+    {
+      "name": "verify_exact_reference_02",
+      "first_reference_step": 3999,
+      "last_reference_step": 4740,
+      "rows": 742,
+      "request_sha256": "ac13d661ebacdd0dd797ad9bc73175ea5c653f8dcad035b6ec0c3780abe5b4e5",
+      "result_sha256": "e0194b60bcd77480b0b883fea94ebf2a190d82fd1580e6e2762a96dc5f7e5b51",
+      "min_world_distance_m": 0.07759102631752837,
+      "min_self_distance_m": 0.11116842294877821
+    }
+  ],
+  "source_and_segment_result_sha256": {
+    "actual_source": "1c7fc25fcb44c81b357517c21d2c42433139e52a154598861532538da4935f1c",
+    "outbound": "08b0c0d288a364a59374afacbe3436ee20c696499bd701cc09b46076040d54f3",
+    "return": "6c4cb8bcfd491c2d24d3a86aec7bcf6998b04fe5a4f38781392014fdad179068"
+  },
+  "actual_observed_finger_positions_m": [
+    -0.024999533422128625,
+    0.02500045704747647
+  ],
+  "control_finger_reference_m": [
+    -0.025,
+    0.025
+  ]
+}

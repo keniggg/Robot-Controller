@@ -1,0 +1,15 @@
+# Review candidate computed from 30 manual samples. Bound to the current effective78 model.
+parameters:
+  eye_on_hand: true
+  robot_base_frame: base_link
+  robot_effector_frame: tool0
+  tracking_base_frame: camera_link
+  tracking_marker_frame: charuco_board
+transformation:
+  x: -0.0824734406519475
+  y: 0.01111977241524379
+  z: -0.1078823784832591
+  qx: -0.016004420450369646
+  qy: -0.7211597436803182
+  qz: -0.004466941684354438
+  qw: 0.6925695120729571

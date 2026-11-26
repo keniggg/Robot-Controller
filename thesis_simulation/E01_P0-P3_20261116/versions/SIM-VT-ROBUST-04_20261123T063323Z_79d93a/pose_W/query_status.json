@@ -1,0 +1,54 @@
+{
+  "planned": [
+    {
+      "pose": "W",
+      "finger_config": "N",
+      "meaning": "frozen arm / nominal fingers",
+      "frozen_path_row0": 33764,
+      "planned_q8_archive_only": [
+        -1.8809623137890863,
+        -0.5623303320122925,
+        1.1685326538333014,
+        0.04805467966212107,
+        -1.108858972894792,
+        1.0087877649736696,
+        -0.025,
+        0.025
+      ],
+      "actual_query_q8_sha256": null,
+      "native_fcl": "NOT_RUN",
+      "independent_fk": "NOT_RUN",
+      "min_distance_mm": null,
+      "colliding_pairs": null,
+      "current_finger_limit_outcome": null,
+      "camera_optical_center": null,
+      "projected_fraction": null
+    },
+    {
+      "pose": "W",
+      "finger_config": "S",
+      "meaning": "frozen arm / counterfactual fixed source fingers",
+      "frozen_path_row0": 33764,
+      "planned_q8_archive_only": [
+        -1.8809623137890863,
+        -0.5623303320122925,
+        1.1685326538333014,
+        0.04805467966212107,
+        -1.108858972894792,
+        1.0087877649736696,
+        -0.02499954624715729,
+        0.02500044422391421
+      ],
+      "actual_query_q8_sha256": null,
+      "native_fcl": "NOT_RUN",
+      "independent_fk": "NOT_RUN",
+      "min_distance_mm": null,
+      "colliding_pairs": null,
+      "current_finger_limit_outcome": null,
+      "camera_optical_center": null,
+      "projected_fraction": null
+    }
+  ],
+  "actual_queries": 0,
+  "reason": "P2 binding error; P3 prerequisite unmet"
+}

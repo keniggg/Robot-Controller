@@ -1,0 +1,24 @@
+Command exited with non-zero status 1
+	Command being timed: "/usr/bin/python3 -B -s /home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-SETTLE-01_20261119T104528Z_adc61f/source/worktree/simulation_validation/child_bootstrap.py -m simulation_validation.a_physics_worker --audit-only --headless --run-id mujoco-carton-settle-preparation-01 --static-scene /home/zhuyupei/ssd_data/实验记录/Robot-Controller/maintenance/simulation_automation_20261104_r1/static_A_display_r1/capture/scene --static-zip /home/zhuyupei/ssd_data/实验记录/Robot-Controller/maintenance/simulation_automation_20261104_r1/static_A_display_r1/package_r2/viewer.zip --profile mimic_adjacent_implicit --rounds 1 --round-sim-sec 4 --max-wall-sec 45 --opening-m .05 --qualify-stability --telemetry-rgbd --record-sensor-stream --nominal-camera-registration /home/zhuyupei/ssd_data/实验记录/Robot-Controller/maintenance/simulation_task_loop_20261105T094923Z/official_cad_registration_r1/results.json --measured-camera-configuration /home/zhuyupei/ssd_data/实验记录/Robot-Controller/ros_log/full_latest_r29_contact_wire_manual_20261104_r1/startup_configuration.json --initial-scene /home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-FIXTURE-02_20261119T095348Z_f41a80/configs/initial_scene.json --research-carton-scene /home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-FIXTURE-02_20261119T095348Z_f41a80/configs/research_scene.json --research-fixed-fixture-contract /home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-FIXTURE-02_20261119T095348Z_f41a80/configs/fixed_fixture_contract.json --research-carton-settling-policy /home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-SETTLE-01_20261119T104528Z_adc61f/configs/settling_policy.json"
+	User time (seconds): 6.83
+	System time (seconds): 12.29
+	Percent of CPU this job got: 114%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:16.69
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 900060
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1
+	Minor (reclaiming a frame) page faults: 355071
+	Voluntary context switches: 373
+	Involuntary context switches: 988
+	Swaps: 0
+	File system inputs: 4320
+	File system outputs: 40616
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1

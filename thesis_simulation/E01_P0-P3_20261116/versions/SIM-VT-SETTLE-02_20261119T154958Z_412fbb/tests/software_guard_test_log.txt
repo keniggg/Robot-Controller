@@ -1,0 +1,28 @@
+test_initial_requires_contact (test_original_carton_guard.OriginalGuardTests) ... ok
+test_original_contact_subguard_not_a_solved_force_check (test_original_carton_guard.OriginalGuardTests) ... ok
+test_original_guards_clock_and_nonfinite_state (test_original_carton_guard.OriginalGuardTests) ... ok
+test_original_keeper_keeps_robot_contact (test_original_carton_guard.OriginalGuardTests) ... ok
+test_original_requires_exact_reference_and_zero_velocity (test_original_carton_guard.OriginalGuardTests) ... ok
+test_original_support_penetration_scope_and_boundary (test_original_carton_guard.OriginalGuardTests) ... ok
+test_budget_exhausted_when_window_too_short (test_staged_settling_guard.StagedGuardTests) ... ok
+test_clock_gap_and_initial_state_mismatch_latch_block (test_staged_settling_guard.StagedGuardTests) ... ok
+test_missing_policy_sources_fail_closed (test_staged_settling_guard.StagedGuardTests) ... ok
+test_p3_01_vertical_recorded_separately (test_staged_settling_guard.StagedGuardTests) ... ok
+test_p3_02_horizontal_drift_blocked (test_staged_settling_guard.StagedGuardTests) ... ok
+test_p3_03_tilt_blocked (test_staged_settling_guard.StagedGuardTests) ... ok
+test_p3_04_support_loss_and_region_exit_blocked (test_staged_settling_guard.StagedGuardTests) ... ok
+test_p3_05_forbidden_robot_collision_blocked (test_staged_settling_guard.StagedGuardTests) ... ok
+test_p3_06_deep_penetration_blocked (test_staged_settling_guard.StagedGuardTests) ... ok
+test_p3_07_numeric_instability_blocked (test_staged_settling_guard.StagedGuardTests) ... ok
+test_p3_08_unsolved_no_upward_or_wrong_pair_blocked (test_staged_settling_guard.StagedGuardTests) ... ok
+test_p3_09_200ms_requires_101_consecutive_boundaries (test_staged_settling_guard.StagedGuardTests) ... ok
+test_p3_10_restoration_rejects_unqualified_and_other_identity (test_staged_settling_guard.StagedGuardTests) ... ok
+test_support_deadline_and_fixed_reference (test_staged_settling_guard.StagedGuardTests) ... ok
+test_temporary_speed_cannot_bridge_windows (test_staged_settling_guard.StagedGuardTests) ... ok
+test_window_drift_resets_even_with_low_speed (test_staged_settling_guard.StagedGuardTests) ... ok
+test_zero_or_negative_clearance_does_not_override_contract (test_staged_settling_guard.StagedGuardTests) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 0.054s
+
+OK

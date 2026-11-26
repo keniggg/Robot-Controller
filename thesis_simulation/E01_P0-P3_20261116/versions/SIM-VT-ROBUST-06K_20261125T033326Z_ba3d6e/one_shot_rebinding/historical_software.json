@@ -1,0 +1,36 @@
+{
+  "parent_manifest_sha256": "564b5b76f98c0f69cb62e6c6862a69ecc10c5e13869f3592d4d5aea2c2f2ff7a",
+  "verified_old_release_files": 76,
+  "historical_ELFs": {
+    "zero_budget_build/native_zero.so": {
+      "sha256": "b57f897231db08679ae3a5c7a4dd58ae159b6660defdce6deccd417ce5f53a62",
+      "direct_step_calls": [],
+      "old_only": true
+    },
+    "one_shot_build/native_one.so": {
+      "sha256": "ffb5fbafa44aaa2e7140a22721111b72fbea19a29076bb1ef3e7a3100be838fc",
+      "direct_step_calls": [
+        "fefe:\te8 7d 6e ff ff       \tcallq  6d80 <mj_step@plt>"
+      ],
+      "old_only": true
+    }
+  },
+  "copies": {
+    "release_candidate/native/edge_lock.hpp": "6cb8807861fed64962b12f684460c180ac5a73edf891163db88dffcc9b0f5c7c",
+    "release_candidate/native/release.hpp": "281ab453e4ee9a831e186a525ae0d0ac19c19a95253997bd99dea9d5267a206c",
+    "release_candidate/native/receipt.cpp": "8949a954527be6c43382a3eea0f1da82d0b43fcf9089f4d7cb01ea072a6b9be2",
+    "release_candidate/native/channel.cpp": "bba1e62a34ababc79d14e9b671fa63a14bad4fffdafa2e04b6a8a94603677754",
+    "release_candidate/native/native.cpp": "94906902376e3407739b58143afec6b526be8a1364662c923eaaf7126e5b4554",
+    "parent_child_handshake/supervisor.py": "62e900a69bce75773a6a0c1c342ec1a86be56ee42deabb70980ac7373472b538",
+    "release_candidate/native/build.py": "a98bd6b3578aa7e77cca2023f9618e16099e54333791e2c17ee382ee58c68742",
+    "fault_injection/handshake/qualified_cases.json": "7145310385a69534c9fb1081a0189b41f7fe242180a36f7ecfb545f0a5ea3455"
+  },
+  "historical_handshake_rows": 52,
+  "historical_cases_meeting_target": 52,
+  "historical_authority": "UNBOUND",
+  "historical_witness": "NOT_DEPLOYED_IN_REVIEWED_CONFIGURATION",
+  "new_worker_executed": false,
+  "new_elf_files": [],
+  "new_native_abi_validated": false,
+  "scope": "06K static readback of 06H bytes. Neither parent binary is loaded."
+}

@@ -1,0 +1,12 @@
+{
+  "parameter_sha256": "547f797cff095a0511cddf88dc7654a724e68b45e8d4275f06cfec07cbc8db01",
+  "before_generation": true,
+  "frozen_utc": "2026-11-18T07:47:39.429264+00:00",
+  "trials": [
+    "nominal_01",
+    "nominal_02"
+  ],
+  "prior_model": "no physical step, use saved states",
+  "training": false,
+  "sensor_hardware": false
+}

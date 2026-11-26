@@ -1,0 +1,15 @@
+auto_save: false
+store_data: false
+keep_prev: false
+sort_labels: false
+validate_label: exact
+labels:
+  - carton_visible
+  - ignore_region
+  - corner_1
+  - corner_2
+  - corner_3
+  - corner_4
+flags:
+  - reviewed_no_carton
+  - reviewed_uncertain

@@ -1,0 +1,25 @@
+{
+  "case": "D",
+  "status": "BLOCKED",
+  "selected_utc": "2026-11-19T09:29:37.874443+00:00",
+  "exact_frozen_scene_required": true,
+  "model_edited": false,
+  "collision_gate_edited": false,
+  "changed_collision_pairs": [],
+  "source_planner_modified": false,
+  "permitted_diagnostics": [
+    {
+      "path": "plans/original_native_replay/plane_sensitivity.json",
+      "sha256": "0b0421082b08d05cd5c0546790b19a3c67c2c6d1c2049f2bd964c1253a361b85"
+    },
+    {
+      "path": "source/moveit_scene_probe_diagnostic.patch",
+      "sha256": "563a646218495ff4462dce8d188ba44f3a8dfaabe81384cf9e7252ae083df33b"
+    }
+  ],
+  "prerequisites_missing": [
+    "independent evidence identifying this specific support as installed base mate",
+    "validated design datum or uncertainty budget demonstrating no actual penetration for the intended scene"
+  ],
+  "new_motion_authorized": false
+}

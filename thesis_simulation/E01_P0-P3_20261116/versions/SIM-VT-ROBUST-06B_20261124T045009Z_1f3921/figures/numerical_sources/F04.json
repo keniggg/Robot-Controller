@@ -1,0 +1,52 @@
+{
+  "title": "三条封存物理序列的接触共观测",
+  "caption": "每组 1 条物理序列，同一 carton 代理。06B 新增物理源组为 0。",
+  "values": [
+    {
+      "version": "SIM-VT-M3-ONLINE-01_20261122T030453Z_7399a9",
+      "source_group": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+      "exposures": "1013",
+      "contact_exposures": "13",
+      "qualified_contact_exposures": "13",
+      "paired_nonzero_tactile": "82",
+      "duration_s": "0.803999999998",
+      "physical_source_count": "1",
+      "instance": "same frozen carton proxy",
+      "method": "V1/M3 qualified_coobs",
+      "acceptance_sha": "043ce380569d5ceae45fc12c181f3976954d3003471da5a96b44b1d2f2808f0f",
+      "coobs_sha": "fd95de16d34ed5a3b82d3d69d1f4de50b7c1ccd1c867108f5e7f1d632b1b8f6d"
+    },
+    {
+      "version": "SIM-VT-M3-INDEP-01_20261122T042025Z_e2d526",
+      "source_group": "SIM-VT-M3-INDEP-01_20261122T042025Z_e2d526_physical_source_01",
+      "exposures": "1012",
+      "contact_exposures": "13",
+      "qualified_contact_exposures": "13",
+      "paired_nonzero_tactile": "82",
+      "duration_s": "0.817999999998",
+      "physical_source_count": "1",
+      "instance": "same frozen carton proxy",
+      "method": "V1/M3 qualified_coobs",
+      "acceptance_sha": "952736b02f45a2e65bcd4f651a099525a108867f2b5dc0a13f8dfd15b6aa54ba",
+      "coobs_sha": "3d005b70274b82b1da17a1de4bc20d690d42179425fe62b4c9d879a1558a2cff"
+    },
+    {
+      "version": "SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877",
+      "source_group": "SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877_physical_source_01",
+      "exposures": "1424",
+      "contact_exposures": "13",
+      "qualified_contact_exposures": "0",
+      "paired_nonzero_tactile": "0",
+      "duration_s": "0.0",
+      "physical_source_count": "1",
+      "instance": "same frozen carton proxy",
+      "method": "V1/M3 qualified_coobs",
+      "acceptance_sha": "7677833ae0a0e41d31cbd8ae65a4d7fa077b4647f09ffae6288edbf6df5bfdf9",
+      "coobs_sha": "e5fc8c704c3d213310de3245af757d639f8b21d7c8bedd269c21f758878c793f"
+    }
+  ],
+  "upstream_sha256": {
+    "thesis_summary/历史接触共观测.csv": "00f5a29a62de7896dbf67ee1bf3844740096d8bc5c10c0fe8f1b5e03de6f3e7d",
+    "thesis_summary/context.json": "4e0fb4bdaf37a5b57ee0926b44ad13232d852860993b323eabce2d86d57f7a44"
+  }
+}

@@ -1,0 +1,145 @@
+--- a/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/robot/moveit_planner.py
++++ b/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/robot/moveit_planner.py
+@@ -135,10 +135,14 @@
+             import moveit_commander
+             self.moveit_commander = moveit_commander
+             moveit_commander.roscpp_initialize(sys.argv)
++            description_before = self._description_for_observation_reach()
+             self.robot = moveit_commander.RobotCommander()
+             self.scene = moveit_commander.PlanningSceneInterface()
+             self.manipulator = moveit_commander.MoveGroupCommander(manipulator_group)
+             self.gripper = moveit_commander.MoveGroupCommander(gripper_group)
++            description_after = self._description_for_observation_reach()
++            self._observation_reach_description = (description_after
++                if description_before == description_after else None)
+             self.manipulator.set_max_velocity_scaling_factor(float(velocity))
+             self.manipulator.set_max_acceleration_scaling_factor(0.5)
+             planning_time = float(rospy.get_param('~planning_time', rospy.get_param('/robot/planning_time', 2.0)))
+@@ -2134,6 +2138,37 @@
+             raise ValueError('OBSERVATION_BRANCH_FK_TARGET_MISMATCH: stage=%s position=%.9fm orientation=%.9frad'
+                              % (stage, position_error, orientation_error))
+ 
++    @staticmethod
++    def _description_for_observation_reach():
++        try:
++            description = rospy.get_param('/robot_description', '')
++        except Exception:
++            return None
++        return description if isinstance(description, str) and description.strip() else None
++
++    def _observation_reach_exclusion(self, description, names, pose):
++        # Only use the model stable across construction of this commander,
++        # in the original goal frame and for this six-axis tool chain.
++        if not description or description != getattr(self, '_observation_reach_description', None):
++            return None
++        try:
++            if (self.manipulator_group != 'alicia'
++                    or self.manipulator.get_planning_frame() != 'base_link'
++                    or self.manipulator.get_pose_reference_frame() != 'base_link'
++                    or self.manipulator.get_end_effector_link() != 'tool0'):
++                return None
++            from .observation_reach import excluded_observation_pose
++            position = float(self.manipulator.get_goal_position_tolerance())
++            cached_position = float(self.cached_plan_position_tolerance_m)
++            if not all(math.isfinite(v) and v >= 0. for v in (position, cached_position)):
++                return None
++            return excluded_observation_pose(description, names, pose, min(position, cached_position),
++                float(self.manipulator.get_goal_orientation_tolerance()),
++                float(self.cached_plan_orientation_tolerance_rad))
++        except Exception:
++            # An unavailable optional proof leaves the original MoveIt path intact.
++            return None
++
+     def _plan_observation_with_branch_hint(self, pose):
+         """Fresh collision planning to a previously checked joint branch.
+ 
+@@ -2157,6 +2192,12 @@
+                 raise ValueError('OBSERVATION_BRANCH_START_STATE_INVALID')
+             self.manipulator.set_start_state(start_state)
+             if hint is None:
++                excluded = self._observation_reach_exclusion(description, names, pose)
++                if excluded:
++                    if (rospy.get_param('/robot_description', '') != description
++                            or self._observation_branch_signature()[0] != key[0]):
++                        raise ValueError('OBSERVATION_BRANCH_MODEL_CHANGED')
++                    raise ValueError(excluded)
+                 self.manipulator.set_pose_target(pose)
+             else:
+                 goal_by_name = dict(zip(hint['names'], hint['goal']))
+--- /dev/null
++++ b/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/robot/observation_reach.py
+@@ -0,0 +1,74 @@
++"""Necessary wrist reach for a registered six-revolute observation chain."""
++from functools import lru_cache
++import math
++
++import numpy as np
++from tf.transformations import quaternion_matrix
++
++from .observation_path_guard import SerialUrdfFk
++
++
++@lru_cache(maxsize=2)
++def _wrist_envelope(description, names):
++    if names != tuple('Joint%d' % i for i in range(1, 7)):
++        return None
++    fk = SerialUrdfFk(description, names, base='base_link', tool='tool0')
++    chain = fk.chain
++    if ([i for _, i, _ in chain[:6]] != list(range(6))
++            or any(i is not None for _, i, _ in chain[6:])):
++        return None
++    # The first rotation leaves the axial component of the shoulder translation
++    # stationary in the base frame. Its perpendicular component sweeps a circle.
++    first, _, first_axis = chain[0]
++    shoulder = chain[1][0][:3, 3]
++    axial_shoulder = np.dot(shoulder, first_axis) * first_axis
++    centre = first[:3, 3] + first[:3, :3] @ axial_shoulder
++    radius = np.linalg.norm(shoulder - axial_shoulder)
++    radius += sum(np.linalg.norm(origin[:3, 3]) for origin, _, _ in chain[2:5])
++
++    # Strip the components parallel to the last joint axis from both sides
++    # of that joint. Both components have a known direction in the goal frame
++    # even when the joint rotates. The remaining offsets contribute their
++    # full lengths, irrespective of joint angles or elbow configuration.
++    last, _, last_axis = chain[5]
++    axis_in_parent = last[:3, :3] @ last_axis
++    suffix = np.eye(4)
++    for origin, _, _ in chain[6:]:
++        suffix = suffix @ origin
++    parent_length = np.dot(last[:3, 3], axis_in_parent)
++    tool_length = np.dot(suffix[:3, 3], last_axis)
++    radius += np.linalg.norm(last[:3, 3] - parent_length * axis_in_parent)
++    radius += np.linalg.norm(suffix[:3, 3] - tool_length * last_axis)
++    local_offset = (parent_length + tool_length) * (suffix[:3, :3].T @ last_axis)
++    return centre, radius, local_offset, fk.model_sha256
++
++
++def excluded_observation_pose(description, names, pose, position_tol, axis_tol, angle_tol):
++    """Return a diagnostic for a proved exception to reach, otherwise None."""
++    tolerances = (position_tol, axis_tol, angle_tol)
++    if not all(math.isfinite(v) and v >= 0. for v in tolerances):
++        return None
++    envelope = _wrist_envelope(description, names)
++    if envelope is None:
++        return None
++    centre, radius, local_offset, digest = envelope
++    quat = np.array([getattr(pose.orientation, f) for f in ('x', 'y', 'z', 'w')], dtype=float)
++    xyz = np.array([getattr(pose.position, f) for f in ('x', 'y', 'z')], dtype=float)
++    norm = np.linalg.norm(quat)
++    if not (np.isfinite(norm) and norm > 1.e-9 and np.isfinite(xyz).all()):
++        return None
++    rotation = quaternion_matrix(quat / norm)[:3, :3]
++    distance = float(np.linalg.norm(xyz - rotation @ local_offset - centre))
++    # The original terminal FK checks both the total SO(3) angle and each
++    # intrinsic XYZ component. The triangle inequality bounds the former by
++    # the sum of the latter three. A tool-fixed vector can move by this chord.
++    angular_limit = min(math.pi, angle_tol, 3. * axis_tol)
++    slack = position_tol + 2. * np.linalg.norm(local_offset) * math.sin(.5 * angular_limit)
++    # Include an outward floating-point margin; equality is inconclusive.
++    if not all(math.isfinite(value) for value in (distance, radius, slack)):
++        return None
++    if distance <= radius + slack + 1.e-8 * max(1., radius, distance, slack):
++        return None
++    return ('OBSERVATION_MODEL_REACH_EXCLUDED: model_sha256=%s '
++            'wrist_distance_m=%.9f radius_m=%.9f allowed_slack_m=%.9f'
++            % (digest, distance, radius, slack))

@@ -5,6 +5,8 @@ Metric depth, the real instance mask and a verified support plane qualify the
 assumption.  Uncertainties are empirical budgets, not certified error bounds.
 This module neither requests a view nor authorizes motion.
 """
+from contextlib import contextmanager
+from contextvars import ContextVar
 from dataclasses import dataclass, replace
 from hashlib import sha256
 import json
@@ -89,6 +91,19 @@ def _unit(value, name):
     return a
 
 
+_validated_box_json = ContextVar('validated_box_json', default=None)
+
+
+@contextmanager
+def box_model_validation_scope():
+    """Share intrinsic validation for identical model JSON inside one operation."""
+    token = _validated_box_json.set(())
+    try:
+        yield
+    finally:
+        _validated_box_json.reset(token)
+
+
 def validate_box_model_evidence(value):
     """Validate and independently own the canonical, source-bound model JSON.
 
@@ -97,7 +112,11 @@ def validate_box_model_evidence(value):
     """
     if not isinstance(value, dict) or set(value) != _FIELDS:
         raise ValueError('regular box model field set differs')
-    d = json.loads(_canonical(value))
+    encoded = _canonical(value)
+    previous = _validated_box_json.get()
+    if previous and previous[0] == encoded:
+        return json.loads(previous[1])
+    d = json.loads(encoded)
     if type(d['schema_version']) is not int or d['schema_version'] not in (1, 2, 3) or d['kind'] != KIND or d['assumption'] != ASSUMPTION:
         raise ValueError('regular box model version/kind/assumption differs')
     claimed = d['model_sha256']
@@ -241,6 +260,8 @@ def validate_box_model_evidence(value):
         raise ValueError('visual top continues into valid external measured depth')
     if d['empirical_edge_uncertainty_m'] < q['unobserved_boundary_extension_m'] + .001 - 1e-12:
         raise ValueError('unobserved contour band omitted from empirical uncertainty')
+    if previous is not None:
+        _validated_box_json.set((encoded, _canonical(d)))
     return d
 
 

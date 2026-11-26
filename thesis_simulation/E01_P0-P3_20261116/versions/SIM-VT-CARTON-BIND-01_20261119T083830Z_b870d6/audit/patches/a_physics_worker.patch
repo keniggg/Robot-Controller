@@ -1,0 +1,85 @@
+--- source1562/a_physics_worker.py
++++ research/a_physics_worker.py
+@@ -168,7 +168,10 @@
+     parser.add_argument('--graph-connection-delivery',action='store_true')
+     parser.add_argument('--graph-source-speed-profiles',action='store_true')
+     parser.add_argument('--exact-prefix-derivative-proof',action='store_true')
++    from . import research_carton_scene
++    research_carton_scene.add_arguments(parser)
+     args=parser.parse_args()
++    research_carton_scene.validate_scope(args)
+     from .closure_finger_tracking import validate_scope as validate_closure_finger_tracking
+     finger_tracking_policy=validate_closure_finger_tracking(args)
+     from .closure_endpoint_handoff import validate_scope as validate_closure_endpoint_handoff
+@@ -293,6 +296,8 @@
+     if args.world_object:
+         from .world_object import install
+         install(c,args.world_object)
++    if args.research_carton_scene:
++        research_carton_scene.install(c,args.research_carton_scene,args)
+     if args.production_graph_config:
+         c['manifest']['capture_kind']='isolated_original_task_graph' if args.virtual_execution else 'isolated_production_sensor_planning'
+         c['manifest']['initial_target_policy']=args.initial_target_policy
+@@ -452,6 +457,14 @@
+     reset()
+     from .cad_aperture import CadAperture
+     aperture_cache=CadAperture(mj,np,model,palm,fingers,meshes,data)
++    if args.research_carton_scene:
++        from .trajectory_component import motion_contact_failure
++        initial_evidence=research_carton_scene.check_initial(
++            c,data,contacts(),aperture(),motion_contact_failure,args)
++        if not args.audit_only:
++            c['manifest']['research_carton_admission']=research_carton_scene.check_live_admission(
++                args.research_carton_admission,reference(c['scene']/'model.xml'),
++                args.research_carton_scene,args.initial_scene,initial_evidence,args.opening_m)
+     write_new(output/'aperture_projection_contract.json',dict(
+         method='exact_mesh_support_projection',prismatic_cache=aperture_cache.cached,
+         source=reference(Path(__file__).with_name('cad_aperture.py')),
+@@ -515,6 +528,8 @@
+         state=dict(state)
+         state['pacing']=dict(time_scale=args.time_scale,physics_timestep_sec=float(model.opt.timestep),
+             scope='intentional wait only; simulation clock and measured states are unchanged')
++        if args.research_carton_scene:
++            c['research_capture_physical_step']=state['real_mj_step_calls']
+         rgbd=camera.update(data,state['cycle'],state['sequence']) if camera else None
+         state['telemetry']=dict(schema=1,joints=joint_rows(c,data),
+             task=displayed_task(state['phase'],rgbd),rgbd=rgbd,physical_fidelity=fidelity,
+@@ -545,6 +560,7 @@
+         observation_task_study=args.observation_task_study,
+         observation_sensor_stress=args.observation_sensor_stress,
+         world_object=reference(args.world_object) if args.world_object else None,
++        **research_carton_scene.plan_refs(args),
+         private_initial_scene=reference(args.initial_scene) if args.initial_scene else None,
+         initial_checkpoint=reference(args.initial_checkpoint) if args.initial_checkpoint else None,
+         production_graph_config=reference(args.production_graph_config) if args.production_graph_config else None,
+@@ -613,6 +629,8 @@
+         closure_sensor_stress=args.closure_sensor_stress)
+     write_new(output/'configuration_criteria.json',config)
+     initial=telemetry(capture(0,0,'initialized','between_live_cycles',0))
++    if args.research_carton_scene and camera.packet is None:
++        raise ValueError('RESEARCH_CARTON_ORIGINAL_OPTICS_ADMISSION_FAILED')
+     if args.production_graph_config:
+         from .graph_process import GraphProcess
+         # Retain the previous parent's OpenCV scheduling while moving the
+@@ -689,6 +707,10 @@
+     for cycle in range(args.rounds):
+         if time.monotonic()>=deadline or (output/'display_stop.json').exists():break
+         directory=output/('round_%02d'%cycle);directory.mkdir();reset()
++        if args.research_carton_scene:
++            research_carton_scene.require_stationary_contact(contacts(),motion_contact_failure)
++            if not np.array_equal(data.qpos,initial_evidence['initial_qpos']):
++                raise ValueError('RESEARCH_CARTON_RESET_CHANGED_QUALIFIED_STATE')
+         write_new(directory/'configuration_criteria.json',config)
+         event_log=(directory/'events.jsonl').open('x',buffering=1)
+         def round_event(name,**fields):event_log.write(json.dumps(event(name,cycle=cycle,**fields))+'\n')
+@@ -793,6 +815,10 @@
+                             and (finger_tracking is None or not finger_tracking.last['measurement_only'])):
+                         failure='FINGER_TRACKING_ERROR'
+                     elif mimic_residual>limits['max_mimic_residual_m']:failure='FINGER_MIMIC_RESIDUAL'
++                if not failure and args.research_carton_scene:
++                    failure=motion_contact_failure(pairs)
++                    if not failure and not supported:
++                        failure='RESEARCH_CARTON_TARGET_SUPPORT_LOST'
+                 if not failure and component:
+                     failure=stage_contact_failure if hasattr(component,'observe') else motion_contact_failure(pairs)
+                 if closure_checks is not None:

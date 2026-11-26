@@ -1,0 +1,237 @@
+{
+  "source_version": "SIM-VT-ROBUST-06K-PREBUILD-04_20261125T054903Z_44bc85",
+  "figures": [
+    {
+      "id": "01_witness_architecture",
+      "title": "见证服务与快照边界",
+      "files": [
+        {
+          "path": "figures/numerical_sources/01_witness_architecture.json",
+          "bytes": 3201,
+          "sha256": "2f7a8780ede9febf76377aa6b7a0aa71c19ec229c0ddf326203d6d4258bb1f46"
+        },
+        {
+          "path": "figures/thesis_png/01_witness_architecture.png",
+          "bytes": 182704,
+          "sha256": "2ee26fc8192d4d9c19370fe9ebb6e4e1a3522c6c57ba015369959c95fa416af9"
+        },
+        {
+          "path": "figures/thesis_pdf/01_witness_architecture.pdf",
+          "bytes": 29783,
+          "sha256": "3d963fbd596dd7a8fadec67c851a0a18790e0b6427933f885d274fc05a60af64"
+        }
+      ],
+      "plot_script": "figures/plot.py",
+      "script_sha256": "c4515310250c192f0060ac8902b7ae759f0447b905c434ec362552da5e5c7463",
+      "numeric_source_builder": {
+        "path": "figures/collect_sources.py",
+        "bytes": 13465,
+        "sha256": "88d0ef6acfad8641c7f16102e9250b40ab4610a9a074268e111c81d98e5fb11d"
+      },
+      "source_count": 9
+    },
+    {
+      "id": "02_rollback",
+      "title": "两个本地账本回滚后的重复请求",
+      "files": [
+        {
+          "path": "figures/numerical_sources/02_rollback.json",
+          "bytes": 3366,
+          "sha256": "182cb118ab0456391405f9e9dc52444d482f52d5156197f2fc9da1b9f98d4ef5"
+        },
+        {
+          "path": "figures/thesis_png/02_rollback.png",
+          "bytes": 174897,
+          "sha256": "651c56f745d252e1adcdbf02d769716b58dd809de605a3e66289fe201068a53c"
+        },
+        {
+          "path": "figures/thesis_pdf/02_rollback.pdf",
+          "bytes": 25629,
+          "sha256": "bf20347ab835848bdaa3eb595f5b8defd835c55435892a833f92bcd0f162e481"
+        }
+      ],
+      "plot_script": "figures/plot.py",
+      "script_sha256": "c4515310250c192f0060ac8902b7ae759f0447b905c434ec362552da5e5c7463",
+      "numeric_source_builder": {
+        "path": "figures/collect_sources.py",
+        "bytes": 13465,
+        "sha256": "88d0ef6acfad8641c7f16102e9250b40ab4610a9a074268e111c81d98e5fb11d"
+      },
+      "source_count": 2
+    },
+    {
+      "id": "03_challenge_budget",
+      "title": "挑战应答与预算的两次持久化",
+      "files": [
+        {
+          "path": "figures/numerical_sources/03_challenge_budget.json",
+          "bytes": 2661,
+          "sha256": "ad203c8f97029688536fe1218bf80528696d494edd396b89cbbbe8da0b2d327a"
+        },
+        {
+          "path": "figures/thesis_png/03_challenge_budget.png",
+          "bytes": 141640,
+          "sha256": "104faaa280b92f46d09b2a8c37ff76ac33e58dccfc0903b091cf3e897b36cdeb"
+        },
+        {
+          "path": "figures/thesis_pdf/03_challenge_budget.pdf",
+          "bytes": 25152,
+          "sha256": "35dbd8fbd6f1c5fa0efd43fd4fe52f006d1af7249a9a48559adc5ed61338470e"
+        }
+      ],
+      "plot_script": "figures/plot.py",
+      "script_sha256": "c4515310250c192f0060ac8902b7ae759f0447b905c434ec362552da5e5c7463",
+      "numeric_source_builder": {
+        "path": "figures/collect_sources.py",
+        "bytes": 13465,
+        "sha256": "88d0ef6acfad8641c7f16102e9250b40ab4610a9a074268e111c81d98e5fb11d"
+      },
+      "source_count": 5
+    },
+    {
+      "id": "04_domain_separation",
+      "title": "四个签名域的证据与用途",
+      "files": [
+        {
+          "path": "figures/numerical_sources/04_domain_separation.json",
+          "bytes": 4006,
+          "sha256": "08cf77f3a989afbf5e557512acef287657fedc657cc0a548916fc958d2834b39"
+        },
+        {
+          "path": "figures/thesis_png/04_domain_separation.png",
+          "bytes": 167635,
+          "sha256": "fe45d73f95c945f0c958ee0c428ca4eca67080d1944beb8fbac2d15d9ce32c54"
+        },
+        {
+          "path": "figures/thesis_pdf/04_domain_separation.pdf",
+          "bytes": 28001,
+          "sha256": "9a60c4da774d4d3c057511e1c62371b782fe3c56c6cb6298ab7a5c543d0286b2"
+        }
+      ],
+      "plot_script": "figures/plot.py",
+      "script_sha256": "c4515310250c192f0060ac8902b7ae759f0447b905c434ec362552da5e5c7463",
+      "numeric_source_builder": {
+        "path": "figures/collect_sources.py",
+        "bytes": 13465,
+        "sha256": "88d0ef6acfad8641c7f16102e9250b40ab4610a9a074268e111c81d98e5fb11d"
+      },
+      "source_count": 5
+    },
+    {
+      "id": "05_supervision",
+      "title": "父子监督与见证复核的完整顺序",
+      "files": [
+        {
+          "path": "figures/numerical_sources/05_supervision.json",
+          "bytes": 5441,
+          "sha256": "32e1de603cd570dd9982158866a1470a59157bb460d50f3fa49ff3d808129d32"
+        },
+        {
+          "path": "figures/thesis_png/05_supervision.png",
+          "bytes": 256836,
+          "sha256": "3ca92885ce45dae59933c29bea3a2225c87a4fd0652ac9c8f95d3648653bd3b9"
+        },
+        {
+          "path": "figures/thesis_pdf/05_supervision.pdf",
+          "bytes": 27953,
+          "sha256": "9836b9fc2c8ac8546890ef8046e021250959d592c74943ac46a6d7179af68671"
+        }
+      ],
+      "plot_script": "figures/plot.py",
+      "script_sha256": "c4515310250c192f0060ac8902b7ae759f0447b905c434ec362552da5e5c7463",
+      "numeric_source_builder": {
+        "path": "figures/collect_sources.py",
+        "bytes": 13465,
+        "sha256": "88d0ef6acfad8641c7f16102e9250b40ab4610a9a074268e111c81d98e5fb11d"
+      },
+      "source_count": 5
+    },
+    {
+      "id": "06_sdk_coverage",
+      "title": "冻结 SDK 的积分相关入口覆盖",
+      "files": [
+        {
+          "path": "figures/numerical_sources/06_sdk_coverage.json",
+          "bytes": 10501,
+          "sha256": "8d062f675ceff4f658afff103c54c59f7714b77097f20cc8b09322f5ebba786a"
+        },
+        {
+          "path": "figures/thesis_png/06_sdk_coverage.png",
+          "bytes": 124386,
+          "sha256": "b9479dc106a6d02b6c0454e8bd36ccaaa052a6e0166877efea638901404ab9ff"
+        },
+        {
+          "path": "figures/thesis_pdf/06_sdk_coverage.pdf",
+          "bytes": 30382,
+          "sha256": "43eefc0c02c43fd852870a6d6b8fee40019112652f25ceb3c4d2173a0d116142"
+        }
+      ],
+      "plot_script": "figures/plot.py",
+      "script_sha256": "c4515310250c192f0060ac8902b7ae759f0447b905c434ec362552da5e5c7463",
+      "numeric_source_builder": {
+        "path": "figures/collect_sources.py",
+        "bytes": 13465,
+        "sha256": "88d0ef6acfad8641c7f16102e9250b40ab4610a9a074268e111c81d98e5fb11d"
+      },
+      "source_count": 2
+    },
+    {
+      "id": "07_faults",
+      "title": "本轮故障注入的逐组结果",
+      "files": [
+        {
+          "path": "figures/numerical_sources/07_faults.json",
+          "bytes": 12328,
+          "sha256": "acf70b7a02fb0260520a60239ceef70056a75093106de44e21778ccf56c5af95"
+        },
+        {
+          "path": "figures/thesis_png/07_faults.png",
+          "bytes": 101398,
+          "sha256": "f60408281d39b385d3a8fac6e33f0c6a798a3f535f6c9d631fb2d1a810c8ebcd"
+        },
+        {
+          "path": "figures/thesis_pdf/07_faults.pdf",
+          "bytes": 25979,
+          "sha256": "41b7d5e2b5e592851143599791fd9324b7cfa6fa6d472834633728551f331f88"
+        }
+      ],
+      "plot_script": "figures/plot.py",
+      "script_sha256": "c4515310250c192f0060ac8902b7ae759f0447b905c434ec362552da5e5c7463",
+      "numeric_source_builder": {
+        "path": "figures/collect_sources.py",
+        "bytes": 13465,
+        "sha256": "88d0ef6acfad8641c7f16102e9250b40ab4610a9a074268e111c81d98e5fb11d"
+      },
+      "source_count": 56
+    },
+    {
+      "id": "08_admission",
+      "title": "新台架的最终构建资格",
+      "files": [
+        {
+          "path": "figures/numerical_sources/08_admission.json",
+          "bytes": 5125,
+          "sha256": "80e1dc44df68e2ef36e9c490888d1404939a7c6b13a854c84d64f21b171ef2ba"
+        },
+        {
+          "path": "figures/thesis_png/08_admission.png",
+          "bytes": 309405,
+          "sha256": "94f0b2db84b330db06e5b557edad515d2adbeee6d023db0fdb072632f7f320d2"
+        },
+        {
+          "path": "figures/thesis_pdf/08_admission.pdf",
+          "bytes": 47476,
+          "sha256": "7f344414435eaa16baad46e2cb5dbf66075d23f0f5b41bbc841276b1603c1151"
+        }
+      ],
+      "plot_script": "figures/plot.py",
+      "script_sha256": "c4515310250c192f0060ac8902b7ae759f0447b905c434ec362552da5e5c7463",
+      "numeric_source_builder": {
+        "path": "figures/collect_sources.py",
+        "bytes": 13465,
+        "sha256": "88d0ef6acfad8641c7f16102e9250b40ab4610a9a074268e111c81d98e5fb11d"
+      },
+      "source_count": 11
+    }
+  ]
+}

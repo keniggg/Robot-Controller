@@ -1,0 +1,46 @@
+{
+  "inputs": [
+    {
+      "asset": "raw/physics/formal_001/physics_trace.jsonl",
+      "sha256": "e96b3ba08ceb81408eb5e60ee60017b6730355559ddb9aa0d4d8ac742c574baa"
+    },
+    {
+      "asset": "plans/native_formal_reference.npz",
+      "sha256": "c04048df5c6426073e9b57a9ccf46e90e73569a118245939fbd3536e37305038"
+    },
+    {
+      "asset": "plans/native_formal_reference.json",
+      "sha256": "b878ded9ad6cb9f904f0b997800b725ae8a40f616b5f681a11ddde918026242e"
+    },
+    {
+      "asset": "plans/fcl_actual_references/reference_coverage.json",
+      "sha256": "d123b1ebd9a4159faafc9ce38043c11eaa77948549cbf86095a89411a68f87dd"
+    },
+    {
+      "asset": "plans/native_reference_admission.json",
+      "sha256": "f89a6c901c079df985f548587544fe54c303fa20ceace98a089314827ae4b077"
+    },
+    {
+      "asset": "configs/formal_dynamics_scope.json",
+      "sha256": "a342372be0b18507d0f67879604ab564f9ec62bb6e7a6570cd73f008a819b009"
+    },
+    {
+      "asset": "audit/init/independent_camera_settled/observed_start.json",
+      "sha256": "e7793bc1944ade79ccf794d042c3d4a45ca386ce7d719cebb5747a10f98898cf"
+    },
+    {
+      "asset": "source_snapshot/native_build/native_measured.cpp",
+      "sha256": "95b86d41cd4fdf441baeda76d132915ba16c9ad4026e17f2b90568958918734c"
+    },
+    {
+      "asset": "source_snapshot/native_build/native_measured",
+      "sha256": "0229eba576122569c000e753645a4e93e84273b709c3f773a5dd33f5345ff5a7"
+    }
+  ],
+  "parent_content_index": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/SHA256SUMS",
+    "sha256": "82a668ed4b97e24facc4b3eaed4e34a81811c3da09545f828f5f898f77398c2d"
+  },
+  "joint_error_rows": 22835,
+  "tracking_maxima_and_signs_verified": true
+}

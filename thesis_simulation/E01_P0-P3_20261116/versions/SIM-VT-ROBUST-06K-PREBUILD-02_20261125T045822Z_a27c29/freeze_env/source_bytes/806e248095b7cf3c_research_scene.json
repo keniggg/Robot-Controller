@@ -1,0 +1,33 @@
+{
+  "kind": "research_carton_scene",
+  "source_group_id": "SIM-VT-CARTON-BIND-01_pilot_stationary_01",
+  "r1583_source_number": 1562,
+  "r1583_model": {
+    "path": "/home/zhuyupei/ssd_data/实验记录/Robot-Controller/maintenance/simulation_supplement_completion_20261109T041430Z/link_r1581/experiments/clock_full_r1583/physics/scene/model.xml",
+    "sha256": "2f7b9f6f3d5226adaa7f3b6eb83c9042592a870ecafd141da13bc647f7a808ea"
+  },
+  "r1583_scene_manifest": {
+    "path": "/home/zhuyupei/ssd_data/实验记录/Robot-Controller/maintenance/simulation_supplement_completion_20261109T041430Z/link_r1581/experiments/clock_full_r1583/physics/scene/manifest.json",
+    "sha256": "482db01a5db21947526a752496f69a79c17a3e876dda5877017b5a79db991d09"
+  },
+  "r1583_plan": {
+    "path": "/home/zhuyupei/ssd_data/实验记录/Robot-Controller/maintenance/simulation_supplement_completion_20261109T041430Z/link_r1581/experiments/clock_full_r1583/plan.json",
+    "sha256": "667bde82ce54015015ba69a9ce0fc071132a4bcffe64f33b03be6e04faa78cd3"
+  },
+  "source1562_manifest": {
+    "path": "/home/zhuyupei/ssd_data/实验记录/Robot-Controller/maintenance/simulation_supplement_completion_20261109T041430Z/source_manifest_r1562.json",
+    "sha256": "2c06041f60ee3929c339273933b8458f94bd08c136b1bda12d815ffa1628fbaa"
+  },
+  "frozen_carton_model": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/models/SIM_E02_B/carton_proxy/model.xml",
+    "sha256": "e2821dfa90f275170b9acef6eb8cd2cf41e436f9d12b4a1df5171b83af205dc0"
+  },
+  "frozen_physics": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/models/SIM_E02_B/carton_proxy/physics_config.json",
+    "sha256": "0d8d3768da66ec639590944e7bb7deb0d145dab432273ab91fb1722bf01dea53"
+  },
+  "texture": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/models/SIM_E02_B/carton_proxy/source_rgb_texture.png",
+    "sha256": "ee26edc2818d59c889f1acd0efae2e7f7f16925573f973209c2a345a84cca1fd"
+  }
+}

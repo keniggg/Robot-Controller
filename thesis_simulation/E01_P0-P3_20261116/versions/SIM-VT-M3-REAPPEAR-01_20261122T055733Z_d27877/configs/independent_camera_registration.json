@@ -1,0 +1,16 @@
+{
+  "scope": "Geometry-only screening of the single pre-registered new wrist camera condition",
+  "pre_registered_single_condition": "joint1_yaw_plus_2deg",
+  "geometry_only_candidates": [
+    {
+      "camera_condition_id": "joint1_yaw_plus_2deg",
+      "joint1_delta_deg": 2.0,
+      "use": "sole preregistered start"
+    }
+  ],
+  "pose_change": "Joint1 +2 degrees relative to nominal; prior INDEP-01 used +1 degree.",
+  "frozen_geometry_diagnostic": "At least 90 percent of the original visible pixel count and at least 0.98 in-frame projection ratio, with unchanged intrinsic values, unchanged target geometry, original static motion-contact filter and model limits. Original native FCL path admission remains separate.",
+  "failure_rule": "Stop if the selected +1 degree condition fails geometry, native planning, or exact same-worker detection preflight; never switch the condition.",
+  "use_detector": false,
+  "use_online_masks": false
+}

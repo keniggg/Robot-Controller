@@ -1,0 +1,8 @@
+{
+  "stage": "geometry_136",
+  "manifest_pin": "b2f470ebd5cac418288e801a014bbb58c0796e256f53429521f6b4b1401bdce5",
+  "start_utc": "2026-11-25T05:29:11.442855+00:00",
+  "fixture": true,
+  "motion_permission": false,
+  "real_model_calls": 0
+}

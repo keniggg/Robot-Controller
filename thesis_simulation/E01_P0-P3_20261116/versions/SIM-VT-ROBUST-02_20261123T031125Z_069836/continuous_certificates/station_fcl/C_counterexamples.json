@@ -1,0 +1,119 @@
+{
+  "new_queries": [
+    {
+      "category": "corners",
+      "original_ref_index": 33952,
+      "original_replacement_elapsed_s": 4.542,
+      "new_replacement_elapsed_s": 9.084,
+      "joint_line_fraction": 0.5280444685304284,
+      "reference_q6": [
+        -1.8715393647994027,
+        -0.6919811809172588,
+        1.1391997956893667,
+        0.09493099552539333,
+        -1.1604084772792933,
+        0.9707182722669574
+      ],
+      "error6": [
+        -1.9435319131844153e-08,
+        -0.01295869586213183,
+        -0.011698929114996759,
+        1.2222916973211873e-06,
+        -0.0018034637687665,
+        -0.0048463585891169725
+      ],
+      "new_static_q8": [
+        -1.8715393842347219,
+        -0.7049398767793906,
+        1.12750086657437,
+        0.09493221781709066,
+        -1.1622119410480598,
+        0.9658719136778404,
+        -0.025,
+        0.025
+      ],
+      "pair": [
+        "Link8/diagnostic_target",
+        "Link5/Link2"
+      ],
+      "collision": [
+        [
+          "Link8",
+          "diagnostic_target",
+          0.00025703880584645897
+        ]
+      ],
+      "actual_distance": [
+        -0.00025703880584645897,
+        0.19535928459598,
+        0.01184813566271682,
+        0.023499207845648056,
+        0.008794495713068838,
+        -0.00025703880584645897
+      ],
+      "previous_receipt": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-01_20261122T120214Z_b6197c/collision_analysis/path_robust_SMALL_CORRECTION/corners_receipt.json",
+        "sha256": "4c9220e49fd7b7c191c58a45da2ba62eb816f7966c4b174d2c65ab40dbdfcafb"
+      }
+    },
+    {
+      "category": "joint_box",
+      "original_ref_index": 34208,
+      "original_replacement_elapsed_s": 5.054,
+      "new_replacement_elapsed_s": 10.108,
+      "joint_line_fraction": 0.6349708597777419,
+      "reference_q6": [
+        -1.8722866528648057,
+        -0.6866130571902203,
+        1.134386702107279,
+        0.11494765653006574,
+        -1.1760420549708424,
+        0.9604869960196777
+      ],
+      "error6": [
+        7.48578563213309e-05,
+        -0.01173736941685155,
+        -0.010794167020011389,
+        0.00017270266490224118,
+        0.000130682500438295,
+        -0.0024298374734157933
+      ],
+      "new_static_q8": [
+        -1.8722117950084844,
+        -0.6983504266070718,
+        1.1235925350872678,
+        0.11512035919496798,
+        -1.175911372470404,
+        0.9580571585462619,
+        -0.025,
+        0.025
+      ],
+      "pair": [
+        "Link8/diagnostic_target",
+        "Link5/Link2"
+      ],
+      "collision": [
+        [
+          "Link8",
+          "diagnostic_target",
+          0.00010385247681161613
+        ]
+      ],
+      "actual_distance": [
+        -0.00010385247681161613,
+        0.19536492980319003,
+        0.013841641306990405,
+        0.024072016979215138,
+        0.010881800699749202,
+        -0.00010385247681161613
+      ],
+      "previous_receipt": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-01_20261122T120214Z_b6197c/collision_analysis/path_robust_SMALL_CORRECTION/joint_box_receipt.json",
+        "sha256": "fbfe67000559371cb294e05618f5322dceee2556ea7cebdd01ded7603ff99350"
+      }
+    }
+  ],
+  "retime_ratio": 2.0,
+  "unchanged_joint_segment_endpoints": true,
+  "closed_path_position_set_identical": true
+}

@@ -1,0 +1,94 @@
+--- /home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/.runtime/simulation_resume_r1017/review_clock_full_r1584.py
++++ /home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/.runtime/simulation_resume_r1017/staging_resume_r1578/archive_review_r1589/review_clock_archive_r1589.py
+@@ -1,8 +1,8 @@
+ """Review one predeclared complete R5 supplemental-view through loaded-closure case.
+ 
+ No physics is advanced and no missing original result is manufactured. Failed
+-and incomplete runs still receive a review. Only the exact owned data services
+-are closed, in finally, after the task itself is verified stopped.
++and incomplete runs still receive a review. This derivative performs read-only re-review after the original1584 cleanup;
++no data service is started, stopped, or reconfigured.
+ """
+ import argparse
+ import ast
+@@ -41,6 +41,10 @@
+ CONTROL_SOURCE = C/'source_manifest_r1521.json'
+ RESUME_SOURCE = C/'source_manifest_r1471.json'
+ AFFINITY_PLAN = C/'affinity_plan_r1520/criteria.json'
++CLOCK_PLAN = C/'clock_publication_plan_r1562/criteria.json'
++ORIGINAL_REVIEW = C/'runtime_review_r1584/results.json'
++CORRECTION_OUTPUT = C/'runtime_review_r1589'
++ORIGINAL_REVIEW_SHA = '0d76e0e868aaf96a3f1152d0a2cc788e6ecb60836afe9c1bb7a646675ddf8257'
+ FAILED_STORAGE_PLAN = C/'sensor_storage_plan_r1423/criteria.json'
+ CODEC_SUPPORT = Path(__file__).with_name('clock_trial_support_r1579.py')
+ sys.path.insert(0,str(Path(__file__).parent))
+@@ -1498,7 +1502,7 @@
+     """Find exact old bytes only in the explicitly declared correction archives."""
+     target=json.loads(checked_path(reference(manifest_path)).read_bytes())['canonical_source_sha256']
+     result={}
+-    for plan_path in [LOADER_PLAN,*[stage[0] for stage in SOURCE_CORRECTIONS],FAILED_STORAGE_PLAN,CODEC_PLAN,ARRIVAL_PLAN,CALLER_PLAN,AFFINITY_PLAN]:
++    for plan_path in [LOADER_PLAN,*[stage[0] for stage in SOURCE_CORRECTIONS],FAILED_STORAGE_PLAN,CODEC_PLAN,ARRIVAL_PLAN,CALLER_PLAN,AFFINITY_PLAN,CLOCK_PLAN]:
+         plan=json.loads(checked_path(reference(plan_path)).read_bytes())
+         predecessor=json.loads(checked_path(plan['previous_manifest']).read_bytes())['canonical_source_sha256']
+         for path in plan.get('changed_sources',[]):
+@@ -2183,8 +2187,17 @@
+     parser.add_argument('--output', type=Path)
+     args = parser.parse_args()
+     configure_case(args.case)
+-    out = args.output.absolute() if args.output else REVIEW_OUTPUT
+-    if out!=REVIEW_OUTPUT:raise ValueError('review output must be this exact predeclared case output')
++    original_ref=reference(ORIGINAL_REVIEW)
++    if original_ref['sha256']!=ORIGINAL_REVIEW_SHA:
++        raise ValueError('original1584 failed audit changed')
++    original_review=json.loads(checked_path(original_ref).read_bytes())
++    if (original_review.get('cleanup_complete') is not True or original_review.get('review_error') is not None
++            or original_review.get('source_manifest')!=reference(MANIFEST)
++            or original_review.get('task_output')!=str(P) or len(original_review.get('checks',{}))!=32):
++        raise ValueError('original1584 completed audit/source/cleanup binding differs')
++    correction_proof=clock_source_transition()
++    out = args.output.absolute() if args.output else CORRECTION_OUTPUT
++    if out!=CORRECTION_OUTPUT:raise ValueError('read-only correction requires fresh1589 output')
+     if out.parent != C or out.resolve() != out:
+         raise ValueError('new direct campaign child output required')
+     task = unit_info(TASK)
+@@ -3846,12 +3859,34 @@
+         owned = [(RENDER_UNIT, 'simulation_validation.render_broker', RENDER/'session.json'),
+                  (DISPATCH, 'simulation_validation.gpu_registration_dispatch', LINK/'session.json'),
+                  (BROKER, 'simulation_validation.gpu_broker', LINK/'session.json')]
+-        cleanup = ([close_render_reviewed()]+[close_exact(unit, module, session) for unit, module, session in owned[1:]]
+-            if inactive(task_at_cleanup) else [dict(unit=unit, attempted=False,
+-                error='task is no longer inactive; owned data service left untouched', after=unit_info(unit))
+-                for unit, _, _ in owned])
+-        result['cleanup'] = cleanup
+-        result['cleanup_complete'] = all(not row.get('error') and inactive(row['after']) for row in cleanup)
++        # Read-only derivative: retain original cleanup evidence and observe
++        # actual inactivity; never invoke either original stop helper.
++        result['cleanup'] = original_review['cleanup']
++        current_units={unit:unit_info(unit) for unit, _, _ in owned}
++        result['cleanup_complete'] = (original_review['cleanup_complete']
++            and inactive(task_at_cleanup) and all(inactive(value) for value in current_units.values()))
++        protected_checks=set(original_review['checks'])-{
++            'actual_dynamic_closure_finger_policy','actual_original_inactive_terminal_handoff',
++            'actual_completion_source_deadline_loop'}
++        untouched_checks_equal=(set(result['checks'])==set(original_review['checks'])
++            and all(result['checks'][name]==original_review['checks'][name] for name in protected_checks))
++        original_preserved=reference(ORIGINAL_REVIEW)==original_ref
++        result['historical_archive_review_correction']=dict(original_review=original_ref,
++            original_failed_reasons=original_review['reasons'],original_failed_checks={
++                k:v for k,v in original_review['checks'].items() if not v},
++            clock_publication_plan=reference(CLOCK_PLAN),exact_clock_source_transition=correction_proof,
++            added_archive_plan_only=True,unchanged_other29_check_values=untouched_checks_equal,
++            original_result_preserved=original_preserved,cleanup_reexecuted=False,
++            original_cleanup_reused=True,current_units_observation_only=current_units,
++            physical_steps_executed_by_correction=0,tests_reexecuted=False,
++            old_user_interrupted1567_relabelled=False)
++        if not untouched_checks_equal or not original_preserved:
++            result['review_error']=dict(type='ValueError',message='unrelated check values or original1584 changed during correction')
++            result['classification']='independent_phase_review_incomplete'
++            for name in ('simulation_phase_success','full_task_passed','original30_checks_passed',
++                         'candidate_full_phase_passed','all32_evidence_checks_passed',
++                         'clock_publication_candidate_full_phase_passed'):
++                result[name]=False
+         result.update(display_before=display_before, display_after=unit_info(DISPLAY),
+             resident_display_untouched=True, load_unit_observation_only=dict(not_configured_in_review=True),
+             missing_original_results_fabricated=False)

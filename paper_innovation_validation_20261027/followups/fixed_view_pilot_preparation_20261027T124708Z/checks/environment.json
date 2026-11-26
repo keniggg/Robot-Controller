@@ -1,0 +1,30 @@
+{
+  "utc": "2026-10-27T12:48:44.848512+00:00",
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "load": [
+    0.6,
+    2.01,
+    4.22
+  ],
+  "memory": "MemTotal:       16336876 kB\nMemFree:          570376 kB\nMemAvailable:   10270524 kB\nBuffers:         5273364 kB\nCached:          3252056 kB\nSwapCached:       178436 kB\nActive:          8693848 kB\nInactive:        4559260 kB\nActive(anon):    1709212 kB\nInactive(anon):  3063136 kB\nActive(file):    6984636 kB\nInactive(file):  1496124 kB\nUnevictable:        1264 kB\nMlocked:            1264 kB\nSwapTotal:       4194300 kB\nSwapFree:         673100 kB\nDirty:              1480 kB\nWriteback:             0 kB\nAnonPages:       4684512 kB\nMapped:           438476 kB\nShmem:             44660 kB\nKReclaimable:    1556696 kB\nSlab:            1904244 kB\nSReclaimable:    1556696 kB\nSUnreclaim:       347548 kB\nKernelStack:       26352 kB\nPageTables:        67560 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:    12362736 kB\nCommitted_AS:   24211732 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:       78216 kB\nVmallocChunk:          0 kB\nPercpu:           108544 kB\nHardwareCorrupted:     0 kB\nAnonHugePages:     83968 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:         0 kB\nFilePmdMapped:         0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:      649024 kB\nDirectMap2M:    14030848 kB\nDirectMap1G:     4194304 kB\n",
+  "io_pressure": "some avg10=0.00 avg60=0.00 avg300=0.30 total=486043602\nfull avg10=0.00 avg60=0.00 avg300=0.25 total=442000835\n",
+  "disk": {
+    "total": 115529863168,
+    "used": 71025733632,
+    "free": 43633762304
+  },
+  "cpu_cgroup": "13:rdma:/\n12:freezer:/\n11:misc:/\n10:devices:/user.slice\n9:hugetlb:/\n8:cpuset:/\n7:perf_event:/\n6:blkio:/\n5:memory:/user.slice/user-1000.slice/user@1000.service\n4:cpu,cpuacct:/\n3:pids:/user.slice/user-1000.slice/user@1000.service\n2:net_cls,net_prio:/\n1:name=systemd:/user.slice/user-1000.slice/user@1000.service/app-code-5424.scope\n0::/user.slice/user-1000.slice/user@1000.service/app-code-5424.scope\n"
+}

@@ -1,0 +1,30 @@
+{
+  "id": "fig02_budget",
+  "title": "One-time budget",
+  "subtitle": "Durable markers from the normal software fixture",
+  "kind": "diagram",
+  "plot": {
+    "labels": [
+      "Attempt claimed",
+      "Trial and nonce consumed",
+      "Witness reserved",
+      "Child reserved edge",
+      "Final outcome"
+    ],
+    "details": [
+      "Exclusive global attempt recorded",
+      "Both persistent indices identify this ticket",
+      "Separate witness registered the same edge",
+      "Fixture budget 1 to 0",
+      "Signed evidence and process exit recorded"
+    ]
+  },
+  "footnote": "The candidate has one compiled call site. The authorized native budget for this task is zero.",
+  "sources": {
+    "fault_injection/handshake/qualification_v2/normal/ledger/EDGE_ATTEMPTED.json": "0529264747eadf91df395073bdf94945eafaa3d496a3bbce5766ff0327f8f7ce",
+    "fault_injection/handshake/qualification_v2/normal/ledger/by_trial/t_f2bdf8158a184f9388c59eb3a0dbcb63/CONSUMED.json": "2cb483b2bfbad209256bba02ec0007ce4bf13d5d6206a3faa9f526d0c4764d3a",
+    "fault_injection/handshake/qualification_v2/normal/observer/witness/reservation.json": "ff9df240dfbb4d5e5271bcc94508babd35ffc719732cf9474b2befe5a7001321",
+    "fault_injection/handshake/qualification_v2/normal/ledger/by_trial/t_f2bdf8158a184f9388c59eb3a0dbcb63/BUDGET_RESERVED.json": "5b1322b22017434f2d85e20698bc06d4661376e09de4f19f04f770515a2d9d1c",
+    "fault_injection/handshake/qualification_v2/normal/observer/witness/attestation.json": "7a97ffdadd872e9025cfd131cb3d0753c3817654fc63e345dbbad5cd3d6e99cc"
+  }
+}

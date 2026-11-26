@@ -1,0 +1,21 @@
+{
+  "execution_mode": "SHADOW_ONLY",
+  "actuation_enabled": false,
+  "physics_stepping_enabled": false,
+  "motion_certificate_generation": "unavailable",
+  "trusted_live_certificate_issuer": null,
+  "watchdog_timeout_s": 0.25,
+  "tactile_max_age_s": 0.04,
+  "robot_feedback_max_age_for_hold_s": 0.08,
+  "command_activity_comparison_tolerance_m": 0.00025,
+  "archived_commanded_gap_range_m": [0.0, 0.05],
+  "numeric_joint_limit_tolerance": 0.000001,
+  "dual_finger_aperture": "q_right_minus_q_left_joint_travel_proxy_only",
+  "shadow_acceptance_scope": "journal_only",
+  "software_fixture_min_clearance_m": 0.005,
+  "software_clearance_is_physical_safety_evidence": false,
+  "contact_loss_latch_source": "transition of valid causal estimator outputs only",
+  "contact_loss_reset": "explicit trial reset",
+  "keep_original_estimator_and_advisory": true,
+  "physical_execution_acceptance_and_feedback": null
+}

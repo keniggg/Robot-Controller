@@ -1,0 +1,10 @@
+{
+  "candidate": "A",
+  "candidate_mask_sha256": "2a9c5b46e0b748450dcd4ecb20ec4f961d39d167fe71a7f03c7bde71682d7629",
+  "final_reference_rows": 247,
+  "at_freeze_original": 151,
+  "at_freeze_inflight": 154,
+  "preview_pass": 494,
+  "meaning": "finite frozen-source result only; native all-set decision pending separate mathematical adjudication",
+  "physical_steps": 0
+}

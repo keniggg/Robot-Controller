@@ -1,0 +1,67 @@
+{
+  "scene": "ROBUST06_PREP_fixed_stop_bench",
+  "source_model": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877/models/frozen_scene/model.xml",
+  "source_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+  "model_sha256": "c2e4f6d7c16eb34306a412a0b2a035a842cf6f5157fb15730e1181d07724007c",
+  "asset_sha256": {
+    "Grasp_base_measured_camera.STL": "07e4d4e1438f859511e38f6978e03347dda50ef204312dd1e5cfb4220f8036e7",
+    "Link1.STL": "00ebc589d18069853db01988083deddad2f8f4544df2c4cd10d5fc56da403cc8",
+    "Link2.STL": "52720425532822c71f0c71c4372f3a198e21095b4238f2dac3cc75a4013ec740",
+    "Link3.STL": "ac7a05ab3b75e8f244a28d0ca886338e45acd30e992f5489ae033573f590b62f",
+    "Link4.STL": "d71631f2276387d6f096388edaabf2cf6b6ad081f78768ab72ad02cd31b33d07",
+    "Link5.STL": "d96dc8d494f05feac03b1f22f749f951542dd521b1c8a3234646a2c1035f9f2c",
+    "Link6.STL": "4a27d9c31bce70799bda15268007741ef18b0f929aa3d5e810f90edc51e940ac",
+    "Link7.STL": "ff006151147d25c431d868fc6a0f46b96275690d30526d13c741ffe51ac6fcea",
+    "Link8.STL": "fd49b1a4c9ecf39854d0de1ee3645239aae2427cca6ce7a24b195bf041c6098e",
+    "base_link.STL": "32310d1b2a556da303235b6bb322cac9854ab942554993df50bc81dfc6e3751f"
+  },
+  "retained": "original robot, measured camera, fixed mount plate and its world pose, collision excludes, mechanical joints, actuator parameters and limits, equality, solver, gravity and timestep",
+  "removed_in_new_scene_only": [
+    "diagnostic_target",
+    "detected_support (finite carton worktop)",
+    "carton appearance assets"
+  ],
+  "boundary_type": "six fixed collision boxes + independent all-configurations geometric containment check",
+  "boundary_inner_faces_world_m": [
+    -2.0,
+    2.0
+  ],
+  "wall_thickness_m": 0.02,
+  "basis": "independent simulation bench design dimensions. Positive uniform gap must be verified from actual robot geometry.",
+  "mount": "<body name=\"fixed_base_mount\" pos=\"0 0 0\"><geom name=\"fixed_base_mount_geom\" type=\"box\" size=\"0.07750000059604645 0.07750000059604645 0.02\" pos=\"0.0 0.0 -0.02\" contype=\"1\" conaffinity=\"1\" mass=\"0\" friction=\"1.2 0.08 0.02\" rgba=\".35 .35 .37 1\" /></body>",
+  "source_srdf_sha256": "ac14d9a4de083d30444b3c8e762bc166a61382ec334ac455a93ac792ae6a42c2",
+  "excluded_pair_scope": "Original SRDF robot pairs, fixed base to its matching mount only. All movable robot vs mount and boundary pairs checked separately.",
+  "command_vs_actual": "no software clamp of observed positions; symmetrical nominal finger reference is limited to 0.025 m per side",
+  "historical_reference_q8": [
+    -1.8258121106653962,
+    0.3390097541227267,
+    -0.11351457830353745,
+    -0.010737865515199488,
+    -0.3712233506683252,
+    -0.006135923151542565,
+    -0.025,
+    0.025
+  ],
+  "historical_actual_q8_metadata": [
+    -1.825812095499217,
+    0.3349661807422812,
+    -0.11920352649293574,
+    -0.010730818460017506,
+    -0.37276890309543714,
+    -0.006152439222218725,
+    -0.02499954624715729,
+    0.02500044422391421
+  ],
+  "bench_static_inspection_q8": [
+    -1.8258121106653962,
+    0.3390097541227267,
+    -0.11351457830353745,
+    -0.010737865515199488,
+    -0.3712233506683252,
+    -0.006135923151542565,
+    -0.025,
+    0.025
+  ],
+  "bench_dynamic_initialization": "not executed",
+  "method_B_certificate_applicable": false
+}

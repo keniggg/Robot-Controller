@@ -1,0 +1,109 @@
+{
+  "axes": [
+    {
+      "joint": "Joint1",
+      "units": "rad",
+      "planning_v_max": 0.08,
+      "planning_a_max": 0.75,
+      "research_jerk_limit": 2.730695130911178
+    },
+    {
+      "joint": "Joint2",
+      "units": "rad",
+      "planning_v_max": 0.08,
+      "planning_a_max": 0.75,
+      "research_jerk_limit": 2.730695130911178
+    },
+    {
+      "joint": "Joint3",
+      "units": "rad",
+      "planning_v_max": 0.04,
+      "planning_a_max": 0.75,
+      "research_jerk_limit": 2.730695130911178
+    },
+    {
+      "joint": "Joint4",
+      "units": "rad",
+      "planning_v_max": 0.04,
+      "planning_a_max": 0.75,
+      "research_jerk_limit": 2.730695130911178
+    },
+    {
+      "joint": "Joint5",
+      "units": "rad",
+      "planning_v_max": 0.08,
+      "planning_a_max": 0.75,
+      "research_jerk_limit": 2.730695130911178
+    },
+    {
+      "joint": "Joint6",
+      "units": "rad",
+      "planning_v_max": 0.04,
+      "planning_a_max": 0.75,
+      "research_jerk_limit": 2.730695130911178
+    },
+    {
+      "joint": "left_finger",
+      "units": "m",
+      "planning_v_max": null,
+      "planning_a_max": null,
+      "research_jerk_limit": null,
+      "reason": "no qualified stand-alone bench first-integration envelope for this finger in the planning source"
+    },
+    {
+      "joint": "right_finger",
+      "units": "m",
+      "planning_v_max": null,
+      "planning_a_max": null,
+      "research_jerk_limit": null,
+      "reason": "no qualified stand-alone bench first-integration envelope for this finger in the planning source"
+    }
+  ],
+  "method_b_segments": [
+    {
+      "segment": "source_to_A",
+      "first": 0,
+      "last": 31681,
+      "first_s": 0.0,
+      "last_s": 63.362,
+      "dt_s": 0.002,
+      "sha256_full_file": "cd6873963546a6f20a8bc1ab1658e129e1de216ec6e506404a0891d24428c1fe",
+      "sha256_q8_LE_f64_rows": "c3252cae6cb9de257d9634a59ad1fde0a19b48d40dd3bd5d81d3db66c29c8b7a"
+    },
+    {
+      "segment": "A_to_W",
+      "first": 31681,
+      "last": 33764,
+      "first_s": 63.362,
+      "last_s": 67.528,
+      "dt_s": 0.002,
+      "sha256_full_file": "cd6873963546a6f20a8bc1ab1658e129e1de216ec6e506404a0891d24428c1fe",
+      "sha256_q8_LE_f64_rows": "884dd919ff4c74ef038228b3d6b31c07b35c156f0bcaadcf040131cb56e55bbc"
+    },
+    {
+      "segment": "W_to_B",
+      "first": 33764,
+      "last": 36950,
+      "first_s": 67.528,
+      "last_s": 73.9,
+      "dt_s": 0.002,
+      "sha256_full_file": "cd6873963546a6f20a8bc1ab1658e129e1de216ec6e506404a0891d24428c1fe",
+      "sha256_q8_LE_f64_rows": "67b64ab6e37a23e05b0bb9d0d2fd30fbde8024062072d7a0d4fc867bbf4d6a76"
+    },
+    {
+      "segment": "B_hold",
+      "first": 36950,
+      "last": 37616,
+      "first_s": 73.9,
+      "last_s": 75.232,
+      "dt_s": 0.002,
+      "sha256_full_file": "cd6873963546a6f20a8bc1ab1658e129e1de216ec6e506404a0891d24428c1fe",
+      "sha256_q8_LE_f64_rows": "ca6fa9475867e2af6cae11af3f145e629a686138a9046ab6b1d144efdc61fbd2"
+    }
+  ],
+  "sources": {
+    "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-02_20261123T031125Z_069836/results/design_analytic_limits.csv": "008d686aafb1555f5746659283d1ef04553da5559bd7456b18a501a2ef3a97f6",
+    "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-05_20261123T073404Z_744712/segment_protocols/frozen_segment_parameters.json": "7dc293738915691b05f4c80aaff738df101a68c206a678f578be572ca5e1ac86"
+  },
+  "qualification": "Planning limits belong to the predecessor path; actuator braking capability and acceptable bench commands require independent evidence."
+}

@@ -1,0 +1,25 @@
+{
+  "scope": "06D process-only STOP observation fixture. No physics API or transport. Deadlines are diagnostic policies.",
+  "clock": "host CLOCK_MONOTONIC, same Linux boot",
+  "queue_depth": 1,
+  "normal_rounds": 32,
+  "startup_s": 3,
+  "response_s": 0.35,
+  "term_grace_s": 0.1,
+  "kill_reap_s": 1,
+  "session_s": 15,
+  "owner_sim_step": 0,
+  "retries": 0,
+  "budget_source": "06A admission/wall_watchdog.py used 0.35 s hung fixture and 0.1 s TERM grace. 06D adds a 3 s boot and 15 s session fixture limit. No times are WCET.",
+  "cases": [
+    "normal",
+    "crash",
+    "hang",
+    "wrong_sequence",
+    "journal_fault",
+    "late_freeze",
+    "silent_success"
+  ],
+  "quantiles": "nearest rank with p50,p95,p99,max; 32 correlated same-host observations, one resident process",
+  "hardware": false
+}

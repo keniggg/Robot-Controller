@@ -1,0 +1,49 @@
+{
+  "status": "PASS",
+  "model_hash": "c2e4f6d7c16eb34306a412a0b2a035a842cf6f5157fb15730e1181d07724007c",
+  "scene_hash": "bc73d823248d5f0edf23d71af8d9b2578e05cd4ecdd0ca6d7b9e5f85ef35bf0a",
+  "local_domain_hash": "04c984e3deec27e963547a3921a17380fe9fefc9557d1322c1a38371e65203f7",
+  "equilibrium_hash": "337cba22bc0a9f22287dcd752f44dbcb6f41219e8326d75390481955d90e03cd",
+  "equilibrium_root_certificate_hash": "edf1e793a454d9d5946c463c31c2df710b323e5fdb53227721a98a077712c158",
+  "path_hash": "99fe4dd38fa36777366bf976fa217bf81d9b5b6076796a985817a89e7544a3e2",
+  "controller_hash": "3274d86c669ab32026f3fce32d5a16709213cbfbca90203a115c27080f0bbae2",
+  "controller_hash_schema": "SHA256 of UTF-8 sorted compact JSON of controller_files; original owner/adapter/boundary/static port",
+  "controller_files": {
+    "stop_owner.py": "6c75fed297597d0ba307e76c5c40b5d9d16a617165af1af5aea14c467b3f9542",
+    "stop_owner_adapter.py": "6719cf3390407d3678fffed3fe536593e9e9908e934ae8c35445e48feb8ec56a",
+    "boundary.py": "34ac77b021d298f57cc42eddf506ca5440fa0bcac4d69c645c3dfc821713a654",
+    "native_port.py": "772ea66a588f0eb711590a0579322c779a0d62b5fac72ad876b2bb61936f252a"
+  },
+  "source_state_hash": "7a811f8a113bdc2e48ffb45d4c5c3efb1f4433ec09d5525347c81436190971ed",
+  "old_state_hash": "4726805ea5c0015349a5de63e800414118ce784242769af51835e2758083bdf3",
+  "old_path_hash": "0522144d17e17bde57a9116a20d62f8bbd6e83b9f2644fb2f535090c014ebb83",
+  "continuous_certificate_hash": "4310858a2a19323a9f71124f70564b9c282a5a3c56abd89c651542b357ffe6c0",
+  "roster_hash": "8357591cd4f024ddd2a5295f6294054b51d30fc73e74db19eda4fdd913926fd5",
+  "urdf_hash": "9fd279d45fffdebc7314fa76a311290c0a7ffe29ff1abce3f020684389fa34ec",
+  "srdf_hash": "ac14d9a4de083d30444b3c8e762bc166a61382ec334ac455a93ac792ae6a42c2",
+  "compiled_model_assets": {
+    "Grasp_base_measured_camera.STL": "07e4d4e1438f859511e38f6978e03347dda50ef204312dd1e5cfb4220f8036e7",
+    "Link1.STL": "00ebc589d18069853db01988083deddad2f8f4544df2c4cd10d5fc56da403cc8",
+    "Link2.STL": "52720425532822c71f0c71c4372f3a198e21095b4238f2dac3cc75a4013ec740",
+    "Link3.STL": "ac7a05ab3b75e8f244a28d0ca886338e45acd30e992f5489ae033573f590b62f",
+    "Link4.STL": "d71631f2276387d6f096388edaabf2cf6b6ad081f78768ab72ad02cd31b33d07",
+    "Link5.STL": "d96dc8d494f05feac03b1f22f749f951542dd521b1c8a3234646a2c1035f9f2c",
+    "Link6.STL": "4a27d9c31bce70799bda15268007741ef18b0f929aa3d5e810f90edc51e940ac",
+    "Link7.STL": "ff006151147d25c431d868fc6a0f46b96275690d30526d13c741ffe51ac6fcea",
+    "Link8.STL": "fd49b1a4c9ecf39854d0de1ee3645239aae2427cca6ce7a24b195bf041c6098e",
+    "base_link.STL": "32310d1b2a556da303235b6bb322cac9854ab942554993df50bc81dfc6e3751f"
+  },
+  "interval_pairs": 85,
+  "unresolved": 0,
+  "continuous_lower_m": 0.04348810025886266,
+  "limiting_pair": [
+    "base_link",
+    "Link8"
+  ],
+  "original_box_preserved_bitwise": true,
+  "old_command_sequence_retained": false,
+  "timestamps_and_J1_retained_bitwise": true,
+  "P0": "PASS_STATIC_WITH_DISTINCT_NEW_INITIAL",
+  "P6": "PASS",
+  "motion_authorized": false
+}

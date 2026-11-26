@@ -1,0 +1,57 @@
+{
+  "kind": "matrix",
+  "title": "Integration counts and their scope",
+  "subtitle": "The historical compiler validation, the primary simulation, and an unstarted native test have distinct denominators.",
+  "labels": [
+    "06H / whole process",
+    "06H / formal primary state",
+    "06I / this round",
+    "06I / MJB load experiment"
+  ],
+  "columns": [
+    "Result",
+    "Scope"
+  ],
+  "cell_text": [
+    [
+      "≥ 2",
+      "Exact total unknown"
+    ],
+    [
+      "0",
+      "Formal trials: 0"
+    ],
+    [
+      "0",
+      "No model execution"
+    ],
+    [
+      "Not run",
+      "No entry-counter trace"
+    ]
+  ],
+  "values": [
+    [
+      2,
+      2
+    ],
+    [
+      3,
+      3
+    ],
+    [
+      3,
+      3
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "footnote": "No model was loaded in 06I. A zero work count does not measure the internal behavior of mj_loadModel.",
+  "input_file_sha256": {
+    "inputs/06H/atomic_preflight/qualification_receipt.json": "c10987429502bfb8d5cf17ba96f10dd70d1a5b346ffb5473f945be7d1025eb92",
+    "mjb_zero_step_load/receipt.json": "e73e4de0e12347abc638958cbd89a78eaa543523350cbcc30844112100897d4b",
+    "admission/decision.json": "d17666bc7d62b7cab1c699c6a4e4ac6231f2329fe39743925152839aad09e51b"
+  }
+}

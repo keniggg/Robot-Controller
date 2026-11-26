@@ -1,0 +1,20 @@
+{
+  "pre_registered_pair": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/configs/native_preparation_scope.json",
+    "sha256": "4436bdb877d25afe437d35ae4e28360c41f0905c3e0cb9ee07bdb5b06bc8d9b9"
+  },
+  "freeze": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/configs/native_preparation_scope.json",
+    "sha256": "4436bdb877d25afe437d35ae4e28360c41f0905c3e0cb9ee07bdb5b06bc8d9b9"
+  },
+  "static_qualification": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/configs/native_preparation_scope.json",
+    "sha256": "4436bdb877d25afe437d35ae4e28360c41f0905c3e0cb9ee07bdb5b06bc8d9b9"
+  },
+  "start_geometry": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/configs/native_static_initial.json",
+    "sha256": "f49c5f8ba6b2c6ffcd352440e0a36ddb096ac049eee958862015a0e9569896da"
+  },
+  "exposures": 0,
+  "steps": 0
+}

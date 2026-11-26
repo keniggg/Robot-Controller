@@ -1,0 +1,34 @@
+{
+  "status": "BLOCKED",
+  "whole_domain_restoring_storage": "PROVED",
+  "reference_work_every_prefix_upper_J": 0.0008100000000005052,
+  "parent_native_target_J": 0.0011494310365663177,
+  "tightened_target_J": 0.0013600310365658123,
+  "first_shared_native_edge_positive_defect_upper_J": 0.0,
+  "first_shared_native_edge_defect_J": [
+    -2.8200580864019096e-05,
+    -2.8200546703249685e-05
+  ],
+  "counterexample_to_boxwide_unconditional_monotonicity_J": [
+    6.966104613213202e-05,
+    0.00013443443272403137
+  ],
+  "counterexample_from_frozen_initial": "UNKNOWN",
+  "cumulative_positive_defect_until_verified_hold_end_upper_J": null,
+  "qualified_actual_stopping_time_s": null,
+  "permitted_steps": 0,
+  "physics_integrations": 0,
+  "dispatches": 0,
+  "intermediate_coverage_scope": "This energy certificate proves edge 0 only; the separate interval route can contain later position images without certifying their positive energy defects.",
+  "evidence_sha256": {
+    "discrete_energy_defect/route_A_certificate.json": "ddab25070252ed24589e0196033747a4fee8dcbbb4be783db0ca703617da8b22",
+    "soft_constraint_energy/whole_domain_storage.json": "3026e71a7003721fa8fde25ac8e2acd7184e8a5e8f52b9b2af8db2ad8181aef7",
+    "discrete_energy_defect/first_native_energy.json": "5dfec6b156c786da096931bf728d7d6f402d2a1f3f99ffaca84ddacef739a446",
+    "discrete_energy_defect/nonpassive_mathematical_witness.json": "e9487bc99c35001ba6e4c325a9b8cf3e6a445b8a340858f08386e3cd0eb9e613",
+    "interval_transition/first_boundary.json": "d8150375489b1bcb726b3cd7b752ffbbae4d52438350678069b91ad7b8c3fc97",
+    "discrete_energy_defect/reference_work_all_prefixes.csv": "93ed2353419dd2e04b3e88ab30b74c7d44f8a071cd5429ca18be9897486a00da",
+    "discrete_energy_defect/phase_energy_coverage.csv": "ccfe091fd8ab6fa2f0aaf93d347e018ece0ea71edab464c8554eb14c5a6977ee",
+    "discrete_energy_defect/first_native_energy.csv": "2eeda3f8f7c7718b352b935a05fc2b859927025d4bc672380423e2762dc73872",
+    "reports/P2_双指全域储能与离散能量.md": "a05c4b782e13974989efb548ea55d2378c6011fd55086d6b5545ffd9416e6467"
+  }
+}

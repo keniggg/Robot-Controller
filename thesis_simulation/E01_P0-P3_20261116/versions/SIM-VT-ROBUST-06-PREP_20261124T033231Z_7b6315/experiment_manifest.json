@@ -1,0 +1,78 @@
+{
+  "version": "SIM-VT-ROBUST-06-PREP_20261124T033231Z_7b6315",
+  "task": "SIM-VT-ROBUST-06-PREP",
+  "scope": "zero-integration preparation and static bench inspection",
+  "research_scene": "ROBUST06_PREP_fixed_stop_bench",
+  "storage_backend": "ssd",
+  "writes": "independent research version only",
+  "predecessor_05": "SIM-VT-ROBUST-05_20261123T073404Z_744712",
+  "predecessor_04A": "SIM-VT-ROBUST-04A_20261123T070016Z_173aff",
+  "parent_checksums": [
+    "audit/parent_before.csv",
+    "audit/parent_after.csv",
+    "owner_audit/source_identities.json",
+    "geometry/source_hashes.json"
+  ],
+  "model_sha256": "c2e4f6d7c16eb34306a412a0b2a035a842cf6f5157fb15730e1181d07724007c",
+  "scene_sha256": "bc73d823248d5f0edf23d71af8d9b2578e05cd4ecdd0ca6d7b9e5f85ef35bf0a",
+  "integration_permission": false,
+  "zeros": {
+    "mujoco_integrations": 0,
+    "formal_physical_trials": 0,
+    "actuator_dispatch": 0,
+    "control_target_writes": 0,
+    "hardware_connections": 0,
+    "new_RGBD_exposures": 0,
+    "new_YOLO_forwards": 0,
+    "new_training_runs": 0
+  },
+  "stage_outcome": "BLOCKED",
+  "verification": "audit/final_readback.json",
+  "online_inference": false,
+  "formal_M0_M6": "HOLD",
+  "native_static_pipeline": "isolation/probe_xmcbi0_h",
+  "static_probe_attempts": [
+    {
+      "directory": "isolation/probe_89c5ul11",
+      "returncode": 0,
+      "output": "probe_89c5ul11"
+    },
+    {
+      "directory": "isolation/probe_ddqnd3rw",
+      "returncode": 0,
+      "output": "probe_ddqnd3rw"
+    },
+    {
+      "directory": "isolation/probe_kaqp5gm1",
+      "returncode": 0,
+      "output": "probe_kaqp5gm1"
+    },
+    {
+      "directory": "isolation/probe_key5megh",
+      "returncode": 1,
+      "output": "probe_key5megh"
+    },
+    {
+      "directory": "isolation/probe_xmcbi0_h",
+      "returncode": 0,
+      "output": "probe_xmcbi0_h"
+    }
+  ],
+  "artifacts": {
+    "figures/figure_manifest.json": "88bbb82989ac122cc448f3a01815c5f47967597527eceb2b0ad54904d0d994c4",
+    "reports/P0_八路控制接口源码审计.md": "6d5b03a0cf07cc0f73679b5ac394c729546be552d2de32958423b6a30da51ba8",
+    "reports/P1_八路参考所有权与停止状态机.md": "aa3ba5a6fcda7ae5d53b5d09f1099c505dcdb71154f19774682976427f620d4b",
+    "reports/P2_独立台架与全行程几何核验.md": "db6b12f7f2b3ff5b902d064414e6ba6f6a40a7af883471eb22b73558ec58f052",
+    "reports/P5_八路停止故障注入与软件测试.md": "58188ed43ab952ed0307772a0ece78ddaf7ce4296ba07adfa0673287eedca96a",
+    "reports/SIM-VT-ROBUST-06-PREP_总报告.md": "ec3a6e5f5567c149688a62586a5cc49c08e6b611b7f7bdb1d022b47ed3ebc0dc",
+    "reports/停止记录与制动测量接口.md": "8fc7d81fd2dd728a25af9120a9244ed0ecf794c82416df2e60efc1c9b7eb4915",
+    "reports/复现与Windows手动交接.md": "f4745b0075fd3db97b1bb07283f89039dd5e51bf8f2604fa8feeba1cb03ff227",
+    "reports/第一阶段进度更新.md": "6c7751ec5d96a60303a8fbaacb0063c7462e6595859691feeb264fe0114adb92",
+    "reports/首次积分协议与方法B四段衔接.md": "4192e7fc77ca460f47e138f122284217d7a34081fbef929783c72d134063519f",
+    "results/decision.json": "5a92bf6e8c06ba179f11eaf24761b9aca1cb442ae7f5c6000782758152414539",
+    "results/首次积分准入清单.csv": "cdc3f5b5af480a78709a6b28d1dc7c15ca12c081f220c93742edf41f58a55bf8",
+    "results/data_lineage.csv": "a72d66b434ca979786dd2229a16bc08fe9c150b38569d4e6162801b2b6416de1"
+  },
+  "package_verification": "handoff/双包独立解压回执.json",
+  "comprehensive_digest_file": "SHA256SUMS"
+}

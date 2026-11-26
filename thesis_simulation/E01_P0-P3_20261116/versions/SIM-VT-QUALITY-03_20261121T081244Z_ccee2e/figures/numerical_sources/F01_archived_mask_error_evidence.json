@@ -1,0 +1,486 @@
+{
+  "parent_version": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508",
+  "simulation_derived": true,
+  "score_table": {
+    "path": "results/diagnosis/pixel_quality_full.csv",
+    "sha256": "e9c3a99864d5f33e0fd635be56c0f17b8fe98a2115513b3d114cc90745fc1e9b"
+  },
+  "selection_scope": "specified failure/recovery/contact audit windows, no regression selection",
+  "diagnostic_iou_min": 0.5,
+  "exposures": [
+    {
+      "frame_id": 340,
+      "stage": "Before first breach",
+      "source_step": 11562,
+      "simulation_time_s": 23.123999999998063,
+      "frame_uid": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508_formal:RUN:340",
+      "method": "V1",
+      "q1": "VALID",
+      "source_group_id": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+      "image_shape_hw": [
+        489,
+        653
+      ],
+      "display_roi_xyxy_exclusive": [
+        274,
+        185,
+        481,
+        389
+      ],
+      "roi_is_figure_only": true,
+      "raw_rgb": {
+        "path": "raw/contact_attempt_001/vision/raw_rgb/000340.png",
+        "sha256": "a0e2b8cac489b295643bde3985c57008bbfdaca67df2c0021ffb9c9431a11725"
+      },
+      "raw_depth": {
+        "path": "raw/contact_attempt_001/vision/raw_depth/000340.npy",
+        "sha256": "cff7a684a2f341aa2130ec27474c9c6b7314eb8fbd577f3496d907dacc835a32"
+      },
+      "prediction": {
+        "path": "raw/contact_attempt_001/vision/track_masks/000340_V1.npy",
+        "sha256": "c72fbf9abb03e5334b92abf3c269675047ed5e0af557dec19457c38c0245b002"
+      },
+      "offline_truth": {
+        "path": "supervision/visibility_001_00/visible/000340.npy",
+        "sha256": "0bea66450cc1d618de4267df0a45747e55f47e12320f57791c9528511fcccdf9"
+      },
+      "tp_px": 5241,
+      "fp_px": 2425,
+      "fn_px": 2722,
+      "mask_iou": 0.5045244512899499,
+      "precision": 0.6836681450560919,
+      "recall": 0.6581690317719453,
+      "pred_px": 7666,
+      "area_ratio": 0.9627024990581439,
+      "pred_center_uv": [
+        377.35481346204017,
+        271.998434646491
+      ],
+      "pred_bbox_xyxy": [
+        296,
+        203,
+        440,
+        370
+      ],
+      "centroid_delta_uv": [
+        -6.8437298005492835,
+        -6.746510725856126
+      ],
+      "fp_bbox_xyxy": [
+        296,
+        203,
+        440,
+        370
+      ],
+      "fn_bbox_xyxy": [
+        312,
+        243,
+        458,
+        330
+      ],
+      "fp_centroid_uv": [
+        369.0874226804124,
+        270.52288659793817
+      ],
+      "fn_centroid_uv": [
+        390.0102865540044,
+        290.4202792064658
+      ]
+    },
+    {
+      "frame_id": 341,
+      "stage": "First IoU breach",
+      "source_step": 11595,
+      "simulation_time_s": 23.189999999998026,
+      "frame_uid": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508_formal:RUN:341",
+      "method": "V1",
+      "q1": "VALID",
+      "source_group_id": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+      "image_shape_hw": [
+        489,
+        653
+      ],
+      "display_roi_xyxy_exclusive": [
+        274,
+        185,
+        481,
+        390
+      ],
+      "roi_is_figure_only": true,
+      "raw_rgb": {
+        "path": "raw/contact_attempt_001/vision/raw_rgb/000341.png",
+        "sha256": "6c85f47a69f02e0f510f26eb9395d20555a9704596e7e5119a724c77b2ab2659"
+      },
+      "raw_depth": {
+        "path": "raw/contact_attempt_001/vision/raw_depth/000341.npy",
+        "sha256": "13654a16c7a8c468922cc6295e469e0de8981b506a8a6ac60cd8a76e2f60693e"
+      },
+      "prediction": {
+        "path": "raw/contact_attempt_001/vision/track_masks/000341_V1.npy",
+        "sha256": "4b8410c7e2efd56be35b4cb008b8c2cdcfa61a55ed61572c65e1877ebdea6091"
+      },
+      "offline_truth": {
+        "path": "supervision/visibility_001_01/visible/000341.npy",
+        "sha256": "03375e5d4fbe587f0bb3314b2b2e61a6279e2acdfdaaf91a9eec132227fef5fb"
+      },
+      "tp_px": 5222,
+      "fp_px": 2471,
+      "fn_px": 2756,
+      "mask_iou": 0.49976074265479953,
+      "precision": 0.6787989080982711,
+      "recall": 0.6545500125344698,
+      "pred_px": 7693,
+      "area_ratio": 0.9642767610930058,
+      "pred_center_uv": [
+        377.44832965033146,
+        272.38099571038606
+      ],
+      "pred_bbox_xyxy": [
+        296,
+        203,
+        440,
+        371
+      ],
+      "centroid_delta_uv": [
+        -7.00190850459461,
+        -6.806269268305357
+      ],
+      "fp_bbox_xyxy": [
+        296,
+        203,
+        440,
+        371
+      ],
+      "fn_bbox_xyxy": [
+        312,
+        243,
+        458,
+        331
+      ],
+      "fp_centroid_uv": [
+        369.1303116147309,
+        270.9299878591663
+      ],
+      "fn_centroid_uv": [
+        390.25943396226415,
+        290.78265602322205
+      ]
+    },
+    {
+      "frame_id": 345,
+      "stage": "New detector anchor",
+      "source_step": 11728,
+      "simulation_time_s": 23.45599999999788,
+      "frame_uid": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508_formal:RUN:345",
+      "method": "V1",
+      "q1": "VALID",
+      "source_group_id": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+      "image_shape_hw": [
+        489,
+        653
+      ],
+      "display_roi_xyxy_exclusive": [
+        291,
+        195,
+        482,
+        372
+      ],
+      "roi_is_figure_only": true,
+      "raw_rgb": {
+        "path": "raw/contact_attempt_001/vision/raw_rgb/000345.png",
+        "sha256": "99038c63db94c73a7f4bde4af32035c9a177fa5b1bf179d531dadf98104614e3"
+      },
+      "raw_depth": {
+        "path": "raw/contact_attempt_001/vision/raw_depth/000345.npy",
+        "sha256": "286b9d2a8ec5983852f895ffcfe26e9f9a5d28aa0a2219007bfadaf7571fee79"
+      },
+      "prediction": {
+        "path": "raw/contact_attempt_001/vision/track_masks/000345_V1.npy",
+        "sha256": "af182e002ba9c42d34180fb3ae069ba0fbab4e9c7fcec8b039adf4c62d6bc188"
+      },
+      "offline_truth": {
+        "path": "supervision/visibility_001_01/visible/000345.npy",
+        "sha256": "4dfa9292b6c5c22a1c272737febab39f72c740a6ba7ec306d69d18875f2dfbe3"
+      },
+      "tp_px": 6402,
+      "fp_px": 417,
+      "fn_px": 1637,
+      "mask_iou": 0.7570955534531694,
+      "precision": 0.9388473383194017,
+      "recall": 0.7963677074262968,
+      "pred_px": 6819,
+      "area_ratio": 0.8482398308247294,
+      "pred_center_uv": [
+        389.90629124505057,
+        285.1533949259422
+      ],
+      "pred_bbox_xyxy": [
+        325,
+        227,
+        459,
+        353
+      ],
+      "centroid_delta_uv": [
+        4.508729359243887,
+        4.183498172614691
+      ],
+      "fp_bbox_xyxy": [
+        325,
+        227,
+        458,
+        353
+      ],
+      "fn_bbox_xyxy": [
+        313,
+        213,
+        459,
+        348
+      ],
+      "fp_centroid_uv": [
+        349.90167865707434,
+        331.83693045563547
+      ],
+      "fn_centroid_uv": [
+        357.5742211362248,
+        276.50091631032376
+      ]
+    },
+    {
+      "frame_id": 803,
+      "stage": "Persistent mismatch begins",
+      "source_step": 26995,
+      "simulation_time_s": 53.99000000002002,
+      "frame_uid": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508_formal:RUN:803",
+      "method": "V1",
+      "q1": "VALID",
+      "source_group_id": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+      "image_shape_hw": [
+        489,
+        653
+      ],
+      "display_roi_xyxy_exclusive": [
+        309,
+        323,
+        451,
+        489
+      ],
+      "roi_is_figure_only": true,
+      "raw_rgb": {
+        "path": "raw/contact_attempt_001/vision/raw_rgb/000803.png",
+        "sha256": "7ff27af08dab643e40200c37223c19323f26bd31ee922c9349c7699338d4b9e0"
+      },
+      "raw_depth": {
+        "path": "raw/contact_attempt_001/vision/raw_depth/000803.npy",
+        "sha256": "bf2416a73a0546b9cb241b6817e914649382d9f144c58d2a9f75dd8a54ddbd4e"
+      },
+      "prediction": {
+        "path": "raw/contact_attempt_001/vision/track_masks/000803_V1.npy",
+        "sha256": "0a26b8d8783186b232c2493724e75704f2d0d8d9849ed11d590ecfbcc82e9f41"
+      },
+      "offline_truth": {
+        "path": "supervision/visibility_001_03/visible/000803.npy",
+        "sha256": "89db8eabd3f376aae7fb71deeb98435f056bf35b74b13dfd97331aa26acf557b"
+      },
+      "tp_px": 6003,
+      "fp_px": 3098,
+      "fn_px": 2908,
+      "mask_iou": 0.4998750936797402,
+      "precision": 0.6595978463905066,
+      "recall": 0.673661766356189,
+      "pred_px": 9101,
+      "area_ratio": 1.0213219616204692,
+      "pred_center_uv": [
+        387.791341610812,
+        412.503021645973
+      ],
+      "pred_bbox_xyxy": [
+        341,
+        341,
+        428,
+        488
+      ],
+      "centroid_delta_uv": [
+        12.722662450223993,
+        -21.6047103706357
+      ],
+      "fp_bbox_xyxy": [
+        341,
+        341,
+        428,
+        488
+      ],
+      "fn_bbox_xyxy": [
+        331,
+        381,
+        371,
+        488
+      ],
+      "fp_centroid_uv": [
+        387.25564880568106,
+        375.46546158812134
+      ],
+      "fn_centroid_uv": [
+        348.23452544704264,
+        439.24896836313616
+      ]
+    },
+    {
+      "frame_id": 1000,
+      "stage": "First contact-period exposure",
+      "source_step": 33562,
+      "simulation_time_s": 67.12400000002496,
+      "frame_uid": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508_formal:RUN:1000",
+      "method": "V1",
+      "q1": "VALID",
+      "source_group_id": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+      "image_shape_hw": [
+        489,
+        653
+      ],
+      "display_roi_xyxy_exclusive": [
+        306,
+        336,
+        465,
+        489
+      ],
+      "roi_is_figure_only": true,
+      "raw_rgb": {
+        "path": "raw/contact_attempt_001/vision/raw_rgb/001000.png",
+        "sha256": "a620954c87a999dc05775265ea61324c56d6ef33999c51614a4e9380ea043c17"
+      },
+      "raw_depth": {
+        "path": "raw/contact_attempt_001/vision/raw_depth/001000.npy",
+        "sha256": "a48ae1fe49b17cdc6ee52f0c79708117a1e7869c069ca637061d32ff26b86a2b"
+      },
+      "prediction": {
+        "path": "raw/contact_attempt_001/vision/track_masks/001000_V1.npy",
+        "sha256": "9fb3ddf79e39bc7e66df6f33890bb78d1b6e63d7c70af75064cbfce7c60fd52a"
+      },
+      "offline_truth": {
+        "path": "supervision/visibility_001_00/visible/001000.npy",
+        "sha256": "7fcf629a55774cc41304d773513c5f283a1053ad37f44a8d433211da7ca96043"
+      },
+      "tp_px": 5876,
+      "fp_px": 4970,
+      "fn_px": 2168,
+      "mask_iou": 0.45151375441831876,
+      "precision": 0.5417665498801402,
+      "recall": 0.7304823470909995,
+      "pred_px": 10846,
+      "area_ratio": 1.3483341621084037,
+      "pred_center_uv": [
+        394.3859487368615,
+        422.7222017333579
+      ],
+      "pred_bbox_xyxy": [
+        341,
+        354,
+        442,
+        488
+      ],
+      "centroid_delta_uv": [
+        13.58075231716981,
+        -27.274317411346203
+      ],
+      "fp_bbox_xyxy": [
+        341,
+        354,
+        442,
+        488
+      ],
+      "fn_bbox_xyxy": [
+        328,
+        413,
+        363,
+        488
+      ],
+      "fp_centroid_uv": [
+        394.07565392354127,
+        391.9090543259557
+      ],
+      "fn_centroid_uv": [
+        343.28551660516604,
+        453.28182656826567
+      ]
+    },
+    {
+      "frame_id": 1012,
+      "stage": "Last contact-period exposure",
+      "source_step": 33962,
+      "simulation_time_s": 67.9240000000231,
+      "frame_uid": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508_formal:RUN:1012",
+      "method": "V1",
+      "q1": "VALID",
+      "source_group_id": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+      "image_shape_hw": [
+        489,
+        653
+      ],
+      "display_roi_xyxy_exclusive": [
+        305,
+        336,
+        465,
+        489
+      ],
+      "roi_is_figure_only": true,
+      "raw_rgb": {
+        "path": "raw/contact_attempt_001/vision/raw_rgb/001012.png",
+        "sha256": "01c0df27647d99809fb8d0f4d348921c75ca01037355f77f7eb7718461348a6a"
+      },
+      "raw_depth": {
+        "path": "raw/contact_attempt_001/vision/raw_depth/001012.npy",
+        "sha256": "b4d53ad5ad8d47e8a740949c9b170f7dcae53f84106c480530792f43a86c21e7"
+      },
+      "prediction": {
+        "path": "raw/contact_attempt_001/vision/track_masks/001012_V1.npy",
+        "sha256": "9fb3ddf79e39bc7e66df6f33890bb78d1b6e63d7c70af75064cbfce7c60fd52a"
+      },
+      "offline_truth": {
+        "path": "supervision/visibility_001_00/visible/001012.npy",
+        "sha256": "a4b8bda99b084a681d18c0649aa2ae8189f40fae54febb4a1428e0722fb7cd7d"
+      },
+      "tp_px": 5817,
+      "fp_px": 5029,
+      "fn_px": 2224,
+      "mask_iou": 0.44506503442999235,
+      "precision": 0.5363267564078923,
+      "recall": 0.7234174853873896,
+      "pred_px": 10846,
+      "area_ratio": 1.3488372093023255,
+      "pred_center_uv": [
+        394.3859487368615,
+        422.7222017333579
+      ],
+      "pred_bbox_xyxy": [
+        341,
+        354,
+        442,
+        488
+      ],
+      "centroid_delta_uv": [
+        14.313569679530303,
+        -27.28202659645183
+      ],
+      "fp_bbox_xyxy": [
+        341,
+        354,
+        442,
+        488
+      ],
+      "fn_bbox_xyxy": [
+        327,
+        412,
+        363,
+        488
+      ],
+      "fp_centroid_uv": [
+        394.51143368462914,
+        392.58182541260686
+      ],
+      "fn_centroid_uv": [
+        342.9181654676259,
+        453.20728417266184
+      ]
+    }
+  ]
+}

@@ -1,0 +1,407 @@
+{
+  "figure": "F05_gate_delivery_comparison",
+  "description": "Frozen quality gates, IoU qualification and qualified co-observation",
+  "scope": "Simulation-derived / offline replay",
+  "version": "SIM-VT-REGION-RECOVERY-01_20261122T020643Z_d36561",
+  "baseline_version": "SIM-VT-MASK-PROP-01_20261121T092955Z_b150a4",
+  "contact_version": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508",
+  "inputs": [
+    {
+      "relative_to_versions_root": "SIM-VT-REGION-RECOVERY-01_20261122T020643Z_d36561/results/gate_metrics_by_sequence.csv",
+      "sha256": "c3b004a012c704dad46f674e5e3922cdd2fa6f05a3e79976c6cde48b1736ac77",
+      "bytes": 16046
+    },
+    {
+      "relative_to_versions_root": "SIM-VT-REGION-RECOVERY-01_20261122T020643Z_d36561/results/contact_13_frames_comparison.csv",
+      "sha256": "b31d089eec57626b9ec1db4e5a77ca3d43fcade421c1a49fbb23b21277db2e91",
+      "bytes": 292617
+    },
+    {
+      "relative_to_versions_root": "SIM-VT-REGION-RECOVERY-01_20261122T020643Z_d36561/results/recovery_scoring_receipt.json",
+      "sha256": "c2ac6073f92a04eb8366ed8f1bc856b704d99d34ef6a9434bb236fe1365fe2ff",
+      "bytes": 4139
+    }
+  ],
+  "script": {
+    "relative_to_versions_root": "SIM-VT-REGION-RECOVERY-01_20261122T020643Z_d36561/source/make_region_recovery_figures.py",
+    "sha256": "033996c4f6fca5fd0125490dd66b2c706f5aea176cc90aa82ac96f7d94e8b8b6",
+    "bytes": 31012
+  },
+  "configuration": {
+    "relative_to_versions_root": "SIM-VT-REGION-RECOVERY-01_20261122T020643Z_d36561/configs/region_figure_protocol.json",
+    "sha256": "30a3afe92474791608a4fff5ee827b47a8e83d485004e299ea83c80724a125c5",
+    "bytes": 967
+  },
+  "data": {
+    "gate_outcomes": {
+      "V1:whole": [
+        {
+          "method": "V1",
+          "arm": "M0",
+          "gate": "Q1",
+          "window": "whole",
+          "accepted_candidates": 1013,
+          "accepted_and_iou_qualified": 964,
+          "qualified_coobservation_count": null
+        },
+        {
+          "method": "V1",
+          "arm": "M1",
+          "gate": "Q1",
+          "window": "whole",
+          "accepted_candidates": 1013,
+          "accepted_and_iou_qualified": 1013,
+          "qualified_coobservation_count": null
+        },
+        {
+          "method": "V1",
+          "arm": "M2",
+          "gate": "Q1",
+          "window": "whole",
+          "accepted_candidates": 1013,
+          "accepted_and_iou_qualified": 1008,
+          "qualified_coobservation_count": null
+        },
+        {
+          "method": "V1",
+          "arm": "M3",
+          "gate": "Q1",
+          "window": "whole",
+          "accepted_candidates": 1013,
+          "accepted_and_iou_qualified": 1013,
+          "qualified_coobservation_count": null
+        },
+        {
+          "method": "V1",
+          "arm": "M4",
+          "gate": "Q1",
+          "window": "whole",
+          "accepted_candidates": 0,
+          "accepted_and_iou_qualified": 0,
+          "qualified_coobservation_count": null
+        },
+        {
+          "method": "V1",
+          "arm": "M0",
+          "gate": "Q2",
+          "window": "whole",
+          "accepted_candidates": 1013,
+          "accepted_and_iou_qualified": 964,
+          "qualified_coobservation_count": null
+        },
+        {
+          "method": "V1",
+          "arm": "M1",
+          "gate": "Q2",
+          "window": "whole",
+          "accepted_candidates": 1013,
+          "accepted_and_iou_qualified": 1013,
+          "qualified_coobservation_count": null
+        },
+        {
+          "method": "V1",
+          "arm": "M2",
+          "gate": "Q2",
+          "window": "whole",
+          "accepted_candidates": 745,
+          "accepted_and_iou_qualified": 745,
+          "qualified_coobservation_count": null
+        },
+        {
+          "method": "V1",
+          "arm": "M3",
+          "gate": "Q2",
+          "window": "whole",
+          "accepted_candidates": 1013,
+          "accepted_and_iou_qualified": 1013,
+          "qualified_coobservation_count": null
+        },
+        {
+          "method": "V1",
+          "arm": "M4",
+          "gate": "Q2",
+          "window": "whole",
+          "accepted_candidates": 0,
+          "accepted_and_iou_qualified": 0,
+          "qualified_coobservation_count": null
+        }
+      ],
+      "V1:contact13": [
+        {
+          "method": "V1",
+          "arm": "M0",
+          "gate": "Q1",
+          "window": "contact13",
+          "accepted_candidates": 13,
+          "accepted_and_iou_qualified": 0,
+          "qualified_coobservation_count": 0
+        },
+        {
+          "method": "V1",
+          "arm": "M1",
+          "gate": "Q1",
+          "window": "contact13",
+          "accepted_candidates": 13,
+          "accepted_and_iou_qualified": 13,
+          "qualified_coobservation_count": 13
+        },
+        {
+          "method": "V1",
+          "arm": "M2",
+          "gate": "Q1",
+          "window": "contact13",
+          "accepted_candidates": 13,
+          "accepted_and_iou_qualified": 13,
+          "qualified_coobservation_count": 13
+        },
+        {
+          "method": "V1",
+          "arm": "M3",
+          "gate": "Q1",
+          "window": "contact13",
+          "accepted_candidates": 13,
+          "accepted_and_iou_qualified": 13,
+          "qualified_coobservation_count": 13
+        },
+        {
+          "method": "V1",
+          "arm": "M4",
+          "gate": "Q1",
+          "window": "contact13",
+          "accepted_candidates": 0,
+          "accepted_and_iou_qualified": 0,
+          "qualified_coobservation_count": 0
+        },
+        {
+          "method": "V1",
+          "arm": "M0",
+          "gate": "Q2",
+          "window": "contact13",
+          "accepted_candidates": 13,
+          "accepted_and_iou_qualified": 0,
+          "qualified_coobservation_count": 0
+        },
+        {
+          "method": "V1",
+          "arm": "M1",
+          "gate": "Q2",
+          "window": "contact13",
+          "accepted_candidates": 13,
+          "accepted_and_iou_qualified": 13,
+          "qualified_coobservation_count": 13
+        },
+        {
+          "method": "V1",
+          "arm": "M2",
+          "gate": "Q2",
+          "window": "contact13",
+          "accepted_candidates": 13,
+          "accepted_and_iou_qualified": 13,
+          "qualified_coobservation_count": 13
+        },
+        {
+          "method": "V1",
+          "arm": "M3",
+          "gate": "Q2",
+          "window": "contact13",
+          "accepted_candidates": 13,
+          "accepted_and_iou_qualified": 13,
+          "qualified_coobservation_count": 13
+        },
+        {
+          "method": "V1",
+          "arm": "M4",
+          "gate": "Q2",
+          "window": "contact13",
+          "accepted_candidates": 0,
+          "accepted_and_iou_qualified": 0,
+          "qualified_coobservation_count": 0
+        }
+      ],
+      "V2:whole": [
+        {
+          "method": "V2",
+          "arm": "M0",
+          "gate": "Q1",
+          "window": "whole",
+          "accepted_candidates": 1013,
+          "accepted_and_iou_qualified": 964,
+          "qualified_coobservation_count": null
+        },
+        {
+          "method": "V2",
+          "arm": "M1",
+          "gate": "Q1",
+          "window": "whole",
+          "accepted_candidates": 1013,
+          "accepted_and_iou_qualified": 1013,
+          "qualified_coobservation_count": null
+        },
+        {
+          "method": "V2",
+          "arm": "M2",
+          "gate": "Q1",
+          "window": "whole",
+          "accepted_candidates": 1013,
+          "accepted_and_iou_qualified": 1008,
+          "qualified_coobservation_count": null
+        },
+        {
+          "method": "V2",
+          "arm": "M3",
+          "gate": "Q1",
+          "window": "whole",
+          "accepted_candidates": 1013,
+          "accepted_and_iou_qualified": 1013,
+          "qualified_coobservation_count": null
+        },
+        {
+          "method": "V2",
+          "arm": "M4",
+          "gate": "Q1",
+          "window": "whole",
+          "accepted_candidates": 0,
+          "accepted_and_iou_qualified": 0,
+          "qualified_coobservation_count": null
+        },
+        {
+          "method": "V2",
+          "arm": "M0",
+          "gate": "Q2",
+          "window": "whole",
+          "accepted_candidates": 1013,
+          "accepted_and_iou_qualified": 964,
+          "qualified_coobservation_count": null
+        },
+        {
+          "method": "V2",
+          "arm": "M1",
+          "gate": "Q2",
+          "window": "whole",
+          "accepted_candidates": 1013,
+          "accepted_and_iou_qualified": 1013,
+          "qualified_coobservation_count": null
+        },
+        {
+          "method": "V2",
+          "arm": "M2",
+          "gate": "Q2",
+          "window": "whole",
+          "accepted_candidates": 745,
+          "accepted_and_iou_qualified": 745,
+          "qualified_coobservation_count": null
+        },
+        {
+          "method": "V2",
+          "arm": "M3",
+          "gate": "Q2",
+          "window": "whole",
+          "accepted_candidates": 1013,
+          "accepted_and_iou_qualified": 1013,
+          "qualified_coobservation_count": null
+        },
+        {
+          "method": "V2",
+          "arm": "M4",
+          "gate": "Q2",
+          "window": "whole",
+          "accepted_candidates": 0,
+          "accepted_and_iou_qualified": 0,
+          "qualified_coobservation_count": null
+        }
+      ],
+      "V2:contact13": [
+        {
+          "method": "V2",
+          "arm": "M0",
+          "gate": "Q1",
+          "window": "contact13",
+          "accepted_candidates": 13,
+          "accepted_and_iou_qualified": 0,
+          "qualified_coobservation_count": 0
+        },
+        {
+          "method": "V2",
+          "arm": "M1",
+          "gate": "Q1",
+          "window": "contact13",
+          "accepted_candidates": 13,
+          "accepted_and_iou_qualified": 13,
+          "qualified_coobservation_count": 13
+        },
+        {
+          "method": "V2",
+          "arm": "M2",
+          "gate": "Q1",
+          "window": "contact13",
+          "accepted_candidates": 13,
+          "accepted_and_iou_qualified": 13,
+          "qualified_coobservation_count": 13
+        },
+        {
+          "method": "V2",
+          "arm": "M3",
+          "gate": "Q1",
+          "window": "contact13",
+          "accepted_candidates": 13,
+          "accepted_and_iou_qualified": 13,
+          "qualified_coobservation_count": 13
+        },
+        {
+          "method": "V2",
+          "arm": "M4",
+          "gate": "Q1",
+          "window": "contact13",
+          "accepted_candidates": 0,
+          "accepted_and_iou_qualified": 0,
+          "qualified_coobservation_count": 0
+        },
+        {
+          "method": "V2",
+          "arm": "M0",
+          "gate": "Q2",
+          "window": "contact13",
+          "accepted_candidates": 13,
+          "accepted_and_iou_qualified": 0,
+          "qualified_coobservation_count": 0
+        },
+        {
+          "method": "V2",
+          "arm": "M1",
+          "gate": "Q2",
+          "window": "contact13",
+          "accepted_candidates": 13,
+          "accepted_and_iou_qualified": 13,
+          "qualified_coobservation_count": 13
+        },
+        {
+          "method": "V2",
+          "arm": "M2",
+          "gate": "Q2",
+          "window": "contact13",
+          "accepted_candidates": 13,
+          "accepted_and_iou_qualified": 13,
+          "qualified_coobservation_count": 13
+        },
+        {
+          "method": "V2",
+          "arm": "M3",
+          "gate": "Q2",
+          "window": "contact13",
+          "accepted_candidates": 13,
+          "accepted_and_iou_qualified": 13,
+          "qualified_coobservation_count": 13
+        },
+        {
+          "method": "V2",
+          "arm": "M4",
+          "gate": "Q2",
+          "window": "contact13",
+          "accepted_candidates": 0,
+          "accepted_and_iou_qualified": 0,
+          "qualified_coobservation_count": 0
+        }
+      ]
+    }
+  }
+}

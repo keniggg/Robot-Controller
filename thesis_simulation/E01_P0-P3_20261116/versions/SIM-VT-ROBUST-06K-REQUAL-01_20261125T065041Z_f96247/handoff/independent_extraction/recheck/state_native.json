@@ -1,0 +1,14 @@
+{
+  "process_instance": "50a3cdb45616642b6a793785642a71d6135a2575af733174b84abfa923772b11",
+  "model_object": "0x564ec18187c0",
+  "data_object": "0x564ec184d740",
+  "state_before_sha256": "7a811f8a113bdc2e48ffb45d4c5c3efb1f4433ec09d5525347c81436190971ed",
+  "state_after_sha256": "7a811f8a113bdc2e48ffb45d4c5c3efb1f4433ec09d5525347c81436190971ed",
+  "model_sha256": "d552981ff54d2c32d0db776b0d26658778e6f424652b55d996681e5da097f645",
+  "state_size": 108,
+  "state_spec": 8191,
+  "time_before": 0.0,
+  "time_after": 0,
+  "private_ctrl_entries_written": 8,
+  "external_dispatched": 0
+}

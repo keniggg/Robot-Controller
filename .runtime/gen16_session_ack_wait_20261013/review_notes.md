@@ -1,0 +1,26 @@
+GEN16 bounded session ACK handoff
+
+Observed R4 cause and reproduced boundary
+- Original supplemental session raw wire index 1001 to rejected ACK index 1086 takes 5.968901634 seconds. Original task ends after 5 seconds, before the later producer retirement and rejected ACK.
+- Original runtime staging lost-update is separately repaired and sealed. This package prevents an otherwise current metadata handoff from failing solely at the heuristic 5-second threshold.
+- Original R4 initial accepted ACK, request, active phase and rejected ACK are decoded directly from SHA-bound raw serialized messages. The original rejected ACK is still rejected by candidate. Replaying the recorded task FAILED outcome still terminates candidate. A separately labelled counterfactual normalized accepted reply at that latency succeeds; it is not recorded or physical success.
+- In-memory R4 qualified monotonic/station handoff records cannot be reconstructed from wire. Wire proof is explicitly the metadata boundary, not a full hardware replay. Separate real task MRO station wrapper -> super publish -> existing _station_handoff_live -> actual ACK and accepted SDK callbacks passes 5.97s and rejects actual camera/feedback failures. Real qualified measurement -> phase setter -> ensure -> delayed ACK/reuse passes without renewing its phase.
+
+Final behavior and four callers
+- initial observing: no reached station required; unrelated stale prior phase/handoff ignored. First publication creates fixed session monotonic cap.
+- supplemental observing: old live session remains owner until ACK; existing station handoff validator retains phase, epoch, camera and measured SDK checks. No metadata ACK grants motion or replaces current geometry.
+- returning: observing remains owner while ACK waits; active published phase and its original deadline remain fixed, then original bound return action validation runs.
+- returned: measured return and qualified phase are established before publish; same published phase, original contact deadline and session cap remain fixed.
+- 5 seconds logs once. Same-key real accepted ACK still needs every original binding field; rejection, changed owner/manual/epoch/revocation/phase or rewind exits. Foreign keys remain unaccepted until original finite cap. No source freshness waiver; source and bound action checks after ACK are unchanged.
+- `_execution_authority_revoked` is existing authoritative plan cancellation, not an added heuristic. No added fixed planning_stage, cache-nanosecond or qualified-dict identity requirement. Qualified cache only narrows the wall cap when it describes this published phase. Supplemental live owner checks reuse the existing validator.
+
+Related waits audited, deliberately separate from this minimal package
+1. _observation_measurement_publish, qualified=False: min(5, remaining) waits for BOTH producer executing preparation ACKs, or both terminal qualified-receipt ACKs. Failure raises OBSERVATION_MEASUREMENT_ACK_TIMEOUT and caller fails/revokes; this is not proof of collision. Current remote request callback uses mode/stream/geometry locks and independent SDK admission, not the session callback work-drain lock. A future warning-plus-bounded-wait could be appropriate for executing preparation while same request/owner/phase and fixed session wall cap remain current, followed by original pre-submit plan validation. Terminal qualified receipt additionally requires still-current captured sources; it must not be prolonged past capture/source validity. It is unchanged here because it has two distinct protocol states and no R4 failure evidence in this wait, and neither a metadata session ACK nor extending 5 seconds can certify those independent source receipts. This is an identified remaining heuristic, not claimed universally necessary or solved.
+2. _observation_measurement_publish, qualified=True: existing capture_deadline_ns bounds acquisition of three actual post-arrival frames and both exact-source ACKs. This is source/measurement validity, not ordinary transmission timeout, and is unchanged.
+3. _observe_return_report: 3 seconds waits for a SHA-verified on-disk gate audit by exact plan ID. Used before session creation, supplemental proof reuse, and final observed/returned contact admission. Failure raises OBSERVE_RETURN_BOUND_AUDIT_UNAVAILABLE and may fail the attempt. Initial call has no session contract from which to inherit an upper bound. For later contact calls a recoverable fresh-plan/audit retry within original phase can improve success, but cannot use a stale report or source merely because an audit eventually arrived. No R4 missing-audit failure was recorded. This package leaves that separate orchestration change explicit rather than assuming an ACK validator can validate audit content/source.
+
+Validation
+- 49 new task tests plus existing related suites: 531 passed.
+- SHA-bound R4 baseline and candidate metadata probes: 3 each passed (baseline expected 5s timeout; candidate exact outcome asserted).
+- Actual 908 sealed source hashes unchanged. No ROS connection, robot command or temperature query.
+- Existing test_observe_return_task.py changes only one fake timeout clock to reach the original finite contract instead of assuming 5 seconds ends the task; original stale/wrong-key assertions remain.

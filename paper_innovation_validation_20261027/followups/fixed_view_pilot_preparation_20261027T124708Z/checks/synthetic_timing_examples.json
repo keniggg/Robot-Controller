@@ -1,0 +1,239 @@
+[
+  {
+    "source_kind": "synthetic_fixture",
+    "read_wall_sec": {
+      "count": 2,
+      "min": 0.0013770630030194297,
+      "median": 0.0013770630030194297,
+      "p95": 0.001504981002653949,
+      "max": 0.001504981002653949,
+      "quantile": "nearest rank; median lower rank for even counts"
+    },
+    "phase_wall_sec": {
+      "depth_filter_spatial": {
+        "count": 2,
+        "min": 2.747800317592919e-05,
+        "median": 2.747800317592919e-05,
+        "p95": 3.1593997846357524e-05,
+        "max": 3.1593997846357524e-05,
+        "quantile": "nearest rank; median lower rank for even counts"
+      }
+    },
+    "sdk_number_discontinuities": [],
+    "layered_counts": {
+      "source": {
+        "errors_after_filter_entry": 0,
+        "errors_history_possible": 0,
+        "filter_completed_reads": 2,
+        "filter_entered_reads": 2,
+        "source_complete": 2,
+        "source_errors": 0,
+        "source_rejected": 0,
+        "source_started": 2
+      },
+      "publication": {
+        "publication_attempts": 2,
+        "publication_completed": 2,
+        "publication_dropped": 0,
+        "publication_failed": 0
+      },
+      "observer": {
+        "frame_validation_rejected": 0,
+        "observed_complete_frames": 2,
+        "observer_dropped": 0,
+        "observer_enqueued": 45,
+        "observer_received": 45
+      },
+      "writer": {
+        "event_errors": 0,
+        "events_written": 45,
+        "frames": {
+          "condition_mismatches": 0,
+          "duplicate_rejected": 0,
+          "enqueued": 2,
+          "incomplete_joins": 0,
+          "observer_input_events": 2,
+          "queue_overflow_dropped": 0,
+          "source_gap_events": 0,
+          "transport_evictions": 0,
+          "transport_messages": 0,
+          "validation_rejected": 0,
+          "write_failed": 0,
+          "written": 2
+        }
+      },
+      "phase_event_transport": {
+        "observer_dropped": 0,
+        "observer_emitted": 41
+      },
+      "context": {
+        "context_received": 0
+      }
+    },
+    "unknown": [],
+    "sensor_internal_acquisition_count": null,
+    "publisher_total_from_observer_count": null,
+    "transport_loss_without_source_sequence": null,
+    "scope": "wall intervals include wait and scheduling; no compute-only claim; no performance thresholds applied; synthetic timing is not real device latency",
+    "geometry_or_innovation_verified": false,
+    "input_source": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/runs/targeted_final/test_pilot_ingress/test_two_reads_six_planes_and_layered_counts/session"
+  },
+  {
+    "source_kind": "synthetic_fixture",
+    "read_wall_sec": {
+      "count": 1,
+      "min": 0.00027120200684294105,
+      "median": 0.00027120200684294105,
+      "p95": 0.00027120200684294105,
+      "max": 0.00027120200684294105,
+      "quantile": "nearest rank; median lower rank for even counts"
+    },
+    "phase_wall_sec": {
+      "stationary_temporal_process": {
+        "count": 1,
+        "min": 2.5506997189950198e-05,
+        "median": 2.5506997189950198e-05,
+        "p95": 2.5506997189950198e-05,
+        "max": 2.5506997189950198e-05,
+        "quantile": "nearest rank; median lower rank for even counts"
+      }
+    },
+    "sdk_number_discontinuities": [],
+    "layered_counts": {
+      "source": {
+        "errors_after_filter_entry": 1,
+        "errors_history_possible": 1,
+        "filter_completed_reads": 0,
+        "filter_entered_reads": 1,
+        "source_complete": 0,
+        "source_errors": 1,
+        "source_rejected": 0,
+        "source_started": 1
+      },
+      "publication": {
+        "publication_attempts": 0,
+        "publication_completed": 0,
+        "publication_dropped": 0,
+        "publication_failed": 0
+      },
+      "observer": {
+        "frame_validation_rejected": 0,
+        "observed_complete_frames": 0,
+        "observer_dropped": 0,
+        "observer_enqueued": 28,
+        "observer_received": 28
+      },
+      "writer": {
+        "event_errors": 0,
+        "events_written": 28,
+        "frames": {
+          "condition_mismatches": 0,
+          "duplicate_rejected": 0,
+          "enqueued": 0,
+          "incomplete_joins": 0,
+          "observer_input_events": 0,
+          "queue_overflow_dropped": 0,
+          "source_gap_events": 0,
+          "transport_evictions": 0,
+          "transport_messages": 0,
+          "validation_rejected": 0,
+          "write_failed": 0,
+          "written": 0
+        }
+      },
+      "phase_event_transport": {
+        "observer_dropped": 0,
+        "observer_emitted": 28
+      },
+      "context": {
+        "context_received": 0
+      }
+    },
+    "unknown": [],
+    "sensor_internal_acquisition_count": null,
+    "publisher_total_from_observer_count": null,
+    "transport_loss_without_source_sequence": null,
+    "scope": "wall intervals include wait and scheduling; no compute-only claim; no performance thresholds applied; synthetic timing is not real device latency",
+    "geometry_or_innovation_verified": false,
+    "input_source": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/runs/targeted_final/test_pilot_ingress/test_failure_after_history_entry_not_unfiltered/session"
+  },
+  {
+    "source_kind": "synthetic_fixture",
+    "read_wall_sec": {
+      "count": 1,
+      "min": 0.00279309199686395,
+      "median": 0.00279309199686395,
+      "p95": 0.00279309199686395,
+      "max": 0.00279309199686395,
+      "quantile": "nearest rank; median lower rank for even counts"
+    },
+    "phase_wall_sec": {
+      "depth_filter_spatial": {
+        "count": 1,
+        "min": 3.7683006667066365e-05,
+        "median": 3.7683006667066365e-05,
+        "p95": 3.7683006667066365e-05,
+        "max": 3.7683006667066365e-05,
+        "quantile": "nearest rank; median lower rank for even counts"
+      }
+    },
+    "sdk_number_discontinuities": [],
+    "layered_counts": {
+      "source": {
+        "errors_after_filter_entry": 0,
+        "errors_history_possible": 0,
+        "filter_completed_reads": 1,
+        "filter_entered_reads": 1,
+        "source_complete": 1,
+        "source_errors": 0,
+        "source_rejected": 0,
+        "source_started": 1
+      },
+      "publication": {
+        "publication_attempts": 0,
+        "publication_completed": 0,
+        "publication_dropped": 1,
+        "publication_failed": 0
+      },
+      "observer": {
+        "frame_validation_rejected": 0,
+        "observed_complete_frames": 1,
+        "observer_dropped": 0,
+        "observer_enqueued": 33,
+        "observer_received": 33
+      },
+      "writer": {
+        "event_errors": 0,
+        "events_written": 33,
+        "frames": {
+          "condition_mismatches": 0,
+          "duplicate_rejected": 0,
+          "enqueued": 1,
+          "incomplete_joins": 0,
+          "observer_input_events": 1,
+          "queue_overflow_dropped": 0,
+          "source_gap_events": 0,
+          "transport_evictions": 0,
+          "transport_messages": 0,
+          "validation_rejected": 0,
+          "write_failed": 0,
+          "written": 1
+        }
+      },
+      "phase_event_transport": {
+        "observer_dropped": 0,
+        "observer_emitted": 31
+      },
+      "context": {
+        "context_received": 0
+      }
+    },
+    "unknown": [],
+    "sensor_internal_acquisition_count": null,
+    "publisher_total_from_observer_count": null,
+    "transport_loss_without_source_sequence": null,
+    "scope": "wall intervals include wait and scheduling; no compute-only claim; no performance thresholds applied; synthetic timing is not real device latency",
+    "geometry_or_innovation_verified": false,
+    "input_source": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/runs/targeted_final/test_pilot_ingress/test_publication_drop_not_source_drop/session"
+  }
+]

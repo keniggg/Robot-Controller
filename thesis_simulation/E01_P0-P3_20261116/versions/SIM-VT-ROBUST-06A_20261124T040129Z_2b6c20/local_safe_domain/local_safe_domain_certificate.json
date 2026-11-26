@@ -1,0 +1,96 @@
+{
+  "status": "PASS",
+  "phase": "P1 geometry only",
+  "environment": "frozen SIM-VT-ROBUST-06-PREP stop_bench",
+  "model_sha256": "c2e4f6d7c16eb34306a412a0b2a035a842cf6f5157fb15730e1181d07724007c",
+  "scene_sha256": "bc73d823248d5f0edf23d71af8d9b2578e05cd4ecdd0ca6d7b9e5f85ef35bf0a",
+  "roster_sha256": "8357591cd4f024ddd2a5295f6294054b51d30fc73e74db19eda4fdd913926fd5",
+  "axes": [
+    "Joint1",
+    "Joint2",
+    "Joint3",
+    "Joint4",
+    "Joint5",
+    "Joint6",
+    "left_finger",
+    "right_finger"
+  ],
+  "actual_q8_bounds": [
+    [
+      -1.840812110665396,
+      -1.8108121106653963
+    ],
+    [
+      0.3210097541227267,
+      0.35700975412272673
+    ],
+    [
+      -0.13351457830353744,
+      -0.09351457830353745
+    ],
+    [
+      -0.025737865515199486,
+      0.004262134484800511
+    ],
+    [
+      -0.3872233506683252,
+      -0.35522335066832517
+    ],
+    [
+      -0.022135923151542565,
+      0.009864076848457436
+    ],
+    [
+      -0.033,
+      -0.017
+    ],
+    [
+      0.017,
+      0.033
+    ]
+  ],
+  "actual_half_width": [
+    0.015,
+    0.018,
+    0.02,
+    0.015,
+    0.016,
+    0.016,
+    0.008,
+    0.008
+  ],
+  "minimum_clearance_conservative_m": 0.043497049349250014,
+  "limiting_geoms": [
+    "base_link",
+    "Link8"
+  ],
+  "unresolved_cells": 0,
+  "unresolved_geom_pairs": 0,
+  "n_cells": 1,
+  "n_pairs": 85,
+  "all_pair_certificates_cover_box_interior": true,
+  "unique_local_states": 473,
+  "local_sampled_minimum_clearance_m": 0.10490000077442659,
+  "local_FCL_queries": 40205,
+  "outside_FCL_queries": 85,
+  "outside_collision_pairs": 6,
+  "proof": "separating projection of every compiled vertex and all box corners at the anchor; outward high-precision FK+directed binary64 arithmetic; exact rational pairwise per-axis displacement bound after cancelling common ancestors",
+  "scope": "Exact compiled model/domain, separation over simultaneous joint configurations. Does not certify integration/stopping or real geometry.",
+  "motion_permission": false,
+  "model_error_budget_for_hardware": null,
+  "files_sha256": {
+    "local_safe_domain.json": "f74e0867e6d0ad361720bace44c0785f261049466709bd323049e90afc2386a6",
+    "local_safe_domain_cells.csv": "4a07d4761fab5549b2311a70b269fa056a40efa3ae810f78b1a6f3647a79b645",
+    "pair_interval_separators.csv": "d4a1439d1185e8116d0afcf70d180dbbd1ee2f70f4cf272f5f30a1272db31907",
+    "geometry_proof.json": "d869ba94d94f1a4a87f2c019fb06df546cea48de96b6b7d8acee16ebc89f4046",
+    "fcl_readback.json": "87c4506e812b43639f8583b4d278b014b5537473284014e38d25c56252e4622f",
+    "local_static_states.csv": "bd4b9596c53f317b8d0e5bbfafdee28e85eb6e80da3841ee48ad2a412c9b563e",
+    "local_static_summary.csv": "53defb68a66484670cad99752f7e9c568f32ef078d1b061c9482690c2775d07b",
+    "all_native_pairs.csv": "db925f983438cbe935842614f55ad6fe7056e9f9444ad48b0a30e5b96be44690",
+    "local_collision_counterexamples.csv": "e2c15d52208e4397c2729551bccb3bfd0101528c3b34afcbf6e0b5e33626900d",
+    "domain_config.json": "dc166d298da11f1430d982965c10be765e3663637914ede96e378fdde1a4b921",
+    "prove_domain.py": "f40a450ffe4c9e87f96ad19aa7ec52891911c1415ca3b6937ec396688a9b9652",
+    "query_domain.py": "2e5bfb068c16160b374ccad5b9ed7806cb197e91e01f0f41ce074d05772161fd",
+    "common.py": "5f4cba74d72904a20a8e200d325ad11527fd8eb559de25cc9fe9ccc136fc5228"
+  }
+}

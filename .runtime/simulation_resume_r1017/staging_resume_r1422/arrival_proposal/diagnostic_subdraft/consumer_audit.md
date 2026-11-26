@@ -1,0 +1,11 @@
+静态消费者审查：当前仓库内未发现会因本次None诊断码改变而改变重试、缓存重置、降级或动作控制的路径。
+
+已审查 evaluate_appearance 的两处正式直接调用（observation_appearance与observation_measured_face）、其确认/碎片/站点恢复消费者和 unknown_tabletop_perception 的状态记录。它们接受/拒绝取appearance_match，None仍为False，仍触发相同固定异常与confirmation.clear(preserve_appearance=True)。Measured-face返回evidence，不按此诊断码决定fallback。
+
+发现并明确核对一处code路由：unknown_tabletop_perception.py:3244，仅 SAME_STATION_COMPLETE_OUTLINE_MISMATCH 会进入fragment-owner恢复。旧 HOMOGRAPHY_SOURCE_BINDING_MISMATCH 与新 HOMOGRAPHY_PROPOSAL_UNAVAILABLE 都不等于该值，因此都直接返回原candidate，不新增恢复机会。
+
+source_connected_owner.py:352的下游证明只接受appearance_identity.appearance_match=True。None不会产生可提交的成功owner/identity证明。record回调只deepcopy并保留20条诊断，不按code刷新缓存。
+
+全仓库Python旧标签扫描（含.runtime历史源码和tests、SV、tools）使用--hidden --no-ignore跳过gitignore排除规则，匹配517个文件、518个literal；AST没有发现非assert条件直接按这个旧标签分支。当前正式src中只有dense定义及3份测试含该literal。详细path/SHA和实际调用分支说明见consumer_audit.json。历史副本不是当前生产入口，也没有修改它们。
+
+边界：这是静态消费者审查，不是实际集成运行；20项配对用例仍未执行。仓库外消费者不能由此次搜索证明。相同clock调用次数不等于零开销，真实时耗须用未被仿真source-clock替换的真实perf clock实测；此子任务没有测量开销或实现快照。

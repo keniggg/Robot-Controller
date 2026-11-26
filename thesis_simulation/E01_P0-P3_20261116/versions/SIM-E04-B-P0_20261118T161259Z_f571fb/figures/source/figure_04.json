@@ -1,0 +1,45 @@
+{
+  "figure_id": "figure_04",
+  "scope": "frozen_scene_pair_audit",
+  "units_as_in_source": true,
+  "sources": [
+    {
+      "path": "collision/frozen_scene_audit.json",
+      "sha256": "f65b556d90cb69189e3da79deaa3d73a393cf0771e640e9f46000d953e478fcb"
+    },
+    {
+      "path": "configs/collision_scene.json",
+      "sha256": "70eea9823bd3cd3a677f684c6e1f86cf26c7cbfdb48e44a392b47eaeee2189a6"
+    },
+    {
+      "path": "results/model_constraint_audit.json",
+      "sha256": "e052aabae35b52a6936d4f342ac7ed817c91c0c9d65cf6176cf8cc68bea149e1"
+    },
+    {
+      "path": "scripts/figures_p0.py",
+      "sha256": "28557c63aac157f74d2cd2a32cf95c6e24f8ed1f6538d7d9fd699c618de6591f"
+    }
+  ],
+  "data": [
+    {
+      "name": "Robot against robot",
+      "count": 44
+    },
+    {
+      "name": "Arm against support plane",
+      "count": 8
+    },
+    {
+      "name": "Fingers against support plane",
+      "count": 2
+    },
+    {
+      "name": "Fingers against target proxy",
+      "count": 2
+    },
+    {
+      "name": "Arm against target proxy",
+      "count": 8
+    }
+  ]
+}

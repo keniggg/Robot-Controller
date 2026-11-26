@@ -1,0 +1,235 @@
+{
+  "cases": [
+    {
+      "id": 11,
+      "name": "counter_not_registered",
+      "expected": {
+        "counter": "BLOCKED",
+        "reason": "COUNTER_NOT_REGISTERED",
+        "entries": 0,
+        "returns": 0
+      },
+      "observed": {
+        "parent_outcome": "BLOCKED",
+        "counter": "BLOCKED",
+        "reason": "COUNTER_NOT_REGISTERED",
+        "entries": 0,
+        "returns": 0,
+        "source": "live SDK-free child, independent GDB and parent transaction"
+      },
+      "raw": "counter_integration/qualification_02/counter_not_registered/parent_result.json",
+      "pass": true
+    },
+    {
+      "id": 12,
+      "name": "missing_trycompile_stop",
+      "expected": {
+        "counter": "BLOCKED",
+        "reason": "STOP_TABLE_INCOMPLETE",
+        "entries": 0,
+        "returns": 0
+      },
+      "observed": {
+        "parent_outcome": "BLOCKED",
+        "counter": "BLOCKED",
+        "reason": "STOP_TABLE_INCOMPLETE",
+        "entries": 0,
+        "returns": 0,
+        "source": "live SDK-free child, independent GDB and parent transaction"
+      },
+      "raw": "counter_integration/qualification_02/missing_trycompile_stop/parent_result.json",
+      "pass": true
+    },
+    {
+      "id": 13,
+      "name": "unknown_data",
+      "expected": {
+        "counter": "BLOCKED",
+        "reason": "UNKNOWN_OR_MAIN_DATA",
+        "entries": 0,
+        "returns": 0
+      },
+      "observed": {
+        "parent_outcome": "PERMANENTLY_CLOSED",
+        "counter": "BLOCKED",
+        "reason": "UNKNOWN_OR_MAIN_DATA",
+        "entries": 0,
+        "returns": 0,
+        "source": "live SDK-free child, independent GDB and parent transaction"
+      },
+      "raw": "counter_integration/qualification_02/unknown_data/parent_result.json",
+      "pass": true
+    },
+    {
+      "id": 14,
+      "name": "main_misclassified",
+      "expected": {
+        "counter": "BLOCKED",
+        "reason": "FORBIDDEN_MAIN_DATA",
+        "entries": 0,
+        "returns": 0
+      },
+      "observed": {
+        "parent_outcome": "PERMANENTLY_CLOSED",
+        "counter": "BLOCKED",
+        "reason": "FORBIDDEN_MAIN_DATA",
+        "entries": 0,
+        "returns": 0,
+        "source": "live SDK-free child, independent GDB and parent transaction"
+      },
+      "raw": "counter_integration/qualification_02/main_misclassified/parent_result.json",
+      "pass": true
+    },
+    {
+      "id": 15,
+      "name": "duplicate_allocation",
+      "expected": {
+        "counter": "BLOCKED",
+        "reason": "ALLOC_OVERLAP",
+        "entries": 0,
+        "returns": 0
+      },
+      "observed": {
+        "parent_outcome": "PERMANENTLY_CLOSED",
+        "counter": "BLOCKED",
+        "reason": "ALLOC_OVERLAP",
+        "entries": 0,
+        "returns": 0,
+        "source": "live SDK-free child, independent GDB and parent transaction"
+      },
+      "raw": "counter_integration/qualification_02/duplicate_allocation/parent_result.json",
+      "pass": true
+    },
+    {
+      "id": 16,
+      "name": "second_body",
+      "expected": {
+        "counter": "BLOCKED",
+        "reason": "SECOND_OR_UNBUDGETED_STEP",
+        "entries": 1,
+        "returns": 1
+      },
+      "observed": {
+        "parent_outcome": "PERMANENTLY_CLOSED",
+        "counter": "BLOCKED",
+        "reason": "SECOND_OR_UNBUDGETED_STEP",
+        "entries": 1,
+        "returns": 1,
+        "source": "live SDK-free child, independent GDB and parent transaction"
+      },
+      "raw": "counter_integration/qualification_02/second_body/parent_result.json",
+      "pass": true
+    },
+    {
+      "id": 17,
+      "name": "return_lost",
+      "expected": {
+        "counter": "OUTCOME_UNKNOWN",
+        "reason": "MISSING_RETURN_RECORD",
+        "entries": 1,
+        "returns": 0
+      },
+      "observed": {
+        "parent_outcome": "OUTCOME_UNKNOWN",
+        "counter": "OUTCOME_UNKNOWN",
+        "reason": "MISSING_RETURN_RECORD",
+        "entries": 1,
+        "returns": 0,
+        "source": "live SDK-free child, independent GDB and parent transaction"
+      },
+      "raw": "counter_integration/qualification_02/return_lost/parent_result.json",
+      "pass": true
+    },
+    {
+      "id": 18,
+      "name": "crash_after_entry",
+      "expected": {
+        "counter": "OUTCOME_UNKNOWN",
+        "reason": "CHILD_EXIT_79",
+        "entries": 1,
+        "returns": 0
+      },
+      "observed": {
+        "parent_outcome": "OUTCOME_UNKNOWN",
+        "counter": "OUTCOME_UNKNOWN",
+        "reason": "CHILD_EXIT_79",
+        "entries": 1,
+        "returns": 0,
+        "source": "live SDK-free child, independent GDB and parent transaction"
+      },
+      "raw": "counter_integration/qualification_02/crash_after_entry/parent_result.json",
+      "pass": true
+    },
+    {
+      "id": 28,
+      "name": "runtime_library_replacement",
+      "expected": {
+        "reason": "MAPPED_DSO_DIGEST_CHANGED"
+      },
+      "observed": {
+        "scope": "inert fixture, pre-dispatch artifact identity binding; no dynamic model load",
+        "input": {
+          "expected_dso": "fe00e86643adba934efe85ee8334d4be02e82ced2e50b42165cb4f1c82bdd7e2",
+          "presented_dso": "36c54d6bac6d6d00cc4d92a4e4ef6d4784ddf8c140d7cbf3ae689ed944362277"
+        },
+        "reason": "MAPPED_DSO_DIGEST_CHANGED",
+        "permitted": false
+      },
+      "raw": "positive_build_link/fixture/28.json",
+      "pass": true
+    },
+    {
+      "id": 29,
+      "name": "executable_replacement",
+      "expected": {
+        "reason": "FIXTURE_ELF_MISMATCH"
+      },
+      "observed": {
+        "scope": "inert fixture, pre-dispatch artifact identity binding; no dynamic model load",
+        "input": {
+          "expected_elf": "ce53b1a6326d9886cd750e8b2fee37d83b8950b6f57379b6db817f72080fbd53",
+          "presented_elf": "fe00e86643adba934efe85ee8334d4be02e82ced2e50b42165cb4f1c82bdd7e2"
+        },
+        "reason": "FIXTURE_ELF_MISMATCH",
+        "permitted": false
+      },
+      "raw": "positive_build_link/fixture/29.json",
+      "pass": true
+    },
+    {
+      "id": 30,
+      "name": "relocation_drift",
+      "expected": {
+        "reason": "RELOCATION_MAP_CHANGED"
+      },
+      "observed": {
+        "scope": "inert fixture, pre-dispatch artifact identity binding; no dynamic model load",
+        "input": {
+          "expected_relocations": [
+            {
+              "section": ".rela.data.rel.ro",
+              "offset": "0000000000000000",
+              "info": "0000000a00000001",
+              "type": "R_X86_64_64",
+              "symbol_and_addend": "0000000000000000 audit_marker + 0"
+            }
+          ],
+          "presented_relocations": [
+            {
+              "section": ".rela.data.rel.ro",
+              "offset": "0000000000000000",
+              "info": "0000000a00000001",
+              "type": "R_X86_64_64",
+              "symbol_and_addend": "0000000000000000 audit_marker + 4"
+            }
+          ]
+        },
+        "reason": "RELOCATION_MAP_CHANGED",
+        "permitted": false
+      },
+      "raw": "positive_build_link/fixture/30.json",
+      "pass": true
+    }
+  ],
+  "actual_mj_step": 0
+}

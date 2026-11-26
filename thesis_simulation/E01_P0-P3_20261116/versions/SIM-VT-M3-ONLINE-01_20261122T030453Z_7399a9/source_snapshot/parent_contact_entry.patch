@@ -1,0 +1,387 @@
+--- parent/research_contact_coobs.py
++++ contact/research_contact_coobs.py
+@@ -30,9 +30,9 @@
+ 
+ def parse_options(argv):
+     p = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+-    p.add_argument('--research-observation-pilot', type=Path, required=True)
++    p.add_argument('--research-contact-coobs', type=Path, required=True)
+     p.add_argument('--observation-run-id', required=True)
+-    p.add_argument('--research-observation-pilot-check-only', action='store_true')
++    p.add_argument('--research-contact-coobs-check-only', action='store_true')
+     args = p.parse_args(argv)
+     need(re.fullmatch(r'[A-Za-z0-9_.-]{1,160}', args.observation_run_id) is not None,
+          'OBS_RUN_ID_INVALID')
+@@ -50,7 +50,7 @@
+          admission['native_trajectory_duration_s'] > 0,
+          'OBS_NATIVE_ADMISSION_MISMATCH')
+     samples = trajectory['samples']
+-    need(5 <= len(samples) <= 5001 and admission['checked_reference_count'] == len(samples) and
++    need(5 <= len(samples) and len(samples) == trajectory['steps']+1 and admission['checked_reference_count'] == len(samples) and
+          trajectory['dt_s'] == DT and tuple(trajectory['joint_names']) == NAMES[:6] and
+          tuple(trajectory['fixed_finger_ctrl_m']) == (-.025, .025) and
+          trajectory['source_group_id'] == GROUP and trajectory['continuation_of'] == PARENT_RUN,
+@@ -191,27 +191,34 @@
+     from .research_carton_settling import _audit_pair, _check_platform, _finite, _row
+     from .research_fixed_fixture import validate_static_geometry
+     from .trajectory_component import motion_contact_failure
++    from .research_contact_runtime import ContactRuntime, evaluate_arrival
+ 
+     opts = parse_options(argv)
+-    cfg = opts.research_observation_pilot.resolve(strict=True)
++    cfg = opts.research_contact_coobs.resolve(strict=True)
+     root = cfg.parent.parent
+     out = Path(os.environ['SIMULATION_VALIDATION_OUTPUT']).resolve(strict=True)
+-    phase_name = 'preflight' if opts.research_observation_pilot_check_only else 'physical'
+-    output_matches=(out.name=='preflight' if phase_name=='preflight' else
+-                    re.fullmatch(r'physical(?:_attempt_[0-9]{3})?',out.name) is not None)
+-    need(os.environ.get('INTEGRATED_SANDBOX')=='1' and cfg.parent==root/'configs' and
+-         out.parent==root/'raw' and output_matches, 'OBS_REQUIRES_ORIGINAL_ISOLATION_IN_NEW_VERSION')
++    phase_name = 'physical'
++    need(not opts.research_contact_coobs_check_only and os.environ.get('INTEGRATED_SANDBOX')=='1'
++         and cfg==root/'configs/contact_policy.json' and out.parent==root/'raw'
++         and re.fullmatch(r'contact_attempt_[0-9]{3}',out.name) is not None,
++         'CONTACT_REQUIRES_ORIGINAL_ISOLATION_IN_NEW_VERSION')
+     run_id = opts.observation_run_id
+     p = json.loads(cfg.read_bytes())
+-    need(p['kind'] == 'source1562_noncontact_observation_pilot' and p['source_step'] == STEP and
++    receipt = json.loads((root/'configs/protocol.json').read_bytes())
++    need(receipt['status']=='CONTACT_PROTOCOL_FROZEN' and
++         receipt['policy_sha256']==sha256_file(cfg) and p['run_id']==run_id,
++         'CONTACT_PROTOCOL_IDENTITY')
++    need(p['kind'] == 'source1562_carton_contact_coobservation_pilot' and p['source_step'] == STEP and
+          p['initial_simulation_time_s'] == START_TIME and p['source_group_id'] == GROUP and
+          p['continuation_of'] == PARENT_RUN and p['hardware_connected'] is False and
+          p['trial_count_max'] == 1 and p['target_continuation'] == SUPPORT and
+          p['camera_name']==CAMERA and not p['production_motion_authority'] and
+-         p['protocol']=='APPEARANCE_01_SAME_PROCESS' and p['reference_trajectory']['sha256']==REFERENCE_SHA,
++         p['protocol']=='CONTACT_COOBS_01_SAME_PROCESS' and p['reference_trajectory']['sha256']!=REFERENCE_SHA,
+          'OBS_POLICY_SCOPE')
+     budget = p['budget']
+-    need(budget['dt_s']==DT and budget['max_steps']==859 and
++    need(budget['dt_s']==DT and
++         0<budget['approach_steps']<budget['max_steps'] and
++         budget['max_steps']==budget['approach_steps']+budget['closing_steps']+budget['post_stop_steps'] and
+          math.isfinite(budget['wall_limit_s']) and budget['wall_limit_s'] > 0,
+          'OBS_BUDGET_INVALID')
+     bootstrap_receipt=None
+@@ -252,6 +259,13 @@
+     nominal = read(p['source_initial_configuration'])
+     trajectory = read(p['reference_trajectory'])
+     admission = read(p['native_admission'])
++    closure = read(p['closure_admission'])
++    need(closure['status']=='PASS' and closure['model_sha256']==p['model']['sha256'] and
++         closure['reference_sha256']==p['reference_trajectory']['sha256'] and
++         closure['source_sha256']==p['source_snapshot']['sha256'],
++         'CONTACT_CLOSURE_RECEIPT_IDENTITY')
++    for proof in p['plan_artifacts']:
++        locked(proof)
+     vcfg = locked(p['vision_config'])
+     preview = locked(p['vision_preview_receipt'])
+     appearance_path = locked(p['appearance_config'])
+@@ -259,7 +273,7 @@
+     appearance_sha = p['appearance_config']['sha256']
+     appearance_gate = read(p['appearance_admission'])
+     renderer_sha = json.loads(vcfg.read_bytes())['dependencies']['renderer']['sha256']
+-    need(p['native_admission']['sha256'] == NATIVE_ADMISSION_SHA and
++    need(p['native_admission']['sha256'] != NATIVE_ADMISSION_SHA and
+          appearance['scope'] == 'renderer_only' and appearance['geom_name'] == 'carton_work_support_geom' and
+          appearance['model_sha256'] == COLLISION_MODEL and appearance['renderer_sha256'] == renderer_sha and
+          appearance['rgba'] == APPEARANCE_REFERENCE,
+@@ -393,7 +407,7 @@
+     need(b64_equal(np, source_ctrl, frozen_refs), 'OBS_OLD_APPLIED_REFERENCE_MISMATCH')
+     samples, packet, checkpoints = sampled_schedule(np, trajectory, admission, source, bounds,
+         p['reference_trajectory']['sha256'], p['source_snapshot']['sha256'])
+-    need(len(samples)-1 == budget['max_steps'], 'OBS_FROZEN_BUDGET_TRAJECTORY_MISMATCH')
++    need(len(samples)-1 == budget['approach_steps'], 'CONTACT_FROZEN_APPROACH_BUDGET_MISMATCH')
+     owner = engine.MujocoDigitalTwinBackend(ros_sync_joint_states=False)
+     owner._mujoco = mj
+     c = dict(mj=mj,np=np,model=model,backend=owner,joints=jid,actuators=aid,targets=source_ctrl,
+@@ -428,6 +442,10 @@
+     ids = [('diagnostic_target',find(G,'target_obb')),('observed_support',find(G,'fixed_base_mount_geom')),
+            ('carton_work_support',find(G,'carton_work_support_geom'))]
+     cur_step = writes = changes = 0
++    any_finger_reference_change = False
++    live_phase = 'initial_observe'
++    runtime = ContactRuntime(out, root, run_id, mj, np, model, data, p,
++        closure, source, cap, qa, va, qbounds, bounds, source_ctrl)
+ 
+     def world_objects():
+         worlds = []
+@@ -461,7 +479,8 @@
+             source_step=STEP+cur_step,simulated_seconds=float(data.time),simulation_time_s=float(data.time),
+             source_time_s=START_TIME,elapsed_simulation_s=float(data.time)-START_TIME,monotonic_ns=time.monotonic_ns(),
+             camera_name=CAMERA,camera_id=int(camera),camera_world_pos_m=crop(data.cam_xpos[camera]),
+-            camera_world_rotation_3x3=data.cam_xmat[camera].reshape(3,3).tolist(),phase=samples[cur_step]['phase'])
++            camera_world_rotation_3x3=data.cam_xmat[camera].reshape(3,3).tolist(),
++            phase=samples[cur_step]['phase'] if cur_step<=budget['approach_steps'] and live_phase!='finite_closure' else live_phase)
+ 
+     def named(a):
+         return dict(zip(NAMES,crop(a)))
+@@ -471,36 +490,46 @@
+             robot_named_qpos=named(data.qpos[qa]),robot_named_qvel=named(data.qvel[va]),world_objects=world_objects(),
+             carton_free_qpos=crop(data.qpos[tq:tq+7]),carton_free_qvel=crop(data.qvel[tv:tv+6]),**identity())
+ 
+-    def row(reference_index, previous=None, duration=None):
+-        expected = packet[reference_index]
++    def row(reference_index, previous=None, duration=None, command=None):
++        expected = packet[reference_index] if command is None else command
+         c['targets'] = expected
+         x = _row(c,data,contacts(),roles,up,lambda: aperture.measure(data),baseline,original,cur_step)
+         cap.annotate(x,data)
+         # The inherited guard compares actual control to the current *admitted* packet.
+         # Mocap, force and drift baselines remain the original restored data.
+         current = dict(baseline, ctrl=expected, targets=expected)
+-        error = _check_platform(c,data,x,duration,previous,current,original,motion_contact_failure)
+-        error = error or cap.static_failure(x,data,support_required=True)
++        contact_phase = live_phase in ('finite_closure','post_stop_observe')
++        measured, precise_failure = runtime.classify(data,live_phase) if contact_phase else ([],None)
++        exemptions = {int(item['contact_index']) for item in measured if item['pad_region_qualified']} if not precise_failure else set()
++        # Apply the inherited collision evaluator to every pair except an exact
++        # phase-verified target/pad contact. The unfiltered solver data are saved.
++        def phase_contact_check(pairs):
++            if precise_failure:
++                return precise_failure
++            return motion_contact_failure([pair for i,pair in enumerate(pairs) if i not in exemptions])
++        error = _check_platform(c,data,x,duration,previous,current,original,phase_contact_check)
++        error = error or runtime.support_failure(x,data,nom,nomq,angle,contact_phase)
+         if not error and (not b64_equal(np,data.ctrl,expected) or
+-                          not b64_equal(np,data.ctrl[-2:],source_ctrl[-2:])):
++                          (not contact_phase and not b64_equal(np,data.ctrl[-2:],source_ctrl[-2:]))):
+             error = 'OBS_SCHEDULE_OR_FINGER_REFERENCE_MISMATCH'
+         if not error and not feedback_legal(np,data.qpos[qa],qbounds):
+             error = 'OBS_OBSERVED_MECHANICAL_RANGE'
+-        if not error and (x['position_displacement_m'] > SUPPORT['travel_m'] or
+-                x['orientation_displacement_rad'] > SUPPORT['orientation_rad'] or
+-                abs(float(data.xpos[target,2]-nom[2])) > cap.limits['vertical_m'] or
+-                angle(np,nomq,data.xquat[target]) > cap.limits['orientation_rad']):
+-            error = 'OBS_TARGET_SETTLED_DRIFT_GUARD'
+-        target_touch = any('diagnostic_target' in (k['body1'], k['body2']) and
+-                           k['body1'] != k['body2'] and not k['target_support'] for k in x['all_pairs'])
+-        if not error and target_touch:
++        target_touch = any('diagnostic_target' in (k['body1'],k['body2']) and
++                           k['body1']!=k['body2'] and not k['target_support'] for k in x['all_pairs'])
++        if not error and target_touch and not contact_phase:
+             error = 'OBS_NONCONTACT_TARGET_TOUCHED'
++        x['strict_pad_contacts'] = measured
++        x['forbidden_non_support_pairs'] = [pair for i,pair in enumerate(x['all_pairs'])
++            if i not in exemptions and not pair['target_support'] and pair['body1']!=pair['body2']]
+         delta = data.qpos[qa]-expected
+         names = identity()
+         x['support_guard_stage'] = x.pop('stage')
+         x.update(names,stage=names['phase'],qpos=crop(data.qpos),qvel=crop(data.qvel),ctrl=crop(data.ctrl),
+             robot_named_qpos=named(data.qpos[qa]),robot_named_qvel=named(data.qvel[va]),
+-            applied_reference_index=reference_index,applied_reference=samples[reference_index],
++            applied_reference_index=reference_index if not contact_phase else None,
++            applied_reference=samples[reference_index] if not contact_phase else None,
++            actual_phase_reference=named(expected),
++            reference_scope='frozen_native_approach' if not contact_phase else 'bounded_closure_or_held_reference',
+             current_control_reference=named(expected),tracking_error=named(delta),
+             arm_tracking_error_rad=float(np.max(np.abs(delta[:6]))),
+             finger_tracking_error_m=float(np.max(np.abs(delta[6:]))),
+@@ -532,7 +561,10 @@
+         source_snapshot=p['source_snapshot'],native_admission=p['native_admission'],reference_trajectory=p['reference_trajectory'],
+         initial_actual_snapshot=reference(start_snapshot),recovered_full_state_bit_exact=True,
+         appearance_config=p['appearance_config'],static_d0_appearance_admission=p['appearance_admission'],
+-        first_formal_anchor_gates_execution_only=True,
++        first_formal_anchor_gates_execution_only=True,closure_admission=p['closure_admission'],
++        parent_snapshot_id=PARENT_SNAPSHOT_SHA,initialization_group_id='D0_carton_settled_state_228',
++        trajectory_family_id='KNOWN_CARTON_CONTACT_COOBS_01',object_instance_id='CARTON_REAL_001_FROZEN_PROXY',
++        physical_source_group_id=GROUP,observation_branch_id='nominal_online',
+         restore_verification=reference(out/'restore_verification.json'),actuator_command_owner='original a_physics_worker backend',
+         ref0_bit_exact=True,fixed_finger_ctrl_m=crop(source_ctrl[-2:]),visual_preview=reference(preview),
+         normal_trajectory_planner_invocations_inside_worker=0,hardware_connected=False,production_motion_authority=False)
+@@ -655,6 +687,9 @@
+             need(isinstance(reset_receipt,dict) and b64_equal(np,initial_live,integration_state()) and
+                  not any(counters.values()),'OBS_SEQUENCE_RESET_ALTERED_LIVE_PHYSICS')
+             stop_check()
++            tactile_preflight = runtime.preflight()
++            need(b64_equal(np,initial_live,integration_state()) and
++                 not any(counters.values()), 'CONTACT_TACTILE_PREFLIGHT_CHANGED_STATE')
+             acquisition_stage='RUN'
+             ready_receipt=out/'same_process_preflight.json'
+             write_new(ready_receipt,dict(
+@@ -664,7 +699,8 @@
+                 actual_mj_step_calls=0,actual_ctrl_write_calls=0,setup_budget_s=budget['wall_limit_s'],
+                 seconds_remaining_before_run=deadline-time.monotonic(),monotonic_ns=precheck_end,
+                 bootstrap=reference(bootstrap_receipt),engine_binding=reference(out/'engine_numeric_binding.json'),
+-                warmup=warm,first_delivered_frame=first_delivery,sequence_reset=reset_receipt))
++                warmup=warm,first_delivered_frame=first_delivery,sequence_reset=reset_receipt,
++                tactile_preflight=tactile_preflight))
+             running_started=time.monotonic()
+             progress=running_started
+             formal_before_motion = acquire()
+@@ -682,22 +718,43 @@
+                 reference_values_conditioned_on_detector=False, **counters))
+             need(accepted,'APPEARANCE_FORMAL_FIRST_FRAME_NO_QUALIFIED_ANCHOR')
+             runtime_anchor = formal_before_motion
++            runtime.consume_visual(formal_before_motion, vision.rows_track)
++            runtime.feedback_and_tactile(first)
++            runtime.after_step(first, formal_before_motion)
++            held_arm = packet[-1][:6]
+             while cur_step < budget['max_steps']:
+                 stop_check()
+                 need(time.monotonic()-progress <= budget['progress_watchdog_s'],'OBS_PHYSICAL_PROGRESS_WATCHDOG')
+-                expected_time = samples[cur_step]['elapsed_simulation_s']
+-                need(abs(elapsed()-expected_time) < 1e-10,'OBS_EXECUTION_LOCAL_CLOCK_MISMATCH')
++                expected_time = cur_step * DT
++                need(abs(elapsed()-expected_time) < 1e-9,'OBS_EXECUTION_LOCAL_CLOCK_MISMATCH')
+                 q0,v0,previous = data.qpos.copy(),data.qvel.copy(),float(data.time)
+                 ctrl0 = data.ctrl.copy()
+-                expected_previous = packet[max(cur_step-1,0)]
+-                expected = packet[cur_step]
++                decision_source = STEP + cur_step
++                reference_index = min(cur_step,budget['approach_steps'])
++                if cur_step < budget['approach_steps']:
++                    live_phase=samples[cur_step]['phase']
++                    expected_previous=packet[max(cur_step-1,0)]
++                    expected=packet[cur_step]
++                else:
++                    if cur_step == budget['approach_steps']:
++                        runtime.arrived(evaluate_arrival(np,data,qa,va,mj,model,closure,last_row,held_arm), ctrl0,
++                                        decision_source, previous)
++                    live_phase='post_stop_observe' if runtime.latched else 'finite_closure'
++                    expected_previous=runtime.last_applied
++                    expected=runtime.select(held_arm,ctrl0,decision_source,previous)
++                    if runtime.finished_before_write:
++                        break
++                    if runtime.latched:
++                        live_phase='post_stop_observe'
+                 need(b64_equal(np,ctrl0,expected_previous) and command_legal(np,expected,bounds) and
+-                     b64_equal(np,expected[-2:],source_ctrl[-2:]), 'OBS_PREWRITE_INVARIANT')
++                     (b64_equal(np,expected[-2:],source_ctrl[-2:]) if cur_step<budget['approach_steps']
++                      else b64_equal(np,expected[:6],held_arm)), 'CONTACT_PREWRITE_INVARIANT')
+                 began=time.monotonic()
+                 writes += 1
+                 write_reference(owner,model,data,jid,aid,expected)
+                 controller_s += time.monotonic()-began
+                 changes += int(not b64_equal(np,ctrl0,data.ctrl))
++                any_finger_reference_change |= not b64_equal(np,data.ctrl[-2:],source_ctrl[-2:])
+                 position_unchanged=b64_equal(np,q0,data.qpos)
+                 velocity_unchanged=b64_equal(np,v0,data.qvel)
+                 time_unchanged=data.time==previous
+@@ -715,8 +772,10 @@
+                         source_time_unchanged=time_unchanged))
+                     need(first_matches,'OBS_FIRST_ACTUAL_WRITE_DISCONTINUITY')
+                 need(exact_written and position_unchanged and velocity_unchanged and time_unchanged,'OBS_POSTWRITE_INVARIANT')
++                if cur_step >= budget['approach_steps']:
++                    runtime.written(data.ctrl,decision_source,previous)
+                 stop_check()
+-                applied_index = cur_step
++                applied_index = reference_index
+                 began = time.monotonic()
+                 step_engine(mj,model,data)
+                 step_wall = time.monotonic()-began
+@@ -728,7 +787,7 @@
+                 warnings = owner._numerical_instability_events(data)
+                 mj.mj_forward(model,data)
+                 check_finite()
+-                current=row(applied_index,previous,step_wall)
++                current=row(applied_index,previous,step_wall,command=expected)
+                 forward_and_guard_s += time.monotonic()-began
+                 current['mj_step_wall_s'] = step_wall
+                 current['native_warnings_before_forward'] = warnings
+@@ -741,14 +800,23 @@
+                     raise RuntimeError(current['guard_failure'])
+                 last_checked=snapshot()
+                 if cur_step in refs:
+-                    label=refs[cur_step]
++                    label=refs[cur_step] if refs[cur_step]!='end' else 'approach_arrival'
+                     filename=out/(label+'_snapshot.json')
+                     write_new(filename,last_checked)
+                     saved[label]=reference(filename)
+-                acquire()
++                runtime.feedback_and_tactile(current)
++                observation=acquire()
++                if observation is not None:
++                    runtime.consume_visual(observation,vision.rows_track)
++                runtime.after_step(current,observation)
++                if runtime.done:
++                    break
+                 stop_check()
+-            need(cur_step==checkpoints['end'] and
+-                 b64_equal(np,data.ctrl,packet[-1]),'OBS_TERMINAL_REFERENCE_MISMATCH')
++            result=runtime.termination_status()
++            need(cur_step>=budget['approach_steps'] and cur_step<=budget['max_steps'],
++                 'CONTACT_TERMINAL_BOUND_FAILED')
++            if runtime.latched:
++                need(b64_equal(np,data.ctrl,runtime.last_applied), 'CONTACT_TERMINAL_REFERENCE_MISMATCH')
+         except Exception as err:
+             result='OBSERVATION_GUARD_OR_CAPTURE_STOP'
+             failure=f'{type(err).__name__}: {err}'
+@@ -760,6 +828,10 @@
+                 write_new(out/'stopped_snapshot.json',snapshot())
+         finally:
+             running_completed=time.monotonic() if running_started is not None else None
++            runtime.close()
++            if _finite(data,np) and 'end' not in saved:
++                write_new(out/'end_snapshot.json',snapshot())
++                saved['end']=reference(out/'end_snapshot.json')
+             if vision is not None:
+                 began=time.monotonic()
+                 try:
+@@ -801,7 +873,8 @@
+         execution_pid=os.getpid(),terminal_execution_stage=acquisition_stage,
+         first_actual_reference_write=reference(out/'first_actual_reference_write.json') if (out/'first_actual_reference_write.json').is_file() else None,
+         runtime_exception=reference(out/'runtime_exception.json') if (out/'runtime_exception.json').is_file() else None,
+-        finger_reference_changed=False,complete_admitted_sequence=not failure,trial_count=1,
++        finger_reference_changed=any_finger_reference_change,complete_admitted_sequence=not failure,trial_count=1, contact_runtime=runtime.summary(),
++        closure_budget=budget,
+         commanded_references=reference(root/p['reference_trajectory']['path']),
+         snapshot_index=saved,trajectory=reference(trace_path),physical_component_completed=not failure,
+         actual_camera_net_translation_m=position_delta(camera_end,camera_start),
+@@ -809,6 +882,7 @@
+         frozen_phase_boundaries=dict(first_transition_step=initial_end,motion_begin_step=motion_begin,terminal_hold_begin_step=motion_end),
+         complete_visual_capture_calls=visual_count,vision_lockstep=True,wall_timing=timing,
+         target_active_support_end=last_row['active_support'],last_feedback=last_row,
++        arm_approach_completed=cur_step>=budget['approach_steps'],
+         original_worker_step_owner=True,reference_writes_in_observation_mode=True,
+         independent_source_group=False,formal_m0_m6='HOLD',**scope))
+     return int(failure is not None)
+--- parent/bootstrap_contact_coobs.py
++++ contact/bootstrap_contact_coobs.py
+@@ -56,14 +56,14 @@
+     require(os.environ.get('INTEGRATED_SANDBOX') == '1', 'BOOTSTRAP_REQUIRES_ORIGINAL_ISOLATION')
+     output = Path(os.environ['SIMULATION_VALIDATION_OUTPUT']).resolve(strict=True)
+     root = policy_path.parent.parent
+-    require(output.parent == root / 'runs' and output.name == policy_path.stem, 'BOOTSTRAP_OUTPUT_OUTSIDE_VERSION')
++    require(output.parent == root / 'raw' and output.name.startswith('contact_attempt_'), 'BOOTSTRAP_OUTPUT_OUTSIDE_VERSION')
+     worker_dispatched = False
+     try:
+         preloaded = sorted(key for key in sys.modules if key in EXPECTED or
+                            key == 'simulation_validation.a_physics_worker')
+         require(not preloaded, 'BOOTSTRAP_PROCESS_ALREADY_HAS_NUMERICAL_OR_WORKER_MODULES:' + str(preloaded))
+         policy = load(policy_path)
+-        require(policy['protocol'] == 'QUALITY_TRAJ_01_SAME_PROCESS', 'BOOTSTRAP_WRONG_PROTOCOL')
++        require(policy['protocol'] == 'CONTACT_COOBS_01_SAME_PROCESS', 'BOOTSTRAP_WRONG_PROTOCOL')
+         config_path = locked(root, policy['vision_config'])
+         cfg = load(config_path)
+         for name in ('weights', 'numpy_init', 'opencv_init', 'torch_init', 'ultralytics_init'):
+@@ -113,7 +113,7 @@
+             cache_locations={k: os.environ[k] for k in ('YOLO_CONFIG_DIR', 'TORCH_HOME', 'MPLCONFIGDIR', 'XDG_CACHE_HOME')},
+             hardware_access=False))
+         os.environ['OBS_PILOT02_BOOTSTRAP_PID'] = str(os.getpid())
+-        sys.argv = [str(Path(a_physics_worker.__file__)), '--research-observation-pilot', str(policy_path),
++        sys.argv = [str(Path(a_physics_worker.__file__)), '--research-contact-coobs', str(policy_path),
+                     '--observation-run-id', run_id]
+         worker_dispatched = True
+         return a_physics_worker.main()
+--- parent/a_physics_worker.py
++++ contact/a_physics_worker.py
+@@ -92,10 +92,13 @@
+     import sys
+     handoff = '--research-control-handoff' in sys.argv[1:]
+     observation = '--research-observation-pilot' in sys.argv[1:]
+-    if handoff or observation:
+-        if handoff and observation:
++    contact_coobs = '--research-contact-coobs' in sys.argv[1:]
++    if handoff or observation or contact_coobs:
++        if sum((handoff, observation, contact_coobs)) != 1:
+             raise SystemExit('RESEARCH_WORKER_MIXED_MODES')
+-        if observation:
++        if contact_coobs:
++            from .research_contact_coobs import run
++        elif observation:
+             from .research_observation_pilot import run
+         else:
+             from .research_control_handoff import run

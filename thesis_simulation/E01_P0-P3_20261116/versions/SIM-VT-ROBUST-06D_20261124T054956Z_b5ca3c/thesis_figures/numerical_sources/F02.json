@@ -1,0 +1,40 @@
+{
+  "values": {
+    "frame_id": 1000,
+    "source_step": 33562,
+    "crop_xyxy": [
+      318,
+      399,
+      476,
+      489
+    ],
+    "full_shape": [
+      489,
+      653
+    ],
+    "crop_npz_sha256": "94d2e03a62848350b1c7d9cf6b0149c7e98a557ce6befda171522dcbcea81e89",
+    "parameter": {
+      "radius_px": 21,
+      "seed_radius_px": 21,
+      "depth_min_m": 0.03,
+      "depth_max_m": 2.0,
+      "axial_floor_m": 0.008,
+      "axial_fraction": 0.02,
+      "plane_pixel_footprint": 1.0,
+      "normal_dot_min": 0.8660254037844386
+    },
+    "iou0": 0.46298135275295155,
+    "iou3": 0.6219794769943727,
+    "added_tp": 1441,
+    "added_fp": 0
+  },
+  "sources": {
+    "SIM-VT-M3-ONLINE-01_20261122T030453Z_7399a9/results/coobs/contact_exposure_evaluation.csv": "7bed40842baf75e81ced36b60a6f2ea587df5e51c57e44781f716cd6c2500dd9",
+    "SIM-VT-M3-ONLINE-01_20261122T030453Z_7399a9/raw/contact_attempt_001/vision/raw_rgb/001000.png": "a620954c87a999dc05775265ea61324c56d6ef33999c51614a4e9380ea043c17",
+    "SIM-VT-M3-ONLINE-01_20261122T030453Z_7399a9/raw/contact_attempt_001/vision/base_masks/001000_V1.npy": "e77c10d69cf8c05885e7807551a426062249a61225bb0f0ada87f0f085dd9ed5",
+    "SIM-VT-M3-ONLINE-01_20261122T030453Z_7399a9/raw/contact_attempt_001/vision/track_masks/001000_V1.npy": "98c838be75abe698e6a40c40d6880e4bae293a12a0685b6278d41bf1fac7cd09",
+    "SIM-VT-M3-ONLINE-01_20261122T030453Z_7399a9/supervision/visibility_001_00/visible/001000.npy": "7fcf629a55774cc41304d773513c5f283a1053ad37f44a8d433211da7ca96043",
+    "SIM-VT-M3-ONLINE-01_20261122T030453Z_7399a9/raw/contact_attempt_001/vision/recovery_support/001000_V1.npz": "25eed77cfde2bdaf7573b93d0fbc015c882257b8292a4c1bbf80f8ec1b0d7c17",
+    "SIM-VT-REGION-RECOVERY-01_20261122T020643Z_d36561/configs/region_recovery_protocol.json": "bfa66b78e6f9dbc778af328ff6a1c6e1fe3838e01977630e600198404a4ff3a3"
+  }
+}

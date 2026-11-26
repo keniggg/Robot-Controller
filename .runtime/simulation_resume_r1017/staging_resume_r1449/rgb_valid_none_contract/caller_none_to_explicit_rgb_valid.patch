@@ -1,0 +1,15 @@
+--- a/src/alicia_grasp_modes/scripts/unknown_tabletop_perception.py
++++ b/src/alicia_grasp_modes/scripts/unknown_tabletop_perception.py
+@@ -3453,10 +3453,12 @@
+                             raise ValueError('observation_appearance_deadline_exceeded')
+                     check_source_freeze()
+                     measured_face = None
+                     valid = rectification_rgb_valid_mask(
+                         rospy.get_param_cached('/camera'), reference['image_shape'])
++                    if valid is None:
++                        valid = np.ones(reference['image_shape'], dtype=bool)
+                     if measured_source is not None:
+                         try:
+                             measured_face = freeze_measured_face(measured_source,
+                                 reference['bgr'], reference['mask'], valid,
+                                 check_current=check_source_freeze,

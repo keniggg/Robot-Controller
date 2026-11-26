@@ -1,0 +1,1932 @@
+{
+  "entries": [
+    {
+      "figure_id": "SIM-E03-A-F01",
+      "title": "整轨迹分组与四类支持量",
+      "numeric": {
+        "path": "figures/numerical_sources/figure_01.json",
+        "sha256": "b0452b833c80f674c9836a2c4fdc97fef8f61b8589f705cc012f880cfa9a5b68"
+      },
+      "scopes": [
+        {
+          "fold_id": "fold_0",
+          "trial_id": "left_02",
+          "condition": "nominal",
+          "role": "train"
+        },
+        {
+          "fold_id": "fold_0",
+          "trial_id": "loss_right_01",
+          "condition": "nominal",
+          "role": "train"
+        },
+        {
+          "fold_id": "fold_0",
+          "trial_id": "near_01",
+          "condition": "nominal",
+          "role": "train"
+        },
+        {
+          "fold_id": "fold_0",
+          "trial_id": "right_02",
+          "condition": "nominal",
+          "role": "train"
+        },
+        {
+          "fold_id": "fold_0",
+          "trial_id": "view_a_01",
+          "condition": "nominal",
+          "role": "train"
+        },
+        {
+          "fold_id": "fold_0",
+          "trial_id": "left_01",
+          "condition": "nominal",
+          "role": "validation"
+        },
+        {
+          "fold_id": "fold_0",
+          "trial_id": "view_a_02",
+          "condition": "nominal",
+          "role": "validation"
+        },
+        {
+          "fold_id": "fold_0",
+          "trial_id": "view_contact_01",
+          "condition": "nominal",
+          "role": "validation"
+        },
+        {
+          "fold_id": "fold_0",
+          "trial_id": "loss_left_01",
+          "condition": "nominal",
+          "role": "test"
+        },
+        {
+          "fold_id": "fold_0",
+          "trial_id": "right_01",
+          "condition": "nominal",
+          "role": "test"
+        },
+        {
+          "fold_id": "fold_0",
+          "trial_id": "view_clip_01",
+          "condition": "nominal",
+          "role": "test"
+        },
+        {
+          "fold_id": "fold_1",
+          "trial_id": "left_01",
+          "condition": "nominal",
+          "role": "train"
+        },
+        {
+          "fold_id": "fold_1",
+          "trial_id": "view_a_02",
+          "condition": "nominal",
+          "role": "train"
+        },
+        {
+          "fold_id": "fold_1",
+          "trial_id": "view_contact_01",
+          "condition": "nominal",
+          "role": "train"
+        },
+        {
+          "fold_id": "fold_1",
+          "trial_id": "loss_left_01",
+          "condition": "nominal",
+          "role": "validation"
+        },
+        {
+          "fold_id": "fold_1",
+          "trial_id": "right_01",
+          "condition": "nominal",
+          "role": "validation"
+        },
+        {
+          "fold_id": "fold_1",
+          "trial_id": "view_clip_01",
+          "condition": "nominal",
+          "role": "validation"
+        },
+        {
+          "fold_id": "fold_1",
+          "trial_id": "left_02",
+          "condition": "nominal",
+          "role": "test"
+        },
+        {
+          "fold_id": "fold_1",
+          "trial_id": "loss_right_01",
+          "condition": "nominal",
+          "role": "test"
+        },
+        {
+          "fold_id": "fold_1",
+          "trial_id": "near_01",
+          "condition": "nominal",
+          "role": "test"
+        },
+        {
+          "fold_id": "fold_1",
+          "trial_id": "right_02",
+          "condition": "nominal",
+          "role": "test"
+        },
+        {
+          "fold_id": "fold_1",
+          "trial_id": "view_a_01",
+          "condition": "nominal",
+          "role": "test"
+        },
+        {
+          "fold_id": "fold_2",
+          "trial_id": "loss_left_01",
+          "condition": "nominal",
+          "role": "train"
+        },
+        {
+          "fold_id": "fold_2",
+          "trial_id": "right_01",
+          "condition": "nominal",
+          "role": "train"
+        },
+        {
+          "fold_id": "fold_2",
+          "trial_id": "view_clip_01",
+          "condition": "nominal",
+          "role": "train"
+        },
+        {
+          "fold_id": "fold_2",
+          "trial_id": "left_02",
+          "condition": "nominal",
+          "role": "validation"
+        },
+        {
+          "fold_id": "fold_2",
+          "trial_id": "loss_right_01",
+          "condition": "nominal",
+          "role": "validation"
+        },
+        {
+          "fold_id": "fold_2",
+          "trial_id": "near_01",
+          "condition": "nominal",
+          "role": "validation"
+        },
+        {
+          "fold_id": "fold_2",
+          "trial_id": "right_02",
+          "condition": "nominal",
+          "role": "validation"
+        },
+        {
+          "fold_id": "fold_2",
+          "trial_id": "view_a_01",
+          "condition": "nominal",
+          "role": "validation"
+        },
+        {
+          "fold_id": "fold_2",
+          "trial_id": "left_01",
+          "condition": "nominal",
+          "role": "test"
+        },
+        {
+          "fold_id": "fold_2",
+          "trial_id": "view_a_02",
+          "condition": "nominal",
+          "role": "test"
+        },
+        {
+          "fold_id": "fold_2",
+          "trial_id": "view_contact_01",
+          "condition": "nominal",
+          "role": "test"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "figures/thesis_png/figure_01.png",
+          "sha256": "b8a72e0b5189b1939afb413f4a46d4e496c871cd206ecd5fa15b69a28743054c"
+        },
+        {
+          "path": "figures/thesis_pdf/figure_01.pdf",
+          "sha256": "bd1ba20b7a61b0d355e58789670864325d8de560cf5e855a0afc218bfa1e2ccb"
+        }
+      ],
+      "sources": [
+        {
+          "path": "audit/design_freeze.json",
+          "sha256": "d8b9550d93f8c4890128cf03ad30f790eb3765c96427cd4d4a0bc67bb8138b4f",
+          "roles": [
+            "冻结方法、特征与事件规则"
+          ]
+        },
+        {
+          "path": "configs/event_evaluation.json",
+          "sha256": "f17f05d0fb30d7a31d6a747623012e32ecd0bb43686e5d7f4cef6c37ae944df1",
+          "roles": [
+            "冻结方法、特征与事件规则"
+          ]
+        },
+        {
+          "path": "configs/experiment_protocol.json",
+          "sha256": "a0c78679313f57a3093ae9bca0c03f3ce8c828c3981d7823cfc1d24afcd02c3e",
+          "roles": [
+            "冻结方法、特征与事件规则"
+          ]
+        },
+        {
+          "path": "configs/split_manifest.json",
+          "sha256": "95acf17a427276e8e781b44d7c45586db6b883286d0752791ce571d90d4c5c23",
+          "roles": [
+            "分组与名义四类支持"
+          ]
+        },
+        {
+          "path": "configs/training_protocol.json",
+          "sha256": "f1117ce20c279e3f8ff74fc6bd887afd6811f01faa2e20590d850aa57e6af077",
+          "roles": [
+            "冻结方法、特征与事件规则"
+          ]
+        },
+        {
+          "path": "datasets/derived/labels/left_01.npz",
+          "sha256": "7d29c5880dd868c6542fb9d944a2a1d084f43af021970dcc59de9a8f88b51b51",
+          "roles": [
+            "用于分组审计的独立监督支持"
+          ]
+        },
+        {
+          "path": "datasets/derived/labels/left_02.npz",
+          "sha256": "31785ef1bc99926c8f2302830952963921f2af57c17b58e3c10fefe5c6ecbb21",
+          "roles": [
+            "用于分组审计的独立监督支持"
+          ]
+        },
+        {
+          "path": "datasets/derived/labels/loss_left_01.npz",
+          "sha256": "41b3b462564a9cd8df1a2ba795d942318d5d25928a7cba1effe2bfde465c46a9",
+          "roles": [
+            "用于分组审计的独立监督支持"
+          ]
+        },
+        {
+          "path": "datasets/derived/labels/loss_right_01.npz",
+          "sha256": "57b0593b9885eac6486c26d5907fd5f24fd1b2587b2211920f6d8a8efa8339a8",
+          "roles": [
+            "用于分组审计的独立监督支持"
+          ]
+        },
+        {
+          "path": "datasets/derived/labels/near_01.npz",
+          "sha256": "ba576682dfd3c3c08b87e49f85e3d3186b3d3baec33de9b233339b8f7a5ba3a1",
+          "roles": [
+            "用于分组审计的独立监督支持"
+          ]
+        },
+        {
+          "path": "datasets/derived/labels/right_01.npz",
+          "sha256": "aa1e9d3da2901dd70274d4dfbb15d9107a44a607ecd46d16d6f7ccea42165107",
+          "roles": [
+            "用于分组审计的独立监督支持"
+          ]
+        },
+        {
+          "path": "datasets/derived/labels/right_02.npz",
+          "sha256": "776ebe5929d3c3b3dd32d668af144ebda7a694fd85cc945db90480a04b5065b9",
+          "roles": [
+            "用于分组审计的独立监督支持"
+          ]
+        },
+        {
+          "path": "datasets/derived/labels/view_a_01.npz",
+          "sha256": "0c11ea18ddb26e4105ea3a6592be712647262b9028f4592d3685004a149a567e",
+          "roles": [
+            "用于分组审计的独立监督支持"
+          ]
+        },
+        {
+          "path": "datasets/derived/labels/view_a_02.npz",
+          "sha256": "dfec7451927159d2a6f7a343c9d6519c03dd774a8b5366a5b9531d3574c2491c",
+          "roles": [
+            "用于分组审计的独立监督支持"
+          ]
+        },
+        {
+          "path": "datasets/derived/labels/view_clip_01.npz",
+          "sha256": "170f8aa60d483e7bbfcffb777cddc466cf183a00dcb0171344aebd9a61a8acbb",
+          "roles": [
+            "用于分组审计的独立监督支持"
+          ]
+        },
+        {
+          "path": "datasets/derived/labels/view_contact_01.npz",
+          "sha256": "b234ed0941929c728802c826631a652e5cff8a0f3532ea16fd1a4b392f35a263",
+          "roles": [
+            "用于分组审计的独立监督支持"
+          ]
+        },
+        {
+          "path": "scripts/figures_e03a.py",
+          "sha256": "3a54912c9c37c656a38a7aa6312a6af168cc9cce76143baaa537561d4c2ed8c7",
+          "roles": [
+            "图表代码"
+          ]
+        }
+      ]
+    },
+    {
+      "figure_id": "SIM-E03-A-F02",
+      "title": "同一测试源组的门控混淆矩阵",
+      "numeric": {
+        "path": "figures/numerical_sources/figure_02.json",
+        "sha256": "3d68601c8f38a74466ae095b8e519347bed2a7c66c523270ab8defcc60c30bd3"
+      },
+      "scopes": [
+        {
+          "fold_id": "fold_2",
+          "trial_id": "left_01",
+          "condition": "nominal",
+          "methods": [
+            "R0_instant",
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype",
+            "robot_diagnostic"
+          ]
+        },
+        {
+          "fold_id": "fold_2",
+          "trial_id": "left_01",
+          "condition": "delay30",
+          "methods": [
+            "R0_instant",
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype",
+            "robot_diagnostic"
+          ]
+        },
+        {
+          "fold_id": "fold_2",
+          "trial_id": "left_01",
+          "condition": "drop_burst",
+          "methods": [
+            "R0_instant",
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype",
+            "robot_diagnostic"
+          ]
+        },
+        {
+          "fold_id": "fold_1",
+          "trial_id": "left_02",
+          "condition": "nominal",
+          "methods": [
+            "R0_instant",
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype",
+            "robot_diagnostic"
+          ]
+        },
+        {
+          "fold_id": "fold_1",
+          "trial_id": "left_02",
+          "condition": "delay30",
+          "methods": [
+            "R0_instant",
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype",
+            "robot_diagnostic"
+          ]
+        },
+        {
+          "fold_id": "fold_1",
+          "trial_id": "left_02",
+          "condition": "drop_burst",
+          "methods": [
+            "R0_instant",
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype",
+            "robot_diagnostic"
+          ]
+        },
+        {
+          "fold_id": "fold_0",
+          "trial_id": "loss_left_01",
+          "condition": "nominal",
+          "methods": [
+            "R0_instant",
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype",
+            "robot_diagnostic"
+          ]
+        },
+        {
+          "fold_id": "fold_0",
+          "trial_id": "loss_left_01",
+          "condition": "delay30",
+          "methods": [
+            "R0_instant",
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype",
+            "robot_diagnostic"
+          ]
+        },
+        {
+          "fold_id": "fold_0",
+          "trial_id": "loss_left_01",
+          "condition": "drop_burst",
+          "methods": [
+            "R0_instant",
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype",
+            "robot_diagnostic"
+          ]
+        },
+        {
+          "fold_id": "fold_1",
+          "trial_id": "loss_right_01",
+          "condition": "nominal",
+          "methods": [
+            "R0_instant",
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype",
+            "robot_diagnostic"
+          ]
+        },
+        {
+          "fold_id": "fold_1",
+          "trial_id": "loss_right_01",
+          "condition": "delay30",
+          "methods": [
+            "R0_instant",
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype",
+            "robot_diagnostic"
+          ]
+        },
+        {
+          "fold_id": "fold_1",
+          "trial_id": "loss_right_01",
+          "condition": "drop_burst",
+          "methods": [
+            "R0_instant",
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype",
+            "robot_diagnostic"
+          ]
+        },
+        {
+          "fold_id": "fold_1",
+          "trial_id": "near_01",
+          "condition": "nominal",
+          "methods": [
+            "R0_instant",
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype",
+            "robot_diagnostic"
+          ]
+        },
+        {
+          "fold_id": "fold_1",
+          "trial_id": "near_01",
+          "condition": "delay30",
+          "methods": [
+            "R0_instant",
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype",
+            "robot_diagnostic"
+          ]
+        },
+        {
+          "fold_id": "fold_1",
+          "trial_id": "near_01",
+          "condition": "drop_burst",
+          "methods": [
+            "R0_instant",
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype",
+            "robot_diagnostic"
+          ]
+        },
+        {
+          "fold_id": "fold_0",
+          "trial_id": "right_01",
+          "condition": "nominal",
+          "methods": [
+            "R0_instant",
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype",
+            "robot_diagnostic"
+          ]
+        },
+        {
+          "fold_id": "fold_0",
+          "trial_id": "right_01",
+          "condition": "delay30",
+          "methods": [
+            "R0_instant",
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype",
+            "robot_diagnostic"
+          ]
+        },
+        {
+          "fold_id": "fold_0",
+          "trial_id": "right_01",
+          "condition": "drop_burst",
+          "methods": [
+            "R0_instant",
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype",
+            "robot_diagnostic"
+          ]
+        },
+        {
+          "fold_id": "fold_1",
+          "trial_id": "right_02",
+          "condition": "nominal",
+          "methods": [
+            "R0_instant",
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype",
+            "robot_diagnostic"
+          ]
+        },
+        {
+          "fold_id": "fold_1",
+          "trial_id": "right_02",
+          "condition": "delay30",
+          "methods": [
+            "R0_instant",
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype",
+            "robot_diagnostic"
+          ]
+        },
+        {
+          "fold_id": "fold_1",
+          "trial_id": "right_02",
+          "condition": "drop_burst",
+          "methods": [
+            "R0_instant",
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype",
+            "robot_diagnostic"
+          ]
+        },
+        {
+          "fold_id": "fold_1",
+          "trial_id": "view_a_01",
+          "condition": "nominal",
+          "methods": [
+            "R0_instant",
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype",
+            "robot_diagnostic"
+          ]
+        },
+        {
+          "fold_id": "fold_1",
+          "trial_id": "view_a_01",
+          "condition": "delay30",
+          "methods": [
+            "R0_instant",
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype",
+            "robot_diagnostic"
+          ]
+        },
+        {
+          "fold_id": "fold_1",
+          "trial_id": "view_a_01",
+          "condition": "drop_burst",
+          "methods": [
+            "R0_instant",
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype",
+            "robot_diagnostic"
+          ]
+        },
+        {
+          "fold_id": "fold_2",
+          "trial_id": "view_a_02",
+          "condition": "nominal",
+          "methods": [
+            "R0_instant",
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype",
+            "robot_diagnostic"
+          ]
+        },
+        {
+          "fold_id": "fold_2",
+          "trial_id": "view_a_02",
+          "condition": "delay30",
+          "methods": [
+            "R0_instant",
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype",
+            "robot_diagnostic"
+          ]
+        },
+        {
+          "fold_id": "fold_2",
+          "trial_id": "view_a_02",
+          "condition": "drop_burst",
+          "methods": [
+            "R0_instant",
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype",
+            "robot_diagnostic"
+          ]
+        },
+        {
+          "fold_id": "fold_0",
+          "trial_id": "view_clip_01",
+          "condition": "nominal",
+          "methods": [
+            "R0_instant",
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype",
+            "robot_diagnostic"
+          ]
+        },
+        {
+          "fold_id": "fold_0",
+          "trial_id": "view_clip_01",
+          "condition": "delay30",
+          "methods": [
+            "R0_instant",
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype",
+            "robot_diagnostic"
+          ]
+        },
+        {
+          "fold_id": "fold_0",
+          "trial_id": "view_clip_01",
+          "condition": "drop_burst",
+          "methods": [
+            "R0_instant",
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype",
+            "robot_diagnostic"
+          ]
+        },
+        {
+          "fold_id": "fold_2",
+          "trial_id": "view_contact_01",
+          "condition": "nominal",
+          "methods": [
+            "R0_instant",
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype",
+            "robot_diagnostic"
+          ]
+        },
+        {
+          "fold_id": "fold_2",
+          "trial_id": "view_contact_01",
+          "condition": "delay30",
+          "methods": [
+            "R0_instant",
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype",
+            "robot_diagnostic"
+          ]
+        },
+        {
+          "fold_id": "fold_2",
+          "trial_id": "view_contact_01",
+          "condition": "drop_burst",
+          "methods": [
+            "R0_instant",
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype",
+            "robot_diagnostic"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "path": "figures/thesis_png/figure_02.png",
+          "sha256": "a120968df92f58fc9d52854b0c5aef6129059fb83ba842c9f3fb5585f23a3e4c"
+        },
+        {
+          "path": "figures/thesis_pdf/figure_02.pdf",
+          "sha256": "0775c08371862053a8d91a01bc872997698b86e14071c45b9e5689bfd5b08dd5"
+        }
+      ],
+      "sources": [
+        {
+          "path": "audit/design_freeze.json",
+          "sha256": "d8b9550d93f8c4890128cf03ad30f790eb3765c96427cd4d4a0bc67bb8138b4f",
+          "roles": [
+            "冻结方法、特征与事件规则"
+          ]
+        },
+        {
+          "path": "configs/event_evaluation.json",
+          "sha256": "f17f05d0fb30d7a31d6a747623012e32ecd0bb43686e5d7f4cef6c37ae944df1",
+          "roles": [
+            "冻结方法、特征与事件规则"
+          ]
+        },
+        {
+          "path": "configs/experiment_protocol.json",
+          "sha256": "a0c78679313f57a3093ae9bca0c03f3ce8c828c3981d7823cfc1d24afcd02c3e",
+          "roles": [
+            "冻结方法、特征与事件规则"
+          ]
+        },
+        {
+          "path": "configs/split_manifest.json",
+          "sha256": "95acf17a427276e8e781b44d7c45586db6b883286d0752791ce571d90d4c5c23",
+          "roles": [
+            "冻结分组"
+          ]
+        },
+        {
+          "path": "configs/training_protocol.json",
+          "sha256": "f1117ce20c279e3f8ff74fc6bd887afd6811f01faa2e20590d850aa57e6af077",
+          "roles": [
+            "冻结方法、特征与事件规则"
+          ]
+        },
+        {
+          "path": "results/evaluation_summary.json",
+          "sha256": "ea2e09a7ff2953777f62806ccca5df52527b75866b9ec7d0545d0a2c528263bc",
+          "roles": [
+            "全组分类与事件统计"
+          ]
+        },
+        {
+          "path": "results/prediction_manifest.json",
+          "sha256": "f819bd9b726ea43d2000eff1a739cc0096d4bd9081b077ef3fcf0fffef0f69db",
+          "roles": [
+            "模型、逐时刻预测和来源索引"
+          ]
+        },
+        {
+          "path": "scripts/figures_e03a.py",
+          "sha256": "3a54912c9c37c656a38a7aa6312a6af168cc9cce76143baaa537561d4c2ed8c7",
+          "roles": [
+            "图表代码"
+          ]
+        }
+      ]
+    },
+    {
+      "figure_id": "SIM-E03-A-F03",
+      "title": "仅左与仅右接触的完整预测时间线",
+      "numeric": {
+        "path": "figures/numerical_sources/figure_03.json",
+        "sha256": "765969912d0746da54a2f0b3f34883bcbd9dbf102f7868c13535c3acd73c2936"
+      },
+      "scopes": [
+        {
+          "fold_id": "fold_2",
+          "trial_id": "left_01",
+          "condition": "nominal",
+          "methods": [
+            "R0_instant",
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype",
+            "robot_diagnostic"
+          ]
+        },
+        {
+          "fold_id": "fold_0",
+          "trial_id": "right_01",
+          "condition": "nominal",
+          "methods": [
+            "R0_instant",
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype",
+            "robot_diagnostic"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "path": "figures/thesis_png/figure_03.png",
+          "sha256": "697143e425084ef08a00a0c6dbd3ac858c9c9ece00880bddf18f999da118df6b"
+        },
+        {
+          "path": "figures/thesis_pdf/figure_03.pdf",
+          "sha256": "2897dc56fb213dd294055b6af47f2f21e2fb28f13a23efab3a59fc90e088ff21"
+        }
+      ],
+      "sources": [
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/datasets/SIM_E02_B/research_labels/left_01.jsonl",
+          "sha256": "fadb9029e85788706b222c176d088bcf5fa8a8166fe4ca41741c7f3a29af7e52",
+          "roles": [
+            "独立稠密物理标签"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/datasets/SIM_E02_B/research_labels/right_01.jsonl",
+          "sha256": "e3caa45cf33337e2716e2387fa3acf3827224e22b03861ca527eaf2967cf7417",
+          "roles": [
+            "独立稠密物理标签"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/datasets/SIM_E02_B/sensor_observation/nominal/left_01/tactile_attempts.jsonl",
+          "sha256": "d522a5ec5941c4093500cf7f53a065b88c4c7416d230e73c0652eab7a11dad14",
+          "roles": [
+            "原计划采样与丢样"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/datasets/SIM_E02_B/sensor_observation/nominal/left_01/tactile_samples.jsonl",
+          "sha256": "005de2e6ff438dd7b1b232fa4b435fb2c09badf8179a778074b7afae196a053d",
+          "roles": [
+            "原触觉交付"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/datasets/SIM_E02_B/sensor_observation/nominal/right_01/tactile_attempts.jsonl",
+          "sha256": "cb6496e396c5dcbba7f7def06a54813da1fa44c9450f98ab9340b2a744ccbf48",
+          "roles": [
+            "原计划采样与丢样"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/datasets/SIM_E02_B/sensor_observation/nominal/right_01/tactile_samples.jsonl",
+          "sha256": "06c01f2f639d4e2af9cebbf298e4533af0bc3bdb2f6c1c50ad98090c736f0e4a",
+          "roles": [
+            "原触觉交付"
+          ]
+        },
+        {
+          "path": "audit/design_freeze.json",
+          "sha256": "d8b9550d93f8c4890128cf03ad30f790eb3765c96427cd4d4a0bc67bb8138b4f",
+          "roles": [
+            "冻结方法、特征与事件规则"
+          ]
+        },
+        {
+          "path": "configs/event_evaluation.json",
+          "sha256": "f17f05d0fb30d7a31d6a747623012e32ecd0bb43686e5d7f4cef6c37ae944df1",
+          "roles": [
+            "冻结方法、特征与事件规则"
+          ]
+        },
+        {
+          "path": "configs/experiment_protocol.json",
+          "sha256": "a0c78679313f57a3093ae9bca0c03f3ce8c828c3981d7823cfc1d24afcd02c3e",
+          "roles": [
+            "冻结方法、特征与事件规则"
+          ]
+        },
+        {
+          "path": "configs/training_protocol.json",
+          "sha256": "f1117ce20c279e3f8ff74fc6bd887afd6811f01faa2e20590d850aa57e6af077",
+          "roles": [
+            "冻结方法、特征与事件规则"
+          ]
+        },
+        {
+          "path": "datasets/derived/labels/left_01.npz",
+          "sha256": "7d29c5880dd868c6542fb9d944a2a1d084f43af021970dcc59de9a8f88b51b51",
+          "roles": [
+            "独立监督类别"
+          ]
+        },
+        {
+          "path": "datasets/derived/labels/right_01.npz",
+          "sha256": "aa1e9d3da2901dd70274d4dfbb15d9107a44a607ecd46d16d6f7ccea42165107",
+          "roles": [
+            "独立监督类别"
+          ]
+        },
+        {
+          "path": "datasets/derived/observations/nominal/left_01.npz",
+          "sha256": "068ccb838914c82e22418efd98975b8eb7c25a7fb34087b74822893589ee36d4",
+          "roles": [
+            "100 Hz 白名单触觉"
+          ]
+        },
+        {
+          "path": "datasets/derived/observations/nominal/right_01.npz",
+          "sha256": "72883f5f38aa884ace48eeaa9b1e489eac6b5d28436a0bb37f54325f43d9425c",
+          "roles": [
+            "100 Hz 白名单触觉"
+          ]
+        },
+        {
+          "path": "predictions/fold_0/nominal/right_01.jsonl",
+          "sha256": "7746d27a15ac2716b63716cdd6b7889a665230bc128c534579aebfa2b2a61d1f",
+          "roles": [
+            "冻结模型逐时刻预测"
+          ]
+        },
+        {
+          "path": "predictions/fold_2/nominal/left_01.jsonl",
+          "sha256": "4cef239ef352a48a4f31e054a7b9ce2b65dc487d22b99c83706a87f7c09853ff",
+          "roles": [
+            "冻结模型逐时刻预测"
+          ]
+        },
+        {
+          "path": "scripts/figures_e03a.py",
+          "sha256": "3a54912c9c37c656a38a7aa6312a6af168cc9cce76143baaa537561d4c2ed8c7",
+          "roles": [
+            "图表代码"
+          ]
+        }
+      ]
+    },
+    {
+      "figure_id": "SIM-E03-A-F04",
+      "title": "受控释放、接触丢失与重获",
+      "numeric": {
+        "path": "figures/numerical_sources/figure_04.json",
+        "sha256": "e2a750a7e1dd9d0fb018292126a7416d5452a9b722c4ea5194762eb487a21e83"
+      },
+      "scopes": [
+        {
+          "fold_id": "fold_0",
+          "trial_id": "loss_left_01",
+          "condition": "nominal",
+          "methods": [
+            "R0_instant",
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype",
+            "robot_diagnostic"
+          ]
+        },
+        {
+          "fold_id": "fold_1",
+          "trial_id": "loss_right_01",
+          "condition": "nominal",
+          "methods": [
+            "R0_instant",
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype",
+            "robot_diagnostic"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "path": "figures/thesis_png/figure_04.png",
+          "sha256": "a8e0fb1c5e21eb454a8d1b3cdc1109f0da106725bf5074d609d1ae4fffe136e5"
+        },
+        {
+          "path": "figures/thesis_pdf/figure_04.pdf",
+          "sha256": "35b5e060d96a4d6e75c8975db8503db0f1777eaa1d03fff07de9f78582be95a3"
+        }
+      ],
+      "sources": [
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/datasets/SIM_E02_B/research_labels/loss_left_01.jsonl",
+          "sha256": "eaf5dd22518c641d6a3d6d4dc43be754dab8fd4f7f48a2a5dfcffcd464f310d9",
+          "roles": [
+            "独立稠密物理标签"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/datasets/SIM_E02_B/research_labels/loss_right_01.jsonl",
+          "sha256": "ae0b3a4329bee88e543fde6fb9f2d0ea8a3421696cbaf9a1565b189720a3d3ca",
+          "roles": [
+            "独立稠密物理标签"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/datasets/SIM_E02_B/sensor_observation/nominal/loss_left_01/tactile_attempts.jsonl",
+          "sha256": "254453f025c0a64ca9ae81eb873a1e2b90888135a4228d1ddb16ffaa1da728f3",
+          "roles": [
+            "原计划采样与丢样"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/datasets/SIM_E02_B/sensor_observation/nominal/loss_left_01/tactile_samples.jsonl",
+          "sha256": "66fc10f14ee0a21893c68857c07c7c951e40256063f5c2174e5ae1a3f3e9c95f",
+          "roles": [
+            "原触觉交付"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/datasets/SIM_E02_B/sensor_observation/nominal/loss_right_01/tactile_attempts.jsonl",
+          "sha256": "fba458b1efda1834fc0e048f765c55f91e8f0baebeea21af425d2873700c504a",
+          "roles": [
+            "原计划采样与丢样"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/datasets/SIM_E02_B/sensor_observation/nominal/loss_right_01/tactile_samples.jsonl",
+          "sha256": "c61dc9bffeebfc75388c717730e4ec457f4a4b8a86b821ab09478129c34c2be7",
+          "roles": [
+            "原触觉交付"
+          ]
+        },
+        {
+          "path": "audit/design_freeze.json",
+          "sha256": "d8b9550d93f8c4890128cf03ad30f790eb3765c96427cd4d4a0bc67bb8138b4f",
+          "roles": [
+            "冻结方法、特征与事件规则"
+          ]
+        },
+        {
+          "path": "configs/event_evaluation.json",
+          "sha256": "f17f05d0fb30d7a31d6a747623012e32ecd0bb43686e5d7f4cef6c37ae944df1",
+          "roles": [
+            "冻结方法、特征与事件规则"
+          ]
+        },
+        {
+          "path": "configs/experiment_protocol.json",
+          "sha256": "a0c78679313f57a3093ae9bca0c03f3ce8c828c3981d7823cfc1d24afcd02c3e",
+          "roles": [
+            "冻结方法、特征与事件规则"
+          ]
+        },
+        {
+          "path": "configs/training_protocol.json",
+          "sha256": "f1117ce20c279e3f8ff74fc6bd887afd6811f01faa2e20590d850aa57e6af077",
+          "roles": [
+            "冻结方法、特征与事件规则"
+          ]
+        },
+        {
+          "path": "datasets/derived/labels/loss_left_01.npz",
+          "sha256": "41b3b462564a9cd8df1a2ba795d942318d5d25928a7cba1effe2bfde465c46a9",
+          "roles": [
+            "独立监督类别"
+          ]
+        },
+        {
+          "path": "datasets/derived/labels/loss_right_01.npz",
+          "sha256": "57b0593b9885eac6486c26d5907fd5f24fd1b2587b2211920f6d8a8efa8339a8",
+          "roles": [
+            "独立监督类别"
+          ]
+        },
+        {
+          "path": "datasets/derived/observations/nominal/loss_left_01.npz",
+          "sha256": "2283df42ea24d553d484e4bfa7df584a0ceae33910b628044154b139d16e73fc",
+          "roles": [
+            "100 Hz 白名单触觉"
+          ]
+        },
+        {
+          "path": "datasets/derived/observations/nominal/loss_right_01.npz",
+          "sha256": "a9cd8280d26a9e284806780f97053befa75ab967a930e6da13af955832a13210",
+          "roles": [
+            "100 Hz 白名单触觉"
+          ]
+        },
+        {
+          "path": "predictions/fold_0/nominal/loss_left_01.jsonl",
+          "sha256": "041cc616ffd4f2ab491e55da88a4f78b4870b08d2a32afac9402f4948d1cc380",
+          "roles": [
+            "冻结模型逐时刻预测"
+          ]
+        },
+        {
+          "path": "predictions/fold_1/nominal/loss_right_01.jsonl",
+          "sha256": "55e2da5eca6645579467fb89b9743cc1e4c42302498bc461607ea7868e7fa577",
+          "roles": [
+            "冻结模型逐时刻预测"
+          ]
+        },
+        {
+          "path": "scripts/figures_e03a.py",
+          "sha256": "3a54912c9c37c656a38a7aa6312a6af168cc9cce76143baaa537561d4c2ed8c7",
+          "roles": [
+            "图表代码"
+          ]
+        }
+      ]
+    },
+    {
+      "figure_id": "SIM-E03-A-F05",
+      "title": "样本帧龄、门控和原始候选",
+      "numeric": {
+        "path": "figures/numerical_sources/figure_05.json",
+        "sha256": "b4560aff5d6f2b2f42a1f7ca0f1e6ce8e32effa2312b2e094bb470f69dc29670"
+      },
+      "scopes": [
+        {
+          "fold_id": "fold_0",
+          "trial_id": "loss_left_01",
+          "condition": "nominal",
+          "methods": [
+            "R0_instant",
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype",
+            "robot_diagnostic"
+          ]
+        },
+        {
+          "fold_id": "fold_0",
+          "trial_id": "loss_left_01",
+          "condition": "delay30",
+          "methods": [
+            "R0_instant",
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype",
+            "robot_diagnostic"
+          ]
+        },
+        {
+          "fold_id": "fold_0",
+          "trial_id": "loss_left_01",
+          "condition": "drop_burst",
+          "methods": [
+            "R0_instant",
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype",
+            "robot_diagnostic"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "path": "figures/thesis_png/figure_05.png",
+          "sha256": "611abfdb002e594e8d8471beb549dd5269f4d881c6f834d4c5c4c840e1c9fc82"
+        },
+        {
+          "path": "figures/thesis_pdf/figure_05.pdf",
+          "sha256": "ec8620ce78fd888230929140d28add3a979d4f6d802b4cc679063aae8a642998"
+        }
+      ],
+      "sources": [
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/datasets/SIM_E02_B/research_labels/loss_left_01.jsonl",
+          "sha256": "eaf5dd22518c641d6a3d6d4dc43be754dab8fd4f7f48a2a5dfcffcd464f310d9",
+          "roles": [
+            "独立稠密物理标签"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/datasets/SIM_E02_B/sensor_observation/delay30/loss_left_01/tactile_attempts.jsonl",
+          "sha256": "90102eb8ff1805e931b82571931863f98a5705a6ecaea10bf0f985d5f4d47bbb",
+          "roles": [
+            "原计划采样与丢样"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/datasets/SIM_E02_B/sensor_observation/delay30/loss_left_01/tactile_samples.jsonl",
+          "sha256": "60a37b7ef3e6f9161c54d60838222c8c63e1061a66f74c0dd573a63f438c10f2",
+          "roles": [
+            "原触觉交付"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/datasets/SIM_E02_B/sensor_observation/drop_burst/loss_left_01/tactile_attempts.jsonl",
+          "sha256": "41044d4d2149b791f46a4effa3ed2ce5fa2a2933d9fcb600f827af4c0d7bbcaf",
+          "roles": [
+            "原计划采样与丢样"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/datasets/SIM_E02_B/sensor_observation/drop_burst/loss_left_01/tactile_samples.jsonl",
+          "sha256": "86a46f3025bef0bc6830d3bc60766248764a2d82a52f6a7f8fea18154d63cbad",
+          "roles": [
+            "原触觉交付"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/datasets/SIM_E02_B/sensor_observation/nominal/loss_left_01/tactile_attempts.jsonl",
+          "sha256": "254453f025c0a64ca9ae81eb873a1e2b90888135a4228d1ddb16ffaa1da728f3",
+          "roles": [
+            "原计划采样与丢样"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/datasets/SIM_E02_B/sensor_observation/nominal/loss_left_01/tactile_samples.jsonl",
+          "sha256": "66fc10f14ee0a21893c68857c07c7c951e40256063f5c2174e5ae1a3f3e9c95f",
+          "roles": [
+            "原触觉交付"
+          ]
+        },
+        {
+          "path": "audit/design_freeze.json",
+          "sha256": "d8b9550d93f8c4890128cf03ad30f790eb3765c96427cd4d4a0bc67bb8138b4f",
+          "roles": [
+            "冻结方法、特征与事件规则"
+          ]
+        },
+        {
+          "path": "configs/event_evaluation.json",
+          "sha256": "f17f05d0fb30d7a31d6a747623012e32ecd0bb43686e5d7f4cef6c37ae944df1",
+          "roles": [
+            "冻结方法、特征与事件规则"
+          ]
+        },
+        {
+          "path": "configs/experiment_protocol.json",
+          "sha256": "a0c78679313f57a3093ae9bca0c03f3ce8c828c3981d7823cfc1d24afcd02c3e",
+          "roles": [
+            "冻结方法、特征与事件规则"
+          ]
+        },
+        {
+          "path": "configs/training_protocol.json",
+          "sha256": "f1117ce20c279e3f8ff74fc6bd887afd6811f01faa2e20590d850aa57e6af077",
+          "roles": [
+            "冻结方法、特征与事件规则"
+          ]
+        },
+        {
+          "path": "datasets/derived/labels/loss_left_01.npz",
+          "sha256": "41b3b462564a9cd8df1a2ba795d942318d5d25928a7cba1effe2bfde465c46a9",
+          "roles": [
+            "独立监督类别"
+          ]
+        },
+        {
+          "path": "datasets/derived/observations/delay30/loss_left_01.npz",
+          "sha256": "0c85cb534c9fc70f67b6dd750eec29c9fa357d23aaa14ff1553c14aa60b32be4",
+          "roles": [
+            "100 Hz 白名单触觉"
+          ]
+        },
+        {
+          "path": "datasets/derived/observations/drop_burst/loss_left_01.npz",
+          "sha256": "290d1d91e190412396a5d33f54efb62dab10a15e579551d89f16fee2e120e433",
+          "roles": [
+            "100 Hz 白名单触觉"
+          ]
+        },
+        {
+          "path": "datasets/derived/observations/nominal/loss_left_01.npz",
+          "sha256": "2283df42ea24d553d484e4bfa7df584a0ceae33910b628044154b139d16e73fc",
+          "roles": [
+            "100 Hz 白名单触觉"
+          ]
+        },
+        {
+          "path": "predictions/fold_0/delay30/loss_left_01.jsonl",
+          "sha256": "54262dbd6874dc17f7d8527ebf599e4974b5af7bc9abc49ca4f0a20894ff7e2d",
+          "roles": [
+            "冻结模型逐时刻预测"
+          ]
+        },
+        {
+          "path": "predictions/fold_0/drop_burst/loss_left_01.jsonl",
+          "sha256": "1b99db38556362681d08052ebefc2ea77c0e31820f7af88c45dbe1519f30ef1f",
+          "roles": [
+            "冻结模型逐时刻预测"
+          ]
+        },
+        {
+          "path": "predictions/fold_0/nominal/loss_left_01.jsonl",
+          "sha256": "041cc616ffd4f2ab491e55da88a4f78b4870b08d2a32afac9402f4948d1cc380",
+          "roles": [
+            "冻结模型逐时刻预测"
+          ]
+        },
+        {
+          "path": "scripts/figures_e03a.py",
+          "sha256": "3a54912c9c37c656a38a7aa6312a6af168cc9cce76143baaa537561d4c2ed8c7",
+          "roles": [
+            "图表代码"
+          ]
+        }
+      ]
+    },
+    {
+      "figure_id": "SIM-E03-A-F06",
+      "title": "事件确认延迟与未确认数量",
+      "numeric": {
+        "path": "figures/numerical_sources/figure_06.json",
+        "sha256": "cfbfacd62f1066628c3b2b9b317374b09ced9ba2ae6158e0a2f5d14ce0b792a1"
+      },
+      "scopes": [
+        {
+          "fold_id": "fold_2",
+          "trial_id": "left_01",
+          "condition": "nominal",
+          "methods": [
+            "R0_instant",
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype",
+            "robot_diagnostic"
+          ]
+        },
+        {
+          "fold_id": "fold_2",
+          "trial_id": "left_01",
+          "condition": "delay30",
+          "methods": [
+            "R0_instant",
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype",
+            "robot_diagnostic"
+          ]
+        },
+        {
+          "fold_id": "fold_2",
+          "trial_id": "left_01",
+          "condition": "drop_burst",
+          "methods": [
+            "R0_instant",
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype",
+            "robot_diagnostic"
+          ]
+        },
+        {
+          "fold_id": "fold_1",
+          "trial_id": "left_02",
+          "condition": "nominal",
+          "methods": [
+            "R0_instant",
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype",
+            "robot_diagnostic"
+          ]
+        },
+        {
+          "fold_id": "fold_1",
+          "trial_id": "left_02",
+          "condition": "delay30",
+          "methods": [
+            "R0_instant",
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype",
+            "robot_diagnostic"
+          ]
+        },
+        {
+          "fold_id": "fold_1",
+          "trial_id": "left_02",
+          "condition": "drop_burst",
+          "methods": [
+            "R0_instant",
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype",
+            "robot_diagnostic"
+          ]
+        },
+        {
+          "fold_id": "fold_0",
+          "trial_id": "loss_left_01",
+          "condition": "nominal",
+          "methods": [
+            "R0_instant",
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype",
+            "robot_diagnostic"
+          ]
+        },
+        {
+          "fold_id": "fold_0",
+          "trial_id": "loss_left_01",
+          "condition": "delay30",
+          "methods": [
+            "R0_instant",
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype",
+            "robot_diagnostic"
+          ]
+        },
+        {
+          "fold_id": "fold_0",
+          "trial_id": "loss_left_01",
+          "condition": "drop_burst",
+          "methods": [
+            "R0_instant",
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype",
+            "robot_diagnostic"
+          ]
+        },
+        {
+          "fold_id": "fold_1",
+          "trial_id": "loss_right_01",
+          "condition": "nominal",
+          "methods": [
+            "R0_instant",
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype",
+            "robot_diagnostic"
+          ]
+        },
+        {
+          "fold_id": "fold_1",
+          "trial_id": "loss_right_01",
+          "condition": "delay30",
+          "methods": [
+            "R0_instant",
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype",
+            "robot_diagnostic"
+          ]
+        },
+        {
+          "fold_id": "fold_1",
+          "trial_id": "loss_right_01",
+          "condition": "drop_burst",
+          "methods": [
+            "R0_instant",
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype",
+            "robot_diagnostic"
+          ]
+        },
+        {
+          "fold_id": "fold_1",
+          "trial_id": "near_01",
+          "condition": "nominal",
+          "methods": [
+            "R0_instant",
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype",
+            "robot_diagnostic"
+          ]
+        },
+        {
+          "fold_id": "fold_1",
+          "trial_id": "near_01",
+          "condition": "delay30",
+          "methods": [
+            "R0_instant",
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype",
+            "robot_diagnostic"
+          ]
+        },
+        {
+          "fold_id": "fold_1",
+          "trial_id": "near_01",
+          "condition": "drop_burst",
+          "methods": [
+            "R0_instant",
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype",
+            "robot_diagnostic"
+          ]
+        },
+        {
+          "fold_id": "fold_0",
+          "trial_id": "right_01",
+          "condition": "nominal",
+          "methods": [
+            "R0_instant",
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype",
+            "robot_diagnostic"
+          ]
+        },
+        {
+          "fold_id": "fold_0",
+          "trial_id": "right_01",
+          "condition": "delay30",
+          "methods": [
+            "R0_instant",
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype",
+            "robot_diagnostic"
+          ]
+        },
+        {
+          "fold_id": "fold_0",
+          "trial_id": "right_01",
+          "condition": "drop_burst",
+          "methods": [
+            "R0_instant",
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype",
+            "robot_diagnostic"
+          ]
+        },
+        {
+          "fold_id": "fold_1",
+          "trial_id": "right_02",
+          "condition": "nominal",
+          "methods": [
+            "R0_instant",
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype",
+            "robot_diagnostic"
+          ]
+        },
+        {
+          "fold_id": "fold_1",
+          "trial_id": "right_02",
+          "condition": "delay30",
+          "methods": [
+            "R0_instant",
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype",
+            "robot_diagnostic"
+          ]
+        },
+        {
+          "fold_id": "fold_1",
+          "trial_id": "right_02",
+          "condition": "drop_burst",
+          "methods": [
+            "R0_instant",
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype",
+            "robot_diagnostic"
+          ]
+        },
+        {
+          "fold_id": "fold_1",
+          "trial_id": "view_a_01",
+          "condition": "nominal",
+          "methods": [
+            "R0_instant",
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype",
+            "robot_diagnostic"
+          ]
+        },
+        {
+          "fold_id": "fold_1",
+          "trial_id": "view_a_01",
+          "condition": "delay30",
+          "methods": [
+            "R0_instant",
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype",
+            "robot_diagnostic"
+          ]
+        },
+        {
+          "fold_id": "fold_1",
+          "trial_id": "view_a_01",
+          "condition": "drop_burst",
+          "methods": [
+            "R0_instant",
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype",
+            "robot_diagnostic"
+          ]
+        },
+        {
+          "fold_id": "fold_2",
+          "trial_id": "view_a_02",
+          "condition": "nominal",
+          "methods": [
+            "R0_instant",
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype",
+            "robot_diagnostic"
+          ]
+        },
+        {
+          "fold_id": "fold_2",
+          "trial_id": "view_a_02",
+          "condition": "delay30",
+          "methods": [
+            "R0_instant",
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype",
+            "robot_diagnostic"
+          ]
+        },
+        {
+          "fold_id": "fold_2",
+          "trial_id": "view_a_02",
+          "condition": "drop_burst",
+          "methods": [
+            "R0_instant",
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype",
+            "robot_diagnostic"
+          ]
+        },
+        {
+          "fold_id": "fold_0",
+          "trial_id": "view_clip_01",
+          "condition": "nominal",
+          "methods": [
+            "R0_instant",
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype",
+            "robot_diagnostic"
+          ]
+        },
+        {
+          "fold_id": "fold_0",
+          "trial_id": "view_clip_01",
+          "condition": "delay30",
+          "methods": [
+            "R0_instant",
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype",
+            "robot_diagnostic"
+          ]
+        },
+        {
+          "fold_id": "fold_0",
+          "trial_id": "view_clip_01",
+          "condition": "drop_burst",
+          "methods": [
+            "R0_instant",
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype",
+            "robot_diagnostic"
+          ]
+        },
+        {
+          "fold_id": "fold_2",
+          "trial_id": "view_contact_01",
+          "condition": "nominal",
+          "methods": [
+            "R0_instant",
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype",
+            "robot_diagnostic"
+          ]
+        },
+        {
+          "fold_id": "fold_2",
+          "trial_id": "view_contact_01",
+          "condition": "delay30",
+          "methods": [
+            "R0_instant",
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype",
+            "robot_diagnostic"
+          ]
+        },
+        {
+          "fold_id": "fold_2",
+          "trial_id": "view_contact_01",
+          "condition": "drop_burst",
+          "methods": [
+            "R0_instant",
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype",
+            "robot_diagnostic"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "path": "figures/thesis_png/figure_06.png",
+          "sha256": "456b1ebbf4b9516a5c01ecda900abb7e93a655ff3808ad6bfd7e3ee48882e536"
+        },
+        {
+          "path": "figures/thesis_pdf/figure_06.pdf",
+          "sha256": "66cefe26f726f94cdc648bce8bd993fcc5257ae23d738f0c38d595ee828afd7f"
+        }
+      ],
+      "sources": [
+        {
+          "path": "audit/design_freeze.json",
+          "sha256": "d8b9550d93f8c4890128cf03ad30f790eb3765c96427cd4d4a0bc67bb8138b4f",
+          "roles": [
+            "冻结方法、特征与事件规则"
+          ]
+        },
+        {
+          "path": "configs/event_evaluation.json",
+          "sha256": "f17f05d0fb30d7a31d6a747623012e32ecd0bb43686e5d7f4cef6c37ae944df1",
+          "roles": [
+            "冻结方法、特征与事件规则"
+          ]
+        },
+        {
+          "path": "configs/experiment_protocol.json",
+          "sha256": "a0c78679313f57a3093ae9bca0c03f3ce8c828c3981d7823cfc1d24afcd02c3e",
+          "roles": [
+            "冻结方法、特征与事件规则"
+          ]
+        },
+        {
+          "path": "configs/split_manifest.json",
+          "sha256": "95acf17a427276e8e781b44d7c45586db6b883286d0752791ce571d90d4c5c23",
+          "roles": [
+            "冻结分组"
+          ]
+        },
+        {
+          "path": "configs/training_protocol.json",
+          "sha256": "f1117ce20c279e3f8ff74fc6bd887afd6811f01faa2e20590d850aa57e6af077",
+          "roles": [
+            "冻结方法、特征与事件规则"
+          ]
+        },
+        {
+          "path": "results/evaluation_summary.json",
+          "sha256": "ea2e09a7ff2953777f62806ccca5df52527b75866b9ec7d0545d0a2c528263bc",
+          "roles": [
+            "全组分类与事件统计"
+          ]
+        },
+        {
+          "path": "results/event_results.csv",
+          "sha256": "dcd13c639797f5160aa586fac64d3b378606bf6e1315f5cde8aadb49f683802d",
+          "roles": [
+            "逐事件物理和算法时钟"
+          ]
+        },
+        {
+          "path": "results/prediction_manifest.json",
+          "sha256": "f819bd9b726ea43d2000eff1a739cc0096d4bd9081b077ef3fcf0fffef0f69db",
+          "roles": [
+            "模型、逐时刻预测和来源索引"
+          ]
+        },
+        {
+          "path": "scripts/figures_e03a.py",
+          "sha256": "3a54912c9c37c656a38a7aa6312a6af168cc9cce76143baaa537561d4c2ed8c7",
+          "roles": [
+            "图表代码"
+          ]
+        }
+      ]
+    },
+    {
+      "figure_id": "SIM-E03-A-F07",
+      "title": "8 ms 单侧过渡与 100 Hz 采样约束",
+      "numeric": {
+        "path": "figures/numerical_sources/figure_07.json",
+        "sha256": "47c2cdf5a3828cd6143b5574f0cf8b4074de8d2531897bf28007108a1ec689ce"
+      },
+      "scopes": [
+        {
+          "fold_id": "fold_1",
+          "trial_id": "near_01",
+          "condition": "nominal",
+          "methods": [
+            "R0_instant",
+            "R0_quality",
+            "M0_prototype",
+            "M1_prototype",
+            "robot_diagnostic"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "path": "figures/thesis_png/figure_07.png",
+          "sha256": "a052815dceee9fbfc85405d999262e404689971330c59ac101b8495b19673e47"
+        },
+        {
+          "path": "figures/thesis_pdf/figure_07.pdf",
+          "sha256": "070f7c2fc0ddf8645f3714f5e2d406f3baaff1676dd2cdc8aeed4b33bb1b82ff"
+        }
+      ],
+      "sources": [
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/datasets/SIM_E02_B/research_labels/near_01.jsonl",
+          "sha256": "8356c1cd7e92113c51702de8b80443bc800ec28c6ee6ce54fa0e1b960319c91c",
+          "roles": [
+            "独立稠密物理标签"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/datasets/SIM_E02_B/sensor_observation/nominal/near_01/tactile_attempts.jsonl",
+          "sha256": "04d946a5c37fefd9ab438b91a9adeda7a7dfa748d92f5e5b750f779600570483",
+          "roles": [
+            "原计划采样与丢样"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/datasets/SIM_E02_B/sensor_observation/nominal/near_01/tactile_samples.jsonl",
+          "sha256": "e21806ca8118fc3a23a9d09ca8409a9753cf879c28671bca2b643d4d251f88ba",
+          "roles": [
+            "原触觉交付"
+          ]
+        },
+        {
+          "path": "audit/design_freeze.json",
+          "sha256": "d8b9550d93f8c4890128cf03ad30f790eb3765c96427cd4d4a0bc67bb8138b4f",
+          "roles": [
+            "冻结方法、特征与事件规则"
+          ]
+        },
+        {
+          "path": "configs/event_evaluation.json",
+          "sha256": "f17f05d0fb30d7a31d6a747623012e32ecd0bb43686e5d7f4cef6c37ae944df1",
+          "roles": [
+            "冻结方法、特征与事件规则"
+          ]
+        },
+        {
+          "path": "configs/experiment_protocol.json",
+          "sha256": "a0c78679313f57a3093ae9bca0c03f3ce8c828c3981d7823cfc1d24afcd02c3e",
+          "roles": [
+            "冻结方法、特征与事件规则"
+          ]
+        },
+        {
+          "path": "configs/training_protocol.json",
+          "sha256": "f1117ce20c279e3f8ff74fc6bd887afd6811f01faa2e20590d850aa57e6af077",
+          "roles": [
+            "冻结方法、特征与事件规则"
+          ]
+        },
+        {
+          "path": "datasets/derived/labels/near_01.npz",
+          "sha256": "ba576682dfd3c3c08b87e49f85e3d3186b3d3baec33de9b233339b8f7a5ba3a1",
+          "roles": [
+            "独立监督类别"
+          ]
+        },
+        {
+          "path": "datasets/derived/observations/nominal/near_01.npz",
+          "sha256": "f42dd5a6db7babb8c89c33e2da582f6ae8ce9b67b1a20f5f6dc0857d686e68d8",
+          "roles": [
+            "100 Hz 白名单触觉"
+          ]
+        },
+        {
+          "path": "predictions/fold_1/nominal/near_01.jsonl",
+          "sha256": "90f7464e53059a23dc92437ded28ca21e898fb40c5211b31690d3e79baf63e3a",
+          "roles": [
+            "冻结模型逐时刻预测"
+          ]
+        },
+        {
+          "path": "scripts/figures_e03a.py",
+          "sha256": "3a54912c9c37c656a38a7aa6312a6af168cc9cce76143baaa537561d4c2ed8c7",
+          "roles": [
+            "图表代码"
+          ]
+        }
+      ]
+    }
+  ],
+  "figure_count": 7,
+  "pdf_and_png_outputs": 14
+}

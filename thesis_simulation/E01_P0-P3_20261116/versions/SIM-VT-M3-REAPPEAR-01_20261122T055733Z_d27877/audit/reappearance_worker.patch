@@ -1,0 +1,87 @@
+--- parent/source/worktree/simulation_validation/research_contact_coobs.py
++++ source/worktree/simulation_validation/research_contact_coobs.py
+@@ -210,7 +210,7 @@
+     parent_run = p['continuation_of']
+     parent_snapshot_sha = p['source_snapshot']['sha256']
+     need(p['kind'] == 'source1562_carton_contact_coobservation_independent_initialization' and
+-         receipt['task']=='SIM-VT-M3-INDEP-01' and receipt['source_snapshot_id']==parent_snapshot_sha and
++         receipt['task']=='SIM-VT-M3-REAPPEAR-01' and receipt['source_snapshot_id']==parent_snapshot_sha and
+          receipt['independent_initializations_new']==1 and type(source_step) is int and source_step>0 and
+          math.isfinite(initial_time_s) and abs(source_step*DT-initial_time_s)<1e-10 and
+          parent_snapshot_sha != HISTORICAL_HANDOFF_SHA and
+@@ -415,6 +415,17 @@
+     samples, packet, checkpoints = sampled_schedule(np, trajectory, admission, source, bounds,
+         p['reference_trajectory']['sha256'], p['source_snapshot']['sha256'])
+     need(len(samples)-1 == budget['approach_steps'], 'CONTACT_FROZEN_APPROACH_BUDGET_MISMATCH')
++    gate=read(p['reappearance_gate'])
++    need(p['reappearance_gate']==admission['reappearance_gate'] and
++         gate['status']=='REFERENCE_GEOMETRY_SEQUENCE_PASS' and gate['source_sha256']==parent_snapshot_sha and
++         gate['reference_sha256']==p['reference_trajectory']['sha256'] and
++         0<gate['outside_evidence_first']<gate['outside_evidence_end_exclusive']<gate['reentry_anchor_first']<
++         gate['continue_approach_step']<budget['approach_steps'] and
++         gate['use_ground_truth_in_runtime'] is False and gate['force_quality_state'] is False,
++         'CONTACT_FROZEN_REAPPEARANCE_GATE_BINDING')
++    outside_evidence = []
++    post_anchor_updates = []
++    recovered_anchor = None
+     owner = engine.MujocoDigitalTwinBackend(ros_sync_joint_states=False)
+     owner._mujoco = mj
+     c = dict(mj=mj,np=np,model=model,backend=owner,joints=jid,actuators=aid,targets=source_ctrl,
+@@ -619,7 +630,7 @@
+         serialization_s += time.monotonic()-began
+ 
+     def acquire():
+-        nonlocal waiting_s, visual_count, pending_exposure
++        nonlocal waiting_s, visual_count, pending_exposure, recovered_anchor
+         if not vision.due(cur_step):
+             return
+         stop_check()
+@@ -636,6 +647,25 @@
+                 pending_exposure = observed
+             need(observed['detection_status']!='inference_error','OBS_RUN_FROZEN_INFERENCE_ERROR')
+             validate_appearance(observed, appearance_sha, COLLISION_MODEL, renderer_sha, appearance['condition_id'])
++            # Only the already-published vision receipts are used to authorize the next experiment stage.
++            if gate['outside_evidence_first']<=cur_step<gate['outside_evidence_end_exclusive']:
++                outside_evidence.append(dict(frame_uid=observed['frame_uid'],frame_id=observed['frame_id'],
++                    source_step=observed['source_step'],available=observed['m3_result_available'],
++                    detection_status=observed['detection_status'],consume_end_ns=observed['consume_end_ns']))
++            if gate['reentry_anchor_first']<=cur_step<=gate['continue_approach_step']:
++                accepted=all(observed['m3_result_available'].values())
++                if recovered_anchor is None and accepted and observed['accepted_detector_anchor']:
++                    recovered_anchor=observed
++                elif recovered_anchor is not None and accepted and not observed['accepted_detector_anchor']:
++                    tracks=vision.rows_track[-2:]
++                    if len(tracks)==2 and all(t['frame_uid']==observed['frame_uid'] and t['m3_update']
++                         and t['is_new_observation'] and t['evidence_kind']=='tracker'
++                         and t['evidence_frame_id']==observed['frame_id']
++                         and t['evidence_source_step']==observed['source_step']
++                         and t['last_detector_frame_id']>=recovered_anchor['frame_id'] for t in tracks):
++                        post_anchor_updates.append(dict(frame_uid=observed['frame_uid'],frame_id=observed['frame_id'],
++                            source_step=observed['source_step'],consume_end_ns=observed['consume_end_ns'],
++                            additions={t['method']:t['m3_added_pixels'] for t in tracks}))
+         finally:
+             waiting_s += time.monotonic()-began
+         need(b64_equal(np,state_before,integration_state()), 'OBS_ACQUISITION_ALTERED_WORKER_STATE')
+@@ -760,6 +790,22 @@
+                 need(time.monotonic()-progress <= budget['progress_watchdog_s'],'OBS_PHYSICAL_PROGRESS_WATCHDOG')
+                 expected_time = cur_step * DT
+                 need(abs(elapsed()-expected_time) < 1e-9,'OBS_EXECUTION_LOCAL_CLOCK_MISMATCH')
++                if cur_step==gate['continue_approach_step']:
++                    reasons=[]
++                    if len(outside_evidence)<gate['min_outside_exposures']:
++                        reasons.append('INSUFFICIENT_STAGED_OUTSIDE_EXPOSURES')
++                    if any(any(r['available'].values()) for r in outside_evidence):
++                        reasons.append('PUBLISHED_USABLE_RESULT_DURING_STAGED_OUTSIDE_HOLD')
++                    if recovered_anchor is None:
++                        reasons.append('NO_NEW_QUALIFIED_RETURN_HOLD_ANCHOR')
++                    if len(post_anchor_updates)<gate['min_post_anchor_m3_updates']:
++                        reasons.append('INSUFFICIENT_CURRENT_POST_ANCHOR_UPDATES')
++                    write_new(out/'reappearance_continuation.json',dict(status='PASS' if not reasons else 'BLOCKED',
++                        reasons=reasons,source_step=source_step+cur_step,time_s=float(data.time),
++                        outside_observations=outside_evidence,new_anchor=recovered_anchor,
++                        post_anchor_updates=post_anchor_updates,used_geometry_or_truth_as_vision_input=False,
++                        modified_quality_states=False,guard_applies_before_first_approach_reference=True))
++                    need(not reasons,'REAPPEARANCE_STAGE_BLOCKED:'+'|'.join(reasons))
+                 q0,v0,previous = data.qpos.copy(),data.qvel.copy(),float(data.time)
+                 ctrl0 = data.ctrl.copy()
+                 decision_source = source_step + cur_step

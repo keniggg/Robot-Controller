@@ -1,0 +1,83 @@
+{
+  "scenario": "N3",
+  "source_sha256": "ebfd21f0bb9df641f6f8080820014ed422e071406f9585381ac15d101138290f",
+  "model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+  "source_step": 228,
+  "source_time_s": 0.45600000000000035,
+  "physics_steps": 0,
+  "control_writes": 0,
+  "frozen_stimulus_sha256": "8916136f2e3df05353e1b93724faad78cb6b409f9d643bff9365c50cd4faac82",
+  "geometry_protocol_sha256": "2ea13396e00edfb51afda0c2f18a528396e187c1f0f7d32943daec6231a184ce",
+  "selected_goal_rad": [
+    -1.716718686490441,
+    0.4784446628442415,
+    -0.04792654101238267,
+    0.037270212722241874,
+    -0.22898993263118503,
+    -0.006155182969231294
+  ],
+  "selected_delta_rad": [
+    0.144,
+    0.144,
+    0.072,
+    0.048,
+    0.144,
+    0
+  ],
+  "selection_did_not_use_inference": true,
+  "native_binary_sha256": "bae3dffaf58710f327dbd8eaf08c30824e85f166c53b6103328c6b3c31bfd3dc",
+  "reference_reveal_marker_method": "nominal static FK; no detector, tracking or Q1 used",
+  "return_begin_source_step": 2648,
+  "planned_boundary_hold_begin_source_step": 2498,
+  "nominal_first_full_reveal_source_step": 3052,
+  "delivery_gap_source_step_start": 2802,
+  "delivery_gap_source_step_end_exclusive": 3302,
+  "delivery_gap_marker_source_step": 3052,
+  "delivery_gap_steps": 500,
+  "detector_delivery_gap_branch": "assumed_detector_delivery_gap",
+  "interval": "left-inclusive, right-exclusive; discard covered detector results; no backfill",
+  "reference_sha256": "e19f3d7519a6ee7fa28591031e23115d4b7a2b9a67e863a3a15d9f5f4a16c655",
+  "planned_steps": 4740,
+  "phase_intervals": {
+    "initial_observe": {
+      "start_step": 0,
+      "end_exclusive_step": 100,
+      "scaled_duration_s": 0.2
+    },
+    "bridge": {
+      "start_step": 100,
+      "end_exclusive_step": 350,
+      "unscaled_duration_s": 0.5,
+      "scaled_duration_s": 0.5,
+      "time_scale": 1.0
+    },
+    "outbound": {
+      "start_step": 350,
+      "end_exclusive_step": 2270,
+      "unscaled_duration_s": 3.84,
+      "scaled_duration_s": 3.84,
+      "time_scale": 1.0
+    },
+    "boundary_hold": {
+      "start_step": 2270,
+      "end_exclusive_step": 2420,
+      "scaled_duration_s": 0.3
+    },
+    "return": {
+      "start_step": 2420,
+      "end_exclusive_step": 4340,
+      "unscaled_duration_s": 3.84,
+      "scaled_duration_s": 3.84,
+      "time_scale": 1.0
+    },
+    "terminal_hold": {
+      "start_step": 4340,
+      "end_exclusive_step": 4740,
+      "scaled_duration_s": 0.8
+    }
+  },
+  "planned_travel_cap_m": 0.015,
+  "terminal_hold_s": 0.8,
+  "retimed_duration_s": 9.48,
+  "used_for_online_vision": false
+}

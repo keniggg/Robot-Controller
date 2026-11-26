@@ -1,0 +1,17 @@
+{
+  "set_sha256": "7552e74270e04d5059bf2a3f563534a02c96bb43fbd9d165135cc75b242b9051",
+  "shortlist_sha256": "a8bb7a4a6467785b156c28bdf56a8d5a2cab24f439b7a9700403cf0b217109bd",
+  "executable_sha256": "a81eadc9b44f30ce919184d9d8c0cc302283edfb536082a7ada3b5eb802d8dd4",
+  "worker_count": 4,
+  "batch": 800,
+  "signed_J2_J3_grid_points": 17,
+  "fingers": [
+    -0.025,
+    0.025
+  ],
+  "cover_query_limit": 8191,
+  "max_depth": 16,
+  "distance_roundoff_m": 1e-08,
+  "scope": "whole-scene read-only FCL with original ACM; capped BFS subdivides largest radius*width; full cover positive requires all world+self split leaves positive",
+  "table_contact_metric": "negative maximum solver-reported depth for the pair (32 contact cap); positive FCL mesh-box shortest distance"
+}

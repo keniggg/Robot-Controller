@@ -1,0 +1,1679 @@
+--- /dev/null
++++ /home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/config/context_contract.pending.json
+@@ -0,0 +1,101 @@
++{
++  "monotonic_clock": null,
++  "roles": {
++    "reference": null,
++    "tcp": null,
++    "mount": null,
++    "color_optical": null,
++    "depth_optical": null
++  },
++  "tf_edges": [],
++  "joint_names": null,
++  "joint_units": null,
++  "publishers": {
++    "accepted_feedback": null,
++    "sdk_command": null
++  },
++  "message_contracts": {
++    "tf": {
++      "message_type": "tf2_msgs/TFMessage",
++      "md5": null,
++      "definition_sha256": null,
++      "source": "historical camera_node.py imports/subscriptions; actual loaded definition/MD5 pending"
++    },
++    "tf_static": {
++      "message_type": "tf2_msgs/TFMessage",
++      "md5": null,
++      "definition_sha256": null,
++      "source": "historical camera_node.py imports/subscriptions; actual loaded definition/MD5 pending"
++    },
++    "accepted_feedback": {
++      "message_type": "sensor_msgs/JointState",
++      "md5": null,
++      "definition_sha256": null,
++      "source": "historical camera_node.py imports/subscriptions; actual loaded definition/MD5 pending"
++    },
++    "sdk_command": {
++      "message_type": "sensor_msgs/JointState",
++      "md5": null,
++      "definition_sha256": null,
++      "source": "historical camera_node.py imports/subscriptions; actual loaded definition/MD5 pending"
++    }
++  },
++  "policies": {
++    "max_clock_uncertainty_sec": {
++      "value": null,
++      "source": null,
++      "scope": "pending_real_measurement_or_contract"
++    },
++    "quaternion_norm_tolerance": {
++      "value": null,
++      "source": null,
++      "scope": "pending_real_measurement_or_contract"
++    },
++    "tf_max_gap_sec": {
++      "value": null,
++      "source": null,
++      "scope": "pending_real_measurement_or_contract"
++    },
++    "tf_max_age_sec": {
++      "value": null,
++      "source": null,
++      "scope": "pending_real_measurement_or_contract"
++    },
++    "accepted_feedback_max_gap_sec": {
++      "value": null,
++      "source": null,
++      "scope": "pending_real_measurement_or_contract"
++    },
++    "accepted_feedback_max_age_sec": {
++      "value": null,
++      "source": null,
++      "scope": "pending_real_measurement_or_contract"
++    },
++    "sdk_command_max_gap_sec": {
++      "value": null,
++      "source": null,
++      "scope": "pending_real_measurement_or_contract"
++    },
++    "sdk_command_max_age_sec": {
++      "value": null,
++      "source": null,
++      "scope": "pending_real_measurement_or_contract"
++    }
++  },
++  "joint_contracts": {
++    "sdk_command": {
++      "names": null,
++      "units": null,
++      "header_frame_id": null,
++      "source": null,
++      "historical_reference": "StationaryDepthWindow expects Joint1..Joint6, plus right_finger for accepted; sdk_transmitted vs sdk_measured header; actual bindings pending"
++    },
++    "accepted_feedback": {
++      "names": null,
++      "units": null,
++      "header_frame_id": null,
++      "source": null,
++      "historical_reference": "StationaryDepthWindow expects Joint1..Joint6, plus right_finger for accepted; sdk_transmitted vs sdk_measured header; actual bindings pending"
++    }
++  }
++}
+--- /dev/null
++++ /home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/config/pilot.pending.json
+@@ -0,0 +1,25 @@
++{
++  "schema": "fixed_view_pilot_plan_v1",
++  "purpose": "record_integrity_latency_loss_only",
++  "confirmation": "pending",
++  "thirty_plus_150_status": "pending",
++  "real_enabled": false,
++  "external_access_allowed": false,
++  "motion_commands": false,
++  "brake_commands": false,
++  "future_output": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/runs/FUTURE_REQUIRES_NEW_AUTHORIZATION",
++  "proposal": {
++    "source_read_attempts": 60,
++    "max_duration_sec": 8.0,
++    "warmup_attempts": 0,
++    "analysis_attempts": 60,
++    "filter_reset": false,
++    "basis": "Engineering diagnostic proposal only: at historical configured 15fps, 60 reads nominally ~4s; 8s is a proposed wall limit, not a latency acceptance threshold; retain every failure and history event; not independent samples"
++  },
++  "budget_bound_source": "sealed passive_runtime.py: source count 1..2000; max duration >0..600; retained unchanged",
++  "drain_timeout_sec": null,
++  "queue_budget": null,
++  "storage_budget_bytes": null,
++  "configured_rate_hz_reference": 15,
++  "actual_rate_hz": null
++}
+--- /dev/null
++++ /home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/config/real_evidence.UNKNOWN.json
+@@ -0,0 +1,30 @@
++{
++  "source_kind": "live_observer",
++  "identity": {
++    "camera_owner_id": null,
++    "process_instance_id": null,
++    "device_serial": null,
++    "history_epoch": null,
++    "history_owner_token": null,
++    "loaded_sources": null,
++    "actual_profile": null,
++    "configuration": null,
++    "advanced_readback": null,
++    "preset_baseline": null,
++    "hook_capabilities": null
++  },
++  "context": {
++    "source_kind": "live_observer",
++    "owner_id": null,
++    "control_owner_id": null,
++    "clock_epoch": null,
++    "window": null,
++    "required_times": [],
++    "clock_maps": [],
++    "transforms": [],
++    "accepted_feedback": [],
++    "sdk_command": [],
++    "stationary_gate": []
++  },
++  "note": "No ROS/device connection or device-parameter query performed. Null is unknown, not a live readback."
++}
+--- /dev/null
++++ /home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/pilot.py
+@@ -0,0 +1,36 @@
++"""The only public entry: check-only. It cannot launch a real recorder."""
++import sys
++sys.excepthook=sys.__excepthook__
++sys.dont_write_bytecode=True
++from pathlib import Path
++ROOT=Path(__file__).resolve().parent
++sys.path[:0]=[str(ROOT/'tools'),str(ROOT/'src')]
++import offline_guard
++offline_guard.install(ROOT/'runs')
++import argparse,json,os
++from preflight import validate
++from research_paths import checked_output,no_alias
++def main():
++    parser=argparse.ArgumentParser(description='Independent paper pilot preparation; no external access or capture')
++    parser.add_argument('--check-only',action='store_true',required=True)
++    parser.add_argument('--plan',default=str(ROOT/'config/pilot.pending.json'))
++    parser.add_argument('--contract',default=str(ROOT/'config/context_contract.pending.json'))
++    parser.add_argument('--evidence',default=str(ROOT/'config/real_evidence.UNKNOWN.json'))
++    parser.add_argument('--output',help='optional new JSON under this followup runs; default stdout only')
++    args=parser.parse_args()
++    def read(p):
++        path=no_alias(p)
++        if ROOT not in path.parents:raise ValueError('explicit input must be within this preparation copy')
++        return json.loads(path.read_text())
++    result=validate(read(args.plan),read(args.contract),read(args.evidence))
++    text=json.dumps(result,ensure_ascii=False,indent=2,allow_nan=False)+'\n'
++    if args.output:
++        out=checked_output(args.output)
++        with out.open('x') as f:f.write(text)
++    print(text,end='')
++    return 2 if result['preparation_contract_status']=='fail' else 3
++if __name__=='__main__':
++    try:sys.exit(main())
++    except (ValueError,OSError,KeyError,TypeError) as exc:
++        print(json.dumps(dict(status='refused',error=type(exc).__name__+': '+str(exc),external_actions=0)),file=sys.stderr)
++        sys.exit(78)
+--- /dev/null
++++ /home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/src/context_adapter.py
+@@ -0,0 +1,41 @@
++"""Decode already supplied callback bytes; never subscribe or query a source.
++
++Bindings are required observations/contracts, not inferred from frame names.
++The caller retains the original event once; TF edges are derived views of it.
++"""
++import hashlib
++from wire_content import decode
++def rows_from_callback(kind,raw,definition,event,binding,contract):
++    if kind not in ('tf','tf_static','sdk_command','accepted_feedback'):raise ValueError('unknown context stream')
++    for k in ('camera_owner_id','control_owner_id','clock_epoch','clock_domain'):
++        if not binding.get(k):raise ValueError('binding unknown: '+k)
++    for k in ('message_type','md5','publisher','received_monotonic','sequence'):
++        if event.get(k) is None:raise ValueError('callback provenance unknown: '+k)
++    decoded=decode(raw,event['message_type'])
++    base=dict(owner_id=binding['camera_owner_id'],control_owner_id=binding['control_owner_id'],clock_epoch=binding['clock_epoch'],clock_domain=binding['clock_domain'],publisher=event['publisher'],arrival_monotonic=event['received_monotonic'],observer_seq=event['sequence'],message_type=event['message_type'],md5=event['md5'],message_definition=definition,message_definition_sha256=hashlib.sha256(definition.encode()).hexdigest(),raw_hex=raw.hex(),raw_sha256=hashlib.sha256(raw).hexdigest(),raw_event_id=event.get('event_id'),source_sequence=event.get('source_sequence'),source_sequence_scope=event.get('source_sequence_scope','unknown'))
++    if kind in ('tf','tf_static'):
++        rows=[]
++        for index,v in enumerate(decoded):
++            edges=[e for e in contract['tf_edges'] if (e['parent'],e['child'])==(v['frame_id'],v['child'])]
++            if len(edges)!=1:raise ValueError('TF edge absent or ambiguous in required contract')
++            edge=edges[0]
++            row=dict(base,edge_id=edge['id'],parent=v['frame_id'],child=v['child'],translation_m=v['translation_m'],quaternion_xyzw=v['quaternion_xyzw'],transform_index=index,header_stamp_ns=v['stamp_ns'],stamp=v['stamp_ns']/1e9,unit=binding.get('translation_unit'),version=binding.get('tf_versions',{}).get(edge['id']))
++            if kind=='tf_static':
++                state=binding.get('static_validity',{}).get(edge['id'],{})
++                row.update(valid_interval=state.get('interval'),validity_source=state.get('source'),latched=state.get('latched'),observed_before_window=state.get('observed_before_window'))
++            rows.append(row)
++        return rows
++    v=decoded
++    return [dict(base,names=v['names'],positions=v['positions'],header_frame_id=v['frame_id'],units=binding.get('joint_units'),stamp=v['stamp_ns']/1e9,header_stamp_ns=v['stamp_ns'],command_id=event.get('command_id'),accepted=event.get('accepted'),acceptance_source=event.get('acceptance_source'))]
++
++def required_times_from_source_events(events,window):
++    """Every admitted source/phase/pair event is a required host-time point."""
++    times={window['start'],window['end']};seen=set()
++    for e in events:
++        if e.get('event') in ('source_begin','source_stage','source_end','source_complete_pair'):
++            if not e.get('read_id') or e.get('monotonic_sec') is None:raise ValueError('source event time/read identity missing')
++            t=e['monotonic_sec']
++            if not window['start']<=t<=window['end']:raise ValueError('source trace outside context window including drain')
++            times.add(t);seen.add(e['event'])
++    if not {'source_begin','source_end'}<=seen:raise ValueError('source boundary trace absent')
++    return sorted(times)
+--- /dev/null
++++ /home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/src/context_checks.py
+@@ -0,0 +1,208 @@
++"""Pure checks over detached evidence. No TF lookup, device calls or fitting.
++
++Times are normalized to a named monotonic clock only by supplied, sourced
++clock maps. Missing policies/evidence stay unknown; observed violations fail.
++"""
++import hashlib,json,math
++from wire_content import decode,WireError
++
++def finite(x):return type(x) in (int,float) and math.isfinite(x)
++def vector(x,n):return isinstance(x,list) and len(x)==n and all(finite(v) for v in x)
++def digest(x):return hashlib.sha256(x).hexdigest()
++def canonical(x):return json.dumps(x,sort_keys=True,separators=(',',':'),allow_nan=False).encode()
++class Report:
++    def __init__(self):self.issues=[];self.measurements={}
++    def add(self,code,status='unknown',detail=None):self.issues.append(dict(code=code,status=status,detail=detail))
++    def finish(self):
++        return dict(status='fail' if any(i['status']=='fail' for i in self.issues) else 'unknown' if self.issues else 'pass',issues=self.issues,measurements=self.measurements,physical_stationarity_verified=False,geometric_accuracy_verified=False)
++
++def check_context(contract,evidence):
++    r=Report()
++    try:_check(contract,evidence,r)
++    except (KeyError,TypeError,ValueError,IndexError,OverflowError) as exc:r.add('malformed_context','fail',str(exc))
++    return r.finish()
++
++def _check(c,e,r):
++    if e.get('source_kind') not in ('synthetic_fixture','live_observer'):
++        r.add('context_source_kind_missing');return
++    synthetic=e['source_kind']=='synthetic_fixture'
++    if synthetic and e.get('simulation_only') is not True:r.add('simulation_not_marked','fail')
++    window=e.get('window')
++    if not window or not vector([window.get('start'),window.get('end')],2) or window['end']<window['start']:
++        r.add('window_missing_or_invalid');return
++    a,b=window['start'],window['end']
++    required=e.get('required_times')
++    if not isinstance(required,list) or not required or any(not finite(t) or not a<=t<=b for t in required):
++        r.add('read_stage_times_missing_or_invalid');required=[]
++    times=sorted(set([a,b]+required))
++    owner=e.get('owner_id');epoch=e.get('clock_epoch');clock=c.get('monotonic_clock')
++    if not owner or not epoch or not clock:r.add('owner_or_clock_identity_missing')
++    def budget(name):
++        item=c.get('policies',{}).get(name,{})
++        x=item.get('value')
++        if not finite(x) or x<0 or not item.get('source'):
++            r.add('policy_pending:'+name);return None
++        if not synthetic and item.get('scope')=='synthetic_fixture':
++            r.add('synthetic_policy_used_as_real:'+name,'fail');return None
++        return x
++    max_unc=budget('max_clock_uncertainty_sec')
++    qtol=budget('quaternion_norm_tolerance')
++    def normalized(row):
++        t=row.get('stamp');arrival=row.get('arrival_monotonic')
++        if not finite(t) or not finite(arrival):r.add('message_time_missing');return None
++        if row.get('clock_epoch')!=epoch:r.add('clock_epoch_changed','fail');return None
++        domain=row.get('clock_domain');maps=[m for m in e.get('clock_maps',[]) if m.get('domain')==domain]
++        if len(maps)!=1:r.add('clock_map_missing_or_ambiguous:'+str(domain));return None
++        m=maps[0]
++        if (m.get('target')!=clock or m.get('epoch')!=epoch or not m.get('source') or
++                not vector([m.get('scale'),m.get('offset'),m.get('uncertainty_sec')],3) or m['scale']<=0 or m['uncertainty_sec']<0):
++            r.add('clock_map_invalid','fail');return None
++        if not synthetic and m.get('synthetic') is True:r.add('synthetic_clock_map_as_real','fail')
++        valid=m.get('valid_source_interval')
++        if not vector(valid,2) or not valid[0]<=t<=valid[1]:r.add('clock_map_outside_validity','fail');return None
++        u=m['uncertainty_sec']
++        if max_unc is not None and u>max_unc:r.add('clock_uncertainty_exceeded','fail')
++        n=t*m['scale']+m['offset']
++        if n-u>arrival:r.add('message_from_future','fail')
++        r.measurements.setdefault('arrival_latency_intervals_sec',[]).append([arrival-n-u,arrival-n+u])
++        return n,u,arrival
++    def metadata(row,publisher,kind):
++        if row.get('owner_id')!=owner or row.get('publisher')!=publisher:
++            r.add('wrong_owner_or_publisher:'+kind,'fail')
++        raw=row.get('raw_hex')
++        mc=c.get('message_contracts',{}).get(kind,{})
++        if not all(mc.get(k) for k in ('message_type','md5','definition_sha256','source')):
++            r.add('message_contract_pending:'+kind)
++        elif (row.get('message_type'),row.get('md5'),row.get('message_definition_sha256'))!=(mc['message_type'],mc['md5'],mc['definition_sha256']):
++            r.add('message_schema_mismatch:'+kind,'fail')
++        if not raw or not row.get('message_type') or not row.get('message_definition_sha256'):
++            r.add('message_raw_or_definition_missing:'+kind)
++        else:
++            try:raw=bytes.fromhex(raw)
++            except ValueError:r.add('message_raw_invalid:'+kind,'fail');raw=b''
++            if digest(raw)!=row.get('raw_sha256'):r.add('message_raw_sha_mismatch:'+kind,'fail')
++            definition=row.get('message_definition')
++            if not isinstance(definition,str) or digest(definition.encode())!=row.get('message_definition_sha256'):
++                r.add('message_definition_sha_mismatch:'+kind,'fail')
++            try:
++                decoded=decode(raw,row.get('message_type'))
++                if kind in ('tf','tf_static'):
++                    index=row.get('transform_index')
++                    if type(index)!=int or not 0<=index<len(decoded):raise WireError('transform index absent/outside message')
++                    v=decoded[index]
++                    if (v['frame_id'],v['child'],v['translation_m'],v['quaternion_xyzw'])!=(row.get('parent'),row.get('child'),row.get('translation_m'),row.get('quaternion_xyzw')):
++                        raise WireError('TF content differs from wire')
++                else:
++                    v=decoded
++                    if (v['names'],v['positions'])!=(row.get('names'),row.get('positions')):raise WireError('joint content differs from wire')
++                    jc=c.get('joint_contracts',{}).get(kind,{})
++                    if v['frame_id']!=jc.get('header_frame_id'):raise WireError('joint header frame differs from stream contract')
++                if row.get('header_stamp_ns')!=v['stamp_ns'] or row.get('stamp')!=v['stamp_ns']/1e9:
++                    raise WireError('header time differs from detached stamp')
++            except (WireError,UnicodeError,IndexError,KeyError,TypeError) as exc:r.add('wire_content_invalid:'+kind,'fail',str(exc))
++        if not isinstance(row.get('observer_seq'),int):r.add('observer_sequence_missing:'+kind)
++    def cover(rows,kind,publisher):
++        gap=budget(kind+'_max_gap_sec');age=budget(kind+'_max_age_sec')
++        if not rows:r.add('stream_missing:'+kind);return
++        ns=[];seq=[]
++        for row in rows:
++            metadata(row,publisher,kind)
++            n=normalized(row)
++            if n:ns.append(n)
++            seq.append(row.get('observer_seq'))
++        if any(type(s)!=int for s in seq) or any(y<=x for x,y in zip(seq,seq[1:])):r.add('duplicate_or_out_of_order_observer:'+kind,'fail')
++        if any(y[0]<=x[0] or y[2]<x[2] for x,y in zip(ns,ns[1:])):r.add('timestamp_reorder_or_clock_jump:'+kind,'fail')
++        if len(ns)!=len(rows):return
++        if ns[0][0]+ns[0][1]>a or ns[-1][0]-ns[-1][1]<b:r.add('window_not_bracketed:'+kind,'fail')
++        intervals=[y[0]-x[0]+x[1]+y[1] for x,y in zip(ns,ns[1:]) if x[0]<=b and y[0]>=a]
++        r.measurements[kind+'_max_observed_gap_sec']=max(intervals,default=None)
++        if gap is not None and any(x>gap for x in intervals):r.add('coverage_gap:'+kind,'fail')
++        if age is not None:
++            for t in times:
++                candidates=[n for n in ns if n[0]+n[1]<=t and n[2]<=t]
++                if not candidates or t-(candidates[-1][0]-candidates[-1][1])>age:
++                    r.add('stale_or_unavailable_at_required_time:'+kind,'fail',t)
++                    break
++    roles=c.get('roles',{});needed=('reference','tcp','mount','color_optical','depth_optical')
++    if any(not isinstance(roles.get(k),str) or not roles[k] for k in needed):
++        r.add('required_frame_roles_pending');return
++    if len(set(roles.values()))!=len(roles):r.add('ambiguous_frame_roles','fail')
++    edges=c.get('tf_edges',[])
++    if not edges:r.add('required_tf_edges_pending');return
++    ids=[edge.get('id') for edge in edges]
++    if len(set(ids))!=len(ids):r.add('ambiguous_tf_edge_ids','fail')
++    child_parent={};graph={}
++    for edge in edges:
++        p,ch=edge.get('parent'),edge.get('child')
++        if not p or not ch or p==ch or not edge.get('source') or not edge.get('publisher'):
++            r.add('tf_edge_contract_incomplete');continue
++        if ch in child_parent:r.add('multiple_tf_parents','fail',ch)
++        child_parent[ch]=p;graph.setdefault(p,set()).add(ch);graph.setdefault(ch,set()).add(p)
++    for ch in child_parent:
++        seen=set();x=ch
++        while x in child_parent:
++            if x in seen:r.add('tf_cycle','fail');break
++            seen.add(x);x=child_parent[x]
++    seen=set();todo=[roles['reference']]
++    while todo:
++        x=todo.pop()
++        if x in seen:continue
++        seen.add(x);todo.extend(graph.get(x,()))
++    if any(v not in seen for v in roles.values()):r.add('required_tf_chain_disconnected','fail')
++    actual=e.get('transforms',[])
++    if any(t.get('edge_id') not in ids for t in actual):r.add('unexpected_tf_edge','fail')
++    for edge in edges:
++        eid=edge['id'];rows=[t for t in actual if t.get('edge_id')==eid]
++        if not rows:r.add('tf_edge_missing:'+eid);continue
++        for row in rows:
++            if (row.get('parent'),row.get('child'),row.get('unit'),row.get('version'))!=(edge['parent'],edge['child'],'m',edge.get('version')):
++                r.add('tf_direction_unit_or_version:'+eid,'fail')
++            if not edge.get('version'):r.add('tf_version_pending:'+eid)
++            q=row.get('quaternion_xyzw');tr=row.get('translation_m')
++            if not vector(q,4) or not vector(tr,3) or sum(v*v for v in (q or []))<=0:
++                r.add('invalid_transform_content:'+eid,'fail')
++            elif qtol is not None and abs(math.sqrt(sum(v*v for v in q))-1)>qtol:r.add('quaternion_not_unit:'+eid,'fail')
++        if edge.get('kind')=='static':
++            for row in rows:
++                metadata(row,edge['publisher'],'tf_static')
++                if (row.get('valid_interval') is None or not vector(row['valid_interval'],2) or
++                    row['valid_interval'][0]>a or row['valid_interval'][1]<b or not row.get('validity_source')):
++                    r.add('static_validity_missing:'+eid)
++                if row.get('latched') is not True or row.get('observed_before_window') is not True:r.add('static_latch_or_start_unknown:'+eid)
++                if row.get('clock_epoch')!=epoch:r.add('static_clock_epoch_changed','fail')
++                if not finite(row.get('arrival_monotonic')) or row['arrival_monotonic']>a:r.add('static_arrived_after_window:'+eid,'fail')
++            if len({canonical([x.get('translation_m'),x.get('quaternion_xyzw'),x.get('version')]) for x in rows})!=1:r.add('static_transform_changed:'+eid,'fail')
++        elif edge.get('kind')=='dynamic':cover(rows,'tf',edge['publisher'])
++        else:r.add('tf_edge_kind_pending:'+eid)
++    for kind in ('accepted_feedback','sdk_command'):
++        jc=c.get('joint_contracts',{}).get(kind,{})
++        joints=jc.get('names');units=jc.get('units')
++        if (not isinstance(joints,list) or not joints or len(set(joints))!=len(joints) or not isinstance(units,list) or len(units)!=len(joints)
++                or not jc.get('header_frame_id') or not jc.get('source')):
++            r.add('joint_contract_pending:'+kind);continue
++        rows=e.get(kind,[]);publisher=c.get('publishers',{}).get(kind)
++        if not publisher:r.add('publisher_pending:'+kind)
++        cover(rows,kind,publisher)
++        for row in rows:
++            if row.get('names')!=joints or row.get('units')!=units or not vector(row.get('positions'),len(joints)):
++                r.add('joint_content_invalid:'+kind,'fail')
++            if row.get('control_owner_id')!=e.get('control_owner_id') or not e.get('control_owner_id'):r.add('control_owner_missing_or_changed:'+kind,'fail')
++            if kind=='accepted_feedback' and (row.get('accepted') is not True or not row.get('acceptance_source') or not row.get('command_id')):
++                r.add('feedback_acceptance_unknown')
++            if kind=='sdk_command' and not row.get('command_id'):r.add('command_identity_missing')
++        if kind=='sdk_command' and rows:
++            if len({canonical([x.get('names'),x.get('positions')]) for x in rows})!=1:r.add('continuous_command_changed','fail')
++    cmd={x.get('command_id') for x in e.get('sdk_command',[])}
++    if any(x.get('command_id') not in cmd for x in e.get('accepted_feedback',[])):r.add('feedback_not_bound_to_command','fail')
++    gates=e.get('stationary_gate',[])
++    if not gates:r.add('original_stationary_gate_missing')
++    for t in times:
++        usable=[g for g in gates if finite(g.get('observed_monotonic')) and g['observed_monotonic']<=t]
++        if not usable or t-usable[-1]['observed_monotonic']>.25:
++            r.add('original_gate_cache_stale_or_missing','fail',t);continue
++        g=usable[-1]
++        if g.get('value') is not True or g.get('owner_id')!=owner or g.get('source')!='existing_gate_single_evaluation':
++            r.add('original_gate_unqualified_or_unbound','fail')
++    r.measurements['encoder_cache_max_age_sec']=.25
++    r.measurements['encoder_cache_source']='previous src/passive/passive_runtime.py:start, original >.25 check; unchanged, not a new motion threshold'
++    r.measurements['clock_semantics']='normalized sample times, not assumed exposure times; no TF interpolation or new stationarity decision'
+--- /dev/null
++++ /home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/src/measurements.py
+@@ -0,0 +1,32 @@
++"""Describe finite recorded intervals and discontinuities; no quality scoring."""
++import math
++def statistics(values):
++    values=sorted(values)
++    if not values:return dict(count=0,min=None,median=None,p95=None,max=None)
++    return dict(count=len(values),min=values[0],median=values[(len(values)-1)//2],p95=values[max(0,math.ceil(.95*len(values))-1)],max=values[-1],quantile='nearest rank; median lower rank for even counts')
++def summarize(events,layered_result,source_kind):
++    starts={};ends={};stages={};duration=[];phase_duration={};unknown=[];sdk={};gaps=[]
++    for e in events:
++        event=e.get('event');rid=e.get('read_id');t=e.get('monotonic_sec')
++        if event=='source_begin':starts[rid]=t
++        elif event=='source_end':ends[rid]=t
++        elif event=='source_stage':
++            key=(rid,e.get('name'));action=e.get('action')
++            if action=='enter':stages[key]=t
++            elif action in ('complete','error'):
++                first=stages.pop(key,None)
++                if type(first) in (float,int) and type(t) in (float,int) and t>=first:phase_duration.setdefault(e['name'],[]).append(t-first)
++                else:unknown.append(dict(read_id=rid,reason='unpaired_stage_timing'))
++        if event=='source_native_input':
++            for stream,row in (e.get('device_frames') or {}).items():
++                n=row.get('frame_number');domain=row.get('timestamp_domain');previous=sdk.get(stream)
++                if type(n)!=int:unknown.append(dict(read_id=rid,reason='sdk_frame_number_unknown'));continue
++                if previous and (domain!=previous[1] or n!=previous[0]+1):gaps.append(dict(stream=stream,previous=previous[0],current=n,domain_changed=domain!=previous[1],interpretation='observed delivered SDK number discontinuity; not a sensor-internal total or proven transport loss'))
++                sdk[stream]=(n,domain)
++    for rid,start in starts.items():
++        end=ends.get(rid)
++        if type(start) in (int,float) and type(end) in (int,float) and end>=start:duration.append(end-start)
++        else:unknown.append(dict(read_id=rid,reason='source_read_duration_unknown'))
++    for key in stages:unknown.append(dict(read_id=key[0],reason='stage_enter_without_terminal',stage=key[1]))
++    counts={k:layered_result.get(k) for k in ('source','publication','observer','writer','phase_event_transport','context')}
++    return dict(source_kind=source_kind,read_wall_sec=statistics(duration),phase_wall_sec={k:statistics(v) for k,v in phase_duration.items()},sdk_number_discontinuities=gaps,layered_counts=counts,unknown=unknown,sensor_internal_acquisition_count=None,publisher_total_from_observer_count=None,transport_loss_without_source_sequence=None,scope='wall intervals include wait and scheduling; no compute-only claim; no performance thresholds applied; synthetic timing is not real device latency',geometry_or_innovation_verified=False)
+--- /dev/null
++++ /home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/src/pilot_ingress.py
+@@ -0,0 +1,161 @@
++"""Offline-testable borrowed-owner ingress. It owns no device or ROS client.
++
++The real attachment specification is separate from this explicitly synthetic
++harness. No activation flag can turn the harness into a device recorder.
++"""
++import copy,time,hashlib
++from context_checks import canonical,check_context
++from frames import prepare,ContractError
++from passive_phases import PhaseJournal
++from passive_sink import PassiveSink
++from research_paths import checked_output
++import offline_guard
++
++TERMINALS={'publish_complete','publish_failed','publication_not_due','replaced_pending','dropped_expired','dropped_future','dropped_invalid_clock','dropped_on_failure','dropped_on_close','dropped_discarded','rejected_after_failure','rejected_after_close','rejected_busy','rejected_generation_change'}
++
++class SyntheticPilotIngress:
++    def __init__(self,output,identity,contract,context,budget,*,source_kind,simulation_only,external_access_allowed,sink_factory=PassiveSink,now=None):
++        if source_kind!='synthetic_fixture' or simulation_only is not True or external_access_allowed is not False or not offline_guard.is_active():
++            raise ValueError('synthetic harness only, with active offline guard; real host has not been bound')
++        if budget.get('confirmation')!='synthetic_fixture_only':raise ValueError('fixture budget is not user approval')
++        n,t=budget.get('source_read_attempts'),budget.get('max_duration_sec')
++        if type(n)!=int or not 1<=n<=2000 or type(t) not in (int,float) or not 0<t<=600:raise ValueError('bounded fixture budget required')
++        context_result=check_context(contract,context)
++        if context_result['status']!='pass':raise ValueError('context is not covered: '+context_result['status'])
++        if identity.get('camera_owner_id')!=context.get('owner_id'):raise ValueError('context owner differs')
++        self.identity=copy.deepcopy(identity);self.fingerprint=canonical(identity)
++        self.contract=copy.deepcopy(contract);self.context=copy.deepcopy(context)
++        self.root=checked_output(output);self.sink=sink_factory(self.root,'synthetic_fixture')
++        self.journal=PhaseJournal('synthetic_fixture',identity['camera_owner_id']+':synthetic-pilot',self._emit)
++        self.budget=copy.deepcopy(budget);self.started=time.monotonic() if now is None else now
++        self.cutoff=None;self.reason=None;self.active_read=None;self.results={};self.pairs=set();self.terminals=set();self.closed=False
++        self.pair_times={};self.latencies=[];self.stop_events=[];self.native_bindings={}
++        self.journal.event('recording_start',owner=identity,initial_filter_state='unknown',simulation_only=True,user_confirmation='pending',no_motion_or_brake_commands=True)
++        self.journal.event('configuration_boundary',identity=identity,scope='supplied synthetic fixture; no readback queried')
++        for kind in ('transforms','accepted_feedback','sdk_command','stationary_gate'):
++            for row in context.get(kind,[]):self.journal.event('context_evidence',kind=kind,values=row,pre_recording_context=True)
++
++    def _emit(self,event):
++        accepted=self.sink.emit(event)
++        if accepted is False:self.stop('observer_loss',time.monotonic())
++        return accepted
++
++    def stop(self,reason,now):
++        if self.cutoff is None:self.cutoff=now;self.reason=reason
++        elif self.reason=='confirmed_source_budget_reached' and reason!='confirmed_source_budget_reached':
++            # Preserve admission cutoff, but a later drain/publication fault
++            # must veto technical acceptance after the source budget was met.
++            self.reason=reason
++        self.stop_events.append(dict(reason=reason,observed_monotonic=now,recording_only=True))
++
++    def tick(self,now):
++        if now<self.started:self.stop('monotonic_clock_regressed',now)
++        elif self.cutoff is None and now-self.started>=self.budget['max_duration_sec']:self.stop('duration_limit',now)
++        counts=self.sink.counts
++        if counts.get('observer_dropped') or counts.get('writer_event_errors') or counts.get('frame_validation_rejected'):self.stop('recording_evidence_loss',now)
++        return self.cutoff is None
++
++    def begin(self,identity,now):
++        if self.closed:raise ValueError('closed')
++        if self.active_read is not None:raise ValueError('owner read overlap forbidden')
++        self.tick(now)
++        if canonical(identity)!=self.fingerprint:self.stop('owner_epoch_configuration_changed',now)
++        if self.journal.counts['source_started']>=self.budget['source_read_attempts']:self.stop('confirmed_source_budget_reached',now)
++        if self.cutoff is not None:return None
++        rid=self.journal.begin(identity);self.active_read=rid
++        self.journal.event('owner_admission_time',rid,admitted_monotonic=now)
++        return rid
++
++    def stage(self,rid,name,action,error=None):
++        if rid!=self.active_read:raise ValueError('stage not bound to current read')
++        if action not in ('enter','complete','error'):raise ValueError('unknown stage action')
++        self.journal.stage(rid,name,action,error)
++
++    def native(self,rid,arrays,device_frames):
++        if rid!=self.active_read:raise ValueError('native data not current read')
++        if set(arrays)!={'color_native','depth_native'}:raise ValueError('native planes not explicit')
++        if rid in self.native_bindings:raise ValueError('duplicate native input for read')
++        if not isinstance(device_frames,dict) or not {'color','depth'}<=set(device_frames):raise ValueError('SDK frame identities missing')
++        for frame in device_frames.values():
++            if type(frame.get('frame_number'))!=int or not frame.get('timestamp_domain'):raise ValueError('SDK frame identity unknown')
++        self.native_bindings[rid]=dict(device_frames=copy.deepcopy(device_frames),hashes={k:hashlib.sha256(v.tobytes()).hexdigest() for k,v in arrays.items()})
++        self.journal.event('native_identity',rid,device_frames=device_frames)
++        return self._emit(dict(event='source_native_input',source_kind='synthetic_fixture',read_id=rid,device_frames=copy.deepcopy(device_frames),_arrays=arrays))
++
++    def gate(self,rid,value,observed_monotonic):
++        if rid!=self.active_read:raise ValueError('gate not current read')
++        self.journal.event('original_gate_result',rid,value=value,observed_monotonic=observed_monotonic,source='existing_gate_single_evaluation')
++        if value is not True:self.stop('original_stationary_qualification_lost',observed_monotonic)
++
++    def reset(self,rid,before,after,reason,now):
++        if rid!=self.active_read:raise ValueError('reset not current read')
++        self.journal.reset(rid,before,after,reason)
++        self.stop('observed_history_reset',now)
++
++    def end(self,rid,diagnostic,error,identity,now):
++        if rid!=self.active_read or rid in self.results:raise ValueError('duplicate/unbound source end')
++        result=self.journal.finish(rid,diagnostic,error,identity)
++        self.results[rid]=result;self.active_read=None;self.pair_times[rid]=now
++        if canonical(identity)!=self.fingerprint:self.stop('owner_epoch_configuration_changed',now)
++        if result['outcome']!='complete':self.stop('source_'+result['outcome'],now)
++        if len(self.results)>=self.budget['source_read_attempts']:self.stop('confirmed_source_budget_reached',now)
++        self.tick(now)
++        return result
++
++    def pair(self,rid,envelope,now):
++        if rid not in self.results or self.results[rid]['outcome']!='complete' or rid in self.pairs:raise ValueError('pair not bound to unique complete read')
++        e=copy.deepcopy(envelope);oe=e.get('owner_evidence') or {}
++        if e.get('source_kind')!='synthetic_fixture' or oe.get('source_read_id')!=rid or oe.get('owner_id')!=self.identity['camera_owner_id'] or oe.get('epoch')!=self.identity['history_epoch']:
++            self.stop('pair_identity_invalid',now);raise ValueError('same-read owner/epoch binding required')
++        if oe.get('configuration')!=self.identity.get('configuration'):
++            self.stop('pair_configuration_changed',now);raise ValueError('same-read configuration changed')
++        native=self.native_bindings.get(rid)
++        if not native or native['device_frames']!=e.get('upstream_metadata',{}).get('device_frames'):
++            self.stop('native_pair_sdk_binding_mismatch',now);raise ValueError('native SDK evidence not the same read')
++        for name,h in native['hashes'].items():
++            if name not in e.get('arrays',{}) or hashlib.sha256(e['arrays'][name].tobytes()).hexdigest()!=h:
++                self.stop('native_pair_pixels_mismatch',now);raise ValueError('native plane was replaced after source observation')
++        try:prepare(e)
++        except (ValueError,KeyError,TypeError) as exc:
++            self.stop('six_plane_binding_invalid',now);raise ValueError('six-plane binding invalid') from exc
++        self.pairs.add(rid);e['owner_evidence']['phase_result']=self.results[rid]
++        e['owner_evidence']['initial_history_state']=None
++        e['source_input_index']=self.results[rid]['source_index']
++        self.latencies.append(dict(read_id=rid,end_to_pair_observer_sec=now-self.pair_times[rid],scope='synthetic caller times, not device measurement'))
++        self._emit(dict(event='source_complete_pair',read_id=rid,source_kind='synthetic_fixture',_envelope=e))
++
++    def publication(self,rid,event,now):
++        if rid not in self.results or self.results[rid]['outcome']!='complete':raise ValueError('publication not bound to completed source')
++        if rid in self.terminals:raise ValueError('duplicate publication terminal')
++        if event!='publish_begin' and event not in TERMINALS:raise ValueError('unsupported publication event')
++        self.journal.publication(event,rid)
++        if event in TERMINALS:self.terminals.add(rid)
++        if event in TERMINALS-{'publish_complete'}:self.stop('publication_'+event,now)
++
++    def context_event(self,kind,row,now):
++        if kind not in ('transforms','accepted_feedback','sdk_command','stationary_gate'):raise ValueError('unknown context kind')
++        self.context.setdefault(kind,[]).append(copy.deepcopy(row))
++        self.journal.counts['context_received']+=1
++        self.journal.event('context_evidence',kind=kind,values=row,pre_recording_context=False)
++        if kind=='sdk_command':
++            baseline=self.context[kind][0]
++            if (row.get('names'),row.get('positions'))!=(baseline.get('names'),baseline.get('positions')):self.stop('continuous_command_changed',now)
++
++    def finish(self,now):
++        if self.closed:raise ValueError('already closed')
++        if self.active_read is not None:raise ValueError('in-flight read unfinished; no seal')
++        self.closed=True
++        if self.cutoff is None:self.stop('explicit_fixture_stop',now)
++        ctx=check_context(self.contract,self.context)
++        if ctx['status']!='pass':self.reason='context_not_validated'
++        complete={rid for rid,v in self.results.items() if v['outcome']=='complete'}
++        missing=sorted(complete-self.terminals)
++        if complete-self.pairs:self.reason='complete_source_missing_six_planes'
++        if missing:self.reason='publication_terminal_unknown'
++        snap=self.journal.snapshot();snap.update(outstanding_publication=missing,confirmed_request=self.budget,
++            timing=dict(start=self.started,admission_cutoff=self.cutoff,drain_end=now,in_flight=0))
++        result=self.sink.close(snap,self.reason)
++        # Result supplement does not rewrite the reused writer's sealed result.
++        return dict(source_kind='synthetic_fixture',user_confirmation='pending',context_check=ctx,recording=result,
++            latencies=self.latencies,stops=self.stop_events,device_stop_claimed=False,real_verified=False,
++            sdk_internal_acquisitions=None,source_publish_totals_from_observation=None,geometry_or_innovation_verified=False)
+--- /dev/null
++++ /home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/src/preflight.py
+@@ -0,0 +1,71 @@
++"""Preparation readiness, never a device authorization or activation ticket."""
++import hashlib,json,math
++from context_checks import check_context,canonical,finite
++from research_paths import checked_output
++
++def validate(plan,contract,evidence):
++    issues=[]
++    def add(code,status='unknown',detail=None):issues.append(dict(code=code,status=status,detail=detail))
++    if plan.get('schema')!='fixed_view_pilot_plan_v1':add('plan_schema','fail')
++    if plan.get('purpose')!='record_integrity_latency_loss_only':add('purpose_out_of_scope','fail')
++    if plan.get('confirmation')!='pending':add('this_preparation_is_not_capture_authorization','fail')
++    if plan.get('thirty_plus_150_status')!='pending':add('30_plus_150_must_remain_pending','fail')
++    if plan.get('real_enabled') is not False:add('real_switch_must_stay_off','fail')
++    if plan.get('external_access_allowed') is not False:add('external_access_forbidden','fail')
++    if plan.get('motion_commands') is not False or plan.get('brake_commands') is not False:add('control_capability_forbidden','fail')
++    p=plan.get('proposal',{});n=p.get('source_read_attempts');t=p.get('max_duration_sec')
++    if type(n)!=int or not 1<=n<=2000 or not finite(t) or not 0<t<=600:add('proposal_outside_inherited_bounds','fail')
++    if type(p.get('warmup_attempts'))!=int or type(p.get('analysis_attempts'))!=int or p['warmup_attempts']<0 or p['analysis_attempts']<0 or p['warmup_attempts']+p['analysis_attempts']!=n:
++        add('proposal_partition_invalid','fail')
++    if p.get('filter_reset') is not False:add('recording_cannot_reset_history','fail')
++    try:checked_output(plan['future_output'])
++    except (KeyError,ValueError) as exc:add('output_boundary','fail',str(exc))
++    identity=evidence.get('identity',{});kind=evidence.get('source_kind')
++    if kind not in ('live_observer','synthetic_fixture'):add('evidence_kind_missing')
++    required=('camera_owner_id','process_instance_id','device_serial','history_epoch','history_owner_token','loaded_sources','actual_profile','configuration','advanced_readback','preset_baseline','hook_capabilities')
++    for name in required:
++        if identity.get(name) is None or identity.get(name)==[]:add('actual_identity_missing:'+name)
++    for field in ('configuration','advanced_readback','preset_baseline'):
++        v=identity.get(field)
++        if not v:continue
++        try:
++            raw=v['raw_text'].encode();obj=json.loads(raw)
++            if hashlib.sha256(raw).hexdigest()!=v['sha256']:add('identity_sha_mismatch:'+field,'fail')
++            if not isinstance(obj,dict):add('identity_json_not_object:'+field,'fail')
++            if v.get('owner_id')!=identity.get('camera_owner_id') or v.get('epoch')!=identity.get('history_epoch'):add('identity_binding_mismatch:'+field,'fail')
++            if not finite(v.get('observed_monotonic')):add('readback_time_unknown:'+field)
++            if field=='advanced_readback' and (v.get('scope')!='boundary_readback_only' or not isinstance(obj.get('parameters'),dict)):add('advanced_scope_or_parameters','fail')
++        except (KeyError,AttributeError,ValueError,TypeError):add('identity_document_invalid:'+field,'fail')
++    profile=identity.get('actual_profile') or {}
++    if not profile:add('actual_profile_unknown')
++    else:
++        mode=profile.get('mode_depth_preset',{})
++        if (mode.get('mode'),mode.get('preset'))!=('unknown','high_accuracy'):add('target_profile_mismatch_no_switch','fail')
++        for key in ('device','sdk_version','color_intrinsics','native_depth_intrinsics','geometry_intrinsics','depth_scale_m_per_unit','depth_scale_source','alignment','depth_to_color_extrinsics','filters'):
++            if profile.get(key) is None:add('actual_profile_field_unknown:'+key)
++        if profile.get('depth_scale_source')!='sdk_depth_sensor':add('native_depth_unit_readback_unknown')
++        if not finite(profile.get('depth_scale_m_per_unit')) or profile['depth_scale_m_per_unit']<=0:add('native_depth_unit_invalid','fail')
++    for row in identity.get('loaded_sources') or []:
++        if not all(row.get(k) for k in ('path','disk_sha256','loaded_code_identity','binding_source')):add('loaded_version_binding_unknown')
++        if row.get('disk_sha256')!=row.get('expected_sha256'):add('loaded_disk_sha_mismatch','fail')
++        if row.get('scope')!='independent_research_owner':add('production_owner_forbidden','fail')
++    capabilities=identity.get('hook_capabilities') or []
++    for name in ('owner_read_begin_end','sdk_native_before_filter','all_stage_enter_complete_error','original_gate_result_once','owner_epoch_reset','six_same_read_planes','publication_terminal_events','continuous_raw_context','layered_writer_ack'):
++        if name not in capabilities:add('required_hook_unproven:'+name)
++    context=evidence.get('context',{})
++    if context.get('owner_id')!=identity.get('camera_owner_id'):add('context_owner_not_same_camera','fail')
++    if context.get('source_kind')!=kind:add('context_provenance_mismatch','fail')
++    ctx=check_context(contract,context)
++    issues.extend(dict(x,code='context/'+x['code']) for x in ctx['issues'])
++    add('user_capture_confirmation_pending')
++    add('real_host_adapter_not_bound_or_validated')
++    add('real_writer_and_deadline_watchdog_not_validated')
++    add('real_online_latency_loss_and_storage_budget_unmeasured')
++    return dict(schema='fixed_view_pilot_check_v1',mode='check-only',source_kind=kind,preparation_contract_status='fail' if any(i['status']=='fail' for i in issues) else 'blocked',issues=issues,context=ctx,ready_to_capture=False,real_entry_enabled=False,proposal=p,thirty_plus_150_status='pending',device_calls=0,model_calls=0,stage2_calls=0,grasp_evaluation_calls=0,physical_accuracy_verified=False)
++
++def prepare_attachment(plan,contract,evidence):
++    """Return a non-executable attachment specification, never an owner handle."""
++    result=validate(plan,contract,evidence)
++    return dict(kind='unbound_passive_ingress_spec',ready=False,checks=result,
++        prohibited_capabilities=['start_device','subscribe','set_param','read_device','set_preset','reset_filter','send_motion','send_brake'],
++        next_step='separately authorized independent host integration; production owner forbidden')
+--- /dev/null
++++ /home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/src/recorded_window.py
+@@ -0,0 +1,44 @@
++"""Post-record file-only contract: derive coverage points from the full tape.
++
++A preflight cannot prove coverage of a future interval. This pure check consumes
++the admitted owner trace and requires an explicit matching clock epoch.
++"""
++import copy
++from context_adapter import required_times_from_source_events
++from context_checks import check_context,finite
++def check_recorded_window(contract,context,events):
++    issues=[];begun=set();ended=set();open_stages=set();last=None
++    source_names={'source_begin','source_stage','source_end','source_complete_pair'}
++    selected=[e for e in events if e.get('event') in source_names]
++    for e in selected:
++        rid=e.get('read_id');kind=e['event'];t=e.get('monotonic_sec')
++        if e.get('clock_domain')!=contract.get('monotonic_clock') or e.get('clock_epoch')!=context.get('clock_epoch'):
++            issues.append(dict(code='source_context_clock_binding_unknown',status='unknown'))
++        if not finite(t) or (last is not None and t<last):issues.append(dict(code='source_time_invalid_or_reordered',status='fail'))
++        if finite(t):last=t
++        if kind=='source_begin':
++            if not rid or rid in begun:issues.append(dict(code='duplicate_source_read',status='fail'))
++            if e.get('owner',{}).get('camera_owner_id')!=context.get('owner_id'):issues.append(dict(code='source_context_owner_differs',status='fail'))
++            begun.add(rid)
++        elif rid not in begun:issues.append(dict(code='event_without_source_begin',status='fail'))
++        elif kind=='source_stage':
++            key=(rid,e.get('name'))
++            if rid in ended:issues.append(dict(code='stage_after_read_end',status='fail'))
++            if e.get('action')=='enter':
++                if key in open_stages:issues.append(dict(code='overlapping_same_stage',status='fail'))
++                open_stages.add(key)
++            elif e.get('action') in ('complete','error'):
++                if key not in open_stages:issues.append(dict(code='stage_terminal_without_enter',status='fail'))
++                open_stages.discard(key)
++            else:issues.append(dict(code='unknown_stage_action',status='fail'))
++        elif kind=='source_end':
++            if rid in ended:issues.append(dict(code='duplicate_source_end',status='fail'))
++            ended.add(rid)
++        elif kind=='source_complete_pair' and rid not in ended:issues.append(dict(code='pair_before_source_end',status='fail'))
++    if begun!=ended or open_stages:issues.append(dict(code='inflight_or_incomplete_phase_trace',status='unknown'))
++    c=copy.deepcopy(context)
++    try:c['required_times']=required_times_from_source_events(selected,c['window'])
++    except (ValueError,KeyError,TypeError) as exc:issues.append(dict(code='source_window_unknown',status='unknown',reason=str(exc)))
++    r=check_context(contract,c)
++    all_issues=issues+r['issues']
++    return dict(status='fail' if any(i['status']=='fail' for i in all_issues) else 'unknown' if all_issues else 'pass',issues=all_issues,required_times=c.get('required_times'),context=r,scope='observed trace/context integrity only; not capture permission, physical stationarity, precise replay or geometric accuracy',unobserved_source_events='unknown_without_independent_owner_counters')
+--- /home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/passive/research_paths.py
++++ /home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/src/research_paths.py
+@@ -1,91 +1,35 @@
+-"""Explicit research-copy identity and output contract; no legacy fallback."""
+-import hashlib
+-import json
++"""New explicit boundary for reused pure helpers; no historical fallback."""
++import hashlib,json
+ from pathlib import Path
+-
+ HERE=Path(__file__).resolve().parent
+-FOLLOWUP_BOUNDARY=Path('/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z')
+-
+-
++ROOT=HERE.parent
+ class MappingError(ValueError):pass
+-class IntegrityError(MappingError):pass
+-
+-
+-def no_alias(path):
+-    path=Path(path).absolute()
+-    if any(p.is_symlink() for p in (path,)+tuple(path.parents)):
+-        raise MappingError('symbolic-link path is not an explicit independent copy')
+-    return path.resolve()
+-
+-
+-def _beneath(path,parent):
+-    try:path.relative_to(parent);return True
+-    except ValueError:return False
+-
+-
+-def layout(code_root=None):
+-    code=no_alias(HERE if code_root is None else code_root)
+-    row=json.loads((code/'layout.json').read_text())
+-    if row.get('schema')!='isolated_research_layout_v1' or row.get('offline_only') is not True or row.get('external_access_allowed') is not False:
+-        raise MappingError('explicit offline layout required')
+-    followup=no_alias(code/row['followup_relative'])
+-    run=no_alias(code/row['run_relative'])
+-    if followup!=no_alias(FOLLOWUP_BOUNDARY):raise MappingError('followup boundary differs from this explicitly authorized copy')
+-    if row.get('version') not in ('prep','passive') or run!=followup/'runs'/row['version']:
+-        raise MappingError('run root differs from this explicit variant mapping')
+-    if not _beneath(code,followup) or not _beneath(run,followup) or run==followup or run==code or _beneath(run,code):
+-        raise MappingError('code/run root escapes explicit followup')
+-    return code,followup,run,row
+-
+-
+-def followup_root():return layout()[1]
+-def run_root():return layout()[2]
+-
+-
++def no_alias(value):
++    p=Path(value).absolute()
++    if '..' in p.parts or any(q.is_symlink() for q in (p,)+tuple(p.parents)):
++        raise MappingError('path traversal or alias forbidden')
++    return p
++def run_root():return ROOT/'runs'
++def checked_output(value):
++    p=Path(value)
++    if not p.is_absolute():p=run_root()/p
++    p=no_alias(p)
++    if run_root() not in p.parents:raise MappingError('output outside new run root')
++    return p
+ def load_context():
+-    code,followup,run,_=layout()
+-    value=json.loads((code/'context.json').read_text())
+-    value['code_dir']=str(code);value['run_dir']=str(run)
++    value=json.loads((ROOT/'sources/context.original.json').read_text())
++    value.update(code_dir=str(HERE),run_dir=str(run_root()))
+     return value
+-
+-
+-def checked_output(value,code_root=None):
+-    code,followup,run,_=layout(code_root)
+-    p=Path(value)
+-    if not p.is_absolute():p=run/p
+-    p=no_alias(p)
+-    if not _beneath(p,run) or p==run:raise MappingError('output outside explicitly mapped run root')
++def frozen_source(identity):
++    names={'collector_legacy':'legacy_capture.py','upstream_depth':'upstream_depth.py','geometry_bitmap':'geometry_helpers.py'}
++    if identity not in names:raise MappingError('unknown helper identity')
++    p=no_alias(HERE/'vendor'/names[identity])
++    rows=json.loads((HERE/'reuse_mapping.json').read_text())['entries']
++    if len({r['copy'] for r in rows})!=len(rows):raise MappingError('ambiguous copy mapping')
++    selected=[r for r in rows if r['copy']==str(p)]
++    if len(selected)!=1:raise MappingError('missing or ambiguous full path mapping')
++    r=selected[0]
++    old=json.loads((ROOT/'sources/path_mapping.json').read_text())['entries']
++    if sum(x==r for x in old)!=1:raise MappingError('mapping differs from retained provenance')
++    if hashlib.sha256(p.read_bytes()).hexdigest()!=r['sha256']:raise MappingError('wrong source SHA')
+     return p
+-
+-
+-def frozen_source(identity,code_root=None):
+-    code,_,_,cfg=layout(code_root)
+-    mapping=cfg['mapping_file']
+-    if Path(mapping).is_absolute() or '..' in Path(mapping).parts:raise MappingError('mapping path is not local')
+-    data=json.loads((code/mapping).read_text())
+-    if data.get('schema')!='research_source_mapping_v1':raise MappingError('mapping schema differs')
+-    entries=data['entries']
+-    if len({e['id'] for e in entries})!=len(entries) or len({e['historical_copied_path'] for e in entries})!=len(entries):
+-        raise MappingError('ambiguous mapping identities')
+-    rows=[e for e in entries if e['id']==identity]
+-    if len(rows)!=1:raise MappingError('missing or ambiguous identity: '+identity)
+-    row=rows[0]
+-    context=json.loads((code/'context.json').read_text())
+-    original=[r for r in context['source_provenance'] if r['copied_path']==row['historical_copied_path']]
+-    if len(original)!=1:raise MappingError('missing or ambiguous historical full-path provenance')
+-    if original[0]['sha256']!=row['sha256']:raise IntegrityError('mapping SHA differs from retained source SHA')
+-    relative=Path(row['relative_copy'])
+-    if relative.is_absolute() or '..' in relative.parts:raise MappingError('mapped source escapes copy')
+-    target=no_alias(code/relative)
+-    if not _beneath(target,code):raise MappingError('mapped source outside copy')
+-    if not target.is_file():raise MappingError('explicit mapped source missing: '+str(target))
+-    actual=hashlib.sha256(target.read_bytes()).hexdigest()
+-    if actual!=row['sha256']:raise IntegrityError('frozen source SHA mismatch: '+identity)
+-    return target
+-
+-
+-def require_simulation(config):
+-    if config.get('source_kind')!='synthetic_fixture' or config.get('simulation_only') is not True or config.get('external_access_allowed') is not False:
+-        raise MappingError('enabled branch requires explicit synthetic_fixture simulation_only; external access forbidden')
+-    import offline_guard
+-    if not offline_guard.is_active():raise MappingError('enabled simulation requires active offline external-access guard')
+--- /dev/null
++++ /home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/src/reuse_mapping.json
+@@ -0,0 +1,64 @@
++{
++  "entries": [
++    {
++      "original": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/passive/frames.py",
++      "copy": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/src/frames.py",
++      "sha256": "b197d97dff5995bd4d9f90579309c431369cc2b8941d10049e52902197a931dc",
++      "role": "unchanged_reusable_software"
++    },
++    {
++      "original": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/passive/evidence.py",
++      "copy": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/src/evidence.py",
++      "sha256": "c97353178cf924263c9830d4facc07c831378830dd94c2e8362785bd06ecb9fa",
++      "role": "unchanged_reusable_software"
++    },
++    {
++      "original": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/passive/fixtures.py",
++      "copy": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/src/fixtures.py",
++      "sha256": "ecb59a8c789a1330f2cca0a1c2115ee47b57e8473f26769554bdb719148b1b86",
++      "role": "unchanged_reusable_software"
++    },
++    {
++      "original": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/passive/passive_phases.py",
++      "copy": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/src/passive_phases.py",
++      "sha256": "2ab1daeec3a7d1700c879db206a5f34a88f3543dbda40c46decb1ef58a4f86a1",
++      "role": "unchanged_reusable_software"
++    },
++    {
++      "original": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/passive/recorder.py",
++      "copy": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/src/recorder.py",
++      "sha256": "67c7c02d07a66fc0266f5c765eda1c74a538c5044817e5af99431e840f898d5f",
++      "role": "unchanged_reusable_software"
++    },
++    {
++      "original": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/passive/passive_sink.py",
++      "copy": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/src/passive_sink.py",
++      "sha256": "de87baba6e311cbc829593054a6af6808b90f981b4b4642651af37f79ac9680c",
++      "role": "unchanged_reusable_software"
++    },
++    {
++      "original": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/passive/frozen_helpers.py",
++      "copy": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/src/frozen_helpers.py",
++      "sha256": "33dcbdc7bd11eb30b277f4ff18b43c23a8997156a785b6769702bb195dcef107",
++      "role": "unchanged_reusable_software"
++    },
++    {
++      "original": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/passive/vendor/legacy_capture.py",
++      "copy": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/src/vendor/legacy_capture.py",
++      "sha256": "88aa0f5b5ea1ca753362bd4f7f11ffff566bccc7c26c5a98902c7ef9508bd8a0",
++      "role": "unchanged_frozen_helper"
++    },
++    {
++      "original": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/passive/vendor/upstream_depth.py",
++      "copy": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/src/vendor/upstream_depth.py",
++      "sha256": "ee917a1896caf36afa80fcbe94f0a7c1a59f02028405c8e297ba50c520ebdf71",
++      "role": "unchanged_frozen_helper"
++    },
++    {
++      "original": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/passive/vendor/geometry_helpers.py",
++      "copy": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/src/vendor/geometry_helpers.py",
++      "sha256": "c6e11c4a4abf5ae99d954f9d99c0479b18d5f799444f5593e8c16a2e471cf15e",
++      "role": "unchanged_frozen_helper"
++    }
++  ]
++}
+--- /dev/null
++++ /home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/src/wire_content.py
+@@ -0,0 +1,44 @@
++"""Bounded pure ROS1 wire decoders for the two declared context message types.
++
++No ROS import or connection. The caller must bind type/definition hash/MD5 and
++publisher separately. ROS header time is not an exposure timestamp.
++"""
++import struct,math
++class WireError(ValueError):pass
++def decode(raw,kind):
++    if not isinstance(raw,bytes) or len(raw)>4*1024*1024:raise WireError('invalid context byte bound')
++    offset=0
++    def take(fmt):
++        nonlocal offset
++        n=struct.calcsize(fmt)
++        if offset+n>len(raw):raise WireError('truncated wire message')
++        x=struct.unpack_from(fmt,raw,offset);offset+=n;return x
++    def size():
++        n=take('<I')[0]
++        if n>len(raw):raise WireError('invalid wire length')
++        return n
++    def string():
++        nonlocal offset
++        n=size()
++        if offset+n>len(raw):raise WireError('truncated string')
++        v=raw[offset:offset+n].decode('utf8');offset+=n;return v
++    def header():
++        seq,sec,ns=take('<III')
++        if ns>=10**9:raise WireError('invalid ROS nanoseconds')
++        return dict(header_seq=seq,stamp_ns=sec*10**9+ns,frame_id=string())
++    def array():
++        n=size();v=list(take('<'+'d'*n))
++        if not all(math.isfinite(x) for x in v):raise WireError('nonfinite values')
++        return v
++    if kind=='sensor_msgs/JointState':
++        value=header();value.update(names=[string() for _ in range(size())],positions=array(),velocities=array(),efforts=array())
++        if len(value['names'])!=len(value['positions']):raise WireError('joint names/positions mismatch')
++    elif kind=='tf2_msgs/TFMessage':
++        value=[]
++        for _ in range(size()):
++            row=header();row['child']=string();v=take('<7d')
++            if not all(math.isfinite(x) for x in v):raise WireError('nonfinite transform')
++            row.update(translation_m=list(v[:3]),quaternion_xyzw=list(v[3:]));value.append(row)
++    else:raise WireError('unregistered wire type')
++    if offset!=len(raw):raise WireError('trailing context bytes')
++    return value
+--- /dev/null
++++ /home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/tests/fixtures_context.py
+@@ -0,0 +1,51 @@
++"""SYNTHETIC fixtures. Numeric policies are test inputs, never real budgets."""
++import copy,hashlib,json,struct
++def sha(x):return hashlib.sha256(x).hexdigest()
++def string(x):
++    b=x.encode();return struct.pack('<I',len(b))+b
++def header(t,frame=''):
++    ns=round(t*10**9);return struct.pack('<III',1,ns//10**9,ns%10**9)+string(frame)
++def joint_wire(t,names,positions,frame=''):
++    return header(t,frame)+struct.pack('<I',len(names))+b''.join(string(x) for x in names)+struct.pack('<I',len(positions))+struct.pack('<'+'d'*len(positions),*positions)+struct.pack('<II',0,0)
++def tf_wire(t,parent,child,tr,q):return struct.pack('<I',1)+header(t,parent)+string(child)+struct.pack('<7d',*(tr+q))
++def sync_wire(row,kind):
++    t=row['stamp'];row['header_stamp_ns']=round(t*10**9);row['stamp']=row['header_stamp_ns']/1e9
++    raw=tf_wire(t,row['parent'],row['child'],row['translation_m'],row['quaternion_xyzw']) if kind in ('tf','tf_static') else joint_wire(t,row['names'],row['positions'],row.get('header_frame_id',''))
++    row['raw_hex']=raw.hex();row['raw_sha256']=sha(raw)
++    return row
++def context_fixture():
++    roles=dict(reference='SIM_base',tcp='SIM_tcp',mount='SIM_mount',color_optical='SIM_color',depth_optical='SIM_depth')
++    edges=[dict(id='robot',parent=roles['reference'],child=roles['tcp'],kind='dynamic',publisher='SIM_tf',version='SIM_v1',source='SYNTHETIC_fixture'),
++           dict(id='mount',parent=roles['tcp'],child=roles['mount'],kind='static',publisher='SIM_tf_static',version='SIM_v1',source='SYNTHETIC_fixture'),
++           dict(id='color',parent=roles['mount'],child=roles['color_optical'],kind='static',publisher='SIM_tf_static',version='SIM_v1',source='SYNTHETIC_fixture'),
++           dict(id='depth',parent=roles['color_optical'],child=roles['depth_optical'],kind='static',publisher='SIM_tf_static',version='SIM_v1',source='SYNTHETIC_fixture')]
++    definitions={'tf':'SIMULATED TF message definition placeholder; not a real schema approval','tf_static':'SIMULATED TF message definition placeholder; not a real schema approval','sdk_command':'SIMULATED joint definition placeholder; not a real schema approval','accepted_feedback':'SIMULATED joint definition placeholder; not a real schema approval'}
++    mc={k:dict(message_type='tf2_msgs/TFMessage' if k.startswith('tf') else 'sensor_msgs/JointState',md5='SIMULATED_NOT_REAL_MD5',definition_sha256=sha(v.encode()),source='SYNTHETIC fixture schema') for k,v in definitions.items()}
++    values={'max_clock_uncertainty_sec':0,'quaternion_norm_tolerance':1e-9,'tf_max_gap_sec':.21,'tf_max_age_sec':.21,'accepted_feedback_max_gap_sec':.21,'accepted_feedback_max_age_sec':.21,'sdk_command_max_gap_sec':.21,'sdk_command_max_age_sec':.21}
++    c=dict(monotonic_clock='SIM_host_monotonic',roles=roles,tf_edges=edges,joint_names=['SIM_j1','SIM_j2'],joint_units=['rad','rad'],publishers=dict(accepted_feedback='SIM_feedback',sdk_command='SIM_command'),message_contracts=mc,policies={k:dict(value=v,source='synthetic unit-test design only',scope='synthetic_fixture') for k,v in values.items()})
++    c['joint_contracts']={kind:dict(names=['SIM_j1','SIM_j2']+(['SIM_finger'] if kind=='accepted_feedback' else []),units=['rad','rad']+(['m'] if kind=='accepted_feedback' else []),header_frame_id='SIM_measured' if kind=='accepted_feedback' else 'SIM_transmitted',source='synthetic separate stream contracts, not guessed physical mapping') for kind in ('accepted_feedback','sdk_command')}
++    e=dict(source_kind='synthetic_fixture',simulation_only=True,owner_id='SIMULATED_owner',control_owner_id='SIM_control',clock_epoch='SIM_clock_epoch',window=dict(start=1.,end=1.2),required_times=[1.,1.1,1.2],transforms=[],accepted_feedback=[],sdk_command=[],stationary_gate=[],clock_maps=[dict(domain='SIM_ROS',target='SIM_host_monotonic',epoch='SIM_clock_epoch',scale=1.,offset=0.,uncertainty_sec=0.,valid_source_interval=[0.,2.],source='synthetic identity map, not exposure calibration',synthetic=True)])
++    def meta(kind,t,seq):return dict(owner_id=e['owner_id'],publisher='SIM_tf_static' if kind=='tf_static' else 'SIM_tf' if kind=='tf' else c['publishers'][kind],clock_domain='SIM_ROS',clock_epoch=e['clock_epoch'],stamp=t,arrival_monotonic=t,observer_seq=seq,message_type=mc[kind]['message_type'],md5=mc[kind]['md5'],message_definition=definitions[kind],message_definition_sha256=mc[kind]['definition_sha256'])
++    for edge in edges:
++        for seq,t in enumerate([.9,1.,1.1,1.2,1.3] if edge['kind']=='dynamic' else [.5]):
++            k='tf' if edge['kind']=='dynamic' else 'tf_static';row=meta(k,t,seq)
++            row.update(edge_id=edge['id'],parent=edge['parent'],child=edge['child'],unit='m',version='SIM_v1',translation_m=[0.,0.,0.],quaternion_xyzw=[0.,0.,0.,1.],transform_index=0)
++            if k=='tf_static':row.update(valid_interval=[0.,2.],validity_source='SYNTHETIC fixed fixture',latched=True,observed_before_window=True)
++            e['transforms'].append(sync_wire(row,k))
++    for kind in ('accepted_feedback','sdk_command'):
++        for i,t in enumerate([.9,1.,1.1,1.2,1.3]):
++            jc=c['joint_contracts'][kind]
++            row=meta(kind,t,i);row.update(names=list(jc['names']),units=list(jc['units']),positions=[0.]*len(jc['names']),header_frame_id=jc['header_frame_id'],control_owner_id='SIM_control',command_id='SIM_hold',accepted=True,acceptance_source='SYNTHETIC accepted callback')
++            e[kind].append(sync_wire(row,kind))
++    e['stationary_gate']=[dict(value=True,owner_id=e['owner_id'],observed_monotonic=t,source='existing_gate_single_evaluation') for t in [1.,1.1,1.2]]
++    return c,e
++def identity_fixture():
++    from fixtures import fixture
++    env=fixture();profile=env['upstream_metadata']['profile'];profile['filters']={'scope':'SYNTHETIC no filter executed','order':['SIM_filter']}
++    owner='SIMULATED_owner'
++    def doc(obj,scope):
++        text=json.dumps(obj);return dict(raw_text=text,sha256=sha(text.encode()),owner_id=owner,epoch=3,observed_monotonic=.9,scope=scope)
++    return dict(camera_owner_id=owner,process_instance_id='SIM_process',device_serial='SIM_device',history_epoch=3,history_owner_token='SIM_history',actual_profile=profile,
++        loaded_sources=[dict(path='/SIMULATED/owner.py',disk_sha256='a'*64,expected_sha256='a'*64,loaded_code_identity='SIM_loaded_method',binding_source='SYNTHETIC fixture',scope='independent_research_owner')],
++        configuration=doc({'async_publication_enabled':True},'configuration_only'),advanced_readback=doc({'parameters':{'a':'SIMULATED'}},'boundary_readback_only'),preset_baseline=doc({'parameters':{}},'in_memory_baseline_exact_string'),
++        hook_capabilities=['owner_read_begin_end','sdk_native_before_filter','all_stage_enter_complete_error','original_gate_result_once','owner_epoch_reset','six_same_read_planes','publication_terminal_events','continuous_raw_context','layered_writer_ack'])
+--- /dev/null
++++ /home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/tests/test_context_adapter.py
+@@ -0,0 +1,25 @@
++import unittest
++from fixtures_context import context_fixture
++from context_adapter import rows_from_callback,required_times_from_source_events
++class Adapter(unittest.TestCase):
++    def setUp(self):
++        self.c,self.e=context_fixture();self.row=self.e['sdk_command'][0]
++        self.bind=dict(camera_owner_id='SIMULATED_owner',control_owner_id='SIM_control',clock_epoch='SIM_clock_epoch',clock_domain='SIM_ROS',joint_units=['rad','rad'],translation_unit='m',tf_versions={'robot':'SIM_v1'})
++    def event(self,row):return dict(message_type=row['message_type'],md5=row['md5'],publisher=row['publisher'],received_monotonic=row['arrival_monotonic'],sequence=row['observer_seq'],command_id=row.get('command_id'))
++    def test_joint_decodes_actual_supplied_bytes(self):
++        r=self.row;rows=rows_from_callback('sdk_command',bytes.fromhex(r['raw_hex']),r['message_definition'],self.event(r),self.bind,self.c)
++        self.assertEqual(rows[0]['names'],r['names']);self.assertEqual(rows[0]['positions'],r['positions']);self.assertEqual(rows[0]['header_stamp_ns'],r['header_stamp_ns']);self.assertIsNone(rows[0]['source_sequence'])
++    def test_tf_content_direction_retained(self):
++        r=self.e['transforms'][0];rows=rows_from_callback('tf',bytes.fromhex(r['raw_hex']),r['message_definition'],self.event(r),self.bind,self.c)
++        self.assertEqual(rows[0]['parent'],r['parent']);self.assertEqual(rows[0]['edge_id'],'robot')
++    def test_unknown_binding_not_guessed(self):
++        r=self.row;del self.bind['control_owner_id']
++        with self.assertRaises(ValueError):rows_from_callback('sdk_command',bytes.fromhex(r['raw_hex']),r['message_definition'],self.event(r),self.bind,self.c)
++    def test_unregistered_transform_not_silently_accepted(self):
++        r=self.e['transforms'][0];self.c['tf_edges']=[]
++        with self.assertRaises(ValueError):rows_from_callback('tf',bytes.fromhex(r['raw_hex']),r['message_definition'],self.event(r),self.bind,self.c)
++    def test_times_derived_from_every_source_stage(self):
++        es=[dict(event=k,read_id='r',monotonic_sec=t) for k,t in [('source_begin',1),('source_stage',1.03),('source_stage',1.06),('source_end',1.1),('source_complete_pair',1.11)]]
++        self.assertEqual(required_times_from_source_events(es,dict(start=1,end=1.2)),[1,1.03,1.06,1.1,1.11,1.2])
++    def test_missing_source_time_blocks(self):
++        with self.assertRaises(ValueError):required_times_from_source_events([dict(event='source_begin',read_id='r')],dict(start=1,end=2))
+--- /dev/null
++++ /home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/tests/test_context_coverage.py
+@@ -0,0 +1,37 @@
++import unittest
++from fixtures_context import context_fixture,sync_wire
++from context_checks import check_context
++class ContextCoverage(unittest.TestCase):
++    def setUp(self):self.c,self.e=context_fixture()
++    def check(self,code,status='fail'):
++        r=check_context(self.c,self.e);self.assertEqual(r['status'],status,r);self.assertTrue(any(code in i['code'] for i in r['issues']),r)
++    def test_empty_context(self):self.e['window']=None;self.check('window_missing','unknown')
++    def test_end_uncovered(self):self.e['sdk_command']=self.e['sdk_command'][:-2];self.check('window_not_bracketed')
++    def test_interior_gap(self):self.e['accepted_feedback']=[self.e['accepted_feedback'][0],self.e['accepted_feedback'][-1]];self.check('coverage_gap')
++    def test_out_of_order(self):self.e['sdk_command'][1:3]=reversed(self.e['sdk_command'][1:3]);self.check('out_of_order')
++    def test_age_stale(self):self.c['policies']['sdk_command_max_age_sec']['value']=.01;self.e['required_times'].append(1.05);self.check('stale_or_unavailable')
++    def test_arrival_late(self):self.e['sdk_command'][1]['arrival_monotonic']=1.19;self.check('timestamp_reorder')
++    def test_no_clock_map(self):self.e['clock_maps']=[];self.check('clock_map_missing','unknown')
++    def test_ambiguous_clock_map(self):self.e['clock_maps']*=2;self.check('clock_map_missing_or_ambiguous','unknown')
++    def test_uncertain_clock(self):self.e['clock_maps'][0]['uncertainty_sec']=.01;self.check('clock_uncertainty_exceeded')
++    def test_epoch_jump(self):self.e['sdk_command'][2]['clock_epoch']='second';self.check('clock_epoch_changed')
++    def test_future_stamp(self):self.e['clock_maps'][0]['offset']=.5;self.check('message_from_future')
++    def test_expired_mapping(self):self.e['clock_maps'][0]['valid_source_interval']=[0.,1.];self.check('clock_map_outside_validity')
++    def test_pending_budget(self):self.c['policies']['tf_max_age_sec']['value']=None;self.check('policy_pending','unknown')
++    def test_synthetic_budget_cannot_be_promoted(self):self.e['source_kind']='live_observer';self.check('synthetic_policy_used_as_real')
++    def test_wrong_joint_order(self):self.e['accepted_feedback'][0]['names'].reverse();sync_wire(self.e['accepted_feedback'][0],'accepted_feedback');self.check('joint_content_invalid')
++    def test_wrong_feedback_units(self):self.e['accepted_feedback'][0]['units']=['deg','deg'];self.check('joint_content_invalid')
++    def test_distinct_feedback_and_command_joint_sets(self):
++        self.assertNotEqual(self.c['joint_contracts']['accepted_feedback']['names'],self.c['joint_contracts']['sdk_command']['names'])
++        self.assertEqual(check_context(self.c,self.e)['status'],'pass')
++    def test_wrong_transmitted_measured_header(self):
++        self.e['accepted_feedback'][0]['header_frame_id']='SIM_transmitted';sync_wire(self.e['accepted_feedback'][0],'accepted_feedback');self.check('wire_content_invalid')
++    def test_feedback_has_no_command_identity(self):self.e['accepted_feedback'][0]['command_id']='unseen';self.check('feedback_not_bound_to_command')
++    def test_command_changes(self):self.e['sdk_command'][2]['positions']=[.1,0.];sync_wire(self.e['sdk_command'][2],'sdk_command');self.check('continuous_command_changed')
++    def test_control_owner_changed(self):self.e['sdk_command'][0]['control_owner_id']='other';self.check('control_owner_missing_or_changed')
++    def test_gate_false(self):self.e['stationary_gate'][1]['value']=False;self.check('original_gate_unqualified')
++    def test_gate_cache_rule_preserved(self):self.e['stationary_gate']=[dict(self.e['stationary_gate'][0],observed_monotonic=.5)];self.check('original_gate_cache_stale')
++    def test_missing_feedback_acceptance_unknown(self):self.e['accepted_feedback'][0]['accepted']=None;self.check('feedback_acceptance_unknown','unknown')
++    def test_observer_sequence_not_source_loss(self):
++        self.e['sdk_command'][3]['observer_seq']=30;self.e['sdk_command'][4]['observer_seq']=31
++        self.assertEqual(check_context(self.c,self.e)['status'],'pass')
+--- /dev/null
++++ /home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/tests/test_isolation.py
+@@ -0,0 +1,23 @@
++import importlib,os,socket,subprocess,sys,unittest
++from pathlib import Path
++from research_paths import ROOT,checked_output
++class Isolation(unittest.TestCase):
++    def test_socket_blocked_before_kernel(self):
++        with self.assertRaises(PermissionError):socket.socket()
++    def test_device_module_import_blocked(self):
++        with self.assertRaises(PermissionError):__import__('rospy')
++    def test_subprocess_blocked(self):
++        with self.assertRaises(PermissionError):subprocess.run(['/usr/bin/true'])
++    def test_old_seal_write_refused(self):
++        p=ROOT.parent/'relocation_offline_readiness_20261027T112337Z'/'MUST_NOT_EXIST'
++        with self.assertRaises(PermissionError):p.write_text('refused')
++        self.assertFalse(p.exists())
++    def test_no_bytecode_and_scoped_temp(self):
++        self.assertTrue(sys.dont_write_bytecode);self.assertTrue(str(os.environ['TMPDIR']).startswith(str(ROOT/'runs')))
++    def test_loaded_helpers_inside_new_copy(self):
++        import frozen_helpers,frames,passive_phases
++        for m in (frozen_helpers.legacy,frozen_helpers.upstream,frozen_helpers.geometry,frames,passive_phases):self.assertTrue(ROOT in Path(m.__file__).resolve().parents)
++    def test_output_symlink_refused(self):
++        p=Path(os.environ['TEST_OUTPUT'])/'alias';p.symlink_to(ROOT.parent/'relocation_offline_readiness_20261027T112337Z')
++        with self.assertRaises(ValueError):checked_output(p/'new')
++        p.unlink()
+--- /dev/null
++++ /home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/tests/test_measurements.py
+@@ -0,0 +1,19 @@
++import unittest
++from measurements import summarize,statistics
++class Measurements(unittest.TestCase):
++    def test_read_wall_includes_wait_not_pure_compute(self):
++        e=[dict(event='source_begin',read_id='a',monotonic_sec=1),dict(event='source_end',read_id='a',monotonic_sec=2)]
++        r=summarize(e,{'source':{'source_started':1}},'synthetic_fixture');self.assertEqual(r['read_wall_sec']['max'],1);self.assertIsNone(r['sensor_internal_acquisition_count'])
++    def test_number_jump_is_not_loss_count(self):
++        e=[dict(event='source_native_input',device_frames={'depth':dict(frame_number=n,timestamp_domain='SIM')}) for n in [2,5]]
++        r=summarize(e,{},'synthetic_fixture');self.assertEqual(len(r['sdk_number_discontinuities']),1);self.assertIsNone(r['transport_loss_without_source_sequence'])
++    def test_enter_without_end_is_unknown(self):
++        r=summarize([dict(event='source_stage',read_id='x',name='filter',action='enter',monotonic_sec=1)],{},'synthetic_fixture');self.assertEqual(r['unknown'][0]['reason'],'stage_enter_without_terminal')
++    def test_failure_terminal_can_measure_duration(self):
++        e=[dict(event='source_stage',read_id='x',name='filter',action=a,monotonic_sec=t) for a,t in [('enter',1),('error',1.1)]]
++        self.assertAlmostEqual(summarize(e,{},'synthetic_fixture')['phase_wall_sec']['filter']['max'],.1)
++    def test_unknown_time_not_zero(self):
++        r=summarize([dict(event='source_begin',read_id='x')],{},'synthetic_fixture');self.assertIsNone(r['read_wall_sec']['max'])
++    def test_four_count_domains_retained(self):
++        x={k:{'count':i} for i,k in enumerate(('source','publication','observer','writer'))};r=summarize([],x,'synthetic_fixture')
++        for k,v in x.items():self.assertEqual(r['layered_counts'][k],v)
+--- /dev/null
++++ /home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/tests/test_pilot_ingress.py
+@@ -0,0 +1,76 @@
++import copy,json,os,unittest
++from pathlib import Path
++from fixtures_context import context_fixture,identity_fixture,sync_wire
++from fixtures import fixture
++from pilot_ingress import SyntheticPilotIngress
++class Ingress(unittest.TestCase):
++    def setUp(self):
++        self.c,self.ctx=context_fixture();self.identity=identity_fixture();self.p=None
++        self.base=Path(os.environ['TEST_OUTPUT'])/self._testMethodName;self.base.mkdir()
++    def make(self,n=1,t=8.):
++        self.p=SyntheticPilotIngress(self.base/'session',self.identity,self.c,self.ctx,dict(confirmation='synthetic_fixture_only',source_read_attempts=n,max_duration_sec=t),source_kind='synthetic_fixture',simulation_only=True,external_access_allowed=False,now=1.)
++        return self.p
++    def tearDown(self):
++        if self.p and not self.p.closed:
++            if self.p.active_read:self.p.end(self.p.active_read,{},RuntimeError('SYNTHETIC test teardown'),self.identity,1.15)
++            result=self.p.finish(1.2)
++            (self.base/'synthetic_result.json').write_text(json.dumps(result,indent=2)+'\n')
++    def complete(self,p,index=0):
++        t=1.+index*.1;r=p.begin(self.identity,t);self.assertIsNotNone(r)
++        env=fixture(index);env['owner_evidence'].update(source_read_id=r,configuration=self.identity['configuration'])
++        p.gate(r,True,t);p.native(r,{k:v for k,v in env['arrays'].items() if k.endswith('_native')},env['upstream_metadata']['device_frames'])
++        p.stage(r,'depth_filter_spatial','enter');p.stage(r,'depth_filter_spatial','complete');p.end(r,{'result':'complete'},None,self.identity,t+.02)
++        return r,env
++    def test_two_reads_six_planes_and_layered_counts(self):
++        p=self.make(2)
++        for i in range(2):
++            r,e=self.complete(p,i);p.pair(r,e,1.03+i*.1);p.publication(r,'publish_begin',1.04+i*.1);p.publication(r,'publish_complete',1.05+i*.1)
++        result=p.finish(1.2);record=result['recording'];self.assertTrue(record['capture_accepted']);self.assertEqual(record['source']['source_started'],2);self.assertEqual(record['publication']['publication_completed'],2)
++        self.assertEqual(record['writer']['frames']['written'],2);self.assertTrue(record['all_writer_events_accounted']);self.assertEqual(result['user_confirmation'],'pending');self.assertIsNone(result['sdk_internal_acquisitions'])
++        files=list((self.base/'session/observations/frames').rglob('depth_native.npy'));self.assertEqual(len(files),2)
++        self.assertEqual(len(list((self.base/'session/observations/frames').rglob('depth_processed.npy'))),2)
++        (self.base/'synthetic_result.json').write_text(json.dumps(result,indent=2)+'\n')
++    def test_failure_after_history_entry_not_unfiltered(self):
++        p=self.make();rid=p.begin(self.identity,1.);p.stage(rid,'stationary_temporal_process','enter');p.stage(rid,'stationary_temporal_process','error','SYNTHETIC may update before error')
++        r=p.end(rid,{},RuntimeError('SYNTHETIC failure'),self.identity,1.1)
++        self.assertIsNone(r['filter_processed']);self.assertTrue(r['history_may_have_updated_before_error']);self.assertEqual(p.journal.counts['errors_after_filter_entry'],1)
++    def test_rejected_read_counted_even_without_pair(self):
++        p=self.make();r=p.begin(self.identity,1.);p.end(r,{'result':'rejected'},None,self.identity,1.1)
++        self.assertEqual(p.journal.counts['source_rejected'],1);self.assertFalse(p.results[r]['filter_processed'])
++    def test_owner_changes_before_admission(self):
++        p=self.make();i=copy.deepcopy(self.identity);i['camera_owner_id']='different';self.assertIsNone(p.begin(i,1.));self.assertEqual(p.journal.counts['source_started'],0)
++    def test_history_reset_stops_recording_only(self):
++        p=self.make();r=p.begin(self.identity,1.);p.reset(r,3,4,'SYNTHETIC observed original reset',1.05);self.assertEqual(p.reason,'observed_history_reset')
++    def test_false_gate_keeps_read_trace(self):
++        p=self.make();r=p.begin(self.identity,1.);p.gate(r,False,1.01);p.end(r,{'result':'rejected'},None,self.identity,1.1);self.assertEqual(p.reason,'original_stationary_qualification_lost')
++    def test_duration_cutoff_no_new_read(self):
++        p=self.make(t=.05);self.assertIsNone(p.begin(self.identity,1.1));self.assertEqual(p.reason,'duration_limit')
++    def test_inflight_trace_survives_cutoff(self):
++        p=self.make(t=.05);r=p.begin(self.identity,1.);p.tick(1.1)
++        with self.assertRaises(ValueError):p.finish(1.1)
++        p.end(r,{'result':'rejected'},None,self.identity,1.15);self.assertIn(r,p.results)
++    def test_same_read_id_required(self):
++        p=self.make();r,e=self.complete(p);e['owner_evidence']['source_read_id']='wrong'
++        with self.assertRaises(ValueError):p.pair(r,e,1.05)
++    def test_missing_plane_is_not_substituted(self):
++        p=self.make();r,e=self.complete(p);del e['arrays']['depth_native']
++        with self.assertRaises(ValueError):p.pair(r,e,1.05)
++    def test_sdk_frame_mismatch(self):
++        p=self.make();r,e=self.complete(p);e['owner_evidence']['device_frame_numbers']['depth']+=1
++        with self.assertRaises(ValueError):p.pair(r,e,1.05)
++    def test_native_source_identity_cannot_be_replaced(self):
++        p=self.make();r,e=self.complete(p);e['upstream_metadata']['device_frames']['color']['frame_number']+=1
++        with self.assertRaises(ValueError):p.pair(r,e,1.05)
++    def test_native_plane_cannot_be_replaced_with_processed(self):
++        p=self.make();r,e=self.complete(p);e['arrays']['depth_native']=e['arrays']['depth_native'].copy();e['arrays']['depth_native'][0,0]+=1
++        with self.assertRaises(ValueError):p.pair(r,e,1.05)
++    def test_publication_drop_not_source_drop(self):
++        p=self.make();r,e=self.complete(p);p.pair(r,e,1.05);p.publication(r,'replaced_pending',1.1)
++        result=p.finish(1.2);self.assertFalse(result['recording']['capture_accepted']);self.assertEqual(result['recording']['source']['source_complete'],1);self.assertEqual(result['recording']['publication']['publication_dropped'],1)
++    def test_unresolved_publication_not_success(self):
++        p=self.make();r,e=self.complete(p);p.pair(r,e,1.05);result=p.finish(1.2);self.assertFalse(result['recording']['capture_accepted']);self.assertEqual(result['recording']['outstanding_publication'],[r])
++    def test_changed_continuous_command_stops_only_recorder(self):
++        p=self.make();row=copy.deepcopy(self.ctx['sdk_command'][-1]);row['positions'][0]=.1;p.context_event('sdk_command',row,1.2);self.assertEqual(p.reason,'continuous_command_changed')
++    def test_real_label_rejected_before_writer(self):
++        with self.assertRaises(ValueError):SyntheticPilotIngress(self.base/'real',self.identity,self.c,self.ctx,dict(confirmation='synthetic_fixture_only',source_read_attempts=1,max_duration_sec=1),source_kind='live_observer',simulation_only=False,external_access_allowed=False)
++        self.assertFalse((self.base/'real').exists())
+--- /dev/null
++++ /home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/tests/test_preflight.py
+@@ -0,0 +1,31 @@
++import copy,json,unittest
++from pathlib import Path
++from fixtures_context import context_fixture,identity_fixture
++from preflight import validate,prepare_attachment
++from research_paths import ROOT,checked_output,frozen_source
++class Preflight(unittest.TestCase):
++    def setUp(self):
++        self.p=json.loads((ROOT/'config/pilot.pending.json').read_text());self.c,self.ctx=context_fixture()
++        self.e=dict(source_kind='synthetic_fixture',identity=identity_fixture(),context=self.ctx)
++    def codes(self):return [x['code'] for x in validate(self.p,self.c,self.e)['issues']]
++    def test_positive_fixture_never_authorizes_real(self):
++        r=validate(self.p,self.c,self.e);self.assertEqual(r['context']['status'],'pass');self.assertFalse(r['ready_to_capture']);self.assertFalse(r['real_entry_enabled']);self.assertEqual(r['thirty_plus_150_status'],'pending')
++    def test_actual_missing_is_unknown(self):
++        r=validate(self.p,json.loads((ROOT/'config/context_contract.pending.json').read_text()),json.loads((ROOT/'config/real_evidence.UNKNOWN.json').read_text()))
++        self.assertEqual(r['preparation_contract_status'],'blocked');self.assertTrue(any('actual_identity_missing' in x['code'] for x in r['issues']))
++    def test_real_flag_cannot_enable(self):self.p['real_enabled']=True;self.assertIn('real_switch_must_stay_off',self.codes())
++    def test_no_auto_confirm(self):self.p['confirmation']='confirmed';self.assertIn('this_preparation_is_not_capture_authorization',self.codes())
++    def test_30_150_pending(self):self.p['thirty_plus_150_status']='confirmed';self.assertIn('30_plus_150_must_remain_pending',self.codes())
++    def test_advanced_wrong_sha(self):self.e['identity']['advanced_readback']['sha256']='0'*64;self.assertIn('identity_sha_mismatch:advanced_readback',self.codes())
++    def test_boundary_not_per_frame(self):self.e['identity']['advanced_readback']['scope']='per_frame';self.assertIn('advanced_scope_or_parameters',self.codes())
++    def test_no_device_unit_default(self):self.e['identity']['actual_profile']['depth_scale_m_per_unit']=None;self.assertIn('native_depth_unit_invalid',self.codes())
++    def test_disk_version_not_loaded_version(self):self.e['identity']['loaded_sources'][0]['loaded_code_identity']=None;self.assertIn('loaded_version_binding_unknown',self.codes())
++    def test_formal_owner_forbidden(self):self.e['identity']['loaded_sources'][0]['scope']='production';self.assertIn('production_owner_forbidden',self.codes())
++    def test_output_escape(self):self.p['future_output']='/tmp/forbidden';self.assertIn('output_boundary',self.codes())
++    def test_no_implicit_preset_change(self):self.e['identity']['actual_profile']['mode_depth_preset']['preset']='other';self.assertIn('target_profile_mismatch_no_switch',self.codes())
++    def test_attachment_is_non_executable_spec(self):
++        x=prepare_attachment(self.p,self.c,self.e);self.assertFalse(x['ready']);self.assertIn('send_brake',x['prohibited_capabilities'])
++    def test_reused_helper_identities(self):
++        for k in ('collector_legacy','upstream_depth','geometry_bitmap'):self.assertTrue(ROOT in frozen_source(k).parents)
++    def test_old_path_output_refused(self):
++        with self.assertRaises(ValueError):checked_output(ROOT.parent/'relocation_offline_readiness_20261027T112337Z/runs/forbidden')
+--- /dev/null
++++ /home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/tests/test_recorded_window.py
+@@ -0,0 +1,21 @@
++import unittest
++from fixtures_context import context_fixture
++from recorded_window import check_recorded_window
++class Window(unittest.TestCase):
++    def setUp(self):
++        self.c,self.e=context_fixture()
++        self.events=[dict(event=k,read_id='r',monotonic_sec=t,clock_domain=self.c['monotonic_clock'],clock_epoch=self.e['clock_epoch']) for k,t in [('source_begin',1.),('source_stage',1.02),('source_stage',1.04),('source_end',1.1),('source_complete_pair',1.12)]]
++        self.events[0]['owner']={'camera_owner_id':self.e['owner_id']};self.events[1].update(name='filter',action='enter');self.events[2].update(name='filter',action='error')
++    def test_every_stage_included_without_trusting_user_time_subset(self):
++        self.e['required_times']=[1.]
++        r=check_recorded_window(self.c,self.e,self.events);self.assertEqual(r['status'],'pass',r);self.assertIn(1.02,r['required_times']);self.assertIn(1.12,r['required_times'])
++    def test_source_context_clock_binding_missing(self):
++        del self.events[1]['clock_domain'];self.assertEqual(check_recorded_window(self.c,self.e,self.events)['status'],'unknown')
++    def test_source_owner_differs(self):
++        self.events[0]['owner']['camera_owner_id']='other';self.assertEqual(check_recorded_window(self.c,self.e,self.events)['status'],'fail')
++    def test_inflight_no_sealed_success(self):
++        self.events=self.events[:2];self.assertNotEqual(check_recorded_window(self.c,self.e,self.events)['status'],'pass')
++    def test_duplicate_read_terminal_rejected(self):
++        self.events.insert(-1,dict(self.events[-2]));self.assertEqual(check_recorded_window(self.c,self.e,self.events)['status'],'fail')
++    def test_end_after_context_window(self):
++        self.events[-1]['monotonic_sec']=1.5;self.assertNotEqual(check_recorded_window(self.c,self.e,self.events)['status'],'pass')
+--- /dev/null
++++ /home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/tests/test_tf_content.py
+@@ -0,0 +1,29 @@
++import copy,unittest
++from fixtures_context import context_fixture,sync_wire
++from context_checks import check_context
++class TFContent(unittest.TestCase):
++    def setUp(self):self.c,self.e=context_fixture()
++    def check(self,code,status='fail'):
++        r=check_context(self.c,self.e);self.assertEqual(r['status'],status,r);self.assertTrue(any(code in i['code'] for i in r['issues']),r)
++    def test_complete_synthetic_chain(self):self.assertEqual(check_context(self.c,self.e)['status'],'pass')
++    def test_missing_actual_roles(self):self.c['roles']['tcp']=None;self.check('required_frame_roles_pending','unknown')
++    def test_disconnected_chain(self):self.c['tf_edges'][0]['parent']='unrelated';self.check('disconnected')
++    def test_cycle(self):self.c['tf_edges'][0]['parent']='SIM_mount';self.check('tf_cycle')
++    def test_multiple_parents(self):self.c['tf_edges'].append(dict(self.c['tf_edges'][1],id='second'));self.check('multiple_tf_parents')
++    def test_missing_edge(self):self.e['transforms']=[x for x in self.e['transforms'] if x['edge_id']!='depth'];self.check('tf_edge_missing','unknown')
++    def test_wrong_direction(self):self.e['transforms'][0]['parent']='wrong';sync_wire(self.e['transforms'][0],'tf');self.check('tf_direction_unit_or_version')
++    def test_wrong_unit(self):self.e['transforms'][0]['unit']='mm';self.check('tf_direction_unit_or_version')
++    def test_zero_quaternion(self):self.e['transforms'][0]['quaternion_xyzw']=[0.,0.,0.,0.];sync_wire(self.e['transforms'][0],'tf');self.check('invalid_transform_content')
++    def test_nonnormalized_quaternion(self):self.e['transforms'][0]['quaternion_xyzw']=[0.,0.,0.,2.];sync_wire(self.e['transforms'][0],'tf');self.check('quaternion_not_unit')
++    def test_nonfinite_transform(self):self.e['transforms'][0]['translation_m'][0]=float('nan');self.check('invalid_transform_content')
++    def test_unknown_tolerance_is_not_defaulted(self):self.c['policies']['quaternion_norm_tolerance']['value']=None;self.check('policy_pending','unknown')
++    def test_wrong_publisher(self):self.e['transforms'][0]['publisher']='other';self.check('wrong_owner_or_publisher')
++    def test_static_change(self):
++        row=copy.deepcopy(self.e['transforms'][-1]);row['translation_m'][0]=1.;sync_wire(row,'tf_static');self.e['transforms'].append(row);self.check('static_transform_changed')
++    def test_static_latch_unknown(self):self.e['transforms'][-1]['latched']=None;self.check('static_latch_or_start_unknown','unknown')
++    def test_static_validity_unknown(self):self.e['transforms'][-1]['valid_interval']=None;self.check('static_validity_missing','unknown')
++    def test_raw_sha_mismatch(self):self.e['transforms'][0]['raw_sha256']='0'*64;self.check('message_raw_sha_mismatch')
++    def test_detached_content_not_matching_raw(self):self.e['transforms'][0]['translation_m'][0]=.1;self.check('wire_content_invalid')
++    def test_truncated_wire(self):
++        row=self.e['transforms'][0];row['raw_hex']=row['raw_hex'][:-2];self.check('wire_content_invalid')
++    def test_schema_binding_wrong(self):self.e['transforms'][0]['md5']='different';self.check('message_schema_mismatch')
+--- /dev/null
++++ /home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/tools/finalize.py
+@@ -0,0 +1,91 @@
++"""Generate reviewable evidence, source diffs and preservation receipts in F."""
++import sys
++sys.excepthook=sys.__excepthook__;sys.dont_write_bytecode=True
++from pathlib import Path
++F=Path(__file__).resolve().parents[1]
++sys.path[:0]=[str(F/'tools'),str(F/'src')]
++import offline_guard
++offline_guard.install(F)
++import ast,datetime,difflib,hashlib,json,os
++from measurements import summarize
++def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
++def save(p,x):p.write_text(json.dumps(x,ensure_ascii=False,indent=2,allow_nan=False)+'\n')
++def main():
++    old=F.parent/'relocation_offline_readiness_20261027T112337Z'
++    history=json.loads((F/'checks/history_before.json').read_text());changed=[];identity_changed=[]
++    for path,row in history.items():
++        p=Path(path)
++        if not p.is_file() or sha(p)!=row['sha256']:changed.append(path);continue
++        s=p.stat()
++        if [s.st_dev,s.st_ino,s.st_mtime_ns,s.st_ctime_ns]!=row['identity']:identity_changed.append(path)
++    current_old={str(p) for p in F.parents[1].rglob('*') if F not in p.parents and p.is_file()}
++    new_in_old=sorted(current_old-set(history));missing=sorted(set(history)-current_old)
++    prod=json.loads((F/'checks/production_before.json').read_text())
++    for row in prod:
++        row['after_sha256']=sha(Path(row['path']));row['unchanged']=row['after_sha256']==row['sha256']
++    root=json.loads((F/'checks/root_agents_before.json').read_text());root['after_sha256']=sha(Path(root['path']));root['unchanged']=root['sha256']==root['after_sha256']
++    preserve=dict(old_file_count=len(history),changed=changed,identity_changed=identity_changed,new_files_in_old_scope=new_in_old,missing=missing,production=prod,root_agents=root,all_unchanged=not(changed or identity_changed or new_in_old or missing) and all(x['unchanged'] for x in prod) and root['unchanged'],scope='all 2424 prior research files; finite 35 production files and root AGENTS; no claim about live process versions or whole-system runtime graph')
++    save(F/'checks/preservation.json',preserve)
++    if not preserve['all_unchanged']:raise ValueError('historical preservation failed')
++    rounds=[];commands=[];io=dict(reads={},writes={},mutations={},network=[],outside=[],unresolved=[],pending=[],python_blocks=[])
++    for name in ('targeted_r1','ingress_r2','targeted_final','recorded_window_targeted'):
++        result=json.loads((F/'runs'/name/'result.json').read_text())
++        rounds.append({k:v for k,v in result.items() if k not in ('commands','ids')})
++        for command in result['commands']:
++            commands.append(dict(round=name,**{k:v for k,v in command.items() if k!='audit'}))
++            a=command['audit']
++            for target,source in [('reads','read_open_paths'),('writes','write_paths'),('mutations','mutation_paths')]:
++                for path,n in a[source].items():io[target][path]=io[target].get(path,0)+n
++            for target,source in [('network','actual_network_syscalls'),('outside','outside_persistent_writes'),('unresolved','unresolved_relevant_lines')]:io[target].extend(a[source])
++            io['pending'].extend(a['pending_unfinished_lines'].items())
++        for p in (F/'runs'/name).glob('test_*/python_io.json'):
++            a=json.loads(p.read_text());io['python_blocks'].extend(dict(worker=str(p.parent),reason=x) for x in a['blocked'])
++    final_results=[json.loads((F/'runs'/n/'result.json').read_text()) for n in ('targeted_final','recorded_window_targeted')]
++    ids=[i for r in final_results for i in r['ids']]
++    assert len(ids)==len(set(ids))==102 and all(r['success'] for r in final_results)
++    source_check=[]
++    for name in ('targeted_final','recorded_window_targeted'):
++        for p in (F/'runs'/name).glob('test_*/result.json'):
++            r=json.loads(p.read_text())
++            for rel,h in r['source_sha256'].items():
++                actual=sha(F/rel)
++                if actual!=h:raise ValueError('tested code changed '+rel)
++            source_check.append(dict(result=str(p),all_recorded_sources_still_match=True))
++    save(F/'checks/source_test_binding.json',source_check)
++    save(F/'checks/targeted_results.json',dict(final_unique_tests=102,final_probes=5,previous_200_rerun=False,all_final_passed=True,rounds=rounds,ids=ids))
++    save(F/'checks/io_summary.json',dict(**io,scope='all actual traced targeted worker and CLI processes; successful persistent mutations plus every attempted kernel network call; Python blocked operations were refused before syscalls'))
++    assert not(io['network'] or io['outside'] or io['unresolved'] or io['pending'])
++    (F/'logs/commands.jsonl').write_text(''.join(json.dumps(x,ensure_ascii=False)+'\n' for x in commands))
++    (F/'ALL_ACTUAL_RUN_WRITE_PATHS.absolute.txt').write_text('\n'.join(sorted({p for k in ('writes','mutations') for p in io[k] if p.startswith(str(F))}))+'\n')
++    mappings=json.loads((F/'sources/path_mapping.json').read_text())['entries']
++    mapping_by_copy={r['copy']:r for r in mappings};source_matrix=[];patch=[]
++    sources=sorted([F/'pilot.py']+[p for d in ('src','tests','tools','config') for p in (F/d).rglob('*') if p.is_file() and p.suffix in ('.py','.json')])
++    for p in sources:
++        rel=p.relative_to(F);original=None
++        if str(p) in mapping_by_copy:original=Path(mapping_by_copy[str(p)]['original'])
++        elif rel.parts[0]=='src' and (old/'src/passive'/Path(*rel.parts[1:])).is_file():original=old/'src/passive'/Path(*rel.parts[1:])
++        elif rel.parts[0]=='tools' and (old/rel).is_file():original=old/rel
++        before=original.read_text() if original else '';after=p.read_text()
++        source_matrix.append(dict(new_path=str(p),new_sha256=sha(p),original_path=str(original) if original else None,original_sha256=sha(original) if original else None,unchanged=before==after if original else False))
++        if before!=after:patch.extend(difflib.unified_diff(before.splitlines(keepends=True),after.splitlines(keepends=True),fromfile=str(original) if original else '/dev/null',tofile=str(p)))
++        if p.suffix=='.py':ast.parse(after)
++    (F/'diffs/source_changes.patch').write_text(''.join(patch));save(F/'diffs/source_sha_matrix.json',source_matrix)
++    reuse=[r for r in source_matrix if r['original_path'] and r['unchanged']]
++    save(F/'checks/reused_sources_unchanged.json',reuse)
++    run=F/'runs/targeted_final/test_pilot_ingress'
++    measures=[]
++    for case in ('test_two_reads_six_planes_and_layered_counts','test_failure_after_history_entry_not_unfiltered','test_publication_drop_not_source_drop'):
++        path=run/case/'session';events=[json.loads(s) for s in (path/'source_tape/events.jsonl').read_text().splitlines()];res=json.loads((path/'result.json').read_text())
++        measured=summarize(events,res,'synthetic_fixture');measured['input_source']=str(path);measures.append(measured)
++    save(F/'checks/synthetic_timing_examples.json',measures)
++    (F/'PATH_MAP.md').write_text('# 路径映射\n\n所有新运行输出只在本followup的runs；实际模块路径见各worker result.json，临时/缓存见环境及python_io。旧来源只读不回退，不建立软链接。\n\n完整源映射和旧SHA：[path_mapping.json](sources/path_mapping.json)、[额外阅读来源](sources/extra_reference_mapping.json)；实际旧/新源码SHA及diff：[矩阵](diffs/source_sha_matrix.json)、[差异](diffs/source_changes.patch)。\n\n|源职责|旧绝对根|新绝对根|\n|---|---|---|\n|纯frames/证据/阶段/writer与vendor|'+str(old/'src/passive')+'|'+str(F/'src')+'|\n|offline_guard/syscall_audit|'+str(old/'tools')+'|'+str(F/'tools')+'|\n|调用点历史，仅阅读|'+str(old/'src/passive/candidate_ws')+'|'+str(F/'sources/callpoints')+'|\n|新运行/日志/临时/缓存|无旧输出回退|'+str(F/'runs')+'|\n\ncheck-only默认只读本config文件并打印stdout；--output只有当前runs内新的无别名路径可写。sealed后继续检查使用默认stdout，不在此处追加结果。旧源码/README的命令不可执行。未来新研究副本需要重新显式映射，不能改本封口资料。\n')
++    r=final_results[0];extra=final_results[1]
++    text='# 本轮运行与离线验收\n\n本轮没有启动/连接ROS、相机、机械臂，没有查询参数/采集/部署/运动/制动。模型、完整网络推理、Stage2、抓取评价均0。所有开启输入为synthetic_fixture，external_access_allowed=false。\n\n|轮次|范围|结果|\n|---|---|---|\n'
++    for x in rounds:text+='|'+x['round']+'|'+str(x['tests'])+' tests / '+str(x['probes'])+' probes|'+('通过' if x['success'] else '失败保留')+'；'+str(x['workers'])+' worker，'+format(x['elapsed_sec'],'.3f')+'秒|\n'
++    text+='\n首轮86用例中1项失败：先达N后发生publication drop，新入口停止原因优先级使技术结果错误地保留成功。原始事件未丢失；failures/targeted_r1保留旧代码、结果与原因。新入口修正cutoff与终结故障原因分开，旧PassiveSink没有改。受影响15项先重验通过；后续对两种关节消息独立内容契约及native-to-pair一致性完善后，最终96项全过；再以新增纯文件函数验证完整源轨迹覆盖6项。最终102个唯一用例，非重复相加，5个CLI探针。\n\n最终并发根据12有效CPU、内存、cgroup和I/O实际压力选择2 worker，保留控制资源；额外单文件1 worker。详见resource_budget.json。不存在套用4并行或把配置核数当利用率。测得耗时是离线测试进程墙钟，不是实际相机性能。\n\n5探针包括三个cwd的check-only（正确返回3 blocked）、输出越界（78且无文件）、不存在真实record开关（2且无外部访问）。全部round的strace核验网络内核调用0、越界持久写0，无未解析相关系统调用；主动socket/rospy/subprocess负例被Python守卫提前拒绝。旧200项未重跑。\n\n源码/运行读取路径、子进程argv/cwd、模块来源、tmp/cache、stdout/stderr、syscall原始日志和Python审计均在对应runs子目录。test_pilot_ingress下的npy为微型合成数据，非新照片；真实owner和真实设备尚未验证。独立上下文正例不替代真实完整source_tape联合验收。\n'
++    (F/'runs/README.md').write_text(text)
++    receipt=dict(status='preparation_and_targeted_offline_complete',utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),followup=str(F),final_unique_tests=102,final_cli_probes=5,previous_200_rerun=False,previous_research_files_unchanged=len(history),finite_production_files_unchanged=len(prod),root_agents_modified=False,reused_source_files_byte_identical=len(reuse),real_enabled=False,real_devices_verified=False,real_owner_known=False,capture_authorized=False,confirmation='pending',thirty_plus_150_status='pending',actual_ros_device_connections=0,actual_device_parameter_queries=0,actual_captures=0,model_calls=0,stage2_calls=0,grasp_evaluation_calls=0,actual_kernel_network_calls_in_all_traced_validation=0,geometric_or_innovation_effect_verified=False,remaining=str(F/'REMAINING.md'),all_new_files=str(F/'ALL_NEW_FILES.absolute.txt'))
++    save(F/'FINAL_RECEIPT.json',receipt)
++    save(F/'checks/report_generation_io.json',offline_guard.audit_state())
++    print(json.dumps(receipt,ensure_ascii=False))
++if __name__=='__main__':main()
+--- /dev/null
++++ /home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/tools/make_pending.py
+@@ -0,0 +1,13 @@
++"""Write proposals and empty real evidence; never fill actual owner by guess."""
++from pathlib import Path
++import json
++F=Path(__file__).resolve().parents[1]
++def save(n,v):(F/'config'/n).write_text(json.dumps(v,ensure_ascii=False,indent=2)+'\n')
++plan=dict(schema='fixed_view_pilot_plan_v1',purpose='record_integrity_latency_loss_only',confirmation='pending',thirty_plus_150_status='pending',real_enabled=False,external_access_allowed=False,motion_commands=False,brake_commands=False,future_output=str(F/'runs'/'FUTURE_REQUIRES_NEW_AUTHORIZATION'),proposal=dict(source_read_attempts=60,max_duration_sec=8.,warmup_attempts=0,analysis_attempts=60,filter_reset=False,basis='Engineering diagnostic proposal only: at historical configured 15fps, 60 reads nominally ~4s; 8s is a proposed wall limit, not a latency acceptance threshold; retain every failure and history event; not independent samples'),budget_bound_source='sealed passive_runtime.py: source count 1..2000; max duration >0..600; retained unchanged',drain_timeout_sec=None,queue_budget=None,storage_budget_bytes=None,configured_rate_hz_reference=15,actual_rate_hz=None)
++save('pilot.pending.json',plan)
++contract=dict(monotonic_clock=None,roles={k:None for k in ('reference','tcp','mount','color_optical','depth_optical')},tf_edges=[],joint_names=None,joint_units=None,publishers=dict(accepted_feedback=None,sdk_command=None),message_contracts={k:dict(message_type='tf2_msgs/TFMessage' if k.startswith('tf') else 'sensor_msgs/JointState',md5=None,definition_sha256=None,source='historical camera_node.py imports/subscriptions; actual loaded definition/MD5 pending') for k in ('tf','tf_static','accepted_feedback','sdk_command')},policies={k:dict(value=None,source=None,scope='pending_real_measurement_or_contract') for k in ('max_clock_uncertainty_sec','quaternion_norm_tolerance','tf_max_gap_sec','tf_max_age_sec','accepted_feedback_max_gap_sec','accepted_feedback_max_age_sec','sdk_command_max_gap_sec','sdk_command_max_age_sec')})
++contract['joint_contracts']={kind:dict(names=None,units=None,header_frame_id=None,source=None,historical_reference='StationaryDepthWindow expects Joint1..Joint6, plus right_finger for accepted; sdk_transmitted vs sdk_measured header; actual bindings pending') for kind in ('sdk_command','accepted_feedback')}
++save('context_contract.pending.json',contract)
++identity={k:None for k in ('camera_owner_id','process_instance_id','device_serial','history_epoch','history_owner_token','loaded_sources','actual_profile','configuration','advanced_readback','preset_baseline','hook_capabilities')}
++save('real_evidence.UNKNOWN.json',dict(source_kind='live_observer',identity=identity,context=dict(source_kind='live_observer',owner_id=None,control_owner_id=None,clock_epoch=None,window=None,required_times=[],clock_maps=[],transforms=[],accepted_feedback=[],sdk_command=[],stationary_gate=[]),note='No ROS/device connection or device-parameter query performed. Null is unknown, not a live readback.'))
++print('3 pending documents written; nothing authorized')
+--- /dev/null
++++ /home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/tools/prepare.py
+@@ -0,0 +1,59 @@
++"""One-shot, local-only preparation; never execute archived entrypoints."""
++from pathlib import Path
++import hashlib, json, os, shutil, sys, datetime
++sys.excepthook=sys.__excepthook__
++F=Path(__file__).resolve().parents[1]
++ROOT=F.parents[1]
++OLD=F.parent/'relocation_offline_readiness_20261027T112337Z'
++def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
++def save(p,x):
++    p.parent.mkdir(parents=True,exist_ok=True)
++    p.write_text(json.dumps(x,ensure_ascii=False,indent=2)+'\n')
++def inventory():
++    out={}
++    for p in sorted(ROOT.rglob('*')):
++        if F in p.parents or not p.is_file():continue
++        if p.is_symlink():raise ValueError('unexpected historical alias '+str(p))
++        s=p.stat();out[str(p)]=dict(sha256=sha(p),bytes=s.st_size,identity=[s.st_dev,s.st_ino,s.st_mtime_ns,s.st_ctime_ns])
++    return out
++def main():
++    for name in ('sources','checks','logs','runs','diffs','src','tests','config','failures'):(F/name).mkdir(exist_ok=True)
++    if (F/'checks/history_before.json').exists():raise RuntimeError('do not overwrite preparation')
++    expected='74e03db83c31c44501571aff657a109ec9dbcf4aac5815ac3a1dc1413e44eeb6'
++    assert sha(OLD/'SHA256SUMS')==expected
++    rows=[]
++    for line in (OLD/'SHA256SUMS').read_text().splitlines():
++        h,n=line.split('  ',1);p=OLD/n
++        assert not Path(n).is_absolute() and '..' not in Path(n).parts
++        assert p.is_file() and sha(p)==h,n
++        rows.append(n)
++    save(F/'checks/previous_seal_verified.json',dict(manifest_sha256=expected,verified_files=len(rows),old_seal=json.loads((OLD/'SEALED.json').read_text())))
++    save(F/'checks/history_before.json',inventory())
++    production=json.loads((OLD/'checks/production_before.json').read_text())
++    save(F/'checks/production_before.json',[dict(path=r['path'],sha256=sha(Path(r['path'])),historical_sha256=r['sha256']) for r in production])
++    save(F/'checks/root_agents_before.json',dict(path=str(ROOT.parent/'AGENTS.md'),sha256=sha(ROOT.parent/'AGENTS.md')))
++    save(F/'checks/environment.json',dict(utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),affinity=sorted(os.sched_getaffinity(0)),load=os.getloadavg(),memory=Path('/proc/meminfo').read_text(),io_pressure=Path('/proc/pressure/io').read_text(),disk=shutil.disk_usage(F)._asdict(),cpu_cgroup=Path('/proc/self/cgroup').read_text()))
++    mappings=[]
++    def copy(src,dest,role):
++        dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(src.read_bytes())
++        mappings.append(dict(original=str(src),copy=str(dest),sha256=sha(src),role=role))
++    for n in ('README.md','REMAINING.md','TF_AND_CONTEXT_GAPS.md','NEXT_ISOLATED_RESEARCH_PLAN.md','AGENTS.md'):
++        copy(OLD/n,F/'sources'/'previous'/n,'read_only_requirement_reference')
++    for n in ('frames.py','evidence.py','fixtures.py','passive_phases.py','recorder.py','passive_sink.py','frozen_helpers.py'):
++        copy(OLD/'src/passive'/n,F/'src'/n,'unchanged_reusable_software')
++    for n in ('legacy_capture.py','upstream_depth.py','geometry_helpers.py'):
++        copy(OLD/'src/passive/vendor'/n,F/'src/vendor'/n,'unchanged_frozen_helper')
++    for n in ('offline_guard.py','syscall_audit.py'):
++        copy(OLD/'tools'/n,F/'tools'/n,'unchanged_offline_guard_or_trace_analyzer')
++    copy(OLD/'src/passive/context.json',F/'sources/context.original.json','historical_source_provenance')
++    copy(OLD/'src/passive/passive_runtime.py',F/'sources/passive_runtime.reference.py','reference_only_never_imported')
++    for n in ('passive_owner.py','realsense_manager.py','regional_stationary_depth.py','stationary_depth.py','upstream_capture.py','depth_preset.py'):
++        p=OLD/'src/passive/candidate_ws/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision'/n
++        copy(p,F/'sources/callpoints'/n,'reference_only_never_imported')
++    copy(OLD/'src/passive/candidate_ws/src/alicia_flexible_grasp_supervisor/scripts/camera_node.py',F/'sources/callpoints/camera_node.py','reference_only_never_imported')
++    save(F/'sources/path_mapping.json',dict(schema='fixed_view_preparation_mapping_v1',old_followup=str(OLD),new_followup=str(F),entries=mappings))
++    save(F/'src/reuse_mapping.json',dict(entries=[r for r in mappings if '/src/' in r['copy']]))
++    (F/'AGENTS.md').write_text('本目录仅用于单视角短记录的独立论文研究准备与离线验收。所有新增写入仅在本目录。正式抓取程序不得读取/使用交接指令、新实验记录、补充资料及论文研究目录；继续原有补充视角流程。旧资料、生产代码/配置/门限/锁只读。不连接或启动ROS/相机/机械臂，不查询设备，不采集/部署/运动/制动/训练/安装/下载。默认真实入口关闭，30+150 pending；模拟必须标记且禁止外部访问。旧200项验收不得重跑。sources/callpoints和reference是阅读证据，禁止导入执行。\n')
++    for n in ('CATKIN_IGNORE','COLCON_IGNORE'):(F/n).write_text('Independent paper research preparation; never production.\n')
++    print(json.dumps(dict(followup=str(F),historical_files=len(json.loads((F/'checks/history_before.json').read_text())),reused_files=len(mappings)),ensure_ascii=False))
++if __name__=='__main__':main()
+--- /dev/null
++++ /home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/tools/run_targeted.py
+@@ -0,0 +1,64 @@
++"""Resource-budgeted targeted files and CLI probes, with actual syscall traces."""
++import sys
++sys.excepthook=sys.__excepthook__;sys.dont_write_bytecode=True
++from pathlib import Path
++ROOT=Path(__file__).resolve().parents[1]
++sys.path.insert(0,str(ROOT/'tools'))
++import os,json,time,subprocess,hashlib,concurrent.futures,re
++from syscall_audit import summarize
++def save(p,x):p.write_text(json.dumps(x,ensure_ascii=False,indent=2)+'\n')
++def main():
++    label=sys.argv[1];base=ROOT/'runs'/label;base.mkdir()
++    logs=base/'logs';logs.mkdir();neutral=base/'neutral_cwd';neutral.mkdir()
++    tests=sorted(p.stem for p in (ROOT/'tests').glob('test_*.py'))
++    only=[x for x in sys.argv[2:] if x!='--no-probes']
++    if only:
++        if not set(only)<=set(tests):raise ValueError('unknown targeted test file')
++        tests=only
++    cpus=len(os.sched_getaffinity(0));load=os.getloadavg();io=Path('/proc/pressure/io').read_text();mem=Path('/proc/meminfo').read_text()
++    quota=[]
++    for q in (Path('/sys/fs/cgroup/cpu.max'),Path('/sys/fs/cgroup/cpu/cpu.cfs_quota_us'),Path('/sys/fs/cgroup/cpu/cpu.cfs_period_us')):
++        if q.exists():quota.append(dict(path=str(q),value=q.read_text().strip()))
++    effective=float(cpus)
++    for x in quota:
++        if x['path'].endswith('cpu.max') and not x['value'].startswith('max'):
++            a,b=x['value'].split();effective=min(effective,int(a)/int(b))
++    qvals={Path(x['path']).name:int(x['value']) for x in quota if not x['path'].endswith('cpu.max')}
++    if qvals.get('cpu.cfs_quota_us',-1)>0:effective=min(effective,qvals['cpu.cfs_quota_us']/qvals['cpu.cfs_period_us'])
++    available=int(re.search(r'MemAvailable:\s+(\d+)',mem).group(1))
++    pressure=float(re.search(r'some avg10=([\d.]+)',io).group(1))
++    workers=max(1,min(8,len(tests),int(effective)-4,int(effective-load[0])-2))
++    if pressure>10 or available<2*1024**2:workers=min(workers,2)
++    save(base/'resource_budget.json',dict(affinity=cpus,cgroup=quota,effective_cpu=effective,load=load,memory_available_kib=available,io_pressure=io,workers=workers,user_maximum=8,reserved_cpu=4,reason='min(8, independent targeted files, effective CPUs minus control reserve); reduce for measured pressure; no device polling'))
++    try:os.nice(10)
++    except OSError:pass
++    started=time.monotonic()
++    env=dict(os.environ,PYTHONDONTWRITEBYTECODE='1',OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1',MKL_NUM_THREADS='1',DISPLAY='')
++    trace_options=['/usr/bin/strace','-f','-yy','-s','4096','-e','trace=%file,%network,%process,write,writev,pwrite64,fsync,fdatasync,ftruncate']
++    def run(name,tail,cwd,expected):
++        out=logs/(name+'.stdout');err=logs/(name+'.stderr');trace=logs/(name+'.strace')
++        cmd=trace_options+['-o',str(trace),'--',sys.executable,'-I','-B']+tail
++        begin=time.monotonic()
++        with out.open('x') as a,err.open('x') as b:r=subprocess.run(cmd,cwd=cwd,env=env,stdout=a,stderr=b)
++        audit=summarize(trace,cwd,ROOT)
++        row=dict(name=name,argv=cmd,cwd=str(cwd),returncode=r.returncode,expected_returncode=expected,elapsed_sec=time.monotonic()-begin,trace=str(trace),stdout=str(out),stderr=str(err),audit=audit)
++        save(logs/(name+'.receipt.json'),row)
++        return row
++    def worker(i,test):
++        output=base/test
++        cwd=[ROOT,ROOT/'src',neutral][i%3]
++        return run(test,[str(ROOT/'tools/worker.py'),'--test',test,'--output',str(output)],cwd,0)
++    with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:rows=list(pool.map(lambda x:worker(*x),enumerate(tests)))
++    if '--no-probes' not in sys.argv:
++        for i,cwd in enumerate((ROOT.parent.parent.parent,ROOT/'src',neutral)):
++            rows.append(run('check_only_cwd_'+str(i),[str(ROOT/'pilot.py'),'--check-only'],cwd,3))
++        rows.append(run('output_escape',[str(ROOT/'pilot.py'),'--check-only','--output','/tmp/FIXED_VIEW_MUST_NOT_EXIST'],ROOT,78))
++        rows.append(run('no_real_switch',[str(ROOT/'pilot.py'),'--record'],ROOT,2))
++    results=[json.loads((base/t/'result.json').read_text()) for t in tests if (base/t/'result.json').exists()]
++    ids=[x for r in results for x in r['ids']]
++    clean=lambda a:not any(a[k] for k in ('actual_network_syscalls','outside_persistent_writes','unresolved_relevant_lines','pending_unfinished_lines'))
++    result=dict(round=label,tests=sum(r['tests'] for r in results),test_files=len(tests),probes=len(rows)-len(tests),ids=ids,unique_ids=len(set(ids))==len(ids),success=len(results)==len(tests) and all(r['success'] and not r['skipped'] for r in results) and all(x['returncode']==x['expected_returncode'] and clean(x['audit']) for x in rows),elapsed_sec=time.monotonic()-started,workers=workers,commands=rows,scope='new targeted tests/probes, not a rerun of sealed 200; all fixture data synthetic',real_devices_verified=False)
++    save(base/'result.json',result)
++    print(json.dumps({k:v for k,v in result.items() if k not in ('commands','ids')},ensure_ascii=False))
++    return 0 if result['success'] else 1
++if __name__=='__main__':sys.exit(main())
+--- /dev/null
++++ /home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/tools/seal.py
+@@ -0,0 +1,47 @@
++"""Close the new preparation only; never append to previous seals."""
++import sys
++sys.excepthook=sys.__excepthook__;sys.dont_write_bytecode=True
++from pathlib import Path
++F=Path(__file__).resolve().parents[1]
++sys.path.insert(0,str(F/'tools'))
++import offline_guard
++offline_guard.install(F)
++import datetime,hashlib,json
++def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
++def save(p,x):p.write_text(json.dumps(x,ensure_ascii=False,indent=2)+'\n')
++def main():
++    if (F/'SEALED.json').exists():raise ValueError('already sealed: no modification permitted')
++    save(F/'logs/seal_command.json',dict(argv=[sys.executable,'-I','-B',str(Path(__file__).resolve())],cwd=str(Path.cwd()),actual_status='executing; final readback result returned by this tool and bound in SEALED.json',purpose='seal new followup only'))
++    before=json.loads((F/'checks/history_before.json').read_text())
++    for path,r in before.items():
++        p=Path(path)
++        if not p.is_file() or sha(p)!=r['sha256']:raise ValueError('prior file changed '+path)
++    for d in ('src','tests','tools'):
++        if any((F/d).rglob('__pycache__')):raise ValueError('unexpected source bytecode cache')
++    assert not Path('/tmp/FIXED_VIEW_MUST_NOT_EXIST').exists()
++    paths=sorted([F/'pilot.py']+[p for d in ('src','tools','tests','config') for p in (F/d).rglob('*') if p.is_file() and p.suffix in ('.py','.json')])
++    source=F/'sources/SOURCE_SHA256SUMS'
++    source.write_text(''.join(sha(p)+'  '+str(p.relative_to(F))+'\n' for p in paths))
++    (F/'sources/SOURCE_SHA256SUMS.sha256').write_text(sha(source)+'  SOURCE_SHA256SUMS\n')
++    receipt=json.loads((F/'FINAL_RECEIPT.json').read_text());receipt.update(source_file_count=len(paths),source_sha_manifest_sha256=sha(source))
++    save(F/'FINAL_RECEIPT.json',receipt)
++    save(F/'checks/seal_io.json',offline_guard.audit_state())
++    anchors={'SHA256SUMS','SHA256SUMS.sha256','SEALED.json'}
++    future={'ALL_NEW_FILES.absolute.txt','FINAL_RECEIPT.json','checks/seal_io.json'}|anchors
++    files={str(p.relative_to(F)) for p in F.rglob('*') if p.is_file()}|future
++    receipt['all_persistent_new_files']=len(files);save(F/'FINAL_RECEIPT.json',receipt)
++    (F/'ALL_NEW_FILES.absolute.txt').write_text(''.join(str(F/p)+'\n' for p in sorted(files)))
++    for p in F.rglob('*'):
++        if p.is_symlink():raise ValueError('unexpected symlink '+str(p))
++    payload=sorted(files-anchors)
++    manifest=F/'SHA256SUMS'
++    manifest.write_text(''.join(sha(F/p)+'  '+p+'\n' for p in payload))
++    h=sha(manifest);(F/'SHA256SUMS.sha256').write_text(h+'  SHA256SUMS\n')
++    save(F/'SEALED.json',dict(schema='fixed_view_preparation_seal_v1',utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),manifest_sha256=h,manifest_listed_files=len(payload),persistent_new_files=len(files),source_manifest_sha256=sha(source),source_files=len(paths),old_research_files_unchanged=len(before),real_enabled=False,confirmation='pending',thirty_plus_150_status='pending',final_unique_offline_tests=102,final_cli_probes=5,all_new_writes_within=str(F),future_work_requires_new_followup=True))
++    # Read-back verification is after the last write; no sealed file modified.
++    for line in manifest.read_text().splitlines():
++        expected,name=line.split('  ',1)
++        assert sha(F/name)==expected,name
++    assert {str(p) for p in F.rglob('*') if p.is_file()}==set((F/'ALL_NEW_FILES.absolute.txt').read_text().splitlines())
++    print(json.dumps(dict(sealed=True,path=str(F),persistent_files=len(files),payload_sha_verified=len(payload),source_manifest_sha256=sha(source),manifest_sha256=h),ensure_ascii=False))
++if __name__=='__main__':main()
+--- /dev/null
++++ /home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/tools/worker.py
+@@ -0,0 +1,32 @@
++"""One targeted test file, independent cwd/temp/cache/log; no old suite entry."""
++import sys
++sys.excepthook=sys.__excepthook__;sys.dont_write_bytecode=True
++from pathlib import Path
++ROOT=Path(__file__).resolve().parents[1]
++sys.path[:0]=[str(ROOT/'tools'),str(ROOT/'src'),str(ROOT/'tests')]
++import offline_guard
++import argparse
++p=argparse.ArgumentParser();p.add_argument('--test',required=True);p.add_argument('--output',required=True);args=p.parse_args()
++out=Path(args.output).absolute()
++if ROOT/'runs' not in out.parents or any(q.is_symlink() for q in (out,)+tuple(out.parents)):
++    print('invalid worker output',file=sys.stderr);sys.exit(78)
++offline_guard.install(out)
++import os,json,time,unittest,importlib,hashlib,tempfile,resource
++out.mkdir(parents=True,exist_ok=True)
++for n in ('tmp','cache'):(out/n).mkdir(exist_ok=True)
++os.environ.update(TEST_OUTPUT=str(out),TMPDIR=str(out/'tmp'),TEMP=str(out/'tmp'),TMP=str(out/'tmp'),XDG_CACHE_HOME=str(out/'cache'),MPLCONFIGDIR=str(out/'cache'),NUMBA_CACHE_DIR=str(out/'cache'),OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1',MKL_NUM_THREADS='1')
++tempfile.tempdir=str(out/'tmp')
++class Results(unittest.TextTestResult):
++    def startTest(self,test):super().startTest(test);self.ids.append(test.id())
++def main():
++    before=time.monotonic();module=importlib.import_module(args.test);suite=unittest.defaultTestLoader.loadTestsFromModule(module)
++    Results.ids=[]
++    runner=unittest.TextTestRunner(verbosity=2,resultclass=Results);r=runner.run(suite)
++    loaded={k:str(Path(v.__file__).resolve()) for k,v in sys.modules.items() if getattr(v,'__file__',None) and str(ROOT) in str(v.__file__)}
++    result=dict(source_kind='synthetic_fixture',scope='new targeted tests only',test_file=args.test,ids=r.ids,tests=r.testsRun,success=r.wasSuccessful(),failures=[(str(t),x) for t,x in r.failures],errors=[(str(t),x) for t,x in r.errors],skipped=r.skipped,elapsed_sec=time.monotonic()-before,cwd=os.getcwd(),module_origins=loaded,environment={k:os.environ.get(k) for k in ('TMPDIR','TEST_OUTPUT','XDG_CACHE_HOME','OPENBLAS_NUM_THREADS')},max_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,source_sha256={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for d in ('src','tests') for p in (ROOT/d).rglob('*.py')})
++    (out/'result.json').write_text(json.dumps(result,indent=2)+'\n')
++    (out/'python_io.json').write_text(json.dumps(offline_guard.audit_state(),indent=2)+'\n')
++    return 0 if r.wasSuccessful() else 1
++if __name__=='__main__':
++    try:sys.exit(main())
++    except Exception as exc:print(type(exc).__name__+': '+str(exc),file=sys.stderr);sys.exit(78)

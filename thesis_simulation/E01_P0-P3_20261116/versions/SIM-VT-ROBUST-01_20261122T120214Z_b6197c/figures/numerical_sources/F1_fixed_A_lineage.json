@@ -1,0 +1,32 @@
+{
+  "id": "F1_fixed_A",
+  "title": "Fixed A and the historical-error counterexample",
+  "script": {
+    "path": "scripts/paper_figures.py",
+    "sha256": "2313854269cb3e56b204215212efca99beaa7845103d759fb4a163dc3d8a4e3c"
+  },
+  "numerical": {
+    "path": "figures/numerical_sources/F1_fixed_A.csv",
+    "sha256": "7028bb4b0b6cfaad972de0b3fa0aabc6d1878710d945581b9ad632bb44324ea8"
+  },
+  "sources": [
+    {
+      "path": "geometry/orig_A_projected_collision_hulls.csv",
+      "sha256": "438c4525fbccc7f55116decc662669bf1c05de99d3c1ea40f4863d74af89aa2d"
+    },
+    {
+      "path": "geometry/orig_A_static_contacts.csv",
+      "sha256": "d8337d5da241f7a4eeff029a8f05a5db0067023351d125a46b32e0d3cc3f4964"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "figures/thesis_png/F1_fixed_A.png",
+      "sha256": "36857bc385ccf898bc9fee37bbc7127c6118e4a3295c8a70b5fc1293e4698bac"
+    },
+    {
+      "path": "figures/thesis_pdf/F1_fixed_A.pdf",
+      "sha256": "148f320021400eeb1f20bdfae7228c9b9f968e53bf970fe4b9b5cf77ba61426f"
+    }
+  ]
+}

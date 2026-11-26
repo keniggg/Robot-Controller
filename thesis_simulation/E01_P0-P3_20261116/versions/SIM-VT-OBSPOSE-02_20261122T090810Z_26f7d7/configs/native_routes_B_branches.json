@@ -1,0 +1,91 @@
+{
+  "label": "B_branches",
+  "measured_source": {
+    "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/audit/init/independent_camera_settled/observed_start.json",
+    "sha256": "664e385ae27e0f5976f34306278abc43a93caf6abf5b250e1a05d9e3da102698"
+  },
+  "positions": {
+    "A": [
+      -1.8620476160152943,
+      -0.7316968510956436,
+      1.149646004213198,
+      0.0052395520586876335,
+      -1.0805313516892976,
+      1.0112842983012489
+    ],
+    "B-strict_max-09": [
+      -1.8672613926641826,
+      -0.7259558730695589,
+      1.1407036532530572,
+      0.022491750036300804,
+      -1.0859835142669272,
+      1.0069225178674017
+    ],
+    "B-strict_margin-10": [
+      -1.8667468629778916,
+      -0.726503930163908,
+      1.1415744222799478,
+      0.020767374009808208,
+      -1.085441406057945,
+      1.0073618643620077
+    ],
+    "B-OP-compromise-925-0": [
+      -1.8748377716001374,
+      -0.6682871643416028,
+      1.1179555910262458,
+      0.18328125005569168,
+      -1.2294125218572143,
+      0.9255590990958695
+    ],
+    "B-OP-camera_pitch-925": [
+      -1.798331458102181,
+      -0.7662661113798258,
+      1.3302539404722584,
+      0.2695529742740007,
+      -1.4346840127002225,
+      0.8857319495281512
+    ]
+  },
+  "edges": [
+    [
+      "A",
+      "B-strict_max-09"
+    ],
+    [
+      "A",
+      "B-strict_margin-10"
+    ],
+    [
+      "A",
+      "B-OP-compromise-925-0"
+    ],
+    [
+      "A",
+      "B-OP-camera_pitch-925"
+    ]
+  ],
+  "geometric_sources": [
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/geometry/finalists.json",
+      "sha256": "b73d9a859664b3ced2e4fb5574701e9644076d8dd21af0b3e12cbb7dbfda186f"
+    }
+  ],
+  "roles": {
+    "B-strict_max-09": [
+      "strict_final_step_best"
+    ],
+    "B-strict_margin-10": [
+      "strict_full_window_best",
+      "strict_margin_full_window"
+    ],
+    "B-OP-compromise-925-0": [
+      "operational_B90_margin"
+    ],
+    "B-OP-camera_pitch-925": [
+      "operational_B90_structural_alternative"
+    ]
+  },
+  "copy_shared_endpoints": false,
+  "shared_start_to_A": "separate main_A_pairs archive",
+  "requested_control": false
+}

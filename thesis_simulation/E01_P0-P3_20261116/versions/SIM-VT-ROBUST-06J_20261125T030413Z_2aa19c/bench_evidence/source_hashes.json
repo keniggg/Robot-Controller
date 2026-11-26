@@ -1,0 +1,308 @@
+{
+  "parent_versions": {
+    "P": "SIM-VT-ROBUST-06-PREP_20261124T033231Z_7b6315",
+    "A": "SIM-VT-ROBUST-06A_20261124T040129Z_2b6c20",
+    "C": "SIM-VT-ROBUST-06C_20261124T051440Z_5bc589",
+    "D": "SIM-VT-ROBUST-06D_20261124T054956Z_b5ca3c",
+    "E": "SIM-VT-ROBUST-06E_20261124T065303Z_32d678",
+    "F": "SIM-VT-ROBUST-06F_20261124T085611Z_3fe88f",
+    "H": "SIM-VT-ROBUST-06H_20261124T113958Z_95ce06",
+    "I": "SIM-VT-ROBUST-06I_20261124T124347Z_aadca7"
+  },
+  "files": [
+    {
+      "key": "A/bench_trajectory/bench_path.npz",
+      "relative_to_versions": "SIM-VT-ROBUST-06A_20261124T040129Z_2b6c20/bench_trajectory/bench_path.npz",
+      "size": 3163,
+      "sha256": "0522144d17e17bde57a9116a20d62f8bbd6e83b9f2644fb2f535090c014ebb83",
+      "parent_sums_sha256": "ff2d86d8014b58e0aa6ffecca36c1eae2a88b23876a348006c614c8ad3073938"
+    },
+    {
+      "key": "C/equilibrium/bound_candidate.json",
+      "relative_to_versions": "SIM-VT-ROBUST-06C_20261124T051440Z_5bc589/equilibrium/bound_candidate.json",
+      "size": 6781,
+      "sha256": "337cba22bc0a9f22287dcd752f44dbcb6f41219e8326d75390481955d90e03cd",
+      "parent_sums_sha256": "e828f0073be3cc7c838fd30b585d1b954aee4487520e351acc0dc21ca86f352f"
+    },
+    {
+      "key": "C/equilibrium_search/bench_path.csv",
+      "relative_to_versions": "SIM-VT-ROBUST-06C_20261124T051440Z_5bc589/equilibrium_search/bench_path.csv",
+      "size": 37903,
+      "sha256": "3253c432c779cf42c609059c00d7c77757ec2c7bc472a7e3a6f7daaf36044900",
+      "parent_sums_sha256": "e828f0073be3cc7c838fd30b585d1b954aee4487520e351acc0dc21ca86f352f"
+    },
+    {
+      "key": "C/equilibrium_search/bench_path.npz",
+      "relative_to_versions": "SIM-VT-ROBUST-06C_20261124T051440Z_5bc589/equilibrium_search/bench_path.npz",
+      "size": 3167,
+      "sha256": "99fe4dd38fa36777366bf976fa217bf81d9b5b6076796a985817a89e7544a3e2",
+      "parent_sums_sha256": "e828f0073be3cc7c838fd30b585d1b954aee4487520e351acc0dc21ca86f352f"
+    },
+    {
+      "key": "C/geometry_binding/binding.json",
+      "relative_to_versions": "SIM-VT-ROBUST-06C_20261124T051440Z_5bc589/geometry_binding/binding.json",
+      "size": 3068,
+      "sha256": "82bd5b626c577c5382f8b7a66430b9d099b249a4dc7922921415f6587d301c20",
+      "parent_sums_sha256": "e828f0073be3cc7c838fd30b585d1b954aee4487520e351acc0dc21ca86f352f"
+    },
+    {
+      "key": "C/geometry_binding/geometry_proof.json",
+      "relative_to_versions": "SIM-VT-ROBUST-06C_20261124T051440Z_5bc589/geometry_binding/geometry_proof.json",
+      "size": 1284,
+      "sha256": "4310858a2a19323a9f71124f70564b9c282a5a3c56abd89c651542b357ffe6c0",
+      "parent_sums_sha256": "e828f0073be3cc7c838fd30b585d1b954aee4487520e351acc0dc21ca86f352f"
+    },
+    {
+      "key": "C/geometry_binding/local_safe_domain.json",
+      "relative_to_versions": "SIM-VT-ROBUST-06C_20261124T051440Z_5bc589/geometry_binding/local_safe_domain.json",
+      "size": 2665,
+      "sha256": "04c984e3deec27e963547a3921a17380fe9fefc9557d1322c1a38371e65203f7",
+      "parent_sums_sha256": "e828f0073be3cc7c838fd30b585d1b954aee4487520e351acc0dc21ca86f352f"
+    },
+    {
+      "key": "C/geometry_binding/pair_interval_separators.csv",
+      "relative_to_versions": "SIM-VT-ROBUST-06C_20261124T051440Z_5bc589/geometry_binding/pair_interval_separators.csv",
+      "size": 15612,
+      "sha256": "993aaa363040156ed484ff05af4e6e9495815fbaf4b15279edea778ac5b6f899",
+      "parent_sums_sha256": "e828f0073be3cc7c838fd30b585d1b954aee4487520e351acc0dc21ca86f352f"
+    },
+    {
+      "key": "D/settling_criteria/policy.json",
+      "relative_to_versions": "SIM-VT-ROBUST-06D_20261124T054956Z_b5ca3c/settling_criteria/policy.json",
+      "size": 4039,
+      "sha256": "c4d41b65ed1392d051f2bcd85d2be57fc4e1c80fc50d85afbaba18c0d570733d",
+      "parent_sums_sha256": "f655e9e94e1353e4455d13401ac6faab11909cb9ce1170624bef8cdf6c402cad"
+    },
+    {
+      "key": "E/bench_single_axis/bench_path.npz",
+      "relative_to_versions": "SIM-VT-ROBUST-06E_20261124T065303Z_32d678/bench_single_axis/bench_path.npz",
+      "size": 3167,
+      "sha256": "99fe4dd38fa36777366bf976fa217bf81d9b5b6076796a985817a89e7544a3e2",
+      "parent_sums_sha256": "a230d10de9d70c80b5ed73b5985c9bdc3baa928fca9939040b7c732cc2a0a7df"
+    },
+    {
+      "key": "E/bench_single_axis/plan_phases.csv",
+      "relative_to_versions": "SIM-VT-ROBUST-06E_20261124T065303Z_32d678/bench_single_axis/plan_phases.csv",
+      "size": 612,
+      "sha256": "563f642d352fc1bc1a17e91f19064d54135ce1f670c26558862050de03f602aa",
+      "parent_sums_sha256": "a230d10de9d70c80b5ed73b5985c9bdc3baa928fca9939040b7c732cc2a0a7df"
+    },
+    {
+      "key": "E/terminal_candidates/selected_shape_definition.json",
+      "relative_to_versions": "SIM-VT-ROBUST-06E_20261124T065303Z_32d678/terminal_candidates/selected_shape_definition.json",
+      "size": 416,
+      "sha256": "15fc234dad4ca7cc2358f863064cf12a348a57aa1c0b809e1fe38a0531dae4d7",
+      "parent_sums_sha256": "a230d10de9d70c80b5ed73b5985c9bdc3baa928fca9939040b7c732cc2a0a7df"
+    },
+    {
+      "key": "F/native_launcher_06f/identity_receipt.json",
+      "relative_to_versions": "SIM-VT-ROBUST-06F_20261124T085611Z_3fe88f/native_launcher_06f/identity_receipt.json",
+      "size": 2753,
+      "sha256": "a9653a04d543b3ad48d46f71739db4347934e91e40852cd76bc165f6324e308c",
+      "parent_sums_sha256": "b5e669ae197545ae4cf70d70c9e06831115b631b974203c3e50ca67e304f1704"
+    },
+    {
+      "key": "F/native_launcher_06f/initial.bin",
+      "relative_to_versions": "SIM-VT-ROBUST-06F_20261124T085611Z_3fe88f/native_launcher_06f/initial.bin",
+      "size": 864,
+      "sha256": "7a811f8a113bdc2e48ffb45d4c5c3efb1f4433ec09d5525347c81436190971ed",
+      "parent_sums_sha256": "b5e669ae197545ae4cf70d70c9e06831115b631b974203c3e50ca67e304f1704"
+    },
+    {
+      "key": "F/native_launcher_06f/ownership.py",
+      "relative_to_versions": "SIM-VT-ROBUST-06F_20261124T085611Z_3fe88f/native_launcher_06f/ownership.py",
+      "size": 2693,
+      "sha256": "6fe7d8c4afce47115bac0ba58c46e284c08a89d2bf1ffe7a3b5f5b6eba10d2cf",
+      "parent_sums_sha256": "b5e669ae197545ae4cf70d70c9e06831115b631b974203c3e50ca67e304f1704"
+    },
+    {
+      "key": "F/prefix_rebinding/247_prefix.csv",
+      "relative_to_versions": "SIM-VT-ROBUST-06F_20261124T085611Z_3fe88f/prefix_rebinding/247_prefix.csv",
+      "size": 60646,
+      "sha256": "2f3a8a77f22f2503b82f592e833dd7be44c43c268cae4d739aac5fd292a01722",
+      "parent_sums_sha256": "b5e669ae197545ae4cf70d70c9e06831115b631b974203c3e50ca67e304f1704"
+    },
+    {
+      "key": "F/prefix_rebinding/493_timing.csv",
+      "relative_to_versions": "SIM-VT-ROBUST-06F_20261124T085611Z_3fe88f/prefix_rebinding/493_timing.csv",
+      "size": 120956,
+      "sha256": "99202ad81eedf710a98ea2c70fd24433850bb2b3458b3518a8ba6336b6e03dd6",
+      "parent_sums_sha256": "b5e669ae197545ae4cf70d70c9e06831115b631b974203c3e50ca67e304f1704"
+    },
+    {
+      "key": "F/prefix_rebinding/986_inflight.csv",
+      "relative_to_versions": "SIM-VT-ROBUST-06F_20261124T085611Z_3fe88f/prefix_rebinding/986_inflight.csv",
+      "size": 549124,
+      "sha256": "aa640866ebacba0410314d358a4c783a85d498db7c2cae2b7da655b788b5a18e",
+      "parent_sums_sha256": "b5e669ae197545ae4cf70d70c9e06831115b631b974203c3e50ca67e304f1704"
+    },
+    {
+      "key": "F/prefix_rebinding/final_binding.json",
+      "relative_to_versions": "SIM-VT-ROBUST-06F_20261124T085611Z_3fe88f/prefix_rebinding/final_binding.json",
+      "size": 1397,
+      "sha256": "18cde825c544be0724a895e5e8be9257529db10b70971b354386819d3601d869",
+      "parent_sums_sha256": "b5e669ae197545ae4cf70d70c9e06831115b631b974203c3e50ca67e304f1704"
+    },
+    {
+      "key": "F/single_axis_preflight/receipt.json",
+      "relative_to_versions": "SIM-VT-ROBUST-06F_20261124T085611Z_3fe88f/single_axis_preflight/receipt.json",
+      "size": 4189,
+      "sha256": "9f8eba86885ddde7088fe0485d32b983a45b2b1a8160a8114e66d99c3d637105",
+      "parent_sums_sha256": "b5e669ae197545ae4cf70d70c9e06831115b631b974203c3e50ca67e304f1704"
+    },
+    {
+      "key": "F/strip5_branch_bound/full_inclusion.json",
+      "relative_to_versions": "SIM-VT-ROBUST-06F_20261124T085611Z_3fe88f/strip5_branch_bound/full_inclusion.json",
+      "size": 4364,
+      "sha256": "b2f43eb04e437aa8f3bc5699edcb51b1eef97614adc60fb84cf1c78421ea153a",
+      "parent_sums_sha256": "b5e669ae197545ae4cf70d70c9e06831115b631b974203c3e50ca67e304f1704"
+    },
+    {
+      "key": "F/strip5_branch_bound/strip5_cells.csv",
+      "relative_to_versions": "SIM-VT-ROBUST-06F_20261124T085611Z_3fe88f/strip5_branch_bound/strip5_cells.csv",
+      "size": 84636,
+      "sha256": "a11bd4a9e71c8ed04ee3f15f88c82c6dc833a9896b7f0dbcfdac432385db1e05",
+      "parent_sums_sha256": "b5e669ae197545ae4cf70d70c9e06831115b631b974203c3e50ca67e304f1704"
+    },
+    {
+      "key": "F/terminal_invariance/strip5_constraint_map.json",
+      "relative_to_versions": "SIM-VT-ROBUST-06F_20261124T085611Z_3fe88f/terminal_invariance/strip5_constraint_map.json",
+      "size": 860,
+      "sha256": "b64f7d39068911389111345d3bc5f9fba9accaa9db52f52095543364474b09ec",
+      "parent_sums_sha256": "b5e669ae197545ae4cf70d70c9e06831115b631b974203c3e50ca67e304f1704"
+    },
+    {
+      "key": "F/watchdog/monitor.py",
+      "relative_to_versions": "SIM-VT-ROBUST-06F_20261124T085611Z_3fe88f/watchdog/monitor.py",
+      "size": 6079,
+      "sha256": "ab14d3b8024f1204b209d5fdc26244e76ca1ff20f367b358e574dcde2783dc98",
+      "parent_sums_sha256": "b5e669ae197545ae4cf70d70c9e06831115b631b974203c3e50ca67e304f1704"
+    },
+    {
+      "key": "F/watchdog/receipt.json",
+      "relative_to_versions": "SIM-VT-ROBUST-06F_20261124T085611Z_3fe88f/watchdog/receipt.json",
+      "size": 1080,
+      "sha256": "d3021188962ae11684de3a3ba493ef876dd81b0ac5946482defa564fba70b255",
+      "parent_sums_sha256": "b5e669ae197545ae4cf70d70c9e06831115b631b974203c3e50ca67e304f1704"
+    },
+    {
+      "key": "H/admission/ONE_SHOT_RELEASE_CONTRACT.json",
+      "relative_to_versions": "SIM-VT-ROBUST-06H_20261124T113958Z_95ce06/admission/ONE_SHOT_RELEASE_CONTRACT.json",
+      "size": 1078,
+      "sha256": "253cc36d79c0f172721beb6c424afa217a9fec5887615d1b4f379a0f2ecab126",
+      "parent_sums_sha256": "31479f937c61443e1f920b1ba9eba3056096545684bd29f73baa6da6858da5ad"
+    },
+    {
+      "key": "H/independent_observer/frozen_numeric.py",
+      "relative_to_versions": "SIM-VT-ROBUST-06H_20261124T113958Z_95ce06/independent_observer/frozen_numeric.py",
+      "size": 6257,
+      "sha256": "394351b1e86adba4e86a284958fffce3a27ec0b4361acf27e4bf91f2c3b02b86",
+      "parent_sums_sha256": "31479f937c61443e1f920b1ba9eba3056096545684bd29f73baa6da6858da5ad"
+    },
+    {
+      "key": "H/independent_observer/verify.py",
+      "relative_to_versions": "SIM-VT-ROBUST-06H_20261124T113958Z_95ce06/independent_observer/verify.py",
+      "size": 4125,
+      "sha256": "fff3d7e121c7c868b271ba3fcfcf7a02282ae6955a25142e0ffc4405e14a676c",
+      "parent_sums_sha256": "31479f937c61443e1f920b1ba9eba3056096545684bd29f73baa6da6858da5ad"
+    },
+    {
+      "key": "H/inputs/freeze.json",
+      "relative_to_versions": "SIM-VT-ROBUST-06H_20261124T113958Z_95ce06/inputs/freeze.json",
+      "size": 35946,
+      "sha256": "5848e7b02202d76f9d3acd95696a55d009919b4c9067abcab8f8a631e8d90833",
+      "parent_sums_sha256": "31479f937c61443e1f920b1ba9eba3056096545684bd29f73baa6da6858da5ad"
+    },
+    {
+      "key": "H/inputs/initial.bin",
+      "relative_to_versions": "SIM-VT-ROBUST-06H_20261124T113958Z_95ce06/inputs/initial.bin",
+      "size": 864,
+      "sha256": "7a811f8a113bdc2e48ffb45d4c5c3efb1f4433ec09d5525347c81436190971ed",
+      "parent_sums_sha256": "31479f937c61443e1f920b1ba9eba3056096545684bd29f73baa6da6858da5ad"
+    },
+    {
+      "key": "H/inputs/watchdog_policy.json",
+      "relative_to_versions": "SIM-VT-ROBUST-06H_20261124T113958Z_95ce06/inputs/watchdog_policy.json",
+      "size": 900,
+      "sha256": "024dc12b6c2b546a6348b127c772286c3696969031865616fccd66cb3a807b99",
+      "parent_sums_sha256": "31479f937c61443e1f920b1ba9eba3056096545684bd29f73baa6da6858da5ad"
+    },
+    {
+      "key": "H/persistent_ledger/budget.py",
+      "relative_to_versions": "SIM-VT-ROBUST-06H_20261124T113958Z_95ce06/persistent_ledger/budget.py",
+      "size": 1024,
+      "sha256": "a89789d6cd72d9aa16b96f3c35c3b3d5e1ce8e4ac56717ab68c28dea215a50d0",
+      "parent_sums_sha256": "31479f937c61443e1f920b1ba9eba3056096545684bd29f73baa6da6858da5ad"
+    },
+    {
+      "key": "H/release_candidate/RELEASE_CANDIDATE_MANIFEST.json",
+      "relative_to_versions": "SIM-VT-ROBUST-06H_20261124T113958Z_95ce06/release_candidate/RELEASE_CANDIDATE_MANIFEST.json",
+      "size": 20473,
+      "sha256": "564b5b76f98c0f69cb62e6c6862a69ecc10c5e13869f3592d4d5aea2c2f2ff7a",
+      "parent_sums_sha256": "31479f937c61443e1f920b1ba9eba3056096545684bd29f73baa6da6858da5ad"
+    },
+    {
+      "key": "H/release_candidate/native/native.cpp",
+      "relative_to_versions": "SIM-VT-ROBUST-06H_20261124T113958Z_95ce06/release_candidate/native/native.cpp",
+      "size": 13943,
+      "sha256": "94906902376e3407739b58143afec6b526be8a1364662c923eaaf7126e5b4554",
+      "parent_sums_sha256": "31479f937c61443e1f920b1ba9eba3056096545684bd29f73baa6da6858da5ad"
+    },
+    {
+      "key": "H/trust_anchor/authority.py",
+      "relative_to_versions": "SIM-VT-ROBUST-06H_20261124T113958Z_95ce06/trust_anchor/authority.py",
+      "size": 3738,
+      "sha256": "6a66bc5ce9e3ec58297cc8b873385ef19b4a9c49d9a96e0469c8efc19920ad5a",
+      "parent_sums_sha256": "31479f937c61443e1f920b1ba9eba3056096545684bd29f73baa6da6858da5ad"
+    },
+    {
+      "key": "I/admission/decision.json",
+      "relative_to_versions": "SIM-VT-ROBUST-06I_20261124T124347Z_aadca7/admission/decision.json",
+      "size": 1597,
+      "sha256": "d17666bc7d62b7cab1c699c6a4e4ac6231f2329fe39743925152839aad09e51b",
+      "parent_sums_sha256": "18b6f93dbc189bd638704a44d929130e3067665f5b81da854394e80ee4433ca0"
+    },
+    {
+      "key": "I/final_elf_preflight/frozen_slots.csv",
+      "relative_to_versions": "SIM-VT-ROBUST-06I_20261124T124347Z_aadca7/final_elf_preflight/frozen_slots.csv",
+      "size": 4454,
+      "sha256": "472bfbf854a75be52aa3915c80d6bbef67a9b61f09b8694dd8e9ab4e3ca190de",
+      "parent_sums_sha256": "18b6f93dbc189bd638704a44d929130e3067665f5b81da854394e80ee4433ca0"
+    },
+    {
+      "key": "I/off_guest_witness/deployment_status.json",
+      "relative_to_versions": "SIM-VT-ROBUST-06I_20261124T124347Z_aadca7/off_guest_witness/deployment_status.json",
+      "size": 2114,
+      "sha256": "e1acef4a25ef722c6fe7b87d8a0a328953879eadb81a0455a7862df8894c8f7c",
+      "parent_sums_sha256": "18b6f93dbc189bd638704a44d929130e3067665f5b81da854394e80ee4433ca0"
+    },
+    {
+      "key": "I/parent_child_handshake/summary.json",
+      "relative_to_versions": "SIM-VT-ROBUST-06I_20261124T124347Z_aadca7/parent_child_handshake/summary.json",
+      "size": 896,
+      "sha256": "1dec23a10abcbd8766dbaa077c159da12bc8314c4eaf31577bfb3c80d6593abc",
+      "parent_sums_sha256": "18b6f93dbc189bd638704a44d929130e3067665f5b81da854394e80ee4433ca0"
+    },
+    {
+      "key": "I/same_state_fcl/pair_reference.csv",
+      "relative_to_versions": "SIM-VT-ROBUST-06I_20261124T124347Z_aadca7/same_state_fcl/pair_reference.csv",
+      "size": 5644,
+      "sha256": "4d45f77133b910cb317ff65203d6c365b781037747e2224076db2cba265548c7",
+      "parent_sums_sha256": "18b6f93dbc189bd638704a44d929130e3067665f5b81da854394e80ee4433ca0"
+    },
+    {
+      "key": "P/geometry/pair_roster.csv",
+      "relative_to_versions": "SIM-VT-ROBUST-06-PREP_20261124T033231Z_7b6315/geometry/pair_roster.csv",
+      "size": 6210,
+      "sha256": "8357591cd4f024ddd2a5295f6294054b51d30fc73e74db19eda4fdd913926fd5",
+      "parent_sums_sha256": "0a187bc2e0be568563c04df1ae02274525cd27f4a128fcafa88e906d13ef211c"
+    },
+    {
+      "key": "P/source/stop_owner.py",
+      "relative_to_versions": "SIM-VT-ROBUST-06-PREP_20261124T033231Z_7b6315/source/stop_owner.py",
+      "size": 14600,
+      "sha256": "6c75fed297597d0ba307e76c5c40b5d9d16a617165af1af5aea14c467b3f9542",
+      "parent_sums_sha256": "0a187bc2e0be568563c04df1ae02274525cd27f4a128fcafa88e906d13ef211c"
+    }
+  ]
+}

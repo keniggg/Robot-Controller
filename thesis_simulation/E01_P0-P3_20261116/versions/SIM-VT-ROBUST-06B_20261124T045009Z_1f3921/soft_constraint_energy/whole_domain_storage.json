@@ -1,0 +1,136 @@
+{
+  "scope": "exact scalar equality algebra and real normalized frozen mechanical parameters on the 8D region. Binary solver residual is kept separate.",
+  "domain_sha256": "104f4d400f88885ceb99e91e77b98d435bc68149f6eb2e60949ac8b96d549a09",
+  "model_sha256": "c2e4f6d7c16eb34306a412a0b2a035a842cf6f5157fb15730e1181d07724007c",
+  "scene_sha256": "bc73d823248d5f0edf23d71af8d9b2578e05cd4ecdd0ca6d7b9e5f85ef35bf0a",
+  "path_sha256": "0522144d17e17bde57a9116a20d62f8bbd6e83b9f2644fb2f535090c014ebb83",
+  "source_state_sha256": "4726805ea5c0015349a5de63e800414118ce784242769af51835e2758083bdf3",
+  "metadata": "Initial planned state e=0, v=0, ctrl=r. Physical installed identity belongs to P0.",
+  "inverse_effective_mass_per_kg": [
+    77.98456685421954,
+    322.316627390082
+  ],
+  "compiled_diagApprox_per_kg": 97.2645530262221,
+  "R_per_kg": [
+    5.119187001380115,
+    10.807172558469123
+  ],
+  "K_per_s2": 69252.07756232689,
+  "B_per_s": 526.3157894736844,
+  "k_position_N_m": [
+    187.09821938786777,
+    791.6546561606078
+  ],
+  "b_Ns_m": [
+    1.5799405192753277,
+    6.3332372492848625
+  ],
+  "max_abs_e_m": 0.016000000000000104,
+  "S_position_upper_J": 0.10133179598855907,
+  "S_at_origin_J": 0.0,
+  "energy_quadratic_coefficient_J_per_m2": [
+    93.54910969393389,
+    395.8273280803039
+  ],
+  "parameterization": "y=(six arm angles,c=(qR-qL)/2), e=qL+qR, S(y,e)=integral_0^e K I(s) s/(A(y,s)+R(s)) ds",
+  "uniform_mass_sensitivity": {
+    "coordinates": "numerical SI rad=1 and m=1; norms with unit-coordinate scaling",
+    "max_ancestor_to_COM_lever_m": 0.9229425297088001,
+    "M_inverse_norm_upper": 374397.3446070301,
+    "partial_M_norm_rotation_upper": 93.47201348688002,
+    "partial_M_norm_slide_upper": 23.360355000000006,
+    "abs_dA_dq_upper": [
+      11279687502.358679,
+      11279687502.358679,
+      11279687502.358679,
+      11279687502.358679,
+      11279687502.358679,
+      11279687502.358679,
+      2818998912.237483,
+      2818998912.237483
+    ],
+    "abs_dS_dy_upper": [
+      13753782.949320914,
+      13753782.949320914,
+      13753782.949320914,
+      13753782.949320914,
+      13753782.949320914,
+      13753782.949320914,
+      6874640.660954227
+    ]
+  },
+  "residual_only_class_fails": {
+    "residual_m": 0.0025,
+    "points": [
+      {
+        "arm_profile": "arm_all_lo",
+        "opening_shift_m": -0.005,
+        "input_residual_m": 0.0025,
+        "velocity_profile": "rest",
+        "A_per_kg": 172.76191368324697,
+        "R_per_kg": 5.119187001380115,
+        "imp": 0.95,
+        "k_N_per_m": 369.85083536699864,
+        "b_Ns_per_m": 2.958806682935989,
+        "e_m": 0.0024999999999999988,
+        "de_m_s": 0.0,
+        "F_position_N": -0.9246270884174961,
+        "F_damping_N": -0.0,
+        "F_free_N": 3.437989124840985,
+        "F_free_gravity_and_bias_N": 6.265799510971751e-05,
+        "F_free_servo_N": 3.4379264668458736,
+        "F_free_bias_J2_N": 0.00028663875817380106,
+        "F_free_bias_J3_N": 0.00013732986458024946,
+        "native_zero_actuator_lambda_N": -0.9245644304223857,
+        "native_algebra_residual_N": 6.661338147750939e-16,
+        "servo_damping_power_W": 0.0,
+        "residual_net_power_after_position_storage_W": 0.0,
+        "solver_iterations": 1,
+        "warmstart_argument_mixed_SI": 0.0
+      },
+      {
+        "arm_profile": "arm_all_hi",
+        "opening_shift_m": 0.005,
+        "input_residual_m": 0.0025,
+        "velocity_profile": "rest",
+        "A_per_kg": 161.63687770277878,
+        "R_per_kg": 5.119187001380115,
+        "imp": 0.95,
+        "k_N_per_m": 394.525223420973,
+        "b_Ns_per_m": 3.156201787367784,
+        "e_m": 0.0024999999999999988,
+        "de_m_s": 0.0,
+        "F_position_N": -0.9863130585524321,
+        "F_damping_N": -0.0,
+        "F_free_N": -2.6785679909589466,
+        "F_free_gravity_and_bias_N": -0.0001686411370421799,
+        "F_free_servo_N": -2.6783993498219054,
+        "F_free_bias_J2_N": 0.00023088159440421655,
+        "F_free_bias_J3_N": 0.0037739808337792255,
+        "native_zero_actuator_lambda_N": -0.986481699689478,
+        "native_algebra_residual_N": -3.6637359812630166e-15,
+        "servo_damping_power_W": 0.0,
+        "residual_net_power_after_position_storage_W": -0.0,
+        "solver_iterations": 1,
+        "warmstart_argument_mixed_SI": 0.0
+      }
+    ],
+    "k_spread_N_m": 24.674388053974383
+  },
+  "native_zero_actuator_scalar_max_abs_difference_N": 9.658940314238862e-15,
+  "finite_static_cases": 441,
+  "distinct_static_q": 147,
+  "extra_warmstart_diagnostics": 3,
+  "deterministic_checks_scope": "numerical diagnostics, separate from full-domain analytic bound",
+  "equality_solver_iterations": 100,
+  "native_tolerance": 1e-08,
+  "soft_rows": 1,
+  "native_actual_whole_domain_defect_proved": false,
+  "integration_calls": 0,
+  "control_dispatches": 0,
+  "sources": {
+    "src/engine/engine_core_constraint.c": "4b771eb665610cd7029f7c7a3f4b6dcdafd4b27d4d744c288b9e0615f9dbb4fb",
+    "src/engine/engine_forward.c": "3fd61739f1101588cdc8ffdd5a03e9776c31abe346c7298f81a9232cc01398a6",
+    "src/engine/engine_solver.c": "ab3470b34a341bc9749fe53442d5698560f3c72af1570000d4f8f9f12bc856d7"
+  }
+}

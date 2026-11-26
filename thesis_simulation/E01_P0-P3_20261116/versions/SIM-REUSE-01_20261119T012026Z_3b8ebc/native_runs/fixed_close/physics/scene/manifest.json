@@ -1,0 +1,53 @@
+{
+  "calibrated_to_current_robot": false,
+  "capture_kind": "a_dynamic_component",
+  "complete_task_end_to_end": false,
+  "configuration_criteria": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/native_runs/fixed_close/physics/configuration_criteria.json",
+    "sha256": "0cc98f26fce303cf35f71214d1d36c4536951456be41037137524f16664eaac2"
+  },
+  "files": {
+    "assets/Grasp_base.STL": "ac32d9d5aada7ef2d49a76fefa06fc0c5262567488192020260bbce6475cff48",
+    "assets/Link1.STL": "00ebc589d18069853db01988083deddad2f8f4544df2c4cd10d5fc56da403cc8",
+    "assets/Link2.STL": "52720425532822c71f0c71c4372f3a198e21095b4238f2dac3cc75a4013ec740",
+    "assets/Link3.STL": "ac7a05ab3b75e8f244a28d0ca886338e45acd30e992f5489ae033573f590b62f",
+    "assets/Link4.STL": "d71631f2276387d6f096388edaabf2cf6b6ad081f78768ab72ad02cd31b33d07",
+    "assets/Link5.STL": "d96dc8d494f05feac03b1f22f749f951542dd521b1c8a3234646a2c1035f9f2c",
+    "assets/Link6.STL": "4a27d9c31bce70799bda15268007741ef18b0f929aa3d5e810f90edc51e940ac",
+    "assets/Link7.STL": "ff006151147d25c431d868fc6a0f46b96275690d30526d13c741ffe51ac6fcea",
+    "assets/Link8.STL": "fd49b1a4c9ecf39854d0de1ee3645239aae2427cca6ce7a24b195bf041c6098e",
+    "assets/base_link.STL": "32310d1b2a556da303235b6bb322cac9854ab942554993df50bc81dfc6e3751f",
+    "frames.json": "64bc7d9c096bf958d4cddbbed10c8c61fece02bf84dda47ae881b239314e9eb8",
+    "model.xml": "8bde742a3ac455140d1aa447b3d757b80fe2740b010fa316bb5083207275f940"
+  },
+  "gripper_max_gap_m": 0.05,
+  "hardware_connected": false,
+  "initialization_scope": "restore previous real physical checkpoint; preserve all state except new-session time=0",
+  "model_audit": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/native_runs/fixed_close/physics/model_audit.json",
+    "sha256": "64f0a54320f058607bdde854e69c528b568e1cc41d43a63d465755d8a0289aac"
+  },
+  "model_sha256": "8bde742a3ac455140d1aa447b3d757b80fe2740b010fa316bb5083207275f940",
+  "motion_stage": {
+    "path": "/home/zhuyupei/ssd_data/实验记录/Robot-Controller/maintenance/simulation_dynamic_execution_20261106T012653Z/prepare_close_r27/results.json",
+    "sha256": "5ec7cd2b38e0fbbe0b4d4980488113282ff5d3af228b5031afef6d1527a109e2"
+  },
+  "mujoco_version": "3.2.3",
+  "nominal_camera_audit": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/native_runs/fixed_close/physics/nominal_camera_audit.json",
+    "sha256": "69a99fef72313732d39aaa801f6ec1d346f49885bf5b526ea1c9ca7696d8079d"
+  },
+  "nq": 15,
+  "nu": 8,
+  "nv": 14,
+  "optical_profile": "CAD_nominal_D405_A_optics",
+  "recorded_frames_scope": "one actual initialized derived-model mj_getState before baseline; zero steps in this frame",
+  "run_id": "mujoco-20048bf7215540a58cb8e56d976cdb15",
+  "schema": 1,
+  "source_static_model_sha256": "cc2cf099ce36a5e02f6e8d43939f3cb8a1d61c92cf8c9cfba7a7007994ea0c3f",
+  "source_static_run_id": "mujoco-52e0885f9ada4c02bc3637370d7edf99",
+  "state_size": 140,
+  "state_spec": 8191,
+  "timestep_sec": 0.002,
+  "view_label": "A real physical stage continuation / mj_step / complete task not yet validated"
+}

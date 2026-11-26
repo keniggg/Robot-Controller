@@ -1,0 +1,151 @@
+{
+  "version": "SIM-VT-ROBUST-01_20261122T120214Z_b6197c",
+  "parent_TRACK_DIAG": "SIM-VT-OBSPOSE-03-TRACK-DIAG-01_20261122T103208Z_b1f984",
+  "parent_OBSPOSE03": "SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228",
+  "M0_M6": "HOLD",
+  "source_groups": 1,
+  "full_synchronous_rows": 22835,
+  "candidates": 4,
+  "unexecuted_designs": true,
+  "new_execution_counts": {
+    "MuJoCo_integrations": 0,
+    "new_physical_trials": 0,
+    "motions_executed": 0,
+    "actuator_target_writes": 0,
+    "RGBD_exposures": 0,
+    "YOLO_forwards": 0,
+    "camera_renders": 0,
+    "tactile_captures": 0,
+    "model_training": 0,
+    "hardware_connections": 0
+  },
+  "primary_hashes": [
+    {
+      "path": "raw/input_sha256.csv",
+      "bytes": 16681,
+      "sha256": "f218924ed75311f9f86270fdab00930305e5e2bae2886839d3c3ca0569998486"
+    },
+    {
+      "path": "geometry/pose_geometry_inputs.json",
+      "bytes": 11665,
+      "sha256": "cc258594d4917b6c4bc0c4636acce59a8350c79d9b741128f9219e320abcdcc8"
+    },
+    {
+      "path": "configs/pose_search.json",
+      "bytes": 2719,
+      "sha256": "bd0e4f46922dfaa8a318eb5b09342bd5563dd7a817fdf4d1cc6fb741dd25b4b4"
+    },
+    {
+      "path": "error_sets/sets.npz",
+      "bytes": 1018735,
+      "sha256": "7552e74270e04d5059bf2a3f563534a02c96bb43fbd9d165135cc75b242b9051"
+    },
+    {
+      "path": "models/scene_semantics.json",
+      "bytes": 11960,
+      "sha256": "8d75221dcf4490e7957a88779ed2ab91f73d742d14f98077da03c38629ed2ca0"
+    },
+    {
+      "path": "candidate_poses/shortlist.json",
+      "bytes": 25816,
+      "sha256": "a8bb7a4a6467785b156c28bdf56a8d5a2cab24f439b7a9700403cf0b217109bd"
+    },
+    {
+      "path": "collision_analysis/endpoint_readback.json",
+      "bytes": 1116,
+      "sha256": "f3e7b2b80296cd4b88f4b9e464da0424bb22b2188398ace12cd3052f07de3598"
+    },
+    {
+      "path": "collision_analysis/endpoint_status.csv",
+      "bytes": 1008,
+      "sha256": "8c26e713c6bd9b441033320b64492f0d4e7d9a2a5be72687d9acb422506b5865"
+    },
+    {
+      "path": "collision_analysis/path_robust_SMALL_CORRECTION/summary.json",
+      "bytes": 21076,
+      "sha256": "c5414442ec132f3fc5ba608f0be8d8cebbe2da336ce160f0ffe3ae596be14e6a"
+    },
+    {
+      "path": "geometry/optical_stress_summary.csv",
+      "bytes": 3267,
+      "sha256": "0579037f56ed49b7dc06301397a84e2fb7f051088a389a53a094f35978826630"
+    },
+    {
+      "path": "geometry/frustum_box.json",
+      "bytes": 1551,
+      "sha256": "240542088cbd0d15a0b10bd2536a02d10f8eb97dc2540c743c4ed1e37881a521"
+    },
+    {
+      "path": "collision_analysis/path_per_point_SMALL_CORRECTION_final.csv.gz",
+      "bytes": 7284440,
+      "sha256": "274d0856ce112348364fe8b91ac30bf032460370bb61f3d8bd93ea7c60531295"
+    },
+    {
+      "path": "results/empirical_path_decision.json",
+      "bytes": 803,
+      "sha256": "f8a457599ae1906b857db21cb15c9e0c60e8da8377d7f1c87a7c805a817234ab"
+    },
+    {
+      "path": "collision_analysis/path_substep_SMALL_CORRECTION/final_empirical.json",
+      "bytes": 1387,
+      "sha256": "8b83d7bdc13f6f30de7fe77a8ae49b06b3e1b9509a6b4f8efb470fbeb8019ce0"
+    },
+    {
+      "path": "figures/figure_manifest.json",
+      "bytes": 10769,
+      "sha256": "0f1ec75d35bd42af2b482a06ac150bde43136d89a9d0f2f18af62e332ce31a21"
+    },
+    {
+      "path": "results/decision.json",
+      "bytes": 3671,
+      "sha256": "2520a2ec51cbe86f220d3e2d939b8707261d05310008039f8fc4b11b863e9206"
+    }
+  ],
+  "reports": [
+    {
+      "path": "reports/SIM-VT-ROBUST-01_中文总报告.md",
+      "bytes": 4986,
+      "sha256": "b921056dea8353235c3681928077f6cc68f8ab440841849e0cc2d10aef5b3274"
+    },
+    {
+      "path": "reports/全路径跟踪误差的充分条件.md",
+      "bytes": 1340,
+      "sha256": "16010e600049fe9ff63cad70ec2582c5cd51ff1ccecbfe6802425de5afcce4f4"
+    },
+    {
+      "path": "reports/全路径鲁棒性分析.md",
+      "bytes": 7932,
+      "sha256": "01bf0d37255215d23ed4571a6409eade4c76b66568fcd81f89596d570a95d2cd"
+    },
+    {
+      "path": "reports/图表清单.md",
+      "bytes": 1688,
+      "sha256": "8e89196620c36a0a26ca9851f53dbcaab5589b4657dfa9b114ce8bebda9b204c"
+    },
+    {
+      "path": "reports/复算与Windows交接说明.md",
+      "bytes": 2835,
+      "sha256": "48d20a22147a927cfefdc7e2fc007beb48720b8efa93614feac512ebe17c7492"
+    },
+    {
+      "path": "reports/终点碰撞与敏感度.md",
+      "bytes": 7385,
+      "sha256": "2d6c2a2e6aa3f3bb8a1f50be0b5ec318122ef354a96c095661a1ef3c87c29768"
+    },
+    {
+      "path": "reports/联合关节误差集合定义.md",
+      "bytes": 2172,
+      "sha256": "04e6d5612f01dfaa41e1feb75d167249e85533c7d14f3a5fb6a10f12d20681f0"
+    },
+    {
+      "path": "reports/观察任务与候选设计.md",
+      "bytes": 5039,
+      "sha256": "b6e56b603098ac52a12bee7eaea391d1a6ba4566ea7e9995541f11de8f1a4b60"
+    },
+    {
+      "path": "reports/鲁棒终点与观察任务.md",
+      "bytes": 2759,
+      "sha256": "1223db0d30e2674f7ea671d745f7f67cf0a6f6c7c60b809b09e7e7e231d84e86"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "reason": "native solver diagnostic receipt addition changes software transaction source identity",
+  "old_to_local": {
+    "tests/runtime_results.json": "results.json",
+    "tests/runtime_matrix.csv": "matrix.csv",
+    "tests/runtime_normal": "normal",
+    "tests/runtime_cases": "cases",
+    "pre_step_transaction/software_sequence.csv": "sequence.csv"
+  },
+  "old_test_bundle": "c23621c0c9e58f82af8b5ebf47d2d49f324cd3c00d20b12b96a15ed5ecb57049"
+}

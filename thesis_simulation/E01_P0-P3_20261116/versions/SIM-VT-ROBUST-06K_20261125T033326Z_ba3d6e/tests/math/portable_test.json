@@ -1,0 +1,10 @@
+{
+  "portable_bitwise_outputs": 21,
+  "tampered_srdf": "REJECTED",
+  "indefinite_metric": "REJECTED",
+  "asymmetric_metric": "REJECTED",
+  "blank_fields_checked_fcl_85": 170,
+  "blank_fields_checked_state_108": 216,
+  "blank_fields_checked_inflight_986": 2958,
+  "new_model_calls": 0
+}

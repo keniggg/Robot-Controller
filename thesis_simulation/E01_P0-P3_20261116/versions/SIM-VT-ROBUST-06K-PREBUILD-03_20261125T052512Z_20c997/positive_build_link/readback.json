@@ -1,0 +1,30 @@
+{
+  "sha256": "614bd08e3499c5976857510a79d58de0ec88c25e839fb952ff3c9047aba64ad8",
+  "type": "ET_REL",
+  "symbol_rows": 51,
+  "all_relocations": 1159,
+  "rela_text": 42,
+  "grant_relocations": [
+    {
+      "section": ".rela.text",
+      "offset": "0000000000000137",
+      "info": "0000002600000004",
+      "type": "R_X86_64_PLT32",
+      "symbol_and_addend": "0000000000000000 k06_verified_parent_build_grant_and_live_counter - 4"
+    }
+  ],
+  "indirect_calls": [
+    "191:\t41 ff d7             \tcallq  *%r15",
+    "1b2:\t41 ff d6             \tcallq  *%r14",
+    "1ee:\tff d3                \tcallq  *%rbx",
+    "24e:\t41 ff d4             \tcallq  *%r12",
+    "263:\t41 ff d4             \tcallq  *%r12",
+    "2b3:\t41 ff d4             \tcallq  *%r12",
+    "313:\t41 ff d4             \tcallq  *%r12",
+    "3a8:\tff d0                \tcallq  *%rax"
+  ],
+  "dynamic_table": "\nThere is no dynamic section in this file.\n",
+  "positive_executable_generated": false,
+  "production_loaded": false,
+  "frozen_source_ref": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29/counter_link/strict_worker/build_only_worker.c"
+}

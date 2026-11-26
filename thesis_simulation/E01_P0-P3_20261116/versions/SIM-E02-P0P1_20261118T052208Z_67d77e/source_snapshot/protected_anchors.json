@@ -1,0 +1,226 @@
+{
+  "files": {
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/experiment_manifest.json": {
+      "sha256": "8dfc374b3852c3b319ce20804750dbb03b5e55f83f83fd1efd5782762421b80e",
+      "bytes": 120534,
+      "scope": "prior version anchor"
+    },
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/figure_manifest.json": {
+      "sha256": "76f7d270e42852c129dcdd9f7848dc444e12bd6d5ff2e63127f4bf09871b3f4a",
+      "bytes": 2993698,
+      "scope": "prior version anchor"
+    },
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/data_lineage.csv": {
+      "sha256": "f5b703c5eb6461bf4348ec6a8314e02cb84133462a3adfd863c9eca07ac58266",
+      "bytes": 5855277,
+      "scope": "prior version anchor"
+    },
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/SHA256SUMS": {
+      "sha256": "c073cd0f252f2777e9d2014659cb98916fcc197bd792787eb319b344c7037fcb",
+      "bytes": 419040,
+      "scope": "prior version anchor"
+    },
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/sim_e01_experiment_manifest.json": {
+      "sha256": "03e3594296d240f07e4fec1ef61c2a419e11de347f693316d878106c9d2fbea7",
+      "bytes": 468215,
+      "scope": "prior version anchor"
+    },
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/sim_e01_model_manifest.json": {
+      "sha256": "3d126bb0d051e6892b92a1fb65d5bb43093b22586cc08ee7f45dbbaae67d6a1c",
+      "bytes": 3209,
+      "scope": "prior version anchor"
+    },
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-02_20261118T022156Z_a42072/SHA256SUMS": {
+      "sha256": "c8e6cfc7e2a0a334fe9278537e0796828dcf99a44953ec5a253361c5de8bc711",
+      "bytes": 45373,
+      "scope": "prior version anchor"
+    },
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-02_20261118T022156Z_a42072/carton02_experiment_manifest.json": {
+      "sha256": "0a7ace7ae6ec8fd3b32790becdb2cd10f40cc1fa2cdb2f5b5ad2f58dde90293f",
+      "bytes": 49807,
+      "scope": "prior version anchor"
+    },
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/experiment_manifest.json": {
+      "sha256": "9df9ec1eedb3af9e7e47e1f8c927f2d132730c469dbdebabf1175370c3506016",
+      "bytes": 799362,
+      "scope": "prior version anchor"
+    },
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/figure_manifest.json": {
+      "sha256": "c9b56556bd4c68d272366f8b3763565ec82caf48ff2a7cb586bc24b72ad6ccec",
+      "bytes": 26596759,
+      "scope": "prior version anchor"
+    },
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/data_lineage.csv": {
+      "sha256": "c49bdf9f8d6faf6d1d624be3edddd3f412a5207180922b0cc6a86a3a3f428978",
+      "bytes": 45611161,
+      "scope": "prior version anchor"
+    },
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/SHA256SUMS": {
+      "sha256": "81545e6bdc85b2951b3b4a0e5a9449b14c4e821d5fe024eb2a70fadf62354981",
+      "bytes": 74152,
+      "scope": "prior version anchor"
+    },
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/carton_experiment_manifest.json": {
+      "sha256": "dc5a76eff3c8561b7c433aa45c8a9b910fb0902af03fda8de58bd8c41b27f3da",
+      "bytes": 81330,
+      "scope": "prior version anchor"
+    },
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-03_20261118T031827Z_1f0e8b/SHA256SUMS": {
+      "sha256": "31e8fd65e7787cb737cd005c6577f92cdc53c69beeafbc85326e9dc4fde5087d",
+      "bytes": 1847709,
+      "scope": "prior version anchor"
+    },
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-03_20261118T031827Z_1f0e8b/carton03_annotation_manifest.json": {
+      "sha256": "77fee97f319b3306e2b2b7910db71919cfb92ccdd5989d86b4dffbeedb558e42",
+      "bytes": 15115,
+      "scope": "prior version anchor"
+    },
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/models/SIM_E01/carton_nominal/surface_evidence.npz": {
+      "sha256": "0f8cf5fd646ada572471f0d8de954110888183e2eac4a0ac33b74a4d312fd347",
+      "bytes": 1429,
+      "scope": "prior model asset"
+    },
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/models/SIM_E01/carton_nominal/physics_config.json": {
+      "sha256": "0d8d3768da66ec639590944e7bb7deb0d145dab432273ab91fb1722bf01dea53",
+      "bytes": 9760,
+      "scope": "prior model asset"
+    },
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/models/SIM_E01/carton_nominal/static_initial.npz": {
+      "sha256": "932aff368b363aafdaad27af07865d8f61cb1245250682cee84dd61d2bb49620",
+      "bytes": 1776,
+      "scope": "prior model asset"
+    },
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/models/SIM_E01/carton_nominal/static_preflight.json": {
+      "sha256": "827a1e15171083b7df62571b99e7e86b9feb931766412a8fdc854fc7af2950f1",
+      "bytes": 1595,
+      "scope": "prior model asset"
+    },
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/models/SIM_E01/carton_nominal/static_reference_scene.xml": {
+      "sha256": "5b552ebc63e9154565126b03faea1f9678cc15bc84c15f22155c0dfbb07debf6",
+      "bytes": 8877,
+      "scope": "prior model asset"
+    },
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/models/SIM_E01/carton_nominal/provenance.json": {
+      "sha256": "0ac7d454628d92514bc85cf8d099bc82e010caf708e1248719e0c17a9d6b0fbc",
+      "bytes": 5183,
+      "scope": "prior model asset"
+    },
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/models/SIM_E01/carton_nominal/visible_surface.obj": {
+      "sha256": "3c752b2016a922ecda7f15ced331367db703b9a4b51a531d447f097823cca791",
+      "bytes": 415,
+      "scope": "prior model asset"
+    },
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/models/SIM_E01/carton_nominal/frozen_controls.npz": {
+      "sha256": "f8431ba0bfc0bf0264cc68cb8e0d26283cd79c0e69445357ea3903c85ad293a4",
+      "bytes": 22065,
+      "scope": "prior model asset"
+    },
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/models/SIM_E01/carton_nominal/source_rgb_texture.png": {
+      "sha256": "ee26edc2818d59c889f1acd0efae2e7f7f16925573f973209c2a345a84cca1fd",
+      "bytes": 494628,
+      "scope": "prior model asset"
+    },
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/models/SIM_E01/carton_nominal/model.xml": {
+      "sha256": "e2821dfa90f275170b9acef6eb8cd2cf41e436f9d12b4a1df5171b83af205dc0",
+      "bytes": 9527,
+      "scope": "prior model asset"
+    },
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/models/SIM_E01/carton_nominal/source_control_bank_manifest.json": {
+      "sha256": "4933cdbaa8a3c5b722e4ab9e2c872a9173d2d0c8d424d20f2b1fe42c9c6d3c35",
+      "bytes": 1571,
+      "scope": "prior model asset"
+    },
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/models/SIM_E01/carton_nominal/assets/Link4.STL": {
+      "sha256": "d71631f2276387d6f096388edaabf2cf6b6ad081f78768ab72ad02cd31b33d07",
+      "bytes": 2095984,
+      "scope": "prior model asset"
+    },
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/models/SIM_E01/carton_nominal/assets/Link2.STL": {
+      "sha256": "52720425532822c71f0c71c4372f3a198e21095b4238f2dac3cc75a4013ec740",
+      "bytes": 3835384,
+      "scope": "prior model asset"
+    },
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/models/SIM_E01/carton_nominal/assets/base_link.STL": {
+      "sha256": "32310d1b2a556da303235b6bb322cac9854ab942554993df50bc81dfc6e3751f",
+      "bytes": 4799984,
+      "scope": "prior model asset"
+    },
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/models/SIM_E01/carton_nominal/assets/Grasp_base_measured_camera.STL": {
+      "sha256": "07e4d4e1438f859511e38f6978e03347dda50ef204312dd1e5cfb4220f8036e7",
+      "bytes": 878284,
+      "scope": "prior model asset"
+    },
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/models/SIM_E01/carton_nominal/assets/Grasp_base.STL": {
+      "sha256": "ac32d9d5aada7ef2d49a76fefa06fc0c5262567488192020260bbce6475cff48",
+      "bytes": 878284,
+      "scope": "prior model asset"
+    },
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/models/SIM_E01/carton_nominal/assets/Link3.STL": {
+      "sha256": "ac7a05ab3b75e8f244a28d0ca886338e45acd30e992f5489ae033573f590b62f",
+      "bytes": 2303684,
+      "scope": "prior model asset"
+    },
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/models/SIM_E01/carton_nominal/assets/Link8.STL": {
+      "sha256": "fd49b1a4c9ecf39854d0de1ee3645239aae2427cca6ce7a24b195bf041c6098e",
+      "bytes": 132584,
+      "scope": "prior model asset"
+    },
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/models/SIM_E01/carton_nominal/assets/Link5.STL": {
+      "sha256": "d96dc8d494f05feac03b1f22f749f951542dd521b1c8a3234646a2c1035f9f2c",
+      "bytes": 650084,
+      "scope": "prior model asset"
+    },
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/models/SIM_E01/carton_nominal/assets/Link7.STL": {
+      "sha256": "ff006151147d25c431d868fc6a0f46b96275690d30526d13c741ffe51ac6fcea",
+      "bytes": 132584,
+      "scope": "prior model asset"
+    },
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/models/SIM_E01/carton_nominal/assets/Link1.STL": {
+      "sha256": "00ebc589d18069853db01988083deddad2f8f4544df2c4cd10d5fc56da403cc8",
+      "bytes": 3776084,
+      "scope": "prior model asset"
+    },
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/models/SIM_E01/carton_nominal/assets/Link6.STL": {
+      "sha256": "4a27d9c31bce70799bda15268007741ef18b0f929aa3d5e810f90edc51e940ac",
+      "bytes": 301784,
+      "scope": "prior model asset"
+    },
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/results/SIM_E01/statistics/tactile_layout_provenance.json": {
+      "sha256": "bba3c8aca07e592b0c468425451bc56516d384c89b488e96c834531a9e0be835",
+      "bytes": 15883,
+      "scope": "legacy tactile evidence"
+    },
+    "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/config/tactile.yaml": {
+      "sha256": "dd007ad7229d0132495b9cb79ea44f49b621dd043686317f5f99b9d1c636176c",
+      "bytes": 1488,
+      "scope": "legacy production logic evidence"
+    },
+    "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/gui/widgets/tactile_array_view.py": {
+      "sha256": "e6aa8efb19d822f46abf63a04cbbcf84d3979bfe09095d89be0a5060cc4780bb",
+      "bytes": 6793,
+      "scope": "legacy production logic evidence"
+    },
+    "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/scripts/tactile_skin_node.py": {
+      "sha256": "08c26f7311fc0a4e0e0d15d793a04f7c3ccbf419a9814df70c3d56a73de8d8b5",
+      "bytes": 6165,
+      "scope": "legacy production logic evidence"
+    },
+    "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/docs/operations/2026-11-05-tactile-calibration.md": {
+      "sha256": "e3dcdac384cd1a65bd07602cafeba4df1f9bad8da271b168a03c8cdf6487f0e3",
+      "bytes": 11980,
+      "scope": "legacy test and invalid fixture evidence"
+    }
+  },
+  "count": 42,
+  "current_repositories": {
+    "/home/zhuyupei/alicia_wa_full": [
+      "5900419e7ad1061a854d46d7e7fc95a826926041\n",
+      " M .vscode/settings.json\n M build/CMakeFiles/CMakeRuleHashes.txt\n M build/CMakeFiles/Makefile.cmake\n M build/alicia_flexible_grasp_supervisor/CMakeFiles/_alicia_flexible_grasp_supervisor_generate_messages_check_deps_Grasp6DPlan.dir/build.make\n M build/alicia_flexible_grasp_supervisor/CMakeFiles/_alicia_flexible_grasp_supervisor_generate_messages_check_deps_ObjectGeometry.dir/build.make\n M build/alicia_flexible_grasp_supervisor/CMakeFiles/_alicia_flexible_grasp_supervisor_generate_messages_check_deps_ObjectPose.dir/build.make\n M build/alicia_flexible_grasp_supervisor/CMakeFiles/_alicia_flexible_grasp_supervisor_generate_messages_check_deps_SetTargetPose.dir/build.make\n M build/alicia_flexible_grasp_supervisor/CMakeFiles/alicia_flexible_grasp_supervisor_generate_messages_cpp.dir/build.make\n M build/alicia_flexible_grasp_supervisor/CMakeFiles/alicia_flexible_grasp_supervisor_generate_messages_eus.dir/build.make\n M build/alicia_flexible_grasp_supervisor/CMakeFiles/alicia_flexible_grasp_supervisor_generate_messages_lisp.dir/build.make\n M build/alicia_flexible_grasp_supervisor/CMakeFiles/alicia_flexible_grasp_supervisor_generate_messages_nodejs.dir/build.make\n M build/alicia_flexible_grasp_supervisor/CMakeFiles/alicia_flexible_grasp_supervisor_generate_messages_py.dir/build.make\n M build/alicia_flexible_grasp_supervisor/catkin_generated/installspace/alicia_flexible_grasp_supervisorConfig.cmake\n M build/alicia_flexible_grasp_supervisor/cmake/alicia_flexible_grasp_supervisor-genmsg.cmake\n M build/catkin_generated/generate_cached_setup.py\n M build/catkin_generated/installspace/_setup_util.py\n M build/catkin_generated/order_packages.py\n M build/catkin_generated/setup_cached.sh\n M build/catkin_generated/stamps/Project/_setup_util.py.stamp\n M build/easy_handeye/easy_handeye/catkin_generated/installspace/easy_handeyeConfig.cmake\n M build/easy_handeye/easy_handeye_msgs/CMakeFiles/_easy_handeye_msgs_generate_messages_check_deps_CheckStartingPose.dir/build.make\n M build/easy_handeye/easy_handeye_msgs/CMakeFiles/_easy_handeye_msgs_generate_messages_check_deps_ComputeCalibration.dir/build.make\n M build/easy_handeye/easy_handeye_msgs/CMakeFiles/_easy_handeye_msgs_generate_messages_check_deps_EnumerateTargetPoses.dir/build.make\n M build/easy_handeye/easy_handeye_msgs/CMakeFiles/_easy_handeye_msgs_generate_messages_check_deps_HandeyeCalibration.dir/build.make\n M build/easy_handeye/easy_handeye_msgs/CMakeFiles/_easy_handeye_msgs_generate_messages_check_deps_RemoveSample.dir/build.make\n M build/easy_handeye/easy_handeye_msgs/CMakeFiles/_easy_handeye_msgs_generate_messages_check_deps_SampleList.dir/build.make\n M build/easy_handeye/easy_handeye_msgs/CMakeFiles/_easy_handeye_msgs_generate_messages_check_deps_SelectTargetPose.dir/build.make\n M build/easy_handeye/easy_handeye_msgs/CMakeFiles/_easy_handeye_msgs_generate_messages_check_deps_TakeSample.dir/build.make\n M build/easy_handeye/easy_handeye_msgs/CMakeFiles/_easy_handeye_msgs_generate_messages_check_deps_TargetPoseList.dir/build.make\n M build/easy_handeye/easy_handeye_msgs/CMakeFiles/easy_handeye_msgs_generate_messages_cpp.dir/build.make\n M build/easy_handeye/easy_handeye_msgs/CMakeFiles/easy_handeye_msgs_generate_messages_eus.dir/build.make\n M build/easy_handeye/easy_handeye_msgs/CMakeFiles/easy_handeye_msgs_generate_messages_lisp.dir/build.make\n M build/easy_handeye/easy_handeye_msgs/CMakeFiles/easy_handeye_msgs_generate_messages_nodejs.dir/build.make\n M build/easy_handeye/easy_handeye_msgs/CMakeFiles/easy_handeye_msgs_generate_messages_py.dir/build.make\n M build/easy_handeye/easy_handeye_msgs/catkin_generated/installspace/easy_handeye_msgsConfig.cmake\n M build/easy_handeye/easy_handeye_msgs/cmake/easy_handeye_msgs-genmsg.cmake\n M build/easy_handeye/rqt_easy_handeye/catkin_generated/installspace/rqt_easy_handeyeConfig.cmake\n M build/real-arm/alicia_d_calibration/catkin_generated/installspace/alicia_d_calibrationConfig.cmake\n M build/real-arm/alicia_d_descriptions/catkin_generated/installspace/alicia_d_descriptionsConfig.cmake\n M build/real-arm/alicia_d_drag_teaching/catkin_generated/installspace/alicia_d_drag_teachingConfig.cmake\n M build/real-arm/alicia_d_driver/catkin_generated/installspace/alicia_d_driverConfig.cmake\n M build/real-arm/alicia_d_moveit/catkin_generated/installspace/alicia_d_moveitConfig.cmake\n M build/real-arm/alicia_d_object_sort/catkin_generated/installspace/alicia_d_object_sortConfig.cmake\n M devel/_setup_util.py\n M devel/share/alicia_d_calibration/cmake/alicia_d_calibrationConfig.cmake\n M devel/share/alicia_d_descriptions/cmake/alicia_d_descriptionsConfig.cmake\n M devel/share/alicia_d_drag_teaching/cmake/alicia_d_drag_teachingConfig.cmake\n M devel/share/alicia_d_driver/cmake/alicia_d_driverConfig.cmake\n M devel/share/alicia_d_moveit/cmake/alicia_d_moveitConfig.cmake\n M devel/share/alicia_d_object_sort/cmake/alicia_d_object_sortConfig.cmake\n M devel/share/alicia_flexible_grasp_supervisor/cmake/alicia_flexible_grasp_supervisorConfig.cmake\n M devel/share/easy_handeye/cmake/easy_handeyeConfig.cmake\n M devel/share/easy_handeye_msgs/cmake/easy_handeye_msgsConfig.cmake\n M devel/share/rqt_easy_handeye/cmake/rqt_easy_handeyeConfig.cmake\n M src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/robot/__pycache__/moveit_planner.cpython-38.pyc\n?? .ros_log/\n?? .runtime/\n?? AGENTS.md\n?? build/atomic_configure/.rosinstall.MrXVu\n?? build/atomic_configure/_setup_util.py.gfOn9\n?? build/atomic_configure/calibrate.py.gjB5l\n?? build/atomic_configure/camera_node.py.PCbgN\n?? build/atomic_configure/check_grasp6d_runtime.py.0ZZNe\n?? build/atomic_configure/check_remote_grasp6d_server.py.Dj5kt\n?? build/atomic_configure/compliant_gripper_controller.py.W2HNi\n?? build/atomic_configure/data_logger_node.py.i6rvM\n?? build/atomic_configure/env.sh.4pSJx\n?? build/atomic_configure/grasp6d_node.py.Hw4c9\n?? build/atomic_configure/grasp_task_node.py.RoXRX\n?? build/atomic_configure/handeye_calibration_commander.py.f4He6\n?? build/atomic_configure/handeye_transform_node.py.5VMOA\n?? build/atomic_configure/local_setup.bash.7Cbfs\n?? build/atomic_configure/local_setup.fish.cKGL4\n?? build/atomic_configure/local_setup.sh.RKKeg\n?? build/atomic_configure/local_setup.zsh.QeNeZ\n?? build/atomic_configure/main_gui.py.7yDTf\n?? build/atomic_configure/motion_gateway_node.py.Nug2n\n?? build/atomic_configure/perception_node.py.zF9SO\n?? build/atomic_configure/publish.py.nsl55\n?? build/atomic_configure/remote_grasp6d_node.py.vc8z3\n?? build/atomic_configure/robot.py.wTORD\n?? build/atomic_configure/rqt_calibration_evaluator.ajFN9\n?? build/atomic_configure/rqt_calibrationmovements.IGrlQ\n?? build/atomic_configure/rqt_easy_handeye.pUJ7W\n?? build/atomic_configure/safety_monitor_node.py.lnUo7\n?? build/atomic_configure/setup.bash.lBAIN\n?? build/atomic_configure/setup.fish.pcUX2\n?? build/atomic_configure/setup.sh.c06eR\n?? build/atomic_configure/setup.zsh.PjWoG\n?? build/atomic_configure/system_bringup_check.py.We0vb\n?? build/atomic_configure/tactile_skin_node.py.996OE\n?? build/atomic_configure/tcp_calibration_node.py.eXfVg\n?? calibration_results/fixtures/preview_tactile_load_adapter_20261105/\n?? calibration_results/tactile_distribution_20261110_seq62506.png\n?? docs/operations/\n?? docs/superpowers/plans/2026-09-21-carton-and-unknown-grasp-modes.md\n?? paper_innovation_validation_20261027/\n?? picture/\n?? tools/__pycache__/live_stream_supervisor.cpython-38.pyc\n?? tools/__pycache__/record_and_execute_6d_grasp.cpython-38.pyc\n?? tools/dual_view_rgbd_capture.py\n?? tools/tests/\n?? \"\\344\\272\\244\\346\\216\\245\\346\\214\\207\\344\\273\\244/\"\n?? \"\\346\\226\\260\\345\\256\\236\\351\\252\\214\\350\\256\\260\\345\\275\\225/\"\n?? \"\\347\\216\\204\\351\\233\\205\\345\\244\\271\\347\\210\\252\\346\\250\\241\\347\\273\\204\\346\\265\\213\\350\\257\\225\\351\\205\\215\\345\\257\\271\\346\\225\\260\\346\\215\\256-\\346\\225\\264\\351\\235\\242\\346\\265\\213\\350\\257\\22520260812.xls\"\n?? \"\\350\\241\\245\\345\\205\\205\\350\\265\\204\\346\\226\\231/\"\n"
+    ],
+    "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade": [
+      "6c6c9146b78648c36d3ca6935cbb214023e85b56\n",
+      " M .vscode/settings.json\n M docs/verification/config/2026-09-24-close-hold-session.launch\n M src/alicia_flexible_grasp_supervisor/CMakeLists.txt\n M src/alicia_flexible_grasp_supervisor/README.md\n M src/alicia_flexible_grasp_supervisor/config/gui_config.yaml\n M src/alicia_flexible_grasp_supervisor/gui/main_gui.py\n M src/alicia_flexible_grasp_supervisor/launch/tactile_calibration.launch\n M src/alicia_flexible_grasp_supervisor/scripts/grasp_task_node.py\n M src/alicia_flexible_grasp_supervisor/scripts/remote_grasp6d_node.py\n M src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/grasp/contact_evidence_wire.py\n M src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/grasp/grasp6d_pipeline.py\n M src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/robot/physical_reference_contract.py\n M src/alicia_flexible_grasp_supervisor/tests/test_gen38_contact_evidence_wire.py\n M src/alicia_flexible_grasp_supervisor/tests/test_grasp_task_sequence.py\n M src/alicia_flexible_grasp_supervisor/tests/test_gui_layout_contract.py\n M src/alicia_flexible_grasp_supervisor/tests/test_remote_grasp6d_streaming.py\n M src/alicia_flexible_grasp_supervisor/tests/test_tactile_launch_sdk_path.py\n M src/alicia_grasp_modes/src/alicia_grasp_modes/observe_return_remote.py\n?? MUJOCO_LOG.TXT\n?? deployment/\n?? docs/operations/2026-09-27-support-height-planning.md\n?? docs/operations/2026-09-28-task-pose-handeye-validation.md\n?? docs/operations/2026-09-28-unknown-pregrasp-speed.md\n?? docs/operations/2026-09-30-observe-return-and-contact-precheck.md\n?? docs/operations/2026-09-30-vscode-extension-host-heap-repair.md\n?? docs/operations/2026-10-02-information-driven-observation.md\n?? docs/operations/2026-10-08-full-latest-ros-startup.md\n?? docs/operations/2026-10-08-source-snapshot.md\n?? docs/operations/2026-10-11-code-snapshot-and-grasp-issues.md\n?? docs/operations/2026-10-11-frozen-grasp-acceptance.md\n?? docs/operations/2026-10-13-gen18-restart-manual-idle.md\n?? docs/operations/2026-10-13-gen19-handoff-clock-repair.md\n?? docs/operations/2026-10-13-gen20-observation-search-repair.md\n?? docs/operations/2026-10-13-grasp-gate-rationality.md\n?? docs/operations/2026-10-13-minimal-experiment-history.md\n?? docs/operations/2026-10-13-offline-stable-recheck-recovery.md\n?? docs/operations/2026-10-13-r6-recorded-recheck-evidence.md\n?? docs/operations/2026-10-14-gen21-bootstrap-measurement-handoff.md\n?? docs/operations/2026-10-14-gen22-arrival-input-recovery.md\n?? docs/operations/2026-10-15-repeated-observation-failures-review.md\n?? docs/operations/2026-10-16-minimal-observation-chain.md\n?? docs/operations/2026-11-05-tactile-calibration.md\n?? docs/operations/staged-grasp-validation.md\n?? docs/verification/2026-09-25-contact-following-continuity.md\n?? docs/verification/2026-09-26-measured-contact-height.md\n?? docs/verification/2026-09-27-external-storage-runtime-dependencies.md\n?? docs/verification/2026-09-27-held-axis-approach.md\n?? docs/verification/2026-09-27-hover-height-and-timing.md\n?? docs/verification/2026-09-28-board-local-grasp-recovery-design.md\n?? docs/verification/2026-09-28-bootstrap-mixed-response-bound.md\n?? docs/verification/2026-09-28-bounded-envelope-repair.md\n?? docs/verification/2026-09-28-bounded-joint23-counterrotation.md\n?? docs/verification/2026-09-28-bounded-motor-centering-client.md\n?? docs/verification/2026-09-28-camera-intrinsics-sensitivity.md\n?? docs/verification/2026-09-28-counterrotation-encoder-quantization.md\n?? docs/verification/2026-09-28-counterrotation-translation-diagnostic.md\n?? docs/verification/2026-09-28-depth-supported-board-motion.md\n?? docs/verification/2026-09-28-empty-grasp-video-diagnosis.md\n?? docs/verification/2026-09-28-expanded-metric-independent-review.md\n?? docs/verification/2026-09-28-explicit-joint-box-geometry.md\n?? docs/verification/2026-09-28-failed-grasp-metric-domain-holdout.md\n?? docs/verification/2026-09-28-final-confirmation-post-arrival-reference.md\n?? docs/verification/2026-09-28-j1-axis-frozen-metric-holdout.md\n?? docs/verification/2026-09-28-joint-metric-identifiability.md\n?? docs/verification/2026-09-28-joint-scale-rotation-sensitivity.md\n?? docs/verification/2026-09-28-joint-zero-rotation-sensitivity.md\n?? docs/verification/2026-09-28-lift-path-continuity-offline.md\n?? docs/verification/2026-09-28-lift-production-wiring.md\n?? docs/verification/2026-09-28-local-observed-pregrasp-design.md\n?? docs/verification/2026-09-28-local-visual-recovery-interface-design.md\n?? docs/verification/2026-09-28-motor-adjacent-table-diagnosis.md\n?? docs/verification/2026-09-28-near-field-pregrasp-timing.md\n?? docs/verification/2026-09-28-new-fixed-board-small-angle-diagnosis.md\n?? docs/verification/2026-09-28-nonparallel-wrist-candidates.md\n?? docs/verification/2026-09-28-pose-chain-identifiability.md\n?? docs/verification/2026-09-28-production-lock-recovery-bridge-design.md\n?? docs/verification/2026-09-28-restart-camera-cpu-latency.md\n?? docs/verification/2026-09-28-restored-devices-and-grasp-repair.md\n?? docs/verification/2026-09-28-settling-and-pose-chain.md\n?? docs/verification/2026-09-28-support-visibility-audit.md\n?? docs/verification/2026-09-28-tabletop-sdk-ray-numeric-audit.md\n?? docs/verification/2026-09-28-wrist-depth-motion-validation.md\n?? docs/verification/2026-09-28-wrist-nonparallel-response.md\n?? docs/verification/2026-09-29-bounded-board-centering.md\n?? docs/verification/2026-09-29-box-motion-support-contradiction.md\n?? docs/verification/2026-09-29-camera-feedback-stall.md\n?? docs/verification/2026-09-29-final-refine-stage-repair.md\n?? docs/verification/2026-09-29-grasp-height-repair-status.md\n?? docs/verification/2026-09-29-j4-held-axis-transient.md\n?? docs/verification/2026-09-29-lift-pad-cad-narrow-phase-scope.md\n?? docs/verification/2026-09-29-old-target-wrist-workspace.md\n?? docs/verification/2026-09-29-refinement-continuity.md\n?? docs/verification/2026-09-29-replacement-box-rgb-boundary.md\n?? docs/verification/2026-09-29-restart-static-target-diagnosis.md\n?? docs/verification/2026-09-29-small-j3-raw-response.md\n?? docs/verification/2026-09-29-stall-offline-closeout.md\n?? docs/verification/2026-10-03-cross-view-support-root-cause.md\n?? docs/verification/2026-10-03-fixed-board-return-validation.md\n?? docs/verification/2026-10-03-rgb-only-acquisition-design.md\n?? docs/verification/2026-10-04-multiview-support-audit.md\n?? docs/verification/2026-10-04-thin-target-rgb-observation.md\n?? docs/verification/2026-10-08-independent-observation-recovery.md\n?? docs/verification/2026-10-08-initial-view-grasp-regression.md\n?? docs/verification/2026-10-08-locked-support-plane-identity.md\n?? docs/verification/2026-10-08-reachable-observation-views.md\n?? docs/verification/2026-10-20-gen57-missing-depth-rgb-prior.md\n?? docs/verification/2026-10-21-gen58-real-handoff.md\n?? docs/verification/2026-10-22-depth-validity-dropout.md\n?? docs/verification/2026-10-22-gen59-observation-pose.md\n?? docs/verification/2026-10-22-gen60-held-lattice.md\n?? docs/verification/2026-10-22-gen61-station-seed-wait.md\n?? docs/verification/2026-10-22-gen62-contact-handoff.md\n?? docs/verification/2026-10-23-contact-lateral-placement.md\n?? docs/verification/2026-10-23-feasible-observation-exposure.md\n?? docs/verification/2026-10-23-idle-epoch-contact-handoff.md\n?? docs/verification/2026-10-23-initial-station-pending.md\n?? docs/verification/2026-10-23-manual-contact-plan-handoff.md\n?? docs/verification/2026-10-23-observation-arrival-reserve.md\n?? docs/verification/2026-10-23-observation-held-view.md\n?? docs/verification/2026-10-23-observation-joint-reserve.md\n?? docs/verification/2026-10-23-pregrasp-arrival-margin.md\n?? docs/verification/2026-10-23-supplement-view-search.md\n?? docs/verification/2026-10-23-supplemental-grasp-24h-review.md\n?? docs/verification/2026-10-23-supplemental-grasp-integrated-repair.md\n?? docs/verification/2026-10-26-r10-grasp-resume.md\n?? docs/verification/2026-10-26-software-gate-relaxation.md\n?? docs/verification/2026-10-27-planning-view-repair.md\n?? simulation_validation/\n?? src/alicia_flexible_grasp_supervisor/docs/image_capture_gui.md\n?? src/alicia_flexible_grasp_supervisor/gui/image_capture_store.py\n?? src/alicia_flexible_grasp_supervisor/gui/widgets/image_capture_widget.py\n?? src/alicia_flexible_grasp_supervisor/gui/widgets/tactile_array_view.py\n?? src/alicia_flexible_grasp_supervisor/gui/widgets/tactile_calibration_widget.py\n?? src/alicia_flexible_grasp_supervisor/launch/image_capture.launch\n?? src/alicia_flexible_grasp_supervisor/scripts/tactile_calibration_node.py\n?? src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/tactile/calibration_mask.py\n?? src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/tactile/calibration_session.py\n?? src/alicia_flexible_grasp_supervisor/tests/test_image_capture_store.py\n?? src/alicia_flexible_grasp_supervisor/tests/test_image_capture_widget.py\n?? src/alicia_flexible_grasp_supervisor/tests/test_moveit_check_diagnostics.py\n?? src/alicia_flexible_grasp_supervisor/tests/test_r28_dual_reference_validation_cache.py\n?? src/alicia_flexible_grasp_supervisor/tests/test_r28_mapped_dispatch_timing.py\n?? src/alicia_flexible_grasp_supervisor/tests/test_tactile_ad_mask_probe.py\n?? src/alicia_flexible_grasp_supervisor/tests/test_tactile_array_view.py\n?? src/alicia_flexible_grasp_supervisor/tests/test_tactile_calibration_mask.py\n?? src/alicia_flexible_grasp_supervisor/tests/test_tactile_calibration_node.py\n?? src/alicia_flexible_grasp_supervisor/tests/test_tactile_calibration_session.py\n?? src/alicia_flexible_grasp_supervisor/tests/test_tactile_calibration_widget.py\n?? tools/analyze_official_tactile_csv.py\n?? tools/monitor_tactile_calibration.py\n?? tools/start_tactile_calibration.py\n?? tools/start_tactile_manual_arm.py\n?? tools/tactile_ad_mask_probe.py\n?? tools/verify_tactile_calibration.py\n"
+    ]
+  },
+  "predecessor_root": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d"
+}

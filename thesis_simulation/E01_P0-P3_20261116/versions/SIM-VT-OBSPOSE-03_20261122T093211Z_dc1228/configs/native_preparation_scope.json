@@ -1,0 +1,18 @@
+{
+  "task": "SIM-VT-OBSPOSE-03",
+  "scope": "one new independent nominal reset and fixed-reference support settling; formal motion admission is separate",
+  "opening_m": 0.05,
+  "dt_s": 0.002,
+  "max_steps": 500,
+  "historical_config": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-01_20261122T082246Z_bcd240/configs/independent_init_scene.json",
+  "historical_config_sha256": "22d9fdffd0ada7b6e9505ff60d73850c26c325d8885d5d45229aec111de4e36c",
+  "static_geometry_source": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-01_20261122T082246Z_bcd240/configs/native_source_provenance.json",
+  "stable_original": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-01_20261122T082246Z_bcd240/configs/independent_init_settling_policy.json",
+  "stable_original_sha": "f9d4af9150cce2cf50aef7da796d5815ca5fd5635f32936e94ec708e9033972e",
+  "physical_section_offset": "original measured-camera A model; nominal reset only; no imported integration state",
+  "prior_version": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7",
+  "fixed_finalists": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/geometry/finalists.json",
+    "sha256": "b73d9a859664b3ced2e4fb5574701e9644076d8dd21af0b3e12cbb7dbfda186f"
+  }
+}

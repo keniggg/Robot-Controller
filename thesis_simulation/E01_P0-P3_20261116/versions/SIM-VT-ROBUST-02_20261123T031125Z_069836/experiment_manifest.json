@@ -1,0 +1,217 @@
+{
+  "study": "SIM-VT-ROBUST-02_20261123T031125Z_069836",
+  "frozen_parent": "SIM-VT-ROBUST-01_20261122T120214Z_b6197c",
+  "verified_parent_entries": 708,
+  "parent_sha_index": "abdac5b54ad3ea2c15ee30e9708c2fd1ac95bcf6235e858be2e23822539fc662",
+  "report": "reports/SIM-VT-ROBUST-02_中文总报告.md",
+  "mode": "simulation-derived / offline robust path design / no physical execution",
+  "scene": "original measured-camera A model + frozen carton + finite support + original ACM",
+  "historical_independent_physical_sources": 1,
+  "preferred_candidate": "B",
+  "M0_M6": "HOLD",
+  "verified_figures": 6,
+  "new_execution_counts": {
+    "MuJoCo_integrations": 0,
+    "physical_trials": 0,
+    "robot_movements": 0,
+    "actuator_command_writes": 0,
+    "RGBD_exposures": 0,
+    "YOLO_forwards": 0,
+    "renderer_exposures": 0,
+    "tactile_samples": 0,
+    "hardware_connections": 0,
+    "training": 0
+  },
+  "sealed_products": [
+    {
+      "path": "audit/frontier_A.json",
+      "bytes": 351,
+      "sha256": "6c2783cad50243781c1b9222551b6201dcf09c87d74e658f9608c2da8161b709"
+    },
+    {
+      "path": "audit/frontier_B.json",
+      "bytes": 351,
+      "sha256": "ce59a523f303aa69532e812f700a81d3e829e372743e0a35c2f4183ecbdabc71"
+    },
+    {
+      "path": "audit/independent_both_methods.json",
+      "bytes": 8374,
+      "sha256": "2490e6e2fe8e77d602d1870d01bcb475ce334179add1793eb7257bf6a28dd5a2"
+    },
+    {
+      "path": "audit/parent_readback.csv",
+      "bytes": 172245,
+      "sha256": "6745bf4d008fcf59ef8a8bfbf910a16cff3dd76d893ae23948ae453f296ededc"
+    },
+    {
+      "path": "candidate_paths/A/trajectory.npz",
+      "bytes": 6199327,
+      "sha256": "36dc95fec64ea36c339b086244de8082c7cbd302f3bfeca2b8ee3a287f40cc56"
+    },
+    {
+      "path": "candidate_paths/B/trajectory.npz",
+      "bytes": 6364322,
+      "sha256": "cd6873963546a6f20a8bc1ab1658e129e1de216ec6e506404a0891d24428c1fe"
+    },
+    {
+      "path": "candidate_paths/C/trajectory.npz",
+      "bytes": 7005218,
+      "sha256": "d99894b2bfb8de16744bae0b9e514bcefb7c454ecc822b5618adb3fc496329fd"
+    },
+    {
+      "path": "candidate_paths/legs.json",
+      "bytes": 19630,
+      "sha256": "7e62af7d5c8b85da2f42b6ff0461b2e7285b9adadb09e984bc3deb13eea22d28"
+    },
+    {
+      "path": "collision_analysis/certificate_comparison.csv",
+      "bytes": 8859,
+      "sha256": "5cf2409897ddf14420773d09a971e35ec5bf8a64deb8a8f78ee8a52a92401b69"
+    },
+    {
+      "path": "collision_analysis/precision_frontier_A.json",
+      "bytes": 1031,
+      "sha256": "8b8c47664cef3dc654bd3c6ed68c88f59a710a4522046cc2483a570b116995e7"
+    },
+    {
+      "path": "collision_analysis/precision_frontier_B.json",
+      "bytes": 1031,
+      "sha256": "36a7c65d8199feff4a48a653d46fb76860de17e6631c1260a449d1e9888f4b93"
+    },
+    {
+      "path": "collision_analysis/station_profile_final.csv",
+      "bytes": 119479,
+      "sha256": "17b07b7b182b21b786e679876f8673789115de201db2ed61ae159991c14a973d"
+    },
+    {
+      "path": "configs/design_protocol.json",
+      "bytes": 3636,
+      "sha256": "91ec294881d13c7b89c6e739689ec5bda4889ab78a758db0148250763c480c9d"
+    },
+    {
+      "path": "configs/final_selection.json",
+      "bytes": 1234,
+      "sha256": "2599ffb1499707035a28011fe933c51b0b66c9c6cea94bf035791d464accfb45"
+    },
+    {
+      "path": "configs/frozen_sources_fixed_AB.json",
+      "bytes": 18362,
+      "sha256": "ca9aeaf7d0b14a07417a4e3f818398d9b30d87e7580eb97f9c7da666c8fea5f1"
+    },
+    {
+      "path": "continuous_certificates/all_methods_summary.json",
+      "bytes": 3137,
+      "sha256": "bd325d3adf975526ba32e539a9aeb0bee8c7e736e5263784beeef3b4e2dc4226"
+    },
+    {
+      "path": "continuous_certificates/common_tighter/independent_verification.json",
+      "bytes": 918,
+      "sha256": "43e479f143c3a034ad0d6a5b8993376b60f9512e2b7ad06e7cf936ecb80f4b15"
+    },
+    {
+      "path": "continuous_certificates/common_tighter/isolated/result.json",
+      "bytes": 5603,
+      "sha256": "971ef2031cf39efe808523919202e8f90dac6b3af2d95d5eb346a1904d8cbe3f"
+    },
+    {
+      "path": "continuous_certificates/final_path_binding.json",
+      "bytes": 6301,
+      "sha256": "7dab91f0abb415067b03ff9971931347fa4f11accd86a2f6c4300d4ee22ba23b"
+    },
+    {
+      "path": "error_sets/sets.npz",
+      "bytes": 1018735,
+      "sha256": "7552e74270e04d5059bf2a3f563534a02c96bb43fbd9d165135cc75b242b9051"
+    },
+    {
+      "path": "error_sets/source_recheck.json",
+      "bytes": 1175,
+      "sha256": "209c9e23021f37bfcc1bdf31b04a343a0affdbccb286cff1f2046ffbb2da31ab"
+    },
+    {
+      "path": "figures/figure_manifest.json",
+      "bytes": 17699,
+      "sha256": "cde1292b99b6766753552a952d3d733872dd8261869cd68a010cdca456342dd4"
+    },
+    {
+      "path": "reports/SIM-VT-ROBUST-02_中文总报告.md",
+      "bytes": 4348,
+      "sha256": "036fc4306dfd0c7edbb8d08a8d9ac4526152bb77d5d10f76830c586b428ea345"
+    },
+    {
+      "path": "reports/三种路径设计与运动学比较.md",
+      "bytes": 6108,
+      "sha256": "c2ad6dfa1b92a9934d39ffefc8b532e63db6b55cdbc689f3f0793da11096fa18"
+    },
+    {
+      "path": "reports/全路径联合误差盒报告.md",
+      "bytes": 2331,
+      "sha256": "55be94d9c255f5c771f632e4eb51d1cbd877be0f61a5193c613331a908c84305"
+    },
+    {
+      "path": "reports/全路径连续鲁棒性证书.md",
+      "bytes": 4519,
+      "sha256": "909a48e9f2197eee7c7093a390e50d54e7951d3ff078365c826acdd5a72d5310"
+    },
+    {
+      "path": "reports/历史速度加速度与跟踪误差.md",
+      "bytes": 1436,
+      "sha256": "7b37069c1bd20794bc826b4f875238ec3705fb004aaa5f4d272941b323d6378c"
+    },
+    {
+      "path": "reports/原路径反例复算.md",
+      "bytes": 3586,
+      "sha256": "c66aa3b93dd48b52b85cf4481caef5855e943b042e004e70ff5cf95962a49cff"
+    },
+    {
+      "path": "reports/固定端点与视觉任务.md",
+      "bytes": 3640,
+      "sha256": "d85329f695f4e6620a665d8f46caf61bd5b5dad39c84923bf29d4363c4a0cda1"
+    },
+    {
+      "path": "reports/图表清单.md",
+      "bytes": 1866,
+      "sha256": "b5358eb05d15506d1801a3e6b4eb8e7c54a767397fd866388f4b09f681792d79"
+    },
+    {
+      "path": "reports/复算与交接.md",
+      "bytes": 3473,
+      "sha256": "baed7595e7d8f5603b1b53fe4e82b0b3c5b29ded70fae825a5665f6665832bc2"
+    },
+    {
+      "path": "results/acceptance.csv",
+      "bytes": 1403,
+      "sha256": "4823e8389aa7709199d46fb391200085c52ae48aa5e77fd853f03c796d9b1dc0"
+    },
+    {
+      "path": "results/baseline_path.json",
+      "bytes": 1029,
+      "sha256": "f80bee72661c214c47686c1697ba9f6f99460835a6b5149d4cd6a3a7e93c0b81"
+    },
+    {
+      "path": "results/decision.json",
+      "bytes": 12351,
+      "sha256": "1af1352d5968d8754d0ab9ebd89df51a169fe4df584ba785aacc70a3c3be1873"
+    },
+    {
+      "path": "results/design_validation.json",
+      "bytes": 9810,
+      "sha256": "da4dbdbdbcbcdcd7e1a5408c533ff864862dffe264e6a0f219e874638c14b5cf"
+    },
+    {
+      "path": "results/full_bounds_by_set.csv",
+      "bytes": 4842,
+      "sha256": "8a3a0eac67acf11a3e83dc499ac0d3d3f9c08a08546f7035b87181e627416751"
+    },
+    {
+      "path": "results/historical_rate_error.csv",
+      "bytes": 6041,
+      "sha256": "c9c62003af11243d5e9be8407eeb424cd78de836db180248fe5b24c1956373b5"
+    },
+    {
+      "path": "results/observation_waypoint_cover.json",
+      "bytes": 649,
+      "sha256": "29107ce280bd1f0e4e48572876049e3dbedb8938681d8872a23cc718c6fec2dc"
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+
+/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06H_20261124T113958Z_95ce06/../SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/libmujoco.so.3.2.3:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .fini:
+
+Disassembly of section .text:
+
+00000000003146e0 <mj_loadModel>:
+  3146e0:	41 57                	push   %r15
+  3146e2:	41 56                	push   %r14
+  3146e4:	53                   	push   %rbx
+  3146e5:	48 81 ec 30 04 00 00 	sub    $0x430,%rsp
+  3146ec:	48 89 f2             	mov    %rsi,%rdx
+  3146ef:	48 89 fe             	mov    %rdi,%rsi
+  3146f2:	64 48 8b 04 25 28 00 	mov    %fs:0x28,%rax
+  3146f9:	00 00 
+  3146fb:	48 89 84 24 28 04 00 	mov    %rax,0x428(%rsp)
+  314702:	00 
+  314703:	48 8d 3d 86 13 d3 ff 	lea    -0x2cec7a(%rip),%rdi        # 45a90 <.str.1.llvm.10085224805828301046>
+  31470a:	48 8d 4c 24 28       	lea    0x28(%rsp),%rcx
+  31470f:	41 b8 00 04 00 00    	mov    $0x400,%r8d
+  314715:	e8 b6 81 0e 00       	callq  3fc8d0 <mju_openResource@plt>
+  31471a:	48 85 c0             	test   %rax,%rax
+  31471d:	74 61                	je     314780 <mj_loadModel+0xa0>
+  31471f:	48 89 c3             	mov    %rax,%rbx
+  314722:	48 c7 44 24 08 00 00 	movq   $0x0,0x8(%rsp)
+  314729:	00 00 
+  31472b:	48 8b 80 10 02 00 00 	mov    0x210(%rax),%rax
+  314732:	48 85 c0             	test   %rax,%rax
+  314735:	74 7b                	je     3147b2 <mj_loadModel+0xd2>
+  314737:	48 8d 74 24 08       	lea    0x8(%rsp),%rsi
+  31473c:	48 89 df             	mov    %rbx,%rdi
+  31473f:	ff 50 10             	callq  *0x10(%rax)
+  314742:	85 c0                	test   %eax,%eax
+  314744:	0f 8e c1 00 00 00    	jle    31480b <mj_loadModel+0x12b>
+  31474a:	48 8b 7c 24 08       	mov    0x8(%rsp),%rdi
+  31474f:	89 c6                	mov    %eax,%esi
+  314751:	e8 4a fa e8 ff       	callq  1a41a0 <mj_loadModelBuffer>
+  314756:	49 89 c6             	mov    %rax,%r14
+  314759:	48 8b 83 10 02 00 00 	mov    0x210(%rbx),%rax
+  314760:	48 85 c0             	test   %rax,%rax
+  314763:	0f 84 b5 00 00 00    	je     31481e <mj_loadModel+0x13e>
+  314769:	48 8b 40 18          	mov    0x18(%rax),%rax
+  31476d:	48 85 c0             	test   %rax,%rax
+  314770:	0f 84 cb 00 00 00    	je     314841 <mj_loadModel+0x161>
+  314776:	48 89 df             	mov    %rbx,%rdi
+  314779:	ff d0                	callq  *%rax
+  31477b:	e9 c1 00 00 00       	jmpq   314841 <mj_loadModel+0x161>
+  314780:	48 8d 3d 90 b4 d3 ff 	lea    -0x2c4b70(%rip),%rdi        # 4fc17 <.str.14.llvm.8950867547678244724>
+  314787:	45 31 f6             	xor    %r14d,%r14d
+  31478a:	48 8d 74 24 28       	lea    0x28(%rsp),%rsi
+  31478f:	31 c0                	xor    %eax,%eax
+  314791:	e8 1a 6e 0e 00       	callq  3fb5b0 <mju_warning@plt>
+  314796:	64 48 8b 04 25 28 00 	mov    %fs:0x28,%rax
+  31479d:	00 00 
+  31479f:	48 3b 84 24 28 04 00 	cmp    0x428(%rsp),%rax
+  3147a6:	00 
+  3147a7:	0f 84 db 00 00 00    	je     314888 <mj_loadModel+0x1a8>
+  3147ad:	e9 fe 00 00 00       	jmpq   3148b0 <mj_loadModel+0x1d0>
+  3147b2:	4c 8b 73 08          	mov    0x8(%rbx),%r14
+  3147b6:	41 80 3e 00          	cmpb   $0x0,(%r14)
+  3147ba:	75 38                	jne    3147f4 <mj_loadModel+0x114>
+  3147bc:	48 8b 33             	mov    (%rbx),%rsi
+  3147bf:	48 8d 7c 24 10       	lea    0x10(%rsp),%rdi
+  3147c4:	e8 e7 c8 ff ff       	callq  3110b0 <mujoco::user::FileToMemory(char const*)>
+  3147c9:	49 8b 7e 08          	mov    0x8(%r14),%rdi
+  3147cd:	48 85 ff             	test   %rdi,%rdi
+  3147d0:	74 09                	je     3147db <mj_loadModel+0xfb>
+  3147d2:	49 89 7e 10          	mov    %rdi,0x10(%r14)
+  3147d6:	e8 05 09 df ff       	callq  1050e0 <operator delete(void*)>
+  3147db:	c5 f8 28 44 24 10    	vmovaps 0x10(%rsp),%xmm0
+  3147e1:	c4 c1 78 11 46 08    	vmovups %xmm0,0x8(%r14)
+  3147e7:	48 8b 44 24 20       	mov    0x20(%rsp),%rax
+  3147ec:	49 89 46 18          	mov    %rax,0x18(%r14)
+  3147f0:	41 c6 06 01          	movb   $0x1,(%r14)
+  3147f4:	49 8b 4e 08          	mov    0x8(%r14),%rcx
+  3147f8:	48 89 4c 24 08       	mov    %rcx,0x8(%rsp)
+  3147fd:	41 8b 46 10          	mov    0x10(%r14),%eax
+  314801:	29 c8                	sub    %ecx,%eax
+  314803:	85 c0                	test   %eax,%eax
+  314805:	0f 8f 3f ff ff ff    	jg     31474a <mj_loadModel+0x6a>
+  31480b:	45 31 f6             	xor    %r14d,%r14d
+  31480e:	48 8b 83 10 02 00 00 	mov    0x210(%rbx),%rax
+  314815:	48 85 c0             	test   %rax,%rax
+  314818:	0f 85 4b ff ff ff    	jne    314769 <mj_loadModel+0x89>
+  31481e:	4c 8b 7b 08          	mov    0x8(%rbx),%r15
+  314822:	4d 85 ff             	test   %r15,%r15
+  314825:	74 1a                	je     314841 <mj_loadModel+0x161>
+  314827:	49 8b 7f 08          	mov    0x8(%r15),%rdi
+  31482b:	48 85 ff             	test   %rdi,%rdi
+  31482e:	74 09                	je     314839 <mj_loadModel+0x159>
+  314830:	49 89 7f 10          	mov    %rdi,0x10(%r15)
+  314834:	e8 a7 08 df ff       	callq  1050e0 <operator delete(void*)>
+  314839:	4c 89 ff             	mov    %r15,%rdi
+  31483c:	e8 9f 08 df ff       	callq  1050e0 <operator delete(void*)>
+  314841:	48 8b 3b             	mov    (%rbx),%rdi
+  314844:	48 85 ff             	test   %rdi,%rdi
+  314847:	74 18                	je     314861 <mj_loadModel+0x181>
+  314849:	48 8b 05 48 12 0f 00 	mov    0xf1248(%rip),%rax        # 405a98 <mju_user_free@@Base-0x16c88>
+  314850:	48 8b 00             	mov    (%rax),%rax
+  314853:	48 85 c0             	test   %rax,%rax
+  314856:	74 04                	je     31485c <mj_loadModel+0x17c>
+  314858:	ff d0                	callq  *%rax
+  31485a:	eb 05                	jmp    314861 <mj_loadModel+0x181>
+  31485c:	e8 0f 76 0e 00       	callq  3fbe70 <free@plt>
+  314861:	48 8b 05 30 12 0f 00 	mov    0xf1230(%rip),%rax        # 405a98 <mju_user_free@@Base-0x16c88>
+  314868:	48 8b 00             	mov    (%rax),%rax
+  31486b:	48 89 df             	mov    %rbx,%rdi
+  31486e:	48 85 c0             	test   %rax,%rax
+  314871:	74 25                	je     314898 <mj_loadModel+0x1b8>
+  314873:	ff d0                	callq  *%rax
+  314875:	64 48 8b 04 25 28 00 	mov    %fs:0x28,%rax
+  31487c:	00 00 
+  31487e:	48 3b 84 24 28 04 00 	cmp    0x428(%rsp),%rax
+  314885:	00 
+  314886:	75 28                	jne    3148b0 <mj_loadModel+0x1d0>
+  314888:	4c 89 f0             	mov    %r14,%rax
+  31488b:	48 81 c4 30 04 00 00 	add    $0x430,%rsp
+  314892:	5b                   	pop    %rbx
+  314893:	41 5e                	pop    %r14
+  314895:	41 5f                	pop    %r15
+  314897:	c3                   	retq   
+  314898:	e8 d3 75 0e 00       	callq  3fbe70 <free@plt>
+  31489d:	64 48 8b 04 25 28 00 	mov    %fs:0x28,%rax
+  3148a4:	00 00 
+  3148a6:	48 3b 84 24 28 04 00 	cmp    0x428(%rsp),%rax
+  3148ad:	00 
+  3148ae:	74 d8                	je     314888 <mj_loadModel+0x1a8>
+  3148b0:	e8 9b 82 0e 00       	callq  3fcb50 <__stack_chk_fail@plt>
+
+Disassembly of section .plt:

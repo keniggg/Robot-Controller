@@ -1,0 +1,1841 @@
+{
+  "origin_settle_final": {
+    "run_id": "SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228_independent_settled",
+    "source_group_id": "SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228_physical_source_01",
+    "model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+    "step": 128,
+    "source_step": null,
+    "simulated_seconds": 0.25600000000000017,
+    "monotonic_ns": 9127746837204,
+    "phase": null,
+    "ctrl_writer_calls": null,
+    "ctrl_value_change_calls": null,
+    "applied_reference_index": null,
+    "qpos": null,
+    "qvel": null,
+    "ctrl": null,
+    "robot_qpos": [
+      -1.825812095499217,
+      0.3349661807422812,
+      -0.11920352649293574,
+      -0.010730818460017506,
+      -0.37276890309543714,
+      -0.006152439222218725,
+      -0.02499954624715729,
+      0.02500044422391421
+    ],
+    "robot_qvel": [
+      1.8557978999394222e-08,
+      -0.005169658581046554,
+      -0.007200298356479181,
+      9.848614307298306e-06,
+      -0.002122816175050383,
+      -2.5040941963099858e-05,
+      1.221654649041309e-07,
+      1.2208278189397223e-07
+    ],
+    "actuator_position_reference": [
+      -1.8258121106653962,
+      0.3390097541227267,
+      -0.11351457830353745,
+      -0.010737865515199488,
+      -0.3712233506683252,
+      -0.006135923151542565,
+      -0.025,
+      0.025
+    ],
+    "actuator_force": [
+      -1.5876518943969131e-06,
+      0.42595750721265446,
+      0.5984089173235958,
+      -0.0005917800058117262,
+      0.12941683164834217,
+      0.000918509774168963,
+      -9.160572679700607e-05,
+      -8.969936231473241e-05
+    ],
+    "target_pos_m": [
+      -0.10774454,
+      -0.35981311,
+      0.00588577111949851
+    ],
+    "target_quaternion_wxyz": [
+      0.39502887597476455,
+      1.796182540388284e-17,
+      4.095025795666686e-17,
+      0.9186687036936189
+    ],
+    "target_linear_velocity_m_s": [
+      -4.7919396855025746e-18,
+      -4.880232138181121e-18,
+      -6.063402950400427e-05
+    ],
+    "target_angular_velocity_rad_s": [
+      5.481625319548864e-16,
+      -2.6394478140075746e-16,
+      -2.7307008675482026e-17
+    ],
+    "active_support": true,
+    "support_force_up_n": 0.05149857513324701,
+    "support_penetration_m": 0.00018211444025074573,
+    "constraint_count": 17,
+    "all_pairs": [
+      {
+        "body1": "diagnostic_target",
+        "body2": "detected_support",
+        "geom1": 21,
+        "geom2": 23,
+        "distance_m": -0.00018211444025074573,
+        "position_m": [
+          -0.07144851241996912,
+          -0.3794215114368749,
+          -0.00018211444025074616
+        ],
+        "normal_contact_frame": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "force_torque_contact_frame": [
+          0.012874643783311756,
+          -5.204170427930421e-19,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "normal_force_n": 0.012874643783311756,
+        "target_support": true,
+        "target_finger": false
+      },
+      {
+        "body1": "diagnostic_target",
+        "body2": "detected_support",
+        "geom1": 21,
+        "geom2": 23,
+        "distance_m": -0.0001821144402507457,
+        "position_m": [
+          -0.1253802153644798,
+          -0.3225186871000719,
+          -0.00018211444025074616
+        ],
+        "normal_contact_frame": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "force_torque_contact_frame": [
+          0.012874643783311768,
+          5.204170427930421e-19,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "normal_force_n": 0.012874643783311768,
+        "target_support": true,
+        "target_finger": false
+      },
+      {
+        "body1": "diagnostic_target",
+        "body2": "detected_support",
+        "geom1": 21,
+        "geom2": 23,
+        "distance_m": -0.0001821144402507446,
+        "position_m": [
+          -0.0901088646355202,
+          -0.39710753289992806,
+          -0.00018211444025074616
+        ],
+        "normal_contact_frame": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "force_torque_contact_frame": [
+          0.01287464378331174,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "normal_force_n": 0.01287464378331174,
+        "target_support": true,
+        "target_finger": false
+      },
+      {
+        "body1": "diagnostic_target",
+        "body2": "detected_support",
+        "geom1": 21,
+        "geom2": 23,
+        "distance_m": -0.00018211444025074456,
+        "position_m": [
+          -0.14404056758003086,
+          -0.3402047085631251,
+          -0.00018211444025074616
+        ],
+        "normal_contact_frame": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "force_torque_contact_frame": [
+          0.012874643783311749,
+          0.0,
+          5.204170427930421e-19,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "normal_force_n": 0.012874643783311749,
+        "target_support": true,
+        "target_finger": false
+      }
+    ],
+    "support_contacts": [
+      {
+        "body1": "diagnostic_target",
+        "body2": "detected_support",
+        "geom1": 21,
+        "geom2": 23,
+        "distance_m": -0.00018211444025074573,
+        "position_m": [
+          -0.07144851241996912,
+          -0.3794215114368749,
+          -0.00018211444025074616
+        ],
+        "normal_contact_frame": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "force_torque_contact_frame": [
+          0.012874643783311756,
+          -5.204170427930421e-19,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "normal_force_n": 0.012874643783311756,
+        "target_support": true,
+        "target_finger": false,
+        "efc_address": 1,
+        "active": true,
+        "constraint_type": 6,
+        "normal_world": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "support_force_up_n": 0.012874643783311756,
+        "within_top_footprint": true
+      },
+      {
+        "body1": "diagnostic_target",
+        "body2": "detected_support",
+        "geom1": 21,
+        "geom2": 23,
+        "distance_m": -0.0001821144402507457,
+        "position_m": [
+          -0.1253802153644798,
+          -0.3225186871000719,
+          -0.00018211444025074616
+        ],
+        "normal_contact_frame": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "force_torque_contact_frame": [
+          0.012874643783311768,
+          5.204170427930421e-19,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "normal_force_n": 0.012874643783311768,
+        "target_support": true,
+        "target_finger": false,
+        "efc_address": 5,
+        "active": true,
+        "constraint_type": 6,
+        "normal_world": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "support_force_up_n": 0.012874643783311768,
+        "within_top_footprint": true
+      },
+      {
+        "body1": "diagnostic_target",
+        "body2": "detected_support",
+        "geom1": 21,
+        "geom2": 23,
+        "distance_m": -0.0001821144402507446,
+        "position_m": [
+          -0.0901088646355202,
+          -0.39710753289992806,
+          -0.00018211444025074616
+        ],
+        "normal_contact_frame": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "force_torque_contact_frame": [
+          0.01287464378331174,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "normal_force_n": 0.01287464378331174,
+        "target_support": true,
+        "target_finger": false,
+        "efc_address": 9,
+        "active": true,
+        "constraint_type": 6,
+        "normal_world": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "support_force_up_n": 0.01287464378331174,
+        "within_top_footprint": true
+      },
+      {
+        "body1": "diagnostic_target",
+        "body2": "detected_support",
+        "geom1": 21,
+        "geom2": 23,
+        "distance_m": -0.00018211444025074456,
+        "position_m": [
+          -0.14404056758003086,
+          -0.3402047085631251,
+          -0.00018211444025074616
+        ],
+        "normal_contact_frame": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "force_torque_contact_frame": [
+          0.012874643783311749,
+          0.0,
+          5.204170427930421e-19,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "normal_force_n": 0.012874643783311749,
+        "target_support": true,
+        "target_finger": false,
+        "efc_address": 13,
+        "active": true,
+        "constraint_type": 6,
+        "normal_world": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "support_force_up_n": 0.012874643783311749,
+        "within_top_footprint": true
+      }
+    ],
+    "warning_counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "actual_robot_target_contact": null,
+    "guard_failure": null,
+    "opening_m": 0.04999948446728561
+  },
+  "formal_initial_line": {
+    "run_id": "SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228_formal_001",
+    "source_group_id": "SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228_physical_source_01",
+    "model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+    "step": 0,
+    "source_step": 128,
+    "simulated_seconds": 0.25600000000000017,
+    "monotonic_ns": 9644838479610,
+    "phase": "source_hold",
+    "ctrl_writer_calls": 0,
+    "ctrl_value_change_calls": 0,
+    "applied_reference_index": 0,
+    "qpos": [
+      -1.825812095499217,
+      0.3349661807422812,
+      -0.11920352649293574,
+      -0.010730818460017506,
+      -0.37276890309543714,
+      -0.006152439222218725,
+      -0.02499954624715729,
+      0.02500044422391421,
+      -0.10774454,
+      -0.35981311,
+      0.00588577111949851,
+      0.39502887597476455,
+      1.796182540388284e-17,
+      4.095025795666686e-17,
+      0.9186687036936189
+    ],
+    "qvel": [
+      1.8557978999394222e-08,
+      -0.005169658581046554,
+      -0.007200298356479181,
+      9.848614307298306e-06,
+      -0.002122816175050383,
+      -2.5040941963099858e-05,
+      1.221654649041309e-07,
+      1.2208278189397223e-07,
+      -4.7919396855025746e-18,
+      -4.880232138181121e-18,
+      -6.063402950400427e-05,
+      -5.686548771602671e-16,
+      -2.1628832550493095e-16,
+      -2.7307008675482008e-17
+    ],
+    "ctrl": [
+      -1.8258121106653962,
+      0.3390097541227267,
+      -0.11351457830353745,
+      -0.010737865515199488,
+      -0.3712233506683252,
+      -0.006135923151542565,
+      -0.025,
+      0.025
+    ],
+    "robot_qpos": [
+      -1.825812095499217,
+      0.3349661807422812,
+      -0.11920352649293574,
+      -0.010730818460017506,
+      -0.37276890309543714,
+      -0.006152439222218725,
+      -0.02499954624715729,
+      0.02500044422391421
+    ],
+    "robot_qvel": [
+      1.8557978999394222e-08,
+      -0.005169658581046554,
+      -0.007200298356479181,
+      9.848614307298306e-06,
+      -0.002122816175050383,
+      -2.5040941963099858e-05,
+      1.221654649041309e-07,
+      1.2208278189397223e-07
+    ],
+    "actuator_position_reference": [
+      -1.8258121106653962,
+      0.3390097541227267,
+      -0.11351457830353745,
+      -0.010737865515199488,
+      -0.3712233506683252,
+      -0.006135923151542565,
+      -0.025,
+      0.025
+    ],
+    "actuator_force": [
+      -1.5876518943969131e-06,
+      0.42595750721265446,
+      0.5984089173235958,
+      -0.0005917800058117262,
+      0.12941683164834217,
+      0.000918509774168963,
+      -9.160572679700607e-05,
+      -8.969936231473241e-05
+    ],
+    "target_pos_m": [
+      -0.10774454,
+      -0.35981311,
+      0.00588577111949851
+    ],
+    "target_quaternion_wxyz": [
+      0.39502887597476455,
+      1.796182540388284e-17,
+      4.095025795666686e-17,
+      0.9186687036936189
+    ],
+    "target_linear_velocity_m_s": [
+      -4.7919396855025746e-18,
+      -4.880232138181121e-18,
+      -6.063402950400427e-05
+    ],
+    "target_angular_velocity_rad_s": [
+      5.481625319548864e-16,
+      -2.6394478140075746e-16,
+      -2.7307008675482026e-17
+    ],
+    "active_support": true,
+    "support_force_up_n": 0.051498575133247015,
+    "support_penetration_m": 0.00018211444025074573,
+    "constraint_count": 17,
+    "all_pairs": [
+      {
+        "body1": "diagnostic_target",
+        "body2": "detected_support",
+        "geom1": 21,
+        "geom2": 23,
+        "distance_m": -0.00018211444025074573,
+        "position_m": [
+          -0.07144851241996912,
+          -0.3794215114368749,
+          -0.00018211444025074616
+        ],
+        "normal_contact_frame": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "force_torque_contact_frame": [
+          0.012874643783311757,
+          -5.204170427930421e-19,
+          -5.204170427930421e-19,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "normal_force_n": 0.012874643783311757,
+        "target_support": true,
+        "target_finger": false,
+        "efc_address": 1
+      },
+      {
+        "body1": "diagnostic_target",
+        "body2": "detected_support",
+        "geom1": 21,
+        "geom2": 23,
+        "distance_m": -0.0001821144402507457,
+        "position_m": [
+          -0.1253802153644798,
+          -0.3225186871000719,
+          -0.00018211444025074616
+        ],
+        "normal_contact_frame": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "force_torque_contact_frame": [
+          0.012874643783311766,
+          -5.204170427930421e-19,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "normal_force_n": 0.012874643783311766,
+        "target_support": true,
+        "target_finger": false,
+        "efc_address": 5
+      },
+      {
+        "body1": "diagnostic_target",
+        "body2": "detected_support",
+        "geom1": 21,
+        "geom2": 23,
+        "distance_m": -0.0001821144402507446,
+        "position_m": [
+          -0.0901088646355202,
+          -0.39710753289992806,
+          -0.00018211444025074616
+        ],
+        "normal_contact_frame": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "force_torque_contact_frame": [
+          0.012874643783311742,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "normal_force_n": 0.012874643783311742,
+        "target_support": true,
+        "target_finger": false,
+        "efc_address": 9
+      },
+      {
+        "body1": "diagnostic_target",
+        "body2": "detected_support",
+        "geom1": 21,
+        "geom2": 23,
+        "distance_m": -0.00018211444025074456,
+        "position_m": [
+          -0.14404056758003086,
+          -0.3402047085631251,
+          -0.00018211444025074616
+        ],
+        "normal_contact_frame": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "force_torque_contact_frame": [
+          0.01287464378331175,
+          0.0,
+          -5.204170427930421e-19,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "normal_force_n": 0.01287464378331175,
+        "target_support": true,
+        "target_finger": false,
+        "efc_address": 13
+      }
+    ],
+    "support_contacts": [
+      {
+        "body1": "diagnostic_target",
+        "body2": "detected_support",
+        "geom1": 21,
+        "geom2": 23,
+        "distance_m": -0.00018211444025074573,
+        "position_m": [
+          -0.07144851241996912,
+          -0.3794215114368749,
+          -0.00018211444025074616
+        ],
+        "normal_contact_frame": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "force_torque_contact_frame": [
+          0.012874643783311757,
+          -5.204170427930421e-19,
+          -5.204170427930421e-19,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "normal_force_n": 0.012874643783311757,
+        "target_support": true,
+        "target_finger": false,
+        "efc_address": 1,
+        "active": true,
+        "constraint_type": 6,
+        "normal_world": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "support_force_up_n": 0.012874643783311757,
+        "within_top_footprint": true
+      },
+      {
+        "body1": "diagnostic_target",
+        "body2": "detected_support",
+        "geom1": 21,
+        "geom2": 23,
+        "distance_m": -0.0001821144402507457,
+        "position_m": [
+          -0.1253802153644798,
+          -0.3225186871000719,
+          -0.00018211444025074616
+        ],
+        "normal_contact_frame": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "force_torque_contact_frame": [
+          0.012874643783311766,
+          -5.204170427930421e-19,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "normal_force_n": 0.012874643783311766,
+        "target_support": true,
+        "target_finger": false,
+        "efc_address": 5,
+        "active": true,
+        "constraint_type": 6,
+        "normal_world": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "support_force_up_n": 0.012874643783311766,
+        "within_top_footprint": true
+      },
+      {
+        "body1": "diagnostic_target",
+        "body2": "detected_support",
+        "geom1": 21,
+        "geom2": 23,
+        "distance_m": -0.0001821144402507446,
+        "position_m": [
+          -0.0901088646355202,
+          -0.39710753289992806,
+          -0.00018211444025074616
+        ],
+        "normal_contact_frame": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "force_torque_contact_frame": [
+          0.012874643783311742,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "normal_force_n": 0.012874643783311742,
+        "target_support": true,
+        "target_finger": false,
+        "efc_address": 9,
+        "active": true,
+        "constraint_type": 6,
+        "normal_world": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "support_force_up_n": 0.012874643783311742,
+        "within_top_footprint": true
+      },
+      {
+        "body1": "diagnostic_target",
+        "body2": "detected_support",
+        "geom1": 21,
+        "geom2": 23,
+        "distance_m": -0.00018211444025074456,
+        "position_m": [
+          -0.14404056758003086,
+          -0.3402047085631251,
+          -0.00018211444025074616
+        ],
+        "normal_contact_frame": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "force_torque_contact_frame": [
+          0.01287464378331175,
+          0.0,
+          -5.204170427930421e-19,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "normal_force_n": 0.01287464378331175,
+        "target_support": true,
+        "target_finger": false,
+        "efc_address": 13,
+        "active": true,
+        "constraint_type": 6,
+        "normal_world": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "support_force_up_n": 0.01287464378331175,
+        "within_top_footprint": true
+      }
+    ],
+    "warning_counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "actual_robot_target_contact": false,
+    "guard_failure": null,
+    "opening_m": 0.04999948446728558
+  },
+  "formal_first_post_integration": {
+    "run_id": "SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228_formal_001",
+    "source_group_id": "SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228_physical_source_01",
+    "model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+    "step": 1,
+    "source_step": 129,
+    "simulated_seconds": 0.2580000000000002,
+    "monotonic_ns": 9653436143953,
+    "phase": "source_hold",
+    "ctrl_writer_calls": 1,
+    "ctrl_value_change_calls": 0,
+    "applied_reference_index": 1,
+    "qpos": [
+      -1.8258120954665806,
+      0.3349560004025327,
+      -0.1192177039693598,
+      -0.010730799047156821,
+      -0.37277308683912014,
+      -0.006152488637667695,
+      -0.024999546006347666,
+      0.02500044446456939,
+      -0.10774454,
+      -0.35981311,
+      0.0058856534016565355,
+      0.39502887597476455,
+      1.8164623573463593e-17,
+      4.1421880014928974e-17,
+      0.9186687036936189
+    ],
+    "qvel": [
+      1.6318173546242793e-08,
+      -0.005090169874238307,
+      -0.007088738212031316,
+      9.70643034305053e-06,
+      -0.0020918718414869577,
+      -2.4707724484850037e-05,
+      1.2040481028209776e-07,
+      1.2032758936838205e-07,
+      -4.296221787002308e-18,
+      -4.384514239680855e-18,
+      -5.88589209870606e-05,
+      -4.738790643002706e-16,
+      -1.9662575045902816e-16,
+      -1.8204672450321338e-17
+    ],
+    "ctrl": [
+      -1.8258121106653962,
+      0.3390097541227267,
+      -0.11351457830353745,
+      -0.010737865515199488,
+      -0.3712233506683252,
+      -0.006135923151542565,
+      -0.025,
+      0.025
+    ],
+    "robot_qpos": [
+      -1.8258120954665806,
+      0.3349560004025327,
+      -0.1192177039693598,
+      -0.010730799047156821,
+      -0.37277308683912014,
+      -0.006152488637667695,
+      -0.024999546006347666,
+      0.02500044446456939
+    ],
+    "robot_qvel": [
+      1.6318173546242793e-08,
+      -0.005090169874238307,
+      -0.007088738212031316,
+      9.70643034305053e-06,
+      -0.0020918718414869577,
+      -2.4707724484850037e-05,
+      1.2040481028209776e-07,
+      1.2032758936838205e-07
+    ],
+    "actuator_position_reference": [
+      -1.8258121106653962,
+      0.3390097541227267,
+      -0.11351457830353745,
+      -0.010737865515199488,
+      -0.3712233506683252,
+      -0.006135923151542565,
+      -0.025,
+      0.025
+    ],
+    "actuator_force": [
+      -1.5637114927358198e-06,
+      0.42591987330832026,
+      0.5983461684683871,
+      -0.0005917170664171412,
+      0.12940025037051583,
+      0.0009184009470247778,
+      -9.164156413898894e-05,
+      -8.973520700372717e-05
+    ],
+    "target_pos_m": [
+      -0.10774454,
+      -0.35981311,
+      0.0058856534016565355
+    ],
+    "target_quaternion_wxyz": [
+      0.39502887597476455,
+      1.8164623573463593e-17,
+      4.1421880014928974e-17,
+      0.9186687036936189
+    ],
+    "target_linear_velocity_m_s": [
+      -4.296221787002308e-18,
+      -4.384514239680855e-18,
+      -5.88589209870606e-05
+    ],
+    "target_angular_velocity_rad_s": [
+      4.686947125755997e-16,
+      -2.0868234168072793e-16,
+      -1.8204672450321357e-17
+    ],
+    "active_support": true,
+    "support_force_up_n": 0.05149843892533323,
+    "support_penetration_m": 0.00018217329917173284,
+    "constraint_count": 17,
+    "all_pairs": [
+      {
+        "body1": "diagnostic_target",
+        "body2": "detected_support",
+        "geom1": 21,
+        "geom2": 23,
+        "distance_m": -0.00018217329917173284,
+        "position_m": [
+          -0.07144851241996912,
+          -0.3794215114368749,
+          -0.00018217329917173328
+        ],
+        "normal_contact_frame": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "force_torque_contact_frame": [
+          0.01287460973133331,
+          0.0,
+          5.204170427930421e-19,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "normal_force_n": 0.01287460973133331,
+        "target_support": true,
+        "target_finger": false,
+        "efc_address": 1
+      },
+      {
+        "body1": "diagnostic_target",
+        "body2": "detected_support",
+        "geom1": 21,
+        "geom2": 23,
+        "distance_m": -0.00018217329917173282,
+        "position_m": [
+          -0.1253802153644798,
+          -0.3225186871000719,
+          -0.00018217329917173328
+        ],
+        "normal_contact_frame": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "force_torque_contact_frame": [
+          0.01287460973133332,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "normal_force_n": 0.01287460973133332,
+        "target_support": true,
+        "target_finger": false,
+        "efc_address": 5
+      },
+      {
+        "body1": "diagnostic_target",
+        "body2": "detected_support",
+        "geom1": 21,
+        "geom2": 23,
+        "distance_m": -0.00018217329917173168,
+        "position_m": [
+          -0.0901088646355202,
+          -0.39710753289992806,
+          -0.00018217329917173328
+        ],
+        "normal_contact_frame": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "force_torque_contact_frame": [
+          0.012874609731333295,
+          -5.204170427930421e-19,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "normal_force_n": 0.012874609731333295,
+        "target_support": true,
+        "target_finger": false,
+        "efc_address": 9
+      },
+      {
+        "body1": "diagnostic_target",
+        "body2": "detected_support",
+        "geom1": 21,
+        "geom2": 23,
+        "distance_m": -0.00018217329917173165,
+        "position_m": [
+          -0.14404056758003086,
+          -0.3402047085631251,
+          -0.00018217329917173328
+        ],
+        "normal_contact_frame": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "force_torque_contact_frame": [
+          0.012874609731333302,
+          0.0,
+          5.204170427930421e-19,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "normal_force_n": 0.012874609731333302,
+        "target_support": true,
+        "target_finger": false,
+        "efc_address": 13
+      }
+    ],
+    "support_contacts": [
+      {
+        "body1": "diagnostic_target",
+        "body2": "detected_support",
+        "geom1": 21,
+        "geom2": 23,
+        "distance_m": -0.00018217329917173284,
+        "position_m": [
+          -0.07144851241996912,
+          -0.3794215114368749,
+          -0.00018217329917173328
+        ],
+        "normal_contact_frame": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "force_torque_contact_frame": [
+          0.01287460973133331,
+          0.0,
+          5.204170427930421e-19,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "normal_force_n": 0.01287460973133331,
+        "target_support": true,
+        "target_finger": false,
+        "efc_address": 1,
+        "active": true,
+        "constraint_type": 6,
+        "normal_world": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "support_force_up_n": 0.01287460973133331,
+        "within_top_footprint": true
+      },
+      {
+        "body1": "diagnostic_target",
+        "body2": "detected_support",
+        "geom1": 21,
+        "geom2": 23,
+        "distance_m": -0.00018217329917173282,
+        "position_m": [
+          -0.1253802153644798,
+          -0.3225186871000719,
+          -0.00018217329917173328
+        ],
+        "normal_contact_frame": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "force_torque_contact_frame": [
+          0.01287460973133332,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "normal_force_n": 0.01287460973133332,
+        "target_support": true,
+        "target_finger": false,
+        "efc_address": 5,
+        "active": true,
+        "constraint_type": 6,
+        "normal_world": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "support_force_up_n": 0.01287460973133332,
+        "within_top_footprint": true
+      },
+      {
+        "body1": "diagnostic_target",
+        "body2": "detected_support",
+        "geom1": 21,
+        "geom2": 23,
+        "distance_m": -0.00018217329917173168,
+        "position_m": [
+          -0.0901088646355202,
+          -0.39710753289992806,
+          -0.00018217329917173328
+        ],
+        "normal_contact_frame": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "force_torque_contact_frame": [
+          0.012874609731333295,
+          -5.204170427930421e-19,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "normal_force_n": 0.012874609731333295,
+        "target_support": true,
+        "target_finger": false,
+        "efc_address": 9,
+        "active": true,
+        "constraint_type": 6,
+        "normal_world": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "support_force_up_n": 0.012874609731333295,
+        "within_top_footprint": true
+      },
+      {
+        "body1": "diagnostic_target",
+        "body2": "detected_support",
+        "geom1": 21,
+        "geom2": 23,
+        "distance_m": -0.00018217329917173165,
+        "position_m": [
+          -0.14404056758003086,
+          -0.3402047085631251,
+          -0.00018217329917173328
+        ],
+        "normal_contact_frame": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "force_torque_contact_frame": [
+          0.012874609731333302,
+          0.0,
+          5.204170427930421e-19,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "normal_force_n": 0.012874609731333302,
+        "target_support": true,
+        "target_finger": false,
+        "efc_address": 13,
+        "active": true,
+        "constraint_type": 6,
+        "normal_world": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "support_force_up_n": 0.012874609731333302,
+        "within_top_footprint": true
+      }
+    ],
+    "warning_counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "actual_robot_target_contact": false,
+    "guard_failure": null,
+    "opening_m": 0.049999484467131136
+  },
+  "formal_stop": {
+    "run_id": "SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228_formal_001",
+    "source_group_id": "SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228_physical_source_01",
+    "model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+    "step": 22835,
+    "source_step": 22963,
+    "simulated_seconds": 45.92600000001016,
+    "monotonic_ns": 9677740691715,
+    "phase": "move_A",
+    "ctrl_writer_calls": 22835,
+    "ctrl_value_change_calls": 22735,
+    "applied_reference_index": 22835,
+    "qpos": [
+      -1.8583854964620425,
+      -0.6393018206111939,
+      1.0151760423579066,
+      0.004006350304165358,
+      -1.0093663145291414,
+      0.9080480953423257,
+      -0.024999713360423146,
+      0.02500027922432938,
+      -0.10774454,
+      -0.35981311,
+      0.005881752964963826,
+      0.39502887597476455,
+      1.2175866760063026e-17,
+      2.871407388946561e-17,
+      0.9186687036936189
+    ],
+    "qvel": [
+      -0.0006332419854127157,
+      -0.01879173578678178,
+      0.022185913677190302,
+      0.000285045099496746,
+      -0.012347382051833276,
+      0.01781035417228771,
+      1.480438155492671e-07,
+      1.474676918125451e-07,
+      -4.791939685502592e-18,
+      -4.387109264180278e-18,
+      -1.1561181850692798e-16,
+      -3.411929263453737e-16,
+      1.6713188789018236e-16,
+      8.192102602644608e-17
+    ],
+    "ctrl": [
+      -1.8584686534014894,
+      -0.6263431247490621,
+      1.0243224275606284,
+      0.003662167266058197,
+      -1.010626040356755,
+      0.9107926262168506,
+      -0.025,
+      0.025
+    ],
+    "robot_qpos": [
+      -1.8583854964620425,
+      -0.6393018206111939,
+      1.0151760423579066,
+      0.004006350304165358,
+      -1.0093663145291414,
+      0.9080480953423257,
+      -0.024999713360423146,
+      0.02500027922432938
+    ],
+    "robot_qvel": [
+      -0.0006332419854127157,
+      -0.01879173578678178,
+      0.022185913677190302,
+      0.000285045099496746,
+      -0.012347382051833276,
+      0.01781035417228771,
+      1.480438155492671e-07,
+      1.474676918125451e-07
+    ],
+    "actuator_position_reference": [
+      -1.8584686534014894,
+      -0.6263431247490621,
+      1.0243224275606284,
+      0.003662167266058197,
+      -1.010626040356755,
+      0.9107926262168506,
+      -0.025,
+      0.025
+    ],
+    "actuator_force": [
+      0.00011477927472469673,
+      1.3917834570332417,
+      0.5569437041186802,
+      -0.02694326366246874,
+      0.03529301258537032,
+      -0.0011685898523907667,
+      -5.836422207927683e-05,
+      -5.687713971891384e-05
+    ],
+    "target_pos_m": [
+      -0.10774454,
+      -0.35981311,
+      0.005881752964963826
+    ],
+    "target_quaternion_wxyz": [
+      0.39502887597476455,
+      1.2175866760063026e-17,
+      2.871407388946561e-17,
+      0.9186687036936189
+    ],
+    "target_linear_velocity_m_s": [
+      -4.791939685502592e-18,
+      -4.387109264180278e-18,
+      -1.1561181850692798e-16
+    ],
+    "target_angular_velocity_rad_s": [
+      1.1340355985629738e-16,
+      -3.626090367734584e-16,
+      8.19210260264461e-17
+    ],
+    "active_support": true,
+    "support_force_up_n": 0.05857665605790481,
+    "support_penetration_m": 0.0001841235175180883,
+    "constraint_count": 21,
+    "all_pairs": [
+      {
+        "body1": "diagnostic_target",
+        "body2": "Link8",
+        "geom1": 21,
+        "geom2": 20,
+        "distance_m": -3.6204200042216916e-06,
+        "position_m": [
+          -0.12743232989044126,
+          -0.35632906568835165,
+          0.012131290461712555
+        ],
+        "normal_contact_frame": [
+          9.582995751619893e-13,
+          0.0,
+          1.0
+        ],
+        "force_torque_contact_frame": [
+          0.0074154067844918355,
+          0.002131579691346569,
+          -0.0016366298285607885,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "normal_force_n": 0.0074154067844918355,
+        "target_support": false,
+        "target_finger": true,
+        "efc_address": 1
+      },
+      {
+        "body1": "diagnostic_target",
+        "body2": "detected_support",
+        "geom1": 21,
+        "geom2": 23,
+        "distance_m": -0.0001841235175180883,
+        "position_m": [
+          -0.1253802153644798,
+          -0.3225186871000719,
+          -0.00018412351751808873
+        ],
+        "normal_contact_frame": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "force_torque_contact_frame": [
+          0.013094403641586589,
+          -0.0005922414468632675,
+          -0.0006021171290288468,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "normal_force_n": 0.013094403641586589,
+        "target_support": true,
+        "target_finger": false,
+        "efc_address": 5
+      },
+      {
+        "body1": "diagnostic_target",
+        "body2": "detected_support",
+        "geom1": 21,
+        "geom2": 23,
+        "distance_m": -0.0001841235175180883,
+        "position_m": [
+          -0.0714485124199691,
+          -0.37942151143687486,
+          -0.00018412351751808873
+        ],
+        "normal_contact_frame": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "force_torque_contact_frame": [
+          0.011662911392079553,
+          -0.00022263581417985393,
+          -0.0002121497584061129,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "normal_force_n": 0.011662911392079553,
+        "target_support": true,
+        "target_finger": false,
+        "efc_address": 9
+      },
+      {
+        "body1": "diagnostic_target",
+        "body2": "detected_support",
+        "geom1": 21,
+        "geom2": 23,
+        "distance_m": -0.00018412351751808748,
+        "position_m": [
+          -0.14404056758003086,
+          -0.3402047085631251,
+          -0.00018412351751808873
+        ],
+        "normal_contact_frame": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "force_torque_contact_frame": [
+          0.01762541663687285,
+          -0.0007201248792447791,
+          -0.0004809109961679981,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "normal_force_n": 0.01762541663687285,
+        "target_support": true,
+        "target_finger": false,
+        "efc_address": 13
+      },
+      {
+        "body1": "diagnostic_target",
+        "body2": "detected_support",
+        "geom1": 21,
+        "geom2": 23,
+        "distance_m": -0.00018412351751808748,
+        "position_m": [
+          -0.09010886463552019,
+          -0.39710753289992806,
+          -0.00018412351751808873
+        ],
+        "normal_contact_frame": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "force_torque_contact_frame": [
+          0.016193924387365815,
+          -0.0003505192465613661,
+          -9.094362554526308e-05,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "normal_force_n": 0.016193924387365815,
+        "target_support": true,
+        "target_finger": false,
+        "efc_address": 17
+      }
+    ],
+    "support_contacts": [
+      {
+        "body1": "diagnostic_target",
+        "body2": "detected_support",
+        "geom1": 21,
+        "geom2": 23,
+        "distance_m": -0.0001841235175180883,
+        "position_m": [
+          -0.1253802153644798,
+          -0.3225186871000719,
+          -0.00018412351751808873
+        ],
+        "normal_contact_frame": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "force_torque_contact_frame": [
+          0.013094403641586589,
+          -0.0005922414468632675,
+          -0.0006021171290288468,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "normal_force_n": 0.013094403641586589,
+        "target_support": true,
+        "target_finger": false,
+        "efc_address": 5,
+        "active": true,
+        "constraint_type": 6,
+        "normal_world": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "support_force_up_n": 0.013094403641586589,
+        "within_top_footprint": true
+      },
+      {
+        "body1": "diagnostic_target",
+        "body2": "detected_support",
+        "geom1": 21,
+        "geom2": 23,
+        "distance_m": -0.0001841235175180883,
+        "position_m": [
+          -0.0714485124199691,
+          -0.37942151143687486,
+          -0.00018412351751808873
+        ],
+        "normal_contact_frame": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "force_torque_contact_frame": [
+          0.011662911392079553,
+          -0.00022263581417985393,
+          -0.0002121497584061129,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "normal_force_n": 0.011662911392079553,
+        "target_support": true,
+        "target_finger": false,
+        "efc_address": 9,
+        "active": true,
+        "constraint_type": 6,
+        "normal_world": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "support_force_up_n": 0.011662911392079553,
+        "within_top_footprint": true
+      },
+      {
+        "body1": "diagnostic_target",
+        "body2": "detected_support",
+        "geom1": 21,
+        "geom2": 23,
+        "distance_m": -0.00018412351751808748,
+        "position_m": [
+          -0.14404056758003086,
+          -0.3402047085631251,
+          -0.00018412351751808873
+        ],
+        "normal_contact_frame": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "force_torque_contact_frame": [
+          0.01762541663687285,
+          -0.0007201248792447791,
+          -0.0004809109961679981,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "normal_force_n": 0.01762541663687285,
+        "target_support": true,
+        "target_finger": false,
+        "efc_address": 13,
+        "active": true,
+        "constraint_type": 6,
+        "normal_world": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "support_force_up_n": 0.01762541663687285,
+        "within_top_footprint": true
+      },
+      {
+        "body1": "diagnostic_target",
+        "body2": "detected_support",
+        "geom1": 21,
+        "geom2": 23,
+        "distance_m": -0.00018412351751808748,
+        "position_m": [
+          -0.09010886463552019,
+          -0.39710753289992806,
+          -0.00018412351751808873
+        ],
+        "normal_contact_frame": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "force_torque_contact_frame": [
+          0.016193924387365815,
+          -0.0003505192465613661,
+          -9.094362554526308e-05,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "normal_force_n": 0.016193924387365815,
+        "target_support": true,
+        "target_finger": false,
+        "efc_address": 17,
+        "active": true,
+        "constraint_type": 6,
+        "normal_world": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "support_force_up_n": 0.016193924387365815,
+        "within_top_footprint": true
+      }
+    ],
+    "warning_counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "actual_robot_target_contact": true,
+    "guard_failure": "PREGRASP_UNEXPECTED_PHYSICAL_CONTACT",
+    "opening_m": 0.049999486580966535
+  },
+  "masked_historical_readback": {
+    "historical_source_step": 128,
+    "historical_all": [
+      {
+        "body1": "diagnostic_target",
+        "body2": "detected_support",
+        "geom1": 21,
+        "geom2": 23,
+        "distance_m": -0.00018211444025074573,
+        "position_m": [
+          -0.07144851241996912,
+          -0.3794215114368749,
+          -0.00018211444025074616
+        ],
+        "normal_contact_frame": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "force_torque_contact_frame": [
+          0.012874643783311756,
+          -5.204170427930421e-19,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "normal_force_n": 0.012874643783311756,
+        "target_support": true,
+        "target_finger": false
+      },
+      {
+        "body1": "diagnostic_target",
+        "body2": "detected_support",
+        "geom1": 21,
+        "geom2": 23,
+        "distance_m": -0.0001821144402507457,
+        "position_m": [
+          -0.1253802153644798,
+          -0.3225186871000719,
+          -0.00018211444025074616
+        ],
+        "normal_contact_frame": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "force_torque_contact_frame": [
+          0.012874643783311768,
+          5.204170427930421e-19,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "normal_force_n": 0.012874643783311768,
+        "target_support": true,
+        "target_finger": false
+      },
+      {
+        "body1": "diagnostic_target",
+        "body2": "detected_support",
+        "geom1": 21,
+        "geom2": 23,
+        "distance_m": -0.0001821144402507446,
+        "position_m": [
+          -0.0901088646355202,
+          -0.39710753289992806,
+          -0.00018211444025074616
+        ],
+        "normal_contact_frame": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "force_torque_contact_frame": [
+          0.01287464378331174,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "normal_force_n": 0.01287464378331174,
+        "target_support": true,
+        "target_finger": false
+      },
+      {
+        "body1": "diagnostic_target",
+        "body2": "detected_support",
+        "geom1": 21,
+        "geom2": 23,
+        "distance_m": -0.00018211444025074456,
+        "position_m": [
+          -0.14404056758003086,
+          -0.3402047085631251,
+          -0.00018211444025074616
+        ],
+        "normal_contact_frame": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "force_torque_contact_frame": [
+          0.012874643783311749,
+          0.0,
+          5.204170427930421e-19,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "normal_force_n": 0.012874643783311749,
+        "target_support": true,
+        "target_finger": false
+      }
+    ],
+    "current": [
+      {
+        "geom1": 21,
+        "geom2": 23,
+        "geom_names": [
+          "target_obb",
+          "carton_work_support_geom"
+        ],
+        "bodies": [
+          "diagnostic_target",
+          "detected_support"
+        ],
+        "signed_dist_m": -0.00018211444025074573,
+        "position_m": [
+          -0.07144851241996912,
+          -0.3794215114368749,
+          -0.00018211444025074616
+        ],
+        "normal_world_geom1_to_geom2": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "efc_address": 1,
+        "diagnostic_only_normal_force_n": 0.012874643783312495
+      },
+      {
+        "geom1": 21,
+        "geom2": 23,
+        "geom_names": [
+          "target_obb",
+          "carton_work_support_geom"
+        ],
+        "bodies": [
+          "diagnostic_target",
+          "detected_support"
+        ],
+        "signed_dist_m": -0.0001821144402507457,
+        "position_m": [
+          -0.1253802153644798,
+          -0.3225186871000719,
+          -0.00018211444025074616
+        ],
+        "normal_world_geom1_to_geom2": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "efc_address": 5,
+        "diagnostic_only_normal_force_n": 0.012874643783312444
+      },
+      {
+        "geom1": 21,
+        "geom2": 23,
+        "geom_names": [
+          "target_obb",
+          "carton_work_support_geom"
+        ],
+        "bodies": [
+          "diagnostic_target",
+          "detected_support"
+        ],
+        "signed_dist_m": -0.0001821144402507446,
+        "position_m": [
+          -0.0901088646355202,
+          -0.39710753289992806,
+          -0.00018211444025074616
+        ],
+        "normal_world_geom1_to_geom2": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "efc_address": 9,
+        "diagnostic_only_normal_force_n": 0.012874643783312444
+      },
+      {
+        "geom1": 21,
+        "geom2": 23,
+        "geom_names": [
+          "target_obb",
+          "carton_work_support_geom"
+        ],
+        "bodies": [
+          "diagnostic_target",
+          "detected_support"
+        ],
+        "signed_dist_m": -0.00018211444025074456,
+        "position_m": [
+          -0.14404056758003086,
+          -0.3402047085631251,
+          -0.00018211444025074616
+        ],
+        "normal_world_geom1_to_geom2": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "efc_address": 13,
+        "diagnostic_only_normal_force_n": 0.012874643783312394
+      }
+    ],
+    "contact_pair_multiset_equal": true,
+    "current_contact_count": 4,
+    "historical_count": 4,
+    "scope": "Source-only forward at zero controls. Constraint force is diagnostic and cannot certify the full historical dynamic state."
+  },
+  "formal_per_source_differences": {
+    "position_m": 0.0,
+    "normal_contact_frame": 0.0,
+    "distance_m": 0.0,
+    "force_torque_contact_frame": 1.734723475976807e-18,
+    "normal_force_n": 1.734723475976807e-18
+  }
+}

@@ -1,0 +1,222 @@
+{
+  "sources": {
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/audit/init/independent_camera_settled/observed_start.json": "e7793bc1944ade79ccf794d042c3d4a45ca386ce7d719cebb5747a10f98898cf",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/configs/native_routes_frozen_AB.json": "137eb3594e05bce048a6d7100f28ac8abf11d8afa77011295e72799c0809d637",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-COLLISION-ALIGN-01_20261120T033747Z_3443d1/evidence/geometry_source/measured_camera_audit.json": "c6b12f43ba1d80a3eb4007423470d79c09eefa7a3ac91a22d55c56ea45cda972",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/native_formal_reference.npz": "c04048df5c6426073e9b57a9ccf46e90e73569a118245939fbd3536e37305038",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/native_formal_reference.json": "b878ded9ad6cb9f904f0b997800b725ae8a40f616b5f681a11ddde918026242e",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/results/final_two_feedback_rows.jsonl": "341425cf1b2b8c37400629a4c5521cd90ee199df6cd1efc90a0e1e39eafb7d48",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/results/formal_stop_geometry.json": "5e09fc0357ff2afdbb6ace728f1624b01b198cdbfb5b02cb213e0350f56edc14",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/configs/native_roster_frozen_AB.json": "2790c32edabe061c12946e37127f5b317545c3870ecfba8b800e36098aee3b41",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/source_snapshot/near_geometry.py": "c111277d704adbb3b17afba573cd3cc0c893eec2b2d375f07ccd0885b0459c0d",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/geometry/finalists.json": "b73d9a859664b3ced2e4fb5574701e9644076d8dd21af0b3e12cbb7dbfda186f",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/geometry/new_A_frozen.json": "a89f73e4b07d32d014292e9d900416c4f53e458378d82107266d58129df52cf1",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/configs/design_search.json": "97866e0519fba7b6dfcffb365332b5831f089ae13b49cee10b603d507af8c827",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7/audit/camera_reuse.json": "c4615fa5f6d5a2bba6efe43313920e5dd0fe2227b3afea11a0ce501ca3c09cf7",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-01_20261122T082246Z_bcd240/source_snapshot/geometric_pair.py": "075c11320882ca08010ef7a3e98ffaa1b35d3921392324ffd749ba0840b42dbe",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-01_20261122T082246Z_bcd240/configs/geometric_match_protocol.json": "1dd13c88b438deb87f19ed72866fcd6231eb01f43511db3e385e2a9d60a20ec3",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877/models/frozen_scene/model.xml": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877/source_snapshot/native/reappear_geometry.py": "c04eb7883f5dbdd8aa287a2117a66359f2a2a6097801ce669c3f970e843854ab",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877/configs/observation_vision.json": "0fd4d5cb46756887a16a7221d19d90e9ed8b0538e4b58c72ec56c270bea120dd",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877/evidence/historical_nominal_carton_pose.json": "4cc89fca247f0ceea9a0e99bd9711d3be1acaf23447564df0af79212a67c7f8d",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03-TRACK-DIAG-01_20261122T103208Z_b1f984/candidate_trajectories/fixed_endpoint_whole_mujoco.json": "8f539f6b818c3dc7ba02a154d02f4fe13be3d687c5cfeba281f9eb8c54e9c913",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03-TRACK-DIAG-01_20261122T103208Z_b1f984/candidate_trajectories/fixed_endpoint_A.json": "9f92a5da8b05369e9144f29bec5c59cab00857d3b44ffdc5c0fdd271280b0224",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03-TRACK-DIAG-01_20261122T103208Z_b1f984/candidate_trajectories/design.json": "7b4049fdf706b5b7cc156c5b48229d106f995268af106843172115971bc29d76",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877/models/frozen_scene/assets/Link4.STL": "d71631f2276387d6f096388edaabf2cf6b6ad081f78768ab72ad02cd31b33d07",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877/models/frozen_scene/assets/Link2.STL": "52720425532822c71f0c71c4372f3a198e21095b4238f2dac3cc75a4013ec740",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877/models/frozen_scene/assets/base_link.STL": "32310d1b2a556da303235b6bb322cac9854ab942554993df50bc81dfc6e3751f",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877/models/frozen_scene/assets/Grasp_base_measured_camera.STL": "07e4d4e1438f859511e38f6978e03347dda50ef204312dd1e5cfb4220f8036e7",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877/models/frozen_scene/assets/Grasp_base.STL": "ac32d9d5aada7ef2d49a76fefa06fc0c5262567488192020260bbce6475cff48",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877/models/frozen_scene/assets/Link3.STL": "ac7a05ab3b75e8f244a28d0ca886338e45acd30e992f5489ae033573f590b62f",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877/models/frozen_scene/assets/Link8.STL": "fd49b1a4c9ecf39854d0de1ee3645239aae2427cca6ce7a24b195bf041c6098e",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877/models/frozen_scene/assets/Link5.STL": "d96dc8d494f05feac03b1f22f749f951542dd521b1c8a3234646a2c1035f9f2c",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877/models/frozen_scene/assets/Link7.STL": "ff006151147d25c431d868fc6a0f46b96275690d30526d13c741ffe51ac6fcea",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877/models/frozen_scene/assets/Link1.STL": "00ebc589d18069853db01988083deddad2f8f4544df2c4cd10d5fc56da403cc8",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877/models/frozen_scene/assets/Link6.STL": "4a27d9c31bce70799bda15268007741ef18b0f929aa3d5e810f90edc51e940ac"
+  },
+  "mujoco_version": "3.2.3",
+  "camera_name": "unknown_rgbd",
+  "camera_parent": "Link6",
+  "T_Link6_cameraGL_verified": [
+    [
+      0.02027529357959815,
+      -0.9990029411528492,
+      0.03977481663336191,
+      -0.08144712569175623
+    ],
+    [
+      -0.9997865075298128,
+      -0.02041750787674628,
+      -0.003172496405352398,
+      0.008118611687707857
+    ],
+    [
+      0.003981435871651718,
+      -0.039702001713508794,
+      -0.9992036325135834,
+      0.022852750825838
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "T_cameraGL_opticalCV": [
+    [
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      -1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      -1.0
+    ]
+  ],
+  "intrinsics_fxfycxcywh": [
+    395.76829105615616,
+    395.60275626182556,
+    324.99612428131513,
+    250.83398449607193,
+    653,
+    489
+  ],
+  "near_far_m": [
+    0.01936109956724569,
+    96.8055
+  ],
+  "settled_target_qpos": [
+    -0.10774454,
+    -0.35981311,
+    0.00588577111949851,
+    0.39502887597476455,
+    1.796182540388284e-17,
+    4.095025795666686e-17,
+    0.9186687036936189
+  ],
+  "settled_robot_qpos": [
+    -1.825812095499217,
+    0.3349661807422812,
+    -0.11920352649293574,
+    -0.010730818460017506,
+    -0.37276890309543714,
+    -0.006152439222218725,
+    -0.02499954624715729,
+    0.02500044422391421
+  ],
+  "original_arm_commands": {
+    "A": [
+      -1.8620476160152943,
+      -0.7316968510956436,
+      1.149646004213198,
+      0.0052395520586876335,
+      -1.0805313516892976,
+      1.0112842983012489
+    ],
+    "B": [
+      -1.8748377716001374,
+      -0.6682871643416028,
+      1.1179555910262458,
+      0.18328125005569168,
+      -1.2294125218572143,
+      0.9255590990958695
+    ]
+  },
+  "last_registered_actual_rows": [
+    {
+      "step": 22834,
+      "target_pos_m": [
+        -0.10774454,
+        -0.35981311,
+        0.005881752964963826
+      ],
+      "robot_qpos": [
+        -1.8583842299780717,
+        -0.6392642371396203,
+        1.0151316705305522,
+        0.004005780213966365,
+        -1.0093416197650378,
+        0.908012474633981,
+        -0.024999713656510776,
+        0.025000278929393997
+      ],
+      "source_step": 22962,
+      "simulation_time_s": 45.92400000001016,
+      "ctrl": [
+        -1.858467402039194,
+        -0.6263062884657487,
+        1.0242786089418132,
+        0.0036616157431540453,
+        -1.01060159839402,
+        0.9107574899209476,
+        -0.025,
+        0.025
+      ],
+      "robot_named_qpos": {
+        "Joint1": -1.8583842299780717,
+        "Joint2": -0.6392642371396203,
+        "Joint3": 1.0151316705305522,
+        "Joint4": 0.004005780213966365,
+        "Joint5": -1.0093416197650378,
+        "Joint6": 0.908012474633981,
+        "left_finger": -0.024999713656510776,
+        "right_finger": 0.025000278929393997
+      },
+      "guard_failure": null
+    },
+    {
+      "step": 22835,
+      "target_pos_m": [
+        -0.10774454,
+        -0.35981311,
+        0.005881752964963826
+      ],
+      "robot_qpos": [
+        -1.8583854964620425,
+        -0.6393018206111939,
+        1.0151760423579066,
+        0.004006350304165358,
+        -1.0093663145291414,
+        0.9080480953423257,
+        -0.024999713360423146,
+        0.02500027922432938
+      ],
+      "source_step": 22963,
+      "simulation_time_s": 45.92600000001016,
+      "ctrl": [
+        -1.8584686534014894,
+        -0.6263431247490621,
+        1.0243224275606284,
+        0.003662167266058197,
+        -1.010626040356755,
+        0.9107926262168506,
+        -0.025,
+        0.025
+      ],
+      "robot_named_qpos": {
+        "Joint1": -1.8583854964620425,
+        "Joint2": -0.6393018206111939,
+        "Joint3": 1.0151760423579066,
+        "Joint4": 0.004006350304165358,
+        "Joint5": -1.0093663145291414,
+        "Joint6": 0.9080480953423257,
+        "left_finger": -0.024999713360423146,
+        "right_finger": 0.02500027922432938
+      },
+      "guard_failure": "PREGRASP_UNEXPECTED_PHYSICAL_CONTACT"
+    }
+  ],
+  "static_model_time_unchanged": true,
+  "control_array_unchanged": true,
+  "registered_current": [
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-01_20261122T120214Z_b6197c/configs/pose_search.json",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-01_20261122T120214Z_b6197c/configs/pose_objective.json"
+  ]
+}

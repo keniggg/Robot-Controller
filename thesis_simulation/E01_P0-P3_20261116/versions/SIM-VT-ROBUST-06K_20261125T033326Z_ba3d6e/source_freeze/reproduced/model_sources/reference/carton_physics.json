@@ -1,0 +1,259 @@
+{
+  "schema": 1,
+  "frozen_utc": "2026-11-18T04:45:14.478094+00:00",
+  "model": {
+    "model_path": "models/SIM_E01/carton_nominal/model.xml",
+    "model_sha256": "e2821dfa90f275170b9acef6eb8cd2cf41e436f9d12b4a1df5171b83af205dc0",
+    "source_a_model_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/project/simulation/reference_scene/model.xml",
+    "source_a_model_sha256": "2f7b9f6f3d5226adaa7f3b6eb83c9042592a870ecafd141da13bc647f7a808ea",
+    "source_carton01_model": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/models/carton",
+    "texture_sha256": "ee26edc2818d59c889f1acd0efae2e7f7f16925573f973209c2a345a84cca1fd",
+    "visual_model_grade": "G0",
+    "geometry_scale_grade": "G1_conditional",
+    "physics_proxy_grade": "assumed",
+    "real_dynamic_validation": false,
+    "object_id": "CARTON_REAL_001",
+    "contact_box": {
+      "name": "target_obb",
+      "full_dimensions_m": [
+        0.0784,
+        0.02571,
+        0.0125
+      ],
+      "mass_kg": 0.005249125,
+      "density_assumed_kg_m3": 208.33333333333334,
+      "friction_assumed": [
+        0.1,
+        0.005,
+        0.0001
+      ],
+      "inertia_assumed_kg_m2": [
+        3.5748907730520836e-07,
+        2.7570197951041668e-06,
+        2.9778129088677085e-06
+      ],
+      "inertia_method": "uniform nominal cuboid"
+    },
+    "dimensions_evidence": {
+      "length_m": "CARTON-02 conditional visual top length",
+      "width_m": "CARTON-02 aligned contour extrapolation; no independent calipers",
+      "thickness_m": "P3-R assumed synthetic box thickness preserved for vertical clearance",
+      "mass_friction_basis": "preserve earlier synthetic proxy density and friction; not calibrated carton"
+    },
+    "appearance": {
+      "observed_top": "carton_top_skin group3; original texture and four 3D vertices as rigid local face",
+      "observed_top_local_m": [
+        [
+          -0.03940563097429893,
+          0.012605263695985733,
+          0.006399999999999987
+        ],
+        [
+          0.03983862065375781,
+          0.012150265162079878,
+          0.006400000000000008
+        ],
+        [
+          0.03865132255694509,
+          -0.012150265162079827,
+          0.006399999999999986
+        ],
+        [
+          -0.03908431223640402,
+          -0.012605263695985679,
+          0.006400000000000008
+        ]
+      ],
+      "observed_top_height_offset_m": 0.00015,
+      "source_uv": [
+        [
+          0.44793261868300155,
+          0.3752556237218815
+        ],
+        [
+          0.6316998468606431,
+          0.4897750511247444
+        ],
+        [
+          0.6026033690658499,
+          0.5593047034764826
+        ],
+        [
+          0.41577335375191415,
+          0.44069529652351713
+        ]
+      ],
+      "noncolliding_side": "carton_side_proxy group4; uniform green, assumed",
+      "body": "diagnostic_target",
+      "collision_visual_group_hidden": 5
+    },
+    "initialization": {
+      "position_m": [
+        0.31373939961093616,
+        0.0005041365846558814,
+        0.00625
+      ],
+      "quaternion_wxyz": [
+        0.6902136956526074,
+        1.1314792769568503e-17,
+        1.2849629021669956e-17,
+        0.7236055930778658
+      ],
+      "source": "P3-R synthetic box settled XY/yaw, exact nominal plane contact and zero carton velocity",
+      "not_a_measured_pose": true
+    },
+    "provenance_paths": {
+      "scale": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-02_20261118T022156Z_a42072/reports/CARTON-02_重投影残差专项分析.md",
+      "carton_visual_asset_sha256": {
+        "visible_surface.obj": "3c752b2016a922ecda7f15ced331367db703b9a4b51a531d447f097823cca791",
+        "source_rgb_texture.png": "ee26edc2818d59c889f1acd0efae2e7f7f16925573f973209c2a345a84cca1fd",
+        "surface_evidence.npz": "0f8cf5fd646ada572471f0d8de954110888183e2eac4a0ac33b74a4d312fd347",
+        "provenance.json": "0ac7d454628d92514bc85cf8d099bc82e010caf708e1248719e0c17a9d6b0fbc",
+        "static_reference_scene.xml": "5b552ebc63e9154565126b03faea1f9678cc15bc84c15f22155c0dfbb07debf6"
+      },
+      "source_reference_manifest_sha256": "482db01a5db21947526a752496f69a79c17a3e876dda5877017b5a79db991d09"
+    }
+  },
+  "model_preservation": {
+    "preserved_numeric_fields": [
+      "body_pos",
+      "body_quat",
+      "body_mass",
+      "body_ipos",
+      "body_iquat",
+      "body_inertia",
+      "geom_bodyid",
+      "geom_type",
+      "geom_pos",
+      "geom_quat",
+      "geom_size",
+      "geom_friction",
+      "geom_solref",
+      "geom_solimp",
+      "geom_contype",
+      "geom_conaffinity",
+      "geom_rgba",
+      "geom_group",
+      "jnt_range",
+      "jnt_axis",
+      "jnt_pos",
+      "jnt_stiffness",
+      "dof_damping",
+      "dof_armature",
+      "dof_frictionloss",
+      "actuator_ctrlrange",
+      "actuator_forcerange",
+      "actuator_gainprm",
+      "actuator_biasprm",
+      "actuator_trnid",
+      "eq_data",
+      "exclude_signature",
+      "cam_pos",
+      "cam_quat",
+      "cam_intrinsic",
+      "cam_sensorsize",
+      "cam_resolution"
+    ],
+    "all_numeric_physics_options_preserved": true,
+    "new_object_only_physical_changes": true,
+    "all_camera_fields_preserved": true
+  },
+  "trajectory": {
+    "historical_probe_width_m": 0.03,
+    "historical_final_command_gap_m": 0.02385,
+    "frozen_final_command_gap_m": 0.01956,
+    "extension_speed_m_s": 0.03,
+    "extension_steps": 72,
+    "segments": [
+      {
+        "name": "observe",
+        "steps": 150,
+        "duration_s": 0.3
+      },
+      {
+        "name": "approach",
+        "steps": 8880,
+        "duration_s": 17.76
+      },
+      {
+        "name": "pregrasp_dwell",
+        "steps": 200,
+        "duration_s": 0.4
+      },
+      {
+        "name": "close",
+        "steps": 444,
+        "duration_s": 0.888
+      },
+      {
+        "name": "close_extension",
+        "steps": 72,
+        "duration_s": 0.14400000000000002
+      },
+      {
+        "name": "hold",
+        "steps": 500,
+        "duration_s": 1.0
+      }
+    ]
+  },
+  "dt_s": 0.002,
+  "fps": 15,
+  "seed": 17,
+  "stochastic_inputs": false,
+  "camera_intrinsics": {
+    "width": 653,
+    "height": 489,
+    "fx": 395.7682800292969,
+    "fy": 395.6027526855469,
+    "cx": 324.9961242675781,
+    "cy": 250.833984375,
+    "depth_unit": "m"
+  },
+  "source_actuator_sha256": "d5ab62d0bc5d38a0d41a3d8715f8e921a3da51f582b365658f3164b7ae6f5293",
+  "trajectory_scope": "historical A joint position commands with inserted S0, S2, closure extension and S4; no online control feedback",
+  "initialized_once": true,
+  "hidden_gt_only_experimental_initialization": true,
+  "control_path": "models/SIM_E01/carton_nominal/frozen_controls.npz",
+  "expected_order": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4"
+  ],
+  "engineering_guards": {
+    "normal_force_positive_n": 1e-06,
+    "persistent_bilateral_min_s": 0.7,
+    "opening_max_m": 0.0501,
+    "joint_limit_numeric_tolerance": 1e-06,
+    "reject_unexpected_penetration_m": 0.0,
+    "pregrasp_joint_speed_max_rad_s": 0.01,
+    "pregrasp_joint_position_error_max_rad": 0.018,
+    "object_translation_budget_m": 0.025,
+    "object_tilt_budget_deg": 25.0
+  },
+  "new_physics_steps_before_freeze": 0,
+  "asset_sha256": {
+    "models/SIM_E01/carton_nominal/surface_evidence.npz": "0f8cf5fd646ada572471f0d8de954110888183e2eac4a0ac33b74a4d312fd347",
+    "models/SIM_E01/carton_nominal/static_initial.npz": "932aff368b363aafdaad27af07865d8f61cb1245250682cee84dd61d2bb49620",
+    "models/SIM_E01/carton_nominal/static_reference_scene.xml": "5b552ebc63e9154565126b03faea1f9678cc15bc84c15f22155c0dfbb07debf6",
+    "models/SIM_E01/carton_nominal/provenance.json": "0ac7d454628d92514bc85cf8d099bc82e010caf708e1248719e0c17a9d6b0fbc",
+    "models/SIM_E01/carton_nominal/visible_surface.obj": "3c752b2016a922ecda7f15ced331367db703b9a4b51a531d447f097823cca791",
+    "models/SIM_E01/carton_nominal/frozen_controls.npz": "f8431ba0bfc0bf0264cc68cb8e0d26283cd79c0e69445357ea3903c85ad293a4",
+    "models/SIM_E01/carton_nominal/source_rgb_texture.png": "ee26edc2818d59c889f1acd0efae2e7f7f16925573f973209c2a345a84cca1fd",
+    "models/SIM_E01/carton_nominal/model.xml": "e2821dfa90f275170b9acef6eb8cd2cf41e436f9d12b4a1df5171b83af205dc0",
+    "models/SIM_E01/carton_nominal/source_control_bank_manifest.json": "4933cdbaa8a3c5b722e4ab9e2c872a9173d2d0c8d424d20f2b1fe42c9c6d3c35",
+    "models/SIM_E01/carton_nominal/assets/Link4.STL": "d71631f2276387d6f096388edaabf2cf6b6ad081f78768ab72ad02cd31b33d07",
+    "models/SIM_E01/carton_nominal/assets/Link2.STL": "52720425532822c71f0c71c4372f3a198e21095b4238f2dac3cc75a4013ec740",
+    "models/SIM_E01/carton_nominal/assets/base_link.STL": "32310d1b2a556da303235b6bb322cac9854ab942554993df50bc81dfc6e3751f",
+    "models/SIM_E01/carton_nominal/assets/Grasp_base_measured_camera.STL": "07e4d4e1438f859511e38f6978e03347dda50ef204312dd1e5cfb4220f8036e7",
+    "models/SIM_E01/carton_nominal/assets/Grasp_base.STL": "ac32d9d5aada7ef2d49a76fefa06fc0c5262567488192020260bbce6475cff48",
+    "models/SIM_E01/carton_nominal/assets/Link3.STL": "ac7a05ab3b75e8f244a28d0ca886338e45acd30e992f5489ae033573f590b62f",
+    "models/SIM_E01/carton_nominal/assets/Link8.STL": "fd49b1a4c9ecf39854d0de1ee3645239aae2427cca6ce7a24b195bf041c6098e",
+    "models/SIM_E01/carton_nominal/assets/Link5.STL": "d96dc8d494f05feac03b1f22f749f951542dd521b1c8a3234646a2c1035f9f2c",
+    "models/SIM_E01/carton_nominal/assets/Link7.STL": "ff006151147d25c431d868fc6a0f46b96275690d30526d13c741ffe51ac6fcea",
+    "models/SIM_E01/carton_nominal/assets/Link1.STL": "00ebc589d18069853db01988083deddad2f8f4544df2c4cd10d5fc56da403cc8",
+    "models/SIM_E01/carton_nominal/assets/Link6.STL": "4a27d9c31bce70799bda15268007741ef18b0f929aa3d5e810f90edc51e940ac"
+  }
+}

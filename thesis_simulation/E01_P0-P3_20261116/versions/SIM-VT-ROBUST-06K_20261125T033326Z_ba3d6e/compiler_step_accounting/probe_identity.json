@@ -1,0 +1,20 @@
+{
+  "fixture": "e36a4bb37c52076469ca2445d1cfe18004ab5f7e60b927357a0094a795184ff6",
+  "frozen_probe": "ce70e77d75b55bf3dd414b9ff82d6d86bdeec13e09e47acc43535452535a7b69",
+  "fixture_caller_return_pc": 4199003,
+  "fixture_disassembly": "\n/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K_20261125T033326Z_ba3d6e/compiler_step_accounting/fixture:     file format elf64-x86-64\n\n\nDisassembly of section .init:\n\nDisassembly of section .plt:\n\nDisassembly of section .plt.sec:\n\nDisassembly of section .text:\n\n0000000000401234 <fixed_caller>:\n  401234:\tf3 0f 1e fa          \tendbr64 \n  401238:\t55                   \tpush   %rbp\n  401239:\t48 89 e5             \tmov    %rsp,%rbp\n  40123c:\t48 83 ec 10          \tsub    $0x10,%rsp\n  401240:\t48 89 7d f8          \tmov    %rdi,-0x8(%rbp)\n  401244:\t48 89 75 f0          \tmov    %rsi,-0x10(%rbp)\n  401248:\t48 8b 55 f0          \tmov    -0x10(%rbp),%rdx\n  40124c:\t48 8b 45 f8          \tmov    -0x8(%rbp),%rax\n  401250:\t48 89 d6             \tmov    %rdx,%rsi\n  401253:\t48 89 c7             \tmov    %rax,%rdi\n  401256:\te8 8d ff ff ff       \tcallq  4011e8 <fixture_step>\n  40125b:\t90                   \tnop\n  40125c:\tc9                   \tleaveq \n  40125d:\tc3                   \tretq   \n\nDisassembly of section .fini:\n",
+  "cc_options": [
+    "cc",
+    "-std=c11",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-O0",
+    "-g",
+    "-fno-omit-frame-pointer",
+    "-fno-inline",
+    "-fno-pie",
+    "-no-pie",
+    "-Wl,-z,now"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "status": "PASS_NO_MODEL_ISOLATION_ONLY",
+  "smoke_receipt": "tests/isolation/attempt_03/smoke_receipt.json",
+  "xml_load": 0,
+  "xml_compile": 0,
+  "new_mjb": 0,
+  "mj_step": 0,
+  "sdk_version_query": 1,
+  "actual_model_builds": 0,
+  "positive_worker_linkable": false,
+  "positive_worker_qualification": "requires matching independent approval and actual integrated counter adapter in this isolation",
+  "original_build_dependencies_unresolved": "this pins the current no-model/build-only library closure; no claim to the 19 dependencies of the full historical native executor",
+  "production_motion_grant": null
+}

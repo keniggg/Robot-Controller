@@ -1,0 +1,141 @@
+{
+  "version": "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92",
+  "scope": "simulation-derived static diagnostic",
+  "physical_source_group_ids": [
+    "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref"
+  ],
+  "frozen_inputs": [
+    {
+      "path": "configs/protocol.json",
+      "sha256": "97975e8dcd15eb25b8861db7d8e9be2d5518dc9e011bcfed840de48ecf6e8a0b"
+    },
+    {
+      "path": "supervision/matrix/score_receipt.json",
+      "sha256": "a7e801b85d6851a273b97bb370a98940744b854e02997d0f8d4917eb4c924814"
+    },
+    {
+      "path": "diagnostics/prediction/prediction_receipt.json",
+      "sha256": "3f16449a3e96bae53a6eac6fa0938fb6e47490c9b9abf91ac3db9b58340b9ab4"
+    },
+    {
+      "path": "supervision/matrix/scored_index.jsonl",
+      "sha256": "209a1989114b76611f7fc96325cf56be1efd42d99f01fee44ea8c37a288b58da"
+    },
+    {
+      "path": "supervision/matrix/paired_comparisons.json",
+      "sha256": "7a5f5403df62dabd1ac43b0dbef20dc23b0787c5f967271c32be33892c8d22dc"
+    },
+    {
+      "path": "models/frozen_scene/model.xml",
+      "sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57"
+    }
+  ],
+  "script": {
+    "path": "source/make_static_appearance_figures.py",
+    "sha256": "0eca7639fc3e1a75700c34f83e62b36a618c042542053ab7f9d1bb25bd1ba725"
+  },
+  "command": "python3 source/make_static_appearance_figures.py --root .",
+  "software": {
+    "matplotlib": "3.7.5",
+    "numpy": "1.24.4"
+  },
+  "figures": [
+    {
+      "id": "F01_static_appearance_matrix",
+      "title": "Wrist-camera appearance comparison",
+      "png": {
+        "path": "thesis_png/F01_static_appearance_matrix.png",
+        "sha256": "739142713921c438ca97346fb1433ca7e1c19defa679c541289846f888657472"
+      },
+      "pdf": {
+        "path": "thesis_pdf/F01_static_appearance_matrix.pdf",
+        "sha256": "e53f22c4817fc7495ee3d93096fa1252a3571d42919b004c9b5bd22229b2e07e"
+      },
+      "numerical_sources": [
+        {
+          "path": "numerical_sources/F01_static_appearance_matrix_cells.csv",
+          "sha256": "0aa6fc7d778a6da612a3160ecf1cb29ce577f2c5a714c362cfe95ab3c7c55068"
+        }
+      ],
+      "exposure_ids": [
+        "APPEARANCE-01-static-D0__A",
+        "APPEARANCE-01-static-D0__B",
+        "APPEARANCE-01-static-D0__C",
+        "APPEARANCE-01-static-D0__D",
+        "APPEARANCE-01-static-D1__A",
+        "APPEARANCE-01-static-D1__B",
+        "APPEARANCE-01-static-D1__C",
+        "APPEARANCE-01-static-D1__D",
+        "APPEARANCE-01-static-D2__A",
+        "APPEARANCE-01-static-D2__B",
+        "APPEARANCE-01-static-D2__C",
+        "APPEARANCE-01-static-D2__D"
+      ],
+      "cell_ids": [
+        "D0__A",
+        "D0__B",
+        "D0__C",
+        "D0__D",
+        "D1__A",
+        "D1__B",
+        "D1__C",
+        "D1__D",
+        "D2__A",
+        "D2__B",
+        "D2__C",
+        "D2__D"
+      ]
+    },
+    {
+      "id": "F02_static_detection_quality",
+      "title": "Detection outcome and geometric coverage",
+      "png": {
+        "path": "thesis_png/F02_static_detection_quality.png",
+        "sha256": "2add302e58d6fe6c974b53676893ab99a45f4ac34c609bd2482bfb44ac4c238c"
+      },
+      "pdf": {
+        "path": "thesis_pdf/F02_static_detection_quality.pdf",
+        "sha256": "c989ce48353566ff5236cc5e8236b4070c765f9115ab1aa2b705eae62febbe58"
+      },
+      "numerical_sources": [
+        {
+          "path": "numerical_sources/F02_static_detection_quality_cells.csv",
+          "sha256": "0aa6fc7d778a6da612a3160ecf1cb29ce577f2c5a714c362cfe95ab3c7c55068"
+        },
+        {
+          "path": "numerical_sources/F02_static_detection_quality_pairs.csv",
+          "sha256": "97d8329e64cbb21a5eb363e46f80821a8d59a0398fcd65582dcd1f7ff0adb1b8"
+        }
+      ],
+      "exposure_ids": [
+        "APPEARANCE-01-static-D0__A",
+        "APPEARANCE-01-static-D0__B",
+        "APPEARANCE-01-static-D0__C",
+        "APPEARANCE-01-static-D0__D",
+        "APPEARANCE-01-static-D1__A",
+        "APPEARANCE-01-static-D1__B",
+        "APPEARANCE-01-static-D1__C",
+        "APPEARANCE-01-static-D1__D",
+        "APPEARANCE-01-static-D2__A",
+        "APPEARANCE-01-static-D2__B",
+        "APPEARANCE-01-static-D2__C",
+        "APPEARANCE-01-static-D2__D"
+      ],
+      "cell_ids": [
+        "D0__A",
+        "D0__B",
+        "D0__C",
+        "D0__D",
+        "D1__A",
+        "D1__B",
+        "D1__C",
+        "D1__D",
+        "D2__A",
+        "D2__B",
+        "D2__C",
+        "D2__D"
+      ]
+    }
+  ],
+  "output_paths_relative_to": "figures/"
+}

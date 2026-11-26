@@ -1,0 +1,23 @@
+{
+  "timing_subcases": 986,
+  "all_pass": true,
+  "mathematical_membership_only": true,
+  "dt_seconds_exact": "1/500",
+  "interval_source": "361a4dccd3f203484e7e1e692530e90810cb56c5b02fe967c6e7349dcdadb133",
+  "rule_hash": "c4d41b65ed1392d051f2bcd85d2be57fc4e1c80fc50d85afbaba18c0d570733d",
+  "raw_replay_sha": "024f9159920e3a1718c0fee73c2cf141dc446be7be05914189594e999cc010e5",
+  "witness_table_sha": "e90ba8c2a91a8e96c9182884f249e720ce5632756f0e36cd099bc36800c68a30",
+  "global_maximum_upper": {
+    "peak_arm_speed_upper_rad_s": 0.0011874234709940983,
+    "peak_finger_speed_upper_m_s": 9.275530891972309e-06,
+    "common_speed_upper_m_s": 9.275495285905606e-06,
+    "differential_speed_upper_m_s": 8.495374542769773e-11,
+    "slider_difference_speed_upper_m_s": 1.6990749085539543e-10,
+    "linkage_residual_upper_m": 1.1253333543972956e-06,
+    "dwell_arm_span_upper_rad": 0.00012377300455668208,
+    "dwell_finger_span_upper_m": 1.1320837147582587e-07,
+    "hold_arm_span_upper_rad": 2.663095281318917e-05,
+    "hold_finger_span_upper_m": 8.026881277711785e-09
+  },
+  "physical_integrations": 0
+}

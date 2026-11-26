@@ -1,0 +1,87 @@
+{
+  "build": {
+    "path": "/home/zhuyupei/ssd_data/实验记录/Robot-Controller/maintenance/simulation_task_loop_20261105T094923Z/moveit_core_build_r7b/results.json",
+    "sha256": "5f92da13969b5ad79101883042bce53bb5d1ff25b444f53c8b94af05b1aee0aa"
+  },
+  "execution_authority": false,
+  "mj_step_calls": 0,
+  "motion_authorized": false,
+  "native_rejection": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-CARTON-BIND-01_20261119T083830Z_b870d6/plans/native_fcl_01/stationary_native_plan.json",
+    "sha256": "b877f6e455df9c19663e126798a307723e4c70f5d6ba297dd2d1db56f01a257e"
+  },
+  "query": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-CARTON-BIND-01_20261119T083830Z_b870d6/plans/fcl_pair_diagnostic/moveit_query.json",
+    "sha256": "4bea3f8e7c63d8aa96594726f5d63296f1fe4af03c56b065b6b64ffb04329f3e"
+  },
+  "result": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-CARTON-BIND-01_20261119T083830Z_b870d6/plans/fcl_pair_diagnostic/moveit_contact_pairs.json",
+    "sha256": "ef3c40ff509b3794c2caf83537ecbb1d70852e4a9f5b661edcb144e1254089b6"
+  },
+  "result_summary": {
+    "bounds": "true",
+    "collision": "true",
+    "contacts": [
+      {
+        "depth_m": "1.4901160860780749e-10",
+        "first": "base_link",
+        "second": "observed_support"
+      },
+      {
+        "depth_m": "1.4901160860780749e-10",
+        "first": "base_link",
+        "second": "observed_support"
+      },
+      {
+        "depth_m": "1.4901160860780749e-10",
+        "first": "base_link",
+        "second": "observed_support"
+      },
+      {
+        "depth_m": "1.4901160860780749e-10",
+        "first": "base_link",
+        "second": "observed_support"
+      },
+      {
+        "depth_m": "1.4901160860780749e-10",
+        "first": "base_link",
+        "second": "observed_support"
+      }
+    ],
+    "tool0_transform_row_major": [
+      "0.2818924001993714",
+      "0.95150928894368991",
+      "-0.12315335059880687",
+      "-0.063525423745086573",
+      "0.8410896864122569",
+      "-0.30683342514044687",
+      "-0.44544515782250294",
+      "-0.21857858196013691",
+      "-0.46163276976485285",
+      "0.021984591660003553",
+      "-0.88679866013023123",
+      "0.083548801215239638",
+      "0",
+      "0",
+      "0",
+      "1"
+    ]
+  },
+  "robot": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-CARTON-BIND-01_20261119T083830Z_b870d6/plans/native_fcl_01/native/robot_only.urdf",
+    "sha256": "bd759f3b3c9ef38d1464558944cf4500cc226f067b5b9482edb36a06566b7bdb"
+  },
+  "same_model": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-CARTON-BIND-01_20261119T083830Z_b870d6/models/worker_preflight_03/scene/model.xml",
+    "sha256": "e2821dfa90f275170b9acef6eb8cd2cf41e436f9d12b4a1df5171b83af205dc0"
+  },
+  "schema": 1,
+  "source": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/moveit_scene_probe.cpp",
+    "sha256": "1d756153b75e4751570862d7f4ee5107653c15c99ce9a1b868a07493aad440c2"
+  },
+  "srdf": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/src/real-arm/alicia_d_moveit/config/alicia_d_descriptions.srdf",
+    "sha256": "ac14d9a4de083d30444b3c8e762bc166a61382ec334ac455a93ac792ae6a42c2"
+  }
+}

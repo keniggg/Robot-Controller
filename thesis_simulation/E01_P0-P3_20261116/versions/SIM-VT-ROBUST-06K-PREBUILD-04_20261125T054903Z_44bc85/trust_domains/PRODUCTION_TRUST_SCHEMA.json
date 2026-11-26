@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "title": "独立固定摘要的 Ed25519 公钥登记表",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "PREBUILD04-PUBLIC-REGISTRY/v1"
+    },
+    "request_id": {
+      "const": "06K-ba3d6e-build-01"
+    },
+    "as_of": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "refresh_by": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "bindings": {
+      "type": "array",
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "domain": {
+            "type": "string",
+            "minLength": 1,
+            "enum": [
+              "TEST_SIGNING",
+              "RELEASE_CANDIDATE",
+              "PRODUCTION_AUTHORIZATION",
+              "OFF_GUEST_WITNESS"
+            ]
+          },
+          "role": {
+            "type": "string",
+            "minLength": 1
+          },
+          "signed_object": {
+            "type": "string",
+            "minLength": 1
+          },
+          "key_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "public_key_hex": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "public_key_sha256": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "subject": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_reference": {
+            "type": "string",
+            "minLength": 1
+          },
+          "not_before": {
+            "type": "string",
+            "minLength": 1,
+            "format": "date-time"
+          },
+          "expires_at": {
+            "type": "string",
+            "minLength": 1,
+            "format": "date-time"
+          },
+          "status": {
+            "type": "string",
+            "minLength": 1,
+            "enum": [
+              "ACTIVE",
+              "REVOKED"
+            ]
+          },
+          "revocation_reference": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "domain",
+          "role",
+          "signed_object",
+          "key_id",
+          "public_key_hex",
+          "public_key_sha256",
+          "subject",
+          "source_reference",
+          "not_before",
+          "expires_at",
+          "status",
+          "revocation_reference"
+        ]
+      }
+    }
+  },
+  "required": [
+    "schema",
+    "request_id",
+    "as_of",
+    "refresh_by",
+    "bindings"
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "series": [
+    {
+      "which": "left",
+      "old_formal_integrations": 22835,
+      "outside_source_box": 13824,
+      "inside": 9011,
+      "first_local_step": 1,
+      "first_source_step": 129
+    },
+    {
+      "which": "right",
+      "old_formal_integrations": 22835,
+      "outside_source_box": 13926,
+      "inside": 8909,
+      "first_local_step": 1,
+      "first_source_step": 129
+    },
+    {
+      "which": "either",
+      "old_formal_integrations": 22835,
+      "outside_source_box": 13929,
+      "inside": 8906,
+      "first_local_step": 1,
+      "first_source_step": 129
+    }
+  ],
+  "domain_m": [
+    [
+      -4.537528427127347e-07,
+      4.537528427127347e-07
+    ],
+    [
+      -4.4422391420884116e-07,
+      4.4422391420884116e-07
+    ]
+  ],
+  "nominal_lower_bound_mm": 2.7061693122033237,
+  "conditional_lower_bound_mm": 2.705715559360611
+}

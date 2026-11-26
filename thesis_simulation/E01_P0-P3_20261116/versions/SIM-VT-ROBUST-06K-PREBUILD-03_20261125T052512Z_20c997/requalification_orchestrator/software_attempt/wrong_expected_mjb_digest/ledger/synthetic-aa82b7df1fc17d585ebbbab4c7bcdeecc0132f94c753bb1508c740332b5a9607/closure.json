@@ -1,0 +1,16 @@
+{
+  "build_id": "synthetic-postbuild-interface",
+  "mode": "synthetic",
+  "manifest_sha256": "7d09f759cbe4b3f532f8f724fa42e5763e46a9592bfe828a9e618687eb724c45",
+  "custody_claim_sha256": "836b96ca161030b22255a75ee23799f0ee1eb778f57b6a0d03469d06614f0393",
+  "stage": "input_identity",
+  "ordinal": 0,
+  "reason": "OUTPUT_DIGEST_MISMATCH",
+  "completed": 0,
+  "monotonic_ns": 13703978693825,
+  "previous_receipt_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "retry": false,
+  "status": "FAILED_CLOSED",
+  "motion_permission": false,
+  "real_model_executions_by_orchestrator": 0
+}

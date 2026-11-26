@@ -1,0 +1,20 @@
+--- SETTLE-03/a_physics_worker.py
++++ CONTROL-HANDOFF-01/a_physics_worker.py
+@@ -87,6 +87,17 @@
+ 
+ 
+ def main():
++    # The extra entrypoint exists only in this SSD research copy. Dispatch
++    # before any nominal reset/controller write, and refuse mixed CLI modes.
++    import sys
++    if '--research-control-handoff' in sys.argv[1:]:
++        from .research_control_handoff import run
++        def original_owner_step(mj, model, data):
++            mj.mj_step(model, data)
++        def original_owner_reference(backend, model, data, joints, actuators, targets):
++            backend._command_arm_joint_positions(model, data, joints, actuators, targets)
++        return run(sys.argv[1:], step_engine=original_owner_step,
++                   write_reference=original_owner_reference, check_stop_deadline=check_stop_deadline)
+     parser=argparse.ArgumentParser(description=__doc__)
+     parser.add_argument('--static-scene',type=Path,required=True)
+     parser.add_argument('--static-zip',type=Path,required=True)

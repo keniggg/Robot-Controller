@@ -1,0 +1,19 @@
+{
+  "registered_utc": "2026-11-19T16:13:32.143805+00:00",
+  "physics_step_max": 500,
+  "physics_dt_s": 0.002,
+  "simulated_time_max_s": 1.0,
+  "physical_wall_limit_s": 15.0,
+  "individual_step_wall_limit_s": 2.0,
+  "progress_watchdog_s": 5.0,
+  "isolation_timeout_s": 120,
+  "cpu_affinity": [
+    0,
+    1
+  ],
+  "physical_characterization_trials_max": 1,
+  "state_restore_integrations": 0,
+  "auto_retry": false,
+  "early_stop_on_complete_window": true,
+  "scope": "same model, no command change, no vision or hardware"
+}

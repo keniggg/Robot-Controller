@@ -1,0 +1,21 @@
+{
+  "status": "INDEPENDENT_EXTRACTION_PASS",
+  "zip": "Windows_手动交接_SIM-VT-CONTROL-HANDOFF-01_20261120T042421Z_0b18bf.zip",
+  "bytes": 11255974,
+  "sha256": "f280ca2d6978edccbbeae954dc835c80056753d354c4c83a31dd76df229bf6b6",
+  "archive_members": 232,
+  "manifest_payload_count": 231,
+  "zip_csv_sha256": "3cdef634ac461fc7e2243cf7b2437d8af3fa3ec73799905689340b9f20c5da0e",
+  "windows_csv_utf8_bom": true,
+  "original_version_reads_for_postextract_audits": 0,
+  "physical_runs": 0,
+  "trace_audit": {
+    "status": "SEALED_TRACE_READBACK_PASS",
+    "rows": 101,
+    "new_physical_steps": 100
+  },
+  "native_fcl_archive_audit": {
+    "status": "PASS",
+    "queries": 2
+  }
+}

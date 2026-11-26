@@ -1,0 +1,8 @@
+{
+  "old_import_problem": "frozen_helpers.load compares migrated HERE/vendor absolute path against historical copied_path; StopIteration expected",
+  "history_files_verified": 1725,
+  "historical_tar_sha256": "51b15911a5c405a314831281c756c9a892ccec0949845c76961713322cbbc729",
+  "production_scoped_files": 35,
+  "guard": "no historical entrypoint executed; no ROS/SDK imports or external service calls",
+  "completed_utc": "2026-10-27T11:29:45.833923+00:00"
+}

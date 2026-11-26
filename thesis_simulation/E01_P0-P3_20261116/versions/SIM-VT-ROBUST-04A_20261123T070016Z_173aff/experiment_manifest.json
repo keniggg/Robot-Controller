@@ -1,0 +1,51 @@
+{
+  "decision": {
+    "task": "SIM-VT-ROBUST-04A",
+    "version": "SIM-VT-ROBUST-04A_20261123T070016Z_173aff",
+    "zero_motion_result": "ZERO_MOTION_RESTORE_AND_STATIC_POSE_CHECK_PASS",
+    "required_first_six_static_items_passed": true,
+    "ready_to_submit_dynamic_validation_design": true,
+    "dynamic_motion_admission": "BLOCKED",
+    "formal_M0_M6": "HOLD",
+    "physical_trials": 0,
+    "authorization_to_run_next_motion": false
+  },
+  "domain": "simulation-derived / zero-motion / static geometric validation",
+  "source_state_sha256": "83d826086a913604d19cd64fa38e487248c291d40656c9008d514283846281cb",
+  "scene_sha256": "e7793bc1944ade79ccf794d042c3d4a45ca386ce7d719cebb5747a10f98898cf",
+  "model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+  "trajectory_sha256": "cd6873963546a6f20a8bc1ab1658e129e1de216ec6e506404a0891d24428c1fe",
+  "source_fcl_cases": 1,
+  "pose_fcl_cases": 6,
+  "explicit_pair_distance_calls": 315,
+  "restoration": {
+    "full_setstate_attempts": 1,
+    "successful_setstate": 1,
+    "ctrl_restore_attempts": 1,
+    "ctrl_scalars_committed": 8,
+    "forward_on_restored_instance": 1,
+    "kinematics_calls": 1,
+    "warmstart_reapply": 1,
+    "warmstart_only_scalars": 14,
+    "mj_step": 0,
+    "external_actuator_dispatch": 0,
+    "hardware_connections": 0,
+    "ros_control_messages": 0,
+    "serial_commands": 0,
+    "renderer_instances": 0,
+    "rgbd_exposures": 0,
+    "yolo_inferences": 0,
+    "controllers": 0,
+    "formal_motion": 0
+  },
+  "records": [
+    "source_snapshot/prior_binding_sources.json",
+    "certificate_binding/identity_files.csv",
+    "state_readback/13_groups.csv",
+    "source_fcl/frozen_inputs.json",
+    "collision_pairs/coverage_summary.json",
+    "finger_comparison/sensitivity_summary.json",
+    "results/acceptance.json",
+    "figures/figure_manifest.json"
+  ]
+}

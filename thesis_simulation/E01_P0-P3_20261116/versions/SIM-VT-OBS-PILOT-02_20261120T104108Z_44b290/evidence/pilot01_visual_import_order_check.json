@@ -1,0 +1,68 @@
+{
+  "status": "IMPORT_ORDER_PASS",
+  "working_order": "apply frozen visual imports before original worker",
+  "inference_calls": 0,
+  "weight_load_count": 0,
+  "new_mj_steps": 0,
+  "render_calls": 0,
+  "startup_numpy_loaded": false,
+  "numpy_loaded_before_original_worker": false,
+  "numpy_after_original_worker_import": {
+    "name": "numpy",
+    "version": "1.24.4",
+    "path": "/home/zhuyupei/.local/lib/python3.8/site-packages/numpy/__init__.py"
+  },
+  "original_engine_numpy_is_canonical": true,
+  "engine_modules": [
+    {
+      "name": "numpy",
+      "version": "1.24.4",
+      "path": "/home/zhuyupei/.local/lib/python3.8/site-packages/numpy/__init__.py"
+    },
+    {
+      "name": "mujoco",
+      "version": "3.2.3",
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/__init__.py"
+    },
+    {
+      "name": "mujoco_digital_twin_server",
+      "version": null,
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/tools/mujoco_digital_twin_server.py"
+    }
+  ],
+  "actual_module_origins": [
+    {
+      "name": "numpy",
+      "version": "1.24.4",
+      "path": "/home/zhuyupei/.local/lib/python3.8/site-packages/numpy/__init__.py"
+    },
+    {
+      "name": "cv2",
+      "version": "4.13.0",
+      "path": "/home/zhuyupei/.local/lib/python3.8/site-packages/cv2/__init__.py"
+    },
+    {
+      "name": "torch",
+      "version": "2.4.1+cpu",
+      "path": "/home/zhuyupei/.local/lib/python3.8/site-packages/torch/__init__.py"
+    },
+    {
+      "name": "ultralytics",
+      "version": "8.4.80",
+      "path": "/home/zhuyupei/.local/lib/python3.8/site-packages/ultralytics/__init__.py"
+    },
+    {
+      "name": "matplotlib",
+      "version": "3.7.5",
+      "path": "/home/zhuyupei/.local/lib/python3.8/site-packages/matplotlib/__init__.py"
+    },
+    {
+      "name": "mpl_toolkits.mplot3d",
+      "version": null,
+      "path": "/home/zhuyupei/.local/lib/python3.8/site-packages/mpl_toolkits/mplot3d/__init__.py"
+    }
+  ],
+  "yolo_class": "ultralytics.models.yolo.model.YOLO",
+  "frozen_versions_match": true,
+  "numpy_matches_frozen_user_site": true
+}

@@ -1,0 +1,30 @@
+{
+  "status": "ISOLATED_TRUTH_SEALED",
+  "exposures": 1013,
+  "matched_rgb_depth": 1013,
+  "new_mj_step_calls": 0,
+  "new_detector_calls": 0,
+  "prediction_stream_sha256": "f51fb175e0826ffbf2b6ae22f16c2d9f7996e65c0e36377ab3d201c9b836889c",
+  "shards": [
+    {
+      "path": "supervision/visibility_001_00/visibility_receipt.json",
+      "sha256": "ef96841c96da577a672e4df4110a8c9a3eb4e957fc7cc8b44dcca4d4aea539c1"
+    },
+    {
+      "path": "supervision/visibility_001_01/visibility_receipt.json",
+      "sha256": "78d9528201576d9f686dc1f54c6067b1e32e8ffc3c02d683c0761029eccbc00c"
+    },
+    {
+      "path": "supervision/visibility_001_02/visibility_receipt.json",
+      "sha256": "775c7444f31c571cbccd72a46150aa91a6078e4a40497b8e6caf588d647cc011"
+    },
+    {
+      "path": "supervision/visibility_001_03/visibility_receipt.json",
+      "sha256": "1d2689d65c98e63167949b3100de514112b28b69101974a30e3bd06610ea5003"
+    }
+  ],
+  "index": {
+    "path": "supervision/visible_frames.jsonl",
+    "sha256": "4adadec0b1109f60d37b819cdc1dfd1199c14c58b8b678d840f44f45a711c324"
+  }
+}

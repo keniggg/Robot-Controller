@@ -1,0 +1,796 @@
+{
+  "schema_version": 1,
+  "source_type": "abstract_simulation",
+  "measurement_unit": "dimensionless relative response",
+  "real_sensor_calibration_valid": false,
+  "physical_channel_mapping_valid": false,
+  "model_input_scope": "strict regular-only slots; no source IDs, paths or data from other partitions returned by loader",
+  "frozen_config": {
+    "path": "configs/abstract_tactile_v1.json",
+    "sha256": "547f797cff095a0511cddf88dc7654a724e68b45e8d4275f06cfec07cbc8db01",
+    "values": {
+      "schema_version": 1,
+      "model": "r = F / (F + F_ref)",
+      "physics_dt_s": 0.002,
+      "sample_every_steps": 5,
+      "max_sample_age_s": 0.04,
+      "baseline_relative_response": 0.0,
+      "measurement_unit": "dimensionless relative response",
+      "scope": "abstract_simulation, relative bounded scalar per finger, no device calibration",
+      "parameter_choice": "0.3 N yields intermediate response for both low and typical frozen positive forces; 0.1/0.6 N bracket this assumed scale",
+      "source_force_unit": "N",
+      "source_force_scope": "positive target-side normal force on each finger; internally generated observation only",
+      "timing": "use saved monotonically increasing step/time; as-of delivered sample, causal latest-past only",
+      "quality": "observation expires after 0.040 s; no default zero after expiry",
+      "random_seed": null,
+      "conditions": {
+        "nominal": {
+          "reference_force_N": 0.3,
+          "delay_steps": 0,
+          "dropping": null
+        },
+        "ref_low": {
+          "reference_force_N": 0.1,
+          "delay_steps": 0,
+          "dropping": null
+        },
+        "ref_high": {
+          "reference_force_N": 0.6,
+          "delay_steps": 0,
+          "dropping": null
+        },
+        "delay30": {
+          "reference_force_N": 0.3,
+          "delay_steps": 15,
+          "dropping": null
+        },
+        "drop_burst": {
+          "reference_force_N": 0.3,
+          "delay_steps": 0,
+          "dropping": {
+            "period_ticks": 50,
+            "start_tick_mod": 20,
+            "end_tick_mod_inclusive": 25
+          }
+        }
+      },
+      "assumed_fault_scope": "zero noise; deterministic nominal delivery, constant delay branch and event-independent burst losses; no physical sensor timing or noise claim"
+    }
+  },
+  "implementation_sha256": "11ad46a5399b967e99a5327525d000dcdc075fd0de40bf1ce984e1d79aeaa357",
+  "source_paths_sha256": {
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/datasets/SIM_E01/physics_truth/nominal_01/steps.jsonl": "426dc35f698ac17e77346ec1d4d4554893c526f3a89427c1a8186b449805506f",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/datasets/SIM_E01/annotations/nominal_01/multimodal_frames.jsonl": "d7dc6e0bae1f42f94a4b4f65ea0d6b190b1b963704b61c3b391ec2be3563ae41",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/datasets/SIM_E01/physics_truth/nominal_02/steps.jsonl": "92a9e02090b486233ee557ee157b2a8439a7849cae151c13016dbb56eb048021",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d/datasets/SIM_E01/annotations/nominal_02/multimodal_frames.jsonl": "f12a67e0c526e08966eb8a123be92cfafc8e83f626b70a37ec7ad3803891818f"
+  },
+  "sampling_interval_ms": 10.0,
+  "statistics": {
+    "path": "results/SIM_E02_A/observation_statistics.json",
+    "sha256": "cda3c32f7c4cda79f0fcc167573c77530575c20a666b9e90fd5f412ab0ca006a"
+  },
+  "artifacts": {
+    "nominal": {
+      "nominal_01": {
+        "scheduled_tactile_attempts": 2050,
+        "attempt_status_counts": {
+          "delivered": 2050
+        },
+        "tactile_delivered": 2050,
+        "all_visual_rows": 317,
+        "regular_model_rows": 308,
+        "nonregular_audit_rows": 9,
+        "regular_tactile_available": 308,
+        "regular_tactile_missing": 0,
+        "regular_new_sample": 308,
+        "regular_missing_reasons": {},
+        "regular_age_s_min": 0.0,
+        "regular_age_s_max": 0.008,
+        "regular_target_available": 0,
+        "regular_rgbd_available": 308,
+        "regular_detection_status": {
+          "no_detection": 103,
+          "not_scheduled": 205
+        },
+        "regular_tracking_status": {
+          "lost": 308
+        },
+        "first_positive": {
+          "left": {
+            "source_step": 9545,
+            "source_timestamp_sim": 19.0900000000003,
+            "delivery_step": 9545,
+            "delivery_timestamp_sim": 19.0900000000003,
+            "regular_frame_step": 9567,
+            "regular_frame_timestamp_sim": 19.134000000000274
+          },
+          "right": {
+            "source_step": 9600,
+            "source_timestamp_sim": 19.200000000000237,
+            "delivery_step": 9600,
+            "delivery_timestamp_sim": 19.200000000000237,
+            "regular_frame_step": 9600,
+            "regular_frame_timestamp_sim": 19.200000000000237
+          }
+        },
+        "files": {
+          "tactile_attempts.jsonl": {
+            "path": "datasets/SIM_E02_A/sensor_observation/nominal/nominal_01/tactile_attempts.jsonl",
+            "sha256": "2e91407e6398fbcec8d2a7207dfdba2c8d6d29edfad091db5268ca83ca293eea",
+            "rows": 2050
+          },
+          "tactile_samples.jsonl": {
+            "path": "datasets/SIM_E02_A/sensor_observation/nominal/nominal_01/tactile_samples.jsonl",
+            "sha256": "2a32cd9658f78be638aa32eb1b6274a83a6c49226cca19d3bfccb87dd25410ae",
+            "rows": 2050
+          },
+          "camera_aligned.jsonl": {
+            "path": "datasets/SIM_E02_A/sensor_observation/nominal/nominal_01/camera_aligned.jsonl",
+            "sha256": "6cff8f855f91ca70ce91b0114aed8a436c60810158520ce5f27e7f9d940decb0",
+            "rows": 317
+          },
+          "camera_model_input.jsonl": {
+            "path": "datasets/SIM_E02_A/sensor_observation/nominal/nominal_01/camera_model_input.jsonl",
+            "sha256": "a5932a5780a1213e51587b3838ad303ad579243952632456576dd79bb8cee87c",
+            "rows": 308
+          },
+          "regular_slot_index.jsonl": {
+            "path": "datasets/SIM_E02_A/sensor_observation/nominal/nominal_01/regular_slot_index.jsonl",
+            "sha256": "233597e6d2dea3fcca249939e4c639bcff9f5b1a9c6aa43c3b29d105f8b8acac",
+            "rows": 308
+          }
+        }
+      },
+      "nominal_02": {
+        "scheduled_tactile_attempts": 2050,
+        "attempt_status_counts": {
+          "delivered": 2050
+        },
+        "tactile_delivered": 2050,
+        "all_visual_rows": 317,
+        "regular_model_rows": 308,
+        "nonregular_audit_rows": 9,
+        "regular_tactile_available": 308,
+        "regular_tactile_missing": 0,
+        "regular_new_sample": 308,
+        "regular_missing_reasons": {},
+        "regular_age_s_min": 0.0,
+        "regular_age_s_max": 0.008,
+        "regular_target_available": 0,
+        "regular_rgbd_available": 308,
+        "regular_detection_status": {
+          "no_detection": 103,
+          "not_scheduled": 205
+        },
+        "regular_tracking_status": {
+          "lost": 308
+        },
+        "first_positive": {
+          "left": {
+            "source_step": 9545,
+            "source_timestamp_sim": 19.0900000000003,
+            "delivery_step": 9545,
+            "delivery_timestamp_sim": 19.0900000000003,
+            "regular_frame_step": 9567,
+            "regular_frame_timestamp_sim": 19.134000000000274
+          },
+          "right": {
+            "source_step": 9600,
+            "source_timestamp_sim": 19.200000000000237,
+            "delivery_step": 9600,
+            "delivery_timestamp_sim": 19.200000000000237,
+            "regular_frame_step": 9600,
+            "regular_frame_timestamp_sim": 19.200000000000237
+          }
+        },
+        "files": {
+          "tactile_attempts.jsonl": {
+            "path": "datasets/SIM_E02_A/sensor_observation/nominal/nominal_02/tactile_attempts.jsonl",
+            "sha256": "e021947d37184f9261cedbdc9efa5b489ddaf74be2dd72239a3c3a3829abf322",
+            "rows": 2050
+          },
+          "tactile_samples.jsonl": {
+            "path": "datasets/SIM_E02_A/sensor_observation/nominal/nominal_02/tactile_samples.jsonl",
+            "sha256": "821b1746bceddea86d2090a66c1a1cb5ecdc847af5e3c25b8291ac89d042d4a9",
+            "rows": 2050
+          },
+          "camera_aligned.jsonl": {
+            "path": "datasets/SIM_E02_A/sensor_observation/nominal/nominal_02/camera_aligned.jsonl",
+            "sha256": "b98c954ee29280881cb83ad06a56069845b8d6673876e5846e4ec3055afe0b2d",
+            "rows": 317
+          },
+          "camera_model_input.jsonl": {
+            "path": "datasets/SIM_E02_A/sensor_observation/nominal/nominal_02/camera_model_input.jsonl",
+            "sha256": "1912b258218a7bc09574bf208d6122dc33d4f766ebac4b0dbd0d76bb0c4e5859",
+            "rows": 308
+          },
+          "regular_slot_index.jsonl": {
+            "path": "datasets/SIM_E02_A/sensor_observation/nominal/nominal_02/regular_slot_index.jsonl",
+            "sha256": "8b11c0effe0237a4514d8d08fff7f79c596b34a0ea13c2f06f86a123f298db1e",
+            "rows": 308
+          }
+        }
+      }
+    },
+    "ref_low": {
+      "nominal_01": {
+        "scheduled_tactile_attempts": 2050,
+        "attempt_status_counts": {
+          "delivered": 2050
+        },
+        "tactile_delivered": 2050,
+        "all_visual_rows": 317,
+        "regular_model_rows": 308,
+        "nonregular_audit_rows": 9,
+        "regular_tactile_available": 308,
+        "regular_tactile_missing": 0,
+        "regular_new_sample": 308,
+        "regular_missing_reasons": {},
+        "regular_age_s_min": 0.0,
+        "regular_age_s_max": 0.008,
+        "regular_target_available": 0,
+        "regular_rgbd_available": 308,
+        "regular_detection_status": {
+          "no_detection": 103,
+          "not_scheduled": 205
+        },
+        "regular_tracking_status": {
+          "lost": 308
+        },
+        "first_positive": {
+          "left": {
+            "source_step": 9545,
+            "source_timestamp_sim": 19.0900000000003,
+            "delivery_step": 9545,
+            "delivery_timestamp_sim": 19.0900000000003,
+            "regular_frame_step": 9567,
+            "regular_frame_timestamp_sim": 19.134000000000274
+          },
+          "right": {
+            "source_step": 9600,
+            "source_timestamp_sim": 19.200000000000237,
+            "delivery_step": 9600,
+            "delivery_timestamp_sim": 19.200000000000237,
+            "regular_frame_step": 9600,
+            "regular_frame_timestamp_sim": 19.200000000000237
+          }
+        },
+        "files": {
+          "tactile_attempts.jsonl": {
+            "path": "datasets/SIM_E02_A/sensor_observation/ref_low/nominal_01/tactile_attempts.jsonl",
+            "sha256": "2e91407e6398fbcec8d2a7207dfdba2c8d6d29edfad091db5268ca83ca293eea",
+            "rows": 2050
+          },
+          "tactile_samples.jsonl": {
+            "path": "datasets/SIM_E02_A/sensor_observation/ref_low/nominal_01/tactile_samples.jsonl",
+            "sha256": "95351c66b30d553ab70176fcb6d2e4396db02bc8a1dedd9ede0e68202dcfdb2f",
+            "rows": 2050
+          },
+          "camera_aligned.jsonl": {
+            "path": "datasets/SIM_E02_A/sensor_observation/ref_low/nominal_01/camera_aligned.jsonl",
+            "sha256": "8523da7b24818af5095dbe026bc439a936e525c0b2e82e0113159b1800861d58",
+            "rows": 317
+          },
+          "camera_model_input.jsonl": {
+            "path": "datasets/SIM_E02_A/sensor_observation/ref_low/nominal_01/camera_model_input.jsonl",
+            "sha256": "fea1c876989f901e6e83b492bcfa8249155d065e4c927f515a2799c65946a301",
+            "rows": 308
+          },
+          "regular_slot_index.jsonl": {
+            "path": "datasets/SIM_E02_A/sensor_observation/ref_low/nominal_01/regular_slot_index.jsonl",
+            "sha256": "233597e6d2dea3fcca249939e4c639bcff9f5b1a9c6aa43c3b29d105f8b8acac",
+            "rows": 308
+          }
+        }
+      },
+      "nominal_02": {
+        "scheduled_tactile_attempts": 2050,
+        "attempt_status_counts": {
+          "delivered": 2050
+        },
+        "tactile_delivered": 2050,
+        "all_visual_rows": 317,
+        "regular_model_rows": 308,
+        "nonregular_audit_rows": 9,
+        "regular_tactile_available": 308,
+        "regular_tactile_missing": 0,
+        "regular_new_sample": 308,
+        "regular_missing_reasons": {},
+        "regular_age_s_min": 0.0,
+        "regular_age_s_max": 0.008,
+        "regular_target_available": 0,
+        "regular_rgbd_available": 308,
+        "regular_detection_status": {
+          "no_detection": 103,
+          "not_scheduled": 205
+        },
+        "regular_tracking_status": {
+          "lost": 308
+        },
+        "first_positive": {
+          "left": {
+            "source_step": 9545,
+            "source_timestamp_sim": 19.0900000000003,
+            "delivery_step": 9545,
+            "delivery_timestamp_sim": 19.0900000000003,
+            "regular_frame_step": 9567,
+            "regular_frame_timestamp_sim": 19.134000000000274
+          },
+          "right": {
+            "source_step": 9600,
+            "source_timestamp_sim": 19.200000000000237,
+            "delivery_step": 9600,
+            "delivery_timestamp_sim": 19.200000000000237,
+            "regular_frame_step": 9600,
+            "regular_frame_timestamp_sim": 19.200000000000237
+          }
+        },
+        "files": {
+          "tactile_attempts.jsonl": {
+            "path": "datasets/SIM_E02_A/sensor_observation/ref_low/nominal_02/tactile_attempts.jsonl",
+            "sha256": "e021947d37184f9261cedbdc9efa5b489ddaf74be2dd72239a3c3a3829abf322",
+            "rows": 2050
+          },
+          "tactile_samples.jsonl": {
+            "path": "datasets/SIM_E02_A/sensor_observation/ref_low/nominal_02/tactile_samples.jsonl",
+            "sha256": "8e7235ce14580489cfff8b62b43e0524fff2960073da0bc4cb87695e051da40d",
+            "rows": 2050
+          },
+          "camera_aligned.jsonl": {
+            "path": "datasets/SIM_E02_A/sensor_observation/ref_low/nominal_02/camera_aligned.jsonl",
+            "sha256": "25ef8952aaa7134539222c9ccacd6ef8023fdb427d8942b05f30403567674ef5",
+            "rows": 317
+          },
+          "camera_model_input.jsonl": {
+            "path": "datasets/SIM_E02_A/sensor_observation/ref_low/nominal_02/camera_model_input.jsonl",
+            "sha256": "f4c47797b5263f5b46cafbd9de7ceea9f7e2e25020faf91ba18df26bc54a2ffc",
+            "rows": 308
+          },
+          "regular_slot_index.jsonl": {
+            "path": "datasets/SIM_E02_A/sensor_observation/ref_low/nominal_02/regular_slot_index.jsonl",
+            "sha256": "8b11c0effe0237a4514d8d08fff7f79c596b34a0ea13c2f06f86a123f298db1e",
+            "rows": 308
+          }
+        }
+      }
+    },
+    "ref_high": {
+      "nominal_01": {
+        "scheduled_tactile_attempts": 2050,
+        "attempt_status_counts": {
+          "delivered": 2050
+        },
+        "tactile_delivered": 2050,
+        "all_visual_rows": 317,
+        "regular_model_rows": 308,
+        "nonregular_audit_rows": 9,
+        "regular_tactile_available": 308,
+        "regular_tactile_missing": 0,
+        "regular_new_sample": 308,
+        "regular_missing_reasons": {},
+        "regular_age_s_min": 0.0,
+        "regular_age_s_max": 0.008,
+        "regular_target_available": 0,
+        "regular_rgbd_available": 308,
+        "regular_detection_status": {
+          "no_detection": 103,
+          "not_scheduled": 205
+        },
+        "regular_tracking_status": {
+          "lost": 308
+        },
+        "first_positive": {
+          "left": {
+            "source_step": 9545,
+            "source_timestamp_sim": 19.0900000000003,
+            "delivery_step": 9545,
+            "delivery_timestamp_sim": 19.0900000000003,
+            "regular_frame_step": 9567,
+            "regular_frame_timestamp_sim": 19.134000000000274
+          },
+          "right": {
+            "source_step": 9600,
+            "source_timestamp_sim": 19.200000000000237,
+            "delivery_step": 9600,
+            "delivery_timestamp_sim": 19.200000000000237,
+            "regular_frame_step": 9600,
+            "regular_frame_timestamp_sim": 19.200000000000237
+          }
+        },
+        "files": {
+          "tactile_attempts.jsonl": {
+            "path": "datasets/SIM_E02_A/sensor_observation/ref_high/nominal_01/tactile_attempts.jsonl",
+            "sha256": "2e91407e6398fbcec8d2a7207dfdba2c8d6d29edfad091db5268ca83ca293eea",
+            "rows": 2050
+          },
+          "tactile_samples.jsonl": {
+            "path": "datasets/SIM_E02_A/sensor_observation/ref_high/nominal_01/tactile_samples.jsonl",
+            "sha256": "8c2e34f765037a9fb7481a961a0c71f484d888d8af834f83586f0ebf8e5d2a5d",
+            "rows": 2050
+          },
+          "camera_aligned.jsonl": {
+            "path": "datasets/SIM_E02_A/sensor_observation/ref_high/nominal_01/camera_aligned.jsonl",
+            "sha256": "487614f11a8461c1cc6de86bbe1935393b4121a5c46e8000773abcdb7cd452b2",
+            "rows": 317
+          },
+          "camera_model_input.jsonl": {
+            "path": "datasets/SIM_E02_A/sensor_observation/ref_high/nominal_01/camera_model_input.jsonl",
+            "sha256": "5c73e4a6df46c129decd254c37224c26d379138fac9b565401ebf8d6fe59d8eb",
+            "rows": 308
+          },
+          "regular_slot_index.jsonl": {
+            "path": "datasets/SIM_E02_A/sensor_observation/ref_high/nominal_01/regular_slot_index.jsonl",
+            "sha256": "233597e6d2dea3fcca249939e4c639bcff9f5b1a9c6aa43c3b29d105f8b8acac",
+            "rows": 308
+          }
+        }
+      },
+      "nominal_02": {
+        "scheduled_tactile_attempts": 2050,
+        "attempt_status_counts": {
+          "delivered": 2050
+        },
+        "tactile_delivered": 2050,
+        "all_visual_rows": 317,
+        "regular_model_rows": 308,
+        "nonregular_audit_rows": 9,
+        "regular_tactile_available": 308,
+        "regular_tactile_missing": 0,
+        "regular_new_sample": 308,
+        "regular_missing_reasons": {},
+        "regular_age_s_min": 0.0,
+        "regular_age_s_max": 0.008,
+        "regular_target_available": 0,
+        "regular_rgbd_available": 308,
+        "regular_detection_status": {
+          "no_detection": 103,
+          "not_scheduled": 205
+        },
+        "regular_tracking_status": {
+          "lost": 308
+        },
+        "first_positive": {
+          "left": {
+            "source_step": 9545,
+            "source_timestamp_sim": 19.0900000000003,
+            "delivery_step": 9545,
+            "delivery_timestamp_sim": 19.0900000000003,
+            "regular_frame_step": 9567,
+            "regular_frame_timestamp_sim": 19.134000000000274
+          },
+          "right": {
+            "source_step": 9600,
+            "source_timestamp_sim": 19.200000000000237,
+            "delivery_step": 9600,
+            "delivery_timestamp_sim": 19.200000000000237,
+            "regular_frame_step": 9600,
+            "regular_frame_timestamp_sim": 19.200000000000237
+          }
+        },
+        "files": {
+          "tactile_attempts.jsonl": {
+            "path": "datasets/SIM_E02_A/sensor_observation/ref_high/nominal_02/tactile_attempts.jsonl",
+            "sha256": "e021947d37184f9261cedbdc9efa5b489ddaf74be2dd72239a3c3a3829abf322",
+            "rows": 2050
+          },
+          "tactile_samples.jsonl": {
+            "path": "datasets/SIM_E02_A/sensor_observation/ref_high/nominal_02/tactile_samples.jsonl",
+            "sha256": "c64d7d21704e835512636c45d369e0359010a2db13f081735a8f630d64d1746d",
+            "rows": 2050
+          },
+          "camera_aligned.jsonl": {
+            "path": "datasets/SIM_E02_A/sensor_observation/ref_high/nominal_02/camera_aligned.jsonl",
+            "sha256": "feac2d52a966e64601976227d70a9e48000ed990d5f928420f7e9fdc251dee1c",
+            "rows": 317
+          },
+          "camera_model_input.jsonl": {
+            "path": "datasets/SIM_E02_A/sensor_observation/ref_high/nominal_02/camera_model_input.jsonl",
+            "sha256": "901029382e6f1c08e8ba6530c86d00c353d344b011e05481bc5238e06055c005",
+            "rows": 308
+          },
+          "regular_slot_index.jsonl": {
+            "path": "datasets/SIM_E02_A/sensor_observation/ref_high/nominal_02/regular_slot_index.jsonl",
+            "sha256": "8b11c0effe0237a4514d8d08fff7f79c596b34a0ea13c2f06f86a123f298db1e",
+            "rows": 308
+          }
+        }
+      }
+    },
+    "delay30": {
+      "nominal_01": {
+        "scheduled_tactile_attempts": 2050,
+        "attempt_status_counts": {
+          "delivered": 2047,
+          "delivery_after_recording": 3
+        },
+        "tactile_delivered": 2047,
+        "all_visual_rows": 317,
+        "regular_model_rows": 308,
+        "nonregular_audit_rows": 9,
+        "regular_tactile_available": 307,
+        "regular_tactile_missing": 1,
+        "regular_new_sample": 307,
+        "regular_missing_reasons": {
+          "no_prior_delivery": 1
+        },
+        "regular_age_s_min": 0.03,
+        "regular_age_s_max": 0.038,
+        "regular_target_available": 0,
+        "regular_rgbd_available": 308,
+        "regular_detection_status": {
+          "no_detection": 103,
+          "not_scheduled": 205
+        },
+        "regular_tracking_status": {
+          "lost": 308
+        },
+        "first_positive": {
+          "left": {
+            "source_step": 9545,
+            "source_timestamp_sim": 19.0900000000003,
+            "delivery_step": 9560,
+            "delivery_timestamp_sim": 19.12000000000028,
+            "regular_frame_step": 9567,
+            "regular_frame_timestamp_sim": 19.134000000000274
+          },
+          "right": {
+            "source_step": 9600,
+            "source_timestamp_sim": 19.200000000000237,
+            "delivery_step": 9615,
+            "delivery_timestamp_sim": 19.23000000000022,
+            "regular_frame_step": 9634,
+            "regular_frame_timestamp_sim": 19.2680000000002
+          }
+        },
+        "files": {
+          "tactile_attempts.jsonl": {
+            "path": "datasets/SIM_E02_A/sensor_observation/delay30/nominal_01/tactile_attempts.jsonl",
+            "sha256": "0d9fd267cd619822b5464a2ab4afbe8adcbb993ffb83c6e6cb6cbe08e189d045",
+            "rows": 2050
+          },
+          "tactile_samples.jsonl": {
+            "path": "datasets/SIM_E02_A/sensor_observation/delay30/nominal_01/tactile_samples.jsonl",
+            "sha256": "099d627a4cbe64265dbf3025a889f58a74d6e2bddb034ceeac291b68fb3124f5",
+            "rows": 2047
+          },
+          "camera_aligned.jsonl": {
+            "path": "datasets/SIM_E02_A/sensor_observation/delay30/nominal_01/camera_aligned.jsonl",
+            "sha256": "877a9111b767aa5f25ac4c9e3cfd1a4cb688a0d8c876542099eec7492ce5fb41",
+            "rows": 317
+          },
+          "camera_model_input.jsonl": {
+            "path": "datasets/SIM_E02_A/sensor_observation/delay30/nominal_01/camera_model_input.jsonl",
+            "sha256": "094123aa9f0f2d8a856f20d7eaaff90a4b0bfb423ef6cd618bcc4cbc85456627",
+            "rows": 308
+          },
+          "regular_slot_index.jsonl": {
+            "path": "datasets/SIM_E02_A/sensor_observation/delay30/nominal_01/regular_slot_index.jsonl",
+            "sha256": "233597e6d2dea3fcca249939e4c639bcff9f5b1a9c6aa43c3b29d105f8b8acac",
+            "rows": 308
+          }
+        }
+      },
+      "nominal_02": {
+        "scheduled_tactile_attempts": 2050,
+        "attempt_status_counts": {
+          "delivered": 2047,
+          "delivery_after_recording": 3
+        },
+        "tactile_delivered": 2047,
+        "all_visual_rows": 317,
+        "regular_model_rows": 308,
+        "nonregular_audit_rows": 9,
+        "regular_tactile_available": 307,
+        "regular_tactile_missing": 1,
+        "regular_new_sample": 307,
+        "regular_missing_reasons": {
+          "no_prior_delivery": 1
+        },
+        "regular_age_s_min": 0.03,
+        "regular_age_s_max": 0.038,
+        "regular_target_available": 0,
+        "regular_rgbd_available": 308,
+        "regular_detection_status": {
+          "no_detection": 103,
+          "not_scheduled": 205
+        },
+        "regular_tracking_status": {
+          "lost": 308
+        },
+        "first_positive": {
+          "left": {
+            "source_step": 9545,
+            "source_timestamp_sim": 19.0900000000003,
+            "delivery_step": 9560,
+            "delivery_timestamp_sim": 19.12000000000028,
+            "regular_frame_step": 9567,
+            "regular_frame_timestamp_sim": 19.134000000000274
+          },
+          "right": {
+            "source_step": 9600,
+            "source_timestamp_sim": 19.200000000000237,
+            "delivery_step": 9615,
+            "delivery_timestamp_sim": 19.23000000000022,
+            "regular_frame_step": 9634,
+            "regular_frame_timestamp_sim": 19.2680000000002
+          }
+        },
+        "files": {
+          "tactile_attempts.jsonl": {
+            "path": "datasets/SIM_E02_A/sensor_observation/delay30/nominal_02/tactile_attempts.jsonl",
+            "sha256": "4352faddfb9f93b7cd7698bd28004a080fad7e9df15c5491c14f9298eeac8a43",
+            "rows": 2050
+          },
+          "tactile_samples.jsonl": {
+            "path": "datasets/SIM_E02_A/sensor_observation/delay30/nominal_02/tactile_samples.jsonl",
+            "sha256": "a6a2d1d7ebc30f6656d709290d1a72c4b32cedafa92a7a2d0cdfa297541ce5bf",
+            "rows": 2047
+          },
+          "camera_aligned.jsonl": {
+            "path": "datasets/SIM_E02_A/sensor_observation/delay30/nominal_02/camera_aligned.jsonl",
+            "sha256": "10f2b7aaf3d8c986296eb40f7604b9f5cff84c9d27820dc8a7e097a90ce32139",
+            "rows": 317
+          },
+          "camera_model_input.jsonl": {
+            "path": "datasets/SIM_E02_A/sensor_observation/delay30/nominal_02/camera_model_input.jsonl",
+            "sha256": "1da9bfde3f4f3edde4698a160d068c80315270795401185a6e1ca88b46f07573",
+            "rows": 308
+          },
+          "regular_slot_index.jsonl": {
+            "path": "datasets/SIM_E02_A/sensor_observation/delay30/nominal_02/regular_slot_index.jsonl",
+            "sha256": "8b11c0effe0237a4514d8d08fff7f79c596b34a0ea13c2f06f86a123f298db1e",
+            "rows": 308
+          }
+        }
+      }
+    },
+    "drop_burst": {
+      "nominal_01": {
+        "scheduled_tactile_attempts": 2050,
+        "attempt_status_counts": {
+          "delivered": 1804,
+          "dropped_assumed": 246
+        },
+        "tactile_delivered": 1804,
+        "all_visual_rows": 317,
+        "regular_model_rows": 308,
+        "nonregular_audit_rows": 9,
+        "regular_tactile_available": 288,
+        "regular_tactile_missing": 20,
+        "regular_new_sample": 288,
+        "regular_missing_reasons": {
+          "stale": 20
+        },
+        "regular_age_s_min": 0.0,
+        "regular_age_s_max": 0.01,
+        "regular_target_available": 0,
+        "regular_rgbd_available": 308,
+        "regular_detection_status": {
+          "no_detection": 103,
+          "not_scheduled": 205
+        },
+        "regular_tracking_status": {
+          "lost": 308
+        },
+        "first_positive": {
+          "left": {
+            "source_step": 9545,
+            "source_timestamp_sim": 19.0900000000003,
+            "delivery_step": 9545,
+            "delivery_timestamp_sim": 19.0900000000003,
+            "regular_frame_step": 9567,
+            "regular_frame_timestamp_sim": 19.134000000000274
+          },
+          "right": {
+            "source_step": 9630,
+            "source_timestamp_sim": 19.260000000000204,
+            "delivery_step": 9630,
+            "delivery_timestamp_sim": 19.260000000000204,
+            "regular_frame_step": 9634,
+            "regular_frame_timestamp_sim": 19.2680000000002
+          }
+        },
+        "files": {
+          "tactile_attempts.jsonl": {
+            "path": "datasets/SIM_E02_A/sensor_observation/drop_burst/nominal_01/tactile_attempts.jsonl",
+            "sha256": "50b8d544e01f11906d8fd46a71b8619378de2f6395d37acaa559e0d5e7a685ea",
+            "rows": 2050
+          },
+          "tactile_samples.jsonl": {
+            "path": "datasets/SIM_E02_A/sensor_observation/drop_burst/nominal_01/tactile_samples.jsonl",
+            "sha256": "957d0a6d9ff100adfab38b9787e602ddbbc1677166a2fcb462b17f120fd37edd",
+            "rows": 1804
+          },
+          "camera_aligned.jsonl": {
+            "path": "datasets/SIM_E02_A/sensor_observation/drop_burst/nominal_01/camera_aligned.jsonl",
+            "sha256": "fdce7c4aa72dbf01d9fa3aa58ab37c11041044d33ab397e5f6ad002e440860d7",
+            "rows": 317
+          },
+          "camera_model_input.jsonl": {
+            "path": "datasets/SIM_E02_A/sensor_observation/drop_burst/nominal_01/camera_model_input.jsonl",
+            "sha256": "e59d5db1ecf504a8c3e4e897b8e55f2f9f0aeaa03c725834fde627ebf14ff127",
+            "rows": 308
+          },
+          "regular_slot_index.jsonl": {
+            "path": "datasets/SIM_E02_A/sensor_observation/drop_burst/nominal_01/regular_slot_index.jsonl",
+            "sha256": "233597e6d2dea3fcca249939e4c639bcff9f5b1a9c6aa43c3b29d105f8b8acac",
+            "rows": 308
+          }
+        }
+      },
+      "nominal_02": {
+        "scheduled_tactile_attempts": 2050,
+        "attempt_status_counts": {
+          "delivered": 1804,
+          "dropped_assumed": 246
+        },
+        "tactile_delivered": 1804,
+        "all_visual_rows": 317,
+        "regular_model_rows": 308,
+        "nonregular_audit_rows": 9,
+        "regular_tactile_available": 288,
+        "regular_tactile_missing": 20,
+        "regular_new_sample": 288,
+        "regular_missing_reasons": {
+          "stale": 20
+        },
+        "regular_age_s_min": 0.0,
+        "regular_age_s_max": 0.01,
+        "regular_target_available": 0,
+        "regular_rgbd_available": 308,
+        "regular_detection_status": {
+          "no_detection": 103,
+          "not_scheduled": 205
+        },
+        "regular_tracking_status": {
+          "lost": 308
+        },
+        "first_positive": {
+          "left": {
+            "source_step": 9545,
+            "source_timestamp_sim": 19.0900000000003,
+            "delivery_step": 9545,
+            "delivery_timestamp_sim": 19.0900000000003,
+            "regular_frame_step": 9567,
+            "regular_frame_timestamp_sim": 19.134000000000274
+          },
+          "right": {
+            "source_step": 9630,
+            "source_timestamp_sim": 19.260000000000204,
+            "delivery_step": 9630,
+            "delivery_timestamp_sim": 19.260000000000204,
+            "regular_frame_step": 9634,
+            "regular_frame_timestamp_sim": 19.2680000000002
+          }
+        },
+        "files": {
+          "tactile_attempts.jsonl": {
+            "path": "datasets/SIM_E02_A/sensor_observation/drop_burst/nominal_02/tactile_attempts.jsonl",
+            "sha256": "da94b030177c039149e7e2a94991a8592f8cf4ef8105af09b1bd6f5c8a82b9fc",
+            "rows": 2050
+          },
+          "tactile_samples.jsonl": {
+            "path": "datasets/SIM_E02_A/sensor_observation/drop_burst/nominal_02/tactile_samples.jsonl",
+            "sha256": "d4a0a21104333460c2be9f44af2515e31b87c9cbb9bdf4aabd4badaba40bc09d",
+            "rows": 1804
+          },
+          "camera_aligned.jsonl": {
+            "path": "datasets/SIM_E02_A/sensor_observation/drop_burst/nominal_02/camera_aligned.jsonl",
+            "sha256": "80749dc9605be849f9b152f3ada4adeead0f76395cf30b99a5c0749a89f600a6",
+            "rows": 317
+          },
+          "camera_model_input.jsonl": {
+            "path": "datasets/SIM_E02_A/sensor_observation/drop_burst/nominal_02/camera_model_input.jsonl",
+            "sha256": "b4c4e00262bba1dc1ffe2cf1b22c80947773dc051e1df0c50b2f84c63d8b9268",
+            "rows": 308
+          },
+          "regular_slot_index.jsonl": {
+            "path": "datasets/SIM_E02_A/sensor_observation/drop_burst/nominal_02/regular_slot_index.jsonl",
+            "sha256": "8b11c0effe0237a4514d8d08fff7f79c596b34a0ea13c2f06f86a123f298db1e",
+            "rows": 308
+          }
+        }
+      }
+    }
+  }
+}

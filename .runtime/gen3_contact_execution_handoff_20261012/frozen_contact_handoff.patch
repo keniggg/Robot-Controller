@@ -1,0 +1,507 @@
+--- a/src/alicia_flexible_grasp_supervisor/scripts/grasp_task_node.py
++++ b/src/alicia_flexible_grasp_supervisor/scripts/grasp_task_node.py
+@@ -4208,6 +4208,15 @@
+                         == _CONTACT_EXECUTION_PLAN
+                     ),
+                 )
++                after_freeze = getattr(self, '_after_near_field_contact_freeze', None)
++                if callable(after_freeze):
++                    try:
++                        after_freeze(frozen, gcfg)
++                    except Exception as exc:
++                        self._execution_authority_revoked = True
++                        self.set_state(GraspStages.FAILED,
++                            'CONTACT_FREEZE_HANDOFF_FAILED: ' + str(exc))
++                        return None
+                 # The remote single-snapshot gate holds this phase after success.
+                 # Keep the stream identity for the later final-refinement phase.
+                 rospy.loginfo(
+--- a/src/alicia_flexible_grasp_supervisor/scripts/motion_gateway_node.py
++++ b/src/alicia_flexible_grasp_supervisor/scripts/motion_gateway_node.py
+@@ -152,6 +152,9 @@
+         self._observation_plan_sub = rospy.Subscriber(
+             '/grasp_6d/plan_enriched', Grasp6DPlan,
+             self._committed_observation_plan_cb, queue_size=10)
++        self._frozen_contact_sub = rospy.Subscriber(
++            '/grasp_6d/frozen_contact_plan', String,
++            self._frozen_contact_plan_cb, queue_size=4)
+         self._observe_return_view_session_sub = rospy.Subscriber(
+             '/grasp_mode/observe_return_session', String,
+             self._observe_return_view_session_cb, queue_size=8)
+@@ -433,10 +436,14 @@
+                 self._observation_contexts.ingest(msg)
+                 if self._observation_contexts.blocked or not self._observation_contexts.active:
+                     self._contact_pregrasp_receipts = {}
++                    self._contact_frozen_notifications = {}
++                    self._contact_frozen_admissions = {}
+                 else:
+                     self._capture_contact_pregrasp_plan(msg)
+             except Exception as exc:
+                 self._contact_pregrasp_receipts = {}
++                self._contact_frozen_notifications = {}
++                self._contact_frozen_admissions = {}
+                 self._observation_contexts.clear()
+                 rospy.logwarn('Rejected committed observation geometry: %s', exc)
+ 
+@@ -459,6 +466,8 @@
+                 self._revoke_observation_task()
+             if not bool(msg.active):
+                 self._contact_pregrasp_receipts = {}
++                self._contact_frozen_notifications = {}
++                self._contact_frozen_admissions = {}
+                 # A real inactive message is the only way to release the
+                 # terminal/disconnect latch; reconnecting alone is not enough.
+                 self._observation_contexts.set_active(False)
+@@ -476,6 +485,8 @@
+ 
+     def _revoke_observation_task(self):
+         self._contact_pregrasp_receipts = {}
++        self._contact_frozen_notifications = {}
++        self._contact_frozen_admissions = {}
+         self._observation_contexts.clear()
+         self._observation_contexts.set_active(False)
+         self._observation_task_requires_inactive = True
+--- a/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/robot/contact_pregrasp_gateway.py
++++ b/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/robot/contact_pregrasp_gateway.py
+@@ -18,6 +18,8 @@
+ 
+ from alicia_flexible_grasp_supervisor.srv import CompensatePregraspResponse
+ from alicia_flexible_grasp.grasp.grasp_state_machine import GraspStages
++from alicia_flexible_grasp.grasp.frozen_contact_handoff import (
++    parse_contact_freeze_notice, selection_binding, session_binding)
+ from alicia_flexible_grasp.grasp.rich_plan_integrity import pose_values, is_silhouette_observation_plan
+ from alicia_flexible_grasp.grasp.endpoint_tolerance import measured_position_tolerance
+ from .stationary_following import ARM_NAMES, SDK_QUANTUM_RAD as Q
+@@ -35,10 +37,77 @@
+ 
+ 
+ class ContactPregraspGateway:
++    def _frozen_contact_plan_cb(self, msg):
++        """Cache explicit task selection only; raw Preview never enters here."""
++        try:
++            notice = parse_contact_freeze_notice(msg.data)
++            with self._observation_context_lock:
++                now_ns = int(rospy.get_time() * 1e9)
++                if (notice['epoch_ns'] != getattr(self, '_control_reference_epoch_ns', None)
++                        or notice['selection'] != selection_binding(rospy.get_param('/grasp_mode/selection', {}))
++                        or not notice['issued_ns'] <= now_ns < notice['phase_deadline_ns']
++                        or self._manual_control_active()
++                        or getattr(self, '_observation_task_requires_inactive', False)):
++                    raise ValueError('CONTACT_FREEZE_NOTICE_CONTEXT_CHANGED')
++                notices = getattr(self, '_contact_frozen_notifications', {})
++                previous = notices.get(notice['plan_id'])
++                if previous is not None and previous != notice:
++                    raise ValueError('CONTACT_FREEZE_NOTICE_REPLACED')
++                notices[notice['plan_id']] = notice
++                while len(notices) > 16:
++                    del notices[next(iter(notices))]
++                self._contact_frozen_notifications = notices
++        except (ValueError, KeyError, TypeError, AttributeError) as exc:
++            rospy.logwarn('Rejected frozen contact notice: %s', exc)
++
++    def _admit_task_frozen_contact_receipt(self, context):
++        """Bind a cached task decision to this gateway's existing live session."""
++        notice = getattr(self, '_contact_frozen_notifications', {}).get(context['scene'].plan_id)
++        if notice is None:
++            return
++        self._require_live_observation_task()
++        self._validate_contact_pregrasp_context(context)
++        outer = context['outer_observation_session']
++        now_ns = int(rospy.get_time() * 1e9)
++        if (outer is None or outer['view_session'] is None
++                or notice['session'] != session_binding(outer['view_session'])
++                or notice['selection'] != selection_binding(context['selection'])
++                or notice['epoch_ns'] != context['epoch']
++                or notice['source_ns'] != context['scene'].source_ns
++                or notice['plan_sha256'] != context['scene'].digest
++                or notice['session']['target_track_id'] != context['scene'].track_id
++                or not notice['issued_ns'] <= now_ns < notice['phase_deadline_ns']
++                or self._pregrasp_task_stage != GraspStages.MOVE_PREGRASP):
++            raise ObservationPathError('CONTACT_PREGRASP_FROZEN_NOTICE_MISMATCH')
++        self._capture_contact_pregrasp_plan(context['plan'])
++        admissions = getattr(self, '_contact_frozen_admissions', {})
++        admissions[context['scene'].plan_id] = deepcopy(notice)
++        while len(admissions) > 16:
++            del admissions[next(iter(admissions))]
++        self._contact_frozen_admissions = admissions
++
++    def _validate_task_frozen_contact_admission(self, context):
++        notice = getattr(self, '_contact_frozen_admissions', {}).get(context['scene'].plan_id)
++        if notice is None:
++            return
++        outer = context['outer_observation_session']
++        if (outer is None or outer['view_session'] is None
++                or notice['session'] != session_binding(outer['view_session'])
++                or notice['selection'] != selection_binding(context['selection'])
++                or notice['epoch_ns'] != context['epoch']
++                or notice['source_ns'] != context['scene'].source_ns
++                or notice['plan_sha256'] != context['scene'].digest):
++            raise ObservationPathError('CONTACT_PREGRASP_FROZEN_ADMISSION_CHANGED')
++        # The original phase deadline bound first admission, not a new motion
++        # lease. Existing station prepare/retire and captured outer-session
++        # checks still guard each actual submission and never renew that lease.
++
+     def _capture_contact_pregrasp_plan(self, msg):
+         """A published-plan receipt, never a joint hint or executable cache."""
+         if msg.valid is not True:
+             self._contact_pregrasp_receipts = {}
++            self._contact_frozen_notifications = {}
++            self._contact_frozen_admissions = {}
+             return
+         if str(msg.diagnostic) != 'CONTACT_EXECUTION_PLAN':
+             return
+@@ -156,9 +225,12 @@
+         while True:
+             self._validate_contact_pregrasp_context(context)
+             with self._observation_context_lock:
++                if context['scene'].plan_id not in getattr(self, '_contact_pregrasp_receipts', {}):
++                    self._admit_task_frozen_contact_receipt(context)
+                 receipt = deepcopy(getattr(self, '_contact_pregrasp_receipts', {}).get(
+                     context['scene'].plan_id))
+             if receipt is not None:
++                self._validate_task_frozen_contact_admission(context)
+                 if receipt != expected:
+                     raise ObservationPathError('CONTACT_PREGRASP_PUBLISHED_PLAN_MISMATCH')
+                 self._validate_contact_pregrasp_context(context)
+--- a/src/alicia_grasp_modes/src/alicia_grasp_modes/observe_return_task.py
++++ b/src/alicia_grasp_modes/src/alicia_grasp_modes/observe_return_task.py
+@@ -12,6 +12,8 @@
+ from std_msgs.msg import String
+ from alicia_flexible_grasp_supervisor.srv import CompensatePregrasp
+ from alicia_flexible_grasp.grasp.grasp_state_machine import GraspStages
++from alicia_flexible_grasp.grasp.frozen_contact_handoff import (
++    FROZEN_CONTACT_TOPIC, build_contact_freeze_notice)
+ from alicia_flexible_grasp.robot.observation_path_guard import committed_plan_digest
+ from alicia_flexible_grasp.grasp.rich_plan_integrity import pose_values
+ from alicia_grasp_modes.selection import parse_selection
+@@ -72,6 +74,8 @@
+ 
+     def _setup_observe_return_io(self):
+         self._setup_contact_station_io()
++        self._frozen_contact_pub = rospy.Publisher(
++            FROZEN_CONTACT_TOPIC, String, queue_size=4, latch=False)
+         self._observe_return_pub = rospy.Publisher(
+             '/grasp_mode/observe_return_session', String, queue_size=4, latch=True)
+         self._observe_return_ack_sub = rospy.Subscriber(
+@@ -1017,6 +1021,39 @@
+             self.set_state(GraspStages.FAILED, 'DIAGNOSTIC_OBSERVATION_FAILED: ' + str(exc))
+             return False
+ 
++    def _after_near_field_contact_freeze(self, frozen, gcfg):
++        """Publish this task's explicit selection after all admission and freeze gates.
++
++        Preview remains inference-only. The gateway still checks its captured
++        origin/session and current task before accepting this notification.
++        """
++        selection = self._mode_bound_selection or {}
++        if (selection.get('strategy') != 'observe_return'
++                or (self._observe_return_session or {}).get('phase') != 'observing'):
++            return
++        with self._grasp6d_plan_guard():
++            self._observe_return_live()
++            validation = self._validate_bound_plan_locked(frozen, gcfg)
++            if not validation.ok:
++                raise ValueError(validation.code + ': ' + validation.reason)
++            with self._following_evidence_lock:
++                epoch = self._following_epoch_ns
++                origin = self._observe_return_origin_proof or {}
++                if epoch != positive_ns(origin.get('epoch_ns')):
++                    raise ValueError('CONTACT_FREEZE_CONTROL_EPOCH_CHANGED')
++                phase = self._published_near_field_phase
++                if (phase is None or not phase.active
++                        or phase.phase_id != self._near_field_phase_id
++                        or phase.planning_stage != 'contact_replan'
++                        or phase.reference_target_track_id != frozen.target_track_id):
++                    raise ValueError('CONTACT_FREEZE_PHASE_CHANGED')
++                message = build_contact_freeze_notice(frozen,
++                    selection=selection, session=self._observe_return_session,
++                    epoch_ns=epoch, issued_ns=rospy.Time.now().to_nsec(),
++                    phase_id=phase.phase_id, phase_deadline_ns=phase.deadline.to_nsec())
++                self._frozen_contact_pub.publish(String(data=json.dumps(
++                    message, sort_keys=True, allow_nan=False)))
++
+     def _before_near_field_contact_freeze(self, candidate, current_plan, gcfg):
+         """None permits freezing; a retry advances only the new strategy phase."""
+         selection = self._mode_bound_selection or {}
+--- /dev/null
++++ b/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/grasp/frozen_contact_handoff.py
+@@ -0,0 +1,97 @@
++"""Task selection notice for an already audited/frozen observed CONTACT plan.
++
++A notice is not a motion permit. The gateway checks its independently captured
++session and request payload before turning it into a published-plan receipt.
++"""
++from copy import deepcopy
++import json
++import re
++
++FROZEN_CONTACT_TOPIC = '/grasp_6d/frozen_contact_plan'
++_FIELDS = {'version', 'plan_id', 'plan_sha256', 'source_ns', 'epoch_ns',
++           'issued_ns', 'selection', 'session', 'phase_id', 'phase_deadline_ns'}
++
++
++def exact_ns(value, minimum=1):
++    if isinstance(value, str) and value.isdecimal():
++        value = int(value)
++    if type(value) is not int or value < minimum:
++        raise ValueError('CONTACT_FREEZE_EXACT_INTEGER_REQUIRED')
++    return value
++
++
++def selection_binding(value):
++    if not isinstance(value, dict):
++        raise ValueError('CONTACT_FREEZE_SELECTION_REQUIRED')
++    result = {k: value[k] for k in ('mode', 'strategy', 'generation', 'stamp_ns')}
++    result['generation'] = exact_ns(result['generation'])
++    result['stamp_ns'] = exact_ns(result['stamp_ns'])
++    if result['mode'] != 'unknown' or result['strategy'] != 'observe_return':
++        raise ValueError('CONTACT_FREEZE_SELECTION_INVALID')
++    return result
++
++
++def session_binding(value):
++    if not isinstance(value, dict) or value.get('version') != 2 or value.get('phase') != 'observing':
++        raise ValueError('CONTACT_FREEZE_OBSERVED_SESSION_REQUIRED')
++    result = {k: value[k] for k in ('version', 'phase', 'session_id', 'target_track_id',
++        'target_epoch', 'origin_plan_id', 'origin_snapshot_stamp_ns', 'stamp_ns', 'deadline_ns',
++        'view_index', 'view_plan_id', 'view_source_stamp_ns', 'view_request_id',
++        'previous_gain_sha256', 'max_observations')}
++    for k in ('version', 'origin_snapshot_stamp_ns', 'stamp_ns', 'deadline_ns', 'view_index',
++              'view_source_stamp_ns', 'max_observations'):
++        result[k] = exact_ns(result[k])
++    result['target_epoch'] = exact_ns(result['target_epoch'], 0)
++    result['selection'] = selection_binding(value['selection'])
++    for k in ('session_id', 'target_track_id', 'origin_plan_id', 'view_plan_id', 'view_request_id'):
++        if not isinstance(result[k], str) or not result[k] or any(c.isspace() for c in result[k]):
++            raise ValueError('CONTACT_FREEZE_SESSION_IDENTIFIER_INVALID')
++    if not isinstance(result['previous_gain_sha256'], str) or not re.fullmatch('[0-9a-f]{64}', result['previous_gain_sha256']):
++        raise ValueError('CONTACT_FREEZE_SESSION_GAIN_INVALID')
++    if (not 1 <= result['view_index'] <= result['max_observations'] <= 3
++            or not result['selection']['stamp_ns'] < result['origin_snapshot_stamp_ns']
++            <= result['view_source_stamp_ns'] <= result['stamp_ns'] < result['deadline_ns']
++            or exact_ns(value.get('return_verified_stamp_ns', 0), 0) != 0
++            or exact_ns(value.get('contact_deadline_ns', 0), 0) != 0):
++        raise ValueError('CONTACT_FREEZE_SESSION_ORDER_INVALID')
++    return result
++
++
++def parse_contact_freeze_notice(value):
++    if isinstance(value, str):
++        if len(value) > 16384:
++            raise ValueError('CONTACT_FREEZE_NOTICE_TOO_LARGE')
++        value = json.loads(value)
++    if not isinstance(value, dict) or set(value) != _FIELDS or type(value['version']) is not int or value['version'] != 1:
++        raise ValueError('CONTACT_FREEZE_NOTICE_SCHEMA_INVALID')
++    result = deepcopy(value)
++    for k in ('source_ns', 'epoch_ns', 'issued_ns', 'phase_id', 'phase_deadline_ns'):
++        result[k] = exact_ns(result[k])
++    for k, size in (('plan_id', 24), ('plan_sha256', 64)):
++        if not isinstance(result[k], str) or not re.fullmatch('[0-9a-f]{%d}' % size, result[k]):
++            raise ValueError('CONTACT_FREEZE_PLAN_BINDING_INVALID')
++    result['selection'] = selection_binding(result['selection'])
++    result['session'] = session_binding(result['session'])
++    session = result['session']
++    if (session['selection'] != result['selection']
++            or not result['selection']['stamp_ns'] < result['source_ns']
++            or not session['view_source_stamp_ns'] <= result['source_ns'] <= result['issued_ns']
++            or not session['stamp_ns'] <= result['issued_ns']
++            or not result['epoch_ns'] <= result['issued_ns'] < result['phase_deadline_ns'] <= session['deadline_ns']):
++        raise ValueError('CONTACT_FREEZE_NOTICE_ORDER_INVALID')
++    return result
++
++
++def build_contact_freeze_notice(plan, *, selection, session, epoch_ns, issued_ns,
++                               phase_id, phase_deadline_ns):
++    from alicia_flexible_grasp.grasp.rich_plan_integrity import plan_id_matches_content
++    from alicia_flexible_grasp.robot.observation_path_guard import committed_plan_digest
++    if (plan.valid is not True or plan.model_choice != 'unknown_tabletop'
++            or plan.diagnostic != 'CONTACT_EXECUTION_PLAN' or plan.refinement_status != 'VALID_3D'
++            or plan.fused_view_count < 2 or not plan_id_matches_content(plan)
++            or plan.target_track_id != session['target_track_id']):
++        raise ValueError('CONTACT_FREEZE_PLAN_NOT_ADMITTED')
++    return parse_contact_freeze_notice(dict(version=1, plan_id=plan.plan_id,
++        plan_sha256=committed_plan_digest(plan), source_ns=plan.header.stamp.to_nsec(),
++        epoch_ns=epoch_ns, issued_ns=issued_ns, selection=selection, session=session,
++        phase_id=phase_id, phase_deadline_ns=phase_deadline_ns))
+--- /dev/null
++++ b/src/alicia_flexible_grasp_supervisor/tests/test_frozen_contact_handoff.py
+@@ -0,0 +1,179 @@
++"""Observed-contact task freeze -> dedicated notice -> actual gateway receipt.
++
++No ROS master/hardware. Existing motion/collision fixtures model transport;
++this validates authority handoff, not real grasp feasibility.
++"""
++from copy import deepcopy
++from types import MethodType, SimpleNamespace as NS
++from unittest.mock import Mock
++import json
++import threading
++
++import pytest
++import rospy
++from std_msgs.msg import String
++
++from test_contact_pregrasp_gateway import case, captured_session
++from test_observed_contact_base_execution import current_view_case
++from alicia_grasp_modes.observe_return_task import ObserveReturnTask
++from alicia_flexible_grasp.grasp.frozen_contact_handoff import (
++    build_contact_freeze_notice, parse_contact_freeze_notice)
++from alicia_flexible_grasp.grasp.rich_plan_integrity import compute_plan_id
++from alicia_flexible_grasp.grasp.grasp_state_machine import GraspStages
++
++
++def connected(monkeypatch):
++    task = current_view_case(monkeypatch)
++    gateway = case(monkeypatch, receipt=False)
++    gateway.plan = deepcopy(task.contact)
++    origin = captured_session(gateway, monkeypatch)
++    gateway.node._contact_pregrasp_receipts = {}
++    gateway.node._compensation_visual_context = None
++    gateway.node._contact_frozen_notifications = {}
++    gateway.node._contact_frozen_admissions = {}
++    task.node._mode_bound_selection = deepcopy(gateway.params['/grasp_mode/selection'])
++    task.node._observe_return_session = deepcopy(origin['view_session'])
++    task.node._observe_return_origin_proof = dict(epoch_ns=gateway.node._control_reference_epoch_ns)
++    task.node._following_evidence_lock = threading.RLock()
++    task.node._following_epoch_ns = gateway.node._control_reference_epoch_ns
++    task.node._near_field_phase_id = 1
++    task.node._near_field_phase_deadline_sec = 20.
++    task.node._published_near_field_phase = NS(active=True, phase_id=1,
++        planning_stage='contact_replan', reference_target_track_id=task.contact.target_track_id,
++        deadline=rospy.Time.from_sec(20.))
++    task.node._selection_current = lambda s:s == gateway.params['/grasp_mode/selection']
++    task.node._observe_return_live = MethodType(ObserveReturnTask._observe_return_live,task.node)
++    task.node._after_near_field_contact_freeze = MethodType(
++        ObserveReturnTask._after_near_field_contact_freeze,task.node)
++    task.node._frozen_contact_pub = Mock(side_effect=None)
++    def publish(msg):
++        assert task.node._bound_execution_plan.plan_id == task.contact.plan_id
++        assert not task.node._execution_authority_revoked
++        gateway.state['now'] = task.clock[0]
++        gateway.node._frozen_contact_plan_cb(msg)
++        assert gateway.node._contact_pregrasp_receipts == {}
++    task.node._frozen_contact_pub.publish.side_effect = publish
++    return NS(task=task,gateway=gateway,origin=origin)
++
++
++def freeze(c):
++    result = c.task.node._maybe_rebind_near_field_grasp6d_plan(c.task.cfg,{},c.task.observation)
++    assert result is not None,c.task.states
++    return result
++
++
++def test_real_preview_loop_freezes_then_notifies_then_gateway_checks_without_motion(monkeypatch):
++    c=connected(monkeypatch)
++    # Same Preview object is not a receipt, even with valid current context.
++    assert c.gateway.node._contact_pregrasp_receipts == {}
++    frozen=freeze(c)
++    notice=json.loads(c.task.node._frozen_contact_pub.publish.call_args.args[0].data)
++    assert notice['source_ns']==c.task.contact.header.stamp.to_nsec()
++    assert notice['issued_ns']>notice['source_ns']
++    assert notice['phase_deadline_ns']==20_000_000_000
++    assert c.gateway.node._contact_pregrasp_receipts == {}
++    result=c.gateway.node.handle_contact_pregrasp(NS(plan=frozen,execute=False))
++    assert result.success,result.message
++    assert c.gateway.node._contact_pregrasp_receipts[frozen.plan_id]['source_ns']==notice['source_ns']
++    assert c.gateway.node._contact_frozen_admissions[frozen.plan_id]==notice
++    assert c.gateway.state['moves']==0
++
++
++@pytest.mark.parametrize('fault',['epoch','selection','session','view','digest','source','expired'])
++def test_delayed_or_changed_notice_cannot_admit_contact(monkeypatch,fault):
++    c=connected(monkeypatch);frozen=freeze(c)
++    notice=c.gateway.node._contact_frozen_notifications[frozen.plan_id]
++    if fault=='epoch':notice['epoch_ns']+=1
++    elif fault=='selection':notice['selection']['generation']+=1
++    elif fault=='session':notice['session']['session_id']='other'
++    elif fault=='view':notice['session']['view_index']+=1
++    elif fault=='digest':notice['plan_sha256']='0'*64
++    elif fault=='source':notice['source_ns']+=1
++    elif fault=='expired':c.gateway.state['now']=20.1
++    result=c.gateway.node.handle_contact_pregrasp(NS(plan=frozen,execute=False))
++    assert not result.success,result.message
++    assert c.gateway.node._contact_pregrasp_receipts == {}
++    c.gateway.select.assert_not_called()
++    assert not c.gateway.calls
++
++
++@pytest.mark.parametrize('fault',['manual','terminal','invalid','epoch','reactivated'])
++def test_revocation_before_late_notice_never_recreates_authority(monkeypatch,fault):
++    c=connected(monkeypatch);frozen=freeze(c)
++    message=c.task.node._frozen_contact_pub.publish.call_args.args[0]
++    if fault=='manual':
++        c.gateway.state['manual']=True
++        c.gateway.node._revoke_observation_task()
++    elif fault=='terminal':c.gateway.node._revoke_observation_task()
++    elif fault=='reactivated':
++        c.gateway.node._revoke_observation_task()
++        c.gateway.node._observation_task_state_stamp_ns=0
++        c.gateway.state['now']=10.1
++        for active,stamp in ((False,10.06),(True,10.07)):
++            c.gateway.node._observation_task_state_cb(NS(header=NS(stamp=rospy.Time.from_sec(stamp)),
++                stage=GraspStages.MOVE_PREGRASP,state='MOVE_PREGRASP',active=active,message='planning'))
++        assert c.gateway.node._observation_contexts.active
++        assert not c.gateway.node._observation_task_requires_inactive
++    elif fault=='invalid':
++        invalid=deepcopy(c.gateway.plan);invalid.valid=False
++        c.gateway.node._committed_observation_plan_cb(invalid)
++    else:c.gateway.node._control_reference_epoch_ns+=1
++    c.gateway.node._frozen_contact_plan_cb(message)
++    result=c.gateway.node.handle_contact_pregrasp(NS(plan=frozen,execute=False))
++    assert not result.success,result.message
++    assert not c.gateway.node._contact_pregrasp_receipts
++    c.gateway.select.assert_not_called()
++
++
++@pytest.mark.parametrize('fault',['stale_source','target_moved','changed_content','epoch'])
++def test_failed_task_admission_or_freeze_never_notifies_gateway(monkeypatch,fault):
++    c=connected(monkeypatch)
++    if fault=='stale_source':
++        c.task.contact.header.stamp=rospy.Time.from_sec(9.9)
++        c.task.contact.plan_id=compute_plan_id(c.task.contact)
++    elif fault=='target_moved':c.task.node.latest_obj=c.task.helper._object_at(.46,stamp_sec=10.)
++    elif fault=='changed_content':c.task.contact.poses[0].position.x+=.01
++    else:c.task.node._following_epoch_ns+=1
++    assert c.task.node._maybe_rebind_near_field_grasp6d_plan(c.task.cfg,{},c.task.observation) is None
++    c.task.node._frozen_contact_pub.publish.assert_not_called()
++    assert not c.gateway.node._contact_frozen_notifications
++
++
++def test_admitted_contact_keeps_original_session_after_computation_phase_ends(monkeypatch):
++    c=connected(monkeypatch);frozen=freeze(c)
++    first=c.gateway.node.handle_contact_pregrasp(NS(plan=frozen,execute=False))
++    assert first.success,first.message
++    first_report=json.loads(first.message)
++    c.gateway.state['now']=20.1
++    second=c.gateway.node.handle_contact_pregrasp(NS(plan=frozen,execute=False))
++    assert second.success,second.message
++    second_report=json.loads(second.message)
++    assert first_report['outer_session_deadline']['ros_deadline_ns']==second_report['outer_session_deadline']['ros_deadline_ns']==25_000_000_000
++    assert second_report['outer_session_deadline']['monotonic_deadline']<first_report['outer_session_deadline']['monotonic_deadline']
++    c.gateway.state['now']=25.1
++    assert not c.gateway.node.handle_contact_pregrasp(NS(plan=frozen,execute=False)).success
++    assert not c.gateway.calls
++
++
++def test_admitted_receipt_cannot_follow_same_session_into_different_view(monkeypatch):
++    c=connected(monkeypatch);frozen=freeze(c)
++    assert c.gateway.node.handle_contact_pregrasp(NS(plan=frozen,execute=False)).success
++    c.origin['view_session']['view_index']=2
++    c.origin['view_session']['view_plan_id']='f'*24
++    c.origin['view_session']['view_request_id']='other-view'
++    result=c.gateway.node.handle_contact_pregrasp(NS(plan=frozen,execute=False))
++    assert not result.success and 'FROZEN_ADMISSION_CHANGED' in result.message
++    assert not c.gateway.calls
++
++
++def test_exact_decimal_wire_stamps_normalize_without_relaxing_integrity(monkeypatch):
++    c=connected(monkeypatch);freeze(c)
++    notice=json.loads(c.task.node._frozen_contact_pub.publish.call_args.args[0].data)
++    changed=deepcopy(notice)
++    for k in ('source_ns','issued_ns','epoch_ns','phase_deadline_ns'):changed[k]=str(changed[k])
++    changed['selection']['stamp_ns']=str(changed['selection']['stamp_ns'])
++    for k in ('stamp_ns','deadline_ns','origin_snapshot_stamp_ns','view_source_stamp_ns'):
++        changed['session'][k]=str(changed['session'][k])
++    assert parse_contact_freeze_notice(json.dumps(changed))==notice
++    changed['source_ns']=float(changed['source_ns'])
++    with pytest.raises(ValueError):parse_contact_freeze_notice(changed)

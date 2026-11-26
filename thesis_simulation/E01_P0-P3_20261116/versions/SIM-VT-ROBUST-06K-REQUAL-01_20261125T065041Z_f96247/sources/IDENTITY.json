@@ -1,0 +1,13 @@
+{
+  "frozen_xml": "c2e4f6d7c16eb34306a412a0b2a035a842cf6f5157fb15730e1181d07724007c",
+  "source_recipe": "d28436891d0ddc58f9aacde6da8480ae21de3d621396bfc4f017a732bd11ca32",
+  "mesh_count": 10,
+  "scene_contract": "bc73d823248d5f0edf23d71af8d9b2578e05cd4ecdd0ca6d7b9e5f85ef35bf0a",
+  "toolchain": "cf69e14cf386f9bc74ee5d7b34eda40efff12b413bdcb6f2185cd37031da6b99",
+  "source_records": 140,
+  "frozen_source_rows": 54,
+  "case_id": "SIM-VT-ROBUST-06K-REQUAL-01_20261125T065041Z_f96247",
+  "prior_request_status": "NOT_FOUND",
+  "task_text_sha256": "901d7f99aa5d542b659e59a2179f2b01c244aa093832a6c7a83185458572ded6",
+  "legacy_mjb_expected": "d552981ff54d2c32d0db776b0d26658778e6f424652b55d996681e5da097f645"
+}

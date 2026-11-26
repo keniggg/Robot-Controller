@@ -1,0 +1,25 @@
+--- /home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/simulation_validation/test_arrival_freeze_observer.py
++++ /home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/.runtime/simulation_resume_r1017/staging_resume_r1578/observer32_validation/tests/test_arrival_freeze_observer.py
+@@ -153,8 +153,10 @@
+     assert any(x['message']=='declared freeze observer source-copy failure' for x in summary['errors'])
+ 
+ 
+-def test_eight_item_queue_overflow_never_suppresses_original_freeze(freeze_api,monkeypatch):
+-    api=freeze_api;assert api.capture.queue.maxsize==8
++def test_declared_queue_overflow_never_suppresses_original_freeze(freeze_api,monkeypatch):
++    api=freeze_api;assert api.capture.queue.maxsize==32
++    config=json.loads((api.capture.output/'configuration.json').read_bytes())
++    assert config['queue_items']==32 and config['maximum_pending_bytes']==64*1024**2
+     monkeypatch.setattr(api.capture.queue,'full',lambda:True)
+     assert direct(api) is api.freeze_result and api.freeze_calls==1
+     summary=api.capture.close();assert not summary['complete'] and summary['dropped_records']>=2
+@@ -205,7 +207,8 @@
+     with pytest.raises(ValueError) as caught:direct(api)
+     assert caught.value is error and api.freeze_calls==1
+     if queue_full:
+-        for i in range(6):api.capture.enqueue('constructed_queue_fill',dict(index=i))
++        for i in range(api.capture.queue.maxsize-api.capture.queue.qsize()):
++            api.capture.enqueue('constructed_queue_fill',dict(index=i))
+         assert api.capture.queue.full()
+     began=m._WALL_NS()
+     try:

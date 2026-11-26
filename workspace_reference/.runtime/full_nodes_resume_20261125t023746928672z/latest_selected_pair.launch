@@ -1,0 +1,5 @@
+<launch>
+  <include file="/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/.runtime/full_latest_gen36_single_observation_20261016.launch"/>
+  <include file="/home/zhuyupei/alicia_wa_full/.runtime/nov24_observe_return_replay.MSbCr67I/manual30_pair_candidate/pair_parameters.launch"/>
+  <param name="/mujoco_digital_twin/server_url" value="http://127.0.0.1:8004"/>
+</launch>

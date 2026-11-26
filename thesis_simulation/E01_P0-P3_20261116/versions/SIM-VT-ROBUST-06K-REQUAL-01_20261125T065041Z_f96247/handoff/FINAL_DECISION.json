@@ -1,0 +1,12 @@
+{
+  "status": "MODEL_BUILD_AND_STATIC_REQUALIFICATION_PASS",
+  "scope": "isolated single-axis local bench, frozen references and numeric contract only",
+  "sealed_source_sha256": "583e6c0a043461c49ce29b65978b6109e3c9ffddab058633cbdc96134adaa24b",
+  "verified_archive_receipt_sha256": "af27c8a88c35de1cf2a57ae906fd794ebef8de725aea0a45b841403a2e350ed0",
+  "complete_global_native_counts_sha256": "8f7e9cff9d4bf5e11cf3a1a4cfc790973f9aaf58d5420dee3ea5b85d189f4209",
+  "P0_P7": "closed",
+  "formal_dynamic_permission": false,
+  "M0_M6": "HOLD",
+  "mapping": "Windows was not awaited. User confirmed ssd_data/大论文 is the source scope. Further check of loose planning titles and 102 readable ZIP central directories under that root found 0 matching plan titles. The five clause assignments and eight stage definitions remain unverified.",
+  "archive_hashes_verified": true
+}

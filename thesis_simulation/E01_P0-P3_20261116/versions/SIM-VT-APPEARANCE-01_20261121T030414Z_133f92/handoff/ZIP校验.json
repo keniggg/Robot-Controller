@@ -1,0 +1,11 @@
+{
+  "file": "Windows_手动交接_SIM-VT-APPEARANCE-01_20261121T030414Z_133f92.zip",
+  "bytes": 42982327,
+  "sha256": "a88e8bd85acb6620185ad25942b89d4d5fd9f552ff720f35e9f8b937b0442510",
+  "verified_member_count_including_manifest": 731,
+  "verified_payload_files": 730,
+  "manifest_file": "文件清单.csv",
+  "manifest_sha256": "34c5cfe77d47dfd3dfad03858d2ba976fa057f764551ca0839be6c080837a238",
+  "payload_bytes": 189876003,
+  "source_readback_verified": true
+}

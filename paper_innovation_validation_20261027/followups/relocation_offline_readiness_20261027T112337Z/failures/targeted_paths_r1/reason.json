@@ -1,0 +1,6 @@
+{
+  "status": "failed",
+  "cases_executed": 45,
+  "reason": "Guard followed final symlink when verifying unlink, incorrectly rejecting cleanup of a link inside its own worker. No external write occurred.",
+  "fix": "Resolve parent for unlink/rename/symlink mutations; continue following final path for open/write and rejecting output aliases."
+}

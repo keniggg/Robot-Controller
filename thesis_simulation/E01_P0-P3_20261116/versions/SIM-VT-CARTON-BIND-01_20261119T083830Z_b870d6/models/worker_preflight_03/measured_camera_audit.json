@@ -1,0 +1,278 @@
+{
+  "T_palm_camera_gl": [
+    [
+      0.020275293579598223,
+      -0.9990029411528495,
+      0.03977481663336192,
+      -0.08144712569175624
+    ],
+    [
+      -0.999786507529813,
+      -0.020417507876746316,
+      -0.003172496405352383,
+      0.00811861168770786
+    ],
+    [
+      0.003981435871651678,
+      -0.039702001713508885,
+      -0.9992036325135835,
+      0.022852750825838028
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "T_palm_tool": [
+    [
+      1.0,
+      8.673617379884035e-19,
+      0.0,
+      -0.00019999999999997797
+    ],
+    [
+      1.734723475976807e-18,
+      1.0,
+      8.673617379884035e-19,
+      -0.0003000000000000008
+    ],
+    [
+      0.0,
+      8.673617379884035e-19,
+      0.9999999999999998,
+      0.13118
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "T_tool_camera_link": [
+    [
+      -0.03977481663336192,
+      -0.020275293579598223,
+      -0.9990029411528495,
+      -0.08124712569175627
+    ],
+    [
+      0.003172496405352382,
+      0.999786507529813,
+      -0.020417507876746316,
+      0.008418611687707862
+    ],
+    [
+      0.9992036325135837,
+      -0.00398143587165168,
+      -0.03970200171350889,
+      -0.10832724917416199
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "applied_camera_rigid_transform": [
+    [
+      0.8665222300089133,
+      -0.021425201099481657,
+      0.49867843913510806,
+      -0.02079936188013245
+    ],
+    [
+      0.016547204410664755,
+      0.9997622367047538,
+      0.014200707211257867,
+      0.0001585710600800136
+    ],
+    [
+      -0.4988641247139077,
+      -0.004053494412843619,
+      0.8666707300102351,
+      -0.04038958324637772
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "calibration": {
+    "path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/.runtime/candidate_models/expanded_metric_20260929/d405_expanded_metric_candidate_eye_on_hand.yaml",
+    "sha256": "637701accca5eb5042075c213c5e00e9b189d3cd7788d916c8c06bf89f7b1a0c"
+  },
+  "camera_frame": "camera_link",
+  "camera_triangles_moved": 3804,
+  "derived_asset": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-CARTON-BIND-01_20261119T083830Z_b870d6/models/worker_preflight_03/scene/assets/Grasp_base_measured_camera.STL",
+    "sha256": "07e4d4e1438f859511e38f6978e03347dda50ef204312dd1e5cfb4220f8036e7"
+  },
+  "forward_angle_change_deg": 29.921228488836125,
+  "kind": "recorded_measured_handeye_camera_mount_A",
+  "limitations": [
+    "camera housing follows registered optical-to-mechanical transform; not fresh installation metrology",
+    "original lumped Link6 mass/inertia retained; separate camera inertia unavailable",
+    "ideal optical plate and pinhole; lens/stereo noise not calibrated",
+    "MuJoCo collision mesh hull changes with the explicitly requested camera installation correction",
+    "production planner still has its original CAD; this derivative is not full planning/collision validation"
+  ],
+  "mounting_source": "actual recorded startup configuration and its paired measured calibration; user requested applying to simulation",
+  "original_asset": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-CARTON-BIND-01_20261119T083830Z_b870d6/models/worker_preflight_03/scene/assets/Grasp_base.STL",
+    "sha256": "ac32d9d5aada7ef2d49a76fefa06fc0c5262567488192020260bbce6475cff48"
+  },
+  "other_triangles_byte_identical": true,
+  "paired_urdf": {
+    "path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/.runtime/candidate_models/expanded_metric_20260929/alicia_expanded_metric_candidate.urdf",
+    "sha256": "7812d6b69e854ed9f37b4e3cbd813ecd53dab3504065b2d04d287abc6fd852e0"
+  },
+  "parent_frame": "tool0",
+  "preserved_physical_fields": [
+    "actuator_acc0",
+    "actuator_actadr",
+    "actuator_actearly",
+    "actuator_actlimited",
+    "actuator_actnum",
+    "actuator_actrange",
+    "actuator_biasprm",
+    "actuator_biastype",
+    "actuator_cranklength",
+    "actuator_ctrllimited",
+    "actuator_ctrlrange",
+    "actuator_dynprm",
+    "actuator_dyntype",
+    "actuator_forcelimited",
+    "actuator_forcerange",
+    "actuator_gainprm",
+    "actuator_gaintype",
+    "actuator_gear",
+    "actuator_group",
+    "actuator_length0",
+    "actuator_lengthrange",
+    "actuator_plugin",
+    "actuator_trnid",
+    "actuator_trntype",
+    "actuator_user",
+    "body_bvhadr",
+    "body_bvhnum",
+    "body_conaffinity",
+    "body_contype",
+    "body_dofadr",
+    "body_dofnum",
+    "body_geomadr",
+    "body_geomnum",
+    "body_gravcomp",
+    "body_inertia",
+    "body_invweight0",
+    "body_ipos",
+    "body_iquat",
+    "body_jntadr",
+    "body_jntnum",
+    "body_margin",
+    "body_mass",
+    "body_mocapid",
+    "body_parentid",
+    "body_plugin",
+    "body_pos",
+    "body_quat",
+    "body_rootid",
+    "body_sameframe",
+    "body_simple",
+    "body_subtreemass",
+    "body_treeid",
+    "body_user",
+    "body_weldid",
+    "dof_M0",
+    "dof_Madr",
+    "dof_armature",
+    "dof_bodyid",
+    "dof_damping",
+    "dof_frictionloss",
+    "dof_invweight0",
+    "dof_jntid",
+    "dof_parentid",
+    "dof_simplenum",
+    "dof_solimp",
+    "dof_solref",
+    "dof_treeid",
+    "eq_active0",
+    "eq_data",
+    "eq_obj1id",
+    "eq_obj2id",
+    "eq_objtype",
+    "eq_solimp",
+    "eq_solref",
+    "eq_type",
+    "exclude_signature",
+    "geom_conaffinity",
+    "geom_contype",
+    "geom_friction",
+    "geom_rgba",
+    "geom_solimp",
+    "geom_solref",
+    "jnt_actfrclimited",
+    "jnt_actfrcrange",
+    "jnt_actgravcomp",
+    "jnt_axis",
+    "jnt_bodyid",
+    "jnt_dofadr",
+    "jnt_group",
+    "jnt_limited",
+    "jnt_margin",
+    "jnt_pos",
+    "jnt_qposadr",
+    "jnt_range",
+    "jnt_solimp",
+    "jnt_solref",
+    "jnt_stiffness",
+    "jnt_type",
+    "jnt_user",
+    "tendon_adr",
+    "tendon_damping",
+    "tendon_frictionloss",
+    "tendon_group",
+    "tendon_invweight0",
+    "tendon_length0",
+    "tendon_lengthspring",
+    "tendon_limited",
+    "tendon_margin",
+    "tendon_matid",
+    "tendon_num",
+    "tendon_range",
+    "tendon_rgba",
+    "tendon_solimp_fri",
+    "tendon_solimp_lim",
+    "tendon_solref_fri",
+    "tendon_solref_lim",
+    "tendon_stiffness",
+    "tendon_user",
+    "tendon_width"
+  ],
+  "previous_model": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-CARTON-BIND-01_20261119T083830Z_b870d6/models/worker_preflight_03/before_measured_camera.xml",
+    "sha256": "8bde742a3ac455140d1aa447b3d757b80fe2740b010fa316bb5083207275f940"
+  },
+  "production_modified": false,
+  "real_hardware_revalidated": false,
+  "registered_camera_components": [
+    0,
+    1
+  ],
+  "schema": 1,
+  "source_configuration": {
+    "path": "/home/zhuyupei/ssd_data/实验记录/Robot-Controller/ros_log/full_latest_r29_contact_wire_manual_20261104_r1/startup_configuration.json",
+    "sha256": "f68c99307b9bc289e49f1ffa67e43172fd619537321adaf7762a88ac2835ea23"
+  },
+  "source_registration": {
+    "path": "/home/zhuyupei/ssd_data/实验记录/Robot-Controller/maintenance/simulation_task_loop_20261105T094923Z/official_cad_registration_r1/results.json",
+    "sha256": "7f49d9467241b1ec9cd1cf682cc017ee83640648271d74c2d1195124858ae0bd"
+  },
+  "unchanged_50mm_gripper": true,
+  "vertex_float32_transform_max_error_m": 3.7227365495828835e-09
+}

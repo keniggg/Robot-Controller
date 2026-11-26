@@ -1,0 +1,90 @@
+{
+  "scenario": "SIM_VT_M3_REAPPEAR_01",
+  "source_sha256": "00b5668d081d51312229c7e9213335aa89ac4907482dfadd5e62a7bc14af50f2",
+  "model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+  "source_step": 128,
+  "source_time_s": 0.25600000000000017,
+  "source_group_id": "SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877_physical_source_01",
+  "initialization_group_id": "SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877_fresh_init_01",
+  "source_run_id": "SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877_independent_settled",
+  "candidate_protocol_sha256": "06aea5327f6cde4a04a50e55a728c20298543c4e7575bfa8fa0737431acf50b9",
+  "candidate_geometry_sha256": "5e28e87a0c82c9819727fc2c505e5e6f510aa8e36e59b5df7108fe0cfe10cab1",
+  "camera_condition_sha256": "14eac64dcb280a9731ed8d481cfeff396276b892ba995c502c38522c9869a47d",
+  "native_binary_sha256": "6552058bc309f1eacea3ba54465967aa1319a6bb8aac15472015cc3fb8a06bcc",
+  "physics_steps": 0,
+  "control_writes": 0,
+  "hardware_connected": false,
+  "selection_did_not_use_inference": true,
+  "selected_candidate": "C01",
+  "candidate_dispositions": [
+    {
+      "id": "C01",
+      "status": "PASS"
+    }
+  ],
+  "phase_intervals": {
+    "initial_observe": {
+      "start_step": 0,
+      "end_exclusive_step": 100,
+      "scaled_duration_s": 0.2
+    },
+    "bridge": {
+      "start_step": 100,
+      "end_exclusive_step": 350,
+      "unscaled_duration_s": 0.5,
+      "scaled_duration_s": 0.5,
+      "time_scale": 1.0
+    },
+    "exit_fov": {
+      "start_step": 350,
+      "end_exclusive_step": 6866,
+      "unscaled_duration_s": 13.031791748,
+      "scaled_duration_s": 13.032,
+      "time_scale": 1.000015980304476
+    },
+    "out_of_frame_hold": {
+      "start_step": 6866,
+      "end_exclusive_step": 7166,
+      "scaled_duration_s": 0.6
+    },
+    "return_fov": {
+      "start_step": 7166,
+      "end_exclusive_step": 13682,
+      "unscaled_duration_s": 13.031791748,
+      "scaled_duration_s": 13.032,
+      "time_scale": 1.000015980304476
+    },
+    "reentry_observe": {
+      "start_step": 13682,
+      "end_exclusive_step": 14082,
+      "scaled_duration_s": 0.8
+    },
+    "outbound": {
+      "start_step": 14082,
+      "end_exclusive_step": 46365,
+      "unscaled_duration_s": 36.656917115,
+      "scaled_duration_s": 64.566,
+      "time_scale": 1.7613592489909529
+    },
+    "terminal_hold": {
+      "start_step": 46365,
+      "end_exclusive_step": 46700,
+      "scaled_duration_s": 0.67
+    }
+  },
+  "planned_steps": 46700,
+  "target_arm_rad": [
+    -1.8620476065466467,
+    -0.7155841313736523,
+    1.1558883356860161,
+    0.0048169549607490975,
+    -1.080892927512332,
+    1.011317480570731
+  ],
+  "closure_probe": {
+    "path": "plans/approach/independent_static_closure_witness.json",
+    "sha256": "5e28e87a0c82c9819727fc2c505e5e6f510aa8e36e59b5df7108fe0cfe10cab1"
+  },
+  "retimed_duration_s": 93.4,
+  "used_for_online_vision": false
+}

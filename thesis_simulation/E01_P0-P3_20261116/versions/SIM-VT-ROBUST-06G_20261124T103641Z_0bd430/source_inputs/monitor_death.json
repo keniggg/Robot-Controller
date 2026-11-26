@@ -1,0 +1,10 @@
+{
+  "trial": "cceaed219cd24e36aecb6039008550c0",
+  "parent_pid": 944606,
+  "child_pid": 944612,
+  "parent_exit": -9,
+  "child_signal": 9,
+  "orphan_reaped": true,
+  "spent": true,
+  "result_written": false
+}

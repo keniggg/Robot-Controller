@@ -1,0 +1,38 @@
+{
+  "kind": "timeline",
+  "title": "Archived parent–child handshake timing",
+  "subtitle": "06H software substitute, single run. Its response budget was 350 ms.",
+  "events": [
+    "prepared",
+    "parent ack",
+    "ticket verified",
+    "final gate",
+    "step enter",
+    "step return",
+    "stop latched"
+  ],
+  "elapsed_ms": [
+    0.0,
+    4.697014,
+    7.399943,
+    12.889415,
+    12.894,
+    13.867513,
+    14.622354
+  ],
+  "raw_mono_ns": {
+    "final_gate_ns": 5091058782785,
+    "parent_ack_ns": 5091050590384,
+    "prepared_ns": 5091045893370,
+    "step_enter_ns": 5091058787370,
+    "step_return_ns": 5091059760883,
+    "stop_latched_ns": 5091060515724,
+    "ticket_verified_ns": 5091053293313
+  },
+  "footnote": "FINAL1, GRANT1 and durable reservation are documented separately. This trace gives no worst-case native scheduling bound.",
+  "input_file_sha256": {
+    "inputs/06H/final_deadline/FINAL_DEADLINE_GATE.json": "e5e2a4ae283a6f171ca310d100579b402bf24d3fd22622fef3e762bc059e7101",
+    "final_deadline/timing.json": "fd5ea4dc44229db737eacfc1e66ffd157bb908cb8a55a707d89bbd9be2d75ca3",
+    "parent_child_handshake/events.csv": "d6382f897df2fcd972c9800d425699303f94eb0e06bb8333553362642cd2d292"
+  }
+}

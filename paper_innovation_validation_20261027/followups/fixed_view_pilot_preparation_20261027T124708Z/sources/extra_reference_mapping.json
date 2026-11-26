@@ -1,0 +1,20 @@
+[
+  {
+    "original": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/passive/reference/统一采集协议.md",
+    "copy": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/sources/统一采集协议.md",
+    "sha256": "86a63ccc8029b5f8fa6eb9e2b4e6b730a4b92a7f9b0ed6846136c77bb0cc9a4a",
+    "role": "reference_only_not_runtime_configuration"
+  },
+  {
+    "original": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/passive/reference/审查结论.md",
+    "copy": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/sources/审查结论.md",
+    "sha256": "fc50bd267c4cb0bb48ae82f495685b17e6377794c02aed9bd438ff17642fe8c2",
+    "role": "reference_only_not_runtime_configuration"
+  },
+  {
+    "original": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/passive/candidate_ws/src/alicia_flexible_grasp_supervisor/config/camera.yaml",
+    "copy": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/sources/camera.reference.yaml",
+    "sha256": "d14400f872e1a494db1fe490f52870b6b3eb9fbe2772e954055760ac383cd355",
+    "role": "reference_only_not_runtime_configuration"
+  }
+]

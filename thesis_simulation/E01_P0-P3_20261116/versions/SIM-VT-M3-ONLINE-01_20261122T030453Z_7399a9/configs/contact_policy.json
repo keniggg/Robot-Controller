@@ -1,0 +1,269 @@
+{
+  "schema": 1,
+  "kind": "source1562_carton_contact_coobservation_pilot",
+  "model_assets": [
+    {
+      "path": "models/frozen_scene/assets/base_link.STL",
+      "sha256": "32310d1b2a556da303235b6bb322cac9854ab942554993df50bc81dfc6e3751f"
+    },
+    {
+      "path": "models/frozen_scene/assets/Link1.STL",
+      "sha256": "00ebc589d18069853db01988083deddad2f8f4544df2c4cd10d5fc56da403cc8"
+    },
+    {
+      "path": "models/frozen_scene/assets/Link2.STL",
+      "sha256": "52720425532822c71f0c71c4372f3a198e21095b4238f2dac3cc75a4013ec740"
+    },
+    {
+      "path": "models/frozen_scene/assets/Link3.STL",
+      "sha256": "ac7a05ab3b75e8f244a28d0ca886338e45acd30e992f5489ae033573f590b62f"
+    },
+    {
+      "path": "models/frozen_scene/assets/Link4.STL",
+      "sha256": "d71631f2276387d6f096388edaabf2cf6b6ad081f78768ab72ad02cd31b33d07"
+    },
+    {
+      "path": "models/frozen_scene/assets/Link5.STL",
+      "sha256": "d96dc8d494f05feac03b1f22f749f951542dd521b1c8a3234646a2c1035f9f2c"
+    },
+    {
+      "path": "models/frozen_scene/assets/Link6.STL",
+      "sha256": "4a27d9c31bce70799bda15268007741ef18b0f929aa3d5e810f90edc51e940ac"
+    },
+    {
+      "path": "models/frozen_scene/assets/Grasp_base_measured_camera.STL",
+      "sha256": "07e4d4e1438f859511e38f6978e03347dda50ef204312dd1e5cfb4220f8036e7"
+    },
+    {
+      "path": "models/frozen_scene/assets/Link7.STL",
+      "sha256": "ff006151147d25c431d868fc6a0f46b96275690d30526d13c741ffe51ac6fcea"
+    },
+    {
+      "path": "models/frozen_scene/assets/Link8.STL",
+      "sha256": "fd49b1a4c9ecf39854d0de1ee3645239aae2427cca6ce7a24b195bf041c6098e"
+    },
+    {
+      "path": "models/frozen_scene/source_rgb_texture.png",
+      "sha256": "ee26edc2818d59c889f1acd0efae2e7f7f16925573f973209c2a345a84cca1fd"
+    }
+  ],
+  "model": {
+    "path": "models/frozen_scene/model.xml",
+    "sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57"
+  },
+  "historical_fixture": {
+    "path": "evidence/historical_fixture_contract.json",
+    "sha256": "fdbcce44300b443f5b23293dc5218bf2914850c80388d558842f826b4752c9eb"
+  },
+  "source_initial_configuration": {
+    "path": "evidence/historical_nominal_carton_pose.json",
+    "sha256": "4cc89fca247f0ceea9a0e99bd9711d3be1acaf23447564df0af79212a67c7f8d"
+  },
+  "carton_geometry_profile": {
+    "path": "evidence/geometry_envelope.json",
+    "sha256": "3c44847a94d9c0c82692d1f331afa914eb8b2dcc107e24d6808cf1a8e8526125"
+  },
+  "settling_policy": {
+    "path": "evidence/settling_policy.json",
+    "sha256": "c8149766db8c0e370e1d57971fa59e55206fb72a7b6f17f3826d0157c7f079ab"
+  },
+  "source_snapshot": {
+    "path": "evidence/observed_start.json",
+    "sha256": "ebfd21f0bb9df641f6f8080820014ed422e071406f9585381ac15d101138290f"
+  },
+  "source_hold_result": {
+    "path": "evidence/control_handoff_result.json",
+    "sha256": "cca9fe4d209cf3938d14e3919413fa3a7ed06bd4380ec438117a347de0887bc7"
+  },
+  "source_hold_acceptance": {
+    "path": "evidence/control_handoff_acceptance.json",
+    "sha256": "a3d2a3a547c0740f5ffa857ec11f464ebd9581815120342f6401f61990913bf2"
+  },
+  "settle_geometry_receipt": {
+    "path": "evidence/settle03_restore_independent_link.json",
+    "sha256": "2e2e642e1fe5832dbf600dfe07b668fa7eb9405864c11601579802a5fc7c95ac"
+  },
+  "last_applied_reference": {
+    "path": "configs/last_applied_reference.json",
+    "sha256": "9eebfba0281d0205a33a5067f16caa1532c13ae7f0b6a0701c10bfc8181ea70a"
+  },
+  "reference_trajectory": {
+    "path": "plans/approach/reference_trajectory.json",
+    "sha256": "147823affe49e76ddf7ac1a03e36c395c71a4152cb1b916ca2a48e601fb00f24"
+  },
+  "native_admission": {
+    "path": "plans/approach/native_admission.json",
+    "sha256": "a781e5b19202e86db71446292956221986afdcbc1755e02658df452d8e0d5332"
+  },
+  "source_step": 228,
+  "initial_simulation_time_s": 0.45600000000000035,
+  "source_group_id": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+  "continuation_of": "SIM-VT-CONTROL-HANDOFF-01_20261120T042421Z_0b18bf_hold",
+  "target_continuation": {
+    "travel_m": 0.00025,
+    "orientation_rad": 0.006060058168834897,
+    "target_stationary_linear_m_s": 0.00125,
+    "target_stationary_angular_rad_s": 0.03030029084417448
+  },
+  "camera_name": "unknown_rgbd",
+  "trial_count_max": 1,
+  "hardware_connected": false,
+  "production_motion_authority": false,
+  "vision_config": {
+    "path": "configs/observation_vision.json",
+    "sha256": "0fd4d5cb46756887a16a7221d19d90e9ed8b0538e4b58c72ec56c270bea120dd"
+  },
+  "vision_preview_receipt": {
+    "path": "evidence/pilot01_preview_summary.json",
+    "sha256": "5c08e9cd5319d7c034da271b13dacb4e439d8154ed05fae253018553a65b9935"
+  },
+  "wall_budget_basis": {
+    "cold_preflight_s": 43.1154658259984,
+    "appearance_detector_p95_s": 0.952140219,
+    "appearance_tracker_p95_s": 0.366718281,
+    "exposures_upper_bound": 1029,
+    "detector_dispatch_upper_bound": 343,
+    "scope": "CPU lockstep",
+    "latency_multiplier": 1.7,
+    "other_s_per_sim_second": 2.0,
+    "margin_s": 30
+  },
+  "budget": {
+    "dt_s": 0.002,
+    "max_steps": 34288,
+    "wall_limit_s": 1194,
+    "step_wall_limit_s": 2.0,
+    "progress_watchdog_s": 5.0,
+    "approach_steps": 32985,
+    "closing_steps": 803,
+    "post_stop_steps": 500
+  },
+  "runtime_scope": "one noncontact observation from actual settled state; frozen six-axis positions; fixed independent finger commands",
+  "sampling_scope": "reference sample k is applied from restored boundary k before integrating to boundary k+1",
+  "timing_scope": "study virtual sensor inference is lockstep within one monotonic clock; no realtime latency claim",
+  "protocol": "CONTACT_COOBS_01_SAME_PROCESS",
+  "appearance_config": {
+    "path": "configs/appearances/D.json",
+    "sha256": "149dc951c059921aec66a1fc1410a800fc3aefb7bdae0f325200902b2f9ebe25"
+  },
+  "appearance_admission": {
+    "path": "configs/continuation_gate.json",
+    "sha256": "611c7cbaefc5e80b8c52d387394042e161b22eb494214753cdd959cd0b629c88"
+  },
+  "closure_admission": {
+    "path": "plans/approach/closure_admission.json",
+    "sha256": "6e840ff44ef75d91ad1b06a0b9ebf1b90d7150c895e80da4c4e3b618cd9d1b9c"
+  },
+  "native_isolation": {
+    "path": "plans/approach/isolation_result.json",
+    "sha256": "2348b90aad3b8c0137edfb1f1e5983d60c8a12aec40c988e800646e8726b4585"
+  },
+  "region_validation": {
+    "path": "audit/contact_region_regression.json",
+    "sha256": "6f7836c09bf95b7873b539a8eda6473dc4e5c9b153c1afb1e7648f0778177209"
+  },
+  "contact_regions": {
+    "path": "configs/contact_regions.json",
+    "sha256": "b7782e6c0d808a2ff39ce6a4b3f3c491331ae9b6a2d866af183d618bd1592174"
+  },
+  "contact_limits": {
+    "path": "configs/contact_limits.json",
+    "sha256": "2382047f3e0cbd8ae5a9156822abbb8c78d1332eafe288c93cbbab12bbc76415"
+  },
+  "tactile_protocol": {
+    "path": "configs/tactile_contact_protocol.json",
+    "sha256": "71c1dc41256ea3a3e0ea0b490b441225e0ba563ca327908c9b420eaf4e7d77aa"
+  },
+  "m3_online_dependencies": {
+    "path": "configs/m3_online_dependencies.json",
+    "sha256": "1e61a1700c50666e60673e45066d3472fd076002127930db9a481b4385296f12"
+  },
+  "run_id": "SIM-VT-M3-ONLINE-01_20261122T030453Z_7399a9_formal",
+  "vision_diagnostic_max_age_s": 0.2,
+  "plan_artifacts": [
+    {
+      "path": "plans/approach/C01_native_trajectory.json",
+      "sha256": "866cde55463efcc258afab2c6022072257e3396abee264c4dc243238b0c644d2"
+    },
+    {
+      "path": "plans/approach/C01_reference_camera_fk.json",
+      "sha256": "49bf892783badb5cd86ea6db38f5012a2833e3b128caf5f67daa1518321a9bed"
+    },
+    {
+      "path": "plans/approach/C01_reference_trajectory.json",
+      "sha256": "147823affe49e76ddf7ac1a03e36c395c71a4152cb1b916ca2a48e601fb00f24"
+    },
+    {
+      "path": "plans/approach/C01_to_grasp_request.json",
+      "sha256": "f2e001a5f28b4c8da3230e3759b6a063b4858a62e52206eec6b762c394e3d7a3"
+    },
+    {
+      "path": "plans/approach/C01_to_grasp_result.json",
+      "sha256": "422f05b673083aec3aedd3571914a5d81a681591b980ae9d547267c1bd055dc8"
+    },
+    {
+      "path": "plans/approach/C01_to_high_request.json",
+      "sha256": "30caf3748577a446f38bc44b129d9a78086120df39beb48593825836ba2f9976"
+    },
+    {
+      "path": "plans/approach/C01_to_high_result.json",
+      "sha256": "c282737c009797655c4a9e689ab8fdc16edeab4d5ceb53619d10c058e07f1bca"
+    },
+    {
+      "path": "plans/approach/actual_source_request.json",
+      "sha256": "f37f07a069cfa7b64bce8783bcb7c1cb3ab714da801fb8cf0b4162255cc7521f"
+    },
+    {
+      "path": "plans/approach/actual_source_result.json",
+      "sha256": "83ba77fa936cd6da40a2d9f93f23c3ebe05e33145d4f45b550b40f4fd8834391"
+    },
+    {
+      "path": "plans/approach/bootstrap_manifest.json",
+      "sha256": "6bc87f117455ece61c2336d7492e46b3dda23ee888a7aa513ec665cd0087d1a1"
+    },
+    {
+      "path": "plans/approach/closure_admission.json",
+      "sha256": "6e840ff44ef75d91ad1b06a0b9ebf1b90d7150c895e80da4c4e3b618cd9d1b9c"
+    },
+    {
+      "path": "plans/approach/command.json",
+      "sha256": "11c8f75e54bfe1835e652c6f66474a15df67c760cdcee9b996099c6229461c08"
+    },
+    {
+      "path": "plans/approach/imports.3.json",
+      "sha256": "12f50720cde1acf02be703854bb73807365619f9404898c00eb574393db977d7"
+    },
+    {
+      "path": "plans/approach/isolation_result.json",
+      "sha256": "2348b90aad3b8c0137edfb1f1e5983d60c8a12aec40c988e800646e8726b4585"
+    },
+    {
+      "path": "plans/approach/native_admission.json",
+      "sha256": "a781e5b19202e86db71446292956221986afdcbc1755e02658df452d8e0d5332"
+    },
+    {
+      "path": "plans/approach/native_trajectory.json",
+      "sha256": "866cde55463efcc258afab2c6022072257e3396abee264c4dc243238b0c644d2"
+    },
+    {
+      "path": "plans/approach/reference_camera_fk.json",
+      "sha256": "49bf892783badb5cd86ea6db38f5012a2833e3b128caf5f67daa1518321a9bed"
+    },
+    {
+      "path": "plans/approach/reference_trajectory.json",
+      "sha256": "147823affe49e76ddf7ac1a03e36c395c71a4152cb1b916ca2a48e601fb00f24"
+    },
+    {
+      "path": "plans/approach/scenario_plan.json",
+      "sha256": "da2b6660cf2ded79aaa178eac1a63f03e99d4dbbee5c80e49408a3349e7d4ae9"
+    },
+    {
+      "path": "plans/approach/seccomp.json",
+      "sha256": "030cb4b85f79882b08bc337ef9f9d2cdf2fc5920c4d5b3c74bd583743a079a3d"
+    },
+    {
+      "path": "plans/approach/storage_alias.json",
+      "sha256": "f089539de20313541cef92094ecee26658a3799367b835ed2df64027188bbc71"
+    }
+  ]
+}

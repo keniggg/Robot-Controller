@@ -1,0 +1,30 @@
+{
+  "status": "PASS_ZERO_MOTION_ONLY",
+  "latest_receipt": "controller_integration/static_uy14kcao/result.json",
+  "static_85_pairs": "controller_integration/static_uy14kcao/native_sample/fcl_00000000.json",
+  "source_files": {
+    "controller_integration/frozen.py": "4abd36ca340036e2303f4891ef2cc5c232fa090670e16c8489e59122c3c15ca4",
+    "controller_integration/native_port.py": "772ea66a588f0eb711590a0579322c779a0d62b5fac72ad876b2bb61936f252a",
+    "controller_integration/boundary.py": "34ac77b021d298f57cc42eddf506ca5440fa0bcac4d69c645c3dfc821713a654",
+    "controller_integration/launch_static.py": "d135890bf031acfaa57e9098b038e4a264608ecf61a3bb901fc9769faa6eb636",
+    "controller_integration/static_probe.py": "e8c3bbbe57da63a240dd3065d1df038f3b88b47331d1534e059465656ba5e3ac",
+    "measurement/native_sample.py": "c62a49681c9b3bcc8ff73520f9b7407cce19f5b0a1ddd849fcccea1f1ac1a879"
+  },
+  "evidence_sha256": {
+    "controller_integration/static_uy14kcao/result.json": "c66bdd461b39a5a85957169b4d5224564c96ae2fc012979060648a1a991e917f",
+    "controller_integration/static_uy14kcao/probe.json": "acb124296b417a8701f8919525d1cba9b5443e9a733232eafa1e73ca8369c419",
+    "controller_integration/static_uy14kcao/launch.json": "2cb374912db7345a82643f17773ee0ece89cb406cbcc5a0086cade029e05e16a",
+    "controller_integration/static_uy14kcao/seccomp.json": "030cb4b85f79882b08bc337ef9f9d2cdf2fc5920c4d5b3c74bd583743a079a3d",
+    "controller_integration/static_uy14kcao/native_sample/boundary.jsonl": "d1f205fe926f42de071c70b6f4b97cf4e906d30a1a07901be1b7fd3f8eddf81c",
+    "controller_integration/static_uy14kcao/native_sample/request_to_all_settled.json": "5b6e7b5c9ea2d30b02a3203769fc966d54dc8fd8e53c5ee80fa5e573a89b28fc",
+    "controller_integration/static_uy14kcao/native_sample/fcl_00000000.json": "e4a6db1112d52f3ebc8207a7fe0aae7a200c16c38711af1ce5c8b2ebf686ea31"
+  },
+  "scope": "private process cold static native measurement and software-only injection; no plant interval",
+  "source_time_sim_ns": 0,
+  "sample_to_FCL_return_wall_s": 1.599781865,
+  "local_cases_source": "tests/current_local_cases/summary.json",
+  "legacy_source": "tests/legacy_replay/result.json",
+  "first_physical_integration": "BLOCKED",
+  "formal_trials": 0,
+  "native_writes": 0
+}

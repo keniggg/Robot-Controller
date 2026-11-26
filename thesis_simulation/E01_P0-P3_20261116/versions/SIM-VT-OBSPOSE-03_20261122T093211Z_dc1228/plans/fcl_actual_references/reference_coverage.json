@@ -1,0 +1,704 @@
+{
+  "passed": true,
+  "rows": 35665,
+  "unique_temporal_indices": 35665,
+  "run_count": 1,
+  "actual_bounded_workers": 6,
+  "current_finger_state": [
+    -0.02499954624715729,
+    0.02500044422391421
+  ],
+  "world_min_m": 0.0015280113742864323,
+  "self_min_m": 0.11130532058133553,
+  "half_step_point_position_upper_m": 7.95613242572525e-05,
+  "continuous_world_lower_m": 0.0014484400500291799,
+  "continuous_self_lower_m": 0.11114618793282104,
+  "duplicated_chunk_boundary_refs": 44,
+  "native_batches": [
+    {
+      "first": 0,
+      "last": 799,
+      "rows": 800,
+      "native_result": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/batch_00000/exact_result.json",
+        "sha256": "a36f7531f755d3d17f9717c3ef0cf1a34e6bfb2c368eaafa5ea2d52159c99536"
+      },
+      "native_request": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/batch_00000/exact_request.json",
+        "sha256": "82c722bfbe9767aa2600dea16818a5b4d7bd9ae0cb8db7eb42aeed812629f6c3"
+      },
+      "min_world_m": 0.0779029593709689,
+      "min_self_m": 0.11130532058133553
+    },
+    {
+      "first": 799,
+      "last": 1598,
+      "rows": 800,
+      "native_result": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/batch_00799/exact_result.json",
+        "sha256": "5723e912f26e436a534f8f50c21bece9298b7c68336d54455173a274ba4c16bf"
+      },
+      "native_request": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/batch_00799/exact_request.json",
+        "sha256": "ad27a6a3d43f02a0e33d50fb2ae596ac52f2dea5f35e6f763cf65f5bf112714c"
+      },
+      "min_world_m": 0.0779041331788127,
+      "min_self_m": 0.11131336524187338
+    },
+    {
+      "first": 1598,
+      "last": 2397,
+      "rows": 800,
+      "native_result": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/batch_01598/exact_result.json",
+        "sha256": "c48134bf208000f5d72476a1aa465402c6517ef448ad7f298e5ba68f705e3ffb"
+      },
+      "native_request": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/batch_01598/exact_request.json",
+        "sha256": "7f1545f062c930b814d34a74354a67ad6e9fd4314079efc1fdb397f158e96ada"
+      },
+      "min_world_m": 0.0779271000183436,
+      "min_self_m": 0.1114711247549393
+    },
+    {
+      "first": 2397,
+      "last": 3196,
+      "rows": 800,
+      "native_result": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/batch_02397/exact_result.json",
+        "sha256": "98ac256dbbba36cf34110142cd6761ee4b6e9c8698782ca66813cbb169a6981c"
+      },
+      "native_request": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/batch_02397/exact_request.json",
+        "sha256": "eea574e9c9607acbba65f5e68a6b283ceb9d64ae172d972966040091f1ac2b68"
+      },
+      "min_world_m": 0.07800437700276897,
+      "min_self_m": 0.11200702410806503
+    },
+    {
+      "first": 3196,
+      "last": 3995,
+      "rows": 800,
+      "native_result": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/batch_03196/exact_result.json",
+        "sha256": "e259bd17d34ae9d12c78f9e47c65d4a989c087486c78c2e35ddb3d7eab8e474f"
+      },
+      "native_request": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/batch_03196/exact_request.json",
+        "sha256": "57a81d5fdc5cadffbe45f8f1c067f5aefbdb9a53eaf21f4ede41c9feb6a8a263"
+      },
+      "min_world_m": 0.07816018054717108,
+      "min_self_m": 0.11311252880454489
+    },
+    {
+      "first": 3995,
+      "last": 4794,
+      "rows": 800,
+      "native_result": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/batch_03995/exact_result.json",
+        "sha256": "64029eee51adcff3cc887257f5326fe483c6fc2af0ba654e855944b80fd8051e"
+      },
+      "native_request": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/batch_03995/exact_request.json",
+        "sha256": "a847be03213118158b0b8b3af7459f76eb2b5b7751fa8299d62705a0f6fcbddd"
+      },
+      "min_world_m": 0.07840714949551882,
+      "min_self_m": 0.11494057848462419
+    },
+    {
+      "first": 4794,
+      "last": 5593,
+      "rows": 800,
+      "native_result": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/batch_04794/exact_result.json",
+        "sha256": "4ffd4d1bef04bf72091d1f36f19262b58fb08a95fa2351c7607354fdf9ac3f61"
+      },
+      "native_request": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/batch_04794/exact_request.json",
+        "sha256": "9b024e364469711c4bf3befd777c690859803c064bba84d7d563a250fbb5409a"
+      },
+      "min_world_m": 0.07874364945232146,
+      "min_self_m": 0.11760776639153137
+    },
+    {
+      "first": 5593,
+      "last": 6392,
+      "rows": 800,
+      "native_result": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/batch_05593/exact_result.json",
+        "sha256": "53ebc48bed1f39a15e202b66639a49f1657bdc56579d08eb4aa8df3c31894471"
+      },
+      "native_request": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/batch_05593/exact_request.json",
+        "sha256": "d16957d02edd8ee3a7c4f4eaa1a16973614ab40b33cceec9f2ba60ed1c00cf62"
+      },
+      "min_world_m": 0.0791517394614894,
+      "min_self_m": 0.12119616648194295
+    },
+    {
+      "first": 6392,
+      "last": 7191,
+      "rows": 800,
+      "native_result": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/batch_06392/exact_result.json",
+        "sha256": "f2fae214fb3a53781b6bf0e365f91a5e75c9da850234b2087a6736dcb8cc9719"
+      },
+      "native_request": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/batch_06392/exact_request.json",
+        "sha256": "408f7ae7387792286f660a43f3eb7b7bfefdad924d70faacbee1f2fe82cf51cf"
+      },
+      "min_world_m": 0.07915668990491861,
+      "min_self_m": 0.12575479585831295
+    },
+    {
+      "first": 7191,
+      "last": 7990,
+      "rows": 800,
+      "native_result": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/batch_07191/exact_result.json",
+        "sha256": "3073a1570c145989e39e27fa4483b6f1fc99c702bb4ffa093c0f076306f80e6d"
+      },
+      "native_request": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/batch_07191/exact_request.json",
+        "sha256": "c48280cd33c3dff4a04de290c0dbc7373e1d03c0205627b5963aed2e0e531a66"
+      },
+      "min_world_m": 0.07887011298442774,
+      "min_self_m": 0.13122967224939094
+    },
+    {
+      "first": 7990,
+      "last": 8789,
+      "rows": 800,
+      "native_result": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/batch_07990/exact_result.json",
+        "sha256": "ccb0ab7344fc1131e3f532e15b4547ffc844832d4db0c9e10fecfba7c459f5f3"
+      },
+      "native_request": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/batch_07990/exact_request.json",
+        "sha256": "75d1db10fd873e56ef461ffd32a92528f90fe5ee90bd65be1eb7091b0e2dbc87"
+      },
+      "min_world_m": 0.07838253031265237,
+      "min_self_m": 0.1372900258893901
+    },
+    {
+      "first": 8789,
+      "last": 9588,
+      "rows": 800,
+      "native_result": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/batch_08789/exact_result.json",
+        "sha256": "48bb9eacb02995352aa835ce396ce88ecfcb31b07cd5d05705fefdb55f8f0822"
+      },
+      "native_request": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/batch_08789/exact_request.json",
+        "sha256": "d815c0018995d1d0fa01caac271f922f4a2894c45b98261e4a9395a543d12328"
+      },
+      "min_world_m": 0.07763452575118802,
+      "min_self_m": 0.14303582953344118
+    },
+    {
+      "first": 9588,
+      "last": 10387,
+      "rows": 800,
+      "native_result": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/batch_09588/exact_result.json",
+        "sha256": "685e9d7b7b5e91556a0605e592405150a3de9f2432351ae0323aa8478e2cae82"
+      },
+      "native_request": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/batch_09588/exact_request.json",
+        "sha256": "90052c3d27a207ece66b9bfd9cc2ffaa3a1778901a7b9146d264899ff25a0225"
+      },
+      "min_world_m": 0.07656733347513615,
+      "min_self_m": 0.1490527975676546
+    },
+    {
+      "first": 10387,
+      "last": 11186,
+      "rows": 800,
+      "native_result": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/batch_10387/exact_result.json",
+        "sha256": "d7658cd6272686d8e1bb95518dea1d2139774fca1624102f2f5210fc89b9b607"
+      },
+      "native_request": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/batch_10387/exact_request.json",
+        "sha256": "55f9ad0e8989d6a7b2a956a598f87f227f0bb061f7087235d84bca54c257ddea"
+      },
+      "min_world_m": 0.07512710056019414,
+      "min_self_m": 0.15525685192005031
+    },
+    {
+      "first": 11186,
+      "last": 11985,
+      "rows": 800,
+      "native_result": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/batch_11186/exact_result.json",
+        "sha256": "ba9a7b2f79eb5eb0b49400f883e1349f35fe55f9f741e58da44f7aa5633cbbd4"
+      },
+      "native_request": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/batch_11186/exact_request.json",
+        "sha256": "bea033c92015bbded53f37e95524894fd5a742252c013532dbde7634c88db668"
+      },
+      "min_world_m": 0.07326920111828439,
+      "min_self_m": 0.1614612661022648
+    },
+    {
+      "first": 11985,
+      "last": 12784,
+      "rows": 800,
+      "native_result": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/batch_11985/exact_result.json",
+        "sha256": "e29364f4811c0dac2f096698478a41c6be37f51b403a96689744b6fe5d0065bb"
+      },
+      "native_request": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/batch_11985/exact_request.json",
+        "sha256": "d797aef3124e1eb2e551e58ddb39bf2fe1840e72f9c876e2573820e3ff7531b7"
+      },
+      "min_world_m": 0.07096225287157393,
+      "min_self_m": 0.16764925186325674
+    },
+    {
+      "first": 12784,
+      "last": 13583,
+      "rows": 800,
+      "native_result": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/batch_12784/exact_result.json",
+        "sha256": "3eaa5ea34fc87b542392bad07f37ffbfd86fce0c7f37e1d901058b81cf1fbccc"
+      },
+      "native_request": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/batch_12784/exact_request.json",
+        "sha256": "2b4a40c8ae9f3a17bc5087893207f374cb89a883ad3de4b3e82741ac9b6c9312"
+      },
+      "min_world_m": 0.06819149474976732,
+      "min_self_m": 0.17420819493819992
+    },
+    {
+      "first": 13583,
+      "last": 14382,
+      "rows": 800,
+      "native_result": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/batch_13583/exact_result.json",
+        "sha256": "0a394c996c585d24f507fc41614749e1d0b23f41cd65b40077df038b22354fda"
+      },
+      "native_request": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/batch_13583/exact_request.json",
+        "sha256": "5b23d16e998fc9acaac1b87db087aefb1ca36e5559893cc12d52daa5a8708d58"
+      },
+      "min_world_m": 0.06496122386603738,
+      "min_self_m": 0.18090828000706538
+    },
+    {
+      "first": 14382,
+      "last": 15181,
+      "rows": 800,
+      "native_result": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/batch_14382/exact_result.json",
+        "sha256": "74dd99dd577848a4cf4e6d9795f3336ddca238507533f2496ca6888248528830"
+      },
+      "native_request": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/batch_14382/exact_request.json",
+        "sha256": "989daecdd09bc3928b8677d754bcf2f9e4a9ea06158aeaf991dce7d2012aea43"
+      },
+      "min_world_m": 0.059631170598952475,
+      "min_self_m": 0.1877910627897237
+    },
+    {
+      "first": 15181,
+      "last": 15980,
+      "rows": 800,
+      "native_result": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/batch_15181/exact_result.json",
+        "sha256": "52d8aa9604e3d20352078d36fa0f43dcf51e8f1a63f21fa117e76a91082c6033"
+      },
+      "native_request": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/batch_15181/exact_request.json",
+        "sha256": "66141c13f0c2d9053fdcfc5fd993fe97104f5927423924532fd4b73a11604887"
+      },
+      "min_world_m": 0.05298069714488824,
+      "min_self_m": 0.1945053470404019
+    },
+    {
+      "first": 15980,
+      "last": 16779,
+      "rows": 800,
+      "native_result": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/batch_15980/exact_result.json",
+        "sha256": "5e1a2f6d9655f34916f9fb920c3090a91d786737ceeab83e552ac1b07d5986d6"
+      },
+      "native_request": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/batch_15980/exact_request.json",
+        "sha256": "424603ca69118a35ea5a7a24de8122b614b49a96f7b8a03f16fa08ff7509cbb7"
+      },
+      "min_world_m": 0.04659621271460898,
+      "min_self_m": 0.1953793822702426
+    },
+    {
+      "first": 16779,
+      "last": 17578,
+      "rows": 800,
+      "native_result": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/batch_16779/exact_result.json",
+        "sha256": "6615ee62a0a355cd5a512b0c5f25ae65284b373a10614fa0eb5acac7cb92e28b"
+      },
+      "native_request": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/batch_16779/exact_request.json",
+        "sha256": "441e0c838e5cc142621d68a65960f91a2d4c942dafd922eb340b2299524c3002"
+      },
+      "min_world_m": 0.04074142098742409,
+      "min_self_m": 0.19538419362851475
+    },
+    {
+      "first": 17578,
+      "last": 18377,
+      "rows": 800,
+      "native_result": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/batch_17578/exact_result.json",
+        "sha256": "636255d33b537436292f47f2f5bf888819d0ca1c577eaa09528801b869a3d28b"
+      },
+      "native_request": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/batch_17578/exact_request.json",
+        "sha256": "827c4072679d2a41c1b1ad6d18c594dd19350a03d3d9d2460c38352456d5c414"
+      },
+      "min_world_m": 0.03508927476789388,
+      "min_self_m": 0.19536789318629044
+    },
+    {
+      "first": 18377,
+      "last": 19176,
+      "rows": 800,
+      "native_result": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/batch_18377/exact_result.json",
+        "sha256": "d0cc8dadaed179457247c818ba010df287788e7fb323b94a5682b2457747d1e8"
+      },
+      "native_request": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/batch_18377/exact_request.json",
+        "sha256": "1cf3e9a9f66ca1f02c4199a54b136b068f5c299bb72900ae5e79ab48792b6f3f"
+      },
+      "min_world_m": 0.029675757986866783,
+      "min_self_m": 0.19535975296978206
+    },
+    {
+      "first": 19176,
+      "last": 19975,
+      "rows": 800,
+      "native_result": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/batch_19176/exact_result.json",
+        "sha256": "88bb9e521140e083465e8a98ed39c403afb640e41597789a446afe2ce0e9e008"
+      },
+      "native_request": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/batch_19176/exact_request.json",
+        "sha256": "0b3594b3bdcd7af2e5d40faa2c8e62a83be1b68934376599a73b1ac0239fd468"
+      },
+      "min_world_m": 0.02426288864608071,
+      "min_self_m": 0.19536892081019855
+    },
+    {
+      "first": 19975,
+      "last": 20774,
+      "rows": 800,
+      "native_result": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/batch_19975/exact_result.json",
+        "sha256": "744392517da6697f2f8dc65740b787aee5e3e1d168686c7171b57cebb0660ade"
+      },
+      "native_request": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/batch_19975/exact_request.json",
+        "sha256": "9819e10bf7a257dc68f2e37f20bff061dd9c30634a1d0c2faf89c20e38f3ee84"
+      },
+      "min_world_m": 0.018981347012167707,
+      "min_self_m": 0.19540958976123404
+    },
+    {
+      "first": 20774,
+      "last": 21573,
+      "rows": 800,
+      "native_result": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/batch_20774/exact_result.json",
+        "sha256": "444bbb605afcb89a8c8a9b3b5699b2dce2b29b1e9411a7bcaa2afe97078ba69f"
+      },
+      "native_request": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/batch_20774/exact_request.json",
+        "sha256": "be05a49ee621d7b2b8c19fd52ec640659d19300fc998557cb853b877db6dc5fe"
+      },
+      "min_world_m": 0.01395502087910815,
+      "min_self_m": 0.19539703864973312
+    },
+    {
+      "first": 21573,
+      "last": 22372,
+      "rows": 800,
+      "native_result": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/batch_21573/exact_result.json",
+        "sha256": "6a046746ddd614915c74c9c585e08dbe745883a502fb9339a53c5be6401330f3"
+      },
+      "native_request": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/batch_21573/exact_request.json",
+        "sha256": "1d574fff6457b472d72a817139eef2373469e59e851495ea122c678142deacf0"
+      },
+      "min_world_m": 0.009295280601045456,
+      "min_self_m": 0.19539819493998678
+    },
+    {
+      "first": 22372,
+      "last": 23171,
+      "rows": 800,
+      "native_result": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/batch_22372/exact_result.json",
+        "sha256": "2a2dd589a82a0edc227b21b410f74c51c88140ca63715f8cfe07b0485b0f3db8"
+      },
+      "native_request": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/batch_22372/exact_request.json",
+        "sha256": "91ffa91902d0f63d1ce9a902d9d1bc1803491ea1cf0275a7ad62358b190dc478"
+      },
+      "min_world_m": 0.005096097131202619,
+      "min_self_m": 0.1954186702346978
+    },
+    {
+      "first": 23171,
+      "last": 23970,
+      "rows": 800,
+      "native_result": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/batch_23171/exact_result.json",
+        "sha256": "782f0a7ca2e8c3193cabddf85293aca21157872a3682412eebeaebc62a17593c"
+      },
+      "native_request": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/batch_23171/exact_request.json",
+        "sha256": "9dd609f7bcbc5bf188fd926bbd959f8cf1e7179108c4a1228a3c3aa9415df303"
+      },
+      "min_world_m": 0.0018020188491139014,
+      "min_self_m": 0.1954355878074779
+    },
+    {
+      "first": 23970,
+      "last": 24769,
+      "rows": 800,
+      "native_result": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/batch_23970/exact_result.json",
+        "sha256": "60b0c63edb06504357eb4de4800de93a3b1075c3c9de29df83cf7f659308d91d"
+      },
+      "native_request": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/batch_23970/exact_request.json",
+        "sha256": "0e3e7753d979274616d24f96c8d4d1f3a71bd389b15e566afce0b6401748cf4a"
+      },
+      "min_world_m": 0.0015280113742864323,
+      "min_self_m": 0.1954390848381899
+    },
+    {
+      "first": 24769,
+      "last": 25568,
+      "rows": 800,
+      "native_result": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/batch_24769/exact_result.json",
+        "sha256": "442d4b2e2c2fb8662bd08f6f51f73bbd1470e96c1ff62402376c3c01db32e7f9"
+      },
+      "native_request": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/batch_24769/exact_request.json",
+        "sha256": "1ebeb80f6748a8c6b58c86b726aef83cc703282b20fe219b7f99441730dc9a8f"
+      },
+      "min_world_m": 0.0022964349603407626,
+      "min_self_m": 0.1954142076883432
+    },
+    {
+      "first": 25568,
+      "last": 26367,
+      "rows": 800,
+      "native_result": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/batch_25568/exact_result.json",
+        "sha256": "1f8ef40c3f7ae5cc8a555377670b620e4ab0715df2973709f1062e3dd00069fb"
+      },
+      "native_request": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/batch_25568/exact_request.json",
+        "sha256": "dc8eb6d02f1365d1a4d98a46e06e79054820b3e8efa919643f5d2938c231a020"
+      },
+      "min_world_m": 0.0035567099739772182,
+      "min_self_m": 0.1954006482527491
+    },
+    {
+      "first": 26367,
+      "last": 27166,
+      "rows": 800,
+      "native_result": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/batch_26367/exact_result.json",
+        "sha256": "84a30420d5dce50aa632873d16876ced9b2c57c3841355a9a7271bbdff84eb1d"
+      },
+      "native_request": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/batch_26367/exact_request.json",
+        "sha256": "64aa68198fbe9203e8047acc2bac24038fb80a41ace71fdcde1767e12064aed8"
+      },
+      "min_world_m": 0.004504495024991153,
+      "min_self_m": 0.19539107760742144
+    },
+    {
+      "first": 27166,
+      "last": 27965,
+      "rows": 800,
+      "native_result": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/batch_27166/exact_result.json",
+        "sha256": "cac3b0b09f5789dee65f9777a0c9217d8a86975587504af599529a88a0aa32e8"
+      },
+      "native_request": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/batch_27166/exact_request.json",
+        "sha256": "07ca567e85cb1d3cbd2e0ae4886969a9296b4e13208c4ef1ab6b92b4c848ee50"
+      },
+      "min_world_m": 0.003670433800237165,
+      "min_self_m": 0.19538579021913796
+    },
+    {
+      "first": 27965,
+      "last": 28764,
+      "rows": 800,
+      "native_result": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/batch_27965/exact_result.json",
+        "sha256": "904b84571c38f0c53e07c884cae8f9b4f60ff4a96cf3045a1d0c7dda49d0e853"
+      },
+      "native_request": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/batch_27965/exact_request.json",
+        "sha256": "a9b6b5bbc088510eda08972b0ae51cf8e2740b6142e8df79e0bd93592f9ddd8a"
+      },
+      "min_world_m": 0.003236555573169602,
+      "min_self_m": 0.19538343793945015
+    },
+    {
+      "first": 28764,
+      "last": 29563,
+      "rows": 800,
+      "native_result": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/batch_28764/exact_result.json",
+        "sha256": "fd91fd601de97308e46a0aff8e3d60c0d62c95777870c2bbcb16fa6870b9cb3d"
+      },
+      "native_request": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/batch_28764/exact_request.json",
+        "sha256": "9cc10ee049cba4c7c28d0d3d3474fda86c0b3c159743a58772ff652714e1a9f9"
+      },
+      "min_world_m": 0.0030915951170827254,
+      "min_self_m": 0.19538270407804864
+    },
+    {
+      "first": 29563,
+      "last": 30362,
+      "rows": 800,
+      "native_result": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/batch_29563/exact_result.json",
+        "sha256": "89bb2fa85cbe58403221dda7a531f88afede0bea11220f90aadde6630b0783ed"
+      },
+      "native_request": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/batch_29563/exact_request.json",
+        "sha256": "21481cdbf94b3da35d284d99e7798e55940dc3e918cec9e0fdfb680bf4ef139d"
+      },
+      "min_world_m": 0.0030791696990603076,
+      "min_self_m": 0.19538264238463787
+    },
+    {
+      "first": 30362,
+      "last": 31161,
+      "rows": 800,
+      "native_result": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/batch_30362/exact_result.json",
+        "sha256": "c30a63ec40c05eaee542cf75d519bc74f816a6f42f7c3cb6b57fec397b5bb1a5"
+      },
+      "native_request": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/batch_30362/exact_request.json",
+        "sha256": "8b369c2010ec57e04147b4dbde75be28faa824aea982e5fd484373036584f1f6"
+      },
+      "min_world_m": 0.0030791696990603076,
+      "min_self_m": 0.19538239113891573
+    },
+    {
+      "first": 31161,
+      "last": 31960,
+      "rows": 800,
+      "native_result": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/batch_31161/exact_result.json",
+        "sha256": "fe40b56c710bae519f1e97132dc5e470d120d11ed0050d0d8fc13361a37f9dc5"
+      },
+      "native_request": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/batch_31161/exact_request.json",
+        "sha256": "9a6c5669f4eb6757eb8e5ba9a77e353fa0ae9363ce3d562aab7bca38a0b5c23a"
+      },
+      "min_world_m": 0.0031584750126961107,
+      "min_self_m": 0.19537077497959218
+    },
+    {
+      "first": 31960,
+      "last": 32759,
+      "rows": 800,
+      "native_result": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/batch_31960/exact_result.json",
+        "sha256": "972c63b6822f130aae536f892fa5559298bb1a55550217b9986a1f54857bed8c"
+      },
+      "native_request": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/batch_31960/exact_request.json",
+        "sha256": "b2da70765424349659955dbb4f25ebdb08d5fbc0a906d221e1b6c5fde78ee2ca"
+      },
+      "min_world_m": 0.003227582663472069,
+      "min_self_m": 0.1953544287218752
+    },
+    {
+      "first": 32759,
+      "last": 33558,
+      "rows": 800,
+      "native_result": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/batch_32759/exact_result.json",
+        "sha256": "fad1f1919f80f10153aab45eff9fe05d93dae73b2774f2d4f7cace4ced391004"
+      },
+      "native_request": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/batch_32759/exact_request.json",
+        "sha256": "d547f1db876d6431eb240ae1c1513d836f0dc24c147b913334c0148043824f58"
+      },
+      "min_world_m": 0.00318084683212588,
+      "min_self_m": 0.19535443245134002
+    },
+    {
+      "first": 33558,
+      "last": 34357,
+      "rows": 800,
+      "native_result": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/batch_33558/exact_result.json",
+        "sha256": "e1f3856cf2fc7e46e226aa59b439e1076c10776c724ea6541f90f77491bcf66c"
+      },
+      "native_request": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/batch_33558/exact_request.json",
+        "sha256": "bc2cd6b133e44a9a9301ef1c18eab98cade88826f67baaa3f1a0461db508d5ce"
+      },
+      "min_world_m": 0.006348116552644883,
+      "min_self_m": 0.1953742708411559
+    },
+    {
+      "first": 34357,
+      "last": 35156,
+      "rows": 800,
+      "native_result": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/batch_34357/exact_result.json",
+        "sha256": "650a279b240d32f90eb6c17e2af933b30480b9f02643aa00b93912f8097b05e5"
+      },
+      "native_request": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/batch_34357/exact_request.json",
+        "sha256": "2c6606a6c5a61428e6266f25b7b6ae21a846fa5201c5084175045d77ca9c2165"
+      },
+      "min_world_m": 0.010637483350249236,
+      "min_self_m": 0.19539233773503353
+    },
+    {
+      "first": 35156,
+      "last": 35664,
+      "rows": 509,
+      "native_result": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/batch_35156/exact_result.json",
+        "sha256": "6576c87571e8c73005d82383c0d2b5fcb56e981ca087e895e0301eb275606364"
+      },
+      "native_request": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/batch_35156/exact_request.json",
+        "sha256": "a20d9e6b5580332d4abacd13d8996548a6f0b79b55da2a14ce7f929fc01967af"
+      },
+      "min_world_m": 0.011522581404699708,
+      "min_self_m": 0.195394755490817
+    }
+  ],
+  "source": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/audit/init/independent_camera_settled/observed_start.json",
+    "sha256": "e7793bc1944ade79ccf794d042c3d4a45ca386ce7d719cebb5747a10f98898cf"
+  },
+  "packet": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/native_formal_reference.npz",
+    "sha256": "c04048df5c6426073e9b57a9ccf46e90e73569a118245939fbd3536e37305038"
+  },
+  "simulated_integration_steps": 0,
+  "dynamic_feedback_responsibility": "worker actual joint and scene guards"
+}

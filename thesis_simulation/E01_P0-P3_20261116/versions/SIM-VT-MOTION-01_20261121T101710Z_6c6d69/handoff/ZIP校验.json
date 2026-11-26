@@ -1,0 +1,11 @@
+{
+  "file": "Windows_手动交接_SIM-VT-MOTION-01_20261121T101710Z_6c6d69.zip",
+  "bytes": 63516671,
+  "sha256": "eac136fddc0dd08debffe1109fddb8be7f7b02e39d5d8d79d9d64f8e4960e540",
+  "verified_member_count_including_manifest": 7682,
+  "verified_payload_files": 7681,
+  "manifest_file": "文件清单.csv",
+  "manifest_sha256": "b4050aa682d47b52fb61aab4edabeb559c1c8b25dd3f3503a7c4cbb22500ba79",
+  "payload_bytes": 2784876643,
+  "source_readback_verified": true
+}

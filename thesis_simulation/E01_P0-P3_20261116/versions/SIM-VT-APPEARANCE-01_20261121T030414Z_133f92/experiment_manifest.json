@@ -1,0 +1,106 @@
+{
+  "task": "SIM-VT-APPEARANCE-01",
+  "version": "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92",
+  "source_group_id": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+  "new_independent_source_groups": 0,
+  "simulation_derived": true,
+  "decision": {
+    "path": "results/acceptance.json",
+    "sha256": "26ed0ebc3a5a4238b68fb2ac2401b0112eea7d52e81c6689de6565aa2a9922cb"
+  },
+  "traceability": {
+    "path": "audit/evidence_ledger.csv",
+    "sha256": "106c6e4230c9142e38e5b4a70ff4c8c9d44a69d28eac4bea7e44f197121236a8"
+  },
+  "model": {
+    "path": "models/frozen_scene/model.xml",
+    "sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57"
+  },
+  "native_admission": {
+    "path": "plans/native_admission.json",
+    "sha256": "dec302dd5d780239ab9057d6c965253cc42e0f3db2b0327da66d0b30a43deed2"
+  },
+  "frozen_reference": {
+    "path": "plans/reference_trajectory.json",
+    "sha256": "a9ea47ddf345f25a30705c15283221d96a8434e398e85a6a27dc2e0324f3e99f"
+  },
+  "source_state": {
+    "path": "evidence/observed_start.json",
+    "sha256": "ebfd21f0bb9df641f6f8080820014ed422e071406f9585381ac15d101138290f"
+  },
+  "vision_configuration": {
+    "path": "configs/observation_vision.json",
+    "sha256": "616b5561150507ea28ad5480ab5836181e50a55d848deebb1f675c2c4d2ddcae"
+  },
+  "rendering_configuration": {
+    "path": "configs/effective_render_config.json",
+    "sha256": "ddce9a5d2461d1c6e2b72508f56aaa214191c3f3d7807fa78e079ff760342c03"
+  },
+  "protocol": {
+    "path": "configs/protocol.json",
+    "sha256": "97975e8dcd15eb25b8861db7d8e9be2d5518dc9e011bcfed840de48ecf6e8a0b"
+  },
+  "static_observations": {
+    "path": "diagnostics/prediction/prediction_index.jsonl",
+    "sha256": "c64a7f585ef037e2942993bf225d0dbcbe095c6555f91f5526ed8cccd7f009c3"
+  },
+  "static_evaluations": {
+    "path": "supervision/matrix/scored_index.jsonl",
+    "sha256": "209a1989114b76611f7fc96325cf56be1efd42d99f01fee44ea8c37a288b58da"
+  },
+  "static_per_pair": {
+    "path": "diagnostics/paired_comparisons.json",
+    "sha256": "7a5f5403df62dabd1ac43b0dbef20dc23b0787c5f967271c32be33892c8d22dc"
+  },
+  "formal_run": {
+    "path": "raw/physical/observation_result.json",
+    "sha256": "95b02fd4bee4dec91e1e6214fffec42c544d6ef57b42234147268459b6071a3c"
+  },
+  "formal_executed_steps": {
+    "path": "raw/physical/trajectory.jsonl",
+    "sha256": "80da277799cc425af2dcd15624332a93d2b4393de6de204c415e9a9bdb5ed80a"
+  },
+  "formal_observations": {
+    "path": "raw/physical/vision/frames.jsonl",
+    "sha256": "7744ea08e79ba7ca6e4730343081920799c660aeb49c71e349623dbf65ad7bcf"
+  },
+  "formal_frozen_detector": {
+    "path": "raw/physical/vision/detections.jsonl",
+    "sha256": "31b745201edc06799b979d58b140eec4ac0a1d536c5206be301941ee05d272a4"
+  },
+  "formal_track_and_quality": {
+    "path": "raw/physical/vision/tracking_q1.jsonl",
+    "sha256": "69ee74dc9c01e5a9c1b60b6d0f3f318381aefedda70883ec8c283c037f6f4571"
+  },
+  "formal_supervision": {
+    "path": "supervision/p4_evaluate/supervision/frames.jsonl",
+    "sha256": "3620b99fb079a2fbb88537a1f0fec014c44098ce3c0508aa52f19b118e6e9718"
+  },
+  "formal_evaluation": {
+    "path": "results/p4_tracking/appearance_tracking_metrics.json",
+    "sha256": "09b974350abcccd1bca305e598cdaeaa35fe7ce4f3cc08c66ac3ca5cc9c98a7f"
+  },
+  "gray_black_comparison": {
+    "path": "results/gray_black_comparison.json",
+    "sha256": "e080f89880a70d04e71a8020b0de5a9a4c34d92685b0cf14b323cee8c873284a"
+  },
+  "figures": {
+    "path": "figures/figure_manifest.json",
+    "sha256": "b4a3c8128269348562864254b491e229e95ceb10a16a75e41afa884a17ebf1e4"
+  },
+  "screenshot_index": {
+    "path": "audit/wrist_screenshot_index.json",
+    "sha256": "7c5ee8216a505a5417f0911690086b2fc381df4d413fda1a552dd755fdb3b186"
+  },
+  "dependency_and_asset_source": {
+    "path": "audit/locked_inputs.json",
+    "sha256": "f59a8e4d527a43eb70b175062d78f6e9ac7be7d46cb2d9116ffaff2f8a7f2ecb"
+  },
+  "physical_source_identity": {
+    "path": "audit/physical_source_manifest.json",
+    "sha256": "8423355dac4b004aff64246ea67ec9f9e9a25a0dfb245479ea6116efedfa1ab1"
+  },
+  "integration_count": 859,
+  "formal_m0_m6": "HOLD",
+  "data_lineage_csv": "data_lineage.csv"
+}

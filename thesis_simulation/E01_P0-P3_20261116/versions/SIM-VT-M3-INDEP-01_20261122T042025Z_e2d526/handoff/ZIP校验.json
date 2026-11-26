@@ -1,0 +1,11 @@
+{
+  "file": "Windows_手动交接_SIM-VT-M3-INDEP-01_20261122T042025Z_e2d526.zip",
+  "bytes": 844850844,
+  "sha256": "52aa50773725a3a66c814bb290cf1071dd3fdbc5840152f84b3bd9f052b1868c",
+  "verified_member_count_including_manifest": 14222,
+  "verified_payload_files": 14221,
+  "manifest_file": "文件清单.csv",
+  "manifest_sha256": "241cabd4cf8d38ec0d77e59982e870a06dac161196a301001173b583a8ee6eb0",
+  "payload_bytes": 4859847104,
+  "source_readback_verified": true
+}

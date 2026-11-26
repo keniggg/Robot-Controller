@@ -1,0 +1,11 @@
+{
+  "file": "Windows_手动交接_SIM-VT-STATE-BRIDGE-01_20261120T015318Z_72ccf9.zip",
+  "bytes": 9088871,
+  "sha256": "98228a10c41d74595ae3e522b3dd830a201037a03692bf63973e1401f89896a0",
+  "verified_member_count_including_manifest": 127,
+  "verified_payload_files": 126,
+  "manifest_file": "文件清单.csv",
+  "manifest_sha256": "5433791f07e2d7046319a9c9cf3b1feb9037630c75509130f085d6b7f6403266",
+  "payload_bytes": 23807975,
+  "source_readback_verified": true
+}

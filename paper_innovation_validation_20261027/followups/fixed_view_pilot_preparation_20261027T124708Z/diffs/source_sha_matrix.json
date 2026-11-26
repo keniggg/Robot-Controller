@@ -1,0 +1,282 @@
+[
+  {
+    "new_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/config/context_contract.pending.json",
+    "new_sha256": "01e404cb4d0267b6f466f2af764e374288aa219f7f75921659c012c9a8783587",
+    "original_path": null,
+    "original_sha256": null,
+    "unchanged": false
+  },
+  {
+    "new_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/config/pilot.pending.json",
+    "new_sha256": "971f5903e6528d7dd5c0c27871c79b4783f5347f223dd1eef514dc375ae507d1",
+    "original_path": null,
+    "original_sha256": null,
+    "unchanged": false
+  },
+  {
+    "new_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/config/real_evidence.UNKNOWN.json",
+    "new_sha256": "d83ad23f94b4bf7cf2d912e81448a04506f87c1aa4a5767b123309076d815dcd",
+    "original_path": null,
+    "original_sha256": null,
+    "unchanged": false
+  },
+  {
+    "new_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/pilot.py",
+    "new_sha256": "4d9e14585518f42a5b8a317e63d5ae8166d308d60176e3d4d3e020081be69b13",
+    "original_path": null,
+    "original_sha256": null,
+    "unchanged": false
+  },
+  {
+    "new_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/src/context_adapter.py",
+    "new_sha256": "d2c3cb98272340072a8b7da824c1a091a26c0ab4de0e5a6aa912ba868e51cec3",
+    "original_path": null,
+    "original_sha256": null,
+    "unchanged": false
+  },
+  {
+    "new_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/src/context_checks.py",
+    "new_sha256": "5fe6668dcaa29e6064370aa8d23e0ddef9b3245c9fc421a341d7c1a68e36e996",
+    "original_path": null,
+    "original_sha256": null,
+    "unchanged": false
+  },
+  {
+    "new_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/src/evidence.py",
+    "new_sha256": "c97353178cf924263c9830d4facc07c831378830dd94c2e8362785bd06ecb9fa",
+    "original_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/passive/evidence.py",
+    "original_sha256": "c97353178cf924263c9830d4facc07c831378830dd94c2e8362785bd06ecb9fa",
+    "unchanged": true
+  },
+  {
+    "new_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/src/fixtures.py",
+    "new_sha256": "ecb59a8c789a1330f2cca0a1c2115ee47b57e8473f26769554bdb719148b1b86",
+    "original_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/passive/fixtures.py",
+    "original_sha256": "ecb59a8c789a1330f2cca0a1c2115ee47b57e8473f26769554bdb719148b1b86",
+    "unchanged": true
+  },
+  {
+    "new_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/src/frames.py",
+    "new_sha256": "b197d97dff5995bd4d9f90579309c431369cc2b8941d10049e52902197a931dc",
+    "original_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/passive/frames.py",
+    "original_sha256": "b197d97dff5995bd4d9f90579309c431369cc2b8941d10049e52902197a931dc",
+    "unchanged": true
+  },
+  {
+    "new_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/src/frozen_helpers.py",
+    "new_sha256": "33dcbdc7bd11eb30b277f4ff18b43c23a8997156a785b6769702bb195dcef107",
+    "original_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/passive/frozen_helpers.py",
+    "original_sha256": "33dcbdc7bd11eb30b277f4ff18b43c23a8997156a785b6769702bb195dcef107",
+    "unchanged": true
+  },
+  {
+    "new_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/src/measurements.py",
+    "new_sha256": "f282be1b10cf5cb51355752f529b24e0401313f37c6f5bff05ee46625cd16a16",
+    "original_path": null,
+    "original_sha256": null,
+    "unchanged": false
+  },
+  {
+    "new_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/src/passive_phases.py",
+    "new_sha256": "2ab1daeec3a7d1700c879db206a5f34a88f3543dbda40c46decb1ef58a4f86a1",
+    "original_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/passive/passive_phases.py",
+    "original_sha256": "2ab1daeec3a7d1700c879db206a5f34a88f3543dbda40c46decb1ef58a4f86a1",
+    "unchanged": true
+  },
+  {
+    "new_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/src/passive_sink.py",
+    "new_sha256": "de87baba6e311cbc829593054a6af6808b90f981b4b4642651af37f79ac9680c",
+    "original_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/passive/passive_sink.py",
+    "original_sha256": "de87baba6e311cbc829593054a6af6808b90f981b4b4642651af37f79ac9680c",
+    "unchanged": true
+  },
+  {
+    "new_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/src/pilot_ingress.py",
+    "new_sha256": "9a3730f224be280326abfbfc64dbb6558c8733945bd3152d9c71362b21dd85b9",
+    "original_path": null,
+    "original_sha256": null,
+    "unchanged": false
+  },
+  {
+    "new_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/src/preflight.py",
+    "new_sha256": "8219bb8ef1aff60faf41eb3b83f76e930225200697bc0bc5f5f600982ac7e24b",
+    "original_path": null,
+    "original_sha256": null,
+    "unchanged": false
+  },
+  {
+    "new_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/src/recorded_window.py",
+    "new_sha256": "11e9b3838b06ad7a865f53a61f2fbb5b91783e0c2f2b2164ae2993c1c8da37be",
+    "original_path": null,
+    "original_sha256": null,
+    "unchanged": false
+  },
+  {
+    "new_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/src/recorder.py",
+    "new_sha256": "67c7c02d07a66fc0266f5c765eda1c74a538c5044817e5af99431e840f898d5f",
+    "original_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/passive/recorder.py",
+    "original_sha256": "67c7c02d07a66fc0266f5c765eda1c74a538c5044817e5af99431e840f898d5f",
+    "unchanged": true
+  },
+  {
+    "new_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/src/research_paths.py",
+    "new_sha256": "72fee22c937a2d0d2dd157e0eef3a3d27e77a8252c6185305306f129a4e70857",
+    "original_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/passive/research_paths.py",
+    "original_sha256": "cc8cf1988cbc3aefcfe0103a74f8d32922b93b22011a9390570f1b2a67925e5d",
+    "unchanged": false
+  },
+  {
+    "new_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/src/reuse_mapping.json",
+    "new_sha256": "8e01ea8d6b22a72f140ac8a6caf4b74c422357f2ec169186637e36eefcf0719b",
+    "original_path": null,
+    "original_sha256": null,
+    "unchanged": false
+  },
+  {
+    "new_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/src/vendor/geometry_helpers.py",
+    "new_sha256": "c6e11c4a4abf5ae99d954f9d99c0479b18d5f799444f5593e8c16a2e471cf15e",
+    "original_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/passive/vendor/geometry_helpers.py",
+    "original_sha256": "c6e11c4a4abf5ae99d954f9d99c0479b18d5f799444f5593e8c16a2e471cf15e",
+    "unchanged": true
+  },
+  {
+    "new_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/src/vendor/legacy_capture.py",
+    "new_sha256": "88aa0f5b5ea1ca753362bd4f7f11ffff566bccc7c26c5a98902c7ef9508bd8a0",
+    "original_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/passive/vendor/legacy_capture.py",
+    "original_sha256": "88aa0f5b5ea1ca753362bd4f7f11ffff566bccc7c26c5a98902c7ef9508bd8a0",
+    "unchanged": true
+  },
+  {
+    "new_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/src/vendor/upstream_depth.py",
+    "new_sha256": "ee917a1896caf36afa80fcbe94f0a7c1a59f02028405c8e297ba50c520ebdf71",
+    "original_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/passive/vendor/upstream_depth.py",
+    "original_sha256": "ee917a1896caf36afa80fcbe94f0a7c1a59f02028405c8e297ba50c520ebdf71",
+    "unchanged": true
+  },
+  {
+    "new_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/src/wire_content.py",
+    "new_sha256": "02337e0d20705911d9a31d225a63864d5ec97e58f9cefbc45fb1b8c3d81b4280",
+    "original_path": null,
+    "original_sha256": null,
+    "unchanged": false
+  },
+  {
+    "new_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/tests/fixtures_context.py",
+    "new_sha256": "4cdf0c41f19737a4c3d4affc79d18ea053d9afa8036bc964542c0c2c4c8ad5a8",
+    "original_path": null,
+    "original_sha256": null,
+    "unchanged": false
+  },
+  {
+    "new_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/tests/test_context_adapter.py",
+    "new_sha256": "c3dc2dc641a1f5959638426a4db1f57d37c462a8c974377e23af641a2bbcfcf6",
+    "original_path": null,
+    "original_sha256": null,
+    "unchanged": false
+  },
+  {
+    "new_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/tests/test_context_coverage.py",
+    "new_sha256": "f9b6d844997f687c9e7c6b6bb69c1f7ff4d4d6ff74ddc84f66a5ea5febc57770",
+    "original_path": null,
+    "original_sha256": null,
+    "unchanged": false
+  },
+  {
+    "new_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/tests/test_isolation.py",
+    "new_sha256": "c6a6733d635b6b862d13a3ca29aa3c583f4081a7f2c296ad1ae029da89bbbdab",
+    "original_path": null,
+    "original_sha256": null,
+    "unchanged": false
+  },
+  {
+    "new_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/tests/test_measurements.py",
+    "new_sha256": "2efb075b99cc0bc6d781dc2d56fc9968a946cbfb0fcccc9f11e8a08ae92c89d8",
+    "original_path": null,
+    "original_sha256": null,
+    "unchanged": false
+  },
+  {
+    "new_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/tests/test_pilot_ingress.py",
+    "new_sha256": "1691e0384b64f07b45a74b47ab724342d441802a29970f79e021264fec7df4ba",
+    "original_path": null,
+    "original_sha256": null,
+    "unchanged": false
+  },
+  {
+    "new_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/tests/test_preflight.py",
+    "new_sha256": "1a200555141d60999e2f69c5c71c8583b6c4f67aacaa6601fbd9d7d6e279f2ea",
+    "original_path": null,
+    "original_sha256": null,
+    "unchanged": false
+  },
+  {
+    "new_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/tests/test_recorded_window.py",
+    "new_sha256": "0940134542cd9af7c4f8486878d97e7b1f2fb7a7bfe02ce97162d8d65a30961e",
+    "original_path": null,
+    "original_sha256": null,
+    "unchanged": false
+  },
+  {
+    "new_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/tests/test_tf_content.py",
+    "new_sha256": "bc9adfe198d12693c0f91f361d040d3a6c94b32cc616434cbb027b5180d8b53a",
+    "original_path": null,
+    "original_sha256": null,
+    "unchanged": false
+  },
+  {
+    "new_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/tools/finalize.py",
+    "new_sha256": "2969cbdb4aedab872d11c42145e8aac3bc2696ea83f66e39dfaf81e46b5af42c",
+    "original_path": null,
+    "original_sha256": null,
+    "unchanged": false
+  },
+  {
+    "new_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/tools/make_pending.py",
+    "new_sha256": "9b21af479bfe6bef591cc0804ba86e5d2e5b755fc60deb8878b1148db661a97b",
+    "original_path": null,
+    "original_sha256": null,
+    "unchanged": false
+  },
+  {
+    "new_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/tools/offline_guard.py",
+    "new_sha256": "28f63389ff1462f3c10b50f6336e786886424b9a80c2bb75e64404caea409ca7",
+    "original_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/tools/offline_guard.py",
+    "original_sha256": "28f63389ff1462f3c10b50f6336e786886424b9a80c2bb75e64404caea409ca7",
+    "unchanged": true
+  },
+  {
+    "new_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/tools/prepare.py",
+    "new_sha256": "d36c943e7f5ea633bc28bb0480a59880c9145f8f12e6be9c341f3dba410917a9",
+    "original_path": null,
+    "original_sha256": null,
+    "unchanged": false
+  },
+  {
+    "new_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/tools/run_targeted.py",
+    "new_sha256": "0ec6323c52e5807fbf030012d7fded29ee6b9ad882e1d316d253fc8b1cad3899",
+    "original_path": null,
+    "original_sha256": null,
+    "unchanged": false
+  },
+  {
+    "new_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/tools/seal.py",
+    "new_sha256": "3f1e2ec2b0832563a387832d914ebbebc7e43c284a15fe28099748434f7fa6b9",
+    "original_path": null,
+    "original_sha256": null,
+    "unchanged": false
+  },
+  {
+    "new_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/tools/syscall_audit.py",
+    "new_sha256": "6c45ceff534b9f077d34278fc00797709e11ad3f782af1d238651e33c9c9fcb2",
+    "original_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/tools/syscall_audit.py",
+    "original_sha256": "6c45ceff534b9f077d34278fc00797709e11ad3f782af1d238651e33c9c9fcb2",
+    "unchanged": true
+  },
+  {
+    "new_path": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/tools/worker.py",
+    "new_sha256": "32e5421ce3a7d445996bada41df7da74cef9c893b84f059579e5ac03c4957c02",
+    "original_path": null,
+    "original_sha256": null,
+    "unchanged": false
+  }
+]

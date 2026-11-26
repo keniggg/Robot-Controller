@@ -1,0 +1,35 @@
+{
+  "radius": "1/32",
+  "old_finite": {
+    "denominator": 32,
+    "raw_rows_at_freeze": 9,
+    "prefixes": 247,
+    "branches": 493,
+    "subcases": 986,
+    "unique_reference_rows": 247,
+    "latest_entry_s": 0.534,
+    "latest_end_s": 0.734,
+    "original_hold_entirely_in": 120
+  },
+  "source_terminal_sha256": "15fc234dad4ca7cc2358f863064cf12a348a57aa1c0b809e1fe38a0531dae4d7",
+  "proof_sha256": "b2f43eb04e437aa8f3bc5699edcb51b1eef97614adc60fb84cf1c78421ea153a",
+  "unchanged_STOP_owner": "6c75fed297597d0ba307e76c5c40b5d9d16a617165af1af5aea14c467b3f9542",
+  "semantics": "per listed state, fixed reference after STOP. The current frozen owner preserves the original eight values, at most one hypothetical edge begins before STOP. Invariance is conditional on the identical native map and fixed reference.",
+  "complete_prefixes": 247,
+  "complete_ref_timings": 493,
+  "complete_inflight": 986,
+  "inherited_finite_edges": true,
+  "actual_06f_physical_edges": 0,
+  "full_geometry_lower_m": 0.04348810025886266,
+  "same_row_terminal_diameter_and_quiet_bound_checked": "04bccf1a300508bc7bf7e8e9457aaba068b3790630a5f1003cb7feaa94e170c1",
+  "qualified_drift_max_by_axis": [
+    2.146355438714665e-06,
+    4.900674310803766e-11,
+    5.262149049833909e-11,
+    3.080233240346231e-09,
+    9.732782357829708e-10,
+    1.183146874569885e-08,
+    6.810126629286374e-10,
+    6.810214614461075e-10
+  ]
+}

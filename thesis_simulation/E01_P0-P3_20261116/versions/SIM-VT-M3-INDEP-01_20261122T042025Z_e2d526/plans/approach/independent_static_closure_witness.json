@@ -1,0 +1,359 @@
+{
+  "status": "PASS",
+  "new_source": {
+    "path": "evidence/observed_start.json",
+    "sha256": "d27866333cd473eee3c3f2f782751512d306d2180fd396556809ab628f5c3777"
+  },
+  "model": {
+    "path": "models/frozen_scene/model.xml",
+    "sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57"
+  },
+  "original_contact_regions": {
+    "path": "configs/contact_regions.json",
+    "sha256": "6370751a4e44b12dcaaa742ec420cc8e6531cc28b85a2bc342f7255969ab4543"
+  },
+  "initial_active_support": [
+    {
+      "body1": "diagnostic_target",
+      "body2": "detected_support",
+      "geom1": 21,
+      "geom2": 23,
+      "geom1_name": "target_obb",
+      "geom2_name": "carton_work_support_geom",
+      "distance_m": -0.00018211444025074573,
+      "position_m": [
+        -0.1253802153644798,
+        -0.3225186871000719,
+        -0.00018211444025074616
+      ],
+      "normal_contact_frame": [
+        -0.0,
+        -0.0,
+        -1.0
+      ],
+      "force_torque_contact_frame": [
+        0.012874643783311745,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "normal_force_n": 0.012874643783311745,
+      "target_support": true,
+      "target_finger": false,
+      "efc_address": 1,
+      "contact_index": 0,
+      "pad_region_qualified": false,
+      "active_force_contact": false,
+      "contact_region_rejection": null
+    },
+    {
+      "body1": "diagnostic_target",
+      "body2": "detected_support",
+      "geom1": 21,
+      "geom2": 23,
+      "geom1_name": "target_obb",
+      "geom2_name": "carton_work_support_geom",
+      "distance_m": -0.0001821144402507456,
+      "position_m": [
+        -0.0714485124199691,
+        -0.37942151143687486,
+        -0.00018211444025074616
+      ],
+      "normal_contact_frame": [
+        -0.0,
+        -0.0,
+        -1.0
+      ],
+      "force_torque_contact_frame": [
+        0.01287464378331174,
+        -5.204170427930421e-19,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "normal_force_n": 0.01287464378331174,
+      "target_support": true,
+      "target_finger": false,
+      "efc_address": 5,
+      "contact_index": 1,
+      "pad_region_qualified": false,
+      "active_force_contact": false,
+      "contact_region_rejection": null
+    },
+    {
+      "body1": "diagnostic_target",
+      "body2": "detected_support",
+      "geom1": 21,
+      "geom2": 23,
+      "geom1_name": "target_obb",
+      "geom2_name": "carton_work_support_geom",
+      "distance_m": -0.00018211444025074521,
+      "position_m": [
+        -0.14404056758003086,
+        -0.3402047085631251,
+        -0.00018211444025074616
+      ],
+      "normal_contact_frame": [
+        -0.0,
+        -0.0,
+        -1.0
+      ],
+      "force_torque_contact_frame": [
+        0.01287464378331176,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "normal_force_n": 0.01287464378331176,
+      "target_support": true,
+      "target_finger": false,
+      "efc_address": 9,
+      "contact_index": 2,
+      "pad_region_qualified": false,
+      "active_force_contact": false,
+      "contact_region_rejection": null
+    },
+    {
+      "body1": "diagnostic_target",
+      "body2": "detected_support",
+      "geom1": 21,
+      "geom2": 23,
+      "geom1_name": "target_obb",
+      "geom2_name": "carton_work_support_geom",
+      "distance_m": -0.00018211444025074508,
+      "position_m": [
+        -0.09010886463552019,
+        -0.39710753289992806,
+        -0.00018211444025074616
+      ],
+      "normal_contact_frame": [
+        -0.0,
+        -0.0,
+        -1.0
+      ],
+      "force_torque_contact_frame": [
+        0.012874643783311754,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "normal_force_n": 0.012874643783311754,
+      "target_support": true,
+      "target_finger": false,
+      "efc_address": 13,
+      "contact_index": 3,
+      "pad_region_qualified": false,
+      "active_force_contact": false,
+      "contact_region_rejection": null
+    }
+  ],
+  "initial_actual_fingers_m": [
+    -0.02499954624715729,
+    0.02500044422391421
+  ],
+  "new_target_pose": {
+    "id": "diagnostic_target",
+    "type": "box",
+    "size": [
+      0.0784,
+      0.02571,
+      0.0125
+    ],
+    "transform": [
+      -0.6879043742922282,
+      -0.7258013308265686,
+      2.7158743634662038e-17,
+      -0.10774454,
+      0.7258013308265686,
+      -0.6879043742922282,
+      3.0969212339175914e-17,
+      -0.35981311,
+      -3.794876983859242e-18,
+      4.1015708910119265e-17,
+      1.0,
+      0.005885771119498509,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  },
+  "nominal_static": {
+    "status": "PASS",
+    "case": "actual_arrival_frozen_jaw_sweep",
+    "new_mj_steps": 0,
+    "live_qpos_unchanged": true,
+    "live_time_s": 0.25600000000000017,
+    "actual_arrival_finger_qpos_m": [
+      -0.02499954624715729,
+      0.02500044422391421
+    ],
+    "actual_arrival_qdiff_m": 0.049999990471071495,
+    "closing_control_writes_bound": 803,
+    "closure_decrease_interval_count": 802,
+    "resolvable_closure_increment_m": 3.8e-05,
+    "opening_coordinate_note": "q_right−q_left, not a net pad spacing measurement",
+    "terminal_commanded_opening_coordinate_m": 0.01956,
+    "checked_count": 510,
+    "synthetic_static_witness_not_dynamic_contact": true,
+    "reason": null,
+    "witness_opening_coordinate_m": 0.030657990471071497,
+    "forecast_signed_joint_travel_before_contact_m": 0.019341999999999998,
+    "witness_after_reference_increments": 509,
+    "active_finite_pad_contacts": [
+      {
+        "body1": "diagnostic_target",
+        "body2": "Link8",
+        "geom1": 21,
+        "geom2": 20,
+        "geom1_name": "target_obb",
+        "geom2_name": null,
+        "distance_m": -1.35346253827084e-05,
+        "position_m": [
+          -0.1209424442316682,
+          -0.3645661091789183,
+          0.012132691277827755
+        ],
+        "normal_contact_frame": [
+          -0.7252712988309814,
+          -0.6874020173626931,
+          0.038210072202510194
+        ],
+        "force_torque_contact_frame": [
+          0.075729245171594,
+          0.075729245171594,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "normal_force_n": 0.075729245171594,
+        "target_support": false,
+        "target_finger": true,
+        "efc_address": 1,
+        "contact_index": 0,
+        "pad_region_qualified": true,
+        "active_force_contact": true,
+        "finger_side": "right",
+        "finger_witness_body_m": [
+          0.00590812402702007,
+          -0.0009752669611220352,
+          -0.0005009109534959558
+        ],
+        "outward_normal_body": [
+          0.043072511321613986,
+          0.05516581570162892,
+          -0.9975477389811599
+        ],
+        "witness_plane_error_m": 9.109297472301766e-07,
+        "patch_polygon_inside": true,
+        "normal_pad_cosine": 0.9975477389811599,
+        "contact_region_rejection": null
+      }
+    ],
+    "role": "fresh_carton_with_original_C01_commanded_pose",
+    "arm_rad": [
+      -1.8620476065466467,
+      -0.7155841313736523,
+      1.1558883356860161,
+      0.0048169549607490975,
+      -1.080892927512332,
+      1.011317480570731
+    ],
+    "preserves_new_target_pose": true
+  },
+  "measured_prior_arm_only_static": {
+    "status": "PASS",
+    "case": "actual_arrival_frozen_jaw_sweep",
+    "new_mj_steps": 0,
+    "live_qpos_unchanged": true,
+    "live_time_s": 0.25600000000000017,
+    "actual_arrival_finger_qpos_m": [
+      -0.02499954624715729,
+      0.02500044422391421
+    ],
+    "actual_arrival_qdiff_m": 0.049999990471071495,
+    "closing_control_writes_bound": 803,
+    "closure_decrease_interval_count": 802,
+    "resolvable_closure_increment_m": 3.8e-05,
+    "opening_coordinate_note": "q_right−q_left, not a net pad spacing measurement",
+    "terminal_commanded_opening_coordinate_m": 0.01956,
+    "checked_count": 300,
+    "synthetic_static_witness_not_dynamic_contact": true,
+    "reason": null,
+    "witness_opening_coordinate_m": 0.0386379904710715,
+    "forecast_signed_joint_travel_before_contact_m": 0.011361999999999997,
+    "witness_after_reference_increments": 299,
+    "active_finite_pad_contacts": [
+      {
+        "body1": "diagnostic_target",
+        "body2": "Link8",
+        "geom1": 21,
+        "geom2": 20,
+        "geom1_name": "target_obb",
+        "geom2_name": null,
+        "distance_m": -1.1951118942552408e-05,
+        "position_m": [
+          -0.12378829001697982,
+          -0.3615642637583893,
+          0.005832519693242081
+        ],
+        "normal_contact_frame": [
+          -0.7258013308264422,
+          -0.6879043742923616,
+          6.531819890187158e-13
+        ],
+        "force_torque_contact_frame": [
+          0.07048337939098964,
+          0.07048337939098964,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "normal_force_n": 0.07048337939098964,
+        "target_support": false,
+        "target_finger": true,
+        "efc_address": 1,
+        "contact_index": 0,
+        "pad_region_qualified": true,
+        "active_force_contact": true,
+        "finger_side": "right",
+        "finger_witness_body_m": [
+          0.007538588242835648,
+          -0.002246543645872502,
+          -0.0005006200148744851
+        ],
+        "outward_normal_body": [
+          0.04281205825538506,
+          0.036646551453176905,
+          -0.9984108162147112
+        ],
+        "witness_plane_error_m": 6.199911257594691e-07,
+        "patch_polygon_inside": true,
+        "normal_pad_cosine": 0.9984108162147112,
+        "contact_region_rejection": null
+      }
+    ],
+    "role": "historical_arrival_arm_only_as_fresh_scene_zero_step_geometry_probe",
+    "arm_rad": [
+      -1.8620476161913386,
+      -0.7317920239700504,
+      1.1496097299455303,
+      0.005238724841352022,
+      -1.0813086473966267,
+      1.0112858837634013
+    ],
+    "preserves_new_target_pose": true
+  },
+  "physics_steps": 0,
+  "actual_control_writes": 0,
+  "inference_calls": 0
+}

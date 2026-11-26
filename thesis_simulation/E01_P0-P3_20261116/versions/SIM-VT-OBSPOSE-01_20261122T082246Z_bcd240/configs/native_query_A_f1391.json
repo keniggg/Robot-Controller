@@ -1,0 +1,39 @@
+{
+  "id": "A_f1391",
+  "ordered_pose_vectors": [
+    {
+      "id": "A_f1391",
+      "q": [
+        -1.8620476160152943,
+        -0.7316968510956436,
+        1.149646004213198,
+        0.0052395520586876335,
+        -1.0814582570640632,
+        1.0112842983012489
+      ],
+      "source": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877/raw/contact_attempt_001/vision/capture_states/001391.npy",
+      "sha256": "6923cadf7b5bec63f926d4567b590faaec8dee3ad3cc21c55b4c586ef049c326",
+      "scope": "six named arm joints from historical f1391 solely as geometric design reference"
+    }
+  ],
+  "start_q": [
+    -1.8258121106653962,
+    0.3390097541227267,
+    -0.11351457830353745,
+    -0.010737865515199488,
+    -0.3712233506683252,
+    -0.006135923151542565
+  ],
+  "native_config": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-FIXTURE-02_20261119T095348Z_f41a80/plans/native_stationary/native/native_configuration.json",
+  "source_kind": "fresh_zero_step_geometry_query_only",
+  "physics_steps": 0,
+  "formal": false,
+  "limits": {
+    "RRTConnect_budget_s": 5.0,
+    "velocity_scaling": 0.15,
+    "acceleration_scaling": 0.2,
+    "longest_valid_segment_fraction": 0.005,
+    "dense_joint_increment_rad": 0.005
+  },
+  "objective": "prospective native geometry check only"
+}

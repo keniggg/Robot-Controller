@@ -1,0 +1,382 @@
+{
+  "schema": 1,
+  "source_group_id": "SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228_physical_source_01",
+  "continuation_of": "SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228_independent_settled",
+  "dt_s": 0.002,
+  "steps": 35664,
+  "source_step": 128,
+  "source_time_s": 0.25600000000000017,
+  "joint_names": [
+    "Joint1",
+    "Joint2",
+    "Joint3",
+    "Joint4",
+    "Joint5",
+    "Joint6"
+  ],
+  "fixed_finger_ctrl_m": [
+    -0.025,
+    0.025
+  ],
+  "duration_s": 71.328,
+  "limits": {
+    "arm_velocity_rad_s": [
+      0.08,
+      0.08,
+      0.04,
+      0.04,
+      0.08,
+      0.04
+    ],
+    "arm_acceleration_rad_s2": [
+      0.75,
+      0.75,
+      0.75,
+      0.75,
+      0.75,
+      0.75
+    ]
+  },
+  "checkpoints": {
+    "transition_end": 350,
+    "motion_mid": 17674,
+    "end": 35664
+  },
+  "phase_boundaries": {
+    "initial_observe_end": 100,
+    "transition_end": 350,
+    "motion_end": 34998,
+    "terminal_hold_begin": 34998,
+    "end": 35664
+  },
+  "trajectory_segments": [
+    {
+      "kind": "bridge",
+      "phase": "transition",
+      "lo_s": 0.2,
+      "hi_s": 0.7,
+      "coefficients": [
+        [
+          -1.8258121106653962,
+          0.0,
+          0.0,
+          1.5166179423431458e-07,
+          -2.274926877987582e-07,
+          9.099707476423191e-08
+        ],
+        [
+          0.3390097541227267,
+          0.0,
+          0.0,
+          -0.04043573380445542,
+          0.06065360070668291,
+          -0.024261440282673075
+        ],
+        [
+          -0.11351457830353745,
+          0.0,
+          0.0,
+          -0.05688948189398291,
+          0.08533422284097436,
+          -0.0341336891363897
+        ],
+        [
+          -0.010737865515199488,
+          0.0,
+          0.0,
+          7.04705518198151e-05,
+          -0.00010570582772972958,
+          4.228233109189461e-05
+        ],
+        [
+          -0.3712233506683252,
+          0.0,
+          0.0,
+          -0.015455524271119625,
+          0.023183286406679215,
+          -0.009273314562671775
+        ],
+        [
+          -0.006135923151542565,
+          0.0,
+          0.0,
+          -0.0001651607067616051,
+          0.0002477410601424146,
+          -9.909642405696306e-05
+        ]
+      ],
+      "velocity_bound_rad_s": [
+        5.687320379921257e-08,
+        0.015163400176699319,
+        0.021333555710282375,
+        2.6426456960849006e-05,
+        0.0057958216016985135,
+        6.193526506401702e-05
+      ],
+      "acceleration_bound_rad_s2": [
+        3.508660409174552e-07,
+        0.0935471224442625,
+        0.13161248301473186,
+        0.00016303197000999524,
+        0.03575599316244887,
+        0.000382095424167539
+      ],
+      "max_coefficient_deviation_from_monotonic_fifth_order_joint_line": 2.220446049250313e-15
+    },
+    {
+      "kind": "outbound",
+      "phase": "move_A",
+      "lo_s": 0.7000000000000001,
+      "hi_s": 60.298,
+      "coefficients": [
+        [
+          -1.825812095499217,
+          0.0,
+          0.0,
+          -0.3623552051607746,
+          0.5435328077411583,
+          -0.21741312309646332
+        ],
+        [
+          0.3349661807422812,
+          0.0,
+          0.0,
+          -10.666630318379248,
+          15.999945477568872,
+          -6.399978191027548
+        ],
+        [
+          -0.11920352649293574,
+          0.0,
+          0.0,
+          12.688495307061336,
+          -19.032742960592003,
+          7.6130971842368025
+        ],
+        [
+          -0.010730818460017506,
+          0.0,
+          0.0,
+          0.1597037051870514,
+          -0.2395555577805771,
+          0.09582222311223085
+        ],
+        [
+          -0.37276890309543714,
+          0.0,
+          0.0,
+          -7.077624485938605,
+          10.616436728907907,
+          -4.246574691563162
+        ],
+        [
+          -0.006152439222218725,
+          0.0,
+          0.0,
+          10.174367375234675,
+          -15.261551062852014,
+          6.104620425140806
+        ]
+      ],
+      "velocity_bound_rad_s": [
+        0.0011399980027619776,
+        0.033558058738544026,
+        0.039919005169272936,
+        0.00050244042960391,
+        0.022266763836301585,
+        0.032009360764790294
+      ],
+      "acceleration_bound_rad_s2": [
+        5.900329230418838e-05,
+        0.0017368766821009248,
+        0.002066102505848535,
+        2.6004992523535036e-05,
+        0.0011524690148063605,
+        0.0016567201563861028
+      ],
+      "max_coefficient_deviation_from_monotonic_fifth_order_joint_line": 2.220446049250313e-15
+    },
+    {
+      "kind": "return",
+      "phase": "move_B",
+      "lo_s": 61.632,
+      "hi_s": 69.996,
+      "coefficients": [
+        [
+          -1.8620476160152943,
+          0.0,
+          0.0,
+          -0.12790155584843177,
+          0.19185233377264765,
+          -0.07674093350905764
+        ],
+        [
+          -0.7316968510956436,
+          0.0,
+          0.0,
+          0.634096867540408,
+          -0.9511453013106124,
+          0.38045812052424477
+        ],
+        [
+          1.149646004213198,
+          0.0,
+          0.0,
+          -0.3169041318695207,
+          0.47535619780428107,
+          -0.19014247912171367
+        ],
+        [
+          0.0052395520586876335,
+          0.0,
+          0.0,
+          1.7804169799700407,
+          -2.6706254699550604,
+          1.068250187982024
+        ],
+        [
+          -1.0805313516892976,
+          0.0,
+          0.0,
+          -1.4888117016791664,
+          2.2332175525187523,
+          -0.8932870210075006
+        ],
+        [
+          1.0112842983012489,
+          0.0,
+          0.0,
+          -0.8572519920537935,
+          1.2858779880806903,
+          -0.5143511952322761
+        ]
+      ],
+      "velocity_bound_rad_s": [
+        0.0028672335870056774,
+        0.014214868802491927,
+        0.0071041995128730846,
+        0.03991250403455165,
+        0.03337544166252396,
+        0.019217449606692808
+      ],
+      "acceleration_bound_rad_s2": [
+        0.00105743307871384,
+        0.0052424303863504605,
+        0.0026200221693568992,
+        0.01471969434634424,
+        0.012308831826770745,
+        0.007087377531660521
+      ],
+      "max_coefficient_deviation_from_monotonic_fifth_order_joint_line": 1.9984014443252818e-15
+    }
+  ],
+  "stage_intervals": {
+    "initial_observe": {
+      "start_step": 0,
+      "end_exclusive_step": 100,
+      "scaled_duration_s": 0.2
+    },
+    "bridge": {
+      "start_step": 100,
+      "end_exclusive_step": 350,
+      "unscaled_duration_s": 0.5,
+      "scaled_duration_s": 0.5,
+      "time_scale": 1.0
+    },
+    "outbound": {
+      "start_step": 350,
+      "end_exclusive_step": 30149,
+      "unscaled_duration_s": 33.835987485,
+      "scaled_duration_s": 59.598,
+      "time_scale": 1.7613790650094279
+    },
+    "boundary_hold": {
+      "start_step": 30149,
+      "end_exclusive_step": 30816,
+      "scaled_duration_s": 1.334
+    },
+    "return": {
+      "start_step": 30816,
+      "end_exclusive_step": 34998,
+      "unscaled_duration_s": 4.747778613,
+      "scaled_duration_s": 8.364,
+      "time_scale": 1.761665966710904
+    },
+    "terminal_hold": {
+      "start_step": 34998,
+      "end_exclusive_step": 35664,
+      "scaled_duration_s": 1.332
+    }
+  },
+  "endpoint_derivatives": "zero dq and ddq at bridge and each waypoint-sequence endpoint",
+  "native_retiming_untouched_archive": "native_trajectory.json",
+  "archive": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/native_formal_reference.npz",
+    "sha256": "c04048df5c6426073e9b57a9ccf46e90e73569a118245939fbd3536e37305038"
+  },
+  "phase_names_in_order": [
+    "source_hold",
+    "transition",
+    "move_A",
+    "hold_A",
+    "move_B",
+    "hold_B"
+  ],
+  "source": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/audit/init/independent_camera_settled/observed_start.json",
+    "sha256": "e7793bc1944ade79ccf794d042c3d4a45ca386ce7d719cebb5747a10f98898cf"
+  },
+  "native_route": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_frozen_AB/route_summary.json",
+    "sha256": "e44f030b37f29dea41339c9fe5a5935c8b2a61f6957e029d8a323ad370bf7245"
+  },
+  "rows": 35665,
+  "applicable_original_guard": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/robot/observation_path_guard.py",
+    "sha256": "ae1b1d540663aa6404742e78afbc5889b8713c757335eda49fd9034fdd08c3a9"
+  },
+  "mechanical_config": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-FIXTURE-02_20261119T095348Z_f41a80/plans/native_stationary/native/native_configuration.json",
+    "sha256": "2be22dd69bb8a75e097098f9e1e1bb94c15bf9ee2612bdd791e7189ffbb0ba3e"
+  },
+  "policy": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/configs/native_reference_policy.json",
+    "sha256": "5eec274e08ada0f0aeb826747562017cd083028a3bbba09b5e3f127cbacd8140"
+  },
+  "scope": "reference only; no action sent",
+  "arm_actuator_rollout_bounds": [
+    [
+      -2.16,
+      2.16
+    ],
+    [
+      -1.57,
+      1.57
+    ],
+    [
+      -0.5,
+      2.35619
+    ],
+    [
+      -3.14,
+      3.14
+    ],
+    [
+      -1.57,
+      1.5
+    ],
+    [
+      -3.14,
+      3.14
+    ],
+    [
+      -0.025,
+      0.0
+    ],
+    [
+      0.0,
+      0.025
+    ]
+  ],
+  "row_clock": "step zero is the first row, elapsed_s at dispatch of row, phase source_hold includes initial constant control"
+}

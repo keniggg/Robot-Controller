@@ -1,0 +1,229 @@
+{
+  "schema": 1,
+  "kind": "source1562_noncontact_observation_pilot",
+  "model_assets": [
+    {
+      "path": "models/frozen_scene/assets/base_link.STL",
+      "sha256": "32310d1b2a556da303235b6bb322cac9854ab942554993df50bc81dfc6e3751f"
+    },
+    {
+      "path": "models/frozen_scene/assets/Link1.STL",
+      "sha256": "00ebc589d18069853db01988083deddad2f8f4544df2c4cd10d5fc56da403cc8"
+    },
+    {
+      "path": "models/frozen_scene/assets/Link2.STL",
+      "sha256": "52720425532822c71f0c71c4372f3a198e21095b4238f2dac3cc75a4013ec740"
+    },
+    {
+      "path": "models/frozen_scene/assets/Link3.STL",
+      "sha256": "ac7a05ab3b75e8f244a28d0ca886338e45acd30e992f5489ae033573f590b62f"
+    },
+    {
+      "path": "models/frozen_scene/assets/Link4.STL",
+      "sha256": "d71631f2276387d6f096388edaabf2cf6b6ad081f78768ab72ad02cd31b33d07"
+    },
+    {
+      "path": "models/frozen_scene/assets/Link5.STL",
+      "sha256": "d96dc8d494f05feac03b1f22f749f951542dd521b1c8a3234646a2c1035f9f2c"
+    },
+    {
+      "path": "models/frozen_scene/assets/Link6.STL",
+      "sha256": "4a27d9c31bce70799bda15268007741ef18b0f929aa3d5e810f90edc51e940ac"
+    },
+    {
+      "path": "models/frozen_scene/assets/Grasp_base_measured_camera.STL",
+      "sha256": "07e4d4e1438f859511e38f6978e03347dda50ef204312dd1e5cfb4220f8036e7"
+    },
+    {
+      "path": "models/frozen_scene/assets/Link7.STL",
+      "sha256": "ff006151147d25c431d868fc6a0f46b96275690d30526d13c741ffe51ac6fcea"
+    },
+    {
+      "path": "models/frozen_scene/assets/Link8.STL",
+      "sha256": "fd49b1a4c9ecf39854d0de1ee3645239aae2427cca6ce7a24b195bf041c6098e"
+    },
+    {
+      "path": "models/frozen_scene/source_rgb_texture.png",
+      "sha256": "ee26edc2818d59c889f1acd0efae2e7f7f16925573f973209c2a345a84cca1fd"
+    }
+  ],
+  "model": {
+    "path": "models/frozen_scene/model.xml",
+    "sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57"
+  },
+  "historical_fixture": {
+    "path": "evidence/historical_fixture_contract.json",
+    "sha256": "fdbcce44300b443f5b23293dc5218bf2914850c80388d558842f826b4752c9eb"
+  },
+  "source_initial_configuration": {
+    "path": "evidence/historical_nominal_carton_pose.json",
+    "sha256": "4cc89fca247f0ceea9a0e99bd9711d3be1acaf23447564df0af79212a67c7f8d"
+  },
+  "carton_geometry_profile": {
+    "path": "evidence/geometry_envelope.json",
+    "sha256": "3c44847a94d9c0c82692d1f331afa914eb8b2dcc107e24d6808cf1a8e8526125"
+  },
+  "settling_policy": {
+    "path": "evidence/settling_policy.json",
+    "sha256": "c8149766db8c0e370e1d57971fa59e55206fb72a7b6f17f3826d0157c7f079ab"
+  },
+  "source_snapshot": {
+    "path": "evidence/observed_start.json",
+    "sha256": "ebfd21f0bb9df641f6f8080820014ed422e071406f9585381ac15d101138290f"
+  },
+  "source_hold_result": {
+    "path": "evidence/control_handoff_result.json",
+    "sha256": "cca9fe4d209cf3938d14e3919413fa3a7ed06bd4380ec438117a347de0887bc7"
+  },
+  "source_hold_acceptance": {
+    "path": "evidence/control_handoff_acceptance.json",
+    "sha256": "a3d2a3a547c0740f5ffa857ec11f464ebd9581815120342f6401f61990913bf2"
+  },
+  "settle_geometry_receipt": {
+    "path": "evidence/settle03_restore_independent_link.json",
+    "sha256": "2e2e642e1fe5832dbf600dfe07b668fa7eb9405864c11601579802a5fc7c95ac"
+  },
+  "last_applied_reference": {
+    "path": "configs/last_applied_reference.json",
+    "sha256": "9eebfba0281d0205a33a5067f16caa1532c13ae7f0b6a0701c10bfc8181ea70a"
+  },
+  "reference_trajectory": {
+    "path": "plans/N1/reference_trajectory.json",
+    "sha256": "541fa8e3c26bf79b20332886ebe3319da03f6cdef6e66984866894c67e38a50b"
+  },
+  "native_admission": {
+    "path": "plans/N1/native_admission.json",
+    "sha256": "84abb7ca8b879c8fb2ca4cd64e2b1b7c5e0fd00312b1119fc72a7145700327c0"
+  },
+  "source_step": 228,
+  "initial_simulation_time_s": 0.45600000000000035,
+  "source_group_id": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+  "continuation_of": "SIM-VT-CONTROL-HANDOFF-01_20261120T042421Z_0b18bf_hold",
+  "target_continuation": {
+    "travel_m": 0.00025,
+    "orientation_rad": 0.006060058168834897,
+    "target_stationary_linear_m_s": 0.00125,
+    "target_stationary_angular_rad_s": 0.03030029084417448
+  },
+  "camera_name": "unknown_rgbd",
+  "trial_count_max": 1,
+  "hardware_connected": false,
+  "production_motion_authority": false,
+  "vision_config": {
+    "path": "configs/observation_vision.json",
+    "sha256": "616b5561150507ea28ad5480ab5836181e50a55d848deebb1f675c2c4d2ddcae"
+  },
+  "vision_preview_receipt": {
+    "path": "evidence/pilot01_preview_summary.json",
+    "sha256": "5c08e9cd5319d7c034da271b13dacb4e439d8154ed05fae253018553a65b9935"
+  },
+  "wall_budget_basis": {
+    "previous_measured_startup_s": 41.22392916499666,
+    "detector_scheduled_p95_s": 0.952140219,
+    "tracker_only_p95_s": 0.366718281,
+    "latency_multiplier": 1.8,
+    "fixed_margin_s": 24,
+    "physics_io_budget_s_per_sim_second": 3,
+    "isolator_margin_s": 24
+  },
+  "budget": {
+    "dt_s": 0.002,
+    "max_steps": 1817,
+    "wall_limit_s": 133,
+    "step_wall_limit_s": 2.0,
+    "progress_watchdog_s": 5.0
+  },
+  "runtime_scope": "one noncontact observation from actual settled state; frozen six-axis positions; fixed independent finger commands",
+  "sampling_scope": "reference sample k is applied from restored boundary k before integrating to boundary k+1",
+  "timing_scope": "study virtual sensor inference is lockstep within one monotonic clock; no realtime latency claim",
+  "protocol": "QUALITY_TRAJ_01_SAME_PROCESS",
+  "appearance_config": {
+    "path": "configs/appearances/D.json",
+    "sha256": "149dc951c059921aec66a1fc1410a800fc3aefb7bdae0f325200902b2f9ebe25"
+  },
+  "appearance_admission": {
+    "path": "configs/continuation_gate.json",
+    "sha256": "611c7cbaefc5e80b8c52d387394042e161b22eb494214753cdd959cd0b629c88"
+  },
+  "scenario": "N1",
+  "rollout_id": "SIM-VT-QUALITY-TRAJ-01_20261121T044849Z_8ea49b_N1",
+  "native_artifacts": [
+    {
+      "path": "plans/N1/actual_source_request.json",
+      "sha256": "f37f07a069cfa7b64bce8783bcb7c1cb3ab714da801fb8cf0b4162255cc7521f"
+    },
+    {
+      "path": "plans/N1/actual_source_result.json",
+      "sha256": "510cfbb3290cc8fd63f97b1387cbbfc29e0b3335fe95bb25bbc4943939c01c82"
+    },
+    {
+      "path": "plans/N1/bootstrap_manifest.json",
+      "sha256": "c1d75dedb9e259823606cc8a7996f514214d197ac8a8c0fcacfcd5d8af79bc7d"
+    },
+    {
+      "path": "plans/N1/command.json",
+      "sha256": "e7c862ff39d3e105f9eb435e8dfdce7c0f0aad604984f769b9c8abfdf151b7dc"
+    },
+    {
+      "path": "plans/N1/imports.3.json",
+      "sha256": "f9f992207c2bc14ff8047cbca4146ab29de1f4bea861d38c2a1c74949294a588"
+    },
+    {
+      "path": "plans/N1/isolation_result.json",
+      "sha256": "80c4c62af02a2de4159487707634e0907f09f1f57def1cc207da7b65e38ad09d"
+    },
+    {
+      "path": "plans/N1/native_trajectory.json",
+      "sha256": "14950bc23079b15ba3d35231fdcdad733ddd2001da688f415113d2ad2bb2f40d"
+    },
+    {
+      "path": "plans/N1/outbound_request.json",
+      "sha256": "36d87927bc8c69465693a3b2da29e2eae2969af83d907a162bd08a0b224a28e0"
+    },
+    {
+      "path": "plans/N1/outbound_result.json",
+      "sha256": "73060f1d45d49849f1150ffa30e15070923d2a4bcc184c32208496ef4bda2a0f"
+    },
+    {
+      "path": "plans/N1/reference_camera_fk.json",
+      "sha256": "96610a7a0deb9689e6a480637ba3dbbe1a4c2b3e6888a9a3bc3e15bfd78648f9"
+    },
+    {
+      "path": "plans/N1/scenario_plan.json",
+      "sha256": "f64794a2b844a4a630ba604121acc0dff2b07aeda8c28b6d323c18f9f4640ac9"
+    },
+    {
+      "path": "plans/N1/seccomp.json",
+      "sha256": "030cb4b85f79882b08bc337ef9f9d2cdf2fc5920c4d5b3c74bd583743a079a3d"
+    },
+    {
+      "path": "plans/N1/storage_alias.json",
+      "sha256": "84d58195d046825662c600571d38300d1fe51bdf680eb44d4d46311543429921"
+    },
+    {
+      "path": "plans/N1/verify_exact_reference_01_request.json",
+      "sha256": "328d78d6c8ccff594fa3cd708bfcd03ce73ebd5b1fa202f992eaf066d3227341"
+    },
+    {
+      "path": "plans/N1/verify_exact_reference_01_result.json",
+      "sha256": "1eb85e426858497e9ec4d431e55306ac4a5b54a04a0b29052431b0fc9525e7b2"
+    }
+  ],
+  "native_isolation": {
+    "path": "plans/N1/isolation_result.json",
+    "sha256": "80c4c62af02a2de4159487707634e0907f09f1f57def1cc207da7b65e38ad09d"
+  },
+  "trajectory_family_id": "FULL_FOV_NORMAL",
+  "initialization_group_id": "D0_carton_settled_state_228",
+  "parent_snapshot_id": "ebfd21f0bb9df641f6f8080820014ed422e071406f9585381ac15d101138290f",
+  "physical_source_group_id": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+  "object_instance_id": "CARTON_REAL_001_FROZEN_PROXY",
+  "delivery_gap": {
+    "observation_branch_id": "assumed_detector_delivery_gap",
+    "start_source_step": 861,
+    "end_source_step_exclusive": 1361,
+    "duration_s": 1.0,
+    "scope": "design level; suppress current detector payload then drop permanently; frozen planned source steps",
+    "anchor": "planned mid-motion"
+  }
+}

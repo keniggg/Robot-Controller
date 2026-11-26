@@ -1,0 +1,118 @@
+
+
+@pytest.mark.parametrize('conflict', [None, 'new_owner', 'target_epoch'])
+def test_original_common_prepare_keeps_only_coherent_registration_after_full_enclosure_rejection(
+        monkeypatch, tmp_path, conflict):
+    """A downstream rejection retains measurements, never an executable plan.
+
+    The actual full enclosure first passes unchanged mathematical checks. An
+    explicit negative boundary simulator then rejects it to exercise failure
+    delivery. This is not evidence that these fixture points exceed a real
+    extent bound; the unchanged historical bound test covers that predicate.
+    """
+    ctx = _original_prepare_race(monkeypatch, tmp_path, 'enclosure_rejection')
+    n, snapshot = ctx.node, ctx.ticket.payload[0]
+    actual_enclose = base.enclose_registered_surface
+    actual_prepare_geometry = n._prepare_snapshot_geometry
+    before_surface = n._near_field_fused_surface
+    before_box = n._regular_box_snapshot
+    finished = threading.Event()
+    writers, writer_errors, expected_owners = [], [], []
+    post_geometry_owners = []
+    enclosed_inputs = []
+
+    def observe_geometry(*args, **kwargs):
+        result = actual_prepare_geometry(*args, **kwargs)
+        post_geometry_owners.append(_owners(n))
+        return result
+
+    def reject_after_original_enclosure(geometry, surface, **kwargs):
+        result = actual_enclose(geometry, surface, **kwargs)
+        assert result[0].ok
+        enclosed_inputs.append(dict(source_ns=snapshot.stamp_ns,
+            view_stamps_ns=list(surface.view_stamps_ns),
+            original_enclosure_passed=True))
+        if conflict is not None:
+            def change_owner():
+                try:
+                    with n._stream_condition, n._geometry_state_guard():
+                        if conflict == 'new_owner':
+                            n._latest_target_observation = None
+                            n._latest_raw_geometry_source = dict(
+                                diagnostic_only=True, fixture_competing_cache_owner=True,
+                                qualified_measurement_claimed=False)
+                        else:
+                            n._advance_target_instance_epoch('TARGET_INSTANCE_CHANGED')
+                        expected_owners.append(_owners(n))
+                except BaseException as exc:
+                    writer_errors.append(exc)
+                finally:
+                    finished.set()
+            thread = threading.Thread(target=change_owner,
+                name='gen42-rejected-envelope-'+conflict)
+            writers.append(thread)
+            thread.start()
+            assert finished.wait(3.), 'enclosure rejection retained commit locks'
+            assert not writer_errors
+        raise ValueError('explicit downstream envelope-rejection simulator after original calculation')
+
+    monkeypatch.setattr(n, '_prepare_snapshot_geometry', observe_geometry)
+    monkeypatch.setattr(base, 'enclose_registered_surface', reject_after_original_enclosure)
+    try:
+        with pytest.raises((base.CandidateContractError, base.StreamResultCancelled)) as rejected:
+            ctx.actual_prepare(ctx.ticket)
+        assert len(enclosed_inputs) == 1
+        assert ctx.counters['geometry'] == 1
+        assert ctx.counters['candidates'] == ctx.counters['paths'] == ctx.counters['learned'] == ctx.counters['accept'] == 0
+        if conflict is None:
+            assert isinstance(rejected.value, base.CandidateContractError)
+            assert rejected.value.code == 'FUSED_SCENE_GEOMETRY_INVALID'
+            observation = n._latest_target_observation
+            evidence = n._latest_registration_evidence
+            assert observation.stamp_ns == snapshot.stamp_ns
+            assert evidence.result.ok and evidence.stamp_ns == snapshot.stamp_ns
+            assert evidence.identity == observation.identity == snapshot.target_identity
+            assert n._latest_raw_geometry_source['snapshot'] is snapshot
+            assert n._latest_raw_geometry_source['observation'] is observation
+            assert n._near_field_fused_surface.view_stamps_ns == (
+                before_surface.view_stamps_ns+(snapshot.stamp_ns,))
+            assert n._latest_fused_scene_audit is None
+            assert n._regular_box_snapshot is before_box
+            assert n._current_inferred_box() is None
+            choice = n._latest_box_registration_choice
+            if choice is not None:
+                assert choice['observation'] is observation
+                assert choice['lifecycle'] == n._multiview_lifecycle_token()
+        elif conflict == 'new_owner':
+            assert isinstance(rejected.value, base.StreamResultCancelled)
+            assert rejected.value.code == 'TARGET_PROCESSING_PENDING'
+            for name, owner in expected_owners[0].items():
+                assert getattr(n, name, None) is owner, 'partial failure overwrote '+name
+        else:
+            assert isinstance(rejected.value, base.StreamResultCancelled)
+            assert rejected.value.code != 'TARGET_PROCESSING_PENDING'
+            assert post_geometry_owners
+            # Inspect immediately after the original geometry method, before
+            # the common entry's required hard revocation/retirement proceeds.
+            for name, owner in expected_owners[0].items():
+                assert post_geometry_owners[0][name] is owner, 'revoked partial result wrote '+name
+        if conflict != 'target_epoch':
+            assert {name: len(getattr(n, name).messages) for name in ctx.channels} == ctx.publications
+        else:
+            assert all(not message.valid for name in ctx.channels
+                if name in ('geometry_pub', 'preview_rich_plan_pub', 'rich_plan_pub')
+                for message in getattr(n, name).messages[ctx.publications[name]:])
+        assert len(ctx.c.motion) == 1
+        (tmp_path/'gen42_partial_registration_rejection.json').write_text(json.dumps(dict(
+            conflict=conflict, result_code=rejected.value.code,
+            counters=ctx.counters, enclosure_inputs=enclosed_inputs,
+            full_enclosure_rejection_provider='explicit negative simulator after unchanged enclosure',
+            actual_extent_bound_failure_claimed=False,
+            coherent_registration_retained=conflict is None,
+            no_candidate_or_motion_authorized=True,
+            physical_grasp_verified=False), indent=2)+'\n')
+    finally:
+        for thread in writers:
+            thread.join(3.)
+            assert not thread.is_alive()
+        _join_common_writers(ctx)

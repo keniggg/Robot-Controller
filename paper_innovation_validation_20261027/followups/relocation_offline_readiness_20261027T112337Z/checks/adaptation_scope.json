@@ -1,0 +1,14 @@
+[
+  {
+    "version": "prep",
+    "code_root": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/prep",
+    "frame_geometry_counter_and_filter_threshold_algorithms_unchanged": true,
+    "changed_scope": "explicit loader identity, output namespace, guarded runners, offline-only enabled boundary, context unknown annotation"
+  },
+  {
+    "version": "passive",
+    "code_root": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/relocation_offline_readiness_20261027T112337Z/src/passive",
+    "frame_geometry_counter_and_filter_threshold_algorithms_unchanged": true,
+    "changed_scope": "explicit loader identity, output namespace, guarded runners, offline-only enabled boundary, context unknown annotation"
+  }
+]

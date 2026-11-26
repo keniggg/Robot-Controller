@@ -1,0 +1,10 @@
+--- evidence/mapping_inputs/native_model.urdf
++++ models/research/observed_state_only.urdf
+@@ -503,7 +503,6 @@
+       upper="0"
+       effort="5"
+       velocity="10" />
+-    <mimic joint="right_finger" multiplier="-1" offset="0"/>
+   </joint>
+   <link
+     name="Link8">

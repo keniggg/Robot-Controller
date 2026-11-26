@@ -1,0 +1,261 @@
+--- a/src/alicia_grasp_modes/src/alicia_grasp_modes/observe_return_task.py
++++ b/src/alicia_grasp_modes/src/alicia_grasp_modes/observe_return_task.py
+@@ -135,6 +135,7 @@
+         cutoff = request['capture_deadline_ns'] if qualified else request['deadline_ns']
+         remaining = max(0., (cutoff-rospy.Time.now().to_nsec())/1e9)
+         deadline = time.monotonic() + (remaining if qualified else min(5., remaining))
++        last_validated_acks = None
+         while time.monotonic() < deadline:
+             self._observation_measurement_live(request)
+             now = rospy.Time.now().to_nsec()
+@@ -151,6 +152,7 @@
+                     waiting = True
+                 elif qualified:
+                     validate_measurement_ack(ack, request, participant, now, require_qualified=True)
++            last_validated_acks = acks
+             if waiting:
+                 with self._observe_return_condition:
+                     self._observe_return_condition.wait(.02)
+@@ -160,6 +162,10 @@
+             rospy.loginfo('Observe-return measurement acknowledged: %s', json.dumps(dict(
+                 request_id=request['request_id'], state=request['state'], acks=acks), allow_nan=False))
+             return acks
++        if qualified and last_validated_acks is not None:
++            pending = [p for p, ack in zip(PARTICIPANTS, last_validated_acks)
++                       if ack['qualified'] is not True]
++            raise ValueError('OBSERVATION_MEASUREMENT_QUALIFICATION_TIMEOUT: pending=' + ','.join(pending))
+         raise ValueError('OBSERVATION_MEASUREMENT_ACK_TIMEOUT')
+ 
+     def _observation_measurement_begin(self, plan, motion_kind='observation'):
+--- a/src/alicia_grasp_modes/tests/test_measurement_timeout_independent.py
++++ b/src/alicia_grasp_modes/tests/test_measurement_timeout_independent.py
+@@ -0,0 +1,115 @@
++"""Independent unchanged deadlines, owner rejection and ACK taxonomy edges."""
++from copy import deepcopy
++from types import MethodType, SimpleNamespace as NS
++import threading
++
++import pytest
++from test_measurement_timeout_reason import exchange, task, contract
++from test_observe_return_measurement import request
++
++
++def pair(c, qualified=False):
++    for participant in contract.PARTICIPANTS: c.ack(participant, qualified)
++
++
++def test_ros_clock_stall_cannot_renew_original_monotonic_capture_budget(exchange, monkeypatch):
++    c=exchange;pair(c)
++    monkeypatch.setattr(task.rospy.Time,'now',staticmethod(lambda:NS(to_nsec=lambda:10_400_000_000)))
++    before=deepcopy(c.req)
++    with pytest.raises(ValueError,match='^OBSERVATION_MEASUREMENT_QUALIFICATION_TIMEOUT: pending=unknown,remote$'):
++        c.node._observation_measurement_publish(c.req,qualified=True)
++    assert 13.0<=c.now[0]<13.021 and c.sent==[before] and c.req==before
++
++
++@pytest.mark.parametrize('cutoff,reason',[('capture_deadline_ns','NOT_QUALIFIED'),('deadline_ns','EXPIRED')])
++def test_ros_expiry_before_monotonic_cutoff_keeps_original_rejection(exchange,monkeypatch,cutoff,reason):
++    c=exchange;c.ack('unknown',True);c.ack('remote')
++    def jump():
++        monkeypatch.setattr(task.rospy.Time,'now',staticmethod(lambda:NS(to_nsec=lambda:c.req[cutoff])))
++    c.callback[0]=jump
++    with pytest.raises(ValueError,match='^OBSERVATION_MEASUREMENT_'+reason+'$'):
++        c.node._observation_measurement_publish(c.req,qualified=True)
++    assert c.now[0]<10.5
++
++
++@pytest.mark.parametrize('owner',['epoch','session','manual','stop'])
++def test_live_owner_fault_still_exits_before_timeout(exchange,owner):
++    c=exchange;pair(c)
++    c.node._following_evidence_lock=threading.RLock()
++    c.node._following_epoch_ns=c.req['control_epoch_ns']
++    c.node._observe_return_session={key:c.req[key] for key in ('session_id','view_plan_id','target_epoch','target_track_id')}
++    c.node._observe_return_live=lambda:None
++    c.node._observation_measurement_live=MethodType(task.ObserveReturnTask._observation_measurement_live,c.node)
++    expected={'epoch':'OBSERVATION_MEASUREMENT_CONTROL_EPOCH_CHANGED',
++              'session':'OBSERVATION_MEASUREMENT_SESSION_CHANGED',
++              'manual':'independent_manual_revocation','stop':'independent_stop_revocation'}[owner]
++    def revoked(): raise ValueError(expected)
++    def change():
++        if owner=='epoch':c.node._following_epoch_ns+=1
++        elif owner=='session':c.node._observe_return_session['view_plan_id']='changed'
++        else:c.node._observe_return_live=revoked
++    c.callback[0]=change
++    with pytest.raises(ValueError,match='^'+expected+'$'):
++        c.node._observation_measurement_publish(c.req,qualified=True)
++    assert c.now[0]<10.5
++
++
++@pytest.mark.parametrize('fault',['short','duplicate','future','bool'])
++def test_false_qualified_source_proof_remains_immediate_failure(exchange,fault):
++    c=exchange
++    def mutate(ack):
++        if fault=='short':ack['source_stamps_ns'].pop()
++        elif fault=='duplicate':ack['source_stamps_ns'][1]=ack['source_stamps_ns'][0]
++        elif fault=='future':ack['source_stamps_ns'][-1]=11_000_000_000
++        else:ack['source_stamps_ns'][0]=True
++    c.ack('unknown',True,mutate);c.ack('remote',True)
++    with pytest.raises(ValueError,match='^OBSERVATION_MEASUREMENT_FRESH_FRAMES_REQUIRED$'):
++        c.node._observation_measurement_publish(c.req,qualified=True)
++    assert c.now[0]==10.4
++
++
++def test_distinct_individually_valid_qualified_sources_never_timeout_or_succeed(exchange):
++    c=exchange;c.ack('unknown',True)
++    c.ack('remote',True,lambda a:a['source_stamps_ns'].__setitem__(1,10_250_000_000))
++    with pytest.raises(ValueError,match='^OBSERVATION_MEASUREMENT_SOURCE_ACK_MISMATCH$'):
++        c.node._observation_measurement_publish(c.req,qualified=True)
++    assert c.now[0]==10.4
++
++
++@pytest.mark.parametrize('fault',['authority','qualified_type','identity_binding'])
++def test_later_invalid_ack_cannot_hide_behind_earlier_accepted_pair(exchange,fault):
++    c=exchange;pair(c)
++    change={'authority':{'metric_geometry_authority':True},
++            'qualified_type':{'qualified':1},'identity_binding':{'request_sha256':'changed'}}[fault]
++    c.callback[0]=lambda:c.ack('remote',mutate=lambda a:a.update(change))
++    with pytest.raises(ValueError,match='^OBSERVATION_MEASUREMENT_ACK_REJECTED:'):
++        c.node._observation_measurement_publish(c.req,qualified=True)
++    assert c.now[0]<10.5
++
++
++def test_ordinary_executing_missing_ack_keeps_five_second_limit(exchange):
++    c=exchange;c.req.clear();c.req.update(request())
++    before=deepcopy(c.req)
++    with pytest.raises(ValueError,match='^OBSERVATION_MEASUREMENT_ACK_TIMEOUT$'):
++        c.node._observation_measurement_publish(c.req,qualified=False)
++    assert 15.4<=c.now[0]<15.421 and c.req==before and c.sent==[before]
++
++
++def test_ordinary_executing_acceptance_needs_no_qualification(exchange):
++    c=exchange;c.req.clear();c.req.update(request());pair(c)
++    rows=c.node._observation_measurement_publish(c.req,qualified=False)
++    assert c.now[0]==10.4 and all(a['accepted'] and not a['qualified'] for a in rows)
++
++
++def test_no_time_to_validate_cannot_claim_prior_transport_ack(exchange):
++    c=exchange;pair(c);c.now[0]=13.
++    with pytest.raises(ValueError,match='^OBSERVATION_MEASUREMENT_ACK_TIMEOUT$'):
++        c.node._observation_measurement_publish(c.req,qualified=True)
++    assert c.now[0]==13.
++
++
++def test_previous_request_accepted_pair_cannot_qualify_new_request(exchange):
++    c=exchange;pair(c);c.req['request_id']='lease:next-requalifying'
++    with pytest.raises(ValueError,match='^OBSERVATION_MEASUREMENT_ACK_TIMEOUT$'):
++        c.node._observation_measurement_publish(c.req,qualified=True)
++    assert 13.0<=c.now[0]<13.021
+--- a/src/alicia_grasp_modes/tests/test_measurement_timeout_reason.py
++++ b/src/alicia_grasp_modes/tests/test_measurement_timeout_reason.py
+@@ -0,0 +1,111 @@
++"""Distinguish transport failure from exhausted arrival evidence, without new time."""
++from copy import deepcopy
++import importlib.util
++import json
++from pathlib import Path
++from types import SimpleNamespace as NS
++
++import pytest
++
++from alicia_grasp_modes import observe_return_measurement as contract
++from test_observe_return_measurement import request, arrived
++
++SOURCE = Path(__file__).resolve().parents[1] / 'src/alicia_grasp_modes/observe_return_task.py'
++SPEC = importlib.util.spec_from_file_location('measurement_timeout_under_test', SOURCE)
++task = importlib.util.module_from_spec(SPEC)
++SPEC.loader.exec_module(task)
++
++
++@pytest.fixture
++def exchange(monkeypatch):
++    now = [10.4]
++    n = task.ObserveReturnTask.__new__(task.ObserveReturnTask)
++    n._observation_measurement_acks = {}
++    live = []
++    n._observation_measurement_live = lambda req: live.append(deepcopy(req))
++    sent = []
++    n._observation_measurement_pub = NS(publish=lambda msg: sent.append(json.loads(msg.data)))
++    req = arrived(request())
++    req['capture_deadline_ns'] = 13_000_000_000
++    callback = [lambda: None]
++
++    class Condition:
++        def __enter__(self): return self
++        def __exit__(self, *args): pass
++        def wait(self, seconds):
++            now[0] = round(now[0] + seconds, 9)
++            callback[0]()
++        def notify_all(self): pass
++
++    n._observe_return_condition = Condition()
++    monkeypatch.setattr(task, 'time', NS(monotonic=lambda: now[0]))
++    monkeypatch.setattr(task.rospy.Time, 'now', staticmethod(
++        lambda: NS(to_nsec=lambda: round(now[0] * 1e9))))
++    monkeypatch.setattr(task.rospy, 'loginfo', lambda *a, **kw: None)
++
++    def ack(participant, qualified=False, mutate=None):
++        value = contract.measurement_ack(req, participant, accepted=True,
++            qualified=qualified,
++            source_stamps_ns=[10_100_000_000, 10_200_000_000, 10_300_000_000] if qualified else [])
++        if mutate: mutate(value)
++        n._observation_measurement_ack_cb(NS(data=json.dumps(value)))
++        return value
++
++    return NS(node=n, req=req, now=now, sent=sent, live=live, callback=callback, ack=ack)
++
++
++@pytest.mark.parametrize('ready,pending', [([], 'unknown,remote'), (['unknown'], 'remote'), (['remote'], 'unknown')])
++def test_accepted_transport_without_three_frame_completion_reports_evidence_timeout(exchange, ready, pending):
++    c = exchange
++    for participant in contract.PARTICIPANTS:
++        c.ack(participant, participant in ready)
++    original = deepcopy(c.req)
++    with pytest.raises(ValueError, match='^OBSERVATION_MEASUREMENT_QUALIFICATION_TIMEOUT: pending=' + pending + '$'):
++        c.node._observation_measurement_publish(c.req, qualified=True)
++    assert 13.0 <= c.now[0] < 13.021
++    assert c.req == original and c.sent == [original]
++
++
++@pytest.mark.parametrize('received', [[], ['unknown'], ['remote']])
++def test_missing_transport_ack_keeps_original_transport_timeout(exchange, received):
++    c = exchange
++    for participant in received: c.ack(participant)
++    with pytest.raises(ValueError, match='^OBSERVATION_MEASUREMENT_ACK_TIMEOUT$'):
++        c.node._observation_measurement_publish(c.req, qualified=True)
++    assert 13.0 <= c.now[0] < 13.021
++
++
++def test_later_qualified_pair_completes_with_identical_original_sources(exchange):
++    c = exchange
++    for participant in contract.PARTICIPANTS: c.ack(participant)
++    c.callback[0] = lambda: [c.ack(p, True) for p in contract.PARTICIPANTS]
++    result = c.node._observation_measurement_publish(c.req, qualified=True)
++    assert c.now[0] < 10.5 and all(a['qualified'] for a in result)
++    assert result[0]['source_stamps_ns'] == result[1]['source_stamps_ns']
++    assert not any(a['motion_authorized'] or a['metric_geometry_authority'] for a in result)
++
++
++@pytest.mark.parametrize('field,value', [('request_sha256', 'bad'), ('accepted', False), ('lease_id', 'other'), ('motion_authorized', True)])
++def test_invalid_ack_is_immediate_rejection_not_evidence_timeout(exchange, field, value):
++    c = exchange
++    c.ack('unknown', mutate=lambda a: a.update({field: value}))
++    c.ack('remote')
++    with pytest.raises(ValueError, match='OBSERVATION_MEASUREMENT_ACK_REJECTED'):
++        c.node._observation_measurement_publish(c.req, qualified=True)
++    assert c.now[0] == 10.4
++
++
++def test_transport_only_call_returns_on_acceptance_without_claiming_qualification(exchange):
++    c = exchange
++    for participant in contract.PARTICIPANTS: c.ack(participant)
++    result = c.node._observation_measurement_publish(c.req, qualified=False)
++    assert c.now[0] == 10.4 and all(not a['qualified'] for a in result)
++
++
++def test_bad_update_after_accepted_pair_still_rejects_immediately(exchange):
++    c = exchange
++    for participant in contract.PARTICIPANTS: c.ack(participant)
++    c.callback[0] = lambda: c.ack('remote', mutate=lambda a: a.update(accepted=False, reason='owner_changed'))
++    with pytest.raises(ValueError, match='ACK_REJECTED: owner_changed'):
++        c.node._observation_measurement_publish(c.req, qualified=True)
++    assert c.now[0] < 10.5

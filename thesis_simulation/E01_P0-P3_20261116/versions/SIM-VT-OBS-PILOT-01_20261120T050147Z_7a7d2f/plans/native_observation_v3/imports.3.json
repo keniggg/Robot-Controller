@@ -1,0 +1,128 @@
+{
+  "schema": 1,
+  "pid": 3,
+  "complete": true,
+  "sources": [
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-OBS-PILOT-01_20261120T050147Z_7a7d2f/plans/native_observation_v3/bootstrap/handoff_import_audit.py",
+      "sha256": "e4d52d386730625fe803c4329eee03778fbd265d5b8c49ae2380383b20df658f",
+      "category": "runner_bootstrap",
+      "label": "audit_plugin",
+      "pid": 3,
+      "expected_sha256": "e4d52d386730625fe803c4329eee03778fbd265d5b8c49ae2380383b20df658f"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-OBS-PILOT-01_20261120T050147Z_7a7d2f/plans/native_observation_v3/bootstrap/sitecustomize.py",
+      "sha256": "5d59685f14402994e28892f29733a22f98ac2598ef583bcfb3d7765b9592bbf9",
+      "category": "runner_bootstrap",
+      "label": "offline_guard",
+      "pid": 3,
+      "expected_sha256": "5d59685f14402994e28892f29733a22f98ac2598ef583bcfb3d7765b9592bbf9"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/child_bootstrap.py",
+      "sha256": "bdc98c4467dcd76af6c54ecf89c0fca839aabe7b1ca97def0b62f3b3c8be8a6c",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "bdc98c4467dcd76af6c54ecf89c0fca839aabe7b1ca97def0b62f3b3c8be8a6c"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-OBS-PILOT-01_20261120T050147Z_7a7d2f/source/native/run_native_plan_v3.py",
+      "sha256": "c93be91705b7d28851410f8147011fb91bb1c85d2caad54742cc2bd309e85021",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "c93be91705b7d28851410f8147011fb91bb1c85d2caad54742cc2bd309e85021"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/__init__.py",
+      "sha256": "2e7b930b5a75907bfe5fee8a38f51d6ade236bad1ae8898f47f889be1dcfab32",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "2e7b930b5a75907bfe5fee8a38f51d6ade236bad1ae8898f47f889be1dcfab32"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/_callbacks.cpython-38-x86_64-linux-gnu.so",
+      "sha256": "e15418293887c3776d74ec360c128ca31b40f7f86d8b3a52dd7acd75b6bcd392",
+      "category": "project",
+      "label": "import:mujoco._callbacks",
+      "pid": 3,
+      "expected_sha256": "e15418293887c3776d74ec360c128ca31b40f7f86d8b3a52dd7acd75b6bcd392"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/_constants.cpython-38-x86_64-linux-gnu.so",
+      "sha256": "07442c844314a98745352d394c9c7f7f7b056bf27cde38e19e362ef4495d5d7a",
+      "category": "project",
+      "label": "import:mujoco._constants",
+      "pid": 3,
+      "expected_sha256": "07442c844314a98745352d394c9c7f7f7b056bf27cde38e19e362ef4495d5d7a"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/_enums.cpython-38-x86_64-linux-gnu.so",
+      "sha256": "752ff92f65f0d6f47bcce81137e2e596ebcda36a5214450da0461cfbadeba80e",
+      "category": "project",
+      "label": "import:mujoco._enums",
+      "pid": 3,
+      "expected_sha256": "752ff92f65f0d6f47bcce81137e2e596ebcda36a5214450da0461cfbadeba80e"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/_errors.cpython-38-x86_64-linux-gnu.so",
+      "sha256": "2b6627b4db1b8ade8469568bda0c51e4d9a74a04652a5aa30a74637531b26b12",
+      "category": "project",
+      "label": "import:mujoco._errors",
+      "pid": 3,
+      "expected_sha256": "2b6627b4db1b8ade8469568bda0c51e4d9a74a04652a5aa30a74637531b26b12"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/_functions.cpython-38-x86_64-linux-gnu.so",
+      "sha256": "e0a7b9697c255fec3c35796b5fe50d8522a5c9e9f34a57e1425a24b3ab7ab24f",
+      "category": "project",
+      "label": "import:mujoco._functions",
+      "pid": 3,
+      "expected_sha256": "e0a7b9697c255fec3c35796b5fe50d8522a5c9e9f34a57e1425a24b3ab7ab24f"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/_structs.cpython-38-x86_64-linux-gnu.so",
+      "sha256": "d5bd9ab526406ddd3b3b5f9c2c403ef95af5f7804df98986b94886d1dd25a3de",
+      "category": "project",
+      "label": "import:mujoco._structs",
+      "pid": 3,
+      "expected_sha256": "d5bd9ab526406ddd3b3b5f9c2c403ef95af5f7804df98986b94886d1dd25a3de"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/_render.cpython-38-x86_64-linux-gnu.so",
+      "sha256": "e56d98d5d7775d97569baadc17848a32147202757a00fc4d465cf187c9908da2",
+      "category": "project",
+      "label": "import:mujoco._render",
+      "pid": 3,
+      "expected_sha256": "e56d98d5d7775d97569baadc17848a32147202757a00fc4d465cf187c9908da2"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/_specs.cpython-38-x86_64-linux-gnu.so",
+      "sha256": "d30f43983d0c1e837f2d71f556793b1bea44c01b6c6a3e5e4530e0933b7bbbb5",
+      "category": "project",
+      "label": "import:mujoco._specs",
+      "pid": 3,
+      "expected_sha256": "d30f43983d0c1e837f2d71f556793b1bea44c01b6c6a3e5e4530e0933b7bbbb5"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/gl_context.py",
+      "sha256": "a3cac3b6d582c149a93e95e4742c7fd4ad2083d31a329ee5b675e59e5377ff75",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "a3cac3b6d582c149a93e95e4742c7fd4ad2083d31a329ee5b675e59e5377ff75"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/renderer.py",
+      "sha256": "e64e4c3af907b0e7db76a0d29291603ebb66621d303cb189c93e1078d485bedd",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "e64e4c3af907b0e7db76a0d29291603ebb66621d303cb189c93e1078d485bedd"
+    }
+  ],
+  "violations": []
+}

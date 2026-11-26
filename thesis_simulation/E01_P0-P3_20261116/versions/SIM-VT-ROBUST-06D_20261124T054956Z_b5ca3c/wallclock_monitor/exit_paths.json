@@ -1,0 +1,28 @@
+{
+  "cases": [
+    {
+      "case": "no_ack_exit_0",
+      "actual_exit_code": 0,
+      "receipt_bytes": 0,
+      "verdict": "FAULT"
+    },
+    {
+      "case": "no_ack_exit_37",
+      "actual_exit_code": 37,
+      "receipt_bytes": 0,
+      "verdict": "FAULT"
+    },
+    {
+      "case": "supervising_parent_exit",
+      "parent_return": -9,
+      "child_signal": 9,
+      "child_reaped": true,
+      "wall_measured_ns": 2371280,
+      "verdict": "FAULT",
+      "worst_wall_ns": null
+    }
+  ],
+  "physical_steps": 0,
+  "scope": "three independent inert process checks, including actual early 0 and nonzero exits; no deadline guarantee",
+  "source": "282c520e7279690ecadb7b33677c078dbc181afb43d4a312d3b545c857c8fbaa"
+}

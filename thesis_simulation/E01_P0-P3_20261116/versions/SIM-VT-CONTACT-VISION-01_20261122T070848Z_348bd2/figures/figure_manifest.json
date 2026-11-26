@@ -1,0 +1,74 @@
+{
+  "files": [
+    {
+      "file": "numerical_sources/F01_schedule_and_age.json",
+      "sha256": "3ea5c9133e1e8b8026aa477074cd5fb32d940ff8abe00bbee5f842c2a37ae47f"
+    },
+    {
+      "file": "thesis_png/F01_schedule_and_age.png",
+      "sha256": "9ad2fea13ced561a926e151b0d47bd73097570047737b6a9119cb9df7237512c"
+    },
+    {
+      "file": "thesis_pdf/F01_schedule_and_age.pdf",
+      "sha256": "a6f86e1d286636b5b720ec6ba1ede9eb5bb926ef89db532a10fcb10c6b101613"
+    },
+    {
+      "file": "numerical_sources/F02_anchor_and_gate.json",
+      "sha256": "c79302c965be5a31bc1a3dfa273d6ab8bfd79bcf2e6727681c0f3d4bf2b217ce"
+    },
+    {
+      "file": "thesis_png/F02_anchor_and_gate.png",
+      "sha256": "996e7783f2d74a80e394729d6a7e675d22d0f715d42b64ceb90d3a44accb603d"
+    },
+    {
+      "file": "thesis_pdf/F02_anchor_and_gate.pdf",
+      "sha256": "34eac8e284820c301cc5ee08c39c7b2fe0f2465d255c5435814c09be9d34f1c9"
+    },
+    {
+      "file": "numerical_sources/F03_contact_mask_score.json",
+      "sha256": "618c8e3606da66c4a065b8c4d00232529a683fd6a9d1f5700329102025edeff8"
+    },
+    {
+      "file": "thesis_png/F03_contact_mask_score.png",
+      "sha256": "f4ebc0001f24d884bb7028427c202a250eac3f8650cc49dfece758e01573f7c6"
+    },
+    {
+      "file": "thesis_pdf/F03_contact_mask_score.pdf",
+      "sha256": "d4a1167ead6cf4807605b8e055750f95d55a3a3273f8d3a86e996e97b10b1211"
+    },
+    {
+      "file": "numerical_sources/F04_causal_coobservation.json",
+      "sha256": "4c0446af6537cf202b502553a57f6ca907cabe047a7979425f8003c7a3e308ee"
+    },
+    {
+      "file": "thesis_png/F04_causal_coobservation.png",
+      "sha256": "c41b37fc832406a01cbb3f942376f342fbf6cf0df8d84c7b47435def2f90877c"
+    },
+    {
+      "file": "thesis_pdf/F04_causal_coobservation.pdf",
+      "sha256": "0830df59a17d66490f1bc3bbf5c6a3cd323a22f4c23ddef5b58930d2bd12f992"
+    },
+    {
+      "file": "numerical_sources/F05_schedule_cost.json",
+      "sha256": "9801c5c0fae5c3b2dcbd3e26469144fb66efe8f5e9091d69e189504876a18887"
+    },
+    {
+      "file": "thesis_png/F05_schedule_cost.png",
+      "sha256": "d84b8f86dd8e9081508cd42af444bf00ea9a751125bec5034ac157ff00406258"
+    },
+    {
+      "file": "thesis_pdf/F05_schedule_cost.pdf",
+      "sha256": "d8a532c664fd78c836ad713d4f46529ee765999bb0045a4287689dad82d4a0a3"
+    }
+  ],
+  "source_hashes": {
+    "results/paired_exposure_evaluation.csv": "990387559a0c6c69d35161516b6f0819f798d40e6b27eea8c446f73c821dbf63",
+    "tactile_alignment/original_tactile_timeline.csv": "517d8963113e9526d5808f42b19d48ae2ba696be9445fdb88d85ff614ef42e3b",
+    "tactile_alignment/contact_decisions.csv": "c99e016a8cec2f38ba2330e670bc0c705cdf02fae3a6584386e1e1c750cb0ecf",
+    "results/paired_summary.json": "b3509790099bfd958abdb0738088a654b1eb3524c40be34aadc11f8f2603d7af",
+    "results/score_input_hashes.json": "06a698748ea5a9f2a04b60382f2f78c4c5db54a29ee5b85e0d4c26b3e4929c8c",
+    "source_snapshot/plot_paired.py": "9cac4c8b17859e630264abb506510eb36aaf6f57f10db96b83dd0395caf6d4c9"
+  },
+  "scope": "offline causal replay  \u2022  simulation-derived  \u2022  same physical source  \u2022  paired scheduling comparison",
+  "independent_rebuild": "15/15 byte identical"
+}

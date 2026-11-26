@@ -1,0 +1,20 @@
+--- /home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/simulation_validation/arrival_input_capture.py
++++ /home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/.runtime/simulation_resume_r1017/staging_resume_r1539/observer/arrival_input_capture_slots32.py
+@@ -126,7 +126,7 @@
+             raise ValueError('arrival capture outside bound isolated output')
+         if not inspect.isbuiltin(_WALL_NS) or _WALL_NS.__module__!='time':raise ValueError('real capture clock required')
+         self.output.mkdir();self.lock=threading.RLock();self.local=threading.local()
+-        self.queue=queue.Queue(maxsize=8);self.pending=0;self.total=0;self.max_pending=0
++        self.queue=queue.Queue(maxsize=32);self.pending=0;self.total=0;self.max_pending=0
+         self.frames=0;self.records=0;self.written=0;self.dropped=0;self.inflight=0
+         self.copy_ns=0;self.copy_cpu_ns=0;self.write_ns=0;self.errors=[];self.receipts=[]
+         self.durable_bytes=0;self.array_cache={};self.array_reuses=0
+@@ -135,7 +135,7 @@
+         self.module=module
+         self.thread=threading.Thread(target=self._writer,name='arrival-evidence-writer',daemon=True)
+         write_new(self.output/'configuration.json',dict(schema=1,kind='exact_arrival_input_observer',
+-            maximum_source_frames=MAX_FRAMES,maximum_records=MAX_RECORDS,queue_items=8,
++            maximum_source_frames=MAX_FRAMES,maximum_records=MAX_RECORDS,queue_items=32,
+             maximum_leases=MAX_LEASES,maximum_appearance_calls_per_frame=MAX_APPEARANCE_CALLS,
+             maximum_pending_bytes=MAX_PENDING_BYTES,maximum_record_bytes=MAX_RECORD_BYTES,
+             maximum_total_array_bytes=MAX_TOTAL_BYTES,default_enabled=False,

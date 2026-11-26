@@ -1,0 +1,118 @@
+{
+  "figure_count": 4,
+  "scope": "Simulation-derived · online-in-loop MuJoCo · abstract tactile · independent initialization · same carton instance",
+  "figures": [
+    {
+      "figure": "F01_online_flow",
+      "artifacts": [
+        {
+          "path": "thesis_png/F01_online_flow.png",
+          "sha256": "f5ac8ba1c83178f78204fb4ccfe016411d076c48130af826f436769d6eab3d51"
+        },
+        {
+          "path": "thesis_pdf/F01_online_flow.pdf",
+          "sha256": "dd553109c4a2e0a5c07a05599ab83ce5ba474979614dcff6d86813b2d93226d2"
+        },
+        {
+          "path": "numerical_sources/F01_online_flow.json",
+          "sha256": "7a2f35e3735c075134ab9446eadc602c1f1b8974420202007e482b8ea172ee1a"
+        }
+      ]
+    },
+    {
+      "figure": "F02_contact_raster_comparison",
+      "artifacts": [
+        {
+          "path": "thesis_png/F02_contact_raster_comparison.png",
+          "sha256": "39c0c103f95beebb118308f2c4b057af7f1ca6fd8bf7346d4b3bdb7552ed50e1"
+        },
+        {
+          "path": "thesis_pdf/F02_contact_raster_comparison.pdf",
+          "sha256": "6d3bcbd55d81913d0ad358df8e240b902e42ad02780d00be4ed1c863dc28138a"
+        },
+        {
+          "path": "numerical_sources/F02_contact_raster_comparison.json",
+          "sha256": "b8a9118955b853e2f23409f204d9365426b1a8a92d50e559f8742b49eb5d0e96"
+        }
+      ]
+    },
+    {
+      "figure": "F03_mask_quality_latency",
+      "artifacts": [
+        {
+          "path": "thesis_png/F03_mask_quality_latency.png",
+          "sha256": "b8eba4195e6a4618b4fa023fb6aa369ef709af47819df08ffd17e2d561bcd67a"
+        },
+        {
+          "path": "thesis_pdf/F03_mask_quality_latency.pdf",
+          "sha256": "b5616ea65e6732195767ba95d6388891798ead68a15b7a08032d26013d60906f"
+        },
+        {
+          "path": "numerical_sources/F03_mask_quality_latency.json",
+          "sha256": "4ec1f9afccde2deebdd2ec0e24e5ee0bf8934645907c8f13747971b891ed6ad3"
+        }
+      ]
+    },
+    {
+      "figure": "F04_visual_tactile_stop_timeline",
+      "artifacts": [
+        {
+          "path": "thesis_png/F04_visual_tactile_stop_timeline.png",
+          "sha256": "ed9901b811d0b2479580ec1a8f7d635332756bf34a2e11721eecd8972970e56c"
+        },
+        {
+          "path": "thesis_pdf/F04_visual_tactile_stop_timeline.pdf",
+          "sha256": "f4b156f61e01935bab21604cb0b1989875e73d6f85e8f1c708e0ea03c9010dd3"
+        },
+        {
+          "path": "numerical_sources/F04_visual_tactile_stop_timeline.json",
+          "sha256": "73e4fce245d9792a2268cd5516f86a239fa51458617c8cf4e463496f3f208fd1"
+        }
+      ]
+    }
+  ],
+  "source_code": {
+    "path": "source/make_m3_online_figures.py",
+    "sha256": "861ab09b5c5080ab5e6435ebe1251f2f5d753b830876c38304dc2e5d8d2403c7"
+  },
+  "source_receipts": [
+    {
+      "path": "results/coobs/exposure_evaluation.csv",
+      "sha256": "6de5455a88a4105d8c31c696bcd471809ef44eea4ac482bb2fb4b0bacc6c8a7e"
+    },
+    {
+      "path": "results/coobs/contact_exposure_evaluation.csv",
+      "sha256": "fd3fade9c37c389f10e435ce33702954497e05519a814c1af5a284a6c09522e5"
+    },
+    {
+      "path": "results/coobs/online_latency_by_exposure.csv",
+      "sha256": "a795338ae53a52d111bca9afee811c7a4d6310e375bee28ac06e0fb25e31db00"
+    },
+    {
+      "path": "results/coobs/coobservation_segments.csv",
+      "sha256": "a9dc4fbb4ce4e1b6aa57a14cbed86c99c27208b91832ee81caec640ab3be9631"
+    },
+    {
+      "path": "results/coobs/events_timeline.json",
+      "sha256": "64921c855b8e808f450b89c56c303acff7538a493bdc2f8b6b66bf2ea1ace81d"
+    },
+    {
+      "path": "results/coobs/coobservation_summary.json",
+      "sha256": "3d005b70274b82b1da17a1de4bc20d690d42179425fe62b4c9d879a1558a2cff"
+    },
+    {
+      "path": "raw/contact_attempt_001/tactile/abstract_deliveries.jsonl",
+      "sha256": "0c4b3c5e5187eec58520af87dde3d5a2f4da55956a8a201674b34b816961d5d2"
+    },
+    {
+      "path": "raw/contact_attempt_001/vision/frames.jsonl",
+      "sha256": "90d35b0dfba2e2dec96f1e6654b3c0fb7adb1fa6fca2d0164b59c422be738159"
+    }
+  ],
+  "online_prediction_seal": {
+    "path": "audit/online_prediction_seal.json",
+    "sha256": "4b74b23e370065a51d6cd81c21053071b75bdf0ee7b5c10ba82c618fb91fec26"
+  },
+  "no_new_physics": true,
+  "independent_visibility_only_after_seal": true
+}

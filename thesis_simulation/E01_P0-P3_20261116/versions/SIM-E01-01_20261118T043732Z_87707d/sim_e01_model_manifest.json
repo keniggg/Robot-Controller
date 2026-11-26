@@ -1,0 +1,37 @@
+{
+  "config": "models/SIM_E01/carton_nominal/physics_config.json",
+  "static_audit": "models/SIM_E01/carton_nominal/static_preflight.json",
+  "source_tags": {
+    "visual_model_grade": "G0",
+    "geometry_scale_grade": "G1_conditional",
+    "physics_proxy_grade": "assumed",
+    "real_dynamic_validation": false
+  },
+  "physical_and_visual_separated": true,
+  "robot_and_wrist_preservation": true,
+  "object_id": "CARTON_REAL_001",
+  "files": {
+    "models/SIM_E01/carton_nominal/assets/Grasp_base.STL": "ac32d9d5aada7ef2d49a76fefa06fc0c5262567488192020260bbce6475cff48",
+    "models/SIM_E01/carton_nominal/assets/Grasp_base_measured_camera.STL": "07e4d4e1438f859511e38f6978e03347dda50ef204312dd1e5cfb4220f8036e7",
+    "models/SIM_E01/carton_nominal/assets/Link1.STL": "00ebc589d18069853db01988083deddad2f8f4544df2c4cd10d5fc56da403cc8",
+    "models/SIM_E01/carton_nominal/assets/Link2.STL": "52720425532822c71f0c71c4372f3a198e21095b4238f2dac3cc75a4013ec740",
+    "models/SIM_E01/carton_nominal/assets/Link3.STL": "ac7a05ab3b75e8f244a28d0ca886338e45acd30e992f5489ae033573f590b62f",
+    "models/SIM_E01/carton_nominal/assets/Link4.STL": "d71631f2276387d6f096388edaabf2cf6b6ad081f78768ab72ad02cd31b33d07",
+    "models/SIM_E01/carton_nominal/assets/Link5.STL": "d96dc8d494f05feac03b1f22f749f951542dd521b1c8a3234646a2c1035f9f2c",
+    "models/SIM_E01/carton_nominal/assets/Link6.STL": "4a27d9c31bce70799bda15268007741ef18b0f929aa3d5e810f90edc51e940ac",
+    "models/SIM_E01/carton_nominal/assets/Link7.STL": "ff006151147d25c431d868fc6a0f46b96275690d30526d13c741ffe51ac6fcea",
+    "models/SIM_E01/carton_nominal/assets/Link8.STL": "fd49b1a4c9ecf39854d0de1ee3645239aae2427cca6ce7a24b195bf041c6098e",
+    "models/SIM_E01/carton_nominal/assets/base_link.STL": "32310d1b2a556da303235b6bb322cac9854ab942554993df50bc81dfc6e3751f",
+    "models/SIM_E01/carton_nominal/frozen_controls.npz": "f8431ba0bfc0bf0264cc68cb8e0d26283cd79c0e69445357ea3903c85ad293a4",
+    "models/SIM_E01/carton_nominal/model.xml": "e2821dfa90f275170b9acef6eb8cd2cf41e436f9d12b4a1df5171b83af205dc0",
+    "models/SIM_E01/carton_nominal/physics_config.json": "0d8d3768da66ec639590944e7bb7deb0d145dab432273ab91fb1722bf01dea53",
+    "models/SIM_E01/carton_nominal/provenance.json": "0ac7d454628d92514bc85cf8d099bc82e010caf708e1248719e0c17a9d6b0fbc",
+    "models/SIM_E01/carton_nominal/source_control_bank_manifest.json": "4933cdbaa8a3c5b722e4ab9e2c872a9173d2d0c8d424d20f2b1fe42c9c6d3c35",
+    "models/SIM_E01/carton_nominal/source_rgb_texture.png": "ee26edc2818d59c889f1acd0efae2e7f7f16925573f973209c2a345a84cca1fd",
+    "models/SIM_E01/carton_nominal/static_initial.npz": "932aff368b363aafdaad27af07865d8f61cb1245250682cee84dd61d2bb49620",
+    "models/SIM_E01/carton_nominal/static_preflight.json": "827a1e15171083b7df62571b99e7e86b9feb931766412a8fdc854fc7af2950f1",
+    "models/SIM_E01/carton_nominal/static_reference_scene.xml": "5b552ebc63e9154565126b03faea1f9678cc15bc84c15f22155c0dfbb07debf6",
+    "models/SIM_E01/carton_nominal/surface_evidence.npz": "0f8cf5fd646ada572471f0d8de954110888183e2eac4a0ac33b74a4d312fd347",
+    "models/SIM_E01/carton_nominal/visible_surface.obj": "3c752b2016a922ecda7f15ced331367db703b9a4b51a531d447f097823cca791"
+  }
+}

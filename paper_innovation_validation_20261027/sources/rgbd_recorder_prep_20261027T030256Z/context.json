@@ -1,0 +1,101 @@
+{
+  "code_dir": "/home/zhuyupei/alicia_wa_full/tools/experiments/rgbd_recorder_prep_20261027T030256Z",
+  "run_dir": "/media/zhuyupei/SanStand/实验记录/Robot-Controller/maintenance/rgbd_recorder_prep_20261027T030256Z",
+  "archive_path": "/media/zhuyupei/SanStand/实验记录/Robot-Controller/maintenance/ab_input_delivery_20261027T022607Z_0c3cdd/ab_input_audit.tar.gz",
+  "archive_sha256": "3d3bb637987353c487895b90e5dd1195a82c762f379089dbf9d388322f1f68e4",
+  "audit_manifest_sha256": "a1ebe79f37df75f910b668200236cc3699dc96a292fec1aa5134d7799a569709",
+  "created_utc": "2026-10-27T03:02:59.437180+00:00",
+  "storage_policy": "source and adapter code in project; all offline experiment logs/results directly SanStand",
+  "target_condition": {
+    "mode": "unknown",
+    "preset": "high_accuracy"
+  },
+  "budget": {
+    "warmup_suggested": 30,
+    "analysis_suggested": 150,
+    "confirmation": "pending",
+    "used_for_frame_selection": false
+  },
+  "source_provenance": [
+    {
+      "original_path": "/home/zhuyupei/alicia_wa_full/tools/dual_view_rgbd_capture.py",
+      "copied_path": "/home/zhuyupei/alicia_wa_full/tools/experiments/rgbd_recorder_prep_20261027T030256Z/vendor/legacy_capture.py",
+      "role": "reused_python_helpers",
+      "bytes": 35819,
+      "sha256": "88aa0f5b5ea1ca753362bd4f7f11ffff566bccc7c26c5a98902c7ef9508bd8a0",
+      "source_identity": {
+        "dev": 2053,
+        "ino": 919024,
+        "size": 35819,
+        "mtime_ns": 1792810091893685229,
+        "ctime_ns": 1792810091893685229
+      }
+    },
+    {
+      "original_path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_diagnostics_tool/upstream_depth.py",
+      "copied_path": "/home/zhuyupei/alicia_wa_full/tools/experiments/rgbd_recorder_prep_20261027T030256Z/vendor/upstream_depth.py",
+      "role": "reused_python_helpers",
+      "bytes": 15372,
+      "sha256": "ee917a1896caf36afa80fcbe94f0a7c1a59f02028405c8e297ba50c520ebdf71",
+      "source_identity": {
+        "dev": 2053,
+        "ino": 678314,
+        "size": 15372,
+        "mtime_ns": 1792733744332511561,
+        "ctime_ns": 1792733744332511561
+      }
+    },
+    {
+      "original_path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_diagnostics_tool/analysis.py",
+      "copied_path": "/home/zhuyupei/alicia_wa_full/tools/experiments/rgbd_recorder_prep_20261027T030256Z/vendor/geometry_helpers.py",
+      "role": "validity_bitmap_helpers_only",
+      "bytes": 16787,
+      "sha256": "c6e11c4a4abf5ae99d954f9d99c0479b18d5f799444f5593e8c16a2e471cf15e",
+      "source_identity": {
+        "dev": 2053,
+        "ino": 674825,
+        "size": 16787,
+        "mtime_ns": 1792729056696368505,
+        "ctime_ns": 1792729056696368505
+      }
+    },
+    {
+      "original_path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_diagnostics_tool/staged_capture.py",
+      "copied_path": "/home/zhuyupei/alicia_wa_full/tools/experiments/rgbd_recorder_prep_20261027T030256Z/reference/staged_capture_source.py",
+      "role": "read_only_reference_not_imported",
+      "bytes": 73246,
+      "sha256": "38775a3ea0594a9324b421d571ea8e371e732565779561893a8337f1bd348fb2",
+      "source_identity": {
+        "dev": 2053,
+        "ino": 674827,
+        "size": 73246,
+        "mtime_ns": 1792810091897685229,
+        "ctime_ns": 1792810091897685229
+      }
+    },
+    {
+      "original_path": "/home/zhuyupei/alicia_wa_full/交接指令/NEXT_CODEX_zh.txt",
+      "copied_path": "/home/zhuyupei/alicia_wa_full/tools/experiments/rgbd_recorder_prep_20261027T030256Z/reference/NEXT_CODEX_zh.txt",
+      "role": "user_invoked_request",
+      "bytes": 1319,
+      "sha256": "38e1c42e6afc422007b01695c755bd7b3c9bfcbf79f5508274c5e9f568670c0b",
+      "source_identity": {
+        "dev": 2053,
+        "ino": 929278,
+        "size": 1319,
+        "mtime_ns": 1793069025099845000,
+        "ctime_ns": 1793069729625582043
+      }
+    }
+  ],
+  "forbidden_actions": {
+    "ROS_started": 0,
+    "devices_started": 0,
+    "new_network_calls": 0,
+    "Stage2_calls": 0,
+    "grasp_evaluator_calls": 0,
+    "old_data_modified": 0,
+    "runtime_locks_changed": 0,
+    "deployments": 0
+  }
+}

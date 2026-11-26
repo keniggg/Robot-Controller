@@ -1,0 +1,64 @@
+{
+  "kind": "PROPOSED_RECEIPT_SCHEMA_ONLY",
+  "native_preflight_executed": false,
+  "grants_issued": 0,
+  "identity": {
+    "qualification_epoch": null,
+    "source_inventory_sha256": null,
+    "build_receipt_sha256": null,
+    "generated_mjb_sha256": null,
+    "generated_mjb_size": null,
+    "final_zero_elf_sha256": null,
+    "final_one_elf_sha256": null,
+    "abi_dependency_manifest_sha256": null
+  },
+  "compile_observation": {
+    "compiler_only_permit_id": null,
+    "process_tree": null,
+    "step_events": null,
+    "nonexclusive_breakdown": [
+      "phase",
+      "data_role",
+      "trial_context"
+    ],
+    "count_unclassified": null,
+    "unknown_returns": null
+  },
+  "per_final_elf": {
+    "expected_modes": [
+      "native_zero",
+      "native_one"
+    ],
+    "worker_pid": null,
+    "primary_lifetime_id": null,
+    "state_spec": null,
+    "actual_slot_count": null,
+    "pre_query_state_sha256": null,
+    "post_query_state_sha256": null,
+    "actual_time_s": null,
+    "reference_index": null,
+    "queue_depth": null,
+    "sole_writer": null,
+    "actual_finger_positions_m": null,
+    "reference_finger_positions_m": null,
+    "observed_pair_count": null,
+    "collision_count": null,
+    "min_measured_clearance_m": null,
+    "all_process_integration_entries": null,
+    "actual_maps_and_module_receipt": null,
+    "numerical_runtime_contract": null
+  },
+  "binding": {
+    "legal_pair_roster_sha256": null,
+    "continuous_domain_sha256": null,
+    "continuous_lower_bound_m": null,
+    "numerical_proof_sha256": null,
+    "stopping_graph_sha256": null,
+    "off_guest_review_sha256": null
+  },
+  "operational_flags": {
+    "ready_for_movement": false,
+    "first_step_permission": false,
+    "formal_budget": 0
+  }
+}

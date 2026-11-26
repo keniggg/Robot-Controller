@@ -1,0 +1,11 @@
+{
+  "file": "Windows_手动交接_SIM-VT-OBSPOSE-01_20261122T082246Z_bcd240.zip",
+  "bytes": 21152727,
+  "sha256": "c19db84bd89a64851d74a19332d3ada0887c0317ada52934d4effece03460d36",
+  "verified_member_count_including_manifest": 424,
+  "verified_payload_files": 423,
+  "manifest_file": "文件清单.csv",
+  "manifest_sha256": "df7e3ec2561094e06a92e4fc6314a3be8d6a6e59fecf1f405a54dbdd3538b56a",
+  "payload_bytes": 57173522,
+  "source_readback_verified": true
+}

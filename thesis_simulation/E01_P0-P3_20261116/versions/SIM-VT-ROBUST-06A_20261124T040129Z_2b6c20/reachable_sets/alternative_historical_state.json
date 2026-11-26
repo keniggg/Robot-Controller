@@ -1,0 +1,44 @@
+{
+  "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-05_20261123T073404Z_744712/raw_index/OBSPOSE03_SETTLE.npz",
+  "sha256": "60909956f268356c7782096b3723bbb0eb50672480d3dfcc27c1c0ad1402c7d3",
+  "source_step": 128,
+  "source_group_id": "SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228_physical_source_01",
+  "q8": [
+    -1.825812095499217,
+    0.3349661807422812,
+    -0.11920352649293574,
+    -0.010730818460017506,
+    -0.37276890309543714,
+    -0.006152439222218725,
+    -0.02499954624715729,
+    0.02500044422391421
+  ],
+  "dq8": [
+    1.8557978999394222e-08,
+    -0.005169658581046554,
+    -0.007200298356479181,
+    9.848614307298306e-06,
+    -0.002122816175050383,
+    -2.5040941963099858e-05,
+    1.221654649041309e-07,
+    1.2208278189397223e-07
+  ],
+  "reference_q8": [
+    -1.8258121106653962,
+    0.3390097541227267,
+    -0.11351457830353745,
+    -0.010737865515199488,
+    -0.3712233506683252,
+    -0.006135923151542565,
+    -0.025,
+    0.025
+  ],
+  "historical_scene": "carton with separate dynamic body and support",
+  "gravity_plus_servo_energy_relative_to_reference_J": -0.0030424912952926497,
+  "kinetic_energy_recomputed_bench_J": 1.3461923961385444e-06,
+  "total_reduced_energy_relative_to_reference_J": -0.003041145102896511,
+  "soft_mimic_residual_m": 8.979767569215757e-07,
+  "import_performed": false,
+  "zero_velocity_at_archived_endpoint": false,
+  "limitations": "Previous physical source state; trace and prospective bench have different complete states and scene identities. Supplying measured q,dq to the ideal model does not establish a start-state receipt or a bound on discrete energy injection."
+}

@@ -1,0 +1,90 @@
+--- a/src/alicia_grasp_modes/tests/test_station_cancelled_direct_retry.py
++++ b/src/alicia_grasp_modes/tests/test_station_cancelled_direct_retry.py
+@@ -51,11 +51,17 @@
+     n._stream_worker = threading.Thread(target=n._stream_worker_main, daemon=True)
+     n._stream_worker.start()
+     deadline = time.perf_counter() + 3.
+-    while (not n.pipeline_metrics_pub.messages or n._stream_worker_busy) and time.perf_counter() < deadline:
++    while time.perf_counter() < deadline:
++        # Metrics precede final cleanup. The worker clears busy and retires
++        # the direct slot under this same lock; observe that transaction whole.
++        with n._stream_condition:
++            if n.pipeline_metrics_pub.messages and not n._stream_worker_busy:
++                return json.loads(n.pipeline_metrics_pub.messages[-1].data), accepted
+         time.sleep(.002)
+-    assert not n._stream_worker_busy
+-    assert n.pipeline_metrics_pub.messages
+-    return json.loads(n.pipeline_metrics_pub.messages[-1].data), accepted
++    with n._stream_condition:
++        assert not n._stream_worker_busy
++        assert n.pipeline_metrics_pub.messages
++        return json.loads(n.pipeline_metrics_pub.messages[-1].data), accepted
+ 
+ 
+ def test_real_worker_pending_cancellation_releases_slot_then_new_source_rejoins(station):
+@@ -188,3 +194,65 @@
+     with n._stream_condition:
+         assert not n._release_preparation_cancelled_direct_snapshot_locked(
+             ticket, base.StreamResultCancelled('TARGET_PROCESSING_PENDING'))
++
++
++def test_helper_cannot_report_completion_inside_locked_slot_retirement(station, monkeypatch):
++    c=station;n=c.node
++    _start,_row,ticket=unretained_submission(c)
++    clock(c,n._station_compute_reference['contract']['geometry_deadline_ns']+10_000_000)
++    assert n._station_compute_poll() and n._station_compute_soft_wait
++    original=n._release_preparation_cancelled_direct_snapshot_locked
++    entered=threading.Event();allow=threading.Event();finished=threading.Event()
++    outcomes=[];errors=[]
++    def release(actual,error):
++        assert n._stream_condition._is_owned()
++        assert n._stream_worker_busy is False
++        assert n._direct_near_field_submission_generation==ticket.generation
++        assert n.pipeline_metrics_pub.messages
++        entered.set()
++        assert allow.wait(2.), 'test controller did not release cleanup barrier'
++        return original(actual,error)
++    monkeypatch.setattr(n,'_release_preparation_cancelled_direct_snapshot_locked',release)
++    def prepare(actual):
++        n._require_stream_ticket_current(actual)
++        raise AssertionError('cancelled source reached preparation')
++    def call_helper():
++        try:outcomes.append(complete_worker(n,prepare))
++        except BaseException as exc:errors.append(exc)
++        finally:finished.set()
++    caller=threading.Thread(target=call_helper,daemon=True)
++    caller.start()
++    try:
++        assert entered.wait(2.), 'real worker did not enter release hook'
++        # This is the exact old flaky read boundary, made deterministic.
++        # No production state is fabricated; the real worker owns the lock.
++        assert not finished.wait(.1), 'helper reported completion before locked slot retirement'
++        allow.set()
++        assert finished.wait(2.), 'helper did not observe completed transaction'
++        assert not errors and len(outcomes)==1
++        metrics,accepted=outcomes[0]
++        assert metrics['status']=='TARGET_PROCESSING_PENDING' and accepted==[]
++        with n._stream_condition:
++            assert n._direct_near_field_submission_generation is None
++            assert n._stream_worker_busy is False
++            assert n.last_submitted_stamp_ns==ticket.payload[0].stamp_ns
++        assert n._poll_stream_snapshot() is False
++    finally:
++        allow.set();caller.join(2.);n.shutdown_streaming_worker()
++        assert not caller.is_alive()
++
++
++def test_completion_helper_does_not_hide_a_real_missing_slot_release(station, monkeypatch):
++    # Deliberately model a real failed cleanup. The helper observes completion,
++    # never waits for marker=None; the original assertion must still catch it.
++    import traceback
++    n = station.node
++    monkeypatch.setattr(n, '_release_preparation_cancelled_direct_snapshot_locked',
++                        lambda ticket, error: False)
++    with pytest.raises(AssertionError) as failure:
++        test_real_worker_pending_cancellation_releases_slot_then_new_source_rejoins(station)
++    frames = traceback.extract_tb(failure.value.__traceback__)
++    assert frames[-1].name == 'test_real_worker_pending_cancellation_releases_slot_then_new_source_rejoins'
++    assert frames[-1].line.strip() == 'assert n._direct_near_field_submission_generation is None'
++    assert n._direct_near_field_submission_generation is not None
++    assert n._stream_worker_busy is False

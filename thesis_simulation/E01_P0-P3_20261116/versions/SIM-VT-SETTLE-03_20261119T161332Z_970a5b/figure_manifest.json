@@ -1,0 +1,266 @@
+{
+  "version": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b",
+  "figures": [
+    {
+      "id": "SETTLE-03_motion",
+      "number": 1,
+      "scope": "historical comparison and measured characterization",
+      "source_group_id": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+      "source": [
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-SETTLE-01_20261119T104528Z_adc61f/settling/preparation/scene/model.xml",
+          "sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57"
+        },
+        {
+          "path": "configs/settling_policy.json",
+          "sha256": "c8149766db8c0e370e1d57971fa59e55206fb72a7b6f17f3826d0157c7f079ab"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-SETTLE-01_20261119T104528Z_adc61f/settling/preparation/trajectory.jsonl",
+          "sha256": "2f21c544b8d15fb5560dcdbc779e9333e8d4bce100a3e1b7fa8313b76e1b6d7f"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-SETTLE-01_20261119T104528Z_adc61f/settling/preparation/settling_result.json",
+          "sha256": "11c4d488312a03dccc6e4c35a8df81467dab47ecdfd4f997b957b89fcb4f4f0f"
+        },
+        {
+          "path": "characterization/physical/trajectory.jsonl",
+          "sha256": "d41ee1ea50f78ba8eb3fcd429ab3d8db5e52d2bf343b51974fe789edf00e5a5f"
+        },
+        {
+          "path": "characterization/physical/settling_result.json",
+          "sha256": "cdb13c63a4788437a6c0acbeaf060f11d429a019f3b9e3f0a0e4a674514fd593"
+        }
+      ],
+      "generator": {
+        "path": "source/plot_settle03.py",
+        "sha256": "3581998f4dca83b463e7c5ab79aa78bafa9a35d1ff9a330b66b16013cd260714"
+      },
+      "outputs": [
+        {
+          "path": "figures/thesis_png/SETTLE-03_motion.png",
+          "sha256": "8210590883854d7e188480c3bdedbd812e5fdd4667261b659daab410a650a48d"
+        },
+        {
+          "path": "figures/thesis_pdf/SETTLE-03_motion.pdf",
+          "sha256": "e3799af28ffc9a8b6b4ec795fb1007084154ea19d7ffa257b93ca6a3f8b1298e"
+        }
+      ],
+      "numerical_source": [
+        {
+          "path": "figures/numerical_sources/SETTLE-03_motion.csv",
+          "sha256": "0406d417506bf93f0632530b18d2ba125e7bebf5e4f5cd311d60ca10ab14ebdf"
+        }
+      ],
+      "replay": "python3 -B source/plot_settle03.py --root . --output SCRATCH"
+    },
+    {
+      "id": "SETTLE-03_dynamics",
+      "number": 2,
+      "scope": "physical time series if present; no hardware inference",
+      "source_group_id": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+      "source": [
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-SETTLE-01_20261119T104528Z_adc61f/settling/preparation/scene/model.xml",
+          "sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57"
+        },
+        {
+          "path": "configs/settling_policy.json",
+          "sha256": "c8149766db8c0e370e1d57971fa59e55206fb72a7b6f17f3826d0157c7f079ab"
+        },
+        {
+          "path": "characterization/physical/trajectory.jsonl",
+          "sha256": "d41ee1ea50f78ba8eb3fcd429ab3d8db5e52d2bf343b51974fe789edf00e5a5f"
+        },
+        {
+          "path": "characterization/physical/settling_result.json",
+          "sha256": "cdb13c63a4788437a6c0acbeaf060f11d429a019f3b9e3f0a0e4a674514fd593"
+        }
+      ],
+      "generator": {
+        "path": "source/plot_settle03.py",
+        "sha256": "3581998f4dca83b463e7c5ab79aa78bafa9a35d1ff9a330b66b16013cd260714"
+      },
+      "outputs": [
+        {
+          "path": "figures/thesis_png/SETTLE-03_dynamics.png",
+          "sha256": "697551a298c5a01828567f131792c9054d3eb85de2dd06f6ae78089515379f4c"
+        },
+        {
+          "path": "figures/thesis_pdf/SETTLE-03_dynamics.pdf",
+          "sha256": "b4af0e53bc14bcd1b0b93188b2707b9dae7dd01e2cd88685b022532960a68f86"
+        }
+      ],
+      "numerical_source": [
+        {
+          "path": "figures/numerical_sources/SETTLE-03_dynamics.csv",
+          "sha256": "6ee32a92e0c6d777338ae8698066431daa575a2f5b194344ce12f271dd49b030"
+        }
+      ],
+      "replay": "python3 -B source/plot_settle03.py --root . --output SCRATCH"
+    },
+    {
+      "id": "SETTLE-03_stages",
+      "number": 3,
+      "scope": "sampled gates on named physical trace",
+      "source_group_id": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+      "source": [
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-SETTLE-01_20261119T104528Z_adc61f/settling/preparation/scene/model.xml",
+          "sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57"
+        },
+        {
+          "path": "configs/settling_policy.json",
+          "sha256": "c8149766db8c0e370e1d57971fa59e55206fb72a7b6f17f3826d0157c7f079ab"
+        },
+        {
+          "path": "characterization/physical/trajectory.jsonl",
+          "sha256": "d41ee1ea50f78ba8eb3fcd429ab3d8db5e52d2bf343b51974fe789edf00e5a5f"
+        },
+        {
+          "path": "characterization/physical/settling_result.json",
+          "sha256": "cdb13c63a4788437a6c0acbeaf060f11d429a019f3b9e3f0a0e4a674514fd593"
+        },
+        {
+          "path": "evaluation/acceptance.json",
+          "sha256": "7fe4c0a80a63f70ab81fa98fc91ed8be6d5e3e165687a592b1a02e37cfe1c5b2"
+        }
+      ],
+      "generator": {
+        "path": "source/plot_settle03.py",
+        "sha256": "3581998f4dca83b463e7c5ab79aa78bafa9a35d1ff9a330b66b16013cd260714"
+      },
+      "outputs": [
+        {
+          "path": "figures/thesis_png/SETTLE-03_stages.png",
+          "sha256": "c9834ac8d50b1cd051157b2a77016bedf5d6003003284143f8bacea1aee917e2"
+        },
+        {
+          "path": "figures/thesis_pdf/SETTLE-03_stages.pdf",
+          "sha256": "6b8e2aab75fd9a5c17cfd2f1058b86ca0ddc21dd876be6ce2b2b94b93ed42849"
+        }
+      ],
+      "numerical_source": [
+        {
+          "path": "figures/numerical_sources/SETTLE-03_stages.csv",
+          "sha256": "6ee32a92e0c6d777338ae8698066431daa575a2f5b194344ce12f271dd49b030"
+        }
+      ],
+      "replay": "python3 -B source/plot_settle03.py --root . --output SCRATCH"
+    },
+    {
+      "id": "SETTLE-03_handoff",
+      "number": 4,
+      "scope": "reported outcomes separated by verification phase",
+      "source_group_id": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+      "source": [
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-SETTLE-01_20261119T104528Z_adc61f/settling/preparation/scene/model.xml",
+          "sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57"
+        },
+        {
+          "path": "configs/settling_policy.json",
+          "sha256": "c8149766db8c0e370e1d57971fa59e55206fb72a7b6f17f3826d0157c7f079ab"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-SETTLE-01_20261119T104528Z_adc61f/settling/preparation/trajectory.jsonl",
+          "sha256": "2f21c544b8d15fb5560dcdbc779e9333e8d4bce100a3e1b7fa8313b76e1b6d7f"
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-SETTLE-01_20261119T104528Z_adc61f/settling/preparation/settling_result.json",
+          "sha256": "11c4d488312a03dccc6e4c35a8df81467dab47ecdfd4f997b957b89fcb4f4f0f"
+        },
+        {
+          "path": "characterization/physical/trajectory.jsonl",
+          "sha256": "d41ee1ea50f78ba8eb3fcd429ab3d8db5e52d2bf343b51974fe789edf00e5a5f"
+        },
+        {
+          "path": "characterization/physical/settling_result.json",
+          "sha256": "cdb13c63a4788437a6c0acbeaf060f11d429a019f3b9e3f0a0e4a674514fd593"
+        },
+        {
+          "path": "evaluation/acceptance.json",
+          "sha256": "7fe4c0a80a63f70ab81fa98fc91ed8be6d5e3e165687a592b1a02e37cfe1c5b2"
+        },
+        {
+          "path": "characterization/restore/post_settle_revalidation.json",
+          "sha256": "2e2e642e1fe5832dbf600dfe07b668fa7eb9405864c11601579802a5fc7c95ac"
+        }
+      ],
+      "generator": {
+        "path": "source/plot_settle03.py",
+        "sha256": "3581998f4dca83b463e7c5ab79aa78bafa9a35d1ff9a330b66b16013cd260714"
+      },
+      "outputs": [
+        {
+          "path": "figures/thesis_png/SETTLE-03_handoff.png",
+          "sha256": "4e8ee0f04de5ff8dbbf8da9a65ae5abea307191d5ff2a65fb453792db63f3942"
+        },
+        {
+          "path": "figures/thesis_pdf/SETTLE-03_handoff.pdf",
+          "sha256": "501cc8aea32c872036cc4e296b03e1784d9e24b06e32ad7dc45aec6d107e76f7"
+        }
+      ],
+      "numerical_source": [
+        {
+          "path": "figures/numerical_sources/SETTLE-03_handoff.csv",
+          "sha256": "981a89687551846f2ce51b446054f98a55bc728cb7c2bee5a2ac9da18d4fea7a"
+        }
+      ],
+      "replay": "python3 -B source/plot_settle03.py --root . --output SCRATCH"
+    },
+    {
+      "id": "SETTLE-03_recovery",
+      "number": 5,
+      "scope": "same source step vs independently reconstructed state; no static-hold sample",
+      "source_group_id": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+      "source": [
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-SETTLE-01_20261119T104528Z_adc61f/settling/preparation/scene/model.xml",
+          "sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57"
+        },
+        {
+          "path": "configs/settling_policy.json",
+          "sha256": "c8149766db8c0e370e1d57971fa59e55206fb72a7b6f17f3826d0157c7f079ab"
+        },
+        {
+          "path": "characterization/physical/trajectory.jsonl",
+          "sha256": "d41ee1ea50f78ba8eb3fcd429ab3d8db5e52d2bf343b51974fe789edf00e5a5f"
+        },
+        {
+          "path": "characterization/physical/settling_result.json",
+          "sha256": "cdb13c63a4788437a6c0acbeaf060f11d429a019f3b9e3f0a0e4a674514fd593"
+        },
+        {
+          "path": "characterization/restore/post_settle_revalidation.json",
+          "sha256": "2e2e642e1fe5832dbf600dfe07b668fa7eb9405864c11601579802a5fc7c95ac"
+        },
+        {
+          "path": "evaluation/acceptance.json",
+          "sha256": "7fe4c0a80a63f70ab81fa98fc91ed8be6d5e3e165687a592b1a02e37cfe1c5b2"
+        }
+      ],
+      "generator": {
+        "path": "source/plot_settle03.py",
+        "sha256": "3581998f4dca83b463e7c5ab79aa78bafa9a35d1ff9a330b66b16013cd260714"
+      },
+      "outputs": [
+        {
+          "path": "figures/thesis_png/SETTLE-03_recovery.png",
+          "sha256": "6fefcfd771f8096f15b2f6ef55662fd206cd8c0915637f9d218cd8d76931cfe8"
+        },
+        {
+          "path": "figures/thesis_pdf/SETTLE-03_recovery.pdf",
+          "sha256": "e8caa0d34e73152b8196901afa1eaff59edc4ccc2998d5185dc05e55169398f3"
+        }
+      ],
+      "numerical_source": [
+        {
+          "path": "figures/numerical_sources/SETTLE-03_recovery.csv",
+          "sha256": "2bf5b83746b96e7e2c687f3a2d3911cbd6073b517778f35d729bbe216e2c56b4"
+        }
+      ],
+      "replay": "python3 -B source/plot_settle03.py --root . --output SCRATCH"
+    }
+  ]
+}

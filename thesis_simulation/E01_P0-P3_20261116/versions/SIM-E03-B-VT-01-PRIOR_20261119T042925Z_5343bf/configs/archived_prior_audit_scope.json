@@ -1,0 +1,17 @@
+{
+  "freeze_utc": "2026-11-19T04:29:25.129043+00:00",
+  "source_registry": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-B-VT-01_20261119T024013Z_06829a/datasets/source_group_registry.csv",
+  "archived_protocol": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-B-VT-01_20261119T024013Z_06829a/configs/diagnostic_protocol.json",
+  "dt_s": 0.002,
+  "visual_diagnostic_age_s": 0.2,
+  "tactile_diagnostic_age_s": 0.04,
+  "visual_predicted_support_depth_min": 0.5,
+  "holdout_cohort": "E02B_CARTON_REAL_001_PROXY",
+  "condition": "nominal",
+  "frames_ranked_by_legal_delivery_after_quality_only": true,
+  "precontact_requires_strict_exposure_before_onset": true,
+  "contact_interpretation_scope": "independent offline scoring only",
+  "valid_nonzero_tactile": "both archived side flags and 0.040 s validity; at least one response strictly positive",
+  "runtime_inference_rendering_and_steps": 0,
+  "roi_data_role": "negative result literature inside experiment; no imported predictions"
+}

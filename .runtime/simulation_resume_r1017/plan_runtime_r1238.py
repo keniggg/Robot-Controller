@@ -1,0 +1,34 @@
+import json,sys,time,collections
+from pathlib import Path
+W=Path.cwd();sys.path.insert(0,str(W))
+from simulation_validation.evidence import reference,checked_path,write_new
+from simulation_validation.isolation import _storage
+C=Path(Path('/tmp/simulation_current_campaign_path').read_text().strip());out=C/'runtime_plan_r1238';manifest=C/'source_manifest_r1231.json';checks_ref=reference(C/'render_functional_checks_r1231/results.json');checks=json.loads(checked_path(checks_ref).read_bytes())
+assert checks['all_passed'] and checks['total_cases']==252 and checks['exact_collected_test_coverage']
+assert checks['source_manifest']==reference(manifest)
+assert json.loads((C/'runtime_review_r1225/results.json').read_bytes())['cleanup_complete']
+for p,h in json.loads(manifest.read_bytes())['canonical_source_sha256'].items():assert reference(p)['sha256']==h,p
+qref=reference(C/'simulation_speed_requalification_r1194/qualification/qualification.json');q=json.loads(checked_path(qref).read_bytes());assert len(q['binding']['sources'])==43
+for p,h in q['binding']['sources'].items():assert reference(p)['sha256']==h,p
+paths=sorted(set(x.resolve() for x in (C/'quiesce_idle_drain_checks_r1219b').glob('group_*/testdata/*/typed_native/results.json')));assert len(paths)==25
+cases=[]
+for p in paths:
+ d=json.loads(p.read_bytes());assert d['mj_steps']==0 and d['physics_passed'] is False and d['historical_raw_arm_replay'] is False
+ cases.append(dict(result=reference(p),outcome=d['outcome'],negative_control=d.get('negative_control'),physical_steps=0))
+counts=collections.Counter(x['outcome'] for x in cases)
+assert counts['expected_original_quiesce_rejection_after_successful_native_quiesce']==1
+assert counts['candidate_original_callback_drain_and_bind_next_goal_passed']==1
+hist=json.loads((C/'render_activation_r1235/results.json').read_bytes());assert hist['sensor_integrity_passed'] and hist['cleanup_complete']
+history=json.loads((C/'render_activation_r1235/experiments/history/physics/history_results.json').read_bytes());assert history['frames']==120 and history['sensor_contract_passed'] and history['all_state_bytes_unchanged'] and history['all_source_stamps_unchanged']
+s,b=_storage(out,'ssd');out.mkdir()
+write_new(out/'criteria.json',dict(schema=1,created_utc_ns=time.time_ns(),timed_pause_request=reference(C/'deadline_r1236/request.json'),user_pause_deadline=json.loads((C/'deadline_r1236/request.json').read_bytes())['deadline_epoch_sec'],previous_run=reference(C/'runtime_review_r1225/results.json'),source_manifest=reference(manifest),
+ user_resume=reference(C/'resume_r1228/authorization.json'),candidate_plan=reference(C/'render_functional_policy_r1230/criteria.json'),candidate_checks=checks_ref,quiesce_plan=reference(C/'quiesce_idle_drain_plan_r1218/criteria.json'),quiesce_checks=reference(C/'quiesce_idle_drain_checks_r1219b/results.json'),optical_qualification=reference(C/'render_activation_r1235/experiments/history/physics/history_results.json'),windows_review_receipt=reference(C/'windows_review_receipt_r1235/receipt.json'),terminal_word_guard=reference(C/'quiesce_idle_drain_plan_r1218/terminal_word_guard/criteria.json'),diagnosis=reference(C/'quiesce_idle_drain_plan_r1218/diagnosis/results.json'),
+ retained_constructed_native_cases=cases,retained_constructed_native_physical_steps=0,retained_native_is_historical_raw_request_replay=False,retained_quiesce_source_manifest=reference(C/'source_manifest_r1219.json'),quiesce_fixture_reexecuted=False,
+ retained_arm_checks=reference(C/'arm_write_barrier_checks_r1207c/results.json'),retained_arm_native_fixture=reference(C/'arm_write_barrier_fixture_r1208/results.json'),retained_arm_source=reference(C/'source_manifest_r1207c.json'),retained_arm_305_case_suite_reexecuted=False,original_arm_wiring_reexecuted_with_quiesce_R1219=True,
+ only_new_factor='explicit30s functional capture budget plus new-policy actual-job Connection:close to preserve original5s socket timeout; all prior motion/handoff candidates retained',
+ original_native_predicates_unchanged=True,source_message_bytes_and_timestamps_unchanged=True,original_deadlines_and_starts_unchanged=True,production_source_read_only=True,physical_model_and_per_step_checks_unchanged=True,
+ speed_parameters=reference(C/'simulation_speed_parameters_r1192/derived_parameters.json'),speed_component=reference(C/'main_motion_speed_r1196/results.json'),latest_actual_performance=reference(C/'performance_r1217/results.json'),qualification=qref,qualification_reexecuted=False,qualification_sources_unchanged=43,
+ fault_configuration=reference(C/'transient_depth_speed_plan_r1181/fault.json'),fault_checks=reference(C/'transient_depth_checks_r1182/results.json'),maximum_complete_task_entries=1,automatic_retry=False,no_scene_search=True,stop_on_first_failure=True,
+ purpose='one 2x unknown-object supplemental-view through loaded closure with qualified R5 functional render policy',task_clock='physics',simulated_horizon_sec=360,outer_wall_sec=1700,closing_reserve_sec=60,hardware_connected=False,lift_tested=False,real_time_performance_accepted=False,
+ launch_helper=reference(W/'.runtime/simulation_resume_r1017/launch_r1239.py'),review_helper=reference(W/'.runtime/simulation_resume_r1017/review_r1243.py'),storage_binding=b))
+s.validate(out,expected=b);print(str(out))

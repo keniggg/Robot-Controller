@@ -1,0 +1,706 @@
+# Ubuntu Codex 研究任务：CARTON-03 真实 carton 人工标注与视觉质量评价
+
+## 一、研究任务定位
+
+本次任务属于控制工程硕士毕业设计的前期视觉测量研究。
+
+任务名称：
+
+CARTON-03：基于独立人工标注的真实 carton 分割评价与静态视觉质量分析。
+
+目标对象：
+
+CARTON_REAL_001，历史 DOUBLEMINT 口香糖包装盒。
+
+历史数据：
+
+- A：10帧，YOLO检出10帧。
+- repeat：10帧，YOLO检出9帧。
+- B：10帧，YOLO检出0帧。
+- 总计30帧。
+- 每段约0.6秒。
+- 使用CARTON-01冻结的YOLO权重。
+- A、repeat、B是三个独立短burst，不得拼接成连续视频。
+
+本次核心目标：
+
+1. 建立30帧独立人工可见区域GT。
+2. 使用GT评价冻结YOLO分割结果。
+3. 分析A、repeat、B三个视点的视觉质量。
+4. 分析B视点可见但YOLO未检出的现象。
+5. 评价A和repeat的短时掩码连续性。
+6. 评价目标中心、面积和深度稳定性。
+7. 建立后续视触觉融合所需的视觉质量指标。
+8. 形成可以用于硕士论文的科研图表和可追溯数据。
+
+本次不进行动态抓取，不启动正式E01，不启动E02，不训练任何网络。
+
+---
+
+## 二、工程路径与保护规则
+
+父工程：
+
+/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/
+
+CARTON-02：
+
+/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-02_20261118T022156Z_a42072/
+
+CARTON-02重要资料：
+
+- reports/CARTON-02_跨视点几何一致性与静态跟踪验证报告.md
+- reports/CARTON-02_重投影残差专项分析.md
+- reports/CARTON-02_静态跟踪评估报告.md
+- carton02_experiment_manifest.json
+- carton02_geometry_manifest.json
+- carton02_tracking_manifest.json
+
+CARTON-01：
+
+/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/
+
+首先阅读历史报告和清单，核对30帧原始数据、YOLO预测结果和图像输入路径。
+
+新建独立版本：
+
+versions/CARTON-03_日期时间_唯一标识/
+
+严禁修改或覆盖：
+
+- 原始机器人仓库。
+- P0—P3历史成果。
+- P3-R历史成果。
+- CARTON-01。
+- CARTON-02。
+- 原始D405数据。
+- 现有YOLO权重。
+- 历史YOLO预测结果。
+- 已有论文图表。
+- 历史manifest。
+
+所有新文件写入CARTON-03。
+
+所有文件必须记录SHA256。
+
+所有程序必须指定独立cwd、日志目录和输出目录。
+
+---
+
+## 三、阶段A：自动准备人工标注工程
+
+本阶段由Codex自主完成，不需要用户手工复制图片。
+
+### A1. 核对30帧原始图像
+
+分别读取：
+
+A的10帧。
+
+repeat的10帧。
+
+B的10帧。
+
+逐帧核对：
+
+- 原始RGB路径。
+- 图像尺寸。
+- 图像SHA256。
+- 对应YOLO输入路径。
+- YOLO预测结果。
+- 原始frame_id。
+- 图像域。
+- 相机参数。
+- 时间戳。
+
+特别注意：
+
+必须核实YOLO实际使用的图像坐标域。
+
+人工标注必须与YOLO预测结果处于相同的图像坐标系。
+
+如果YOLO内部经过letterbox或缩放，必须检查预测掩码是否已经正确映射回原图。
+
+禁止直接混用640×480与653×489坐标。
+
+不要修改历史原始图像。
+
+### A2. 创建30帧人工标注图片包
+
+建立：
+
+annotation_task/
+├── images/
+│   ├── A_000000.png
+│   ├── A_000001.png
+│   ├── ...
+│   ├── repeat_000000.png
+│   ├── ...
+│   ├── B_000000.png
+│   └── ...
+│
+├── instructions/
+│   ├── 人工标注规范.md
+│   ├── LabelMe操作指南.md
+│   └── 标注质量检查规范.md
+│
+├── annotation_index.csv
+└── annotation_status.csv
+
+图片必须为原始RGB的无损副本。
+
+不得将YOLO预测掩码叠加到待标注图片上。
+
+不得自动生成伪GT。
+
+### A3. 建立LabelMe标注规范
+
+主要标签：
+
+carton_visible
+
+表示真实RGB图像中能够观察到的carton像素。
+
+ignore_region
+
+表示边界模糊、无法确定或存在严重混合的区域。
+
+可选几何关键点：
+
+corner_1
+corner_2
+corner_3
+corner_4
+
+只有能够明确确认物理对应关系的角点才允许使用这些标签。
+
+如果不确定，不强制标注。
+
+标注规则：
+
+1. 只标注真实可见区域。
+2. 不补画遮挡区域。
+3. 不推测物体完整三维轮廓。
+4. 印刷文字和图案属于目标。
+5. 阴影不属于目标。
+6. 模糊边界使用ignore_region。
+7. 分离的可见区域分别绘制多边形。
+8. 不使用YOLO预测掩码自动生成GT。
+9. 不使用MuJoCo理想掩码代替真实GT。
+10. 不确定的区域保留不确定标签。
+
+如果目标完全不可见，不能强行生成空白GT并直接判定为出视野。
+
+应记录：
+
+visible_status：
+
+- visible_full
+- visible_partial
+- not_visible
+- uncertain
+
+visibility_cause：
+
+- occlusion_confirmed
+- out_of_fov_confirmed
+- low_contrast
+- unknown
+
+只有有证据时才填写具体失效原因。
+
+### A4. 建立标注状态清单
+
+annotation_status.csv字段：
+
+image_id
+burst_id
+frame_id
+visible_status
+visibility_cause
+annotator_confidence
+annotation_completed
+ignore_region_present
+notes
+
+其中：
+
+annotator_confidence：
+
+- high
+- medium
+- low
+
+该文件允许用户后续通过LibreOffice Calc填写。
+
+### A5. 准备LabelMe环境
+
+检查当前Ubuntu是否安装LabelMe。
+
+如果已经安装：
+
+- 记录版本。
+- 检查是否可以启动图形界面。
+- 生成独立启动脚本。
+
+如果未安装：
+
+- 不允许全局pip安装。
+- 优先创建独立虚拟环境。
+- 保留原有Conda环境。
+- 生成清晰的安装和启动说明。
+
+建立：
+
+scripts/launch_labelme.sh
+
+用户执行后应直接打开本次30帧标注图片目录。
+
+设置独立JSON输出目录：
+
+annotations/round_01/
+
+### A6. 生成标注说明
+
+生成：
+
+annotation_task/instructions/人工标注规范.md
+
+必须包含：
+
+- 标注对象。
+- 标签定义。
+- 多边形绘制规则。
+- 遮挡处理规则。
+- 边界模糊处理。
+- 角点标注规则。
+- 文件保存方式。
+- 标注质量要求。
+- 常见错误案例。
+
+### A7. 第一阶段停止条件
+
+完成30帧标注包后：
+
+1. 检查30张图片是否齐全。
+2. 检查图片哈希。
+3. 检查LabelMe启动方式。
+4. 检查标注输出路径。
+5. 检查索引表。
+6. 检查说明文档。
+
+生成：
+
+reports/CARTON-03_人工标注准备报告.md
+
+然后停止。
+
+**不得在没有人工GT的情况下生成最终分割准确率、Recall、IoU或Boundary F-score。**
+
+向用户说明：
+
+- LabelMe启动方法。
+- 图片目录。
+- JSON保存目录。
+- 30帧的标注顺序。
+- 当前准备状态。
+
+等待用户完成人工标注。
+
+---
+
+## 四、阶段B：人工标注完成后的自动评价
+
+用户完成30帧标注并确认后，才能执行这一阶段。
+
+### B1. 检查LabelMe JSON
+
+检查：
+
+- JSON是否合法。
+- imagePath是否存在。
+- 图像尺寸是否匹配。
+- 坐标是否越界。
+- 是否存在空多边形。
+- 标签名称是否合法。
+- 是否有重复文件。
+- 是否有缺失图像。
+- 是否有尚未完成的帧。
+- 是否存在不合理的自交多边形。
+- 是否存在没有说明的空GT。
+
+所有异常形成独立清单。
+
+不得自动修改用户原始标注。
+
+如果发现错误，生成复核报告并等待用户确认。
+
+### B2. 将多边形转为二值GT掩码
+
+生成：
+
+datasets/ground_truth/
+
+每帧生成：
+
+- carton_visible_mask.png
+- ignore_mask.png
+- annotation_metadata.json
+
+必须保留原始LabelMe JSON。
+
+掩码生成规则固定并记录。
+
+目标区域：
+
+carton_visible = 1
+
+背景：
+
+carton_visible = 0
+
+ignore_region不参与对应像素的评价。
+
+不得将ignore区域当成背景。
+
+### B3. 冻结YOLO预测结果
+
+使用CARTON-01/CARTON-02已有冻结预测。
+
+权重SHA256：
+
+8aa5ff5112ac9912471323feaba61d3ecc955b91959233d57ba6c41857853ef6
+
+保持原始配置：
+
+- imgsz=640
+- conf=0.50
+- IoU=0.45
+- 原类别映射。
+
+优先复用已有预测结果。
+
+如需要重新推理，必须核对权重SHA256和推理代码，并输出到CARTON-03独立目录。
+
+禁止覆盖旧预测。
+
+### B4. 计算分割评价指标
+
+使用人工GT与YOLO预测掩码比较。
+
+评价像素区域：
+
+valid_evaluation_region = image_domain - ignore_region
+
+计算：
+
+TP：预测为目标且GT为目标。
+
+FP：预测为目标但GT为背景。
+
+FN：预测为背景但GT为目标。
+
+TN：预测为背景且GT为背景。
+
+计算：
+
+IoU = TP / (TP + FP + FN)
+
+Dice = 2TP / (2TP + FP + FN)
+
+Precision = TP / (TP + FP)
+
+Recall = TP / (TP + FN)
+
+F1 = 2 × Precision × Recall / (Precision + Recall)
+
+所有零分母必须明确标记为NA或按预注册规则处理，不能静默生成0。
+
+每帧独立计算。
+
+每个burst单独统计。
+
+全部30帧另行汇总。
+
+同时报告：
+
+- 每帧结果。
+- Burst宏平均。
+- 帧级宏平均。
+- 全像素汇总结果。
+
+不要只给一个总体IoU。
+
+### B5. 无检测帧的处理
+
+如果GT存在可见carton区域，而YOLO没有预测：
+
+- 预测掩码视为全零。
+- 记录检测失败。
+- FN保留。
+- Recall为0。
+- IoU为0。
+- 不允许使用上一帧mask代替当前帧预测。
+
+如果目标真实不可见：
+
+不得将其当成普通正样本计算漏检率。
+
+应单独报告。
+
+### B6. 边界质量
+
+计算Boundary F-score。
+
+主分析容差建议设为2 pixels。
+
+另外进行1 px和3 px的敏感性分析。
+
+在运行前把该设置写入evaluation_config.yaml。
+
+不得根据结果反复调整容差选择最好看的结果。
+
+### B7. 视觉中心与面积误差
+
+比较GT和YOLO预测：
+
+- 目标掩码质心。
+- 目标边界框中心。
+- 目标面积。
+- 长宽比。
+- 掩码边界。
+
+计算：
+
+centroid_error_px
+
+relative_area_error
+
+bbox_center_error_px
+
+mask_boundary_deviation_px
+
+这些指标用于评价二维视觉输出，不代表完整物体三维位姿误差。
+
+### B8. 深度质量评价
+
+在人工GT掩码内统计：
+
+- 有效深度像素比例。
+- 支持域内有效深度比例。
+- 深度中位数。
+- 深度MAD。
+- 深度IQR。
+- 深度异常比例。
+- 可见面三维质心变化。
+
+必须区分：
+
+1. 目标GT区域。
+2. 深度支持域。
+3. 有效深度区域。
+4. 结构性未映射区域。
+
+有效深度比例计算时，不得将结构性未映射区域当作普通随机缺失。
+
+深度统计不等于深度绝对准确度。
+
+没有外部距离真值，不报告绝对深度RMSE。
+
+### B9. 静态时序质量评价
+
+A、repeat、B分别分析。
+
+不得跨burst连接。
+
+对A和repeat计算：
+
+- 相邻GT掩码IoU。
+- 相邻预测掩码IoU。
+- GT质心变化。
+- 预测质心变化。
+- 目标面积变化。
+- 检测连续性。
+- 跟踪状态变化。
+- 最长连续观测长度。
+- 丢失帧数量。
+- 恢复次数。
+
+repeat末帧漏检后的65.18ms coasting单独记录。
+
+由于采集结束，没有恢复帧，不得计算或声称已验证恢复能力。
+
+B如果全部未检出：
+
+明确报告跟踪未初始化。
+
+不能计算不存在的跟踪精度。
+
+### B10. 标注一致性检查
+
+如果只有一位标注者：
+
+选取A、repeat、B各2帧，共6帧，建立独立复标任务。
+
+重新编号，隐藏第一次标注结果，避免直接照着原结果重画。
+
+计算两次人工标注的：
+
+- IoU。
+- Dice。
+- 边界F-score。
+- 质心偏差。
+
+这属于标注者自身重复性，不得称为不同标注者之间的一致性。
+
+如果存在第二位标注者，可再安排至少6帧独立双人标注，并报告标注者间一致性。
+
+---
+
+## 五、第五阶段：论文科研图表
+
+生成以下图表：
+
+Figure 01：30帧人工标注总览。
+
+Figure 02：A、repeat、B的GT与YOLO预测叠加。
+
+Figure 03：30帧逐帧IoU。
+
+Figure 04：三个burst的Precision、Recall、Dice对比。
+
+Figure 05：Boundary F-score对比。
+
+Figure 06：GT和预测掩码中心误差。
+
+Figure 07：掩码面积相对误差。
+
+Figure 08：GT区域有效深度比例。
+
+Figure 09：三个burst的静态观测时间线。
+
+Figure 10：repeat末帧漏检和coasting案例。
+
+Figure 11：B视点可见目标但YOLO未检出的案例。
+
+Figure 12：人工标注重复性分析。
+
+所有图表必须由实际数据生成。
+
+没有足够数据的图标记unavailable。
+
+PNG和PDF均保存。
+
+禁止手工修改曲线和数据。
+
+---
+
+## 六、数据与论文图表追溯
+
+必须创建：
+
+carton03_annotation_manifest.json
+
+carton03_evaluation_manifest.json
+
+carton03_figure_manifest.json
+
+carton03_data_lineage.csv
+
+每帧记录：
+
+- image_id
+- burst_id
+- frame_id
+- original_image_path
+- original_image_sha256
+- annotation_path
+- annotation_sha256
+- prediction_path
+- prediction_sha256
+- image_domain
+- evaluation_status
+
+每张论文图记录：
+
+- figure_id
+- script_path
+- source_data
+- trial_id
+- burst_id
+- evaluation_metric
+- config_path
+- software_version
+- generated_time
+- PNG路径
+- PDF路径
+- SHA256
+
+保证从论文图片能够反向找到原始图像、人工GT、预测结果和分析脚本。
+
+---
+
+## 七、最终报告
+
+生成：
+
+reports/CARTON-03_人工标注与视觉质量评价报告.md
+
+报告至少包括：
+
+1. 研究目的。
+2. 数据来源。
+3. 人工标注规范。
+4. 人工标注完成情况。
+5. 标注质量检查。
+6. YOLO冻结模型信息。
+7. 逐帧分割评价。
+8. A、repeat、B分别统计。
+9. B视点漏检分析。
+10. 静态跟踪评价。
+11. 深度质量评价。
+12. 失败案例。
+13. 评价指标适用范围。
+14. 研究局限。
+15. 对后续视触觉融合输入的指导。
+16. 后续动态视觉验证条件。
+
+---
+
+## 八、严格执行边界
+
+本次禁止：
+
+- mj_step。
+- 动态抓取。
+- 机械臂运动。
+- 真实硬件操作。
+- YOLO重新训练。
+- 修改YOLO权重。
+- 修改生产相机参数。
+- 修改A模型。
+- 修改生产控制代码。
+- 启动E01。
+- 启动E02。
+- 训练CMAFNet、TCN或GRU。
+
+允许：
+
+- 历史RGB-D离线分析。
+- LabelMe人工标注。
+- 独立人工GT建立。
+- 静态分割评价。
+- 静态短时跟踪评价。
+- 深度质量分析。
+- 图表生成。
+- 统计分析。
+
+本次第一阶段只负责准备标注工程。
+
+用户完成30帧人工标注并确认后，再执行第二阶段评价。
+
+如果用户尚未完成标注，不得生成最终指标或虚构GT。
+
+最终停止于CARTON-03验收点。
+
+**核心原则：人工GT必须独立于模型预测；预测结果必须接受人工GT评价；所有指标必须有明确分母；所有论文图表必须能追溯到原始数据。**

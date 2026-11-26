@@ -1,0 +1,212 @@
+[
+  {
+    "path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/graspnet_input_context.py",
+    "expected_sha256": "35f405d7080fb3171c8f7c916aec1dff967d33d9d2c91917f6643d121f6a5b1e",
+    "actual_sha256": "35f405d7080fb3171c8f7c916aec1dff967d33d9d2c91917f6643d121f6a5b1e",
+    "unchanged": true
+  },
+  {
+    "path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/grasp6d_adapter.py",
+    "expected_sha256": "a6f8736cad14cac083da70057e32699a4bb59ebbda58f07fae6f3a8ea5b7f365",
+    "actual_sha256": "a6f8736cad14cac083da70057e32699a4bb59ebbda58f07fae6f3a8ea5b7f365",
+    "unchanged": true
+  },
+  {
+    "path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/latest_rgbd_publication.py",
+    "expected_sha256": "2c04fcf823190d09d5c4851f1e874c16a63b821881954f5c0737d862072243df",
+    "actual_sha256": "2c04fcf823190d09d5c4851f1e874c16a63b821881954f5c0737d862072243df",
+    "unchanged": true
+  },
+  {
+    "path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/regular_box_inference.py",
+    "expected_sha256": "f8b3aca70da486dcd9912712b6eecc75880bd29d17c0bb47adb53d520732026b",
+    "actual_sha256": "f8b3aca70da486dcd9912712b6eecc75880bd29d17c0bb47adb53d520732026b",
+    "unchanged": true
+  },
+  {
+    "path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/cuboid_silhouette.py",
+    "expected_sha256": "181a9c7a2b52a01c7abe53d2ae911b2a73a918261e16e07b0d9f8213a907b3f5",
+    "actual_sha256": "181a9c7a2b52a01c7abe53d2ae911b2a73a918261e16e07b0d9f8213a907b3f5",
+    "unchanged": true
+  },
+  {
+    "path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/precontact_observation_source.py",
+    "expected_sha256": "8d8e1e0c72049c315512c7ac6a2e40899d9699f251d5b958c292d97f9ead264d",
+    "actual_sha256": "8d8e1e0c72049c315512c7ac6a2e40899d9699f251d5b958c292d97f9ead264d",
+    "unchanged": true
+  },
+  {
+    "path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/color_projection.py",
+    "expected_sha256": "457834052dbcc706b62ae93f4148e49f2fae7b0c6b813e5fe298b4b5fc67b858",
+    "actual_sha256": "457834052dbcc706b62ae93f4148e49f2fae7b0c6b813e5fe298b4b5fc67b858",
+    "unchanged": true
+  },
+  {
+    "path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/pair_history_continuity.py",
+    "expected_sha256": "97e74fe3e787e66bf0fe78631fbebfe9c9b6c55128250c30cf380d3742f953fc",
+    "actual_sha256": "97e74fe3e787e66bf0fe78631fbebfe9c9b6c55128250c30cf380d3742f953fc",
+    "unchanged": true
+  },
+  {
+    "path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/mujoco_digital_twin_client.py",
+    "expected_sha256": "912ab47c8b5534e11621770b90184999373d2db1973e03d7d4ed32559a5b29ba",
+    "actual_sha256": "912ab47c8b5534e11621770b90184999373d2db1973e03d7d4ed32559a5b29ba",
+    "unchanged": true
+  },
+  {
+    "path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/yolov8_detector.py",
+    "expected_sha256": "4323749c24eeb044df4ecbd14c379c156fc0c4382c2a392f76ea723ee00df619",
+    "actual_sha256": "4323749c24eeb044df4ecbd14c379c156fc0c4382c2a392f76ea723ee00df619",
+    "unchanged": true
+  },
+  {
+    "path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/remote_grasp6d_client.py",
+    "expected_sha256": "948c68a61c1958c6ff5a761a25c7f41e18d0d690d76a0539cfa7cbee6242653f",
+    "actual_sha256": "948c68a61c1958c6ff5a761a25c7f41e18d0d690d76a0539cfa7cbee6242653f",
+    "unchanged": true
+  },
+  {
+    "path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/rgbd_snapshot.py",
+    "expected_sha256": "120bc17ecd31f1b3fcb1e8287324695cabdd0d5950095714d8b7fe157e77beda",
+    "actual_sha256": "120bc17ecd31f1b3fcb1e8287324695cabdd0d5950095714d8b7fe157e77beda",
+    "unchanged": true
+  },
+  {
+    "path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/multiview_surface.py",
+    "expected_sha256": "824f2be3afa648f11554dd845ee8393cdf0e51499cb75af64e509bfb5f777a15",
+    "actual_sha256": "824f2be3afa648f11554dd845ee8393cdf0e51499cb75af64e509bfb5f777a15",
+    "unchanged": true
+  },
+  {
+    "path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/__init__.py",
+    "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "actual_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "unchanged": true
+  },
+  {
+    "path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/depth_projector.py",
+    "expected_sha256": "a904a71301c8c3ab44e6b7ff2c48ba745475226e1eadc62ba27bf15b0ec32fef",
+    "actual_sha256": "a904a71301c8c3ab44e6b7ff2c48ba745475226e1eadc62ba27bf15b0ec32fef",
+    "unchanged": true
+  },
+  {
+    "path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/object_geometry.py",
+    "expected_sha256": "93737586eccf9268409c2722e4ce2abdc534db12836cf84cbe09f14bfdfaac28",
+    "actual_sha256": "93737586eccf9268409c2722e4ce2abdc534db12836cf84cbe09f14bfdfaac28",
+    "unchanged": true
+  },
+  {
+    "path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/model_selection.py",
+    "expected_sha256": "e404d78f81c20b130e6e3eb6d413c1f75fbe9661bfd0aa9d9c10e9e07888274e",
+    "actual_sha256": "e404d78f81c20b130e6e3eb6d413c1f75fbe9661bfd0aa9d9c10e9e07888274e",
+    "unchanged": true
+  },
+  {
+    "path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/regional_stationary_depth.py",
+    "expected_sha256": "ebbe85faec63d345da6a88034653f794ccebea685af23d1d8fbed714ecd6fe0d",
+    "actual_sha256": "ebbe85faec63d345da6a88034653f794ccebea685af23d1d8fbed714ecd6fe0d",
+    "unchanged": true
+  },
+  {
+    "path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/stationary_depth.py",
+    "expected_sha256": "74453db1216e90cd8e24dfeac1be7cb13dc8aa6a0fbe2d1de9c8c6f7d8bf2397",
+    "actual_sha256": "74453db1216e90cd8e24dfeac1be7cb13dc8aa6a0fbe2d1de9c8c6f7d8bf2397",
+    "unchanged": true
+  },
+  {
+    "path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/request_preparation_profile.py",
+    "expected_sha256": "41f08c6b0489bd8b7279a28b959d77b769dd83f411fa4ebbebc095e638af6053",
+    "actual_sha256": "41f08c6b0489bd8b7279a28b959d77b769dd83f411fa4ebbebc095e638af6053",
+    "unchanged": true
+  },
+  {
+    "path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/box_surface_registration.py",
+    "expected_sha256": "959a3049b1df396c50729e83b291c467f17b6c498c5cc417175b6a3bcde20412",
+    "actual_sha256": "959a3049b1df396c50729e83b291c467f17b6c498c5cc417175b6a3bcde20412",
+    "unchanged": true
+  },
+  {
+    "path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/depth_preset.py",
+    "expected_sha256": "3e7e9fc7c10ff2494de54b98cf310e8d948251de59e7dcbe7973e3d35c820b85",
+    "actual_sha256": "3e7e9fc7c10ff2494de54b98cf310e8d948251de59e7dcbe7973e3d35c820b85",
+    "unchanged": true
+  },
+  {
+    "path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/outer_rgb_rectangle.py",
+    "expected_sha256": "19693a71aa3283592b0f42413b9ec254b414eb92b89b84c8777f67d32f0162c8",
+    "actual_sha256": "19693a71aa3283592b0f42413b9ec254b414eb92b89b84c8777f67d32f0162c8",
+    "unchanged": true
+  },
+  {
+    "path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/upstream_capture.py",
+    "expected_sha256": "201e94fdf218d969bc1c93fe81382892440c1b17ce7d70ee368138ad0351d1c4",
+    "actual_sha256": "201e94fdf218d969bc1c93fe81382892440c1b17ce7d70ee368138ad0351d1c4",
+    "unchanged": true
+  },
+  {
+    "path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/rgbd_rectification.py",
+    "expected_sha256": "207fee3da71fe4be190a81fa83a23eaae9ac91c22014287ec4c8921b85c9ba33",
+    "actual_sha256": "207fee3da71fe4be190a81fa83a23eaae9ac91c22014287ec4c8921b85c9ba33",
+    "unchanged": true
+  },
+  {
+    "path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/fused_scene_geometry.py",
+    "expected_sha256": "6876fe224bb3fde31aa3c30492382a69d7bf3b1cdc0dc0721a0f3934b35cc1d0",
+    "actual_sha256": "6876fe224bb3fde31aa3c30492382a69d7bf3b1cdc0dc0721a0f3934b35cc1d0",
+    "unchanged": true
+  },
+  {
+    "path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/latest_only_inference.py",
+    "expected_sha256": "bef95e31b378265f6da34680195a136863b5f289defb33bd9874440475ff837d",
+    "actual_sha256": "bef95e31b378265f6da34680195a136863b5f289defb33bd9874440475ff837d",
+    "unchanged": true
+  },
+  {
+    "path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/object_detector.py",
+    "expected_sha256": "7e80e66b612dc46e03451ff79ea2fdbb12b7225520f2cfebc98a8cc159a42363",
+    "actual_sha256": "7e80e66b612dc46e03451ff79ea2fdbb12b7225520f2cfebc98a8cc159a42363",
+    "unchanged": true
+  },
+  {
+    "path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/cuboid_rgb_interval.py",
+    "expected_sha256": "1199f6ad9d0f55a573e16749000a18d5c54240d81e8b92148c46877d1b45e0bb",
+    "actual_sha256": "1199f6ad9d0f55a573e16749000a18d5c54240d81e8b92148c46877d1b45e0bb",
+    "unchanged": true
+  },
+  {
+    "path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/target_observation.py",
+    "expected_sha256": "c4854280d10846fc5dcd8ce7c1f94aa304b47941c9858d955c652d84d829f41f",
+    "actual_sha256": "c4854280d10846fc5dcd8ce7c1f94aa304b47941c9858d955c652d84d829f41f",
+    "unchanged": true
+  },
+  {
+    "path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/pose_estimator.py",
+    "expected_sha256": "58ff3645ee102149be045280294bfe06dd709912bb15f8bd3a0d5d36f7a777f0",
+    "actual_sha256": "58ff3645ee102149be045280294bfe06dd709912bb15f8bd3a0d5d36f7a777f0",
+    "unchanged": true
+  },
+  {
+    "path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/visual_stationary.py",
+    "expected_sha256": "b23e866e11601815643974f346ac8fcef0f46a9f4c24c6b385314acb5af25684",
+    "actual_sha256": "b23e866e11601815643974f346ac8fcef0f46a9f4c24c6b385314acb5af25684",
+    "unchanged": true
+  },
+  {
+    "path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/realsense_manager.py",
+    "expected_sha256": "b9a14cd2795d508ec8e90f3fa4b7ce0163f6ea8f5a125cd3ad482745ecfeb083",
+    "actual_sha256": "b9a14cd2795d508ec8e90f3fa4b7ce0163f6ea8f5a125cd3ad482745ecfeb083",
+    "unchanged": true
+  },
+  {
+    "path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/scripts/camera_node.py",
+    "expected_sha256": "94f55a2d3a971e79f34b53943de50c525fd0040e551449cf53614c365b123a5d",
+    "actual_sha256": "94f55a2d3a971e79f34b53943de50c525fd0040e551449cf53614c365b123a5d",
+    "unchanged": true
+  },
+  {
+    "path": "/home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/config/camera.yaml",
+    "expected_sha256": "d14400f872e1a494db1fe490f52870b6b3eb9fbe2772e954055760ac383cd355",
+    "actual_sha256": "d14400f872e1a494db1fe490f52870b6b3eb9fbe2772e954055760ac383cd355",
+    "unchanged": true
+  }
+]

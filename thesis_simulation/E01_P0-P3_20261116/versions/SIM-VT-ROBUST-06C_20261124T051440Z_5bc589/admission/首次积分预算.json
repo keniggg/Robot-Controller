@@ -1,0 +1,15 @@
+{
+  "permitted_native_steps": 0,
+  "permitted_simulation_seconds": 0.0,
+  "approved_execution_steps": 0,
+  "approved_deceleration_steps": null,
+  "arm_settled_upper_sim_s": null,
+  "finger_settled_upper_sim_s": null,
+  "all_settled_upper_sim_s": null,
+  "qualified_hold_steps": null,
+  "approved_wall_deadline_s": null,
+  "approved_exit_deadline_s": null,
+  "approved_dynamic_storage_bytes": null,
+  "retries": 0,
+  "trial_id": null
+}

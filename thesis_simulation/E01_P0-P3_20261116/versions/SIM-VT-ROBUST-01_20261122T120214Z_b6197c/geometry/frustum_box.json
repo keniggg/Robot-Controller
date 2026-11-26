@@ -1,0 +1,54 @@
+{
+  "radii_m": [
+    0.6314623686808561,
+    0.5885923395229468,
+    0.36378427168729277,
+    0.26516149490626717,
+    0.1424114032566069,
+    0.08498114119904703
+  ],
+  "shape": "physical collision box vertices",
+  "semantics": "strictly positive-area intersection with the image frustum for a full-dimensional carton, incl. depth clips; no occlusion modelling or detector inference; not an area fraction certificate",
+  "results": [
+    {
+      "pose": "ORIGINAL_A",
+      "positive_cover": true,
+      "positive_leaves": 1,
+      "unresolved_leaves": 0,
+      "queries": 1,
+      "weakest_certified_vertex_frustum_margin_m": 0.012141356943959222
+    },
+    {
+      "pose": "ORIGINAL_B",
+      "positive_cover": true,
+      "positive_leaves": 1,
+      "unresolved_leaves": 0,
+      "queries": 1,
+      "weakest_certified_vertex_frustum_margin_m": 0.05025145744728155
+    },
+    {
+      "pose": "STRICT_LOCAL",
+      "positive_cover": true,
+      "positive_leaves": 1,
+      "unresolved_leaves": 0,
+      "queries": 1,
+      "weakest_certified_vertex_frustum_margin_m": 0.011897315673805529
+    },
+    {
+      "pose": "SMALL_CORRECTION",
+      "positive_cover": true,
+      "positive_leaves": 1,
+      "unresolved_leaves": 0,
+      "queries": 1,
+      "weakest_certified_vertex_frustum_margin_m": 0.01395195184667027
+    },
+    {
+      "pose": "MAX_MARGIN",
+      "positive_cover": true,
+      "positive_leaves": 1,
+      "unresolved_leaves": 0,
+      "queries": 1,
+      "weakest_certified_vertex_frustum_margin_m": 0.013914020196760692
+    }
+  ]
+}

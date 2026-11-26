@@ -1,0 +1,170 @@
+{
+  "kind": "finite_static_G0_visual_surface_diagnostic",
+  "new_mj_step": 0,
+  "dynamic_allowed": false,
+  "grade": "G0_appearance_proxy; conditional metric surface from G1 evidence",
+  "source_geometry_view": "A",
+  "source_texture_view": "A",
+  "source_model_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/project/simulation/reference_scene/model.xml",
+  "source_model_sha256": "2f7b9f6f3d5226adaa7f3b6eb83c9042592a870ecafd141da13bc647f7a808ea",
+  "geometry_results_sha256": "a44101d81616f7d1b6a78930d5b934fe191b2bf21869773cfd14a59bc5ae9dc9",
+  "geometry_config_sha256": "43b39fca8026d098cdda0061bfe3905d549cbe196e7244c82ea79518101f6d8b",
+  "script_sha256": "3d3127bdcd55b62b0c03f62b125e16dd0b2994e6209af8c34cbd1b70cc830581",
+  "source_texture_sha256": "ee26edc2818d59c889f1acd0efae2e7f7f16925573f973209c2a345a84cca1fd",
+  "sources": {
+    "A": {
+      "frame": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000000",
+      "metadata_sha256": "a2e3711af2a4d05172c720fc2dce7a49b2e8dbb9ac3ab319f5b641a6e4d997db",
+      "rgb_sha256": "ee26edc2818d59c889f1acd0efae2e7f7f16925573f973209c2a345a84cca1fd"
+    },
+    "repeat": {
+      "frame": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000000",
+      "metadata_sha256": "a1b3278fdc1cc823dbf51c7ad7cc3e339eaa53ce7c8fc8d6b453895f9970f864",
+      "rgb_sha256": "04d467e7439b2d464b972d0fc70aa87f1ec60b9808935bbc1a256500566c60e0"
+    },
+    "B": {
+      "frame": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000000",
+      "metadata_sha256": "c2d474d7c3d99e08024df1db4c52b9d44e5138a16288dfb76b6c885ddced0dfa",
+      "rgb_sha256": "67b6a74cd3360612489f6a0363ae29d7e6beea9d07ae3f7ff3790accc64ce31f"
+    }
+  },
+  "source_view_texture_reuse": "source RGB directly reused; same-view prediction is reconstruction/self-reprojection diagnostic and cannot establish independent sim-domain generalization",
+  "calibration_status": "all historical handeye not_independently_verified; registration_verified=false",
+  "unproven": [
+    "true carton SKU and dimensions",
+    "full object6D ground truth",
+    "hidden sides and bottom",
+    "thickness/mass/inertia/friction",
+    "cross-burst object stationarity",
+    "dynamic contact or grasp performance"
+  ],
+  "scene_confounds": [
+    "neutral background vs real printed CHIEFS mat",
+    "two-triangle plane omits visible sides",
+    "renderer lighting differs from acquisition",
+    "historical calibration not independently checked",
+    "printed appearance comes directly from source frame"
+  ],
+  "finger_display": "fixed existing P2 max50mm opening +/-25mm; raw right_finger feedback preserved but not treated as calibrated per-finger displacement",
+  "texture_projected_uv_xy_px": [
+    [
+      292.0,
+      183.00000000000006
+    ],
+    [
+      411.99999999999994,
+      239.0
+    ],
+    [
+      393.0,
+      273.0
+    ],
+    [
+      270.99999999999994,
+      214.9999999999999
+    ]
+  ],
+  "texture_uv_outside_source_canvas": false,
+  "uv_validation_required": "four directional source patches quantified with source RGB agreement; flipped UV invalidates texture claims",
+  "UV_convention": "MuJoCo PNG skin uv v uses top-row source coordinates without 1-v inversion; v1/v2 failed attempts preserved",
+  "conditions": [
+    {
+      "sample_id": "B_static_A_texture",
+      "group": "B_static",
+      "view": "A",
+      "texture": true,
+      "light": 1.0,
+      "rgba": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "faces": "0 2 1 0 3 2"
+    },
+    {
+      "sample_id": "C_light_low_A",
+      "group": "C_light",
+      "view": "A",
+      "texture": true,
+      "light": 0.5,
+      "rgba": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "faces": "0 2 1 0 3 2"
+    },
+    {
+      "sample_id": "C_light_high_A",
+      "group": "C_light",
+      "view": "A",
+      "texture": true,
+      "light": 1.5,
+      "rgba": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "faces": "0 2 1 0 3 2"
+    },
+    {
+      "sample_id": "D_uniform_gray_A",
+      "group": "D_texture",
+      "view": "A",
+      "texture": false,
+      "light": 1.0,
+      "rgba": [
+        0.55,
+        0.55,
+        0.55,
+        1
+      ],
+      "faces": "0 2 1 0 3 2"
+    },
+    {
+      "sample_id": "D_uniform_green_A",
+      "group": "D_texture",
+      "view": "A",
+      "texture": false,
+      "light": 1.0,
+      "rgba": [
+        0.24,
+        0.55,
+        0.24,
+        1
+      ],
+      "faces": "0 2 1 0 3 2"
+    },
+    {
+      "sample_id": "E_recorded_B_texture",
+      "group": "E_view",
+      "view": "B",
+      "texture": true,
+      "light": 1.0,
+      "rgba": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "faces": "0 2 1 0 3 2"
+    },
+    {
+      "sample_id": "E_recorded_repeat_texture",
+      "group": "E_view",
+      "view": "repeat",
+      "texture": true,
+      "light": 1.0,
+      "rgba": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "faces": "0 2 1 0 3 2"
+    }
+  ]
+}

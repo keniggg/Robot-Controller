@@ -1,0 +1,24 @@
+{
+  "status": "RUN_SEQUENCE_READY",
+  "sequence_phase": "RUN",
+  "first_run_frame_id": 0,
+  "scheduler_reset": true,
+  "consumer_history_reset": true,
+  "tracker_and_q1_histories_reset": true,
+  "preflight_frame_uid": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508_formal:PREFLIGHT:-1",
+  "prior_data_reused_as_formal_exposure": false,
+  "resources_reused": true,
+  "detector_id": 139924270843072,
+  "renderer_id": 139924409995760,
+  "reset_monotonic_ns": 70438837974784,
+  "resource_identity": {
+    "process_pid": 3,
+    "consumer_id": 139924271860224,
+    "detector_id": 139924270843072,
+    "renderer_id": 139924409995760,
+    "model_id": 139924272686576,
+    "camera_data_id": 139924409982000,
+    "numpy_id": 139925316665232,
+    "cache_root": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508/raw/contact_attempt_001/runtime"
+  }
+}

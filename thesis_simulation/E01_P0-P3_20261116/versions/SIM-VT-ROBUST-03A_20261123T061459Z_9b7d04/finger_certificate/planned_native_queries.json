@@ -1,0 +1,50 @@
+{
+  "status": "PROPOSED_ONLY",
+  "motion_permit": false,
+  "new_queries_run_by_this_script": 0,
+  "native_readonly_source": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-01_20261122T120214Z_b6197c/collision_analysis/endpoint_native/native_measured.cpp",
+    "sha256": "2ec93a2fc102c984ca9c766c152143e78da8483f91403766df05084f0d820ab7",
+    "expected_parent_sha256": "2ec93a2fc102c984ca9c766c152143e78da8483f91403766df05084f0d820ab7",
+    "manifest": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-01_20261122T120214Z_b6197c/SHA256SUMS"
+  },
+  "plan": [
+    {
+      "query_set": "source",
+      "poses": [
+        "source measured q6; exact two q8 variants from source_check.csv"
+      ],
+      "finger_corners": "source nominal and actual",
+      "arm_offsets": "source actual",
+      "report": "native q8 readback; all active pairs; world/ self/ four dedicated minima; compare historical source",
+      "purpose": "eight-slot identity"
+    },
+    {
+      "query_set": "stations",
+      "poses": [
+        "initial reference",
+        "handoff end",
+        "VIA junction",
+        "A",
+        "W",
+        "B",
+        "minimum-witness centres from each leg",
+        "inherited critical witness"
+      ],
+      "finger_corners": "fixed proof reference and four corners of predeclared independent interval",
+      "arm_offsets": "nominal and original 64 signed-box corners; include limiting interior original arm error/time cells",
+      "report": "per-query model, fixture, transforms, q8 binary64, limits, all contacts and distances, step stamp",
+      "purpose": "check correct joint/axis/mesh and finite domain"
+    },
+    {
+      "query_set": "continuous",
+      "poses": [
+        "both new legs and inherited prefix/suffix"
+      ],
+      "finger_corners": "partition validated finger envelope jointly, credit Hausdorff/Lipschitz radius for full finger cells and between samples",
+      "arm_offsets": "preserve six-axis space-time continuous proof and 1 ms reserve",
+      "report": "cover all original non-exempt pairs and full cells, distinguish zero positive-unresolved vs optional precision shortfall",
+      "purpose": "new continuous combined certificate if a justified finger domain exists"
+    }
+  ]
+}

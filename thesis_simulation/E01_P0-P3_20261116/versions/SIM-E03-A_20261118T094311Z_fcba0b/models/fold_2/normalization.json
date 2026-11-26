@@ -1,0 +1,115 @@
+{
+  "M0_prototype": {
+    "mean": [
+      0.08879478042361974,
+      0.09093301062178574,
+      1.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0752940709157475,
+      0.07743184661183379,
+      0.01837782422762662,
+      0.018506423404615516,
+      0.0005510711647756787,
+      0.0005504233852059955,
+      1.0,
+      1.0
+    ],
+    "scale": [
+      0.18814338463648128,
+      0.18752286674879515,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.16656164097259754,
+      0.16572927866623044,
+      0.04904712280600811,
+      0.05001678665873037,
+      0.00555086706982711,
+      0.005835068781025161,
+      1.0,
+      1.0
+    ],
+    "rows": 1916,
+    "training_trials": [
+      "loss_left_01",
+      "right_01",
+      "view_clip_01"
+    ],
+    "training_source_groups": [
+      "30d33906e7b8d8bff3acc28dc07552bcafdc7dbebd9075cc8736bb8c98b3f2b0",
+      "4c2245ce2d5784a3f9bc9d88f07cb817e2765ad491b552921f56617cfbadbb18",
+      "686f822fb65933afa20c75f1fb6810689c7e59087500953dd5d783ac43850ce2"
+    ],
+    "included_conditions": [
+      "nominal"
+    ],
+    "validation_or_test_rows_used": 0
+  },
+  "M1_prototype": {
+    "mean": [
+      0.08879478042361974,
+      0.09093301062178574,
+      1.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "scale": [
+      0.18814338463648128,
+      0.18752286674879515,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "rows": 1916,
+    "training_trials": [
+      "loss_left_01",
+      "right_01",
+      "view_clip_01"
+    ],
+    "training_source_groups": [
+      "30d33906e7b8d8bff3acc28dc07552bcafdc7dbebd9075cc8736bb8c98b3f2b0",
+      "4c2245ce2d5784a3f9bc9d88f07cb817e2765ad491b552921f56617cfbadbb18",
+      "686f822fb65933afa20c75f1fb6810689c7e59087500953dd5d783ac43850ce2"
+    ],
+    "included_conditions": [
+      "nominal"
+    ],
+    "validation_or_test_rows_used": 0
+  },
+  "robot_diagnostic": {
+    "mean": [
+      0.042497013987183946,
+      0.041877104635379574,
+      -0.00283039990234282
+    ],
+    "scale": [
+      0.010877357104849744,
+      0.011873834685975108,
+      0.008487536994772771
+    ],
+    "rows": 1916,
+    "training_trials": [
+      "loss_left_01",
+      "right_01",
+      "view_clip_01"
+    ],
+    "training_source_groups": [
+      "30d33906e7b8d8bff3acc28dc07552bcafdc7dbebd9075cc8736bb8c98b3f2b0",
+      "4c2245ce2d5784a3f9bc9d88f07cb817e2765ad491b552921f56617cfbadbb18",
+      "686f822fb65933afa20c75f1fb6810689c7e59087500953dd5d783ac43850ce2"
+    ],
+    "included_conditions": [
+      "nominal"
+    ],
+    "validation_or_test_rows_used": 0
+  }
+}

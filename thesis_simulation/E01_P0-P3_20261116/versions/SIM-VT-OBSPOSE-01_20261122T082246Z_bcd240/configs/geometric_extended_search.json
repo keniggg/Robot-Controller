@@ -1,0 +1,39 @@
+{
+  "stage": "geometry-only continuous range compensation after local f1391 and first lattice; no perception accessed or parameters changed",
+  "A_fov": [
+    0.221,
+    0.239
+  ],
+  "radii_m": [
+    0.16,
+    0.2,
+    0.24,
+    0.26,
+    0.28,
+    0.3,
+    0.31,
+    0.32,
+    0.335,
+    0.35,
+    0.38,
+    0.42,
+    0.46,
+    0.5,
+    0.56
+  ],
+  "elevation_deg": [
+    2,
+    5,
+    8,
+    16,
+    25,
+    35,
+    50,
+    65
+  ],
+  "azimuth_deg": "0:15:345",
+  "roll": "two signs of projected carton long axis; define optical right perpendicular to camera-to-target ray",
+  "angular_coupling": "evaluate up to 1 degree in each of rotation and target view. Intersect radial +/-3 mm with axial +/-3 mm; if combined 1.996 degrees infeasible, find largest feasible sum by bisection. For each extremum and 95%/85% of widest, allocate rotation first, split equally, then view first and compute actual projected scale. Evaluate nearest axial-matched radius, feasible interval midpoint and its other end if required. Tiny interior margin 1 um and .002 degrees avoids exceeding limits due to floating point.",
+  "archive": "actual grid total, nearest structural candidates and failure modes; retain first legal FK pair ranked by distance to original wrist nominal pose; evaluate at most 96 IK candidates, followed by independent native planning and guards. Second group at different absolute scale supports that group's geometry only",
+  "source_model": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877/models/frozen_scene/model.xml"
+}

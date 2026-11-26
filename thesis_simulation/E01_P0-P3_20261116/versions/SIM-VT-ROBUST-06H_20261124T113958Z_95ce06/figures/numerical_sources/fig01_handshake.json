@@ -1,0 +1,41 @@
+{
+  "id": "fig01_handshake",
+  "title": "Parent and child handshake",
+  "subtitle": "One completed software fixture on the host monotonic clock",
+  "kind": "time",
+  "plot": {
+    "labels": [
+      "Child prepared",
+      "Parent acknowledged",
+      "Ticket checked",
+      "Final deadline checked",
+      "Fixture entered",
+      "Fixture returned",
+      "STOP latched"
+    ],
+    "ms": [
+      0.0,
+      4.697014,
+      7.399943,
+      12.889415,
+      12.894,
+      13.867513,
+      14.622354
+    ],
+    "axis": "Elapsed time from PREPARED (ms)",
+    "raw_ns": {
+      "prepared_ns": 5091045893370,
+      "parent_ack_ns": 5091050590384,
+      "ticket_verified_ns": 5091053293313,
+      "final_gate_ns": 5091058782785,
+      "step_enter_ns": 5091058787370,
+      "step_return_ns": 5091059760883,
+      "stop_latched_ns": 5091060515724
+    }
+  },
+  "footnote": "Measured fixture events. No latency bound for native integration or for Linux scheduling.",
+  "sources": {
+    "fault_injection/handshake/qualification_v2/normal/observer/witness/events.jsonl": "74197392ca3011a608718ba39b51039ee264f917d9fa808a429ad38f44d8d3dc",
+    "fault_injection/handshake/qualification_v2/normal/observer/witness/attestation.json": "7a97ffdadd872e9025cfd131cb3d0753c3817654fc63e345dbbad5cd3d6e99cc"
+  }
+}

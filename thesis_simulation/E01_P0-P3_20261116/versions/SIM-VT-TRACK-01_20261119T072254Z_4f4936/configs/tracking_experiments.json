@@ -1,0 +1,57 @@
+{
+  "scope": "offline nominal archive causality, three preselected source groups",
+  "frozen_utc": "2026-11-19T07:22:54.996573+00:00",
+  "trials": [
+    {
+      "trial": "view_contact_01",
+      "source_id": "E02B__view_contact_01",
+      "source_group": "47bfcdc3a08a8740af8188203d4c0801755fba1802df66f61676fa4eb1f85bb1",
+      "role": "main_contact",
+      "archive_observation_path": "datasets/observations/E02B__view_contact_01__nominal"
+    },
+    {
+      "trial": "view_a_01",
+      "source_id": "E02B__view_a_01",
+      "source_group": "e1b14fcb304f85afb875711024fa36eac65ac13f98373976ad097a54866701d3",
+      "role": "positive_initialization_control",
+      "archive_observation_path": "datasets/observations/E02B__view_a_01__nominal"
+    },
+    {
+      "trial": "view_clip_01",
+      "source_id": "E02B__view_clip_01",
+      "source_group": "686f822fb65933afa20c75f1fb6810689c7e59087500953dd5d783ac43850ce2",
+      "role": "negative_stress_fov_control",
+      "archive_observation_path": "datasets/observations/E02B__view_clip_01__nominal"
+    }
+  ],
+  "archive_paths": {
+    "VT": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-B-VT-01_20261119T024013Z_06829a",
+    "COOBS": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-B-VT-01-COOBS_20261119T034834Z_13c301",
+    "ROI": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-B-VT-01-ROI_20261119T040556Z_12de62",
+    "PRIOR": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-B-VT-01-PRIOR_20261119T042925Z_5343bf",
+    "JAW": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-B-VT-01-JAW-GEOM_20261119T070250Z_a1ac89",
+    "E02B": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab",
+    "E01": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d"
+  },
+  "selection_basis": {
+    "view_contact_01": "specified primary physical contact series and 6.000 s last accepted prediction",
+    "view_a_01": "first listed accepted early wrist-init source of two similarly documented observation sources",
+    "view_clip_01": "historically predeclared FOV truncation stress source with actual accepted starting masks"
+  },
+  "selection_used_new_tracking_or_supervision": false,
+  "failure_in_stress_control_not_enforced": true,
+  "exposure_policy": "unique regular frames only, original source <= archived nominal delivery, event renders excluded",
+  "dt_s": 0.002,
+  "decision_dt_s": 0.01,
+  "baseline_visual_diagnostic_age_s": 0.2,
+  "tactile_diagnostic_age_s": 0.04,
+  "original_detector_region_depth_threshold": 0.5,
+  "offline_mask_iou_diagnostic_min": 0.5,
+  "offline_iou_threshold_basis": "inherits sealed E02-B post-audit target-match convention; never used online",
+  "allow_only_accepted_regular_detector_initialization_and_reinitialization": true,
+  "actual_online_inference_handoff_observed": false,
+  "new_mj_steps": 0,
+  "dynamic_trials": 0,
+  "detector_calls": 0,
+  "formal_m0_m6": "HOLD"
+}

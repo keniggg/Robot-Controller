@@ -1,0 +1,121 @@
+
+/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29/counter_link/qualification_01/no_plant_link_fixture:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .plt.sec:
+
+Disassembly of section .text:
+
+0000000000401340 <fixture_compile>:
+  401340:	f3 0f 1e fa          	endbr64 
+  401344:	55                   	push   %rbp
+  401345:	48 89 e5             	mov    %rsp,%rbp
+  401348:	48 83 ec 10          	sub    $0x10,%rsp
+  40134c:	66 0f ef c0          	pxor   %xmm0,%xmm0
+  401350:	41 b8 00 00 00 00    	mov    $0x0,%r8d
+  401356:	b9 00 00 00 00       	mov    $0x0,%ecx
+  40135b:	ba 00 00 00 00       	mov    $0x0,%edx
+  401360:	be 00 00 00 00       	mov    $0x0,%esi
+  401365:	bf 18 20 40 00       	mov    $0x402018,%edi
+  40136a:	e8 bf 01 00 00       	callq  40152e <issue>
+  40136f:	85 c0                	test   %eax,%eax
+  401371:	75 0a                	jne    40137d <fixture_compile+0x3d>
+  401373:	b8 4d 00 00 00       	mov    $0x4d,%eax
+  401378:	e9 69 01 00 00       	jmpq   4014e6 <fixture_compile+0x1a6>
+  40137d:	e8 f4 fe ff ff       	callq  401276 <fixture_allocate>
+  401382:	b9 38 40 40 00       	mov    $0x404038,%ecx
+  401387:	ba 30 40 40 00       	mov    $0x404030,%edx
+  40138c:	48 8b 05 b5 2c 00 00 	mov    0x2cb5(%rip),%rax        # 404048 <alloc_site>
+  401393:	66 0f ef c0          	pxor   %xmm0,%xmm0
+  401397:	49 89 c8             	mov    %rcx,%r8
+  40139a:	48 89 d1             	mov    %rdx,%rcx
+  40139d:	48 89 c2             	mov    %rax,%rdx
+  4013a0:	be 00 00 00 00       	mov    $0x0,%esi
+  4013a5:	bf 1e 20 40 00       	mov    $0x40201e,%edi
+  4013aa:	e8 7f 01 00 00       	callq  40152e <issue>
+  4013af:	85 c0                	test   %eax,%eax
+  4013b1:	75 0a                	jne    4013bd <fixture_compile+0x7d>
+  4013b3:	b8 4d 00 00 00       	mov    $0x4d,%eax
+  4013b8:	e9 29 01 00 00       	jmpq   4014e6 <fixture_compile+0x1a6>
+  4013bd:	48 8b 05 9c 2c 00 00 	mov    0x2c9c(%rip),%rax        # 404060 <scenario>
+  4013c4:	be 2b 20 40 00       	mov    $0x40202b,%esi
+  4013c9:	48 89 c7             	mov    %rax,%rdi
+  4013cc:	e8 8f fd ff ff       	callq  401160 <strcmp@plt>
+  4013d1:	85 c0                	test   %eax,%eax
+  4013d3:	75 07                	jne    4013dc <fixture_compile+0x9c>
+  4013d5:	b8 40 40 40 00       	mov    $0x404040,%eax
+  4013da:	eb 05                	jmp    4013e1 <fixture_compile+0xa1>
+  4013dc:	b8 38 40 40 00       	mov    $0x404038,%eax
+  4013e1:	48 89 45 f8          	mov    %rax,-0x8(%rbp)
+  4013e5:	48 8b 05 74 2c 00 00 	mov    0x2c74(%rip),%rax        # 404060 <scenario>
+  4013ec:	be 38 20 40 00       	mov    $0x402038,%esi
+  4013f1:	48 89 c7             	mov    %rax,%rdi
+  4013f4:	e8 67 fd ff ff       	callq  401160 <strcmp@plt>
+  4013f9:	85 c0                	test   %eax,%eax
+  4013fb:	75 07                	jne    401404 <fixture_compile+0xc4>
+  4013fd:	b8 02 00 00 00       	mov    $0x2,%eax
+  401402:	eb 05                	jmp    401409 <fixture_compile+0xc9>
+  401404:	b8 01 00 00 00       	mov    $0x1,%eax
+  401409:	89 45 f4             	mov    %eax,-0xc(%rbp)
+  40140c:	c7 45 f0 00 00 00 00 	movl   $0x0,-0x10(%rbp)
+  401413:	eb 52                	jmp    401467 <fixture_compile+0x127>
+  401415:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+  401419:	48 89 c7             	mov    %rax,%rdi
+  40141c:	e8 81 fe ff ff       	callq  4012a2 <fixture_body>
+  401421:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+  401425:	48 8b 10             	mov    (%rax),%rdx
+  401428:	48 8b 4d f8          	mov    -0x8(%rbp),%rcx
+  40142c:	be 30 40 40 00       	mov    $0x404030,%esi
+  401431:	48 8b 05 18 2c 00 00 	mov    0x2c18(%rip),%rax        # 404050 <step_site>
+  401438:	66 48 0f 6e c2       	movq   %rdx,%xmm0
+  40143d:	49 89 c8             	mov    %rcx,%r8
+  401440:	48 89 f1             	mov    %rsi,%rcx
+  401443:	48 89 c2             	mov    %rax,%rdx
+  401446:	be 00 00 00 00       	mov    $0x0,%esi
+  40144b:	bf 45 20 40 00       	mov    $0x402045,%edi
+  401450:	e8 d9 00 00 00       	callq  40152e <issue>
+  401455:	85 c0                	test   %eax,%eax
+  401457:	75 0a                	jne    401463 <fixture_compile+0x123>
+  401459:	b8 4d 00 00 00       	mov    $0x4d,%eax
+  40145e:	e9 83 00 00 00       	jmpq   4014e6 <fixture_compile+0x1a6>
+  401463:	83 45 f0 01          	addl   $0x1,-0x10(%rbp)
+  401467:	8b 45 f0             	mov    -0x10(%rbp),%eax
+  40146a:	3b 45 f4             	cmp    -0xc(%rbp),%eax
+  40146d:	7c a6                	jl     401415 <fixture_compile+0xd5>
+  40146f:	e8 18 fe ff ff       	callq  40128c <fixture_release>
+  401474:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+  401478:	48 8b 10             	mov    (%rax),%rdx
+  40147b:	48 8b 4d f8          	mov    -0x8(%rbp),%rcx
+  40147f:	be 30 40 40 00       	mov    $0x404030,%esi
+  401484:	48 8b 05 cd 2b 00 00 	mov    0x2bcd(%rip),%rax        # 404058 <free_site>
+  40148b:	66 48 0f 6e c2       	movq   %rdx,%xmm0
+  401490:	49 89 c8             	mov    %rcx,%r8
+  401493:	48 89 f1             	mov    %rsi,%rcx
+  401496:	48 89 c2             	mov    %rax,%rdx
+  401499:	be 00 00 00 00       	mov    $0x0,%esi
+  40149e:	bf 51 20 40 00       	mov    $0x402051,%edi
+  4014a3:	e8 86 00 00 00       	callq  40152e <issue>
+  4014a8:	85 c0                	test   %eax,%eax
+  4014aa:	75 07                	jne    4014b3 <fixture_compile+0x173>
+  4014ac:	b8 4d 00 00 00       	mov    $0x4d,%eax
+  4014b1:	eb 33                	jmp    4014e6 <fixture_compile+0x1a6>
+  4014b3:	66 0f ef c0          	pxor   %xmm0,%xmm0
+  4014b7:	41 b8 00 00 00 00    	mov    $0x0,%r8d
+  4014bd:	b9 00 00 00 00       	mov    $0x0,%ecx
+  4014c2:	ba 00 00 00 00       	mov    $0x0,%edx
+  4014c7:	be 00 00 00 00       	mov    $0x0,%esi
+  4014cc:	bf 5d 20 40 00       	mov    $0x40205d,%edi
+  4014d1:	e8 58 00 00 00       	callq  40152e <issue>
+  4014d6:	85 c0                	test   %eax,%eax
+  4014d8:	74 07                	je     4014e1 <fixture_compile+0x1a1>
+  4014da:	b8 00 00 00 00       	mov    $0x0,%eax
+  4014df:	eb 05                	jmp    4014e6 <fixture_compile+0x1a6>
+  4014e1:	b8 4d 00 00 00       	mov    $0x4d,%eax
+  4014e6:	c9                   	leaveq 
+  4014e7:	c3                   	retq   
+
+Disassembly of section .fini:

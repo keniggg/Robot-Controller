@@ -1,0 +1,9 @@
+{
+  "schema": "isolated_research_layout_v1",
+  "followup_relative": "../..",
+  "run_relative": "../../runs/passive",
+  "mapping_file": "path_mapping.json",
+  "offline_only": true,
+  "external_access_allowed": false,
+  "version": "passive"
+}

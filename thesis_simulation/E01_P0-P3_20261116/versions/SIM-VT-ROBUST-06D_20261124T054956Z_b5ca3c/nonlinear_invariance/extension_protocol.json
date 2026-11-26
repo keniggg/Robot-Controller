@@ -1,0 +1,8 @@
+{
+  "purpose": "finite 200 ms residence and 200 ms measured-model hold after terminal entry for smallest candidate. no change to R, control, timestep or motion budget",
+  "start": 247,
+  "end": 447,
+  "extra_edges_each": 200,
+  "prefix_count": 247,
+  "physical_integration_budget": 0
+}

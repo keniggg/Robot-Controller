@@ -1,0 +1,22 @@
+{
+  "scope": "Two distinct source models, writable exclusive float64 state copy, no trajectory/integration/dispatch.",
+  "historical": {
+    "setState_calls": 1,
+    "forward_calls": 0,
+    "model": "original settled carton at step 128, read-only historical context; no contact evaluation"
+  },
+  "bench": {
+    "setState_calls": 1,
+    "forward_budget": 1,
+    "forward_target": "deep private scratch copy only, exact equality of solver history in evidence owner before/after",
+    "owner_forward_budget": 0,
+    "FCL_single_static_boundary": true
+  },
+  "total_mj_step": 0,
+  "manual_ctrl_assignments": 0,
+  "render": 0,
+  "model_state_specs": [
+    8191
+  ],
+  "stop_on_identity_mismatch": true
+}

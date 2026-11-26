@@ -1,0 +1,40 @@
+{
+  "number": 3,
+  "title": "冻结后八路停稳与有限保持的诊断时序",
+  "caption": "从替身冻结事件起计。模型时钟由合成反馈生成，墙钟制动时延及实测制动距离均为空。",
+  "input_sha256": {
+    "stop_hold/synthetic_result.json": "e702f4e18867deaee7c93f34ee056e292859bfc3c7d822807115c78b652d0e80",
+    "stop_hold/synthetic_timeline.csv": "37a94aec053dab6e83b61b3e50c474d1a58760a3baf9a11111abf386b58a8233",
+    "stop_hold/frozen/policy.json": "c4d41b65ed1392d051f2bcd85d2be57fc4e1c80fc50d85afbaba18c0d570733d"
+  },
+  "windows": [
+    [
+      0,
+      0.2
+    ],
+    [
+      0.2,
+      0.202
+    ],
+    [
+      0.202,
+      0.402
+    ]
+  ],
+  "labels": [
+    "连续停稳诊断",
+    "新鲜样本进入保持",
+    "有限保持"
+  ],
+  "axis_unit": "seconds since freeze",
+  "synthetic_drift": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ]
+}

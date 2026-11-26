@@ -1,0 +1,44 @@
+--- a/src/alicia_flexible_grasp_supervisor/scripts/grasp_task_node.py
++++ b/src/alicia_flexible_grasp_supervisor/scripts/grasp_task_node.py
+@@ -2573,6 +2573,30 @@
+         age = float('inf') if stamp is None else _stamp_seconds(rospy.Time.now()) - _stamp_seconds(stamp)
+         return (0.0 <= age <= 2.0 and getattr(self, 'latest_actuation_status', '') in PENDING_BOOTSTRAP_STATES)
+ 
++    def _automatic_start_stationarity_gate(self, gcfg):
++        if not self._cfg_bool(gcfg, 'require_actuation_confirmation', False):
++            return True, ''
++        try:
++            min_sec = float(gcfg.get('motion_settle_min_sec', 0.8))
++            sample_period = float(gcfg.get('motion_settle_sample_sec', 0.05))
++            epsilon = float(gcfg.get('motion_settle_position_epsilon_rad', 0.0025))
++            required = max(2, int(gcfg.get('motion_settle_required_samples', 3)))
++            if not all(math.isfinite(value) for value in (min_sec, sample_period, epsilon)):
++                raise ValueError('non-finite stationarity policy')
++            # This is a start-time snapshot of the accepted encoder stream.
++            # A live, confirmed actuation response does not establish stillness.
++            with self._following_evidence_lock:
++                epoch = self._following_epoch_ns
++                accepted_stationary_window(
++                    tuple(self._following_accepted_history),
++                    now_sec=rospy.Time.now().to_sec(), epoch_ns=epoch, after_ns=epoch,
++                    duration_sec=max(0.0, min_sec, max(0.02, sample_period) * (required-1)),
++                    position_epsilon_rad=max(0.0, epsilon), minimum_samples=required,
++                )
++        except (AttributeError, TypeError, ValueError, OverflowError) as exc:
++            return False, 'ACTUATION_START_NOT_STATIONARY: %s' % exc
++        return True, ''
++
+     def _bootstrap_bound_actuation(self, plan, gcfg):
+         if is_silhouette_observation_plan(plan):
+             self.set_state(GraspStages.FAILED, 'DIAGNOSTIC_OBSERVATION_REQUIRES_CONFIRMED_ACTUATION')
+@@ -3142,6 +3166,10 @@
+             if getattr(self, '_start_inflight', False) or self.active:
+                 return StartGraspResponse(False, 'already active')
+             with self._grasp6d_plan_guard():
++                stationary, reason = self._automatic_start_stationarity_gate(gcfg)
++                if not stationary:
++                    rospy.logerr_throttle(1.0, 'Rejected grasp start: %s', reason)
++                    return StartGraspResponse(False, reason)
+                 if bool(gcfg.get('use_grasp6d_plan', False)):
+                     validation, bound_plan = self._copy_requested_grasp6d_plan(
+                         getattr(req, 'plan_id', ''),

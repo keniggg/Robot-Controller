@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "discrete_passed": true,
+  "rows": 36718,
+  "n_native": 4597,
+  "nominal": 0.0030791696990603076,
+  "nominal_self": 0.11130532058133553,
+  "world_lower": 0.002229944286181053,
+  "self_lower": 0.10960687975557704,
+  "fcl_world_min_reference_index": 31190,
+  "closest_pair": [
+    "Link8",
+    "carton_work_support"
+  ],
+  "halftime_us": 8000,
+  "geo_sampling_motion_m": 0.0008492154128792548,
+  "native_finger_value": [
+    -0.02499954624715729,
+    0.02500044422391421
+  ]
+}

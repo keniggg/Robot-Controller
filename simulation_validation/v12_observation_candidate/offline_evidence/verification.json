@@ -1,0 +1,47 @@
+{
+  "scope": "Ubuntu offline synthetic V1.2 instrumentation candidate",
+  "formal_acceptance": false,
+  "physical_steps": 0,
+  "used_historical_sessions": false,
+  "network_or_real_device_used": false,
+  "deployed": false,
+  "interpreter": "3.8.10",
+  "test_argv": [
+    "/usr/bin/python3",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "simulation_validation.v12_observation_candidate.test_v12_fixtures",
+    "simulation_validation.v12_observation_candidate.test_v12_runtime"
+  ],
+  "tests_passed": 23,
+  "test_returncode": 0,
+  "original_sources_sha256": {
+    "a_physics_run.py": "fa9339af031b09030e44716b21c1725dff2ea27bc503ec31ef8ee485ed0fd014",
+    "a_physics_worker.py": "c4781cf057538c02ed3b8c16442580b574c0cd2c0659cb0fb4a22fb61e506850",
+    "pipelined_rgbd.py": "adac319f00c3a1a09bdae61b9b28f8f6d0be75837834192b96135185d0e91d73",
+    "render_channel.py": "b5b2388de088fd3e775fc702f49cbb615d92074121959b65069ce63a6834ed22",
+    "render_broker.py": "8b20fc18a93641208e5f04fbd6893d9ce32acaf458d1223378ce8ac147fcdd3e"
+  },
+  "frozen_v12_sha256": "2e60145b458be114d260116c4f37be3d56b00a1948653e3f300e4b62a5edb910",
+  "transformed_sources_sha256": {
+    "a_physics_run.py": "90b281e260ba779d05e480a91290c7ad46804b45c406f184651571ef0570b759",
+    "a_physics_worker.py": "3ef701a99941a27e606e682a4619d1549fc5d1e9866d4ca1871893c71884c9b2",
+    "pipelined_rgbd.py": "501afef4347f51ce7e38a8f641d9b8ba39ceb7d51b274ccd171751a966d440b0",
+    "render_channel.py": "00609820ac208f3f1272874d5ef5c7bbd42ecc8ce2629583fcb883da4348f353",
+    "render_broker.py": "424cff2f986a69776ff09f8f4244dc49b7fe5be0b094310935b7ab56140c1f77"
+  },
+  "ast_and_compile_checked": 5,
+  "patch_apply_check_exit_code": 0,
+  "artifacts_sha256": {
+    "__init__.py": "608e3b61cc055821e623a6536e1354ce146c63168288191fe7cd4c2a767749f1",
+    "evidence.py": "ca191c5146e33139f84d8b19ce9162d557dfe111fa0ab8f52e0cb4f028ed5750",
+    "runtime.py": "86c7a9fd3d5b351fb670ddc4125b3e3d5592d175d7a75a6f196412d79b93e536",
+    "source_patch.py": "8de8d3aee97f2a7aee086492da8e3c0a64bfef302a1bedad480e79cf9c1dd5f5",
+    "test_v12_fixtures.py": "45f08135f9fb74f31e29fce1ce9b13f69520b45b5af718c95f542cb0ca728657",
+    "test_v12_runtime.py": "b12c834072c7d0befc4c88b721e73ae391f66ac071bfaaf0310ab43b66e2eb36",
+    "observations.patch": "f47588558503e2b8c4efdf4294c61ae5ea75a4f7bf10fd8c2743e4fcc16f1788",
+    "offline_evidence/fixtures.log": "2667c474a9b749854d74d5ab1f1376cb29eceb7113afa5fa46da12d80d9bf881"
+  }
+}

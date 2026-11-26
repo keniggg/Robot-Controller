@@ -1,0 +1,171 @@
+{
+  "task": "SIM-VT-QUALITY-TRAJ-01",
+  "status": "FROZEN_BEFORE_ANY_NEW_TRACKER_OR_DETECTOR_OUTPUT",
+  "version": "SIM-VT-QUALITY-TRAJ-01_20261121T044849Z_8ea49b",
+  "scenario_order": [
+    "N1",
+    "N2",
+    "N3"
+  ],
+  "scenarios": {
+    "N1": {
+      "scenario_plan": {
+        "path": "plans/N1/scenario_plan.json",
+        "sha256": "f64794a2b844a4a630ba604121acc0dff2b07aeda8c28b6d323c18f9f4640ac9"
+      },
+      "status": "ADMITTED",
+      "scenario": "N1",
+      "trajectory_family_id": "FULL_FOV_NORMAL",
+      "physical_source_group_id": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+      "initialization_group_id": "D0_carton_settled_state_228",
+      "object_instance_id": "CARTON_REAL_001_FROZEN_PROXY",
+      "parent_snapshot_id": "ebfd21f0bb9df641f6f8080820014ed422e071406f9585381ac15d101138290f",
+      "max_launches": 1,
+      "future_planning_after_outcomes": false,
+      "policy": {
+        "path": "configs/N1.json",
+        "sha256": "4fd51517bcd3717c3b55e678d5fec97bd131374fd732386f5e6be0d1bbcb5994"
+      },
+      "run_id": "SIM-VT-QUALITY-TRAJ-01_20261121T044849Z_8ea49b_N1",
+      "expected_steps": 1817,
+      "expected_max_formal_exposures": 55,
+      "expected_max_detector_dispatches": 19,
+      "wall_limit_s": 133,
+      "isolator_wall_limit_s": 157,
+      "source_snapshot_sha256": "ebfd21f0bb9df641f6f8080820014ed422e071406f9585381ac15d101138290f",
+      "native_admission_sha256": "84abb7ca8b879c8fb2ca4cd64e2b1b7c5e0fd00312b1119fc72a7145700327c0",
+      "reference_trajectory_sha256": "541fa8e3c26bf79b20332886ebe3319da03f6cdef6e66984866894c67e38a50b",
+      "gap": {
+        "observation_branch_id": "assumed_detector_delivery_gap",
+        "start_source_step": 861,
+        "end_source_step_exclusive": 1361,
+        "duration_s": 1.0,
+        "scope": "design level; suppress current detector payload then drop permanently; frozen planned source steps",
+        "anchor": "planned mid-motion"
+      }
+    },
+    "N2": {
+      "scenario_plan": {
+        "path": "plans/N2/scenario_plan.json",
+        "sha256": "5f601deaa7d304bfe7806386ae3d14c8ba4ca8970703da44a9f46c3858dbe852"
+      },
+      "status": "ADMITTED",
+      "scenario": "N2",
+      "trajectory_family_id": "RIGHT_EDGE_OUT_AND_BACK",
+      "physical_source_group_id": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+      "initialization_group_id": "D0_carton_settled_state_228",
+      "object_instance_id": "CARTON_REAL_001_FROZEN_PROXY",
+      "parent_snapshot_id": "ebfd21f0bb9df641f6f8080820014ed422e071406f9585381ac15d101138290f",
+      "max_launches": 1,
+      "future_planning_after_outcomes": false,
+      "policy": {
+        "path": "configs/N2.json",
+        "sha256": "3e8958d16068f3bc728fde48500925a5c848675997517dfbb7d34eb2229e6826"
+      },
+      "run_id": "SIM-VT-QUALITY-TRAJ-01_20261121T044849Z_8ea49b_N2",
+      "expected_steps": 9220,
+      "expected_max_formal_exposures": 277,
+      "expected_max_detector_dispatches": 93,
+      "wall_limit_s": 402,
+      "isolator_wall_limit_s": 426,
+      "source_snapshot_sha256": "ebfd21f0bb9df641f6f8080820014ed422e071406f9585381ac15d101138290f",
+      "native_admission_sha256": "e3b372de7815957a4cf3c61a6c3b3f8cf4250246253f147528260fcc6be445ba",
+      "reference_trajectory_sha256": "00b1483e2c86bfae27a59098ddf6932722a24743c8639283bcc0c75a3eb745be",
+      "gap": {
+        "observation_branch_id": "assumed_detector_delivery_gap",
+        "start_source_step": 5447,
+        "end_source_step_exclusive": 5947,
+        "duration_s": 1.0,
+        "scope": "design level; suppress current detector payload then drop permanently; frozen planned source steps",
+        "anchor": "planned first full reveal"
+      }
+    },
+    "N3": {
+      "scenario_plan": {
+        "path": "plans/N3/scenario_plan.json",
+        "sha256": "b3e770ab3b48f9414e954f8dc97bbcb8a86e5406920f82cf51ea444cacf7961f"
+      },
+      "status": "ADMITTED",
+      "scenario": "N3",
+      "trajectory_family_id": "BOTTOM_EDGE_OUT_AND_BACK",
+      "physical_source_group_id": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+      "initialization_group_id": "D0_carton_settled_state_228",
+      "object_instance_id": "CARTON_REAL_001_FROZEN_PROXY",
+      "parent_snapshot_id": "ebfd21f0bb9df641f6f8080820014ed422e071406f9585381ac15d101138290f",
+      "max_launches": 1,
+      "future_planning_after_outcomes": false,
+      "policy": {
+        "path": "configs/N3.json",
+        "sha256": "87cf41187224343cbe63214cb4a708072187c9787eb1c4e4a8b7f1bb228173db"
+      },
+      "run_id": "SIM-VT-QUALITY-TRAJ-01_20261121T044849Z_8ea49b_N3",
+      "expected_steps": 4740,
+      "expected_max_formal_exposures": 143,
+      "expected_max_detector_dispatches": 48,
+      "wall_limit_s": 239,
+      "isolator_wall_limit_s": 263,
+      "source_snapshot_sha256": "ebfd21f0bb9df641f6f8080820014ed422e071406f9585381ac15d101138290f",
+      "native_admission_sha256": "183bf504ccc86e36e930a01b4f932ba6237d17daf95efd71918baed5581ee91c",
+      "reference_trajectory_sha256": "e19f3d7519a6ee7fa28591031e23115d4b7a2b9a67e863a3a15d9f5f4a16c655",
+      "gap": {
+        "observation_branch_id": "assumed_detector_delivery_gap",
+        "start_source_step": 2802,
+        "end_source_step_exclusive": 3302,
+        "duration_s": 1.0,
+        "scope": "design level; suppress current detector payload then drop permanently; frozen planned source steps",
+        "anchor": "planned first full reveal"
+      }
+    }
+  },
+  "physical_attempts_per_scenario": 1,
+  "sequential_on_host": true,
+  "source_step": 228,
+  "dt_s": 0.002,
+  "rgbd_fps": 15,
+  "yolo_stride": 3,
+  "frozen_detector": {
+    "parameters": {
+      "conf": 0.5,
+      "iou": 0.45,
+      "imgsz": 640,
+      "device": "cpu",
+      "target_class": "carton",
+      "expected_task": "segment",
+      "require_instance_mask": true
+    },
+    "torch_version": "2.4.1+cpu",
+    "ultralytics_version": "8.4.80",
+    "opencv_version": "4.13.0",
+    "class_map": {
+      "0": "carton"
+    }
+  },
+  "frozen_tracking_dependencies": {
+    "tracker": {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-TRACK-01_20261119T072254Z_4f4936/scripts/tracking_algorithms.py",
+      "sha256": "f57719e8f9b782c87c7e231afca55f5b72813ec9d6280cd4033471300decfed9"
+    },
+    "tracker_config": {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-TRACK-01_20261119T072254Z_4f4936/configs/tracking_frozen.json",
+      "sha256": "ab72b880c00823fed7ff140cdac627da4620d8b8cf1c40ffe4bc41174feaecf0"
+    },
+    "quality": {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-QUALITY-02_20261119T075330Z_005cda/scripts/quality_gate.py",
+      "sha256": "bd01c95b45c6e5dbbcea9b13107f43e614e33f178cc9f70dc366f63956c6d433"
+    },
+    "quality_config": {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-QUALITY-02_20261119T075330Z_005cda/configs/quality_protocol.json",
+      "sha256": "6db34c40b6d1e652c37dd4a863ee57f04b028a17e43cc3933f14fcb5cd78b4a5"
+    }
+  },
+  "iou_diagnostic_threshold": 0.5,
+  "gate_comparison": "same pre-quality candidate within method and branch; UNCERTAIN and REJECTED withheld",
+  "q_age_scope": "candidate evidence and last legal detector anchor age <= original 0.20 s",
+  "seconds_statistic": "left-held quality state by consecutive formal exposure times within observed horizon",
+  "receipt_scope": "each admitted native path is discrete at 2 ms reference boundaries; no CCD claim",
+  "acceptance_scope": "simulation-derived development source sharing D0 initialization, literal H/W connections 0",
+  "physical_source_group_count_planned": 1,
+  "new_independent_initialization_count": 0,
+  "formal_m0_m6": "HOLD",
+  "geometry_source_no_inference_for_path_selection": true
+}

@@ -1,0 +1,21 @@
+{
+  "settings_version": "0.0.6",
+  "datasets_dir": "/home/zhuyupei/alicia_wa_full/datasets",
+  "weights_dir": "weights",
+  "runs_dir": "runs",
+  "uuid": "ae28730ed29611d68113dbde25cd0352df665181d9a2999096d788c4b949d8d1",
+  "sync": true,
+  "api_key": "",
+  "openai_api_key": "",
+  "clearml": true,
+  "comet": true,
+  "dvc": true,
+  "hub": true,
+  "mlflow": true,
+  "neptune": true,
+  "raytune": true,
+  "tensorboard": false,
+  "wandb": false,
+  "vscode_msg": true,
+  "openvino_msg": true
+}

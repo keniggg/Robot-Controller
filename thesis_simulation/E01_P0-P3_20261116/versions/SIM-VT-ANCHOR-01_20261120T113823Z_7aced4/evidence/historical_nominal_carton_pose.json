@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "kind": "research_carton_stationary_initial",
+  "source_group_id": "SIM-VT-FIXTURE-02_carton_fixed_scene_development_01",
+  "center_and_visibility_preflight_passed": true,
+  "preflight_scope": "same frozen joint and carton pose, requalify against distinct mount and worktop",
+  "grasp_executed": false,
+  "world_object_configuration": null,
+  "initial_arm_joint_positions_rad": [
+    -1.8607186957052828,
+    0.3390097541227267,
+    -0.11351457830353745,
+    -0.010737865515199488,
+    -0.3712233506683252,
+    -0.006135923151542565
+  ],
+  "private_object_position_m": [
+    -0.10774454,
+    -0.35981311,
+    0.00625
+  ],
+  "private_object_quaternion_wxyz": [
+    0.39502887597476455,
+    0.0,
+    0.0,
+    0.9186687036936189
+  ],
+  "initial_opening_m": 0.05,
+  "candidate_initial_archive": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/datasets/SIM_E02_B/physics_truth/view_contact_01/initial_state.npz",
+    "sha256": "7bd01e196ae70eb59c93b90cb87400136f19ba58f4b306ddf94f92b2bcea5db5"
+  },
+  "candidate_trial_config": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/datasets/SIM_E02_B/physics_truth/view_contact_01/trial_config.json",
+    "sha256": "5d38d4fd50f85c58395b3dcd704bb0aab5a9bb2092ff2e6899bcce897575b2c8"
+  },
+  "old_initial_source": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-CARTON-BIND-01_20261119T083830Z_b870d6/configs/initial_scene.json",
+    "sha256": "9a9c8158c9df470a0c251f663ee4883a7e999f6da3e768472fafaa9e64b40c18"
+  }
+}

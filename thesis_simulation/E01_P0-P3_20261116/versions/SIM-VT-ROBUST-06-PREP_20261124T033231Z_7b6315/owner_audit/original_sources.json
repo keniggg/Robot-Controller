@@ -1,0 +1,133 @@
+{
+  "checked_files": {
+    "arm": {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/trajectory_component.py",
+      "sha256": "9f594f2330623aace3af35e71de86597b02544a6d05b75410f5b25e9f5231e16"
+    },
+    "gap": {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/virtual_execution.py",
+      "sha256": "1d2dca57a0b64586f68dd4d65101a07f93bceeb2581b5caad9265c04fa700c92"
+    },
+    "math": {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/robot/observation_path_guard.py",
+      "sha256": "ae1b1d540663aa6404742e78afbc5889b8713c757335eda49fd9034fdd08c3a9"
+    },
+    "bounded_arm": {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/src/real-arm/alicia_d_moveit/config/joint_limits.yaml",
+      "sha256": "c9679c5920de40a40aa0736c9ecfc33cc576aa86ba1d568b696831e8e2a781cd"
+    },
+    "04A": {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-04A_20261123T070016Z_173aff/experiment_manifest.json",
+      "sha256": "7ff403fc0468b250b69becaab504c61860411a0b1fe1e066f437060f07bd71dc"
+    },
+    "B": {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-02_20261123T031125Z_069836/candidate_paths/B/trajectory.npz",
+      "sha256": "cd6873963546a6f20a8bc1ab1658e129e1de216ec6e506404a0891d24428c1fe"
+    }
+  },
+  "frozen_path": {
+    "reference_ticks": 103,
+    "source_rows": 37617,
+    "arm_index": 103,
+    "finger_index": 103,
+    "freeze": [
+      -1.8258121106651388,
+      0.3390096855014547,
+      -0.11351467484756528,
+      -0.01073786539560777,
+      -0.37122337689705,
+      -0.006135923431827766,
+      -0.025,
+      0.025
+    ],
+    "old_proposals_rejected": 2,
+    "last_state": "REFERENCE_FROZEN",
+    "physical_observations": 0,
+    "settlement": null,
+    "first_changed_arm_row": 101,
+    "source_kind": "unchanged Method B file, input identity only, carton scene; no plant or path execution"
+  },
+  "original_arm_finger_providers": {
+    "reference_ticks": 6,
+    "source_rows": 21,
+    "arm_index": 6,
+    "finger_index": 6,
+    "freeze": [
+      -1.825810479865396,
+      0.33900812332272673,
+      -0.11351294750353745,
+      -0.010739496315199487,
+      -0.3712217198683252,
+      -0.006137553951542565,
+      -0.0199991846,
+      0.0199991846
+    ],
+    "old_proposals_rejected": 2,
+    "last_state": "REFERENCE_FROZEN",
+    "physical_observations": 0,
+    "settlement": null,
+    "source_kind": "software fixture; original SourceSpline and gripper gap evaluator, independent bench identity",
+    "arm_velocity_check": {
+      "scope": "continuous_commanded_joint_velocity_including_noetic_bridge",
+      "trajectory_sha256": "f84213dbc31dcd3d4ebe29544d4a69958075dcba244366c49280c9d6476604cf",
+      "joint_velocity_limits_rad_s": {
+        "Joint1": 0.25,
+        "Joint2": 0.25,
+        "Joint3": 0.25,
+        "Joint4": 0.25,
+        "Joint5": 0.25,
+        "Joint6": 0.25
+      },
+      "maximum_certified_speed_bound_rad_s": {
+        "Joint1": 0.0012500000007520384,
+        "Joint2": 0.0012500000007131806,
+        "Joint3": 0.0012500000007076295,
+        "Joint4": 0.0012500000007105785,
+        "Joint5": 0.0012500000007131806,
+        "Joint6": 0.0012500000007104918
+      },
+      "maximum_sampled_speed_rad_s": {
+        "Joint1": 0.0004687500000544187,
+        "Joint2": 0.0004687500000079281,
+        "Joint3": 0.0004687499999940503,
+        "Joint4": 0.0004687500000001869,
+        "Joint5": 0.00046874999999682587,
+        "Joint6": 0.00046874999999993753
+      },
+      "required_time_scale": 1.0,
+      "limiting_joint": "Joint1",
+      "limiting_segment": "bridge",
+      "bridge_start_joint_positions_rad": [
+        -1.8258121106653962,
+        0.3390097541227267,
+        -0.11351457830353745,
+        -0.010737865515199488,
+        -0.3712233506683252,
+        -0.006135923151542565
+      ],
+      "segments": 1,
+      "segment_bounds": [
+        {
+          "segment": "bridge",
+          "duration_sec": 0.04,
+          "certified_speed_bound_rad_s": {
+            "Joint1": 0.0012500000007520384,
+            "Joint2": 0.0012500000007131806,
+            "Joint3": 0.0012500000007076295,
+            "Joint4": 0.0012500000007105785,
+            "Joint5": 0.0012500000007131806,
+            "Joint6": 0.0012500000007104918
+          }
+        }
+      ],
+      "interval_checks": 1,
+      "elapsed_sec": 0.0008655500005261274
+    },
+    "scope": "software proposal sampling only"
+  },
+  "wall_clock": "process.monotonic_ns",
+  "zero_physics_steps": 0,
+  "hardware_commands": 0,
+  "ros_nodes": 0,
+  "external_control_targets": 0
+}

@@ -1,0 +1,19 @@
+下一步执行端：实际 ROS Ubuntu 中能够访问 /home/zhuyupei/alicia_wa_full 的 Codex。不是本机 WSL GPU 执行端，不把 Windows/WSL 副本当作已在线部署。以下是完整交接任务文字，本轮未发送或执行；它不授权采集或生产部署。
+
+请先读取 /home/zhuyupei/alicia_wa_full/AGENTS.md 和 /home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027 下的 AGENTS.md、TASK_SCOPE.md、PRODUCTION_EXCLUSION.md、relocation.json。仅在实际确认路径与权限后继续。保持“正式抓取不得使用本研究代码、候选接线或方法，正式任务继续原有补充视角流程”的约束，不将研究目录导入/部署到正式 src、构建、launch、在用节点或控制逻辑。
+
+读取该研究根下 sources/rgbd_recorder_prep_20261027T030256Z、sources/rgbd_passive_wiring_20261027T062204Z 及对应 run_records 的封存资料。准备版 53 项与新版 full_r4 的 102 项均是保存的软件证据，102 包含原 53+新增49；新版有16份测试文件结果、最多8个并行worker，不是抓取实验。5份示例为synthetic_fixture。新版源码 tar SHA 应为 51b15911a5c405a314831281c756c9a892ccec0949845c76961713322cbbc729。保留源/运行README及所有失败历史、SHA和封口；export_passive_examples.py有1项测试后工具变更，不能写成138/138绑定。
+
+本任务只在 paper_innovation_validation_20261027 下创建唯一的新 followups/relocation_offline_readiness_<UTC> 研究副本及运行目录，原 sources/、run_records/、外层历史封口和旧D/F/WSL资料全部只读，不覆盖、不追加旧日志、不建立旧路径alias/软链接、不迁回旧tools/experiments。若适用的本地规范要求额外审批，先报告，不越权。
+
+优先核实并在新副本解决迁移路径不相容：两版 frozen_helpers.py 第13行以 HERE/vendor 的当前绝对路径精确匹配 context.json 的 copied_path，而保留的 copied_path 是旧 tools/experiments 路径；迁移后的 documented root/sources 路径没有精确匹配，静态上会触发 next(...) 无匹配。passive_recording.defaults.json 的 adapter_root、context.json 的 code_dir/run_dir、历史未来命令和部分测试/工具还引用旧位置。列出实际依赖和所有读/写位置，再采用明确的相对身份或受限路径映射适配新研究副本；保留SHA校验与旧来源，不按basename猜文件、不关闭完整性校验、不重新生成旧清单掩盖问题。新的output/control/defaults仅限新研究目录，enabled始终为false，不创建真实相机控制票据或confirmed采集计划。读取迁移回执可核对历史，不把原机当前状态当作已由D盘审读确认。
+
+先完成纯文件/AST/文本路径检查，再做必要的离线可移植性验收：新位置能解析三份正确vendor源码且SHA不变；不同根目录不误引旧副本；运行日志/worker/临时文件只写新域；默认关闭不构造记录器或设备；原有数据、输出、门限、同帧身份和原53项兼容语义不改。按共享装载/输出契约变更的实际风险决定必要回归，保留精确case ID、测试时源码SHA、资源预算与守卫日志，不为复述旧结果无故重跑旧full_r4，不运行归档finish/迁移/生产/采集入口。依赖缺失则如实记录并停止该项，不安装或下载。
+
+检查并单列目前协议与代码的边界：阶段v2能表达进入/完成滤波、部分更新后失败、清理替换异常，旧 producer_events_v1 只是兼容接口不能拿来改写v2；source/publication/observer/writer计数不可混用；初始opaque SDK历史未知，可能更新不是泄漏证明；边界高级JSON不能冒充逐帧新查询。特别审读passive_runtime.py中仅检查TF/TF_static/反馈/命令key存在与encoder gate新鲜度的条件，出具所需TF链、全窗口覆盖、时钟与消息时效的验收缺项表；不以capture_accepted替代这些验收，不擅自制定新数值阈值。若需要未来候选逻辑变化，先在新副本明确未知语义和针对性离线用例，不触及正式代码或生产门限。
+
+交付新源码差异、旧->新来源/输出映射、源码/运行分离README、只读检查和必要离线测试实际命令/环境/唯一case ID/代码SHA、失败与修正历史、完整SHA及封口、正式生产未改的有限文件证据，并明确“迁移前通过”“迁移后本次离线通过”“真实设备尚未验证”三者。仅凭磁盘源码不能宣称当前进程已加载。若当前仍无法安全独立运行，列阻断项，不能尝试在正式流程接入。
+
+最后只准备下一阶段的非正式抓取隔离研究记录方案，不执行：需要用户另行授权隔离环境启用/实采，明确N次owner read尝试、T秒、warmup/analysis规则、实际静止保持、所需TF/反馈/命令时效和磁盘/队列条件；30+150保持pending，不自动确认，不将read次数或连续帧当独立抓取样本。实际SDK/ROS读回、15fps、额外开销、反馈/TF延迟、深度/配准独立误差、TCP与夹爪净距/回差仍需对应证据；B正支持、簇恢复、完整H1及H2/等预算方法收益均未成立。个人D405资料不回填公开scene_0090的误差未知。保留018、040、058和所有异常，未知不记失败。
+
+本任务禁止启动/连接ROS、相机或机械臂，禁止查询/修改设备参数、真实采集、运动、部署、重启或改在用节点/配置/运行锁；新增模型/完整网络、Stage2和抓取评价调用均为0，不训练、不安装、不下载、不改旧数据/阈值/结果，不运行清理。不要执行历史FUTURE_FIXED_VIEW命令或旧NEXT实施步骤。完成新独立离线交付并列出全部新增文件完整地址后停止，不自动进入真实采集或GPU研究。

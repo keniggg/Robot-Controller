@@ -1,0 +1,13 @@
+{
+  "selected_backend": "ssd",
+  "root": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-03_20261118T031827Z_1f0e8b",
+  "mount": {
+    "target": "/home/zhuyupei/ssd_data",
+    "source": "/dev/sdb1",
+    "fstype": "ext4",
+    "uuid": "32eb02e3-31f1-42c4-9b1a-6af81f5751e3",
+    "options": "rw,relatime"
+  },
+  "created_at_utc": "2026-11-18T03:18:27.599396+00:00",
+  "free_bytes": 19724345344
+}

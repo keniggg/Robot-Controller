@@ -1,0 +1,576 @@
+--- M3-ONLINE/source/worktree/simulation_validation/research_contact_coobs.py
++++ M3-INDEP/source/worktree/simulation_validation/research_contact_coobs.py
+@@ -11,19 +11,14 @@
+ import xml.etree.ElementTree as ET
+ 
+ from .research_control_handoff import (
+-    COLLISION_MODEL, GROUP, GUARD_LIMITS, HISTORICAL_FIXTURE, NAMES, SUPPORT,
++    COLLISION_MODEL, GUARD_LIMITS, HISTORICAL_FIXTURE, NAMES, SUPPORT,
+     b64_equal, command_legal, crop, feedback_legal, need,
+ )
+ 
+-PARENT_RUN = 'SIM-VT-CONTROL-HANDOFF-01_20261120T042421Z_0b18bf_hold'
+-PARENT_SNAPSHOT_SHA = 'ebfd21f0bb9df641f6f8080820014ed422e071406f9585381ac15d101138290f'
+-STEP = 228
+-START_TIME = .45600000000000035
++HISTORICAL_HANDOFF_SHA = 'ebfd21f0bb9df641f6f8080820014ed422e071406f9585381ac15d101138290f'
+ DT = .002
+ PHASES = ('initial_observe', 'transition', 'motion', 'terminal_hold')
+ CAMERA = 'unknown_rgbd'
+-REFERENCE_SHA = 'a9ea47ddf345f25a30705c15283221d96a8434e398e85a6a27dc2e0324f3e99f'
+-NATIVE_ADMISSION_SHA = 'dec302dd5d780239ab9057d6c965253cc42e0f3db2b0327da66d0b30a43deed2'
+ APPEARANCE_REFERENCE = [0, 0, 0, 1]
+ PREFLIGHT_STATUSES = {'no_detection', 'qualified_anchor', 'accepted_mask_quality_failed'}
+ 
+@@ -42,9 +37,9 @@
+ def sampled_schedule(np, trajectory, admission, source, bounds, ref_sha, parent_sha):
+     """Check the exact reference bytes bound by the native admission, plus units and timing."""
+     need(admission['status'] == 'PASS' and admission['reference_sha256'] == ref_sha and
+-         admission['source_sha256'] == parent_sha == PARENT_SNAPSHOT_SHA and
++         admission['source_sha256'] == parent_sha != HISTORICAL_HANDOFF_SHA and
+          admission['model_sha256'] == COLLISION_MODEL and
+-         admission['source_step'] == STEP and admission['source_time_s'] == START_TIME and
++         admission['source_step'] == source['source_step'] and admission['source_time_s'] == source['simulation_time_s'] and
+          all(admission[k] is True for k in ('original_native_planned', 'original_native_retimed',
+              'post_transition_dense_fcl_pass', 'all_reference_fcl_valid')) and
+          admission['native_trajectory_duration_s'] > 0,
+@@ -53,7 +48,7 @@
+     need(5 <= len(samples) and len(samples) == trajectory['steps']+1 and admission['checked_reference_count'] == len(samples) and
+          trajectory['dt_s'] == DT and tuple(trajectory['joint_names']) == NAMES[:6] and
+          tuple(trajectory['fixed_finger_ctrl_m']) == (-.025, .025) and
+-         trajectory['source_group_id'] == GROUP and trajectory['continuation_of'] == PARENT_RUN,
++         trajectory['source_group_id'] == source['source_group_id'] and trajectory['continuation_of'] == source['run_id'],
+          'OBS_SCHEDULE_SCOPE_MISMATCH')
+     pos = np.asarray([r['arm_position_rad'] for r in samples], dtype=np.float64)
+     vel = np.asarray([r['arm_velocity_rad_s'] for r in samples], dtype=np.float64)
+@@ -103,12 +98,13 @@
+ 
+ 
+ 
+-def validate_preflight_frame(row, run_id, camera_id):
++def validate_preflight_frame(row, run_id, camera_id, source_step, initial_time_s):
+     """Only an actual fully delivered frozen observation can authorize RUN."""
+-    need(row['detection_status'] in PREFLIGHT_STATUSES, 'OBS_PREFLIGHT_DETECTION_FAILURE')
++    need(row['detection_status']=='qualified_anchor' and row['accepted_detector_anchor'] is True,
++         'OBS_PREFLIGHT_NO_QUALIFIED_NEW_CAMERA_ANCHOR')
+     need(row['sequence_phase']=='PREFLIGHT' and row['frame_id']==-1 and row['frame_uid'] and
+-         row['run_id']==run_id and row['source_step']==row['delivery_step']==STEP and
+-         row['source_time_s']==row['delivery_time_s']==START_TIME and row['camera_id']==CAMERA and
++         row['run_id']==run_id and row['source_step']==row['delivery_step']==source_step and
++         row['source_time_s']==row['delivery_time_s']==initial_time_s and row['camera_id']==CAMERA and
+          row['camera_numeric_id']==camera_id and row['detection_scheduled'] is True and
+          row['consumer_completed'] is True, 'OBS_PREFLIGHT_FRAME_IDENTITY_OR_CONSUMPTION')
+     stamps=[row[k] for k in ('capture_started_ns','capture_complete_ns','rgbd_persisted_ns','enqueue_ns',
+@@ -139,13 +135,13 @@
+          'APPEARANCE_FRAME_NOT_BOUND_TO_REFERENCE')
+ 
+ 
+-def fresh_first_anchor(row, reset, run_id, camera_id):
++def fresh_first_anchor(row, reset, run_id, camera_id, source_step, initial_time_s):
+     need(row['run_id'] == run_id and row['sequence_phase'] == 'RUN' and
+          row['formal_run_exposure'] is True and row['frame_id'] == 0 and
+          row['frame_uid'] == f'{run_id}:RUN:0' and row['frame_uid'] != reset['preflight_frame_uid'] and
+          row['phase'] == 'initial_observe' and row['camera_id'] == CAMERA and
+-         row['camera_numeric_id'] == camera_id and row['source_step'] == row['delivery_step'] == STEP and
+-         row['source_time_s'] == row['delivery_time_s'] == START_TIME and row['consumer_completed'] is True and
++         row['camera_numeric_id'] == camera_id and row['source_step'] == row['delivery_step'] == source_step and
++         row['source_time_s'] == row['delivery_time_s'] == initial_time_s and row['consumer_completed'] is True and
+          row['detection_scheduled'] is True and row['frame_dropped'] is False,
+          'APPEARANCE_FORMAL_FIRST_FRAME_IDENTITY')
+     stamps = [reset['reset_monotonic_ns'], *(row[k] for k in (
+@@ -208,13 +204,19 @@
+     need(receipt['status']=='CONTACT_PROTOCOL_FROZEN' and
+          receipt['policy_sha256']==sha256_file(cfg) and p['run_id']==run_id,
+          'CONTACT_PROTOCOL_IDENTITY')
+-    need(p['kind'] == 'source1562_carton_contact_coobservation_pilot' and p['source_step'] == STEP and
+-         p['initial_simulation_time_s'] == START_TIME and p['source_group_id'] == GROUP and
+-         p['continuation_of'] == PARENT_RUN and p['hardware_connected'] is False and
+-         p['trial_count_max'] == 1 and p['target_continuation'] == SUPPORT and
++    source_step = p['source_step']
++    initial_time_s = p['initial_simulation_time_s']
++    source_group = p['source_group_id']
++    parent_run = p['continuation_of']
++    parent_snapshot_sha = p['source_snapshot']['sha256']
++    need(p['kind'] == 'source1562_carton_contact_coobservation_independent_initialization' and
++         receipt['task']=='SIM-VT-M3-INDEP-01' and receipt['source_snapshot_id']==parent_snapshot_sha and
++         receipt['independent_initializations_new']==1 and type(source_step) is int and source_step>0 and
++         math.isfinite(initial_time_s) and abs(source_step*DT-initial_time_s)<1e-10 and
++         parent_snapshot_sha != HISTORICAL_HANDOFF_SHA and
++         p['hardware_connected'] is False and p['trial_count_max']==1 and p['target_continuation']==SUPPORT and
+          p['camera_name']==CAMERA and not p['production_motion_authority'] and
+-         p['protocol']=='CONTACT_COOBS_01_SAME_PROCESS' and p['reference_trajectory']['sha256']!=REFERENCE_SHA,
+-         'OBS_POLICY_SCOPE')
++         p['protocol']=='CONTACT_COOBS_01_SAME_PROCESS', 'OBS_INDEPENDENT_POLICY_SCOPE')
+     budget = p['budget']
+     need(budget['dt_s']==DT and
+          0<budget['approach_steps']<budget['max_steps'] and
+@@ -248,11 +250,23 @@
+ 
+     model_path = locked(p['model'])
+     source = read(p['source_snapshot'])
+-    parent = read(p['source_hold_result'])
+-    prior_acceptance = read(p['source_hold_acceptance'])
++    initialization = read(p['independent_source_contract'])
++    settling = read(initialization['settling_receipt'])
++    locked(initialization['camera_selection_receipt'])
+     reference_list = read(p['last_applied_reference'])
+     fixture_path = locked(p['historical_fixture'])
+-    fixture = json.loads(fixture_path.read_bytes())
++    historical_fixture = json.loads(fixture_path.read_bytes())
++    settling_fixture_path = locked(p['settling_fixed_fixture'])
++    # The original initializer validated the fixture at installation. Its
++    # authorization was scoped to settling; fresh P4 receipts authorize motion.
++    fixture = json.loads(settling_fixture_path.read_bytes())
++    need(all(fixture[key]==historical_fixture[key] for key in ('base_link','observed_support',
++         'carton_work_support','allowed_pair','kind','scope')) and
++         fixture['model']['sha256']==historical_fixture['model']['sha256']==COLLISION_MODEL and
++         fixture['parent_model']['sha256']==historical_fixture['parent_model']['sha256'] and
++         fixture['source_group_id']==source_group and
++         fixture['authorization_scope']=='single current guarded fixed-reference settling only; no formal trial or hardware authority' and
++         settling['fixture']['sha256']==p['settling_fixed_fixture']['sha256'], 'OBS_FRESH_FIXTURE_CHANGED_GEOMETRY')
+     settle_receipt = read(p['settle_geometry_receipt'])
+     original = read(p['settling_policy'])
+     geometry = locked(p['carton_geometry_profile'])
+@@ -267,42 +281,35 @@
+     for proof in p['plan_artifacts']:
+         locked(proof)
+     vcfg = locked(p['vision_config'])
+-    preview = locked(p['vision_preview_receipt'])
+     appearance_path = locked(p['appearance_config'])
+     appearance = json.loads(appearance_path.read_bytes())
+     appearance_sha = p['appearance_config']['sha256']
+-    appearance_gate = read(p['appearance_admission'])
+     renderer_sha = json.loads(vcfg.read_bytes())['dependencies']['renderer']['sha256']
+-    need(p['native_admission']['sha256'] != NATIVE_ADMISSION_SHA and
+-         appearance['scope'] == 'renderer_only' and appearance['geom_name'] == 'carton_work_support_geom' and
++    need(appearance['condition_id'] == 'D' and appearance['scope'] == 'renderer_only' and appearance['geom_name'] == 'carton_work_support_geom' and
+          appearance['model_sha256'] == COLLISION_MODEL and appearance['renderer_sha256'] == renderer_sha and
+          appearance['rgba'] == APPEARANCE_REFERENCE,
+          'APPEARANCE_REFERENCE_CONTRACT')
+-    need(appearance_gate['status'] == 'APPEARANCE_STATIC_D0_REFERENCE_PASS' and
+-         appearance_gate['state_id'] == 'D0' and appearance_gate['rgba'] == APPEARANCE_REFERENCE and
+-         appearance_gate['qualified_anchor'] is True and appearance_gate['baseline_reproduced'] is True and
+-         appearance_gate['matrix_complete'] is True and appearance_gate['source_sha256'] == PARENT_SNAPSHOT_SHA and
+-         appearance_gate['model_sha256'] == COLLISION_MODEL and appearance_gate['reference_sha256'] == REFERENCE_SHA and
+-         appearance_gate['appearance_config_sha256'] == appearance_sha,
+-         'APPEARANCE_STATIC_D0_GATE_NOT_MET')
+-    need(p['model']['sha256'] == COLLISION_MODEL and p['source_snapshot']['sha256'] == PARENT_SNAPSHOT_SHA and
++    need(p['model']['sha256'] == COLLISION_MODEL and
+          p['historical_fixture']['sha256'] == HISTORICAL_FIXTURE and
+          fixture['scope'] == 'synthetic_simulation_only' and fixture['allowed_pair'] == ['base_link','observed_support'] and
+          fixture['model']['sha256'] == COLLISION_MODEL,
+          'OBS_FROZEN_MODEL_OR_MOUNT_IDENTITY')
+     need({Path(v.attrib['file']).name for v in ET.parse(model_path).findall('.//*[@file]')} ==
+          {locked(a).name for a in p['model_assets']}, 'OBS_MODEL_ASSET_MISMATCH')
+-    old_terminal = parent['terminal_feedback']
+-    need(source['run_id'] == parent['run_id'] == PARENT_RUN and source['source_step'] == parent['source_step'] == STEP and
+-         source['simulation_time_s'] == parent['simulation_time_s'] == START_TIME and
+-         source['source_group_id'] == parent['source_group_id'] == GROUP and
+-         source['model_sha256'] == parent['model_sha256'] == COLLISION_MODEL and
+-         parent['snapshots']['end']['sha256'] == PARENT_SNAPSHOT_SHA and
+-         parent['status'] == 'HOLD_STATIONARY_WINDOW_COMPLETE' and parent['next_planning_start_qualified'] and
+-         prior_acceptance['acceptance']['NEXT_PLANNING_START']['snapshot']['sha256'] == PARENT_SNAPSHOT_SHA and
+-         prior_acceptance['acceptance']['NEXT_PLANNING_START']['status'] == 'PASS' and
+-         not source['is_independent_source_group'] and not parent['execution_authority'],
+-         'OBS_CONTROL_HANDOFF_SOURCE_MISMATCH')
++    source_ids = {key: initialization[key] for key in (
++        'parent_snapshot_id','initialization_group_id','physical_source_group_id','object_instance_id',
++        'rollout_id','camera_condition_id')}
++    need(initialization['status']=='PASS_FRESH_SETTLED_SOURCE_AND_FROZEN_CAMERA' and
++         initialization['source_snapshot']==p['source_snapshot'] and
++         source_ids['parent_snapshot_id']==parent_snapshot_sha and source_ids['physical_source_group_id']==source_group and
++         source_ids['rollout_id']==run_id and source['run_id']==parent_run and source['source_step']==source_step and
++         source['simulation_time_s']==initial_time_s and source['source_group_id']==source_group and
++         source['model_sha256']==COLLISION_MODEL and source['is_independent_source_group'] is True and
++         initialization['fresh_independent_initialization'] is True and
++         initialization['camera_frozen_before_inference'] is True and
++         settling['status']==initialization['settling_pass_status'] and
++         settling['terminal_observation']==initialization['terminal_feedback'], 'OBS_FRESH_SETTLED_SOURCE_MISMATCH')
++    source_terminal = initialization['terminal_feedback']
+     need(original['model']['sha256'] == COLLISION_MODEL and original['robot_limits'] == GUARD_LIMITS and
+          original['dt_s'] == DT and original['individual_step_wall_limit_s'] == budget['step_wall_limit_s'] and
+          original['inherited_progress_watchdog_s'] == budget['progress_watchdog_s'],
+@@ -363,7 +370,7 @@
+         return values
+ 
+     mj.mj_setState(model, data, source_vector, spec)
+-    need(b64_equal(np, source_vector, integration_state()) and data.time == START_TIME and
++    need(b64_equal(np, source_vector, integration_state()) and data.time == initial_time_s and
+          all(b64_equal(np, getattr(data,k), source[k]) for k in ('qpos','qvel','ctrl')) and
+          not np.any(data.qfrc_applied) and not np.any(data.xfrc_applied), 'OBS_EXACT_RESTORE_MISMATCH')
+     warmstart_spec = mj.mjtState.mjSTATE_WARMSTART
+@@ -380,7 +387,7 @@
+     need(b64_equal(np,after_forward[warm_slice],warm_after) and
+          b64_equal(np,after_forward[:offset],source_vector[:offset]) and
+          b64_equal(np,after_forward[warm_slice.stop:],source_vector[warm_slice.stop:]) and
+-         data.time == START_TIME and _finite(data,np) and np.isfinite(warm_after).all() and
++         data.time == initial_time_s and _finite(data,np) and np.isfinite(warm_after).all() and
+          not any(w.number for w in data.warning), 'OBS_POST_FORWARD_NON_WARMSTART_STATE_CHANGED')
+     warmstart_reapplied = not b64_equal(np,warm_after,warmstart)
+     if warmstart_reapplied:
+@@ -401,8 +408,8 @@
+     source_ctrl.flags.writeable = False
+     bounds, qbounds = model.actuator_ctrlrange[aid], model.jnt_range[jid]
+     need(command_legal(np,source_ctrl,bounds) and feedback_legal(np,data.qpos[qa],qbounds) and
+-         all(b64_equal(np,data.qpos[qa],old_terminal[k]) for k in ('robot_qpos',)) and
+-         b64_equal(np,data.qvel[va],old_terminal['robot_qvel']), 'OBS_REAL_STATE_OR_CTRL_RANGE')
++         all(b64_equal(np,data.qpos[qa],source_terminal[k]) for k in ('robot_qpos',)) and
++         b64_equal(np,data.qvel[va],source_terminal['robot_qvel']), 'OBS_REAL_STATE_OR_CTRL_RANGE')
+     frozen_refs = reference_list['control_reference']
+     need(b64_equal(np, source_ctrl, frozen_refs), 'OBS_OLD_APPLIED_REFERENCE_MISMATCH')
+     samples, packet, checkpoints = sampled_schedule(np, trajectory, admission, source, bounds,
+@@ -474,10 +481,10 @@
+         return pairs
+ 
+     def identity():
+-        return dict(run_id=run_id,source_run_id=PARENT_RUN,continuation_of=PARENT_RUN,source_group_id=GROUP,
+-            is_independent_source_group=False,model_sha256=COLLISION_MODEL,state_spec=int(spec),step=cur_step,
+-            source_step=STEP+cur_step,simulated_seconds=float(data.time),simulation_time_s=float(data.time),
+-            source_time_s=START_TIME,elapsed_simulation_s=float(data.time)-START_TIME,monotonic_ns=time.monotonic_ns(),
++        return dict(run_id=run_id,source_run_id=parent_run,continuation_of=parent_run,source_group_id=source_group,
++            is_independent_source_group=True,**source_ids,model_sha256=COLLISION_MODEL,state_spec=int(spec),step=cur_step,
++            source_step=source_step+cur_step,simulated_seconds=float(data.time),simulation_time_s=float(data.time),
++            source_time_s=initial_time_s,elapsed_simulation_s=float(data.time)-initial_time_s,monotonic_ns=time.monotonic_ns(),
+             camera_name=CAMERA,camera_id=int(camera),camera_world_pos_m=crop(data.cam_xpos[camera]),
+             camera_world_rotation_3x3=data.cam_xmat[camera].reshape(3,3).tolist(),
+             phase=samples[cur_step]['phase'] if cur_step<=budget['approach_steps'] and live_phase!='finite_closure' else live_phase)
+@@ -540,33 +547,35 @@
+ 
+     stop_check()
+     first = row(0)
++    need(b64_equal(np,first['camera_world_pos_m'],initialization['camera_world_pos_m']) and
++         b64_equal(np,first['camera_world_rotation_3x3'],initialization['camera_world_rotation_3x3']),
++         'OBS_INITIAL_CAMERA_CONDITION_CHANGED')
+     need(first['active_support'] and not first['guard_failure'], 'OBS_ACTUAL_START_GUARD_REJECTED')
+     for field in ('target_pos_m','target_quaternion_wxyz','support_penetration_m'):
+-        need(first[field] == old_terminal[field], 'OBS_PARENT_FEEDBACK_MISMATCH:'+field)
+-    need(abs(first['opening_m']-old_terminal['opening_m']) < 1e-14, 'OBS_PARENT_APERTURE_MISMATCH')
++        need(first[field] == source_terminal[field], 'OBS_PARENT_FEEDBACK_MISMATCH:'+field)
++    need(abs(first['opening_m']-source_terminal['opening_m']) < 1e-14, 'OBS_PARENT_APERTURE_MISMATCH')
+     # Solved force is a derived measurement recomputed by mj_forward on the
+     # restored state. Qualification uses the actual original support guard above.
+-    source_force=float(old_terminal['support_force_up_n'])
++    source_force=float(source_terminal['support_force_up_n'])
+     restored_force=float(first['support_force_up_n'])
+     write_new(out/'restored_support_comparison.json',dict(
+         source_solved_force_up_n=source_force,restored_solved_force_up_n=restored_force,
+-        difference_n=restored_force-source_force,source_time_s=START_TIME,
++        difference_n=restored_force-source_force,source_time_s=initial_time_s,
+         identity_fields=('target_pos_m','target_quaternion_wxyz','support_penetration_m'),
+         current_support_guard='PASS',current_active_support=True,
+         scope='recomputed force under inherited support guard; previous force retained for comparison'))
+     start_snapshot = out/'start_snapshot.json'
+     write_new(start_snapshot,snapshot())
+-    scope = dict(run_id=run_id,continuation_of=PARENT_RUN,source_group_id=GROUP,
+-        source_step=STEP,source_time_s=START_TIME,model_sha256=COLLISION_MODEL,policy=reference(cfg),
++    scope = dict(run_id=run_id,continuation_of=parent_run,source_group_id=source_group,
++        source_step=source_step,source_time_s=initial_time_s,model_sha256=COLLISION_MODEL,policy=reference(cfg),
+         source_snapshot=p['source_snapshot'],native_admission=p['native_admission'],reference_trajectory=p['reference_trajectory'],
+         initial_actual_snapshot=reference(start_snapshot),recovered_full_state_bit_exact=True,
+-        appearance_config=p['appearance_config'],static_d0_appearance_admission=p['appearance_admission'],
++        appearance_config=p['appearance_config'],independent_source_contract=p['independent_source_contract'],
++        settling_fixed_fixture=p['settling_fixed_fixture'],
+         first_formal_anchor_gates_execution_only=True,closure_admission=p['closure_admission'],
+-        parent_snapshot_id=PARENT_SNAPSHOT_SHA,initialization_group_id='D0_carton_settled_state_228',
+-        trajectory_family_id='KNOWN_CARTON_CONTACT_COOBS_01',object_instance_id='CARTON_REAL_001_FROZEN_PROXY',
+-        physical_source_group_id=GROUP,observation_branch_id='nominal_online',
++        trajectory_family_id='KNOWN_CARTON_CONTACT_COOBS_01',observation_branch_id='nominal_online',
+         restore_verification=reference(out/'restore_verification.json'),actuator_command_owner='original a_physics_worker backend',
+-        ref0_bit_exact=True,fixed_finger_ctrl_m=crop(source_ctrl[-2:]),visual_preview=reference(preview),
++        ref0_bit_exact=True,fixed_finger_ctrl_m=crop(source_ctrl[-2:]),**source_ids,
+         normal_trajectory_planner_invocations_inside_worker=0,hardware_connected=False,production_motion_authority=False)
+     if phase_name == 'preflight':
+         write_new(out/'observation_preflight.json',dict(status='OBSERVATION_PREFLIGHT_PASS',new_mj_steps=0,
+@@ -577,7 +586,7 @@
+     from .observation_pilot_vision import ObservationVision
+ 
+     def elapsed():
+-        return float(data.time)-START_TIME
++        return float(data.time)-initial_time_s
+ 
+     trace_path = out/'trajectory.jsonl'
+     nonfinite_path = out/'nonfinite_trigger.npz'
+@@ -599,6 +608,8 @@
+     vision_init_s=warmup_s=preflight_s=reset_s=close_s=0.
+     reset_receipt=None
+     runtime_anchor = None
++    next_integration_log = None
++    pending_exposure = None
+ 
+     def emit(log, payload):
+         nonlocal serialization_s
+@@ -608,7 +619,7 @@
+         serialization_s += time.monotonic()-began
+ 
+     def acquire():
+-        nonlocal waiting_s, visual_count
++        nonlocal waiting_s, visual_count, pending_exposure
+         if not vision.due(cur_step):
+             return
+         stop_check()
+@@ -620,6 +631,9 @@
+             need(observed['sequence_phase']=='RUN' and observed['frame_id']==visual_count and
+                  observed['consumer_completed'] is True, 'OBS_RUN_FRAME_ID_OR_CONSUMPTION')
+             visual_count += 1
++            if observed.get('m3_result_consumer_completed'):
++                need(pending_exposure is None,'OBS_VISUAL_NEXT_INTEGRATION_NOT_ACCOUNTED')
++                pending_exposure = observed
+             need(observed['detection_status']!='inference_error','OBS_RUN_FROZEN_INFERENCE_ERROR')
+             validate_appearance(observed, appearance_sha, COLLISION_MODEL, renderer_sha, appearance['condition_id'])
+         finally:
+@@ -628,6 +642,20 @@
+         stop_check()
+         return observed
+ 
++    def record_next_integration(start_ns=None, destination_step=None, status='NOT_REACHED'):
++        nonlocal pending_exposure
++        if pending_exposure is None:
++            return
++        frame=pending_exposure
++        if start_ns is not None:
++            need(frame['consume_end_ns']<=start_ns and destination_step==frame['source_step']+1,
++                 'OBS_MJ_STEP_BEFORE_CONSUMPTION_OR_WRONG_SOURCE')
++        emit(next_integration_log, dict(frame_uid=frame['frame_uid'],frame_id=frame['frame_id'],run_id=run_id,
++            source_step=frame['source_step'],delivery_step=frame['delivery_step'],consume_end_ns=frame['consume_end_ns'],
++            next_integration_start_ns=start_ns,next_integration_step=destination_step,
++            clock_domain=frame['clock_domain'],pid=os.getpid(),status=status))
++        pending_exposure=None
++
+     def check_finite():
+         if _finite(data,np):
+             return
+@@ -641,7 +669,7 @@
+         try:
+             stop_check()
+             initial_live=integration_state()
+-            need(b64_equal(np,initial_live,source_vector) and data.time==START_TIME and
++            need(b64_equal(np,initial_live,source_vector) and data.time==initial_time_s and
+                  not any(counters.values()), 'OBS_PRECHECK_START_ALREADY_CHANGED')
+             began=time.monotonic()
+             try:
+@@ -656,11 +684,11 @@
+             preflight_source=snapshot()
+             began=time.monotonic()
+             try:
+-                warm=vision.warmup(preflight_source['state'],STEP,START_TIME)
++                warm=vision.warmup(preflight_source['state'],source_step,initial_time_s)
+             finally:
+                 warmup_s=time.monotonic()-began
+             need(warm['status']=='WARMUP_COMPLETE' and warm['sequence_phase']=='WARMUP' and
+-                 warm['source_step']==STEP and warm['source_time_s']==START_TIME and warm['frame_id']==-2 and
++                 warm['source_step']==source_step and warm['source_time_s']==initial_time_s and warm['frame_id']==-2 and
+                  warm['detection_status'] in PREFLIGHT_STATUSES and
+                  0<warm['warmup_started_ns']<=warm['inference_started_ns']<warm['inference_complete_ns']
+                  <=warm['warmup_completed_ns'], 'OBS_WARMUP_NOT_REAL_FROZEN_INFERENCE')
+@@ -668,14 +696,14 @@
+             acquisition_stage='PREFLIGHT'
+             began=time.monotonic()
+             try:
+-                first_delivery=vision.preflight_capture(preflight_source['state'],STEP,START_TIME)
+-                validate_preflight_frame(first_delivery,run_id,camera)
++                first_delivery=vision.preflight_capture(preflight_source['state'],source_step,initial_time_s)
++                validate_preflight_frame(first_delivery,run_id,camera,source_step,initial_time_s)
+                 validate_appearance(first_delivery, appearance_sha, COLLISION_MODEL, renderer_sha, appearance['condition_id'])
+             finally:
+                 preflight_s=time.monotonic()-began
+             precheck_end=time.monotonic_ns()
+             need(b64_equal(np,initial_live,integration_state()) and b64_equal(np,data.ctrl,source_ctrl) and
+-                 data.time==START_TIME and cur_step==writes==changes==0 and not any(counters.values()),
++                 data.time==initial_time_s and cur_step==writes==changes==0 and not any(counters.values()),
+                 'OBS_PRECHECK_ALTERED_LIVE_PHYSICS')
+             acquisition_stage='SEQUENCE_RESET'
+             stop_check()
+@@ -683,6 +711,7 @@
+             try:
+                 reset_receipt=vision.begin_run()
+                 validate_sequence_reset(reset_receipt,first_delivery)
++                next_integration_log=(out/'vision/next_integration.jsonl').open('x',encoding='utf-8',buffering=1)
+             finally:
+                 reset_s=time.monotonic()-began
+             need(isinstance(reset_receipt,dict) and b64_equal(np,initial_live,integration_state()) and
+@@ -694,18 +723,18 @@
+             acquisition_stage='RUN'
+             ready_receipt=out/'same_process_preflight.json'
+             write_new(ready_receipt,dict(
+-                status='SAME_PROCESS_ZERO_STEP_PREFLIGHT_PASS',pid=os.getpid(),run_id=run_id,source_step=STEP,
+-                source_snapshot=p['source_snapshot'],source_group_id=GROUP,clock_s=float(data.time),
++                status='SAME_PROCESS_ZERO_STEP_PREFLIGHT_PASS',pid=os.getpid(),run_id=run_id,source_step=source_step,
++                source_snapshot=p['source_snapshot'],source_group_id=source_group,clock_s=float(data.time),
+                 complete_source_integration_vector_unchanged=True,source_ctrl_unchanged=True,
+                 actual_mj_step_calls=0,actual_ctrl_write_calls=0,setup_budget_s=budget['wall_limit_s'],
+                 seconds_remaining_before_run=deadline-time.monotonic(),monotonic_ns=precheck_end,
+                 bootstrap=reference(bootstrap_receipt),engine_binding=reference(out/'engine_numeric_binding.json'),
+                 warmup=warm,first_delivered_frame=first_delivery,sequence_reset=reset_receipt,
+-                tactile_preflight=tactile_preflight))
++                tactile_preflight=tactile_preflight,**source_ids))
+             running_started=time.monotonic()
+             progress=running_started
+             formal_before_motion = acquire()
+-            accepted = fresh_first_anchor(formal_before_motion, reset_receipt, run_id, camera)
++            accepted = fresh_first_anchor(formal_before_motion, reset_receipt, run_id, camera,source_step,initial_time_s)
+             need(cur_step == writes == 0 and not any(counters.values()) and
+                  b64_equal(np,initial_live,integration_state()), 'APPEARANCE_FIRST_FRAME_ALTERED_PHYSICS')
+             gate_path = out/'formal_first_anchor_gate.json'
+@@ -713,10 +742,11 @@
+                 status='PASS' if accepted else 'BLOCKED_NO_QUALIFIED_FORMAL_FIRST_ANCHOR',
+                 run_id=run_id, frame_id=formal_before_motion['frame_id'], frame_uid=formal_before_motion['frame_uid'],
+                 detection_status=formal_before_motion['detection_status'],
+-                source_step=STEP, source_time_s=START_TIME, source_snapshot_sha256=PARENT_SNAPSHOT_SHA,
++                source_step=source_step, source_time_s=initial_time_s, source_snapshot_sha256=parent_snapshot_sha,
+                 model_sha256=COLLISION_MODEL, appearance=formal_before_motion['appearance'], pid=os.getpid(),
+                 before_any_reference_or_step=True, launch_conditioned_on_fresh_seed=True,
+-                reference_values_conditioned_on_detector=False, **counters))
++                reference_values_conditioned_on_detector=False, camera_condition_id=source_ids['camera_condition_id'],
++                rollout_id=source_ids['rollout_id'],**counters))
+             need(accepted,'APPEARANCE_FORMAL_FIRST_FRAME_NO_QUALIFIED_ANCHOR')
+             need(formal_before_motion['m3_calibration_passed'] and
+                  formal_before_motion['m3_result_consumer_completed'] and
+@@ -732,7 +762,7 @@
+                 need(abs(elapsed()-expected_time) < 1e-9,'OBS_EXECUTION_LOCAL_CLOCK_MISMATCH')
+                 q0,v0,previous = data.qpos.copy(),data.qvel.copy(),float(data.time)
+                 ctrl0 = data.ctrl.copy()
+-                decision_source = STEP + cur_step
++                decision_source = source_step + cur_step
+                 reference_index = min(cur_step,budget['approach_steps'])
+                 if cur_step < budget['approach_steps']:
+                     live_phase=samples[cur_step]['phase']
+@@ -766,7 +796,7 @@
+                     first_matches=b64_equal(np,data.ctrl,source_ctrl)
+                     write_new(out/'first_actual_reference_write.json',dict(
+                         status='PASS' if first_matches and position_unchanged and velocity_unchanged and time_unchanged and exact_written else 'BLOCKED',
+-                        pid=os.getpid(),run_id=run_id,source_step=STEP,source_time_s=START_TIME,monotonic_ns=time.monotonic_ns(),
++                        pid=os.getpid(),run_id=run_id,source_step=source_step,source_time_s=initial_time_s,monotonic_ns=time.monotonic_ns(),
+                         preflight=reference(ready_receipt),same_process_preflight=True,first_ctrl_call_returned=True,
+                         actual_ctrl_write_calls=counters['ctrl_write_calls'],actual_mj_step_calls=counters['real_mj_step_calls'],
+                         ctrl_before=crop(ctrl0),ctrl_written=crop(data.ctrl),reference_index=0,
+@@ -779,9 +809,14 @@
+                     runtime.written(data.ctrl,decision_source,previous)
+                 stop_check()
+                 applied_index = reference_index
+-                began = time.monotonic()
+-                step_engine(mj,model,data)
+-                step_wall = time.monotonic()-began
++                began_ns = time.monotonic_ns()
++                try:
++                    step_engine(mj,model,data)
++                except BaseException:
++                    record_next_integration(began_ns,decision_source+1,'STARTED_STEP_RAISED')
++                    raise
++                step_wall = (time.monotonic_ns()-began_ns)/1e9
++                record_next_integration(began_ns,decision_source+1,'STARTED_AND_RETURNED')
+                 physics_s += step_wall
+                 cur_step += 1
+                 progress = time.monotonic()
+@@ -822,13 +857,16 @@
+             result='OBSERVATION_GUARD_OR_CAPTURE_STOP'
+             failure=f'{type(err).__name__}: {err}'
+             write_new(out/'runtime_exception.json',dict(
+-                stage=acquisition_stage,pid=os.getpid(),run_id=run_id,source_step=STEP+cur_step,
++                stage=acquisition_stage,pid=os.getpid(),run_id=run_id,source_step=source_step+cur_step,
+                 error_type=type(err).__name__,error=str(err),traceback=traceback.format_exc(),**counters))
+             write_new(out/'last_verified_before_stop.json',last_checked)
+             if _finite(data,np):
+                 write_new(out/'stopped_snapshot.json',snapshot())
+         finally:
+             running_completed=time.monotonic() if running_started is not None else None
++            if next_integration_log is not None:
++                record_next_integration(status='NO_LATER_STEP_GUARD_STOP' if failure else 'NO_LATER_STEP_RUN_TERMINATED')
++                next_integration_log.close()
+             runtime.close()
+             if _finite(data,np) and 'end' not in saved:
+                 write_new(out/'end_snapshot.json',snapshot())
+@@ -864,7 +902,7 @@
+                 vision_close_and_seal_s=close_s,final_worker_summary_preparation_s=now-final_archive_started,
+                 total_worker_wall_s=now-started)
+     write_new(out/'observation_result.json',dict(status=result,termination_reason=failure or result,
+-        terminal_source_step=STEP+cur_step,terminal_simulation_time_s=float(data.time),
++        terminal_source_step=source_step+cur_step,terminal_simulation_time_s=float(data.time),
+         elapsed_simulation_s=elapsed(),new_mj_steps=cur_step,real_mj_step_calls=counters['real_mj_step_calls'],
+         ctrl_write_calls=counters['ctrl_write_calls'],ctrl_values_changed=changes,first_command_matches_last_applied=first_matches,
+         same_process_preflight=reference(ready_receipt) if ready_receipt is not None and ready_receipt.is_file() else None,
+@@ -874,7 +912,8 @@
+         execution_pid=os.getpid(),terminal_execution_stage=acquisition_stage,
+         first_actual_reference_write=reference(out/'first_actual_reference_write.json') if (out/'first_actual_reference_write.json').is_file() else None,
+         runtime_exception=reference(out/'runtime_exception.json') if (out/'runtime_exception.json').is_file() else None,
+-        finger_reference_changed=any_finger_reference_change,complete_admitted_sequence=not failure,trial_count=1, contact_runtime=runtime.summary(),
++        finger_reference_changed=any_finger_reference_change,complete_admitted_sequence=not failure,
++        trial_count=int(counters['real_mj_step_calls']>0),contact_runtime=runtime.summary(),
+         closure_budget=budget,
+         commanded_references=reference(root/p['reference_trajectory']['path']),
+         snapshot_index=saved,trajectory=reference(trace_path),physical_component_completed=not failure,
+@@ -885,5 +924,5 @@
+         target_active_support_end=last_row['active_support'],last_feedback=last_row,
+         arm_approach_completed=cur_step>=budget['approach_steps'],
+         original_worker_step_owner=True,reference_writes_in_observation_mode=True,
+-        independent_source_group=False,formal_m0_m6='HOLD',**scope))
++        independent_source_group=True,formal_m0_m6='HOLD',**scope))
+     return int(failure is not None)
+--- M3-ONLINE/source/launch_contact_stage.py
++++ M3-INDEP/source/launch_contact_stage.py
+@@ -34,36 +34,16 @@
+         os.fsync(f.fileno())
+ 
+ 
+-def zero_qualified_attempt(output):
+-    recorder=output/'isolation_result.json'
+-    if not recorder.is_file():
+-        return False
+-    iso=read(recorder)
+-    if not iso['sandbox']['private_namespace_verified'] or any(
+-            iso[key] for key in ('source_changed','import_violations','boundary_attempts')):
+-        return False
+-    for name in ('observation_result.json','worker_exception.json','bootstrap_or_worker_exception.json'):
+-        file=output/name
+-        if not file.is_file():
+-            continue
+-        status=read(file)
+-        steps=status.get('real_mj_step_calls',status.get('new_mj_steps'))
+-        writes=status.get('ctrl_write_calls')
+-        if name.startswith('bootstrap') and status.get('worker_dispatched') is not False:
+-            continue
+-        return steps==writes==0
+-    return False
+-
+-
+ def validate_physical(args,child,out):
+     protocol=read(ROOT/'configs/protocol.json')
+     policy=ROOT/'configs/contact_policy.json'
+     boot=ROOT/'source/bootstrap_contact_coobs.py'
+-    if (protocol['status']!='CONTACT_PROTOCOL_FROZEN' or sha(policy)!=protocol['policy_sha256'] or
++    if (protocol['status']!='CONTACT_PROTOCOL_FROZEN' or protocol['task']!='SIM-VT-M3-INDEP-01' or
++        protocol['independent_initializations_new']!=1 or sha(policy)!=protocol['policy_sha256'] or
+         child!=[str(boot),'--policy',str(policy),'--run-id',protocol['run_id']] or
+-        out!=ROOT/'raw'/args.phase or args.timeout!=protocol['isolator_wall_limit_s']):
++        args.phase!='contact_attempt_001' or out!=ROOT/'raw'/args.phase or args.timeout!=protocol['isolator_wall_limit_s']):
+         raise ValueError('Dispatch differs from frozen scene/worker contract')
+-    for key in ('native_admission','closure_admission','native_isolation','region_validation'):
++    for key in ('native_admission','closure_admission','native_isolation','region_validation','independent_source_contract','settling_receipt','camera_selection_receipt','settling_fixed_fixture'):
+         item=protocol['sources'][key]
+         file=ROOT/item['path']
+         if sha(file)!=item['sha256']:
+@@ -99,6 +79,8 @@
+     if child[0] not in ('-m','-c'):
+         files.append(Path(child[0]))
+     if physical:
++        protocol=read(ROOT/'configs/protocol.json')
++        files.extend(ROOT/item['path'] for item in protocol['sources'].values())
+         sensor=read(ROOT/'configs/tactile_contact_protocol.json')
+         for leaf,digest in sensor['canonical_source_sha256'].items():
+             if sha(Path(leaf))!=digest or leaf in pins and pins[leaf]!=digest:
+@@ -121,13 +103,10 @@
+         if out.exists():
+             raise FileExistsError(str(out))
+         if physical:
+-            previous=sorted((ROOT/'raw').glob('contact_attempt_*_launch.json'))
+-            for receipt in previous:
+-                earlier=Path(read(receipt)['out'])
+-                if not zero_qualified_attempt(earlier):
+-                    raise RuntimeError('Earlier execution does not prove zero writes and zero steps')
++            if tuple((ROOT/'raw').glob('contact_attempt_*')):
++                raise RuntimeError('The independent initialization allows exactly one guarded dispatch')
+             write(ROOT/'raw'/f'{args.phase}_launch.json',dict(**frozen,source_manifest_sha256=sha(lock),
+-                        allowed_integrating_trials=1,retry_requires_sealed_zero_calls=True))
++                        allowed_integrating_trials=1,automatic_retries=False))
+     command=[sys.executable,'-B','-m','simulation_validation.isolation',args.mode,
+             '--output',str(out),'--source-manifest',str(lock),'--storage-backend','ssd',
+             '--cpus',args.cpus,'--timeout-sec',str(args.timeout),'--',*child]

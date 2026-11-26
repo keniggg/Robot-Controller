@@ -1,0 +1,14 @@
+{
+  "inputs": [
+    {
+      "path": "raw/independent_settled/trajectory.jsonl",
+      "sha256": "a7dd563453d14743dff7de1eab2d5ea0cbf54fa198f499883d36f3d71d307ef4"
+    }
+  ],
+  "csv": {
+    "path": "figures/numerical_sources/D1_settling.csv",
+    "sha256": "016852754d23b6880b1073ca7577225ceeab3b39c10f31f2876debad477d6776"
+  },
+  "trial": "SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228",
+  "formal_exposures": 0
+}

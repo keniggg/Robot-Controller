@@ -1,0 +1,434 @@
+--- a/src/alicia_grasp_modes/src/alicia_grasp_modes/observe_return_remote.py
++++ b/src/alicia_grasp_modes/src/alicia_grasp_modes/observe_return_remote.py
+@@ -271,7 +271,11 @@
+             if state['incumbent_found']:
+                 return True
+             now = int(self._ros_source_clock_ns())
+-            count_limit = len(state['attempted_families']) >= 2
++            # Only independently bound completed precheck failures consume
++            # the two-family proof budget. A local height/IK rejection or a
++            # missing/late receipt remains an attempt, never collision proof.
++            # The unchanged time budget and finite shortlist still bound work.
++            count_limit = len(state['original_families']) >= 2
+             timed = now >= state['budget_deadline_ns'] or time.monotonic() >= state['wall_deadline']
+             if (len(state['original_families']) == 2 and state['collision_receipts']
+                     and self._contact_yield_measured_opportunity(prepared)):
+--- a/src/alicia_grasp_modes/tests/test_contact_search_yield_accept.py
++++ b/src/alicia_grasp_modes/tests/test_contact_search_yield_accept.py
+@@ -16,12 +16,14 @@
+ 
+ @pytest.mark.parametrize('expire_after_commit', [False, True])
+ def test_actual_failure_audit_commit_precedes_mode_terminal_handoff(
+-        configured, monkeypatch, tmp_path, expire_after_commit):
++        configured, monkeypatch, tmp_path, expire_after_commit, early_rejection=False):
+     node, prepared, clock, _, candidates = reached_gain_context(configured, monkeypatch)
+     prepared.ticket.snapshot_stamp_sec = prepared.snapshot.stamp_ns * 1e-9
+     base_report = deepcopy(node._active_gate_audit_report)
+-    selection, calls, retries = search(node, prepared, clock, candidates, monkeypatch)
+-    assert calls == [1, 2] and retries == []
++    selection, calls, retries = search(node, prepared, clock, candidates, monkeypatch,
++        results=['margin', 'collision', 'collision'] if early_rejection else None)
++    expected_calls = [1, 2, 3] if early_rejection else [1, 2]
++    assert calls == expected_calls and retries == []
+     assert selection.termination_reason == CODE
+     # The prior report lacks a typed proof. Only the actual builder/writer's
+     # commit below may establish the report consumed by the terminal override.
+@@ -50,7 +52,7 @@
+     assert node.gate_audit_pub.messages
+     proof = report['moveit_selection']['contact_search_yield']
+     assert contact_search_yield_proof_valid(proof)
+-    assert proof['checked_count'] == 2 and proof['shortlist_count'] == 4
++    assert proof['checked_count'] == len(expected_calls) and proof['shortlist_count'] == 4
+     assert report['outcome']['code'] == CODE
+     assert not report['outcome']['valid_plan']
+     assert node._current_stream_target_identity() == original_identity
+@@ -70,3 +72,10 @@
+         assert pending['deadline_ns'] == original_deadline
+         assert not pending['contact_or_motion_authorized']
+     assert not any(plan.valid for plan in node.rich_plan_pub.messages)
++
++
++@pytest.mark.parametrize('expire_after_commit', [False, True])
++def test_early_rejection_still_commits_complete_proof_before_next_view(
++        configured, monkeypatch, tmp_path, expire_after_commit):
++    test_actual_failure_audit_commit_precedes_mode_terminal_handoff(
++        configured, monkeypatch, tmp_path, expire_after_commit, early_rejection=True)
+--- a/src/alicia_grasp_modes/tests/test_contact_search_yield_remote.py
++++ b/src/alicia_grasp_modes/tests/test_contact_search_yield_remote.py
+@@ -11,7 +11,7 @@
+ from alicia_grasp_modes.contact_search_yield import CODE, contact_search_yield_proof_valid
+ 
+ 
+-def ready(configured, monkeypatch):
++def ready(configured, monkeypatch, candidate_count=4):
+     node,p=continuation(configured,monkeypatch)
+     clock=[p.snapshot.stamp_ns+1_000_000_000]
+     node._ros_source_clock_ns=lambda:clock[0]
+@@ -27,7 +27,7 @@
+     monkeypatch.setattr(node,'_direct_near_field_active',lambda prepared:True)
+     node.candidate_max_joint_delta_rad=0.
+     candidates=[];runtimes={}
+-    for i in range(1,5):
++    for i in range(1,candidate_count+1):
+         c=scored_candidate(i,.001*i)
+         source=dict(request_id=p.ticket.request_id,snapshot_stamp_sec=p.snapshot.stamp_ns*1e-9,
+             target_epoch=p.ticket.target_epoch,target_track_id=p.snapshot.target_identity.track_id,
+@@ -44,7 +44,7 @@
+             poses[name]=pose
+         runtimes[(i,0)]=dict(prepared=p,sequence=NS(**poses))
+     node._stable_variant_runtime=runtimes
+-    node._active_gate_audit_report["pipeline_funnel"]["stage_counts"]["locally_valid"]=dict(entered=4,passed=4,rejected=0)
++    node._active_gate_audit_report["pipeline_funnel"]["stage_counts"]["locally_valid"]=dict(entered=candidate_count,passed=candidate_count,rejected=0)
+     node._direct_near_field_execution_rank_key=lambda c:(c.track_id,c.variant_index)
+     return node,p,clock,candidates
+ 
+@@ -128,7 +128,9 @@
+     ['ik','collision'],['transport','collision']])
+ def test_incomplete_second_family_or_unbound_receipt_uses_original_remaining_phase(configured,monkeypatch,kinds):
+     node,p,clock,candidates=ready(configured,monkeypatch)
+-    selection,calls,retries=search(node,p,clock,candidates,monkeypatch,results=kinds)
++    # No later candidate supplies the missing second completed receipt.
++    # Early local failure alone no longer exhausts the completed-family budget.
++    selection,calls,retries=search(node,p,clock,candidates,monkeypatch,results=kinds+['timeout']*6)
+     assert node._contact_yield_search['fallback']
+     assert calls[:4]==[1,2,3,4]  # Distinct unchecked families precede deferred retries.
+     assert retries and set(calls)=={1,2,3,4}
+--- /dev/null
++++ b/src/alicia_grasp_modes/tests/test_gen7_contact_yield_completed_budget.py
+@@ -0,0 +1,182 @@
++"""Recorded GEN7 scheduling inputs; transport after that prefix is synthetic.
++
++The sealed experiment failed. These tests neither replay its trajectories nor
++claim the later counterfactual second-view/grasp succeeded on hardware.
++"""
++from copy import deepcopy
++import json
++from pathlib import Path
++
++import pytest
++
++from test_remote_modes import configured
++from test_contact_search_yield_remote import ready, search
++import test_contact_search_yield_remote as search_module
++from alicia_grasp_modes import observe_return_remote
++from alicia_grasp_modes.contact_search_yield import CODE, contact_search_yield_proof_valid
++
++
++def recorded():
++    return json.loads((Path(__file__).parent / 'fixtures/gen7_contact_yield_completed_budget.json').read_text())
++
++
++def test_gen7_actual_prefix_has_two_attempts_but_only_one_completed_family():
++    data = recorded()
++    state = data['recorded_contact_search_yield_attempt']
++    assert data['request_id'] == 28 and data['selection']['generation'] == 7
++    assert data['recorded_final_outcome']['code'] == 'NEAR_FIELD_DIRECT_TIMEOUT'
++    assert [(f['track_id'], f['variant_index']) for f in state['attempted_families']] == [(24, 1), (4, 0)]
++    assert [(f['track_id'], f['variant_index']) for f in state['original_families']] == [(4, 0)]
++    assert len(state['collision_receipts']) == 1 and state['fallback'] is True
++    by_track = {r['track_id']: r for r in data['first_pass_rejections']}
++    assert by_track[24]['rejection']['code'] == 'CONTACT_HEIGHT_REGISTRATION_MARGIN'
++    assert by_track[24]['had_bound_precheck_failure'] is False
++    assert by_track[4]['rejection']['code'] == 'CONTACT_SEQUENCE_PRECHECK_FAILED'
++    assert by_track[4]['had_bound_precheck_failure'] is True
++
++
++def test_recorded_margin_then_collision_keeps_next_complete_direction_opportunity(configured, monkeypatch):
++    node, p, clock, candidates = ready(configured, monkeypatch)
++    data = recorded()
++    first, second = data['recorded_final_rejection_times'][:2]
++    started = data['recorded_contact_search_yield_attempt']['started_ns'] / 1e9
++    # Exact recorded rejection-to-rejection intervals, replayed as transport
++    # delays only; synthetic third receipt is deliberately not a recorded fact.
++    durations = [float(first['logged_unix_seconds']) - started,
++                 float(second['logged_unix_seconds']) - float(first['logged_unix_seconds']), 2.]
++    phase_deadline = p.near_field_phase_deadline_sec
++    selection, calls, retries = search(node, p, clock, candidates, monkeypatch,
++        results=['margin', 'collision', 'collision'], seconds=durations)
++    state = node._contact_yield_search
++    assert calls == [1, 2, 3] and retries == []
++    assert len(state['attempted_families']) == 3 and len(state['original_families']) == 2
++    assert [f['track_id'] for f in state['original_families']] == [2, 3]
++    assert not state['fallback'] and selection.termination_reason == CODE
++    proof = node._observe_return_completed_contact_failure(p, CODE)
++    assert contact_search_yield_proof_valid(proof)
++    assert proof['checked_count'] == 3 < proof['shortlist_count'] == 4
++    assert proof['yield_evidence']['budget_deadline_ns'] - proof['yield_evidence']['started_ns'] == 30_000_000_000
++    assert p.near_field_phase_deadline_sec == phase_deadline
++    assert node._observe_return_prepare_supplement(p, CODE)
++    assert node._observe_return_pending_supplement['view_index'] == 2
++    assert not node._observe_return_pending_supplement['contact_or_motion_authorized']
++
++
++@pytest.mark.parametrize('early', [['margin'], ['ik', 'transport'], ['margin', 'ik', 'wrong_plan']])
++def test_multiple_early_rejections_are_not_completed_collision_evidence(configured, monkeypatch, early):
++    node, p, clock, candidates = ready(configured, monkeypatch, candidate_count=len(early)+3)
++    kinds = early + ['collision', 'collision']
++    selection, calls, retries = search(node, p, clock, candidates, monkeypatch, results=kinds)
++    state = node._contact_yield_search
++    assert calls == list(range(1, len(kinds)+1)) and retries == []
++    assert [f['track_id'] for f in state['original_families']] == [len(early)+1, len(early)+2]
++    assert len(state['collision_receipts']) == 2 and not state['fallback']
++    assert selection.termination_reason == CODE
++    assert contact_search_yield_proof_valid(node._observe_return_completed_contact_failure(p, CODE))
++
++
++def test_duplicate_geometry_family_cannot_supply_two_completed_directions(configured, monkeypatch):
++    node, p, clock, candidates = ready(configured, monkeypatch)
++    node._stable_variant_runtime[(2, 0)]['sequence'] = deepcopy(node._stable_variant_runtime[(1, 0)]['sequence'])
++    selection, calls, retries = search(node, p, clock, candidates, monkeypatch)
++    assert calls == [1, 2, 3] and retries == []
++    state = node._contact_yield_search
++    assert len(state['attempted_families']) == len(state['original_families']) == 2
++    assert [f['track_id'] for f in state['original_families']] == [1, 3]
++    assert len({f['family_sha256'] for f in state['original_families']}) == 2
++    assert selection.termination_reason == CODE
++
++
++def test_all_early_rejections_exhaust_finite_candidates_without_a_certificate(configured, monkeypatch):
++    node, p, clock, candidates = ready(configured, monkeypatch, candidate_count=7)
++    phase = p.near_field_phase_deadline_sec
++    selection, calls, retries = search(node, p, clock, candidates, monkeypatch, results=['margin']*14)
++    assert calls == list(range(1, 8))*2
++    assert node._contact_yield_search['fallback'] and len(retries) == 7
++    assert not node._contact_yield_search['original_families']
++    assert not node._contact_yield_search['collision_receipts']
++    assert selection.termination_reason != CODE
++    assert not node._observe_return_prepare_supplement(p, CODE)
++    assert p.near_field_phase_deadline_sec == phase
++
++
++def test_early_rejections_still_hit_unchanged_child_time_budget(configured, monkeypatch):
++    node, p, clock, candidates = ready(configured, monkeypatch)
++    selection, calls, retries = search(node, p, clock, candidates, monkeypatch,
++        results=['margin']*8, seconds=[15., 15.])
++    state = node._contact_yield_search
++    assert state['first_pass_checked'] == 2
++    assert state['budget_deadline_ns'] - state['started_ns'] == 30_000_000_000
++    assert state['fallback'] and calls == [1, 2, 3, 4, 1, 2]
++    assert not state['original_families'] and not state['collision_receipts']
++    assert selection.termination_reason != CODE and retries
++
++
++def test_true_incumbent_after_early_failure_keeps_original_selection(configured, monkeypatch):
++    node, p, clock, candidates = ready(configured, monkeypatch)
++    selection, calls, retries = search(node, p, clock, candidates, monkeypatch,
++        results=['margin', 'success', 'collision', 'collision'])
++    assert selection.selected is not None and selection.selected.track_id == 2
++    assert node._contact_yield_search['incumbent_found']
++    assert not node._contact_yield_search['fallback']
++    assert selection.termination_reason != CODE
++    assert not node._observe_return_prepare_supplement(p, CODE)
++
++
++def test_parent_publication_reserve_still_prevents_boundary_yield(configured, monkeypatch):
++    node, p, clock, candidates = ready(configured, monkeypatch)
++    p.near_field_phase_deadline_sec = clock[0]*1e-9 + 6.
++    node._near_field_phase_deadline_sec = p.near_field_phase_deadline_sec
++    selection, calls, retries = search(node, p, clock, candidates, monkeypatch,
++        results=['collision']*8, seconds=[2., 2.])
++    state = node._contact_yield_search
++    assert state['budget_deadline_ns'] <= state['original_phase_deadline_ns'] - 2_000_000_000
++    assert not state['stopped']
++    assert selection.termination_reason != CODE
++    assert not node._observe_return_prepare_supplement(p, CODE)
++
++
++def test_second_complete_receipt_at_child_deadline_keeps_original_certificate_order(configured, monkeypatch):
++    node, p, clock, candidates = ready(configured, monkeypatch)
++    selection, calls, retries = search(node, p, clock, candidates, monkeypatch,
++        results=['margin', 'collision', 'collision'], seconds=[1., 14., 15.])
++    state = node._contact_yield_search
++    assert clock[0] == state['budget_deadline_ns']
++    assert calls == [1, 2, 3] and retries == []
++    assert not state['fallback'] and selection.termination_reason == CODE
++    assert contact_search_yield_proof_valid(node._observe_return_completed_contact_failure(p, CODE))
++
++
++def test_monotonic_child_deadline_still_stops_without_two_receipts(configured, monkeypatch):
++    node, p, clock, candidates = ready(configured, monkeypatch)
++    wall = [100.]
++    monkeypatch.setattr(observe_return_remote.time, 'monotonic', lambda: wall[0])
++    original = search_module.receipt
++    def consume_wall(*args):
++        value = original(*args)
++        wall[0] += 31.
++        return value
++    monkeypatch.setattr(search_module, 'receipt', consume_wall)
++    selection, calls, retries = search(node, p, clock, candidates, monkeypatch,
++        results=['collision'] + ['margin']*6)
++    state = node._contact_yield_search
++    assert state['first_pass_checked'] == 1 and state['fallback']
++    assert clock[0] < state['budget_deadline_ns']
++    assert len(state['original_families']) == 1
++    assert selection.termination_reason != CODE and retries
++
++
++def test_two_completed_non_grasp_rejections_do_not_create_collision_proof(configured, monkeypatch):
++    node, p, clock, candidates = ready(configured, monkeypatch)
++    original = search_module.receipt
++    def no_grasp_collision(*args):
++        value = original(*args)
++        value.update(failed_stage='approach', reason='strict approach collision')
++        return value
++    monkeypatch.setattr(search_module, 'receipt', no_grasp_collision)
++    selection, calls, retries = search(node, p, clock, candidates, monkeypatch)
++    state = node._contact_yield_search
++    assert len(state['original_families']) == 2 and not state['collision_receipts']
++    assert state['fallback'] and retries
++    assert selection.termination_reason != CODE
++    assert not node._observe_return_prepare_supplement(p, CODE)
+--- /dev/null
++++ b/src/alicia_grasp_modes/tests/fixtures/gen7_contact_yield_completed_budget.json
+@@ -0,0 +1,151 @@
++{
++  "record_id": "20261012T104800.873840Z_462e869d618f484285a6ca2fcd4f3303",
++  "gate_audit_sha256": "30f81a03f46091daef49413f2bc01a11ab2da4497b9091d373d32fbf3dd1d4b8",
++  "request_id": 28,
++  "selection": {
++    "generation": 7,
++    "mode": "unknown",
++    "stamp_ns": 1791802082869364261,
++    "strategy": "observe_return"
++  },
++  "recorded_contact_search_yield_attempt": {
++    "attempted_families": [
++      {
++        "family_sha256": "b8249099b2df5be9169feb67c23b6e6b28fcd7691d2d2cc82a6929cc366d0586",
++        "track_id": 24,
++        "variant_index": 1
++      },
++      {
++        "family_sha256": "3675b1ae13f4d79171749595250adcf3358f407068f2eaeca690a7c41a0b2861",
++        "track_id": 4,
++        "variant_index": 0
++      }
++    ],
++    "budget_deadline_ns": 1791802226635798931,
++    "collision_receipts": [
++      {
++        "accepted_stamp_ns": 1791802197241025363,
++        "evidence_sha256": "f69e621aa56d74d07803a95e8a82273e07061ec1067f9324c2ecae587c7aaba0",
++        "execution_authorized": false,
++        "failed_stage": "grasp",
++        "failure_code": "CONTACT_SEQUENCE_PRECHECK_FAILED",
++        "generation": 9,
++        "plan_id": "75e077bb9aeeecb9682a5e5b",
++        "reason": "predicted_command continuous geometry: target OBB collision at 13-end/left_finger",
++        "request_id": 28,
++        "scope": "read_only_candidate_constant_bias_prediction",
++        "sdk_stamp_ns": 1791802197186874663,
++        "snapshot_stamp_ns": 1791802178299691200,
++        "success": false,
++        "target_epoch": 9
++      }
++    ],
++    "deferred_height_families": [
++      "75e077bb9aeeecb9682a5e5b"
++    ],
++    "fallback": true,
++    "incumbent_found": false,
++    "original_families": [
++      {
++        "family_sha256": "3675b1ae13f4d79171749595250adcf3358f407068f2eaeca690a7c41a0b2861",
++        "track_id": 4,
++        "variant_index": 0
++      }
++    ],
++    "original_phase_deadline_ns": 1791802241416233216,
++    "started_ns": 1791802196635798931
++  },
++  "recorded_final_outcome": {
++    "code": "NEAR_FIELD_DIRECT_TIMEOUT",
++    "preview_valid": false,
++    "reason": "NEAR_FIELD_DIRECT_TIMEOUT",
++    "valid_plan": false
++  },
++  "first_pass_rejections": [
++    {
++      "track_id": 4,
++      "variant_index": 0,
++      "rejection": {
++        "code": "CONTACT_SEQUENCE_PRECHECK_FAILED",
++        "reason": "final registration-bound four-stage sequence failed strict MoveIt: predicted_command continuous geometry: target OBB collision at 13-end/left_finger"
++      },
++      "had_bound_precheck_failure": true
++    },
++    {
++      "track_id": 24,
++      "variant_index": 1,
++      "rejection": {
++        "code": "CONTACT_HEIGHT_REGISTRATION_MARGIN",
++        "reason": "support-normal translation evidence limit +/-2.676768 mm; maximum symmetric contact/support margin 2.642114 mm. Registration calibration/evidence must resolve a tighter normal-direction error budget; a historical maximum error is not a certified bound on future error."
++      },
++      "had_bound_precheck_failure": false
++    }
++  ],
++  "scope": "Recorded first pass values only; later completed-family callbacks in regression are synthetic, not a replay of an unrecorded successful view/grasp",
++  "recorded_final_rejection_times": [
++    {
++      "log_line": 3947,
++      "logged_unix_seconds": "1791802196.906533",
++      "track_id": 24,
++      "variant_index": 1,
++      "code": "CONTACT_HEIGHT_REGISTRATION_MARGIN",
++      "reason": "support-normal translation evidence limit +/-2.676768 mm; maximum symmetric contact/support margin 2.642114 mm. Registration calibration/evidence must resolve a tighter normal-direction error budget; a historical maximum error is not a certified bound on future error."
++    },
++    {
++      "log_line": 3949,
++      "logged_unix_seconds": "1791802203.705047",
++      "track_id": 4,
++      "variant_index": 0,
++      "code": "CONTACT_SEQUENCE_PRECHECK_FAILED",
++      "reason": "final registration-bound four-stage sequence failed strict MoveIt: predicted_command continuous geometry: target OBB collision at 13-end/left_finger"
++    },
++    {
++      "log_line": 3950,
++      "logged_unix_seconds": "1791802203.947969",
++      "track_id": 9,
++      "variant_index": 1,
++      "code": "CONTACT_SEQUENCE_PRECHECK_FAILED",
++      "reason": "nominal contact goal has unavoidable target OBB collision within unchanged pose/opening tolerances: left_finger"
++    },
++    {
++      "log_line": 3951,
++      "logged_unix_seconds": "1791802204.133124",
++      "track_id": 26,
++      "variant_index": 1,
++      "code": "CONTACT_HEIGHT_REGISTRATION_MARGIN",
++      "reason": "support-normal translation evidence limit +/-2.676768 mm; maximum symmetric contact/support margin 2.392651 mm. Registration calibration/evidence must resolve a tighter normal-direction error budget; a historical maximum error is not a certified bound on future error."
++    },
++    {
++      "log_line": 3957,
++      "logged_unix_seconds": "1791802232.150941",
++      "track_id": 16,
++      "variant_index": 1,
++      "code": "CONTACT_SEQUENCE_PRECHECK_FAILED",
++      "reason": "final registration-bound four-stage sequence failed strict MoveIt: predicted_command continuous geometry: target OBB collision at 12-end/left_finger"
++    },
++    {
++      "log_line": 3958,
++      "logged_unix_seconds": "1791802232.493340",
++      "track_id": 13,
++      "variant_index": 1,
++      "code": "CONTACT_SEQUENCE_PRECHECK_FAILED",
++      "reason": "nominal contact goal has unavoidable target OBB collision within unchanged pose/opening tolerances: left_finger"
++    },
++    {
++      "log_line": 3959,
++      "logged_unix_seconds": "1791802232.677981",
++      "track_id": 22,
++      "variant_index": 1,
++      "code": "CONTACT_HEIGHT_REGISTRATION_MARGIN",
++      "reason": "support-normal translation evidence limit +/-2.676768 mm; maximum symmetric contact/support margin 2.339894 mm. Registration calibration/evidence must resolve a tighter normal-direction error budget; a historical maximum error is not a certified bound on future error."
++    },
++    {
++      "log_line": 3961,
++      "logged_unix_seconds": "1791802239.423517",
++      "track_id": 17,
++      "variant_index": 1,
++      "code": "MOVEIT_TIMEOUT",
++      "reason": "final registration-bound four-stage sequence failed strict MoveIt: contact precheck requires the unchanged live near-field deadline"
++    }
++  ]
++}

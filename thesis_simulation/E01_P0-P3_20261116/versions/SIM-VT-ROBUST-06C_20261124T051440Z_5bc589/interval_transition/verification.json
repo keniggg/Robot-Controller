@@ -1,0 +1,19 @@
+{
+  "result": "PASS",
+  "finite_graph_edges_bit_reconciled": 61008,
+  "fresh_forward_coefficients_reconciled": 9,
+  "directed_intervals_cover_every_q_and_v": true,
+  "all_finite_domain_positions": true,
+  "all_source_times_finite": true,
+  "library_info": {
+    "sha256": "78f5455cbcbc2b4c1452f09a096aaa1d79893d63bbeb0bad93f610ddde19d264",
+    "disassembly_sha256": "0c5dbe3e87926b67fce91931fb1482e70a361dd5da5e6ce8b35cd29b5dd1e151",
+    "native_joint_branch": "mj_integratePos 0x1f4927..2f dispatch joint types 2/3 to 0x1f48e0 vmulsd; 0x1f48e5 vaddsd; inlined hinge/slide branch of mj_advance 0x182910 vmulsd / 0x182915 vaddsd",
+    "native_velocity_branch": "mj_advance inline at 0x182720/26 and 0x182730/37; BLAS mju_addToScl 0x1f63b0..bf same separated operations",
+    "mapped_mass": "mju_addScl separate vmulpd, vaddpd; mjd_smooth_vel native D, frozen sparse LDL numerical kernels used in detached memory"
+  },
+  "model_ownership": "scratch initialized from the full bound state; each forward keeps its stored sim time; no mj_step, position integrator, equivalent native advance, controllers or renders",
+  "integration": 0,
+  "dispatches": 0,
+  "forbidden_motion": 0
+}

@@ -1,0 +1,380 @@
+{
+  "figure": "F02_archived_mask_recovery",
+  "description": "Sealed wrist images, base prediction, current recovery support and offline error",
+  "scope": "Simulation-derived / offline replay",
+  "version": "SIM-VT-REGION-RECOVERY-01_20261122T020643Z_d36561",
+  "baseline_version": "SIM-VT-MASK-PROP-01_20261121T092955Z_b150a4",
+  "contact_version": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508",
+  "inputs": [
+    {
+      "relative_to_versions_root": "SIM-VT-MASK-PROP-01_20261121T092955Z_b150a4/results/causal_replay_per_frame.csv",
+      "sha256": "db1cfbefd786470ba571af6ad0dcf21d881d6c8fb3f0c49a7fccb3b68958d162",
+      "bytes": 6255675
+    },
+    {
+      "relative_to_versions_root": "SIM-VT-REGION-RECOVERY-01_20261122T020643Z_d36561/results/recovery_per_frame.csv",
+      "sha256": "8fe31dfde6923e690ed77bbf536e60482dd1d5517e3fdb4ab46e289e5ef4a70c",
+      "bytes": 34119142
+    },
+    {
+      "relative_to_versions_root": "SIM-VT-REGION-RECOVERY-01_20261122T020643Z_d36561/predictions/recovery/CONTACT__nominal/rows.jsonl",
+      "sha256": "c76a15b0f3e7edec709ed1c5d35b2792a9ea2b33edb5be110bf968dc501ccb27",
+      "bytes": 38598105
+    },
+    {
+      "relative_to_versions_root": "SIM-VT-REGION-RECOVERY-01_20261122T020643Z_d36561/results/recovery_scoring_receipt.json",
+      "sha256": "c2ac6073f92a04eb8366ed8f1bc856b704d99d34ef6a9434bb236fe1365fe2ff",
+      "bytes": 4139
+    }
+  ],
+  "script": {
+    "relative_to_versions_root": "SIM-VT-REGION-RECOVERY-01_20261122T020643Z_d36561/source/make_region_recovery_figures.py",
+    "sha256": "033996c4f6fca5fd0125490dd66b2c706f5aea176cc90aa82ac96f7d94e8b8b6",
+    "bytes": 31012
+  },
+  "configuration": {
+    "relative_to_versions_root": "SIM-VT-REGION-RECOVERY-01_20261122T020643Z_d36561/configs/region_figure_protocol.json",
+    "sha256": "30a3afe92474791608a4fff5ee827b47a8e83d485004e299ea83c80724a125c5",
+    "bytes": 967
+  },
+  "data": {
+    "snapshot_lineage": [
+      {
+        "exposure": {
+          "sequence": "CONTACT",
+          "branch": "nominal",
+          "method": "V1",
+          "arm": null,
+          "frame_id": "963",
+          "frame_uid": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508_formal:RUN:963",
+          "source_step": "32328",
+          "source_time_s": "64.65600000003072",
+          "delivery_step": "32328",
+          "delivery_time_s": "64.65600000003072",
+          "anchor_frame_id": "621",
+          "physical_source_group_id": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+          "rollout_id": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508_formal"
+        },
+        "rgb": {
+          "relative_to_versions_root": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508/raw/contact_attempt_001/vision/raw_rgb/000963.png",
+          "sha256": "f929d6988a12745aff2ea88eaa065c0c92d42c7a7e5993fc08b86bf005325e86"
+        },
+        "visible_truth": {
+          "relative_to_versions_root": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508/supervision/visibility_001_03/visible/000963.npy",
+          "sha256": "5195041af27ddd4ec61497b7cc508f763aeeb1990ee4b05d77033fe81d46b42e"
+        },
+        "m0_mask": {
+          "relative_to_versions_root": "SIM-VT-MASK-PROP-01_20261121T092955Z_b150a4/predictions/causal/CONTACT__nominal/masks/V1/000963.npy",
+          "sha256": "bdaf791b3f31a3598c6d7a9a219954a11edddc5de8c8e665f7ee5e9a6331fbef"
+        },
+        "recovery_rasters": {
+          "relative_to_versions_root": "SIM-VT-REGION-RECOVERY-01_20261122T020643Z_d36561/recovery_candidates/CONTACT__nominal/V1/000963.npz",
+          "sha256": "18eeee48e782195178622912a93961c19631253ca71f80586681b0fa9755770e",
+          "npz_channels": [
+            "base",
+            "appearance",
+            "geometry",
+            "joint",
+            "unknown",
+            "search"
+          ]
+        },
+        "counts": {
+          "base": 5840,
+          "appearance": 1663,
+          "geometry": 3639,
+          "joint": 1495,
+          "unknown": 3842,
+          "search": 5337
+        },
+        "display_crop_edges": [
+          301.0,
+          506.0,
+          488.0,
+          368.0
+        ],
+        "evaluation_m3": {
+          "tp_px": 6220,
+          "fp_px": 1115,
+          "fn_px": 2084,
+          "iou": 0.6603673426053721
+        },
+        "evaluation_m0": {
+          "tp_px": 4725,
+          "fp_px": 1115,
+          "fn_px": 3579,
+          "iou": 0.5016456099373606
+        }
+      },
+      {
+        "exposure": {
+          "sequence": "CONTACT",
+          "branch": "nominal",
+          "method": "V1",
+          "arm": null,
+          "frame_id": "964",
+          "frame_uid": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508_formal:RUN:964",
+          "source_step": "32362",
+          "source_time_s": "64.72400000003056",
+          "delivery_step": "32362",
+          "delivery_time_s": "64.72400000003056",
+          "anchor_frame_id": "621",
+          "physical_source_group_id": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+          "rollout_id": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508_formal"
+        },
+        "rgb": {
+          "relative_to_versions_root": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508/raw/contact_attempt_001/vision/raw_rgb/000964.png",
+          "sha256": "a79d747325ab5c255063e5d92452105a13ddaa72f18fac8ad56fa6fec56c491a"
+        },
+        "visible_truth": {
+          "relative_to_versions_root": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508/supervision/visibility_001_00/visible/000964.npy",
+          "sha256": "30ae0f7430eebc5482fc36cb99cdeb1cf5e3bcadc00db65a873a1b76c8cf562a"
+        },
+        "m0_mask": {
+          "relative_to_versions_root": "SIM-VT-MASK-PROP-01_20261121T092955Z_b150a4/predictions/causal/CONTACT__nominal/masks/V1/000964.npy",
+          "sha256": "659698b44d8bb1163d2f7c7d2155fe706c0574b32cd2a5f327ca01ebfaab2033"
+        },
+        "recovery_rasters": {
+          "relative_to_versions_root": "SIM-VT-REGION-RECOVERY-01_20261122T020643Z_d36561/recovery_candidates/CONTACT__nominal/V1/000964.npz",
+          "sha256": "ae431aa4f2257743b8a1804ecfa82c61a56ffdad799eb36b76214d77258df4bd",
+          "npz_channels": [
+            "base",
+            "appearance",
+            "geometry",
+            "joint",
+            "unknown",
+            "search"
+          ]
+        },
+        "counts": {
+          "base": 5763,
+          "appearance": 1672,
+          "geometry": 3615,
+          "joint": 1529,
+          "unknown": 3795,
+          "search": 5324
+        },
+        "display_crop_edges": [
+          301.0,
+          507.0,
+          488.0,
+          369.0
+        ],
+        "evaluation_m3": {
+          "tp_px": 6192,
+          "fp_px": 1100,
+          "fn_px": 2086,
+          "iou": 0.6602687140115163
+        },
+        "evaluation_m0": {
+          "tp_px": 4663,
+          "fp_px": 1100,
+          "fn_px": 3615,
+          "iou": 0.49722755384943484
+        }
+      },
+      {
+        "exposure": {
+          "sequence": "CONTACT",
+          "branch": "nominal",
+          "method": "V1",
+          "arm": null,
+          "frame_id": "1000",
+          "frame_uid": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508_formal:RUN:1000",
+          "source_step": "33562",
+          "source_time_s": "67.12400000002496",
+          "delivery_step": "33562",
+          "delivery_time_s": "67.12400000002496",
+          "anchor_frame_id": "621",
+          "physical_source_group_id": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+          "rollout_id": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508_formal"
+        },
+        "rgb": {
+          "relative_to_versions_root": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508/raw/contact_attempt_001/vision/raw_rgb/001000.png",
+          "sha256": "a620954c87a999dc05775265ea61324c56d6ef33999c51614a4e9380ea043c17"
+        },
+        "visible_truth": {
+          "relative_to_versions_root": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508/supervision/visibility_001_00/visible/001000.npy",
+          "sha256": "7fcf629a55774cc41304d773513c5f283a1053ad37f44a8d433211da7ca96043"
+        },
+        "m0_mask": {
+          "relative_to_versions_root": "SIM-VT-MASK-PROP-01_20261121T092955Z_b150a4/predictions/causal/CONTACT__nominal/masks/V1/001000.npy",
+          "sha256": "e77c10d69cf8c05885e7807551a426062249a61225bb0f0ada87f0f085dd9ed5"
+        },
+        "recovery_rasters": {
+          "relative_to_versions_root": "SIM-VT-REGION-RECOVERY-01_20261122T020643Z_d36561/recovery_candidates/CONTACT__nominal/V1/001000.npz",
+          "sha256": "0ccdaa3ff57a4a0c746254fa3bcb77bfba08ed3544a65d8d6557347042936315",
+          "npz_channels": [
+            "base",
+            "appearance",
+            "geometry",
+            "joint",
+            "unknown",
+            "search"
+          ]
+        },
+        "counts": {
+          "base": 5215,
+          "appearance": 1576,
+          "geometry": 3533,
+          "joint": 1441,
+          "unknown": 3648,
+          "search": 5089
+        },
+        "display_crop_edges": [
+          301.0,
+          513.0,
+          488.5,
+          372.64
+        ],
+        "evaluation_m3": {
+          "tp_px": 5637,
+          "fp_px": 1019,
+          "fn_px": 2407,
+          "iou": 0.6219794769943727
+        },
+        "evaluation_m0": {
+          "tp_px": 4196,
+          "fp_px": 1019,
+          "fn_px": 3848,
+          "iou": 0.46298135275295155
+        }
+      },
+      {
+        "exposure": {
+          "sequence": "CONTACT",
+          "branch": "nominal",
+          "method": "V1",
+          "arm": null,
+          "frame_id": "1006",
+          "frame_uid": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508_formal:RUN:1006",
+          "source_step": "33762",
+          "source_time_s": "67.52400000002403",
+          "delivery_step": "33762",
+          "delivery_time_s": "67.52400000002403",
+          "anchor_frame_id": "621",
+          "physical_source_group_id": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+          "rollout_id": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508_formal"
+        },
+        "rgb": {
+          "relative_to_versions_root": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508/raw/contact_attempt_001/vision/raw_rgb/001006.png",
+          "sha256": "015637dae91430dba737ae8b08cbe22319cd742d7cbbbf53bb6523b3f05a9a30"
+        },
+        "visible_truth": {
+          "relative_to_versions_root": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508/supervision/visibility_001_02/visible/001006.npy",
+          "sha256": "9d1a725f214c1224a66cee22d460063f0c94ffe20eabdbbfd29c08ba7a9e12cc"
+        },
+        "m0_mask": {
+          "relative_to_versions_root": "SIM-VT-MASK-PROP-01_20261121T092955Z_b150a4/predictions/causal/CONTACT__nominal/masks/V1/001006.npy",
+          "sha256": "cf841d000ce49ead7d124801640623ed37bae39600f0ae7205fa3a712407ab65"
+        },
+        "recovery_rasters": {
+          "relative_to_versions_root": "SIM-VT-REGION-RECOVERY-01_20261122T020643Z_d36561/recovery_candidates/CONTACT__nominal/V1/001006.npz",
+          "sha256": "058d342509a5a029faf5b5bd849e3fac3d430551dfa1c09c63adc493cd633452",
+          "npz_channels": [
+            "base",
+            "appearance",
+            "geometry",
+            "joint",
+            "unknown",
+            "search"
+          ]
+        },
+        "counts": {
+          "base": 5222,
+          "appearance": 1591,
+          "geometry": 3525,
+          "joint": 1433,
+          "unknown": 3668,
+          "search": 5101
+        },
+        "display_crop_edges": [
+          300.0,
+          512.0,
+          488.5,
+          372.64
+        ],
+        "evaluation_m3": {
+          "tp_px": 5633,
+          "fp_px": 1022,
+          "fn_px": 2408,
+          "iou": 0.6215381220346463
+        },
+        "evaluation_m0": {
+          "tp_px": 4200,
+          "fp_px": 1022,
+          "fn_px": 3841,
+          "iou": 0.4634227077126779
+        }
+      },
+      {
+        "exposure": {
+          "sequence": "CONTACT",
+          "branch": "nominal",
+          "method": "V1",
+          "arm": null,
+          "frame_id": "1012",
+          "frame_uid": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508_formal:RUN:1012",
+          "source_step": "33962",
+          "source_time_s": "67.9240000000231",
+          "delivery_step": "33962",
+          "delivery_time_s": "67.9240000000231",
+          "anchor_frame_id": "621",
+          "physical_source_group_id": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+          "rollout_id": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508_formal"
+        },
+        "rgb": {
+          "relative_to_versions_root": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508/raw/contact_attempt_001/vision/raw_rgb/001012.png",
+          "sha256": "01c0df27647d99809fb8d0f4d348921c75ca01037355f77f7eb7718461348a6a"
+        },
+        "visible_truth": {
+          "relative_to_versions_root": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508/supervision/visibility_001_00/visible/001012.npy",
+          "sha256": "a4b8bda99b084a681d18c0649aa2ae8189f40fae54febb4a1428e0722fb7cd7d"
+        },
+        "m0_mask": {
+          "relative_to_versions_root": "SIM-VT-MASK-PROP-01_20261121T092955Z_b150a4/predictions/causal/CONTACT__nominal/masks/V1/001012.npy",
+          "sha256": "4d831e66ab1948013cdb833c4f0fe5ca15b3dcc4f8e8b353f7cd346650b874b0"
+        },
+        "recovery_rasters": {
+          "relative_to_versions_root": "SIM-VT-REGION-RECOVERY-01_20261122T020643Z_d36561/recovery_candidates/CONTACT__nominal/V1/001012.npz",
+          "sha256": "662490a9e4ce4e1a876991caa3a3d94c34f2bbe5ac6b90f1fb6e7ba8a1402e01",
+          "npz_channels": [
+            "base",
+            "appearance",
+            "geometry",
+            "joint",
+            "unknown",
+            "search"
+          ]
+        },
+        "counts": {
+          "base": 5222,
+          "appearance": 1588,
+          "geometry": 3521,
+          "joint": 1429,
+          "unknown": 3671,
+          "search": 5100
+        },
+        "display_crop_edges": [
+          300.0,
+          512.0,
+          488.5,
+          372.64
+        ],
+        "evaluation_m3": {
+          "tp_px": 5631,
+          "fp_px": 1020,
+          "fn_px": 2410,
+          "iou": 0.6214545855865798
+        },
+        "evaluation_m0": {
+          "tp_px": 4202,
+          "fp_px": 1020,
+          "fn_px": 3839,
+          "iou": 0.46374572343008497
+        }
+      }
+    ],
+    "rendering": "native pixel overlays; crop is a display setting only"
+  }
+}

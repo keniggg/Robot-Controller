@@ -1,0 +1,129 @@
+{
+  "status": "PASS",
+  "source_sha256": "ebfd21f0bb9df641f6f8080820014ed422e071406f9585381ac15d101138290f",
+  "model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+  "reference_sha256": "147823affe49e76ddf7ac1a03e36c395c71a4152cb1b916ca2a48e601fb00f24",
+  "original_native_admission": {
+    "path": "plans/approach/native_admission.json",
+    "sha256": "9945a38145ebda442de13596d7a905cac6f9bfce623ee3b64f18d3778a3e96ec"
+  },
+  "chosen_candidate": "C01",
+  "phase": [
+    "finite_closure",
+    "post_stop_observe"
+  ],
+  "approach_arm_final_rad": [
+    -1.8620476065466467,
+    -0.7155841313736523,
+    1.1558883356860161,
+    0.0048169549607490975,
+    -1.080892927512332,
+    1.011317480570731
+  ],
+  "initial_commanded_opening_m": 0.05,
+  "minimum_commanded_opening_m": 0.01956,
+  "closure_opening_speed_m_s": 0.019,
+  "actuator_speed_limit_per_side_m_s": 0.0095,
+  "dt_s": 0.002,
+  "maximum_aperture_decrease_m_per_step": 3.8e-05,
+  "maximum_commanded_opening_decrease_m": 0.030440000000000002,
+  "maximum_close_travel_per_finger_m": 0.015220000000000001,
+  "closing_steps": 803,
+  "closing_decrement_intervals": 802,
+  "longest_closure_s": 1.606,
+  "maximum_post_stop_observation_s": 0.5,
+  "maximum_post_stop_observation_steps": 250,
+  "position_units": "SI m signed left slider increases toward zero; right decreases toward zero; q_right-q_left is joint-coordinate opening",
+  "closure_command_provenance": "E02-B p1_final_vision view_contact_01, run_physics_b gap_move and final 0.01956 m opening, reauthorized as bound only",
+  "close_scope": "Stop after first causal confirmed single or bilateral contact with no drive beyond the bounded curve",
+  "command_planned_symmetrical": true,
+  "uses_target_truth_for_tactile_or_visual": false,
+  "source_phase_hold_s": 0.67,
+  "arrival": {
+    "max_arm_error_rad": 0.05,
+    "max_arm_velocity_rad_s": 0.01,
+    "max_finger_velocity_m_s": 0.00025,
+    "min_pad_clearance_m": 0.001,
+    "min_contact_onset_coordinate_clearance_m": 0.001,
+    "minimum_clearance_basis": "Positive distance in signed joint-coordinate gap between current live 50 mm open state and first qualified solver event (nominal 19.35mm; measured-proxy 11.35mm). 1 mm minimum is a conservative design margin, not Cartesian pad-distance calibration.",
+    "pose_speed_basis": "SETTLE/CONTROL-HANDOFF original .05rad and stationary .01rad/s arm, .00025m/s fingers; prior archived same-command measured .016208rad,.001812rad/s.",
+    "compiled_collision_witness_required": true
+  },
+  "on_arrival_before_closure": "Actual measured positions/velocities and uncontaminated open active-contact guard; independently reconstruct private same-state MjData and check bounded qualified contact corridor, zero extra integration",
+  "nominal_exact_arm_first_right_contact": {
+    "gap_coordinate_m": 0.03064999999999945,
+    "finger_target_contacts": [
+      {
+        "geom_pair": [
+          21,
+          20
+        ],
+        "finger": "right",
+        "midpoint_body": [
+          0.005892375455076482,
+          -0.0009708145640456682,
+          -0.0004923101862112693
+        ],
+        "finger_point_body": [
+          0.005892759279734487,
+          -0.0009703229744055577,
+          -0.0005011994617147849
+        ],
+        "normal_body": [
+          0.043072511321805104,
+          0.055165815684956626,
+          -0.9975477389820736
+        ],
+        "dist_m": -1.7822255830257433e-05,
+        "force_n": 0.07583839567527693,
+        "efc_address": 1
+      }
+    ],
+    "other_geom_pairs": []
+  },
+  "archived_measured_arm_replay_first_right_contact": {
+    "gap_coordinate_m": 0.03864999999999968,
+    "finger_target_contacts": [
+      {
+        "geom_pair": [
+          21,
+          20
+        ],
+        "finger": "right",
+        "midpoint_body": [
+          0.007539911381019705,
+          -0.0022382818226283608,
+          -0.0004971351309747393
+        ],
+        "finger_point_body": [
+          0.007540048468912205,
+          -0.0022381644772188807,
+          -0.0005003321282746872
+        ],
+        "normal_body": [
+          0.042812058253704745,
+          0.03664655145629481,
+          -0.9984108162146685
+        ],
+        "dist_m": -6.404172006189515e-06,
+        "force_n": 0.07041994528365146,
+        "efc_address": 1
+      }
+    ],
+    "other_geom_pairs": []
+  },
+  "offline_static_evidence": {
+    "path": "evidence/approach/archived_measured_arm_static_probe.json",
+    "sha256": "222ec9e7648da887cb210e0c423e4f2d19d4f073b327f158e57f5f9d899fe7be"
+  },
+  "archived_measured_arm_source": {
+    "path": "evidence/approach/historical_grasp_arrival_summary.json",
+    "sha256": "e96b368ef5766bff0e9e2fd3d45b61745f205bdcf5cda8646ee5dfa2e4f98fb2"
+  },
+  "static_qualification_scope": "No physics integration, only archived pose migration with same model geometry and current support. No planned-force persistence or physical result claim.",
+  "static_geom_distance_disposition": "Near-boundary mesh distance API can be negative for an unforced clear pair under this frozen model. Open collision witness is the compiled contact set and positive first eligible slider-gap margin.",
+  "actual_physics_apply_authority": false,
+  "hardware_connected": false,
+  "physics_steps": 0,
+  "control_writes": 0
+}

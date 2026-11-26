@@ -1,0 +1,65 @@
+{
+  "physical_sources": 1,
+  "formal_steps": 22835,
+  "first_boundary_excluded": true,
+  "e6": "actual minus applied reference in same source step, radians",
+  "chronological": true,
+  "fingers_fixed_m": [
+    -0.025,
+    0.025
+  ],
+  "lo": [
+    -1.9435319131844153e-08,
+    -0.01295869586213183,
+    -0.011698929114996759,
+    1.2222916973211873e-06,
+    -0.0018034637687665,
+    -0.0048463585891169725
+  ],
+  "hi": [
+    0.00014973514796179366,
+    -0.003188084299889593,
+    -0.004460832355113797,
+    0.00034418303810716117,
+    0.00206482876964309,
+    -1.3316357714614202e-05
+  ],
+  "single_order": "J1 low,J1 high,...,J6 high; all other axes zero",
+  "corners": "64 Cartesian products of observed signed endpoints; also test entire continuous box, nominal, and isolated one-axis biases separately",
+  "frozen_subset_25": [
+    1,
+    200,
+    246,
+    270,
+    274,
+    694,
+    1903,
+    3806,
+    4748,
+    5709,
+    7612,
+    9515,
+    11418,
+    13320,
+    14397,
+    14401,
+    15059,
+    15223,
+    15316,
+    15355,
+    17111,
+    17126,
+    19029,
+    20932,
+    22835
+  ],
+  "historical_joint2_positive": 0,
+  "historical_joint3_positive": 0,
+  "zero_outside_box_axes": [
+    2,
+    3,
+    4,
+    6
+  ],
+  "unmeasured": "Errors on hold_A, move_B and hold_B and robustness of independent sources are unknown."
+}

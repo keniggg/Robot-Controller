@@ -1,0 +1,62 @@
+{
+  "experiment": "SIM-VT-QUALITY-TRAJ-01",
+  "version": "SIM-VT-QUALITY-TRAJ-01_20261121T044849Z_8ea49b",
+  "scope": "simulation-derived",
+  "sealed_research_artifacts": [
+    {
+      "path": "configs/experiment_protocol.json",
+      "sha256": "cfa5b2f39356f77d0ab74e8d2cd093a7641fec3ebedd41039ed8175ce9a5936b"
+    },
+    {
+      "path": "results/acceptance.json",
+      "sha256": "cdfe4a8a8cf66c1e6bb7e46099fa8e59253a769910736ea7fbdd5617878d8089"
+    },
+    {
+      "path": "results/quality_assessment/quality_summary.json",
+      "sha256": "6468b339fb4cd1496d3754d88b22a79450a8f0134ed79a908c7e9627702e6e17"
+    },
+    {
+      "path": "results/quality_assessment/quality_per_exposure.csv",
+      "sha256": "4c00383eefd68687ccd1e70379cb8c99dcb38fe79dba028ab910f9ced23fee39"
+    },
+    {
+      "path": "results/quality_assessment/quality_policy_metrics.csv",
+      "sha256": "f2c7cb837eb9ece89d20069e0c991d47ceeadc474faadcde37f27efd9a865bbe"
+    },
+    {
+      "path": "results/quality_assessment/quality_events.csv",
+      "sha256": "78dac134543964799c529e02a2044f539122542016e558941ca13eddbabce5c4"
+    },
+    {
+      "path": "results/quality_assessment/quality_episodes.csv",
+      "sha256": "23a2da5602de5f9c4ba2ade45f381b74cd0fb788cc02218ba09152fc92daae78"
+    },
+    {
+      "path": "audit/runtime_reference_readback.json",
+      "sha256": "811f28e3e6d84f6fec866b9be0255490e2960503e072df060114e3e9bb795468"
+    },
+    {
+      "path": "audit/pre_freeze_schedule_budget_update.json",
+      "sha256": "6232af24596a891a654063cd2dd469a0300a7e43e387935f64ebfae5bc9b022e"
+    },
+    {
+      "path": "audit/stop_decision.json",
+      "sha256": "a341f72452997fd842c2479aeca7f798b448f8b9e3184b6141ff678266dbaf95"
+    },
+    {
+      "path": "figures/figure_manifest.json",
+      "sha256": "7a3d711a471f9615f43d5f7cc81a47a99c7f8f4ec2d1340163517980cd764d9c"
+    },
+    {
+      "path": "reports/SIM-VT-QUALITY-TRAJ-01_验收报告.md",
+      "sha256": "d52e43f564a2821103cfc04ccf15e27753c8140c60c8ff25ebfee24a8425c912"
+    },
+    {
+      "path": "复现说明.md",
+      "sha256": "9ab84a32fd138c1f01012c6a632cd060144f07898893592f931f76096a85e121"
+    }
+  ],
+  "physical_trajectory_count": 3,
+  "new_independent_initialization_count": 0,
+  "formal_m0_m6": "HOLD"
+}

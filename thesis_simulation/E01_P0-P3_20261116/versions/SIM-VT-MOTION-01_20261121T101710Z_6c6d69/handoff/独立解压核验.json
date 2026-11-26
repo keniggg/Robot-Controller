@@ -1,0 +1,22 @@
+{
+  "status": "INDEPENDENT_EXTRACTION_AND_READBACK_PASS",
+  "file": "Windows_手动交接_SIM-VT-MOTION-01_20261121T101710Z_6c6d69.zip",
+  "bytes": 63516671,
+  "sha256": "eac136fddc0dd08debffe1109fddb8be7f7b02e39d5d8d79d9d64f8e4960e540",
+  "payload_files": 7681,
+  "total_members": 7682,
+  "package_member_manifest_sha256": "b4050aa682d47b52fb61aab4edabeb559c1c8b25dd3f3503a7c4cbb22500ba79",
+  "readonly_recount": {
+    "status": "READBACK_PASS",
+    "mode": "full",
+    "exposure_method_rows": 4432,
+    "contact_method_rows": 26,
+    "gate_summary_rows": 72,
+    "physical_source_group_ids": 3,
+    "archived_rollouts": 6,
+    "coobservation_summary_rows": 8,
+    "candidate_IoU_rebuilt_from_sealed_pixel_counts": true,
+    "scientific_scope": "offline score, state and provenance tables; regenerating rasters requires parent RGB-D"
+  },
+  "full_raw_algorithm_replay_requires_pinned_parent_RGBD": true
+}

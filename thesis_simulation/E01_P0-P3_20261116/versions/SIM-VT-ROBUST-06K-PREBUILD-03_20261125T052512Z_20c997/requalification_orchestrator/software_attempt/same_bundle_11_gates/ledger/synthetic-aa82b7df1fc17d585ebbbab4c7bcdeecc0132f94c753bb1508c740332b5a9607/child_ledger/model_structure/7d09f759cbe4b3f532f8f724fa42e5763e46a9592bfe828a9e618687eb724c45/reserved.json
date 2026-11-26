@@ -1,0 +1,8 @@
+{
+  "stage": "model_structure",
+  "manifest_pin": "7d09f759cbe4b3f532f8f724fa42e5763e46a9592bfe828a9e618687eb724c45",
+  "start_utc": "2026-11-25T05:29:05.737464+00:00",
+  "fixture": true,
+  "motion_permission": false,
+  "real_model_calls": 0
+}

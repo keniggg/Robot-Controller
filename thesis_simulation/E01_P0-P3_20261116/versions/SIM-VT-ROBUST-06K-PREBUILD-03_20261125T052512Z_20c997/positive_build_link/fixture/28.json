@@ -1,0 +1,9 @@
+{
+  "scope": "inert fixture, pre-dispatch artifact identity binding; no dynamic model load",
+  "input": {
+    "expected_dso": "fe00e86643adba934efe85ee8334d4be02e82ced2e50b42165cb4f1c82bdd7e2",
+    "presented_dso": "36c54d6bac6d6d00cc4d92a4e4ef6d4784ddf8c140d7cbf3ae689ed944362277"
+  },
+  "reason": "MAPPED_DSO_DIGEST_CHANGED",
+  "permitted": false
+}

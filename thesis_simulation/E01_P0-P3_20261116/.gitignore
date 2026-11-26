@@ -1,0 +1,15 @@
+source_snapshot/
+camera_history/rgbd_samples/
+datasets/
+results/
+figures/
+screenshots/
+videos/
+logs/
+project/simulation/reference_scene/
+project/vendor/
+__pycache__/
+*.pyc
+
+checkpoints/
+camera_history/

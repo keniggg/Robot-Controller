@@ -1,0 +1,74 @@
+{
+  "STATE_RESTORE_IDENTITY": {
+    "status": "PASS",
+    "reason": "zero-step import and one forward; all 146 state elements bit-identical",
+    "evidence": {
+      "path": "runs/restore_v3/restore_identity.json",
+      "size_bytes": 32759,
+      "sha256": "f61a1752937fb71651da8b536e14f76636de6a586edf3c9315242c12716cdbfe"
+    }
+  },
+  "GRIPPER_JOINT_MAPPING": {
+    "status": "PASS",
+    "reason": "exact named SI positions, no conversion or clamping; ten targeted tests",
+    "evidence": {
+      "path": "evaluation/bilateral_mapping_receipt.json",
+      "size_bytes": 8275,
+      "sha256": "73ce24d36c9e2a35a40ce0af8bd7474f77d98456bfc82551cb2e82c085665108"
+    }
+  },
+  "BILATERAL_APERTURE_SEMANTICS": {
+    "status": "PASS",
+    "reason": "independent joint travel, command stroke and CAD mesh projection",
+    "evidence": {
+      "path": "runs/restore_v3/restore_identity.json",
+      "size_bytes": 32759,
+      "sha256": "f61a1752937fb71651da8b536e14f76636de6a586edf3c9315242c12716cdbfe"
+    }
+  },
+  "NATIVE_LIMIT_CONSISTENCY": {
+    "status": "PARTIAL",
+    "reason": "joint model ranges agree; strict legacy native input cap and mimic cannot represent measured endpoint",
+    "evidence": {
+      "path": "evaluation/gripper_semantics_audit.json",
+      "size_bytes": 4982,
+      "sha256": "c2e361715f4ac3b2d3d3b619ecfcbbf9d03fc7773095ac29a7c5c0aa7963a6f8"
+    }
+  },
+  "MOVEIT_START_STATE": {
+    "status": "BLOCKED",
+    "reason": "right cap and exact mimic incompatibility",
+    "evidence": {
+      "path": "evaluation/native_admission.json",
+      "size_bytes": 3839,
+      "sha256": "7133ef1d2d9376f111738d987f6ced17670599561a0a962d0e66487bc4794288"
+    }
+  },
+  "NATIVE_FCL": {
+    "status": "BLOCKED",
+    "reason": "start precondition fails; no new FCL query or collision result",
+    "evidence": {
+      "path": "evaluation/native_admission.json",
+      "size_bytes": 3839,
+      "sha256": "7133ef1d2d9376f111738d987f6ced17670599561a0a962d0e66487bc4794288"
+    }
+  },
+  "STATIC_PLANNING": {
+    "status": "NOT_RUN",
+    "reason": "no native start/FCL",
+    "evidence": {
+      "path": "evaluation/native_admission.json",
+      "size_bytes": 3839,
+      "sha256": "7133ef1d2d9376f111738d987f6ced17670599561a0a962d0e66487bc4794288"
+    }
+  },
+  "NONZERO_OBSERVATION_PLAN": {
+    "status": "NOT_RUN",
+    "reason": "no prerequisite static plan or FCL",
+    "evidence": {
+      "path": "evaluation/native_admission.json",
+      "size_bytes": 3839,
+      "sha256": "7133ef1d2d9376f111738d987f6ced17670599561a0a962d0e66487bc4794288"
+    }
+  }
+}

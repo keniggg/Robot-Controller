@@ -1,0 +1,30 @@
+{
+  "concrete_source_sha256": "d4e67cb7f4e552bd2df59ad0e116456c3da20745d1781fce4e62bc207ca440b4",
+  "inflight_source_sha256": "b641c854aaad688f0c712a43283be623e0f2ff563dbd591235d4728eafe2ba1f",
+  "shape_sha256": "dcedc6b4fce1c98fddd29bbff123f7ecfc0abe77a297e02c1a04b1342ec3af36",
+  "equilibrium_reference": "for frozen index j move only q1 centre to r1[j]; other q8 frozen and v8,warm8 at zero",
+  "geometry_binding": {
+    "model_sha256": "c2e4f6d7c16eb34306a412a0b2a035a842cf6f5157fb15730e1181d07724007c",
+    "scene_sha256": "bc73d823248d5f0edf23d71af8d9b2578e05cd4ecdd0ca6d7b9e5f85ef35bf0a",
+    "path_sha256": "99fe4dd38fa36777366bf976fa217bf81d9b5b6076796a985817a89e7544a3e2",
+    "state_vector_sha256": "7a811f8a113bdc2e48ffb45d4c5c3efb1f4433ec09d5525347c81436190971ed"
+  },
+  "unique_final_references": 247,
+  "timing_histories": 493,
+  "held_boundaries_each": 248,
+  "number_of_tested_points": 61256,
+  "inside_at_freeze": 39,
+  "inside_at_last_boundary": 247,
+  "inside_through_whole_finite_window": 39,
+  "latest_first_entry_relative_steps": 142,
+  "latest_final_suffix_entry_relative_steps": 142,
+  "latest_final_suffix_entry_nominal_sim_s": 0.28400000000000003,
+  "largest_endpoint_norm_over_R_upper": 0.20133022934948128,
+  "earliest_finite_exit_downstream_of_a_previous_entry": false,
+  "proof_method": "outward binary64 products/sums for verified P and represented z=(x-xc)/scale; strict comparison with outward R^2; includes original 246 frozen edges and one inflight allowance",
+  "post_247_edge_behavior": null,
+  "containment_of_Fh_for_all_Xhold": null,
+  "actual_SETTLED_or_HOLD_time": null,
+  "physical_trials": 0,
+  "integration_count": 0
+}

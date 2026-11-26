@@ -1,0 +1,42 @@
+[
+  {
+    "id": "F01",
+    "title": "双指有限阻抗的位置储能界",
+    "sha256": {
+      "figures/numerical_sources/F01.json": "f6606bbf6d18ecffef58fff7b529f89cdc85b38f171dec4c85aaedc5f5111f13",
+      "figures/make_figures.py": "17869f78cd5741a6bbdea5938b1761e7752f0b42a99c6f51ba61414ee92a8200",
+      "figures/thesis_png/F01.png": "1e05a8d597ee66d476ca8881516b34600bbb24735f64c07d2f9b90a50d9f1fa8",
+      "figures/thesis_pdf/F01.pdf": "9c6a6459fef2beb98de300f4537e7461e982bfd13fd9b675627dfd2d4e5da83d"
+    }
+  },
+  {
+    "id": "F02",
+    "title": "同一初态的瞬时加速度与首个隐式更新",
+    "sha256": {
+      "figures/numerical_sources/F02.json": "89dcae272495fd78f12ddd6a24a87d438f06eb479ad1dbcc538223571f2ada75",
+      "figures/make_figures.py": "17869f78cd5741a6bbdea5938b1761e7752f0b42a99c6f51ba61414ee92a8200",
+      "figures/thesis_png/F02.png": "9ab2dff3b87bfe3740f4350e1baa19c34b6b878a0d320f82ccbbdcd50f66081d",
+      "figures/thesis_pdf/F02.pdf": "7b60206d40c1831dde2f1a201b7651fe470000a1806b246679559fb7bbc12299"
+    }
+  },
+  {
+    "id": "F03",
+    "title": "同一局部域内的单步能量变化",
+    "sha256": {
+      "figures/numerical_sources/F03.json": "503ba6d53fbc0460f3eed98ca7ad25b2eb36cd9fde1f50160279eeea96c5fa74",
+      "figures/make_figures.py": "17869f78cd5741a6bbdea5938b1761e7752f0b42a99c6f51ba61414ee92a8200",
+      "figures/thesis_png/F03.png": "111ed039bdfef3fb268570315f409aeb7666e0e5a013689df983926b1f8bc369",
+      "figures/thesis_pdf/F03.pdf": "e844fa320868bc3da472ad583d6304c80097cc95861ffb3fe8d9f2f777768bac"
+    }
+  },
+  {
+    "id": "F04",
+    "title": "三条封存物理序列的接触共观测",
+    "sha256": {
+      "figures/numerical_sources/F04.json": "b4397db75f8034390fffe9dfa482f34936c8bf3dc7d03a6dd1150119d7687be8",
+      "figures/make_figures.py": "17869f78cd5741a6bbdea5938b1761e7752f0b42a99c6f51ba61414ee92a8200",
+      "figures/thesis_png/F04.png": "aa0629a4a8694795e1ec687c8a336a7c70ac45832000a41aae77e7941b45d83b",
+      "figures/thesis_pdf/F04.pdf": "99996f9dab08da1ea8fa6ef0840763d7024b70d3f8183746046a76e82ee16126"
+    }
+  }
+]

@@ -1,0 +1,27 @@
+[
+  {
+    "version": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508",
+    "file": "raw/contact_attempt_001/observation_result.json",
+    "sha256": "e6a9b6221698492d946d214db37f918fe39d9c10d4a1affb4bb60614e29abffe"
+  },
+  {
+    "version": "SIM-VT-M3-ONLINE-01_20261122T030453Z_7399a9",
+    "file": "raw/contact_attempt_001/observation_result.json",
+    "sha256": "e2a074c96b609c865380102611eafc2fea1da86c25ec3ca757eddc54f34d6638"
+  },
+  {
+    "version": "SIM-VT-M3-INDEP-01_20261122T042025Z_e2d526",
+    "file": "raw/contact_attempt_001/observation_result.json",
+    "sha256": "4bbd73240a14e31608589f66328706c4a48dcf5b58b764369d43a978be808ea2"
+  },
+  {
+    "version": "SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877",
+    "file": "raw/contact_attempt_001/observation_result.json",
+    "sha256": "af9dfc962a54f5bdcc107f0395dc77d5d9d56f80aa117fc3d63faa5c82f8be7d"
+  },
+  {
+    "version": "SIM-VT-ROBUST-06D_20261124T054956Z_b5ca3c",
+    "file": "phase2_preparation/实验矩阵.json",
+    "sha256": "620485fa7dbce509708cfd0945fd04b90cc8f046957e62abaa33d89cf3b34c00"
+  }
+]

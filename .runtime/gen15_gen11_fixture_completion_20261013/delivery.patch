@@ -1,0 +1,12 @@
+--- a/src/alicia_grasp_modes/tests/test_gen11_contact_compute_admission_independent.py
++++ b/src/alicia_grasp_modes/tests/test_gen11_contact_compute_admission_independent.py
+@@ -72,6 +72,9 @@
+     n._observe_return_session=deepcopy(c.session);n._observation_measurement_request=deepcopy(c.measurement)
+     n._published_near_field_phase=deepcopy(c.phase);n._near_field_active=True;n._near_field_phase_id=c.phase.phase_id
+     n._near_field_phase_deadline_sec=c.phase.deadline.to_sec();n._near_field_phase_started_sec=c.phase.header.stamp.to_sec()
++    # This fixture assigns the phase manually; mirror the real setter caches.
++    n._near_field_phase_started_ns=c.phase.header.stamp.to_nsec()
++    n._near_field_phase_deadline_ns=c.phase.deadline.to_nsec()
+     n._following_evidence_lock=threading.RLock();n._following_epoch_ns=c.measurement['control_epoch_ns']
+     n._following_accepted_history=deque(maxlen=128);n._following_sdk_history=deque(maxlen=128)
+     n._observe_return_origin_proof=dict(epoch_ns=c.measurement['control_epoch_ns'])

@@ -1693,6 +1693,8 @@ class GraspTaskSequenceTest(unittest.TestCase):
             for code, reason in (
                 ('NEAR_FIELD_DIRECT_TIMEOUT', 'shared phase deadline consumed'),
                 ('NEAR_FIELD_ACCEPT_FAILED', 'TypeError: immutable evidence'),
+                ('NEAR_FIELD_MOVEIT_CHECK_INCOMPLETE',
+                 'builtins.ValueError: compressed contact evidence wire payload is oversized'),
             ):
                 terminal.diagnostic = '%s: %s' % (code, reason)
                 result, candidate = node._copy_near_field_preview_candidate(

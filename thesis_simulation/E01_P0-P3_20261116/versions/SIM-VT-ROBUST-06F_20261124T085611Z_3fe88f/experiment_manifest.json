@@ -1,0 +1,51 @@
+{
+  "version": "SIM-VT-ROBUST-06F_20261124T085611Z_3fe88f",
+  "protocol": "SIM-VT-ROBUST-06F",
+  "source_protocol_sha": "c002b2586672ff71afcd405de471f15d81ffdf76bc4ef36e2783b26998be9484",
+  "parent_manifests": {
+    "E": "a230d10de9d70c80b5ed73b5985c9bdc3baa928fca9939040b7c732cc2a0a7df",
+    "D": "f655e9e94e1353e4455d13401ac6faab11909cb9ce1170624bef8cdf6c402cad",
+    "C": "e828f0073be3cc7c838fd30b585d1b954aee4487520e351acc0dc21ca86f352f",
+    "B": "a71fc3317a613e8601225c37d1253e6a29c99eb03d83d0b697b300ee594ef4ec",
+    "A": "ff2d86d8014b58e0aa6ffecca36c1eae2a88b23876a348006c614c8ad3073938"
+  },
+  "supplement": "48e0492da6ed1e2d32fcf2577e2d1df1d9c2b81447ab435bab0f1d064e76802c",
+  "terminal_definition": "15fc234dad4ca7cc2358f863064cf12a348a57aa1c0b809e1fe38a0531dae4d7",
+  "proof": "b2f43eb04e437aa8f3bc5699edcb51b1eef97614adc60fb84cf1c78421ea153a",
+  "frozen_identities": {
+    "model_hash": "c2e4f6d7c16eb34306a412a0b2a035a842cf6f5157fb15730e1181d07724007c",
+    "scene_hash": "bc73d823248d5f0edf23d71af8d9b2578e05cd4ecdd0ca6d7b9e5f85ef35bf0a",
+    "initial_state_hash": "7a811f8a113bdc2e48ffb45d4c5c3efb1f4433ec09d5525347c81436190971ed",
+    "equilibrium_hash": "337cba22bc0a9f22287dcd752f44dbcb6f41219e8326d75390481955d90e03cd",
+    "local_domain_hash": "04c984e3deec27e963547a3921a17380fe9fefc9557d1322c1a38371e65203f7",
+    "terminal_set_hash": "15fc234dad4ca7cc2358f863064cf12a348a57aa1c0b809e1fe38a0531dae4d7",
+    "bench_path_hash": "99fe4dd38fa36777366bf976fa217bf81d9b5b6076796a985817a89e7544a3e2",
+    "controller_hash": "99bd789626497288154ae5827634eacf60dbb9fa548c53f291f1d5680217d859",
+    "stop_owner_hash": "6c75fed297597d0ba307e76c5c40b5d9d16a617165af1af5aea14c467b3f9542",
+    "watchdog_hash": "a00ea905ca9b3b70111f33392a4e23513fd2b21cbe9430619ee20d3e2ccb7a62"
+  },
+  "native_engine_sha": "78f5455cbcbc2b4c1452f09a096aaa1d79893d63bbeb0bad93f610ddde19d264",
+  "fcl_executable_sha": "39e6ce60d9c72c1d9353ba715b79e3910e775d4667fa17117e5d045c36079e0d",
+  "figure_manifest": "5eaded816d8fc7c8c8713ca224ace78456781c5a77ef1a1178e387d8cde25592",
+  "admission": "ba359e6b8f49ab3c08ebe4956f281ac221df7125fb3ca710d700a2495c95261a",
+  "future_application_hash": "109947340b88fbfd583d00710b611f9b6a98e828d292719b0c6a4e72fa1c7211",
+  "prefix_rebinding": "18cde825c544be0724a895e5e8be9257529db10b70971b354386819d3601d869",
+  "review": "local Ubuntu verification and portable offline review",
+  "limitations": "Requires separate review of an isolated future single-axis first-integration experiment, numerical/runtime fingerprint, trace, independent STOP authority and explicitly granted budget. No reusable ticket issued here.",
+  "counts": {
+    "native_steps": 0,
+    "simulation_seconds": 0,
+    "physical_trials": 0,
+    "actuator_dispatch": 0,
+    "hardware": 0,
+    "ROS_motion": 0,
+    "RGBD_exposures": 0,
+    "YOLO_forwards": 0,
+    "renders": 0,
+    "training": 0,
+    "carton_contacts": 0,
+    "gripper_closure_trials": 0,
+    "method_B_motion": 0
+  },
+  "figure_rebuild": "9486fe360d4f8272eb4ceaaf1b18b64679e3312eea8ce0987cd4aba19a80da32"
+}

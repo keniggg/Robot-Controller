@@ -1,0 +1,228 @@
+
+
+def test_real_worker_box_cancellation_releases_slot_then_admits_three_new_station_sources(
+        monkeypatch, tmp_path):
+    """Original worker cleanup and original fresh-source polling, without motion.
+
+    The first prepare is the unchanged mode/common worker entry with actual
+    source geometry, registration, qualification and enclosure. A competing
+    qualified box-cache writer cancels it. Only the second prepare is stopped
+    deliberately, after the real poller/coordinator/worker admit a new ticket.
+    This verifies collection recovery, not a second executable grasp plan.
+    """
+    monkeypatch.setenv('ROS_LOG_DIR', str(tmp_path/'runtime_logs'))
+    monkeypatch.setattr(chain, 'ray_scene', cuboid_scene)
+    _install_real_reached_source_adapter(monkeypatch)
+    c = chain.arrived_same_scene(monkeypatch)
+    real_station_samples = chain.station_samples
+
+    def station_only(context):
+        real_station_samples(context)
+        raise _StationSourceConfigured()
+
+    with monkeypatch.context() as patch:
+        patch.setattr(chain, 'station_samples', station_only)
+        with pytest.raises(_StationSourceConfigured):
+            chain.same_source_contact(c)
+    n, ticket = c.remote, c.ticket
+    assert n._stream_worker_ticket is ticket
+    assert n._station_compute_work_certificate(ticket)
+    assert n._direct_near_field_submission_generation == ticket.generation
+    c.gen41_sdk_provider = []
+    # All planning configuration was frozen by the unchanged fixture above.
+    # No source, robot, identity, phase or geometry gate is replaced.
+    monkeypatch.setattr(n, '_refresh_runtime_params', lambda: None)
+    actual_prepare = n._prepare_and_predict
+    actual_geometry = n._prepare_snapshot_geometry
+    actual_qualify = base.qualify_regular_box_snapshot
+    actual_enclose = base.enclose_inferred_box_geometry
+    actual_release = n._release_preparation_cancelled_direct_snapshot_locked
+    actual_observe_failure = n._observe_stream_prediction_failure
+    actual_publish_metrics = n.pipeline_metrics_pub.publish
+    counters = dict(geometry=0, qualification=0, enclosure=0,
+                    candidates=0, paths=0, learned=0, accept=0)
+    qualified, writers, writer_errors, worker_errors = [], [], [], []
+    failures, metrics, releases, newer_tickets, poll_results = [], [], [], [], []
+    box_owner_installed = threading.Event()
+    first_metric = threading.Event()
+    first_release = threading.Event()
+    second_claimed = threading.Event()
+    second_release = threading.Event()
+    worker_finished = threading.Event()
+    channels = ('geometry_pub', 'preview_plan_pub', 'preview_rich_plan_pub',
+                'plan_pub', 'rich_plan_pub')
+    publications = {name: len(getattr(n, name).messages) for name in channels}
+    generation = n._stream_generation
+    phase = n._near_field_phase_id
+    phase_deadline = n._near_field_phase_deadline_sec
+    session_deadline = n._observe_return_session['deadline_ns']
+    identity = n._current_stream_target_identity()
+    source_watermark = n.last_submitted_stamp_ns
+    original_contract = deepcopy(n._station_compute_reference['contract'])
+
+    def geometry(*args, **kwargs):
+        counters['geometry'] += 1
+        return actual_geometry(*args, **kwargs)
+
+    def qualify(*args, **kwargs):
+        result = actual_qualify(*args, **kwargs)
+        counters['qualification'] += 1
+        qualified.append(result)
+        return result
+
+    def enclose(geometry, model):
+        result = actual_enclose(geometry, model)
+        counters['enclosure'] += 1
+        assert qualified[-1].ok and qualified[-1].model is model
+        c.gen42_worker_box_owner = dict(lifecycle=n._multiview_lifecycle_token(),
+            observation=n._latest_target_observation, result=qualified[-1],
+            geometry=geometry, planning_geometry=result[0], enclosure=result[1],
+            current_tool=None)
+
+        def competing_writer():
+            try:
+                with n._stream_condition, n._geometry_state_guard():
+                    n._regular_box_snapshot = c.gen42_worker_box_owner
+            except BaseException as exc:
+                writer_errors.append(exc)
+            finally:
+                box_owner_installed.set()
+        thread = threading.Thread(target=competing_writer,
+            name='gen42-worker-qualified-box-writer')
+        writers.append(thread)
+        thread.start()
+        assert box_owner_installed.wait(3.), 'original box computation held commit locks'
+        assert not writer_errors
+        return result
+
+    def prepare(actual_ticket):
+        if actual_ticket.request_id == ticket.request_id:
+            return actual_prepare(actual_ticket)
+        # The original worker must first claim an actually submitted fresh
+        # ticket. Never synthesize an accepted snapshot or private-work proof.
+        n._require_stream_ticket_current(actual_ticket)
+        newer_tickets.append(dict(request_id=actual_ticket.request_id,
+            source_stamps_ns=list(actual_ticket.payload[0].sample_stamp_ns),
+            private_certificate=bool(n._station_compute_work_certificate(actual_ticket)),
+            generation=actual_ticket.generation, target_epoch=actual_ticket.target_epoch))
+        second_claimed.set()
+        raise base.StreamResultCancelled('TARGET_PROCESSING_PENDING')
+
+    def forbidden(stage):
+        def called(*args, **kwargs):
+            counters[stage] += 1
+            raise AssertionError('canceled preparation entered '+stage)
+        return called
+
+    def observe_failure(*args, **kwargs):
+        failures.append(dict(args=[str(arg) for arg in args], kwargs=kwargs))
+        return actual_observe_failure(*args, **kwargs)
+
+    def publish_metrics(message):
+        actual_publish_metrics(message)
+        metrics.append(json.loads(message.data))
+        first_metric.set()
+
+    def release(actual_ticket, error):
+        assert n._stream_condition._is_owned()
+        assert n._stream_worker_busy is False
+        result = actual_release(actual_ticket, error)
+        releases.append(dict(request_id=actual_ticket.request_id, code=error.code,
+            released=result, busy=n._stream_worker_busy,
+            direct_slot=n._direct_near_field_submission_generation,
+            source_watermark_ns=n.last_submitted_stamp_ns,
+            phase_id=n._near_field_phase_id,
+            phase_deadline_sec=n._near_field_phase_deadline_sec,
+            session_deadline_ns=n._observe_return_session['deadline_ns']))
+        (first_release if actual_ticket.request_id == ticket.request_id
+         else second_release).set()
+        return result
+
+    monkeypatch.setattr(n, '_prepare_and_predict', prepare)
+    monkeypatch.setattr(n, '_prepare_snapshot_geometry', geometry)
+    monkeypatch.setattr(base, 'qualify_regular_box_snapshot', qualify)
+    monkeypatch.setattr(base, 'enclose_inferred_box_geometry', enclose)
+    monkeypatch.setattr(n, '_generate_tabletop_candidates', forbidden('candidates'))
+    monkeypatch.setattr(n, '_strict_moveit_evaluation', forbidden('paths'))
+    monkeypatch.setattr(n, '_predict_remote', forbidden('learned'))
+    monkeypatch.setattr(n, '_accept_prediction', forbidden('accept'))
+    monkeypatch.setattr(n, '_observe_stream_prediction_failure', observe_failure)
+    monkeypatch.setattr(n.pipeline_metrics_pub, 'publish', publish_metrics)
+    monkeypatch.setattr(n, '_release_preparation_cancelled_direct_snapshot_locked', release)
+
+    def run_original_worker():
+        try:
+            n._stream_worker_main()
+        except BaseException as exc:
+            worker_errors.append(exc)
+        finally:
+            worker_finished.set()
+
+    worker = threading.Thread(target=run_original_worker, name='gen42-original-stream-worker')
+    n._stream_worker = worker
+    worker.start()
+    try:
+        assert first_metric.wait(30.), dict(worker_errors=[repr(e) for e in worker_errors])
+        assert metrics[0]['status'] == 'TARGET_PROCESSING_PENDING', metrics[0]
+        assert first_release.wait(3.), 'real worker did not run cancellation cleanup'
+        with n._stream_condition:
+            assert releases[0]['released'] is True
+            assert n._stream_worker_busy is False
+            assert n._direct_near_field_submission_generation is None
+            assert int(ticket.request_id) not in n._station_compute_work
+            assert n._regular_box_snapshot is c.gen42_worker_box_owner
+            assert n.last_submitted_stamp_ns == source_watermark
+            assert n._station_compute_reference['contract'] == original_contract
+            assert n._stream_generation == generation
+            assert n._near_field_phase_id == phase
+            assert n._near_field_phase_deadline_sec == phase_deadline
+            assert n._observe_return_session['deadline_ns'] == session_deadline
+            assert n._current_stream_target_identity() == identity
+        assert not failures and not writer_errors and not worker_errors
+        assert counters['geometry'] == counters['enclosure'] == 1
+        assert counters['candidates'] == counters['paths'] == counters['learned'] == counters['accept'] == 0
+        assert {name: len(getattr(n, name).messages) for name in channels} == publications
+        assert n._poll_direct_snapshot() is False, 'old submitted sources were reused'
+
+        for index in range(3):
+            row = _fresh_triplet(c)
+            wire._deliver(c, row, ('mask', 'object', 'status'))
+            admitted = n._poll_direct_snapshot()
+            poll_results.append(dict(source_ns=row['status']['source_stamp_ns'], admitted=admitted))
+            assert admitted is (index == 2), getattr(n, '_direct_snapshot_last_rejection', None)
+        assert second_claimed.wait(3.), 'original worker never claimed the new measured ticket'
+        assert second_release.wait(3.), 'bounded second preparation did not finish'
+        with n._stream_condition:
+            assert len(newer_tickets) == 1
+            assert newer_tickets[0]['private_certificate'] is True
+            assert len(newer_tickets[0]['source_stamps_ns']) == 3
+            assert all(stamp > source_watermark for stamp in newer_tickets[0]['source_stamps_ns'])
+            assert n._pipeline_counters['submitted'] == 2
+            assert n.last_submitted_stamp_ns > source_watermark
+            assert n._stream_worker_busy is False
+            assert releases[-1]['released'] is True
+            assert n._near_field_phase_id == phase
+            assert n._near_field_phase_deadline_sec == phase_deadline
+            assert n._observe_return_session['deadline_ns'] == session_deadline
+            assert n._current_stream_target_identity() == identity
+        assert not failures and not writer_errors and not worker_errors
+        assert counters['candidates'] == counters['paths'] == counters['learned'] == counters['accept'] == 0
+        assert {name: len(getattr(n, name).messages) for name in channels} == publications
+        assert len(c.motion) == 1
+        assert all(m['status'] == 'TARGET_PROCESSING_PENDING' for m in metrics)
+        (tmp_path/'gen42_real_worker_box_recovery.json').write_text(json.dumps(dict(
+            scope='original worker cleanup and genuinely newer source admission',
+            physical_grasp_verified=False, second_grasp_plan_generated=False,
+            counters=counters, releases=releases, metrics=metrics,
+            original_contract=original_contract, new_tickets=newer_tickets,
+            poll_results=poll_results, sdk_provider=c.gen41_sdk_provider,
+            no_candidate_path_or_publication=True,
+            no_deadline_extension=True, source_watermark_not_rewound=True,
+            worker_errors=[], writer_errors=[]), default=str, indent=2)+'\n')
+    finally:
+        n.shutdown_streaming_worker(timeout_sec=3.)
+        worker.join(3.)
+        assert worker_finished.is_set() and not worker.is_alive()
+        for thread in writers:
+            thread.join(3.)
+            assert not thread.is_alive()

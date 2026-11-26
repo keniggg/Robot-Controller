@@ -1,0 +1,14 @@
+{
+  "case": 2,
+  "fixture_authority_domain": "PREBUILD03/NO_MODEL_ONLY/1",
+  "trial": "ad75f603-a908-4dc3-82ed-6b4ebd1759c4",
+  "real_grants": 0,
+  "raw": {
+    "review_status": "REJECTED",
+    "reason": "FIELDS:receipt",
+    "request_id": "06K-ba3d6e-build-01",
+    "execution": "DENY",
+    "effective_budget": 0
+  },
+  "observation": "REJECTED"
+}

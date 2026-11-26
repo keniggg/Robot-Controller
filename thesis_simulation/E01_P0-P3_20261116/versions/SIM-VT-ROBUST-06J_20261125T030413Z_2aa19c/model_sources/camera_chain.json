@@ -1,0 +1,79 @@
+{
+  "roles": [
+    "Link6 to tool0 (paired URDF fixed joints)",
+    "tool0 to camera_link (recorded calibration)",
+    "camera_link to GL camera (frozen convention)"
+  ],
+  "calibration_frames": [
+    "tool0",
+    "camera_link"
+  ],
+  "source_transform": {
+    "qw": 0.692876195503739,
+    "qx": 0.005930378367648055,
+    "qy": -0.7209825458838591,
+    "qz": 0.008460310130839265,
+    "x": -0.08124712569175627,
+    "y": 0.008418611687707862,
+    "z": -0.10832724917416199
+  },
+  "link6_tool0_translation_m": [
+    -0.0002,
+    -0.0003,
+    0.13118
+  ],
+  "conversion_rotation": [
+    [
+      0,
+      0,
+      -1
+    ],
+    [
+      -1,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0
+    ]
+  ],
+  "composed_translation_m": [
+    -0.08144712569175627,
+    0.008118611687707862,
+    0.022852750825838
+  ],
+  "composed_rotation": [
+    [
+      0.020275293579598223,
+      -0.9990029411528495,
+      0.03977481663336202
+    ],
+    [
+      -0.9997865075298131,
+      -0.020417507876746316,
+      -0.003172496405352382
+    ],
+    [
+      0.00398143587165168,
+      -0.039702001713509016,
+      -0.9992036325135837
+    ]
+  ],
+  "mjcf_record": {
+    "name": "unknown_rgbd",
+    "mode": "fixed",
+    "pos": "-0.08144712569175624 0.00811861168770786 0.022852750825838028",
+    "quat": "-0.01278820930846443 0.7141247149430427 -0.6997340264445554 0.015318141071655642",
+    "resolution": "653 489",
+    "sensorsize": "1 1",
+    "focal": "0.6060769985134715 0.8090035842240222",
+    "principal": "0.001537328839849732 0.013975428169734152",
+    "ipd": "0"
+  },
+  "max_abs_translation_difference_m": 2.7755575615628914e-17,
+  "max_abs_rotation_matrix_difference": 1.249000902703301e-16,
+  "scope": "static file arithmetic; no camera connection or fresh physical calibration",
+  "comparator_tolerance": 1e-12
+}

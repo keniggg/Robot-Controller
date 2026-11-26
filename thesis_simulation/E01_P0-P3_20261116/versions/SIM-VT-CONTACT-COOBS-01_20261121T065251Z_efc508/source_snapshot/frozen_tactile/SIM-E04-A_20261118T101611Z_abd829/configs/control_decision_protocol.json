@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "study": "SIM-E04-A",
+  "scope": "offline symbolic advice on recorded observations and separately labeled software safety fixtures",
+  "states": ["no_contact", "left_only_contact", "right_only_contact", "bilateral_contact"],
+  "estimator_ids": ["R0_quality", "M0_prototype", "M1_prototype"],
+  "timing": {
+    "clock": "sealed monotone simulation clock",
+    "decision_tick_s": 0.01,
+    "clock_tolerance_s": 1e-8,
+    "tactile_max_source_age_s": 0.04,
+    "visual_max_source_age_s": 0.2,
+    "robot_max_source_age_s": 0.08,
+    "planning_max_source_age_s": 0.05,
+    "age_definition": "decision minus packet source timestamp",
+    "decision_latency_field": "deterministic simulated wait from input delivery to current decision, not processor wall time",
+    "clock_tie_order": "source, delivery, then decision"
+  },
+  "limits": {
+    "opening_min_m": 0.0,
+    "opening_max_m": 0.0501,
+    "commanded_gap_min_m": 0.0,
+    "commanded_gap_max_m": 0.05,
+    "limit_tolerance_m": 1e-6,
+    "low_speed_close_margin_m": 0.001,
+    "commanded_activity_tolerance_m": 0.00025,
+    "guard_source": "sealed SIM-E02-B carton_proxy/physics_config engineering guards plus model.xml finger actuator ctrlrange",
+    "additional_margins_scope": "offline engineering assumptions only"
+  },
+  "permitted_modes": {
+    "SHADOW_EVALUATE": {"approach": true, "close": true, "hold": true},
+    "SHADOW_OBSERVE": {"approach": false, "close": false, "hold": false}
+  },
+  "actual_replay_context": {
+    "mode": "SHADOW_EVALUATE",
+    "motion_certificates_available": false,
+    "motion_grade_target_localization_available": false,
+    "authorization_scope": "evaluates advisory gates; no execution authority",
+    "historical_physics_safety_label_used": false
+  },
+  "quality": {
+    "uncalibrated_scores_only": true,
+    "score_length": 4,
+    "score_sum_tolerance": 0.0001,
+    "score_authorizes_motion": false,
+    "contact_requires_both_input_valid": true,
+    "invalid_contact_does_not_clear_contact_history": true,
+    "independent_packets_to_confirm_unilateral": 2,
+    "independent_packets_to_enable_bilateral_hold": 2,
+    "loss_latch_release": "two independent fresh valid bilateral re-observations after STOP; unilateral recontact retains manual review",
+    "hold_requires_current_public_robot_and_idle_command": true
+  },
+  "priority": [
+    "malformed, illegal timestamps or missing/stale/rejected tactile => ABSTAIN_UNSAFE",
+    "valid bilateral => immediate STOP_CLOSING; later advisory HOLD_POSITION only with independent persistence and public robot gate",
+    "confirmed estimate switches from known contact to no contact => STOP_CLOSING; loss remains latched",
+    "latched loss without fresh bilateral => REQUEST_NEW_OBSERVATION or MANUAL_REVIEW_REQUIRED; never reopen or move",
+    "initial no contact => request target observation, otherwise scoped approach only with fresh robot and planning evidence",
+    "unilateral => short independent-packet confirmation and scoped slow-close only with fresh robot and planning evidence"
+  ],
+  "motion_certificate": {
+    "evidence_sources": ["independent_online_motion_guard", "software_safety_test"],
+    "requirements": "current kinematics_valid, collision_clear, exact desired action scope, fresh causal timestamps",
+    "software_safety_fixture_not_physical_trial": true,
+    "replay_missing_receipts_not_fabricated": true
+  },
+  "controls": {
+    "executor": null,
+    "command_output": false,
+    "real_force_target": false,
+    "automatic_open": false,
+    "lift_or_transport": false,
+    "stable_grasp_inferred": false,
+    "slip_inferred": false
+  }
+}

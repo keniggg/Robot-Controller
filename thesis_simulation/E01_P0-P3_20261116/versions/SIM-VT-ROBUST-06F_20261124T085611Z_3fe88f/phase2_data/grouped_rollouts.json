@@ -1,0 +1,82 @@
+{
+  "assignments": [
+    {
+      "run_id": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508_formal",
+      "physical_source_group_id": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+      "source_group_id": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+      "initialization_group_id": "D0_carton_settled_state_228",
+      "object_instance_id": "CARTON_REAL_001_FROZEN_PROXY",
+      "parent_snapshot_id": "ebfd21f0bb9df641f6f8080820014ed422e071406f9585381ac15d101138290f",
+      "rollout_id": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508_formal",
+      "model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+      "group_block": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+      "version": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508",
+      "partition": "development_seen",
+      "origin_id_source": "raw/contact_attempt_001/observation_result.json",
+      "receipt_sha256": "e6a9b6221698492d946d214db37f918fe39d9c10d4a1affb4bb60614e29abffe",
+      "leakage_block_id": "542d4aad3b64e6cb"
+    },
+    {
+      "run_id": "SIM-VT-M3-ONLINE-01_20261122T030453Z_7399a9_formal",
+      "physical_source_group_id": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+      "source_group_id": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+      "initialization_group_id": "D0_carton_settled_state_228",
+      "object_instance_id": "CARTON_REAL_001_FROZEN_PROXY",
+      "parent_snapshot_id": "ebfd21f0bb9df641f6f8080820014ed422e071406f9585381ac15d101138290f",
+      "rollout_id": "SIM-VT-M3-ONLINE-01_20261122T030453Z_7399a9_formal",
+      "model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+      "group_block": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+      "version": "SIM-VT-M3-ONLINE-01_20261122T030453Z_7399a9",
+      "partition": "development_seen",
+      "origin_id_source": "raw/contact_attempt_001/observation_result.json",
+      "receipt_sha256": "e2a074c96b609c865380102611eafc2fea1da86c25ec3ca757eddc54f34d6638",
+      "leakage_block_id": "542d4aad3b64e6cb"
+    },
+    {
+      "run_id": "SIM-VT-M3-INDEP-01_20261122T042025Z_e2d526_formal",
+      "physical_source_group_id": "SIM-VT-M3-INDEP-01_20261122T042025Z_e2d526_physical_source_01",
+      "source_group_id": "SIM-VT-M3-INDEP-01_20261122T042025Z_e2d526_physical_source_01",
+      "initialization_group_id": "SIM-VT-M3-INDEP-01_20261122T042025Z_e2d526_fresh_init_01",
+      "object_instance_id": "CARTON_REAL_001_FROZEN_PROXY",
+      "parent_snapshot_id": "d27866333cd473eee3c3f2f782751512d306d2180fd396556809ab628f5c3777",
+      "rollout_id": "SIM-VT-M3-INDEP-01_20261122T042025Z_e2d526_formal",
+      "model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+      "group_block": "SIM-VT-M3-INDEP-01_20261122T042025Z_e2d526_physical_source_01",
+      "version": "SIM-VT-M3-INDEP-01_20261122T042025Z_e2d526",
+      "partition": "development_seen",
+      "origin_id_source": "raw/contact_attempt_001/observation_result.json",
+      "receipt_sha256": "4bbd73240a14e31608589f66328706c4a48dcf5b58b764369d43a978be808ea2",
+      "leakage_block_id": "b1830910a7584934"
+    },
+    {
+      "run_id": "SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877_formal",
+      "physical_source_group_id": "SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877_physical_source_01",
+      "source_group_id": "SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877_physical_source_01",
+      "initialization_group_id": "SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877_fresh_init_01",
+      "object_instance_id": "CARTON_REAL_001_FROZEN_PROXY",
+      "parent_snapshot_id": "00b5668d081d51312229c7e9213335aa89ac4907482dfadd5e62a7bc14af50f2",
+      "rollout_id": "SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877_formal",
+      "model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+      "group_block": "SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877_physical_source_01",
+      "version": "SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877",
+      "partition": "development_seen",
+      "origin_id_source": "raw/contact_attempt_001/observation_result.json",
+      "receipt_sha256": "af9dfc962a54f5bdcc107f0395dc77d5d9d56f80aa117fc3d63faa5c82f8be7d",
+      "leakage_block_id": "8d36e6336883ea59"
+    }
+  ],
+  "connected_components": [
+    [
+      "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508_formal",
+      "SIM-VT-M3-ONLINE-01_20261122T030453Z_7399a9_formal"
+    ],
+    [
+      "SIM-VT-M3-INDEP-01_20261122T042025Z_e2d526_formal"
+    ],
+    [
+      "SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877_formal"
+    ]
+  ],
+  "development_only": true,
+  "unseen_test_groups": 0
+}

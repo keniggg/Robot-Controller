@@ -1,0 +1,103 @@
+{
+  "version": "SIM-VT-STATE-BRIDGE-02_20261120T021941Z_afe7f6",
+  "recorded_utc": "2026-11-20T02:29:01.183503+00:00",
+  "parent": "SIM-VT-STATE-BRIDGE-01_20261120T015318Z_72ccf9",
+  "state": {
+    "status": "EXACT_OBSERVED_STATE_PASS__SAME_STATE_NATIVE_FCL_BLOCKED",
+    "source_run_id": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_physical",
+    "source_step": 128,
+    "simulation_time_s": 0.25600000000000017,
+    "native_version": "1.1.16",
+    "native_robot_state_readbacks": 2,
+    "observed_joint_positions": {
+      "Joint1": -1.8607186805391034,
+      "Joint2": 0.3349661807422812,
+      "Joint3": -0.11920352649293574,
+      "Joint4": -0.010730818460017506,
+      "Joint5": -0.37276890309543714,
+      "Joint6": -0.006152439222218723,
+      "left_finger": -0.02499954624715729,
+      "right_finger": 0.02500044422391421
+    },
+    "fcl_calls": 0,
+    "fcl_contacts": null,
+    "fcl_clearance": null,
+    "applied_fixture_allowed_pairs": [],
+    "new_physics_steps": 0,
+    "actuator_target_writes": 0,
+    "data_ctrl_writes": 0,
+    "hardware_connections": 0,
+    "input_clamps": 0,
+    "input_mimic_projections": 0,
+    "original_model_mimic_coverage": "temporary diagnostic state only",
+    "planning_calls": 0,
+    "motion_authority": false,
+    "T1_T6": "NOT_RUN",
+    "M0_M6": "HOLD",
+    "C0_C4": "NOT_RUN"
+  },
+  "reports": [
+    {
+      "path": "reports/P0_命令目标与实测状态语义分离.md",
+      "bytes": 1608,
+      "sha256": "de0e13648d9375c9ac938367a6c0515b2429451ce2285af2105220b278813bcf"
+    },
+    {
+      "path": "reports/SIM-VT-STATE-BRIDGE-02_MoveIt双指真实状态表达验证.md",
+      "bytes": 3186,
+      "sha256": "05c34bcc15d52a29f1fea88a9d3c28169b7d24fa0b899cc02d5ee9913c57fc66"
+    },
+    {
+      "path": "reports/SIM-VT-STATE-BRIDGE-02_双指命令与实测状态接口分离.md",
+      "bytes": 1608,
+      "sha256": "de0e13648d9375c9ac938367a6c0515b2429451ce2285af2105220b278813bcf"
+    },
+    {
+      "path": "reports/SIM-VT-STATE-BRIDGE-02_只读状态模型及几何一致性.md",
+      "bytes": 3787,
+      "sha256": "a7efadd4e05ee9bf10713831f9873be760d99dd5d51cb28229e227feeb306a85"
+    },
+    {
+      "path": "reports/SIM-VT-STATE-BRIDGE-02_同状态原生FCL结果.md",
+      "bytes": 1489,
+      "sha256": "3b8bb161d7db0b3ea8ecb76fe8fa9988a47d830335035255bb25ce26ddd28429"
+    },
+    {
+      "path": "reports/SIM-VT-STATE-BRIDGE-02_后续规划准入条件.md",
+      "bytes": 1170,
+      "sha256": "97c951aa7c326fb8ced2c1e34e448cba1446fa776b98fa029e985d4bb8364db6"
+    },
+    {
+      "path": "reports/SIM-VT-STATE-BRIDGE-02_当前场景契约核验.md",
+      "bytes": 3692,
+      "sha256": "b3431900adb8ca5ebc6225956c9be3850ff3fb896e0fffaacf134bab17955652"
+    }
+  ],
+  "acceptance": {
+    "path": "evaluation/acceptance.json",
+    "bytes": 2682,
+    "sha256": "be338057ddc6df042a68d5818d8934d4db3bf669c3a8c9845436f9d90484fa62"
+  },
+  "figure_manifest": {
+    "path": "figure_manifest.json",
+    "bytes": 2323,
+    "sha256": "a87e80ef9be7a10d42437f9e8a21714b37d6768a7bbe0a3a1e936d06bc65ba3d"
+  },
+  "lineage": {
+    "path": "data_lineage.csv",
+    "bytes": 6535,
+    "sha256": "58e194085f4e8c20454429e2bd484aea5d56072423029cb7fedf7c7d97e2f689"
+  },
+  "source_lock": {
+    "path": "audit/locked_inputs.json",
+    "bytes": 14844,
+    "sha256": "00e6c1f209b625a467fbe991f0ffc6873d3caf927fe77e76cbc4e19f7cb6b219"
+  },
+  "windows_manual_handoff": {
+    "required_for_future_thesis_versions": true,
+    "folder": "handoff",
+    "file_list": "文件清单.csv",
+    "zip": "Windows_手动交接_SIM-VT-STATE-BRIDGE-02_20261120T021941Z_afe7f6.zip",
+    "verification": "ZIP校验.json"
+  }
+}

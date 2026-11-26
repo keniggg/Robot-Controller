@@ -1,0 +1,262 @@
+--- a/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/grasp/contact_height_placement.py
++++ b/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/grasp/contact_height_placement.py
+@@ -38,7 +38,7 @@
+ 
+ 
+ def contact_height_window_proposals(*, translation_evidence_limit_m, **geometry):
+-    """At most two alternatives inside the original connected contact window.
++    """At most three alternatives inside the original connected contact window.
+ 
+     The unchanged empirical error interval must fit around every proposal.
+     These are planning poses only: the caller must recheck all four stages,
+@@ -59,9 +59,11 @@
+     original = np.array(geometry['actual_T_base_tool0'], dtype=float, copy=True)
+     normal = np.asarray(geometry['support_normal_base'], dtype=float)
+     proposals = []
+-    # Interior points retain a quarter of the available placement range as a
+-    # proposal reserve, in addition to the entire original evidence interval.
+-    for delta in (.75*(hi-limit), .75*(lo+limit)):
++    # First try a smaller upward displacement to keep more finger-pad depth.
++    # Retain both original 75% alternatives: the smaller move does not clear
++    # every measured command-path collision. All share the caller's deadline
++    # and still need the unchanged path and opposed-contact checks.
++    for delta in (.5*(hi-limit), .75*(hi-limit), .75*(lo+limit)):
+         if abs(delta) <= 1e-9:
+             continue
+         transform = original.copy()
+--- a/src/alicia_flexible_grasp_supervisor/scripts/remote_grasp6d_node.py
++++ b/src/alicia_flexible_grasp_supervisor/scripts/remote_grasp6d_node.py
+@@ -15012,7 +15012,7 @@
+                 return None
+             eligible = True
+             audit = dict(policy='same_candidate_bounded_contact_height_window',
+-                         maximum_proposals=2, deadline_sec=deadline_sec,
++                         maximum_proposals=3, deadline_sec=deadline_sec,
+                          deadline_extended=False, motion_authorized=False,
+                          original_plan_id=str(plan.plan_id),
+                          original_failure=deepcopy(failure), proposals=[])
+--- a/src/alicia_flexible_grasp_supervisor/tests/test_contact_height_window_proposals.py
++++ b/src/alicia_flexible_grasp_supervisor/tests/test_contact_height_window_proposals.py
+@@ -27,12 +27,13 @@
+     return geometry
+ 
+ 
+-def test_two_interior_proposals_keep_full_original_error_interval_and_inputs():
++def test_smaller_upward_then_original_two_proposals_keep_full_error_interval_and_inputs():
+     geometry = robust_geometry(); before = deepcopy(geometry)
+     proposals = contact_height_window_proposals(translation_evidence_limit_m=.001, **geometry)
+-    assert len(proposals) == 2
+-    assert proposals[0][1]['normal_translation_m'] > 0
+-    assert proposals[1][1]['normal_translation_m'] < 0
++    assert len(proposals) == 3
++    assert 0 < proposals[0][1]['normal_translation_m'] < proposals[1][1]['normal_translation_m']
++    assert proposals[0][1]['normal_translation_m'] == pytest.approx(proposals[1][1]['normal_translation_m']*2./3.)
++    assert proposals[2][1]['normal_translation_m'] < 0
+     for T, report in proposals:
+         assert report['after']['ok'] and report['after']['translation_evidence_limit_m'] == .001
+         assert report['after']['minimum_contact_overlap_m'] == .002
+@@ -120,6 +121,8 @@
+     assert runtime['final_contact_height_margin']['ok']
+     assert runtime['final_contact_height_margin']['translation_evidence_limit_m'] == .001
+     assert runtime['contact_height_window_search']['deadline_extended'] is False
++    assert runtime['contact_height_window_search']['maximum_proposals'] == 3
++    assert len(runtime['contact_height_window_search']['proposals']) == 1
+     assert sequence.grasp.pose == plan.poses[2]
+     assert node._registered_sequence_geometry_gate.call_count == 1
+     assert node._reject_inevitable_contact_goal.call_count == 2
+@@ -155,17 +158,18 @@
+     assert len(runtime['contact_height_window_search']['proposals'])==1
+ 
+ 
+-def test_first_proposal_necessary_collision_does_not_skip_second_proposal():
++@pytest.mark.parametrize('rejections', [1, 2])
++def test_necessary_collision_does_not_skip_original_alternatives(rejections):
+     node,plan,prepared,runtime,_,_,calls,_,_=fixture()
+     def necessary(candidate, state, stage):
+-        if stage=='final_registered_height_window_proposal' and not state.get('first_necessary_seen'):
+-            runtime['first_necessary_seen']=True
+-            raise remote.CandidateContractError('CONTACT_SEQUENCE_PRECHECK_FAILED','first proposal inevitable collision')
++        if stage=='final_registered_height_window_proposal' and runtime.get('necessary_rejections', 0)<rejections:
++            runtime['necessary_rejections']=runtime.get('necessary_rejections', 0)+1
++            raise remote.CandidateContractError('CONTACT_SEQUENCE_PRECHECK_FAILED','proposal inevitable collision')
+     node._reject_inevitable_contact_goal=necessary
+     _, result, _=node._strict_check_final_near_field_plan(plan,prepared,runtime)
+     assert result.reachable and len(calls)==2
+     proposals=runtime['contact_height_window_search']['proposals']
+-    assert len(proposals)==2 and not proposals[0]['accepted'] and proposals[1]['accepted']
++    assert len(proposals)==rejections+1 and not any(p['accepted'] for p in proposals[:-1]) and proposals[-1]['accepted']
+     assert 'inevitable collision' in proposals[0]['reason']
+ 
+ 
+@@ -209,26 +213,101 @@
+     original=deepcopy(plan)
+     with pytest.raises(remote.CandidateContractError):node._strict_check_final_near_field_plan(plan,prepared,runtime)
+     assert plan == original
+-    assert len(calls)<=3
++    assert len(calls)<=4  # Original plus the three bounded placement proposals.
+     assert all(x[2]==123. for x in calls)
+     assert 'final_execution_sequence' not in runtime
+     assert 'final_strict_plan_id' not in runtime
+ 
+ 
+ def test_real_gen15_band_preserves_original_margin_and_solves_recorded_height_gap():
++    """Rebuild curves for today's proposals, not the saved former 75% poses.
++
++    The failed original MoveIt trajectory was not saved. These independent IK
++    curves exercise the production continuous gripper checker; they do not
++    certify the whole-arm scene or authorize hardware execution.
++    """
++    import hashlib
++    import math
++    from scipy.optimize import least_squares
++    from scipy.spatial.transform import Rotation
++    from genpy import Duration
++    from moveit_msgs.msg import RobotTrajectory
++    from trajectory_msgs.msg import JointTrajectoryPoint
++    from alicia_flexible_grasp.robot.observation_path_guard import (
++        SerialUrdfFk, FrozenObservationScene, validate_observation_trajectory)
++
+     folder=Path('/media/zhuyupei/SanStand/实验记录/Robot-Controller/ros_log/full_latest_ros_20261009T003407Z/gen15_contact_prediction')
+     if not (folder/'height_full_geometry_and_curve.json').exists():pytest.skip('sealed Gen15 reconstruction is on experiment disk')
+     report=json.loads((folder/'height_full_geometry_and_curve.json').read_text())
+     endpoint=json.loads((folder/'endpoint_quantification.json').read_text())
+-    row=report['rows'][0];original=row['trials'][0]
+-    geometry=robust_geometry();geometry.update(actual_T_base_tool0=np.array(original['T_base_tool0'][2]),planned_T_base_tool0=np.array(original['T_base_tool0'][2]),contact_center_base=row['contact_center_base'],contact_height_axis_base=np.array(original['T_base_tool0'][2])[:3,2],contact_height_bounds_m=row['bounds_m'],support_normal_base=endpoint['geometry']['support_normal_base'],support_offset_m=endpoint['geometry']['support_offset_m'])
+-    limit=original['height']['translation_evidence_limit_m']
+-    proposals=contact_height_window_proposals(translation_evidence_limit_m=limit,**geometry)
+-    assert len(proposals)==2
+-    assert proposals[0][1]['normal_translation_m']==pytest.approx(.00278834244270262)
+-    assert proposals[0][1]['after']['maximum_symmetric_normal_translation_m']>limit
+-    assert original['reconstructed_contact_curve']['nominal']['ok']
+-    assert not original['reconstructed_contact_curve']['predicted_command']['ok']
+-    for trial in row['trials'][1:]:
+-        assert trial['height']['ok'] and trial['full_four_stage_analytic_geometry']['ok']
+-        assert all(v['ok'] for v in trial['reconstructed_contact_curve'].values())
++    model=folder.parents[1]/'user_grasp_20261008T090751Z/source_snapshot_review/gen28_fk_ik_100ms.model.urdf'
++    assert hashlib.sha256(model.read_bytes()).hexdigest()==endpoint['model_sha256']
++    fk=SerialUrdfFk(model.read_text(),tuple('Joint%d'%i for i in range(1,7)))
++    measured=endpoint['geometry'];registration=np.array(endpoint['registration'])
++    normal=np.array(measured['support_normal_base'])
++    scene=FrozenObservationScene('gen15_half_window_regression',
++        hashlib.sha256((folder/'endpoint_quantification.json').read_bytes()).hexdigest(),
++        1,normal,measured['support_offset_m'],
++        registration[:3,:3]@measured['obb_center_base_m']+registration[:3,3],
++        registration[:3,:3]@measured['R_base_obb'],np.array(measured['obb_size_xyz_m']))
++
++    for row in report['rows'][:2]:
++        original=row['trials'][0]
++        original_family=[np.array(t) for t in original['T_base_tool0']]
++        geometry=robust_geometry();geometry.update(
++            actual_T_base_tool0=original_family[2],planned_T_base_tool0=original_family[2],
++            contact_center_base=row['contact_center_base'],
++            contact_height_axis_base=original_family[2][:3,2],
++            contact_height_bounds_m=row['bounds_m'],support_normal_base=normal,
++            support_offset_m=measured['support_offset_m'])
++        limit=original['height']['translation_evidence_limit_m']
++        proposals=contact_height_window_proposals(translation_evidence_limit_m=limit,**geometry)
++        assert len(proposals)==3
++        assert proposals[0][1]['normal_translation_m']==pytest.approx(.0018588949618017674)
++        assert proposals[1][1]['normal_translation_m']==pytest.approx(.00278834244270262)
++        assert proposals[2][1]['normal_translation_m']==pytest.approx(-.003062288484736227)
++        source=next(r for r in endpoint['rows'] if r['index']==row['index'])
++        bias=np.array(source['bias_sdk_minus_encoder_rad'])
++
++        # Original must still collide; the new upward half-window proposal
++        # must pass, while the downward proposal must remain rejected.
++        outcomes=[]
++        for delta in (0.,)+(tuple(p[1]['normal_translation_m'] for p in proposals)):
++            family=[t.copy() for t in original_family]
++            for t in family:t[:3,3]+=delta*normal
++            height=evaluate_contact_height_margin(translation_evidence_limit_m=limit,
++                **dict(geometry,actual_T_base_tool0=family[2],planned_T_base_tool0=family[2]))
++            assert height['ok'] and height['translation_evidence_limit_m']==limit
++            assert height['minimum_contact_overlap_m']==.002
++            assert height['minimum_support_clearance_m']==.003
++            first,last=family[1:3]
++            count=max(2,int(math.ceil(np.linalg.norm(last[:3,3]-first[:3,3])/.003))+1)
++            trajectory=RobotTrajectory();trajectory.joint_trajectory.joint_names=list(fk.names)
++            q=np.array(source['offline_ik']['q'])
++            for i,alpha in enumerate(np.linspace(0.,1.,count)):
++                target=first.copy();target[:3,3]=(1.-alpha)*first[:3,3]+alpha*last[:3,3]
++                def residual(joints):
++                    actual=fk(joints)
++                    return np.r_[actual[:3,3]-target[:3,3],
++                        .2*Rotation.from_dcm(target[:3,:3].T@actual[:3,:3]).as_rotvec()]
++                fit=least_squares(residual,q,bounds=(fk.limits[:,0],fk.limits[:,1]),
++                    max_nfev=100,xtol=1e-12,ftol=1e-12,gtol=1e-12)
++                assert np.linalg.norm(residual(fit.x))<1e-7
++                q=fit.x
++                trajectory.joint_trajectory.points.append(JointTrajectoryPoint(
++                    positions=q.tolist(),velocities=[0.]*6,accelerations=[0.]*6,
++                    time_from_start=Duration(i)))
++            checked=[]
++            for shift in (np.zeros(6),bias):
++                command=deepcopy(trajectory)
++                for point in command.joint_trajectory.points:
++                    point.positions=(np.array(point.positions)+shift).tolist()
++                try:
++                    validate_observation_trajectory(command,scene,fk,geometry['gripper'],
++                        .04975,command.joint_trajectory.points[0])
++                    checked.append(True)
++                except ValueError as exc:
++                    assert 'target OBB collision' in str(exc)
++                    checked.append(False)
++            outcomes.append(checked)
++        assert outcomes==[[True,False],[True,True],[True,True],[True,False]]
+--- a/src/alicia_flexible_grasp_supervisor/tests/test_contact_height_retry_diagnostic.py
++++ b/src/alicia_flexible_grasp_supervisor/tests/test_contact_height_retry_diagnostic.py
+@@ -95,8 +95,10 @@
+     assert caught.value is error
+ 
+ 
+-def test_gen30_original_height_proposal_passes_both_counterfactual_curves():
++def test_gen30_retains_75_percent_fallback_when_new_half_proposal_collides():
+     """Actual frozen plan; reconstructed curves never claim recorded MoveIt or authority."""
++    from scipy.optimize import least_squares
++    from scipy.spatial.transform import Rotation
+     folder=Path(__file__).parent/'fixtures'
+     d=json.loads((folder/'gen30_contact_height_counterfactual.json').read_text())
+     model=json.loads((folder/'contact_command_collision_20260930.json').read_text())['robot_description']
+@@ -113,10 +115,31 @@
+         contact_height_bounds_m=e['contact_height_bounds_m'],minimum_contact_overlap_m=e['minimum_contact_overlap_m'],
+         support_normal_base=n,support_offset_m=d['object_geometry']['support_offset_m'],opening_width_m=d['opening_m'])
+     options=contact_height_window_proposals(translation_evidence_limit_m=d['height_limit_m'],**geometry)
+-    assert options[0][1]['normal_translation_m']==pytest.approx(d['curves'][1]['normal_translation_m'],abs=1e-12)
++    delta=options[0][1]['normal_translation_m']
++    assert delta==pytest.approx(d['curves'][1]['normal_translation_m']*2./3.,abs=1e-12)
++    assert len(options)==3
++    assert options[1][1]['normal_translation_m']==pytest.approx(d['curves'][1]['normal_translation_m'],abs=1e-12)
++    assert options[0][1]['after']['ok']
++    assert options[0][1]['after']['translation_evidence_limit_m']==d['height_limit_m']
+     scene=FrozenObservationScene(d['plan_id'],'diagnostic-counterfactual',d['source_stamp_ns'],n,
+         d['object_geometry']['support_offset_m'],G[:3,3],G[:3,:3],np.array(d['object_geometry']['size_xyz_m']))
+-    for index,row in enumerate(d['curves']):
++    # Keep the original rejection and former 75% control, then reconstruct the
++    # actual current 50% proposal. Saved 75% curves cannot validate a new pose.
++    rows=deepcopy(d['curves']);positions=[]
++    q=np.array(rows[0]['nominal_positions_rad'][0])
++    for alpha in np.linspace(0.,1.,13):
++        target=poses[2].copy()
++        target[:3,3]=(1.-alpha)*poses[1][:3,3]+alpha*poses[2][:3,3]+delta*n
++        def residual(joints):
++            actual=fk(joints)
++            return np.r_[actual[:3,3]-target[:3,3],
++                .2*Rotation.from_dcm(target[:3,:3].T@actual[:3,:3]).as_rotvec()]
++        fit=least_squares(residual,q,bounds=(fk.limits[:,0],fk.limits[:,1]),
++            max_nfev=100,xtol=1e-12,ftol=1e-12,gtol=1e-12)
++        assert np.linalg.norm(residual(fit.x))<1e-7
++        q=fit.x;positions.append(q.tolist())
++    rows.append(dict(normal_translation_m=delta,nominal_positions_rad=positions))
++    for index,row in enumerate(rows):
+         goal=poses[2].copy();goal[:3,3]+=row['normal_translation_m']*n
+         path=RobotTrajectory();path.joint_trajectory.joint_names=list(fk.names)
+         for i,q in enumerate(row['nominal_positions_rad']):
+@@ -130,7 +153,7 @@
+         shifted,proof=predict_contact_command_path(path,fk,d['sample'],goalmsg)
+         assert proof['future_following_verified'] is False and proof['execution_authorized'] is False
+         validate_observation_trajectory(path,scene,fk,gripper,d['opening_m'],path.joint_trajectory.points[0])
+-        if index==0:
++        if index in (0,2):  # Original and new smaller proposal still collide.
+             with pytest.raises(ValueError,match='target OBB collision at 11-end/left_finger'):
+                 validate_observation_trajectory(shifted,scene,fk,gripper,d['opening_m'],shifted.joint_trajectory.points[0])
+         else:

@@ -1,0 +1,88 @@
+{
+  "complete_static_tail_input_sha": "8eefb5f39385bfc66b9cb6528ba0e79f4fd608d05878b2229c884308fe319b3f",
+  "unique": 89958,
+  "coverage_order": "both variants; nonpositive initial screening first, then ascending initial lower value",
+  "batches": [
+    {
+      "batch": 0,
+      "kind": "tail_00",
+      "directory": "native_tail_00",
+      "n": 4741,
+      "lowest_lower_mm": -0.029230745710582203,
+      "max_lower_mm": -5.163677218326292e-05,
+      "input_sha": "90d3b774e4167903ec0483dd55e1896b147034d046e3ad6f479f6dd4ba1b78f8"
+    },
+    {
+      "batch": 1,
+      "kind": "tail_01",
+      "directory": "native_tail_01",
+      "n": 11000,
+      "lowest_lower_mm": 0.0015543392729408104,
+      "max_lower_mm": 0.42283202847935003,
+      "input_sha": "c8d021c1d16e60fb08d4cf01afbf01036ab904120a5f90a05e98051aca24f636"
+    },
+    {
+      "batch": 2,
+      "kind": "tail_02",
+      "directory": "native_tail_02",
+      "n": 11000,
+      "lowest_lower_mm": 0.42283202847935003,
+      "max_lower_mm": 1.5028746089495242,
+      "input_sha": "7972ace52505177483f684d27d332a9a3b6c2528692e031fcb933358ac328d26"
+    },
+    {
+      "batch": 3,
+      "kind": "tail_03",
+      "directory": "native_tail_03",
+      "n": 11000,
+      "lowest_lower_mm": 1.5028746089530574,
+      "max_lower_mm": 1.9258061128026929,
+      "input_sha": "7ad2dba5f7f534b64d4667dd8a5681bedae68ec5866f1e485551651049cea82f"
+    },
+    {
+      "batch": 4,
+      "kind": "tail_04",
+      "directory": "native_tail_04",
+      "n": 11000,
+      "lowest_lower_mm": 1.9258061128026929,
+      "max_lower_mm": 2.2175261359380394,
+      "input_sha": "3279dfa56863c2a42662707619191d93ec80b31f5e5a18b0a78109b415ac8a6a"
+    },
+    {
+      "batch": 5,
+      "kind": "tail_05",
+      "directory": "native_tail_05",
+      "n": 11000,
+      "lowest_lower_mm": 2.2175261359380394,
+      "max_lower_mm": 2.3591157412280332,
+      "input_sha": "904f6b3139b6f54499aa2098f2ae2d9c80044e34b3f9108435bce4fd094420d9"
+    },
+    {
+      "batch": 6,
+      "kind": "tail_06",
+      "directory": "native_tail_06",
+      "n": 11000,
+      "lowest_lower_mm": 2.359115750191978,
+      "max_lower_mm": 2.60023351287975,
+      "input_sha": "fa3ace0d70621d969791b2e913aa70bcc56d0964003ad9c9d817f260515c4868"
+    },
+    {
+      "batch": 7,
+      "kind": "tail_07",
+      "directory": "native_tail_07",
+      "n": 11000,
+      "lowest_lower_mm": 2.60023351287975,
+      "max_lower_mm": 2.7046682367859307,
+      "input_sha": "e97eea587e0f8f01e7458f917523065cfaab0420086f87fe8e263fc0b6701b92"
+    },
+    {
+      "batch": 8,
+      "kind": "tail_08",
+      "directory": "native_tail_08",
+      "n": 8217,
+      "lowest_lower_mm": 2.7046682367859307,
+      "max_lower_mm": 2.706156151575696,
+      "input_sha": "40aff7017ca658dee29724f8d33890e77e4f7331fb11dee053d8429a8b815e68"
+    }
+  ]
+}

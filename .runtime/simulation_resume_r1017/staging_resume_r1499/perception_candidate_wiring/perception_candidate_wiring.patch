@@ -1,0 +1,429 @@
+--- /dev/null
++++ b/simulation_validation/perception_candidate_selection.py
+@@ -0,0 +1,149 @@
++"""One reviewed full perception caller candidate, default off and data-selected."""
++import json
++import os
++from pathlib import Path
++import re
++
++from .evidence import checked_path,reference
++from .isolation import WORKSPACE
++
++MANIFEST_KEY='perception_candidate_record'
++KIND='isolated_unknown_perception_caller_candidate'
++POLICY='rgb_valid_none_caller_v1'
++SOURCE_DIRECTORY=Path(__file__).resolve().parent
++C=Path('/home/zhuyupei/ssd_data/实验记录/Robot-Controller/maintenance/simulation_supplement_completion_20261109T041430Z')
++ORIGINAL=WORKSPACE/'src/alicia_grasp_modes/scripts/unknown_tabletop_perception.py'
++CANDIDATE=WORKSPACE/'.runtime/simulation_resume_r1017/staging_resume_r1449/rgb_valid_caller_candidate/scripts/unknown_tabletop_perception.py'
++ORIGINAL_SHA='6f31da113c2c3920ff2955f80e4373d3e906b33aacbf6c008f9e961cdc7d4c1a'
++CANDIDATE_SHA='e24ce1cf27fbcdfeda17131f7ec804007368c91321e67d7be4b08cb089a5c858'
++CHECKS=C/'rgb_valid_caller_checks_r1497/results.json'
++CRITERIA=C/'rgb_valid_caller_plan_r1495/criteria.json'
++EXECUTION_MANIFEST=C/'source_manifest_r1496.json'
++PROOF_SHA={CHECKS:'84c37f24f2de1130c9361a20196552031583f02a7e873cd4b47a886a63fff567',
++    CRITERIA:'2bcd1129caae3da933764e81f46237a18dce88923a6b83afde624a622dae5534',
++    EXECUTION_MANIFEST:'37a53c3ca14eecef63878debcc091b0ad9aff31072cc9ee54b8e949fc98a3b58'}
++EXPECTED_FILES=('test_measured_face_source_binding.py','test_measured_face_freeze_lock_independent.py',
++    'test_measurement_live_binding_independent.py','test_unknown_rgb_validity.py','test_rgb_valid_caller_boundary.py')
++
++def need(ok,message):
++    if not ok:raise ValueError(message)
++
++def exact_ref(value,manifest=None):
++    need(isinstance(value,dict) and set(value)=={'path','sha256'}
++         and isinstance(value['path'],str) and isinstance(value['sha256'],str)
++         and re.fullmatch('[0-9a-f]{64}',value['sha256']) is not None,'exact perception source reference required')
++    path=Path(value['path'])
++    need(path.is_absolute() and path.resolve(strict=True)==path and path.is_file(),'canonical perception file required')
++    checked_path(value)
++    if manifest is not None:
++        need(manifest.get('canonical_source_sha256',{}).get(str(path))==value['sha256'],
++             'perception record/source not bound by manifest')
++    return path
++
++def accepted_checks():
++    """Read the actual118-case source/import proof; never execute its tests."""
++    original=dict(path=str(ORIGINAL),sha256=ORIGINAL_SHA)
++    candidate=dict(path=str(CANDIDATE),sha256=CANDIDATE_SHA)
++    exact_ref(original);exact_ref(candidate)
++    for path,digest in PROOF_SHA.items():exact_ref(dict(path=str(path),sha256=digest))
++    summary=json.loads(CHECKS.read_bytes());criterion=json.loads(CRITERIA.read_bytes())
++    need(summary.get('all_passed') is True and summary.get('exact_collected_test_coverage') is True
++         and type(summary.get('collected')) is int and summary['collected']==summary.get('executed')==118
++         and all(summary.get(key)==0 for key in ('failures','errors','skipped','physical_steps'))
++         and summary.get('hardware_connected') is False and summary.get('production_or_active_simulation_files_modified') is False
++         and summary.get('source_manifest')==reference(EXECUTION_MANIFEST)
++         and summary.get('criteria')==reference(CRITERIA),'accepted118 caller evidence differs')
++    need(criterion.get('original_script')==original and criterion.get('source_manifest')==reference(EXECUTION_MANIFEST)
++         and candidate in criterion.get('selected_files',[]) and criterion.get('production_or_active_simulation_files_modified') is False,
++         'caller checks bind another original or candidate')
++    shards=summary.get('shards',[]);need(len(shards)==5 and tuple(row['test_file'] for row in shards)==EXPECTED_FILES,
++         'caller checks must cover exactly the reviewed five files')
++    total=0
++    for shard in shards:
++        inventory=json.loads(exact_ref(shard['inventory']).read_bytes())
++        isolation=json.loads(exact_ref(shard['isolation']).read_bytes())
++        need(shard.get('passed') is True and shard.get('candidate_binding_verified') is True
++             and shard.get('exact_collected_test_coverage') is True
++             and all(shard.get(key)==0 for key in ('failures','errors','skipped'))
++             and inventory.get('exitstatus')==0 and inventory.get('candidate_script')==candidate
++             and inventory.get('original_script')==original and inventory.get('route_count')==1
++             and inventory.get('spec_factory_restored') is True
++             and inventory.get('candidate_callback_code_filename')==str(CANDIDATE)
++             and isolation.get('passed') is True and isolation.get('returncode')==0
++             and isolation.get('source_manifest_sha256')==reference(EXECUTION_MANIFEST)['sha256']
++             and not isolation.get('source_changed') and not isolation.get('import_violations') and not isolation.get('boundary_attempts'),
++             'caller tests did not actually import this candidate in clean isolation')
++        routes=inventory.get('routes',[])
++        need(routes==[dict(name='unknown_stream_test',requested_path=str(ORIGINAL),requested_sha256=ORIGINAL_SHA,
++             actual_candidate_path=str(CANDIDATE),actual_candidate_sha256=CANDIDATE_SHA)],'caller exact test route differs')
++        ids=inventory['collected_case_ids'];expected=inventory['expected_junit_ids']
++        need(len(ids)==len(set(ids))==shard['executed'] and sorted(expected)==sorted(shard['actual_junit_ids']),
++             'caller executed identities differ from actual collection')
++        exact_ref(shard['junit']);total+=len(ids)
++    need(total==118,'caller source proof omitted cases')
++    return dict(targeted_checks=reference(CHECKS),targeted_criteria=reference(CRITERIA),
++                check_execution_manifest=reference(EXECUTION_MANIFEST))
++
++def record_for_current_runtime(storage_binding):
++    """Fixed policy builder: no module/source-path argument, imports or writes."""
++    proof=accepted_checks()
++    return dict(schema=1,kind=KIND,policy=POLICY,enabled=True,
++        original_source=dict(path=str(ORIGINAL),sha256=ORIGINAL_SHA),
++        candidate_source=dict(path=str(CANDIDATE),sha256=CANDIDATE_SHA),
++        source_files={str(SOURCE_DIRECTORY/name):reference(SOURCE_DIRECTORY/name)['sha256']
++            for name in ('perception_candidate_selection.py','perception_process.py')},
++        **proof,storage_binding=dict(storage_binding),candidate_changes_original_caller=True,
++        original_application_deadlines_changed=False,source_message_bytes_or_stamps_changed=False,
++        production_applied=False,hardware_connected=False,motion_authorized=False)
++
++def selected_candidate(output,original_source):
++    name=os.environ.get('INTEGRATED_SOURCE_MANIFEST')
++    if name is None:return None
++    path=Path(name)
++    need(path.is_absolute() and path.resolve(strict=True)==path and path.stat().st_size<=16*1024**2,
++         'canonical bounded perception manifest required')
++    manifest=json.loads(path.read_bytes());selected=manifest.get(MANIFEST_KEY)
++    if selected is None:return None
++    need(os.environ.get('INTEGRATED_SANDBOX')=='1','perception candidate requires kernel isolation')
++    host=os.environ.get('INTEGRATED_HOST_NET_NS')
++    need(host and host!=os.readlink('/proc/self/ns/net'),'perception candidate requires private network namespace')
++    record_path=exact_ref(selected,manifest);need(record_path.stat().st_size<=32768,'bounded perception record required')
++    record=json.loads(record_path.read_bytes())
++    need(type(record.get('schema')) is int and record['schema']==1 and record.get('enabled') is True
++         and record.get('candidate_changes_original_caller') is True
++         and all(record.get(key) is False for key in ('original_application_deadlines_changed',
++             'source_message_bytes_or_stamps_changed','production_applied','hardware_connected','motion_authorized')),
++         'perception record boolean or scope types differ')
++    need(record==record_for_current_runtime(record['storage_binding']),'perception record fixed role/proof differs')
++    need(original_source==record['original_source'],'perception requested original source differs')
++    for value in [record['original_source'],record['candidate_source'],
++                  *[dict(path=p,sha256=h) for p,h in record['source_files'].items()]]:exact_ref(value,manifest)
++    root=Path(os.environ['SIMULATION_VALIDATION_OUTPUT']);destination=Path(output)
++    need(root.is_absolute() and root.resolve(strict=True)==root and destination.is_absolute()
++         and destination.resolve(strict=True)==destination and root in destination.parents,
++         'perception candidate output escapes isolated owner')
++    alias=json.loads((root/'storage_alias.json').read_bytes());binding=record['storage_binding'];stat=root.stat()
++    need(binding.get('backend')=='ssd' and binding.get('filesystem_type')=='ext4'
++         and isinstance(binding.get('filesystem_uuid'),str) and binding['filesystem_uuid']
++         and alias.get('host_path')==str(root) and alias.get('physical_storage_binding')==binding
++         and alias.get('same_physical_output') is True and alias.get('copy_or_fallback') is False
++         and alias.get('device')==stat.st_dev and alias.get('inode')==stat.st_ino,
++         'perception candidate actual SSD alias/binding differs')
++    return Selection(selected,record)
++
++class Selection:
++    def __init__(self,record_ref,record):
++        self.record_ref=dict(record_ref);self.record=record;self.source=dict(record['candidate_source']);self.verified=None
++    def verify_import(self,module):
++        need(self.verified is None,'perception candidate import verified twice')
++        need(reference(Path(module.__file__).resolve())==self.source,'actual perception module is not selected candidate')
++        callback=module.UnknownTabletopPerception._observation_measurement_request_cb
++        need(Path(callback.__code__.co_filename).resolve()==Path(self.source['path']),
++             'actual perception callback code source differs')
++        self.verified=dict(actual_module_source=reference(Path(module.__file__).resolve()),
++            callback_code_filename=callback.__code__.co_filename)
++    def runtime_fields(self):
++        need(self.verified is not None,'perception import has not been verified')
++        return dict(perception_candidate=dict(record=self.record_ref,policy=POLICY,
++            original_source=self.record['original_source'],candidate_source=self.source,**self.verified,
++            targeted_checks=self.record['targeted_checks'],production_applied=False,hardware_connected=False))
+--- a/simulation_validation/perception_process.py
++++ b/simulation_validation/perception_process.py
+@@ -150,6 +150,7 @@
+     bus=AsyncTransport({},settings['epoch_ns'],**clock_options);bus.parameters=settings['parameters_tree'];bus.install()
+     pubs={};subs={};pending=[];announced=False;last_wire=0;received=0;max_delay=0;failure=None;capture=None;rgb_capture=None
+     rgb_crop_restore=None;arrival_capture=None;arrival_summary=None
++    perception_candidate_fields={}
+     def send(row,payload=b''):
+         writer.send(dict(row,sent_monotonic_ns=time.monotonic_ns()),payload)
+     base_pub=bus.publisher; base_sub=bus.subscriber
+@@ -180,9 +181,15 @@
+         with bus.node('/unknown_tabletop_perception'):
+             if reference(settings['original_source']['path'])!=settings['original_source']:
+                 raise ValueError('original perception source changed')
++            from .perception_candidate_selection import selected_candidate
++            perception_candidate=selected_candidate(config.parent,settings['original_source'])
++            effective_source=(perception_candidate.source if perception_candidate is not None else settings['original_source'])
+             from .arrival_capture_selection import selected_capture
+-            arrival_capture=selected_capture(config.parent/'arrival_input_capture',settings['original_source'])
+-            module=original_module('_simulation_original_unknown_tabletop_perception',settings['original_source']['path'])
++            arrival_capture=selected_capture(config.parent/'arrival_input_capture',effective_source)
++            module=original_module('_simulation_original_unknown_tabletop_perception',effective_source['path'])
++            if perception_candidate is not None:
++                perception_candidate.verify_import(module)
++                perception_candidate_fields=perception_candidate.runtime_fields()
+             bus.bind_module_clocks()
+             cv2.setNumThreads(1)
+             selection_variant=None
+@@ -215,7 +222,8 @@
+                 'NUMPY_MADVISE_HUGEPAGE','MALLOC_ARENA_MAX')},
+             subscribers=list(subs.values()),publishers=list(pubs.values()),
+             child_local_diagnostic_services=sorted(bus.services),
+-            source=reference(settings['original_source']['path']),
++            source=reference(effective_source['path']),
++            **perception_candidate_fields,
+             net_namespace=os.readlink('/proc/self/ns/net'),
+             source_clock='parent real MuJoCo progression; no autonomous child clock advance',
+             segmentation_input_capture='two exact source-call copies; persisted after original first loss; copy overhead measured',
+@@ -269,6 +277,7 @@
+             callback_timings=bus.callback_timings,background_failures=bus.background_failures,
+             logs=bus.logs,writer=writer.metrics(),failure=failure,
+             source_timestamps_preserved=True,physical_steps=0,hardware_connected=False,
++            **perception_candidate_fields,
+             **(dict(arrival_input_capture=arrival_summary) if arrival_capture is not None else {})))
+         send(dict(kind='stopped'));writer.close()
+     return 1 if failure else 0
+--- /dev/null
++++ b/simulation_validation/test_perception_candidate_selection.py
+@@ -0,0 +1,228 @@
++"""Fixed caller selection and actual child lifecycle; no grasp acceptance."""
++import copy
++import json
++import os
++from pathlib import Path
++import types
++
++import pytest
++
++from simulation_validation import perception_candidate_selection as m
++from simulation_validation.evidence import reference
++
++
++@pytest.fixture
++def selected(monkeypatch, tmp_path):
++    root = tmp_path / 'owner'
++    root.mkdir()
++    destination = root / 'perception'
++    destination.mkdir()
++    binding = dict(backend='ssd', filesystem_type='ext4', filesystem_uuid='constructed-ssd')
++    alias = dict(host_path=str(root), physical_storage_binding=binding,
++        same_physical_output=True, copy_or_fallback=False,
++        device=root.stat().st_dev, inode=root.stat().st_ino)
++    (root / 'storage_alias.json').write_text(json.dumps(alias))
++    record = m.record_for_current_runtime(binding)
++    rp = tmp_path / 'record.json'
++    mp = tmp_path / 'manifest.json'
++
++    def save(value=None, alias_value=None):
++        rp.write_text(json.dumps(record if value is None else value))
++        rr = reference(rp)
++        canonical = dict(record['source_files'])
++        for ref in (record['original_source'], record['candidate_source'], rr):
++            canonical[ref['path']] = ref['sha256']
++        mp.write_text(json.dumps(dict(canonical_source_sha256=canonical,
++            perception_candidate_record=rr)))
++        if alias_value is not None:
++            (root / 'storage_alias.json').write_text(json.dumps(alias_value))
++        return rr
++
++    save()
++    monkeypatch.setenv('INTEGRATED_SOURCE_MANIFEST', str(mp))
++    monkeypatch.setenv('SIMULATION_VALIDATION_OUTPUT', str(root))
++    monkeypatch.setenv('INTEGRATED_SANDBOX', '1')
++    monkeypatch.setenv('INTEGRATED_HOST_NET_NS', 'constructed-host-namespace')
++    return types.SimpleNamespace(root=root, output=destination, record=record,
++        original=record['original_source'], candidate=record['candidate_source'],
++        record_path=rp, manifest=mp, alias=alias, save=save)
++
++
++def test_missing_manifest_keeps_selection_off_without_source_inspection(monkeypatch, tmp_path):
++    monkeypatch.delenv('INTEGRATED_SOURCE_MANIFEST', raising=False)
++    monkeypatch.setattr(m, 'accepted_checks', lambda: pytest.fail('unselected proof inspected'))
++    assert m.selected_candidate(tmp_path / 'absent', None) is None
++    assert not list(tmp_path.iterdir())
++
++
++def test_unselected_manifest_keeps_original_route_without_outputs(monkeypatch, tmp_path):
++    path = tmp_path / 'manifest.json'
++    path.write_text('{}')
++    monkeypatch.setenv('INTEGRATED_SOURCE_MANIFEST', str(path))
++    monkeypatch.setattr(m, 'accepted_checks', lambda: pytest.fail('unselected proof inspected'))
++    assert m.selected_candidate(tmp_path / 'absent', None) is None
++    assert not (tmp_path / 'absent').exists()
++
++
++def test_builder_binds_fixed_candidate_and_actual_retained_118_case_evidence(selected):
++    record = selected.record
++    assert record['candidate_source'] == dict(path=str(m.CANDIDATE), sha256=m.CANDIDATE_SHA)
++    assert record['original_source'] == dict(path=str(m.ORIGINAL), sha256=m.ORIGINAL_SHA)
++    assert record['targeted_checks'] == reference(m.CHECKS)
++    assert record['targeted_criteria'] == reference(m.CRITERIA)
++    assert record['check_execution_manifest'] == reference(m.EXECUTION_MANIFEST)
++    assert record['production_applied'] is False
++
++
++def test_valid_fixed_selection_does_not_import_candidate_or_create_files(selected):
++    before = sorted(str(p) for p in selected.root.rglob('*'))
++    result = m.selected_candidate(selected.output, selected.original)
++    assert result.source == selected.candidate and result.verified is None
++    assert sorted(str(p) for p in selected.root.rglob('*')) == before
++
++
++@pytest.mark.parametrize('field,value', [
++    ('schema', True), ('enabled', 1), ('policy', 'different'),
++    ('candidate_changes_original_caller', False),
++    ('original_application_deadlines_changed', True),
++    ('source_message_bytes_or_stamps_changed', True),
++    ('production_applied', True), ('hardware_connected', True), ('motion_authorized', True)])
++def test_wrong_types_or_expanded_authority_are_rejected(selected, field, value):
++    selected.save(dict(selected.record, **{field: value}))
++    with pytest.raises(ValueError):
++        m.selected_candidate(selected.output, selected.original)
++
++
++def test_record_cannot_select_another_source_even_if_hash_is_valid(selected):
++    selected.save(dict(selected.record, candidate_source=selected.original))
++    with pytest.raises(ValueError, match='fixed role/proof'):
++        m.selected_candidate(selected.output, selected.original)
++
++
++def test_record_hash_mutation_is_rejected(selected):
++    selected.record_path.write_text('{}')
++    with pytest.raises(ValueError, match='source bytes changed'):
++        m.selected_candidate(selected.output, selected.original)
++
++
++@pytest.mark.parametrize('which', ['record', 'candidate', 'selector'])
++def test_manifest_must_bind_record_candidate_and_selector(selected, which):
++    value = json.loads(selected.manifest.read_text())
++    path = (str(selected.record_path) if which == 'record' else selected.candidate['path']
++        if which == 'candidate' else str(m.SOURCE_DIRECTORY / 'perception_candidate_selection.py'))
++    value['canonical_source_sha256'].pop(path)
++    selected.manifest.write_text(json.dumps(value))
++    with pytest.raises(ValueError, match='not bound by manifest'):
++        m.selected_candidate(selected.output, selected.original)
++
++
++def test_requested_original_identity_cannot_be_relabelled(selected):
++    with pytest.raises(ValueError, match='requested original source'):
++        m.selected_candidate(selected.output, selected.candidate)
++
++
++@pytest.mark.parametrize('which', ['sandbox', 'namespace'])
++def test_selected_source_requires_real_isolation_contract(selected, monkeypatch, which):
++    if which == 'sandbox':
++        monkeypatch.setenv('INTEGRATED_SANDBOX', '0')
++    else:
++        monkeypatch.setenv('INTEGRATED_HOST_NET_NS', os.readlink('/proc/self/ns/net'))
++    with pytest.raises(ValueError, match='requires'):
++        m.selected_candidate(selected.output, selected.original)
++
++
++@pytest.mark.parametrize('field,value', [('same_physical_output', False), ('copy_or_fallback', True), ('inode', -1)])
++def test_wrong_physical_storage_alias_is_rejected(selected, field, value):
++    selected.save(alias_value=dict(selected.alias, **{field: value}))
++    with pytest.raises(ValueError, match='SSD alias/binding'):
++        m.selected_candidate(selected.output, selected.original)
++
++
++def test_output_must_remain_inside_actual_owner(selected):
++    with pytest.raises(ValueError, match='escapes isolated owner'):
++        m.selected_candidate(selected.root.parent, selected.original)
++
++
++@pytest.mark.parametrize('which', ['module', 'callback'])
++def test_actual_import_must_have_both_selected_module_and_callback_source(selected, which):
++    result = m.selected_candidate(selected.output, selected.original)
++    module = types.SimpleNamespace(__file__=(str(m.ORIGINAL) if which == 'module' else str(m.CANDIDATE)),
++        UnknownTabletopPerception=types.SimpleNamespace(_observation_measurement_request_cb=lambda: None))
++    with pytest.raises(ValueError, match=('module' if which == 'module' else 'callback')):
++        result.verify_import(module)
++
++
++def test_runtime_cannot_claim_binding_before_actual_import_is_checked(selected):
++    result = m.selected_candidate(selected.output, selected.original)
++    with pytest.raises(ValueError, match='not been verified'):
++        result.runtime_fields()
++
++
++@pytest.mark.parametrize('enabled', [False, True])
++def test_actual_child_source_observer_and_source_clock_are_consistent(monkeypatch, tmp_path, enabled):
++    import time
++    from simulation_validation.arrival_capture_selection import record_for_current_runtime as observer_record
++    from simulation_validation.async_transport import AsyncTransport
++    from simulation_validation.perception_process import PerceptionProcess
++    owner = Path(os.environ['SIMULATION_VALIDATION_OUTPUT'])
++    alias = json.loads((owner / 'storage_alias.json').read_bytes())
++    manifest = json.loads(Path(os.environ['INTEGRATED_SOURCE_MANIFEST']).read_bytes())
++    assert m.MANIFEST_KEY not in manifest and 'arrival_input_capture_record' not in manifest
++    selected_record = m.record_for_current_runtime(alias['physical_storage_binding'])
++    expected_source = selected_record['candidate_source'] if enabled else selected_record['original_source']
++    if enabled:
++        rp = tmp_path / 'selected_candidate_record.json'
++        rp.write_text(json.dumps(selected_record))
++        rr = reference(rp)
++        manifest[m.MANIFEST_KEY] = rr
++        manifest['canonical_source_sha256'][rr['path']] = rr['sha256']
++    observer = observer_record(alias['physical_storage_binding'], expected_source)
++    op = tmp_path / 'selected_observer_record.json'
++    op.write_text(json.dumps(observer))
++    observed_ref = reference(op)
++    manifest['arrival_input_capture_record'] = observed_ref
++    manifest['canonical_source_sha256'][observed_ref['path']] = observed_ref['sha256']
++    mp = tmp_path / 'selected_manifest.json'
++    mp.write_text(json.dumps(manifest))
++    monkeypatch.setenv('INTEGRATED_SOURCE_MANIFEST', str(mp))
++    epoch = 1_794_407_527_643_577_084
++    binding = dict(source_epoch_ns=epoch, monotonic_origin_ns=20_000_000_000)
++    bus = AsyncTransport({}, epoch, task_clock_binding=binding,
++        task_clock_output=tmp_path / 'parent_clock').install()
++    peer = None
++    try:
++        peer = PerceptionProcess(bus, tmp_path / 'perception')
++        before = bus.now_ns
++        time.sleep(.03)
++        assert bus.now_ns == before == epoch
++        bus.advance(epoch + 12_000_000)
++        peer.advance()
++        peer.close()
++        runtime = json.loads((tmp_path / 'perception/runtime.json').read_bytes())
++        result = json.loads((tmp_path / 'perception/child_results.json').read_bytes())
++        clock = json.loads((tmp_path / 'perception/task_clock/results.json').read_bytes())
++        actual_observer = json.loads((tmp_path / 'perception/arrival_input_capture/configuration.json').read_bytes())
++        assert result['failure'] is None and not result['background_failures'] and peer.process.returncode == 0
++        assert runtime['source'] == expected_source and result['last_source_ns'] == epoch + 12_000_000
++        assert result['physical_steps'] == 0 and runtime['hardware_connected'] is False
++        assert runtime['arrival_input_capture']['record'] == observed_ref
++        assert result['arrival_input_capture']['complete'] is True
++        assert observer['original_source'] == expected_source
++        assert actual_observer['original_node_source'] == expected_source
++        assert clock['binding'] == binding and clock['simulated_elapsed_sec'] == .012
++        assert clock['real_elapsed_sec'] > .03 and clock['global_host_clock_replaced'] is False
++        assert '_simulation_original_unknown_tabletop_perception' in clock['bound_modules']
++        assert runtime['monotonic_clock'] == 'same parent physical task clock'
++        if enabled:
++            field = runtime['perception_candidate']
++            assert result['perception_candidate'] == field
++            assert field['actual_module_source'] == field['candidate_source'] == expected_source
++            assert field['original_source'] == selected_record['original_source']
++            assert field['callback_code_filename'] == expected_source['path']
++            assert field['record'] == rr and field['production_applied'] is False
++        else:
++            assert 'perception_candidate' not in runtime and 'perception_candidate' not in result
++    finally:
++        if peer is not None:
++            peer.close()
++        bus.close()

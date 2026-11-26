@@ -1,0 +1,32 @@
+{
+  "id": "F4_optical_task",
+  "title": "What the new poses preserve in the wrist view",
+  "script": {
+    "path": "scripts/paper_figures.py",
+    "sha256": "2313854269cb3e56b204215212efca99beaa7845103d759fb4a163dc3d8a4e3c"
+  },
+  "numerical": {
+    "path": "figures/numerical_sources/F4_optical_task.csv",
+    "sha256": "574017283d47220141fe3ed2af864f019c7d0fc679298187b9af614e2af6bf2e"
+  },
+  "sources": [
+    {
+      "path": "candidate_poses/shortlist.json",
+      "sha256": "a8bb7a4a6467785b156c28bdf56a8d5a2cab24f439b7a9700403cf0b217109bd"
+    },
+    {
+      "path": "geometry/optical_stress_summary.csv",
+      "sha256": "0579037f56ed49b7dc06301397a84e2fb7f051088a389a53a094f35978826630"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "figures/thesis_png/F4_optical_task.png",
+      "sha256": "6d85e62d1cf1352650d8cf22687e66c0549b604a268990eb492fd9f45cc7840d"
+    },
+    {
+      "path": "figures/thesis_pdf/F4_optical_task.pdf",
+      "sha256": "d544c5c5fd120d8cacc37dcefed34b311c0623f82f02776a054cebb6b6978944"
+    }
+  ]
+}

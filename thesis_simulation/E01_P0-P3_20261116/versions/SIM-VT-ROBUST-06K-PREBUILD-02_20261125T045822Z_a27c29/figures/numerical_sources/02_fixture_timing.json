@@ -1,0 +1,70 @@
+{
+  "scope": "one native software substitute; journal timestamp does not measure fsync completion or real MuJoCo timing",
+  "values": [
+    {
+      "side": "fixture process",
+      "event": "BUILD_CHECK",
+      "ns": 12161756993840,
+      "ms": 0.0
+    },
+    {
+      "side": "supervisor journal",
+      "event": "BUILD_RESERVED",
+      "ns": 12161758456767,
+      "ms": 1.462927
+    },
+    {
+      "side": "fixture process",
+      "event": "BEGIN",
+      "ns": 12161759664836,
+      "ms": 2.670996
+    },
+    {
+      "side": "fixture process",
+      "event": "ALLOC_RETURN",
+      "ns": 12161759912819,
+      "ms": 2.918979
+    },
+    {
+      "side": "fixture process",
+      "event": "STEP_BODY",
+      "ns": 12161760161260,
+      "ms": 3.16742
+    },
+    {
+      "side": "supervisor journal",
+      "event": "STEP_RESERVED",
+      "ns": 12161761006016,
+      "ms": 4.012176
+    },
+    {
+      "side": "fixture process",
+      "event": "STEP_RETURN",
+      "ns": 12161761978001,
+      "ms": 4.984161
+    },
+    {
+      "side": "supervisor journal",
+      "event": "STEP_RETURN",
+      "ns": 12161762530298,
+      "ms": 5.536458
+    },
+    {
+      "side": "fixture process",
+      "event": "FREE_RETURN",
+      "ns": 12161763454634,
+      "ms": 6.460794
+    },
+    {
+      "side": "fixture process",
+      "event": "END",
+      "ns": 12161763749632,
+      "ms": 6.755792
+    }
+  ],
+  "source_sha256": {
+    "counter_link/qualification_02/normal/wire.json": "dcf446501b598bd25a5cf69d2adad1f09ce2e81562f8e8c3a9d120dbe1a83b0a",
+    "counter_link/qualification_02/normal/guest/events.jsonl": "52ec04ccbc5218a89b29bf565a38c526ef095d200638dc1ba48239944a8bfcdc"
+  },
+  "plot_script_sha256": "31b491a88a1b5b2c2ef161a2fa17f97fe81f06ac18496abd9a2e678887a6746f"
+}

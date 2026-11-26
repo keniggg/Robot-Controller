@@ -1,0 +1,129 @@
+{
+  "figure_pairs": 20,
+  "byte_identical": 20,
+  "unique_source_file_hashes_verified": 302,
+  "lineage_rows": 3011,
+  "method": "independent saved-data figure runs and recursive SHA256 comparison",
+  "comparisons": [
+    {
+      "figure_id": "CARTON-01-F01",
+      "delivered": "figures/carton_delivery/figure_carton_01_real_carton.png",
+      "rebuilt": "results/carton_figure_delivery_rebuild/figure_carton_01_real_carton.png",
+      "sha256": "2881089a2ea3040e6590df42bb4da97f440aafbe854f65144e4bcd8439fc326b"
+    },
+    {
+      "figure_id": "CARTON-01-F01",
+      "delivered": "figures/carton_delivery/figure_carton_01_real_carton.pdf",
+      "rebuilt": "results/carton_figure_delivery_rebuild/figure_carton_01_real_carton.pdf",
+      "sha256": "4418bc73b5df08a8421312fe7de0abfde4cc088ceba93719580e92e6c05c1c4d"
+    },
+    {
+      "figure_id": "CARTON-01-F02",
+      "delivered": "figures/carton_delivery/figure_carton_02_rgbd.png",
+      "rebuilt": "results/carton_figure_delivery_rebuild/figure_carton_02_rgbd.png",
+      "sha256": "d723456a51dfef065d5f9cc53197d0fb0a3e87374934c1271b3bfe48c733f371"
+    },
+    {
+      "figure_id": "CARTON-01-F02",
+      "delivered": "figures/carton_delivery/figure_carton_02_rgbd.pdf",
+      "rebuilt": "results/carton_figure_delivery_rebuild/figure_carton_02_rgbd.pdf",
+      "sha256": "c9f8dd00a28a69da9951dd746202754a265cac22e0a3b3c93a0b4ae73c888d2a"
+    },
+    {
+      "figure_id": "CARTON-01-F03",
+      "delivered": "figures/carton_delivery/figure_carton_03_real_yolo.png",
+      "rebuilt": "results/carton_figure_delivery_rebuild/figure_carton_03_real_yolo.png",
+      "sha256": "137209be3dfdcf677885589e66b7288c4f8cd8df26428c8ecb6b949b519e2b9d"
+    },
+    {
+      "figure_id": "CARTON-01-F03",
+      "delivered": "figures/carton_delivery/figure_carton_03_real_yolo.pdf",
+      "rebuilt": "results/carton_figure_delivery_rebuild/figure_carton_03_real_yolo.pdf",
+      "sha256": "f4c3d88e0c0d4ab57f62c865f3bb787aaa51638802573af9515ecd931b6365d3"
+    },
+    {
+      "figure_id": "CARTON-01-F04",
+      "delivered": "figures/carton_delivery/figure_carton_04_simulation_yolo.png",
+      "rebuilt": "results/carton_figure_delivery_rebuild/figure_carton_04_simulation_yolo.png",
+      "sha256": "1fecf9c306a0703bb983e1cdd7ead32bb09d4549156318081079c71fea37879f"
+    },
+    {
+      "figure_id": "CARTON-01-F04",
+      "delivered": "figures/carton_delivery/figure_carton_04_simulation_yolo.pdf",
+      "rebuilt": "results/carton_figure_delivery_rebuild/figure_carton_04_simulation_yolo.pdf",
+      "sha256": "5fbc9795025f2de0ffc8e43f0d3b843d511735ecf6fa54d89ba530b8b9d291cb"
+    },
+    {
+      "figure_id": "CARTON-01-F05",
+      "delivered": "figures/carton_delivery/figure_carton_05_projection_geometry.png",
+      "rebuilt": "results/carton_figure_delivery_rebuild/figure_carton_05_projection_geometry.png",
+      "sha256": "690ee2d1a5c1f21198ae5ab7f19b61ba9703c7ec13dbe9003ea3a70afb58b48d"
+    },
+    {
+      "figure_id": "CARTON-01-F05",
+      "delivered": "figures/carton_delivery/figure_carton_05_projection_geometry.pdf",
+      "rebuilt": "results/carton_figure_delivery_rebuild/figure_carton_05_projection_geometry.pdf",
+      "sha256": "f2e07dee73534669bc5a0f782995a28518eb3f337edf94fd4e3689627daf5846"
+    },
+    {
+      "figure_id": "CARTON-01-F06",
+      "delivered": "figures/carton_delivery/figure_carton_06_lighting_texture.png",
+      "rebuilt": "results/carton_figure_delivery_rebuild/figure_carton_06_lighting_texture.png",
+      "sha256": "73b0e4b84aacc35a6251738e6d00742204e6e39a4b70657984223ccb33c5c61a"
+    },
+    {
+      "figure_id": "CARTON-01-F06",
+      "delivered": "figures/carton_delivery/figure_carton_06_lighting_texture.pdf",
+      "rebuilt": "results/carton_figure_delivery_rebuild/figure_carton_06_lighting_texture.pdf",
+      "sha256": "744b7c37c744768b5f2086affa85542598a490d2d4708cd3054fa7bb56d21714"
+    },
+    {
+      "figure_id": "CARTON-01-F07",
+      "delivered": "figures/carton_delivery/figure_carton_07_viewpoint.png",
+      "rebuilt": "results/carton_figure_delivery_rebuild/figure_carton_07_viewpoint.png",
+      "sha256": "0760a5ccba076e160a30a89c79301efe06a6ee8c9a630917001bec0200475fcb"
+    },
+    {
+      "figure_id": "CARTON-01-F07",
+      "delivered": "figures/carton_delivery/figure_carton_07_viewpoint.pdf",
+      "rebuilt": "results/carton_figure_delivery_rebuild/figure_carton_07_viewpoint.pdf",
+      "sha256": "81eb41183bf2a40ca0066828246e5c347682c358834aa0c6094af03262d105e5"
+    },
+    {
+      "figure_id": "CARTON-01-F08",
+      "delivered": "figures/carton_delivery/figure_carton_08_primitive_negative.png",
+      "rebuilt": "results/carton_figure_delivery_rebuild/figure_carton_08_primitive_negative.png",
+      "sha256": "61fbba0fa3489046e520f92c38362f83c776d8c1e1f2cc59fc88b7cabe40dd67"
+    },
+    {
+      "figure_id": "CARTON-01-F08",
+      "delivered": "figures/carton_delivery/figure_carton_08_primitive_negative.pdf",
+      "rebuilt": "results/carton_figure_delivery_rebuild/figure_carton_08_primitive_negative.pdf",
+      "sha256": "93421e8098f002c7a13ea8ec5f4866febd606450ddc2f7902dfdfcdf323534b6"
+    },
+    {
+      "figure_id": "CARTON-01-F09",
+      "delivered": "figures/carton_delivery/figure_carton_09_evidence_grade.png",
+      "rebuilt": "results/carton_figure_delivery_rebuild/figure_carton_09_evidence_grade.png",
+      "sha256": "d05953a1d37706036c999de764d030e7a6f20ca8896b37ccaf23cfe0e1cadac1"
+    },
+    {
+      "figure_id": "CARTON-01-F09",
+      "delivered": "figures/carton_delivery/figure_carton_09_evidence_grade.pdf",
+      "rebuilt": "results/carton_figure_delivery_rebuild/figure_carton_09_evidence_grade.pdf",
+      "sha256": "d8d16b6b73078049e3e1fdf07444f099c86fe2cd1a0ffef0620955979157f892"
+    },
+    {
+      "figure_id": "CARTON-01-F10",
+      "delivered": "figures/carton_delivery/figure_carton_10_domain_difference.png",
+      "rebuilt": "results/carton_figure_delivery_rebuild/figure_carton_10_domain_difference.png",
+      "sha256": "13eecb43afc9d2079c06f896d9e12ae780eed6f71e363601c0d6daa4851d7090"
+    },
+    {
+      "figure_id": "CARTON-01-F10",
+      "delivered": "figures/carton_delivery/figure_carton_10_domain_difference.pdf",
+      "rebuilt": "results/carton_figure_delivery_rebuild/figure_carton_10_domain_difference.pdf",
+      "sha256": "35c445119745934ffc18606115753404c32baad0af3210552afbd81a36d8f50e"
+    }
+  ]
+}

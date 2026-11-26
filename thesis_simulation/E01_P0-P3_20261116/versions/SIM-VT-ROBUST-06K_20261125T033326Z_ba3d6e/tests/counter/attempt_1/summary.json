@@ -1,0 +1,262 @@
+[
+  {
+    "case": "quiet",
+    "expected": [
+      "CLOSED",
+      0,
+      0,
+      0
+    ],
+    "actual": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "gdb_rc": 0,
+    "fields_ok": false,
+    "pass": false,
+    "reason": null,
+    "elapsed_s": 0.1561206829992443
+  },
+  {
+    "case": "ok",
+    "expected": [
+      "CLOSED",
+      1,
+      1,
+      1
+    ],
+    "actual": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "gdb_rc": 0,
+    "fields_ok": false,
+    "pass": false,
+    "reason": null,
+    "elapsed_s": 0.15893967900046846
+  },
+  {
+    "case": "twice",
+    "expected": [
+      "BLOCKED",
+      2,
+      1,
+      1
+    ],
+    "actual": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "gdb_rc": 0,
+    "fields_ok": false,
+    "pass": false,
+    "reason": null,
+    "elapsed_s": 0.16116724099993007
+  },
+  {
+    "case": "zero",
+    "expected": [
+      "BLOCKED",
+      1,
+      0,
+      0
+    ],
+    "actual": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "gdb_rc": 0,
+    "fields_ok": false,
+    "pass": false,
+    "reason": null,
+    "elapsed_s": 0.16421138399982738
+  },
+  {
+    "case": "main",
+    "expected": [
+      "BLOCKED",
+      1,
+      0,
+      0
+    ],
+    "actual": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "gdb_rc": 0,
+    "fields_ok": false,
+    "pass": false,
+    "reason": null,
+    "elapsed_s": 0.15437342299992451
+  },
+  {
+    "case": "formal",
+    "expected": [
+      "BLOCKED",
+      1,
+      0,
+      0
+    ],
+    "actual": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "gdb_rc": 0,
+    "fields_ok": false,
+    "pass": false,
+    "reason": null,
+    "elapsed_s": 0.15564790299958986
+  },
+  {
+    "case": "reuse",
+    "expected": [
+      "BLOCKED",
+      1,
+      0,
+      0
+    ],
+    "actual": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "gdb_rc": 0,
+    "fields_ok": false,
+    "pass": false,
+    "reason": null,
+    "elapsed_s": 0.1650721549995069
+  },
+  {
+    "case": "wrong_caller",
+    "expected": [
+      "BLOCKED",
+      1,
+      0,
+      0
+    ],
+    "actual": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "gdb_rc": 0,
+    "fields_ok": false,
+    "pass": false,
+    "reason": null,
+    "elapsed_s": 0.1588974859996597
+  },
+  {
+    "case": "wrong_model",
+    "expected": [
+      "BLOCKED",
+      1,
+      0,
+      0
+    ],
+    "actual": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "gdb_rc": 0,
+    "fields_ok": false,
+    "pass": false,
+    "reason": null,
+    "elapsed_s": 0.16547113900014665
+  },
+  {
+    "case": "raw_integrator",
+    "expected": [
+      "BLOCKED",
+      0,
+      0,
+      0
+    ],
+    "actual": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "gdb_rc": 0,
+    "fields_ok": false,
+    "pass": false,
+    "reason": null,
+    "elapsed_s": 0.16278771500037692
+  },
+  {
+    "case": "crash",
+    "expected": [
+      "BLOCKED",
+      1,
+      1,
+      0
+    ],
+    "actual": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "gdb_rc": 0,
+    "fields_ok": false,
+    "pass": false,
+    "reason": null,
+    "elapsed_s": 0.16207976799978496
+  },
+  {
+    "case": "journal_fault",
+    "expected": [
+      "BLOCKED",
+      1,
+      0,
+      0
+    ],
+    "actual": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "gdb_rc": 0,
+    "fields_ok": false,
+    "pass": false,
+    "reason": null,
+    "elapsed_s": 0.1563484239995887
+  },
+  {
+    "case": "fixed_dso_no_model",
+    "expected": [
+      "CLOSED",
+      0,
+      0,
+      0
+    ],
+    "actual": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "gdb_rc": 0,
+    "fields_ok": false,
+    "pass": false,
+    "reason": null,
+    "elapsed_s": 0.1593207669993717
+  }
+]

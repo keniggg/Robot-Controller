@@ -1,0 +1,296 @@
+{
+  "values": {
+    "candidates": [
+      {
+        "candidate": "A_original_P_R",
+        "rows_ever_entered": "247",
+        "rows_with_covered_suffix": "247",
+        "inside_at_zero": "39",
+        "latest_first": "142",
+        "latest_suffix": "142",
+        "max_endpoint_fraction": "0.009604744043633833",
+        "last_boundary": "447",
+        "previous_247_reference_rows": "247",
+        "reexit_in_recorded_graph": "0"
+      },
+      {
+        "candidate": "B_discount_P_R",
+        "rows_ever_entered": "247",
+        "rows_with_covered_suffix": "247",
+        "inside_at_zero": "36",
+        "latest_first": "151",
+        "latest_suffix": "151",
+        "max_endpoint_fraction": "0.010957254481108479",
+        "last_boundary": "447",
+        "previous_247_reference_rows": "247",
+        "reexit_in_recorded_graph": "0"
+      },
+      {
+        "candidate": "B_discount_P_half",
+        "rows_ever_entered": "247",
+        "rows_with_covered_suffix": "247",
+        "inside_at_zero": "23",
+        "latest_first": "196",
+        "latest_suffix": "196",
+        "max_endpoint_fraction": "0.021914508962216958",
+        "last_boundary": "447",
+        "previous_247_reference_rows": "247",
+        "reexit_in_recorded_graph": "0"
+      },
+      {
+        "candidate": "B_discount_P_quarter",
+        "rows_ever_entered": "247",
+        "rows_with_covered_suffix": "247",
+        "inside_at_zero": "16",
+        "latest_first": "242",
+        "latest_suffix": "242",
+        "max_endpoint_fraction": "0.043829017924433916",
+        "last_boundary": "447",
+        "previous_247_reference_rows": "247",
+        "reexit_in_recorded_graph": "0"
+      },
+      {
+        "candidate": "B_policy_scaled",
+        "rows_ever_entered": "247",
+        "rows_with_covered_suffix": "247",
+        "inside_at_zero": "176",
+        "latest_first": "32",
+        "latest_suffix": "32",
+        "max_endpoint_fraction": "0.001799144904204741",
+        "last_boundary": "447",
+        "previous_247_reference_rows": "247",
+        "reexit_in_recorded_graph": "0"
+      }
+    ],
+    "schur": {
+      "identities": {
+        "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06D_20261124T054956Z_b5ca3c/settling_criteria/policy.json": "c4d41b65ed1392d051f2bcd85d2be57fc4e1c80fc50d85afbaba18c0d570733d",
+        "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06D_20261124T054956Z_b5ca3c/nonlinear_invariance/design_parameters.npz": "f89b07b33eb1a3cb95a8f690ad4973e83ad984cc07d94945095e2fafb3dd6d1b",
+        "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06D_20261124T054956Z_b5ca3c/nonlinear_invariance/quiet_parameters.npz": "3b75257f76c94c0f21a9ea090e20226a2f5b74d472f53c4791a40ab25357fc63"
+      },
+      "result": {
+        "A_original_P_R": {
+          "radius": 0.007071067811869973,
+          "rho": 0.999998,
+          "minimum_positive_pivot_P": 0.9999999999999998,
+          "minimum_positive_pivot_Q": 0.7869207574646205,
+          "minimum_positive_pivot_full_48_schur": 0.7869207574646205,
+          "global_schur_budget_lower": 1.999997999949033e-10,
+          "frozen_reference_count": 247,
+          "geometry_support_pass": true,
+          "all_velocity_support_pass": false,
+          "all_peak_to_peak_drift_support_pass": false,
+          "equality_residual_support_pass": true,
+          "global_Fh_remainder_upper": null,
+          "full_native_invariance": false
+        },
+        "B_discount_P_R": {
+          "radius": 0.008688282434021569,
+          "rho": 0.99625,
+          "minimum_positive_pivot_P": 0.9999999999999998,
+          "minimum_positive_pivot_Q": 0.9925140624999997,
+          "minimum_positive_pivot_full_48_schur": 0.9925140624999997,
+          "global_schur_budget_lower": 5.650853619860877e-07,
+          "frozen_reference_count": 247,
+          "geometry_support_pass": true,
+          "all_velocity_support_pass": false,
+          "all_peak_to_peak_drift_support_pass": false,
+          "equality_residual_support_pass": true,
+          "global_Fh_remainder_upper": null,
+          "full_native_invariance": false
+        },
+        "B_discount_P_half": {
+          "radius": 0.0043441412170107845,
+          "rho": 0.99625,
+          "minimum_positive_pivot_P": 0.9999999999999998,
+          "minimum_positive_pivot_Q": 0.9925140624999997,
+          "minimum_positive_pivot_full_48_schur": 0.9925140624999997,
+          "global_schur_budget_lower": 1.4127134049652194e-07,
+          "frozen_reference_count": 247,
+          "geometry_support_pass": true,
+          "all_velocity_support_pass": false,
+          "all_peak_to_peak_drift_support_pass": true,
+          "equality_residual_support_pass": true,
+          "global_Fh_remainder_upper": null,
+          "full_native_invariance": false
+        },
+        "B_discount_P_quarter": {
+          "radius": 0.0021720706085053922,
+          "rho": 0.99625,
+          "minimum_positive_pivot_P": 0.9999999999999998,
+          "minimum_positive_pivot_Q": 0.9925140624999997,
+          "minimum_positive_pivot_full_48_schur": 0.9925140624999997,
+          "global_schur_budget_lower": 3.5317835124130484e-08,
+          "frozen_reference_count": 247,
+          "geometry_support_pass": true,
+          "all_velocity_support_pass": false,
+          "all_peak_to_peak_drift_support_pass": true,
+          "equality_residual_support_pass": true,
+          "global_Fh_remainder_upper": null,
+          "full_native_invariance": false
+        },
+        "B_policy_scaled": {
+          "radius": 1.0,
+          "rho": 0.99625,
+          "minimum_positive_pivot_P": 0.9999999999999997,
+          "minimum_positive_pivot_Q": 0.9925140624999996,
+          "minimum_positive_pivot_full_48_schur": 0.9925140624999996,
+          "global_schur_budget_lower": 0.00748593750000006,
+          "frozen_reference_count": 247,
+          "geometry_support_pass": true,
+          "all_velocity_support_pass": true,
+          "all_peak_to_peak_drift_support_pass": true,
+          "equality_residual_support_pass": true,
+          "global_Fh_remainder_upper": null,
+          "full_native_invariance": false
+        }
+      },
+      "form": "For every z,e, V(Az+e) <= rho^2 V(z) + e^T W e by positive interval LDL of 48x48 Schur block. e is the full true nonlinear residual, including center drift and binary rounding. Statement valid for all fibers because e is measured against the same stored real matrix.",
+      "interval_decimal_digits": 80,
+      "support_proof": "radius * sqrt(b^T P^-1 b) from outward 80-digit LDL and substitution; angular units rad, slider SI metres; coupling adds exact absolute center value; arbitrary pair drift uses diameter.",
+      "full_domain_native_defect": null,
+      "point_witnesses_separate": true
+    },
+    "radius": 0.007071067811869973,
+    "sufficient": 3.3504680773065615e-08,
+    "rows": [
+      [
+        "arm_q2+",
+        0.9852668057796509,
+        0.0004211293729791291
+      ],
+      [
+        "arm_q2-",
+        0.9852668042770263,
+        0.0004140393673529995
+      ],
+      [
+        "arm_q3+",
+        0.9851761141292863,
+        0.028422444021115174
+      ],
+      [
+        "arm_q3-",
+        0.9851761549373034,
+        0.02842360550369442
+      ],
+      [
+        "v1+",
+        0.9996715436831366,
+        0.03393184339821183
+      ],
+      [
+        "v1-",
+        0.9996715389598837,
+        0.03392052585008882
+      ],
+      [
+        "v2v3+",
+        0.9983742745457237,
+        0.6412293804994743
+      ],
+      [
+        "v2v3-",
+        0.9983726000090538,
+        0.6411898501902544
+      ],
+      [
+        "v6+",
+        0.9999874280834709,
+        0.0003474133033913428
+      ],
+      [
+        "v6-",
+        0.9999874281068524,
+        0.00034698608134331433
+      ],
+      [
+        "sliders_v_common+",
+        0.9834054936664858,
+        0.005796934957037661
+      ],
+      [
+        "sliders_v_common-",
+        0.9834054936665068,
+        0.00579693614210246
+      ],
+      [
+        "sliders_v_difference+",
+        0.9841613939606635,
+        0.0025918821720573425
+      ],
+      [
+        "sliders_v_difference-",
+        0.9841613939606612,
+        0.002591883072182772
+      ],
+      [
+        "sliders_q_common+",
+        0.8834397747398209,
+        35.36309743492087
+      ],
+      [
+        "sliders_q_common-",
+        0.8834306690593569,
+        21.699978971849607
+      ],
+      [
+        "warm_sliders_common+",
+        3.689685428412391e-14,
+        2.5279660230128435e-05
+      ],
+      [
+        "warm_sliders_common-",
+        3.689685428412391e-14,
+        2.5271812546280147e-05
+      ],
+      [
+        "warm_arm3+",
+        3.689685428412391e-14,
+        8.96576354445867e-07
+      ],
+      [
+        "warm_arm3-",
+        3.689685428412391e-14,
+        8.882928024991064e-07
+      ],
+      [
+        "P_lowest+",
+        3.016058387344911e-12,
+        7.146927912444713e-07
+      ],
+      [
+        "P_lowest-",
+        2.9958782333246323e-12,
+        7.099090553330841e-07
+      ],
+      [
+        "P_highest+",
+        0.999993575148125,
+        0.00014977021208559794
+      ],
+      [
+        "P_highest-",
+        0.9999935750692212,
+        0.00014902738192025227
+      ],
+      [
+        "max_linear_gain+",
+        0.9999935750694969,
+        0.00014903412306746262
+      ],
+      [
+        "max_linear_gain-",
+        0.9999935751483863,
+        0.00014976409531625474
+      ]
+    ],
+    "meaning": "06C original candidate, 26 predetermined point images"
+  },
+  "sources": {
+    "SIM-VT-ROBUST-06C_20261124T051440Z_5bc589/terminal_invariant/ellipsoid_witness_result.json": "42c41a54cbe9fdb446fc9ea9767a4abc5a5080601c7d26b2469fb47d7d0062ec",
+    "SIM-VT-ROBUST-06C_20261124T051440Z_5bc589/terminal_invariant/ellipsoid_witness_points.csv": "4e04b68b5670a737425390e8b795b1f827d8cf46e3f4e1a4c0cac653070fa17a",
+    "SIM-VT-ROBUST-06D_20261124T054956Z_b5ca3c/terminal_sets/membership_summary.csv": "6b9aea5ee4f725cdf79f7d897e8e630960d0a1b97c7ccdc8a3829fb14f6fdbe0",
+    "SIM-VT-ROBUST-06D_20261124T054956Z_b5ca3c/nonlinear_invariance/schur_certificates.json": "1e4aebac37d31526be6fce8150d0fd4ae2a2b384436e5e7298153d321a685eb8"
+  }
+}

@@ -1,0 +1,183 @@
+{
+  "file": "Windows_手动交接_SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7.zip",
+  "bytes": 27379310,
+  "sha256": "76c719a32b5a6822dc4adf8b9f4433dca0abbd29b3c4db17f6a9c1c0f5f5484d",
+  "verified_member_count_including_manifest": 1181,
+  "verified_payload_files": 1180,
+  "manifest_file": "文件清单.csv",
+  "manifest_sha256": "3c6e77f107c9a51125da17c0dcc855413ee6e516d64817636b2c33e2469651de",
+  "payload_bytes": 71451033,
+  "source_readback_verified": true,
+  "crc_pass": true,
+  "independent_extraction": true,
+  "independent_python_readback": {
+    "payload_files": 1180,
+    "retained_parent_references": 506,
+    "scientific_readback": {
+      "figure_groups": 6,
+      "preparatory_settling": {
+        "steps": 128,
+        "rows": 129,
+        "step_s": 0.002,
+        "active_steps": 128,
+        "first_active_step": 1,
+        "stable_samples": 101,
+        "window_duration_s": 0.20000000000000012,
+        "source": "SIM-VT-OBSPOSE-02_20261122T090810Z_26f7d7_physical_source_01",
+        "model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+        "terminal_position_m": [
+          -0.10774454,
+          -0.35981311,
+          0.00588577111949851
+        ],
+        "terminal_quaternion_wxyz": [
+          0.39502887597476455,
+          1.796182540388284e-17,
+          4.095025795666686e-17,
+          0.9186687036936189
+        ],
+        "max_penetration_m": 0.00018211444025074573,
+        "trajectory_sha256": "3e1154e8132bacff2964fa9aec8adc256482859abc580334b05dcfe1b6c60d47"
+      },
+      "route_planning_only": {
+        "Start to A": {
+          "begin": "start",
+          "end": "A",
+          "planning_pass": true,
+          "world_lower_mm": 0.5288338592322638
+        },
+        "A to terminal best": {
+          "begin": "A",
+          "end": "B-strict_max-09",
+          "planning_pass": true,
+          "world_lower_mm": 2.1533834259671796
+        },
+        "A to strict B": {
+          "begin": "A",
+          "end": "B-strict-fullwindow-line",
+          "planning_pass": true,
+          "world_lower_mm": 2.158497962096627
+        },
+        "A to operational B": {
+          "begin": "A",
+          "end": "B-OP-compromise-925-0",
+          "planning_pass": true,
+          "world_lower_mm": 2.0817185852863695
+        },
+        "Prior A micro-correction": {
+          "begin": "previous_A",
+          "end": "corrected_A",
+          "planning_pass": true,
+          "world_lower_mm": 20.205820430172984
+        }
+      },
+      "bounded_geometry": {
+        "nominated_A": "A-J10-J30-ROOT5",
+        "eligible_A_count": 3,
+        "readback_rows": 303,
+        "max_B_upper": 0.5819070633674653,
+        "conditional_bounded_family": {
+          "A-J10-J30-ROOT5": {
+            "min_bound": 0.5777567955196549,
+            "max_bound": 0.578453053722746,
+            "terminal_bound": 0.578453053722746
+          },
+          "A-J10-J30-ROOT6": {
+            "min_bound": 0.5714603787818128,
+            "max_bound": 0.5721568809213111,
+            "terminal_bound": 0.5721568809213111
+          },
+          "A-J12-J30-ROOT5": {
+            "min_bound": 0.5812482271068382,
+            "max_bound": 0.5819070633674653,
+            "terminal_bound": 0.5819070633674653
+          }
+        }
+      },
+      "projection_windows": {
+        "refined_candidate": "B-strict-fullwindow-line",
+        "refined_stable_fov_range": [
+          0.28426355073024984,
+          0.2847701055149877
+        ],
+        "refined_stable_matching_steps": 101,
+        "new_and_parent_sources": 2,
+        "observed_dynamics_profiles": 1,
+        "matched_independent_trace_rows": 129,
+        "matched_dynamics_fields": [
+          "robot_qpos",
+          "target_pos_m",
+          "target_quaternion_wxyz",
+          "simulated_seconds",
+          "active_support",
+          "support_force_up_n",
+          "stable_sample"
+        ],
+        "projection_rows": 1032,
+        "poses": {
+          "A-J10-J30-ROOT5": {
+            "stable_n": 101,
+            "min_fov": 0.21952388374512363,
+            "max_fov": 0.22000000000000072,
+            "matched_states": 101
+          },
+          "B-strict_max-09": {
+            "stable_n": 101,
+            "min_fov": 0.284629679036054,
+            "max_fov": 0.2851363955358566,
+            "matched_states": 19
+          },
+          "B-strict_margin-10": {
+            "stable_n": 101,
+            "min_fov": 0.2780926603428245,
+            "max_fov": 0.27859644990063126,
+            "matched_states": 101
+          },
+          "B-OP-compromise-925-0": {
+            "stable_n": 101,
+            "min_fov": 0.9243219023634475,
+            "max_fov": 0.9249998430872183,
+            "matched_states": 0
+          },
+          "B-OP-camera_pitch-925": {
+            "stable_n": 101,
+            "min_fov": 0.9242396086353072,
+            "max_fov": 0.9250000000000114,
+            "matched_states": 0
+          },
+          "old_far_A": {
+            "stable_n": 101,
+            "min_fov": 0.2434856527419646,
+            "max_fov": 0.2492780989227404,
+            "matched_states": 101
+          },
+          "old_far_B": {
+            "stable_n": 101,
+            "min_fov": 0.971567173896853,
+            "max_fov": 0.9761048573122099,
+            "matched_states": 101
+          },
+          "aux_far22": {
+            "stable_n": 101,
+            "min_fov": 0.21422346488602628,
+            "max_fov": 0.22000000000000183,
+            "matched_states": 101
+          }
+        }
+      },
+      "formal_counts": {
+        "formal_steps": 0,
+        "formal_trials": 0,
+        "rgbd_exposures": 0,
+        "yolo_forwards": 0,
+        "renders": 0,
+        "hardware": 0
+      },
+      "formal_M0_M6": "HOLD",
+      "recommended_scheme": "scheme3",
+      "scheme_rows": 3,
+      "scheme_table_sha256": "7f04eaf094135e2925b6ebc5f3d67d0d611128ebbaee0596180e3069a926defc",
+      "window_evidence_sha256": "04f07d1e04d58b21a0f03e391728f812012a3295e0f220c9de007d19cfb329fe"
+    }
+  }
+}

@@ -1,0 +1,1 @@
+{"headers":{"nonce":"d4ac1c5e438041aca86cde15288b8cd7","request_id":"06K-ba3d6e-build-01","trial_id":"05cfb863-67c4-4ca8-9906-df31472732d6"},"kind":"FAULT","payload":{"automatic_retry":false,"outcome":"PERMANENTLY_CLOSED","reason":"SIGNED_EVENT_DOMAIN"},"previous":"37d97c8ce71563de20285022ee6b46433ec568c83ce78355546c1550f340d59d","sequence":8}

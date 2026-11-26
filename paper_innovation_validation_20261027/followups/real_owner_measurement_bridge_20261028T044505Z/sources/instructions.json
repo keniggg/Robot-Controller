@@ -1,0 +1,35 @@
+{
+  "files": [
+    {
+      "original": "/home/zhuyupei/alicia_wa_full/AGENTS.md",
+      "copy": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/sources/instructions/00_AGENTS.md",
+      "sha256": "23de067f6c10eb83263c952a8186b099e6b9591aabc6b8e35a03b4fc835dc991"
+    },
+    {
+      "original": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/AGENTS.md",
+      "copy": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/sources/instructions/01_AGENTS.md",
+      "sha256": "d9dbfcf55961a6f0c9e30e32c5e9fab0b7786ea3e668757bb1b0537e7a7c919a"
+    },
+    {
+      "original": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/TASK_SCOPE.md",
+      "copy": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/sources/instructions/02_TASK_SCOPE.md",
+      "sha256": "a7271606e3fa9519df67cea0478173c58eb4f5ae03ceb17e4d08760a95ad0d47"
+    },
+    {
+      "original": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/PRODUCTION_EXCLUSION.md",
+      "copy": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/sources/instructions/03_PRODUCTION_EXCLUSION.md",
+      "sha256": "828da59353ea56dd5f4a277d8fc3fed5a449e05a9a23041ac514d1fee5b7601c"
+    },
+    {
+      "original": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/AGENTS.md",
+      "copy": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/sources/instructions/04_AGENTS.md",
+      "sha256": "c3486a061a5b78506e3da0deaad1a039718c638e71bce3de127010002af0e04d"
+    },
+    {
+      "original": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/fixed_view_pilot_preparation_20261027T124708Z/AGENTS.md",
+      "copy": "/home/zhuyupei/alicia_wa_full/paper_innovation_validation_20261027/followups/real_owner_measurement_bridge_20261028T044505Z/sources/instructions/05_AGENTS.md",
+      "sha256": "52a9054b0dff5e70cf5b3cdcf57648ad26fa658f4a51f3ece2bb411827668378"
+    }
+  ],
+  "note": "latest user code-only request supersedes historical current-turn path-only limitation; no production/device authorization"
+}

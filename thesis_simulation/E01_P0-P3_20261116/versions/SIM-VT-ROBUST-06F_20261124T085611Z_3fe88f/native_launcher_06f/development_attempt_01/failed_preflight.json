@@ -1,0 +1,19 @@
+{
+  "result": "BLOCKED",
+  "case": "normal",
+  "trial": "b9ff6d1e58bf49a8912a368c0a53ac05",
+  "reason": "Fail:disconnect_or_packet_length",
+  "worker_stderr": "RuntimeError:private_state_or_callback_guard",
+  "worker_return": 70,
+  "events": [],
+  "spent": true,
+  "same_trial_restart": false,
+  "steps": 0,
+  "dispatch": 0,
+  "permitted_native_steps": 0,
+  "actuator_dispatch": 0,
+  "hardware": 0,
+  "current_native_worker": "bcf79a334d02f017433e648623036f4ea166684e269a1b672d315462b63cb3e7",
+  "source_domain": "06F private MjData; original frozen geometry and real static FCL",
+  "armed": false
+}

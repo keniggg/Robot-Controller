@@ -1,0 +1,21 @@
+{
+  "scope": "numpy-only, no MuJoCo call or new MjData",
+  "error_at": "Python pybind argument conversion before native function body",
+  "error_signature": "1. (m: mujoco._structs.MjModel, d: mujoco._structs.MjData, state: numpy.ndarray[numpy.float64[m, 1], flags.writeable], spec: int) -> None",
+  "attempted_input_writeable": false,
+  "proposed_independent_copy": {
+    "expression": "np.array(archive, dtype=np.float64, order='C', copy=True)",
+    "writeable": true,
+    "dtype": "float64",
+    "size": 146,
+    "C_contiguous": true,
+    "shares_memory_with_source": false,
+    "float64_le_sha256": "83d826086a913604d19cd64fa38e487248c291d40656c9008d514283846281cb"
+  },
+  "native_execution_with_copy": "NOT_RUN",
+  "original_state_json_sha256": "9a41309728636ac331cc28781bacffbf785561340e791b78a8ca6e52503d3db6",
+  "immutable_source_sha256_after": "9a41309728636ac331cc28781bacffbf785561340e791b78a8ca6e52503d3db6",
+  "source_array_unchanged": true,
+  "native_header": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-03A_20261123T061459Z_9b7d04/api_audit/upstream_3.2.3/include/mujoco/mujoco.h#L414",
+  "python_signature_evidence": "isolation/child.log"
+}

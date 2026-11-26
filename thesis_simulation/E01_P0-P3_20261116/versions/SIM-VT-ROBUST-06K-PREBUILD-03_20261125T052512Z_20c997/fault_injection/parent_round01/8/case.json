@@ -1,0 +1,35 @@
+{
+  "case": 8,
+  "fixture_authority_domain": "PREBUILD03/NO_MODEL_ONLY/1",
+  "trial": "93b6c6f6-2dea-42c3-9853-9c28972cd6ef",
+  "real_grants": 0,
+  "test_public_key": "ad7d1d14756f6a86d35243d45b06c290174feeee05c426e9c1d1885ef1e13ce6",
+  "signed_claim": {
+    "claim": {
+      "domain": "PREBUILD03/NO_MODEL_ONLY/1",
+      "identity": {
+        "xml": "c2e4f6d7c16eb34306a412a0b2a035a842cf6f5157fb15730e1181d07724007c",
+        "recipe": "d28436891d0ddc58f9aacde6da8480ae21de3d621396bfc4f017a732bd11ca32",
+        "sdk": "78f5455cbcbc2b4c1452f09a096aaa1d79893d63bbeb0bad93f610ddde19d264",
+        "toolchain": "cf69e14cf386f9bc74ee5d7b34eda40efff12b413bdcb6f2185cd37031da6b99",
+        "cpu": "be9a02759f87f1d065b41132a137936c718c8ae2c48e27fc0d3361e84ce10d48",
+        "float": {
+          "mantissa": 53,
+          "round_nearest": 1,
+          "ftz": 1,
+          "daz": 0
+        }
+      },
+      "request_id": "06K-ba3d6e-build-01",
+      "trial_id": "93b6c6f6-2dea-42c3-9853-9c28972cd6ef",
+      "nonce": "76b44d99496a4bcb922e4fd217e7caa5",
+      "limits": {
+        "fixture_build": 1,
+        "fixture_edge": 1,
+        "production": 0
+      }
+    },
+    "signature": "75701a9ba2f3950e205c0bbd8c5bc943097d65d31404401a5243dee0dc8f724c40210e4020e24294edb02daae158a5a371513bdde9151ceb6375362507956307"
+  },
+  "observation": "FLOAT_ENVIRONMENT"
+}

@@ -1,0 +1,972 @@
+--- a/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/robot/observation_view_limits.py
++++ b/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/robot/observation_view_limits.py
+@@ -7,11 +7,24 @@
+ import math
+ 
+ 
++MINIMUM_OBSERVATION_IMAGE_MARGIN_PX = 24.
++
++
+ DEFAULT_OBSERVATION_VIEW_PARAMETERS = {
+-    'camera_visibility_margin_px': 36.,
++    'observation_camera_visibility_margin_px': MINIMUM_OBSERVATION_IMAGE_MARGIN_PX,
+     'camera_visibility_min_depth_m': .070,
+     'camera_visibility_max_depth_m': .500,
+ }
++
++
++def read_observation_view_parameters(get_param):
++    """Read the observation-only margin; generic contact camera limits are separate.
++
++    Return canonical requested fields so frozen audits detect runtime changes.
++    The margin deliberately never falls back to the generic contact parameter.
++    """
++    return {key: get_param('/grasp_6d/remote/' + key, default)
++            for key, default in DEFAULT_OBSERVATION_VIEW_PARAMETERS.items()}
+ 
+ 
+ def effective_observation_view_limits(configuration):
+@@ -19,16 +32,20 @@
+         raise ValueError('observation visibility configuration must be a mapping')
+     values = {}
+     for key, baseline in DEFAULT_OBSERVATION_VIEW_PARAMETERS.items():
+-        value = configuration.get(key, baseline)
++        # Preserve the old pure geometry API's explicit margin spelling. Runtime
++        # readers above always provide the observation-specific canonical key.
++        fallback = (configuration.get('camera_visibility_margin_px', baseline)
++                    if key == 'observation_camera_visibility_margin_px' else baseline)
++        value = configuration.get(key, fallback)
+         if (isinstance(value, bool) or not isinstance(value, (int, float))
+                 or not math.isfinite(value)):
+             raise ValueError('observation visibility limit must be finite numeric: ' + key)
+         values[key] = float(value)
+-    margin = values['camera_visibility_margin_px']
++    margin = values['observation_camera_visibility_margin_px']
+     near = values['camera_visibility_min_depth_m']
+     far = values['camera_visibility_max_depth_m']
+-    if margin < 36. or near < .070 or far > .500:
+-        raise ValueError('observation visibility limits cannot relax 36 px / 0.070 m / 0.500 m bounds')
++    if margin < MINIMUM_OBSERVATION_IMAGE_MARGIN_PX or near < .070 or far > .500:
++        raise ValueError('observation visibility limits cannot relax 24 px / 0.070 m / 0.500 m bounds')
+     if not 0. < near < far:
+         raise ValueError('observation visibility minimum depth must be below maximum depth')
+     return dict(roi_margin_px=margin, minimum_depth_m=near, maximum_depth_m=far)
+--- a/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/grasp/observation_working_volume.py
++++ b/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/grasp/observation_working_volume.py
+@@ -10,6 +10,7 @@
+ lookup. Passing this geometric check does not certify measured depth quality,
+ information sufficiency, occlusion, collision safety or grasp success.
+ """
++from alicia_flexible_grasp.robot.observation_view_limits import MINIMUM_OBSERVATION_IMAGE_MARGIN_PX
+ from copy import deepcopy
+ import itertools
+ import math
+@@ -164,7 +165,7 @@
+ 
+ def validate_planned_observation_working_volume(
+         target_corners_base, planned_base_from_camera, intrinsics, image_width, image_height,
+-        *, snapshot_stamp_ns, roi_margin_px=36., minimum_depth_m=.070, maximum_depth_m=.500):
++        *, snapshot_stamp_ns, roi_margin_px=MINIMUM_OBSERVATION_IMAGE_MARGIN_PX, minimum_depth_m=.070, maximum_depth_m=.500):
+     """Check a proposed endpoint against geometry frozen in one source snapshot.
+ 
+     The supplied transform is a derived future camera pose, not a TF measurement.
+@@ -190,7 +191,7 @@
+ 
+ def validate_observation_working_volume(
+         target_corners_base, base_from_camera, intrinsics, image_width, image_height,
+-        *, source_stamp_ns, camera_transform_stamp_ns, roi_margin_px=36.,
++        *, source_stamp_ns, camera_transform_stamp_ns, roi_margin_px=MINIMUM_OBSERVATION_IMAGE_MARGIN_PX,
+         minimum_depth_m=.070, maximum_depth_m=.500,
+         visible_surface_points_base=None, visible_surface_stamp_ns=None,
+         camera_transform_stamp_tolerance_ns=0):
+--- a/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/robot/observation_view_guard.py
++++ b/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/robot/observation_view_guard.py
+@@ -4,6 +4,7 @@
+ is NOT a continuous visibility proof, an occlusion test, a collision check, or
+ an assurance about tracking/calibration. All existing motion checks still apply.
+ """
++from alicia_flexible_grasp.robot.observation_view_limits import MINIMUM_OBSERVATION_IMAGE_MARGIN_PX
+ from copy import deepcopy
+ import math
+ import time
+@@ -92,7 +93,7 @@
+ 
+ def validate_observation_target_trajectory(
+         plan, fk, tool_from_camera, target_corners_base, intrinsics,
+-        image_width, image_height, controller_desired, *, roi_margin_px=36.,
++        image_width, image_height, controller_desired, *, roi_margin_px=MINIMUM_OBSERVATION_IMAGE_MARGIN_PX,
+         minimum_depth_m=.070, maximum_depth_m=.500, max_time_step_sec=.05,
+         max_joint_span_rad=.02, max_samples=16384, max_depth=20,
+         max_seconds=5., clock=time.monotonic):
+@@ -214,7 +215,7 @@
+ 
+ def validate_observation_support_projection(
+         transform_base_camera, measured_support_points_base, target_center_base,
+-        intrinsics, image_width, image_height, *, roi_margin_px=36.,
++        intrinsics, image_width, image_height, *, roi_margin_px=MINIMUM_OBSERVATION_IMAGE_MARGIN_PX,
+         minimum_depth_m=.070, maximum_depth_m=.500, target_corners_base=None):
+     """Predict endpoint support coverage from actual measured points only.
+ 
+--- a/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/robot/observation_view_gateway.py
++++ b/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/robot/observation_view_gateway.py
+@@ -4,6 +4,7 @@
+ fresh measured support and identity. The calibrated projection is frozen and
+ rechecked before submission, separately from the existing collision proof.
+ """
++from alicia_flexible_grasp.robot.observation_view_limits import read_observation_view_parameters
+ from copy import deepcopy
+ from itertools import product
+ import math
+@@ -193,12 +194,7 @@
+                 or camera.get('align_depth_to_color') is not True):
+             raise ObservationPathError('OBSERVATION_VIEW_CAMERA_CONFIGURATION_INVALID')
+         values.update(frame_id=frame, parent_frame='tool0', align_depth_to_color=True)
+-        requested_limits = {
+-            key: rospy.get_param('/grasp_6d/remote/' + key, default)
+-            for key, default in (
+-                ('camera_visibility_margin_px', 36.),
+-                ('camera_visibility_min_depth_m', .070),
+-                ('camera_visibility_max_depth_m', .500))}
++        requested_limits = read_observation_view_parameters(rospy.get_param)
+         try:
+             limits = effective_observation_view_limits(requested_limits)
+         except ValueError as exc:
+--- a/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/robot/rgb_acquisition_gateway.py
++++ b/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/robot/rgb_acquisition_gateway.py
+@@ -7,6 +7,9 @@
+ an observation move and measured settling. New 3-D target acceptance and RGB
+ association remain an explicit subsequent handoff.
+ """
++from alicia_flexible_grasp.robot.observation_view_limits import (
++    DEFAULT_OBSERVATION_VIEW_PARAMETERS, read_observation_view_parameters,
++)
+ from collections import OrderedDict, deque
+ from copy import deepcopy
+ from dataclasses import asdict, fields
+@@ -54,8 +57,7 @@
+ LEDGER_PARAM = '/rgb_acquisition/ledger'
+ STATUS_PARAM = '/rgb_acquisition/status'
+ SERVICE = '/supervisor/plan_and_execute_rgb_acquisition_pose_strict'
+-VIEW_DEFAULTS = dict(camera_visibility_margin_px=36., camera_visibility_min_depth_m=.070,
+-                     camera_visibility_max_depth_m=.500)
++VIEW_DEFAULTS = dict(DEFAULT_OBSERVATION_VIEW_PARAMETERS)
+ 
+ 
+ def _error(message):
+@@ -587,8 +589,7 @@
+             selection=parse_selection(get('/grasp_mode/selection')),
+             camera=camera, perception=deepcopy(get('/unknown_perception', {})), handeye=handeye,
+             model_sha256=hashlib.sha256(get('/robot_description', '').encode()).hexdigest(),
+-            tool_camera=tool.tolist(), observation_view_parameters={key:
+-                get('/grasp_6d/remote/'+key, value) for key, value in VIEW_DEFAULTS.items()})
++            tool_camera=tool.tolist(), observation_view_parameters=read_observation_view_parameters(get))
+ 
+     def _rgb_require_owner(self, episode, *, moving=False):
+         if self._manual_control_active():
+--- a/src/alicia_flexible_grasp_supervisor/config/grasp_params.yaml
++++ b/src/alicia_flexible_grasp_supervisor/config/grasp_params.yaml
+@@ -657,6 +657,8 @@
+     camera_visibility_diagnostic_enabled: true
+     camera_visibility_require_approach: false
+     camera_visibility_margin_px: 36
++    # Auxiliary observation only; generic contact-camera diagnostics retain 36px.
++    observation_camera_visibility_margin_px: 24
+     # Add the depth-scaled detector box half-size and this padding to the base
+     # margin so a candidate cannot pass with only its center still in frame.
+     camera_visibility_bbox_padding_px: 8
+--- a/src/alicia_grasp_modes/src/alicia_grasp_modes/observation_arrival_projection.py
++++ b/src/alicia_grasp_modes/src/alicia_grasp_modes/observation_arrival_projection.py
+@@ -3,6 +3,7 @@
+ This is neither observed geometry at a future pose nor a tracking guarantee.
+ The current OBB and every original path/arrival check remain independent.
+ """
++from alicia_flexible_grasp.robot.observation_view_limits import MINIMUM_OBSERVATION_IMAGE_MARGIN_PX
+ import hashlib
+ import json
+ import math
+@@ -55,7 +56,7 @@
+     if cv2.contourArea(hull) <= 1e-8 or np.max(np.ptp(xy, axis=0)) > config.max_surface_extent_m:
+         raise ValueError('arrival projection measured footprint invalid')
+     width, image_height = camera['width'], camera['height']
+-    _camera([camera[k] for k in ('fx', 'fy', 'cx', 'cy')], width, image_height, 36., .07, .5)
++    _camera([camera[k] for k in ('fx', 'fy', 'cx', 'cy')], width, image_height, MINIMUM_OBSERVATION_IMAGE_MARGIN_PX, .07, .5)
+     require_rectified_source_after_activation(camera, source_stamp_ns)
+     valid = rectification_rgb_valid_mask(camera, (image_height, width))
+     if valid is None:
+@@ -77,9 +78,9 @@
+ 
+ 
+ def validate_arrival_projection(contract, base_from_camera, intrinsics, image_width, image_height,
+-        *, roi_margin_px=36., minimum_depth_m=.07, maximum_depth_m=.5):
++        *, roi_margin_px=MINIMUM_OBSERVATION_IMAGE_MARGIN_PX, minimum_depth_m=.07, maximum_depth_m=.5):
+     """The original image margin plus observed background for a future endpoint."""
+-    if (not math.isfinite(float(roi_margin_px)) or roi_margin_px < 36.
++    if (not math.isfinite(float(roi_margin_px)) or roi_margin_px < MINIMUM_OBSERVATION_IMAGE_MARGIN_PX
+             or minimum_depth_m < .07 or maximum_depth_m > .5):
+         raise ValueError('arrival projection cannot relax original visibility limits')
+     k = _camera(intrinsics, image_width, image_height, roi_margin_px, minimum_depth_m, maximum_depth_m)
+--- a/src/alicia_grasp_modes/src/alicia_grasp_modes/reachable_observation_views.py
++++ b/src/alicia_grasp_modes/src/alicia_grasp_modes/reachable_observation_views.py
+@@ -5,6 +5,7 @@
+ scene, trajectory, source, visibility, following-error and stop checks.
+ SciPy is loaded only when this auxiliary proposal path is explicitly called.
+ """
++from alicia_flexible_grasp.robot.observation_view_limits import MINIMUM_OBSERVATION_IMAGE_MARGIN_PX
+ from copy import deepcopy
+ from collections.abc import Mapping
+ from dataclasses import asdict
+@@ -188,7 +189,7 @@
+         margin, near, far = (float(limits[n]) for n in
+                             ('roi_margin_px', 'minimum_depth_m', 'maximum_depth_m'))
+         if (fx <= 0. or fy <= 0. or type(width) is not int or type(height) is not int
+-                or width < 1 or height < 1 or margin < 36. or near < .07 or far > .5
++                or width < 1 or height < 1 or margin < MINIMUM_OBSERVATION_IMAGE_MARGIN_PX or near < .07 or far > .5
+                 or not 0. < near < far or not all(math.isfinite(v) for v in (margin, near, far))):
+             raise ValueError('camera limits must retain original visibility bounds')
+         corners = _array(source['corners_base'], (8, 3), 'target corners')
+@@ -318,7 +319,7 @@
+                 if prism is not None:
+                     px, py, pz = ((prism-cam[:3, 3]) @ cam[:3, :3]).T
+                     # Preserve the existing proposal reserve for the later
+-                    # strict IK endpoint; actual acceptance remains 36px.
++                    # strict IK endpoint; actual acceptance uses the shared image-margin policy.
+                     values = np.r_[values, px-near, far-px,
+                         ((cx-margin-proposal_image_reserve_px)*px-fx*py)/fx,
+                         ((width-1.-margin-proposal_image_reserve_px-cx)*px+fx*py)/fx,
+--- a/src/alicia_grasp_modes/src/alicia_grasp_modes/runner_contract.py
++++ b/src/alicia_grasp_modes/src/alicia_grasp_modes/runner_contract.py
+@@ -1,4 +1,5 @@
+ """Audit-to-plan binding for a single mode-aware grasp attempt (no ROS I/O)."""
++from alicia_flexible_grasp.robot.observation_view_limits import MINIMUM_OBSERVATION_IMAGE_MARGIN_PX
+ import hashlib
+ import json
+ import math
+@@ -842,7 +843,7 @@
+                     'camera_transform_query_stamp_ns', 'visible_surface_stamp_ns'))
+                 or len(depths) != 8 or not .070 <= near < far <= .500
+                 or min(depths) < near or max(depths) > far
+-                or margin < 36. or edge < margin or distance <= 0.
++                or margin < MINIMUM_OBSERVATION_IMAGE_MARGIN_PX or edge < margin or distance <= 0.
+                 or not math.isclose(radial, distance, abs_tol=1e-9, rel_tol=0.)
+                 or numeric(working['minimum_depth_m']) != min(depths)
+                 or numeric(working['maximum_depth_m']) != max(depths)):
+--- a/src/alicia_grasp_modes/src/alicia_grasp_modes/observation_policy.py
++++ b/src/alicia_grasp_modes/src/alicia_grasp_modes/observation_policy.py
+@@ -5,6 +5,7 @@
+ Carton and current-view direct planning retain their original configuration.
+ """
+ 
++from alicia_flexible_grasp.robot.observation_view_limits import MINIMUM_OBSERVATION_IMAGE_MARGIN_PX
+ from alicia_flexible_grasp.robot.observation_view_limits import effective_observation_view_limits
+ 
+ WORKING_VOLUME_POLICY = 'rgbd_working_volume_v1'
+@@ -25,7 +26,7 @@
+ 
+ def observation_distance_preferences(corners_base, center_base, camera_rotation,
+                                      current_camera_position, intrinsics, width, height,
+-                                     *, roi_margin_px=36., minimum_depth_m=.070,
++                                     *, roi_margin_px=MINIMUM_OBSERVATION_IMAGE_MARGIN_PX, minimum_depth_m=.070,
+                                      maximum_depth_m=.500):
+     """Propose at most five centred views from this orientation's full FOV.
+ 
+--- a/src/alicia_flexible_grasp_supervisor/scripts/grasp_task_node.py
++++ b/src/alicia_flexible_grasp_supervisor/scripts/grasp_task_node.py
+@@ -57,6 +57,7 @@
+ )
+ from alicia_flexible_grasp.robot.observation_view_limits import (
+     DEFAULT_OBSERVATION_VIEW_PARAMETERS, effective_observation_view_limits,
++    read_observation_view_parameters,
+ )
+ from alicia_flexible_grasp.grasp.gripper_geometry import (
+     ANALYTICAL_FINGER_BOX_PADDING_XYZ_M,
+@@ -7784,9 +7785,8 @@
+                 geometry_rotation = quaternion_matrix(geometry_pose[3:])[:3, :3]
+                 corners = observation_obb_corners(geometry_pose[:3], geometry_rotation, geometry_size)
+                 intrinsics = [camera_cfg[name] for name in ('fx', 'fy', 'cx', 'cy')]
+-                limits = effective_observation_view_limits({key: rospy.get_param(
+-                    '/grasp_6d/remote/' + key, default)
+-                    for key, default in DEFAULT_OBSERVATION_VIEW_PARAMETERS.items()})
++                limits = effective_observation_view_limits(
++                    read_observation_view_parameters(rospy.get_param))
+                 timeout = float(rospy.get_param('/handeye/tf_timeout_sec', .2))
+                 if not math.isfinite(timeout) or timeout <= 0.:
+                     raise ValueError('camera TF timeout must be finite and positive')
+--- a/src/alicia_grasp_modes/src/alicia_grasp_modes/silhouette_observation_planning.py
++++ b/src/alicia_grasp_modes/src/alicia_grasp_modes/silhouette_observation_planning.py
+@@ -32,7 +32,8 @@
+ from alicia_flexible_grasp.robot.observation_view_guard import (
+     validate_observation_view_trajectory)
+ from alicia_flexible_grasp.robot.observation_view_limits import (
+-    DEFAULT_OBSERVATION_VIEW_PARAMETERS, effective_observation_view_limits)
++    DEFAULT_OBSERVATION_VIEW_PARAMETERS, effective_observation_view_limits,
++    read_observation_view_parameters)
+ 
+ 
+ SOURCE = 'silhouette_observation'
+@@ -546,9 +547,7 @@
+             self._active_unknown_observation_check_runtime = previous
+ 
+     def _observation_view_limit_configuration(self):
+-        requested = {key:self._observe_return_original.rospy.get_param(
+-            '/grasp_6d/remote/' + key, default)
+-            for key,default in DEFAULT_OBSERVATION_VIEW_PARAMETERS.items()}
++        requested = read_observation_view_parameters(self._observe_return_original.rospy.get_param)
+         return dict(requested_visibility_limits_snapshot=deepcopy(requested),
+             effective_visibility_limits=effective_observation_view_limits(requested))
+ 
+--- a/src/alicia_flexible_grasp_supervisor/tests/test_gen4_view_margin_policy.py
++++ b/src/alicia_flexible_grasp_supervisor/tests/test_gen4_view_margin_policy.py
+@@ -0,0 +1,132 @@
++"""User-authorized 36 -> 24 image margin, using sealed GEN4 geometry only."""
++import ast
++import inspect
++import json
++from pathlib import Path
++import re
++
++import numpy as np
++import pytest
++import yaml
++
++from alicia_flexible_grasp.grasp.observation_working_volume import (
++    ObservationWorkingVolumeError, observation_obb_corners,
++    validate_planned_observation_working_volume,
++    validate_observation_working_volume,
++)
++from alicia_flexible_grasp.robot.observation_view_limits import (
++    DEFAULT_OBSERVATION_VIEW_PARAMETERS, MINIMUM_OBSERVATION_IMAGE_MARGIN_PX,
++    effective_observation_view_limits, read_observation_view_parameters,
++)
++
++
++@pytest.fixture
++def recorded():
++    return json.loads((Path(__file__).parent / 'fixtures/gen4_view_margin_policy.json').read_text())
++
++
++def inputs(recorded, measured):
++    camera = recorded['camera']
++    return dict(target_corners_base=observation_obb_corners(
++        recorded['geometry_center_base_m'], recorded['geometry_axes_base'], recorded['geometry_size_xyz_m']),
++        intrinsics=camera['intrinsics'], image_width=camera['width'], image_height=camera['height'],
++        base_from_camera=np.asarray(measured['base_from_camera']),
++        source_stamp_ns=measured['source_ns'], camera_transform_stamp_ns=measured['source_ns'])
++
++
++@pytest.mark.parametrize('index', [0, 1])
++def test_gen4_exact_actual_31_px_passes_default24_but_explicit36_rejects(recorded, index):
++    data = inputs(recorded, recorded['measured_source_frames'][index])
++    result = validate_observation_working_volume(**data)
++    assert result['ok'] and result['required_image_margin_px'] == 24.
++    assert result['minimum_image_edge_distance_px'] == pytest.approx(31.139970754524143, abs=1e-9)
++    assert result['certifies_grasp_success'] is False
++    for margin in (32., 36., 48.):
++        with pytest.raises(ObservationWorkingVolumeError, match='image margin') as caught:
++            validate_observation_working_volume(**data, roi_margin_px=margin)
++        assert caught.value.audit['required_image_margin_px'] == margin
++    # Identical geometry in the planning API gets the identical margin result,
++    # without confusing a future prediction with a timestamped measurement.
++    transform = data.pop('base_from_camera')
++    stamp = data.pop('source_stamp_ns')
++    data.pop('camera_transform_stamp_ns')
++    planned = validate_planned_observation_working_volume(**data,
++        planned_base_from_camera=transform, snapshot_stamp_ns=stamp)
++    assert planned['minimum_image_edge_distance_px'] == result['minimum_image_edge_distance_px']
++    assert planned['actual_arrival_measurement_required'] is True
++    assert 'source_stamp_ns' not in planned
++    with pytest.raises(ObservationWorkingVolumeError, match='image margin'):
++        validate_planned_observation_working_volume(**data,
++            planned_base_from_camera=transform, snapshot_stamp_ns=stamp, roi_margin_px=36.)
++
++
++def test_recorded_nominal59_px_retains_explicit36_and_newdefault(recorded):
++    data = inputs(recorded, recorded['measured_source_frames'][0])
++    data['base_from_camera'] = np.asarray(recorded['planned']['base_from_camera'])
++    for margin in (24., 36.):
++        result = validate_observation_working_volume(**data, roi_margin_px=margin)
++        assert result['minimum_image_edge_distance_px'] == pytest.approx(59.540175527635796)
++
++
++@pytest.mark.parametrize('fault', ['stamp', 'depth', 'shape', 'relaxed_margin'])
++def test_margin_change_does_not_admit_bad_source_or_geometry(recorded, fault):
++    data = inputs(recorded, recorded['measured_source_frames'][0])
++    if fault == 'stamp': data['camera_transform_stamp_ns'] += 1000000
++    elif fault == 'depth': data['base_from_camera'][:3, 3] += data['base_from_camera'][:3, 0] * .12
++    elif fault == 'shape': data['target_corners_base'] = np.zeros((8, 3))
++    else: data['roi_margin_px'] = 23.999
++    with pytest.raises(ObservationWorkingVolumeError):
++        validate_observation_working_volume(**data)
++
++
++def test_all_public_view_defaults_and_config_use_same24_minimum():
++    from alicia_flexible_grasp.robot.observation_view_guard import (
++        validate_observation_target_trajectory, validate_observation_support_projection,
++    )
++    from alicia_grasp_modes.observation_arrival_projection import validate_arrival_projection
++    from alicia_grasp_modes.observation_policy import observation_distance_preferences
++    assert MINIMUM_OBSERVATION_IMAGE_MARGIN_PX == 24.
++    assert DEFAULT_OBSERVATION_VIEW_PARAMETERS['observation_camera_visibility_margin_px'] == 24.
++    for function in (validate_planned_observation_working_volume,
++                     validate_observation_working_volume, validate_observation_target_trajectory,
++                     validate_observation_support_projection, validate_arrival_projection,
++                     observation_distance_preferences):
++        assert inspect.signature(function).parameters['roi_margin_px'].default == 24.
++    for margin in (24., 31., 36., 48.):
++        assert effective_observation_view_limits({'camera_visibility_margin_px': margin})['roi_margin_px'] == margin
++    config = yaml.safe_load((Path(__file__).parents[1] / 'config/grasp_params.yaml').read_text())
++    assert config['grasp_6d']['remote']['camera_visibility_margin_px'] == 36
++    assert config['grasp_6d']['remote']['observation_camera_visibility_margin_px'] == 24
++
++
++def test_no_hidden_36_floor_or_default_in_observation_production_sources():
++    # Scan the real runtime packages rather than relying on a second hard-coded
++    # list of call sites. Explicit stricter test fixtures are intentionally omitted.
++    root = Path(__file__).parents[3]
++    found = []
++    for package in ('alicia_flexible_grasp_supervisor', 'alicia_grasp_modes'):
++        for folder in ('src', 'scripts'):
++            for path in (root / 'src' / package / folder).rglob('*.py'):
++                if path.name == 'remote_grasp6d_node.py':
++                    continue  # Generic contact-camera policy intentionally remains 36px.
++                source = path.read_text()
++                ast.parse(source)
++                for number, line in enumerate(source.splitlines(), 1):
++                    code = line.split('#', 1)[0]
++                    if re.search(r'\b36(?:\.|\b)', code) and 'margin' in code.lower():
++                        found.append('%s:%s:%s' % (path.relative_to(root), number, code.strip()))
++    assert not found, '\n'.join(found)
++
++
++def test_runtime_observation_override_is_independent_of_generic_contact_setting():
++    params = {'/grasp_6d/remote/camera_visibility_margin_px': 36.}
++    requested = read_observation_view_parameters(params.get)
++    assert set(requested) == set(DEFAULT_OBSERVATION_VIEW_PARAMETERS)
++    assert effective_observation_view_limits(requested)['roi_margin_px'] == 24.
++    params['/grasp_6d/remote/camera_visibility_margin_px'] = 50.
++    assert read_observation_view_parameters(params.get) == requested
++    params['/grasp_6d/remote/observation_camera_visibility_margin_px'] = 36.
++    new_requested = read_observation_view_parameters(params.get)
++    assert new_requested != requested
++    assert effective_observation_view_limits(new_requested)['roi_margin_px'] == 36.
++    assert params['/grasp_6d/remote/camera_visibility_margin_px'] == 50.
+--- a/src/alicia_flexible_grasp_supervisor/tests/test_observation_view_limits.py
++++ b/src/alicia_flexible_grasp_supervisor/tests/test_observation_view_limits.py
+@@ -5,14 +5,14 @@
+ 
+ def test_shared_defaults_and_tighter_values():
+     assert effective_observation_view_limits({})==dict(
+-        roi_margin_px=36.,minimum_depth_m=.070,maximum_depth_m=.500)
++        roi_margin_px=24.,minimum_depth_m=.070,maximum_depth_m=.500)
+     assert effective_observation_view_limits(dict(camera_visibility_margin_px=48,
+         camera_visibility_min_depth_m=.09,camera_visibility_max_depth_m=.40))==dict(
+         roi_margin_px=48.,minimum_depth_m=.09,maximum_depth_m=.40)
+ 
+ 
+ @pytest.mark.parametrize('key,value',[
+-    ('camera_visibility_margin_px',35.999),('camera_visibility_min_depth_m',.06999),
++    ('camera_visibility_margin_px',23.999),('camera_visibility_min_depth_m',.06999),
+     ('camera_visibility_max_depth_m',.50001)])
+ def test_looser_than_original_limits_are_rejected(key,value):
+     with pytest.raises(ValueError,match='cannot relax'):
+--- a/src/alicia_flexible_grasp_supervisor/tests/test_observation_working_volume.py
++++ b/src/alicia_flexible_grasp_supervisor/tests/test_observation_working_volume.py
+@@ -124,7 +124,7 @@
+     dict(intrinsics=[True, 400., 320., 240.]), dict(intrinsics=[400., 400., 640., 240.]),
+     dict(intrinsics=[400., float('nan'), 320., 240.]), dict(intrinsics=np.eye(4)),
+     dict(intrinsics=[[400., 1., 320.], [0., 400., 240.], [0., 0., 1.]]),
+-    dict(roi_margin_px=35.99), dict(roi_margin_px=float('inf')), dict(roi_margin_px=240.),
++    dict(roi_margin_px=23.99), dict(roi_margin_px=float('inf')), dict(roi_margin_px=240.),
+     dict(minimum_depth_m=.06999), dict(maximum_depth_m=.50001),
+     dict(minimum_depth_m=.5), dict(maximum_depth_m=False),
+     dict(base_from_camera=np.eye(3)), dict(base_from_camera=np.zeros((4, 4))),
+--- a/src/alicia_flexible_grasp_supervisor/tests/test_observation_view_guard.py
++++ b/src/alicia_flexible_grasp_supervisor/tests/test_observation_view_guard.py
+@@ -102,9 +102,9 @@
+     for q in (0., np.pi):
+         p = plan(q)
+         p.joint_trajectory.points[0] = point(q)
+-        assert check(p, desired=point(q), target=target, model=fk('1 0 0'))['ok']
++        assert check(p, desired=point(q), target=target, model=fk('1 0 0'), roi_margin_px=36.)['ok']
+     with pytest.raises(ObservationViewError, match='image margin'):
+-        check(plan(np.pi), target=target, model=fk('1 0 0'))
++        check(plan(np.pi), target=target, model=fk('1 0 0'), roi_margin_px=36.)
+ 
+ 
+ def test_full_wrapper_requires_real_support_and_reports_independent_scopes():
+--- a/src/alicia_flexible_grasp_supervisor/tests/test_observation_view_gateway.py
++++ b/src/alicia_flexible_grasp_supervisor/tests/test_observation_view_gateway.py
+@@ -72,7 +72,7 @@
+     if mutation == 'runtime_profile': params['/camera']['runtime_profile'] = {'source':'simulation'}
+     if mutation == 'depth_scale': params['/camera']['depth_scale'] = .001
+     if mutation == 'calibration_config': params['/handeye']['translation_xyz'] = [0., 0., .01]
+-    if mutation == 'margin': params['/grasp_6d/remote/camera_visibility_margin_px'] = 20
++    if mutation == 'margin': params['/grasp_6d/remote/observation_camera_visibility_margin_px'] = 20
+     if mutation == 'plan_id': audit['plan_id'] = 'another-plan'
+     if mutation == 'missing_audit': audit = None
+     with pytest.raises(ObservationPathError):
+@@ -149,10 +149,10 @@
+ 
+ 
+ @pytest.mark.parametrize('key,value', [
+-    ('camera_visibility_margin_px', 20.),
++    ('observation_camera_visibility_margin_px', 20.),
+     ('camera_visibility_min_depth_m', .02),
+     ('camera_visibility_max_depth_m', .8),
+-    ('camera_visibility_margin_px', True),
++    ('observation_camera_visibility_margin_px', True),
+     ('camera_visibility_max_depth_m', float('nan')),
+ ])
+ def test_weakened_or_invalid_limits_rejected_before_projection(monkeypatch, key, value):
+@@ -168,7 +168,8 @@
+ 
+ def test_tighter_limits_are_used_and_bound_to_submission(monkeypatch):
+     gateway, scene, params, transform, calls = configured(monkeypatch)
+-    for key, value in [('margin_px', 50.), ('min_depth_m', .10), ('max_depth_m', .40)]:
++    params['/grasp_6d/remote/observation_camera_visibility_margin_px'] = 50.
++    for key, value in [('min_depth_m', .10), ('max_depth_m', .40)]:
+         params['/grasp_6d/remote/camera_visibility_' + key] = value
+     seen = []
+     def project(*args, **limits):
+@@ -177,8 +178,8 @@
+     monkeypatch.setattr(view, 'validate_observation_target_trajectory', project)
+     audit = gateway._unknown_observation_view_audit(scene, None, None, None)
+     assert seen == [dict(roi_margin_px=50., minimum_depth_m=.10, maximum_depth_m=.40)]
+-    assert audit['configuration']['requested_visibility_limits_snapshot']['camera_visibility_margin_px'] == 50.
++    assert audit['configuration']['requested_visibility_limits_snapshot']['observation_camera_visibility_margin_px'] == 50.
+     gateway._revalidate_unknown_observation_view(scene, audit)
+-    params['/grasp_6d/remote/camera_visibility_margin_px'] = 51.
++    params['/grasp_6d/remote/observation_camera_visibility_margin_px'] = 51.
+     with pytest.raises(ObservationPathError, match='CONFIGURATION_CHANGED'):
+         gateway._revalidate_unknown_observation_view(scene, audit)
+--- a/src/alicia_grasp_modes/tests/test_observation_distance_preferences.py
++++ b/src/alicia_grasp_modes/tests/test_observation_distance_preferences.py
+@@ -89,7 +89,7 @@
+     camera = mode.original.CameraIntrinsics(640, 480, *K, .0001)
+     node._camera_intrinsics = lambda: camera
+     node._observation_view_limit_configuration = lambda: {'effective_visibility_limits': {
+-        'roi_margin_px': 36., 'minimum_depth_m': .070, 'maximum_depth_m': .500}}
++        'roi_margin_px': 24., 'minimum_depth_m': .070, 'maximum_depth_m': .500}}
+     snapshot = NS(stamp_ns=prepared.stamp.to_nsec())
+     # The profile builder uses depth statistics only when a full snapshot is
+     # provided. Retain the same existing profile in this camera-only regression.
+--- a/src/alicia_grasp_modes/tests/test_unknown_observation_view_source.py
++++ b/src/alicia_grasp_modes/tests/test_unknown_observation_view_source.py
+@@ -169,7 +169,7 @@
+ 
+ 
+ @pytest.mark.parametrize('key,value',[
+-    ('camera_visibility_margin_px',40.),('camera_visibility_min_depth_m',.09),
++    ('observation_camera_visibility_margin_px',40.),('camera_visibility_min_depth_m',.09),
+     ('camera_visibility_max_depth_m',.45)])
+ def test_candidate_visibility_limit_change_invalidates_frozen_request(configured,monkeypatch,tmp_path,key,value):
+     node,prepared,_,_,fk=generic_context(configured,monkeypatch,tmp_path)
+@@ -177,11 +177,11 @@
+     configured[1]['/grasp_6d/remote/'+key]=value
+     outcome,report=node._observation_following_support_evaluation(prepared,result,target)
+     assert not outcome.reachable and outcome.failure_code=='UNKNOWN_OBSERVATION_PATH_VIEW_INVALID'
+-    assert report['measured_source']['view_limits']['effective_visibility_limits']['roi_margin_px']==36.
++    assert report['measured_source']['view_limits']['effective_visibility_limits']['roi_margin_px']==24.
+ 
+ 
+ def test_tighter_source_limits_reach_real_candidate_guard(configured,monkeypatch,tmp_path):
+-    configured[1].update({'/grasp_6d/remote/camera_visibility_margin_px':40.,
++    configured[1].update({'/grasp_6d/remote/observation_camera_visibility_margin_px':40.,
+         '/grasp_6d/remote/camera_visibility_min_depth_m':.09,
+         '/grasp_6d/remote/camera_visibility_max_depth_m':.4})
+     node,prepared,_,_,fk=generic_context(configured,monkeypatch,tmp_path)
+@@ -191,7 +191,7 @@
+     assert report['target_trajectory']['minimum_camera_depth_m']==.09
+     assert report['target_trajectory']['maximum_camera_depth_m']==.4
+     source=report['source']['view_limits']
+-    assert source['requested_visibility_limits_snapshot']['camera_visibility_margin_px']==40.
++    assert source['requested_visibility_limits_snapshot']['observation_camera_visibility_margin_px']==40.
+     assert source['effective_visibility_limits']['roi_margin_px']==40.
+ 
+ 
+--- a/src/alicia_grasp_modes/tests/test_observation_frozen_prism_guards.py
++++ b/src/alicia_grasp_modes/tests/test_observation_frozen_prism_guards.py
+@@ -159,7 +159,7 @@
+     elif fault == 'too_near': transform[0, 3] = .25
+     elif fault == 'too_far': transform[0, 3] = -.25
+     elif fault == 'left_margin': transform[1, 3] = -.16
+-    elif fault == 'relax_margin': kwargs['roi_margin_px'] = 35.99
++    elif fault == 'relax_margin': kwargs['roi_margin_px'] = 23.99
+     else: kwargs['minimum_depth_m'] = .069
+     with pytest.raises(ValueError):
+         check(contract, transform, **kwargs)
+--- a/src/alicia_grasp_modes/tests/test_reachable_observation_views.py
++++ b/src/alicia_grasp_modes/tests/test_reachable_observation_views.py
+@@ -118,7 +118,7 @@
+     elif fault == 'negative_budget': arguments['max_seconds'] = -1.
+     elif fault == 'bool_directions': arguments['max_directions'] = True
+     elif fault == 'bad_iterations': arguments['max_iterations'] = 161
+-    elif fault == 'relaxed_fov': arguments['source']['view_limits']['effective_visibility_limits']['roi_margin_px'] = 35.
++    elif fault == 'relaxed_fov': arguments['source']['view_limits']['effective_visibility_limits']['roi_margin_px'] = 23.
+     elif fault == 'negative_reserve': arguments['proposal_image_reserve_px'] = -1.
+     monkeypatch.setattr(module, '_backend', lambda: pytest.fail('invalid input reached backend'))
+     rows, audit = module.generate_reachable_observation_views(**arguments)
+--- a/src/alicia_flexible_grasp_supervisor/tests/fixtures/gen4_view_margin_policy.json
++++ b/src/alicia_flexible_grasp_supervisor/tests/fixtures/gen4_view_margin_policy.json
+@@ -0,0 +1,362 @@
++{
++  "record": "/media/zhuyupei/SanStand/实验记录/Robot-Controller/grasp_records/20261011T012545.114130Z_eeaa272415b840acbb66eb2c6bd76625",
++  "audit": "/media/zhuyupei/SanStand/实验记录/Robot-Controller/grasp_records/20261011T012545.114130Z_eeaa272415b840acbb66eb2c6bd76625/keyframes_audits/9e8c9caee267df85d8d5d9f308b85dc5d598777b0c1398906fce3181a7c4881f.json",
++  "audit_sha256": "9e8c9caee267df85d8d5d9f308b85dc5d598777b0c1398906fce3181a7c4881f",
++  "plan_id": "952c88e67ff5a28b3b74642a",
++  "frozen_geometry_source_ns": 1791682000370131731,
++  "geometry_center_base_m": [
++    -0.12223770100731272,
++    -0.3647175879834521,
++    0.011886045532587059
++  ],
++  "geometry_size_xyz_m": [
++    0.05649021784591552,
++    0.035122438929299254,
++    0.020661231582546215
++  ],
++  "geometry_axes_base": [
++    [
++      -0.891143157168909,
++      -0.45139068143240124,
++      -0.045938286287386755
++    ],
++    [
++      0.44844290720028956,
++      -0.891648325128958,
++      0.06214678814288589
++    ],
++    [
++      -0.06901327707609531,
++      0.03478098633904374,
++      0.997009253004455
++    ]
++  ],
++  "camera": {
++    "width": 653,
++    "height": 489,
++    "intrinsics": [
++      395.7682800292969,
++      395.6027526855469,
++      324.9961242675781,
++      250.833984375
++    ],
++    "intrinsics_source": "sdk_color_rectified_pinhole_canvas",
++    "rgb_valid_pixels": 315676,
++    "rgb_canvas_pixels": 319317
++  },
++  "planned": {
++    "obb": {
++      "uv_min_px": [
++        121.57339715876597,
++        59.540175527635796
++      ],
++      "uv_max_px": [
++        288.17858423481175,
++        217.81485746914586
++      ],
++      "minimum_image_edge_distance_px": 59.540175527635796,
++      "required_margin_px": 36.0,
++      "passes_36px": true,
++      "minimum_depth_m": 0.14733011399943824,
++      "maximum_depth_m": 0.18811832988757,
++      "background16_box_xyxy": [
++        105,
++        43,
++        306,
++        235
++      ],
++      "background16_inside_canvas": true,
++      "background16_invalid_rgb_pixels": 0
++    },
++    "prism": {
++      "uv_min_px": [
++        121.42983647597109,
++        40.00000000005693
++      ],
++      "uv_max_px": [
++        297.91468022386334,
++        228.33424182865443
++      ],
++      "minimum_image_edge_distance_px": 40.00000000005693,
++      "required_margin_px": 36.0,
++      "passes_36px": true,
++      "minimum_depth_m": 0.1455555751096915,
++      "maximum_depth_m": 0.19020842468565965,
++      "background16_box_xyxy": [
++        105,
++        24,
++        315,
++        246
++      ],
++      "background16_inside_canvas": true,
++      "background16_invalid_rgb_pixels": 0
++    },
++    "base_from_camera": [
++      [
++        0.3716197304096809,
++        0.46284587600740335,
++        -0.8047810081215734,
++        -0.17159609497948913
++      ],
++      [
++        -0.13382010575324815,
++        -0.8311030392079166,
++        -0.5397776556282725,
++        -0.2759125084840767
++      ],
++      [
++        -0.918689803615141,
++        0.3082879064807827,
++        -0.24691620329834688,
++        0.16155328164537391
++      ],
++      [
++        0.0,
++        0.0,
++        0.0,
++        1.0
++      ]
++    ],
++    "logged_obb": {
++      "actual_arrival_measurement_required": true,
++      "camera_frame_convention": "ros_camera_link_x_forward_y_left_z_up",
++      "camera_transform_source": "planned_camera_pose",
++      "certifies_collision_tracking_calibration_or_occlusion": false,
++      "certifies_grasp_success": false,
++      "certifies_information_sufficiency": false,
++      "certifies_source_freshness_or_tf_lookup": false,
++      "depth_metric": "optical_forward_x",
++      "evidence_kind": "planned_endpoint_geometry",
++      "image_height": 489,
++      "image_width": 653,
++      "kind": "planned_observation_working_volume",
++      "maximum_camera_depth_m": 0.5,
++      "maximum_depth_m": 0.18811832988757,
++      "minimum_camera_depth_m": 0.07,
++      "minimum_depth_m": 0.14733011399943824,
++      "minimum_image_edge_distance_px": 59.540175527635796,
++      "ok": true,
++      "radial_distance_is_acceptance_gate": false,
++      "required_image_margin_px": 36.0,
++      "requires_independent_information_quality_check": true,
++      "snapshot_stamp_ns": 1791682000370131731,
++      "target_center_radial_distance_m": 0.18089465101556665,
++      "target_corner_depths_m": [
++        0.18811832988757,
++        0.1686692866013659,
++        0.18529525330410432,
++        0.16584621001790023,
++        0.16960223386910805,
++        0.15015319058290394,
++        0.16677915728564235,
++        0.14733011399943824
++      ],
++      "target_model_corner_count": 8,
++      "target_uv_max_px": [
++        288.17858423481175,
++        217.81485746914586
++      ],
++      "target_uv_min_px": [
++        121.57339715876597,
++        59.540175527635796
++      ],
++      "visible_surface_points_are_complete_geometry_evidence": false,
++      "visible_surface_points_available": false
++    }
++  },
++  "measured_source_frames": [
++    {
++      "received_ns": 1791682023210608482,
++      "source_ns": 1791682022768042564,
++      "detected": true,
++      "obb_projection": {
++        "uv_min_px": [
++          89.6656365696632,
++          31.139970754524143
++        ],
++        "uv_max_px": [
++          271.0688460944532,
++          205.13751454309445
++        ],
++        "minimum_image_edge_distance_px": 31.139970754524143,
++        "required_margin_px": 36.0,
++        "passes_36px": false,
++        "minimum_depth_m": 0.1345072318991996,
++        "maximum_depth_m": 0.1762141714105625,
++        "background16_box_xyxy": [
++          73,
++          15,
++          289,
++          223
++        ],
++        "background16_inside_canvas": true,
++        "background16_invalid_rgb_pixels": 0
++      },
++      "prism_projection": {
++        "uv_min_px": [
++          89.50597311170202,
++          9.178893744496122
++        ],
++        "uv_max_px": [
++          281.4446687399617,
++          216.46136456700856
++        ],
++        "minimum_image_edge_distance_px": 9.178893744496122,
++        "required_margin_px": 36.0,
++        "passes_36px": false,
++        "minimum_depth_m": 0.1325692992429276,
++        "maximum_depth_m": 0.17823708690227222,
++        "background16_box_xyxy": [
++          73,
++          -7,
++          299,
++          234
++        ],
++        "background16_inside_canvas": false,
++        "background16_invalid_rgb_pixels": null
++      },
++      "base_from_camera": [
++        [
++          0.3834574313249536,
++          0.47046387568100956,
++          -0.7947478468299691,
++          -0.16917922791948958
++        ],
++        [
++          -0.10373917333011615,
++          -0.8331409144180225,
++          -0.5432443286767807,
++          -0.2750680005409557
++        ],
++        [
++          -0.9177137801506812,
++          0.29075755949227794,
++          -0.2706685414296277,
++          0.15142895422789893
++        ],
++        [
++          0.0,
++          0.0,
++          0.0,
++          1.0
++        ]
++      ],
++      "tool_position_error_mm": 9.332965033702868,
++      "tool_orientation_error_deg": 1.8532702036505049,
++      "accepted_q_before_source": [
++        -2.155243006979326,
++        -0.1564660403643354,
++        0.4479223900626072,
++        -0.4264466590322082,
++        -1.1336118022474888,
++        -0.1718058482431918
++      ],
++      "strict_goal_minus_actual_rad": [
++        -0.003848230797256047,
++        0.025796095123930246,
++        0.008523258626600638,
++        -0.00624381299564053,
++        -0.0025606209699977622,
++        -0.006745917026932807
++      ]
++    },
++    {
++      "received_ns": 1791682023750757217,
++      "source_ns": 1791682023302822113,
++      "detected": true,
++      "obb_projection": {
++        "uv_min_px": [
++          89.66563656966323,
++          31.1399707545238
++        ],
++        "uv_max_px": [
++          271.0688460944532,
++          205.13751454309408
++        ],
++        "minimum_image_edge_distance_px": 31.1399707545238,
++        "required_margin_px": 36.0,
++        "passes_36px": false,
++        "minimum_depth_m": 0.1345072318991997,
++        "maximum_depth_m": 0.1762141714105626,
++        "background16_box_xyxy": [
++          73,
++          15,
++          289,
++          223
++        ],
++        "background16_inside_canvas": true,
++        "background16_invalid_rgb_pixels": 0
++      },
++      "prism_projection": {
++        "uv_min_px": [
++          89.5059731117021,
++          9.178893744495781
++        ],
++        "uv_max_px": [
++          281.4446687399617,
++          216.4613645670082
++        ],
++        "minimum_image_edge_distance_px": 9.178893744495781,
++        "required_margin_px": 36.0,
++        "passes_36px": false,
++        "minimum_depth_m": 0.13256929924292768,
++        "maximum_depth_m": 0.1782370869022723,
++        "background16_box_xyxy": [
++          73,
++          -7,
++          299,
++          234
++        ],
++        "background16_inside_canvas": false,
++        "background16_invalid_rgb_pixels": null
++      },
++      "base_from_camera": [
++        [
++          0.3834574313249536,
++          0.47046387568100956,
++          -0.7947478468299691,
++          -0.1691792279194895
++        ],
++        [
++          -0.10373917333011615,
++          -0.8331409144180225,
++          -0.5432443286767807,
++          -0.2750680005409556
++        ],
++        [
++          -0.9177137801506812,
++          0.29075755949227794,
++          -0.2706685414296277,
++          0.15142895422789904
++        ],
++        [
++          0.0,
++          0.0,
++          0.0,
++          1.0
++        ]
++      ],
++      "tool_position_error_mm": 9.332965033702877,
++      "tool_orientation_error_deg": 1.8532702036505049,
++      "accepted_q_before_source": [
++        -2.155243006979326,
++        -0.1564660403643354,
++        0.4479223900626072,
++        -0.4264466590322082,
++        -1.1336118022474888,
++        -0.1718058482431918
++      ],
++      "strict_goal_minus_actual_rad": [
++        -0.003848230797256047,
++        0.025796095123930246,
++        0.008523258626600638,
++        -0.00624381299564053,
++        -0.0025606209699977622,
++        -0.006745917026932807
++      ]
++    }
++  ],
++  "source_report": "/media/zhuyupei/SanStand/实验记录/Robot-Controller/ros_log/full_latest_no_skin_20261011T000625Z/gen4_analysis/planned_vs_measured_observation_projection.json",
++  "source_report_sha256": "37119519d253bb3c4c83e8362983607fd229264ef623f725395c280ed06493da",
++  "scope": "Exact recorded GEN4 frozen OBB, camera and image-bound TF. Tests only working-volume geometry. Does not replay RGB, robot tracking or the separate frozen prism approval."
++}

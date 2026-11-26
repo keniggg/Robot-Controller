@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "source": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/audit/init/independent_camera_settled/observed_start.json",
+    "sha256": "e7793bc1944ade79ccf794d042c3d4a45ca386ce7d719cebb5747a10f98898cf"
+  },
+  "measured_source_sha256": "e7793bc1944ade79ccf794d042c3d4a45ca386ce7d719cebb5747a10f98898cf",
+  "native_reference_npz": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/native_formal_reference.npz",
+    "sha256": "c04048df5c6426073e9b57a9ccf46e90e73569a118245939fbd3536e37305038"
+  },
+  "native_reference_spec": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/native_formal_reference.json",
+    "sha256": "b878ded9ad6cb9f904f0b997800b725ae8a40f616b5f681a11ddde918026242e"
+  },
+  "full_simulated_motion_reference_steps": 35665,
+  "full_fcl_coverage": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/reference_coverage.json",
+    "sha256": "d123b1ebd9a4159faafc9ce38043c11eaa77948549cbf86095a89411a68f87dd"
+  },
+  "isolation": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_actual_references/isolation_result.json",
+    "sha256": "2e91f14817a7036cf333b3aea5dc8250684ea7d98bb2f35394711dea5acf43c8"
+  },
+  "full_fcl_dense_and_continuous_qualified": true,
+  "dynamic_guard_remains_required": true,
+  "formal_steps_dispatched_by_this_program": 0
+}

@@ -1,0 +1,20 @@
+{
+  "reference_field": "bench_static_inspection_q8",
+  "seed": 61024,
+  "interior_count": 24,
+  "fcl_workers": 3,
+  "retained_outside_negative_control": true,
+  "allow_motion": false,
+  "scope": "Joint geometry only; independent actual sliders; command range unchanged.",
+  "actual_half_width": [
+    0.015,
+    0.018,
+    0.02,
+    0.015,
+    0.016,
+    0.016,
+    0.008,
+    0.008
+  ],
+  "selection_basis": "P2 conditional continuous energy bound coverage; geometry independent from dynamic admission"
+}

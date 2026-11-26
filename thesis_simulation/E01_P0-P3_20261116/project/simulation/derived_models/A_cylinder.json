@@ -1,0 +1,25 @@
+{
+  "object": {
+    "object_id": "A_cylinder",
+    "primitive": "cylinder",
+    "dimensions_m": [
+      0.02,
+      0.02,
+      0.0125
+    ],
+    "reference": false
+  },
+  "source_model_sha256": "2f7b9f6f3d5226adaa7f3b6eb83c9042592a870ecafd141da13bc647f7a808ea",
+  "derived_model_sha256": "5b77b694adb3ee4f193b5ff3eb02e89e774f13ab372859d933b2c92c0e2e316a",
+  "modifications": [
+    "meshdir relocation inside independent project",
+    "target primitive dimensions/type/mass/inertia"
+  ],
+  "geometry_provenance": "known synthetic primitive; not measured real-object twin",
+  "counterfactual_geometry": true,
+  "dynamics_validated_for_derived_object": false,
+  "new_mj_step_calls": 0,
+  "vertical_extent_policy": "all three objects use source reference height12.5mm; replay source center/z/yaw unchanged",
+  "comparison_scope": "lateral_dimensions_and_shape_only",
+  "height_choice_reason": "avoid added floating/support-penetration confound when reusing recorded object center; not a new contact simulation"
+}

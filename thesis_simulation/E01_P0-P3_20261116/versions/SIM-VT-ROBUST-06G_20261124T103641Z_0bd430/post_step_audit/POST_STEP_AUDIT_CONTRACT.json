@@ -1,0 +1,41 @@
+{
+  "inputs": [
+    "pre.bin",
+    "post.bin",
+    "pre_fcl.json",
+    "post_fcl.json",
+    "fp_pre.json",
+    "fp_post.json",
+    "events.jsonl",
+    "ticket.json",
+    "CONSUMED.json",
+    "final.json",
+    "trusted independent release inventory/issuer for native records",
+    "edge and nonce ledger markers",
+    "source_inputs/freeze.json"
+  ],
+  "state_layout": "108 little-endian binary64, mjSTATE_INTEGRATION; time[0], qpos[1:9], qvel[9:17], warmstart[17:25], ctrl[25:33], remaining source slots by frozen native layout",
+  "state_metric": "z=(x24-center(row0))/D; exact binary64-as-rational quadratic form with archived 24x24 P",
+  "post_required": [
+    "enter_count==return_count==1",
+    "time 0 to exact binary64 .002",
+    "same immutable reference row and finger controls",
+    "85 named geometry pairs correspond to post digest",
+    "all pairs positive",
+    "first edge q1/v1 interval membership",
+    "24D successor P-norm <= direct successor bound and radius",
+    "warmstart retained in full metric",
+    "post-FCL reread bitwise equal",
+    "unchanged FP runtime contract",
+    "stop latched; zero queued reference; exit",
+    "durable integrity check"
+  ],
+  "unclassified_failure": "fail closed; no automatic grant/relaunch",
+  "warm_reference_role": "model expected center; no invented per-axis tolerance",
+  "record_levels": [
+    "SOFTWARE_SUBSTITUTE_AUDIT_PASS",
+    "NATIVE_RECORDER_AUDIT_PASS",
+    "WITNESSED_NATIVE_FIRST_STEP_AUDIT_PASS"
+  ],
+  "actual_native_event_in_06G": false
+}

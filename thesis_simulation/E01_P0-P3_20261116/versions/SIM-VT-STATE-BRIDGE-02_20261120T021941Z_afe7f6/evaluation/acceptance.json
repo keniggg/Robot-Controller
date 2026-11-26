@@ -1,0 +1,74 @@
+{
+  "COMMAND_STATE_SEMANTIC_SEPARATION": {
+    "status": "PASS",
+    "reason": "original command unchanged; audited independent measured input",
+    "evidence": {
+      "path": "reports/P0_命令目标与实测状态语义分离.md",
+      "bytes": 1608,
+      "sha256": "de0e13648d9375c9ac938367a6c0515b2429451ce2285af2105220b278813bcf"
+    }
+  },
+  "EXACT_BILATERAL_STATE_IMPORT": {
+    "status": "PASS",
+    "reason": "all eight binary64 positions exact in independent observed RobotState; satisfiesBounds(0)",
+    "evidence": {
+      "path": "runs/observed_state/native_stdout.json",
+      "bytes": 21907520,
+      "sha256": "5d81ed7d43211987f974a16b6cf1f36f9acb8d68bbb233da172830a0472ca07d"
+    }
+  },
+  "MOVEIT_MIMIC_REPRESENTATION": {
+    "status": "BLOCKED",
+    "reason": "the original model does not independently represent both measured fingers under mimic",
+    "evidence": {
+      "path": "evaluation/original_model_decision.json",
+      "bytes": 2246,
+      "sha256": "f7da7aa543e7d6cff4e84950869bcea3ab67d8a681251c541b551d137ce4e45b"
+    }
+  },
+  "OBSERVED_STATE_ONLY_MODEL": {
+    "status": "PASS",
+    "reason": "mimic-only change, native original collision geometry and limits retained",
+    "evidence": {
+      "path": "audit/observed_model_identity.json",
+      "bytes": 1071,
+      "sha256": "d454b18fa32850ff270ad369410f01603d9a80be8f3a408aa1dfdc67277ab1a9"
+    }
+  },
+  "FK_GEOMETRY_CROSSCHECK": {
+    "status": "BLOCKED",
+    "reason": "both fingers sourced to matching meshes; measured-camera Grasp_base differs",
+    "evidence": {
+      "path": "evaluation/fk_geometry_crosscheck.json",
+      "bytes": 37323,
+      "sha256": "dd676709393a74d51c05a4d41e9b224016f63887643dc44c7892f28053238dfc"
+    }
+  },
+  "CURRENT_FIXTURE_CONTRACT": {
+    "status": "BLOCKED",
+    "reason": "actual scene candidate prepared, no current fixture authority issued",
+    "evidence": {
+      "path": "audit/current_fixture_candidate.json",
+      "bytes": 19272,
+      "sha256": "b3bf222b3073f8a99c25f2e4953058a46d884bf07eafb08c86067e523a60f8d3"
+    }
+  },
+  "SAME_STATE_NATIVE_FCL": {
+    "status": "BLOCKED",
+    "reason": "no matching collision geometry or current contract; FCL call count 0",
+    "evidence": {
+      "path": "evaluation/execution_scope.json",
+      "bytes": 1068,
+      "sha256": "27fae8a2a7e2fc753385b849ed111a269e467b2bf9ad6fd236c2e10746126d3c"
+    }
+  },
+  "NONZERO_MOTION_AUTHORITY": {
+    "status": "NOT_RUN",
+    "reason": "no planning, execution or grants requested",
+    "evidence": {
+      "path": "evaluation/execution_scope.json",
+      "bytes": 1068,
+      "sha256": "27fae8a2a7e2fc753385b849ed111a269e467b2bf9ad6fd236c2e10746126d3c"
+    }
+  }
+}

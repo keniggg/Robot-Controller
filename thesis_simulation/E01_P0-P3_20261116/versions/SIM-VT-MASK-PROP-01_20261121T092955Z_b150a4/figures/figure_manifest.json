@@ -1,0 +1,160 @@
+{
+  "figure_count": 4,
+  "render_scope": "simulation-derived RGB-D; offline causal replay and fixed-transform controls",
+  "path_base": "figures",
+  "script": {
+    "relative_to_versions_root": "SIM-VT-MASK-PROP-01_20261121T092955Z_b150a4/source/make_mask_prop_figures.py",
+    "sha256": "1e81198fb0d0ed288f0ffaadd0841e11674a2cba92e84dfebf047730775039a1"
+  },
+  "configuration": {
+    "relative_to_versions_root": "SIM-VT-MASK-PROP-01_20261121T092955Z_b150a4/configs/mask_prop_figures.json",
+    "sha256": "a6277d87893e2b8345140854bfdc77a763af7917c4907e98fa2ae850d9f0499d"
+  },
+  "algorithm_freeze": {
+    "relative_to_versions_root": "SIM-VT-MASK-PROP-01_20261121T092955Z_b150a4/configs/causal_mask_prop_freeze.json",
+    "sha256": "987326279b1b20ecd52319be19568c1410c058d825da658473245356f2a0f3d5"
+  },
+  "environment": {
+    "python": "3.8.10",
+    "opencv": "4.13.0",
+    "numpy": "1.24.4",
+    "matplotlib": "3.7.5"
+  },
+  "new_mujoco_steps": 0,
+  "new_yolo_calls": 0,
+  "new_simulation_renders": 0,
+  "figures": [
+    {
+      "figure": "F01_accuracy_gate_timeline",
+      "description": "Original, fixed-transform and causal candidate accuracy and recorded quality decisions",
+      "artifacts": [
+        {
+          "path": "thesis_png/F01_accuracy_gate_timeline.png",
+          "sha256": "c727de06a163dcce6cce2b2d2fb7f8353f4b3fd80463a4e3b3176aaeb701126a"
+        },
+        {
+          "path": "thesis_pdf/F01_accuracy_gate_timeline.pdf",
+          "sha256": "b7885e8c2ce490931bbee1654828194eb236ae90ad85896bc5df46370df7dfc5"
+        },
+        {
+          "path": "source_data/F01_accuracy_gate_timeline.json",
+          "sha256": "6d492c32887d78a06f313f251b09495c132479ce104e53356d113a0c41026401"
+        }
+      ],
+      "input_refs": [
+        {
+          "relative_to_versions_root": "SIM-VT-MASK-PROP-01_20261121T092955Z_b150a4/results/causal_replay_per_frame.csv",
+          "sha256": "db1cfbefd786470ba571af6ad0dcf21d881d6c8fb3f0c49a7fccb3b68958d162"
+        },
+        {
+          "relative_to_versions_root": "SIM-VT-MASK-PROP-01_20261121T092955Z_b150a4/predictions/causal/CONTACT__nominal/causal_rows.jsonl",
+          "sha256": "315afca4fe6f635a863f3f6c100ad968d3d6580558ee3fd4fb5a2771ad268020"
+        },
+        {
+          "relative_to_versions_root": "SIM-VT-MASK-PROP-01_20261121T092955Z_b150a4/results/fixed_transform_comparison.csv",
+          "sha256": "d6343d537f1ed01035e7d5fabf81280fdbba71c9cbc9ad45d76cc8c26000cc57"
+        },
+        {
+          "relative_to_versions_root": "SIM-VT-QUALITY-03_20261121T081244Z_ccee2e/results/diagnosis/pixel_quality_full.csv",
+          "sha256": "e9c3a99864d5f33e0fd635be56c0f17b8fe98a2115513b3d114cc90745fc1e9b"
+        },
+        {
+          "relative_to_versions_root": "SIM-VT-QUALITY-03_20261121T081244Z_ccee2e/evidence/events_timeline.json",
+          "sha256": "366316e3da45f1ba20f4d5f9afa3c6613351c1f070b7528e9f2688addc006900"
+        }
+      ]
+    },
+    {
+      "figure": "F02_archived_wrist_masks",
+      "description": "Recorded wrist images, original/candidate masks and offline visible supervision",
+      "artifacts": [
+        {
+          "path": "thesis_png/F02_archived_wrist_masks.png",
+          "sha256": "b142b6f21176d197eae8377737ff4c9bc4d28c56ff319a3e0c666be97e567e99"
+        },
+        {
+          "path": "thesis_pdf/F02_archived_wrist_masks.pdf",
+          "sha256": "ac67ad49272b208aa0c28d66d90edb1c5ce4756d69c77c2a2e5771361944adc6"
+        },
+        {
+          "path": "source_data/F02_archived_wrist_masks.json",
+          "sha256": "e3ded682c18f32dc79e4de45e7b9e8a7101404f90f5a1a4a0a5efd977e8f3517"
+        }
+      ],
+      "input_refs": [
+        {
+          "relative_to_versions_root": "SIM-VT-MASK-PROP-01_20261121T092955Z_b150a4/results/causal_replay_per_frame.csv",
+          "sha256": "db1cfbefd786470ba571af6ad0dcf21d881d6c8fb3f0c49a7fccb3b68958d162"
+        },
+        {
+          "relative_to_versions_root": "SIM-VT-MASK-PROP-01_20261121T092955Z_b150a4/predictions/causal/CONTACT__nominal/causal_rows.jsonl",
+          "sha256": "315afca4fe6f635a863f3f6c100ad968d3d6580558ee3fd4fb5a2771ad268020"
+        },
+        {
+          "relative_to_versions_root": "SIM-VT-QUALITY-03_20261121T081244Z_ccee2e/results/diagnosis/pixel_quality_full.csv",
+          "sha256": "e9c3a99864d5f33e0fd635be56c0f17b8fe98a2115513b3d114cc90745fc1e9b"
+        }
+      ]
+    },
+    {
+      "figure": "F03_fixed_transform_centroids",
+      "description": "Fixed-motion centroid shifts with original and 32 px interior reference areas",
+      "artifacts": [
+        {
+          "path": "thesis_png/F03_fixed_transform_centroids.png",
+          "sha256": "6351f6f1a96ce808a091dd0820f9463cf0b1520b97f39f8f849a06db20cabb97"
+        },
+        {
+          "path": "thesis_pdf/F03_fixed_transform_centroids.pdf",
+          "sha256": "414c1b95cfd7b8b14cc333b9f1e59dec841f3200583c7999282bb4f7d00f799e"
+        },
+        {
+          "path": "source_data/F03_fixed_transform_centroids.json",
+          "sha256": "44b1fe90151261acb51e75c8d20290d5e0860f59bd1ac5841e2b4a2ccf25702e"
+        }
+      ],
+      "input_refs": [
+        {
+          "relative_to_versions_root": "SIM-VT-MASK-PROP-01_20261121T092955Z_b150a4/results/fixed_transform_local_790_815.csv",
+          "sha256": "dbe339ed8ee488709f1d0125c8f1c0c3aa266dd58fed18a4dbc4df295639ffd6"
+        },
+        {
+          "relative_to_versions_root": "SIM-VT-QUALITY-03_20261121T081244Z_ccee2e/results/diagnosis/pixel_quality_full.csv",
+          "sha256": "e9c3a99864d5f33e0fd635be56c0f17b8fe98a2115513b3d114cc90745fc1e9b"
+        }
+      ]
+    },
+    {
+      "figure": "F04_transitions_contact",
+      "description": "Cohort transitions and accuracy for the 13 original contact exposures",
+      "artifacts": [
+        {
+          "path": "thesis_png/F04_transitions_contact.png",
+          "sha256": "65f0987ecdf4502b3e0037dc17c6d8050ba52585850f235953e4a889f8dcb153"
+        },
+        {
+          "path": "thesis_pdf/F04_transitions_contact.pdf",
+          "sha256": "1019372035babc42f3ac836b247083288df29fe8c70f50455b16b1b1bf356688"
+        },
+        {
+          "path": "source_data/F04_transitions_contact.json",
+          "sha256": "989aaa9e08a4d4e0d9aaedca9b4fef08df7e448111638ed604146f67bea76f89"
+        }
+      ],
+      "input_refs": [
+        {
+          "relative_to_versions_root": "SIM-VT-MASK-PROP-01_20261121T092955Z_b150a4/results/original_good_bad_transition.csv",
+          "sha256": "dc955a70c7eac29729aa95367615177b8906a8d474a443233b7efd91ab79613c"
+        },
+        {
+          "relative_to_versions_root": "SIM-VT-MASK-PROP-01_20261121T092955Z_b150a4/results/contact_13_frames_comparison.csv",
+          "sha256": "d97c847321ab827ac9c83057d64333b108ae0c019836e1a133154d2111a28db4"
+        },
+        {
+          "relative_to_versions_root": "SIM-VT-MASK-PROP-01_20261121T092955Z_b150a4/results/fixed_transform_comparison.csv",
+          "sha256": "d6343d537f1ed01035e7d5fabf81280fdbba71c9cbc9ad45d76cc8c26000cc57"
+        }
+      ]
+    }
+  ]
+}

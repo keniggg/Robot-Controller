@@ -1,0 +1,23 @@
+{
+  "owner": {
+    "boot_id": "79a8aad2-4d3b-43f3-a45c-4793c0695b68",
+    "pid": 70441,
+    "start_ticks": 1536601
+  },
+  "evidence": [
+    {
+      "path": "integration/qualification/normal/witness/witness.sqlite",
+      "sha256": "b6666bfdd8d93ee38c2d98144c541575a98b4fc575b417fa0f71b9caa37c1ee5"
+    },
+    {
+      "path": "integration/qualification/normal/counter/observer_receipt.json",
+      "sha256": "6cadd6370b823a0285e3fe44eb60c8a3e6dc3a92925a9dcd161f91c04893afb3"
+    },
+    {
+      "path": "integration/qualification/normal/counter/protocol.jsonl",
+      "sha256": "653f19298a6ef39f2a3cd8b8185807aee6c7d8bb305f8d9418803fa10dbf53bf"
+    }
+  ],
+  "independent_process": true,
+  "independent_guest": false
+}

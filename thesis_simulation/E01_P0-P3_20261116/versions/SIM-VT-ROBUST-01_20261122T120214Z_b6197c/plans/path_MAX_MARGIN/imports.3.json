@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "pid": 3,
+  "complete": true,
+  "sources": [
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-01_20261122T120214Z_b6197c/plans/path_MAX_MARGIN/bootstrap/handoff_import_audit.py",
+      "sha256": "e4d52d386730625fe803c4329eee03778fbd265d5b8c49ae2380383b20df658f",
+      "category": "runner_bootstrap",
+      "label": "audit_plugin",
+      "pid": 3,
+      "expected_sha256": "e4d52d386730625fe803c4329eee03778fbd265d5b8c49ae2380383b20df658f"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-01_20261122T120214Z_b6197c/plans/path_MAX_MARGIN/bootstrap/sitecustomize.py",
+      "sha256": "5d59685f14402994e28892f29733a22f98ac2598ef583bcfb3d7765b9592bbf9",
+      "category": "runner_bootstrap",
+      "label": "offline_guard",
+      "pid": 3,
+      "expected_sha256": "5d59685f14402994e28892f29733a22f98ac2598ef583bcfb3d7765b9592bbf9"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-01_20261122T120214Z_b6197c/scripts/path_platform/simulation_validation/child_bootstrap.py",
+      "sha256": "bdc98c4467dcd76af6c54ecf89c0fca839aabe7b1ca97def0b62f3b3c8be8a6c",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "bdc98c4467dcd76af6c54ecf89c0fca839aabe7b1ca97def0b62f3b3c8be8a6c"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-01_20261122T120214Z_b6197c/scripts/path_plan.py",
+      "sha256": "25e6e6699196cb4cc9bcbd1af958618020e16086c25e67505ace0bee6483a7ca",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "25e6e6699196cb4cc9bcbd1af958618020e16086c25e67505ace0bee6483a7ca"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03-TRACK-DIAG-01_20261122T103208Z_b1f984/source_snapshot/candidate_planning.py",
+      "sha256": "72fdaf8afb315c6220a46502e177481da6373b6b777066ad437f1ffc16f62763",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "72fdaf8afb315c6220a46502e177481da6373b6b777066ad437f1ffc16f62763"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/source_snapshot/native_pair_routes.py",
+      "sha256": "f134a3cbbe37473ad09a8d292b8aa6a023d717f8159e016bec9d20edfc679eca",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "f134a3cbbe37473ad09a8d292b8aa6a023d717f8159e016bec9d20edfc679eca"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877/source_snapshot/native/pilot01_readonly.py",
+      "sha256": "c5bc2079a9fb522ff13ca960d2b69ae3f5f0a9e72f7d5c84783b27d6afd3f8fc",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "c5bc2079a9fb522ff13ca960d2b69ae3f5f0a9e72f7d5c84783b27d6afd3f8fc"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-01_20261122T120214Z_b6197c/scripts/path_retime.py",
+      "sha256": "38f61ceba323cf801b0fa88aeb12e4452528a24655236872fccea55115b3b257",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "38f61ceba323cf801b0fa88aeb12e4452528a24655236872fccea55115b3b257"
+    }
+  ],
+  "violations": []
+}

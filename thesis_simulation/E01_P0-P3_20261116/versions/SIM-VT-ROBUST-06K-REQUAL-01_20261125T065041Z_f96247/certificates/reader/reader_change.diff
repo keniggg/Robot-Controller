@@ -1,0 +1,15 @@
+--- frozen/evaluate.py
++++ bound/evaluate.py
+@@ -161,7 +161,11 @@
+               'native_oracle':'strip5_branch_bound/oracle_build.json','native_cells':'strip5_branch_bound/strip5_cells.csv',
+               'coefficient_bounds':'roundoff_joint_bounds/joint_coefficient_error.json','strip5_domain':'terminal_invariance/strip5_full_domain.json'}.items():
+             p=sub/rel;p.parent.mkdir(parents=True,exist_ok=True);write_bytes(p,e.bytes(logical))
+-        proof=run(sub,e.model,sha(e.bytes('oracle_binary')))
++        identity=e.doc('operator_identity')
++        dat_sha=sha(e.bytes('numerical_model'))
++        require(identity['taylor_reconstruction']['datum_exact_bytes'] is True and
++                identity['taylor_reconstruction']['sha256']==dat_sha,'NUMERIC_MODEL_RECONSTRUCTION')
++        proof=run(sub,dat_sha,sha(e.bytes('oracle_binary')))
+         require(proof['checked_leaves']==32 and proof['checked_cells']==63,'NATIVE_R32_COVER')
+     require(kernel['scope']=='strip5_native_full_warmstart' and kernel['radius_den']==32,'TERMINAL_SCOPE')
+     radius=Fraction(1,32); Q=Fraction

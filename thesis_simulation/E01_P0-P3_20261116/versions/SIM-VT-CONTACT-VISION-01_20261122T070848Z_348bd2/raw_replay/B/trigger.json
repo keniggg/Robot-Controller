@@ -1,0 +1,13 @@
+{
+  "frame_uid": "SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877_formal:RUN:1391",
+  "frame_id": 1391,
+  "source_step": 46495,
+  "phase": "terminal_hold",
+  "previous_anchor": {
+    "frame_id": 975,
+    "source_step": 32628,
+    "source_time_s": 65.25600000002932
+  },
+  "extra": true,
+  "protocol_sha256": "a30ea14539ffc8809e6cb3b30f75dca08035b2af6e6dd0f3603b417a9bb70228"
+}

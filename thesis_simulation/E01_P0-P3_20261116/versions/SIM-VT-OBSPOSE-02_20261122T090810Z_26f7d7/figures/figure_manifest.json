@@ -1,0 +1,213 @@
+{
+  "figures": [
+    {
+      "figure": "F01_height_sensitivity",
+      "artifacts": {
+        "png": {
+          "path": "figures/thesis_png/F01_height_sensitivity.png",
+          "bytes": 108069,
+          "sha256": "1b5dcdf044e9280016c357ca32492ae851fd23365263506b69ebd11ec6f495a1"
+        },
+        "pdf": {
+          "path": "figures/thesis_pdf/F01_height_sensitivity.pdf",
+          "bytes": 736604,
+          "sha256": "c9bc8c4c30f44421aa1251b69792099944d85a104907b911edf0c473791197dd"
+        }
+      },
+      "numeric_source": {
+        "path": "figures/numerical_sources/F01_height_sensitivity.json",
+        "sha256": "6b27a23128b0f7c22c561c1a811800cb36f36437235a0b918e7bcd8e115cf76d"
+      },
+      "plotter": {
+        "path": "source_snapshot/figures_obs02.py",
+        "sha256": "c0a9dd7dffc43565042bb68e0217786edd8ef9106bcebc757f926a2325fc77da"
+      },
+      "input_generator": {
+        "path": "source_snapshot/figure_sources.py",
+        "sha256": "d1881434a060353db4c315988c160b2836e84266338a58c763367a2ff6a00587"
+      },
+      "source_files": {
+        "geometry/height_sweep.csv": "020702ce71cf05ad425ab47def585a3b1d7df9b89a808a1cc149bcf63418fa4f",
+        "geometry/recovered_AB.json": "7e58e3aa771a351854c36b7e0a0e153cdff262f25f3a2a1715fc3efd51a5706f",
+        "geometry/old_sensitivity.json": "fe13617157c2ddb90792b1c37d6a9debfd564d56e00b3e4ad08f685053a56f81"
+      },
+      "independent_plot_readback": "byte-identical",
+      "scope": "simulation-derived | original wrist mount | analytic projection / native planning | no observation exposure"
+    },
+    {
+      "figure": "F02_conditional_B_bound",
+      "artifacts": {
+        "png": {
+          "path": "figures/thesis_png/F02_conditional_B_bound.png",
+          "bytes": 146169,
+          "sha256": "18ae2a92afa1a1104ad647510aceb7a248c5434c7a1c218ae43f0cc0140813d5"
+        },
+        "pdf": {
+          "path": "figures/thesis_pdf/F02_conditional_B_bound.pdf",
+          "bytes": 736279,
+          "sha256": "f9c42bc7c9cdedf242c3a854cdb5fb7bec366c930b59d6cf9a01d48095951c76"
+        }
+      },
+      "numeric_source": {
+        "path": "figures/numerical_sources/F02_conditional_B_bound.json",
+        "sha256": "b541adfcaacac6d7e2f39a1fa1b8d6f20c9739442f650b627a290dd3999ffa70"
+      },
+      "plotter": {
+        "path": "source_snapshot/figures_obs02.py",
+        "sha256": "c0a9dd7dffc43565042bb68e0217786edd8ef9106bcebc757f926a2325fc77da"
+      },
+      "input_generator": {
+        "path": "source_snapshot/figure_sources.py",
+        "sha256": "d1881434a060353db4c315988c160b2836e84266338a58c763367a2ff6a00587"
+      },
+      "source_files": {
+        "geometry/new_A_upper_bound.json": "0391263d9dec2c29853415e81c0bc250d2ece7c10edc842c225ed8440a231580",
+        "results/refinement_window.json": "488a1967a5af5571eeb9a3ffd7a995041e0ca30b33fc7721cb0367330807bba7",
+        "results/decision.json": "42db7bd4fb51d4e868c3ee5aa4b39653277647b6435c85e94c4ef5019f499a4c"
+      },
+      "independent_plot_readback": "byte-identical",
+      "scope": "simulation-derived | original wrist mount | analytic projection / native planning | no observation exposure"
+    },
+    {
+      "figure": "F03_joint_space_candidates",
+      "artifacts": {
+        "png": {
+          "path": "figures/thesis_png/F03_joint_space_candidates.png",
+          "bytes": 81816,
+          "sha256": "db39b5f26befb65cefcc13581c14102fb9255af2bac5384ca3be1dd69996ed62"
+        },
+        "pdf": {
+          "path": "figures/thesis_pdf/F03_joint_space_candidates.pdf",
+          "bytes": 738005,
+          "sha256": "f3fa71966c77e3d465e3e743bdcef2e632caee41edb722ee1cd60a56edbff927"
+        }
+      },
+      "numeric_source": {
+        "path": "figures/numerical_sources/F03_joint_space_candidates.json",
+        "sha256": "081fef8980c868c421ef4a3053ef999de63f12d6cd1d71068e6f6806b01f5cd6"
+      },
+      "plotter": {
+        "path": "source_snapshot/figures_obs02.py",
+        "sha256": "c0a9dd7dffc43565042bb68e0217786edd8ef9106bcebc757f926a2325fc77da"
+      },
+      "input_generator": {
+        "path": "source_snapshot/figure_sources.py",
+        "sha256": "d1881434a060353db4c315988c160b2836e84266338a58c763367a2ff6a00587"
+      },
+      "source_files": {
+        "geometry/A_search.csv": "5350c89ed5eaef8d86920a164467cebb8b45a928a17939f63907c6f23e7d41c4",
+        "geometry/B_search.csv": "4b9b4b26ba81574bbe3fdbda3193071766ea43ddd79615bbc8e417c6099fd142",
+        "geometry/A_exploration_poses.json": "6d6c8e96abf959086b4cd76fe356e9555e0ca6c603e3e6476dd7f955544843f8",
+        "geometry/B_candidate_details.json": "a094c60f014082e51c3e0a68b33675095efadddbdb79e018cce5fb52fee41334",
+        "geometry/refinement.json": "f1b84994d5eb43e3d9b5380bdb95529d915580703aef46ded1d38566b80d6c8a"
+      },
+      "independent_plot_readback": "byte-identical",
+      "scope": "simulation-derived | original wrist mount | analytic projection / native planning | no observation exposure"
+    },
+    {
+      "figure": "F04_three_designs",
+      "artifacts": {
+        "png": {
+          "path": "figures/thesis_png/F04_three_designs.png",
+          "bytes": 87593,
+          "sha256": "f1a0fdf513942b05c6c832ed2d421bbcfe0da8522712a1b47024ce7d31d1de04"
+        },
+        "pdf": {
+          "path": "figures/thesis_pdf/F04_three_designs.pdf",
+          "bytes": 735200,
+          "sha256": "89bd780b118e657b3558fa4636f9b67ab6c54e81d3c8eab9ea5825fe1378fe77"
+        }
+      },
+      "numeric_source": {
+        "path": "figures/numerical_sources/F04_three_designs.json",
+        "sha256": "9f38718dcfe9f599236a5bc41f4ae2b1b6d424519f3a3951dadc890cdae7c2c5"
+      },
+      "plotter": {
+        "path": "source_snapshot/figures_obs02.py",
+        "sha256": "c0a9dd7dffc43565042bb68e0217786edd8ef9106bcebc757f926a2325fc77da"
+      },
+      "input_generator": {
+        "path": "source_snapshot/figure_sources.py",
+        "sha256": "d1881434a060353db4c315988c160b2836e84266338a58c763367a2ff6a00587"
+      },
+      "source_files": {
+        "results/schemes.csv": "7f04eaf094135e2925b6ebc5f3d67d0d611128ebbaee0596180e3069a926defc",
+        "results/decision.json": "42db7bd4fb51d4e868c3ee5aa4b39653277647b6435c85e94c4ef5019f499a4c"
+      },
+      "independent_plot_readback": "byte-identical",
+      "scope": "simulation-derived | original wrist mount | analytic projection / native planning | no observation exposure"
+    },
+    {
+      "figure": "F05_settling_window",
+      "artifacts": {
+        "png": {
+          "path": "figures/thesis_png/F05_settling_window.png",
+          "bytes": 107899,
+          "sha256": "7c54992adbce1c4bc99d9f09a93f3027c032ab30b5653c62d9baca8a42c707ba"
+        },
+        "pdf": {
+          "path": "figures/thesis_pdf/F05_settling_window.pdf",
+          "bytes": 737074,
+          "sha256": "e1ae092a001836496e9ec4daef90f1bbc229d6a0697f2e7839b6bc380225aa17"
+        }
+      },
+      "numeric_source": {
+        "path": "figures/numerical_sources/F05_settling_window.json",
+        "sha256": "6dcfafa54fb79e7bcd2f43c0cc4ccbfbeede6d753da288425d3ba429e522ae78"
+      },
+      "plotter": {
+        "path": "source_snapshot/figures_obs02.py",
+        "sha256": "c0a9dd7dffc43565042bb68e0217786edd8ef9106bcebc757f926a2325fc77da"
+      },
+      "input_generator": {
+        "path": "source_snapshot/figure_sources.py",
+        "sha256": "d1881434a060353db4c315988c160b2836e84266338a58c763367a2ff6a00587"
+      },
+      "source_files": {
+        "geometry/per_step_conditional_projections.csv": "9d15d648513cbc8b62a89314514587584f7c9b197ac0fb37b2fd3e3f2d8bc86d",
+        "geometry/refinement_per_step.csv": "d91396f0f129d161fd95eaffa29e022e8b50a584fd91ed6b7dba88d30edb0a73",
+        "raw/independent_settled/trajectory.jsonl": "3e1154e8132bacff2964fa9aec8adc256482859abc580334b05dcfe1b6c60d47",
+        "results/schemes.csv": "7f04eaf094135e2925b6ebc5f3d67d0d611128ebbaee0596180e3069a926defc"
+      },
+      "independent_plot_readback": "byte-identical",
+      "scope": "simulation-derived | original wrist mount | analytic projection / native planning | no observation exposure"
+    },
+    {
+      "figure": "F06_native_collision_planning",
+      "artifacts": {
+        "png": {
+          "path": "figures/thesis_png/F06_native_collision_planning.png",
+          "bytes": 71418,
+          "sha256": "5d93b842f9631d1139f19e602e150158e8a1a66f1885c1b6269dd6dc91f1870b"
+        },
+        "pdf": {
+          "path": "figures/thesis_pdf/F06_native_collision_planning.pdf",
+          "bytes": 735360,
+          "sha256": "e4d6db30b66131e731992cf86d5c8c43dc9af11f7d4e6e373bf1967a2980ca32"
+        }
+      },
+      "numeric_source": {
+        "path": "figures/numerical_sources/F06_native_collision_planning.json",
+        "sha256": "6e7050c121a2b303424e0b6b721aaa77c5452583b712ecada6161287fb0c7b2c"
+      },
+      "plotter": {
+        "path": "source_snapshot/figures_obs02.py",
+        "sha256": "c0a9dd7dffc43565042bb68e0217786edd8ef9106bcebc757f926a2325fc77da"
+      },
+      "input_generator": {
+        "path": "source_snapshot/figure_sources.py",
+        "sha256": "d1881434a060353db4c315988c160b2836e84266338a58c763367a2ff6a00587"
+      },
+      "source_files": {
+        "results/selected_path_evidence.csv": "f4506a3f6305177c8f540c5a6186973e2e4f16f51b9b8e8ff26de914961b64f9",
+        "plans/fcl_B_branches/route_summary.json": "03e05af1ee2aa87d90e4fcaa03a95da60bd3e20d5a01d7a29c05b940a0e78358",
+        "plans/fcl_aux_pairs/route_summary.json": "3d154b2b0ea0831c9891f4bd8082554a3a358f7afbc04c7571e2e37799efc8e0",
+        "plans/fcl_batch00/route_summary.json": "1a71ef07dc991edc8bee5d5dcb60471d9c268ea82a1af73a3e8e5541a3497e5f",
+        "plans/fcl_main_A_pairs/route_summary.json": "dc5a31fc5d3e3e16990cefae44167b649a915ac0214c8c232aa7a3439b64c2cc"
+      },
+      "independent_plot_readback": "byte-identical",
+      "scope": "simulation-derived | original wrist mount | analytic projection / native planning | no observation exposure"
+    }
+  ],
+  "includes_raw_camera_images": false
+}

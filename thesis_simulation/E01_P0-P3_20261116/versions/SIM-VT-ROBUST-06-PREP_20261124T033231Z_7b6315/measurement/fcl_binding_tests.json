@@ -1,0 +1,95 @@
+{
+  "kind": "static registered FCL evidence only",
+  "cases": {
+    "reference": {
+      "model_hash": "c2e4f6d7c16eb34306a412a0b2a035a842cf6f5157fb15730e1181d07724007c",
+      "scene_hash": "bc73d823248d5f0edf23d71af8d9b2578e05cd4ecdd0ca6d7b9e5f85ef35bf0a",
+      "q8_sha256": "5fe9ee9a9eff48fe7554a7af52fe408c47a916934f179f33d306563a886c0bdc",
+      "source_step": 0,
+      "required_set_sha256": "8357591cd4f024ddd2a5295f6294054b51d30fc73e74db19eda4fdd913926fd5",
+      "full_coverage": true,
+      "minimum_m": 0.10490000077442663,
+      "pair": [
+        "Link1",
+        "fixed_base_mount_geom"
+      ],
+      "count": 85,
+      "required_count": 85,
+      "intersecting_pairs": [],
+      "distance_semantics": "FCL separation, zero at flagged intersection, penetration depth unavailable"
+    },
+    "source_actual_geometry_only": {
+      "model_hash": "c2e4f6d7c16eb34306a412a0b2a035a842cf6f5157fb15730e1181d07724007c",
+      "scene_hash": "bc73d823248d5f0edf23d71af8d9b2578e05cd4ecdd0ca6d7b9e5f85ef35bf0a",
+      "q8_sha256": "73aeb14710df3e1a7a8dfedd2ef71871558fbc7c47435710b1e10eee87d54d83",
+      "source_step": 0,
+      "required_set_sha256": "8357591cd4f024ddd2a5295f6294054b51d30fc73e74db19eda4fdd913926fd5",
+      "full_coverage": true,
+      "minimum_m": 0.10490000077442659,
+      "pair": [
+        "Link1",
+        "fixed_base_mount_geom"
+      ],
+      "count": 85,
+      "required_count": 85,
+      "intersecting_pairs": [],
+      "distance_semantics": "FCL separation, zero at flagged intersection, penetration depth unavailable"
+    },
+    "counterexample": {
+      "model_hash": "c2e4f6d7c16eb34306a412a0b2a035a842cf6f5157fb15730e1181d07724007c",
+      "scene_hash": "bc73d823248d5f0edf23d71af8d9b2578e05cd4ecdd0ca6d7b9e5f85ef35bf0a",
+      "q8_sha256": "3bf3b78d89c2abeb2c709cfadca2d30e8a76ba35fb28440a5e29ec001ad25d0c",
+      "source_step": 0,
+      "required_set_sha256": "8357591cd4f024ddd2a5295f6294054b51d30fc73e74db19eda4fdd913926fd5",
+      "full_coverage": true,
+      "minimum_m": 0.0,
+      "pair": [
+        "Grasp_base",
+        "base_link"
+      ],
+      "count": 85,
+      "required_count": 85,
+      "intersecting_pairs": [
+        [
+          "Grasp_base",
+          "base_link"
+        ],
+        [
+          "Link7",
+          "base_link"
+        ],
+        [
+          "Grasp_base",
+          "Link1"
+        ],
+        [
+          "Link1",
+          "Link7"
+        ],
+        [
+          "Link1",
+          "Link8"
+        ],
+        [
+          "Grasp_base",
+          "Link2"
+        ]
+      ],
+      "distance_semantics": "FCL separation, zero at flagged intersection, penetration depth unavailable"
+    }
+  },
+  "negative_controls": [
+    "missing one pair -> partial",
+    "foreign step",
+    "duplicate pair",
+    "different q8 state",
+    "different roster"
+  ],
+  "status": "PASS",
+  "inputs": {
+    "geometry/static_fcl_pairs.csv": "a878b98d76f008869dfaa1cf686da96e815ca85871a3d62891083d82b0a072ff",
+    "geometry/range_receipt.json": "d538e438a306217e61f730dc46f5f21a0cee58c2f2022508896c4f92dd594401",
+    "geometry/pair_roster.csv": "8357591cd4f024ddd2a5295f6294054b51d30fc73e74db19eda4fdd913926fd5",
+    "geometry/verify_range.py": "97420d4cbffeb121c9597aeb9a8eef12c9a4b2e46cff75cda55aa0e903650bcc"
+  }
+}

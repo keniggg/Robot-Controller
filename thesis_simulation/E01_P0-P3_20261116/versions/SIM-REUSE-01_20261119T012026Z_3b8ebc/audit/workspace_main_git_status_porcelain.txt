@@ -1,0 +1,106 @@
+1 .M N... 100644 100644 100644 5bbf029c1b028c0127dd71e0fcc6c0831b960703 5bbf029c1b028c0127dd71e0fcc6c0831b960703 .vscode/settings.json
+1 .M N... 100644 100644 100644 5cfb014f0b4da09ef2f2f0c83c59ea7217fefc97 5cfb014f0b4da09ef2f2f0c83c59ea7217fefc97 build/CMakeFiles/CMakeRuleHashes.txt
+1 .M N... 100644 100644 100644 fae3121b6e31f824ba0bf7fba0af83cf4c452e09 fae3121b6e31f824ba0bf7fba0af83cf4c452e09 build/CMakeFiles/Makefile.cmake
+1 .M N... 100644 100644 100644 9a0702bfe463dce67f02d631ac51e483adba8e9f 9a0702bfe463dce67f02d631ac51e483adba8e9f build/alicia_flexible_grasp_supervisor/CMakeFiles/_alicia_flexible_grasp_supervisor_generate_messages_check_deps_Grasp6DPlan.dir/build.make
+1 .M N... 100644 100644 100644 105ff689c397659d80fd740f98a6d50f626927ff 105ff689c397659d80fd740f98a6d50f626927ff build/alicia_flexible_grasp_supervisor/CMakeFiles/_alicia_flexible_grasp_supervisor_generate_messages_check_deps_ObjectGeometry.dir/build.make
+1 .M N... 100644 100644 100644 e86ba2c35b3ce3472d8f510ea53974f5ccabc75c e86ba2c35b3ce3472d8f510ea53974f5ccabc75c build/alicia_flexible_grasp_supervisor/CMakeFiles/_alicia_flexible_grasp_supervisor_generate_messages_check_deps_ObjectPose.dir/build.make
+1 .M N... 100644 100644 100644 4dc37b3186196efa44853430b1f21eacc146f2f0 4dc37b3186196efa44853430b1f21eacc146f2f0 build/alicia_flexible_grasp_supervisor/CMakeFiles/_alicia_flexible_grasp_supervisor_generate_messages_check_deps_SetTargetPose.dir/build.make
+1 .M N... 100644 100644 100644 03a83686e22cde3b9ba6788f088b9a326ccff26e 03a83686e22cde3b9ba6788f088b9a326ccff26e build/alicia_flexible_grasp_supervisor/CMakeFiles/alicia_flexible_grasp_supervisor_generate_messages_cpp.dir/build.make
+1 .M N... 100644 100644 100644 16af6da97d389b4721b1d081455f87709aa39bfa 16af6da97d389b4721b1d081455f87709aa39bfa build/alicia_flexible_grasp_supervisor/CMakeFiles/alicia_flexible_grasp_supervisor_generate_messages_eus.dir/build.make
+1 .M N... 100644 100644 100644 120a5fa6242bb8cacd85fa80577fdf744058f4e0 120a5fa6242bb8cacd85fa80577fdf744058f4e0 build/alicia_flexible_grasp_supervisor/CMakeFiles/alicia_flexible_grasp_supervisor_generate_messages_lisp.dir/build.make
+1 .M N... 100644 100644 100644 189d19fbc14d6ace4c4beac6a464f71df45956c9 189d19fbc14d6ace4c4beac6a464f71df45956c9 build/alicia_flexible_grasp_supervisor/CMakeFiles/alicia_flexible_grasp_supervisor_generate_messages_nodejs.dir/build.make
+1 .M N... 100644 100644 100644 3bdbf5baddf3f15788a92612d13cdd2b8ba5718f 3bdbf5baddf3f15788a92612d13cdd2b8ba5718f build/alicia_flexible_grasp_supervisor/CMakeFiles/alicia_flexible_grasp_supervisor_generate_messages_py.dir/build.make
+1 .M N... 100644 100644 100644 fd4f5a80a84e5bec074f8bc5539a54d0ae959103 fd4f5a80a84e5bec074f8bc5539a54d0ae959103 build/alicia_flexible_grasp_supervisor/catkin_generated/installspace/alicia_flexible_grasp_supervisorConfig.cmake
+1 .M N... 100644 100644 100644 f25c6e676d013afe83cdb9462ac029b206ec68f3 f25c6e676d013afe83cdb9462ac029b206ec68f3 build/alicia_flexible_grasp_supervisor/cmake/alicia_flexible_grasp_supervisor-genmsg.cmake
+1 .M N... 100644 100644 100644 3d0c55d4d118d6678a42b316a78384dcefee3e3e 3d0c55d4d118d6678a42b316a78384dcefee3e3e build/catkin_generated/generate_cached_setup.py
+1 .M N... 100755 100755 100755 e3e4cd30144bd9e5ff1cb040975219d9ab1634c0 e3e4cd30144bd9e5ff1cb040975219d9ab1634c0 build/catkin_generated/installspace/_setup_util.py
+1 .M N... 100644 100644 100644 8f44063782dcf0e782683191970b246ff51e15f5 8f44063782dcf0e782683191970b246ff51e15f5 build/catkin_generated/order_packages.py
+1 .M N... 100755 100755 100755 c4bda5b1788ca01d4add3ffd7aa8d3cf747e51a0 c4bda5b1788ca01d4add3ffd7aa8d3cf747e51a0 build/catkin_generated/setup_cached.sh
+1 .M N... 100755 100755 100755 e3e4cd30144bd9e5ff1cb040975219d9ab1634c0 e3e4cd30144bd9e5ff1cb040975219d9ab1634c0 build/catkin_generated/stamps/Project/_setup_util.py.stamp
+1 .M N... 100644 100644 100644 4832f5e2713bfd52b0491577e5b1b8c91d62c89b 4832f5e2713bfd52b0491577e5b1b8c91d62c89b build/easy_handeye/easy_handeye/catkin_generated/installspace/easy_handeyeConfig.cmake
+1 .M N... 100644 100644 100644 663cdeed24ec39307196577e72a3a06970bd35d2 663cdeed24ec39307196577e72a3a06970bd35d2 build/easy_handeye/easy_handeye_msgs/CMakeFiles/_easy_handeye_msgs_generate_messages_check_deps_CheckStartingPose.dir/build.make
+1 .M N... 100644 100644 100644 4e41a21a3796efbad6afe65ba1113aa4ae5722c4 4e41a21a3796efbad6afe65ba1113aa4ae5722c4 build/easy_handeye/easy_handeye_msgs/CMakeFiles/_easy_handeye_msgs_generate_messages_check_deps_ComputeCalibration.dir/build.make
+1 .M N... 100644 100644 100644 4e7afbf82035807a0b66185733cb48192afaf064 4e7afbf82035807a0b66185733cb48192afaf064 build/easy_handeye/easy_handeye_msgs/CMakeFiles/_easy_handeye_msgs_generate_messages_check_deps_EnumerateTargetPoses.dir/build.make
+1 .M N... 100644 100644 100644 cc5eca9696a65552d661bdacf8a95dd9e8cc2181 cc5eca9696a65552d661bdacf8a95dd9e8cc2181 build/easy_handeye/easy_handeye_msgs/CMakeFiles/_easy_handeye_msgs_generate_messages_check_deps_HandeyeCalibration.dir/build.make
+1 .M N... 100644 100644 100644 bcbca1e03cd00569023d694a853f090ec331fb86 bcbca1e03cd00569023d694a853f090ec331fb86 build/easy_handeye/easy_handeye_msgs/CMakeFiles/_easy_handeye_msgs_generate_messages_check_deps_RemoveSample.dir/build.make
+1 .M N... 100644 100644 100644 0651bbbc6683b40b5accbfdd2c77e777dc6f753f 0651bbbc6683b40b5accbfdd2c77e777dc6f753f build/easy_handeye/easy_handeye_msgs/CMakeFiles/_easy_handeye_msgs_generate_messages_check_deps_SampleList.dir/build.make
+1 .M N... 100644 100644 100644 09df5380f9fbcc4ae64046ec72bc177b6ba6b1c8 09df5380f9fbcc4ae64046ec72bc177b6ba6b1c8 build/easy_handeye/easy_handeye_msgs/CMakeFiles/_easy_handeye_msgs_generate_messages_check_deps_SelectTargetPose.dir/build.make
+1 .M N... 100644 100644 100644 2f0a0cf38a11fe9e148b1cb3fe41d8f857ceeedd 2f0a0cf38a11fe9e148b1cb3fe41d8f857ceeedd build/easy_handeye/easy_handeye_msgs/CMakeFiles/_easy_handeye_msgs_generate_messages_check_deps_TakeSample.dir/build.make
+1 .M N... 100644 100644 100644 2a044f876692d55340a1534bb1f5acef2c278075 2a044f876692d55340a1534bb1f5acef2c278075 build/easy_handeye/easy_handeye_msgs/CMakeFiles/_easy_handeye_msgs_generate_messages_check_deps_TargetPoseList.dir/build.make
+1 .M N... 100644 100644 100644 346efc06f0b1ff83c28a17166f83f8be43027820 346efc06f0b1ff83c28a17166f83f8be43027820 build/easy_handeye/easy_handeye_msgs/CMakeFiles/easy_handeye_msgs_generate_messages_cpp.dir/build.make
+1 .M N... 100644 100644 100644 e3c9b4844eb3c2ecfc8f3937ec3e01ef7490c827 e3c9b4844eb3c2ecfc8f3937ec3e01ef7490c827 build/easy_handeye/easy_handeye_msgs/CMakeFiles/easy_handeye_msgs_generate_messages_eus.dir/build.make
+1 .M N... 100644 100644 100644 53ae9c94394fb615249efbe8504cbb360dd7dda3 53ae9c94394fb615249efbe8504cbb360dd7dda3 build/easy_handeye/easy_handeye_msgs/CMakeFiles/easy_handeye_msgs_generate_messages_lisp.dir/build.make
+1 .M N... 100644 100644 100644 3a73b1a119bfa0ae5b2f3f27a9faf5d00ecaa7ab 3a73b1a119bfa0ae5b2f3f27a9faf5d00ecaa7ab build/easy_handeye/easy_handeye_msgs/CMakeFiles/easy_handeye_msgs_generate_messages_nodejs.dir/build.make
+1 .M N... 100644 100644 100644 7ae5f5f28c14e5b0ded7ec0e5d912eb7ed3ea182 7ae5f5f28c14e5b0ded7ec0e5d912eb7ed3ea182 build/easy_handeye/easy_handeye_msgs/CMakeFiles/easy_handeye_msgs_generate_messages_py.dir/build.make
+1 .M N... 100644 100644 100644 191630413bac8037699ba5d64e31066c7a7d6f45 191630413bac8037699ba5d64e31066c7a7d6f45 build/easy_handeye/easy_handeye_msgs/catkin_generated/installspace/easy_handeye_msgsConfig.cmake
+1 .M N... 100644 100644 100644 b87a9898b6e83cb2ece418bca4723e8103827029 b87a9898b6e83cb2ece418bca4723e8103827029 build/easy_handeye/easy_handeye_msgs/cmake/easy_handeye_msgs-genmsg.cmake
+1 .M N... 100644 100644 100644 4bde12a9156aa16c2f5320c6ce8ad2020a631e09 4bde12a9156aa16c2f5320c6ce8ad2020a631e09 build/easy_handeye/rqt_easy_handeye/catkin_generated/installspace/rqt_easy_handeyeConfig.cmake
+1 .M N... 100644 100644 100644 f1300ef13bcafec17defe41a166d7aa295943051 f1300ef13bcafec17defe41a166d7aa295943051 build/real-arm/alicia_d_calibration/catkin_generated/installspace/alicia_d_calibrationConfig.cmake
+1 .M N... 100644 100644 100644 6d2652ba8ec81123f2170dff8007247c6d4654f2 6d2652ba8ec81123f2170dff8007247c6d4654f2 build/real-arm/alicia_d_descriptions/catkin_generated/installspace/alicia_d_descriptionsConfig.cmake
+1 .M N... 100644 100644 100644 5d472b6f01d525e51fda0b550408d9f0710d750b 5d472b6f01d525e51fda0b550408d9f0710d750b build/real-arm/alicia_d_drag_teaching/catkin_generated/installspace/alicia_d_drag_teachingConfig.cmake
+1 .M N... 100644 100644 100644 adf6d088c5089635c65385f1f411904770116a49 adf6d088c5089635c65385f1f411904770116a49 build/real-arm/alicia_d_driver/catkin_generated/installspace/alicia_d_driverConfig.cmake
+1 .M N... 100644 100644 100644 89305244a5af2ffa3aa9a7192ff1c38bf49aec27 89305244a5af2ffa3aa9a7192ff1c38bf49aec27 build/real-arm/alicia_d_moveit/catkin_generated/installspace/alicia_d_moveitConfig.cmake
+1 .M N... 100644 100644 100644 d21fee1fed87e7ec829bd89dd0b4f290c50822d3 d21fee1fed87e7ec829bd89dd0b4f290c50822d3 build/real-arm/alicia_d_object_sort/catkin_generated/installspace/alicia_d_object_sortConfig.cmake
+1 .M N... 100755 100755 100755 e3e4cd30144bd9e5ff1cb040975219d9ab1634c0 e3e4cd30144bd9e5ff1cb040975219d9ab1634c0 devel/_setup_util.py
+1 .M N... 100644 100644 100644 75c2f50514b0feae3e5e0399af349d66b844e3b8 75c2f50514b0feae3e5e0399af349d66b844e3b8 devel/share/alicia_d_calibration/cmake/alicia_d_calibrationConfig.cmake
+1 .M N... 100644 100644 100644 64bbabcb1db03ef3f3f3ed998e1ff305df806664 64bbabcb1db03ef3f3f3ed998e1ff305df806664 devel/share/alicia_d_descriptions/cmake/alicia_d_descriptionsConfig.cmake
+1 .M N... 100644 100644 100644 4763bed7503f2679bca38fae0a1811c1b40ce64f 4763bed7503f2679bca38fae0a1811c1b40ce64f devel/share/alicia_d_drag_teaching/cmake/alicia_d_drag_teachingConfig.cmake
+1 .M N... 100644 100644 100644 4832bfe055f402289790ba2604d6cc0a3d6bd3ff 4832bfe055f402289790ba2604d6cc0a3d6bd3ff devel/share/alicia_d_driver/cmake/alicia_d_driverConfig.cmake
+1 .M N... 100644 100644 100644 7aed0b5a1911f1b2ec8b94a338fac5a9e35a94ed 7aed0b5a1911f1b2ec8b94a338fac5a9e35a94ed devel/share/alicia_d_moveit/cmake/alicia_d_moveitConfig.cmake
+1 .M N... 100644 100644 100644 10cd3424287753f601c38b6e106a24d96015312c 10cd3424287753f601c38b6e106a24d96015312c devel/share/alicia_d_object_sort/cmake/alicia_d_object_sortConfig.cmake
+1 .M N... 100644 100644 100644 eafa7fd2e2de6b091ab0881556cff2024cc6b401 eafa7fd2e2de6b091ab0881556cff2024cc6b401 devel/share/alicia_flexible_grasp_supervisor/cmake/alicia_flexible_grasp_supervisorConfig.cmake
+1 .M N... 100644 100644 100644 fc4f852cf3fff214bdaac84a3b559bdb5972c84d fc4f852cf3fff214bdaac84a3b559bdb5972c84d devel/share/easy_handeye/cmake/easy_handeyeConfig.cmake
+1 .M N... 100644 100644 100644 a1872974bf3c4538ec400167b164d753801ab3ba a1872974bf3c4538ec400167b164d753801ab3ba devel/share/easy_handeye_msgs/cmake/easy_handeye_msgsConfig.cmake
+1 .M N... 100644 100644 100644 84928d8289eb1c3d95de87a174755ab320259e50 84928d8289eb1c3d95de87a174755ab320259e50 devel/share/rqt_easy_handeye/cmake/rqt_easy_handeyeConfig.cmake
+1 .M N... 100644 100644 100644 dad1425d2f3ffa27d964eaced6f80e4683376c7c dad1425d2f3ffa27d964eaced6f80e4683376c7c src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/robot/__pycache__/moveit_planner.cpython-38.pyc
+? .ros_log/
+? .runtime/
+? AGENTS.md
+? build/atomic_configure/.rosinstall.MrXVu
+? build/atomic_configure/_setup_util.py.gfOn9
+? build/atomic_configure/calibrate.py.gjB5l
+? build/atomic_configure/camera_node.py.PCbgN
+? build/atomic_configure/check_grasp6d_runtime.py.0ZZNe
+? build/atomic_configure/check_remote_grasp6d_server.py.Dj5kt
+? build/atomic_configure/compliant_gripper_controller.py.W2HNi
+? build/atomic_configure/data_logger_node.py.i6rvM
+? build/atomic_configure/env.sh.4pSJx
+? build/atomic_configure/grasp6d_node.py.Hw4c9
+? build/atomic_configure/grasp_task_node.py.RoXRX
+? build/atomic_configure/handeye_calibration_commander.py.f4He6
+? build/atomic_configure/handeye_transform_node.py.5VMOA
+? build/atomic_configure/local_setup.bash.7Cbfs
+? build/atomic_configure/local_setup.fish.cKGL4
+? build/atomic_configure/local_setup.sh.RKKeg
+? build/atomic_configure/local_setup.zsh.QeNeZ
+? build/atomic_configure/main_gui.py.7yDTf
+? build/atomic_configure/motion_gateway_node.py.Nug2n
+? build/atomic_configure/perception_node.py.zF9SO
+? build/atomic_configure/publish.py.nsl55
+? build/atomic_configure/remote_grasp6d_node.py.vc8z3
+? build/atomic_configure/robot.py.wTORD
+? build/atomic_configure/rqt_calibration_evaluator.ajFN9
+? build/atomic_configure/rqt_calibrationmovements.IGrlQ
+? build/atomic_configure/rqt_easy_handeye.pUJ7W
+? build/atomic_configure/safety_monitor_node.py.lnUo7
+? build/atomic_configure/setup.bash.lBAIN
+? build/atomic_configure/setup.fish.pcUX2
+? build/atomic_configure/setup.sh.c06eR
+? build/atomic_configure/setup.zsh.PjWoG
+? build/atomic_configure/system_bringup_check.py.We0vb
+? build/atomic_configure/tactile_skin_node.py.996OE
+? build/atomic_configure/tcp_calibration_node.py.eXfVg
+? calibration_results/fixtures/preview_tactile_load_adapter_20261105/
+? calibration_results/tactile_distribution_20261110_seq62506.png
+? docs/operations/
+? docs/superpowers/plans/2026-09-21-carton-and-unknown-grasp-modes.md
+? paper_innovation_validation_20261027/
+? picture/
+? tools/__pycache__/live_stream_supervisor.cpython-38.pyc
+? tools/__pycache__/record_and_execute_6d_grasp.cpython-38.pyc
+? tools/dual_view_rgbd_capture.py
+? tools/tests/
+? "\344\272\244\346\216\245\346\214\207\344\273\244/"
+? "\346\226\260\345\256\236\351\252\214\350\256\260\345\275\225/"
+? "\347\216\204\351\233\205\345\244\271\347\210\252\346\250\241\347\273\204\346\265\213\350\257\225\351\205\215\345\257\271\346\225\260\346\215\256-\346\225\264\351\235\242\346\265\213\350\257\22520260812.xls"
+? "\350\241\245\345\205\205\350\265\204\346\226\231/"

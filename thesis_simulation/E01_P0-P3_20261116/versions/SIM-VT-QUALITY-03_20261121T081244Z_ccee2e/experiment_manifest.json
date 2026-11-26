@@ -1,0 +1,77 @@
+{
+  "task": "SIM-VT-QUALITY-03",
+  "version": "SIM-VT-QUALITY-03_20261121T081244Z_ccee2e",
+  "execution_scope": "sealed-data offline causal replay and regression",
+  "records": [
+    {
+      "role": "parent_input",
+      "path": "configs/parent_versions.json",
+      "sha256": "db4c6cfb7e3687b285e6032624780e9d07fde931815532eac35566f9ff55e48a"
+    },
+    {
+      "role": "source_identity",
+      "path": "audit/visual_source_recovery.json",
+      "sha256": "45de3fdb8ee7bd55c4e2c71c83479d60f96ea028f995f31728d452c51b0a870c"
+    },
+    {
+      "role": "causal_replay",
+      "path": "results/baseline/causal_replay_receipt.json",
+      "sha256": "9b972432fa22f84e867af29362b5cf6f04dc2bc6b5f88fe9b590de2e433bb71a"
+    },
+    {
+      "role": "causal_prefix",
+      "path": "results/baseline/prefix_consistency.json",
+      "sha256": "5795baba156809ae431c67a2e44aa3f9f3b5c9131bd909f1849ae8e1489db47a"
+    },
+    {
+      "role": "failure_mechanism",
+      "path": "audit/P2_diagnosis_receipt.json",
+      "sha256": "bcc5411a2910a470321eef4b50fe9200a413de9197f94b6ab0f0b6b7d4eb5981"
+    },
+    {
+      "role": "frozen_change",
+      "path": "configs/minimal_change_protocol.json",
+      "sha256": "2a23059342d2fe5e11977a96eefec7fee8d8fc1b440f50a98d06acf1822e7fc9"
+    },
+    {
+      "role": "sealed_prediction",
+      "path": "results/regression_q2_decisions/q2_prediction_seal.json",
+      "sha256": "90a52e8663e59816a394337b65948835c4eda33637fc2f68068890c08f75ff08"
+    },
+    {
+      "role": "candidate_metrics",
+      "path": "results/regression_metrics/regression_exposure_results.csv",
+      "sha256": "6203c5751a1ce87900e879de96fb77c2da3ded6f5e22192d339fdeb73befdeaa"
+    },
+    {
+      "role": "gate_metrics",
+      "path": "results/regression_metrics/regression_gate_metrics.csv",
+      "sha256": "557d7bb7ec1e439b4bd0444224f37c42c183e831b9003e4645f40be9abc86dcd"
+    },
+    {
+      "role": "coobservation",
+      "path": "results/regression_metrics/regression_coobservation.csv",
+      "sha256": "a9a5165a8cfcb00edb9cc381780689c3087ab4832dd0e2f85a73cb55efcaebaf"
+    },
+    {
+      "role": "recovery_events",
+      "path": "results/regression_metrics/regression_recovery_events.csv",
+      "sha256": "62c46010f3c1a1ac5ac7282d1de33290b29b67df611bd101f8fa041ba21f1833"
+    },
+    {
+      "role": "scientific_contract_check",
+      "path": "audit/q2_independent_contract_readback.json",
+      "sha256": "57d11d6cc830bc31a0cc9af956002edb62778ca262d80a65307ca71a6925d95f"
+    },
+    {
+      "role": "figure_lineage",
+      "path": "figures/figure_manifest.json",
+      "sha256": "38454c5d016f144305b4b5c87b23c776b4bd44bbb5b14ee77d3281ce8c959862"
+    },
+    {
+      "role": "acceptance",
+      "path": "results/acceptance.json",
+      "sha256": "56d97526e551e4749933b84f150988ebfa78637ecac4c83a6d2ed463c7e20d29"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "title": "静态采样、影子回执与物理反馈的时间字段",
+  "caption": "时间点取自真实历史回放显示路径。日志时钟及静态状态不产生实际执行回执。",
+  "data": {
+    "t_pick": 5.389999999999628,
+    "points": [
+      {
+        "key": "state_timestamp",
+        "label": "静态状态采样",
+        "time_s": 5.333999999999635
+      },
+      {
+        "key": "command_created_time",
+        "label": "命令创建",
+        "time_s": 5.389999999999628
+      },
+      {
+        "key": "command_received_time",
+        "label": "命令接收",
+        "time_s": 5.389999999999628
+      },
+      {
+        "key": "shadow_acceptance_time",
+        "label": "影子接受",
+        "time_s": 5.389999999999628
+      },
+      {
+        "key": "command_accepted_time",
+        "label": "物理命令接受",
+        "time_s": null
+      },
+      {
+        "key": "command_rejected_time",
+        "label": "命令拒绝",
+        "time_s": null
+      },
+      {
+        "key": "command_executed_time",
+        "label": "物理执行",
+        "time_s": null
+      },
+      {
+        "key": "execution_feedback_time",
+        "label": "执行反馈",
+        "time_s": null
+      }
+    ]
+  }
+}

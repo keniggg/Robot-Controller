@@ -1,0 +1,76 @@
+{
+  "all_passed": true,
+  "original_isolation": {
+    "station_fcl": {
+      "wall_seconds": 78.40983621499981,
+      "receipt": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-02_20261123T031125Z_069836/continuous_certificates/station_fcl/isolation_result.json",
+        "sha256": "17772a50cea615596f8ec990bedfe961d0b8f8a63dacfadc4ad94b3baa417b01"
+      }
+    },
+    "continuous_A": {
+      "wall_seconds": 95.83106472000009,
+      "receipt": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-02_20261123T031125Z_069836/continuous_certificates/continuous_A/isolation_result.json",
+        "sha256": "b5a95c417374b3f777087476f8a77ab1179667e2065b1f42f94f8c2229a4a7ee"
+      }
+    },
+    "continuous_B": {
+      "wall_seconds": 94.91888737900035,
+      "receipt": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-02_20261123T031125Z_069836/continuous_certificates/continuous_B/isolation_result.json",
+        "sha256": "5e8d43f84215124b6befa2e08316569d23c242718690395be67d84cfb0138607"
+      }
+    },
+    "precision_A": {
+      "wall_seconds": 307.0780192719999,
+      "receipt": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-02_20261123T031125Z_069836/continuous_certificates/precision_A/isolation_result.json",
+        "sha256": "ed202c5dec4f92bd2098f7b9bb1379dc20cca89118255f2ce9652f652fc4b813"
+      }
+    },
+    "precision_B": {
+      "wall_seconds": 273.04184751799994,
+      "receipt": {
+        "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-02_20261123T031125Z_069836/continuous_certificates/precision_B/isolation_result.json",
+        "sha256": "760706c5cc8ea1391dcd6b3821d7192e0318548aa19df03c50573c3ec3dc4934"
+      }
+    }
+  },
+  "summary_rows": 21,
+  "certificate": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-02_20261123T031125Z_069836/collision_analysis/certificate_comparison.csv",
+    "sha256": "5cf2409897ddf14420773d09a971e35ec5bf8a64deb8a8f78ee8a52a92401b69"
+  },
+  "cover": {
+    "A": {
+      "continuous_positive_mass_by_leg": [
+        1.0,
+        1.0
+      ],
+      "adaptive_target_closed_mass_by_leg": [
+        0.9999743103981018,
+        1.0
+      ],
+      "first_precision_unresolved": 27584,
+      "loose_bound_certifies_every_cell": true,
+      "full_path_lower_mm": 2.5980098494060773,
+      "transition_signed_box_lower_mm": 2.5980098494060773
+    },
+    "B": {
+      "continuous_positive_mass_by_leg": [
+        1.0,
+        1.0
+      ],
+      "adaptive_target_closed_mass_by_leg": [
+        0.9999821186065674,
+        1.0
+      ],
+      "first_precision_unresolved": 19200,
+      "loose_bound_certifies_every_cell": true,
+      "full_path_lower_mm": 2.7061693122033237,
+      "transition_signed_box_lower_mm": 2.7061693122033237
+    }
+  },
+  "motion_permission": false
+}

@@ -1,0 +1,1201 @@
+--- review_completion_r1349.py
++++ review_production_chain_r1395.py
+@@ -29,10 +29,30 @@
+ 
+ C = Path('/home/zhuyupei/ssd_data/实验记录/Robot-Controller/maintenance/simulation_supplement_completion_20261109T041430Z')
+ P = G = TASK = None
+-MASTER_PATH = C/'complete_batch_plan_r1344/criteria.json'
++MASTER_PATH = C/'production_full_chain_plan_r1390/criteria.json'
+ MASTER_REF = CASE = LAUNCH_ROOT = RUNTIME_PLAN = REVIEW_OUTPUT = PREVIOUS_REVIEW_REF = None
+ DISPLAY = 'simulation-resident-display-r1017.service'
+-MANIFEST = C/'source_manifest_r1341.json'
++MANIFEST = C/'source_manifest_r1403.json'
++COMPLETION_SOURCE = C/'source_manifest_r1341.json'
++LOADER_SOURCE = C/'source_manifest_r1387.json'
++LOADER_TEST_SOURCE = C/'source_manifest_r1398.json'
++LOADER_PROBE_SOURCE = C/'source_manifest_r1401.json'
++LOADER_PLAN = C/'production_loader_plan_r1386/criteria.json'
++LOADER_CORRECTION_PLAN = C/'production_loader_test_correction_r1398/criteria.json'
++LOADER_PROBE_CORRECTION_PLAN = C/'production_loader_probe_correction_r1401/criteria.json'
++WORKER_FIXTURE_CORRECTION_PLAN = C/'worker_prefix_test_correction_r1403/criteria.json'
++SOURCE_CORRECTIONS = [
++    (LOADER_CORRECTION_PLAN, LOADER_SOURCE, LOADER_TEST_SOURCE, W/'simulation_validation/test_production_candidate_loader.py'),
++    (LOADER_PROBE_CORRECTION_PLAN, LOADER_TEST_SOURCE, LOADER_PROBE_SOURCE, W/'.runtime/simulation_resume_r1017/production_loader_real_probe_r1388.py'),
++    (WORKER_FIXTURE_CORRECTION_PLAN, LOADER_PROBE_SOURCE, MANIFEST, W/'simulation_validation/test_graph_ipc_wall_budget.py'),
++]
++LOADER_CHECKS = C/'production_loader_checks_r1404/results.json'
++QUALIFICATION_ROOT = C/'production_candidate_requalification_r1400'
++TIMED_PAUSE_REQUEST = C/'deadline_r1405/request.json'
++TIMED_PAUSE_SHA256 = 'f5f487daac951636ad450bdf27021103bcdbac1cdd97258c5197aaea99c917d8'
++USER_PAUSE_DEADLINE = '2026-11-13T20:42:49Z'
++LOADER_CHECK_RUNNER = W/'.runtime/simulation_resume_r1017/run_production_loader_tests_r1388.py'
++LOADER_REAL_PROBE = W/'.runtime/simulation_resume_r1017/production_loader_real_probe_r1388.py'
+ RENDER = RENDER_UNIT = LINK = None
+ R5_POLICY = dict(schema=1, name='source_time_functional_30s_v1', warm_frame_wall_budget_sec=30.)
+ STOP_HELPER = W/'.runtime/simulation_resume_r1017/render_stop_owned_r1092.py'
+@@ -43,63 +63,54 @@
+     global MASTER_REF, CASE, LAUNCH_ROOT, LINK, RENDER, P, G, TASK, RENDER_UNIT, RUNTIME_PLAN, REVIEW_OUTPUT, PREVIOUS_REVIEW_REF
+     MASTER_REF=reference(MASTER_PATH)
+     master=json.loads(checked_path(MASTER_REF).read_bytes())
++    timed_pause=verify_timed_pause_request()
++    if (master.get('timed_pause_request')!=timed_pause['reference']
++            or master.get('new_user_deadline')!=USER_PAUSE_DEADLINE):
++        raise ValueError('master must bind the new actual five-hour pause request')
+     if (master.get('schema')!=1 or master.get('source_manifest')!=reference(MANIFEST)
+-            or master.get('user_resume')!=reference(C/'resume_r1370/authorization.json')
+-            or master.get('maximum_complete_task_entries')!=3 or master.get('automatic_retry') is not False
++            or master.get('user_resume')!=reference(C/'resume_r1384/authorization.json')
++            or master.get('maximum_complete_task_entries')!=1 or master.get('automatic_retry') is not False
+             or master.get('stop_on_infrastructure_failure') is not True
+-            or master.get('continue_on_declared_algorithm_rejection') is not True
+             or master.get('manual_case_launch_only') is not True
+             or not isinstance(master.get('cases'),list)
+-            or [x.get('case_id') for x in master['cases']]!=['A','B','C']):
+-        raise ValueError('new bounded three-case resume/plan/source contract differs')
+-    rows={x['case_id']:x for x in master['cases']}
+-    if case_id not in rows:raise ValueError('unknown predeclared case')
+-    CASE=rows[case_id]
+-    ids={'A':(1345,1346,1347,1348,1349,1350),
+-         'B':(1353,1354,1355,1356,1357,1358),
+-         'C':(1361,1362,1363,1364,1365,1366)}[case_id]
+-    root_id,link_id,render_id,task_id,review_id,plan_id=ids
+-    expected=dict(launch_root=str(C/('gpu_render_task_r'+str(root_id))),
+-        link_root=str(C/('link_r'+str(link_id))),render_root=str(C/('render_task_r'+str(render_id))),
+-        task_name='gpu_render_task_r'+str(task_id),task_unit='simulation-gpu-render-task-r'+str(task_id)+'.service',
+-        render_unit='simulation-render-data-r'+str(render_id)+'.service',
+-        review_output=str(C/('runtime_review_r'+str(review_id))),
+-        runtime_plan=str(C/('runtime_plan_r'+str(plan_id))/'criteria.json'),
+-        review_helper=str(W/'.runtime/simulation_resume_r1017/review_completion_r1349.py'))
++            or [x.get('case_id') for x in master['cases']]!=['A'] or case_id!='A'):
++        raise ValueError('new bounded single-case production candidate plan/source contract differs')
++    CASE=master['cases'][0]
++    expected=dict(launch_root=str(C/'production_full_chain_r1391'),
++        link_root=str(C/'link_r1392'),render_root=str(C/'render_task_r1393'),
++        task_name='production_full_chain_r1394',task_unit='simulation-production-full-chain-r1394.service',
++        render_unit='simulation-render-data-r1393.service',review_output=str(C/'runtime_review_r1395'),
++        runtime_plan=str(C/'production_full_chain_plan_r1390/runtime_criteria.json'),
++        review_helper=str(W/'.runtime/simulation_resume_r1017/review_production_chain_r1395.py'))
+     if any(CASE.get(k)!=v for k,v in expected.items()):
+-        raise ValueError('case owner/path identities differ from exact predeclared mapping')
++        raise ValueError('new single-case owner/path identities differ')
+     for key in ('launch_root','link_root','render_root','review_output'):
+         path=Path(CASE[key])
+-        if path.parent!=C or path.resolve()!=path:raise ValueError('canonical direct campaign child required: '+key)
++        if path.parent!=C or path.resolve()!=path:
++            raise ValueError('canonical direct campaign child required: '+key)
+     for key in ('initial_scene','world_object'):
+         checked_path(CASE[key])
+-    expected_previous={'A':C/'runtime_review_r1335/results.json',
+-        'B':C/'runtime_review_r1349/results.json','C':C/'runtime_review_r1357/results.json'}[case_id]
++    expected_previous=C/'runtime_review_r1365/results.json'
+     if type(CASE.get('previous_review')) is not str or CASE['previous_review']!=str(expected_previous):
+-        raise ValueError('previous review must be the exact canonical predeclared path string')
++        raise ValueError('predecessor must be the exact sealed1365 path string')
+     PREVIOUS_REVIEW_REF=reference(expected_previous)
+     previous=json.loads(checked_path(PREVIOUS_REVIEW_REF).read_bytes())
+     if previous.get('cleanup_complete') is not True or previous.get('review_error') is not None:
+-        raise ValueError('previous case review/cleanup incomplete')
+-    if case_id=='A':
+-        completion=json.loads(checked_path(reference(COMPLETION_PLAN)).read_bytes())
+-        old_result=previous.get('original_task_result')
+-        if (PREVIOUS_REVIEW_REF!=completion.get('previous_failed_task_review')
+-                or previous.get('simulation_phase_success') is not False
+-                or not isinstance(old_result,dict) or old_result.get('success') is not False
+-                or 'PHYSICAL_COMPLETION_' not in str(old_result.get('message',''))):
+-            raise ValueError('correction A must retain the actual failed stationary-provenance predecessor')
+-    if case_id!='A':
+-        baseline=json.loads(checked_path(reference(C/'runtime_review_r1349/results.json')).read_bytes())
+-        if (baseline.get('simulation_phase_success') is not True or baseline.get('cleanup_complete') is not True
+-                or len(baseline.get('checks',{}))!=29 or not all(v is True for v in baseline['checks'].values())):
+-            raise ValueError('new A baseline must pass all29 before changed cases')
++        raise ValueError('previous actual case review/cleanup incomplete')
++    baseline_ref=reference(C/'runtime_review_r1349/results.json')
++    baseline=json.loads(checked_path(baseline_ref).read_bytes())
++    if (master.get('baseline_review')!=baseline_ref
++            or baseline.get('source_manifest')!=reference(COMPLETION_SOURCE)
++            or baseline.get('simulation_phase_success') is not True or baseline.get('cleanup_complete') is not True
++            or len(baseline.get('checks',{}))!=29 or not all(v is True for v in baseline['checks'].values())):
++        raise ValueError('retained A baseline must remain actual29/29 under its original1341 source')
+     if not isinstance(CASE.get('scene_case'),str) or not CASE['scene_case'] or not CASE.get('only_new_factor'):
+         raise ValueError('predeclared scene/factor description required')
+     LAUNCH_ROOT=Path(CASE['launch_root']);LINK=Path(CASE['link_root']);RENDER=Path(CASE['render_root'])
+     TASK=CASE['task_unit'];RENDER_UNIT=CASE['render_unit'];RUNTIME_PLAN=Path(CASE['runtime_plan'])
+     REVIEW_OUTPUT=Path(CASE['review_output']);P=LINK/'experiments'/CASE['task_name']/'physics';G=P/'production_graph'
+     return master
++
+ 
+ 
+ def verify_case_input_binding(read,actual_config,launch,render_session):
+@@ -111,14 +122,14 @@
+             or initial.get('world_object_configuration')!=expected_world):
+         raise ValueError('initial scene lacks actual private world/preflight binding')
+     runtime=json.loads(checked_path(reference(RUNTIME_PLAN)).read_bytes())
+-    resume_ref=reference(C/'resume_r1370/authorization.json')
++    resume_ref=reference(C/'resume_r1384/authorization.json')
+     if launch.get('previous_task')!=PREVIOUS_REVIEW_REF or runtime.get('previous_run')!=PREVIOUS_REVIEW_REF:
+         raise ValueError('active predecessor references differ from actual predeclared review bytes')
+     for record in (launch,runtime):
+         if (record.get('case_id')!=CASE['case_id'] or record.get('batch_plan')!=MASTER_REF
+                 or record.get('user_resume')!=resume_ref or record.get('source_manifest')!=reference(MANIFEST)
+-                or record.get('timed_pause_request','missing') is not None
+-                or record.get('user_pause_deadline','missing') is not None):
++                or record.get('timed_pause_request')!=verify_timed_pause_request()['reference']
++                or record.get('user_pause_deadline')!=USER_PAUSE_DEADLINE):
+             raise ValueError('case/resume/source binding changed or expired deadline reused')
+     if (render_session.get('case_id')!=CASE['case_id'] or render_session.get('batch_plan')!=MASTER_REF
+             or render_session.get('scene_case')!=CASE['scene_case']
+@@ -359,9 +370,11 @@
+             raise ValueError('original1263 runtime archive differs')
+     new_changed={str(W/'simulation_validation'/n) for n in ('a_physics_run.py','a_physics_worker.py','production_sensor_graph.py')}
+     new_added={str(W/'simulation_validation'/n) for n in ('completion_source_poll.py','test_completion_source_poll.py')}
+-    fourth=source_delta(ENDPOINT_SOURCE,MANIFEST,changed=new_changed,added=new_added)
++    fourth_archive={str(W/'simulation_validation/production_sensor_graph.py'):
++        C/'production_loader_plan_r1386/before/production_sensor_graph.py'}
++    fourth=source_delta(ENDPOINT_SOURCE,COMPLETION_SOURCE,changed=new_changed,added=new_added,archived=fourth_archive)
+     completion=json.loads(checked_path(reference(COMPLETION_PLAN)).read_bytes())
+-    current=json.loads(MANIFEST.read_bytes())['canonical_source_sha256']
++    current=json.loads(COMPLETION_SOURCE.read_bytes())['canonical_source_sha256']
+     if (completion.get('previous_manifest')!=reference(ENDPOINT_SOURCE)
+             or set(completion['changed_sources'])!=new_changed or set(completion['added_sources'])!=new_added):
+         raise ValueError('completion correction exact source transition differs')
+@@ -369,7 +382,14 @@
+         if (item.get('previous_sha256')!=new.get(item['target'])
+                 or reference(checked_path(item['proposal']))['sha256']!=current.get(item['target'])):
+             raise ValueError('completion proposal source differs')
+-    return dict(transitions=[first,second,third,fourth],retained_gripper_source=reference(GRIPPER_SOURCE),
++    fifth=production_source_transition(campaign=C,workspace=W,current_manifest=LOADER_SOURCE,
++        reference=reference,checked_path=checked_path,source_delta=source_delta)
++    corrections=[production_fixture_correction_transition(stage,reference=reference,
++        checked_path=checked_path,source_delta=source_delta) for stage in SOURCE_CORRECTIONS]
++    return dict(transitions=[first,second,third,fourth,fifth['transition'],
++            *[proof['transition'] for proof in corrections]],
++        production_loader_transition=fifth,production_fixture_corrections=corrections,
++        retained_gripper_source=reference(GRIPPER_SOURCE),
+         retained_gripper_checks=reference(C/'gripper_clock_checks_r1248/results.json'),
+         retained_finger_source=reference(FINGER_SOURCE),retained_gripper_summary_rewritten=False,
+         current_source=reference(MANIFEST))
+@@ -541,6 +561,9 @@
+         raise ValueError('historical imported project source differs from its own manifest')
+     actual=reference(path)
+     if actual['sha256']==expected:return dict(original_path=path,source_manifest=manifest,verified=actual,archived=False)
++    newly_archived=retained_newly_changed_source(source=source,manifest_ref=manifest,frozen=frozen,
++        campaign=C,reference=reference,checked_path=checked_path)
++    if newly_archived is not None:return newly_archived
+     finger_allowed={str(W/'simulation_validation'/n) for n in ('a_physics_run.py','a_physics_worker.py','production_sensor_graph.py','graph_process.py')}
+     endpoint_allowed={str(W/'simulation_validation'/n) for n in ('a_physics_run.py','a_physics_worker.py','production_sensor_graph.py')}
+     if manifest==reference(FINGER_SOURCE) and path in finger_allowed:
+@@ -1054,9 +1077,10 @@
+                 if source.get('sha256')!=source.get('expected_sha256'):
+                     raise ValueError('completion imported source SHA differs')
+                 if category=='project':
+-                    if path not in verified:verified[path]=reference(path)
+-                    if frozen.get(path)!=source['sha256'] or verified[path]['sha256']!=source['sha256']:
+-                        raise ValueError('current completion test source changed: '+path)
++                    if frozen.get(path)!=source['sha256']:
++                        raise ValueError('historical completion import differs from its own manifest: '+path)
++                    if path not in verified:
++                        verified[path]=retained_project_source(source,manifest,frozen)
+                 elif category!='runner_bootstrap':
+                     raise ValueError('unexpected completion import source category: '+str(category))
+         cases=list(__import__('xml.etree.ElementTree',fromlist=['parse']).parse(junit_path).getroot().iter('testcase'))
+@@ -1105,7 +1129,7 @@
+ def verify_completion_source_loop(read,actual_config,graph_config,graph,actions,sensor_epoch):
+     plan_ref=reference(COMPLETION_PLAN);plan=json.loads(checked_path(plan_ref).read_bytes())
+     checks=json.loads(checked_path(reference(COMPLETION_CHECKS)).read_bytes())
+-    check_proof=verify_completion_checks(checks,reference(MANIFEST),plan_ref)
++    check_proof=verify_completion_checks(checks,reference(COMPLETION_SOURCE),plan_ref)
+     if (plan.get('previous_manifest')!=reference(ENDPOINT_SOURCE) or plan.get('default_enabled') is not False
+             or plan.get('optional_flag')!='completion_source_poll_candidate'
+             or plan.get('original_source_deadline_sec')!=.5 or plan.get('nonrenewed_real_resource_sec')!=30.
+@@ -1406,9 +1430,725 @@
+         task_success_changed=False,full_task_success=None,lift_tested=False)
+ 
+ 
++
++def production_source_transition(*, campaign, workspace, current_manifest,
++                                 reference, checked_path, source_delta):
++    """Verify only the declared source1341 -> source1387 transition."""
++    before_path = campaign/'source_manifest_r1341.json'
++    plan_path = LOADER_PLAN
++    plan_ref = reference(plan_path)
++    plan = json.loads(checked_path(plan_ref).read_bytes())
++    before_ref = reference(before_path)
++    current_ref = reference(current_manifest)
++    if plan.get('previous_manifest') != before_ref or plan.get('source_manifest') != current_ref:
++        raise ValueError('production loader source predecessor differs')
++    changed = set(plan.get('changed_sources', []))
++    added = set(plan.get('added_sources', []))
++    expected_changed = {str(workspace/'simulation_validation'/name) for name in
++                        ('production_sensor_graph.py', 'a_twin_evaluator.py')}
++    if changed != expected_changed or not added or changed & added:
++        raise ValueError('production loader exact changed/addition contract differs')
++    loader = str(workspace/'simulation_validation/production_candidate_loader.py')
++    if loader not in added:
++        raise ValueError('production loader implementation missing from additions')
++    archive = revision_archive_sources(current_manifest, reference=reference, checked_path=checked_path)
++    transition = source_delta(before_path, current_manifest, changed=changed, added=added, archived=archive)
++    old = json.loads(checked_path(before_ref).read_bytes())['canonical_source_sha256']
++    new = json.loads(checked_path(current_ref).read_bytes())['canonical_source_sha256']
++    archived = {}
++    for path in changed:
++        ref = reference(LOADER_PLAN.parent/'before'/Path(path).name)
++        if ref['sha256'] != old[path]:
++            raise ValueError('production loader original source archive differs: '+path)
++        archived[path] = ref
++    proposals = plan.get('proposed_files')
++    extra = plan.get('additional_declared_sources')
++    direct_added = {str(workspace/'simulation_validation'/name) for name in
++        ('production_candidate_loader.py','test_production_candidate_loader.py')}
++    direct = changed | direct_added
++    if (not isinstance(proposals,list) or len(proposals)!=len(direct)
++            or {x.get('target') for x in proposals}!=direct or not isinstance(extra,dict)
++            or set(extra)!=(added-direct_added) or set(extra)&direct
++            or set(extra)|direct!=changed|added
++            or any(new.get(path)!=sha for path,sha in extra.items())):
++        raise ValueError('production loader exact proposal/additional-source inventories differ')
++    for item in proposals:
++        path = item['target']
++        if (item.get('previous_sha256') != old.get(path)
++                or reference(checked_path(item['proposal']))['sha256'] != new.get(path)):
++            raise ValueError('production loader proposal/source identity differs: '+path)
++    return dict(transition=transition, source_plan=plan_ref, before_archives=archived,
++                additional_declared_sources=extra,
++                production_source_files_modified=False,
++                active_candidate_record=json.loads(checked_path(current_ref).read_bytes()).get(
++                    'production_candidate_record'))
++
++
++def revision_archive_sources(manifest_path, *, reference, checked_path):
++    """Find exact old bytes only in the explicitly declared correction archives."""
++    target=json.loads(checked_path(reference(manifest_path)).read_bytes())['canonical_source_sha256']
++    result={}
++    for plan_path in [LOADER_PLAN,*[stage[0] for stage in SOURCE_CORRECTIONS]]:
++        plan=json.loads(checked_path(reference(plan_path)).read_bytes())
++        predecessor=json.loads(checked_path(plan['previous_manifest']).read_bytes())['canonical_source_sha256']
++        for path in plan.get('changed_sources',[]):
++            if target.get(path)!=predecessor.get(path):
++                continue
++            archive=plan_path.parent/'before'/Path(path).name
++            old=reference(archive)
++            if old['sha256']!=target[path]:
++                raise ValueError('declared exact revision archive differs: '+path)
++            result[path]=archive
++    return result
++
++
++def retained_newly_changed_source(*, source, manifest_ref, frozen, campaign,
++                                 reference, checked_path):
++    """Exact archive fallback; old1263/1281 still keep their own byte versions."""
++    path=source['path'];expected=source['sha256']
++    if frozen.get(path)!=expected or source.get('expected_sha256')!=expected:
++        raise ValueError('retained import does not match its own manifest')
++    archives=revision_archive_sources(checked_path(manifest_ref),reference=reference,checked_path=checked_path)
++    if path not in archives:
++        return None
++    archived=reference(archives[path])
++    if archived['sha256']!=expected:
++        raise ValueError('new archive does not preserve retained executed bytes')
++    return dict(original_path=path,source_manifest=manifest_ref,verified=archived,
++        archived=True,current_source=reference(path),historical_test_reexecuted=False,
++        archive_basis='exact predecessor SHA equals the historical execution own manifest SHA')
++
++
++def production_fixture_correction_transition(stage, *, reference, checked_path, source_delta):
++    """Each separately sealed fixture correction preserves its failed predecessor."""
++    plan_path,before_path,after_path,changed_path=stage
++    before_ref=reference(before_path);after_ref=reference(after_path)
++    plan_ref=reference(plan_path);plan=json.loads(checked_path(plan_ref).read_bytes())
++    changed=str(changed_path)
++    if (plan.get('previous_manifest')!=before_ref
++            or set(plan.get('changed_sources',[]))!={changed} or plan.get('added_sources')!=[]):
++        raise ValueError('single fixture-only correction declaration differs: '+str(plan_path))
++    before=json.loads(checked_path(before_ref).read_bytes())
++    after=json.loads(checked_path(after_ref).read_bytes())
++    old=before['canonical_source_sha256'];new=after['canonical_source_sha256']
++    archive=reference(plan_path.parent/'before'/changed_path.name)
++    if archive['sha256']!=old[changed]:
++        raise ValueError('failed predecessor fixture bytes are not preserved exactly')
++    proposal=plan.get('proposal')
++    if (plan.get('schema')!=1 or plan.get('before')!=archive
++            or plan.get('source_manifest')!=after_ref
++            or plan.get('algorithm_sources_unchanged') is not True
++            or plan.get('physical_parameters_unchanged') is not True
++            or proposal!=reference(plan_path.parent/'proposal'/changed_path.name)
++            or reference(checked_path(proposal))['sha256']!=new[changed]):
++        raise ValueError('fixture-only correction exact before/proposal/scope differs from its new source')
++    failed_ref=plan.get('failed_checks')
++    failed=json.loads(checked_path(failed_ref).read_bytes())
++    if (failed.get('all_passed') is not False or failed.get('source_manifest')!=before_ref
++            or Path(failed_ref['path']).parent.parent!=C):
++        raise ValueError('fixture correction failed predecessor was omitted or relabelled')
++    archives=revision_archive_sources(after_path,reference=reference,checked_path=checked_path)
++    transition=source_delta(before_path,after_path,changed={changed},added=set(),archived=archives)
++    if {k:v for k,v in before.items() if k!='canonical_source_sha256'}!={
++            k:v for k,v in after.items() if k!='canonical_source_sha256'}:
++        raise ValueError('fixture-only correction changed manifest policy/selection metadata')
++    return dict(transition=transition,source_plan=plan_ref,before_fixture=archive,
++        failed_source_manifest_retained=before_ref,failed_checks_retained=failed_ref,
++        failed_tests_relabelled_as_passed=False,
++        production_candidate_or_runtime_code_changed=False)
++
++
++def verify_loader_checks(binding):
++    """Require all actual collection, execution, default-off and probe evidence."""
++    root=LOADER_CHECKS.parent
++    summary_ref=reference(LOADER_CHECKS)
++    summary=json.loads(checked_path(summary_ref).read_bytes())
++    active_ref=reference(MANIFEST)
++    active=json.loads(checked_path(active_ref).read_bytes())
++    criterion_ref=reference(root/'criteria.json')
++    criterion=json.loads(checked_path(criterion_ref).read_bytes())
++    default_ref=reference(root/'defaultoff_source_manifest.json')
++    default=json.loads(checked_path(default_ref).read_bytes())
++    expected_default=dict(active)
++    selection=expected_default.pop('production_candidate_record')
++    _require_review(default==expected_default and selection==binding['record'],
++        'default-off manifest changed canonical sources or anything besides removing the explicit selection')
++    for item in (summary,criterion):
++        _require_review(item.get('schema')==1 and item.get('source_manifest')==active_ref
++            and item.get('plan')==reference(LOADER_PLAN)
++            and item.get('correction_plan')==reference(LOADER_CORRECTION_PLAN)
++            and item.get('probe_correction_plan')==reference(LOADER_PROBE_CORRECTION_PLAN)
++            and item.get('worker_fixture_correction_plan')==reference(WORKER_FIXTURE_CORRECTION_PLAN)
++            and item.get('production_candidate_record')==selection,
++            'loader check source/install/test/probe correction/selection binding differs')
++    names=['test_production_candidate_loader.py','test_a_twin_evaluator.py','test_graph_process.py',
++        'test_twin_boundary.py','test_closure_phase.py','test_qualification_scan_cache.py',
++        'test_simulation_parameter_record.py','test_graph_ipc_wall_budget.py','test_direct_graph_pipe.py']
++    files=[reference(W/'simulation_validation'/name) for name in names]
++    _require_review(summary.get('all_passed') is True
++        and summary.get('criteria')==criterion_ref and summary.get('collection_complete') is True
++        and summary.get('exact_collected_test_coverage') is True
++        and positive_int(summary.get('total_cases'))
++        and summary.get('total_cases')==summary.get('expected_total_cases')
++        and summary.get('physical_steps_started_by_checks')==0
++        and summary.get('complete_task_passed') is False and summary.get('hardware_connected') is False
++        and criterion.get('defaultoff_manifest')==default_ref and criterion.get('files')==files
++        and criterion.get('collect_before_execution') is True
++        and criterion.get('maximum_parallel_workers')==8 and criterion.get('test_cpu_sets')==list(range(4,12))
++        and criterion.get('outer_wall_budget_per_file_sec')==120.
++        and criterion.get('expected_new_loader_cases')==64
++        and criterion.get('old_441_reexecuted') is False and criterion.get('automatic_retry') is False
++        and criterion.get('physical_steps')==0 and criterion.get('hardware_connected') is False,
++        'loader checks failed, incomplete, changed their finite scope or omitted declared consumers')
++    for ref in [*files,reference(LOADER_CHECK_RUNNER),reference(LOADER_REAL_PROBE)]:
++        _require_review(active['canonical_source_sha256'].get(ref['path'])==ref['sha256'],
++            'loader check actual executable was not frozen under the active source: '+ref['path'])
++
++    def load_inside(ref, expected):
++        _require_review(ref==reference(expected),'loader evidence reference/expected output path differs: '+str(expected))
++        path=checked_path(ref)
++        _require_review(root in path.parents and path.resolve(strict=True)==path,
++            'loader evidence escapes its exact canonical checks output')
++        return json.loads(path.read_bytes())
++
++    def isolated(row,output,manifest_ref,tail):
++        iso_ref=reference(output/'isolation_result.json')
++        iso=load_inside(row.get('isolation'),output/'isolation_result.json')
++        command_ref=reference(output/'command.json')
++        command=load_inside(command_ref,output/'command.json')
++        _require_review(row.get('source_manifest')==manifest_ref and row.get('passed') is True
++            and row.get('isolation_summary')==iso
++            and iso.get('passed') is True and iso.get('returncode')==0
++            and iso.get('source_manifest_sha256')==manifest_ref['sha256']
++            and not iso.get('source_changed') and not iso.get('import_violations') and not iso.get('boundary_attempts')
++            and iso.get('sandbox',{}).get('private_namespace_verified') is True
++            and iso.get('seccomp',{}).get('installed') is True
++            and iso.get('seccomp',{}).get('network_syscalls_permitted') is False
++            and command.get('manifest')==manifest_ref['path']
++            and command.get('manifest_sha256')==manifest_ref['sha256']
++            and command.get('output')==str(output) and command.get('timeout_sec')==120.
++            and command.get('hardware_access') is False and command.get('production_writable') is False
++            and command.get('network_permitted') is False
++            and isinstance(command.get('command'),list) and command['command'][-len(tail):]==tail,
++            'actual loader collect/run/probe command, isolation or source binding failed')
++        audits=sorted(output.glob('imports.*.json'))
++        _require_review(audits and len(audits)==iso.get('imported_source_audits'),
++            'actual loader import audits absent or count differs')
++        verified={}
++        for path in audits:
++            audit=load_inside(reference(path),path)
++            _require_review(audit.get('complete') is True and not audit.get('violations'),
++                'actual loader import audit incomplete')
++            for source in audit.get('sources',[]):
++                p=source['path'];sha=source.get('sha256')
++                _require_review(sha==source.get('expected_sha256') and reference(p)['sha256']==sha,
++                    'loader check actually imported different source bytes: '+p)
++                if source.get('category')=='project':
++                    _require_review(active['canonical_source_sha256'].get(p)==sha,
++                        'loader check actual project import was not frozen: '+p)
++                    verified[p]=reference(p)
++                else:
++                    _require_review(source.get('category')=='runner_bootstrap'
++                        and output/'bootstrap' in Path(p).parents,
++                        'unknown loader check import source category/root')
++        return dict(isolation=iso_ref,command=command_ref,imports=[reference(p) for p in audits],
++            actual_project_sources=verified)
++
++    def inventory(ref,output,name):
++        data=load_inside(ref,output/'test_inventory.json')
++        ids=data.get('collected_case_ids')
++        _require_review(isinstance(ids,list) and ids and all(isinstance(x,str)
++            and x.startswith('simulation_validation/'+name+'::') for x in ids)
++            and len(ids)==len(set(ids)) and data.get('collected')==len(ids)
++            and data.get('exitstatus')==0 and data.get('source_manifest')==default_ref['path']
++            and data.get('physical_steps_started_by_runner')==0 and data.get('hardware_connected') is False,
++            'actual loader collect/run inventory changed file, source, count or exit status')
++        return ids
++
++    def junit_key(nodeid):
++        parts=nodeid.split('::')
++        return parts[0][:-3].replace('/','.')+''.join('.'+p for p in parts[1:-1])+'::'+parts[-1]
++
++    collected_ref=reference(root/'collected_cases.json')
++    collected=load_inside(summary.get('collected'),root/'collected_cases.json')
++    collect_rows=collected.get('groups');run_rows=summary.get('groups')
++    _require_review(isinstance(collect_rows,list) and isinstance(run_rows,list)
++        and [r.get('test_file') for r in collect_rows]==names
++        and [r.get('test_file') for r in run_rows]==names
++        and collected.get('collection_complete') is True and collected.get('exact_distinct') is True,
++        'loader exact nine collect/run file assignments incomplete or duplicated')
++    all_ids=[];actual_junit=[];group_proofs=[]
++    for index,(name,collect_row,run_row) in enumerate(zip(names,collect_rows,run_rows)):
++        collect_output=root/('collect_%02d'%index);run_output=root/('run_%02d'%index)
++        _require_review(collect_row.get('output')==str(collect_output)
++            and run_row.get('output')==str(run_output),
++            'loader collect/run owner output differs')
++        collect_iso=isolated(collect_row,collect_output,default_ref,
++            [str(LOADER_CHECK_RUNNER),'--test-file',name,'--collect-only'])
++        run_iso=isolated(run_row,run_output,default_ref,[str(LOADER_CHECK_RUNNER),'--test-file',name])
++        ids=inventory(collect_row.get('collected_nodeids'),collect_output,name)
++        run_ids=inventory(run_row.get('run_inventory'),run_output,name)
++        expected_ids=[junit_key(x) for x in ids]
++        expected=load_inside(run_row.get('collected_junit_ids'),root/('expected_junit_%02d.json'%index))
++        _require_review(run_ids==ids and run_row.get('collected_nodeids')==collect_row.get('collected_nodeids')
++            and all(row.get('nodeids')==ids and row.get('case_ids')==expected_ids
++                and row.get('cases')==len(ids) for row in (collect_row,run_row))
++            and expected==dict(kind='expected_junit_ids_derived_from_actual_collected_nodeids',
++                nodeids=ids,case_ids=expected_ids)
++            and run_row.get('exact_group_coverage') is True,
++            'loader run/collection IDs or actual-derived JUnit mapping differ')
++        xml_ref=run_row.get('junit');xml=checked_path(xml_ref)
++        _require_review(xml_ref==reference(run_output/'junit.xml'),
++            'loader JUnit path or bytes differ')
++        cases=list(__import__('xml.etree.ElementTree',fromlist=['parse']).parse(xml).getroot().iter('testcase'))
++        actual=[case.get('classname','')+'::'+case.get('name','') for case in cases]
++        _require_review(cases and len(actual)==len(set(actual))
++            and not any(any(child.tag in ('failure','error','skipped') for child in case) for case in cases)
++            and collections.Counter(actual)==collections.Counter(expected_ids)
++            and run_row.get('actual_junit_ids')==actual
++            and run_row.get('junit_counts')==dict(tests=len(ids),failures=0,errors=0,skipped=0),
++            'loader actual JUnit failures/errors/skips or missing/duplicate test execution')
++        if index==0:
++            _require_review(len(ids)==criterion['expected_new_loader_cases'],
++                'loader newly collected unit case count differs from its frozen declaration')
++        all_ids.extend(ids);actual_junit.extend(actual)
++        group_proofs.append(dict(test_file=name,collected_nodeids=collect_row['collected_nodeids'],
++            run_inventory=run_row['run_inventory'],junit=xml_ref,cases=len(ids),
++            collection=collect_iso,execution=run_iso,source_manifest=default_ref))
++    _require_review(len(all_ids)==len(set(all_ids))==collected.get('total_cases')==summary['expected_total_cases']
++        and len(actual_junit)==len(set(actual_junit))==summary['total_cases'],
++        'loader complete exact collection/execution coverage differs')
++
++    probe=summary.get('real_import_probe',{});probe_output=root/'real_import_probe'
++    probe_iso=isolated(probe,probe_output,active_ref,[str(LOADER_REAL_PROBE)])
++    result_ref=reference(probe_output/'results.json')
++    result=load_inside(probe.get('result'),probe_output/'results.json')
++    _require_review(result.get('passed') is True and result.get('binding')==binding
++        and result.get('cases')==[dict(domain=d,provider_calls=1,unchanged_constructed_sample=True)
++            for d in ('physical','wire')]
++        and result.get('provider_rejection_preserved') is True and result.get('actual_candidate_sources') is True
++        and all(result.get(k)==0 for k in ('physical_steps','typed_submissions'))
++        and all(result.get(k) is False for k in ('live_provider_authority_claimed','hardware_connected','complete_task_passed'))
++        and result.get('helper')==reference(LOADER_REAL_PROBE),
++        'actual import/helper probe did not preserve its explicitly constructed/no-motion scope')
++    processes,rows=verify_candidate_process_imports(probe_output,binding,require_calls=True)
++    _require_review(len(processes)==1 and len(rows)==3
++        and processes[0]['import_receipt']==result.get('import_receipt')
++        and processes[0]['calls']==3 and processes[0]['successful_calls']==2 and processes[0]['rejected_calls']==1
++        and [r['record']['reference_domain'] for r in rows]==['physical','wire','wire']
++        and [r['record']['accepted'] for r in rows]==[True,True,False]
++        and rows[2]['record'].get('exception_type')=='ValueError'
++        and rows[2]['record'].get('reason')=='declared injected provider rejection'
++        and result.get('audit_status')==json.loads(checked_path(processes[0]['summary']).read_bytes()),
++        'real import probe did not actually record both domains and the same third-call rejection')
++    mixin=binding['actual_module_sources']['alicia_flexible_grasp.robot.contact_linear_compensation']
++    _require_review(result.get('gateway_import')==dict(
++        handler_module='alicia_flexible_grasp.robot.contact_linear_compensation',
++        handler_code_filename=mixin['path'],source=mixin,helper_is_observed_production_function=True),
++        'actual import probe inherited a different handler/helper')
++    return dict(summary=summary_ref,criteria=criterion_ref,active_manifest=active_ref,
++        defaultoff_manifest=default_ref,collected=collected_ref,total_cases=len(all_ids),
++        new_loader_cases=group_proofs[0]['cases'],retained_consumer_cases=sum(p['cases'] for p in group_proofs[1:]),
++        defaultoff_changes_only_explicit_selection=True,groups=group_proofs,
++        actual_import_probe=dict(result=result_ref,isolation=probe_iso,processes=processes,calls=rows),
++        unit_or_constructed_probe_is_not_world_success=True)
++
++
++def verify_timed_pause_request():
++    ref=reference(TIMED_PAUSE_REQUEST)
++    _require_review(ref['sha256']==TIMED_PAUSE_SHA256,
++        'new user timed-pause request bytes differ from the actual1405 receipt')
++    request=json.loads(checked_path(ref).read_bytes())
++    deadline=datetime.datetime.fromisoformat(USER_PAUSE_DEADLINE.replace('Z','+00:00'))
++    requested=datetime.datetime.fromisoformat(request['requested_utc'].replace('Z','+00:00'))
++    _require_review(request.get('schema')==1 and request.get('duration_sec')==18000
++        and request.get('deadline_utc')==USER_PAUSE_DEADLINE
++        and request.get('deadline_epoch_sec')==deadline.timestamp()
++        and (deadline-requested).total_seconds()==18000
++        and request.get('campaign')==str(C)
++        and request.get('registry_path')==str(TIMED_PAUSE_REQUEST.parent/'owned_registry.json')
++        and request.get('automatic_resume') is False,
++        'actual new five-hour pause request/deadline/scope contract differs')
++    return dict(reference=ref,deadline_utc=USER_PAUSE_DEADLINE,automatic_resume=False)
++
++
++def _require_review(ok, reason):
++    if not ok:
++        raise ValueError(reason)
++
++
++def production_candidate_binding():
++    manifest=json.loads(checked_path(reference(MANIFEST)).read_bytes())
++    ref=manifest.get('production_candidate_record')
++    _require_review(isinstance(ref,dict) and set(ref)=={'path','sha256'},'production candidate manifest reference missing')
++    path=checked_path(ref)
++    _require_review(path.parent==LOADER_PLAN.parent,'production candidate record escapes the frozen source plan')
++    record=json.loads(path.read_bytes())
++    keys={'schema','kind','policy','candidate_root','modules','original_sources','patch',
++          'targeted_checks','hardware_connected','production_applied'}
++    _require_review(set(record)==keys and type(record['schema']) is int and record['schema']==1
++        and record['kind']=='isolated_production_module_candidate'
++        and record['policy']=='mapped_contact_geometry_baseline_v1'
++        and record['hardware_connected'] is False and record['production_applied'] is False,
++        'production candidate record schema/scope differs')
++    root=W/'.runtime/simulation_resume_r1017/production_repair_candidate_r1382'
++    _require_review(record['candidate_root']==str(root),'production candidate root differs')
++    robot=root/'src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/robot'
++    package='alicia_flexible_grasp.robot'
++    modules={package+'.'+name:reference(robot/(name+'.py')) for name in
++             ('contact_geometry_baseline','contact_linear_compensation')}
++    original=reference(W/'src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/robot/contact_linear_compensation.py')
++    loader=reference(W/'simulation_validation/production_candidate_loader.py')
++    _require_review(record['modules']==modules and record['original_sources']=={original['path']:original['sha256']}
++        and record['patch']==reference(root/'production_candidate.patch')
++        and record['targeted_checks']==reference(C/'production_candidate_checks_r1383/results.json'),
++        'candidate actual modules, retained original, patch or targeted checks differ')
++    for bound in [ref,loader,original,*modules.values()]:
++        _require_review(manifest['canonical_source_sha256'].get(bound['path'])==bound['sha256'],
++            'candidate source/record was not frozen: '+bound['path'])
++    checks=json.loads(checked_path(record['targeted_checks']).read_bytes())
++    _require_review(checks.get('all_passed') is True and checks.get('exact_collected_test_coverage') is True
++        and checks.get('total_collected')==checks.get('total_executed')==441
++        and all(checks.get(k)==0 for k in ('total_failures','total_errors','total_skipped'))
++        and checks.get('candidate_patch_applied') is False and checks.get('production_deployed') is False,
++        'retained441 production candidate source-bound tests incomplete')
++    criterion=json.loads(checked_path(checks['criteria']).read_bytes())
++    _require_review(criterion.get('candidate_patch')==record['patch']
++        and all(criterion.get('candidate_sources',{}).get(v['path'])==v['sha256'] for v in modules.values()),
++        'retained441 tested different candidate bytes')
++    test_runs=[r for r in checks.get('records',[]) if r.get('stage')=='run']
++    expected_modules={k.rsplit('.',1)[1]:v for k,v in modules.items()}
++    _require_review(len(test_runs)==9 and all(r.get('complete') is True
++        and r.get('isolation',{}).get('passed') is True and r.get('modules')==expected_modules for r in test_runs),
++        'retained441 did not actually load both candidate modules in all nine groups')
++    binding=dict(policy=record['policy'],record=ref,actual_module_sources=modules,
++        retained_original_mixin=original,loader_source=loader)
++    return manifest,ref,record,binding
++
++
++def _candidate_function_source_sha(path):
++    text=Path(path).read_text();tree=ast.parse(text)
++    funcs=[n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='geometry_baseline']
++    _require_review(len(funcs)==1,'candidate baseline function is not unique')
++    n=funcs[0]
++    return hashlib.sha256(''.join(text.splitlines(True)[n.lineno-1:n.end_lineno]).encode()).hexdigest()
++
++
++def verify_candidate_process_imports(root, expected_binding, snapshot_reader=None, require_calls=False):
++    """Validate complete, actual per-PID imports/calls without creating old audits."""
++    root=Path(root)
++    imports=sorted(root.rglob('production_candidate_calls/*/import.json'))
++    _require_review(0<len(imports)<=32,'actual candidate per-process import receipts missing or unbounded')
++    package='alicia_flexible_grasp.robot'
++    helper=expected_binding['actual_module_sources'][package+'.contact_geometry_baseline']
++    expected_function_sha=_candidate_function_source_sha(helper['path'])
++    all_rows=[];processes=[]
++    def read_path(path):
++        path=Path(path)
++        _require_review(root in path.parents and path.resolve(strict=True)==path,
++            'candidate process evidence escapes canonical task/qualification output')
++        if snapshot_reader is not None:
++            return snapshot_reader(str(path.relative_to(P)),required=True)
++        return json.loads(checked_path(reference(path)).read_bytes())
++    for path in imports:
++        imp=read_path(path);directory=path.parent;pid=imp.get('pid')
++        _require_review(positive_int(pid) and directory.name==str(pid)
++            and imp.get('schema')==1 and imp.get('kind')=='actual_production_candidate_import'
++            and all(imp.get(k)==v for k,v in expected_binding.items())
++            and imp.get('original_function_code_filename')==helper['path']
++            and imp.get('original_function_source_sha256')==expected_function_sha
++            and imp.get('actual_helper_module')==package+'.contact_geometry_baseline'
++            and imp.get('maximum_call_records')==128 and imp.get('import_is_not_execution_proof') is True
++            and imp.get('observer_modifies_arguments') is False,
++            'actual candidate process import binding/source identity differs')
++        summary=read_path(directory/'summary.json')
++        count=summary.get('calls_seen')
++        _require_review(type(count) is int and 0<=count<=128
++            and summary.get('schema')==1 and summary.get('kind')=='transparent_production_candidate_call_summary'
++            and summary.get('pid')==pid and summary.get('record')==expected_binding['record']
++            and summary.get('import_receipt')==reference(path)
++            and summary.get('recorded_calls')==count and summary.get('completed_calls')==count
++            and type(summary.get('successful_calls')) is int and type(summary.get('rejected_calls')) is int
++            and summary['successful_calls']+summary['rejected_calls']==count
++            and summary.get('maximum_call_records')==128 and summary.get('overflow') is False
++            and summary.get('audit_errors')==[] and summary.get('audit_error') is False
++            and summary.get('complete') is True and summary.get('inflight_calls')==0,
++            'candidate observation summary incomplete, failed or overflowed')
++        files=sorted(directory.glob('call_*.json'))
++        _require_review([f.name for f in files]==['call_%06d.json'%n for n in range(1,count+1)],
++            'candidate call records absent, duplicated or noncontiguous')
++        rows=[]
++        for number,file in enumerate(files,1):
++            row=read_path(file)
++            _require_review(row.get('schema')==1 and row.get('kind')=='transparent_production_candidate_call'
++                and row.get('pid')==pid and row.get('call_sequence')==number
++                and positive_int(row.get('thread_id')) and row.get('record')==expected_binding['record']
++                and row.get('observer_source')==expected_binding['loader_source']
++                and row.get('callee_source')==helper
++                and row.get('original_function_code_filename')==helper['path']
++                and row.get('original_invocations')==1 and row.get('observer_modified_arguments') is False
++                and all(row.get(k) is False for k in ('trajectory_modified','sample_modified','source_timestamps_changed'))
++                and not any(k in row for k in ('before_snapshot_error','after_snapshot_error','hold_snapshot_error')),
++                'candidate call did not preserve real callee/arguments/input bytes')
++            _require_review(type(row.get('accepted')) is bool,'candidate accepted verdict is not explicit')
++            if row['accepted']:
++                _require_review(row.get('returned_value_is_original_result') is True
++                    and row.get('same_exception_rethrown') is False,
++                    'accepted helper did not preserve its original return object')
++            else:
++                _require_review(row.get('returned_value_is_original_result') is False
++                    and row.get('same_exception_rethrown') is True
++                    and isinstance(row.get('exception_type'),str) and row['exception_type']
++                    and isinstance(row.get('exception_module'),str) and isinstance(row.get('reason'),str),
++                    'helper rejection did not preserve the original exception')
++            snapshot_keys=('reference_domain','trajectory_sha256','sample_sha256','source_bias_sha256','binding_id',
++                'epoch_ns','context_epoch_ns','live_control_epoch_ns','joint_names','first_waypoint_positions',
++                'first_waypoint_velocities','first_waypoint_accelerations','frozen_source_start',
++                'original_start_tolerance_rad','provider','source_stamps')
++            _require_review(isinstance(row.get('after'),dict)
++                and all(row.get(k)==row['after'].get(k) for k in snapshot_keys),
++                'candidate before/after app-input snapshot differs')
++            rows.append(dict(pid=pid,index=number,path=str(file),reference=reference(file),record=row))
++        _require_review(sum(r['record']['accepted'] for r in rows)==summary['successful_calls'],
++            'candidate accepted/rejected counts differ from call rows')
++        processes.append(dict(pid=pid,import_receipt=reference(path),summary=reference(directory/'summary.json'),
++            calls=count,successful_calls=summary['successful_calls'],rejected_calls=summary['rejected_calls']))
++        all_rows.extend(rows)
++    _require_review(not require_calls or all_rows,'actual candidate module imports did not execute any helper call')
++    return processes,all_rows
++
++
++def verify_actual_production_candidate(read,actual_config,graph,graph_configuration,launch):
++    manifest,record_ref,record,binding=production_candidate_binding()
++    runtime=json.loads(checked_path(reference(RUNTIME_PLAN)).read_bytes())
++    render=json.loads(checked_path(reference(RENDER/'session.json')).read_bytes())
++    command=read('command.json',required=True)
++    round_configuration=read('round_00/configuration_criteria.json',required=True)
++    for item in (launch,runtime,render):
++        _require_review(item.get('production_candidate_record')==record_ref,
++            'task/runtime/render did not bind the declared production candidate')
++    for item in (actual_config,round_configuration,graph_configuration,graph.get('status',{})):
++        _require_review(isinstance(item,dict) and item.get('contact_geometry_baseline_candidate') is False,
++            'old geometry AST candidate remained enabled with ordinary production candidate')
++    for argv in (launch.get('argv'),command.get('command')):
++        _require_review(isinstance(argv,list) and '--contact-geometry-baseline-candidate' not in argv,
++            'old baseline AST CLI candidate remained enabled')
++    _require_review(not (G/'contact_geometry_baseline_candidate').exists(),
++        'old AST baseline evidence exists in new production-only candidate task')
++    gateway=read('production_graph/production_candidate_gateway_import.json',required=True)
++    status=graph.get('status',{})
++    _require_review(graph_configuration.get('production_candidate_binding')==binding
++        and status.get('production_candidate_binding')==binding and gateway.get('binding')==binding
++        and gateway.get('old_contact_geometry_baseline_candidate') is False
++        and gateway.get('module_import_is_not_execution_proof') is True,
++        'actual graph/gateway ordinary production module binding differs')
++    imported=gateway['import_receipt'];import_path=checked_path(imported)
++    _require_review(P in import_path.parents and graph_configuration.get('production_candidate_import')==imported
++        and status.get('production_candidate_import')==imported,
++        'graph/gateway disagree about their actual process import receipt')
++    actual=gateway.get('actual_gateway',{})
++    mixin=binding['actual_module_sources']['alicia_flexible_grasp.robot.contact_linear_compensation']
++    _require_review(actual.get('handler_module')=='alicia_flexible_grasp.robot.contact_linear_compensation'
++        and actual.get('handler_code_filename')==mixin['path'] and actual.get('source')==mixin
++        and actual.get('helper_is_observed_production_function') is True,
++        'actual gateway inherited another handler or baseline implementation')
++    processes,rows=verify_candidate_process_imports(P,binding,read,require_calls=True)
++    graph_process=[p for p in processes if p['import_receipt']==imported]
++    _require_review(len(graph_process)==1,'actual graph process missing from candidate imports')
++    graph_summary=json.loads(checked_path(graph_process[0]['summary']).read_bytes())
++    _require_review(status.get('production_candidate_audit_status')==graph_summary,
++        'final graph candidate summary disagrees with complete per-process calls')
++    def vector(x):
++        return isinstance(x,(list,tuple)) and len(x)==6 and all(type(v) in (int,float) and math.isfinite(v) for v in x)
++    def sha(x):
++        return isinstance(x,str) and len(x)==64 and all(c in '0123456789abcdef' for c in x)
++    groups=collections.defaultdict(lambda:collections.defaultdict(list))
++    for entry in rows:
++        row=entry['record']
++        if row['accepted'] is not True:
++            continue
++        hold=row.get('hold',{});domain=row.get('reference_domain')
++        _require_review(domain in ('physical','wire')
++            and row.get('joint_names')==['Joint%d'%j for j in range(1,7)]
++            and positive_int(row.get('epoch_ns')) and row.get('context_epoch_ns')==row['epoch_ns']
++            and row.get('live_control_epoch_ns')==row['epoch_ns'] and isinstance(row.get('binding_id'),str) and row['binding_id']
++            and all(sha(row.get(k)) for k in ('trajectory_sha256','sample_sha256','source_bias_sha256'))
++            and all(vector(hold.get(k)) for k in ('positions','velocities','accelerations'))
++            and all(v==0 for k in ('velocities','accelerations') for v in hold[k])
++            and vector(row.get('first_waypoint_positions')) and vector(row.get('frozen_source_start'))
++            and row.get('original_start_tolerance_rad')==1e-9
++            and row.get('provider')=='_observation_reference_for_domain'
++            and all(abs(a-b)<=1e-9 for a,b in zip(hold['positions'],row['first_waypoint_positions']))
++            and all(abs(a-b)<=1e-9 for a,b in zip(hold['positions'],row['frozen_source_start'])),
++            'accepted actual production helper lacks original live hold/start/model/domain proof')
++        key=(entry['pid'],row['binding_id'],row['epoch_ns'],row['source_bias_sha256'],row['sample_sha256'])
++        groups[key][domain].append(entry)
++    planned=[]
++    for log in graph.get('logs',[]):
++        args=log.get('args',[])
++        if args and str(args[0]).startswith('Contact linear compensation planned:') and len(args)>1:
++            planned.append(dict(source_ns=log.get('now_ns'),evidence=json.loads(args[1])))
++    matched=[]
++    for key,domains in groups.items():
++        for physical in domains.get('physical',[]):
++            for wire in domains.get('wire',[]):
++                ph=physical['record'];wr=wire['record']
++                for plan in planned:
++                    evidence=plan['evidence'];following=evidence.get('following_reference',{})
++                    if (following.get('domain')!='mapped_physical' or following.get('binding_id')!=key[1]
++                            or following.get('source_bias_sha256')!=key[3]
++                            or following.get('execution_authorized') is not False
++                            or following.get('future_following_verified') is not False
++                            or not positive_int(plan['source_ns']) or plan['source_ns']<key[2]
++                            or evidence.get('compensated_trajectory_sha256')!=wr['trajectory_sha256']
++                            or not all(vector(evidence.get(k)) for k in ('measured_start_positions_rad','command_start_positions_rad'))
++                            or not vector(following.get('frozen_bias_rad'))):
++                        continue
++                    if (any(abs(a-b)>1e-9 for a,b in zip(evidence['measured_start_positions_rad'],ph['frozen_source_start']))
++                            or any(abs(a-b)>1e-9 for a,b in zip(evidence['command_start_positions_rad'],wr['frozen_source_start']))
++                            or any(abs((w-p)-b)>1e-12 for w,p,b in zip(wr['frozen_source_start'],ph['frozen_source_start'],following['frozen_bias_rad']))):
++                        continue
++                    matched.append(dict(pid=key[0],binding_id=key[1],epoch_ns=key[2],source_bias_sha256=key[3],
++                        sample_sha256=key[4],physical_call=physical['reference'],wire_call=wire['reference'],
++                        planned_source_ns=plan['source_ns'],following_evidence=following,
++                        compensated_retimed_trajectory_sha256=wr['trajectory_sha256']))
++    _require_review(matched,'no actual physical/wire production helper pair matches original mapped planning evidence')
++    return dict(record=record_ref,binding=binding,gateway_import=reference(G/'production_candidate_gateway_import.json'),
++        processes=processes,actual_calls=rows,matched_original_planning=matched,
++        ordinary_production_modules_exercised=True,old_ast_candidate_enabled=False,
++        observed_nonzero_retimed_firstpoint_derivatives=any(any(v!=0 for field in
++            ('first_waypoint_velocities','first_waypoint_accelerations') for v in r['record'].get(field,[]))
++            for r in rows if r['record']['accepted']),
++        production_candidate_fixture_tests_are_not_world_success=True,
++        counterfactual_full_original_task_reproduced=False,
++        metadata_replaces_original_closed_plan_or_contacts=False)
++
++
++def verify_fresh_production_qualification(read,actual_config,graph_config,parameter_path):
++    manifest,record_ref,record,binding=production_candidate_binding()
++    qroot=QUALIFICATION_ROOT
++    review_ref=reference(qroot/'results.json');review=json.loads(checked_path(review_ref).read_bytes())
++    qref=reference(qroot/'qualification/qualification.json');q=json.loads(checked_path(qref).read_bytes())
++    seal_ref=reference(qroot/'qualification/accepted_phase_qualification.json');seal=json.loads(checked_path(seal_ref).read_bytes())
++    qcriterion_ref=reference(qroot/'criteria.json')
++    qcriterion=json.loads(checked_path(qcriterion_ref).read_bytes())
++    loader_checks_ref=reference(LOADER_CHECKS)
++    loader_check_evidence=verify_loader_checks(binding)
++    _require_review(all(item.get('plan')==reference(LOADER_PLAN)
++        and item.get('correction_plan')==reference(LOADER_CORRECTION_PLAN)
++        and item.get('probe_correction_plan')==reference(LOADER_PROBE_CORRECTION_PLAN)
++        and item.get('worker_fixture_correction_plan')==reference(WORKER_FIXTURE_CORRECTION_PLAN)
++        and item.get('source_manifest')==reference(MANIFEST)
++        and item.get('loader_checks')==loader_checks_ref
++        and item.get('production_candidate_record')==record_ref for item in (review,qcriterion))
++        and qcriterion.get('maximum_qualification_entries')==1
++        and qcriterion.get('automatic_retry') is False and qcriterion.get('automatic_tuning') is False
++        and qcriterion.get('user_resume')==reference(C/'resume_r1384/authorization.json'),
++        'fresh candidate qualification did not bind its frozen source/checks/record/resume')
++    iso=json.loads(checked_path(seal['isolation_result']).read_bytes())
++    command=json.loads(checked_path(seal['command']).read_bytes())
++    _require_review(review.get('accepted') is True and review.get('fresh_case_count')==7
++        and review.get('historical_model_reference_count')==31 and review.get('all_38_fresh') is False
++        and review.get('parameter_record')==reference(parameter_path)
++        and review.get('source_manifest')==reference(MANIFEST)
++        and review.get('qualification')==qref and review.get('accepted_qualification')==seal_ref
++        and seal.get('kind')=='simulation_closure_phase_acceptance' and seal.get('qualification')==qref
++        and iso.get('passed') is True and iso.get('returncode')==0
++        and iso.get('source_manifest_sha256')==reference(MANIFEST)['sha256']
++        and not iso.get('source_changed') and not iso.get('import_violations') and not iso.get('boundary_attempts')
++        and command.get('manifest')==str(MANIFEST) and command.get('manifest_sha256')==reference(MANIFEST)['sha256']
++        and q.get('qualified') is True and q.get('checks') and all(q['checks'].values())
++        and [x.get('role') for x in q.get('cases',[])]==['positive','repeat','collision_negative','contact_negative']
++        and [x.get('role') for x in q.get('protocol_negatives',[])]==['stale','future','source_invalid']
++        and q['binding']['parameter_sha256']==reference(parameter_path)['sha256']
++        and q['binding'].get('contact_reference_policy')=='source_following_contact_closure_v1',
++        'fresh seven-case candidate qualification/source/accepted envelope differs')
++    previous_ref=reference(C/'simulation_speed_requalification_r1194/qualification/qualification.json')
++    baseline=json.loads(checked_path(reference(C/'runtime_review_r1349/results.json')).read_bytes())
++    _require_review(baseline.get('speed_requalification',{}).get('qualification')==previous_ref,
++        'retained43 inventory differs from the original sealed A baseline qualification')
++    previous=json.loads(checked_path(previous_ref).read_bytes())
++    old_criterion=json.loads(checked_path(reference(C/'simulation_speed_requalification_r1194/criteria.json')).read_bytes())
++    _require_review(qcriterion.get('argv')==old_criterion.get('argv')
++        and qcriterion.get('immutable_request_refs')==old_criterion.get('immutable_request_refs'),
++        'new seven-case qualification changed the retained requests or numeric qualification arguments')
++    for frozen_input in qcriterion['immutable_request_refs'].values():
++        checked_path(frozen_input)
++    retained=set(previous['binding']['sources'])
++    newrefs=[record_ref,binding['loader_source'],*binding['actual_module_sources'].values()]
++    additions={r['path']:r['sha256'] for r in newrefs}
++    sources=q['binding']['sources']
++    _require_review(review.get('actual_qualification_source_count')==len(sources)
++        and review.get('actual_candidate_sources')==newrefs,
++        'new qualification summary differs from actual bound sources')
++    _require_review(len(retained)==43 and set(sources)==retained|set(additions),
++        'fresh qualification source/input inventory differs from retained originals plus actual candidate roles')
++    executable=[];external=[]
++    for path,sha in sources.items():
++        _require_review(reference(path)['sha256']==sha,'fresh candidate qualification source changed: '+path)
++        if path in manifest['canonical_source_sha256']:
++            _require_review(manifest['canonical_source_sha256'][path]==sha,
++                'fresh qualification runtime source differs from current source manifest')
++            executable.append(path)
++        else:
++            external.append(path)
++    _require_review(all(sources.get(path)==sha for path,sha in additions.items()),
++        'fresh qualification omitted actual candidate module/loader/record bytes')
++    from simulation_validation.closure_phase import acceptance_envelope, qualification_checks, trace_identity
++    accepted=acceptance_envelope(seal)
++    _require_review(accepted==q,'new qualification envelope does not read back the same proof')
++    reports=[];case_refs=[]
++    for entry in q['cases']:
++        report_path=checked_path(entry['result'])
++        _require_review(qroot/'qualification'/entry['role'] in report_path.parents,
++            'new qualification case report escapes its declared role')
++        report=json.loads(report_path.read_bytes())
++        report['return_wall_sec']=entry['return_wall_sec']
++        identity=trace_identity(report)
++        _require_review(identity==entry['physical_trace_sha256'],
++            'new qualification real physical trace identity differs')
++        report['physical_trace_sha256']=identity
++        reports.append(report);case_refs.append(entry['result'])
++    rechecked=qualification_checks(reports)
++    _require_review(rechecked.get('qualified') is True
++        and all(q.get(k)==v for k,v in rechecked.items()),
++        'fresh qualification original physical/negative/repeat checks do not recompute')
++    for entry in q['protocol_negatives']:
++        protocol_path=checked_path(entry['result'])
++        _require_review(qroot/'qualification'/entry['role'] in protocol_path.parents,
++            'new protocol-negative report escapes its declared role')
++        protocol=json.loads(protocol_path.read_bytes())
++        _require_review(protocol.get('binding')==q['binding']
++            and protocol.get('prediction_mj_step_calls')==0
++            and protocol.get('response',{}).get('phase_ok') is False,
++            'fresh invalid protocol request reached physics or returned a passing phase')
++    qprocesses,qcalls=verify_candidate_process_imports(qroot/'qualification',binding,require_calls=False)
++    boundary=read('production_graph/twin_boundary/configuration.json',required=True)
++    closure=read('production_graph/closure_phase/configuration.json',required=True)
++    evaluator=boundary['evaluator']
++    _require_review(actual_config.get('closure_phase_qualification')==seal_ref
++        and graph_config.get('closure_phase_qualification')==seal_ref
++        and closure.get('qualification')==seal_ref and evaluator.get('phase_qualification')==seal_ref
++        and evaluator.get('phase_qualified') is True and evaluator.get('binding')==q['binding']
++        and evaluator.get('qualified_for_gate') is False and evaluator.get('hardware_connected') is False,
++        'actual evaluator, graph and worker did not all use the newly sealed candidate qualification')
++    return dict(review=review_ref,criteria=qcriterion_ref,loader_checks=loader_checks_ref,
++        loader_check_evidence=loader_check_evidence,
++        qualification=qref,accepted_qualification=seal_ref,
++        fresh_case_count=7,retained_qualification_case_count=0,qualification_reexecuted=True,
++        current_runtime_source_manifest=reference(MANIFEST),historical_model_reference_count=31,
++        all_38_fresh=False,current_source_input_count=len(sources),retained_original_source_count=len(retained),
++        actual_candidate_role_bindings=additions,verified_manifest_sources=sorted(executable),
++        verified_external_inputs=sorted(external),actual_evaluator_binding=evaluator['binding'],
++        actual_qualification_processes=qprocesses,qualification_helper_calls=len(qcalls),
++        recomputed_original_case_checks=rechecked,physical_case_reports=case_refs,
++        qualification_import_is_not_mapped_handler_execution=True,
++        historical_model_controls_reexecuted=False,original_production_success_claimed=False)
++
++
+ def main():
+     parser = argparse.ArgumentParser(description=__doc__)
+-    parser.add_argument('--case',required=True,choices=('A','B','C'))
++    parser.add_argument('--case',required=True,choices=('A',))
+     parser.add_argument('--output', type=Path)
+     args = parser.parse_args()
+     configure_case(args.case)
+@@ -1422,7 +2162,8 @@
+     storage, binding = _storage(out, 'ssd'); out.mkdir(); (out/'snapshots').mkdir()
+     result = dict(schema=1, at_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),
+         task_output=str(P), task_unit=task,case_id=CASE['case_id'],batch_plan=MASTER_REF,
+-        runtime_plan=reference(RUNTIME_PLAN),user_resume=reference(C/'resume_r1370/authorization.json'),
++        runtime_plan=reference(RUNTIME_PLAN),user_resume=reference(C/'resume_r1384/authorization.json'),
++        timed_pause_request=verify_timed_pause_request()['reference'],user_pause_deadline=USER_PAUSE_DEADLINE,
+         acceptance_scope='independent supplemental-view to actual world bilateral loaded closure; no lift',
+         simulation_phase_success=False, full_task_passed=False,
+         full_autonomous_grasp_success=None, original_production_success_claimed=False,
+@@ -1654,160 +2395,17 @@
+ 
+         # Candidate scheduling/evidence is a separate prerequisite. It never
+         # substitutes for closed-plan, measured contact or no-lift proof below.
+-        baseline_errors = []; baseline_rows = []; baseline_groups = []; baseline_refs = {}
+-        prefix = 'production_graph/contact_geometry_baseline_candidate/'
+-        baseline_config = read(prefix+'configuration.json', required=True)
+-        baseline_derivation = read(prefix+'derivation.json', required=True)
+-        baseline_source = read(prefix+'isolated_contact_linear_handler.py', json_data=False, required=True)
+-        baseline_patch = read(prefix+'contact_geometry_baseline.patch', json_data=False, required=True)
+-        graph_configuration = read('production_graph/configuration_criteria.json', required=True)
+-        baseline_directory = G/'contact_geometry_baseline_candidate'
+-        for path in sorted(baseline_directory.glob('*.json')):
+-            if len(path.stem) == 6 and path.stem.isdecimal():
+-                row = read(str(path.relative_to(P)), required=True)
+-                baseline_rows.append(dict(index=int(path.stem), path=str(path), record=row))
++        baseline_errors=[];baseline_evidence={}
++        graph_configuration=read('production_graph/configuration_criteria.json',required=True)
+         try:
+-            policy = 'isolated_live_contact_geometry_baseline_v1'
+-            expected_handler = 'fda151d62063956ecfa8344b91bd55c226658aa7e5f57a3aceb7a95ee17a2954'
+-            source_path = W/'src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/robot/contact_linear_compensation.py'
+-            adapter_path = W/'simulation_validation/contact_geometry_baseline_candidate.py'
+-            manifest_document = json.loads(MANIFEST.read_bytes())
+-            frozen_sources = manifest_document['canonical_source_sha256']
+-            for name, path in (('original', source_path), ('adapter', adapter_path)):
+-                ref = reference(path); baseline_refs[name] = ref
+-                if frozen_sources.get(str(path)) != ref['sha256']:
+-                    raise ValueError(name+' baseline source differs from frozen manifest')
+-            if not isinstance(baseline_config, dict) or not isinstance(baseline_derivation, dict):
+-                raise ValueError('candidate configuration/derivation absent')
+-            if (baseline_config.get('policy') != policy or baseline_config.get('enabled') is not True
+-                    or baseline_config.get('default') != 'off'
+-                    or baseline_config.get('scope') != dict(qualified_phase=True,virtual_execution=True,task_clock='physics')
+-                    or not isinstance(graph_configuration, dict)
+-                    or graph_configuration.get('contact_geometry_baseline_candidate') is not True
+-                    or baseline_config.get('source') != baseline_refs['original']
+-                    or baseline_config.get('adapter') != baseline_refs['adapter']):
+-                raise ValueError('candidate activation/scope/frozen original source binding differs')
+-            for field in ('production_modified','production_class_modified','physical_parameters_changed',
+-                    'source_timestamps_changed','trajectory_bytes_changed','zero_derivatives_synthesized',
+-                    'hardware_deployment_allowed'):
+-                if baseline_config.get(field) is not False:
+-                    raise ValueError('candidate configuration invariant missing: '+field)
+-            if baseline_config.get('completed_reference_provider_unchanged') is not True:
+-                raise ValueError('original completed reference provider is not retained')
+-            for key, relative in (('candidate','isolated_contact_linear_handler.py'),
+-                    ('patch','contact_geometry_baseline.patch'),('derivation','derivation.json')):
+-                ev = result['evidence'][prefix+relative]
+-                if baseline_config.get(key) != dict(path=ev['original_path'],sha256=ev['original_sha256']):
+-                    raise ValueError('candidate '+key+' bytes/reference differ')
+-            original_module = source_path.read_text(); module_ast = ast.parse(original_module)
+-            methods = [node for node in ast.walk(module_ast)
+-                if isinstance(node, ast.FunctionDef) and node.name == '_handle_contact_linear']
+-            if len(methods) != 1: raise ValueError('original reviewed contact method is not unique')
+-            method = methods[0]
+-            original_method = textwrap.dedent(''.join(original_module.splitlines(keepends=True)[method.lineno-1:method.end_lineno]))
+-            if hashlib.sha256(original_method.encode()).hexdigest() != expected_handler:
+-                raise ValueError('original reviewed handler bytes differ')
+-            if baseline_source is None or baseline_patch is None:
+-                raise ValueError('candidate method/patch bytes absent')
+-            candidate_method = baseline_source.decode()
+-            replacements = (
+-                ('opening, nominal.joint_trajectory.points[0])',
+-                 "opening, _isolated_contact_geometry_baseline(self, context, nominal, sample, 'physical'))"),
+-                ('opening, shifted.joint_trajectory.points[0])',
+-                 "opening, _isolated_contact_geometry_baseline(self, context, shifted, sample, 'wire'))"))
+-            reconstructed = original_method
+-            for before, after in replacements:
+-                if reconstructed.count(before) != 1: raise ValueError('audited baseline argument is not unique')
+-                reconstructed = reconstructed.replace(before,after)
+-            if reconstructed != candidate_method:
+-                raise ValueError('derived method changes more than the two reviewed baseline arguments')
+-            patch_expected = ''.join(difflib.unified_diff(original_method.splitlines(True),candidate_method.splitlines(True),
+-                fromfile='original_contact_linear_handler',tofile='isolated_contact_linear_handler')).encode()
+-            if baseline_patch != patch_expected: raise ValueError('candidate patch is not the exact derived method diff')
+-            normalized = ast.dump(ast.parse(original_method),include_attributes=False)
+-            proof = baseline_config.get('proof',{})
+-            expected_proof = dict(transforms=2,baseline_arguments_only=True,all_other_ast_unchanged=True,
+-                normalized_ast_sha256=hashlib.sha256(normalized.encode()).hexdigest(),
+-                original_handler_sha256=expected_handler,trajectory_construction_unchanged=True,original_validators_unchanged=True)
+-            if (proof != expected_proof or baseline_derivation.get('proof') != expected_proof
+-                    or baseline_derivation.get('policy') != policy
+-                    or baseline_derivation.get('original_handler_sha256') != expected_handler
+-                    or baseline_derivation.get('candidate_handler_sha256') != hashlib.sha256(baseline_source).hexdigest()
+-                    or baseline_derivation.get('nominal_reference_domain') != 'physical'
+-                    or baseline_derivation.get('shifted_reference_domain') != 'wire'
+-                    or baseline_derivation.get('reversible_exact_text') is not True
+-                    or baseline_derivation.get('production_source_modified') is not False):
+-                raise ValueError('candidate exact-source/two-argument AST derivation proof differs')
+-            if (not baseline_rows or [x['index'] for x in baseline_rows] != list(range(1,len(baseline_rows)+1))):
+-                raise ValueError('candidate audit sequence is absent or incomplete')
+-            def vector(value):
+-                return (isinstance(value,(list,tuple)) and len(value)==6
+-                    and all(type(v) in (int,float) and math.isfinite(v) for v in value))
+-            def sha(value):
+-                return isinstance(value,str) and len(value)==64 and all(c in '0123456789abcdef' for c in value)
+-            groups = collections.defaultdict(lambda: collections.defaultdict(list))
+-            for entry in baseline_rows:
+-                row = entry['record']
+-                if (not isinstance(row,dict) or row.get('schema') != 1 or row.get('policy') != policy
+-                        or row.get('provider') != '_observation_reference_for_domain'
+-                        or any(row.get(k) is not False for k in ('trajectory_modified','hold_values_modified',
+-                            'source_timestamps_changed','execution_authorized'))):
+-                    raise ValueError('candidate per-call invariant missing or changed')
+-                if row.get('accepted') is not True: continue
+-                hold = row.get('hold',{}); domain=row.get('reference_domain')
+-                if (domain not in ('physical','wire') or row.get('joint_names') != ['Joint%d'%j for j in range(1,7)]
+-                        or not positive_int(row.get('epoch_ns')) or not row.get('binding_id')
+-                        or not all(sha(row.get(k)) for k in ('trajectory_sha256','sample_sha256','source_bias_sha256'))
+-                        or not all(vector(hold.get(k)) for k in ('positions','velocities','accelerations'))
+-                        or any(v != 0 for k in ('velocities','accelerations') for v in hold[k])
+-                        or not vector(row.get('first_waypoint_positions')) or not vector(row.get('frozen_source_start'))
+-                        or row.get('original_start_tolerance_rad') != 1e-9
+-                        or any(abs(a-b)>1e-9 for a,b in zip(hold['positions'],row['first_waypoint_positions']))
+-                        or any(abs(a-b)>1e-9 for a,b in zip(hold['positions'],row['frozen_source_start']))):
+-                    raise ValueError('candidate accepted call lacks unchanged live stationary/start/model/sample evidence')
+-                key=(row['binding_id'],row['epoch_ns'],row['source_bias_sha256'],row['sample_sha256'])
+-                groups[key][domain].append(entry)
+-            planned=[]
+-            for log in (graph.get('logs',[]) if isinstance(graph,dict) else []):
+-                args=log.get('args',[])
+-                if args and str(args[0]).startswith('Contact linear compensation planned:') and len(args)>1:
+-                    planned.append(dict(source_ns=log.get('now_ns'),evidence=json.loads(args[1])))
+-            for key, domains in groups.items():
+-                if not domains.get('physical') or not domains.get('wire'): continue
+-                matches=[]
+-                for physical in domains['physical']:
+-                    for wire in domains['wire']:
+-                        ph=physical['record']; wr=wire['record']
+-                        for plan in planned:
+-                            evidence=plan['evidence']; following=evidence.get('following_reference',{})
+-                            if (following.get('domain') != 'mapped_physical' or following.get('binding_id') != key[0]
+-                                    or following.get('source_bias_sha256') != key[2]
+-                                    or following.get('execution_authorized') is not False
+-                                    or following.get('future_following_verified') is not False
+-                                    or not positive_int(plan['source_ns']) or plan['source_ns'] < key[1]
+-                                    or evidence.get('compensated_trajectory_sha256') != wr['trajectory_sha256']
+-                                    or not vector(evidence.get('measured_start_positions_rad'))
+-                                    or not vector(evidence.get('command_start_positions_rad'))
+-                                    or not vector(following.get('frozen_bias_rad'))): continue
+-                            if (any(abs(a-b)>1e-9 for a,b in zip(evidence['measured_start_positions_rad'],ph['frozen_source_start']))
+-                                    or any(abs(a-b)>1e-9 for a,b in zip(evidence['command_start_positions_rad'],wr['frozen_source_start']))
+-                                    or any(abs((w-p)-b)>1e-12 for w,p,b in zip(wr['frozen_source_start'],ph['frozen_source_start'],following['frozen_bias_rad']))): continue
+-                            matches.append(dict(physical_audit=physical['index'],wire_audit=wire['index'],
+-                                planned_source_ns=plan['source_ns'],following_evidence=following,
+-                                compensated_retimed_trajectory_sha256=wr['trajectory_sha256']))
+-                if matches:
+-                    baseline_groups.append(dict(binding_id=key[0],epoch_ns=key[1],source_bias_sha256=key[2],
+-                        sample_sha256=key[3],matched_original_planning_evidence=matches))
+-            if not baseline_groups:
+-                raise ValueError('no accepted physical/wire pair binds the same original model/sample and completed original planning evidence')
++            baseline_evidence=verify_actual_production_candidate(read,actual_config,graph,graph_configuration,
++                json.loads((LAUNCH_ROOT/'criteria.json').read_bytes()))
+         except (KeyError,TypeError,ValueError,AttributeError,OSError) as exc:
+             baseline_errors.append(type(exc).__name__+': '+str(exc))
+-        result.update(contact_geometry_baseline_candidate=dict(configuration=baseline_config,
+-            derivation=baseline_derivation,audits=baseline_rows,source_refs=baseline_refs,groups=baseline_groups,
+-            errors=baseline_errors,metadata_replaces_original_closed_plan_or_contacts=False,
+-            source_binding_scope='same audited model/sample digests, epoch and binding plus original planned following bias/start/wire trajectory; complete sample preimage not separately serialized'))
+-        check('contact_geometry_baseline_candidate_exercised',not baseline_errors,
+-            'contact geometry baseline candidate evidence incomplete: '+'; '.join(baseline_errors))
++        result['production_candidate_mapped_baseline']=dict(errors=baseline_errors,evidence=baseline_evidence,
++            metadata_replaces_original_closed_plan_or_contacts=False)
++        check('actual_production_candidate_mapped_baseline_exercised',not baseline_errors,
++            'actual ordinary production mapped-baseline execution proof incomplete: '+'; '.join(baseline_errors))
+ 
+         worker_sealed = bool(isinstance(worker, dict)
+             and worker.get('finalization_complete') is True
+@@ -2291,66 +2889,15 @@
+         check('actual_new_speed_parameter_binding', not speed_errors,
+             'new speed source/runtime parameter binding incomplete: '+'; '.join(speed_errors))
+ 
+-        qualification_errors = []
++        qualification_errors=[]
+         try:
+-            qroot = C/'simulation_speed_requalification_r1194'
+-            review_ref = reference(qroot/'results.json')
+-            qreview = json.loads(checked_path(review_ref).read_bytes())
+-            qref = reference(qroot/'qualification/qualification.json')
+-            q = json.loads(checked_path(qref).read_bytes())
+-            seal_ref = reference(qroot/'qualification/accepted_phase_qualification.json')
+-            seal = json.loads(checked_path(seal_ref).read_bytes())
+-            qiso = json.loads(checked_path(seal['isolation_result']).read_bytes())
+-            checked_path(seal['command'])
+-            if (qreview.get('accepted') is not True or qreview.get('fresh_case_count') != 7
+-                    or qreview.get('historical_model_reference_count') != 31 or qreview.get('all_38_fresh') is not False
+-                    or qreview.get('parameter_record') != reference(parameter_path)
+-                    or qreview.get('source_manifest') != reference(C/'source_manifest_r1193.json')
+-                    or qiso.get('source_manifest_sha256') != reference(C/'source_manifest_r1193.json')['sha256']
+-                    or qreview.get('qualification') != qref or qreview.get('accepted_qualification') != seal_ref
+-                    or seal.get('kind') != 'simulation_closure_phase_acceptance' or seal.get('qualification') != qref
+-                    or qiso.get('passed') is not True or qiso.get('returncode') != 0
+-                    or q.get('qualified') is not True or not q.get('checks') or not all(q['checks'].values())
+-                    or [r.get('role') for r in q.get('cases',[])] != ['positive','repeat','collision_negative','contact_negative']
+-                    or [r.get('role') for r in q.get('protocol_negatives',[])] != ['stale','future','source_invalid']
+-                    or q['binding']['parameter_sha256'] != reference(parameter_path)['sha256']
+-                    or q['binding'].get('contact_reference_policy') != 'source_following_contact_closure_v1'):
+-                raise ValueError('retained seven-case speed qualification identity or accepted envelope differs')
+-            q_old_sources=json.loads((C/'source_manifest_r1193.json').read_bytes())['canonical_source_sha256']
+-            q_current_sources=json.loads(MANIFEST.read_bytes())['canonical_source_sha256']
+-            q_manifest_sources=[];q_external_inputs=[]
+-            if len(q['binding']['sources'])!=43:
+-                raise ValueError('retained qualification must bind exactly 43 source/input references')
+-            for path,sha256 in q['binding']['sources'].items():
+-                if reference(path)['sha256'] != sha256: raise ValueError('retained qualification dependency changed: '+path)
+-                if path in q_old_sources or path in q_current_sources:
+-                    if not q_old_sources.get(path)==q_current_sources.get(path)==sha256:
+-                        raise ValueError('retained qualification executable source changed: '+path)
+-                    q_manifest_sources.append(path)
+-                else:q_external_inputs.append(path)
+-            boundary = read('production_graph/twin_boundary/configuration.json', required=True)
+-            closure_config = read('production_graph/closure_phase/configuration.json', required=True)
+-            evaluator = boundary['evaluator']
+-            if (actual_config.get('closure_phase_qualification') != seal_ref
+-                    or graph_config.get('closure_phase_qualification') != seal_ref
+-                    or closure_config.get('qualification') != seal_ref
+-                    or evaluator.get('phase_qualification') != seal_ref
+-                    or evaluator.get('phase_qualified') is not True or evaluator.get('binding') != q['binding']
+-                    or evaluator.get('qualified_for_gate') is not False
+-                    or evaluator.get('hardware_connected') is not False):
+-                raise ValueError('actual evaluator/graph/worker did not bind the retained speed qualification')
+-            result['speed_requalification'] = dict(review=review_ref, qualification=qref, accepted_qualification=seal_ref,
+-                fresh_case_count=0, retained_qualification_case_count=7, qualification_reexecuted=False,
+-                retained_qualification_source_manifest=reference(C/'source_manifest_r1193.json'),
+-                current_runtime_source_manifest=manifest, historical_model_reference_count=31, all_38_fresh=False,
+-                retained_source_input_count=43,unchanged_manifest_sources=sorted(q_manifest_sources),
+-                unchanged_external_inputs=sorted(q_external_inputs),
+-                actual_evaluator_binding=evaluator['binding'], historical_cases_qualify_new_speed=False)
+-        except (OSError,KeyError,TypeError,ValueError,AttributeError) as exc:
++            result['speed_requalification']=verify_fresh_production_qualification(
++                read,actual_config,graph_config,parameter_path)
++        except (OSError,KeyError,TypeError,ValueError,AttributeError,ImportError) as exc:
+             qualification_errors.append(type(exc).__name__+': '+str(exc))
+-        result['speed_requalification_errors'] = qualification_errors
+-        check('retained_speed_qualification_actual_binding', not qualification_errors,
+-            'retained qualification/runtime binding incomplete: '+'; '.join(qualification_errors))
++        result['speed_requalification_errors']=qualification_errors
++        check('retained_speed_qualification_actual_binding',not qualification_errors,
++            'fresh candidate qualification/runtime binding incomplete: '+'; '.join(qualification_errors))
+ 
+         tolerance_errors = []; tolerance_rows = []
+         try:
+@@ -3137,9 +3684,9 @@
+             'actual completion source-deadline loop evidence incomplete: '+'; '.join(completion_errors))
+         required_missing = any(x['required'] for x in result['missing']) or any(x['required'] for x in result['parse_errors'])
+         check('required_evidence_complete', not required_missing, 'one or more required original records are missing/incomplete')
+-        expected_check_names=['actual_completion_source_deadline_loop','actual_original_inactive_terminal_handoff', 'actual_actions_confirmed', 'actual_arm_lifecycle_handoff', 'actual_arrival_and_new_rgbd', 'actual_contact_tolerance_intersection', 'actual_dynamic_closure_finger_policy', 'actual_gripper_clock_handoff', 'actual_new_speed_parameter_binding', 'actual_quiesce_idle_drain_handoff', 'actual_transient_depth_receipts', 'actual_transient_depth_single_factor_binding', 'actual_world_loaded_closure', 'actual_world_steps', 'closed_plan_wire_integrity', 'complete_isolation_passed', 'contact_geometry_baseline_candidate_exercised', 'graph_completed_without_transport_failure', 'gripper_clock_correction_source_binding', 'no_lift_actual_owner_boundary', 'owned_sensor_durable_completion', 'paired_reference_write_barrier_exercised', 'post_commit_stationary_candidate', 'r5_capture_timing_evidence', 'r5_explicit_policy_and_fresh_qualification', 'required_evidence_complete', 'retained_speed_qualification_actual_binding', 'same_plan_registered_replanning_chain', 'world_worker_finalization_complete']
++        expected_check_names=['actual_completion_source_deadline_loop','actual_original_inactive_terminal_handoff', 'actual_actions_confirmed', 'actual_arm_lifecycle_handoff', 'actual_arrival_and_new_rgbd', 'actual_contact_tolerance_intersection', 'actual_dynamic_closure_finger_policy', 'actual_gripper_clock_handoff', 'actual_new_speed_parameter_binding', 'actual_quiesce_idle_drain_handoff', 'actual_transient_depth_receipts', 'actual_transient_depth_single_factor_binding', 'actual_world_loaded_closure', 'actual_world_steps', 'closed_plan_wire_integrity', 'complete_isolation_passed', 'actual_production_candidate_mapped_baseline_exercised', 'graph_completed_without_transport_failure', 'gripper_clock_correction_source_binding', 'no_lift_actual_owner_boundary', 'owned_sensor_durable_completion', 'paired_reference_write_barrier_exercised', 'post_commit_stationary_candidate', 'r5_capture_timing_evidence', 'r5_explicit_policy_and_fresh_qualification', 'required_evidence_complete', 'retained_speed_qualification_actual_binding', 'same_plan_registered_replanning_chain', 'world_worker_finalization_complete']
+         if set(result['checks'])!=set(expected_check_names):
+-            raise ValueError('the required28retained+1completion check set changed')
++            raise ValueError('the required28retained+1actual-production check set changed')
+         result['expected_check_names']=expected_check_names
+         passed = bool(result['checks']) and all(result['checks'].values())
+         result.update(simulation_phase_success=passed, full_task_passed=passed,

@@ -1,0 +1,12 @@
+{
+  "data_type": "工程验收软件替身",
+  "new_physical_groups": 0,
+  "new_sensor_exposures": 0,
+  "new_training_samples": 0,
+  "physically_measured_braking": null,
+  "physical_post_state": null,
+  "frozen_input": "source_inputs/initial.bin",
+  "step_mock": "tests/runtime_normal",
+  "origin_of_85_pre_distances": "06F 实际静态 FCL，85对；在本轮替身中作输入",
+  "M0_M6": "HOLD"
+}

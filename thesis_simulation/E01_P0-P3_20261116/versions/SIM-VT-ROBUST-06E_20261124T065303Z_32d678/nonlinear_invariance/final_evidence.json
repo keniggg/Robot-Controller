@@ -1,0 +1,45 @@
+{
+  "candidate": "A_R/32",
+  "selected_shape_sha256": "15fc234dad4ca7cc2358f863064cf12a348a57aa1c0b809e1fe38a0531dae4d7",
+  "original_root_count": 8,
+  "empty_roots": 7,
+  "unresolved_original_root_zero_based": [
+    5
+  ],
+  "feasible_equality_sum_m": [
+    9.144242648739085e-07,
+    9.710275493510947e-07
+  ],
+  "discrete_real_containment": "PASS",
+  "whole_native_containment": "BLOCKED_PROOF_UNKNOWN",
+  "proved_escape_of_selected_set": false,
+  "native_microcell_qv_pairs": 65536,
+  "microcell_scope": "One-step inclusion from an explicitly bounded subset into the candidate; not self-invariance.",
+  "warm_solver_fixed_qv_scope": "All eight warm coordinates in projected domain for the archived microcell coefficients.",
+  "full_dimension_solver_scope": "Conditional on pointwise native/ideal coefficients. Residual concerns same stored coefficients.",
+  "outstanding": [
+    "certified native-versus-ideal CRB and recursive free-force generation over the correlated domain",
+    "effect of coefficient transfer on final state norm",
+    "remaining implicitfast binary factorization and integration tail joint norm budget"
+  ],
+  "permitted_native_steps": 0,
+  "local_bindings": {
+    "nonlinear_invariance/native_inclusion.json": "1f34893245f0bab0f3ac17514cfc6e1bb6edbee6f7a195c54777b540b0fa0aa2",
+    "nonlinear_invariance/native_binary_tiles.json": "91ce8d91ecb4d2c408778c60055fafcb4d62d40209a66b9e026894e05bc5c3a6",
+    "nonlinear_invariance/native_slice_extended.json": "3d9812723c2a99eabe3e8198ce5ab4ac38541e50702491e7a540e29481083d3a",
+    "nonlinear_invariance/near_stationary_receipt.json": "3c8706a4409c29baf98946bade810d15856d1e4b39cda128eb2c234d9093d171",
+    "nonlinear_invariance/native_newton_warm_boxes.json": "7adebab0724f75a5805badb9ae9370d5f26c00be724d5ba3e1f82fafe1fd4426",
+    "nonlinear_invariance/native_microcell_certificate.json": "25dff7c27763a94553d6663537753d45791222c1aa2d857e9fe96675d8d3a476",
+    "nonlinear_invariance/native_microcell_enumeration.json": "79d159d0528ca75e5fba424e960baa5dbb389db1b053d4f4c11dfc3cda153613",
+    "nonlinear_invariance/native_newton_allwarm.json": "bed9954694ec4073eb11b4af357c4a42cbe0516d537410cc731c0f98a73110ee",
+    "nonlinear_invariance/native_newton_transfer.json": "45a9acabf6ea0c7bc6b3967ad142eef9975677a1f43a0e6cf185980ed6e2d753",
+    "nonlinear_invariance/native_newton_complement.json": "cbb6075ea0e8ecb5c54d8b123449b0ca25991285586f9118c804d741358d8bcf",
+    "terminal_candidates/solver_channel_budget.json": "1e3bf1c5fa86a8a606ac57d3c1218b7535462ab074cc4b95a7806434f626fe94",
+    "terminal_candidates/terminal_counterexamples.csv": "528ee878d430eef92e4566674e0af703bdea03dff6bef3f7af69b4c4ab2a4324",
+    "terminal_candidates/selected_shape_definition.json": "15fc234dad4ca7cc2358f863064cf12a348a57aa1c0b809e1fe38a0531dae4d7",
+    "terminal_candidates/terminal_selection.json": "23e310b95564d2783bbff05d062e72e36284a94cfa897dfe767d0eed82629727",
+    "interval_branch_bound/branch_summary.json": "663bcba40e2c6f926004a5e88e8ffae814bf4dcbfd6bc4fbbc5c44bf9b670f50",
+    "interval_branch_bound/native_solver_cover.json": "ca897c60eaa536d991c4ad06fa9f7d1428d5c13c3453d2aca0cdf113421aa2fa",
+    "interval_branch_bound/final_eight.csv": "50abe036eae628ec9457e5030ea515a763b0837f6ff58ced86b87e4ab8eeb029"
+  }
+}

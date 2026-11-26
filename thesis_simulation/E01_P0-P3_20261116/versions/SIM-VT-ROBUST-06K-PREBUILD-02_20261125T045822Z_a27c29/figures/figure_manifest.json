@@ -1,0 +1,26 @@
+[
+  {
+    "figure": "01_frozen_inputs",
+    "numerical_sha256": "1ee788189cbefd30eb79ee4658f65b202b9d18a5b95caabaf83ac0c83a497f49",
+    "script_sha256": "31b491a88a1b5b2c2ef161a2fa17f97fe81f06ac18496abd9a2e678887a6746f",
+    "scope": "static byte audit, per-parent distinct counts overlap",
+    "png_sha256": "1f333dc0f51114f8a412e75b63ef3933014437b67e861fe50b89cb828f95b475",
+    "pdf_sha256": "8491ab068249db9a3e567a9d980ab690dc3384a9b145afff954a3574fd83ad07"
+  },
+  {
+    "figure": "02_fixture_timing",
+    "numerical_sha256": "5ccd4288ee7825c166aeff8393052e8827be4c52cb647b35442740aea3fab829",
+    "script_sha256": "31b491a88a1b5b2c2ef161a2fa17f97fe81f06ac18496abd9a2e678887a6746f",
+    "scope": "one native software substitute; journal timestamp does not measure fsync completion or real MuJoCo timing",
+    "png_sha256": "76b4328a8c5a4c8c42e71773fc60ecd3be18b269d04a7dac760dbceb4e235326",
+    "pdf_sha256": "76d37b44af25828fd090b417a9a95be05494c00e5e59e652e7fde1e065dd0b02"
+  },
+  {
+    "figure": "03_certificate_impact",
+    "numerical_sha256": "ce57e6d959ee6558de7cc7730ec443738505541a4be9484c949324a26ef7861f",
+    "script_sha256": "31b491a88a1b5b2c2ef161a2fa17f97fe81f06ac18496abd9a2e678887a6746f",
+    "scope": "requalification obligations, no new-model certificate granted",
+    "png_sha256": "9ddd14de1643438af1377cb378b89e8c81f355ffd201304bff4ed75b00a8f4cb",
+    "pdf_sha256": "95d2f08fbd549b63b80883c5f70ecc36a4026bcc99a8e0f76a837a3655388172"
+  }
+]

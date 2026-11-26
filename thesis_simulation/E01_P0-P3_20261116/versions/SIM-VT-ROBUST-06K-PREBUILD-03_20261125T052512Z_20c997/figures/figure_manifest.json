@@ -1,0 +1,167 @@
+{
+  "figures": [
+    {
+      "index": 1,
+      "name": "01_counter_timing",
+      "files": [
+        {
+          "path": "figures/numerical_sources/01_counter_timing.json",
+          "sha256": "7905b883af9ee96f6b9ca4431688ee38c2274f8d34c06715e53c50400233f4dd",
+          "bytes": 5431
+        },
+        {
+          "path": "figures/thesis_png/01_counter_timing.png",
+          "sha256": "2b0dd5a55ff9f664035dffd04842e2576905a27657cba5d044e2184b0ce33648",
+          "bytes": 139805
+        },
+        {
+          "path": "figures/thesis_pdf/01_counter_timing.pdf",
+          "sha256": "69ee14cae79fde5537e115e014498585d607392c9b231316f69b68f6b906c33a",
+          "bytes": 22180
+        }
+      ],
+      "plot_script": "figures/plot_technical.py",
+      "script_sha256": "495c2561251a9a2eb4caef48acf6074b3e6058afa7d95d96ad2bb29d022abf1a"
+    },
+    {
+      "index": 2,
+      "name": "02_parent_child_handshake",
+      "files": [
+        {
+          "path": "figures/numerical_sources/02_parent_child_handshake.json",
+          "sha256": "4f539bfab4288069a08d71799d331c812a02619cad6dbc22f88c1b52fa850939",
+          "bytes": 5265
+        },
+        {
+          "path": "figures/thesis_png/02_parent_child_handshake.png",
+          "sha256": "7506a863a62ca782ee15c1bc4df6ecea9c30258c442e58bfad59969c6b82bd61",
+          "bytes": 156207
+        },
+        {
+          "path": "figures/thesis_pdf/02_parent_child_handshake.pdf",
+          "sha256": "66b984d0ece1bdc6579ec8677f9b7e1057e852defd7dbae8ce32512e2e0bdd1b",
+          "bytes": 26598
+        }
+      ],
+      "plot_script": "figures/plot_technical.py",
+      "script_sha256": "495c2561251a9a2eb4caef48acf6074b3e6058afa7d95d96ad2bb29d022abf1a"
+    },
+    {
+      "index": 3,
+      "name": "03_budget_transaction",
+      "files": [
+        {
+          "path": "figures/numerical_sources/03_budget_transaction.json",
+          "sha256": "0fde2464bab2ef8f348cf729caa1a5e4ad00071a5f0b283645fa15f83e120cca",
+          "bytes": 5219
+        },
+        {
+          "path": "figures/thesis_png/03_budget_transaction.png",
+          "sha256": "aef2d19d0ece2722ec60d34d8e1474b1f6525796c2c8c9ee883df3b8f277090d",
+          "bytes": 94392
+        },
+        {
+          "path": "figures/thesis_pdf/03_budget_transaction.pdf",
+          "sha256": "de928bcfee73274a7bb658aa3ae2a386a91cb4363f64a7c4572ea962177ebfa6",
+          "bytes": 23192
+        }
+      ],
+      "plot_script": "figures/plot_technical.py",
+      "script_sha256": "495c2561251a9a2eb4caef48acf6074b3e6058afa7d95d96ad2bb29d022abf1a"
+    },
+    {
+      "index": 4,
+      "name": "04_observer_chain",
+      "files": [
+        {
+          "path": "figures/numerical_sources/04_observer_chain.json",
+          "sha256": "cd4213bb0dff574950dc8b1af84fb13338f48ff5277bd7a4006ce4028595da7b",
+          "bytes": 6962
+        },
+        {
+          "path": "figures/thesis_png/04_observer_chain.png",
+          "sha256": "978bbf212048606261fe205b4393f61bcd72aa6514d620b9b8d136445eace04e",
+          "bytes": 206862
+        },
+        {
+          "path": "figures/thesis_pdf/04_observer_chain.pdf",
+          "sha256": "0ab81c55193e3bad33f16275d87de80358315d0987b5b45f0252e0774e77842b",
+          "bytes": 28304
+        }
+      ],
+      "plot_script": "figures/plot_technical.py",
+      "script_sha256": "495c2561251a9a2eb4caef48acf6074b3e6058afa7d95d96ad2bb29d022abf1a"
+    },
+    {
+      "index": 5,
+      "name": "05_fault_tests",
+      "files": [
+        {
+          "path": "figures/numerical_sources/05_fault_tests.json",
+          "sha256": "7c26ff11214b900a4a7ec3c066ab5811dda07ba9b308f5dd44498f807710ad0c",
+          "bytes": 37166
+        },
+        {
+          "path": "figures/thesis_png/05_fault_tests.png",
+          "sha256": "56b4088ad9b6f6d67fbd9c531ec62057c38e14ad0c028b44f321d36acefd7d62",
+          "bytes": 150084
+        },
+        {
+          "path": "figures/thesis_pdf/05_fault_tests.pdf",
+          "sha256": "bf1b84d04bd98855026aabe7a2d7f9aec3dbec345d51fcd7b9a556eabf20b0f1",
+          "bytes": 25598
+        }
+      ],
+      "plot_script": "figures/plot_technical.py",
+      "script_sha256": "495c2561251a9a2eb4caef48acf6074b3e6058afa7d95d96ad2bb29d022abf1a"
+    },
+    {
+      "index": 6,
+      "name": "06_validator_dependencies",
+      "files": [
+        {
+          "path": "figures/numerical_sources/06_validator_dependencies.json",
+          "sha256": "8795b01fcf7d81cbd2f2c9c814f61b7cd791e9768d7d90f355afc7d895b8940e",
+          "bytes": 9593
+        },
+        {
+          "path": "figures/thesis_png/06_validator_dependencies.png",
+          "sha256": "5b0a2ad98a6937c5aa674f4522465165c0b1d418af31dee6e9cffe01813833c7",
+          "bytes": 137214
+        },
+        {
+          "path": "figures/thesis_pdf/06_validator_dependencies.pdf",
+          "sha256": "612c3d4b461e3e3a6bdd16718cebb5d66b77684b3fcf83694db41a91f55bc976",
+          "bytes": 29141
+        }
+      ],
+      "plot_script": "figures/plot_technical.py",
+      "script_sha256": "495c2561251a9a2eb4caef48acf6074b3e6058afa7d95d96ad2bb29d022abf1a"
+    },
+    {
+      "index": 7,
+      "name": "07_final_admission",
+      "files": [
+        {
+          "path": "figures/numerical_sources/07_final_admission.json",
+          "sha256": "7830f1398cd39869d59ff1a530bd3bdf2437ba5644c0200546d0bf321afcdf5e",
+          "bytes": 2870
+        },
+        {
+          "path": "figures/thesis_png/07_final_admission.png",
+          "sha256": "54fd2c1c9ab8bd7752dbf90a531805a90e621987f1454f39266cdab84eaed1fe",
+          "bytes": 401097
+        },
+        {
+          "path": "figures/thesis_pdf/07_final_admission.pdf",
+          "sha256": "f8a0fd116e5d305fffa0f267cbc0a58846f79d529756cf09d6bc6349fd0f4c9f",
+          "bytes": 43152
+        }
+      ],
+      "plot_script": "figures/plot_technical.py",
+      "script_sha256": "495c2561251a9a2eb4caef48acf6074b3e6058afa7d95d96ad2bb29d022abf1a"
+    }
+  ],
+  "source": "actual archived records plus independent software-test observations",
+  "scope": "technical only"
+}

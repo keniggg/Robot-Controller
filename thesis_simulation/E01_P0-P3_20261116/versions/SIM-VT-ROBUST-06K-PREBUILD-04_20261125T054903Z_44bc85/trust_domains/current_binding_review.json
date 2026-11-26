@@ -1,0 +1,26 @@
+{
+  "application": "06K-ba3d6e-build-01",
+  "current_attachments": [
+    "task text only"
+  ],
+  "evidence_scope": "user-supplied attachments and frozen registered source records; no network discovery",
+  "formal_review": {
+    "review_status": "NOT_FOUND",
+    "execution": "DENY",
+    "effective_budget": 0
+  },
+  "production_trust": "UNBOUND",
+  "external_endpoint": null,
+  "off_guest_witness": "UNBOUND",
+  "independent_pin": null,
+  "external_operator": null,
+  "execution_lock": {
+    "request_id": "06K-ba3d6e-build-01",
+    "decision": "DENY",
+    "reason": "SEALED_WAITING_FOR_INDEPENDENT_APPROVAL",
+    "effective_build_budget": 0,
+    "effective_temporary_steps": 0,
+    "dispatch": false
+  },
+  "lock_exit_code": 77
+}

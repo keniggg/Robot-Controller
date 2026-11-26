@@ -1,0 +1,29 @@
+{
+  "frozen_source_sha256": "341425cf1b2b8c37400629a4c5521cd90ee199df6cd1efc90a0e1e39eafb7d48",
+  "source_step": 22963,
+  "formal_step": 22835,
+  "clock_s": 45.92600000001016,
+  "six_joint_total_at_actual_fingers_m": -0.006808699418836753,
+  "sum_first_order_from_ref_m": -0.0068144607152156415,
+  "nonlinear_remainder_at_reference_m": 5.761296378888406e-06,
+  "sum_leave_one_out_actual_to_ref_m": 0.006807526253719802,
+  "sum_local_actual_linear_m": -0.006773747487384846,
+  "finite_vs_linear_remainder_m": -3.4951931451907003e-05,
+  "shapley_sum_m": -0.006808699418836755,
+  "total_eight_reference_to_actual_m": -0.00680869809147383,
+  "contact_body_material_point_local_m": [
+    0.005499593287589295,
+    -3.1603449793642655e-06,
+    0.004995473256163773
+  ],
+  "contact_world_m": [
+    -0.12743232989044126,
+    -0.35632906568835165,
+    0.012131290461712555
+  ],
+  "mesh_center_as_origin": false,
+  "fcl_compiled_hull": true,
+  "original_contact_force_n": 0.0074154067844918355,
+  "only_offline_geometry": true,
+  "new_integrations": 0
+}

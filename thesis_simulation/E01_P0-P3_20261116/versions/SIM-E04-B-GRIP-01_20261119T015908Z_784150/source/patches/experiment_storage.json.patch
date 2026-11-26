@@ -1,0 +1,17 @@
+--- source1562_reuse/.runtime/experiment_storage.json
++++ GRIP-01/.runtime/experiment_storage.json
+@@ -6,10 +6,10 @@
+       "mount_point": "/home/zhuyupei/ssd_data",
+       "filesystem_uuid": "32eb02e3-31f1-42c4-9b1a-6af81f5751e3",
+       "filesystem_type": "ext4",
+-      "experiment_root": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc",
+-      "archive_root": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/archive_placeholder",
+-      "ros_log_root": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/ros",
+-      "maintenance_root": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/native_runs"
++      "experiment_root": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E04-B-GRIP-01_20261119T015908Z_784150",
++      "archive_root": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E04-B-GRIP-01_20261119T015908Z_784150/archive_placeholder",
++      "ros_log_root": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E04-B-GRIP-01_20261119T015908Z_784150/ros",
++      "maintenance_root": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E04-B-GRIP-01_20261119T015908Z_784150/runs"
+     },
+     "sanstand": {
+       "mount_point": "/media/zhuyupei/SanStand",

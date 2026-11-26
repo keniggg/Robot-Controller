@@ -1,0 +1,95 @@
+{
+  "status": "SAME_STATE_NATIVE_FCL_PASS",
+  "representation": "measured_camera_triangle_mesh",
+  "source_run_id": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_physical",
+  "step": 128,
+  "sim_time_s": 0.25600000000000017,
+  "exact_observed_state": true,
+  "source_target_world_center_m": [
+    -0.10774454,
+    -0.35981311,
+    0.00588577111949851
+  ],
+  "collision_query_count": 1,
+  "telemetry_distance_only_queries": 2,
+  "collision": false,
+  "contact_count": 0,
+  "contact_cap_reached": false,
+  "collision_pairs": [],
+  "default_padding_m": 0,
+  "default_scale": 1,
+  "baseline_srdf_allowed_undirected_count": 29,
+  "extra_acm_pair": [
+    "base_link",
+    "observed_support"
+  ],
+  "distance": [
+    {
+      "scope": "robot_world",
+      "best_native_distance_m": 0.0779029593709689,
+      "triangle_fk_envelope_m": 3.697600420968725e-07,
+      "point_pair": [
+        "Link8",
+        "carton_work_support"
+      ],
+      "separated_from_envelope": true,
+      "minimum_after_triangle_fk_bound_m": 0.0779025896109268
+    },
+    {
+      "scope": "robot_self",
+      "best_native_distance_m": 0.11130532058133552,
+      "triangle_fk_envelope_m": 7.180480694800958e-07,
+      "point_pair": [
+        "Link1",
+        "Link4"
+      ],
+      "separated_from_envelope": true,
+      "minimum_after_triangle_fk_bound_m": 0.11130460253326604
+    }
+  ],
+  "world_world_queried": false,
+  "mujoco_hull_fcl_diagnostic": "NOT_RUN",
+  "cross_engine_equivalence": "NOT_CLAIMED",
+  "valid_scope": "single state and research MoveIt authored triangle representation; result is outside measured triangle FK uncertainty",
+  "unresolved": "different hull/triangle model form and independent solver behaviour; no uncertainty certification for another state or engine",
+  "planning_authority": false,
+  "motion_authority": false,
+  "evidence": {
+    "native": {
+      "path": "runs/native_fcl/native_result.json",
+      "sha256": "677d515deb4ec134179a4a557d8b84aad8bcbf4b6d60a7ba83ce137ad6c8753f"
+    },
+    "native_probe": {
+      "path": "runs/native_probe/native_result.json",
+      "sha256": "4b9bc07e70e69c701869e96174ba41684c190b507eeb0c3654d1c9245e6640da"
+    },
+    "receipt": {
+      "path": "runs/native_fcl/native_receipt.json",
+      "sha256": "376de47971f940576bc68ddd5d73dbb8597e142f868ff117202859783186cec0"
+    },
+    "iso": {
+      "path": "runs/native_fcl/isolation_result.json",
+      "sha256": "9b51fac53450a854f4872aab2a8c97a398b80c05293c46966e7deaf7fd29e677"
+    },
+    "token": {
+      "path": "configs/one_shot_static_fcl_contract.json",
+      "sha256": "526cc39b51a91221f16886e4dc7c1d5a04f1d2e93d7111d9fa81435795001aba"
+    },
+    "lock": {
+      "path": "runs/native_fcl/fcl_single_use.lock",
+      "sha256": "87b73090ae0ac6dafa2fc761fd3c20ee6e32d4849ac3d834c9ba6a350adb97fd"
+    },
+    "fk": {
+      "path": "fk/fk_mesh_crosscheck.json",
+      "sha256": "4f59b67fc335213b064a087225cfe782768b8adb1c7e55b4702cda8bfee1c706"
+    },
+    "scene": {
+      "path": "configs/observed_scene.json",
+      "sha256": "7d286ca9d3b441ad5721fbe745afb85583fe8da47e0bf32cad3245dd93b7e8ee"
+    },
+    "srdf": {
+      "path": "evidence/source_excerpt/native_srdf__alicia_d_descriptions.srdf",
+      "sha256": "ac14d9a4de083d30444b3c8e762bc166a61382ec334ac455a93ac792ae6a42c2"
+    }
+  }
+}

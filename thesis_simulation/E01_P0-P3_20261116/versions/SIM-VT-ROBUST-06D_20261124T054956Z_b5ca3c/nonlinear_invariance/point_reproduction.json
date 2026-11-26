@@ -1,0 +1,11 @@
+{
+  "rectangle_delta_rad": 1.949494965458598e-07,
+  "old_ellipsoid_sources_restored": 26,
+  "recomputed_images_byte_identical": 26,
+  "inherited_excess_points": 2,
+  "largest_single_bound_ratio": 35.36309743492087,
+  "last_successors_not_in_full_recorded_finite_sets": 245,
+  "finite_set_input_rows": 247,
+  "total_native_static_queries": 274,
+  "integrations": 0
+}

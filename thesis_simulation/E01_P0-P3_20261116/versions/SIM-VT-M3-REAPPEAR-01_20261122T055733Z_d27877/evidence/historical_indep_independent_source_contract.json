@@ -1,0 +1,439 @@
+{
+  "status": "PASS_FRESH_SETTLED_SOURCE_AND_FROZEN_CAMERA",
+  "parent_snapshot_id": "d27866333cd473eee3c3f2f782751512d306d2180fd396556809ab628f5c3777",
+  "initialization_group_id": "SIM-VT-M3-INDEP-01_20261122T042025Z_e2d526_fresh_init_01",
+  "physical_source_group_id": "SIM-VT-M3-INDEP-01_20261122T042025Z_e2d526_physical_source_01",
+  "object_instance_id": "CARTON_REAL_001_FROZEN_PROXY",
+  "rollout_id": "SIM-VT-M3-INDEP-01_20261122T042025Z_e2d526_formal",
+  "camera_condition_id": "joint1_yaw_plus_1deg",
+  "fresh_independent_initialization": true,
+  "camera_frozen_before_inference": true,
+  "source_snapshot": {
+    "path": "evidence/observed_start.json",
+    "sha256": "d27866333cd473eee3c3f2f782751512d306d2180fd396556809ab628f5c3777"
+  },
+  "source_state_f64le_sha256": "359b39bd6d178a9ee5e56ff51c2270ce19bb6f352e57ccba7b66f3455d1d6287",
+  "settling_receipt": {
+    "path": "raw/independent_settled/settling_result.json",
+    "sha256": "227f007c550f23a87f02c93e63149256d82670894c5a855e146a94d07cc9b443"
+  },
+  "settling_pass_status": "CHARACTERIZATION_PASS",
+  "settling_fixed_fixture": {
+    "path": "audit/init/independent_fixture_rebind/configs/fixed_fixture_contract.json",
+    "sha256": "21c43081da7a59ee4577da8fa3ce843ed0e50cf54125c739bea99c4e93b95dbc"
+  },
+  "settling_isolation_receipt": {
+    "path": "raw/independent_settled/isolation_result.json",
+    "sha256": "4067ea2eb1d17aaca83e5d2729785961e2d799992486f2787442732fb16985d9"
+  },
+  "camera_selection_receipt": {
+    "path": "audit/init/independent_camera_settled/camera_settled_receipt.json",
+    "sha256": "cdf6ea7222fe1f9531421722b31b501c45ccfaa9128c5cf6f3ba46348f8bc5dd"
+  },
+  "camera_registration": {
+    "path": "configs/independent_camera_registration.json",
+    "sha256": "5c5a3d68d5197ac213541cbd4e0d44255a5a0a8d661c0e7706d93c9b4198a57b"
+  },
+  "initialization_identifiers": {
+    "path": "results/init/independent_initialization.json",
+    "sha256": "4811bf2547ab5702f1aa1566a8985baf13df21648f5a5c20f29ab1f8429aac70"
+  },
+  "terminal_feedback": {
+    "active_support": true,
+    "actuator_force": [
+      -1.5876518943969131e-06,
+      0.42595750721265446,
+      0.5984089173235958,
+      -0.0005917800058117262,
+      0.12941683164834217,
+      0.0009185097741688519,
+      -9.160572679611789e-05,
+      -8.969936231384423e-05
+    ],
+    "actuator_position_reference": [
+      -1.8432654031853395,
+      0.3390097541227267,
+      -0.11351457830353745,
+      -0.010737865515199488,
+      -0.3712233506683252,
+      -0.006135923151542565,
+      -0.025,
+      0.025
+    ],
+    "all_pairs": [
+      {
+        "body1": "diagnostic_target",
+        "body2": "detected_support",
+        "distance_m": -0.00018211444025074573,
+        "force_torque_contact_frame": [
+          0.01287464378331174,
+          5.204170427930421e-19,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "geom1": 21,
+        "geom2": 23,
+        "normal_contact_frame": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "normal_force_n": 0.01287464378331174,
+        "position_m": [
+          -0.1253802153644798,
+          -0.3225186871000719,
+          -0.00018211444025074616
+        ],
+        "target_finger": false,
+        "target_support": true
+      },
+      {
+        "body1": "diagnostic_target",
+        "body2": "detected_support",
+        "distance_m": -0.0001821144402507456,
+        "force_torque_contact_frame": [
+          0.012874643783311737,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "geom1": 21,
+        "geom2": 23,
+        "normal_contact_frame": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "normal_force_n": 0.012874643783311737,
+        "position_m": [
+          -0.0714485124199691,
+          -0.37942151143687486,
+          -0.00018211444025074616
+        ],
+        "target_finger": false,
+        "target_support": true
+      },
+      {
+        "body1": "diagnostic_target",
+        "body2": "detected_support",
+        "distance_m": -0.00018211444025074521,
+        "force_torque_contact_frame": [
+          0.012874643783311757,
+          0.0,
+          5.204170427930421e-19,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "geom1": 21,
+        "geom2": 23,
+        "normal_contact_frame": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "normal_force_n": 0.012874643783311757,
+        "position_m": [
+          -0.14404056758003086,
+          -0.3402047085631251,
+          -0.00018211444025074616
+        ],
+        "target_finger": false,
+        "target_support": true
+      },
+      {
+        "body1": "diagnostic_target",
+        "body2": "detected_support",
+        "distance_m": -0.00018211444025074508,
+        "force_torque_contact_frame": [
+          0.01287464378331175,
+          0.0,
+          5.204170427930421e-19,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "geom1": 21,
+        "geom2": 23,
+        "normal_contact_frame": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "normal_force_n": 0.01287464378331175,
+        "position_m": [
+          -0.09010886463552019,
+          -0.39710753289992806,
+          -0.00018211444025074616
+        ],
+        "target_finger": false,
+        "target_support": true
+      }
+    ],
+    "angular_speed_rad_s": 7.24034273989608e-16,
+    "center_increment_m": 1.212680590077786e-07,
+    "constraint_count": 17,
+    "footprint_clearance_m": 0.05289246710007195,
+    "geometric_bottom_overlap_m": 0.0003642288805014923,
+    "horizontal_displacement_m": 0.0,
+    "linear_speed_m_s": 6.0634029503996064e-05,
+    "model_weight_n": 0.05149391625000001,
+    "monotonic_ns": 9784455224590,
+    "numeric_platform_observation": "original checks run per actual step",
+    "opening_m": 0.04999948446728561,
+    "orientation_displacement_rad": 4.119089060365485e-17,
+    "orientation_increment_rad": 1.4480685479792136e-18,
+    "original_0p250mm_center_exceeded": true,
+    "position_displacement_m": 0.00036422888050149146,
+    "robot_qpos": [
+      -1.84326538801916,
+      0.3349661807422812,
+      -0.11920352649293574,
+      -0.010730818460017508,
+      -0.37276890309543714,
+      -0.0061524392222187235,
+      -0.02499954624715729,
+      0.02500044422391421
+    ],
+    "robot_qvel": [
+      1.8557978954663398e-08,
+      -0.005169658581046462,
+      -0.007200298356479197,
+      9.848614307306141e-06,
+      -0.0021228161750503943,
+      -2.5040941963105617e-05,
+      1.2216546475541744e-07,
+      1.2208278178668325e-07
+    ],
+    "signed_vertical_displacement_m": -0.00036422888050149146,
+    "simulated_seconds": 0.25600000000000017,
+    "stage": "STATIONARY_QUALIFICATION",
+    "stage_guard": "CLEAR",
+    "step": 128,
+    "support_contacts": [
+      {
+        "active": true,
+        "body1": "diagnostic_target",
+        "body2": "detected_support",
+        "constraint_type": 6,
+        "distance_m": -0.00018211444025074573,
+        "efc_address": 1,
+        "force_torque_contact_frame": [
+          0.01287464378331174,
+          5.204170427930421e-19,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "geom1": 21,
+        "geom2": 23,
+        "normal_contact_frame": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "normal_force_n": 0.01287464378331174,
+        "normal_world": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_m": [
+          -0.1253802153644798,
+          -0.3225186871000719,
+          -0.00018211444025074616
+        ],
+        "support_force_up_n": 0.01287464378331174,
+        "target_finger": false,
+        "target_support": true,
+        "within_top_footprint": true
+      },
+      {
+        "active": true,
+        "body1": "diagnostic_target",
+        "body2": "detected_support",
+        "constraint_type": 6,
+        "distance_m": -0.0001821144402507456,
+        "efc_address": 5,
+        "force_torque_contact_frame": [
+          0.012874643783311737,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "geom1": 21,
+        "geom2": 23,
+        "normal_contact_frame": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "normal_force_n": 0.012874643783311737,
+        "normal_world": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_m": [
+          -0.0714485124199691,
+          -0.37942151143687486,
+          -0.00018211444025074616
+        ],
+        "support_force_up_n": 0.012874643783311737,
+        "target_finger": false,
+        "target_support": true,
+        "within_top_footprint": true
+      },
+      {
+        "active": true,
+        "body1": "diagnostic_target",
+        "body2": "detected_support",
+        "constraint_type": 6,
+        "distance_m": -0.00018211444025074521,
+        "efc_address": 9,
+        "force_torque_contact_frame": [
+          0.012874643783311757,
+          0.0,
+          5.204170427930421e-19,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "geom1": 21,
+        "geom2": 23,
+        "normal_contact_frame": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "normal_force_n": 0.012874643783311757,
+        "normal_world": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_m": [
+          -0.14404056758003086,
+          -0.3402047085631251,
+          -0.00018211444025074616
+        ],
+        "support_force_up_n": 0.012874643783311757,
+        "target_finger": false,
+        "target_support": true,
+        "within_top_footprint": true
+      },
+      {
+        "active": true,
+        "body1": "diagnostic_target",
+        "body2": "detected_support",
+        "constraint_type": 6,
+        "distance_m": -0.00018211444025074508,
+        "efc_address": 13,
+        "force_torque_contact_frame": [
+          0.01287464378331175,
+          0.0,
+          5.204170427930421e-19,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "geom1": 21,
+        "geom2": 23,
+        "normal_contact_frame": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "normal_force_n": 0.01287464378331175,
+        "normal_world": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position_m": [
+          -0.09010886463552019,
+          -0.39710753289992806,
+          -0.00018211444025074616
+        ],
+        "support_force_up_n": 0.01287464378331175,
+        "target_finger": false,
+        "target_support": true,
+        "within_top_footprint": true
+      }
+    ],
+    "support_force_up_n": 0.05149857513324699,
+    "support_penetration_m": 0.00018211444025074573,
+    "target_angular_velocity_rad_s": [
+      5.311726992902332e-16,
+      -4.889769959304577e-16,
+      -5.4614017350964015e-17
+    ],
+    "target_kinetic_j": 9.64916606404402e-12,
+    "target_linear_velocity_m_s": [
+      -2.974307391001597e-18,
+      -3.382855379291406e-18,
+      -6.0634029503996064e-05
+    ],
+    "target_pos_m": [
+      -0.10774454,
+      -0.35981311,
+      0.005885771119498509
+    ],
+    "target_qacc_world_m_s2": [
+      -6.320283570791644e-18,
+      4.2088333956600084e-17,
+      0.0008875542584706906
+    ],
+    "target_quaternion_wxyz": [
+      0.39502887597476455,
+      6.358077334316914e-18,
+      1.958946706246525e-17,
+      0.9186687036936189
+    ],
+    "unexpected_pairs": [],
+    "warning_counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "weight_plus_vertical_accel_n": 0.051498575133247,
+    "world_kinetic_j": 0.0,
+    "world_potential_j": 0.0
+  },
+  "camera_world_pos_m": [
+    -0.06061310660705178,
+    -0.2414823829606078,
+    0.21454168787641467
+  ],
+  "camera_world_rotation_3x3": [
+    [
+      -0.9514574265501871,
+      -0.28334481883481194,
+      0.12018518669937159
+    ],
+    [
+      0.30584446259360215,
+      -0.8266805209512076,
+      0.4722906742469839
+    ],
+    [
+      -0.03446636278062817,
+      0.48612244334046906,
+      0.8732107648886187
+    ]
+  ],
+  "preflight_has_own_fresh_capture": true,
+  "formal_has_own_fresh_capture": true
+}

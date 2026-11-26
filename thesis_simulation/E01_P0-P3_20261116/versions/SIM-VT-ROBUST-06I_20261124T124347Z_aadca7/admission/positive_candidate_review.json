@@ -1,0 +1,25 @@
+{
+  "purpose": "independent file-based review of signed release; no dlopen in this program",
+  "signed_dispatch_gate": "inputs/06H/release_candidate/driver_native.py",
+  "approval_function": {
+    "name": "approved",
+    "line": 21,
+    "unconditional_raise": "NATIVE_ADMISSION_BLOCKED_XML_COMPILER_NO_QUALIFIED_MJB"
+  },
+  "native_source": "inputs/06H/release_candidate/native/native.cpp",
+  "native_source_lines": {
+    "pinned(model_file,pins::mjb_sha)": 103,
+    "mj_loadModel(\"bench.mjb\"": 105,
+    "mj_saveModel(s->model.get(),nullptr": 110,
+    "mj_makeData(m)": 116,
+    "mj_setState(m,": 117,
+    "mj_kinematics(m,d)": 133,
+    "FCL_CHANGED_108_BITS": 141,
+    "ROSTER_DISTANCES": 158
+  },
+  "native_path_pin": "inputs/06H/release_candidate/native/generated_pins.hpp:7",
+  "frozen_bundle_root_absolute": true,
+  "effective_steps": 0,
+  "native_preflight_status": "NOT_RUN",
+  "source_qualification": "The Python production admission remains explicitly blocked. The final C++ model import path uses a byte-pinned MJB and performs a verification round-trip into RAM. No function of the native model path was invoked here."
+}

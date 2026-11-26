@@ -1,0 +1,23 @@
+	Command being timed: "/usr/bin/python3 -B -s /home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508/source/worktree/simulation_validation/child_bootstrap.py /home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508/source/evaluate_contact_visibility.py --root /home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508 --trial /home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508/raw/contact_attempt_001 --shard 0 --shards 4"
+	User time (seconds): 150.14
+	System time (seconds): 19.38
+	Percent of CPU this job got: 98%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:52.94
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 821680
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 712
+	Minor (reclaiming a frame) page faults: 2859825
+	Voluntary context switches: 25071
+	Involuntary context switches: 5733
+	Swaps: 0
+	File system inputs: 639712
+	File system outputs: 319792
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

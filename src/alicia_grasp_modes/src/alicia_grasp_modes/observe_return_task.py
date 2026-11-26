@@ -274,6 +274,9 @@ class ObserveReturnTask(ContactStationTaskMixin):
                 raise ValueError('ACTUATION_PREFIX_STATE_CHANGED')
             report = self._observe_return_report(plan)
             metadata = report['observe_return']
+            from .bilateral_unresolved_plan import validate_unresolved_first_side_plan
+            validate_unresolved_first_side_plan(metadata, gcfg, report=report,
+                active_session=self._observe_return_session)
             source = positive_ns(plan.header.stamp.to_nsec())
             if (metadata.get('phase') != 'observation_prefix'
                     or metadata.get('diagnostic_observation_only', False) is not False
@@ -1242,6 +1245,9 @@ class ObserveReturnTask(ContactStationTaskMixin):
     def _begin_observe_return(self, plan, gcfg):
         report = self._observe_return_report(plan)
         metadata = report['observe_return']
+        from .bilateral_unresolved_plan import validate_unresolved_first_side_plan
+        validate_unresolved_first_side_plan(metadata, gcfg, report=report,
+                active_session=self._observe_return_session)
         if metadata.get('phase') != 'observation_prefix':
             raise ValueError('OBSERVE_RETURN_OBSERVATION_PREFIX_REQUIRED')
         with self._observe_return_condition:

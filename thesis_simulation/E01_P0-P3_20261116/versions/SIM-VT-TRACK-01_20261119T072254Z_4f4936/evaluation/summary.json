@@ -1,0 +1,3411 @@
+{
+  "scope": "post-seal evaluation; overlay of original archived nominal simulation delivery clocks only",
+  "verdict": "diagnostic, not formal admission",
+  "thresholds": {
+    "mask_match_iou_min": 0.5,
+    "visual_age_s": 0.2,
+    "tactile_age_s": 0.04,
+    "depth_fraction_min_detector": 0.5
+  },
+  "duration_scope": "source-step hold interval for image metrics, original 100 Hz decision-step intervals for synchronous availability; last archived step supplies no unobserved tail",
+  "rejections": "target invisible or available proposed mask below offline IoU gate is a verified correct rejection; no scored proposal and visible target is unresolved",
+  "center_scope": "arithmetic mean of nonzero pixel coordinates in each visible-region mask; comparisons in same exposure raster",
+  "sealed_prediction_sha256": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-TRACK-01_20261119T072254Z_4f4936/audit/prediction_seal.json",
+    "sha256": "fba3f777d2e732bdbc6cdf1dbc4def21563eb38ddb68aada87bc515fcabb5d81",
+    "sealed_prediction_files": 930
+  },
+  "trial_count": 3,
+  "trial_results": {
+    "view_contact_01": {
+      "anchors": {
+        "role": "main_contact",
+        "entire_archive_exposures_or_event_frames": 189,
+        "regular_exposures_evaluated": 176,
+        "event_annotation_frames_excluded": 13,
+        "excluded_annotation_frame_ids": [
+          7,
+          20,
+          22,
+          36,
+          39,
+          135,
+          146,
+          147,
+          157,
+          169,
+          174,
+          185,
+          188
+        ],
+        "last_quality_detector_frame": 95,
+        "last_quality_detector_step": 3000,
+        "last_quality_detector_time_s": 6.0,
+        "first_physical_contact": {
+          "step": 4961,
+          "time_s": 9.921999999999983,
+          "contact_label": "right_only_contact",
+          "label_valid": true,
+          "left_force_n": 0,
+          "right_force_n": 0.010961121874565346,
+          "stage": "S3",
+          "source_contact_cutoff_n": 1e-06
+        },
+        "first_bilateral_contact": {
+          "step": 5308,
+          "time_s": 10.616000000000215,
+          "contact_label": "bilateral_contact",
+          "label_valid": true,
+          "left_force_n": 0.019897573165658624,
+          "right_force_n": 0.05086952303525402,
+          "stage": "S3",
+          "source_contact_cutoff_n": 1e-06
+        },
+        "first_valid_nonzero_abstract_tactile": {
+          "source_step": 4965,
+          "source_time_s": 9.929999999999986,
+          "delivery_step": 4965,
+          "delivery_time_s": 9.929999999999986,
+          "left": 0.0,
+          "right": 0.06741073192605739,
+          "valid_left": true,
+          "valid_right": true,
+          "saturated": false,
+          "calibration_valid": false,
+          "abstract_left_right_mapping": true,
+          "timestamp_scope": "archived synthetic tactile scheduler"
+        },
+        "frozen_10_s_scheduled_miss": {
+          "frame_id": 159,
+          "source_step": 5000,
+          "detector_status": "no_detection",
+          "regular_sample": true,
+          "visible_px_offline": 8057
+        },
+        "first_nonzero_tactile_decision_step": 4965,
+        "most_recent_regular_frame_at_first_contact": {
+          "frame_id": 156,
+          "source_step": 4934,
+          "source_time_s": 9.867999999999965,
+          "delivery_step": 4934,
+          "delivery_time_s": 9.867999999999965,
+          "delivery_scope": "archived_nominal_offline_release_schedule",
+          "real_online_inference_delivery_time_s": null,
+          "native_camera": "unknown_rgbd",
+          "regular_sample": true,
+          "camera_pose": {
+            "position_m": [
+              -0.0468151642043084,
+              -0.4141299728823076,
+              0.1116587691717999
+            ],
+            "quaternion_wxyz": [
+              0.023130324046795207,
+              -0.3401884782582168,
+              0.9400571605297702,
+              -0.0054150075304476705
+            ],
+            "R_world_from_optical": [
+              [
+                -0.7674735747396979,
+                -0.6393427280749353,
+                0.04717189983420708
+              ],
+              [
+                -0.6398437315905157,
+                0.7684849539076078,
+                0.005556506271557479
+              ],
+              [
+                -0.039803407148047976,
+                -0.025918172684837322,
+                -0.9988713316058708
+              ]
+            ],
+            "optical_axes": "x right y down z forward"
+          },
+          "camera_intrinsics": {
+            "fx": 395.7682863998875,
+            "fy": 395.6027697899764,
+            "cx": 324.99611179130596,
+            "cy": 250.83398266135788,
+            "width": 653,
+            "height": 489,
+            "depth_unit": "m"
+          },
+          "rgb": "datasets/raw/E02B/datasets/SIM_E02_B/raw_rgb/view_contact_01/000156.png",
+          "depth": "datasets/raw/E02B/datasets/SIM_E02_B/raw_depth/view_contact_01/000156.npy",
+          "support_mask": "datasets/raw/E02B/datasets/SIM_E02_B/depth_support/view_contact_01/support.npy",
+          "rgbd_available": true,
+          "full_depth_positive_finite_fraction": 1.0,
+          "raster_shape_hw": [
+            489,
+            653
+          ],
+          "detection_scheduled": false,
+          "detection_status": "not_scheduled",
+          "prediction_valid": false,
+          "prediction_mask": null,
+          "bbox_xywh": null,
+          "confidence": null,
+          "predicted_mask_pixels": null,
+          "predicted_support_depth_valid_ratio": null,
+          "surface_centroid_camera_optical_m": null,
+          "bbox_iou_to_previous_delivered_prediction": null,
+          "tracking_status": "lost",
+          "tracking_age_s": null,
+          "inference_elapsed_wall_s": null
+        },
+        "first_regular_frame_at_or_after_contact": {
+          "frame_id": 158,
+          "source_step": 4967,
+          "source_time_s": 9.933999999999987,
+          "delivery_step": 4967,
+          "delivery_time_s": 9.933999999999987,
+          "delivery_scope": "archived_nominal_offline_release_schedule",
+          "real_online_inference_delivery_time_s": null,
+          "native_camera": "unknown_rgbd",
+          "regular_sample": true,
+          "camera_pose": {
+            "position_m": [
+              -0.04681647105197681,
+              -0.41413071735161794,
+              0.11165993027504659
+            ],
+            "quaternion_wxyz": [
+              0.023127273192166013,
+              -0.34018809197298194,
+              0.9400573598616483,
+              -0.005417701027585363
+            ],
+            "R_world_from_optical": [
+              [
+                -0.7674743826289535,
+                -0.6393420458895092,
+                0.047168001506561974
+              ],
+              [
+                -0.6398432324964629,
+                0.7684854211907151,
+                0.005549346430538437
+              ],
+              [
+                -0.039795852004744656,
+                -0.02592114532858498,
+                -0.998871555500541
+              ]
+            ],
+            "optical_axes": "x right y down z forward"
+          },
+          "camera_intrinsics": {
+            "fx": 395.7682863998875,
+            "fy": 395.6027697899764,
+            "cx": 324.99611179130596,
+            "cy": 250.83398266135788,
+            "width": 653,
+            "height": 489,
+            "depth_unit": "m"
+          },
+          "rgb": "datasets/raw/E02B/datasets/SIM_E02_B/raw_rgb/view_contact_01/000158.png",
+          "depth": "datasets/raw/E02B/datasets/SIM_E02_B/raw_depth/view_contact_01/000158.npy",
+          "support_mask": "datasets/raw/E02B/datasets/SIM_E02_B/depth_support/view_contact_01/support.npy",
+          "rgbd_available": true,
+          "full_depth_positive_finite_fraction": 1.0,
+          "raster_shape_hw": [
+            489,
+            653
+          ],
+          "detection_scheduled": false,
+          "detection_status": "not_scheduled",
+          "prediction_valid": false,
+          "prediction_mask": null,
+          "bbox_xywh": null,
+          "confidence": null,
+          "predicted_mask_pixels": null,
+          "predicted_support_depth_valid_ratio": null,
+          "surface_centroid_camera_optical_m": null,
+          "bbox_iou_to_previous_delivered_prediction": null,
+          "tracking_status": "lost",
+          "tracking_age_s": null,
+          "inference_elapsed_wall_s": null
+        },
+        "most_recent_regular_frame_at_first_nonzero_touch": {
+          "frame_id": 156,
+          "source_step": 4934,
+          "source_time_s": 9.867999999999965,
+          "delivery_step": 4934,
+          "delivery_time_s": 9.867999999999965,
+          "delivery_scope": "archived_nominal_offline_release_schedule",
+          "real_online_inference_delivery_time_s": null,
+          "native_camera": "unknown_rgbd",
+          "regular_sample": true,
+          "camera_pose": {
+            "position_m": [
+              -0.0468151642043084,
+              -0.4141299728823076,
+              0.1116587691717999
+            ],
+            "quaternion_wxyz": [
+              0.023130324046795207,
+              -0.3401884782582168,
+              0.9400571605297702,
+              -0.0054150075304476705
+            ],
+            "R_world_from_optical": [
+              [
+                -0.7674735747396979,
+                -0.6393427280749353,
+                0.04717189983420708
+              ],
+              [
+                -0.6398437315905157,
+                0.7684849539076078,
+                0.005556506271557479
+              ],
+              [
+                -0.039803407148047976,
+                -0.025918172684837322,
+                -0.9988713316058708
+              ]
+            ],
+            "optical_axes": "x right y down z forward"
+          },
+          "camera_intrinsics": {
+            "fx": 395.7682863998875,
+            "fy": 395.6027697899764,
+            "cx": 324.99611179130596,
+            "cy": 250.83398266135788,
+            "width": 653,
+            "height": 489,
+            "depth_unit": "m"
+          },
+          "rgb": "datasets/raw/E02B/datasets/SIM_E02_B/raw_rgb/view_contact_01/000156.png",
+          "depth": "datasets/raw/E02B/datasets/SIM_E02_B/raw_depth/view_contact_01/000156.npy",
+          "support_mask": "datasets/raw/E02B/datasets/SIM_E02_B/depth_support/view_contact_01/support.npy",
+          "rgbd_available": true,
+          "full_depth_positive_finite_fraction": 1.0,
+          "raster_shape_hw": [
+            489,
+            653
+          ],
+          "detection_scheduled": false,
+          "detection_status": "not_scheduled",
+          "prediction_valid": false,
+          "prediction_mask": null,
+          "bbox_xywh": null,
+          "confidence": null,
+          "predicted_mask_pixels": null,
+          "predicted_support_depth_valid_ratio": null,
+          "surface_centroid_camera_optical_m": null,
+          "bbox_iou_to_previous_delivered_prediction": null,
+          "tracking_status": "lost",
+          "tracking_age_s": null,
+          "inference_elapsed_wall_s": null
+        },
+        "regular_exposure_clock": "sealed materialized nominal replay; online render, inference and estimator latency not measured",
+        "source_group": "47bfcdc3a08a8740af8188203d4c0801755fba1802df66f61676fa4eb1f85bb1"
+      },
+      "methods": {
+        "V0": {
+          "regular_samples": 176,
+          "contact_regular_samples": 27,
+          "first_initialization_frame": 0,
+          "first_reject_after_last_detector": null,
+          "last_accepted_update_before_contact": null,
+          "last_accurate_update": null,
+          "all_scored_masks_iou": {
+            "sample_count": 176,
+            "median": 0.6030926656619051,
+            "p90": 0.7927630426170154,
+            "min": 0.23448837051603716,
+            "max": 0.9481419624217119
+          },
+          "all_scored_bboxes_iou": {
+            "sample_count": 176,
+            "median": 0.678670551823206,
+            "p90": 0.9463557510713547,
+            "min": 0.3263749072798559,
+            "max": 0.9671945701357466
+          },
+          "all_scored_mask_center_error_px": {
+            "sample_count": 176,
+            "median": 14.075092650154161,
+            "p90": 43.75087741654496,
+            "min": 0.6952200600292173,
+            "max": 46.309463725324164
+          },
+          "accepted_update_iou": {
+            "sample_count": 0,
+            "median": null,
+            "p90": null,
+            "min": null,
+            "max": null
+          },
+          "contact_scored_masks_iou": {
+            "sample_count": 27,
+            "median": 0.24030639913232105,
+            "p90": 0.3467814305821725,
+            "min": 0.23448837051603716,
+            "max": 0.37349577696389863
+          },
+          "frames_after_last_detector": 85,
+          "accepted_new_updates_after_last_detector": 0,
+          "accurate_updates_after_last_detector": 0,
+          "contact_new_updates_accepted": 0,
+          "contact_new_updates_accurate": 0,
+          "frame_classification_counts": {
+            "historical_prior_only": 176
+          },
+          "classification_after_last_detector": {
+            "historical_prior_only": 85
+          },
+          "classified_exposure_interval_s": {
+            "correct_reject": 0,
+            "track_tp": 0,
+            "track_fp": 0,
+            "avoidable_reject": 0,
+            "reject_accuracy_unknown": 0
+          },
+          "rejection_reasons": {},
+          "regular_supervision_fov_truncated_frames": 93,
+          "regular_supervision_zero_visible_frames": 0,
+          "accepted_track_decision_mask_accuracy_s": 0,
+          "accepted_track_decision_false_accept_s": 0,
+          "decision_overlap": {
+            "detector_rgb_nonzero_overlap": {
+              "decision_rows": 0,
+              "sum_s": 0,
+              "max_continuous_s": 0.0,
+              "unique_regular_frame_ids": [],
+              "unique_paired_tactile_source_steps_count": 0,
+              "unique_historical_detector_frame_ids": []
+            },
+            "tracker_rgb_nonzero_overlap": {
+              "decision_rows": 0,
+              "sum_s": 0,
+              "max_continuous_s": 0.0,
+              "unique_regular_frame_ids": [],
+              "unique_paired_tactile_source_steps_count": 0,
+              "unique_historical_detector_frame_ids": []
+            },
+            "tracker_rgb_nonzero_supervised_overlap": {
+              "decision_rows": 0,
+              "sum_s": 0,
+              "max_continuous_s": 0.0,
+              "unique_regular_frame_ids": [],
+              "unique_paired_tactile_source_steps_count": 0,
+              "unique_historical_detector_frame_ids": []
+            },
+            "tracker_rgbd_nonzero_overlap": {
+              "decision_rows": 0,
+              "sum_s": 0,
+              "max_continuous_s": 0.0,
+              "unique_regular_frame_ids": [],
+              "unique_paired_tactile_source_steps_count": 0,
+              "unique_historical_detector_frame_ids": []
+            },
+            "tracker_rgbd_nonzero_supervised_overlap": {
+              "decision_rows": 0,
+              "sum_s": 0,
+              "max_continuous_s": 0.0,
+              "unique_regular_frame_ids": [],
+              "unique_paired_tactile_source_steps_count": 0,
+              "unique_historical_detector_frame_ids": []
+            },
+            "tracker_contact_nonzero_supervised_overlap": {
+              "decision_rows": 0,
+              "sum_s": 0,
+              "max_continuous_s": 0.0,
+              "unique_regular_frame_ids": [],
+              "unique_paired_tactile_source_steps_count": 0,
+              "unique_historical_detector_frame_ids": []
+            },
+            "tracker_overlap_acquired_during_contact": {
+              "decision_rows": 0,
+              "sum_s": 0,
+              "max_continuous_s": 0.0,
+              "unique_regular_frame_ids": [],
+              "unique_paired_tactile_source_steps_count": 0,
+              "unique_historical_detector_frame_ids": []
+            },
+            "stale_prior_only_nonzero_overlap": {
+              "decision_rows": 180,
+              "sum_s": 1.79,
+              "max_continuous_s": 1.79,
+              "unique_regular_frame_ids": [
+                156,
+                158,
+                159,
+                160,
+                161,
+                162,
+                163,
+                164,
+                165,
+                166,
+                167,
+                168,
+                170,
+                171,
+                172,
+                173,
+                175,
+                176,
+                177,
+                178,
+                179,
+                180,
+                181,
+                182,
+                183,
+                184,
+                186,
+                187
+              ],
+              "unique_paired_tactile_source_steps_count": 180,
+              "unique_historical_detector_frame_ids": [
+                95
+              ]
+            },
+            "visual_unavailable_tactile_valid": {
+              "decision_rows": 1012,
+              "sum_s": 10.11,
+              "max_continuous_s": 5.65,
+              "unique_regular_frame_ids": [
+                1,
+                2,
+                4,
+                5,
+                8,
+                9,
+                11,
+                12,
+                13,
+                14,
+                15,
+                17,
+                18,
+                21,
+                23,
+                24,
+                25,
+                26,
+                28,
+                29,
+                31,
+                32,
+                34,
+                35,
+                38,
+                40,
+                41,
+                42,
+                43,
+                44,
+                45,
+                46,
+                47,
+                48,
+                49,
+                51,
+                52,
+                54,
+                55,
+                57,
+                58,
+                60,
+                61,
+                62,
+                63,
+                64,
+                65,
+                66,
+                67,
+                68,
+                69,
+                70,
+                72,
+                73,
+                75,
+                76,
+                78,
+                79,
+                81,
+                82,
+                84,
+                85,
+                87,
+                88,
+                90,
+                91,
+                93,
+                94,
+                96,
+                97,
+                98,
+                99,
+                100,
+                101,
+                102,
+                103,
+                104,
+                105,
+                106,
+                107,
+                108,
+                109,
+                110,
+                111,
+                112,
+                113,
+                114,
+                115,
+                116,
+                117,
+                118,
+                119,
+                120,
+                121,
+                122,
+                123,
+                124,
+                125,
+                126,
+                127,
+                128,
+                129,
+                130,
+                131,
+                132,
+                133,
+                134,
+                136,
+                137,
+                138,
+                139,
+                140,
+                141,
+                142,
+                143,
+                144,
+                145,
+                148,
+                149,
+                150,
+                151,
+                152,
+                153,
+                154,
+                155,
+                156,
+                158,
+                159,
+                160,
+                161,
+                162,
+                163,
+                164,
+                165,
+                166,
+                167,
+                168,
+                170,
+                171,
+                172,
+                173,
+                175,
+                176,
+                177,
+                178,
+                179,
+                180,
+                181,
+                182,
+                183,
+                184,
+                186,
+                187
+              ],
+              "unique_paired_tactile_source_steps_count": 1012,
+              "unique_historical_detector_frame_ids": [
+                0,
+                3,
+                6,
+                10,
+                16,
+                19,
+                27,
+                30,
+                33,
+                37,
+                50,
+                53,
+                56,
+                59,
+                71,
+                74,
+                77,
+                80,
+                83,
+                86,
+                89,
+                92,
+                95
+              ]
+            },
+            "visual_unavailable_tactile_nonzero": {
+              "decision_rows": 180,
+              "sum_s": 1.79,
+              "max_continuous_s": 1.79,
+              "unique_regular_frame_ids": [
+                156,
+                158,
+                159,
+                160,
+                161,
+                162,
+                163,
+                164,
+                165,
+                166,
+                167,
+                168,
+                170,
+                171,
+                172,
+                173,
+                175,
+                176,
+                177,
+                178,
+                179,
+                180,
+                181,
+                182,
+                183,
+                184,
+                186,
+                187
+              ],
+              "unique_paired_tactile_source_steps_count": 180,
+              "unique_historical_detector_frame_ids": [
+                95
+              ]
+            }
+          },
+          "after_last_detector_overlap": {
+            "detector_rgb_nonzero_overlap": {
+              "sum_s": 0,
+              "unique_regular_frame_ids": []
+            },
+            "tracker_rgb_nonzero_overlap": {
+              "sum_s": 0,
+              "unique_regular_frame_ids": []
+            },
+            "tracker_rgb_nonzero_supervised_overlap": {
+              "sum_s": 0,
+              "unique_regular_frame_ids": []
+            },
+            "tracker_rgbd_nonzero_overlap": {
+              "sum_s": 0,
+              "unique_regular_frame_ids": []
+            },
+            "tracker_rgbd_nonzero_supervised_overlap": {
+              "sum_s": 0,
+              "unique_regular_frame_ids": []
+            },
+            "tracker_contact_nonzero_supervised_overlap": {
+              "sum_s": 0,
+              "unique_regular_frame_ids": []
+            },
+            "tracker_overlap_acquired_during_contact": {
+              "sum_s": 0,
+              "unique_regular_frame_ids": []
+            },
+            "stale_prior_only_nonzero_overlap": {
+              "sum_s": 1.79,
+              "unique_regular_frame_ids": [
+                156,
+                158,
+                159,
+                160,
+                161,
+                162,
+                163,
+                164,
+                165,
+                166,
+                167,
+                168,
+                170,
+                171,
+                172,
+                173,
+                175,
+                176,
+                177,
+                178,
+                179,
+                180,
+                181,
+                182,
+                183,
+                184,
+                186,
+                187
+              ]
+            },
+            "visual_unavailable_tactile_valid": {
+              "sum_s": 5.65,
+              "unique_regular_frame_ids": [
+                96,
+                97,
+                98,
+                99,
+                100,
+                101,
+                102,
+                103,
+                104,
+                105,
+                106,
+                107,
+                108,
+                109,
+                110,
+                111,
+                112,
+                113,
+                114,
+                115,
+                116,
+                117,
+                118,
+                119,
+                120,
+                121,
+                122,
+                123,
+                124,
+                125,
+                126,
+                127,
+                128,
+                129,
+                130,
+                131,
+                132,
+                133,
+                134,
+                136,
+                137,
+                138,
+                139,
+                140,
+                141,
+                142,
+                143,
+                144,
+                145,
+                148,
+                149,
+                150,
+                151,
+                152,
+                153,
+                154,
+                155,
+                156,
+                158,
+                159,
+                160,
+                161,
+                162,
+                163,
+                164,
+                165,
+                166,
+                167,
+                168,
+                170,
+                171,
+                172,
+                173,
+                175,
+                176,
+                177,
+                178,
+                179,
+                180,
+                181,
+                182,
+                183,
+                184,
+                186,
+                187
+              ]
+            },
+            "visual_unavailable_tactile_nonzero": {
+              "sum_s": 1.79,
+              "unique_regular_frame_ids": [
+                156,
+                158,
+                159,
+                160,
+                161,
+                162,
+                163,
+                164,
+                165,
+                166,
+                167,
+                168,
+                170,
+                171,
+                172,
+                173,
+                175,
+                176,
+                177,
+                178,
+                179,
+                180,
+                181,
+                182,
+                183,
+                184,
+                186,
+                187
+              ]
+            }
+          },
+          "first_contact_side_in_trial": "right_only_contact",
+          "score_threshold_offline": 0.5
+        },
+        "V1": {
+          "regular_samples": 176,
+          "contact_regular_samples": 27,
+          "first_initialization_frame": 0,
+          "first_reject_after_last_detector": null,
+          "last_accepted_update_before_contact": {
+            "frame_id": 156,
+            "source_step": 4934,
+            "source_time_s": 9.868,
+            "mask_iou": 0.6801918111398008,
+            "center_error_px": 11.152260767337323,
+            "visual_quality_status": "tracker_update"
+          },
+          "last_accurate_update": {
+            "frame_id": 187,
+            "source_step": 5834,
+            "source_time_s": 11.668,
+            "mask_iou": 0.6883410891711734,
+            "center_error_px": 10.205903527161226,
+            "contact_label": "bilateral_contact"
+          },
+          "all_scored_masks_iou": {
+            "sample_count": 176,
+            "median": 0.7874680408809117,
+            "p90": 0.8730345470568195,
+            "min": 0.6695310581880678,
+            "max": 0.9554455445544554
+          },
+          "all_scored_bboxes_iou": {
+            "sample_count": 176,
+            "median": 0.8308400346820379,
+            "p90": 0.9576960730387224,
+            "min": 0.670437588923205,
+            "max": 0.977492660650212
+          },
+          "all_scored_mask_center_error_px": {
+            "sample_count": 176,
+            "median": 7.766262218967792,
+            "p90": 11.187010349365117,
+            "min": 0.4333218353357854,
+            "max": 16.458908508474675
+          },
+          "accepted_update_iou": {
+            "sample_count": 153,
+            "median": 0.7862318840579711,
+            "p90": 0.8560881200249378,
+            "min": 0.6695310581880678,
+            "max": 0.9554455445544554
+          },
+          "contact_scored_masks_iou": {
+            "sample_count": 27,
+            "median": 0.6792007942417473,
+            "p90": 0.6863214377875209,
+            "min": 0.6695310581880678,
+            "max": 0.6883410891711734
+          },
+          "frames_after_last_detector": 85,
+          "accepted_new_updates_after_last_detector": 85,
+          "accurate_updates_after_last_detector": 85,
+          "contact_new_updates_accepted": 27,
+          "contact_new_updates_accurate": 27,
+          "frame_classification_counts": {
+            "detector_initialization_or_holding": 23,
+            "correctly_accepted_update": 153
+          },
+          "classification_after_last_detector": {
+            "correctly_accepted_update": 85
+          },
+          "classified_exposure_interval_s": {
+            "correct_reject": 0,
+            "track_tp": 10.156,
+            "track_fp": 0,
+            "avoidable_reject": 0,
+            "reject_accuracy_unknown": 0
+          },
+          "rejection_reasons": {},
+          "regular_supervision_fov_truncated_frames": 93,
+          "regular_supervision_zero_visible_frames": 0,
+          "accepted_track_decision_mask_accuracy_s": 10.11,
+          "accepted_track_decision_false_accept_s": 0,
+          "decision_overlap": {
+            "detector_rgb_nonzero_overlap": {
+              "decision_rows": 0,
+              "sum_s": 0,
+              "max_continuous_s": 0.0,
+              "unique_regular_frame_ids": [],
+              "unique_paired_tactile_source_steps_count": 0,
+              "unique_historical_detector_frame_ids": []
+            },
+            "tracker_rgb_nonzero_overlap": {
+              "decision_rows": 180,
+              "sum_s": 1.79,
+              "max_continuous_s": 1.79,
+              "unique_regular_frame_ids": [
+                156,
+                158,
+                159,
+                160,
+                161,
+                162,
+                163,
+                164,
+                165,
+                166,
+                167,
+                168,
+                170,
+                171,
+                172,
+                173,
+                175,
+                176,
+                177,
+                178,
+                179,
+                180,
+                181,
+                182,
+                183,
+                184,
+                186,
+                187
+              ],
+              "unique_paired_tactile_source_steps_count": 180,
+              "unique_historical_detector_frame_ids": [
+                95
+              ]
+            },
+            "tracker_rgb_nonzero_supervised_overlap": {
+              "decision_rows": 180,
+              "sum_s": 1.79,
+              "max_continuous_s": 1.79,
+              "unique_regular_frame_ids": [
+                156,
+                158,
+                159,
+                160,
+                161,
+                162,
+                163,
+                164,
+                165,
+                166,
+                167,
+                168,
+                170,
+                171,
+                172,
+                173,
+                175,
+                176,
+                177,
+                178,
+                179,
+                180,
+                181,
+                182,
+                183,
+                184,
+                186,
+                187
+              ],
+              "unique_paired_tactile_source_steps_count": 180,
+              "unique_historical_detector_frame_ids": [
+                95
+              ]
+            },
+            "tracker_rgbd_nonzero_overlap": {
+              "decision_rows": 180,
+              "sum_s": 1.79,
+              "max_continuous_s": 1.79,
+              "unique_regular_frame_ids": [
+                156,
+                158,
+                159,
+                160,
+                161,
+                162,
+                163,
+                164,
+                165,
+                166,
+                167,
+                168,
+                170,
+                171,
+                172,
+                173,
+                175,
+                176,
+                177,
+                178,
+                179,
+                180,
+                181,
+                182,
+                183,
+                184,
+                186,
+                187
+              ],
+              "unique_paired_tactile_source_steps_count": 180,
+              "unique_historical_detector_frame_ids": [
+                95
+              ]
+            },
+            "tracker_rgbd_nonzero_supervised_overlap": {
+              "decision_rows": 180,
+              "sum_s": 1.79,
+              "max_continuous_s": 1.79,
+              "unique_regular_frame_ids": [
+                156,
+                158,
+                159,
+                160,
+                161,
+                162,
+                163,
+                164,
+                165,
+                166,
+                167,
+                168,
+                170,
+                171,
+                172,
+                173,
+                175,
+                176,
+                177,
+                178,
+                179,
+                180,
+                181,
+                182,
+                183,
+                184,
+                186,
+                187
+              ],
+              "unique_paired_tactile_source_steps_count": 180,
+              "unique_historical_detector_frame_ids": [
+                95
+              ]
+            },
+            "tracker_contact_nonzero_supervised_overlap": {
+              "decision_rows": 180,
+              "sum_s": 1.79,
+              "max_continuous_s": 1.79,
+              "unique_regular_frame_ids": [
+                156,
+                158,
+                159,
+                160,
+                161,
+                162,
+                163,
+                164,
+                165,
+                166,
+                167,
+                168,
+                170,
+                171,
+                172,
+                173,
+                175,
+                176,
+                177,
+                178,
+                179,
+                180,
+                181,
+                182,
+                183,
+                184,
+                186,
+                187
+              ],
+              "unique_paired_tactile_source_steps_count": 180,
+              "unique_historical_detector_frame_ids": [
+                95
+              ]
+            },
+            "tracker_overlap_acquired_during_contact": {
+              "decision_rows": 179,
+              "sum_s": 1.78,
+              "max_continuous_s": 1.78,
+              "unique_regular_frame_ids": [
+                158,
+                159,
+                160,
+                161,
+                162,
+                163,
+                164,
+                165,
+                166,
+                167,
+                168,
+                170,
+                171,
+                172,
+                173,
+                175,
+                176,
+                177,
+                178,
+                179,
+                180,
+                181,
+                182,
+                183,
+                184,
+                186,
+                187
+              ],
+              "unique_paired_tactile_source_steps_count": 179,
+              "unique_historical_detector_frame_ids": [
+                95
+              ]
+            },
+            "stale_prior_only_nonzero_overlap": {
+              "decision_rows": 0,
+              "sum_s": 0,
+              "max_continuous_s": 0.0,
+              "unique_regular_frame_ids": [],
+              "unique_paired_tactile_source_steps_count": 0,
+              "unique_historical_detector_frame_ids": []
+            },
+            "visual_unavailable_tactile_valid": {
+              "decision_rows": 0,
+              "sum_s": 0,
+              "max_continuous_s": 0.0,
+              "unique_regular_frame_ids": [],
+              "unique_paired_tactile_source_steps_count": 0,
+              "unique_historical_detector_frame_ids": []
+            },
+            "visual_unavailable_tactile_nonzero": {
+              "decision_rows": 0,
+              "sum_s": 0,
+              "max_continuous_s": 0.0,
+              "unique_regular_frame_ids": [],
+              "unique_paired_tactile_source_steps_count": 0,
+              "unique_historical_detector_frame_ids": []
+            }
+          },
+          "after_last_detector_overlap": {
+            "detector_rgb_nonzero_overlap": {
+              "sum_s": 0,
+              "unique_regular_frame_ids": []
+            },
+            "tracker_rgb_nonzero_overlap": {
+              "sum_s": 1.79,
+              "unique_regular_frame_ids": [
+                156,
+                158,
+                159,
+                160,
+                161,
+                162,
+                163,
+                164,
+                165,
+                166,
+                167,
+                168,
+                170,
+                171,
+                172,
+                173,
+                175,
+                176,
+                177,
+                178,
+                179,
+                180,
+                181,
+                182,
+                183,
+                184,
+                186,
+                187
+              ]
+            },
+            "tracker_rgb_nonzero_supervised_overlap": {
+              "sum_s": 1.79,
+              "unique_regular_frame_ids": [
+                156,
+                158,
+                159,
+                160,
+                161,
+                162,
+                163,
+                164,
+                165,
+                166,
+                167,
+                168,
+                170,
+                171,
+                172,
+                173,
+                175,
+                176,
+                177,
+                178,
+                179,
+                180,
+                181,
+                182,
+                183,
+                184,
+                186,
+                187
+              ]
+            },
+            "tracker_rgbd_nonzero_overlap": {
+              "sum_s": 1.79,
+              "unique_regular_frame_ids": [
+                156,
+                158,
+                159,
+                160,
+                161,
+                162,
+                163,
+                164,
+                165,
+                166,
+                167,
+                168,
+                170,
+                171,
+                172,
+                173,
+                175,
+                176,
+                177,
+                178,
+                179,
+                180,
+                181,
+                182,
+                183,
+                184,
+                186,
+                187
+              ]
+            },
+            "tracker_rgbd_nonzero_supervised_overlap": {
+              "sum_s": 1.79,
+              "unique_regular_frame_ids": [
+                156,
+                158,
+                159,
+                160,
+                161,
+                162,
+                163,
+                164,
+                165,
+                166,
+                167,
+                168,
+                170,
+                171,
+                172,
+                173,
+                175,
+                176,
+                177,
+                178,
+                179,
+                180,
+                181,
+                182,
+                183,
+                184,
+                186,
+                187
+              ]
+            },
+            "tracker_contact_nonzero_supervised_overlap": {
+              "sum_s": 1.79,
+              "unique_regular_frame_ids": [
+                156,
+                158,
+                159,
+                160,
+                161,
+                162,
+                163,
+                164,
+                165,
+                166,
+                167,
+                168,
+                170,
+                171,
+                172,
+                173,
+                175,
+                176,
+                177,
+                178,
+                179,
+                180,
+                181,
+                182,
+                183,
+                184,
+                186,
+                187
+              ]
+            },
+            "tracker_overlap_acquired_during_contact": {
+              "sum_s": 1.78,
+              "unique_regular_frame_ids": [
+                158,
+                159,
+                160,
+                161,
+                162,
+                163,
+                164,
+                165,
+                166,
+                167,
+                168,
+                170,
+                171,
+                172,
+                173,
+                175,
+                176,
+                177,
+                178,
+                179,
+                180,
+                181,
+                182,
+                183,
+                184,
+                186,
+                187
+              ]
+            },
+            "stale_prior_only_nonzero_overlap": {
+              "sum_s": 0,
+              "unique_regular_frame_ids": []
+            },
+            "visual_unavailable_tactile_valid": {
+              "sum_s": 0,
+              "unique_regular_frame_ids": []
+            },
+            "visual_unavailable_tactile_nonzero": {
+              "sum_s": 0,
+              "unique_regular_frame_ids": []
+            }
+          },
+          "first_contact_side_in_trial": "right_only_contact",
+          "score_threshold_offline": 0.5
+        },
+        "V2": {
+          "regular_samples": 176,
+          "contact_regular_samples": 27,
+          "first_initialization_frame": 0,
+          "first_reject_after_last_detector": null,
+          "last_accepted_update_before_contact": {
+            "frame_id": 156,
+            "source_step": 4934,
+            "source_time_s": 9.868,
+            "mask_iou": 0.6801918111398008,
+            "center_error_px": 11.152260767337323,
+            "visual_quality_status": "tracker_update"
+          },
+          "last_accurate_update": {
+            "frame_id": 187,
+            "source_step": 5834,
+            "source_time_s": 11.668,
+            "mask_iou": 0.6705660377358491,
+            "center_error_px": 10.49910500045476,
+            "contact_label": "bilateral_contact"
+          },
+          "all_scored_masks_iou": {
+            "sample_count": 176,
+            "median": 0.7874680408809117,
+            "p90": 0.8730345470568195,
+            "min": 0.6599405793513246,
+            "max": 0.9554455445544554
+          },
+          "all_scored_bboxes_iou": {
+            "sample_count": 176,
+            "median": 0.8308400346820379,
+            "p90": 0.9576960730387224,
+            "min": 0.670437588923205,
+            "max": 0.977492660650212
+          },
+          "all_scored_mask_center_error_px": {
+            "sample_count": 176,
+            "median": 7.766262218967792,
+            "p90": 11.192785735297129,
+            "min": 0.4333218353357854,
+            "max": 16.458908508474675
+          },
+          "accepted_update_iou": {
+            "sample_count": 153,
+            "median": 0.7862318840579711,
+            "p90": 0.8560881200249378,
+            "min": 0.6599405793513246,
+            "max": 0.9554455445544554
+          },
+          "contact_scored_masks_iou": {
+            "sample_count": 27,
+            "median": 0.6680451127819549,
+            "p90": 0.6803404354673003,
+            "min": 0.6599405793513246,
+            "max": 0.6827467388629092
+          },
+          "frames_after_last_detector": 85,
+          "accepted_new_updates_after_last_detector": 85,
+          "accurate_updates_after_last_detector": 85,
+          "contact_new_updates_accepted": 27,
+          "contact_new_updates_accurate": 27,
+          "frame_classification_counts": {
+            "detector_initialization_or_holding": 23,
+            "correctly_accepted_update": 153
+          },
+          "classification_after_last_detector": {
+            "correctly_accepted_update": 85
+          },
+          "classified_exposure_interval_s": {
+            "correct_reject": 0,
+            "track_tp": 10.156,
+            "track_fp": 0,
+            "avoidable_reject": 0,
+            "reject_accuracy_unknown": 0
+          },
+          "rejection_reasons": {},
+          "regular_supervision_fov_truncated_frames": 93,
+          "regular_supervision_zero_visible_frames": 0,
+          "accepted_track_decision_mask_accuracy_s": 10.11,
+          "accepted_track_decision_false_accept_s": 0,
+          "decision_overlap": {
+            "detector_rgb_nonzero_overlap": {
+              "decision_rows": 0,
+              "sum_s": 0,
+              "max_continuous_s": 0.0,
+              "unique_regular_frame_ids": [],
+              "unique_paired_tactile_source_steps_count": 0,
+              "unique_historical_detector_frame_ids": []
+            },
+            "tracker_rgb_nonzero_overlap": {
+              "decision_rows": 180,
+              "sum_s": 1.79,
+              "max_continuous_s": 1.79,
+              "unique_regular_frame_ids": [
+                156,
+                158,
+                159,
+                160,
+                161,
+                162,
+                163,
+                164,
+                165,
+                166,
+                167,
+                168,
+                170,
+                171,
+                172,
+                173,
+                175,
+                176,
+                177,
+                178,
+                179,
+                180,
+                181,
+                182,
+                183,
+                184,
+                186,
+                187
+              ],
+              "unique_paired_tactile_source_steps_count": 180,
+              "unique_historical_detector_frame_ids": [
+                95
+              ]
+            },
+            "tracker_rgb_nonzero_supervised_overlap": {
+              "decision_rows": 180,
+              "sum_s": 1.79,
+              "max_continuous_s": 1.79,
+              "unique_regular_frame_ids": [
+                156,
+                158,
+                159,
+                160,
+                161,
+                162,
+                163,
+                164,
+                165,
+                166,
+                167,
+                168,
+                170,
+                171,
+                172,
+                173,
+                175,
+                176,
+                177,
+                178,
+                179,
+                180,
+                181,
+                182,
+                183,
+                184,
+                186,
+                187
+              ],
+              "unique_paired_tactile_source_steps_count": 180,
+              "unique_historical_detector_frame_ids": [
+                95
+              ]
+            },
+            "tracker_rgbd_nonzero_overlap": {
+              "decision_rows": 180,
+              "sum_s": 1.79,
+              "max_continuous_s": 1.79,
+              "unique_regular_frame_ids": [
+                156,
+                158,
+                159,
+                160,
+                161,
+                162,
+                163,
+                164,
+                165,
+                166,
+                167,
+                168,
+                170,
+                171,
+                172,
+                173,
+                175,
+                176,
+                177,
+                178,
+                179,
+                180,
+                181,
+                182,
+                183,
+                184,
+                186,
+                187
+              ],
+              "unique_paired_tactile_source_steps_count": 180,
+              "unique_historical_detector_frame_ids": [
+                95
+              ]
+            },
+            "tracker_rgbd_nonzero_supervised_overlap": {
+              "decision_rows": 180,
+              "sum_s": 1.79,
+              "max_continuous_s": 1.79,
+              "unique_regular_frame_ids": [
+                156,
+                158,
+                159,
+                160,
+                161,
+                162,
+                163,
+                164,
+                165,
+                166,
+                167,
+                168,
+                170,
+                171,
+                172,
+                173,
+                175,
+                176,
+                177,
+                178,
+                179,
+                180,
+                181,
+                182,
+                183,
+                184,
+                186,
+                187
+              ],
+              "unique_paired_tactile_source_steps_count": 180,
+              "unique_historical_detector_frame_ids": [
+                95
+              ]
+            },
+            "tracker_contact_nonzero_supervised_overlap": {
+              "decision_rows": 180,
+              "sum_s": 1.79,
+              "max_continuous_s": 1.79,
+              "unique_regular_frame_ids": [
+                156,
+                158,
+                159,
+                160,
+                161,
+                162,
+                163,
+                164,
+                165,
+                166,
+                167,
+                168,
+                170,
+                171,
+                172,
+                173,
+                175,
+                176,
+                177,
+                178,
+                179,
+                180,
+                181,
+                182,
+                183,
+                184,
+                186,
+                187
+              ],
+              "unique_paired_tactile_source_steps_count": 180,
+              "unique_historical_detector_frame_ids": [
+                95
+              ]
+            },
+            "tracker_overlap_acquired_during_contact": {
+              "decision_rows": 179,
+              "sum_s": 1.78,
+              "max_continuous_s": 1.78,
+              "unique_regular_frame_ids": [
+                158,
+                159,
+                160,
+                161,
+                162,
+                163,
+                164,
+                165,
+                166,
+                167,
+                168,
+                170,
+                171,
+                172,
+                173,
+                175,
+                176,
+                177,
+                178,
+                179,
+                180,
+                181,
+                182,
+                183,
+                184,
+                186,
+                187
+              ],
+              "unique_paired_tactile_source_steps_count": 179,
+              "unique_historical_detector_frame_ids": [
+                95
+              ]
+            },
+            "stale_prior_only_nonzero_overlap": {
+              "decision_rows": 0,
+              "sum_s": 0,
+              "max_continuous_s": 0.0,
+              "unique_regular_frame_ids": [],
+              "unique_paired_tactile_source_steps_count": 0,
+              "unique_historical_detector_frame_ids": []
+            },
+            "visual_unavailable_tactile_valid": {
+              "decision_rows": 0,
+              "sum_s": 0,
+              "max_continuous_s": 0.0,
+              "unique_regular_frame_ids": [],
+              "unique_paired_tactile_source_steps_count": 0,
+              "unique_historical_detector_frame_ids": []
+            },
+            "visual_unavailable_tactile_nonzero": {
+              "decision_rows": 0,
+              "sum_s": 0,
+              "max_continuous_s": 0.0,
+              "unique_regular_frame_ids": [],
+              "unique_paired_tactile_source_steps_count": 0,
+              "unique_historical_detector_frame_ids": []
+            }
+          },
+          "after_last_detector_overlap": {
+            "detector_rgb_nonzero_overlap": {
+              "sum_s": 0,
+              "unique_regular_frame_ids": []
+            },
+            "tracker_rgb_nonzero_overlap": {
+              "sum_s": 1.79,
+              "unique_regular_frame_ids": [
+                156,
+                158,
+                159,
+                160,
+                161,
+                162,
+                163,
+                164,
+                165,
+                166,
+                167,
+                168,
+                170,
+                171,
+                172,
+                173,
+                175,
+                176,
+                177,
+                178,
+                179,
+                180,
+                181,
+                182,
+                183,
+                184,
+                186,
+                187
+              ]
+            },
+            "tracker_rgb_nonzero_supervised_overlap": {
+              "sum_s": 1.79,
+              "unique_regular_frame_ids": [
+                156,
+                158,
+                159,
+                160,
+                161,
+                162,
+                163,
+                164,
+                165,
+                166,
+                167,
+                168,
+                170,
+                171,
+                172,
+                173,
+                175,
+                176,
+                177,
+                178,
+                179,
+                180,
+                181,
+                182,
+                183,
+                184,
+                186,
+                187
+              ]
+            },
+            "tracker_rgbd_nonzero_overlap": {
+              "sum_s": 1.79,
+              "unique_regular_frame_ids": [
+                156,
+                158,
+                159,
+                160,
+                161,
+                162,
+                163,
+                164,
+                165,
+                166,
+                167,
+                168,
+                170,
+                171,
+                172,
+                173,
+                175,
+                176,
+                177,
+                178,
+                179,
+                180,
+                181,
+                182,
+                183,
+                184,
+                186,
+                187
+              ]
+            },
+            "tracker_rgbd_nonzero_supervised_overlap": {
+              "sum_s": 1.79,
+              "unique_regular_frame_ids": [
+                156,
+                158,
+                159,
+                160,
+                161,
+                162,
+                163,
+                164,
+                165,
+                166,
+                167,
+                168,
+                170,
+                171,
+                172,
+                173,
+                175,
+                176,
+                177,
+                178,
+                179,
+                180,
+                181,
+                182,
+                183,
+                184,
+                186,
+                187
+              ]
+            },
+            "tracker_contact_nonzero_supervised_overlap": {
+              "sum_s": 1.79,
+              "unique_regular_frame_ids": [
+                156,
+                158,
+                159,
+                160,
+                161,
+                162,
+                163,
+                164,
+                165,
+                166,
+                167,
+                168,
+                170,
+                171,
+                172,
+                173,
+                175,
+                176,
+                177,
+                178,
+                179,
+                180,
+                181,
+                182,
+                183,
+                184,
+                186,
+                187
+              ]
+            },
+            "tracker_overlap_acquired_during_contact": {
+              "sum_s": 1.78,
+              "unique_regular_frame_ids": [
+                158,
+                159,
+                160,
+                161,
+                162,
+                163,
+                164,
+                165,
+                166,
+                167,
+                168,
+                170,
+                171,
+                172,
+                173,
+                175,
+                176,
+                177,
+                178,
+                179,
+                180,
+                181,
+                182,
+                183,
+                184,
+                186,
+                187
+              ]
+            },
+            "stale_prior_only_nonzero_overlap": {
+              "sum_s": 0,
+              "unique_regular_frame_ids": []
+            },
+            "visual_unavailable_tactile_valid": {
+              "sum_s": 0,
+              "unique_regular_frame_ids": []
+            },
+            "visual_unavailable_tactile_nonzero": {
+              "sum_s": 0,
+              "unique_regular_frame_ids": []
+            }
+          },
+          "first_contact_side_in_trial": "right_only_contact",
+          "score_threshold_offline": 0.5
+        }
+      }
+    },
+    "view_a_01": {
+      "anchors": {
+        "role": "positive_initialization_control",
+        "entire_archive_exposures_or_event_frames": 62,
+        "regular_exposures_evaluated": 55,
+        "event_annotation_frames_excluded": 7,
+        "excluded_annotation_frame_ids": [
+          7,
+          20,
+          22,
+          42,
+          44,
+          58,
+          61
+        ],
+        "last_quality_detector_frame": 60,
+        "last_quality_detector_step": 1800,
+        "last_quality_detector_time_s": 3.6,
+        "first_physical_contact": null,
+        "first_bilateral_contact": null,
+        "first_valid_nonzero_abstract_tactile": null,
+        "frozen_10_s_scheduled_miss": null,
+        "first_nonzero_tactile_decision_step": null,
+        "most_recent_regular_frame_at_first_contact": null,
+        "first_regular_frame_at_or_after_contact": null,
+        "most_recent_regular_frame_at_first_nonzero_touch": null,
+        "regular_exposure_clock": "sealed materialized nominal replay; online render, inference and estimator latency not measured",
+        "source_group": "e1b14fcb304f85afb875711024fa36eac65ac13f98373976ad097a54866701d3"
+      },
+      "methods": {
+        "V0": {
+          "regular_samples": 55,
+          "contact_regular_samples": 0,
+          "first_initialization_frame": 0,
+          "first_reject_after_last_detector": null,
+          "last_accepted_update_before_contact": null,
+          "last_accurate_update": null,
+          "all_scored_masks_iou": {
+            "sample_count": 55,
+            "median": 0.7661050545094152,
+            "p90": 0.8239103124120841,
+            "min": 0.511903084941541,
+            "max": 0.849925705794948
+          },
+          "all_scored_bboxes_iou": {
+            "sample_count": 55,
+            "median": 0.8811648661343354,
+            "p90": 0.9464162336451089,
+            "min": 0.7419354838709677,
+            "max": 0.9671945701357466
+          },
+          "all_scored_mask_center_error_px": {
+            "sample_count": 55,
+            "median": 3.317938637452744,
+            "p90": 8.908184247626021,
+            "min": 0.4123247122922064,
+            "max": 17.30676213203357
+          },
+          "accepted_update_iou": {
+            "sample_count": 0,
+            "median": null,
+            "p90": null,
+            "min": null,
+            "max": null
+          },
+          "contact_scored_masks_iou": {
+            "sample_count": 0,
+            "median": null,
+            "p90": null,
+            "min": null,
+            "max": null
+          },
+          "frames_after_last_detector": 0,
+          "accepted_new_updates_after_last_detector": 0,
+          "accurate_updates_after_last_detector": 0,
+          "contact_new_updates_accepted": 0,
+          "contact_new_updates_accurate": 0,
+          "frame_classification_counts": {
+            "historical_prior_only": 55
+          },
+          "classification_after_last_detector": {},
+          "classified_exposure_interval_s": {
+            "correct_reject": 0,
+            "track_tp": 0,
+            "track_fp": 0,
+            "avoidable_reject": 0,
+            "reject_accuracy_unknown": 0
+          },
+          "rejection_reasons": {},
+          "regular_supervision_fov_truncated_frames": 0,
+          "regular_supervision_zero_visible_frames": 0,
+          "accepted_track_decision_mask_accuracy_s": 0,
+          "accepted_track_decision_false_accept_s": 0,
+          "decision_overlap": {
+            "detector_rgb_nonzero_overlap": {
+              "decision_rows": 0,
+              "sum_s": 0,
+              "max_continuous_s": 0.0,
+              "unique_regular_frame_ids": [],
+              "unique_paired_tactile_source_steps_count": 0,
+              "unique_historical_detector_frame_ids": []
+            },
+            "tracker_rgb_nonzero_overlap": {
+              "decision_rows": 0,
+              "sum_s": 0,
+              "max_continuous_s": 0.0,
+              "unique_regular_frame_ids": [],
+              "unique_paired_tactile_source_steps_count": 0,
+              "unique_historical_detector_frame_ids": []
+            },
+            "tracker_rgb_nonzero_supervised_overlap": {
+              "decision_rows": 0,
+              "sum_s": 0,
+              "max_continuous_s": 0.0,
+              "unique_regular_frame_ids": [],
+              "unique_paired_tactile_source_steps_count": 0,
+              "unique_historical_detector_frame_ids": []
+            },
+            "tracker_rgbd_nonzero_overlap": {
+              "decision_rows": 0,
+              "sum_s": 0,
+              "max_continuous_s": 0.0,
+              "unique_regular_frame_ids": [],
+              "unique_paired_tactile_source_steps_count": 0,
+              "unique_historical_detector_frame_ids": []
+            },
+            "tracker_rgbd_nonzero_supervised_overlap": {
+              "decision_rows": 0,
+              "sum_s": 0,
+              "max_continuous_s": 0.0,
+              "unique_regular_frame_ids": [],
+              "unique_paired_tactile_source_steps_count": 0,
+              "unique_historical_detector_frame_ids": []
+            },
+            "tracker_contact_nonzero_supervised_overlap": {
+              "decision_rows": 0,
+              "sum_s": 0,
+              "max_continuous_s": 0.0,
+              "unique_regular_frame_ids": [],
+              "unique_paired_tactile_source_steps_count": 0,
+              "unique_historical_detector_frame_ids": []
+            },
+            "tracker_overlap_acquired_during_contact": {
+              "decision_rows": 0,
+              "sum_s": 0,
+              "max_continuous_s": 0.0,
+              "unique_regular_frame_ids": [],
+              "unique_paired_tactile_source_steps_count": 0,
+              "unique_historical_detector_frame_ids": []
+            },
+            "stale_prior_only_nonzero_overlap": {
+              "decision_rows": 0,
+              "sum_s": 0,
+              "max_continuous_s": 0.0,
+              "unique_regular_frame_ids": [],
+              "unique_paired_tactile_source_steps_count": 0,
+              "unique_historical_detector_frame_ids": []
+            },
+            "visual_unavailable_tactile_valid": {
+              "decision_rows": 248,
+              "sum_s": 2.48,
+              "max_continuous_s": 0.33,
+              "unique_regular_frame_ids": [
+                1,
+                2,
+                4,
+                5,
+                8,
+                9,
+                11,
+                12,
+                13,
+                14,
+                15,
+                17,
+                18,
+                21,
+                23,
+                24,
+                25,
+                26,
+                28,
+                29,
+                31,
+                32,
+                34,
+                35,
+                37,
+                38,
+                40,
+                41,
+                45,
+                46,
+                48,
+                49,
+                51,
+                52,
+                54,
+                55,
+                57,
+                59
+              ],
+              "unique_paired_tactile_source_steps_count": 248,
+              "unique_historical_detector_frame_ids": [
+                0,
+                3,
+                6,
+                10,
+                16,
+                19,
+                27,
+                30,
+                33,
+                36,
+                39,
+                43,
+                47,
+                50,
+                53,
+                56
+              ]
+            },
+            "visual_unavailable_tactile_nonzero": {
+              "decision_rows": 0,
+              "sum_s": 0,
+              "max_continuous_s": 0.0,
+              "unique_regular_frame_ids": [],
+              "unique_paired_tactile_source_steps_count": 0,
+              "unique_historical_detector_frame_ids": []
+            }
+          },
+          "after_last_detector_overlap": {
+            "detector_rgb_nonzero_overlap": {
+              "sum_s": 0,
+              "unique_regular_frame_ids": []
+            },
+            "tracker_rgb_nonzero_overlap": {
+              "sum_s": 0,
+              "unique_regular_frame_ids": []
+            },
+            "tracker_rgb_nonzero_supervised_overlap": {
+              "sum_s": 0,
+              "unique_regular_frame_ids": []
+            },
+            "tracker_rgbd_nonzero_overlap": {
+              "sum_s": 0,
+              "unique_regular_frame_ids": []
+            },
+            "tracker_rgbd_nonzero_supervised_overlap": {
+              "sum_s": 0,
+              "unique_regular_frame_ids": []
+            },
+            "tracker_contact_nonzero_supervised_overlap": {
+              "sum_s": 0,
+              "unique_regular_frame_ids": []
+            },
+            "tracker_overlap_acquired_during_contact": {
+              "sum_s": 0,
+              "unique_regular_frame_ids": []
+            },
+            "stale_prior_only_nonzero_overlap": {
+              "sum_s": 0,
+              "unique_regular_frame_ids": []
+            },
+            "visual_unavailable_tactile_valid": {
+              "sum_s": 0,
+              "unique_regular_frame_ids": []
+            },
+            "visual_unavailable_tactile_nonzero": {
+              "sum_s": 0,
+              "unique_regular_frame_ids": []
+            }
+          },
+          "first_contact_side_in_trial": null,
+          "score_threshold_offline": 0.5
+        },
+        "V1": {
+          "regular_samples": 55,
+          "contact_regular_samples": 0,
+          "first_initialization_frame": 0,
+          "first_reject_after_last_detector": null,
+          "last_accepted_update_before_contact": null,
+          "last_accurate_update": {
+            "frame_id": 59,
+            "source_step": 1767,
+            "source_time_s": 3.534,
+            "mask_iou": 0.8025991116960026,
+            "center_error_px": 1.6871020854406014,
+            "contact_label": "no_contact"
+          },
+          "all_scored_masks_iou": {
+            "sample_count": 55,
+            "median": 0.8036068828590337,
+            "p90": 0.8351169012790846,
+            "min": 0.7485177865612648,
+            "max": 0.8482599373247567
+          },
+          "all_scored_bboxes_iou": {
+            "sample_count": 55,
+            "median": 0.9216867469879518,
+            "p90": 0.9555015099258458,
+            "min": 0.8714644351464436,
+            "max": 0.9674290794471834
+          },
+          "all_scored_mask_center_error_px": {
+            "sample_count": 55,
+            "median": 3.345482487551772,
+            "p90": 4.467289949491854,
+            "min": 1.1568341834506675,
+            "max": 4.86470572851322
+          },
+          "accepted_update_iou": {
+            "sample_count": 38,
+            "median": 0.8031029972775181,
+            "p90": 0.8312150562803142,
+            "min": 0.7485177865612648,
+            "max": 0.8482599373247567
+          },
+          "contact_scored_masks_iou": {
+            "sample_count": 0,
+            "median": null,
+            "p90": null,
+            "min": null,
+            "max": null
+          },
+          "frames_after_last_detector": 0,
+          "accepted_new_updates_after_last_detector": 0,
+          "accurate_updates_after_last_detector": 0,
+          "contact_new_updates_accepted": 0,
+          "contact_new_updates_accurate": 0,
+          "frame_classification_counts": {
+            "detector_initialization_or_holding": 17,
+            "correctly_accepted_update": 38
+          },
+          "classification_after_last_detector": {},
+          "classified_exposure_interval_s": {
+            "correct_reject": 0,
+            "track_tp": 2.512,
+            "track_fp": 0,
+            "avoidable_reject": 0,
+            "reject_accuracy_unknown": 0
+          },
+          "rejection_reasons": {},
+          "regular_supervision_fov_truncated_frames": 0,
+          "regular_supervision_zero_visible_frames": 0,
+          "accepted_track_decision_mask_accuracy_s": 2.48,
+          "accepted_track_decision_false_accept_s": 0,
+          "decision_overlap": {
+            "detector_rgb_nonzero_overlap": {
+              "decision_rows": 0,
+              "sum_s": 0,
+              "max_continuous_s": 0.0,
+              "unique_regular_frame_ids": [],
+              "unique_paired_tactile_source_steps_count": 0,
+              "unique_historical_detector_frame_ids": []
+            },
+            "tracker_rgb_nonzero_overlap": {
+              "decision_rows": 0,
+              "sum_s": 0,
+              "max_continuous_s": 0.0,
+              "unique_regular_frame_ids": [],
+              "unique_paired_tactile_source_steps_count": 0,
+              "unique_historical_detector_frame_ids": []
+            },
+            "tracker_rgb_nonzero_supervised_overlap": {
+              "decision_rows": 0,
+              "sum_s": 0,
+              "max_continuous_s": 0.0,
+              "unique_regular_frame_ids": [],
+              "unique_paired_tactile_source_steps_count": 0,
+              "unique_historical_detector_frame_ids": []
+            },
+            "tracker_rgbd_nonzero_overlap": {
+              "decision_rows": 0,
+              "sum_s": 0,
+              "max_continuous_s": 0.0,
+              "unique_regular_frame_ids": [],
+              "unique_paired_tactile_source_steps_count": 0,
+              "unique_historical_detector_frame_ids": []
+            },
+            "tracker_rgbd_nonzero_supervised_overlap": {
+              "decision_rows": 0,
+              "sum_s": 0,
+              "max_continuous_s": 0.0,
+              "unique_regular_frame_ids": [],
+              "unique_paired_tactile_source_steps_count": 0,
+              "unique_historical_detector_frame_ids": []
+            },
+            "tracker_contact_nonzero_supervised_overlap": {
+              "decision_rows": 0,
+              "sum_s": 0,
+              "max_continuous_s": 0.0,
+              "unique_regular_frame_ids": [],
+              "unique_paired_tactile_source_steps_count": 0,
+              "unique_historical_detector_frame_ids": []
+            },
+            "tracker_overlap_acquired_during_contact": {
+              "decision_rows": 0,
+              "sum_s": 0,
+              "max_continuous_s": 0.0,
+              "unique_regular_frame_ids": [],
+              "unique_paired_tactile_source_steps_count": 0,
+              "unique_historical_detector_frame_ids": []
+            },
+            "stale_prior_only_nonzero_overlap": {
+              "decision_rows": 0,
+              "sum_s": 0,
+              "max_continuous_s": 0.0,
+              "unique_regular_frame_ids": [],
+              "unique_paired_tactile_source_steps_count": 0,
+              "unique_historical_detector_frame_ids": []
+            },
+            "visual_unavailable_tactile_valid": {
+              "decision_rows": 0,
+              "sum_s": 0,
+              "max_continuous_s": 0.0,
+              "unique_regular_frame_ids": [],
+              "unique_paired_tactile_source_steps_count": 0,
+              "unique_historical_detector_frame_ids": []
+            },
+            "visual_unavailable_tactile_nonzero": {
+              "decision_rows": 0,
+              "sum_s": 0,
+              "max_continuous_s": 0.0,
+              "unique_regular_frame_ids": [],
+              "unique_paired_tactile_source_steps_count": 0,
+              "unique_historical_detector_frame_ids": []
+            }
+          },
+          "after_last_detector_overlap": {
+            "detector_rgb_nonzero_overlap": {
+              "sum_s": 0,
+              "unique_regular_frame_ids": []
+            },
+            "tracker_rgb_nonzero_overlap": {
+              "sum_s": 0,
+              "unique_regular_frame_ids": []
+            },
+            "tracker_rgb_nonzero_supervised_overlap": {
+              "sum_s": 0,
+              "unique_regular_frame_ids": []
+            },
+            "tracker_rgbd_nonzero_overlap": {
+              "sum_s": 0,
+              "unique_regular_frame_ids": []
+            },
+            "tracker_rgbd_nonzero_supervised_overlap": {
+              "sum_s": 0,
+              "unique_regular_frame_ids": []
+            },
+            "tracker_contact_nonzero_supervised_overlap": {
+              "sum_s": 0,
+              "unique_regular_frame_ids": []
+            },
+            "tracker_overlap_acquired_during_contact": {
+              "sum_s": 0,
+              "unique_regular_frame_ids": []
+            },
+            "stale_prior_only_nonzero_overlap": {
+              "sum_s": 0,
+              "unique_regular_frame_ids": []
+            },
+            "visual_unavailable_tactile_valid": {
+              "sum_s": 0,
+              "unique_regular_frame_ids": []
+            },
+            "visual_unavailable_tactile_nonzero": {
+              "sum_s": 0,
+              "unique_regular_frame_ids": []
+            }
+          },
+          "first_contact_side_in_trial": null,
+          "score_threshold_offline": 0.5
+        },
+        "V2": {
+          "regular_samples": 55,
+          "contact_regular_samples": 0,
+          "first_initialization_frame": 0,
+          "first_reject_after_last_detector": null,
+          "last_accepted_update_before_contact": null,
+          "last_accurate_update": {
+            "frame_id": 59,
+            "source_step": 1767,
+            "source_time_s": 3.534,
+            "mask_iou": 0.8025991116960026,
+            "center_error_px": 1.6871020854406014,
+            "contact_label": "no_contact"
+          },
+          "all_scored_masks_iou": {
+            "sample_count": 55,
+            "median": 0.8036068828590337,
+            "p90": 0.8351169012790846,
+            "min": 0.7485177865612648,
+            "max": 0.8482599373247567
+          },
+          "all_scored_bboxes_iou": {
+            "sample_count": 55,
+            "median": 0.9216867469879518,
+            "p90": 0.9555015099258458,
+            "min": 0.8714644351464436,
+            "max": 0.9674290794471834
+          },
+          "all_scored_mask_center_error_px": {
+            "sample_count": 55,
+            "median": 3.345482487551772,
+            "p90": 4.467289949491854,
+            "min": 1.1568341834506675,
+            "max": 4.86470572851322
+          },
+          "accepted_update_iou": {
+            "sample_count": 38,
+            "median": 0.8031029972775181,
+            "p90": 0.8312150562803142,
+            "min": 0.7485177865612648,
+            "max": 0.8482599373247567
+          },
+          "contact_scored_masks_iou": {
+            "sample_count": 0,
+            "median": null,
+            "p90": null,
+            "min": null,
+            "max": null
+          },
+          "frames_after_last_detector": 0,
+          "accepted_new_updates_after_last_detector": 0,
+          "accurate_updates_after_last_detector": 0,
+          "contact_new_updates_accepted": 0,
+          "contact_new_updates_accurate": 0,
+          "frame_classification_counts": {
+            "detector_initialization_or_holding": 17,
+            "correctly_accepted_update": 38
+          },
+          "classification_after_last_detector": {},
+          "classified_exposure_interval_s": {
+            "correct_reject": 0,
+            "track_tp": 2.512,
+            "track_fp": 0,
+            "avoidable_reject": 0,
+            "reject_accuracy_unknown": 0
+          },
+          "rejection_reasons": {},
+          "regular_supervision_fov_truncated_frames": 0,
+          "regular_supervision_zero_visible_frames": 0,
+          "accepted_track_decision_mask_accuracy_s": 2.48,
+          "accepted_track_decision_false_accept_s": 0,
+          "decision_overlap": {
+            "detector_rgb_nonzero_overlap": {
+              "decision_rows": 0,
+              "sum_s": 0,
+              "max_continuous_s": 0.0,
+              "unique_regular_frame_ids": [],
+              "unique_paired_tactile_source_steps_count": 0,
+              "unique_historical_detector_frame_ids": []
+            },
+            "tracker_rgb_nonzero_overlap": {
+              "decision_rows": 0,
+              "sum_s": 0,
+              "max_continuous_s": 0.0,
+              "unique_regular_frame_ids": [],
+              "unique_paired_tactile_source_steps_count": 0,
+              "unique_historical_detector_frame_ids": []
+            },
+            "tracker_rgb_nonzero_supervised_overlap": {
+              "decision_rows": 0,
+              "sum_s": 0,
+              "max_continuous_s": 0.0,
+              "unique_regular_frame_ids": [],
+              "unique_paired_tactile_source_steps_count": 0,
+              "unique_historical_detector_frame_ids": []
+            },
+            "tracker_rgbd_nonzero_overlap": {
+              "decision_rows": 0,
+              "sum_s": 0,
+              "max_continuous_s": 0.0,
+              "unique_regular_frame_ids": [],
+              "unique_paired_tactile_source_steps_count": 0,
+              "unique_historical_detector_frame_ids": []
+            },
+            "tracker_rgbd_nonzero_supervised_overlap": {
+              "decision_rows": 0,
+              "sum_s": 0,
+              "max_continuous_s": 0.0,
+              "unique_regular_frame_ids": [],
+              "unique_paired_tactile_source_steps_count": 0,
+              "unique_historical_detector_frame_ids": []
+            },
+            "tracker_contact_nonzero_supervised_overlap": {
+              "decision_rows": 0,
+              "sum_s": 0,
+              "max_continuous_s": 0.0,
+              "unique_regular_frame_ids": [],
+              "unique_paired_tactile_source_steps_count": 0,
+              "unique_historical_detector_frame_ids": []
+            },
+            "tracker_overlap_acquired_during_contact": {
+              "decision_rows": 0,
+              "sum_s": 0,
+              "max_continuous_s": 0.0,
+              "unique_regular_frame_ids": [],
+              "unique_paired_tactile_source_steps_count": 0,
+              "unique_historical_detector_frame_ids": []
+            },
+            "stale_prior_only_nonzero_overlap": {
+              "decision_rows": 0,
+              "sum_s": 0,
+              "max_continuous_s": 0.0,
+              "unique_regular_frame_ids": [],
+              "unique_paired_tactile_source_steps_count": 0,
+              "unique_historical_detector_frame_ids": []
+            },
+            "visual_unavailable_tactile_valid": {
+              "decision_rows": 0,
+              "sum_s": 0,
+              "max_continuous_s": 0.0,
+              "unique_regular_frame_ids": [],
+              "unique_paired_tactile_source_steps_count": 0,
+              "unique_historical_detector_frame_ids": []
+            },
+            "visual_unavailable_tactile_nonzero": {
+              "decision_rows": 0,
+              "sum_s": 0,
+              "max_continuous_s": 0.0,
+              "unique_regular_frame_ids": [],
+              "unique_paired_tactile_source_steps_count": 0,
+              "unique_historical_detector_frame_ids": []
+            }
+          },
+          "after_last_detector_overlap": {
+            "detector_rgb_nonzero_overlap": {
+              "sum_s": 0,
+              "unique_regular_frame_ids": []
+            },
+            "tracker_rgb_nonzero_overlap": {
+              "sum_s": 0,
+              "unique_regular_frame_ids": []
+            },
+            "tracker_rgb_nonzero_supervised_overlap": {
+              "sum_s": 0,
+              "unique_regular_frame_ids": []
+            },
+            "tracker_rgbd_nonzero_overlap": {
+              "sum_s": 0,
+              "unique_regular_frame_ids": []
+            },
+            "tracker_rgbd_nonzero_supervised_overlap": {
+              "sum_s": 0,
+              "unique_regular_frame_ids": []
+            },
+            "tracker_contact_nonzero_supervised_overlap": {
+              "sum_s": 0,
+              "unique_regular_frame_ids": []
+            },
+            "tracker_overlap_acquired_during_contact": {
+              "sum_s": 0,
+              "unique_regular_frame_ids": []
+            },
+            "stale_prior_only_nonzero_overlap": {
+              "sum_s": 0,
+              "unique_regular_frame_ids": []
+            },
+            "visual_unavailable_tactile_valid": {
+              "sum_s": 0,
+              "unique_regular_frame_ids": []
+            },
+            "visual_unavailable_tactile_nonzero": {
+              "sum_s": 0,
+              "unique_regular_frame_ids": []
+            }
+          },
+          "first_contact_side_in_trial": null,
+          "score_threshold_offline": 0.5
+        }
+      }
+    },
+    "view_clip_01": {
+      "anchors": {
+        "role": "negative_stress_fov_control",
+        "entire_archive_exposures_or_event_frames": 84,
+        "regular_exposures_evaluated": 77,
+        "event_annotation_frames_excluded": 7,
+        "excluded_annotation_frame_ids": [
+          7,
+          27,
+          31,
+          47,
+          51,
+          79,
+          83
+        ],
+        "last_quality_detector_frame": 81,
+        "last_quality_detector_step": 2500,
+        "last_quality_detector_time_s": 5.0,
+        "first_physical_contact": null,
+        "first_bilateral_contact": null,
+        "first_valid_nonzero_abstract_tactile": null,
+        "frozen_10_s_scheduled_miss": null,
+        "first_nonzero_tactile_decision_step": null,
+        "most_recent_regular_frame_at_first_contact": null,
+        "first_regular_frame_at_or_after_contact": null,
+        "most_recent_regular_frame_at_first_nonzero_touch": null,
+        "regular_exposure_clock": "sealed materialized nominal replay; online render, inference and estimator latency not measured",
+        "source_group": "686f822fb65933afa20c75f1fb6810689c7e59087500953dd5d783ac43850ce2"
+      },
+      "methods": {
+        "V0": {
+          "regular_samples": 77,
+          "contact_regular_samples": 0,
+          "first_initialization_frame": 0,
+          "first_reject_after_last_detector": null,
+          "last_accepted_update_before_contact": null,
+          "last_accurate_update": null,
+          "all_scored_masks_iou": {
+            "sample_count": 77,
+            "median": 0.7044566067240031,
+            "p90": 0.8501259365749627,
+            "min": 0.0,
+            "max": 0.9071097793516752
+          },
+          "all_scored_bboxes_iou": {
+            "sample_count": 77,
+            "median": 0.8174980205859066,
+            "p90": 0.9462786793508674,
+            "min": 0.0,
+            "max": 0.9671945701357466
+          },
+          "all_scored_mask_center_error_px": {
+            "sample_count": 77,
+            "median": 7.032554165342242,
+            "p90": 57.32232271072358,
+            "min": 1.0612246597303536,
+            "max": 152.53997622878796
+          },
+          "accepted_update_iou": {
+            "sample_count": 0,
+            "median": null,
+            "p90": null,
+            "min": null,
+            "max": null
+          },
+          "contact_scored_masks_iou": {
+            "sample_count": 0,
+            "median": null,
+            "p90": null,
+            "min": null,
+            "max": null
+          },
+          "frames_after_last_detector": 1,
+          "accepted_new_updates_after_last_detector": 0,
+          "accurate_updates_after_last_detector": 0,
+          "contact_new_updates_accepted": 0,
+          "contact_new_updates_accurate": 0,
+          "frame_classification_counts": {
+            "historical_prior_only": 77
+          },
+          "classification_after_last_detector": {
+            "historical_prior_only": 1
+          },
+          "classified_exposure_interval_s": {
+            "correct_reject": 0,
+            "track_tp": 0,
+            "track_fp": 0,
+            "avoidable_reject": 0,
+            "reject_accuracy_unknown": 0
+          },
+          "rejection_reasons": {},
+          "regular_supervision_fov_truncated_frames": 21,
+          "regular_supervision_zero_visible_frames": 0,
+          "accepted_track_decision_mask_accuracy_s": 0,
+          "accepted_track_decision_false_accept_s": 0,
+          "decision_overlap": {
+            "detector_rgb_nonzero_overlap": {
+              "decision_rows": 0,
+              "sum_s": 0,
+              "max_continuous_s": 0.0,
+              "unique_regular_frame_ids": [],
+              "unique_paired_tactile_source_steps_count": 0,
+              "unique_historical_detector_frame_ids": []
+            },
+            "tracker_rgb_nonzero_overlap": {
+              "decision_rows": 0,
+              "sum_s": 0,
+              "max_continuous_s": 0.0,
+              "unique_regular_frame_ids": [],
+              "unique_paired_tactile_source_steps_count": 0,
+              "unique_historical_detector_frame_ids": []
+            },
+            "tracker_rgb_nonzero_supervised_overlap": {
+              "decision_rows": 0,
+              "sum_s": 0,
+              "max_continuous_s": 0.0,
+              "unique_regular_frame_ids": [],
+              "unique_paired_tactile_source_steps_count": 0,
+              "unique_historical_detector_frame_ids": []
+            },
+            "tracker_rgbd_nonzero_overlap": {
+              "decision_rows": 0,
+              "sum_s": 0,
+              "max_continuous_s": 0.0,
+              "unique_regular_frame_ids": [],
+              "unique_paired_tactile_source_steps_count": 0,
+              "unique_historical_detector_frame_ids": []
+            },
+            "tracker_rgbd_nonzero_supervised_overlap": {
+              "decision_rows": 0,
+              "sum_s": 0,
+              "max_continuous_s": 0.0,
+              "unique_regular_frame_ids": [],
+              "unique_paired_tactile_source_steps_count": 0,
+              "unique_historical_detector_frame_ids": []
+            },
+            "tracker_contact_nonzero_supervised_overlap": {
+              "decision_rows": 0,
+              "sum_s": 0,
+              "max_continuous_s": 0.0,
+              "unique_regular_frame_ids": [],
+              "unique_paired_tactile_source_steps_count": 0,
+              "unique_historical_detector_frame_ids": []
+            },
+            "tracker_overlap_acquired_during_contact": {
+              "decision_rows": 0,
+              "sum_s": 0,
+              "max_continuous_s": 0.0,
+              "unique_regular_frame_ids": [],
+              "unique_paired_tactile_source_steps_count": 0,
+              "unique_historical_detector_frame_ids": []
+            },
+            "stale_prior_only_nonzero_overlap": {
+              "decision_rows": 0,
+              "sum_s": 0,
+              "max_continuous_s": 0.0,
+              "unique_regular_frame_ids": [],
+              "unique_paired_tactile_source_steps_count": 0,
+              "unique_historical_detector_frame_ids": []
+            },
+            "visual_unavailable_tactile_valid": {
+              "decision_rows": 391,
+              "sum_s": 3.9,
+              "max_continuous_s": 1.33,
+              "unique_regular_frame_ids": [
+                1,
+                2,
+                4,
+                5,
+                8,
+                9,
+                11,
+                12,
+                14,
+                15,
+                17,
+                18,
+                20,
+                21,
+                22,
+                23,
+                24,
+                26,
+                28,
+                30,
+                32,
+                34,
+                35,
+                37,
+                38,
+                40,
+                41,
+                43,
+                44,
+                45,
+                46,
+                48,
+                49,
+                50,
+                52,
+                53,
+                54,
+                55,
+                56,
+                57,
+                58,
+                59,
+                60,
+                61,
+                62,
+                63,
+                64,
+                66,
+                67,
+                68,
+                69,
+                70,
+                71,
+                72,
+                73,
+                75,
+                76,
+                78,
+                80,
+                82
+              ],
+              "unique_paired_tactile_source_steps_count": 391,
+              "unique_historical_detector_frame_ids": [
+                0,
+                3,
+                6,
+                10,
+                13,
+                16,
+                19,
+                25,
+                29,
+                33,
+                36,
+                39,
+                42,
+                65,
+                74,
+                77,
+                81
+              ]
+            },
+            "visual_unavailable_tactile_nonzero": {
+              "decision_rows": 0,
+              "sum_s": 0,
+              "max_continuous_s": 0.0,
+              "unique_regular_frame_ids": [],
+              "unique_paired_tactile_source_steps_count": 0,
+              "unique_historical_detector_frame_ids": []
+            }
+          },
+          "after_last_detector_overlap": {
+            "detector_rgb_nonzero_overlap": {
+              "sum_s": 0,
+              "unique_regular_frame_ids": []
+            },
+            "tracker_rgb_nonzero_overlap": {
+              "sum_s": 0,
+              "unique_regular_frame_ids": []
+            },
+            "tracker_rgb_nonzero_supervised_overlap": {
+              "sum_s": 0,
+              "unique_regular_frame_ids": []
+            },
+            "tracker_rgbd_nonzero_overlap": {
+              "sum_s": 0,
+              "unique_regular_frame_ids": []
+            },
+            "tracker_rgbd_nonzero_supervised_overlap": {
+              "sum_s": 0,
+              "unique_regular_frame_ids": []
+            },
+            "tracker_contact_nonzero_supervised_overlap": {
+              "sum_s": 0,
+              "unique_regular_frame_ids": []
+            },
+            "tracker_overlap_acquired_during_contact": {
+              "sum_s": 0,
+              "unique_regular_frame_ids": []
+            },
+            "stale_prior_only_nonzero_overlap": {
+              "sum_s": 0,
+              "unique_regular_frame_ids": []
+            },
+            "visual_unavailable_tactile_valid": {
+              "sum_s": 0.02,
+              "unique_regular_frame_ids": [
+                82
+              ]
+            },
+            "visual_unavailable_tactile_nonzero": {
+              "sum_s": 0,
+              "unique_regular_frame_ids": []
+            }
+          },
+          "first_contact_side_in_trial": null,
+          "score_threshold_offline": 0.5
+        },
+        "V1": {
+          "regular_samples": 77,
+          "contact_regular_samples": 0,
+          "first_initialization_frame": 0,
+          "first_reject_after_last_detector": null,
+          "last_accepted_update_before_contact": null,
+          "last_accurate_update": {
+            "frame_id": 82,
+            "source_step": 2534,
+            "source_time_s": 5.068,
+            "mask_iou": 0.786635792259345,
+            "center_error_px": 3.135771493155919,
+            "contact_label": "no_contact"
+          },
+          "all_scored_masks_iou": {
+            "sample_count": 77,
+            "median": 0.7825443786982249,
+            "p90": 0.8785524855663805,
+            "min": 0.320139697322468,
+            "max": 0.910726454954341
+          },
+          "all_scored_bboxes_iou": {
+            "sample_count": 77,
+            "median": 0.8974293971505349,
+            "p90": 0.9465079365079365,
+            "min": 0.27797628294754284,
+            "max": 0.9674290794471834
+          },
+          "all_scored_mask_center_error_px": {
+            "sample_count": 77,
+            "median": 5.383702213507913,
+            "p90": 8.305908577525491,
+            "min": 2.911732612264187,
+            "max": 37.70980987043368
+          },
+          "accepted_update_iou": {
+            "sample_count": 60,
+            "median": 0.7757754459415911,
+            "p90": 0.8639349796233264,
+            "min": 0.320139697322468,
+            "max": 0.910726454954341
+          },
+          "contact_scored_masks_iou": {
+            "sample_count": 0,
+            "median": null,
+            "p90": null,
+            "min": null,
+            "max": null
+          },
+          "frames_after_last_detector": 1,
+          "accepted_new_updates_after_last_detector": 1,
+          "accurate_updates_after_last_detector": 1,
+          "contact_new_updates_accepted": 0,
+          "contact_new_updates_accurate": 0,
+          "frame_classification_counts": {
+            "detector_initialization_or_holding": 17,
+            "correctly_accepted_update": 54,
+            "incorrectly_accepted_update": 6
+          },
+          "classification_after_last_detector": {
+            "correctly_accepted_update": 1
+          },
+          "classified_exposure_interval_s": {
+            "correct_reject": 0,
+            "track_tp": 3.534,
+            "track_fp": 0.4,
+            "avoidable_reject": 0,
+            "reject_accuracy_unknown": 0
+          },
+          "rejection_reasons": {},
+          "regular_supervision_fov_truncated_frames": 21,
+          "regular_supervision_zero_visible_frames": 0,
+          "accepted_track_decision_mask_accuracy_s": 3.5,
+          "accepted_track_decision_false_accept_s": 0.4,
+          "decision_overlap": {
+            "detector_rgb_nonzero_overlap": {
+              "decision_rows": 0,
+              "sum_s": 0,
+              "max_continuous_s": 0.0,
+              "unique_regular_frame_ids": [],
+              "unique_paired_tactile_source_steps_count": 0,
+              "unique_historical_detector_frame_ids": []
+            },
+            "tracker_rgb_nonzero_overlap": {
+              "decision_rows": 0,
+              "sum_s": 0,
+              "max_continuous_s": 0.0,
+              "unique_regular_frame_ids": [],
+              "unique_paired_tactile_source_steps_count": 0,
+              "unique_historical_detector_frame_ids": []
+            },
+            "tracker_rgb_nonzero_supervised_overlap": {
+              "decision_rows": 0,
+              "sum_s": 0,
+              "max_continuous_s": 0.0,
+              "unique_regular_frame_ids": [],
+              "unique_paired_tactile_source_steps_count": 0,
+              "unique_historical_detector_frame_ids": []
+            },
+            "tracker_rgbd_nonzero_overlap": {
+              "decision_rows": 0,
+              "sum_s": 0,
+              "max_continuous_s": 0.0,
+              "unique_regular_frame_ids": [],
+              "unique_paired_tactile_source_steps_count": 0,
+              "unique_historical_detector_frame_ids": []
+            },
+            "tracker_rgbd_nonzero_supervised_overlap": {
+              "decision_rows": 0,
+              "sum_s": 0,
+              "max_continuous_s": 0.0,
+              "unique_regular_frame_ids": [],
+              "unique_paired_tactile_source_steps_count": 0,
+              "unique_historical_detector_frame_ids": []
+            },
+            "tracker_contact_nonzero_supervised_overlap": {
+              "decision_rows": 0,
+              "sum_s": 0,
+              "max_continuous_s": 0.0,
+              "unique_regular_frame_ids": [],
+              "unique_paired_tactile_source_steps_count": 0,
+              "unique_historical_detector_frame_ids": []
+            },
+            "tracker_overlap_acquired_during_contact": {
+              "decision_rows": 0,
+              "sum_s": 0,
+              "max_continuous_s": 0.0,
+              "unique_regular_frame_ids": [],
+              "unique_paired_tactile_source_steps_count": 0,
+              "unique_historical_detector_frame_ids": []
+            },
+            "stale_prior_only_nonzero_overlap": {
+              "decision_rows": 0,
+              "sum_s": 0,
+              "max_continuous_s": 0.0,
+              "unique_regular_frame_ids": [],
+              "unique_paired_tactile_source_steps_count": 0,
+              "unique_historical_detector_frame_ids": []
+            },
+            "visual_unavailable_tactile_valid": {
+              "decision_rows": 0,
+              "sum_s": 0,
+              "max_continuous_s": 0.0,
+              "unique_regular_frame_ids": [],
+              "unique_paired_tactile_source_steps_count": 0,
+              "unique_historical_detector_frame_ids": []
+            },
+            "visual_unavailable_tactile_nonzero": {
+              "decision_rows": 0,
+              "sum_s": 0,
+              "max_continuous_s": 0.0,
+              "unique_regular_frame_ids": [],
+              "unique_paired_tactile_source_steps_count": 0,
+              "unique_historical_detector_frame_ids": []
+            }
+          },
+          "after_last_detector_overlap": {
+            "detector_rgb_nonzero_overlap": {
+              "sum_s": 0,
+              "unique_regular_frame_ids": []
+            },
+            "tracker_rgb_nonzero_overlap": {
+              "sum_s": 0,
+              "unique_regular_frame_ids": []
+            },
+            "tracker_rgb_nonzero_supervised_overlap": {
+              "sum_s": 0,
+              "unique_regular_frame_ids": []
+            },
+            "tracker_rgbd_nonzero_overlap": {
+              "sum_s": 0,
+              "unique_regular_frame_ids": []
+            },
+            "tracker_rgbd_nonzero_supervised_overlap": {
+              "sum_s": 0,
+              "unique_regular_frame_ids": []
+            },
+            "tracker_contact_nonzero_supervised_overlap": {
+              "sum_s": 0,
+              "unique_regular_frame_ids": []
+            },
+            "tracker_overlap_acquired_during_contact": {
+              "sum_s": 0,
+              "unique_regular_frame_ids": []
+            },
+            "stale_prior_only_nonzero_overlap": {
+              "sum_s": 0,
+              "unique_regular_frame_ids": []
+            },
+            "visual_unavailable_tactile_valid": {
+              "sum_s": 0,
+              "unique_regular_frame_ids": []
+            },
+            "visual_unavailable_tactile_nonzero": {
+              "sum_s": 0,
+              "unique_regular_frame_ids": []
+            }
+          },
+          "first_contact_side_in_trial": null,
+          "score_threshold_offline": 0.5
+        },
+        "V2": {
+          "regular_samples": 77,
+          "contact_regular_samples": 0,
+          "first_initialization_frame": 0,
+          "first_reject_after_last_detector": null,
+          "last_accepted_update_before_contact": null,
+          "last_accurate_update": {
+            "frame_id": 82,
+            "source_step": 2534,
+            "source_time_s": 5.068,
+            "mask_iou": 0.786635792259345,
+            "center_error_px": 3.135771493155919,
+            "contact_label": "no_contact"
+          },
+          "all_scored_masks_iou": {
+            "sample_count": 77,
+            "median": 0.7825443786982249,
+            "p90": 0.8785524855663805,
+            "min": 0.320139697322468,
+            "max": 0.910726454954341
+          },
+          "all_scored_bboxes_iou": {
+            "sample_count": 77,
+            "median": 0.8974293971505349,
+            "p90": 0.9465079365079365,
+            "min": 0.27797628294754284,
+            "max": 0.9674290794471834
+          },
+          "all_scored_mask_center_error_px": {
+            "sample_count": 77,
+            "median": 5.383702213507913,
+            "p90": 8.305908577525491,
+            "min": 2.911732612264187,
+            "max": 37.70980987043368
+          },
+          "accepted_update_iou": {
+            "sample_count": 60,
+            "median": 0.7757754459415911,
+            "p90": 0.8639349796233264,
+            "min": 0.320139697322468,
+            "max": 0.910726454954341
+          },
+          "contact_scored_masks_iou": {
+            "sample_count": 0,
+            "median": null,
+            "p90": null,
+            "min": null,
+            "max": null
+          },
+          "frames_after_last_detector": 1,
+          "accepted_new_updates_after_last_detector": 1,
+          "accurate_updates_after_last_detector": 1,
+          "contact_new_updates_accepted": 0,
+          "contact_new_updates_accurate": 0,
+          "frame_classification_counts": {
+            "detector_initialization_or_holding": 17,
+            "correctly_accepted_update": 54,
+            "incorrectly_accepted_update": 6
+          },
+          "classification_after_last_detector": {
+            "correctly_accepted_update": 1
+          },
+          "classified_exposure_interval_s": {
+            "correct_reject": 0,
+            "track_tp": 3.534,
+            "track_fp": 0.4,
+            "avoidable_reject": 0,
+            "reject_accuracy_unknown": 0
+          },
+          "rejection_reasons": {},
+          "regular_supervision_fov_truncated_frames": 21,
+          "regular_supervision_zero_visible_frames": 0,
+          "accepted_track_decision_mask_accuracy_s": 3.5,
+          "accepted_track_decision_false_accept_s": 0.4,
+          "decision_overlap": {
+            "detector_rgb_nonzero_overlap": {
+              "decision_rows": 0,
+              "sum_s": 0,
+              "max_continuous_s": 0.0,
+              "unique_regular_frame_ids": [],
+              "unique_paired_tactile_source_steps_count": 0,
+              "unique_historical_detector_frame_ids": []
+            },
+            "tracker_rgb_nonzero_overlap": {
+              "decision_rows": 0,
+              "sum_s": 0,
+              "max_continuous_s": 0.0,
+              "unique_regular_frame_ids": [],
+              "unique_paired_tactile_source_steps_count": 0,
+              "unique_historical_detector_frame_ids": []
+            },
+            "tracker_rgb_nonzero_supervised_overlap": {
+              "decision_rows": 0,
+              "sum_s": 0,
+              "max_continuous_s": 0.0,
+              "unique_regular_frame_ids": [],
+              "unique_paired_tactile_source_steps_count": 0,
+              "unique_historical_detector_frame_ids": []
+            },
+            "tracker_rgbd_nonzero_overlap": {
+              "decision_rows": 0,
+              "sum_s": 0,
+              "max_continuous_s": 0.0,
+              "unique_regular_frame_ids": [],
+              "unique_paired_tactile_source_steps_count": 0,
+              "unique_historical_detector_frame_ids": []
+            },
+            "tracker_rgbd_nonzero_supervised_overlap": {
+              "decision_rows": 0,
+              "sum_s": 0,
+              "max_continuous_s": 0.0,
+              "unique_regular_frame_ids": [],
+              "unique_paired_tactile_source_steps_count": 0,
+              "unique_historical_detector_frame_ids": []
+            },
+            "tracker_contact_nonzero_supervised_overlap": {
+              "decision_rows": 0,
+              "sum_s": 0,
+              "max_continuous_s": 0.0,
+              "unique_regular_frame_ids": [],
+              "unique_paired_tactile_source_steps_count": 0,
+              "unique_historical_detector_frame_ids": []
+            },
+            "tracker_overlap_acquired_during_contact": {
+              "decision_rows": 0,
+              "sum_s": 0,
+              "max_continuous_s": 0.0,
+              "unique_regular_frame_ids": [],
+              "unique_paired_tactile_source_steps_count": 0,
+              "unique_historical_detector_frame_ids": []
+            },
+            "stale_prior_only_nonzero_overlap": {
+              "decision_rows": 0,
+              "sum_s": 0,
+              "max_continuous_s": 0.0,
+              "unique_regular_frame_ids": [],
+              "unique_paired_tactile_source_steps_count": 0,
+              "unique_historical_detector_frame_ids": []
+            },
+            "visual_unavailable_tactile_valid": {
+              "decision_rows": 0,
+              "sum_s": 0,
+              "max_continuous_s": 0.0,
+              "unique_regular_frame_ids": [],
+              "unique_paired_tactile_source_steps_count": 0,
+              "unique_historical_detector_frame_ids": []
+            },
+            "visual_unavailable_tactile_nonzero": {
+              "decision_rows": 0,
+              "sum_s": 0,
+              "max_continuous_s": 0.0,
+              "unique_regular_frame_ids": [],
+              "unique_paired_tactile_source_steps_count": 0,
+              "unique_historical_detector_frame_ids": []
+            }
+          },
+          "after_last_detector_overlap": {
+            "detector_rgb_nonzero_overlap": {
+              "sum_s": 0,
+              "unique_regular_frame_ids": []
+            },
+            "tracker_rgb_nonzero_overlap": {
+              "sum_s": 0,
+              "unique_regular_frame_ids": []
+            },
+            "tracker_rgb_nonzero_supervised_overlap": {
+              "sum_s": 0,
+              "unique_regular_frame_ids": []
+            },
+            "tracker_rgbd_nonzero_overlap": {
+              "sum_s": 0,
+              "unique_regular_frame_ids": []
+            },
+            "tracker_rgbd_nonzero_supervised_overlap": {
+              "sum_s": 0,
+              "unique_regular_frame_ids": []
+            },
+            "tracker_contact_nonzero_supervised_overlap": {
+              "sum_s": 0,
+              "unique_regular_frame_ids": []
+            },
+            "tracker_overlap_acquired_during_contact": {
+              "sum_s": 0,
+              "unique_regular_frame_ids": []
+            },
+            "stale_prior_only_nonzero_overlap": {
+              "sum_s": 0,
+              "unique_regular_frame_ids": []
+            },
+            "visual_unavailable_tactile_valid": {
+              "sum_s": 0,
+              "unique_regular_frame_ids": []
+            },
+            "visual_unavailable_tactile_nonzero": {
+              "sum_s": 0,
+              "unique_regular_frame_ids": []
+            }
+          },
+          "first_contact_side_in_trial": null,
+          "score_threshold_offline": 0.5
+        }
+      }
+    }
+  },
+  "frame_rows": 924,
+  "decision_rows": 6135,
+  "n_physical_sources_reused": 3,
+  "physical_sources_with_qualified_contact_track": {
+    "V0": 0,
+    "V1": 1,
+    "V2": 1
+  },
+  "decision_overlap_exposure_scope": "unique latest regular frame IDs are associated clock positions. Only the tracker overlap tiers count updated visual exposures. A stale overlap gets its actual held visual origins in unique_historical_detector_frame_ids.",
+  "mj_steps": 0,
+  "new_rendered_frames": 0,
+  "actual_online_delivery_measured": false
+}

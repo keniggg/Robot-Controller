@@ -1,0 +1,52 @@
+[
+  {
+    "figure": 1,
+    "title": "原碰撞网格在联合八轴局部域内的连续净距",
+    "files": {
+      "figures/numerical_sources/F01.json": "8ae1cbeaa9ecc299a0597e4ce0dbf875092f713e1897d5cc23d137c5952fbbd3",
+      "figures/build_figures.py": "beeec00062aaa27e6bb13360325e7eda08e2bb56a109b2d9c1a7faeabbec402a",
+      "figures/thesis_png/F01.png": "5d686ae031d821fc6f2f2a9830cd2406f9a339d95df5f1fd3d6970873296d04c",
+      "figures/thesis_pdf/F01.pdf": "e8f6201d8facae9beab53ed4787da46c90e63a7e2316ee9f0535deeffd093d5b"
+    }
+  },
+  {
+    "figure": 2,
+    "title": "局部往返参考与固定双指开口",
+    "files": {
+      "figures/numerical_sources/F02.json": "ca2b241aa9045a22c2416affbb77517ed47f9dc48c7b0e4e008fe46b6338b1ce",
+      "figures/build_figures.py": "beeec00062aaa27e6bb13360325e7eda08e2bb56a109b2d9c1a7faeabbec402a",
+      "figures/thesis_png/F02.png": "531a16700d1bd3abec441c420891cdeec81bee393be6831c337682a498ce221d",
+      "figures/thesis_pdf/F02.pdf": "f26a932b79f3b40fd56c397f1d9aceb680e63d1de07f7d08c8e21fb03f0d15e0"
+    }
+  },
+  {
+    "figure": 3,
+    "title": "理想连续模型下的八轴停止可达界",
+    "files": {
+      "figures/numerical_sources/F03.json": "e6a5aa4998be2f87557da7e4ab467b010fbf7766a363a111230723c69c02d6da",
+      "figures/build_figures.py": "beeec00062aaa27e6bb13360325e7eda08e2bb56a109b2d9c1a7faeabbec402a",
+      "figures/thesis_png/F03.png": "478842b60e60fd38c512b67bc83c217ed89c794b0c68d25d14e74f7d6f4440c9",
+      "figures/thesis_pdf/F03.pdf": "1fefbfc71d139fa264fe05054c1b1837a7d15da32cc136328bdb7a6641e8a7ed"
+    }
+  },
+  {
+    "figure": 4,
+    "title": "双指软约束储能切片与剩余能量预算",
+    "files": {
+      "figures/numerical_sources/F04.json": "1b4c59a96cac5cff10df708f67fe0a40b87ff7878c59385315d94bdc7908b6f3",
+      "figures/build_figures.py": "beeec00062aaa27e6bb13360325e7eda08e2bb56a109b2d9c1a7faeabbec402a",
+      "figures/thesis_png/F04.png": "0aae5d3ac21c07c53455ed7f6848fe02d35ba9f111349fae788324942f8098c3",
+      "figures/thesis_pdf/F04.pdf": "a8a8e1620a67b10cbf54683e46f16a312f0f45b84e5c5542ef006c96344ee410"
+    }
+  },
+  {
+    "figure": 5,
+    "title": "三段历史静止参考的末帧八轴误差",
+    "files": {
+      "figures/numerical_sources/F05.json": "9046a631e66ea26ab1db9d9b804d03562375fda812fbe514468f62e2dbc300f6",
+      "figures/build_figures.py": "beeec00062aaa27e6bb13360325e7eda08e2bb56a109b2d9c1a7faeabbec402a",
+      "figures/thesis_png/F05.png": "1a0c7ec0f32597ed2b0f87f06e2941e63d41927c5a63463588bfb44779a70d6d",
+      "figures/thesis_pdf/F05.pdf": "3e7fdc882f583c79b784b2353b2dc0577146c4d03d8bc028c508249e83b40fe5"
+    }
+  }
+]

@@ -1,0 +1,35 @@
+--- /home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/simulation_validation/async_transport.py
++++ /home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/.runtime/simulation_resume_r1017/staging_resume_r1539/clock_atomic_r1559/async_transport_atomic.py
+@@ -38,6 +38,14 @@
+ 
+     def install(self):
+         super().install()
++        # ROS Time.now and already-imported ROS getter aliases read this cache.
++        # Its object assignment is the single public source-time publication;
++        # advance's internal now_ns may precede it while another thread runs.
++        # Keep those original ROS functions intact and route the task clock and
++        # top-level getters to the same publication, without widening checks.
++        self._source_rostime=self.rospy.rostime.get_rostime
++        self.rospy.get_rostime=self._source_rostime
++        self.rospy.get_time=lambda:self._source_rostime().to_sec()
+         original_hook=threading.excepthook
+         def capture_exception(args):
+             if self.record_shutdown(args.thread.name,args.exc_value):
+@@ -54,7 +62,7 @@
+             setattr(self.rospy,name,value)
+         if self.task_clock_binding is not None:
+             from .task_clock import TaskClock
+-            self.task_clock=TaskClock(lambda:self.now_ns,self.task_clock_binding,self.task_clock_output)
++            self.task_clock=TaskClock(lambda:self._source_rostime().to_nsec(),self.task_clock_binding,self.task_clock_output)
+         return self
+ 
+     def record_shutdown(self,worker,exc):
+@@ -70,7 +78,7 @@
+         # Source time is simulation time; actual wall deadlines and profiling
+         # must not freeze merely because a callback is waiting for new input.
+         proxy=SimpleNamespace(**{n:getattr(time,n) for n in dir(time) if not n.startswith('__')})
+-        proxy.time=lambda:self.now_ns/1e9;proxy.time_ns=lambda:self.now_ns
++        proxy.time=lambda:self._source_rostime().to_sec();proxy.time_ns=lambda:self._source_rostime().to_nsec()
+         for name,module in list(sys.modules.items()):
+             if name.startswith(('alicia_grasp_modes.','alicia_flexible_grasp.',
+                                 '_alicia_original_','_simulation_original_')) and getattr(module,'time',None) is time:

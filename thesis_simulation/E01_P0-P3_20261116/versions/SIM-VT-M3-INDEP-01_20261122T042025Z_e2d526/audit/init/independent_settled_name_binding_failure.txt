@@ -1,0 +1,1 @@
+UnboundLocalError: local variable original referenced before assignment in stage_inputs. Launcher exited before invoking isolation; zero integrator calls and no reference writes. Distinct name fixture_writer fixes the Python local binding only.

@@ -1,0 +1,23 @@
+{
+  "config": "configs/observation_vision.json",
+  "sha256": "0fd4d5cb46756887a16a7221d19d90e9ed8b0538e4b58c72ec56c270bea120dd",
+  "stride": 3,
+  "anchor_rule": {
+    "parameters": {
+      "conf": 0.5,
+      "iou": 0.45,
+      "imgsz": 640,
+      "device": "cpu",
+      "target_class": "carton",
+      "expected_task": "segment",
+      "require_instance_mask": true
+    },
+    "torch_version": "2.4.1+cpu",
+    "ultralytics_version": "8.4.80",
+    "opencv_version": "4.13.0",
+    "class_map": {
+      "0": "carton"
+    }
+  },
+  "replay": "exact archived delivered detector messages"
+}

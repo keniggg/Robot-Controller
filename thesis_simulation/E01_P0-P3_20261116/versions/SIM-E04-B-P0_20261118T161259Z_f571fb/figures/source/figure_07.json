@@ -1,0 +1,129 @@
+{
+  "figure_id": "figure_07",
+  "scope": "software_fixture",
+  "units_as_in_source": true,
+  "sources": [
+    {
+      "path": "certificates/invalidation_cases.json",
+      "sha256": "84dbd22451a664988354b959b66a29d9a592e59292e02347e8216e6ebc7fedc5"
+    },
+    {
+      "path": "certificates/schema.json",
+      "sha256": "e61bf5b1af320866648e2761ca4bec3f7adb89521b70fc86679926216b0334a6"
+    },
+    {
+      "path": "scripts/figures_p0.py",
+      "sha256": "28557c63aac157f74d2cd2a32cf95c6e24f8ed1f6538d7d9fd699c618de6591f"
+    }
+  ],
+  "data": [
+    {
+      "case_id": "fixture_match",
+      "condition_zh": "全部输入一致",
+      "expected_status_or_reason": "NON_AUTHORIZING_FIXTURE_MATCH",
+      "observed_status": "NON_AUTHORIZING_FIXTURE_MATCH",
+      "observed_reason": "software_fixture_has_no_motion_authority",
+      "motion_permitted": false,
+      "passed": true
+    },
+    {
+      "case_id": "model_changed",
+      "condition_zh": "模型变更",
+      "expected_status_or_reason": "certificate_model_package_hash_mismatch",
+      "observed_status": "REJECTED",
+      "observed_reason": "certificate_model_package_hash_mismatch",
+      "motion_permitted": false,
+      "passed": true
+    },
+    {
+      "case_id": "scene_changed",
+      "condition_zh": "场景变更",
+      "expected_status_or_reason": "certificate_scene_hash_mismatch",
+      "observed_status": "REJECTED",
+      "observed_reason": "certificate_scene_hash_mismatch",
+      "motion_permitted": false,
+      "passed": true
+    },
+    {
+      "case_id": "state_changed",
+      "condition_zh": "公开状态变更",
+      "expected_status_or_reason": "certificate_start_state_hash_mismatch",
+      "observed_status": "REJECTED",
+      "observed_reason": "certificate_start_state_hash_mismatch",
+      "motion_permitted": false,
+      "passed": true
+    },
+    {
+      "case_id": "target_changed",
+      "condition_zh": "运动目标变更",
+      "expected_status_or_reason": "certificate_target_state_hash_mismatch",
+      "observed_status": "REJECTED",
+      "observed_reason": "certificate_target_state_hash_mismatch",
+      "motion_permitted": false,
+      "passed": true
+    },
+    {
+      "case_id": "path_changed",
+      "condition_zh": "路径变更",
+      "expected_status_or_reason": "certificate_path_hash_mismatch",
+      "observed_status": "REJECTED",
+      "observed_reason": "certificate_path_hash_mismatch",
+      "motion_permitted": false,
+      "passed": true
+    },
+    {
+      "case_id": "expiry",
+      "condition_zh": "有效期结束",
+      "expected_status_or_reason": "certificate_expired",
+      "observed_status": "REJECTED",
+      "observed_reason": "certificate_expired",
+      "motion_permitted": false,
+      "passed": true
+    },
+    {
+      "case_id": "collision_failed",
+      "condition_zh": "碰撞检查失败",
+      "expected_status_or_reason": "check_evidence_changed_or_missing",
+      "observed_status": "REJECTED",
+      "observed_reason": "check_evidence_changed_or_missing",
+      "motion_permitted": false,
+      "passed": true
+    },
+    {
+      "case_id": "kinematics_failed",
+      "condition_zh": "运动学检查失败",
+      "expected_status_or_reason": "check_evidence_changed_or_missing",
+      "observed_status": "REJECTED",
+      "observed_reason": "check_evidence_changed_or_missing",
+      "motion_permitted": false,
+      "passed": true
+    },
+    {
+      "case_id": "dynamics_missing",
+      "condition_zh": "动态证据缺失",
+      "expected_status_or_reason": "check_evidence_changed_or_missing",
+      "observed_status": "REJECTED",
+      "observed_reason": "check_evidence_changed_or_missing",
+      "motion_permitted": false,
+      "passed": true
+    },
+    {
+      "case_id": "request_missing",
+      "condition_zh": "必要输入缺失",
+      "expected_status_or_reason": "request_fields_missing_or_unexpected",
+      "observed_status": "REJECTED",
+      "observed_reason": "request_fields_missing_or_unexpected",
+      "motion_permitted": false,
+      "passed": true
+    },
+    {
+      "case_id": "certificate_missing",
+      "condition_zh": "证书缺失",
+      "expected_status_or_reason": "motion_certificate_missing",
+      "observed_status": "REJECTED",
+      "observed_reason": "motion_certificate_missing",
+      "motion_permitted": false,
+      "passed": true
+    }
+  ]
+}

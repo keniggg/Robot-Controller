@@ -1,0 +1,11 @@
+--- observed_state_only.urdf
++++ observed_state_measured_camera_collision.urdf
+@@ -423,7 +423,7 @@
+         rpy="0 0 0" />
+       <geometry>
+         <mesh
+-          filename="package://alicia_d_descriptions/meshes/Grasp_base.STL" />
++          filename="package://alicia_d_descriptions/meshes/Grasp_base_measured_camera.STL" />
+       </geometry>
+     </collision>
+   </link>

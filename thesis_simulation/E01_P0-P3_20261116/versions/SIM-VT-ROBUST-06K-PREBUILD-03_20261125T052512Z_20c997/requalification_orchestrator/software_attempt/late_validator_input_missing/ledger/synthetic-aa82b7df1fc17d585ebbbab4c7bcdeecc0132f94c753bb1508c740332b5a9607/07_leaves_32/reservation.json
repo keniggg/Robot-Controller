@@ -1,0 +1,12 @@
+{
+  "build_id": "synthetic-postbuild-interface",
+  "mode": "synthetic",
+  "manifest_sha256": "28807fa12e2a8e71d16e7fe4ddb236968ee8b5c6d0ae36acb5b4c693c7aaedf3",
+  "custody_claim_sha256": "c608a44eab81c2cf1a9cc294f2c5572693af13932be4e96a270f4f554885b0c2",
+  "index": 7,
+  "stage": "leaves_32",
+  "previous_receipt_sha256": "9187da0aba66978568bcab0716aebc0bde85115ad4a4c73af7d194190f69bb1a",
+  "attempt_budget": 1,
+  "execution_budget": 0,
+  "start_monotonic_ns": 13706757963300
+}

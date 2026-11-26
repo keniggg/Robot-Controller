@@ -1,0 +1,20 @@
+--- original/simulation_validation/test_planning_diagnostics.py
++++ staging/test_planning_diagnostics.py
+@@ -122,7 +122,16 @@
+     wrapped=d.capture_observation_support(original)
+     for _ in range(3): assert wrapped(prepared,None,None) is result
+     assert len(called)==3 and d.observation_support_count==258
+-    assert [p.name for p in tmp_path.iterdir()]==['observation_support_0256.json']
++    from simulation_validation.evidence import checked_path, reference
++    assert sorted(p.name for p in tmp_path.iterdir()) == [
++        'observation_support_0256.json', 'observation_support_0256_metrics.json']
++    report = tmp_path/'observation_support_0256.json'
++    metrics = json.loads((tmp_path/'observation_support_0256_metrics.json').read_bytes())
++    assert metrics['record'] == reference(report)
++    assert checked_path(metrics['record']) == report
++    assert json.loads(report.read_bytes())['schema'] == 2
++    assert metrics['codec'] == 'lossless_support_ticket_arrays_v1'
++    assert metrics['blob_occurrences'] == 0
+ 
+ 
+ def test_observation_support_original_exception_remains_unmodified(tmp_path):

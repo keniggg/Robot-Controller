@@ -1,0 +1,83 @@
+{
+  "status": "BLOCKED",
+  "native_stop_reachable_set_subset_of_local_safe_domain": "UNPROVEN",
+  "first_integration": "BLOCKED",
+  "continuous_ideal_model": "PASS_CONDITIONAL",
+  "hardware_safety_claim": false,
+  "ideal_local_geometry_lower_m": 0.043497049349250014,
+  "ideal_coordinate_max_deviation": [
+    0.010039513035350315,
+    0.015004119214351519,
+    0.017061709262999155,
+    0.011392566859048952,
+    0.013340107878058737,
+    0.014219589059618072,
+    0.006763800318857751,
+    0.0067637903638973025
+  ],
+  "ideal_velocity_upper": [
+    7.602824886085056,
+    11.18662548912289,
+    19.338330830915748,
+    28.63007764321344,
+    32.23631929342106,
+    27.825835399999914,
+    4.003834473642952,
+    4.003834236551974
+  ],
+  "axis_units": [
+    "rad",
+    "rad",
+    "rad",
+    "rad",
+    "rad",
+    "rad",
+    "m",
+    "m"
+  ],
+  "frozen_path": {
+    "sha256": "0522144d17e17bde57a9116a20d62f8bbd6e83b9f2644fb2f535090c014ebb83",
+    "manifest_sha256": "b6cb0ebe05590fea9425f5d0072525c19d9956acec2379c3187e9ecae7c43663",
+    "rows": 247,
+    "intervals": 246,
+    "reference_span_s": 0.492,
+    "measured_total_variation": [
+      0.000600000000000378,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "remaining_budget_analysis": "native_error_budget_target.json",
+  "path_amplitude_J1_rad": 0.00015,
+  "conditional_amplitude_strict_upper_J1_rad": 0.00031615519380749537,
+  "min_nonideal_budget_remaining_J": 0.0011494310365663177,
+  "native_nonideal_energy_upper_J": null,
+  "native_stopping_time_bound_s": null,
+  "native_hold_drift_bound": null,
+  "controller_ack_wall_bound_ns": null,
+  "actual_post_stop_clearance_bound_m": null,
+  "collision_observed_in_proposed_actual_trajectory": null,
+  "native_physical_trial_count": 0,
+  "missing_invariants": [
+    "qualified native discrete transition/storage or validated finite-horizon interval enclosure",
+    "initial and time-evolving equality storage, warmstart and numerical energy defect",
+    "physical eight-axis settling and hold bounds; end-to-end stop acceptance bound with unique actual writer"
+  ],
+  "provenance": {
+    "reachable_sets/reachable_set_model.json": "3ecece2b7c1db74a058281b6c983a756783b98063d4a4f26fe6f93d0e3b696fd",
+    "reachable_sets/zero_step_dynamics.json": "990531c5ae2b2953b4c85bab7ae62de048e005bbd3deee4e0d8923bd36e16204",
+    "reachable_sets/soft_constraint_power_witness.csv": "8baa89e3c997b5436ce58fc1ec3055d20cd7fd676c1d4c1e59a434724d1f99c8",
+    "reachable_sets/soft_storage_slice.csv": "eca71f94d69ed28bdcc9feda457af0a142776833cd078b21d00de773909a87d6",
+    "reachable_sets/native_error_budget_target.json": "83657f94f3993dcd2f2249fec46eefdb4d134e4269c867e15bb562d939cdd3e3",
+    "bench_trajectory/bench_path.npz": "0522144d17e17bde57a9116a20d62f8bbd6e83b9f2644fb2f535090c014ebb83",
+    "reachable_sets/stop_reachable_set.csv": "d0d67684580e58a8b6861c8a72532ccd331ae946bfedf4e3efe99ee20e79429c",
+    "reachable_sets/clearance_over_reachable_set.csv": "e003585416c7efa3bc485e8004902b443e3458450add14415e85494d87594993",
+    "local_safe_domain/local_safe_domain.json": "f74e0867e6d0ad361720bace44c0785f261049466709bd323049e90afc2386a6",
+    "local_safe_domain/geometry_proof.json": "d869ba94d94f1a4a87f2c019fb06df546cea48de96b6b7d8acee16ebc89f4046"
+  }
+}

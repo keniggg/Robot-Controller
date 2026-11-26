@@ -1,0 +1,60 @@
+{
+  "actual_aperture_m": 0.049999493996214055,
+  "contacts": [],
+  "initial_ctrl": [
+    -1.8607186957052828,
+    0.3390097541227267,
+    -0.11351457830353745,
+    -0.010737865515199488,
+    -0.3712233506683252,
+    -0.006135923151542565,
+    -0.025,
+    0.025
+  ],
+  "initial_qpos": [
+    -1.8607186957052828,
+    0.3390097541227267,
+    -0.11351457830353745,
+    -0.010737865515199488,
+    -0.3712233506683252,
+    -0.006135923151542565,
+    -0.025,
+    0.025,
+    -0.10774454,
+    -0.35981311,
+    0.00625,
+    0.39502887597476455,
+    0.0,
+    0.0,
+    0.9186687036936189
+  ],
+  "initial_qvel": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "initial_scene": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-FIXTURE-02_20261119T095348Z_f41a80/configs/initial_scene.json",
+    "sha256": "4cc89fca247f0ceea9a0e99bd9711d3be1acaf23447564df0af79212a67c7f8d"
+  },
+  "mj_step_calls": 0,
+  "model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+  "passed": false,
+  "reason": "RESEARCH_CARTON_INITIAL_TARGET_SUPPORT_MISSING",
+  "requested_opening_m": 0.05,
+  "schema": 1,
+  "scope": "same-model original worker reset and contact classifier, no path or closure",
+  "simulation_time_s": 0.0,
+  "source_group_id": "SIM-VT-FIXTURE-02_carton_fixed_scene_development_01"
+}

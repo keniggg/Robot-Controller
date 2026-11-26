@@ -1,0 +1,14 @@
+{
+  "phase": "static derived at source step 128, after forward",
+  "active_support_contact_points": 4,
+  "constraint_rows": 17,
+  "total_normal_N": 0.051498575133247015,
+  "archived_support_up_N": 0.05149857513324701,
+  "max_abs_contact_wrench_component_difference": 1.734723475976807e-18,
+  "actuator_activation_elements": 0,
+  "max_abs_actuator_force_difference": 0.0,
+  "archive_trajectory": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/raw/independent_settled/trajectory.jsonl",
+  "archive_trajectory_sha256": "a7dd563453d14743dff7de1eab2d5ea0cbf54fa198f499883d36f3d71d307ef4",
+  "solver_output_time_s": 0.25600000000000017,
+  "robot_target_contacts": 0
+}

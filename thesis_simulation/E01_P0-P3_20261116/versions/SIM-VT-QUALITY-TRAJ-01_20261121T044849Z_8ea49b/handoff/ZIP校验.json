@@ -1,0 +1,11 @@
+{
+  "file": "Windows_手动交接_SIM-VT-QUALITY-TRAJ-01_20261121T044849Z_8ea49b.zip",
+  "bytes": 354365153,
+  "sha256": "ec13dfe67bb65dd3a593a0e724a8f69204480add68b08b4931d9e74409f7e808",
+  "verified_member_count_including_manifest": 8915,
+  "verified_payload_files": 8914,
+  "manifest_file": "文件清单.csv",
+  "manifest_sha256": "c65602c200cdd2f37b9e91ea7ef656bce15eb75a2e2db7d52e161014ecf1af63",
+  "payload_bytes": 3146173623,
+  "source_readback_verified": true
+}

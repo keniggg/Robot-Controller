@@ -1,0 +1,37 @@
+{
+  "dt_s": 0.002,
+  "max_reference_samples": 35665,
+  "exact_formal_steps": 35664,
+  "max_simulation_seconds": 71.328,
+  "wall_limit_s": 600,
+  "progress_watchdog_s": 5,
+  "individual_step_guard_s": 2,
+  "shutter_hold_guard_samples": 101,
+  "reference_phase_order": [
+    "source_hold",
+    "transition",
+    "move_A",
+    "hold_A",
+    "move_B",
+    "hold_B"
+  ],
+  "exposure_local_steps_from_first_hold": [
+    500,
+    534,
+    567,
+    600,
+    634
+  ],
+  "hold_samples": 667,
+  "finger_reference_m": [
+    -0.025,
+    0.025
+  ],
+  "zero_robot_object_contact": true,
+  "formal_attempt_budget": 1,
+  "same_source_preparation": true,
+  "clock": "lockstep, original 2ms physics clock and CLOCK_MONOTONIC",
+  "frozen_before_trial": true,
+  "detector": "single warmed instance, read-only no action dispatch",
+  "hardware": false
+}

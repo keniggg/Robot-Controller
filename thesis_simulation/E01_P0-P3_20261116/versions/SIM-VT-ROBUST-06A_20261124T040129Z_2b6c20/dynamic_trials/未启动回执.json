@@ -1,0 +1,37 @@
+{
+  "status": "NOT_STARTED",
+  "decision_sha256": "ccfa63e015e22ef7673d40e73bc4965214a4e2396324fd1827d3f68559345ec9",
+  "trial_id": null,
+  "reason": "C 与 N 阻断，D 与 O 部分满足。未产生物理试次及对应的实际输出。",
+  "actual": {
+    "physics_steps": 0,
+    "simulation_time_advanced_s": 0,
+    "native_control_dispatch": 0,
+    "physical_trials": 0,
+    "independent_physical_groups": 0,
+    "hardware_connections": 0,
+    "ROS_motion_nodes_started": 0,
+    "carton_contacts": 0,
+    "RGBD_exposures": 0,
+    "YOLO_forwards": 0
+  },
+  "dynamic_measurements": {
+    "tracking_error8": null,
+    "velocity8": null,
+    "acceleration8": null,
+    "request_to_accept_wall_s": null,
+    "accept_to_freeze_wall_s": null,
+    "freeze_to_arm_settled_s": null,
+    "freeze_to_finger_settled_s": null,
+    "request_to_all_settled_s": null,
+    "max_joint_displacement": null,
+    "max_Link6_origin_displacement_m": null,
+    "max_Link8_surface_displacement_m": null,
+    "extra_left_right_closure_m": null,
+    "min_clearance_during_stop_m": null,
+    "hold_drift": null,
+    "actual_vs_predicted_stop_envelope": null
+  },
+  "method_B": "NOT_STARTED",
+  "M0_M6": "HOLD"
+}

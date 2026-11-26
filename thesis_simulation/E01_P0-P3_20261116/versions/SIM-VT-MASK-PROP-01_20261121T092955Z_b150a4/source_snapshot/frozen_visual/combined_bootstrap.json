@@ -1,0 +1,120 @@
+{
+  "status": "COMBINED_PROCESS_BOOTSTRAP_PASS",
+  "run_id": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508_formal",
+  "pid": 3,
+  "started_monotonic_ns": 70409577101842,
+  "ready_monotonic_ns": 70423673607086,
+  "numerical_import_started_ns": 70409633431164,
+  "numerical_import_finished_ns": 70423621059418,
+  "python_executable": "/usr/bin/python3",
+  "python_version": "3.8.10 (default, Mar 18 2025, 20:04:55) \n[GCC 9.4.0]",
+  "numpy_present_at_entry": false,
+  "original_worker_imported_after_runtime_setup": true,
+  "sys_path": [
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/vendor/pyopengl_3_1_7",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3",
+    "/home/zhuyupei/.local/lib/python3.8/site-packages",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508/raw/contact_attempt_001/bootstrap",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508/source/worktree",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508/source/worktree/src/alicia_grasp_modes/src",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508/source/worktree/src/alicia_flexible_grasp_supervisor/src",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508/source/worktree/tools",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508/source/worktree/devel/lib/python3/dist-packages",
+    "/opt/ros/noetic/lib/python3/dist-packages",
+    "/usr/lib/python38.zip",
+    "/usr/lib/python3.8",
+    "/usr/lib/python3.8/lib-dynload",
+    "/usr/local/lib/python3.8/dist-packages",
+    "/usr/lib/python3/dist-packages"
+  ],
+  "vision_config_sha256": "616b5561150507ea28ad5480ab5836181e50a55d848deebb1f675c2c4d2ddcae",
+  "frozen_weights": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/source_snapshot/active_worktree/carton_segment_model/best.pt",
+    "sha256": "8aa5ff5112ac9912471323feaba61d3ecc955b91959233d57ba6c41857853ef6"
+  },
+  "module_origins": {
+    "numpy": {
+      "version": "1.24.4",
+      "file": "/home/zhuyupei/.local/lib/python3.8/site-packages/numpy/__init__.py",
+      "sha256": "edd18feff93348beb02f392959e80b9fda1875a842d7f9760847f32386fdfd48",
+      "search_path": [
+        "/home/zhuyupei/.local/lib/python3.8/site-packages/numpy"
+      ]
+    },
+    "mujoco": {
+      "version": "3.2.3",
+      "file": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/__init__.py",
+      "sha256": "2e7b930b5a75907bfe5fee8a38f51d6ade236bad1ae8898f47f889be1dcfab32",
+      "search_path": [
+        "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco"
+      ]
+    },
+    "cv2": {
+      "version": "4.13.0",
+      "file": "/home/zhuyupei/.local/lib/python3.8/site-packages/cv2/__init__.py",
+      "sha256": "936bd94c5a5debf0212fc751af79d3a163652f3e850259df2159db6aa3ed8ad8",
+      "search_path": [
+        "/home/zhuyupei/.local/lib/python3.8/site-packages/cv2"
+      ]
+    },
+    "torch": {
+      "version": "2.4.1+cpu",
+      "file": "/home/zhuyupei/.local/lib/python3.8/site-packages/torch/__init__.py",
+      "sha256": "34fd26c3046775a70a6a654df60afb362b2f2e98b2f9b8e713c8763b7a80ff83",
+      "search_path": [
+        "/home/zhuyupei/.local/lib/python3.8/site-packages/torch"
+      ]
+    },
+    "ultralytics": {
+      "version": "8.4.80",
+      "file": "/home/zhuyupei/.local/lib/python3.8/site-packages/ultralytics/__init__.py",
+      "sha256": "0694ac2c529507c71ee797be55e865e7b7891b9ee00a891a1feac312db99a4e8",
+      "search_path": [
+        "/home/zhuyupei/.local/lib/python3.8/site-packages/ultralytics"
+      ]
+    },
+    "matplotlib": {
+      "version": "3.7.5",
+      "file": "/home/zhuyupei/.local/lib/python3.8/site-packages/matplotlib/__init__.py",
+      "sha256": "0210e48bc9c505e50625717f3a7a5399ee2f846882e83b8e1a7a11af6f9fca4f",
+      "search_path": [
+        "/home/zhuyupei/.local/lib/python3.8/site-packages/matplotlib"
+      ]
+    },
+    "mpl_toolkits": {
+      "version": null,
+      "file": "/usr/lib/python3/dist-packages/mpl_toolkits/__init__.py",
+      "sha256": "c38b82e5f241e83edbbe9bcfdcb8747f11071b32fbc8b7c950e38260a0059edb",
+      "search_path": [
+        "/home/zhuyupei/.local/lib/python3.8/site-packages/mpl_toolkits",
+        "/usr/lib/python3/dist-packages/mpl_toolkits"
+      ]
+    },
+    "mplot3d": {
+      "version": null,
+      "file": "/home/zhuyupei/.local/lib/python3.8/site-packages/mpl_toolkits/mplot3d/__init__.py",
+      "sha256": "7c7f4774c7c532f8db216ab2da08d09e6da6dda7b50af2e2b87e8bc0a1e8d242",
+      "search_path": [
+        "/home/zhuyupei/.local/lib/python3.8/site-packages/mpl_toolkits/mplot3d"
+      ]
+    }
+  },
+  "numeric_environment": "shared pinned NumPy instance, verified again against original load_engine in worker",
+  "expected_versions": {
+    "numpy": "1.24.4",
+    "mujoco": "3.2.3",
+    "cv2": "4.13.0",
+    "torch": "2.4.1+cpu",
+    "ultralytics": "8.4.80",
+    "matplotlib": "3.7.5"
+  },
+  "yolo_class": "ultralytics.models.yolo.model.YOLO",
+  "cache_locations": {
+    "YOLO_CONFIG_DIR": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508/raw/contact_attempt_001/runtime/ultralytics",
+    "TORCH_HOME": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508/raw/contact_attempt_001/runtime/torch",
+    "MPLCONFIGDIR": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508/raw/contact_attempt_001/runtime/matplotlib",
+    "XDG_CACHE_HOME": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508/raw/contact_attempt_001/runtime/cache"
+  },
+  "hardware_access": false
+}

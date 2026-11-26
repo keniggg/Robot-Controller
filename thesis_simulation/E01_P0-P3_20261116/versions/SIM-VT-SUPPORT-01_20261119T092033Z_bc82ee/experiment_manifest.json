@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "task": "SIM-VT-SUPPORT-01_20261119T092033Z_bc82ee",
+  "status": {
+    "stop_phase": "P2_CASE_D",
+    "native_fcl_start_valid": false,
+    "native_state_replay_count": 1,
+    "fcl_scene_readback_count": 1,
+    "diagnostic_shift_queries": 4,
+    "probe_original_and_diagnostic_calls": 2,
+    "p3_recovery_regression": "NOT_ENTERED",
+    "p4_dynamic_trial": "NOT_ENTERED",
+    "original_mujoco_worker_launched": false,
+    "trajectory_admitted": false,
+    "source_group_id": null,
+    "new_physical_source_groups": 0,
+    "dynamic_trials": 0,
+    "mj_forward_calls": 1,
+    "mujoco_integration_steps": 0,
+    "rgbd_exposures": 0,
+    "renders": 0,
+    "tactile_samples": 0,
+    "yolo_inferences": 0,
+    "hardware_connections": 0,
+    "T1_T6_started": 0,
+    "M0_M6": "HOLD",
+    "sealed_utc": "2026-11-19T09:29:37.874443+00:00"
+  },
+  "acceptance": {
+    "SUPPORT_GEOMETRY_ALIGNMENT": {
+      "status": "PASS",
+      "evidence": {
+        "path": "results/support_geometry.json",
+        "sha256": "02e7b26afd53642bf964862d9d10aa9c7130fd8bc4c18b571e7860e4a211cb5a"
+      }
+    },
+    "SUPPORT_COLLISION_SEMANTICS": {
+      "status": "BLOCKED",
+      "evidence": {
+        "path": "configs/p2_decision.json",
+        "sha256": "e5d3aa09451f6b8c29d42d7224e073d0964e00dbcea13942e822fb0fe1b60931"
+      }
+    },
+    "NATIVE_FCL_START_VALIDITY": {
+      "status": "BLOCKED",
+      "evidence": {
+        "path": "plans/original_native_replay/exact_replay.json",
+        "sha256": "13b831a3344469b12019225a4f26c6ef6d8f9a8d99ab530e70b254ca32d0241d"
+      }
+    },
+    "NATIVE_PLANNING_GUARDS": {
+      "status": "BLOCKED",
+      "evidence": {
+        "path": "reports/SIM-VT-SUPPORT-01_原生规划准入报告.md",
+        "sha256": "c5ce2ee5ca6813be878fc6ae8f5cb793b85ceb35e7287d1455d5ec3171aac5cd"
+      }
+    },
+    "CARTON_DYNAMIC_PILOT": {
+      "status": "BLOCKED",
+      "evidence": {
+        "path": "runs/status.json",
+        "sha256": "36180d6e0cd2eb18869e999d2c0f84c4146f03eb2d44386fd7f6d6be20bedf3a"
+      }
+    },
+    "RGBD_TACTILE_CAPTURE": {
+      "status": "BLOCKED",
+      "evidence": {
+        "path": "reports/SIM-VT-SUPPORT-01_动态先导结果.md",
+        "sha256": "528406426f1098c57ac86c6f48e888a28e13c8c7a8cdb5f9ac9db74ece470748"
+      }
+    },
+    "ONLINE_DELIVERY_READINESS": {
+      "status": "BLOCKED",
+      "evidence": {
+        "path": "reports/SIM-VT-SUPPORT-01_后续独立工况准入.md",
+        "sha256": "053f19d9bbde3fd856d13774233aa7ccab358cb9fd4f204875a31cdada8add99"
+      }
+    }
+  },
+  "case_selection": {
+    "path": "configs/p2_decision.json",
+    "sha256": "e5d3aa09451f6b8c29d42d7224e073d0964e00dbcea13942e822fb0fe1b60931"
+  },
+  "source_inputs": {
+    "path": "configs/source_binding.json",
+    "sha256": "fce56cf2a899d38597964eb7139f792422cad3ae981ad3eb94a2f2b80a59a7a2"
+  },
+  "executed_source": {
+    "path": "audit/execution_source_manifest_diagnostic.json",
+    "sha256": "dbf49d6830d23d38c0e6e6c6377a26b9491102144436ab01f8d000447c4a7ad5"
+  },
+  "figures": {
+    "path": "figures/figure_manifest.json",
+    "sha256": "28498cce495aa39e0827afdc1822fd9cd60d8c015ac5d2a27da18d1c507e50aa"
+  },
+  "lineage": {
+    "path": "data_lineage.csv",
+    "sha256": "11da57f7f38aced0934587bb8b9ca4a22944cb2730c4599d118bafc868507a8c"
+  },
+  "decision_log": {
+    "path": "audit/decision_log.jsonl",
+    "sha256": "1569dd599132546402e9d19370f1413cd393e3e4398e2dfa61de6ce3777125d1"
+  }
+}

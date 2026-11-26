@@ -1,0 +1,644 @@
+{
+  "mujoco_model_hash": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+  "URDF_sha256": "9fd279d45fffdebc7314fa76a311290c0a7ffe29ff1abce3f020684389fa34ec",
+  "SRDF_sha256": "ac14d9a4de083d30444b3c8e762bc166a61382ec334ac455a93ac792ae6a42c2",
+  "source_receipt": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03-TRACK-DIAG-01_20261122T103208Z_b1f984/candidate_trajectories/plan/VIA_PITCH/original_plans/leg_0_result.json",
+    "sha256": "f6b452206d17624579f93819b3ea6cc4018ce07d8822777c0ed8f107a4d49884"
+  },
+  "scene_objects": [
+    {
+      "id": "diagnostic_target",
+      "type": "box",
+      "size": [
+        "0.0784",
+        "0.02571",
+        "0.0125"
+      ],
+      "transform": [
+        "-0.6879043742922282",
+        "-0.7258013308265686",
+        "6.535500246250986e-17",
+        "-0.10774454",
+        "0.7258013308265686",
+        "-0.6879043742922282",
+        "6.104856138643928e-17",
+        "-0.35981311",
+        "6.488649765147879e-19",
+        "8.943032018544251e-17",
+        "1.0",
+        "0.00588577111949851",
+        "0.0",
+        "0.0",
+        "0.0",
+        "1.0"
+      ]
+    },
+    {
+      "id": "observed_support",
+      "type": "box",
+      "size": [
+        "0.1550000011920929",
+        "0.1550000011920929",
+        "0.04"
+      ],
+      "transform": [
+        "1.0",
+        "0.0",
+        "0.0",
+        "0.0",
+        "0.0",
+        "1.0",
+        "0.0",
+        "0.0",
+        "0.0",
+        "0.0",
+        "1.0",
+        "-0.02",
+        "0.0",
+        "0.0",
+        "0.0",
+        "1.0"
+      ]
+    },
+    {
+      "id": "carton_work_support",
+      "type": "box",
+      "size": [
+        "0.32",
+        "0.26",
+        "0.04"
+      ],
+      "transform": [
+        "1.0",
+        "0.0",
+        "0.0",
+        "-0.07",
+        "0.0",
+        "1.0",
+        "0.0",
+        "-0.32",
+        "0.0",
+        "0.0",
+        "1.0",
+        "-0.02",
+        "0.0",
+        "0.0",
+        "0.0",
+        "1.0"
+      ]
+    }
+  ],
+  "original_robot_exclusions": [
+    {
+      "link1": "Grasp_base",
+      "link2": "Link3",
+      "reason": "Never"
+    },
+    {
+      "link1": "Grasp_base",
+      "link2": "Link4",
+      "reason": "Never"
+    },
+    {
+      "link1": "Grasp_base",
+      "link2": "Link5",
+      "reason": "Never"
+    },
+    {
+      "link1": "Grasp_base",
+      "link2": "Link6",
+      "reason": "Adjacent"
+    },
+    {
+      "link1": "Grasp_base",
+      "link2": "Link7",
+      "reason": "Adjacent"
+    },
+    {
+      "link1": "Grasp_base",
+      "link2": "Link8",
+      "reason": "Adjacent"
+    },
+    {
+      "link1": "Link1",
+      "link2": "Link2",
+      "reason": "Adjacent"
+    },
+    {
+      "link1": "Link1",
+      "link2": "Link3",
+      "reason": "Never"
+    },
+    {
+      "link1": "Link1",
+      "link2": "base_link",
+      "reason": "Adjacent"
+    },
+    {
+      "link1": "Link2",
+      "link2": "Link3",
+      "reason": "Adjacent"
+    },
+    {
+      "link1": "Link2",
+      "link2": "Link4",
+      "reason": "Never"
+    },
+    {
+      "link1": "Link2",
+      "link2": "Link6",
+      "reason": "Never"
+    },
+    {
+      "link1": "Link2",
+      "link2": "base_link",
+      "reason": "Never"
+    },
+    {
+      "link1": "Link3",
+      "link2": "Link4",
+      "reason": "Adjacent"
+    },
+    {
+      "link1": "Link3",
+      "link2": "Link5",
+      "reason": "Never"
+    },
+    {
+      "link1": "Link3",
+      "link2": "Link6",
+      "reason": "Never"
+    },
+    {
+      "link1": "Link3",
+      "link2": "Link7",
+      "reason": "Never"
+    },
+    {
+      "link1": "Link3",
+      "link2": "Link8",
+      "reason": "Never"
+    },
+    {
+      "link1": "Link3",
+      "link2": "base_link",
+      "reason": "Never"
+    },
+    {
+      "link1": "Link4",
+      "link2": "Link5",
+      "reason": "Adjacent"
+    },
+    {
+      "link1": "Link4",
+      "link2": "Link6",
+      "reason": "Never"
+    },
+    {
+      "link1": "Link4",
+      "link2": "Link7",
+      "reason": "Never"
+    },
+    {
+      "link1": "Link4",
+      "link2": "Link8",
+      "reason": "Never"
+    },
+    {
+      "link1": "Link5",
+      "link2": "Link6",
+      "reason": "Adjacent"
+    },
+    {
+      "link1": "Link5",
+      "link2": "Link7",
+      "reason": "Never"
+    },
+    {
+      "link1": "Link5",
+      "link2": "Link8",
+      "reason": "Never"
+    },
+    {
+      "link1": "Link6",
+      "link2": "Link7",
+      "reason": "Never"
+    },
+    {
+      "link1": "Link6",
+      "link2": "Link8",
+      "reason": "Never"
+    },
+    {
+      "link1": "Link7",
+      "link2": "Link8",
+      "reason": "Never"
+    }
+  ],
+  "source_acm_after": {
+    "names": [
+      "Grasp_base",
+      "Link1",
+      "Link2",
+      "Link3",
+      "Link4",
+      "Link5",
+      "Link6",
+      "Link7",
+      "Link8",
+      "base_link",
+      "observed_support"
+    ],
+    "entries": [
+      [
+        "false",
+        "false",
+        "false",
+        "true",
+        "true",
+        "true",
+        "true",
+        "true",
+        "true",
+        "false",
+        "false"
+      ],
+      [
+        "false",
+        "false",
+        "true",
+        "true",
+        "false",
+        "false",
+        "false",
+        "false",
+        "false",
+        "true",
+        "false"
+      ],
+      [
+        "false",
+        "true",
+        "false",
+        "true",
+        "true",
+        "false",
+        "true",
+        "false",
+        "false",
+        "true",
+        "false"
+      ],
+      [
+        "true",
+        "true",
+        "true",
+        "false",
+        "true",
+        "true",
+        "true",
+        "true",
+        "true",
+        "true",
+        "false"
+      ],
+      [
+        "true",
+        "false",
+        "true",
+        "true",
+        "false",
+        "true",
+        "true",
+        "true",
+        "true",
+        "false",
+        "false"
+      ],
+      [
+        "true",
+        "false",
+        "false",
+        "true",
+        "true",
+        "false",
+        "true",
+        "true",
+        "true",
+        "false",
+        "false"
+      ],
+      [
+        "true",
+        "false",
+        "true",
+        "true",
+        "true",
+        "true",
+        "false",
+        "true",
+        "true",
+        "false",
+        "false"
+      ],
+      [
+        "true",
+        "false",
+        "false",
+        "true",
+        "true",
+        "true",
+        "true",
+        "false",
+        "true",
+        "false",
+        "false"
+      ],
+      [
+        "true",
+        "false",
+        "false",
+        "true",
+        "true",
+        "true",
+        "true",
+        "true",
+        "false",
+        "false",
+        "false"
+      ],
+      [
+        "false",
+        "true",
+        "true",
+        "true",
+        "false",
+        "false",
+        "false",
+        "false",
+        "false",
+        "false",
+        "true"
+      ],
+      [
+        "false",
+        "false",
+        "false",
+        "false",
+        "false",
+        "false",
+        "false",
+        "false",
+        "false",
+        "true",
+        "false"
+      ]
+    ],
+    "default_names": "",
+    "default_values": ""
+  },
+  "research_scene_fixed_pair": [
+    "base_link",
+    "observed_support"
+  ],
+  "new_ACM_exemptions": [],
+  "collision_geoms": [
+    {
+      "geom_id": 1,
+      "name": "",
+      "body": "world",
+      "collision_type": 1,
+      "collision_affinity": 1,
+      "data_id": 0,
+      "local_size": [
+        0.07197637608960836,
+        0.10204628742225866,
+        0.09896985748465441
+      ]
+    },
+    {
+      "geom_id": 3,
+      "name": "",
+      "body": "Link1",
+      "collision_type": 1,
+      "collision_affinity": 1,
+      "data_id": 1,
+      "local_size": [
+        0.05017377648536129,
+        0.06322949149947218,
+        0.06001061153521666
+      ]
+    },
+    {
+      "geom_id": 5,
+      "name": "",
+      "body": "Link2",
+      "collision_type": 1,
+      "collision_affinity": 1,
+      "data_id": 2,
+      "local_size": [
+        0.030395508439477026,
+        0.06054242926847689,
+        0.17764747993900934
+      ]
+    },
+    {
+      "geom_id": 7,
+      "name": "",
+      "body": "Link3",
+      "collision_type": 1,
+      "collision_affinity": 1,
+      "data_id": 3,
+      "local_size": [
+        0.026801385285525458,
+        0.031421974106248786,
+        0.07420453641223
+      ]
+    },
+    {
+      "geom_id": 9,
+      "name": "",
+      "body": "Link4",
+      "collision_type": 1,
+      "collision_affinity": 1,
+      "data_id": 4,
+      "local_size": [
+        0.020311811633891348,
+        0.025535886592139536,
+        0.07963125737142165
+      ]
+    },
+    {
+      "geom_id": 11,
+      "name": "",
+      "body": "Link5",
+      "collision_type": 1,
+      "collision_affinity": 1,
+      "data_id": 5,
+      "local_size": [
+        0.037098569698969935,
+        0.03282744405992197,
+        0.04554130671640394
+      ]
+    },
+    {
+      "geom_id": 13,
+      "name": "",
+      "body": "Link6",
+      "collision_type": 1,
+      "collision_affinity": 1,
+      "data_id": 6,
+      "local_size": [
+        0.0029695443809032557,
+        0.009999854490160982,
+        0.010000008158385794
+      ]
+    },
+    {
+      "geom_id": 15,
+      "name": "",
+      "body": "Link6",
+      "collision_type": 1,
+      "collision_affinity": 1,
+      "data_id": 7,
+      "local_size": [
+        0.04211857424522466,
+        0.08026509116218895,
+        0.0849756529645666
+      ]
+    },
+    {
+      "geom_id": 18,
+      "name": "",
+      "body": "Link7",
+      "collision_type": 1,
+      "collision_affinity": 1,
+      "data_id": 8,
+      "local_size": [
+        0.01685456308521781,
+        0.021657845532262136,
+        0.04408337668143955
+      ]
+    },
+    {
+      "geom_id": 20,
+      "name": "",
+      "body": "Link8",
+      "collision_type": 1,
+      "collision_affinity": 1,
+      "data_id": 9,
+      "local_size": [
+        0.016854563085217815,
+        0.02165784553226214,
+        0.04408337668143955
+      ]
+    },
+    {
+      "geom_id": 21,
+      "name": "target_obb",
+      "body": "diagnostic_target",
+      "collision_type": 1,
+      "collision_affinity": 1,
+      "data_id": -1,
+      "local_size": [
+        0.0392,
+        0.012855,
+        0.00625
+      ]
+    },
+    {
+      "geom_id": 23,
+      "name": "carton_work_support_geom",
+      "body": "detected_support",
+      "collision_type": 1,
+      "collision_affinity": 1,
+      "data_id": -1,
+      "local_size": [
+        0.16,
+        0.13,
+        0.02
+      ]
+    },
+    {
+      "geom_id": 24,
+      "name": "fixed_base_mount_geom",
+      "body": "fixed_base_mount",
+      "collision_type": 1,
+      "collision_affinity": 1,
+      "data_id": -1,
+      "local_size": [
+        0.07750000059604645,
+        0.07750000059604645,
+        0.02
+      ]
+    }
+  ],
+  "joint_ranges": {
+    "Joint1": [
+      -2.16,
+      2.16
+    ],
+    "Joint2": [
+      -1.57,
+      1.57
+    ],
+    "Joint3": [
+      -0.5,
+      2.35619
+    ],
+    "Joint4": [
+      -3.14,
+      3.14
+    ],
+    "Joint5": [
+      -1.57,
+      1.5
+    ],
+    "Joint6": [
+      -3.14,
+      3.14
+    ],
+    "left_finger": [
+      -0.05,
+      0.0
+    ],
+    "right_finger": [
+      0.0,
+      0.05
+    ]
+  },
+  "frozen_carton_qpos": [
+    -0.10774454,
+    -0.35981311,
+    0.00588577111949851,
+    0.39502887597476455,
+    1.796182540388284e-17,
+    4.095025795666686e-17,
+    0.9186687036936189
+  ],
+  "fingers_m": [
+    -0.025,
+    0.025
+  ],
+  "qA": [
+    -1.8620476160152943,
+    -0.7316968510956436,
+    1.149646004213198,
+    0.0052395520586876335,
+    -1.0805313516892976,
+    1.0112842983012489
+  ],
+  "qB": [
+    -1.8748377716001374,
+    -0.6682871643416028,
+    1.1179555910262458,
+    0.18328125005569168,
+    -1.2294125218572143,
+    0.9255590990958695
+  ],
+  "projection_code": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877/source_snapshot/native/reappear_geometry.py",
+    "sha256": "c04eb7883f5dbdd8aa287a2117a66359f2a2a6097801ce669c3f970e843854ab"
+  }
+}

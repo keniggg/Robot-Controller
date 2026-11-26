@@ -1,0 +1,36 @@
+{
+  "frozen_library": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/libmujoco.so.3.2.3",
+  "library_sha256": "78f5455cbcbc2b4c1452f09a096aaa1d79893d63bbeb0bad93f610ddde19d264",
+  "archived_disassembly": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06H_20261124T113958Z_95ce06/atomic_preflight/incident_xml_compiler/TryCompile_objdump.txt",
+  "archived_sha256": "336d0993f2a53324fee920b287bff6ce4789486d5684aa374a01c7cf379bba5b",
+  "source": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06B_20261124T045009Z_1f3921/native_discrete_model/upstream_3.2.3/src/engine/engine_forward.c",
+  "source_sha256": "3fd61739f1101588cdc8ffdd5a03e9776c31abe346c7298f81a9232cc01398a6",
+  "data_layout_header": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/include/mujoco/mjdata.h",
+  "data_layout_header_sha256": "23be87e89875567a7be755a3cbe1048dae721ac602998388f27a8e0ff24c7807",
+  "expected_callsite_return_offset": "0x2cf564",
+  "temporary_allocator_return_offset": "0x2cf52b",
+  "temporary_destroy_return_offset": "0x2cf56d",
+  "body_offsets": {
+    "mj_step": 1592608,
+    "mj_step1": 1593840,
+    "mj_step2": 1594576,
+    "mj_stepSkip": 1526544,
+    "mj_Euler": 1584176,
+    "mj_EulerSkip": 1581088,
+    "mj_RungeKutta": 1584192,
+    "mj_implicit": 1592592,
+    "mj_implicitSkip": 1590256,
+    "mj_advance": 1582320,
+    "mj_makeRawData": 1763792,
+    "mj_deleteData": 1796048,
+    "mj_loadXML": 3226192
+  },
+  "fixed_call_instructions": "\n/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/libmujoco.so.3.2.3:     file format elf64-x86-64\n\n\nDisassembly of section .text:\n\n00000000002cf510 <mjCModel::TryCompile(mjModel_*&, mjData_*&, mjVFS_ const*)+0x12b40>:\n  2cf510:\tc7 84 24 90 07 00 00 \tmovl   $0x0,0x790(%rsp)\n  2cf517:\t00 00 00 00 \n  2cf51b:\t48 8d bc 24 90 07 00 \tlea    0x790(%rsp),%rdi\n  2cf522:\t00 \n  2cf523:\t4c 89 fe             \tmov    %r15,%rsi\n  2cf526:\te8 e5 c7 12 00       \tcallq  3fbd10 <mj_makeRawData@plt>\n  2cf52b:\t4c 8b b4 24 90 07 00 \tmov    0x790(%rsp),%r14\n  2cf532:\t00 \n  2cf533:\t4d 85 f6             \ttest   %r14,%r14\n  2cf536:\t0f 84 01 0b 00 00    \tje     2d003d <mjCModel::TryCompile(mjModel_*&, mjData_*&, mjVFS_ const*)+0x1366d>\n  2cf53c:\t4c 89 ff             \tmov    %r15,%rdi\n  2cf53f:\t4c 89 f6             \tmov    %r14,%rsi\n  2cf542:\te8 b9 c7 12 00       \tcallq  3fbd00 <mj_initPlugin@plt>\n  2cf547:\t4c 89 ff             \tmov    %r15,%rdi\n  2cf54a:\t4c 89 f6             \tmov    %r14,%rsi\n  2cf54d:\t31 d2                \txor    %edx,%edx\n  2cf54f:\te8 7c 57 ee ff       \tcallq  1b4cd0 <_resetData.llvm.2643850723204300837>\n  2cf554:\t4d 89 34 24          \tmov    %r14,(%r12)\n  2cf558:\t49 8b 7d 00          \tmov    0x0(%r13),%rdi\n  2cf55c:\t4c 89 f6             \tmov    %r14,%rsi\n  2cf55f:\te8 6c c6 12 00       \tcallq  3fbbd0 <mj_step@plt>\n  2cf564:\t49 8b 3c 24          \tmov    (%r12),%rdi\n  2cf568:\te8 b3 c7 12 00       \tcallq  3fbd20 <mj_deleteData@plt>\n",
+  "direct_branches_to_step_body_or_plt": [
+    "2cf55f:\te8 6c c6 12 00       \tcallq  3fbbd0 <mj_step@plt>"
+  ],
+  "step_relocations": [
+    "0000000000405e30  000002bd00000007 R_X86_64_JUMP_SLOT     0000000000184d20 mj_step + 0"
+  ],
+  "coverage_note": "Function-body sentinel covers resolved direct/indirect/PLT calls on the pinned ELF. Disassembly direct-edge inventory alone is not an indirect-call proof."
+}

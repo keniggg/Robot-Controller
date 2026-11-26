@@ -1,0 +1,164 @@
+{
+  "version": "SIM-VT-COLLISION-ALIGN-01_20261120T033747Z_3443d1",
+  "figures": [
+    {
+      "id": "STATE-ALIGN-01_measured_camera_mesh_delta",
+      "inputs": [
+        {
+          "path": "runs/compiled_mujoco/compiled_mesh_arrays.npz",
+          "bytes": 1016081,
+          "sha256": "d7c3ae7645e38298610ebd8f01348604a0e1c39127424a366f716b900d85d9bb"
+        },
+        {
+          "path": "runs/compiled_mujoco/compiled_collision_receipt.json",
+          "bytes": 19934,
+          "sha256": "2554d289413cba050fca288fffaf27920867d5e139cf20695e2476ec117d24e6"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "figures/thesis_png/STATE-ALIGN-01_measured_camera_mesh_delta.png",
+          "bytes": 690544,
+          "sha256": "684619ef157e3420f832aa8e7d3fa221662853f12d5adcb0b0383b237e989445"
+        },
+        {
+          "path": "figures/thesis_pdf/STATE-ALIGN-01_measured_camera_mesh_delta.pdf",
+          "bytes": 204392,
+          "sha256": "a3c46b9135976090d919ba3ca0d6390da4c0587430a090dfb23c9fc96d603af4"
+        }
+      ],
+      "numerical_sources": [
+        {
+          "path": "figures/numerical_sources/STATE-ALIGN-01_camera_face_deltas.csv",
+          "bytes": 1385952,
+          "sha256": "600585e8562842b91dc253e6bf8f5fdcbfd6fb1e86d27dfb96e51004c1262934"
+        }
+      ],
+      "generator": {
+        "path": "source/plot_collision_geometry.py",
+        "bytes": 6024,
+        "sha256": "6d01e8890aeb266d6aeabaf33a3ca653d4559034a252d79955c06ae7cccdeffc"
+      },
+      "scope": "archived assets; no hardware remeasurement"
+    },
+    {
+      "id": "STATE-ALIGN-01_compiled_surface_and_hull",
+      "inputs": [
+        {
+          "path": "runs/compiled_mujoco/compiled_mesh_arrays.npz",
+          "bytes": 1016081,
+          "sha256": "d7c3ae7645e38298610ebd8f01348604a0e1c39127424a366f716b900d85d9bb"
+        },
+        {
+          "path": "runs/compiled_mujoco/compiled_collision_receipt.json",
+          "bytes": 19934,
+          "sha256": "2554d289413cba050fca288fffaf27920867d5e139cf20695e2476ec117d24e6"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "figures/thesis_png/STATE-ALIGN-01_compiled_surface_and_hull.png",
+          "bytes": 717313,
+          "sha256": "f0594b6e1f0d5a77ae1c5390c8fc02c6c12afba11cb58ec696a6e3545ddd0b10"
+        },
+        {
+          "path": "figures/thesis_pdf/STATE-ALIGN-01_compiled_surface_and_hull.pdf",
+          "bytes": 400182,
+          "sha256": "2dffa8b73539088b461cf66d476ddfacfe1e827f726a451451fcd18f4bc7a5a8"
+        }
+      ],
+      "numerical_sources": [
+        {
+          "path": "runs/compiled_mujoco/compiled_mesh_arrays.npz",
+          "bytes": 1016081,
+          "sha256": "d7c3ae7645e38298610ebd8f01348604a0e1c39127424a366f716b900d85d9bb"
+        }
+      ],
+      "generator": {
+        "path": "source/plot_collision_geometry.py",
+        "bytes": 6024,
+        "sha256": "6d01e8890aeb266d6aeabaf33a3ca653d4559034a252d79955c06ae7cccdeffc"
+      },
+      "scope": "actual compiled geometry; no FCL result"
+    },
+    {
+      "id": "COLLISION-ALIGN-01_fk_triangle_alignment",
+      "source_group_id": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_physical",
+      "scope": "real FK and source meshes, not FCL result",
+      "inputs": [
+        {
+          "path": "fk/fk_mesh_crosscheck.csv",
+          "sha256": "ed7a97ec9fb18476449c9e31828568e6660643e47a3961dfe1573f8cab9d3a88",
+          "bytes": 2307
+        },
+        {
+          "path": "fk/fk_mesh_crosscheck.json",
+          "sha256": "4f59b67fc335213b064a087225cfe782768b8adb1c7e55b4702cda8bfee1c706",
+          "bytes": 70091
+        }
+      ],
+      "outputs": [
+        {
+          "path": "figures/thesis_png/COLLISION-ALIGN-01_fk_triangle_alignment.png",
+          "sha256": "c25c92a16fa177abb91c2ec94b6431f5ed030a416f66129d718b154f19bdab24",
+          "bytes": 106168
+        },
+        {
+          "path": "figures/thesis_pdf/COLLISION-ALIGN-01_fk_triangle_alignment.pdf",
+          "sha256": "2cd7baf9981baf2a8740d6e6083843dafbdfffc3c36e43d1417d0a3afe4a317c",
+          "bytes": 27684
+        }
+      ],
+      "generator": {
+        "path": "source/plot_aligned_fk.py",
+        "sha256": "73ef15c2d8e48ec4cbc9932e56928900cf9e19a109b9d4dd472225eb8e8b6196",
+        "bytes": 3142
+      }
+    },
+    {
+      "id": "COLLISION-ALIGN-01_native_fcl_clearance",
+      "scope": "actual single-query diagnostic; not motion",
+      "source": [
+        {
+          "path": "results/native_fcl_clearance.csv",
+          "sha256": "6210a374ff56b03e1a0cc6baf908ef17182f46d527ffd480bb31432e5803c436",
+          "bytes": 253
+        },
+        {
+          "path": "results/native_static_fcl_verdict.json",
+          "sha256": "f865a27c55c96d7fe2e58d0e06177cd2a971605d0d1b904239499afdfd22fbbb",
+          "bytes": 3279
+        }
+      ],
+      "outputs": [
+        {
+          "path": "figures/thesis_png/COLLISION-ALIGN-01_native_fcl_clearance.png",
+          "sha256": "427ac5e7420b9b693a664e60a6f721e078fd158e65820701e6de08c7098ec537",
+          "bytes": 173270
+        },
+        {
+          "path": "figures/thesis_pdf/COLLISION-ALIGN-01_native_fcl_clearance.pdf",
+          "sha256": "dae45c775eb3289cd226ce014443b7e557341361ef1436bbb11767d99263bec3",
+          "bytes": 20906
+        }
+      ],
+      "generator": {
+        "path": "source/plot_native_fcl_clearance.py",
+        "sha256": "abf736113dd238c3709f089fd05cc82928d64e629f254cbeb8ae9372a6e1e6dd",
+        "bytes": 3245
+      },
+      "inputs": [
+        {
+          "path": "results/native_fcl_clearance.csv",
+          "sha256": "6210a374ff56b03e1a0cc6baf908ef17182f46d527ffd480bb31432e5803c436",
+          "bytes": 253
+        },
+        {
+          "path": "results/native_static_fcl_verdict.json",
+          "sha256": "f865a27c55c96d7fe2e58d0e06177cd2a971605d0d1b904239499afdfd22fbbb",
+          "bytes": 3279
+        }
+      ]
+    }
+  ]
+}

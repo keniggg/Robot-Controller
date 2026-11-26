@@ -1,0 +1,33 @@
+{
+  "commit": "476599f8b6175ef5a3040c47ebb3cd99a83c5365",
+  "audited_functions": 39,
+  "timestep_s": 0.002,
+  "integrator": "implicitfast",
+  "dynamic_state": [
+    "q8",
+    "v8",
+    "ctrl8",
+    "qacc_warmstart8",
+    "eq_active",
+    "time",
+    "other frozen integration components"
+  ],
+  "controller_state": [
+    "owner/epoch",
+    "stop_latch",
+    "held_reference",
+    "last_written_index",
+    "one_inflight",
+    "arm/finger dwell",
+    "hold reference"
+  ],
+  "eq_force_state": "per-step efc_force and solver efc_state derived, not packed history; single joint equality remains enabled",
+  "force_law": "unit gear: clamp of kp*(r-q)-kv*v after ctrl range check; second joint force limit applied",
+  "constrained_stage": "Newton initializes from warmstart or smooth solve, outputs qacc and constraint force; qacc_warmstart becomes constrained qacc",
+  "update": "B=M-h*D_native; a_star=solve(B,f_smooth+J^T lambda_native); v_plus=fl(v+h*a_star); q_plus=fl(q+h*v_plus); t_plus=fl(t+h)",
+  "derivative": "D_native uses current affine actuator velocity bias and passive part; velocity derivative of RNE skipped. Source derivative routine does not remove bias merely because actual actuator force is clamped.",
+  "state_write_vs_dispatch": "restoration sets private state slots, including ctrl. No controller callback, no target dispatch and no integration.",
+  "integrators_invoked": 0,
+  "step1_invoked": 0,
+  "step2_invoked": 0
+}

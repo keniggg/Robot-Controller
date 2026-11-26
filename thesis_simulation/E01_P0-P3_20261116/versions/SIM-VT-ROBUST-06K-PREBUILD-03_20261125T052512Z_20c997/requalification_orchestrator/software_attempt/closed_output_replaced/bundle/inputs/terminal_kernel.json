@@ -1,0 +1,10 @@
+{
+  "build_id": "synthetic-postbuild-interface",
+  "model_sha256": "97a48c9e391622cbe5ff114c12e9ec1968f2ade36cf88d79a7ebd677c617ac48",
+  "scope": "strip5_native_full_warmstart",
+  "radius_den": 32,
+  "rho_schur": ".9",
+  "direct_gain": ".9",
+  "roundoff_W": "0",
+  "roundoff_P": "0"
+}

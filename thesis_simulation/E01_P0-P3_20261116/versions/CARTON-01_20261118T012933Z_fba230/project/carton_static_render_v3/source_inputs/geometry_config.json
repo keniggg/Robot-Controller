@@ -1,0 +1,74 @@
+{
+  "object_id": "CARTON_REAL_001",
+  "source_category": "C_metric_RGBD_estimate",
+  "seed": 20261117,
+  "corner_bound_px": 3,
+  "corner_bound_not_statistical_confidence": true,
+  "top_erosion_px": 8,
+  "table_object_exclusion_dilate_px": 15,
+  "robust_plane_threshold_m": 0.0015,
+  "mc_samples": 1000,
+  "views": {
+    "A": {
+      "session": "A_20261024T021137Z_c8104cea",
+      "corners_xy": [
+        [
+          292,
+          183
+        ],
+        [
+          412,
+          239
+        ],
+        [
+          393,
+          273
+        ],
+        [
+          271,
+          215
+        ]
+      ],
+      "table_rect_xyxy": [
+        230,
+        145,
+        450,
+        320
+      ]
+    },
+    "B": {
+      "session": "B_20261024T021643Z_9c020ce9",
+      "corners_xy": [
+        [
+          294,
+          287
+        ],
+        [
+          455,
+          381
+        ],
+        [
+          426,
+          442
+        ],
+        [
+          256,
+          349
+        ]
+      ],
+      "table_rect_xyxy": [
+        215,
+        240,
+        495,
+        470
+      ]
+    }
+  },
+  "limitations": [
+    "manual visible-top-face corner candidates, not semantic ground truth",
+    "pinhole/depth scale/extrinsics from recorded SDK metadata, no external dimensional truth",
+    "uncertainty envelopes are conditional on annotation/observed plane fit; calibration bias not bounded",
+    "height is top-to-local-support-plane separation, not caliper height",
+    "no mass, friction, compliance, hidden-face or internal-content evidence"
+  ]
+}

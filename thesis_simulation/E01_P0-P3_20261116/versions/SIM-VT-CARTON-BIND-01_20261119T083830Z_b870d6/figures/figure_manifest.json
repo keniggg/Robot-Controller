@@ -1,0 +1,39 @@
+{
+  "rgb": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-CARTON-BIND-01_20261119T083830Z_b870d6/models/worker_preflight_03/rgbd/000000.rgb.png",
+    "sha256": "bbfc7bc6f2cb685969aaa097bc08924d69f627d4259ca05212a2b6e08bdb4fb9"
+  },
+  "axial_depth": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-CARTON-BIND-01_20261119T083830Z_b870d6/models/worker_preflight_03/rgbd/000000.depth.npy",
+    "sha256": "4b1fe5b62bf4ac31650176aaaca7825982c665a694bf8558c5e1a8200bea9aa3"
+  },
+  "frame_index": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-CARTON-BIND-01_20261119T083830Z_b870d6/models/worker_preflight_03/rgbd/frames.jsonl",
+    "sha256": "4efd89392aff4ab5a742ea96fa6e3206c394918984add00b804520219fbcb8b8"
+  },
+  "model_sha256": "e2821dfa90f275170b9acef6eb8cd2cf41e436f9d12b4a1df5171b83af205dc0",
+  "bbox_offline_xyxy_px": [
+    274.34400301185866,
+    199.6669496287252,
+    408.97908151124255,
+    290.43061720322294
+  ],
+  "run_id": "mujoco-carton-bind-preflight-03",
+  "physical_step": 0,
+  "depth_display_m": [
+    0.1,
+    0.5
+  ],
+  "plotting_script": {
+    "path": "source/plot_initial_rgbd.py",
+    "sha256": "05ea1e55678c3fdb50437d7a2df992279231207aa5a414f1f2837ec6b6edc434"
+  },
+  "offline_initial_check": {
+    "path": "results/initial_independent_check.json",
+    "sha256": "e8578a1b1850b39639e65f1bce2e23241e30f0b57471e31616402ddf410cc5c7"
+  },
+  "products": {
+    "CARTON_BIND_01_initial_rgbd.png": "e5a4566b698c25e3c94a5fd3aba4a98576bd91e8a4a78f48e1623d184021892f",
+    "CARTON_BIND_01_initial_rgbd.pdf": "81e1a8f227d5f5d02fe57af50b825887802a6c787d9b462b1e028f10b902e9dd"
+  }
+}

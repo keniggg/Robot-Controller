@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-REQUAL-01_20261125T065041Z_f96247/handoff/independent_extraction/full/validators/recheck.py",
+    "--sha256",
+    "d552981ff54d2c32d0db776b0d26658778e6f424652b55d996681e5da097f645",
+    "--out",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-REQUAL-01_20261125T065041Z_f96247/handoff/independent_extraction/recheck"
+  ],
+  "returncode": 0,
+  "elapsed_ms": 2270.932223,
+  "cwd": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-REQUAL-01_20261125T065041Z_f96247/handoff/independent_extraction/full",
+  "post_compilation_MJB_only": true
+}

@@ -1,0 +1,32 @@
+{
+  "status": "INDEPENDENT_EXTRACTION_AND_READBACK_PASS",
+  "file": "CHAT_REVIEW_SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877.zip",
+  "bytes": 3587532,
+  "sha256": "96a6e89b6f8797aaccc63b20b1d64ac546a0f53109cf9b17c002286f6bfd65c5",
+  "payload_files": 85,
+  "total_members": 86,
+  "package_member_manifest_sha256": "15777b38f9bb6e49c28b36d89c0edeab69c72c7e696d3938090ee166c055ae39",
+  "readonly_recount": {
+    "status": "READBACK_PASS",
+    "mode": "chat",
+    "trial_count": 1,
+    "science": {
+      "summary_status": "NO_QUALIFIED_COOBSERVATION",
+      "formal_exposures": 1424,
+      "method_rows": 2848,
+      "contact_method_rows": 26,
+      "candidate_pair_rows": 0,
+      "timestamp_recount": "integer monotonic intervals and aggregated medians",
+      "qualification_recount": "online decisions, QoS predicates, held intervals, mask counts and causal tactile samples",
+      "reappearance": {
+        "formal_exposures": 1424,
+        "proof_out": 110,
+        "wrong_available": 0,
+        "new_anchor": 411
+      }
+    },
+    "no_real_hardware": true,
+    "external_parent_data_required_to_execute_the_simulation_again": true
+  },
+  "frozen_parent_dependencies_required_to_run_simulation": true
+}

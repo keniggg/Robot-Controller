@@ -1,0 +1,1 @@
+{"headers":{"nonce":"be72afda0f8e40c88d03732a7bd60694","request_id":"06K-ba3d6e-build-01","trial_id":"0b136b91-1f13-4113-9ddc-b49c2dd59a74"},"kind":"FAULT","payload":{"automatic_retry":false,"outcome":"PERMANENTLY_CLOSED","reason":"CHILD_WITNESS_SIGNATURE"},"previous":"05b58133a94eff9b45b1554a7a432288e8af68b2f926d37fe81d6ca3f5c2fac8","sequence":5}

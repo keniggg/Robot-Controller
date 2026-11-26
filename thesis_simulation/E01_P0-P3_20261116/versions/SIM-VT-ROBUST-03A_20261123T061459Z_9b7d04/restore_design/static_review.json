@@ -1,0 +1,35 @@
+{
+  "syntax": "ast.parse",
+  "model_loaded": false,
+  "recovery_module_imported": false,
+  "state_restorations": 0,
+  "ctrl_writes": 0,
+  "physics_steps": 0,
+  "fcl_queries": 0,
+  "forbidden_calls_found": [],
+  "functions": [
+    "callbacks_absent",
+    "checked_future_scope",
+    "diff_slots",
+    "digest",
+    "fingerprint",
+    "future_isolated_review",
+    "need"
+  ],
+  "code": "40dfe4d05a18a266b56b291ac44a1795569193b503fd2bf0c3fb904701585050",
+  "verification_script": "c789ea48d2fb37ab3c6b73c1ea579ede55e6179a88e765dbf481e9148fb5b449",
+  "proposed_native_api_sites": [
+    {
+      "name": "mj_forward",
+      "line": 134
+    },
+    {
+      "name": "mj_setState",
+      "line": 112
+    }
+  ],
+  "source_digests_verified": 28,
+  "locked_input_hash": "b98092d55f5b994dae8d12b6c12ef33a372dde4c27538be05db284ce0832f75e",
+  "runtime_verified": false,
+  "authorization_in_this_version": false
+}

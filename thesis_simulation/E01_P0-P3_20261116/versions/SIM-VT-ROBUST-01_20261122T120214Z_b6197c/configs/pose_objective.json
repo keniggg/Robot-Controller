@@ -1,0 +1,8 @@
+{
+  "utc": "2026-11-22T12:04:59.776758+00:00",
+  "before_any_search": true,
+  "search_protocol_sha256": "bd0e4f46922dfaa8a318eb5b09342bd5563dd7a817fdf4d1cc6fb741dd25b4b4",
+  "reason": "Parent provided original P3 objective to maximize the minimum collision clearance. Preserve original strict and small selection slots. Use third distinct slot as MAX_MARGIN, maximizing the lower bound over all eligible poses subject to local no-unexpected-contact verification. >=20 mm feasibility is explicitly counted; ties by smallest max joint change.",
+  "geometric_shape": "Original 12 visible proxy vertices clipped in original image; four collision pairs use finger hulls and actual finite boxes; other robot checks deferred to full-scene FCL.",
+  "outcome_of_search_seen": false
+}

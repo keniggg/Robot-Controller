@@ -1,0 +1,139 @@
+{
+  "status": "PREVIEW_COMPLETE",
+  "run_id": "OBS-PILOT-01_start_preview",
+  "nominal_camera_fps": 15,
+  "nominal_yolo_hz": 5.0,
+  "tracker_and_q1": "each causally received frame, two methods, diagnostic only",
+  "camera_name": "unknown_rgbd",
+  "camera_numeric_id": 0,
+  "acquisition_source": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/scripts/render_scene_b.py",
+    "sha256": "4ddd520cb54c097c882c2cacd463cafde7e2213b6068a9e098e28550172566f3"
+  },
+  "implemented_display_groups": {
+    "carton_side_geom": 4,
+    "carton_top_skin": 3,
+    "pure_collision_hidden": 5
+  },
+  "clock_domain": "CLOCK_MONOTONIC in the single isolated process",
+  "delivery_policy": "LOCKSTEP: physics waits for render, inference and consumer; simulated age is not wall latency",
+  "frame_count": 1,
+  "yolo_scheduled": 1,
+  "yolo_detection_count": 0,
+  "anchor_count": 0,
+  "inference_error_count": 0,
+  "frames_used": 1,
+  "frozen_vis_thresholds": {
+    "weight_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/source_snapshot/active_worktree/carton_segment_model/best.pt",
+    "weight_sha256": "8aa5ff5112ac9912471323feaba61d3ecc955b91959233d57ba6c41857853ef6",
+    "wrapper_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/source_snapshot/yolov8_detector.py",
+    "wrapper_sha256": "4323749c24eeb044df4ecbd14c379c156fc0c4382c2a392f76ea723ee00df619",
+    "parameters": {
+      "conf": 0.5,
+      "iou": 0.45,
+      "imgsz": 640,
+      "device": "cpu",
+      "target_class": "carton",
+      "expected_task": "segment",
+      "require_instance_mask": true
+    },
+    "torch_version": "2.4.1+cpu",
+    "ultralytics_version": "8.4.80",
+    "opencv_version": "4.13.0",
+    "model_load_wall_s": 7.563537487998474,
+    "input": "saved full raster PNG decoded to original-size uint8 BGR once",
+    "class_map": {
+      "0": "carton"
+    },
+    "model_task": "segment",
+    "model_role": "frozen semantic predictor, no prefill or training",
+    "ultralytics_counts_scope": "after configured conf and NMS, before wrapper selection"
+  },
+  "viz_adapter_mj_step_calls": 0,
+  "new_mj_steps": 0,
+  "truth_files_used_by_predictor": 0,
+  "estimator_outputs_used_for_motion": false,
+  "startup_wall_ns": 17772765702,
+  "detector_model_load_ns": 7582449072,
+  "wall_budget_samples_ns": {
+    "capture": {
+      "samples": 1,
+      "min_ns": 608876386,
+      "max_ns": 608876386,
+      "sum_ns": 608876386,
+      "median_ns": 608876386.0
+    },
+    "enqueue_to_inference_start": {
+      "samples": 1,
+      "min_ns": 494336,
+      "max_ns": 494336,
+      "sum_ns": 494336,
+      "median_ns": 494336.0
+    },
+    "inference": {
+      "samples": 1,
+      "min_ns": 1386931940,
+      "max_ns": 1386931940,
+      "sum_ns": 1386931940,
+      "median_ns": 1386931940.0
+    },
+    "publish_to_receive": {
+      "samples": 1,
+      "min_ns": 13533,
+      "max_ns": 13533,
+      "sum_ns": 13533,
+      "median_ns": 13533.0
+    },
+    "sample_to_receive": {
+      "samples": 1,
+      "min_ns": 2021570997,
+      "max_ns": 2021570997,
+      "sum_ns": 2021570997,
+      "median_ns": 2021570997.0
+    },
+    "sample_to_use": {
+      "samples": 1,
+      "min_ns": 2021571142,
+      "max_ns": 2021571142,
+      "sum_ns": 2021571142,
+      "median_ns": 2021571142.0
+    },
+    "estimator_compute": {
+      "samples": 1,
+      "min_ns": 19497541,
+      "max_ns": 19497541,
+      "sum_ns": 19497541,
+      "median_ns": 19497541.0
+    },
+    "physics_lockstep_wait": {
+      "samples": 1,
+      "min_ns": 2041068683,
+      "max_ns": 2041068683,
+      "sum_ns": 2041068683,
+      "median_ns": 2041068683.0
+    }
+  },
+  "gl_renderer": "llvmpipe (LLVM 12.0.0, 256 bits)",
+  "near_plane": {
+    "before_m": 0.01936109956724569,
+    "after_m": 0.01936109956724569,
+    "rule": "same renderer optical-window clipping policy as CARTON-01",
+    "changes_physics_or_camera_mount": false
+  },
+  "tactile_interface": "NOT_CONNECTED; no synthetic samples injected",
+  "v1_updates": 0,
+  "v2_updates": 0,
+  "q1_counts": {
+    "V1": {
+      "VALID": 0,
+      "UNCERTAIN": 0,
+      "REJECTED": 1
+    },
+    "V2": {
+      "VALID": 0,
+      "UNCERTAIN": 0,
+      "REJECTED": 1
+    }
+  },
+  "state_scope": "acquisition MjData is separate; no physics integration or actuation"
+}

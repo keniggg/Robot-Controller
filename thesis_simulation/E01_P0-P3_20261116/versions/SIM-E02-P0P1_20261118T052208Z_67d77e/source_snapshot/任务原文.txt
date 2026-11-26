@@ -1,0 +1,1396 @@
+
+# 任务：SIM-E02 最新电子皮肤标定接入 + 经实物标定约束的虚拟触觉仿真
+
+你现在继续执行我的硕士毕业设计独立仿真工程。
+
+当前论文主线已经确定为：
+
+> 研究内容一：视触觉可观测性与多模态数据质量评价  
+> ↓  
+> 研究内容二：质量约束的视触觉时序交互状态估计  
+> ↓  
+> 研究内容三：基于交互状态与置信度的自适应夹持控制
+
+目前已经完成：
+
+> SIM-E01-01：MuJoCo 中 S0→S4 抓取阶段视觉可观测性仿真
+
+当前下一步不是继续增加物体数量，也不是继续做 CARTON-03，也不是动态抓取大规模实验。
+
+现在正式进入：
+
+> **SIM-E02：经真实电子皮肤标定约束的虚拟触觉与接触状态数据接口验证**
+
+---
+
+## 一、最高优先级：绝对不能破坏现有源码和历史实验
+
+必须严格遵守：
+
+1. 不允许修改、覆盖、删除原始 `Robot-Controller-Source-20261112`。
+2. 不允许修改已经完成的：
+   - SIM-E01-01
+   - CARTON-01
+   - CARTON-02
+   - CARTON-03
+   - P0-P3 历史实验版本
+3. 不允许修改原始电子皮肤标定文件。
+4. 不允许连接真实机械臂。
+5. 不允许连接真实夹爪。
+6. 不允许连接真实电子皮肤。
+7. 不允许发送任何真实机器人控制命令。
+8. 不允许把本次代码合并回生产源码。
+9. 不允许覆盖已有论文实验结果。
+10. 不允许自动继续启动 SIM-E03、网络训练或真实实验。
+
+本轮只能在：
+
+`/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/`
+
+下面创建新的独立版本。
+
+版本名称严格采用：
+
+`<阶段或版本>_<UTC时间戳>_<短哈希>`
+
+例如：
+
+`SIM-E02-P0P1_20261118TxxxxxxZ_xxxxxx`
+
+实际时间戳和哈希由程序自动生成。
+
+---
+
+# 二、首先确认当前 SIM-E01-01，不重新运行
+
+当前冻结版本：
+
+`/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E01-01_20261118T043732Z_87707d`
+
+先只读检查。
+
+不要修改。
+
+确认：
+
+- SIM-E01-01 可以正常读取；
+- CARTON_REAL_001 模型可以读取；
+- S0-S4 轨迹配置可以读取；
+- 相机配置可以读取；
+- 已保存的 RGB-D 数据可以读取；
+- 接触真值可以读取；
+- 现有实验 manifest 可以读取。
+
+将 SIM-E01-01 作为本次 SIM-E02 的输入基准，而不是重新设计一个新场景。
+
+---
+
+# 三、首先寻找最新电子皮肤标定数据
+
+用户已经将最新电子皮肤标定结果放在 Ubuntu 桌面。
+
+目标文件名称：
+
+`电子皮肤标定数据`
+
+优先检查：
+
+`/home/zhuyupei/Desktop/`
+
+以及其子目录中所有名称包含：
+
+`电子皮肤标定数据`
+
+的文件和目录。
+
+不要假设文件扩展名。
+
+可能是：
+
+- PDF
+- CSV
+- XLS/XLSX
+- TXT
+- JSON
+- 图片
+- 多个文件组成的数据包
+
+必须完整盘点。
+
+---
+
+# 四、电子皮肤原始标定文件绝对只读
+
+找到以后：
+
+1. 不修改原文件；
+2. 不重命名原文件；
+3. 不覆盖原文件；
+4. 不删除任何文件；
+5. 不改变文件内容；
+6. 计算 SHA256；
+7. 将原始文件复制到当前 SIM-E02 独立版本：
+
+`inputs/tactile_calibration_original/`
+
+复制后再次计算 SHA256。
+
+必须证明：
+
+> 原始桌面文件 SHA256 == SIM-E02 保存副本 SHA256
+
+建立：
+
+`inputs/tactile_calibration_original/SHA256SUMS`
+
+同时建立：
+
+`inputs/tactile_calibration_original/calibration_source_manifest.json`
+
+至少记录：
+
+- 原始路径
+- 文件名
+- 文件大小
+- 修改时间
+- SHA256
+- 文件类型
+- 是否成功解析
+- 解析工具/版本
+- 是否存在多个标定文件
+
+---
+
+# 五、不要直接相信任何旧电子皮肤参数
+
+这是本次任务的硬约束。
+
+历史资料中可能出现：
+
+- 每侧 60 通道；
+- 旧 12×5 软件排列；
+- 120 Hz；
+- mN；
+- 历史 50 g ≈ 94 mN；
+- 历史基线；
+- 历史压力中心；
+- 历史通道编号。
+
+这些都只能作为“历史记录”。
+
+**不得自动把旧参数作为当前标定参数。**
+
+本次最终生效参数只能来自：
+
+> Ubuntu 桌面上的最新“电子皮肤标定数据”。
+
+如果新标定结果与历史记录冲突：
+
+> 以最新标定数据为准。
+
+报告中必须明确列出：
+
+| 参数 | 历史值 | 最新标定值 | 最终采用 |
+|---|---|---|---|
+
+如果历史值不存在，不要补写。
+
+如果最新标定没有给出某项：
+
+> 标记为 `unknown / unavailable`
+
+禁止猜测。
+
+---
+
+# 六、完整解析最新电子皮肤标定结果
+
+必须尽可能从最新标定数据中提取：
+
+## 1. 通道数量
+
+确认：
+
+- 左侧通道数
+- 右侧通道数
+- 总通道数
+
+目标应是核实是否确实为：
+
+> 左 60 + 右 60
+
+但不能预设。
+
+---
+
+## 2. 通道编号
+
+提取：
+
+- channel_id
+- 左/右侧
+- 原始编号
+- 软件编号
+- 设备地址
+- 是否有效
+
+必须建立：
+
+`tactile_channel_map.json`
+
+至少：
+
+```text
+side
+channel_id
+raw_channel_id
+device_address
+physical_index
+valid
+source
+```
+
+---
+
+# 七、重点检查：不要把旧 12×5 当成真实物理布局
+
+这是论文非常重要的地方。
+
+如果最新标定数据提供了真实空间位置：
+
+> 使用最新标定的真实位置。
+
+如果只提供通道编号，没有真实毫米坐标：
+
+> 不允许虚构毫米坐标。
+
+如果提供非矩形 60 点布局：
+
+> 必须使用显式 channel_id → physical_position 映射。
+
+不要为了画图方便重新排列成规则矩阵后，再声称它是真实电子皮肤空间布局。
+
+如果为了神经网络输入需要规则矩阵：
+
+可以另外生成：
+
+`algorithm_index_map`
+
+但必须同时保留：
+
+`physical_channel_map`
+
+并在报告中明确：
+
+> algorithm grid ≠ physical sensor geometry
+
+---
+
+# 八、解析最新标定关系
+
+重点寻找：
+
+- 原始 ADC
+- 电压
+- 压力值
+- 力值
+- mN
+- N
+- 标定系数
+- offset
+- gain
+- slope
+- intercept
+- polynomial
+- piecewise linear
+- loading curve
+- unloading curve
+- hysteresis
+- baseline
+- zero
+- saturation
+- maximum measurable force
+- minimum detectable force
+- noise
+- repeatability
+- drift
+
+如果每个通道都有独立标定参数：
+
+必须保留：
+
+`calibration[channel_id]`
+
+如果所有通道共用一个模型：
+
+明确记录：
+
+`calibration_scope = global`
+
+如果左右不同：
+
+分别记录：
+
+`left_calibration`
+
+`right_calibration`
+
+---
+
+# 九、如果存在加载/卸载标定，必须保留滞回信息
+
+如果最新标定包含：
+
+加载曲线：
+
+`loading`
+
+卸载曲线：
+
+`unloading`
+
+不能简单平均掉。
+
+建立：
+
+`calibration_model.json`
+
+明确记录：
+
+- forward/loading model
+- release/unloading model
+- hysteresis
+- valid range
+
+如果标定数据没有滞回信息：
+
+标记：
+
+`hysteresis = unavailable`
+
+不能自行制造。
+
+---
+
+# 十、确认单位
+
+必须明确：
+
+最终标定输出到底是：
+
+- ADC
+- mN
+- N
+- pressure
+- arbitrary unit
+
+尤其注意：
+
+> 如果字段叫 `mN`，不能仅因为字段名称就宣布其具有真实 mN 绝对精度。
+
+必须根据最新标定数据中的实验依据判断。
+
+保留：
+
+`raw_value`
+
+同时建立标准化字段：
+
+`tactile_value_si`
+
+如果最终确认是力：
+
+统一转换为：
+
+`N`
+
+但原始标定单位必须保留。
+
+---
+
+# 十一、确认采样率
+
+检查最新标定数据是否有真实时间戳。
+
+计算：
+
+- 平均采样周期
+- median
+- P50
+- P95
+- P99
+- 最大间隔
+- 丢帧
+- 重复帧
+- 时间倒退
+
+如果最新标定数据不能证明真实采样率：
+
+不要声称真实电子皮肤已经达到某个采样率。
+
+可以保留：
+
+`configured_rate_hz`
+
+和：
+
+`measured_rate_hz`
+
+两个不同字段。
+
+---
+
+# 十二、建立电子皮肤标定报告
+
+生成：
+
+`reports/SIM-E02_电子皮肤最新标定解析报告.md`
+
+报告必须回答：
+
+1. 最新标定文件是什么？
+2. SHA256 是什么？
+3. 左右各多少通道？
+4. 通道编号是什么？
+5. 物理布局是什么？
+6. 是否存在毫米坐标？
+7. 左右安装方向是什么？
+8. 法向方向是什么？
+9. 标定输入是什么？
+10. 标定输出是什么？
+11. 单位是什么？
+12. 每通道是否独立标定？
+13. 是否有 loading/unloading？
+14. 是否存在饱和？
+15. 是否存在坏点？
+16. 是否存在漂移？
+17. 是否可以建立虚拟传感器？
+18. 哪些参数已经有证据？
+19. 哪些参数仍然未知？
+
+---
+
+# 十三、P0 验收条件
+
+只有满足以下条件才能进入 P1：
+
+### P0-A
+
+最新标定文件成功找到并完成 SHA256 固化。
+
+### P0-B
+
+左右通道数量明确。
+
+### P0-C
+
+通道编号与左右对应关系明确。
+
+### P0-D
+
+标定单位明确。
+
+### P0-E
+
+标定公式或查表关系能够被程序复现。
+
+### P0-F
+
+无法确认的参数全部标记 unknown。
+
+### P0-G
+
+没有使用旧参数冒充新标定。
+
+### P0-H
+
+没有修改原始源码和历史实验。
+
+如果 P0 任意一项失败：
+
+> 立即停止，不要继续自动生成虚拟触觉。
+
+输出：
+
+`SIM-E02_P0_BLOCKED.md`
+
+说明：
+
+- 缺什么；
+- 为什么缺；
+- 哪些实验可以继续；
+- 哪些不能继续。
+
+---
+
+# 十四、P1：建立“经实物标定约束的虚拟电子皮肤”
+
+只有 P0 PASS 才进入。
+
+核心关系：
+
+```text
+MuJoCo接触几何/接触力
+        ↓
+左右指腹接触区域
+        ↓
+通道空间映射
+        ↓
+真实电子皮肤标定模型
+        ↓
+60通道/侧虚拟触觉响应
+        ↓
+触觉质量评价
+```
+
+这里必须明确三层数据：
+
+## Layer 1：MuJoCo physical truth
+
+例如：
+
+- contact force
+- contact position
+- contact normal
+- contact body
+- contact geom
+- object pose
+- gripper pose
+- object velocity
+- contact state
+
+这是：
+
+`source = mujoco_truth`
+
+---
+
+## Layer 2：Virtual tactile observation
+
+由：
+
+> MuJoCo truth + 最新真实标定模型
+
+生成。
+
+标记：
+
+`source = calibrated_simulation`
+
+或者：
+
+`source = virtual_sensor_from_real_calibration`
+
+绝对不能标：
+
+`source = real_sensor`
+
+---
+
+## Layer 3：Research labels
+
+例如：
+
+- no_contact
+- left_contact
+- right_contact
+- bilateral_contact
+- stable
+- slip
+- unknown
+
+这些标签只用于：
+
+> 离线监督和评价。
+
+不能直接输入网络。
+
+---
+
+# 十五、建立左右 60 通道虚拟触觉
+
+对每个仿真时刻：
+
+首先获取：
+
+```text
+MuJoCo contact truth
+```
+
+然后判断：
+
+```text
+left finger contact
+right finger contact
+```
+
+再将接触区域映射到对应电子皮肤通道。
+
+每侧最终输出：
+
+```text
+tactile_left[60]
+tactile_right[60]
+```
+
+但具体布局必须来自：
+
+> 最新标定数据。
+
+如果最新标定无法提供真实空间坐标：
+
+不要虚构空间位置。
+
+可以生成：
+
+> channel-index tactile
+
+但必须明确：
+
+`spatial_geometry_status = unresolved`
+
+---
+
+# 十六、不能直接把总接触力复制给所有通道
+
+例如：
+
+错误：
+
+```text
+F_contact = 0.3 N
+
+60个通道全部 = 0.3 N
+```
+
+禁止。
+
+应该按照：
+
+> 接触区域 + 通道空间映射 + 标定响应
+
+形成不同通道响应。
+
+如果标定数据支持：
+
+使用真实通道敏感度。
+
+如果标定数据不支持：
+
+必须明确采用何种简化模型，并将其标记：
+
+`assumption`
+
+而不是：
+
+`measured`
+
+---
+
+# 十七、噪声、漂移和坏点不要凭空制造
+
+如果最新标定数据提供：
+
+- baseline noise
+- temporal noise
+- drift
+- saturation
+- dead channel
+
+可以加入虚拟传感器。
+
+如果没有：
+
+本轮基线实验先使用：
+
+> clean calibrated simulation
+
+并明确：
+
+`noise_model = not_calibrated`
+
+以后再做质量退化实验。
+
+不要为了让数据“更真实”而随意添加高斯噪声。
+
+---
+
+# 十八、时间同步
+
+每个触觉样本必须关联：
+
+```text
+run_id
+trial_id
+frame_id
+physics_step
+timestamp
+tactile_timestamp
+```
+
+同时保留：
+
+```text
+visual_timestamp
+robot_timestamp
+tactile_timestamp
+```
+
+并计算：
+
+```text
+tactile_frame_age_ms
+```
+
+如果当前仿真没有真实通信延迟：
+
+不要伪造真实通信延迟。
+
+可以：
+
+`communication_delay_status = simulated_zero_delay`
+
+---
+
+# 十九、触觉质量向量
+
+为后续研究内容二预留：
+
+```text
+Qt
+```
+
+但不要把所有东西简单压缩成一个没有解释的分数。
+
+至少保存：
+
+```text
+valid_ratio
+bad_channel_ratio
+saturation_ratio
+baseline_offset
+baseline_drift
+new_frame
+communication_ok
+frame_age_ms
+calibration_valid
+```
+
+如果某项无法从当前仿真获得：
+
+明确：
+
+`unavailable`
+
+---
+
+# 二十、必须与 SIM-E01 使用同一 CARTON 和同一轨迹
+
+不要重新设计物体。
+
+固定：
+
+`CARTON_REAL_001`
+
+固定：
+
+- 外观代理
+- 碰撞代理
+- 相机
+- 相机参数
+- S0-S4
+- 夹爪
+- 机器人初始状态
+- 轨迹
+- 仿真步长
+- 物理参数
+
+SIM-E01 中的名义物性仍然属于：
+
+> simulation assumption
+
+不能在论文中写成真实测量值。
+
+---
+
+# 二十一、第一轮只做小规模接口验收
+
+不要马上跑几十、几百次。
+
+首先：
+
+## Trial 01
+
+同 SIM-E01 nominal_01。
+
+## Trial 02
+
+同 SIM-E01 nominal_02。
+
+目的不是统计泛化。
+
+目的只是验证：
+
+> 同一物理接触 → 虚拟触觉输出是否稳定、可重复、可解释。
+
+---
+
+# 二十二、重点验证三个状态
+
+从 S0-S4 中至少验证：
+
+### 状态 A
+
+无接触：
+
+```text
+S0/S1
+```
+
+预期：
+
+```text
+tactile ≈ baseline
+```
+
+---
+
+### 状态 B
+
+单侧接触：
+
+```text
+S3 左侧首次接触
+```
+
+预期：
+
+```text
+left tactile > baseline
+right tactile ≈ baseline
+```
+
+如果实际轨迹是右侧先接触，则按实际顺序处理。
+
+不能人为改变顺序。
+
+---
+
+### 状态 C
+
+双侧接触：
+
+```text
+S4
+```
+
+预期：
+
+```text
+left tactile > baseline
+right tactile > baseline
+```
+
+并与 MuJoCo 左右法向接触力进行对应。
+
+---
+
+# 二十三、不要在本轮声称“滑移识别已经完成”
+
+当前 SIM-E01 没有正式搬运/抬升滑移实验。
+
+因此：
+
+```text
+slip = unknown
+validity = false
+```
+
+不要使用：
+
+> “没有滑移”
+
+这种表述。
+
+正确表述：
+
+> “本轮没有设计可用于验证滑移的独立运动试验，因此滑移标签保持 unknown。”
+
+---
+
+# 二十四、数据必须同时保存“真值”和“观测”
+
+推荐：
+
+```text
+datasets/SIM_E02/
+├── observations/
+│   ├── rgb/
+│   ├── depth/
+│   ├── tactile_left/
+│   ├── tactile_right/
+│   ├── robot_state/
+│   └── quality/
+│
+├── ground_truth/
+│   ├── contacts/
+│   ├── object_pose/
+│   ├── gripper_pose/
+│   ├── contact_force/
+│   └── state_labels/
+│
+└── metadata/
+```
+
+严格禁止把：
+
+```text
+ground_truth/contact_force
+```
+
+混进：
+
+```text
+observations/tactile
+```
+
+---
+
+# 二十五、每帧统一主键
+
+必须统一：
+
+```text
+run_id
+trial_id
+frame_id
+physics_step
+timestamp
+```
+
+所有 RGB-D、触觉、机器人状态和真值通过这些字段关联。
+
+---
+
+# 二十六、保存论文需要的图
+
+每一张论文图必须可以追溯到：
+
+```text
+figure
+↓
+trial_id
+↓
+frame_id / time range
+↓
+raw data
+↓
+calibration version
+↓
+code version
+```
+
+建立：
+
+`results/SIM_E02/figure_lineage.csv`
+
+至少：
+
+```text
+figure_id
+figure_path
+trial_id
+frame_start
+frame_end
+source_dataset
+calibration_sha256
+code_version
+description
+```
+
+---
+
+# 二十七、第一轮至少自动生成以下论文图
+
+保存到：
+
+`figures/SIM_E02/thesis_png/`
+
+同时生成 PDF：
+
+`figures/SIM_E02/thesis_pdf/`
+
+需要至少：
+
+### Figure 1
+
+S0-S4：
+
+> 左右电子皮肤触觉响应 + MuJoCo 左右接触力
+
+---
+
+### Figure 2
+
+> 左侧 60 通道触觉热图
+
+分别展示：
+
+- 无接触
+- 左侧接触
+- 双侧接触
+
+---
+
+### Figure 3
+
+> 右侧 60 通道触觉热图
+
+同样三个状态。
+
+---
+
+### Figure 4
+
+> MuJoCo 接触真值 vs 虚拟触觉总响应
+
+注意：
+
+图中必须明确：
+
+```text
+MuJoCo physical truth
+```
+
+和：
+
+```text
+calibrated virtual tactile observation
+```
+
+不能画成同一种数据。
+
+---
+
+### Figure 5
+
+> 左右触觉响应时间序列
+
+叠加：
+
+- S0
+- S1
+- S2
+- S3
+- S4
+
+阶段边界。
+
+---
+
+### Figure 6
+
+> 最新电子皮肤标定曲线/标定关系
+
+如果标定数据确实包含可绘制曲线。
+
+如果没有：
+
+不要制造。
+
+---
+
+# 二十八、保存截图
+
+论文截图不要截图整个 Ubuntu 桌面。
+
+保存：
+
+`figures/SIM_E02/snapshots/`
+
+至少：
+
+1. S0 无接触；
+2. S3 左侧首次接触；
+3. S4 双侧接触；
+4. 左触觉热图；
+5. 右触觉热图；
+6. 视觉 + 触觉 + 接触真值综合界面。
+
+每张截图旁边保存：
+
+`.json`
+
+记录：
+
+```text
+trial_id
+frame_id
+timestamp
+physics_step
+figure purpose
+data source
+```
+
+---
+
+# 二十九、保存完整视频
+
+至少：
+
+```text
+videos/SIM_E02/
+├── simulation_complete.mp4
+├── wrist_rgbd.mp4
+└── tactile_overlay.mp4
+```
+
+`tactile_overlay.mp4` 如果能够稳定生成，应同时显示：
+
+- RGB-D画面
+- 左触觉热图
+- 右触觉热图
+- 左右总触觉响应
+- MuJoCo接触状态
+- S0-S4阶段
+
+如果无法生成，不要用低质量临时方案冒充完成，记录为：
+
+`not_generated`
+
+---
+
+# 三十、自动保存原始数据
+
+必须保存：
+
+- RGB
+- depth
+- tactile_left 60通道
+- tactile_right 60通道
+- tactile quality
+- robot joint state
+- robot end-effector state
+- gripper opening
+- MuJoCo contact truth
+- object pose
+- timestamps
+- configuration
+- calibration version
+- random seed
+- software version
+- git/source hash
+
+推荐同时输出：
+
+```text
+CSV
+Parquet
+JSON metadata
+```
+
+如果某种格式实际环境不支持，则至少保留 CSV + JSON。
+
+---
+
+# 三十一、建立完整 manifest
+
+生成：
+
+`sim_e02_experiment_manifest.json`
+
+必须包含：
+
+```text
+experiment_id
+version_id
+source_snapshot
+source_commit
+calibration_source
+calibration_sha256
+calibration_version
+object_id
+trial_id
+camera_config
+robot_config
+gripper_config
+physics_dt
+sampling_config
+random_seed
+data_paths
+figure_paths
+video_paths
+status
+```
+
+---
+
+# 三十二、自动建立 SHA256
+
+对以下内容计算哈希：
+
+- calibration original copy
+- calibration parsed output
+- model
+- experiment configuration
+- source snapshot
+- raw dataset
+- CSV
+- Parquet
+- figures
+- videos
+- reports
+
+最终生成：
+
+`SHA256SUMS`
+
+---
+
+# 三十三、最终验收必须回答的问题
+
+完成后报告：
+
+## Q1
+
+最新电子皮肤标定数据是否成功接入？
+
+## Q2
+
+左右 60 通道是否真实对应？
+
+## Q3
+
+是否知道真实物理空间布局？
+
+## Q4
+
+是否存在通道级标定参数？
+
+## Q5
+
+标定单位是什么？
+
+## Q6
+
+标定关系能否被程序复现？
+
+## Q7
+
+MuJoCo 接触力是否成功转换成虚拟触觉？
+
+## Q8
+
+无接触、单侧接触、双侧接触是否能够区分？
+
+## Q9
+
+虚拟触觉与 MuJoCo 接触真值是否具有合理对应关系？
+
+## Q10
+
+所有数据能否通过 run_id / trial_id / frame_id / physics_step / timestamp 完整追溯？
+
+## Q11
+
+是否修改了原 Robot-Controller？
+
+答案必须为：
+
+> NO
+
+## Q12
+
+是否修改 SIM-E01-01？
+
+答案必须为：
+
+> NO
+
+---
+
+# 三十四、最终状态机
+
+本次只能按照：
+
+```text
+P0
+│
+├─ 找到最新电子皮肤标定
+├─ SHA256固化
+├─ 完整解析
+├─ 建立channel map
+└─ 标定关系复现
+       │
+       ▼
+P0 PASS
+       │
+       ▼
+P1
+│
+├─ 建立虚拟触觉模型
+├─ MuJoCo contact truth
+├─ channel mapping
+├─ calibration transform
+└─ tactile quality
+       │
+       ▼
+P1 PASS
+       │
+       ▼
+P2
+│
+├─ nominal_01
+└─ nominal_02
+       │
+       ▼
+P2 PASS
+       │
+       ▼
+生成论文图、视频、manifest、报告
+       │
+       ▼
+STOP
+```
+
+**严禁 P2 完成后自动启动 SIM-E03。**
+
+---
+
+# 三十五、最终报告
+
+生成：
+
+`reports/SIM-E02_电子皮肤标定虚拟触觉仿真阶段报告.md`
+
+报告必须严格区分：
+
+### 已验证
+
+真实标定数据解析结果、仿真接口、虚拟触觉生成、S0-S4 对应关系等。
+
+### simulation-derived
+
+所有 MuJoCo 接触、视觉、虚拟触觉结果。
+
+### assumption
+
+仿真中的物体质量、摩擦、厚度、传感器映射简化等。
+
+### unavailable
+
+尚未通过真实机械臂/真实电子皮肤验证的内容。
+
+### unknown
+
+当前无法从实验获得的内容，例如本轮滑移。
+
+报告最后给出：
+
+> SIM-E02 PASS / PARTIAL / BLOCKED
+
+不得为了推进任务而强行判 PASS。
+
+如果 P0 或 P1 发现标定文件存在关键缺失，必须停下来并报告缺口，不得自行猜测。
+
+**本轮的最终目标不是得到大量数据，而是建立一条论文可用、可追溯、物理真值与传感器观测严格分离的“MuJoCo → 标定虚拟电子皮肤 → 视触觉时序数据”实验链路，为下一阶段 SIM-E03 的质量约束时序状态估计提供干净输入。**

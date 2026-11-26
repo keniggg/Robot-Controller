@@ -1,0 +1,521 @@
+--- a/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/latest_rgbd_publication.py
++++ b/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/latest_rgbd_publication.py
+@@ -34,10 +34,11 @@
+     host_read_completed_stamp_ns: int
+     upstream: object = None
+     upstream_error: object = None
++    passive_read_id: object = None
+ 
+     @classmethod
+     def copy_pair(cls, color, depth, read_completed_monotonic,
+-                  host_read_completed_stamp_ns, maximum_bytes, upstream=None):
++                  host_read_completed_stamp_ns, maximum_bytes, upstream=None, passive_read_id=None):
+         completed = _finite_number(read_completed_monotonic, 'read completion')
+         stamp = host_read_completed_stamp_ns
+         if completed < 0:
+@@ -65,7 +66,7 @@
+         # input views. frombuffer/reshape keep only those independent bytes.
+         owned_color = np.frombuffer(color.tobytes(order='C'), dtype=color.dtype).reshape(color.shape)
+         owned_depth = np.frombuffer(depth.tobytes(order='C'), dtype=depth.dtype).reshape(depth.shape)
+-        return cls(owned_color, owned_depth, completed, int(stamp), owned_upstream, upstream_error)
++        return cls(owned_color, owned_depth, completed, int(stamp), owned_upstream, upstream_error, passive_read_id)
+ 
+ 
+ class LatestRGBDPublication:
+@@ -79,7 +80,7 @@
+     """
+     def __init__(self, publish, monotonic=time.monotonic, max_age_sec=.15,
+                  maximum_snapshot_bytes=16 * 1024 * 1024,
+-                 thread_name='latest-rgbd-publication'):
++                 thread_name='latest-rgbd-publication', passive_observer=None):
+         age = _finite_number(max_age_sec, 'maximum age')
+         if not 0 < age <= .15:
+             raise ValueError('maximum age must be positive and at most 0.15 seconds')
+@@ -90,6 +91,8 @@
+         if not callable(publish) or not callable(monotonic):
+             raise ValueError('publisher and monotonic clock must be callable')
+         self._publish = publish
++        self._passive_observer = passive_observer
++        self._passive_input = threading.local() if passive_observer is not None else None
+         self._monotonic = monotonic
+         self.max_age_sec = age
+         self.maximum_snapshot_bytes = int(maximum_snapshot_bytes)
+@@ -118,14 +121,18 @@
+         # Caller holds condition. Failed admission takes precedence over close.
+         if self._failure is not None:
+             self._counts['rejected_after_failure'] += 1
++            self._passive_notice('rejected_after_failure')
+             return False
+         if self._closing:
+             self._counts['rejected_after_close'] += 1
++            self._passive_notice('rejected_after_close')
+             return False
+         return True
+ 
+     def submit(self, color, depth, read_completed_monotonic,
+-               host_read_completed_stamp_ns, upstream=None):
++               host_read_completed_stamp_ns, upstream=None, passive_read_id=None):
++        if self._passive_input is not None:
++            self._passive_input.read_id = passive_read_id
+         with self._condition:
+             if not self._admission_open():
+                 return False
+@@ -136,16 +143,17 @@
+         if not self._copy_lock.acquire(blocking=False):
+             with self._condition:
+                 self._counts['rejected_busy'] += 1
++                self._passive_notice('rejected_busy')
+             return False
+         try:
+             if upstream is None:
+                 snapshot = RGBDSnapshot.copy_pair(color, depth, read_completed_monotonic,
+                                                  host_read_completed_stamp_ns,
+-                                                 self.maximum_snapshot_bytes)
++                                                 self.maximum_snapshot_bytes, passive_read_id=passive_read_id)
+             else:
+                 snapshot = RGBDSnapshot.copy_pair(color, depth, read_completed_monotonic,
+                                                  host_read_completed_stamp_ns,
+-                                                 self.maximum_snapshot_bytes, upstream=upstream)
++                                                 self.maximum_snapshot_bytes, upstream=upstream, passive_read_id=passive_read_id)
+             with self._condition:
+                 # Failure/shutdown/generation changes during the copy cannot
+                 # admit the old pair into the new stream or mode generation.
+@@ -153,8 +161,10 @@
+                     return False
+                 if generation != self._generation:
+                     self._counts['rejected_generation_change'] += 1
++                    self._passive_notice('rejected_generation_change')
+                     return False
+                 if self._pending is not None:
++                    self._passive_notice('replaced_pending', self._pending[0])
+                     self._counts['replaced_pending'] += 1
+                 self._pending = (snapshot, generation)
+                 self._counts['submitted'] += 1
+@@ -177,6 +187,8 @@
+         with self._condition:
+             self._generation += 1
+             cleared = int(self._pending is not None)
++            if self._pending is not None:
++                self._passive_notice('dropped_discarded', self._pending[0])
+             self._pending = None
+             self._counts['dropped_discarded'] += cleared
+             self._condition.notify_all()
+@@ -187,6 +199,7 @@
+         if self._failure is None:
+             self._failure = (type(error).__name__ + ': ' + str(error))[:2048]
+         if self._pending is not None:
++            self._passive_notice('dropped_on_failure', self._pending[0])
+             self._pending = None
+             self._counts['dropped_on_failure'] += 1
+ 
+@@ -219,6 +232,7 @@
+             started = time.monotonic()
+             failure = None
+             try:
++                self._passive_notice('publish_begin', snapshot)
+                 self._publish(snapshot)
+             except BaseException as error:
+                 failure = error
+@@ -229,8 +243,10 @@
+                 self._total_publish_seconds += elapsed
+                 self._inflight = self._publishing = False
+                 if failure is None:
++                    self._passive_notice('publish_complete', snapshot)
+                     self._counts['published'] += 1
+                 else:
++                    self._passive_notice('publish_failed', snapshot, error=str(failure))
+                     self._counts['publish_failures'] += 1
+                     self._latch_failure(failure)
+                 self._condition.notify_all()
+@@ -242,6 +258,7 @@
+             now = _finite_number(self._monotonic(), 'monotonic clock')
+         except BaseException as error:
+             with self._condition:
++                self._passive_notice('dropped_invalid_clock', snapshot)
+                 self._counts['dropped_invalid_clock'] += 1
+                 self._inflight = False
+                 self._latch_failure(error)
+@@ -261,6 +278,7 @@
+                 if final:
+                     self._publishing = True
+                 return True
++            self._passive_notice(reason, snapshot)
+             self._counts[reason] += 1
+             self._inflight = False
+             self._condition.notify_all()
+@@ -287,9 +305,21 @@
+         with self._condition:
+             self._closing = True
+             if self._pending is not None:
++                self._passive_notice('dropped_on_close', self._pending[0])
+                 self._pending = None
+                 self._counts['dropped_on_close'] += 1
+             self._condition.notify_all()
+         if threading.current_thread() is not self._worker:
+             self._worker.join(min(limit, 1.))
+         return self.summary()
++
++    def _passive_notice(self, event, snapshot=None, **fields):
++        observer = getattr(self, '_passive_observer', None)
++        if observer is None:
++            return
++        try:
++            read_id = getattr(self._passive_input, 'read_id', None)
++            observer.publication(event, snapshot=snapshot, read_id=read_id, **fields)
++        except BaseException as exc:
++            try: observer.observation_failed('publication', str(exc))
++            except BaseException: pass
+--- a/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/regional_stationary_depth.py
++++ b/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/regional_stationary_depth.py
+@@ -31,6 +31,7 @@
+         self._nested_shadow_bounds = None
+ 
+     def reset(self):
++        self._passive_notice('regional_reset')
+         self._previous_source = None
+         # This observer has no filter or pixel ownership. Discard its private
+         # history whenever production history loses source/geometry permission.
+@@ -228,7 +229,7 @@
+                         if (created is None or any(created is r['filter'] for r in self._regions)):
+                             raise ValueError('regional_filter_factory_must_return_independent_filters')
+                         region['filter'] = created
+-                    result = region['filter'].process(frame)
++                    result = self._passive_process(region, frame)
+                     filtered = np.asanyarray(result.get_data())
+                     if filtered.shape != current.shape or filtered.dtype != current.dtype:
+                         raise ValueError('regional_temporal_output_geometry_changed')
+@@ -254,3 +255,24 @@
+         except Exception:
+             self.reset()
+             raise
++
++    def _passive_notice(self, method, *args):
++        observer = getattr(self, '_passive_observer', None)
++        if observer is None:
++            return
++        try:
++            getattr(observer, method)(getattr(self, '_passive_read_id', None), *args)
++        except BaseException as exc:
++            try: observer.observation_failed(method, str(exc))
++            except BaseException: pass
++
++    def _passive_process(self, region, frame):
++        name = 'regional_temporal_process:' + region['name']
++        self._passive_notice('stage', name, 'enter')
++        try:
++            result = region['filter'].process(frame)
++        except BaseException as exc:
++            self._passive_notice('stage', name, 'error', type(exc).__name__+': '+str(exc), id(exc))
++            raise
++        self._passive_notice('stage', name, 'complete')
++        return result
+--- a/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/realsense_manager.py
++++ b/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/realsense_manager.py
+@@ -598,6 +598,9 @@
+                           and self.stationary_depth_provider is not None
+                           and self.stationary_depth_provider())
+         encoder_active = active
++        passive = getattr(self, '_passive_encoder_evidence', None)
++        if passive is not None:
++            passive(active)
+         if self.mode_depth_preset_cfg.get('regional_stationary_enabled', False) is True:
+             # Opt-in has its own independent regional histories. A prior global
+             # history cannot be transferred into them or resumed afterwards.
+--- a/src/alicia_flexible_grasp_supervisor/scripts/camera_node.py
++++ b/src/alicia_flexible_grasp_supervisor/scripts/camera_node.py
+@@ -49,6 +49,15 @@
+ 
+     def __init__(self):
+         self.cfg = copy.deepcopy(rospy.get_param('/camera', {}))
++        self._passive_observer = None
++        self._passive_context_subscribers = []
++        passive_cfg = self.cfg.get('passive_recording', {})
++        if isinstance(passive_cfg, dict) and passive_cfg.get('enabled') is True:
++            try:
++                from alicia_flexible_grasp.vision.passive_bootstrap import create_runtime
++                self._passive_observer = create_runtime(self.cfg['passive_recording'], self.cfg, rospy)
++            except Exception as exc:
++                rospy.logwarn('Passive recording unavailable; camera behavior preserved: %s', str(exc))
+         self.color_topic = self.cfg.get('color_topic', '/supervisor/camera/color/image_raw')
+         self.depth_topic = self.cfg.get('depth_topic', '/supervisor/camera/depth/image_raw')
+         self.depth_preview_topic = str(self.cfg.get('depth_preview_topic', '') or '')
+@@ -112,10 +121,11 @@
+             self._stationary_window = StationaryDepthWindow()
+             self._stationary_sdk_sub = rospy.Subscriber(
+                 '/alicia_d/sdk_command', JointState,
+-                lambda msg: self._stationary_window.observe('sdk', msg), queue_size=10)
++                lambda msg: self._observe_stationary('sdk', msg), queue_size=10)
+             self._stationary_encoder_sub = rospy.Subscriber(
+                 '/alicia_d/accepted_joint_states', JointState,
+-                lambda msg: self._stationary_window.observe('accepted', msg), queue_size=10)
++                lambda msg: self._observe_stationary('accepted', msg), queue_size=10)
++        self._setup_passive_context()
+         self._camera_started = False
+         self._start_camera_or_defer(simulate)
+         if self._async_publication_enabled:
+@@ -150,6 +160,9 @@
+             if simulate:
+                 raise ValueError('mode depth preset requires a real camera')
+             camera_args['mode_depth_preset_cfg'] = preset_cfg
++        if getattr(self, '_passive_observer', None) is not None:
++            from alicia_flexible_grasp.vision.passive_owner import make_manager
++            return make_manager(camera_args, self._passive_observer)
+         return RealSenseManager(**camera_args)
+ 
+     def _start_camera(self, simulate):
+@@ -444,7 +457,14 @@
+         msg = self.bridge.cv2_to_imgmsg(cv_img, encoding=encoding)
+         msg.header.stamp = stamp
+         msg.header.frame_id = self.frame_id
+-        pub.publish(msg)
++        component = 'rgb' if pub is self.pub_color else 'depth_processed' if pub is self.pub_depth else 'preview_or_aux'
++        self._passive_notice('publication_component', component, 'begin', stamp.to_nsec())
++        try:
++            pub.publish(msg)
++        except BaseException as exc:
++            self._passive_notice('publication_component', component, 'error', stamp.to_nsec(), str(exc))
++            raise
++        self._passive_notice('publication_component', component, 'complete', stamp.to_nsec())
+ 
+     @staticmethod
+     def _resize_depth_preview(depth, width, height):
+@@ -493,7 +513,8 @@
+             if self._async_publication_enabled:
+                 from alicia_flexible_grasp.vision.latest_rgbd_publication import LatestRGBDPublication
+                 self._publication_worker = LatestRGBDPublication(
+-                    self._publish_snapshot, monotonic=self._monotonic)
++                    self._publish_snapshot, monotonic=self._monotonic,
++                    passive_observer=getattr(self, '_passive_observer', None))
+             self._runtime_geometry_ready = True
+ 
+     def _publish_runtime_camera_params_locked(self):
+@@ -565,6 +586,7 @@
+             temporal_status_max_update_hz=2. if self._async_publication_enabled else None)
+         rospy.set_param('/camera', current)
+         self.cfg = copy.deepcopy(current)
++        self._passive_notice('bind_configuration', self.cfg)
+         self._last_temporal_status = copy.deepcopy(current['runtime_profile'].get('stationary_temporal'))
+         rospy.loginfo('Camera runtime geometry: source=%s fx=%.6f fy=%.6f depth_scale=%.7f m/unit',
+                       current['intrinsics_source'], float(current.get('fx', 0.)),
+@@ -649,6 +671,7 @@
+                 if not self._start_camera_or_defer(False):
+                     self.rate.sleep()
+                     continue
++            self._passive_notice('poll', self.cam)
+             cycle_started = self._diagnostic_clock()
+             timings = {}
+             try:
+@@ -656,13 +679,14 @@
+                     self._timed_stage(timings, 'runtime_params', self._publish_runtime_camera_params)
+                 self._sync_depth_preset(timings=timings)
+                 read_camera = self.cam
+-                read_camera.capture_upstream_enabled = self._upstream_requested()
++                read_camera.capture_upstream_enabled = self._upstream_requested() or bool(getattr(getattr(self, '_passive_observer', None), 'active', False))
+                 with self._recent_read_lock:
+                     read_geometry_generation = self._recent_read_generation
+                 color, depth = self._timed_stage(timings, 'read', read_camera.read)
+                 read_completed_monotonic = self._monotonic() if self._async_publication_enabled else None
+                 read_completed_stamp = rospy.Time.now() if self._async_publication_enabled and color is not None and depth is not None else None
+                 if read_completed_stamp is not None:
++                    self._passive_notice('complete_pair', read_camera, color, depth, read_completed_stamp.to_nsec(), read_completed_monotonic, self.cfg)
+                     self._remember_successful_read(read_completed_stamp.to_nsec(), read_completed_monotonic,
+                         camera=read_camera, geometry_generation=read_geometry_generation)
+                 if color is None or depth is None:
+@@ -684,24 +708,29 @@
+                     self._last_temporal_status = copy.deepcopy(temporal_status)
+                 self._read_failures = 0
+             except Exception as exc:
++                self._passive_notice('request_stop', 'camera_read_or_sync_exception')
+                 self._report_slow_cycle(cycle_started, timings, 'read_or_sync_error')
+                 recovered = self._recover_from_read_error(exc)
+                 if not recovered:
+                     self.rate.sleep()
+                 continue
+             if not self._publication_is_due():
++                self._passive_notice('publication', 'publication_not_due', read_id=getattr(read_camera, '_passive_read_id', None))
+                 self._report_slow_cycle(cycle_started, timings, 'publication_not_due')
+                 self._pace_simulated_camera()
+                 continue
+             publish_started = self._diagnostic_clock()
+             if self._async_publication_enabled:
+                 upstream = self._upstream_for_publication(read_camera)
++                passive_args = {}
++                if getattr(self, '_passive_observer', None) is not None:
++                    passive_args['passive_read_id'] = getattr(read_camera, '_passive_read_id', None)
+                 if upstream is None:
+                     accepted = self._publication_worker.submit(
+-                        color, depth, read_completed_monotonic, read_completed_stamp.to_nsec())
++                        color, depth, read_completed_monotonic, read_completed_stamp.to_nsec(), **passive_args)
+                 else:
+                     accepted = self._publication_worker.submit(
+-                        color, depth, read_completed_monotonic, read_completed_stamp.to_nsec(), upstream=upstream)
++                        color, depth, read_completed_monotonic, read_completed_stamp.to_nsec(), upstream=upstream, **passive_args)
+                 if not accepted:
+                     summary = self._publication_worker.summary()
+                     if summary.get('failure'):
+@@ -726,6 +755,39 @@
+             # Simulated reads return immediately, so they still need pacing.
+             self._pace_simulated_camera()
+ 
++
++    def _passive_notice(self, method, *args, **kwargs):
++        observer = getattr(self, '_passive_observer', None)
++        if observer is None:
++            return None
++        try:
++            return getattr(observer, method)(*args, **kwargs)
++        except BaseException as exc:
++            try: observer.observation_failed(method, str(exc))
++            except BaseException: pass
++            return None
++
++    def _observe_stationary(self, kind, message):
++        try:
++            return self._stationary_window.observe(kind, message)
++        finally:
++            self._passive_notice('context', 'sdk_command' if kind == 'sdk' else 'accepted_feedback', message)
++
++    def _setup_passive_context(self):
++        if getattr(self, '_passive_observer', None) is None:
++            return
++        try:
++            from tf2_msgs.msg import TFMessage
++            for topic, kind in [('/tf','tf'),('/tf_static','tf_static')]:
++                self._passive_context_subscribers.append(rospy.Subscriber(topic, TFMessage,
++                    lambda msg, k=kind: self._passive_notice('context', k, msg), queue_size=50))
++            if self._stationary_window is None:
++                for topic, kind in [('/alicia_d/sdk_command','sdk_command'),('/alicia_d/accepted_joint_states','accepted_feedback')]:
++                    self._passive_context_subscribers.append(rospy.Subscriber(topic, JointState,
++                        lambda msg, k=kind: self._passive_notice('context', k, msg), queue_size=50))
++        except Exception as exc:
++            self._passive_notice('observation_failed', 'context_subscription', str(exc))
++
+ def main():
+     # Small regional image operations do not benefit from a CPU-sized pool.
+     # Bound this process before camera acquisition or ROS callbacks can start.
+--- /dev/null
++++ b/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/passive_owner.py
+@@ -0,0 +1,105 @@
++"""Borrow the actual camera owner; never start/configure a device or gate."""
++import copy
++from contextlib import contextmanager
++import sys
++from .realsense_manager import RealSenseManager
++
++
++def notice(observer, method, *args, **kwargs):
++    if observer is None:
++        return None
++    try:
++        return getattr(observer, method)(*args, **kwargs)
++    except BaseException as exc:
++        # Passive recorder failures cannot replace a production return/error.
++        try: observer.observation_failed(method, type(exc).__name__+': '+str(exc))
++        except BaseException: pass
++        return None
++
++
++class ObservedRealSenseManager(RealSenseManager):
++    def __init__(self, *args, passive_observer=None, **kwargs):
++        self._passive_observer = passive_observer
++        self._passive_read_id = None
++        super().__init__(*args, **kwargs)
++
++    def stop(self):
++        notice(self._passive_observer, 'owner_boundary', self, 'owner_stop_requested')
++        return super().stop()
++
++    def set_depth_preset_mode(self, mode):
++        if self.mode_depth_preset is not None and mode != self.mode_depth_preset.mode:
++            notice(self._passive_observer, 'owner_boundary', self, 'owner_mode_transition_requested')
++        return super().set_depth_preset_mode(mode)
++
++    def read(self):
++        observer = self._passive_observer
++        self._passive_read_id = notice(observer, 'begin_read', self)
++        returned = None
++        try:
++            returned = super().read()
++            return returned
++        finally:
++            # Includes exceptions AFTER diagnostic.result was set complete,
++            # and exceptions from original cleanup. Never infer from result.
++            notice(observer, 'end_read', self, self._passive_read_id,
++                   getattr(self, 'last_read_diagnostics', None), sys.exc_info()[1], returned)
++
++    @contextmanager
++    def _read_stage(self, diagnostic, name):
++        observer, read_id = self._passive_observer, self._passive_read_id
++        notice(observer, 'stage', read_id, name, 'enter')
++        notice(observer, 'diagnostic_reference', read_id, diagnostic)
++        try:
++            with super()._read_stage(diagnostic, name):
++                yield
++        except BaseException as exc:
++            notice(observer, 'stage', read_id, name, 'error', type(exc).__name__+': '+str(exc), id(exc))
++            raise
++        else:
++            notice(observer, 'stage', read_id, name, 'complete')
++
++    def _raw_frame_diagnostics(self, frames):
++        result = None
++        try:
++            result = super()._raw_frame_diagnostics(frames)
++            return result
++        finally:
++            notice(self._passive_observer, 'raw_frames', self, self._passive_read_id, frames, result)
++
++    def _filter_stationary_depth(self, *args, **kwargs):
++        notice(self._passive_observer, 'stage', self._passive_read_id, 'stationary_scope', 'enter')
++        try:
++            result = super()._filter_stationary_depth(*args, **kwargs)
++        except BaseException as exc:
++            notice(self._passive_observer, 'stage', self._passive_read_id, 'stationary_scope', 'error', type(exc).__name__+': '+str(exc), id(exc))
++            raise
++        notice(self._passive_observer, 'stage', self._passive_read_id, 'stationary_scope', 'complete')
++        return result
++
++    def _filter_regional_stationary_depth(self, *args, **kwargs):
++        # Same class/factory and timing as the base's initialization. Existing
++        # SDK filters/visual anchors are never replaced to enable observation.
++        if self._regional_stationary is None:
++            from .regional_stationary_depth import RegionalStationaryDepth
++            self._regional_stationary = RegionalStationaryDepth(self._new_regional_temporal_filter)
++        self._regional_stationary._passive_observer = self._passive_observer
++        self._regional_stationary._passive_read_id = self._passive_read_id
++        return super()._filter_regional_stationary_depth(*args, **kwargs)
++
++    def _reset_stationary_history(self, reason='history_reset'):
++        before = getattr(self, '_stationary_history_epoch', None)
++        try:
++            return super()._reset_stationary_history(reason)
++        finally:
++            notice(self._passive_observer, 'history_reset', self._passive_read_id,
++                   before, getattr(self, '_stationary_history_epoch', None), reason)
++
++    def _passive_encoder_evidence(self, active):
++        notice(self._passive_observer, 'encoder_evidence', self._passive_read_id, active)
++
++
++def make_manager(arguments, observer=None):
++    if observer is None:
++        return RealSenseManager(**arguments)
++    return ObservedRealSenseManager(passive_observer=observer, **arguments)
+--- /dev/null
++++ b/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/passive_bootstrap.py
+@@ -0,0 +1,15 @@
++"""Explicit candidate-only recorder loading. Disabled path performs no I/O."""
++import importlib.util
++from pathlib import Path
++import sys
++
++
++def create_runtime(config, camera_config, ros):
++    if config.get('enabled') is not True:
++        return None
++    root=Path(config['adapter_root']).resolve()
++    if not (root/'passive_runtime.py').is_file():
++        raise ValueError('explicit isolated passive adapter unavailable')
++    sys.path.insert(0,str(root))
++    from passive_runtime import PassiveRuntime
++    return PassiveRuntime(config,camera_config,ros)

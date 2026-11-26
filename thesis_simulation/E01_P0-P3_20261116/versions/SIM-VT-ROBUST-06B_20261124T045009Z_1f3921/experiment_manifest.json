@@ -1,0 +1,79 @@
+{
+  "version": "SIM-VT-ROBUST-06B_20261124T045009Z_1f3921",
+  "parent_versions": {
+    "a": "SIM-VT-ROBUST-06A_20261124T040129Z_2b6c20",
+    "prep": "SIM-VT-ROBUST-06-PREP_20261124T033231Z_7b6315",
+    "05": "SIM-VT-ROBUST-05_20261123T073404Z_744712",
+    "04a": "SIM-VT-ROBUST-04A_20261123T070016Z_173aff",
+    "03a": "SIM-VT-ROBUST-03A_20261123T061459Z_9b7d04",
+    "02": "SIM-VT-ROBUST-02_20261123T031125Z_069836",
+    "online": "SIM-VT-M3-ONLINE-01_20261122T030453Z_7399a9",
+    "indep": "SIM-VT-M3-INDEP-01_20261122T042025Z_e2d526",
+    "reappear": "SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877"
+  },
+  "acceptance": {
+    "task": "SIM-VT-ROBUST-06B",
+    "result": "FIRST_INTEGRATION_BLOCKED",
+    "reviewed_gates": 15,
+    "gate_counts": {
+      "PASS": 11,
+      "PARTIAL": 2,
+      "BLOCKED": 2
+    },
+    "stages": {
+      "P0": "PASS",
+      "P1": "PASS_SOURCE_MAPPING",
+      "P2": "PARTIAL",
+      "P3": "PARTIAL_FULL_STOP_BLOCKED",
+      "P4": "PARTIAL",
+      "P5": "PASS",
+      "P6": "PASS",
+      "P7": "BLOCKED",
+      "P8": "COMPLETED"
+    },
+    "zero_integrations": true,
+    "actual_counts": {
+      "native_integrations": 0,
+      "physical_trials": 0,
+      "actuator_dispatches": 0,
+      "physical_groups_added": 0,
+      "hardware_connections": 0,
+      "ROS_motion": 0,
+      "RGBD_exposures": 0,
+      "YOLO_forwards": 0,
+      "rendering": 0,
+      "formal_method_B_motion": 0
+    },
+    "isolated_complete_state_restorations": 2,
+    "restored_private_CTRL_slots": 16,
+    "transfer_to_physical_controller": 0,
+    "M0_M6": "HOLD"
+  },
+  "proof_domain": "原06A冻结局部台架和247行轨迹。全程停止可达集未证。",
+  "first_unproven_simulation_interval_s": [
+    0.002,
+    0.004
+  ],
+  "original_data_access": "read only",
+  "primary_artifacts": {
+    "initial_state_identity/readback/receipt.json": "e485123900f491317c06c2f10454c02cd11fb8a9589cb287944605c171f6fc90",
+    "native_discrete_model/upstream_identity.json": "e528b939ddfe0830e061d7370d2594479b4642ac9f649130636006be9fa5f752",
+    "soft_constraint_energy/whole_domain_storage.json": "3026e71a7003721fa8fde25ac8e2acd7184e8a5e8f52b9b2af8db2ad8181aef7",
+    "discrete_energy_defect/route_A_final.json": "b09bc6d31e31770e0bfb84dde714beaabed5cef65491dc6a1787993e4dd6fc2c",
+    "interval_transition/interval_coverage.json": "4a37fec5acc069950439afc73502e6791cde5df48e5c57cb0ab9162eb2ef1f22",
+    "settling_bounds/settling_times.json": "eab61b3183f89bcf05ddc38ea74c71da4171f5029c0d56d0b0f34bfaf4f6f81e",
+    "local_geometry_binding/binding.json": "539ea183f0f43fd2f680d39491ec2770ee48024052d35b072bced959086b3632",
+    "stop_reachable_sets/combined_certificate.json": "1e738ebb7220106aa4e4f9abf5e77d104e2c78076b4c4a917fd7ca9b5a99a319",
+    "tests/result.json": "2d755d8f92f1019926c608965f1b944bd7ecb2cdb6d967295539077525dc2bc2",
+    "admission/首次积分预算.json": "5f8cddb4284c38664583c9d244ff80c2eecd22575fc917bdbbaaefacded923f0",
+    "admission/decision.json": "769d7cbddc25d25d1278c1af046f9bf24ebdec69334b78c43d16781839325f23",
+    "admission/准入矩阵.csv": "156b29ffd82e46f264f3c37707551ec57ff5751fc61486e1d7919bae4ea3b845",
+    "thesis_summary/第一阶段证据汇总.md": "57bea57323717b00f8373f3723f51ef39ffaf27aea34f47dfb065b81368dc7d4",
+    "figures/figure_manifest.json": "72bce3ad374ce8aed74d0ad791dea7106681627bb73ac853c81262bd428b6fc8",
+    "audit/final_readback.json": "393e7b9dcbb13fefab68e6d5737457bf19a2c5e9d4d3cab83bc4861462128015",
+    "audit/parent_sources.csv": "494f81a1501b57a27f74449a291c1f68322dc303fc3bc3d8cc64bd1c2f29f078",
+    "audit/handoff_input_sources.csv": "20eaa48ac300e2cd953944b3393d7de307de3e89740abd217b188f971fc7d756",
+    "audit/任务原文.txt": "08b8234ad5801a3fa509550aef12b07480335b18497c94c7ff2f3dd893ca7bb9",
+    "reports/SIM-VT-ROBUST-06B_总报告.md": "16e8e8df1dfe03cb1aecf4845ded6347a9fe57680daca6e97c4543863c637f76"
+  }
+}

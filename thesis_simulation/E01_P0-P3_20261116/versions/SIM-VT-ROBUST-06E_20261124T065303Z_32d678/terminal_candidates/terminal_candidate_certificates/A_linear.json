@@ -1,0 +1,15 @@
+{
+  "forms": {
+    "A": {
+      "pivot_P": 35098.93713021235,
+      "pivot_loss": 580.9195514977748,
+      "pivot_48": 580.9195514977748,
+      "radius": 1.0000000000000002,
+      "defect_budget": 0.00748593750000006,
+      "qvwarmsize": 24,
+      "shape_sha256": "f31a50f45352eef2970a1bad3afa0f31fee349acd279c8632fd7637554ff9497"
+    }
+  },
+  "obligation": "e^T W e <= 1-rho^2 for native e=F(x)-xc-A(x-xc), all fibers including drift and binary effects",
+  "P_symmetry": true
+}

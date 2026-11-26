@@ -306,6 +306,9 @@ def missing_side_observation_span(gap, sign):
     With neither side measured, retain the existing first-side exploration;
     precision-target records likewise keep their separately typed policy.
     """
+    if 'bilateral_unresolved_first_side_evidence' in gap:
+        from .bilateral_unresolved_observation import unresolved_first_side_span
+        return unresolved_first_side_span(gap, sign)
     height = float(gap['object_height_m'])
     if not math.isfinite(height) or height <= 0. or type(sign) is not int or sign not in (-1, 1):
         raise ValueError('invalid missing-side observation span input')
@@ -409,6 +412,10 @@ def missing_side_view_gain(gaps, camera_origin, depth_uncertainty_m, *, predicte
             return dict(failure, code='OBSERVE_RETURN_VIEW_GAIN_INPUT_INVALID')
         accepted = []
         for gap in gaps:
+            if 'bilateral_unresolved_first_side_evidence' in gap:
+                from .bilateral_unresolved_observation import validate_unresolved_first_side_evidence
+                validate_unresolved_first_side_evidence(
+                    gap, expected_depth_uncertainty_m=uncertainty)
             center = np.asarray(gap['target_center_base_m'], dtype=float)
             initial = np.asarray(gap['initial_camera_origin_base_m'], dtype=float) - center
             delta = camera - center

@@ -1,0 +1,118 @@
+{
+  "commands": [
+    [
+      "/usr/bin/gcc",
+      "-std=c11",
+      "-O2",
+      "-Wall",
+      "-Werror",
+      "-Wl,-z,relro,-z,now",
+      "-shared",
+      "-fPIC",
+      "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06I_20261124T124347Z_aadca7/runtime_dependencies/nx_audit.c",
+      "-o",
+      "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06I_20261124T124347Z_aadca7/runtime_dependencies/probes/audit_nonexec.so"
+    ],
+    [
+      "/usr/bin/gcc",
+      "-std=c11",
+      "-O2",
+      "-Wall",
+      "-Werror",
+      "-Wl,-z,relro,-z,now",
+      "-shared",
+      "-fPIC",
+      "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06I_20261124T124347Z_aadca7/runtime_dependencies/fixture_dso.c",
+      "-o",
+      "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06I_20261124T124347Z_aadca7/runtime_dependencies/probes/fixture_dso.so"
+    ],
+    [
+      "/usr/bin/gcc",
+      "-std=c11",
+      "-O2",
+      "-Wall",
+      "-Werror",
+      "-Wl,-z,relro,-z,now",
+      "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06I_20261124T124347Z_aadca7/runtime_dependencies/maps_preinit.c",
+      "-Wl,--no-as-needed",
+      "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06I_20261124T124347Z_aadca7/runtime_dependencies/probes/fixture_dso.so",
+      "-ldl",
+      "-o",
+      "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06I_20261124T124347Z_aadca7/runtime_dependencies/probes/list_fixture"
+    ],
+    [
+      "/usr/bin/gcc",
+      "-std=c11",
+      "-O2",
+      "-Wall",
+      "-Werror",
+      "-Wl,-z,relro,-z,now",
+      "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06I_20261124T124347Z_aadca7/runtime_dependencies/maps_preinit.c",
+      "-Wl,--no-as-needed",
+      "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06H_20261124T113958Z_95ce06/one_shot_build/native_one.so",
+      "-ldl",
+      "-o",
+      "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06I_20261124T124347Z_aadca7/runtime_dependencies/probes/list_one_shot_build"
+    ],
+    [
+      "/usr/bin/gcc",
+      "-std=c11",
+      "-O2",
+      "-Wall",
+      "-Werror",
+      "-Wl,-z,relro,-z,now",
+      "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06I_20261124T124347Z_aadca7/runtime_dependencies/maps_preinit.c",
+      "-Wl,--no-as-needed",
+      "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06H_20261124T113958Z_95ce06/zero_budget_build/native_zero.so",
+      "-ldl",
+      "-o",
+      "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06I_20261124T124347Z_aadca7/runtime_dependencies/probes/list_zero_budget_build"
+    ]
+  ],
+  "compiler": "/usr/bin/gcc",
+  "compiler_sha256": "6cb2d84ccd9fd3485d4e47ba032e626be65692601c38fad46866a6b565f3100f",
+  "noexecute_audit": "83dafd2677b9f9a430d4a563b03131880adb6018efd8772de3f38bd72c2f86f7",
+  "preinit_program_source": "8f6e88cc9a273ed3212a6686d6c409bc642bfc631625f3edba7a185475989500",
+  "audit_source": "ded27c2a3b9e1dce1dfc58e223d97d13c75f177cd0542b298fd8333be0baff18",
+  "fixture_source": "5ebf5baaa2df5b0f39d8270c6a197d7acb045f13291e237c9ba0d6f05319fa9b",
+  "mapping_receipts": [
+    {
+      "label": "fixture",
+      "elf_sha256": "16eadffc152a31be4b22c9335673c3bbc4b8a374e2abe0b8ffa3331afa05aede",
+      "protected": [
+        "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06I_20261124T124347Z_aadca7/runtime_dependencies/probes/fixture_dso.so"
+      ],
+      "maps": "runtime_dependencies/loader_maps/fixture/proc.maps",
+      "phdr": "runtime_dependencies/loader_maps/fixture/phdr.tsv"
+    },
+    {
+      "label": "one_shot_build",
+      "elf_sha256": "ffb5fbafa44aaa2e7140a22721111b72fbea19a29076bb1ef3e7a3100be838fc",
+      "protected": [
+        "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/libmujoco.so.3.2.3",
+        "/opt/ros/noetic/lib/x86_64-linux-gnu/libfcl.so.0.6.1",
+        "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06H_20261124T113958Z_95ce06/one_shot_build/native_one.so"
+      ],
+      "maps": "runtime_dependencies/loader_maps/one_shot_build/proc.maps",
+      "phdr": "runtime_dependencies/loader_maps/one_shot_build/phdr.tsv"
+    },
+    {
+      "label": "zero_budget_build",
+      "elf_sha256": "b57f897231db08679ae3a5c7a4dd58ae159b6660defdce6deccd417ce5f53a62",
+      "protected": [
+        "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/libmujoco.so.3.2.3",
+        "/opt/ros/noetic/lib/x86_64-linux-gnu/libfcl.so.0.6.1",
+        "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06H_20261124T113958Z_95ce06/zero_budget_build/native_zero.so"
+      ],
+      "maps": "runtime_dependencies/loader_maps/zero_budget_build/proc.maps",
+      "phdr": "runtime_dependencies/loader_maps/zero_budget_build/phdr.tsv"
+    }
+  ],
+  "preinit_terminated_before_constructors": true,
+  "environment": {
+    "PATH": "/usr/bin:/bin",
+    "LC_ALL": "C",
+    "LANG": "C",
+    "LD_LIBRARY_PATH": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco:/opt/ros/noetic/lib:/opt/ros/noetic/lib/x86_64-linux-gnu:/usr/lib/x86_64-linux-gnu"
+  }
+}

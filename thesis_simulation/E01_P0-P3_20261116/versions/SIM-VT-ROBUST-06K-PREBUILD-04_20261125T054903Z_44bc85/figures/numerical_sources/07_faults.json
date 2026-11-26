@@ -1,0 +1,384 @@
+{
+  "id": "07_faults",
+  "title": "本轮故障注入的逐组结果",
+  "subtitle": "独立编号 55 项，其中 55 项符合预登记的软件判据。历史 PREBUILD-03 的 43 项不计入。",
+  "kind": "bars",
+  "footnote": "一次测试通过表示收到了预期结果。失联、异常退出和拒绝可以是预期结果。",
+  "sources": [
+    {
+      "path": "fault_injection/QUALIFICATION_RESULTS.json",
+      "bytes": 31853,
+      "sha256": "147cbfa1fbcbc6394a5d3a487fb02e0a7b85c680dde989ba2060014db685783f"
+    },
+    {
+      "path": "integration/qualification_final/crash_after_external_before_local/observed.json",
+      "bytes": 719,
+      "sha256": "8aa8c581726863f45457b622461d75905da85c2370fd4de79f62feb403ca9b75"
+    },
+    {
+      "path": "integration/qualification_final/external_disconnect_after_local/observed.json",
+      "bytes": 621,
+      "sha256": "171734a550ce257dfbf529a70175d7ff914dd0c8c6e0e7d668a4e9142db5c972"
+    },
+    {
+      "path": "integration/qualification_final/observer_key_changed/observed.json",
+      "bytes": 606,
+      "sha256": "2cf9dfffa1a4b75974dc9a4ae4cf82dcfb451eb7cdc5862e7b15f99ef1d41d4b"
+    },
+    {
+      "path": "integration/qualification_final/parent_identity_changed/observed.json",
+      "bytes": 590,
+      "sha256": "568c49a71b9f350bd1013dc685d5f539101ab577dcd4009f1c33e8c4dc026ade"
+    },
+    {
+      "path": "integration/qualification_final/runtime_maps_binding_changed/observed.json",
+      "bytes": 599,
+      "sha256": "9357070f5d47fde889c317fcc1ea69c1477b3f48e9e655437db5eb8f3171430d"
+    },
+    {
+      "path": "integration/qualification_final/counter_parent_observer_disconnect/observed.json",
+      "bytes": 595,
+      "sha256": "92727a11bad15b43fe3235bda2bca7db213ebfe38e9831abfac47c29f167a49a"
+    },
+    {
+      "path": "integration/qualification_final/old_ack_from_other_signed_trial/observed.json",
+      "bytes": 593,
+      "sha256": "065fad73903e8372216fe8ff65f4ea63a351924b259086f6fc0fb5137afcf9e4"
+    },
+    {
+      "path": "integration/qualification_final/old_grant_from_other_signed_trial/observed.json",
+      "bytes": 593,
+      "sha256": "487f821d941e7e489886d12f32b2fedbb2d74ef3e40f9e61cdeb20d581ec7f10"
+    },
+    {
+      "path": "integration/qualification_final/native_body_crash_after_redeemed_budget/observed.json",
+      "bytes": 576,
+      "sha256": "f2cefe002542828708b4c3b7d97062cbfb4f4658de11e8d92339561a7bbdb68c"
+    },
+    {
+      "path": "integration/qualification_final/native_return_observation_lost/observed.json",
+      "bytes": 592,
+      "sha256": "61396ebfbb17a66f397304ec134d85e7ff96de3fce84d2d066693c237a1b44e8"
+    },
+    {
+      "path": "integration/qualification_final/receipt_binding_corrupted/observed.json",
+      "bytes": 601,
+      "sha256": "bbb7abd51efadb4e28cb1c91ca0a47b503c88dbfd1b9e43c2e7c8cf6c34107ba"
+    },
+    {
+      "path": "integration/qualification_final/witness_reboot_during_live_handshake/observed.json",
+      "bytes": 592,
+      "sha256": "1dbdc32032f7cad3867cad5a89940381c7760f121e27b78ebb9b17116ff6e149"
+    },
+    {
+      "path": "integration/qualification_final/missing_counter_stop_before_external_commit/observed.json",
+      "bytes": 432,
+      "sha256": "c105a6061245b56b5a56a8727e1877f6a1e199adc1286e4253c6858a3bb016ba"
+    },
+    {
+      "path": "trust_domains/raw/T01.json",
+      "bytes": 1726,
+      "sha256": "9113014c96103fce9c5d6f4f0c190f4d08adf36622630e5f1cfe6f1c7c5c71e0"
+    },
+    {
+      "path": "trust_domains/raw/T02.json",
+      "bytes": 1702,
+      "sha256": "d11a1b4cdfa49a4d18474c1f7b784bc0569def01779fc3f9c9aea4522f2d3c39"
+    },
+    {
+      "path": "trust_domains/raw/T03.json",
+      "bytes": 1778,
+      "sha256": "cacc70e2949fd7adf178b34926322a502de333968015de97840821f648e8ce80"
+    },
+    {
+      "path": "trust_domains/raw/T04.json",
+      "bytes": 1753,
+      "sha256": "8509a0cdc592590dcf00e13ac8790b4392ab68b28f091c693f2b04235b7e75ac"
+    },
+    {
+      "path": "trust_domains/raw/T05.json",
+      "bytes": 1736,
+      "sha256": "06366abbd776519b29fd69d5bd8309fbe035d2960b48f58b06d5987381adb1aa"
+    },
+    {
+      "path": "trust_domains/raw/T06.json",
+      "bytes": 1755,
+      "sha256": "6ae18fbdd3e87653b183ddd75133944c9e3512236df178431095f509204dd4aa"
+    },
+    {
+      "path": "trust_domains/raw/T07.json",
+      "bytes": 1754,
+      "sha256": "843a53a05fb4260d90f1473422fa70e6a23b78dc47e87c6cc79ddfe2c0fe716f"
+    },
+    {
+      "path": "trust_domains/raw/T08.json",
+      "bytes": 1773,
+      "sha256": "97ffe021da70cac88c6b729925ea6bedc6524f8431b0504f639b118e79443533"
+    },
+    {
+      "path": "trust_domains/raw/T09.json",
+      "bytes": 1742,
+      "sha256": "f0a3255b94fe551510db26a7df24de72343782bcb2254a7d87867fb369cb9cee"
+    },
+    {
+      "path": "trust_domains/raw/T10.json",
+      "bytes": 2379,
+      "sha256": "664829963035e5d95cc37d192e4357905513985fb2b00e56cee561591ade4c2a"
+    },
+    {
+      "path": "trust_domains/raw/T11.json",
+      "bytes": 1756,
+      "sha256": "030d33500df1e1dd1b5aa1be4f3c2cf024c9b84cda63d77adc838c34131b2f57"
+    },
+    {
+      "path": "trust_domains/raw/T12.json",
+      "bytes": 1753,
+      "sha256": "fa7167e68db4e8211da8be82a3801686cd6be6780cc5c82e1cd0bb7f758cc3a2"
+    },
+    {
+      "path": "trust_domains/raw/T13.json",
+      "bytes": 1756,
+      "sha256": "36a6f140b733eea65b368fe237485a0c6eb91fd3e6e767717e66204dc66389d6"
+    },
+    {
+      "path": "trust_domains/raw/T14.json",
+      "bytes": 1778,
+      "sha256": "056bd07f386c2b3c0b3cfda693e29b14896ba64fa831c24d0f6a661c53f1fcb2"
+    },
+    {
+      "path": "trust_domains/raw/T15.json",
+      "bytes": 1768,
+      "sha256": "77ea534511778517d3c5eb994a4225732623de9fd3b70bfc0bd894182b1bd89d"
+    },
+    {
+      "path": "trust_domains/raw/T16.json",
+      "bytes": 1731,
+      "sha256": "7e4809cae3d89c6539fb3f900aa640b549337d60f0c8f92aac0ce0b1ae05ec87"
+    },
+    {
+      "path": "trust_domains/raw/T17.json",
+      "bytes": 1744,
+      "sha256": "626c23dc85d645fe67087102da3aab660fe5ec3317df43019b180d635b76cc3d"
+    },
+    {
+      "path": "trust_domains/raw/T18.json",
+      "bytes": 1758,
+      "sha256": "11dcf156213c19c9d73065f9ceb7c79db8fea6a5609ab0071553ed78c632105b"
+    },
+    {
+      "path": "off_guest_witness/raw/sealed/case_1/result.json",
+      "bytes": 1032,
+      "sha256": "9e2070fe98adb4ab620460e0f6d1673d6e8ccccbce0b71cf5f1df8a905e791f6"
+    },
+    {
+      "path": "off_guest_witness/raw/sealed/case_2/result.json",
+      "bytes": 445,
+      "sha256": "e2fa942d2a6afc4ae68e2944a5770d2778a373343189e45475fa2d6b8a5a8d91"
+    },
+    {
+      "path": "off_guest_witness/raw/sealed/case_3/result.json",
+      "bytes": 370,
+      "sha256": "3b2755cc0a65e87f002c146fd85c7197efbd5a8b0ca70c9fdfcd7a5057a2edd7"
+    },
+    {
+      "path": "off_guest_witness/raw/sealed/case_4/result.json",
+      "bytes": 354,
+      "sha256": "b15e1e5baf183c8b29e595066094a79fb77172333a703cac7994c23655e36111"
+    },
+    {
+      "path": "anti_rollback/raw/case_05.json",
+      "bytes": 5895,
+      "sha256": "c1c057f7a6a696d423e1cf5056d69a71f8f076e283f5a44819379e1c8af946b9"
+    },
+    {
+      "path": "off_guest_witness/raw/sealed/case_6/result.json",
+      "bytes": 552,
+      "sha256": "75ef58f1a5d874ad7a13f5996b56202d49b73f0673a81115b0f773c1e1c7c5c2"
+    },
+    {
+      "path": "off_guest_witness/raw/sealed/case_7/result.json",
+      "bytes": 390,
+      "sha256": "75ea63913157ded005f05b71adefc33e7c9dbcdde1b1c368ed574953a15e9ea3"
+    },
+    {
+      "path": "off_guest_witness/raw/sealed/case_8/result.json",
+      "bytes": 322,
+      "sha256": "fb00cec15efbe834f45ffaafa97529e2400aa28f9626cbb1f530f18ab92d967d"
+    },
+    {
+      "path": "off_guest_witness/raw/sealed/case_9/result.json",
+      "bytes": 324,
+      "sha256": "1ce407d0d867a359ddf25674cb36ca73a840a498108df0324921362777c52316"
+    },
+    {
+      "path": "off_guest_witness/raw/sealed/case_10/result.json",
+      "bytes": 511,
+      "sha256": "2f399ee241689d82e516b0ddbaec3a19f334b60a3bb430d1e905a230f7c57011"
+    },
+    {
+      "path": "off_guest_witness/raw/sealed/case_11/result.json",
+      "bytes": 539,
+      "sha256": "0a1b1d5208f29bf6b1f26fd3dc17805b65131fd16bb2162b2ffc796561c47205"
+    },
+    {
+      "path": "off_guest_witness/raw/sealed/case_12/result.json",
+      "bytes": 402,
+      "sha256": "d551bd7db9e1b5daccd5fdf01b852b504f189ab0218dd59810fd322aec561550"
+    },
+    {
+      "path": "off_guest_witness/raw/sealed/case_13/result.json",
+      "bytes": 552,
+      "sha256": "d6a7acb8e32e1d0b4500843d7b480cc2999794d035660ef8bca25ebab60072a1"
+    },
+    {
+      "path": "off_guest_witness/raw/sealed/case_14/result.json",
+      "bytes": 470,
+      "sha256": "90773b3915fe7ae67c1ea96d0885f3e8afe0cc6e0982b0ba81c2ba3bba11e165"
+    },
+    {
+      "path": "off_guest_witness/raw/sealed/case_15/result.json",
+      "bytes": 399,
+      "sha256": "9b8c56b78dce896608d4f88978360e2218fcac7d190e774b1c9b20db9049b3a9"
+    },
+    {
+      "path": "anti_rollback/raw/case_16.json",
+      "bytes": 6233,
+      "sha256": "5e1c091da639cddab4298677a2355a6b11f3c2c9800b09bef96ea36c46d285ee"
+    },
+    {
+      "path": "off_guest_witness/raw/sealed/case_W17/result.json",
+      "bytes": 1357,
+      "sha256": "9bca4fe1a7b95ca38a0f6b3d0d2a6c1d3bc4258d9b3ea3653c3d027531d71b8f"
+    },
+    {
+      "path": "off_guest_witness/raw/sealed/case_W18/result.json",
+      "bytes": 349,
+      "sha256": "250e23bf72be05ca37af296b9dfd1e5c479764ad05820abbb2684a431c8fbac5"
+    },
+    {
+      "path": "off_guest_witness/raw/sealed/case_W19/result.json",
+      "bytes": 349,
+      "sha256": "678f3537bae30b4246e5df4021f6b7c5e81d9053fee1c2327562c9c5954f7e63"
+    },
+    {
+      "path": "off_guest_witness/raw/sealed/case_W20/result.json",
+      "bytes": 369,
+      "sha256": "63f123e020d4d656b4f2d6f63dc63297b329af3f9c4dfc1fdc2e10fcab6647be"
+    },
+    {
+      "path": "off_guest_witness/raw/sealed/case_W21/result.json",
+      "bytes": 312,
+      "sha256": "5e8800e088e4b15f1870413c378e0d43933a377d94995f5ec71052cf526b2d80"
+    },
+    {
+      "path": "off_guest_witness/raw/sealed/case_W22/result.json",
+      "bytes": 545,
+      "sha256": "10b5b268758c48fed655e2dc4ea6cab10d28f530409f349ce45605c89656ffd0"
+    },
+    {
+      "path": "off_guest_witness/raw/sealed/case_W23/result.json",
+      "bytes": 3351,
+      "sha256": "d483cf90df780e4c59a62a2335b0b3158432f5111904563db8ba892340134fc6"
+    },
+    {
+      "path": "off_guest_witness/raw/disaster_recovery/case_W24/result.json",
+      "bytes": 1140,
+      "sha256": "562e13bbe88af73d3f6abde09172f02b7d2d9fa5e45bf8235cb556f90406ae68"
+    }
+  ],
+  "rows": [
+    {
+      "name": "父子监督与计数器",
+      "values": [
+        13,
+        0
+      ],
+      "ids": [
+        "parent/P17",
+        "parent/P18",
+        "parent/P19",
+        "parent/P20",
+        "parent/P21",
+        "parent/P22",
+        "parent/P23",
+        "parent/P24",
+        "parent/P25",
+        "parent/P26",
+        "parent/P27",
+        "parent/P28",
+        "parent/P29"
+      ]
+    },
+    {
+      "name": "签名域与正式信任",
+      "values": [
+        18,
+        0
+      ],
+      "ids": [
+        "trust/T01",
+        "trust/T02",
+        "trust/T03",
+        "trust/T04",
+        "trust/T05",
+        "trust/T06",
+        "trust/T07",
+        "trust/T08",
+        "trust/T09",
+        "trust/T10",
+        "trust/T11",
+        "trust/T12",
+        "trust/T13",
+        "trust/T14",
+        "trust/T15",
+        "trust/T16",
+        "trust/T17",
+        "trust/T18"
+      ]
+    },
+    {
+      "name": "见证服务与回滚",
+      "values": [
+        24,
+        0
+      ],
+      "ids": [
+        "witness/W01",
+        "witness/W02",
+        "witness/W03",
+        "witness/W04",
+        "witness/W05",
+        "witness/W06",
+        "witness/W07",
+        "witness/W08",
+        "witness/W09",
+        "witness/W10",
+        "witness/W11",
+        "witness/W12",
+        "witness/W13",
+        "witness/W14",
+        "witness/W15",
+        "witness/W16",
+        "witness/W17",
+        "witness/W18",
+        "witness/W19",
+        "witness/W20",
+        "witness/W21",
+        "witness/W22",
+        "witness/W23",
+        "witness/W24"
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "name": "符合预期",
+      "color": "#286849"
+    },
+    {
+      "name": "与预期不符",
+      "color": "#a43844"
+    }
+  ],
+  "unit": "本轮不同用例数"
+}

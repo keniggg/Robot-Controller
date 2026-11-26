@@ -1,0 +1,26 @@
+--- /home/zhuyupei/alicia_wa_full/.runtime/diagnostic_checkpoints/gen5_archive2hz_20261123T072301762390Z/archive_candidate/candidate/bounded_wrist_response_diagnostic.py
++++ /home/zhuyupei/alicia_wa_full/.runtime/handeye_sampling3_candidate_20261124_a01/bounded_wrist_response_diagnostic.py
+@@ -511,7 +511,7 @@
+                         self.contract.complete(current, self.epoch, True)
+                     metrics = actual_motion_metrics(self.fk, measured, current)
+                     self.event('settled', label=label, stationary=stationary, **metrics)
+-                    extended_hold_evidence(self, base, label, sent_ns)
++                    self.stable_hold_recording(3.)
+                     observed = self.snapshot(label+'_post_hold')
+                     self.event('post_hold_observation', label=label,
+                         source_stamp_ns=observed['source_stamp_ns'], paired_rgb_count=len(self.saved_rgb),
+--- /home/zhuyupei/alicia_wa_full/.runtime/diagnostic_checkpoints/gen5_archive2hz_20261123T072301762390Z/archive_candidate/candidate/wider_board_step.py
++++ /home/zhuyupei/alicia_wa_full/.runtime/handeye_sampling3_candidate_20261124_a01/wider_board_step.py
+@@ -64,11 +64,7 @@
+ 
+     def run(self):
+         self.await_initial()
+-        if args.previous is None:
+-            from bounded_wrist_response_diagnostic import extended_hold_evidence
+-            extended_hold_evidence(self, base, 'new_batch_baseline', max(self.started_ns, self.frozen_epoch))
+-        else:
+-            self.stable_hold_recording(3.)
++        self.stable_hold_recording(3.)
+         geometry=self.snapshot('baseline')
+         with self.lock:
+             self.guard()

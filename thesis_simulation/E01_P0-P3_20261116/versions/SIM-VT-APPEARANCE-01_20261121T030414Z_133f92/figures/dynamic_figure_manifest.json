@@ -1,0 +1,357 @@
+{
+  "schema": 1,
+  "experiment_version": "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92",
+  "simulation_derived": true,
+  "dynamic_figure_status": "BUILT_FROM_CLOSED_PHYSICAL_RUN",
+  "matched_example_status": "ACTUAL_GRAY_BLACK_PAIRS",
+  "figures": [
+    {
+      "figure_id": "figure_03_motion_tracking_q1",
+      "title": "Wrist motion, visual tracking and Q1",
+      "simulation_derived": true,
+      "scope": "Actual lockstep wrist observations and separate offline evaluation",
+      "experiment_version": "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92",
+      "identities": {
+        "run_id": "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical",
+        "physical_source_group_id": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+        "physical_model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+        "appearance_config_sha256": "149dc951c059921aec66a1fc1410a800fc3aefb7bdae0f325200902b2f9ebe25",
+        "exposure_ids": [
+          "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:0",
+          "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:1",
+          "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:2",
+          "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:3",
+          "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:4",
+          "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:5",
+          "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:6",
+          "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:7",
+          "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:8",
+          "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:9",
+          "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:10",
+          "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:11",
+          "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:12",
+          "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:13",
+          "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:14",
+          "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:15",
+          "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:16",
+          "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:17",
+          "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:18",
+          "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:19",
+          "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:20",
+          "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:21",
+          "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:22",
+          "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:23",
+          "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:24",
+          "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:25"
+        ]
+      },
+      "script": {
+        "path": "source/make_dynamic_appearance_figures.py",
+        "sha256": "44aa404c9afc253275910becdcb4661609120b70f9c540a2482fe12a3fb72b34"
+      },
+      "rebuild_command": "python3 source/make_dynamic_appearance_figures.py --release .",
+      "artifacts": [
+        {
+          "path": "figures/thesis_png/figure_03_motion_tracking_q1.png",
+          "sha256": "99a30b8dc01b59b00909075d95dd377b397a4cf26da4275944acf4b11d6fa822"
+        },
+        {
+          "path": "figures/thesis_pdf/figure_03_motion_tracking_q1.pdf",
+          "sha256": "c410b3f41ae8bd53b1d40203bf6770ec63806cdb7b3b5eb7ddd2528a185350b5"
+        },
+        {
+          "path": "figures/numerical_sources/figure_03_motion_tracking_q1.json",
+          "sha256": "bec40eabebe0400282244c08ce0b48cbe6049384d5e76de764812d68e8170ce7"
+        }
+      ],
+      "source_files": [
+        {
+          "path": "raw/physical/observation_result.json",
+          "sha256": "95b02fd4bee4dec91e1e6214fffec42c544d6ef57b42234147268459b6071a3c"
+        },
+        {
+          "path": "raw/physical/trajectory.jsonl",
+          "sha256": "80da277799cc425af2dcd15624332a93d2b4393de6de204c415e9a9bdb5ed80a"
+        },
+        {
+          "path": "raw/physical/vision/frames.jsonl",
+          "sha256": "7744ea08e79ba7ca6e4730343081920799c660aeb49c71e349623dbf65ad7bcf"
+        },
+        {
+          "path": "raw/physical/vision/detections.jsonl",
+          "sha256": "31b745201edc06799b979d58b140eec4ac0a1d536c5206be301941ee05d272a4"
+        },
+        {
+          "path": "raw/physical/vision/tracking_q1.jsonl",
+          "sha256": "69ee74dc9c01e5a9c1b60b6d0f3f318381aefedda70883ec8c283c037f6f4571"
+        },
+        {
+          "path": "raw/physical/vision/events.jsonl",
+          "sha256": "20a7f1218387341ba809330101b81fc19906b9fc3f3e55b15f75721daef5c60d"
+        },
+        {
+          "path": "results/p4_tracking/appearance_tracking_metrics.json",
+          "sha256": "09b974350abcccd1bca305e598cdaeaa35fe7ce4f3cc08c66ac3ca5cc9c98a7f"
+        },
+        {
+          "path": "results/p4_tracking/appearance_tracking_per_exposure.csv",
+          "sha256": "88b5ac4d660ad9bc2e07148acc01d064660f3f25444bc6884dbfb6f84650039f"
+        },
+        {
+          "path": "supervision/p4_evaluate/supervision/frames.jsonl",
+          "sha256": "3620b99fb079a2fbb88537a1f0fec014c44098ce3c0508aa52f19b118e6e9718"
+        },
+        {
+          "path": "configs/appearances/D.json",
+          "sha256": "149dc951c059921aec66a1fc1410a800fc3aefb7bdae0f325200902b2f9ebe25"
+        }
+      ]
+    },
+    {
+      "figure_id": "figure_04_lockstep_latency",
+      "title": "Wall time by detector scheduling",
+      "simulation_derived": true,
+      "scope": "Real monotonic formal-run stage timing; separate from simulation age and hardware latency",
+      "experiment_version": "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92",
+      "identities": {
+        "run_id": "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical",
+        "physical_source_group_id": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+        "physical_model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+        "appearance_config_sha256": "149dc951c059921aec66a1fc1410a800fc3aefb7bdae0f325200902b2f9ebe25",
+        "exposure_ids": [
+          "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:0",
+          "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:1",
+          "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:2",
+          "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:3",
+          "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:4",
+          "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:5",
+          "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:6",
+          "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:7",
+          "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:8",
+          "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:9",
+          "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:10",
+          "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:11",
+          "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:12",
+          "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:13",
+          "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:14",
+          "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:15",
+          "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:16",
+          "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:17",
+          "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:18",
+          "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:19",
+          "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:20",
+          "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:21",
+          "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:22",
+          "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:23",
+          "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:24",
+          "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:25"
+        ]
+      },
+      "script": {
+        "path": "source/make_dynamic_appearance_figures.py",
+        "sha256": "44aa404c9afc253275910becdcb4661609120b70f9c540a2482fe12a3fb72b34"
+      },
+      "rebuild_command": "python3 source/make_dynamic_appearance_figures.py --release .",
+      "artifacts": [
+        {
+          "path": "figures/thesis_png/figure_04_lockstep_latency.png",
+          "sha256": "f96b331327d63ff901b8f880ad2863199c66da640ce9a1e9a48409c710ab5246"
+        },
+        {
+          "path": "figures/thesis_pdf/figure_04_lockstep_latency.pdf",
+          "sha256": "0d679ff9eebf6b93eb32724d8d2563cd57223bcb03bdf85128aa2102f1314873"
+        },
+        {
+          "path": "figures/numerical_sources/figure_04_lockstep_latency.json",
+          "sha256": "f83805503d2591dad852634511acb1a823f014fea81a96b0dbe09ac100c51f66"
+        }
+      ],
+      "source_files": [
+        {
+          "path": "raw/physical/observation_result.json",
+          "sha256": "95b02fd4bee4dec91e1e6214fffec42c544d6ef57b42234147268459b6071a3c"
+        },
+        {
+          "path": "raw/physical/trajectory.jsonl",
+          "sha256": "80da277799cc425af2dcd15624332a93d2b4393de6de204c415e9a9bdb5ed80a"
+        },
+        {
+          "path": "raw/physical/vision/frames.jsonl",
+          "sha256": "7744ea08e79ba7ca6e4730343081920799c660aeb49c71e349623dbf65ad7bcf"
+        },
+        {
+          "path": "raw/physical/vision/detections.jsonl",
+          "sha256": "31b745201edc06799b979d58b140eec4ac0a1d536c5206be301941ee05d272a4"
+        },
+        {
+          "path": "raw/physical/vision/tracking_q1.jsonl",
+          "sha256": "69ee74dc9c01e5a9c1b60b6d0f3f318381aefedda70883ec8c283c037f6f4571"
+        },
+        {
+          "path": "raw/physical/vision/events.jsonl",
+          "sha256": "20a7f1218387341ba809330101b81fc19906b9fc3f3e55b15f75721daef5c60d"
+        },
+        {
+          "path": "results/p4_tracking/appearance_tracking_metrics.json",
+          "sha256": "09b974350abcccd1bca305e598cdaeaa35fe7ce4f3cc08c66ac3ca5cc9c98a7f"
+        },
+        {
+          "path": "results/p4_tracking/appearance_tracking_per_exposure.csv",
+          "sha256": "88b5ac4d660ad9bc2e07148acc01d064660f3f25444bc6884dbfb6f84650039f"
+        },
+        {
+          "path": "supervision/p4_evaluate/supervision/frames.jsonl",
+          "sha256": "3620b99fb079a2fbb88537a1f0fec014c44098ce3c0508aa52f19b118e6e9718"
+        },
+        {
+          "path": "configs/appearances/D.json",
+          "sha256": "149dc951c059921aec66a1fc1410a800fc3aefb7bdae0f325200902b2f9ebe25"
+        }
+      ]
+    },
+    {
+      "figure_id": "figure_05_matched_wrist_appearance",
+      "title": "Matched wrist exposures at initialization and in motion",
+      "simulation_derived": true,
+      "scope": "Two exact-state actual exposure pairs comparing PILOT-02 gray and APPEARANCE-01 opaque black",
+      "experiment_version": "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92",
+      "identities": {
+        "run_id": "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical",
+        "physical_source_group_id": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+        "physical_model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+        "appearance_config_sha256": {
+          "black": "149dc951c059921aec66a1fc1410a800fc3aefb7bdae0f325200902b2f9ebe25",
+          "gray_not_parameterized": null
+        },
+        "exposure_ids": [
+          "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002:RUN:0",
+          "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:0",
+          "SIM-VT-OBS-PILOT-02_20261120T104108Z_44b290_physical_attempt_002:RUN:11",
+          "SIM-VT-APPEARANCE-01_20261121T030414Z_133f92_physical:RUN:11"
+        ],
+        "gray_effective_render_sha256": "ddce9a5d2461d1c6e2b72508f56aaa214191c3f3d7807fa78e079ff760342c03"
+      },
+      "script": {
+        "path": "source/make_dynamic_appearance_figures.py",
+        "sha256": "44aa404c9afc253275910becdcb4661609120b70f9c540a2482fe12a3fb72b34"
+      },
+      "rebuild_command": "python3 source/make_dynamic_appearance_figures.py --release .",
+      "artifacts": [
+        {
+          "path": "figures/thesis_png/figure_05_matched_wrist_appearance.png",
+          "sha256": "d9e0b154351568fa0e73603d13f9c2c0987eea2755c3c103305020bcfa55eb81"
+        },
+        {
+          "path": "figures/thesis_pdf/figure_05_matched_wrist_appearance.pdf",
+          "sha256": "3faba0081a900cac2011f5cd5ef372dbfec05f8d8a6fc3bd58f8f5ca08190817"
+        },
+        {
+          "path": "figures/numerical_sources/figure_05_matched_wrist_appearance.json",
+          "sha256": "b52bf9d7bc9a4b4176834df0e334e167e6f0a52fd97ca6d5d09eaaea664ac998"
+        }
+      ],
+      "source_files": [
+        {
+          "path": "evidence/pilot02/matched_samples/lineage.json",
+          "sha256": "a378adce2f12ac5b4c844f2bb2fd74851566c9986ea311f0cdf0a2c6b18aec41"
+        },
+        {
+          "path": "results/gray_black_exposure_comparison.csv",
+          "sha256": "e1ed599d29a65a3157e91dc42ea102475d53f14af0499f04da709c2b58f20f16"
+        },
+        {
+          "path": "results/gray_black_comparison.json",
+          "sha256": "e080f89880a70d04e71a8020b0de5a9a4c34d92685b0cf14b323cee8c873284a"
+        },
+        {
+          "path": "evidence/pilot02/frames.jsonl",
+          "sha256": "5a3e6d3b4d358762d563d575858b0be8120dfee32b95671075ef45e9da2ce8b7"
+        },
+        {
+          "path": "raw/physical/vision/frames.jsonl",
+          "sha256": "7744ea08e79ba7ca6e4730343081920799c660aeb49c71e349623dbf65ad7bcf"
+        },
+        {
+          "path": "raw/physical/vision/detections.jsonl",
+          "sha256": "31b745201edc06799b979d58b140eec4ac0a1d536c5206be301941ee05d272a4"
+        },
+        {
+          "path": "raw/physical/vision/tracking_q1.jsonl",
+          "sha256": "69ee74dc9c01e5a9c1b60b6d0f3f318381aefedda70883ec8c283c037f6f4571"
+        },
+        {
+          "path": "raw/physical/observation_result.json",
+          "sha256": "95b02fd4bee4dec91e1e6214fffec42c544d6ef57b42234147268459b6071a3c"
+        },
+        {
+          "path": "raw/physical/trajectory.jsonl",
+          "sha256": "80da277799cc425af2dcd15624332a93d2b4393de6de204c415e9a9bdb5ed80a"
+        },
+        {
+          "path": "raw/physical/vision/events.jsonl",
+          "sha256": "20a7f1218387341ba809330101b81fc19906b9fc3f3e55b15f75721daef5c60d"
+        },
+        {
+          "path": "results/p4_tracking/appearance_tracking_metrics.json",
+          "sha256": "09b974350abcccd1bca305e598cdaeaa35fe7ce4f3cc08c66ac3ca5cc9c98a7f"
+        },
+        {
+          "path": "results/p4_tracking/appearance_tracking_per_exposure.csv",
+          "sha256": "88b5ac4d660ad9bc2e07148acc01d064660f3f25444bc6884dbfb6f84650039f"
+        },
+        {
+          "path": "supervision/p4_evaluate/supervision/frames.jsonl",
+          "sha256": "3620b99fb079a2fbb88537a1f0fec014c44098ce3c0508aa52f19b118e6e9718"
+        },
+        {
+          "path": "configs/appearances/D.json",
+          "sha256": "149dc951c059921aec66a1fc1410a800fc3aefb7bdae0f325200902b2f9ebe25"
+        },
+        {
+          "path": "evidence/pilot02/matched_samples/raw_rgb/000000.png",
+          "sha256": "d562972dc9656809237a0a64a5b91eeb74d6e15761f61d5cc6b982a9bf771e9e"
+        },
+        {
+          "path": "raw/physical/vision/raw_rgb/000000.png",
+          "sha256": "84b9a567aecd50c72b26dcf6c0a6cfb4d08225f0e380024cb938d5be6d1f5e3b"
+        },
+        {
+          "path": "evidence/pilot02/matched_samples/raw_depth/000000.npy",
+          "sha256": "007f69c888df38d7d73ca62f6a6f4d686a9fd01c672fab91ce658f907593874a"
+        },
+        {
+          "path": "raw/physical/vision/raw_depth/000000.npy",
+          "sha256": "007f69c888df38d7d73ca62f6a6f4d686a9fd01c672fab91ce658f907593874a"
+        },
+        {
+          "path": "raw/physical/vision/detection_masks/000000.npy",
+          "sha256": "c6527a92993ee7bea33ce72fd453a7703a22fc0865b847125e694281c55a7b1d"
+        },
+        {
+          "path": "evidence/pilot02/matched_samples/raw_rgb/000011.png",
+          "sha256": "21f8a6fd6131f755da752c09edaf404883bd3a5141d7fe025ef39356a98fe043"
+        },
+        {
+          "path": "raw/physical/vision/raw_rgb/000011.png",
+          "sha256": "451b126898e2a7c100e4253e1bc819b915490b8ccb80fdc1821d50a5eee8b24c"
+        },
+        {
+          "path": "evidence/pilot02/matched_samples/raw_depth/000011.npy",
+          "sha256": "a29702858b3546feadca2d9aa1394597b85f3f00ce2ff91740a89460b33e5093"
+        },
+        {
+          "path": "raw/physical/vision/raw_depth/000011.npy",
+          "sha256": "a29702858b3546feadca2d9aa1394597b85f3f00ce2ff91740a89460b33e5093"
+        },
+        {
+          "path": "raw/physical/vision/track_masks/000011_V1.npy",
+          "sha256": "fd3dc1156cbea3f35bfea0d40c235661e003c277d89d9f96ec46de84b212f23e"
+        },
+        {
+          "path": "configs/effective_render_config.json",
+          "sha256": "ddce9a5d2461d1c6e2b72508f56aaa214191c3f3d7807fa78e079ff760342c03"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+--- native_collision_align.cpp
++++ native_control_handoff.cpp
+@@ -33,6 +33,7 @@
+                                       "left_finger","right_finger"};
+ const std::string left="left_finger", right="right_finger";
+ const std::string model_hash="f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57";
++const std::string handoff_urdf_sha="9fd279d45fffdebc7314fa76a311290c0a7ffe29ff1abce3f020684389fa34ec";
+ const std::string srdf_hash="ac14d9a4de083d30444b3c8e762bc166a61382ec334ac455a93ac792ae6a42c2";
+ const std::string mesh_package="package://alicia_d_descriptions/meshes/";
+ const std::string measured_mesh="Grasp_base_measured_camera.STL";
+@@ -126,12 +127,7 @@
+       piece.put("vertex_count",mesh.vertex_count);piece.put("triangle_count",mesh.triangle_count);
+       piece.add_child("collision_origin",matrix(link->getCollisionOriginTransforms()[i]));
+       piece.add_child("collision_world_transform",matrix(s.getCollisionBodyTransform(link,i)));
+-      // Arrays permit a geometric cross-check without treating the resource URI
+-      // or matching vertex counts alone as evidence.
+-      piece.add_child("vertices_local_xyz",numbers(mesh.vertices,3*mesh.vertex_count));
+-      ptree vi;
+-      for(unsigned v=0;v<3*mesh.triangle_count;v++){ptree k;k.put_value(mesh.triangles[v]);vi.push_back({"",k});}
+-      piece.add_child("triangle_indices",vi);
++      // State ID, immutable resources and FK are retained; avoid re-emitting geometry arrays.
+       pieces.push_back({"",piece});
+     }
+     collision_bodies.add_child(n,pieces);
+@@ -214,8 +210,8 @@
+           exact_vector(o.at("carton_work_support").second,fixed_pose(-.07,-.32,-.02)), "fixed worktop differs");
+   const auto& p=o.at("diagnostic_target");
+   require(exact_vector(p.first,{.0784,.02571,.0125}) &&
+-          p.second[3]==-.10774454 && p.second[7]==-.35981311 && p.second[11]==.00588577111949851,
+-          "archived post-settle carton position/size differs");
++          p.second[11]>0.,
++          "continuation carton size/height invalid");
+ }
+ 
+ ptree acm_json(const collision_detection::AllowedCollisionMatrix& a) {
+@@ -249,6 +245,38 @@
+   }
+   return out;
+ }
++void verify_checkpoint(const std::string& path,const std::string& expected_sha,const ptree& req) {
++  const auto bytes=read_text(path);
++  require(sha_bytes(bytes)==expected_sha && expected_sha==key(req,"checkpoint_sha256"),
++          "saved checkpoint digest mismatch");
++  ptree cp; std::istringstream stream(bytes);boost::property_tree::read_json(stream,cp);
++  require(key(cp,"run_id")==key(req,"observation_run_id") &&
++          key(cp,"source_run_id")==key(req,"source_run_id") && key(cp,"model_sha256")==model_hash &&
++          cp.get<unsigned>("source_step")==req.get<unsigned>("source_step") &&
++          cp.get<unsigned>("step")==req.get<unsigned>("source_step")-128 &&
++          cp.get<double>("simulation_time_s")==req.get<double>("simulation_time"),
++          "saved checkpoint clock/source mismatch");
++  const auto state=vals(cp.get_child("state"),146);
++  const auto qpos=vals(cp.get_child("qpos"),15);
++  (void)vals(cp.get_child("qvel"),14);
++  (void)vals(cp.get_child("ctrl"),8);
++  require(state[0]==cp.get<double>("simulation_time_s") &&
++          std::equal(qpos.begin(),qpos.end(),state.begin()+1), "integration data and positions disagree");
++  const auto q=positions(req);
++  const auto& cq=cp.get_child("robot_named_qpos");
++  exact_fields(cq,std::set<std::string>(names.begin(),names.end()));
++  for(size_t i=0;i<names.size();i++)
++    require(q.at(names[i])==qpos[i] && qpos[i]==cq.get<double>(names[i]),"checkpoint positions mismatch");
++  const auto cp_o=read_objects(cp.get_child("world_objects"));
++  const auto req_o=read_objects(req.get_child("objects"));
++  require(cp_o.size()==req_o.size(),"different checkpoint world count");
++  for(const auto& x:cp_o)
++    require(req_o.count(x.first) && exact_vector(x.second.first,req_o.at(x.first).first) &&
++            exact_vector(x.second.second,req_o.at(x.first).second),"checkpoint world geometry differs");
++  const auto& carton=cp_o.at("diagnostic_target").second;
++  require(carton[3]==qpos[8] && carton[7]==qpos[9] && carton[11]==qpos[10],
++          "carton center does not match checkpoint free joint");
++}
+ void begin_one_use(const std::string& path,const std::string& content) {
+   const auto output=std::getenv("SIMULATION_VALIDATION_OUTPUT");
+   // The contract pins a single worker output folder and sentinel. A copied
+@@ -273,7 +301,7 @@
+                   "binary_sha256","urdf_sha256","srdf_sha256","request_sha256","model_sha256","scene_sha256",
+                   "scene_path","fk_receipt_sha256","fk_receipt_path","compiled_geometry_receipt_sha256",
+                   "compiled_geometry_receipt_path","allowed_pair","mesh_sha256","world_objects","joint_positions",
+-                  "consume_marker","representation"});
++                  "consume_marker","representation","checkpoint_sha256","checkpoint_path"});
+   const auto now=std::time(nullptr);
+   const auto issued=c.get<long long>("issued_unix"),exp=c.get<long long>("expires_unix");
+   require(key(c,"kind")=="same_state_static_fcl_single_use" && c.get<bool>("authorized") &&
+@@ -282,13 +310,14 @@
+           key(c,"representation")=="measured_camera_triangle_mesh",
+           "invalid, expired or mislabeled diagnostic static contract");
+   require(key(c,"binary_sha256")==sha_file("/proc/self/exe") &&
+-          key(c,"urdf_sha256")==sha_file(argv[1]) && key(c,"srdf_sha256")==srdf_hash &&
++          key(c,"urdf_sha256")==handoff_urdf_sha && key(c,"urdf_sha256")==sha_file(argv[1]) && key(c,"srdf_sha256")==srdf_hash &&
+           key(c,"request_sha256")==sha_bytes(raw_request) && key(c,"model_sha256")==model_hash &&
+           key(c,"scene_sha256")==key(req,"scene_hash") &&
+           key(c,"scene_sha256")==sha_file(key(c,"scene_path")) &&
+           key(c,"fk_receipt_sha256")==sha_file(key(c,"fk_receipt_path")) &&
+           key(c,"compiled_geometry_receipt_sha256")==sha_file(key(c,"compiled_geometry_receipt_path")),
+           "static authority source fingerprint differs");
++  verify_checkpoint(key(c,"checkpoint_path"),key(c,"checkpoint_sha256"),req);
+   std::vector<std::string> allowed;
+   for(const auto& x:c.get_child("allowed_pair")){
+     require(x.first.empty(),"allowed_pair must be a two-element array");
+@@ -407,23 +436,26 @@
+   try{
+     require(argc==5 || argc==6,"usage: bridge URDF SRDF OPERATION ARCHIVED_MESH_ROOT [CONTRACT]");
+     const std::string mode=argv[3];
+-    const bool original=false, observed=mode=="probe_observed_state",
+-               check=mode=="check_observed_state";
+-    require(original||observed||check,"no such static-only operation");
+-    require((check && argc==6) || (observed && argc==5),"FCL requires one independently issued current exact-state contract");
++    const bool original=false,check=mode=="check_observed_state";
++    require(check && argc==6,"only same-state bounded-hold checkpoint FCL is permitted");
+     validate_runtime_scope();
+     std::ostringstream inp;inp<<std::cin.rdbuf();
+     const auto raw_request=inp.str();
+     ptree req;std::istringstream stream(raw_request);boost::property_tree::read_json(stream,req);
+     std::set<std::string> keys={"operation","state_kind","model_hash","scene_hash","source_run_id",
+                                "source_step","simulation_time","units","joint_positions"};
+-    if(check)keys.insert("objects");
++    keys.insert("objects");keys.insert("observation_run_id");keys.insert("checkpoint_sha256");
+     exact_fields(req,keys);
+     require(key(req,"operation")==mode && key(req,"state_kind")=="measured_bilateral_joint_state" &&
+             key(req,"model_hash")==model_hash && hash_format(key(req,"scene_hash")) &&
+             key(req,"source_run_id")=="SIM-VT-SETTLE-03_20261119T161332Z_970a5b_physical" &&
+-            req.get<unsigned>("source_step")==128 &&
+-            req.get<double>("simulation_time")==.25600000000000017,"wrong archive state source");
++            key(req,"observation_run_id").find("SIM-VT-CONTROL-HANDOFF-01_")==0 &&
++            hash_format(key(req,"checkpoint_sha256")) &&
++            req.get<unsigned>("source_step")>=128 && req.get<unsigned>("source_step")<=1128,
++            "wrong continuation state source or step");
++    double derived_t=.25600000000000017;
++    for(unsigned k=128;k<req.get<unsigned>("source_step");k++)derived_t+=.002;
++    require(req.get<double>("simulation_time")==derived_t,"non-continuous or altered source time");
+     const auto q=positions(req);
+     auto urdf=urdf::parseURDF(read_text(argv[1]));require(bool(urdf),"invalid URDF");
+     const auto srdf_bytes=read_text(argv[2]);
+@@ -451,7 +483,7 @@
+     require((original && lj->getMimic()==rj && lj->getMimicFactor()==-1. && lj->getMimicOffset()==0.) ||
+             (!original && !lj->getMimic()),"URDF mimic branch mismatch");
+     ptree record;
+-    for(const char* field:{"operation","state_kind","model_hash","scene_hash","source_run_id","source_step","simulation_time","units","joint_positions"})
++    for(const char* field:{"operation","state_kind","model_hash","scene_hash","source_run_id","source_step","simulation_time","units","joint_positions","observation_run_id","checkpoint_sha256"})
+       record.add_child(field,req.get_child(field));
+     record.put("moveit_version",MOVEIT_VERSION_STR);record.put("fcl_version_at_compile",FCL_VERSION);
+     record.put("wrist_collision_representation",wrist[0]==mesh_package+measured_mesh?

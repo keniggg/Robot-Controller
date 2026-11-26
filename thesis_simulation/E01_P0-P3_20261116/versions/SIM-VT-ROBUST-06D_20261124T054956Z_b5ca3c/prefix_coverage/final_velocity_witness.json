@@ -1,0 +1,19 @@
+{
+  "cases": 986,
+  "max_abs_hinge_qvel_rad_s": 5.704239322134835e-05,
+  "max_abs_finger_qvel_m_s": 1.6988980421456232e-08,
+  "per_axis_absmax": [
+    5.704239322134835e-05,
+    3.07231722112011e-10,
+    3.613247601153673e-10,
+    1.9261163875538768e-08,
+    6.106311288099827e-09,
+    7.070422271857063e-08,
+    1.6988980421456232e-08,
+    1.698802365885517e-08
+  ],
+  "source_graph": "d4e67cb7f4e552bd2df59ad0e116456c3da20745d1781fce4e62bc207ca440b4",
+  "software_subcases": "024f9159920e3a1718c0fee73c2cf141dc446be7be05914189594e999cc010e5",
+  "interpretation": "exact binary64 mathematical qvel at diagnostic HOLD end; actual strict zero is not required by the registered research condition",
+  "hardware_samples": 0
+}

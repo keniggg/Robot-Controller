@@ -1,0 +1,29 @@
+{
+  "name": "same_bundle_11_gates",
+  "mode": "positive",
+  "status": "SOFTWARE_CHAIN_COMPLETE",
+  "returncode": 0,
+  "observed": "SOFTWARE_CHAIN_COMPLETE",
+  "expected": "SOFTWARE_CHAIN_COMPLETE",
+  "completed": 11,
+  "reserved_stages": [
+    "input_identity",
+    "model_structure",
+    "state_108",
+    "geometry_136",
+    "fcl_85",
+    "local_continuous_geometry",
+    "terminal_set",
+    "leaves_32",
+    "prefix_247",
+    "timing_493",
+    "inflight_986"
+  ],
+  "actual_validator_child_returns": 8,
+  "chain_verified": true,
+  "real_model_calls": 0,
+  "xml_loads": 0,
+  "formal_grants": 0,
+  "pass": true,
+  "repeated_identical_run": "ORCHESTRATOR_ALREADY_RESERVED"
+}

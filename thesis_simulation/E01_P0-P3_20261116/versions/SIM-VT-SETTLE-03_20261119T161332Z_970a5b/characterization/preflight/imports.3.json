@@ -1,0 +1,152 @@
+{
+  "schema": 1,
+  "pid": 3,
+  "complete": true,
+  "sources": [
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-SETTLE-03_20261119T161332Z_970a5b/characterization/preflight/bootstrap/handoff_import_audit.py",
+      "sha256": "e4d52d386730625fe803c4329eee03778fbd265d5b8c49ae2380383b20df658f",
+      "category": "runner_bootstrap",
+      "label": "audit_plugin",
+      "pid": 3,
+      "expected_sha256": "e4d52d386730625fe803c4329eee03778fbd265d5b8c49ae2380383b20df658f"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-SETTLE-03_20261119T161332Z_970a5b/characterization/preflight/bootstrap/sitecustomize.py",
+      "sha256": "5d59685f14402994e28892f29733a22f98ac2598ef583bcfb3d7765b9592bbf9",
+      "category": "runner_bootstrap",
+      "label": "offline_guard",
+      "pid": 3,
+      "expected_sha256": "5d59685f14402994e28892f29733a22f98ac2598ef583bcfb3d7765b9592bbf9"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/child_bootstrap.py",
+      "sha256": "bdc98c4467dcd76af6c54ecf89c0fca839aabe7b1ca97def0b62f3b3c8be8a6c",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "bdc98c4467dcd76af6c54ecf89c0fca839aabe7b1ca97def0b62f3b3c8be8a6c"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/__init__.py",
+      "sha256": "0cfad071e6e1f134ea4b6e270006de1d6ce6568ea4f14f93f558798fcfbdc074",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "0cfad071e6e1f134ea4b6e270006de1d6ce6568ea4f14f93f558798fcfbdc074"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-SETTLE-03_20261119T161332Z_970a5b/source/worktree/simulation_validation/a_physics_worker.py",
+      "sha256": "826a8a732373a64829680e6add78fa60f004f52e6d741c6c976e40f53083579a",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "826a8a732373a64829680e6add78fa60f004f52e6d741c6c976e40f53083579a"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/a_dynamic_model.py",
+      "sha256": "39f98b3754a9b0caf0c4735b852f99c3235e1fe3de1684aacb78015089b9848c",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "39f98b3754a9b0caf0c4735b852f99c3235e1fe3de1684aacb78015089b9848c"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/evidence.py",
+      "sha256": "ed1fc2dadc7e7051f6fd46395406141ab01a692a3c8c64dec884a5731a297171",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "ed1fc2dadc7e7051f6fd46395406141ab01a692a3c8c64dec884a5731a297171"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/a_model_semantics.py",
+      "sha256": "7708fb633f5923af9e673ca09624b3abc786fa2cde8b2031feaf08c1c5dcbfd9",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "7708fb633f5923af9e673ca09624b3abc786fa2cde8b2031feaf08c1c5dcbfd9"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/experiment_capture.py",
+      "sha256": "8bd828526326e20b7661a7a5e4fc1a603823cf5fe7ab40b2938561b3009d3814",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "8bd828526326e20b7661a7a5e4fc1a603823cf5fe7ab40b2938561b3009d3814"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/visual_capture.py",
+      "sha256": "5bbffe3ecc86142f509b4e5776b9fc9e91ee361f8d6289d84203aaea9a5ff5c3",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "5bbffe3ecc86142f509b4e5776b9fc9e91ee361f8d6289d84203aaea9a5ff5c3"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/experiment_runner.py",
+      "sha256": "3bd8ab30793e3218b2f02159711909200824279481c86f64b84be007727a9b4c",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "3bd8ab30793e3218b2f02159711909200824279481c86f64b84be007727a9b4c"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-SETTLE-03_20261119T161332Z_970a5b/source/worktree/simulation_validation/isolation.py",
+      "sha256": "e786176e61774f07a04a848fa0a2c3989df887088b84ba029588f98b9c85af87",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "e786176e61774f07a04a848fa0a2c3989df887088b84ba029588f98b9c85af87"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/publication.py",
+      "sha256": "bcf4cf2868bfe9a191efe972b0fe631bf2647c6adab69553a8f0e7daba12bff2",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "bcf4cf2868bfe9a191efe972b0fe631bf2647c6adab69553a8f0e7daba12bff2"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/source_motion_budget.py",
+      "sha256": "e6689609bfd0c725e76e03ec3ad0b8cccf3efac02cc1648047b68bcff47380e0",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "e6689609bfd0c725e76e03ec3ad0b8cccf3efac02cc1648047b68bcff47380e0"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/simulation_validation/finalization_watchdog.py",
+      "sha256": "06fa573ecbf8c490f4825a3d0037ade4a6a6baff5353c23f6c0b9bfbbb27576d",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "06fa573ecbf8c490f4825a3d0037ade4a6a6baff5353c23f6c0b9bfbbb27576d"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-FIXTURE-02_20261119T095348Z_f41a80/source/worktree/simulation_validation/research_carton_scene.py",
+      "sha256": "82a54a6a7853a7be36e6adc28aa8958d1bc3459b5d315f1c33f72a62f95db193",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "82a54a6a7853a7be36e6adc28aa8958d1bc3459b5d315f1c33f72a62f95db193"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-FIXTURE-02_20261119T095348Z_f41a80/source/worktree/simulation_validation/research_fixed_fixture.py",
+      "sha256": "184c6e96d1cb14ad1ed35110d466bdac180239a33d5e515cd1ec2c1a043a736f",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "184c6e96d1cb14ad1ed35110d466bdac180239a33d5e515cd1ec2c1a043a736f"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-SETTLE-03_20261119T161332Z_970a5b/source/worktree/simulation_validation/research_carton_settling.py",
+      "sha256": "2f2c891474edbd1f418331a8f26212b7defe577ceeb53ff13f910ec9adf00a20",
+      "category": "project",
+      "label": "exec",
+      "pid": 3,
+      "expected_sha256": "2f2c891474edbd1f418331a8f26212b7defe577ceeb53ff13f910ec9adf00a20"
+    }
+  ],
+  "violations": []
+}

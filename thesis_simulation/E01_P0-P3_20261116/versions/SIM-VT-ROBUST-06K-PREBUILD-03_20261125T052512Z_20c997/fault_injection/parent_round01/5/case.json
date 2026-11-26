@@ -1,0 +1,9 @@
+{
+  "case": 5,
+  "fixture_authority_domain": "PREBUILD03/NO_MODEL_ONLY/1",
+  "trial": "fb8d26c9-4ade-46fa-a417-1789196fbbe0",
+  "real_grants": 0,
+  "role": "recipe",
+  "replaced_sha256": "25a8cdff6e1326134e0d04a40bcc345396d5e9a37505ccce3500759b193eb642",
+  "observation": "RECIPE_IDENTITY"
+}

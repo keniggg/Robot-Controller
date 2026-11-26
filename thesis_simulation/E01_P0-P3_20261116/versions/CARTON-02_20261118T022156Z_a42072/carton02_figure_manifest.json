@@ -1,0 +1,3586 @@
+{
+  "figures": [
+    {
+      "figure_id": "CARTON-02-F01",
+      "title": "RGB-D 对照",
+      "note": "每列来自独立静止片段。深度为对齐后矫正、未滤波的实采值。色标统一为 0.14–0.32 m。",
+      "sources": [
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000000/depth_rectified_unfiltered.npy",
+          "sha256": "517782fc0a1a93d86690d4b63cac22cca25afc836191ef12f15692fc41d0b65e",
+          "roles": [
+            "original rectified depth"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000000/rgb.png",
+          "sha256": "ee26edc2818d59c889f1acd0efae2e7f7f16925573f973209c2a345a84cca1fd",
+          "roles": [
+            "original rectified RGB"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000000/depth_rectified_unfiltered.npy",
+          "sha256": "017bce90a2bd11bf5ebf991a9360756c568547ef33918f96e13e43a3b4e35ac3",
+          "roles": [
+            "original rectified depth"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000000/rgb.png",
+          "sha256": "67b6a74cd3360612489f6a0363ae29d7e6beea9d07ae3f7ff3790accc64ce31f",
+          "roles": [
+            "original rectified RGB"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000000/depth_rectified_unfiltered.npy",
+          "sha256": "bee7a8aa4ccce4973d74eedba00b01c96d133fbc34e9c18570f56925a9e8d460",
+          "roles": [
+            "original rectified depth"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000000/rgb.png",
+          "sha256": "04d467e7439b2d464b972d0fc70aa87f1ec60b9808935bbc1a256500566c60e0",
+          "roles": [
+            "original rectified RGB"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/datasets/carton_real/A_20261024T021137Z_c8104cea/000000/depth_rectified_unfiltered.npy",
+          "sha256": "517782fc0a1a93d86690d4b63cac22cca25afc836191ef12f15692fc41d0b65e",
+          "roles": [
+            "frozen rectified depth"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/datasets/carton_real/A_20261024T021137Z_c8104cea/000000/rgb.png",
+          "sha256": "ee26edc2818d59c889f1acd0efae2e7f7f16925573f973209c2a345a84cca1fd",
+          "roles": [
+            "frozen rectified RGB"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/datasets/carton_real/B_20261024T021643Z_9c020ce9/000000/depth_rectified_unfiltered.npy",
+          "sha256": "017bce90a2bd11bf5ebf991a9360756c568547ef33918f96e13e43a3b4e35ac3",
+          "roles": [
+            "frozen rectified depth"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/datasets/carton_real/B_20261024T021643Z_9c020ce9/000000/rgb.png",
+          "sha256": "67b6a74cd3360612489f6a0363ae29d7e6beea9d07ae3f7ff3790accc64ce31f",
+          "roles": [
+            "frozen rectified RGB"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/datasets/carton_real/index.json",
+          "sha256": "74e06fc67fe0635ece3fd31dcd7bb0008270f22b0dfc722e8c3b254c98cbd573",
+          "roles": [
+            "frozen real frame inventory"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/datasets/carton_real/repeat_20261024T021057Z_01566dd6/000000/depth_rectified_unfiltered.npy",
+          "sha256": "bee7a8aa4ccce4973d74eedba00b01c96d133fbc34e9c18570f56925a9e8d460",
+          "roles": [
+            "frozen rectified depth"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/datasets/carton_real/repeat_20261024T021057Z_01566dd6/000000/rgb.png",
+          "sha256": "04d467e7439b2d464b972d0fc70aa87f1ec60b9808935bbc1a256500566c60e0",
+          "roles": [
+            "frozen rectified RGB"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-02_20261118T022156Z_a42072/figures/source/plot_config.json",
+          "sha256": "f211304b43d7b5e54e4dc964a5ce534d6f9daa9678c5d35e3a1aabde5d928ec4",
+          "roles": [
+            "plot configuration"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-02_20261118T022156Z_a42072/scripts/camera_audit.py",
+          "sha256": "5a7bd6cf34d56e6cbc5183de1abc84c172cefc7f7a18bea2faf49c3fd969f586",
+          "roles": [
+            "upstream analysis code or configuration"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-02_20261118T022156Z_a42072/scripts/figures_carton02.py",
+          "sha256": "d7787038731f8168dcb3e2263fcdef26e33e8138ea58a352573d2fca5232de0a",
+          "roles": [
+            "plot builder"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "path": "figures/thesis_png/figure_01.png",
+          "sha256": "cbc5f6ecf44d3820bcdcc331b50c42f977476fe202953ddc3c976941fc980f78"
+        },
+        {
+          "path": "figures/thesis_pdf/figure_01.pdf",
+          "sha256": "95f5858dd73189f53da79e80b5469c2f57ff75d4e14e5af89e4f378870127e2b"
+        }
+      ]
+    },
+    {
+      "figure_id": "CARTON-02-F02",
+      "title": "深度图像域与支持域",
+      "note": "原生和对齐画布均为 640×480，按各自坐标定义读取。矫正画布的 12,117 个结构空位单独标识。Processed 以独立色板显示。",
+      "sources": [
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000000/depth_aligned_unfiltered.npy",
+          "sha256": "4cd25439934e798ee01642d10c8ee186fdefc6c9b3b958ab3c9e9456a966b704",
+          "roles": [
+            "original aligned depth"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000000/depth_native.npy",
+          "sha256": "b89fc52a8a65d0d34f5508baa6757d53ba0790b32fc0ef9cd8e4f2733b800604",
+          "roles": [
+            "original native depth"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000000/depth_processed.npy",
+          "sha256": "e064ca4900d86145307f9a18970472273caf0621b156ab89a0510f8cec685eb6",
+          "roles": [
+            "original processed depth"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000000/depth_rectified_unfiltered.npy",
+          "sha256": "017bce90a2bd11bf5ebf991a9360756c568547ef33918f96e13e43a3b4e35ac3",
+          "roles": [
+            "original rectified depth"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/datasets/carton_real/B_20261024T021643Z_9c020ce9/000000/depth_rectified_unfiltered.npy",
+          "sha256": "017bce90a2bd11bf5ebf991a9360756c568547ef33918f96e13e43a3b4e35ac3",
+          "roles": [
+            "frozen rectified depth"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/datasets/carton_real/index.json",
+          "sha256": "74e06fc67fe0635ece3fd31dcd7bb0008270f22b0dfc722e8c3b254c98cbd573",
+          "roles": [
+            "frozen real frame inventory"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-02_20261118T022156Z_a42072/figures/source/plot_config.json",
+          "sha256": "f211304b43d7b5e54e4dc964a5ce534d6f9daa9678c5d35e3a1aabde5d928ec4",
+          "roles": [
+            "plot configuration"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-02_20261118T022156Z_a42072/results/camera/frame_masks/A_20261024T021137Z_c8104cea__000000.npz",
+          "sha256": "d38e893fc6b484066bed6241a33d3bdc1b05c16efcba11624e06816a8ca87c70",
+          "roles": [
+            "distinct pixel support masks"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-02_20261118T022156Z_a42072/results/camera/frame_masks/B_20261024T021643Z_9c020ce9__000000.npz",
+          "sha256": "e14cc324804a05d873f94ef1f494e81f8ff13795da0f117ef9027e948af6554c",
+          "roles": [
+            "distinct pixel support masks"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-02_20261118T022156Z_a42072/results/camera/frame_masks/repeat_20261024T021057Z_01566dd6__000000.npz",
+          "sha256": "fc970fe94663931f63b803c6502283946d2eb1c6c886777aeeccdc8c46f8c804",
+          "roles": [
+            "distinct pixel support masks"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-02_20261118T022156Z_a42072/results/camera/image_domain_support_audit.json",
+          "sha256": "315f3c7c09839ff9a51e187f8296e6b361a89066f9c2b98b53128f7719ccb08d",
+          "roles": [
+            "camera support audit",
+            "upstream analysis code or configuration"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-02_20261118T022156Z_a42072/scripts/camera_audit.py",
+          "sha256": "5a7bd6cf34d56e6cbc5183de1abc84c172cefc7f7a18bea2faf49c3fd969f586",
+          "roles": [
+            "upstream analysis code or configuration"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-02_20261118T022156Z_a42072/scripts/figures_carton02.py",
+          "sha256": "d7787038731f8168dcb3e2263fcdef26e33e8138ea58a352573d2fca5232de0a",
+          "roles": [
+            "plot builder"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "path": "figures/thesis_png/figure_02.png",
+          "sha256": "315cbd6d8e4eb06ac5c6e1457612afa44c225e05eb0030de1b719f46bd51185d"
+        },
+        {
+          "path": "figures/thesis_pdf/figure_02.pdf",
+          "sha256": "e8e12e1cf73aa5deabc9b28a1eb50ba10e52d1bac1102480ddb9a261cb9d0af6"
+        }
+      ]
+    },
+    {
+      "figure_id": "CARTON-02-F03",
+      "title": "候选四角与可见顶面",
+      "note": "点位用于离线几何。真实语义掩码和用户复核仍待完成。",
+      "sources": [
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000000/rgb.png",
+          "sha256": "ee26edc2818d59c889f1acd0efae2e7f7f16925573f973209c2a345a84cca1fd",
+          "roles": [
+            "original rectified RGB"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000000/rgb.png",
+          "sha256": "67b6a74cd3360612489f6a0363ae29d7e6beea9d07ae3f7ff3790accc64ce31f",
+          "roles": [
+            "original rectified RGB"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000000/rgb.png",
+          "sha256": "04d467e7439b2d464b972d0fc70aa87f1ec60b9808935bbc1a256500566c60e0",
+          "roles": [
+            "original rectified RGB"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/datasets/carton_real/A_20261024T021137Z_c8104cea/000000/rgb.png",
+          "sha256": "ee26edc2818d59c889f1acd0efae2e7f7f16925573f973209c2a345a84cca1fd",
+          "roles": [
+            "frozen rectified RGB"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/datasets/carton_real/B_20261024T021643Z_9c020ce9/000000/rgb.png",
+          "sha256": "67b6a74cd3360612489f6a0363ae29d7e6beea9d07ae3f7ff3790accc64ce31f",
+          "roles": [
+            "frozen rectified RGB"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/datasets/carton_real/index.json",
+          "sha256": "74e06fc67fe0635ece3fd31dcd7bb0008270f22b0dfc722e8c3b254c98cbd573",
+          "roles": [
+            "frozen real frame inventory"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/datasets/carton_real/repeat_20261024T021057Z_01566dd6/000000/rgb.png",
+          "sha256": "04d467e7439b2d464b972d0fc70aa87f1ec60b9808935bbc1a256500566c60e0",
+          "roles": [
+            "frozen rectified RGB"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-02_20261118T022156Z_a42072/figures/source/plot_config.json",
+          "sha256": "f211304b43d7b5e54e4dc964a5ce534d6f9daa9678c5d35e3a1aabde5d928ec4",
+          "roles": [
+            "plot configuration"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-02_20261118T022156Z_a42072/results/cross_view/geometry_config.json",
+          "sha256": "8b9585d4e46d0ad314f3d803b7020f577f7115dd1e3d926c9daa9b0e9628ba77",
+          "roles": [
+            "upstream analysis code or configuration"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-02_20261118T022156Z_a42072/results/cross_view/geometry_frames.json",
+          "sha256": "4ff97b32a164cd497356f8060b604934c342eefa992b97b11e42e0be492a56a6",
+          "roles": [
+            "conditional geometry per frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-02_20261118T022156Z_a42072/scripts/figures_carton02.py",
+          "sha256": "d7787038731f8168dcb3e2263fcdef26e33e8138ea58a352573d2fca5232de0a",
+          "roles": [
+            "plot builder"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-02_20261118T022156Z_a42072/scripts/measure_geometry.py",
+          "sha256": "05db610d2db2cf4af6fab7638497821426387bb610fdbbe479a3a2ff0e5d8535",
+          "roles": [
+            "upstream analysis code or configuration"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "path": "figures/thesis_png/figure_03.png",
+          "sha256": "d8ec763e68298ccf7bf5812bc28064f426b1e785870c466153b63f95f60f95ad"
+        },
+        {
+          "path": "figures/thesis_pdf/figure_03.pdf",
+          "sha256": "5457705508883ae9d7c16ed4883f64a47b9cc9772c4b85ee698e5483535b6e22"
+        }
+      ]
+    },
+    {
+      "figure_id": "CARTON-02-F04",
+      "title": "三视点的可见顶面点云",
+      "note": "每列点云处于该视点自身的光学坐标系。图示每隔固定步长抽取一点供显示。",
+      "sources": [
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000000/depth_rectified_unfiltered.npy",
+          "sha256": "517782fc0a1a93d86690d4b63cac22cca25afc836191ef12f15692fc41d0b65e",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000000/metadata.json",
+          "sha256": "a2e3711af2a4d05172c720fc2dce7a49b2e8dbb9ac3ab319f5b641a6e4d997db",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000001/depth_rectified_unfiltered.npy",
+          "sha256": "42c367b702e1288ec1a1ea7635316bfff55c72567c8f3eb161e54892a61b29fb",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000001/metadata.json",
+          "sha256": "4343dbdb6b4815a6d131881e9ed553bf06768d41af03af924566da1b5c7dfcd0",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000002/depth_rectified_unfiltered.npy",
+          "sha256": "5faec50a9575ced36dcfcfefb92af1bf1814e688120f4a2b4ff52d7ebc2a41ab",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000002/metadata.json",
+          "sha256": "0de0321a6a4784dfe811eb3130af59452c9334991d782bde17d0ce049f5a50aa",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000003/depth_rectified_unfiltered.npy",
+          "sha256": "a01400ef56244054fbdf3a41a08ef7d41af87d9e92b8ac49746debb39204c572",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000003/metadata.json",
+          "sha256": "b7ee8129cd6558973fc706ef41d4b484294f222bc4935e244ad4deb5c831aa3b",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000004/depth_rectified_unfiltered.npy",
+          "sha256": "e020d1f90e103f07856aee8f7406b7ee1bc058baeeaa047ab0a8af37cf6633f6",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000004/metadata.json",
+          "sha256": "a99640337f435195d9cb964d787cd72290e6ad6124800774f6cb4f95fb58c6f5",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000005/depth_rectified_unfiltered.npy",
+          "sha256": "ede555ebaf89f71262dffd4b28ad0e61cd14c37fa14328d08f20f6429dbfb825",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000005/metadata.json",
+          "sha256": "547265a6a3b291ba14fe07c3ae38a00301ab74a9420e01ac3b6ff4c867400f6f",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000006/depth_rectified_unfiltered.npy",
+          "sha256": "4608776be8b86f5e470396244e5ee488a92e8e184b0d27367af9544b6016ae58",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000006/metadata.json",
+          "sha256": "45605c5eff4c1d69f6f89b5a5beae2f098af0e3d75e4292fd0c545cee594934c",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000007/depth_rectified_unfiltered.npy",
+          "sha256": "bdceeca3279fa1fb30980b2d69ad0e36f3c0c971f95d57851386d970ec28f086",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000007/metadata.json",
+          "sha256": "321ea5bb5113f2621280c84ef6533d06a799bb91b7bd54ab5a04b14a8c803318",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000008/depth_rectified_unfiltered.npy",
+          "sha256": "f9ed951ee3c9bc98f2736b1282ee7b59bf389a87abf2387ffdffcf30887787df",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000008/metadata.json",
+          "sha256": "3671678e8f184ec1cce01830d8dfc987d6568224a7d0597b6a6e17553e40d22a",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000009/depth_rectified_unfiltered.npy",
+          "sha256": "e8ec11ecbf3500f3f99850f82e0868d1c507004d3290e4fe17eb842b7c6fb9a7",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000009/metadata.json",
+          "sha256": "8688351805a3cf734592848bcf072227cc972b36f266fa577f909f5fe64812d8",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000000/depth_rectified_unfiltered.npy",
+          "sha256": "017bce90a2bd11bf5ebf991a9360756c568547ef33918f96e13e43a3b4e35ac3",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000000/metadata.json",
+          "sha256": "c2d474d7c3d99e08024df1db4c52b9d44e5138a16288dfb76b6c885ddced0dfa",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000001/depth_rectified_unfiltered.npy",
+          "sha256": "4b1cf24701bd1f7b7d16494ed70aad3457b1ab706527f273e80a580db3cb945b",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000001/metadata.json",
+          "sha256": "9b97542efe34ad4be72e167396d1037d58a94c39db2999001a63229ccff600d3",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000002/depth_rectified_unfiltered.npy",
+          "sha256": "3ba1e2109c92c53450972982de4a738d8257cb90b5708b938813fe85a1c6d1af",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000002/metadata.json",
+          "sha256": "d0229a83c5766e103a9493c2a224ffde06fb47f7d200a24288d8d62ad87094bc",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000003/depth_rectified_unfiltered.npy",
+          "sha256": "1dcafd31350a22622d5bfe7b91321130a0b063fbe1f9bc361ea48a1067d593ec",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000003/metadata.json",
+          "sha256": "9a34d165081afcdc4436b41d44ae500bffc418a68a21b87d21e83af53a4bb004",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000004/depth_rectified_unfiltered.npy",
+          "sha256": "460147ed54bca791f84aa23a7d67c6e028ccbb5a325f9ed3b581177574ffec83",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000004/metadata.json",
+          "sha256": "30c43b8288d2e26af3e33577a659737d74d66d29636616a1472e760154f5865c",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000005/depth_rectified_unfiltered.npy",
+          "sha256": "70962c804872824ade01e752486a96a9001126ff70f41504144ea27290c415d8",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000005/metadata.json",
+          "sha256": "501573a7a93cc307469897b34baee90aeda65f3a86fce5d949a6b0f4719de3a3",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000006/depth_rectified_unfiltered.npy",
+          "sha256": "ea53336acb1bbf0797f1ab9083208476776f8b978b38f1297a83f7c183054780",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000006/metadata.json",
+          "sha256": "7d07bedc462f001e6d8f9e8743622e25d6b4ff2ec9dcbba8668fca81e56637a8",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000007/depth_rectified_unfiltered.npy",
+          "sha256": "05b2f779a0ccaa2e652421784c6dd6235da7ff7e095f6f8fd4fff96ec8a079e5",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000007/metadata.json",
+          "sha256": "aa09b977bdbc6ac0280c8cd24dde2ee39a4f18f4926f77d80c67c6b6db388094",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000008/depth_rectified_unfiltered.npy",
+          "sha256": "8a880c62416572d9ced26354950045d30b073761a5fd0e6eb756d51739a306c7",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000008/metadata.json",
+          "sha256": "a89e24568f264fddb1445c227cbe49a7897cfed4cb018780401a0048ba2dc961",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000009/depth_rectified_unfiltered.npy",
+          "sha256": "3cc1e6c55df493ce8000efe26e6f5f0caf017b4b2c71efb33d73cc5b658dd810",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000009/metadata.json",
+          "sha256": "6f45579ac760c5088297bbdff43b60e15ce1a3ccab7533fee1fa36095d44f6f9",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000000/depth_rectified_unfiltered.npy",
+          "sha256": "bee7a8aa4ccce4973d74eedba00b01c96d133fbc34e9c18570f56925a9e8d460",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000000/metadata.json",
+          "sha256": "a1b3278fdc1cc823dbf51c7ad7cc3e339eaa53ce7c8fc8d6b453895f9970f864",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000001/depth_rectified_unfiltered.npy",
+          "sha256": "8f4debc4eab320db59d8d5f477eb7cb57a0036c5b4eee4514c24e505d623cb71",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000001/metadata.json",
+          "sha256": "f1d34827f63215d624a170443024e6e8311a08eef701793238cdac831d18f92d",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000002/depth_rectified_unfiltered.npy",
+          "sha256": "d9e175bbd6737795eb40146b35fdd50e03eaca9f7cf6f8ff4d6bb5f81f8e8e2b",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000002/metadata.json",
+          "sha256": "11b874e6f4fae2b47167dd36bc43f77c3309f2b31086f9ad052fb8ae7d843905",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000003/depth_rectified_unfiltered.npy",
+          "sha256": "f280dd56eb8fc36ac3c4b6a07a7fd29f229ae2c80a6a2e80e912c111aefdfb96",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000003/metadata.json",
+          "sha256": "170d5a4c8718972f5b5a7499d9f38cc405d3eedd7b2c8a532d1cca2c614018aa",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000004/depth_rectified_unfiltered.npy",
+          "sha256": "c8316ec869960197adb8c5bff6cca0200517386e7caf502071b7295c8d5bbdb3",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000004/metadata.json",
+          "sha256": "af59ec56af722a981228ad56472206ed123d4981cec5c3dc0fe02da5f410baf2",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000005/depth_rectified_unfiltered.npy",
+          "sha256": "5d77e735f0a99899571e66dafcd8814225388e1f79558702cb099a629a0011f9",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000005/metadata.json",
+          "sha256": "6fb4a8fe7798c0d80d137eba9032518f1024b0f5b290f5fd89739703b715d85a",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000006/depth_rectified_unfiltered.npy",
+          "sha256": "41b0d37beaeda8eb8c9a4973da0686cd926456aaf83708fe7769c388c84b5716",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000006/metadata.json",
+          "sha256": "359b2ad08bef426e1f49ad15788b4ea0a248fca8533a74c4cebb9058b18b5a2f",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000007/depth_rectified_unfiltered.npy",
+          "sha256": "8234c2e7685dba11171f37d6ed8fbe2819e6118fffb66210c5040447d9cb64c8",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000007/metadata.json",
+          "sha256": "f1bc52cf591ca7686862988e235e33d3660533691e7acfd9f93433571ffda0f1",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000008/depth_rectified_unfiltered.npy",
+          "sha256": "ebde834a8fb4165846b82920107b947c9e65c2e68f6133adabb14dd8ccec5dba",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000008/metadata.json",
+          "sha256": "694cabdf14147ac9c3e586620effc0e7734fc7c000906a4860ee173e07f27ae9",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000009/depth_rectified_unfiltered.npy",
+          "sha256": "c4d98aede98322033d664c082e8d8ba7a35a4a6b88b0bc1d8c12de5ebc4b80c1",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000009/metadata.json",
+          "sha256": "106fef4cc002c512b4c5c87d96c6fa88c1126030abd1a60eb0ba44a20862cad4",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/datasets/carton_real/index.json",
+          "sha256": "74e06fc67fe0635ece3fd31dcd7bb0008270f22b0dfc722e8c3b254c98cbd573",
+          "roles": [
+            "frozen real frame inventory"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-02_20261118T022156Z_a42072/datasets/geometry/A_000000.npz",
+          "sha256": "e72199d959cbf77e5272a5cc9fe562740a47b0a8b573cf8d637c7905f5f264fb",
+          "roles": [
+            "filtered and original visible-plane samples"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-02_20261118T022156Z_a42072/datasets/geometry/B_000000.npz",
+          "sha256": "bcea6624afcaa0e8da04532b6d6fcf9db64581d2e7ecde3ded41d45f0e7eeb27",
+          "roles": [
+            "filtered and original visible-plane samples"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-02_20261118T022156Z_a42072/datasets/geometry/repeat_000000.npz",
+          "sha256": "08e54313277d338bf1877781463af6b5c8bca90cb1111fe6248c79dd511faaf2",
+          "roles": [
+            "filtered and original visible-plane samples"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-02_20261118T022156Z_a42072/figures/source/plot_config.json",
+          "sha256": "f211304b43d7b5e54e4dc964a5ce534d6f9daa9678c5d35e3a1aabde5d928ec4",
+          "roles": [
+            "plot configuration"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-02_20261118T022156Z_a42072/results/cross_view/geometry_config.json",
+          "sha256": "8b9585d4e46d0ad314f3d803b7020f577f7115dd1e3d926c9daa9b0e9628ba77",
+          "roles": [
+            "upstream analysis code or configuration"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-02_20261118T022156Z_a42072/scripts/figures_carton02.py",
+          "sha256": "d7787038731f8168dcb3e2263fcdef26e33e8138ea58a352573d2fca5232de0a",
+          "roles": [
+            "plot builder"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-02_20261118T022156Z_a42072/scripts/measure_geometry.py",
+          "sha256": "05db610d2db2cf4af6fab7638497821426387bb610fdbbe479a3a2ff0e5d8535",
+          "roles": [
+            "upstream analysis code or configuration"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "path": "figures/thesis_png/figure_04.png",
+          "sha256": "ca5a1f99a617c496c32e8354d0434f391794b67ebd85564c995eae12ae7c3b7c"
+        },
+        {
+          "path": "figures/thesis_pdf/figure_04.pdf",
+          "sha256": "a244e08f8fe73272efdc6d6b9a42fba23dfc4586bdfd1842614f149ab1de299a"
+        }
+      ]
+    },
+    {
+      "figure_id": "CARTON-02-F05",
+      "title": "A 和 repeat 的静态重复性",
+      "note": "图中断点为当帧没有新观测。真实物体中心和完整位姿缺少独立参考。",
+      "sources": [
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000000/depth_rectified_unfiltered.npy",
+          "sha256": "517782fc0a1a93d86690d4b63cac22cca25afc836191ef12f15692fc41d0b65e",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000000/metadata.json",
+          "sha256": "a2e3711af2a4d05172c720fc2dce7a49b2e8dbb9ac3ab319f5b641a6e4d997db",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000000/rgb.png",
+          "sha256": "ee26edc2818d59c889f1acd0efae2e7f7f16925573f973209c2a345a84cca1fd",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000001/depth_rectified_unfiltered.npy",
+          "sha256": "42c367b702e1288ec1a1ea7635316bfff55c72567c8f3eb161e54892a61b29fb",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000001/metadata.json",
+          "sha256": "4343dbdb6b4815a6d131881e9ed553bf06768d41af03af924566da1b5c7dfcd0",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000001/rgb.png",
+          "sha256": "186d2312068fe7d379a20adc93b9cf26497668bd19079f521a5843ce3ebe13dd",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000002/depth_rectified_unfiltered.npy",
+          "sha256": "5faec50a9575ced36dcfcfefb92af1bf1814e688120f4a2b4ff52d7ebc2a41ab",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000002/metadata.json",
+          "sha256": "0de0321a6a4784dfe811eb3130af59452c9334991d782bde17d0ce049f5a50aa",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000002/rgb.png",
+          "sha256": "f9f8fac7da075a4c1d3409217b3e04b6f8739abcc120e2053a594123d20eab2e",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000003/depth_rectified_unfiltered.npy",
+          "sha256": "a01400ef56244054fbdf3a41a08ef7d41af87d9e92b8ac49746debb39204c572",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000003/metadata.json",
+          "sha256": "b7ee8129cd6558973fc706ef41d4b484294f222bc4935e244ad4deb5c831aa3b",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000003/rgb.png",
+          "sha256": "8cf00343cf89429e8e80820eaf1c6d7b768964f87664b99ea2202a5ad41a78a6",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000004/depth_rectified_unfiltered.npy",
+          "sha256": "e020d1f90e103f07856aee8f7406b7ee1bc058baeeaa047ab0a8af37cf6633f6",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000004/metadata.json",
+          "sha256": "a99640337f435195d9cb964d787cd72290e6ad6124800774f6cb4f95fb58c6f5",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000004/rgb.png",
+          "sha256": "50f372594964e4a0f2f5390f42965dc0142de6b6a1e0c8343f17f8489ae7d109",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000005/depth_rectified_unfiltered.npy",
+          "sha256": "ede555ebaf89f71262dffd4b28ad0e61cd14c37fa14328d08f20f6429dbfb825",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000005/metadata.json",
+          "sha256": "547265a6a3b291ba14fe07c3ae38a00301ab74a9420e01ac3b6ff4c867400f6f",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000005/rgb.png",
+          "sha256": "85ff9258b5e7a244b0e48e7fac58b491d5f57cb096628b30deda0a1a659f8182",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000006/depth_rectified_unfiltered.npy",
+          "sha256": "4608776be8b86f5e470396244e5ee488a92e8e184b0d27367af9544b6016ae58",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000006/metadata.json",
+          "sha256": "45605c5eff4c1d69f6f89b5a5beae2f098af0e3d75e4292fd0c545cee594934c",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000006/rgb.png",
+          "sha256": "ae2871c6da941568f87ea893c9d6b288052b7dd92104f5aabd3006040020cf1a",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000007/depth_rectified_unfiltered.npy",
+          "sha256": "bdceeca3279fa1fb30980b2d69ad0e36f3c0c971f95d57851386d970ec28f086",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000007/metadata.json",
+          "sha256": "321ea5bb5113f2621280c84ef6533d06a799bb91b7bd54ab5a04b14a8c803318",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000007/rgb.png",
+          "sha256": "123266acb5d4856f4d1b8cc61a1477dcd9889d81044a2f6e5e940d444260e07a",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000008/depth_rectified_unfiltered.npy",
+          "sha256": "f9ed951ee3c9bc98f2736b1282ee7b59bf389a87abf2387ffdffcf30887787df",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000008/metadata.json",
+          "sha256": "3671678e8f184ec1cce01830d8dfc987d6568224a7d0597b6a6e17553e40d22a",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000008/rgb.png",
+          "sha256": "d1f9b623dbf420ddeb27d5405d9c031907e393f96d06d003c51c7e1cb96fde03",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000009/depth_rectified_unfiltered.npy",
+          "sha256": "e8ec11ecbf3500f3f99850f82e0868d1c507004d3290e4fe17eb842b7c6fb9a7",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000009/metadata.json",
+          "sha256": "8688351805a3cf734592848bcf072227cc972b36f266fa577f909f5fe64812d8",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000009/rgb.png",
+          "sha256": "7ef927d43b1e849e6b8f5115c8b2f6e7e9a564cd00fa5c081d46dfb9170743bf",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000000/depth_rectified_unfiltered.npy",
+          "sha256": "bee7a8aa4ccce4973d74eedba00b01c96d133fbc34e9c18570f56925a9e8d460",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000000/metadata.json",
+          "sha256": "a1b3278fdc1cc823dbf51c7ad7cc3e339eaa53ce7c8fc8d6b453895f9970f864",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000000/rgb.png",
+          "sha256": "04d467e7439b2d464b972d0fc70aa87f1ec60b9808935bbc1a256500566c60e0",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000001/depth_rectified_unfiltered.npy",
+          "sha256": "8f4debc4eab320db59d8d5f477eb7cb57a0036c5b4eee4514c24e505d623cb71",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000001/metadata.json",
+          "sha256": "f1d34827f63215d624a170443024e6e8311a08eef701793238cdac831d18f92d",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000001/rgb.png",
+          "sha256": "98a7ae046c0cfe712c2ed202883d98e90d425af78e1c8f6e1a5b858a9beaa9ea",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000002/depth_rectified_unfiltered.npy",
+          "sha256": "d9e175bbd6737795eb40146b35fdd50e03eaca9f7cf6f8ff4d6bb5f81f8e8e2b",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000002/metadata.json",
+          "sha256": "11b874e6f4fae2b47167dd36bc43f77c3309f2b31086f9ad052fb8ae7d843905",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000002/rgb.png",
+          "sha256": "3e0739e8402371ac34ed74e2aa21a4fb22930c8295acbc0aa684ef6e52df203c",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000003/depth_rectified_unfiltered.npy",
+          "sha256": "f280dd56eb8fc36ac3c4b6a07a7fd29f229ae2c80a6a2e80e912c111aefdfb96",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000003/metadata.json",
+          "sha256": "170d5a4c8718972f5b5a7499d9f38cc405d3eedd7b2c8a532d1cca2c614018aa",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000003/rgb.png",
+          "sha256": "f7bba820af070e4bd0c71611f67119f651cd3eccd35c9793a9abbb1fb182efba",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000004/depth_rectified_unfiltered.npy",
+          "sha256": "c8316ec869960197adb8c5bff6cca0200517386e7caf502071b7295c8d5bbdb3",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000004/metadata.json",
+          "sha256": "af59ec56af722a981228ad56472206ed123d4981cec5c3dc0fe02da5f410baf2",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000004/rgb.png",
+          "sha256": "b69e3b49b1987b1e0c0a874f14f9fbf86643cf7792ac21de30366b971c6b55cb",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000005/depth_rectified_unfiltered.npy",
+          "sha256": "5d77e735f0a99899571e66dafcd8814225388e1f79558702cb099a629a0011f9",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000005/metadata.json",
+          "sha256": "6fb4a8fe7798c0d80d137eba9032518f1024b0f5b290f5fd89739703b715d85a",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000005/rgb.png",
+          "sha256": "252dfdeb3da6a14a397a9482d3830bb866651886bbe8d8a63835190a0aa7d8be",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000006/depth_rectified_unfiltered.npy",
+          "sha256": "41b0d37beaeda8eb8c9a4973da0686cd926456aaf83708fe7769c388c84b5716",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000006/metadata.json",
+          "sha256": "359b2ad08bef426e1f49ad15788b4ea0a248fca8533a74c4cebb9058b18b5a2f",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000006/rgb.png",
+          "sha256": "c9c70aa8bab98d16d201505e9b07deb9d2aae36fb2d81ddf8d54f36e7f4d9529",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000007/depth_rectified_unfiltered.npy",
+          "sha256": "8234c2e7685dba11171f37d6ed8fbe2819e6118fffb66210c5040447d9cb64c8",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000007/metadata.json",
+          "sha256": "f1bc52cf591ca7686862988e235e33d3660533691e7acfd9f93433571ffda0f1",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000007/rgb.png",
+          "sha256": "1c818701a761f37795aec5fe3d574962119f5ff25332965150e6b695c0237caf",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000008/depth_rectified_unfiltered.npy",
+          "sha256": "ebde834a8fb4165846b82920107b947c9e65c2e68f6133adabb14dd8ccec5dba",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000008/metadata.json",
+          "sha256": "694cabdf14147ac9c3e586620effc0e7734fc7c000906a4860ee173e07f27ae9",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000008/rgb.png",
+          "sha256": "154c1554540890f6952927a83570a373096682be84723de6c2bc63a8ea32fee4",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000009/depth_rectified_unfiltered.npy",
+          "sha256": "c4d98aede98322033d664c082e8d8ba7a35a4a6b88b0bc1d8c12de5ebc4b80c1",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000009/metadata.json",
+          "sha256": "106fef4cc002c512b4c5c87d96c6fa88c1126030abd1a60eb0ba44a20862cad4",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000009/rgb.png",
+          "sha256": "477cda2ada6f20b6020cb7f1bafb8e3a0f840c298ae8df88466e799fc6fac343",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/datasets/carton_predictions/real/predictions.json",
+          "sha256": "23efc823435241423c8f4ce5df68cda31a4a68ab3590b12a8137ba594392f4dd",
+          "roles": [
+            "freeze source for tracking features"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/datasets/carton_real/index.json",
+          "sha256": "74e06fc67fe0635ece3fd31dcd7bb0008270f22b0dfc722e8c3b254c98cbd573",
+          "roles": [
+            "frozen real frame inventory"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-02_20261118T022156Z_a42072/figures/source/plot_config.json",
+          "sha256": "f211304b43d7b5e54e4dc964a5ce534d6f9daa9678c5d35e3a1aabde5d928ec4",
+          "roles": [
+            "plot configuration"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-02_20261118T022156Z_a42072/results/tracking/config.json",
+          "sha256": "fd010f1f76d0901379f97362d50064c3a20840c110b43397615751adb11b9427",
+          "roles": [
+            "upstream analysis code or configuration"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-02_20261118T022156Z_a42072/results/tracking/frame_metrics.csv",
+          "sha256": "948966f8c34e42f3ffc9f337a7aaa471ee6c1310569d123ae0a5f13e4efc9311",
+          "roles": [
+            "static tracker per-frame metrics"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-02_20261118T022156Z_a42072/scripts/carton02_tracking.py",
+          "sha256": "4765f2131d5c0f388f5f12e135ee3009559954f85de22054ffc8ede7d9f93ebb",
+          "roles": [
+            "upstream analysis code or configuration"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-02_20261118T022156Z_a42072/scripts/figures_carton02.py",
+          "sha256": "d7787038731f8168dcb3e2263fcdef26e33e8138ea58a352573d2fca5232de0a",
+          "roles": [
+            "plot builder"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "path": "figures/thesis_png/figure_05.png",
+          "sha256": "1108a172a83d615320e095588d17aeb176a7898588b7d04023265112c6435457"
+        },
+        {
+          "path": "figures/thesis_pdf/figure_05.pdf",
+          "sha256": "0ba4380eeaed82e92b0b0e40f87af7294ddefb80793335df84541fab4d79fabf"
+        }
+      ]
+    },
+    {
+      "figure_id": "CARTON-02-F06",
+      "title": "A 到 B 的跨视点几何对应",
+      "note": "上方为候选四角与历史投影。下方为额外特征对应，二维匹配仍不能验证完整三维位姿。",
+      "sources": [
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000000/depth_rectified_unfiltered.npy",
+          "sha256": "517782fc0a1a93d86690d4b63cac22cca25afc836191ef12f15692fc41d0b65e",
+          "roles": [
+            "original rectified depth"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000000/metadata.json",
+          "sha256": "a2e3711af2a4d05172c720fc2dce7a49b2e8dbb9ac3ab319f5b641a6e4d997db",
+          "roles": [
+            "original image and TF metadata"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000000/rgb.png",
+          "sha256": "ee26edc2818d59c889f1acd0efae2e7f7f16925573f973209c2a345a84cca1fd",
+          "roles": [
+            "original rectified RGB"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000000/depth_rectified_unfiltered.npy",
+          "sha256": "017bce90a2bd11bf5ebf991a9360756c568547ef33918f96e13e43a3b4e35ac3",
+          "roles": [
+            "original rectified depth"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000000/metadata.json",
+          "sha256": "c2d474d7c3d99e08024df1db4c52b9d44e5138a16288dfb76b6c885ddced0dfa",
+          "roles": [
+            "original image and TF metadata"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000000/rgb.png",
+          "sha256": "67b6a74cd3360612489f6a0363ae29d7e6beea9d07ae3f7ff3790accc64ce31f",
+          "roles": [
+            "original rectified RGB"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/datasets/carton_real/A_20261024T021137Z_c8104cea/000000/depth_rectified_unfiltered.npy",
+          "sha256": "517782fc0a1a93d86690d4b63cac22cca25afc836191ef12f15692fc41d0b65e",
+          "roles": [
+            "frozen rectified depth"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/datasets/carton_real/A_20261024T021137Z_c8104cea/000000/rgb.png",
+          "sha256": "ee26edc2818d59c889f1acd0efae2e7f7f16925573f973209c2a345a84cca1fd",
+          "roles": [
+            "frozen rectified RGB"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/datasets/carton_real/B_20261024T021643Z_9c020ce9/000000/depth_rectified_unfiltered.npy",
+          "sha256": "017bce90a2bd11bf5ebf991a9360756c568547ef33918f96e13e43a3b4e35ac3",
+          "roles": [
+            "frozen rectified depth"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/datasets/carton_real/B_20261024T021643Z_9c020ce9/000000/rgb.png",
+          "sha256": "67b6a74cd3360612489f6a0363ae29d7e6beea9d07ae3f7ff3790accc64ce31f",
+          "roles": [
+            "frozen rectified RGB"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/datasets/carton_real/index.json",
+          "sha256": "74e06fc67fe0635ece3fd31dcd7bb0008270f22b0dfc722e8c3b254c98cbd573",
+          "roles": [
+            "frozen real frame inventory"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-02_20261118T022156Z_a42072/figures/source/plot_config.json",
+          "sha256": "f211304b43d7b5e54e4dc964a5ce534d6f9daa9678c5d35e3a1aabde5d928ec4",
+          "roles": [
+            "plot configuration"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-02_20261118T022156Z_a42072/results/cross_view/feature_correspondence.json",
+          "sha256": "7949871d37e3761d21291f8bf63d9f8f475314ce37e85c58160d70653e16aeec",
+          "roles": [
+            "matched image features and holdout"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-02_20261118T022156Z_a42072/results/cross_view/geometry_config.json",
+          "sha256": "8b9585d4e46d0ad314f3d803b7020f577f7115dd1e3d926c9daa9b0e9628ba77",
+          "roles": [
+            "upstream analysis code or configuration"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-02_20261118T022156Z_a42072/results/cross_view/geometry_frames.json",
+          "sha256": "4ff97b32a164cd497356f8060b604934c342eefa992b97b11e42e0be492a56a6",
+          "roles": [
+            "conditional geometry per frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-02_20261118T022156Z_a42072/results/reprojection/diagnostics.json",
+          "sha256": "960744b13232b3cf33fb4b6481551a1ee2633c6b5a1298eba0e256630ba2996e",
+          "roles": [
+            "upstream analysis code or configuration"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-02_20261118T022156Z_a42072/results/reprojection/residual_vectors.csv",
+          "sha256": "34fd09e5f925b731590fc8243c00c43149e1f04367124e9276ad516c887ffdac",
+          "roles": [
+            "four-corner observed-predicted residual vectors"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-02_20261118T022156Z_a42072/scripts/figures_carton02.py",
+          "sha256": "d7787038731f8168dcb3e2263fcdef26e33e8138ea58a352573d2fca5232de0a",
+          "roles": [
+            "plot builder"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-02_20261118T022156Z_a42072/scripts/measure_geometry.py",
+          "sha256": "05db610d2db2cf4af6fab7638497821426387bb610fdbbe479a3a2ff0e5d8535",
+          "roles": [
+            "upstream analysis code or configuration"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "path": "figures/thesis_png/figure_06.png",
+          "sha256": "6bfa40fa8c022a1264de9af45a76c13dd352e7394b994a82993fbbf30b726a2a"
+        },
+        {
+          "path": "figures/thesis_pdf/figure_06.pdf",
+          "sha256": "a4c04a92c4dd1f66e22ec6ec17a844c67b09dd0c12934f141ac0e3a112fa97e0"
+        }
+      ]
+    },
+    {
+      "figure_id": "CARTON-02-F07",
+      "title": "B 的四角重投影残差",
+      "note": "箭头从观测候选点指向预测点，按原像素尺度显示。右图残差取预测减观测。",
+      "sources": [
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000000/depth_rectified_unfiltered.npy",
+          "sha256": "517782fc0a1a93d86690d4b63cac22cca25afc836191ef12f15692fc41d0b65e",
+          "roles": [
+            "original rectified depth"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000000/metadata.json",
+          "sha256": "a2e3711af2a4d05172c720fc2dce7a49b2e8dbb9ac3ab319f5b641a6e4d997db",
+          "roles": [
+            "original image and TF metadata"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000000/metadata.json",
+          "sha256": "c2d474d7c3d99e08024df1db4c52b9d44e5138a16288dfb76b6c885ddced0dfa",
+          "roles": [
+            "original image and TF metadata"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000000/rgb.png",
+          "sha256": "67b6a74cd3360612489f6a0363ae29d7e6beea9d07ae3f7ff3790accc64ce31f",
+          "roles": [
+            "original rectified RGB"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/datasets/carton_real/A_20261024T021137Z_c8104cea/000000/depth_rectified_unfiltered.npy",
+          "sha256": "517782fc0a1a93d86690d4b63cac22cca25afc836191ef12f15692fc41d0b65e",
+          "roles": [
+            "frozen rectified depth"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/datasets/carton_real/B_20261024T021643Z_9c020ce9/000000/rgb.png",
+          "sha256": "67b6a74cd3360612489f6a0363ae29d7e6beea9d07ae3f7ff3790accc64ce31f",
+          "roles": [
+            "frozen rectified RGB"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/datasets/carton_real/index.json",
+          "sha256": "74e06fc67fe0635ece3fd31dcd7bb0008270f22b0dfc722e8c3b254c98cbd573",
+          "roles": [
+            "frozen real frame inventory"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-02_20261118T022156Z_a42072/figures/source/plot_config.json",
+          "sha256": "f211304b43d7b5e54e4dc964a5ce534d6f9daa9678c5d35e3a1aabde5d928ec4",
+          "roles": [
+            "plot configuration"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-02_20261118T022156Z_a42072/results/cross_view/geometry_config.json",
+          "sha256": "8b9585d4e46d0ad314f3d803b7020f577f7115dd1e3d926c9daa9b0e9628ba77",
+          "roles": [
+            "upstream analysis code or configuration"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-02_20261118T022156Z_a42072/results/reprojection/residual_vectors.csv",
+          "sha256": "34fd09e5f925b731590fc8243c00c43149e1f04367124e9276ad516c887ffdac",
+          "roles": [
+            "four-corner observed-predicted residual vectors"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-02_20261118T022156Z_a42072/scripts/figures_carton02.py",
+          "sha256": "d7787038731f8168dcb3e2263fcdef26e33e8138ea58a352573d2fca5232de0a",
+          "roles": [
+            "plot builder"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-02_20261118T022156Z_a42072/scripts/measure_geometry.py",
+          "sha256": "05db610d2db2cf4af6fab7638497821426387bb610fdbbe479a3a2ff0e5d8535",
+          "roles": [
+            "upstream analysis code or configuration"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "path": "figures/thesis_png/figure_07.png",
+          "sha256": "4b1d463ad2513e8cb7e763aeb8c1992629524d943b8bf00609a4db63e99c2df0"
+        },
+        {
+          "path": "figures/thesis_pdf/figure_07.pdf",
+          "sha256": "b483c5a66b6d7c63474b307ea70a7ef558ee5669ef4d1047a59fcf06a88bda90"
+        }
+      ]
+    },
+    {
+      "figure_id": "CARTON-02-F08",
+      "title": "长短边估计与条件敏感性",
+      "note": "点为段内中位数，细线为段内最小和最大值，淡色范围为点选与平面扰动的条件敏感区间。",
+      "sources": [
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000000/depth_native.npy",
+          "sha256": "10fe28af740ed4b4d20fc04bf372b73339cdde1569911bbf498ad70880c9b74c",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000000/depth_rectified_unfiltered.npy",
+          "sha256": "517782fc0a1a93d86690d4b63cac22cca25afc836191ef12f15692fc41d0b65e",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000000/metadata.json",
+          "sha256": "a2e3711af2a4d05172c720fc2dce7a49b2e8dbb9ac3ab319f5b641a6e4d997db",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000000/upstream_metadata.json",
+          "sha256": "c4ac77cd47bfac09bf1870be330d7ca6bd5df155cc3132cefb26364383785f93",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000001/depth_native.npy",
+          "sha256": "284b5f2daa2b67f2a573ce78cdd021b79c199177146db9e7595711c24f9dc13b",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000001/depth_rectified_unfiltered.npy",
+          "sha256": "42c367b702e1288ec1a1ea7635316bfff55c72567c8f3eb161e54892a61b29fb",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000001/metadata.json",
+          "sha256": "4343dbdb6b4815a6d131881e9ed553bf06768d41af03af924566da1b5c7dfcd0",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000001/upstream_metadata.json",
+          "sha256": "f7bbd023b8ffe5a8c2f87c1052d81b2b02f442efbe148cbb1eef1313a779ca09",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000002/depth_native.npy",
+          "sha256": "eba984e9529e369e227a578e2db3f91e91a0bdf029d320f89e50f6543915c3db",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000002/depth_rectified_unfiltered.npy",
+          "sha256": "5faec50a9575ced36dcfcfefb92af1bf1814e688120f4a2b4ff52d7ebc2a41ab",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000002/metadata.json",
+          "sha256": "0de0321a6a4784dfe811eb3130af59452c9334991d782bde17d0ce049f5a50aa",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000002/upstream_metadata.json",
+          "sha256": "6f4f3c17a082bace0bae12ca8877fe482c687548476544930448a16627f5603a",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000003/depth_native.npy",
+          "sha256": "f7a57aa171d725bbf83dc183177f50ce19ff9a161f44d09fd57d18ae008ea719",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000003/depth_rectified_unfiltered.npy",
+          "sha256": "a01400ef56244054fbdf3a41a08ef7d41af87d9e92b8ac49746debb39204c572",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000003/metadata.json",
+          "sha256": "b7ee8129cd6558973fc706ef41d4b484294f222bc4935e244ad4deb5c831aa3b",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000003/upstream_metadata.json",
+          "sha256": "3b9261353b6b67850f98921f9d2533e4112c29ba007d7640dfea1357ab7a7f28",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000004/depth_native.npy",
+          "sha256": "a6c53c0536908309e0801c308446ccca50f6e5aecd2172f86bd2166c24cfbc82",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000004/depth_rectified_unfiltered.npy",
+          "sha256": "e020d1f90e103f07856aee8f7406b7ee1bc058baeeaa047ab0a8af37cf6633f6",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000004/metadata.json",
+          "sha256": "a99640337f435195d9cb964d787cd72290e6ad6124800774f6cb4f95fb58c6f5",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000004/upstream_metadata.json",
+          "sha256": "97f73f950e6ea111cd0fa1e480f605896db30a2ab05c0a745b197172e942ee0c",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000005/depth_native.npy",
+          "sha256": "a90e031c1e772664a4bddedf8a6646ec4535d831842aff601a169d3e7b99bcfd",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000005/depth_rectified_unfiltered.npy",
+          "sha256": "ede555ebaf89f71262dffd4b28ad0e61cd14c37fa14328d08f20f6429dbfb825",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000005/metadata.json",
+          "sha256": "547265a6a3b291ba14fe07c3ae38a00301ab74a9420e01ac3b6ff4c867400f6f",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000005/upstream_metadata.json",
+          "sha256": "01714e7696401b734c365e8c7c0ff40116cede26103fdaf43ee9820e199ea6eb",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000006/depth_native.npy",
+          "sha256": "c398ec9aab031aaafe892af6a820cfcbc6b117b6e068a1dd557dc807eb9780c8",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000006/depth_rectified_unfiltered.npy",
+          "sha256": "4608776be8b86f5e470396244e5ee488a92e8e184b0d27367af9544b6016ae58",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000006/metadata.json",
+          "sha256": "45605c5eff4c1d69f6f89b5a5beae2f098af0e3d75e4292fd0c545cee594934c",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000006/upstream_metadata.json",
+          "sha256": "d5bac793ff6b096a7819ded710737472e88413ee70e115149c203eab770e953a",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000007/depth_native.npy",
+          "sha256": "2549001de393d11421b3870899f0b47aa500d8463a6077d9a2ddfee93a1f3f28",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000007/depth_rectified_unfiltered.npy",
+          "sha256": "bdceeca3279fa1fb30980b2d69ad0e36f3c0c971f95d57851386d970ec28f086",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000007/metadata.json",
+          "sha256": "321ea5bb5113f2621280c84ef6533d06a799bb91b7bd54ab5a04b14a8c803318",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000007/upstream_metadata.json",
+          "sha256": "8f911642c78af257dfb8122220d5883ebb62e28287b786e763fc9e88987efbef",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000008/depth_native.npy",
+          "sha256": "f00be9f1ad07e88f6b2d5de6aef7000a8887973d28525336193cc83c51b46376",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000008/depth_rectified_unfiltered.npy",
+          "sha256": "f9ed951ee3c9bc98f2736b1282ee7b59bf389a87abf2387ffdffcf30887787df",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000008/metadata.json",
+          "sha256": "3671678e8f184ec1cce01830d8dfc987d6568224a7d0597b6a6e17553e40d22a",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000008/upstream_metadata.json",
+          "sha256": "f9a085217cb4d47c840cdc96be94bcd42c92124220ae19b23083f065ca74d581",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000009/depth_native.npy",
+          "sha256": "5a803a8ad06d61d7e5418194b3cc3d1278342cdd40ef5354e6cd4d2b2c85316c",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000009/depth_rectified_unfiltered.npy",
+          "sha256": "e8ec11ecbf3500f3f99850f82e0868d1c507004d3290e4fe17eb842b7c6fb9a7",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000009/metadata.json",
+          "sha256": "8688351805a3cf734592848bcf072227cc972b36f266fa577f909f5fe64812d8",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000009/upstream_metadata.json",
+          "sha256": "6abe3cf16ffa751b14aff835d563cd695207ed285f19f27f3235bd6d364343ce",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000000/depth_native.npy",
+          "sha256": "b89fc52a8a65d0d34f5508baa6757d53ba0790b32fc0ef9cd8e4f2733b800604",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000000/depth_rectified_unfiltered.npy",
+          "sha256": "017bce90a2bd11bf5ebf991a9360756c568547ef33918f96e13e43a3b4e35ac3",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000000/metadata.json",
+          "sha256": "c2d474d7c3d99e08024df1db4c52b9d44e5138a16288dfb76b6c885ddced0dfa",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000000/upstream_metadata.json",
+          "sha256": "ad307d11f4ef06e296bb2ee7dac195f5745668da44a41264f625acca9d875fc8",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000001/depth_native.npy",
+          "sha256": "44db1e560b172647d4123587f04df952bce5e437de4749e17ecd9c17fb2d0531",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000001/depth_rectified_unfiltered.npy",
+          "sha256": "4b1cf24701bd1f7b7d16494ed70aad3457b1ab706527f273e80a580db3cb945b",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000001/metadata.json",
+          "sha256": "9b97542efe34ad4be72e167396d1037d58a94c39db2999001a63229ccff600d3",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000001/upstream_metadata.json",
+          "sha256": "a2b45a26cf93cc3db7de73ad1cd010f01f227d57c27235566a4196f9d6d334da",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000002/depth_native.npy",
+          "sha256": "430240b8e4a0703901e33996c6cd2741183811178777452076a8b0f8c48f705e",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000002/depth_rectified_unfiltered.npy",
+          "sha256": "3ba1e2109c92c53450972982de4a738d8257cb90b5708b938813fe85a1c6d1af",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000002/metadata.json",
+          "sha256": "d0229a83c5766e103a9493c2a224ffde06fb47f7d200a24288d8d62ad87094bc",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000002/upstream_metadata.json",
+          "sha256": "a422e673619f61d68dfad4dca6677237a82a95bc2377db2c4b0e45ad1bcec55b",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000003/depth_native.npy",
+          "sha256": "acaea08c08c932bf8ffd9263d6c2992631b04337fe32368c4fbba595c83725a3",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000003/depth_rectified_unfiltered.npy",
+          "sha256": "1dcafd31350a22622d5bfe7b91321130a0b063fbe1f9bc361ea48a1067d593ec",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000003/metadata.json",
+          "sha256": "9a34d165081afcdc4436b41d44ae500bffc418a68a21b87d21e83af53a4bb004",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000003/upstream_metadata.json",
+          "sha256": "1dac694f6cbe229ffa6bc4d17e374deea37b83d7b1a8f653acc4efb25b161390",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000004/depth_native.npy",
+          "sha256": "25054c72385a9e7f00dab1672c8f91140b7131d647050635b67929afe3deaf14",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000004/depth_rectified_unfiltered.npy",
+          "sha256": "460147ed54bca791f84aa23a7d67c6e028ccbb5a325f9ed3b581177574ffec83",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000004/metadata.json",
+          "sha256": "30c43b8288d2e26af3e33577a659737d74d66d29636616a1472e760154f5865c",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000004/upstream_metadata.json",
+          "sha256": "c38b95cdc2697bbc98e19761202fda04d92e43203049f64a076fb5a939396814",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000005/depth_native.npy",
+          "sha256": "0e6ab3b72fcc845c8649651375ca5f32df904c794fdfe905821d2e34cf57fee8",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000005/depth_rectified_unfiltered.npy",
+          "sha256": "70962c804872824ade01e752486a96a9001126ff70f41504144ea27290c415d8",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000005/metadata.json",
+          "sha256": "501573a7a93cc307469897b34baee90aeda65f3a86fce5d949a6b0f4719de3a3",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000005/upstream_metadata.json",
+          "sha256": "9e795c048dba0719ab471ad0957f00a1410468f489124f7a1b627c23e864ed7b",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000006/depth_native.npy",
+          "sha256": "da02b0faefa0d96457fbc90b34a1abfd6e9220d2c6dbe414435ed7fc98cae013",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000006/depth_rectified_unfiltered.npy",
+          "sha256": "ea53336acb1bbf0797f1ab9083208476776f8b978b38f1297a83f7c183054780",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000006/metadata.json",
+          "sha256": "7d07bedc462f001e6d8f9e8743622e25d6b4ff2ec9dcbba8668fca81e56637a8",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000006/upstream_metadata.json",
+          "sha256": "ae2d44c9323b6ed97a815214675d393aae1df0f17c6c8e87c971240f1fd7e228",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000007/depth_native.npy",
+          "sha256": "47039edc8bd48c5039f920ca1b975fcc61ce78e97100fb3db077375dc1c3ef8b",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000007/depth_rectified_unfiltered.npy",
+          "sha256": "05b2f779a0ccaa2e652421784c6dd6235da7ff7e095f6f8fd4fff96ec8a079e5",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000007/metadata.json",
+          "sha256": "aa09b977bdbc6ac0280c8cd24dde2ee39a4f18f4926f77d80c67c6b6db388094",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000007/upstream_metadata.json",
+          "sha256": "a376c432c9bc85e932a66eb749f848fdb6e5ef6e9af9729b5fe87c2e19718207",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000008/depth_native.npy",
+          "sha256": "4795e4d02fe274534d4f3730c31ee2482376411df4787056fdca38afa1162b69",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000008/depth_rectified_unfiltered.npy",
+          "sha256": "8a880c62416572d9ced26354950045d30b073761a5fd0e6eb756d51739a306c7",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000008/metadata.json",
+          "sha256": "a89e24568f264fddb1445c227cbe49a7897cfed4cb018780401a0048ba2dc961",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000008/upstream_metadata.json",
+          "sha256": "ff6aaa34dfcada35ccad33c80c59ede0dbeffbb03f1d240b9262d686d64973f2",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000009/depth_native.npy",
+          "sha256": "32c326304e5823732ca8865c4b6f8b4f0b9118d97cdc04f93f94466bf99b4965",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000009/depth_rectified_unfiltered.npy",
+          "sha256": "3cc1e6c55df493ce8000efe26e6f5f0caf017b4b2c71efb33d73cc5b658dd810",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000009/metadata.json",
+          "sha256": "6f45579ac760c5088297bbdff43b60e15ce1a3ccab7533fee1fa36095d44f6f9",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000009/upstream_metadata.json",
+          "sha256": "670791aabd17ab6c825250838f275b20b15aa3755831af6364d5b5ad785c5639",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000000/depth_native.npy",
+          "sha256": "869821f8dbcb2ed2c299c8eb1b788cd49201d524f66cc29b754d3524a8af9c99",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000000/depth_rectified_unfiltered.npy",
+          "sha256": "bee7a8aa4ccce4973d74eedba00b01c96d133fbc34e9c18570f56925a9e8d460",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000000/metadata.json",
+          "sha256": "a1b3278fdc1cc823dbf51c7ad7cc3e339eaa53ce7c8fc8d6b453895f9970f864",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000000/upstream_metadata.json",
+          "sha256": "f24decb54b1603d1aade5f16ce5b1ceff5c7bdb51c654899bc0d2e66b725517f",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000001/depth_native.npy",
+          "sha256": "ecdd18cabeed477004c24bbf5aad491c5f13b222ce6743f9882e8523521115a1",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000001/depth_rectified_unfiltered.npy",
+          "sha256": "8f4debc4eab320db59d8d5f477eb7cb57a0036c5b4eee4514c24e505d623cb71",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000001/metadata.json",
+          "sha256": "f1d34827f63215d624a170443024e6e8311a08eef701793238cdac831d18f92d",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000001/upstream_metadata.json",
+          "sha256": "51b261cf8ad2851112f020a154bc50b4919ca756d5db1876432cc318880c696e",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000002/depth_native.npy",
+          "sha256": "7f98b33eb7b3ed41cd285d972ef8e3791aa65709ff69686382bc04da260dc745",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000002/depth_rectified_unfiltered.npy",
+          "sha256": "d9e175bbd6737795eb40146b35fdd50e03eaca9f7cf6f8ff4d6bb5f81f8e8e2b",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000002/metadata.json",
+          "sha256": "11b874e6f4fae2b47167dd36bc43f77c3309f2b31086f9ad052fb8ae7d843905",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000002/upstream_metadata.json",
+          "sha256": "f7c21b7e4ab2c1bec0dd7b352f56700ba0b9d540bef224af9b8e227b9549422e",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000003/depth_native.npy",
+          "sha256": "c76d7d6e171552556a85fe5c34f4215203e64e1b5109935199a5b8d2dd660224",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000003/depth_rectified_unfiltered.npy",
+          "sha256": "f280dd56eb8fc36ac3c4b6a07a7fd29f229ae2c80a6a2e80e912c111aefdfb96",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000003/metadata.json",
+          "sha256": "170d5a4c8718972f5b5a7499d9f38cc405d3eedd7b2c8a532d1cca2c614018aa",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000003/upstream_metadata.json",
+          "sha256": "7690683e738ae90693ad59611c3027c2173b6d72f90c0b4306a12954d2e77a1a",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000004/depth_native.npy",
+          "sha256": "4636e6178ff7ae96477b9aa02a8c2d63c32181f96e5f01579f6657fcfabaee85",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000004/depth_rectified_unfiltered.npy",
+          "sha256": "c8316ec869960197adb8c5bff6cca0200517386e7caf502071b7295c8d5bbdb3",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000004/metadata.json",
+          "sha256": "af59ec56af722a981228ad56472206ed123d4981cec5c3dc0fe02da5f410baf2",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000004/upstream_metadata.json",
+          "sha256": "2fcda94b5babe7c660f8edec7ed3ee66284b08d2366eb9d73d4f0ebc84e051ca",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000005/depth_native.npy",
+          "sha256": "1622292d06e7732f9d336db3907a611fc7814d73453e965a6f259a86a78b1183",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000005/depth_rectified_unfiltered.npy",
+          "sha256": "5d77e735f0a99899571e66dafcd8814225388e1f79558702cb099a629a0011f9",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000005/metadata.json",
+          "sha256": "6fb4a8fe7798c0d80d137eba9032518f1024b0f5b290f5fd89739703b715d85a",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000005/upstream_metadata.json",
+          "sha256": "5c95935afd941b240b249944b80d56927753b0329e5eb9283a28a40e851ef730",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000006/depth_native.npy",
+          "sha256": "681900a31ef6a9267b7a3eb59d0f2a6bad899bda02e119e0506b178524beba04",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000006/depth_rectified_unfiltered.npy",
+          "sha256": "41b0d37beaeda8eb8c9a4973da0686cd926456aaf83708fe7769c388c84b5716",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000006/metadata.json",
+          "sha256": "359b2ad08bef426e1f49ad15788b4ea0a248fca8533a74c4cebb9058b18b5a2f",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000006/upstream_metadata.json",
+          "sha256": "57e0b5fc729bf9ff1b83a84f44b755dbacebf750fc85311b839d08f9595b5829",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000007/depth_native.npy",
+          "sha256": "0b94bf2ddd0aa6ce6c2e164c1bb0a741b171c85a88a27f30d7228dc8b3eb0781",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000007/depth_rectified_unfiltered.npy",
+          "sha256": "8234c2e7685dba11171f37d6ed8fbe2819e6118fffb66210c5040447d9cb64c8",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000007/metadata.json",
+          "sha256": "f1bc52cf591ca7686862988e235e33d3660533691e7acfd9f93433571ffda0f1",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000007/upstream_metadata.json",
+          "sha256": "a5a3bede7cbb67b6846abd4c2c8320931a2da10dbe0c2190ba9541a608a0954f",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000008/depth_native.npy",
+          "sha256": "8e2e2d28ae260423974aac5e0bb8075b1a97c1467ff8e874d98c386158f1a11b",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000008/depth_rectified_unfiltered.npy",
+          "sha256": "ebde834a8fb4165846b82920107b947c9e65c2e68f6133adabb14dd8ccec5dba",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000008/metadata.json",
+          "sha256": "694cabdf14147ac9c3e586620effc0e7734fc7c000906a4860ee173e07f27ae9",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000008/upstream_metadata.json",
+          "sha256": "8ce11a1606cba81c45cfa05c1679a7b7e20a175bdcabf74ad1f7f6f0b94eb34d",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000009/depth_native.npy",
+          "sha256": "3dc8781e1ce7f5da5c5adaada78ffffad4e655a0714bb179fef2a581bf54798e",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000009/depth_rectified_unfiltered.npy",
+          "sha256": "c4d98aede98322033d664c082e8d8ba7a35a4a6b88b0bc1d8c12de5ebc4b80c1",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000009/metadata.json",
+          "sha256": "106fef4cc002c512b4c5c87d96c6fa88c1126030abd1a60eb0ba44a20862cad4",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000009/upstream_metadata.json",
+          "sha256": "7b4fee298dc6d83b5cdb3c86611aef6208c8d3af7bf4e9ac943ee0dc585c859e",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/datasets/carton_real/index.json",
+          "sha256": "74e06fc67fe0635ece3fd31dcd7bb0008270f22b0dfc722e8c3b254c98cbd573",
+          "roles": [
+            "frozen real frame inventory"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-02_20261118T022156Z_a42072/figures/source/plot_config.json",
+          "sha256": "f211304b43d7b5e54e4dc964a5ce534d6f9daa9678c5d35e3a1aabde5d928ec4",
+          "roles": [
+            "plot configuration"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-02_20261118T022156Z_a42072/results/cross_view/geometry_config.json",
+          "sha256": "8b9585d4e46d0ad314f3d803b7020f577f7115dd1e3d926c9daa9b0e9628ba77",
+          "roles": [
+            "upstream analysis code or configuration"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-02_20261118T022156Z_a42072/results/cross_view/geometry_frames.json",
+          "sha256": "4ff97b32a164cd497356f8060b604934c342eefa992b97b11e42e0be492a56a6",
+          "roles": [
+            "frame-level conditional metric dimensions"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-02_20261118T022156Z_a42072/results/cross_view/geometry_summary.json",
+          "sha256": "c3829a070edea5c1bdd2597eb10752f8b17c6157356db76b604ac86fc5f51e7f",
+          "roles": [
+            "dimensions and conditional sensitivity"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-02_20261118T022156Z_a42072/scripts/figures_carton02.py",
+          "sha256": "d7787038731f8168dcb3e2263fcdef26e33e8138ea58a352573d2fca5232de0a",
+          "roles": [
+            "plot builder"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-02_20261118T022156Z_a42072/scripts/measure_geometry.py",
+          "sha256": "05db610d2db2cf4af6fab7638497821426387bb610fdbbe479a3a2ff0e5d8535",
+          "roles": [
+            "upstream analysis code or configuration"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "path": "figures/thesis_png/figure_08.png",
+          "sha256": "59e84e1a74a3ea14e9226721682938c485b640b6638ddc2602f59ae04e7e43f2"
+        },
+        {
+          "path": "figures/thesis_pdf/figure_08.pdf",
+          "sha256": "0e05a0d85c4048814692e6d819518b546c0fc9680b78987b2488353c157c7962"
+        }
+      ]
+    },
+    {
+      "figure_id": "CARTON-02-F09",
+      "title": "逐帧 YOLO 掩码连续性",
+      "note": "青色曲线为真实 RGB 上的冻结预测。无表示当帧无预测。每段按各自固定图像窗口展示。",
+      "sources": [
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000000/rgb.png",
+          "sha256": "ee26edc2818d59c889f1acd0efae2e7f7f16925573f973209c2a345a84cca1fd",
+          "roles": [
+            "original rectified RGB"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000001/rgb.png",
+          "sha256": "186d2312068fe7d379a20adc93b9cf26497668bd19079f521a5843ce3ebe13dd",
+          "roles": [
+            "original rectified RGB"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000002/rgb.png",
+          "sha256": "f9f8fac7da075a4c1d3409217b3e04b6f8739abcc120e2053a594123d20eab2e",
+          "roles": [
+            "original rectified RGB"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000003/rgb.png",
+          "sha256": "8cf00343cf89429e8e80820eaf1c6d7b768964f87664b99ea2202a5ad41a78a6",
+          "roles": [
+            "original rectified RGB"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000004/rgb.png",
+          "sha256": "50f372594964e4a0f2f5390f42965dc0142de6b6a1e0c8343f17f8489ae7d109",
+          "roles": [
+            "original rectified RGB"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000005/rgb.png",
+          "sha256": "85ff9258b5e7a244b0e48e7fac58b491d5f57cb096628b30deda0a1a659f8182",
+          "roles": [
+            "original rectified RGB"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000006/rgb.png",
+          "sha256": "ae2871c6da941568f87ea893c9d6b288052b7dd92104f5aabd3006040020cf1a",
+          "roles": [
+            "original rectified RGB"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000007/rgb.png",
+          "sha256": "123266acb5d4856f4d1b8cc61a1477dcd9889d81044a2f6e5e940d444260e07a",
+          "roles": [
+            "original rectified RGB"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000008/rgb.png",
+          "sha256": "d1f9b623dbf420ddeb27d5405d9c031907e393f96d06d003c51c7e1cb96fde03",
+          "roles": [
+            "original rectified RGB"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000009/rgb.png",
+          "sha256": "7ef927d43b1e849e6b8f5115c8b2f6e7e9a564cd00fa5c081d46dfb9170743bf",
+          "roles": [
+            "original rectified RGB"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000000/rgb.png",
+          "sha256": "67b6a74cd3360612489f6a0363ae29d7e6beea9d07ae3f7ff3790accc64ce31f",
+          "roles": [
+            "original rectified RGB"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000001/rgb.png",
+          "sha256": "05af7b57f1411125b2b22ec97ff60abf85b494518e00993672a830444683940e",
+          "roles": [
+            "original rectified RGB"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000002/rgb.png",
+          "sha256": "33dfd8ca05eaed066881529e943ebdd0d0b795121b1d628b8ba8d3c829db5550",
+          "roles": [
+            "original rectified RGB"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000003/rgb.png",
+          "sha256": "e138583a3f7c58c3696707853160f971e6f37f5b7000ffa957eae555792424d4",
+          "roles": [
+            "original rectified RGB"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000004/rgb.png",
+          "sha256": "217075f796084e9aba791fda9bb31da044efd35ce3682f9584f07b53b47148c0",
+          "roles": [
+            "original rectified RGB"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000005/rgb.png",
+          "sha256": "3339f7ad4eb725fe73d8a37d55ca3f03648c24f55f0df026838f03fcabb97fd7",
+          "roles": [
+            "original rectified RGB"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000006/rgb.png",
+          "sha256": "bc3f28b2202f04b74d6148d9d659a9c2475d82039c9e83f122ce3c7769c120ee",
+          "roles": [
+            "original rectified RGB"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000007/rgb.png",
+          "sha256": "b5b4961d1442e8e34763d6e8edb3a95e909615db18af03fb574ec03202dfdbb8",
+          "roles": [
+            "original rectified RGB"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000008/rgb.png",
+          "sha256": "18d1b1ad95a30ba998526fe8037eda3ef69cef3c4e4cc3121876c09e26b3cfe1",
+          "roles": [
+            "original rectified RGB"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000009/rgb.png",
+          "sha256": "ffc6aad9054e3336241dd9eb4b28ac6bdc0aca9290e2e82c6da68a4c9897f405",
+          "roles": [
+            "original rectified RGB"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000000/rgb.png",
+          "sha256": "04d467e7439b2d464b972d0fc70aa87f1ec60b9808935bbc1a256500566c60e0",
+          "roles": [
+            "original rectified RGB"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000001/rgb.png",
+          "sha256": "98a7ae046c0cfe712c2ed202883d98e90d425af78e1c8f6e1a5b858a9beaa9ea",
+          "roles": [
+            "original rectified RGB"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000002/rgb.png",
+          "sha256": "3e0739e8402371ac34ed74e2aa21a4fb22930c8295acbc0aa684ef6e52df203c",
+          "roles": [
+            "original rectified RGB"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000003/rgb.png",
+          "sha256": "f7bba820af070e4bd0c71611f67119f651cd3eccd35c9793a9abbb1fb182efba",
+          "roles": [
+            "original rectified RGB"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000004/rgb.png",
+          "sha256": "b69e3b49b1987b1e0c0a874f14f9fbf86643cf7792ac21de30366b971c6b55cb",
+          "roles": [
+            "original rectified RGB"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000005/rgb.png",
+          "sha256": "252dfdeb3da6a14a397a9482d3830bb866651886bbe8d8a63835190a0aa7d8be",
+          "roles": [
+            "original rectified RGB"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000006/rgb.png",
+          "sha256": "c9c70aa8bab98d16d201505e9b07deb9d2aae36fb2d81ddf8d54f36e7f4d9529",
+          "roles": [
+            "original rectified RGB"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000007/rgb.png",
+          "sha256": "1c818701a761f37795aec5fe3d574962119f5ff25332965150e6b695c0237caf",
+          "roles": [
+            "original rectified RGB"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000008/rgb.png",
+          "sha256": "154c1554540890f6952927a83570a373096682be84723de6c2bc63a8ea32fee4",
+          "roles": [
+            "original rectified RGB"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000009/rgb.png",
+          "sha256": "477cda2ada6f20b6020cb7f1bafb8e3a0f840c298ae8df88466e799fc6fac343",
+          "roles": [
+            "original rectified RGB"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/datasets/carton_predictions/real/A_20261024T021137Z_c8104cea__000000_mask.npy",
+          "sha256": "d2d26fb98ba02c7fd18162ee12518f3067f5004becbe2ce0dd6c124db0b08b6b",
+          "roles": [
+            "frozen predicted mask"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/datasets/carton_predictions/real/A_20261024T021137Z_c8104cea__000001_mask.npy",
+          "sha256": "dbb38764dea366c342c8fbeb3be70dfb6ec02ed8401b2ccb14159a2fe80774f2",
+          "roles": [
+            "frozen predicted mask"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/datasets/carton_predictions/real/A_20261024T021137Z_c8104cea__000002_mask.npy",
+          "sha256": "dfbc52896e199785f2e04d8e2ae988de3e084255dc6f9f396845faa52a606c98",
+          "roles": [
+            "frozen predicted mask"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/datasets/carton_predictions/real/A_20261024T021137Z_c8104cea__000003_mask.npy",
+          "sha256": "2fb7ceb84a628c1ef9f898afc29757807be153eb23cd0657a3b79bb2f4baba08",
+          "roles": [
+            "frozen predicted mask"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/datasets/carton_predictions/real/A_20261024T021137Z_c8104cea__000004_mask.npy",
+          "sha256": "5f836575cdadcffe6fe6021b25dd7355ad875d8a8776f25d2ac3df2d8a202b6f",
+          "roles": [
+            "frozen predicted mask"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/datasets/carton_predictions/real/A_20261024T021137Z_c8104cea__000005_mask.npy",
+          "sha256": "6a827c2c6ff82f72eb8dfd7d327134256aa79beb8d7125370eef6e25c9b61bf4",
+          "roles": [
+            "frozen predicted mask"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/datasets/carton_predictions/real/A_20261024T021137Z_c8104cea__000006_mask.npy",
+          "sha256": "c222618e74865c9de44ab12db5a719acd1679857276aaf5166aeaf3f16874bb3",
+          "roles": [
+            "frozen predicted mask"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/datasets/carton_predictions/real/A_20261024T021137Z_c8104cea__000007_mask.npy",
+          "sha256": "fec9c3ce433ba0c311e2ef689b046c56c5ba1d538d3d91de10d7061259fe073a",
+          "roles": [
+            "frozen predicted mask"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/datasets/carton_predictions/real/A_20261024T021137Z_c8104cea__000008_mask.npy",
+          "sha256": "50d838b5892e7d3d02d4c48715a299c2f42c8afe98ce709ffb823e55c71e8846",
+          "roles": [
+            "frozen predicted mask"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/datasets/carton_predictions/real/A_20261024T021137Z_c8104cea__000009_mask.npy",
+          "sha256": "1c652e9ef3ef9c0e49f116767875c76d668c6b90c19d4202c38397a0cbabcea1",
+          "roles": [
+            "frozen predicted mask"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/datasets/carton_predictions/real/predictions.json",
+          "sha256": "23efc823435241423c8f4ce5df68cda31a4a68ab3590b12a8137ba594392f4dd",
+          "roles": [
+            "saved detector availability"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/datasets/carton_predictions/real/repeat_20261024T021057Z_01566dd6__000000_mask.npy",
+          "sha256": "9a21145cc659bb4e364e3853c3ac594d389ae23ceae2a70de1898d0841a4bab6",
+          "roles": [
+            "frozen predicted mask"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/datasets/carton_predictions/real/repeat_20261024T021057Z_01566dd6__000001_mask.npy",
+          "sha256": "e3f08b94e075d17450d85b06f7fbfde6bf363725457f93d377b3ded2a9773355",
+          "roles": [
+            "frozen predicted mask"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/datasets/carton_predictions/real/repeat_20261024T021057Z_01566dd6__000002_mask.npy",
+          "sha256": "a8ca1a34a29d5725a8e077589b87be61b60388b3a153153dd4e53b3c5dbbf5af",
+          "roles": [
+            "frozen predicted mask"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/datasets/carton_predictions/real/repeat_20261024T021057Z_01566dd6__000003_mask.npy",
+          "sha256": "4be04f717da4a7431e1b163993756bdd17f939a38f9f742981a410c3dcec181a",
+          "roles": [
+            "frozen predicted mask"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/datasets/carton_predictions/real/repeat_20261024T021057Z_01566dd6__000004_mask.npy",
+          "sha256": "c0207926e2cba8faca4e2df37e00415a5394c2e3a8c3b04ecb8b80d4d324a29b",
+          "roles": [
+            "frozen predicted mask"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/datasets/carton_predictions/real/repeat_20261024T021057Z_01566dd6__000005_mask.npy",
+          "sha256": "834a97e02968364114007d7dd32e26094ee6923e603712dc6202558c1e6669fd",
+          "roles": [
+            "frozen predicted mask"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/datasets/carton_predictions/real/repeat_20261024T021057Z_01566dd6__000006_mask.npy",
+          "sha256": "ab0f344fa61dd93556d3c60350360d135222800e6b23c7a1b1a55c5b4bfe65cd",
+          "roles": [
+            "frozen predicted mask"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/datasets/carton_predictions/real/repeat_20261024T021057Z_01566dd6__000007_mask.npy",
+          "sha256": "908c39c569b110a481a97120b237318f6556b3c93d1026837c97c29bdae46fa7",
+          "roles": [
+            "frozen predicted mask"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/datasets/carton_predictions/real/repeat_20261024T021057Z_01566dd6__000008_mask.npy",
+          "sha256": "7e85400cfed2d103a9e202d008a12c6037a0d99095f9c2e789cc17776a897a2f",
+          "roles": [
+            "frozen predicted mask"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/datasets/carton_real/A_20261024T021137Z_c8104cea/000000/rgb.png",
+          "sha256": "ee26edc2818d59c889f1acd0efae2e7f7f16925573f973209c2a345a84cca1fd",
+          "roles": [
+            "frozen rectified RGB"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/datasets/carton_real/A_20261024T021137Z_c8104cea/000001/rgb.png",
+          "sha256": "186d2312068fe7d379a20adc93b9cf26497668bd19079f521a5843ce3ebe13dd",
+          "roles": [
+            "frozen rectified RGB"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/datasets/carton_real/A_20261024T021137Z_c8104cea/000002/rgb.png",
+          "sha256": "f9f8fac7da075a4c1d3409217b3e04b6f8739abcc120e2053a594123d20eab2e",
+          "roles": [
+            "frozen rectified RGB"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/datasets/carton_real/A_20261024T021137Z_c8104cea/000003/rgb.png",
+          "sha256": "8cf00343cf89429e8e80820eaf1c6d7b768964f87664b99ea2202a5ad41a78a6",
+          "roles": [
+            "frozen rectified RGB"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/datasets/carton_real/A_20261024T021137Z_c8104cea/000004/rgb.png",
+          "sha256": "50f372594964e4a0f2f5390f42965dc0142de6b6a1e0c8343f17f8489ae7d109",
+          "roles": [
+            "frozen rectified RGB"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/datasets/carton_real/A_20261024T021137Z_c8104cea/000005/rgb.png",
+          "sha256": "85ff9258b5e7a244b0e48e7fac58b491d5f57cb096628b30deda0a1a659f8182",
+          "roles": [
+            "frozen rectified RGB"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/datasets/carton_real/A_20261024T021137Z_c8104cea/000006/rgb.png",
+          "sha256": "ae2871c6da941568f87ea893c9d6b288052b7dd92104f5aabd3006040020cf1a",
+          "roles": [
+            "frozen rectified RGB"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/datasets/carton_real/A_20261024T021137Z_c8104cea/000007/rgb.png",
+          "sha256": "123266acb5d4856f4d1b8cc61a1477dcd9889d81044a2f6e5e940d444260e07a",
+          "roles": [
+            "frozen rectified RGB"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/datasets/carton_real/A_20261024T021137Z_c8104cea/000008/rgb.png",
+          "sha256": "d1f9b623dbf420ddeb27d5405d9c031907e393f96d06d003c51c7e1cb96fde03",
+          "roles": [
+            "frozen rectified RGB"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/datasets/carton_real/A_20261024T021137Z_c8104cea/000009/rgb.png",
+          "sha256": "7ef927d43b1e849e6b8f5115c8b2f6e7e9a564cd00fa5c081d46dfb9170743bf",
+          "roles": [
+            "frozen rectified RGB"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/datasets/carton_real/B_20261024T021643Z_9c020ce9/000000/rgb.png",
+          "sha256": "67b6a74cd3360612489f6a0363ae29d7e6beea9d07ae3f7ff3790accc64ce31f",
+          "roles": [
+            "frozen rectified RGB"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/datasets/carton_real/B_20261024T021643Z_9c020ce9/000001/rgb.png",
+          "sha256": "05af7b57f1411125b2b22ec97ff60abf85b494518e00993672a830444683940e",
+          "roles": [
+            "frozen rectified RGB"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/datasets/carton_real/B_20261024T021643Z_9c020ce9/000002/rgb.png",
+          "sha256": "33dfd8ca05eaed066881529e943ebdd0d0b795121b1d628b8ba8d3c829db5550",
+          "roles": [
+            "frozen rectified RGB"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/datasets/carton_real/B_20261024T021643Z_9c020ce9/000003/rgb.png",
+          "sha256": "e138583a3f7c58c3696707853160f971e6f37f5b7000ffa957eae555792424d4",
+          "roles": [
+            "frozen rectified RGB"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/datasets/carton_real/B_20261024T021643Z_9c020ce9/000004/rgb.png",
+          "sha256": "217075f796084e9aba791fda9bb31da044efd35ce3682f9584f07b53b47148c0",
+          "roles": [
+            "frozen rectified RGB"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/datasets/carton_real/B_20261024T021643Z_9c020ce9/000005/rgb.png",
+          "sha256": "3339f7ad4eb725fe73d8a37d55ca3f03648c24f55f0df026838f03fcabb97fd7",
+          "roles": [
+            "frozen rectified RGB"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/datasets/carton_real/B_20261024T021643Z_9c020ce9/000006/rgb.png",
+          "sha256": "bc3f28b2202f04b74d6148d9d659a9c2475d82039c9e83f122ce3c7769c120ee",
+          "roles": [
+            "frozen rectified RGB"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/datasets/carton_real/B_20261024T021643Z_9c020ce9/000007/rgb.png",
+          "sha256": "b5b4961d1442e8e34763d6e8edb3a95e909615db18af03fb574ec03202dfdbb8",
+          "roles": [
+            "frozen rectified RGB"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/datasets/carton_real/B_20261024T021643Z_9c020ce9/000008/rgb.png",
+          "sha256": "18d1b1ad95a30ba998526fe8037eda3ef69cef3c4e4cc3121876c09e26b3cfe1",
+          "roles": [
+            "frozen rectified RGB"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/datasets/carton_real/B_20261024T021643Z_9c020ce9/000009/rgb.png",
+          "sha256": "ffc6aad9054e3336241dd9eb4b28ac6bdc0aca9290e2e82c6da68a4c9897f405",
+          "roles": [
+            "frozen rectified RGB"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/datasets/carton_real/index.json",
+          "sha256": "74e06fc67fe0635ece3fd31dcd7bb0008270f22b0dfc722e8c3b254c98cbd573",
+          "roles": [
+            "frozen real frame inventory"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/datasets/carton_real/repeat_20261024T021057Z_01566dd6/000000/rgb.png",
+          "sha256": "04d467e7439b2d464b972d0fc70aa87f1ec60b9808935bbc1a256500566c60e0",
+          "roles": [
+            "frozen rectified RGB"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/datasets/carton_real/repeat_20261024T021057Z_01566dd6/000001/rgb.png",
+          "sha256": "98a7ae046c0cfe712c2ed202883d98e90d425af78e1c8f6e1a5b858a9beaa9ea",
+          "roles": [
+            "frozen rectified RGB"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/datasets/carton_real/repeat_20261024T021057Z_01566dd6/000002/rgb.png",
+          "sha256": "3e0739e8402371ac34ed74e2aa21a4fb22930c8295acbc0aa684ef6e52df203c",
+          "roles": [
+            "frozen rectified RGB"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/datasets/carton_real/repeat_20261024T021057Z_01566dd6/000003/rgb.png",
+          "sha256": "f7bba820af070e4bd0c71611f67119f651cd3eccd35c9793a9abbb1fb182efba",
+          "roles": [
+            "frozen rectified RGB"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/datasets/carton_real/repeat_20261024T021057Z_01566dd6/000004/rgb.png",
+          "sha256": "b69e3b49b1987b1e0c0a874f14f9fbf86643cf7792ac21de30366b971c6b55cb",
+          "roles": [
+            "frozen rectified RGB"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/datasets/carton_real/repeat_20261024T021057Z_01566dd6/000005/rgb.png",
+          "sha256": "252dfdeb3da6a14a397a9482d3830bb866651886bbe8d8a63835190a0aa7d8be",
+          "roles": [
+            "frozen rectified RGB"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/datasets/carton_real/repeat_20261024T021057Z_01566dd6/000006/rgb.png",
+          "sha256": "c9c70aa8bab98d16d201505e9b07deb9d2aae36fb2d81ddf8d54f36e7f4d9529",
+          "roles": [
+            "frozen rectified RGB"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/datasets/carton_real/repeat_20261024T021057Z_01566dd6/000007/rgb.png",
+          "sha256": "1c818701a761f37795aec5fe3d574962119f5ff25332965150e6b695c0237caf",
+          "roles": [
+            "frozen rectified RGB"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/datasets/carton_real/repeat_20261024T021057Z_01566dd6/000008/rgb.png",
+          "sha256": "154c1554540890f6952927a83570a373096682be84723de6c2bc63a8ea32fee4",
+          "roles": [
+            "frozen rectified RGB"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/datasets/carton_real/repeat_20261024T021057Z_01566dd6/000009/rgb.png",
+          "sha256": "477cda2ada6f20b6020cb7f1bafb8e3a0f840c298ae8df88466e799fc6fac343",
+          "roles": [
+            "frozen rectified RGB"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-02_20261118T022156Z_a42072/figures/source/plot_config.json",
+          "sha256": "f211304b43d7b5e54e4dc964a5ce534d6f9daa9678c5d35e3a1aabde5d928ec4",
+          "roles": [
+            "plot configuration"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-02_20261118T022156Z_a42072/results/cross_view/geometry_frames.json",
+          "sha256": "4ff97b32a164cd497356f8060b604934c342eefa992b97b11e42e0be492a56a6",
+          "roles": [
+            "conditional geometry per frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-02_20261118T022156Z_a42072/results/tracking/config.json",
+          "sha256": "fd010f1f76d0901379f97362d50064c3a20840c110b43397615751adb11b9427",
+          "roles": [
+            "upstream analysis code or configuration"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-02_20261118T022156Z_a42072/scripts/carton02_tracking.py",
+          "sha256": "4765f2131d5c0f388f5f12e135ee3009559954f85de22054ffc8ede7d9f93ebb",
+          "roles": [
+            "upstream analysis code or configuration"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-02_20261118T022156Z_a42072/scripts/figures_carton02.py",
+          "sha256": "d7787038731f8168dcb3e2263fcdef26e33e8138ea58a352573d2fca5232de0a",
+          "roles": [
+            "plot builder"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "path": "figures/thesis_png/figure_09.png",
+          "sha256": "954774e49a789cbb8c59f66e43cd97b81997600d6edb865d17e0a8e606be2859"
+        },
+        {
+          "path": "figures/thesis_pdf/figure_09.pdf",
+          "sha256": "3825d309b0615752ba27abf4f0c0a7871b49929d75aa21fa6c4da090dfeafcde"
+        }
+      ]
+    },
+    {
+      "figure_id": "CARTON-02-F10",
+      "title": "三个独立静态片段的跟踪状态",
+      "note": "每次采集从空状态开始。Coasting 保留内部身份和龄期，当前帧没有观测掩码。",
+      "sources": [
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000000/metadata.json",
+          "sha256": "a2e3711af2a4d05172c720fc2dce7a49b2e8dbb9ac3ab319f5b641a6e4d997db",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000001/metadata.json",
+          "sha256": "4343dbdb6b4815a6d131881e9ed553bf06768d41af03af924566da1b5c7dfcd0",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000002/metadata.json",
+          "sha256": "0de0321a6a4784dfe811eb3130af59452c9334991d782bde17d0ce049f5a50aa",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000003/metadata.json",
+          "sha256": "b7ee8129cd6558973fc706ef41d4b484294f222bc4935e244ad4deb5c831aa3b",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000004/metadata.json",
+          "sha256": "a99640337f435195d9cb964d787cd72290e6ad6124800774f6cb4f95fb58c6f5",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000005/metadata.json",
+          "sha256": "547265a6a3b291ba14fe07c3ae38a00301ab74a9420e01ac3b6ff4c867400f6f",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000006/metadata.json",
+          "sha256": "45605c5eff4c1d69f6f89b5a5beae2f098af0e3d75e4292fd0c545cee594934c",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000007/metadata.json",
+          "sha256": "321ea5bb5113f2621280c84ef6533d06a799bb91b7bd54ab5a04b14a8c803318",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000008/metadata.json",
+          "sha256": "3671678e8f184ec1cce01830d8dfc987d6568224a7d0597b6a6e17553e40d22a",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/A_20261024T021137Z_c8104cea/frames/000009/metadata.json",
+          "sha256": "8688351805a3cf734592848bcf072227cc972b36f266fa577f909f5fe64812d8",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000000/metadata.json",
+          "sha256": "c2d474d7c3d99e08024df1db4c52b9d44e5138a16288dfb76b6c885ddced0dfa",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000001/metadata.json",
+          "sha256": "9b97542efe34ad4be72e167396d1037d58a94c39db2999001a63229ccff600d3",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000002/metadata.json",
+          "sha256": "d0229a83c5766e103a9493c2a224ffde06fb47f7d200a24288d8d62ad87094bc",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000003/metadata.json",
+          "sha256": "9a34d165081afcdc4436b41d44ae500bffc418a68a21b87d21e83af53a4bb004",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000004/metadata.json",
+          "sha256": "30c43b8288d2e26af3e33577a659737d74d66d29636616a1472e760154f5865c",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000005/metadata.json",
+          "sha256": "501573a7a93cc307469897b34baee90aeda65f3a86fce5d949a6b0f4719de3a3",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000006/metadata.json",
+          "sha256": "7d07bedc462f001e6d8f9e8743622e25d6b4ff2ec9dcbba8668fca81e56637a8",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000007/metadata.json",
+          "sha256": "aa09b977bdbc6ac0280c8cd24dde2ee39a4f18f4926f77d80c67c6b6db388094",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000008/metadata.json",
+          "sha256": "a89e24568f264fddb1445c227cbe49a7897cfed4cb018780401a0048ba2dc961",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000009/metadata.json",
+          "sha256": "6f45579ac760c5088297bbdff43b60e15ce1a3ccab7533fee1fa36095d44f6f9",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000000/metadata.json",
+          "sha256": "a1b3278fdc1cc823dbf51c7ad7cc3e339eaa53ce7c8fc8d6b453895f9970f864",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000001/metadata.json",
+          "sha256": "f1d34827f63215d624a170443024e6e8311a08eef701793238cdac831d18f92d",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000002/metadata.json",
+          "sha256": "11b874e6f4fae2b47167dd36bc43f77c3309f2b31086f9ad052fb8ae7d843905",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000003/metadata.json",
+          "sha256": "170d5a4c8718972f5b5a7499d9f38cc405d3eedd7b2c8a532d1cca2c614018aa",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000004/metadata.json",
+          "sha256": "af59ec56af722a981228ad56472206ed123d4981cec5c3dc0fe02da5f410baf2",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000005/metadata.json",
+          "sha256": "6fb4a8fe7798c0d80d137eba9032518f1024b0f5b290f5fd89739703b715d85a",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000006/metadata.json",
+          "sha256": "359b2ad08bef426e1f49ad15788b4ea0a248fca8533a74c4cebb9058b18b5a2f",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000007/metadata.json",
+          "sha256": "f1bc52cf591ca7686862988e235e33d3660533691e7acfd9f93433571ffda0f1",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000008/metadata.json",
+          "sha256": "694cabdf14147ac9c3e586620effc0e7734fc7c000906a4860ee173e07f27ae9",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/repeat_20261024T021057Z_01566dd6/frames/000009/metadata.json",
+          "sha256": "106fef4cc002c512b4c5c87d96c6fa88c1126030abd1a60eb0ba44a20862cad4",
+          "roles": [
+            "calculation input from original frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/datasets/carton_predictions/real/predictions.json",
+          "sha256": "23efc823435241423c8f4ce5df68cda31a4a68ab3590b12a8137ba594392f4dd",
+          "roles": [
+            "frozen input of each tracking series"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/datasets/carton_real/index.json",
+          "sha256": "74e06fc67fe0635ece3fd31dcd7bb0008270f22b0dfc722e8c3b254c98cbd573",
+          "roles": [
+            "frozen real frame inventory"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-02_20261118T022156Z_a42072/figures/source/plot_config.json",
+          "sha256": "f211304b43d7b5e54e4dc964a5ce534d6f9daa9678c5d35e3a1aabde5d928ec4",
+          "roles": [
+            "plot configuration"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-02_20261118T022156Z_a42072/results/tracking/config.json",
+          "sha256": "fd010f1f76d0901379f97362d50064c3a20840c110b43397615751adb11b9427",
+          "roles": [
+            "upstream analysis code or configuration"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-02_20261118T022156Z_a42072/results/tracking/frame_metrics.csv",
+          "sha256": "948966f8c34e42f3ffc9f337a7aaa471ee6c1310569d123ae0a5f13e4efc9311",
+          "roles": [
+            "static tracker per-frame metrics"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-02_20261118T022156Z_a42072/scripts/carton02_tracking.py",
+          "sha256": "4765f2131d5c0f388f5f12e135ee3009559954f85de22054ffc8ede7d9f93ebb",
+          "roles": [
+            "upstream analysis code or configuration"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-02_20261118T022156Z_a42072/scripts/figures_carton02.py",
+          "sha256": "d7787038731f8168dcb3e2263fcdef26e33e8138ea58a352573d2fca5232de0a",
+          "roles": [
+            "plot builder"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "path": "figures/thesis_png/figure_10.png",
+          "sha256": "d9dd5cb4fff283e622f2f44cfe2568915bcce49d0e8be66d6cda7713f9ca3f81"
+        },
+        {
+          "path": "figures/thesis_pdf/figure_10.pdf",
+          "sha256": "1f7915a82247eebe3ab49f7ee16a6df76b8e2c5fc478c766a9bdd6615dbd4888"
+        }
+      ]
+    },
+    {
+      "figure_id": "CARTON-02-F11",
+      "title": "B 视点漏检与初始化失败",
+      "note": "色深仅用于展示局部几何。模型阶段计数来自与原推理同配置的补充检查。",
+      "sources": [
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000000/depth_rectified_unfiltered.npy",
+          "sha256": "017bce90a2bd11bf5ebf991a9360756c568547ef33918f96e13e43a3b4e35ac3",
+          "roles": [
+            "original rectified depth"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/alicia_wa_full/picture/rgbd_upstream_sessions/scene_20261024T013402Z_c524f8be/B_20261024T021643Z_9c020ce9/frames/000000/rgb.png",
+          "sha256": "67b6a74cd3360612489f6a0363ae29d7e6beea9d07ae3f7ff3790accc64ce31f",
+          "roles": [
+            "original rectified RGB"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/datasets/carton_real/B_20261024T021643Z_9c020ce9/000000/depth_rectified_unfiltered.npy",
+          "sha256": "017bce90a2bd11bf5ebf991a9360756c568547ef33918f96e13e43a3b4e35ac3",
+          "roles": [
+            "frozen rectified depth"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/datasets/carton_real/B_20261024T021643Z_9c020ce9/000000/rgb.png",
+          "sha256": "67b6a74cd3360612489f6a0363ae29d7e6beea9d07ae3f7ff3790accc64ce31f",
+          "roles": [
+            "frozen rectified RGB"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/datasets/carton_real/index.json",
+          "sha256": "74e06fc67fe0635ece3fd31dcd7bb0008270f22b0dfc722e8c3b254c98cbd573",
+          "roles": [
+            "frozen real frame inventory"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-02_20261118T022156Z_a42072/figures/source/plot_config.json",
+          "sha256": "f211304b43d7b5e54e4dc964a5ce534d6f9daa9678c5d35e3a1aabde5d928ec4",
+          "roles": [
+            "plot configuration"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-02_20261118T022156Z_a42072/results/cross_view/geometry_frames.json",
+          "sha256": "4ff97b32a164cd497356f8060b604934c342eefa992b97b11e42e0be492a56a6",
+          "roles": [
+            "conditional geometry per frame"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-02_20261118T022156Z_a42072/results/failure_cases/b_detector_stage.json",
+          "sha256": "05a2ba55d4b635c4f26bb2c57d36c5a4221121b7be9c4fb120b4b5f4181dc58f",
+          "roles": [
+            "post-threshold box and mask count"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-02_20261118T022156Z_a42072/results/tracking/config.json",
+          "sha256": "fd010f1f76d0901379f97362d50064c3a20840c110b43397615751adb11b9427",
+          "roles": [
+            "upstream analysis code or configuration"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-02_20261118T022156Z_a42072/results/tracking/frame_metrics.csv",
+          "sha256": "948966f8c34e42f3ffc9f337a7aaa471ee6c1310569d123ae0a5f13e4efc9311",
+          "roles": [
+            "static tracker per-frame metrics"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-02_20261118T022156Z_a42072/scripts/carton02_tracking.py",
+          "sha256": "4765f2131d5c0f388f5f12e135ee3009559954f85de22054ffc8ede7d9f93ebb",
+          "roles": [
+            "upstream analysis code or configuration"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-02_20261118T022156Z_a42072/scripts/figures_carton02.py",
+          "sha256": "d7787038731f8168dcb3e2263fcdef26e33e8138ea58a352573d2fca5232de0a",
+          "roles": [
+            "plot builder"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-02_20261118T022156Z_a42072/scripts/predictor_diagnostic.py",
+          "sha256": "16f3c554c5ccb3016b82d6ba62655eee63c93c13aeabdae0d58added954861a1",
+          "roles": [
+            "upstream analysis code or configuration"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "path": "figures/thesis_png/figure_11.png",
+          "sha256": "2ed627c4cb063bd0d9cb7e9e41145d5f8f905d7f90678ed8be0159b9dbea359b"
+        },
+        {
+          "path": "figures/thesis_pdf/figure_11.pdf",
+          "sha256": "d7cfa51fac1f0b8a4c36b7aa1511e024fa001b301081b0cc007119bfcf061d9d"
+        }
+      ]
+    },
+    {
+      "figure_id": "CARTON-02-F12",
+      "title": "当前相机观测与不确定性",
+      "note": "几何、检测和关联各有对应证据。短时结果适用于相应历史片段。",
+      "sources": [
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-01_20261118T012933Z_fba230/datasets/carton_real/index.json",
+          "sha256": "74e06fc67fe0635ece3fd31dcd7bb0008270f22b0dfc722e8c3b254c98cbd573",
+          "roles": [
+            "frozen real frame inventory"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-02_20261118T022156Z_a42072/figures/source/plot_config.json",
+          "sha256": "f211304b43d7b5e54e4dc964a5ce534d6f9daa9678c5d35e3a1aabde5d928ec4",
+          "roles": [
+            "plot configuration"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-02_20261118T022156Z_a42072/results/camera/transform_chain.json",
+          "sha256": "3290b57d869f7cd11743717fe3b51cdf7380c61d116e59095a44cd3f2b52a754",
+          "roles": [
+            "TF audit status"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-02_20261118T022156Z_a42072/results/cross_view/geometry_frames.json",
+          "sha256": "4ff97b32a164cd497356f8060b604934c342eefa992b97b11e42e0be492a56a6",
+          "roles": [
+            "conditional per-view geometry"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-02_20261118T022156Z_a42072/results/failure_cases/b_detector_stage.json",
+          "sha256": "05a2ba55d4b635c4f26bb2c57d36c5a4221121b7be9c4fb120b4b5f4181dc58f",
+          "roles": [
+            "detector stage diagnosis"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-02_20261118T022156Z_a42072/results/reprojection/residual_vectors.csv",
+          "sha256": "34fd09e5f925b731590fc8243c00c43149e1f04367124e9276ad516c887ffdac",
+          "roles": [
+            "four-corner observed-predicted residual vectors"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-02_20261118T022156Z_a42072/results/tracking/frame_metrics.csv",
+          "sha256": "948966f8c34e42f3ffc9f337a7aaa471ee6c1310569d123ae0a5f13e4efc9311",
+          "roles": [
+            "static tracking outcomes"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-02_20261118T022156Z_a42072/scripts/camera_audit.py",
+          "sha256": "5a7bd6cf34d56e6cbc5183de1abc84c172cefc7f7a18bea2faf49c3fd969f586",
+          "roles": [
+            "upstream analysis code or configuration"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-02_20261118T022156Z_a42072/scripts/carton02_tracking.py",
+          "sha256": "4765f2131d5c0f388f5f12e135ee3009559954f85de22054ffc8ede7d9f93ebb",
+          "roles": [
+            "upstream analysis code or configuration"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-02_20261118T022156Z_a42072/scripts/figures_carton02.py",
+          "sha256": "d7787038731f8168dcb3e2263fcdef26e33e8138ea58a352573d2fca5232de0a",
+          "roles": [
+            "plot builder"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-02_20261118T022156Z_a42072/scripts/measure_geometry.py",
+          "sha256": "05db610d2db2cf4af6fab7638497821426387bb610fdbbe479a3a2ff0e5d8535",
+          "roles": [
+            "upstream analysis code or configuration"
+          ]
+        },
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/CARTON-02_20261118T022156Z_a42072/scripts/predictor_diagnostic.py",
+          "sha256": "16f3c554c5ccb3016b82d6ba62655eee63c93c13aeabdae0d58added954861a1",
+          "roles": [
+            "upstream analysis code or configuration"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "path": "figures/thesis_png/figure_12.png",
+          "sha256": "f019074018abf67b79239a97bcfd6e4eb61c297f21ab242b4b6819b7c287a9d6"
+        },
+        {
+          "path": "figures/thesis_pdf/figure_12.pdf",
+          "sha256": "ef3fa13d7de56aabd42a4408a4ab9e01f16c0ad59b4ae899d9a558f60a5941cd"
+        }
+      ]
+    }
+  ],
+  "count": 12,
+  "outputs": 24,
+  "fixed_pdf_metadata_utc": "2000-01-01T00:00:00+00:00"
+}

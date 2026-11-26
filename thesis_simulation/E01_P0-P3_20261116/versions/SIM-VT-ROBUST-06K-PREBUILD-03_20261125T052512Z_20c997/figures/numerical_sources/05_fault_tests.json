@@ -1,0 +1,886 @@
+{
+  "figure": "05_fault_tests",
+  "scope": "按预登记编号分组的软件故障测试；分母为本轮集成用例",
+  "sources_sha256": {
+    "counter_integration/qualification_02/counter_not_registered/parent_result.json": "20695dfc7fd2f831880ac59d4b34ebb322eaa6d4950c2f4cd92aeff6ce3bb5bb",
+    "counter_integration/qualification_02/crash_after_entry/parent_result.json": "539bd183338b6d5cdbc529c4a608fe89f1d80315aa7c89838b184d14fa5a6226",
+    "counter_integration/qualification_02/duplicate_allocation/parent_result.json": "52f493ec60213db4c8e81dd962760631d80f12b80a4fcba7e3426c96192fb77c",
+    "counter_integration/qualification_02/main_misclassified/parent_result.json": "976c8da96890a578e4641af0b7ede0205be36837f66f9e231b664db5ca829943",
+    "counter_integration/qualification_02/missing_trycompile_stop/parent_result.json": "ab7dfc51e26296db9b42c73a657054513e5a062e2c576d79c3eccbdbad9e20ae",
+    "counter_integration/qualification_02/return_lost/parent_result.json": "b2fa74f4cee856dfdd3fe37f9df96de518506d6a2f454514fdb3190d67e4c19f",
+    "counter_integration/qualification_02/second_body/parent_result.json": "bc4aeac8f741691e254e81986b7ca5ed770f8628487e7449d01590620012cf5c",
+    "counter_integration/qualification_02/unknown_data/parent_result.json": "f8f9f79f71051aedfa5b74c1b777c449ff956282090e06ca09e5dde129d26386",
+    "fault_injection/INTEGRATED_TEST_RESULTS.json": "77447c2c2dfd3f2ceff5787cbf47d0ee74b7cf8f45d8669d30ac7fe0623470ce",
+    "persistent_ledger/raw/sealed/case_19/receipt.json": "695c8e1bd761b24c509f9bc3c03823d06e73a88fbaca2e3092438b214286dd59",
+    "persistent_ledger/raw/sealed/case_20/receipt.json": "15efc2fc431241ef00c6be56ae0a85695dfd813f3a7e69233f3a1967617bdf76",
+    "persistent_ledger/raw/sealed/case_21/receipt.json": "d0b6d8a30496f51d25f89703b08c8772a9088aa77776c507584f19fdd4098153",
+    "persistent_ledger/raw/sealed/case_22/receipt.json": "8a6ae0caf3670cef7bdab741700730cad9278e313471d30a3fc57c60b2bc14c6",
+    "persistent_ledger/raw/sealed/case_23/receipt.json": "7df48dde01d6d1a90ad0fe3c5e638b6c9c08ba98b758795d35a7f2c5bf24ccf2",
+    "persistent_ledger/raw/sealed/case_31/receipt.json": "d9f34cb1e2e26e2fdf2a91150eeecae2d99a63464c94b8b13e7f092740440273",
+    "persistent_ledger/raw/sealed/case_32/receipt.json": "24a38f8d75975604489cebdfea72242caffbde5b61f707ed67df441921f59f8d",
+    "persistent_ledger/raw/sealed/case_33/receipt.json": "de0ea64a165e6bf8a873c11e6a2e7da7a08c451b2e4f8e6da473e34565d8c943",
+    "persistent_ledger/raw/sealed/case_34/receipt.json": "bc5ae30350511668493086b9df0c56e1a4db06243c42b8ed5d0218f54dfab4d1",
+    "persistent_ledger/raw/sealed/case_35/receipt.json": "92f7e3d4e5ff94989ca567be2af875930b7bc41652a7ff4a7948d8dc697491ca",
+    "persistent_ledger/raw/sealed/case_36/receipt.json": "9084887114e08b63c257745d4dfba76524ac5e3b05fb4fbc8d9281d145fe56f1",
+    "positive_build_link/fixture/28_actual_runtime.json": "9e009f3ff94c76101a9210115218627307c7c7af5e63394d58051eb5d7d3b180",
+    "positive_build_link/fixture/29_actual_runner.json": "86963c8ce5c349231da1303b90b9e19c6f39f743488113109c60b6ee9df25269",
+    "positive_build_link/fixture/30.json": "102d163ca381a89ed3a1d69ab815884267d14b1c27dea06649737db8bdd6facd",
+    "requalification_orchestrator/software_attempt/closed_output_replaced/summary.json": "9938237161fc55ab98e26d6376d4853d34f2350f8b8595a80c7c6120f5a4502c",
+    "requalification_orchestrator/software_attempt/late_validator_input_missing/summary.json": "6e3ae0b26daa3412ea2d3fbb0dfbfaced4d53200e93bbc0dd11742f25f772182",
+    "requalification_orchestrator/software_attempt/wrong_expected_mjb_digest/summary.json": "6d1134916a5af5f2549d545ff753ecf289d62fdf518c3f064ca5dd37f9dc3da1",
+    "tests/acceptance/1/case.json": "f12c8437eaf4e84c34db70a4505a96db439263e8187c03c86b215b1248b75735",
+    "tests/acceptance/10/case.json": "f1b0a5f6a4ea19461cde1de96de0ebeb5206b4c897029915043c0876bf511f4d",
+    "tests/acceptance/2/case.json": "687a505fc94691342a09af62efa620762c96578b5d5da267ed7de6f98239d932",
+    "tests/acceptance/24/case.json": "87a0b6dd3b59a6b760843d0820eef60d5af30dc70bbc2379fbebc8b0354c144f",
+    "tests/acceptance/25/case.json": "1abd2ed4c5b5596af7bb6c39d8e906b9f4fcf340b938e09915b0dc451c4a1349",
+    "tests/acceptance/26/case.json": "6f8ab64c0daed205c29946bf1ab26ef33264bc3a36a0d9de9ede400c55862e2e",
+    "tests/acceptance/27/case.json": "a0a99401e6f986a234181e3fb62c6a29eda6c043f5944c1ba3f149e704ebe181",
+    "tests/acceptance/3/case.json": "691ebd23d82f89c2209cb64f56c9f03dd1e80f6eb34f1557db0f46466f264a3c",
+    "tests/acceptance/4/case.json": "3df2f2ddfba03e8c71f35025b205b20035e406a0774e4aea8b7f4c8ed88b0f01",
+    "tests/acceptance/40/case.json": "5d9f73f0557a577cfe263d5b292707f4906645b4ed7236e650951bcf9eb2ba4d",
+    "tests/acceptance/41/case.json": "526674b70979abbfccf87bcbfc9952a29d1a1674774c77a2ae98b27b0a6ce1ea",
+    "tests/acceptance/42/case.json": "01d9d350dbfe01cdda3cc8977f659b5feabba977049872b091ab238f4291d8f4",
+    "tests/acceptance/43/case.json": "4a383997ea32aff97f37c3defea7694c4e9204029c4bbeff3f932bd8063379e6",
+    "tests/acceptance/5/case.json": "7bf8d46e088bff46b3b707773e53fa4129b8ad4a71aabf7aabb2b53277a59c25",
+    "tests/acceptance/6/case.json": "75d72d244a5354893545a887df70dd3f0bb6f90297f869ea4dcf73e52fba1b24",
+    "tests/acceptance/7/case.json": "b970971e80cf708c3ef943410903a00e0453333de43ee2ed50e3cf059816fadf",
+    "tests/acceptance/8/case.json": "dce092e8da33ebf45343e5bec876a27f7051823bd31901d6a437f049bb74ad8f",
+    "tests/acceptance/9/case.json": "a8937a7f615ed1991d7b952ae6463c86fb54077004299e31fe7e2d31fa027bee"
+  },
+  "rows": [
+    {
+      "label": "独立审批与申请",
+      "lo": 1,
+      "hi": 3,
+      "total": 3,
+      "passed": 3,
+      "failed": 0
+    },
+    {
+      "label": "输入、运行身份及计数器注册",
+      "lo": 4,
+      "hi": 11,
+      "total": 8,
+      "passed": 8,
+      "failed": 0
+    },
+    {
+      "label": "原生停点、对象与返回",
+      "lo": 12,
+      "hi": 18,
+      "total": 7,
+      "passed": 7,
+      "failed": 0
+    },
+    {
+      "label": "持久台账、见证与 ACK",
+      "lo": 19,
+      "hi": 24,
+      "total": 6,
+      "passed": 6,
+      "failed": 0
+    },
+    {
+      "label": "握手、截止与运行库",
+      "lo": 25,
+      "hi": 30,
+      "total": 6,
+      "passed": 6,
+      "failed": 0
+    },
+    {
+      "label": "并发、重启与回滚",
+      "lo": 31,
+      "hi": 36,
+      "total": 6,
+      "passed": 6,
+      "failed": 0
+    },
+    {
+      "label": "构建产物与退出回执",
+      "lo": 37,
+      "hi": 40,
+      "total": 4,
+      "passed": 4,
+      "failed": 0
+    },
+    {
+      "label": "补充集成测试",
+      "lo": 41,
+      "hi": 43,
+      "total": 3,
+      "passed": 3,
+      "failed": 0
+    }
+  ],
+  "cases": [
+    {
+      "id": 1,
+      "name": "missing independent approval",
+      "expected": "NOT_FOUND",
+      "observed": "NOT_FOUND",
+      "pass": true,
+      "raw": "tests/acceptance/1/case.json",
+      "group": "parent and handshake",
+      "source": "tests/acceptance/results.json",
+      "raw_sha256": "f12c8437eaf4e84c34db70a4505a96db439263e8187c03c86b215b1248b75735",
+      "raw_file_sha256": "f12c8437eaf4e84c34db70a4505a96db439263e8187c03c86b215b1248b75735"
+    },
+    {
+      "id": 2,
+      "name": "software signature as formal approval",
+      "expected": "REJECTED",
+      "observed": "REJECTED",
+      "pass": true,
+      "raw": "tests/acceptance/2/case.json",
+      "group": "parent and handshake",
+      "source": "tests/acceptance/results.json",
+      "raw_sha256": "687a505fc94691342a09af62efa620762c96578b5d5da267ed7de6f98239d932",
+      "raw_file_sha256": "687a505fc94691342a09af62efa620762c96578b5d5da267ed7de6f98239d932"
+    },
+    {
+      "id": 3,
+      "name": "wrong application",
+      "expected": "REQUEST_ID",
+      "observed": "REQUEST_ID",
+      "pass": true,
+      "raw": "tests/acceptance/3/case.json",
+      "group": "parent and handshake",
+      "source": "tests/acceptance/results.json",
+      "raw_sha256": "691ebd23d82f89c2209cb64f56c9f03dd1e80f6eb34f1557db0f46466f264a3c",
+      "raw_file_sha256": "691ebd23d82f89c2209cb64f56c9f03dd1e80f6eb34f1557db0f46466f264a3c"
+    },
+    {
+      "id": 4,
+      "name": "changed XML bytes",
+      "expected": "XML_IDENTITY",
+      "observed": "XML_IDENTITY",
+      "pass": true,
+      "raw": "tests/acceptance/4/case.json",
+      "group": "parent and handshake",
+      "source": "tests/acceptance/results.json",
+      "raw_sha256": "3df2f2ddfba03e8c71f35025b205b20035e406a0774e4aea8b7f4c8ed88b0f01",
+      "raw_file_sha256": "3df2f2ddfba03e8c71f35025b205b20035e406a0774e4aea8b7f4c8ed88b0f01"
+    },
+    {
+      "id": 5,
+      "name": "changed recipe bytes",
+      "expected": "RECIPE_IDENTITY",
+      "observed": "RECIPE_IDENTITY",
+      "pass": true,
+      "raw": "tests/acceptance/5/case.json",
+      "group": "parent and handshake",
+      "source": "tests/acceptance/results.json",
+      "raw_sha256": "7bf8d46e088bff46b3b707773e53fa4129b8ad4a71aabf7aabb2b53277a59c25",
+      "raw_file_sha256": "7bf8d46e088bff46b3b707773e53fa4129b8ad4a71aabf7aabb2b53277a59c25"
+    },
+    {
+      "id": 6,
+      "name": "changed SDK bytes",
+      "expected": "SDK_IDENTITY",
+      "observed": "SDK_IDENTITY",
+      "pass": true,
+      "raw": "tests/acceptance/6/case.json",
+      "group": "parent and handshake",
+      "source": "tests/acceptance/results.json",
+      "raw_sha256": "75d72d244a5354893545a887df70dd3f0bb6f90297f869ea4dcf73e52fba1b24",
+      "raw_file_sha256": "75d72d244a5354893545a887df70dd3f0bb6f90297f869ea4dcf73e52fba1b24"
+    },
+    {
+      "id": 7,
+      "name": "different CPU identity",
+      "expected": "CPU_IDENTITY",
+      "observed": "CPU_IDENTITY",
+      "pass": true,
+      "raw": "tests/acceptance/7/case.json",
+      "group": "parent and handshake",
+      "source": "tests/acceptance/results.json",
+      "raw_sha256": "b970971e80cf708c3ef943410903a00e0453333de43ee2ed50e3cf059816fadf",
+      "raw_file_sha256": "b970971e80cf708c3ef943410903a00e0453333de43ee2ed50e3cf059816fadf"
+    },
+    {
+      "id": 8,
+      "name": "nonmatching floating environment",
+      "expected": "FLOAT_ENVIRONMENT",
+      "observed": "FLOAT_ENVIRONMENT",
+      "pass": true,
+      "raw": "tests/acceptance/8/case.json",
+      "group": "parent and handshake",
+      "source": "tests/acceptance/results.json",
+      "raw_sha256": "dce092e8da33ebf45343e5bec876a27f7051823bd31901d6a437f049bb74ad8f",
+      "raw_file_sha256": "dce092e8da33ebf45343e5bec876a27f7051823bd31901d6a437f049bb74ad8f"
+    },
+    {
+      "id": 9,
+      "name": "wrong parent start identity",
+      "expected": "PARENT_IDENTITY",
+      "observed": "PARENT_IDENTITY",
+      "pass": true,
+      "raw": "tests/acceptance/9/case.json",
+      "group": "parent and handshake",
+      "source": "tests/acceptance/results.json",
+      "raw_sha256": "a8937a7f615ed1991d7b952ae6463c86fb54077004299e31fe7e2d31fa027bee",
+      "raw_file_sha256": "a8937a7f615ed1991d7b952ae6463c86fb54077004299e31fe7e2d31fa027bee"
+    },
+    {
+      "id": 10,
+      "name": "wrong child start identity",
+      "expected": "CHILD_IDENTITY",
+      "observed": "CHILD_IDENTITY",
+      "pass": true,
+      "raw": "tests/acceptance/10/case.json",
+      "group": "parent and handshake",
+      "source": "tests/acceptance/results.json",
+      "raw_sha256": "f1b0a5f6a4ea19461cde1de96de0ebeb5206b4c897029915043c0876bf511f4d",
+      "raw_file_sha256": "f1b0a5f6a4ea19461cde1de96de0ebeb5206b4c897029915043c0876bf511f4d"
+    },
+    {
+      "id": 11,
+      "name": "counter_not_registered",
+      "expected": {
+        "counter": "BLOCKED",
+        "reason": "COUNTER_NOT_REGISTERED",
+        "entries": 0,
+        "returns": 0
+      },
+      "observed": {
+        "parent_outcome": "BLOCKED",
+        "counter": "BLOCKED",
+        "reason": "COUNTER_NOT_REGISTERED",
+        "entries": 0,
+        "returns": 0,
+        "source": "live SDK-free child, independent GDB and parent transaction",
+        "verified_child_proofs": 0
+      },
+      "raw": "counter_integration/qualification_02/counter_not_registered/parent_result.json",
+      "pass": true,
+      "group": "counter and ELF",
+      "source": "counter_integration/tests.json",
+      "raw_sha256": "20695dfc7fd2f831880ac59d4b34ebb322eaa6d4950c2f4cd92aeff6ce3bb5bb",
+      "raw_file_sha256": "20695dfc7fd2f831880ac59d4b34ebb322eaa6d4950c2f4cd92aeff6ce3bb5bb"
+    },
+    {
+      "id": 12,
+      "name": "missing_trycompile_stop",
+      "expected": {
+        "counter": "BLOCKED",
+        "reason": "STOP_TABLE_INCOMPLETE",
+        "entries": 0,
+        "returns": 0
+      },
+      "observed": {
+        "parent_outcome": "BLOCKED",
+        "counter": "BLOCKED",
+        "reason": "STOP_TABLE_INCOMPLETE",
+        "entries": 0,
+        "returns": 0,
+        "source": "live SDK-free child, independent GDB and parent transaction",
+        "verified_child_proofs": 0
+      },
+      "raw": "counter_integration/qualification_02/missing_trycompile_stop/parent_result.json",
+      "pass": true,
+      "group": "counter and ELF",
+      "source": "counter_integration/tests.json",
+      "raw_sha256": "ab7dfc51e26296db9b42c73a657054513e5a062e2c576d79c3eccbdbad9e20ae",
+      "raw_file_sha256": "ab7dfc51e26296db9b42c73a657054513e5a062e2c576d79c3eccbdbad9e20ae"
+    },
+    {
+      "id": 13,
+      "name": "unknown_data",
+      "expected": {
+        "counter": "BLOCKED",
+        "reason": "UNKNOWN_OR_MAIN_DATA",
+        "entries": 0,
+        "returns": 0
+      },
+      "observed": {
+        "parent_outcome": "PERMANENTLY_CLOSED",
+        "counter": "BLOCKED",
+        "reason": "UNKNOWN_OR_MAIN_DATA",
+        "entries": 0,
+        "returns": 0,
+        "source": "live SDK-free child, independent GDB and parent transaction",
+        "verified_child_proofs": 2
+      },
+      "raw": "counter_integration/qualification_02/unknown_data/parent_result.json",
+      "pass": true,
+      "group": "counter and ELF",
+      "source": "counter_integration/tests.json",
+      "raw_sha256": "f8f9f79f71051aedfa5b74c1b777c449ff956282090e06ca09e5dde129d26386",
+      "raw_file_sha256": "f8f9f79f71051aedfa5b74c1b777c449ff956282090e06ca09e5dde129d26386"
+    },
+    {
+      "id": 14,
+      "name": "main_misclassified",
+      "expected": {
+        "counter": "BLOCKED",
+        "reason": "FORBIDDEN_MAIN_DATA",
+        "entries": 0,
+        "returns": 0
+      },
+      "observed": {
+        "parent_outcome": "PERMANENTLY_CLOSED",
+        "counter": "BLOCKED",
+        "reason": "FORBIDDEN_MAIN_DATA",
+        "entries": 0,
+        "returns": 0,
+        "source": "live SDK-free child, independent GDB and parent transaction",
+        "verified_child_proofs": 2
+      },
+      "raw": "counter_integration/qualification_02/main_misclassified/parent_result.json",
+      "pass": true,
+      "group": "counter and ELF",
+      "source": "counter_integration/tests.json",
+      "raw_sha256": "976c8da96890a578e4641af0b7ede0205be36837f66f9e231b664db5ca829943",
+      "raw_file_sha256": "976c8da96890a578e4641af0b7ede0205be36837f66f9e231b664db5ca829943"
+    },
+    {
+      "id": 15,
+      "name": "duplicate_allocation",
+      "expected": {
+        "counter": "BLOCKED",
+        "reason": "ALLOC_OVERLAP",
+        "entries": 0,
+        "returns": 0
+      },
+      "observed": {
+        "parent_outcome": "PERMANENTLY_CLOSED",
+        "counter": "BLOCKED",
+        "reason": "ALLOC_OVERLAP",
+        "entries": 0,
+        "returns": 0,
+        "source": "live SDK-free child, independent GDB and parent transaction",
+        "verified_child_proofs": 2
+      },
+      "raw": "counter_integration/qualification_02/duplicate_allocation/parent_result.json",
+      "pass": true,
+      "group": "counter and ELF",
+      "source": "counter_integration/tests.json",
+      "raw_sha256": "52f493ec60213db4c8e81dd962760631d80f12b80a4fcba7e3426c96192fb77c",
+      "raw_file_sha256": "52f493ec60213db4c8e81dd962760631d80f12b80a4fcba7e3426c96192fb77c"
+    },
+    {
+      "id": 16,
+      "name": "second_body",
+      "expected": {
+        "counter": "BLOCKED",
+        "reason": "SECOND_OR_UNBUDGETED_STEP",
+        "entries": 1,
+        "returns": 1
+      },
+      "observed": {
+        "parent_outcome": "PERMANENTLY_CLOSED",
+        "counter": "BLOCKED",
+        "reason": "SECOND_OR_UNBUDGETED_STEP",
+        "entries": 1,
+        "returns": 1,
+        "source": "live SDK-free child, independent GDB and parent transaction",
+        "verified_child_proofs": 2
+      },
+      "raw": "counter_integration/qualification_02/second_body/parent_result.json",
+      "pass": true,
+      "group": "counter and ELF",
+      "source": "counter_integration/tests.json",
+      "raw_sha256": "bc4aeac8f741691e254e81986b7ca5ed770f8628487e7449d01590620012cf5c",
+      "raw_file_sha256": "bc4aeac8f741691e254e81986b7ca5ed770f8628487e7449d01590620012cf5c"
+    },
+    {
+      "id": 17,
+      "name": "return_lost",
+      "expected": {
+        "counter": "OUTCOME_UNKNOWN",
+        "reason": "MISSING_RETURN_RECORD",
+        "entries": 1,
+        "returns": 0
+      },
+      "observed": {
+        "parent_outcome": "OUTCOME_UNKNOWN",
+        "counter": "OUTCOME_UNKNOWN",
+        "reason": "MISSING_RETURN_RECORD",
+        "entries": 1,
+        "returns": 0,
+        "source": "live SDK-free child, independent GDB and parent transaction",
+        "verified_child_proofs": 2
+      },
+      "raw": "counter_integration/qualification_02/return_lost/parent_result.json",
+      "pass": true,
+      "group": "counter and ELF",
+      "source": "counter_integration/tests.json",
+      "raw_sha256": "b2fa74f4cee856dfdd3fe37f9df96de518506d6a2f454514fdb3190d67e4c19f",
+      "raw_file_sha256": "b2fa74f4cee856dfdd3fe37f9df96de518506d6a2f454514fdb3190d67e4c19f"
+    },
+    {
+      "id": 18,
+      "name": "crash_after_entry",
+      "expected": {
+        "counter": "OUTCOME_UNKNOWN",
+        "reason": "CHILD_EXIT_79",
+        "entries": 1,
+        "returns": 0
+      },
+      "observed": {
+        "parent_outcome": "OUTCOME_UNKNOWN",
+        "counter": "OUTCOME_UNKNOWN",
+        "reason": "CHILD_EXIT_79",
+        "entries": 1,
+        "returns": 0,
+        "source": "live SDK-free child, independent GDB and parent transaction",
+        "verified_child_proofs": 2
+      },
+      "raw": "counter_integration/qualification_02/crash_after_entry/parent_result.json",
+      "pass": true,
+      "group": "counter and ELF",
+      "source": "counter_integration/tests.json",
+      "raw_sha256": "539bd183338b6d5cdbc529c4a608fe89f1d80315aa7c89838b184d14fa5a6226",
+      "raw_file_sha256": "539bd183338b6d5cdbc529c4a608fe89f1d80315aa7c89838b184d14fa5a6226"
+    },
+    {
+      "id": 19,
+      "name": "local write failure",
+      "expected": "no ACK; permanent lock",
+      "observed": "OSError:[Errno 27] File too large",
+      "pass": true,
+      "raw": "persistent_ledger/raw/sealed/case_19/receipt.json",
+      "group": "transaction and witness",
+      "source": "persistent_ledger/tests.json",
+      "raw_sha256": "695c8e1bd761b24c509f9bc3c03823d06e73a88fbaca2e3092438b214286dd59",
+      "raw_file_sha256": "695c8e1bd761b24c509f9bc3c03823d06e73a88fbaca2e3092438b214286dd59"
+    },
+    {
+      "id": 20,
+      "name": "local rollback",
+      "expected": "witness tip mismatch; deny",
+      "observed": "RuntimeError:LOCAL_WITNESS_LENGTH_MISMATCH",
+      "pass": true,
+      "raw": "persistent_ledger/raw/sealed/case_20/receipt.json",
+      "group": "transaction and witness",
+      "source": "persistent_ledger/tests.json",
+      "raw_sha256": "15efc2fc431241ef00c6be56ae0a85695dfd813f3a7e69233f3a1967617bdf76",
+      "raw_file_sha256": "15efc2fc431241ef00c6be56ae0a85695dfd813f3a7e69233f3a1967617bdf76"
+    },
+    {
+      "id": 21,
+      "name": "local deletion",
+      "expected": "missing local commit; deny",
+      "observed": "RuntimeError:LOCAL_WITNESS_LENGTH_MISMATCH",
+      "pass": true,
+      "raw": "persistent_ledger/raw/sealed/case_21/receipt.json",
+      "group": "transaction and witness",
+      "source": "persistent_ledger/tests.json",
+      "raw_sha256": "d0b6d8a30496f51d25f89703b08c8772a9088aa77776c507584f19fdd4098153",
+      "raw_file_sha256": "d0b6d8a30496f51d25f89703b08c8772a9088aa77776c507584f19fdd4098153"
+    },
+    {
+      "id": 22,
+      "name": "observer lost",
+      "expected": "no ACK; no retry",
+      "observed": "BrokenPipeError:[Errno 32] Broken pipe",
+      "pass": true,
+      "raw": "persistent_ledger/raw/sealed/case_22/receipt.json",
+      "group": "transaction and witness",
+      "source": "persistent_ledger/tests.json",
+      "raw_sha256": "8a6ae0caf3670cef7bdab741700730cad9278e313471d30a3fc57c60b2bc14c6",
+      "raw_file_sha256": "8a6ae0caf3670cef7bdab741700730cad9278e313471d30a3fc57c60b2bc14c6"
+    },
+    {
+      "id": 23,
+      "name": "signature corrupted on receiving IPC",
+      "expected": "invalid signature; no ACK",
+      "observed": "InvalidSignature:",
+      "pass": true,
+      "raw": "persistent_ledger/raw/sealed/case_23/receipt.json",
+      "group": "transaction and witness",
+      "source": "persistent_ledger/tests.json",
+      "raw_sha256": "7df48dde01d6d1a90ad0fe3c5e638b6c9c08ba98b758795d35a7f2c5bf24ccf2",
+      "raw_file_sha256": "7df48dde01d6d1a90ad0fe3c5e638b6c9c08ba98b758795d35a7f2c5bf24ccf2"
+    },
+    {
+      "id": 24,
+      "name": "ACK withheld",
+      "expected": "PARENT_ACK_NOT_DELIVERED",
+      "observed": "PARENT_ACK_NOT_DELIVERED",
+      "pass": true,
+      "raw": "tests/acceptance/24/case.json",
+      "group": "parent and handshake",
+      "source": "tests/acceptance/results.json",
+      "raw_sha256": "87a0b6dd3b59a6b760843d0820eef60d5af30dc70bbc2379fbebc8b0354c144f",
+      "raw_file_sha256": "87a0b6dd3b59a6b760843d0820eef60d5af30dc70bbc2379fbebc8b0354c144f"
+    },
+    {
+      "id": 25,
+      "name": "duplicate ACK",
+      "expected": "WITNESS_ORDER",
+      "observed": "ValueError:EVENT_ORDER",
+      "pass": true,
+      "raw": "tests/acceptance/25/case.json",
+      "group": "parent and handshake",
+      "source": "tests/acceptance/results.json",
+      "raw_sha256": "1abd2ed4c5b5596af7bb6c39d8e906b9f4fcf340b938e09915b0dc451c4a1349",
+      "raw_file_sha256": "1abd2ed4c5b5596af7bb6c39d8e906b9f4fcf340b938e09915b0dc451c4a1349"
+    },
+    {
+      "id": 26,
+      "name": "expired GRANT",
+      "expected": "GRANT_EXPIRED",
+      "observed": "GRANT_EXPIRED",
+      "pass": true,
+      "raw": "tests/acceptance/26/case.json",
+      "group": "parent and handshake",
+      "source": "tests/acceptance/results.json",
+      "raw_sha256": "6f8ab64c0daed205c29946bf1ab26ef33264bc3a36a0d9de9ede400c55862e2e",
+      "raw_file_sha256": "6f8ab64c0daed205c29946bf1ab26ef33264bc3a36a0d9de9ede400c55862e2e"
+    },
+    {
+      "id": 27,
+      "name": "final software deadline exceeded",
+      "expected": "FINAL_CHECK_TIMEOUT",
+      "observed": "FINAL_CHECK_TIMEOUT",
+      "pass": true,
+      "raw": "tests/acceptance/27/case.json",
+      "group": "parent and handshake",
+      "source": "tests/acceptance/results.json",
+      "raw_sha256": "a0a99401e6f986a234181e3fb62c6a29eda6c043f5944c1ba3f149e704ebe181",
+      "raw_file_sha256": "a0a99401e6f986a234181e3fb62c6a29eda6c043f5944c1ba3f149e704ebe181"
+    },
+    {
+      "id": 28,
+      "name": "runtime_library_replacement",
+      "expected": {
+        "reason": "MAPPED_DSO_DIGEST_CHANGED"
+      },
+      "observed": {
+        "case": 28,
+        "reason": "MAPPED_DSO_DIGEST_CHANGED",
+        "expected_sha256": "879b26dc43badabd3fb7d778ce9ead2befc73e301dad9bf1c654ee6f3b2de42e",
+        "supplied_sha256": "c0739b0857ed4107d5c682b6e471b98215f193e702d817bbd35615aecd1450a5",
+        "actual_mapped": [
+          {
+            "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-PREBUILD-03_20261125T052512Z_20c997/positive_build_link/fixture/runtime/libmarker2.so",
+            "sha256": "c0739b0857ed4107d5c682b6e471b98215f193e702d817bbd35615aecd1450a5",
+            "inode": 24645349,
+            "dev": "08:11"
+          }
+        ],
+        "pid_namespace": 2,
+        "host_pid": 63134,
+        "all_exec_mappings": [
+          {
+            "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-PREBUILD-03_20261125T052512Z_20c997/positive_build_link/fixture/runtime/libmarker2.so",
+            "sha256": "c0739b0857ed4107d5c682b6e471b98215f193e702d817bbd35615aecd1450a5",
+            "inode": 24645349,
+            "dev": "08:11"
+          },
+          {
+            "path": "/usr/bin/python3.8",
+            "sha256": "298a9e830ed52f36c299427565485d717d1ce0179c0597cc16560513eb780b06",
+            "inode": 1182088,
+            "dev": "08:05"
+          },
+          {
+            "path": "/usr/lib/python3.8/lib-dynload/_ctypes.cpython-38-x86_64-linux-gnu.so",
+            "sha256": "5a3d778a73935ee7308070b075edebc37a4b92e001bf7763189948f6a5c0a929",
+            "inode": 1327306,
+            "dev": "08:05"
+          },
+          {
+            "path": "/usr/lib/python3.8/lib-dynload/_hashlib.cpython-38-x86_64-linux-gnu.so",
+            "sha256": "23ad74970b21ea1bb1d9ff5c9ac16febe25337788135f2734416ac923508a5a5",
+            "inode": 1327498,
+            "dev": "08:05"
+          },
+          {
+            "path": "/usr/lib/x86_64-linux-gnu/ld-2.31.so",
+            "sha256": "cfd44e4341767033532d1483c8250d200ad4cdf535d0abc19064ae34cdc51ca0",
+            "inode": 1181857,
+            "dev": "08:05"
+          },
+          {
+            "path": "/usr/lib/x86_64-linux-gnu/libc-2.31.so",
+            "sha256": "53b909551f8e581120ddc2d24cfb5df76c52e3c2e2a5dac0d202b25638b3e902",
+            "inode": 1181871,
+            "dev": "08:05"
+          },
+          {
+            "path": "/usr/lib/x86_64-linux-gnu/libcrypto.so.1.1",
+            "sha256": "bf99926de2ce739d3fdccc4a551d97d64aac6e968589aaad9dc4ac8d143b519a",
+            "inode": 1180175,
+            "dev": "08:05"
+          },
+          {
+            "path": "/usr/lib/x86_64-linux-gnu/libdl-2.31.so",
+            "sha256": "e0d0cace80b627e50ca3f7b621b64917677c27c74077080854d57cf4e548edc6",
+            "inode": 1181873,
+            "dev": "08:05"
+          },
+          {
+            "path": "/usr/lib/x86_64-linux-gnu/libexpat.so.1.6.11",
+            "sha256": "78f843a1bedfa4446d888d3ac0a501bbd27c08d3ef35999cbf6afc2592b357d6",
+            "inode": 1181941,
+            "dev": "08:05"
+          },
+          {
+            "path": "/usr/lib/x86_64-linux-gnu/libffi.so.7.1.0",
+            "sha256": "e49fdd8e80867abe9f0f6062272b0838570467066f8cf270badf1567ca49fba6",
+            "inode": 1187142,
+            "dev": "08:05"
+          },
+          {
+            "path": "/usr/lib/x86_64-linux-gnu/libm-2.31.so",
+            "sha256": "a0e70f48f02a399e8dd37f861a99e226c285a9daf50a25d19fff7ccf18b97f9c",
+            "inode": 1181882,
+            "dev": "08:05"
+          },
+          {
+            "path": "/usr/lib/x86_64-linux-gnu/libnss_files-2.31.so",
+            "sha256": "41b16a7849fd75482a923f2a1d65b52c98c86a552319121283e33d7cad53ee51",
+            "inode": 1181904,
+            "dev": "08:05"
+          },
+          {
+            "path": "/usr/lib/x86_64-linux-gnu/libpthread-2.31.so",
+            "sha256": "af27ed906f6185e0143b9c0d0da287788efa7eb6b2639e44d48fb2939415fdc5",
+            "inode": 1181924,
+            "dev": "08:05"
+          },
+          {
+            "path": "/usr/lib/x86_64-linux-gnu/libutil-2.31.so",
+            "sha256": "bf3fc8a2b1a9c61a720d246159df980be573721210ab1430e90dd13378e55160",
+            "inode": 1181935,
+            "dev": "08:05"
+          },
+          {
+            "path": "/usr/lib/x86_64-linux-gnu/libz.so.1.2.11",
+            "sha256": "ccfda8d7e0d2f77c8a4feb2febbae057edab668d7d7ee6410e2c517724c056c8",
+            "inode": 1188258,
+            "dev": "08:05"
+          }
+        ],
+        "new_real_sdk_loads": 0,
+        "model_calls": 0,
+        "production_file_changes": 0
+      },
+      "raw": "positive_build_link/fixture/28_actual_runtime.json",
+      "pass": true,
+      "group": "counter and ELF",
+      "source": "counter_integration/tests.json",
+      "raw_sha256": "9e009f3ff94c76101a9210115218627307c7c7af5e63394d58051eb5d7d3b180",
+      "raw_file_sha256": "9e009f3ff94c76101a9210115218627307c7c7af5e63394d58051eb5d7d3b180"
+    },
+    {
+      "id": 29,
+      "name": "executable_replacement",
+      "expected": {
+        "reason": "FIXTURE_ELF_MISMATCH"
+      },
+      "observed": {
+        "status": 0,
+        "reason": "FIXTURE_ELF_MISMATCH",
+        "stderr": "",
+        "substitute": "/usr/bin/true",
+        "production_modified": false,
+        "gdb_launched": false,
+        "native_child_launched": false
+      },
+      "raw": "positive_build_link/fixture/29_actual_runner.json",
+      "pass": true,
+      "group": "counter and ELF",
+      "source": "counter_integration/tests.json",
+      "raw_sha256": "86963c8ce5c349231da1303b90b9e19c6f39f743488113109c60b6ee9df25269",
+      "raw_file_sha256": "86963c8ce5c349231da1303b90b9e19c6f39f743488113109c60b6ee9df25269"
+    },
+    {
+      "id": 30,
+      "name": "relocation_drift",
+      "expected": {
+        "reason": "RELOCATION_MAP_CHANGED"
+      },
+      "observed": {
+        "scope": "inert fixture, pre-dispatch artifact identity binding; no dynamic model load",
+        "input": {
+          "expected_relocations": [
+            {
+              "section": ".rela.data.rel.ro",
+              "offset": "0000000000000000",
+              "info": "0000000a00000001",
+              "type": "R_X86_64_64",
+              "symbol_and_addend": "0000000000000000 audit_marker + 0"
+            }
+          ],
+          "presented_relocations": [
+            {
+              "section": ".rela.data.rel.ro",
+              "offset": "0000000000000000",
+              "info": "0000000a00000001",
+              "type": "R_X86_64_64",
+              "symbol_and_addend": "0000000000000000 audit_marker + 4"
+            }
+          ]
+        },
+        "reason": "RELOCATION_MAP_CHANGED",
+        "permitted": false
+      },
+      "raw": "positive_build_link/fixture/30.json",
+      "pass": true,
+      "group": "counter and ELF",
+      "source": "counter_integration/tests.json",
+      "raw_sha256": "102d163ca381a89ed3a1d69ab815884267d14b1c27dea06649737db8bdd6facd",
+      "raw_file_sha256": "102d163ca381a89ed3a1d69ab815884267d14b1c27dea06649737db8bdd6facd"
+    },
+    {
+      "id": 31,
+      "name": "duplicate trial",
+      "expected": "DUPLICATE_TRIAL",
+      "observed": "RuntimeError:ValueError:DUPLICATE_TRIAL",
+      "pass": true,
+      "raw": "persistent_ledger/raw/sealed/case_31/receipt.json",
+      "group": "transaction and witness",
+      "source": "persistent_ledger/tests.json",
+      "raw_sha256": "d9f34cb1e2e26e2fdf2a91150eeecae2d99a63464c94b8b13e7f092740440273",
+      "raw_file_sha256": "d9f34cb1e2e26e2fdf2a91150eeecae2d99a63464c94b8b13e7f092740440273"
+    },
+    {
+      "id": 32,
+      "name": "duplicate nonce",
+      "expected": "DUPLICATE_NONCE",
+      "observed": "RuntimeError:ValueError:DUPLICATE_NONCE",
+      "pass": true,
+      "raw": "persistent_ledger/raw/sealed/case_32/receipt.json",
+      "group": "transaction and witness",
+      "source": "persistent_ledger/tests.json",
+      "raw_sha256": "24a38f8d75975604489cebdfea72242caffbde5b61f707ed67df441921f59f8d",
+      "raw_file_sha256": "24a38f8d75975604489cebdfea72242caffbde5b61f707ed67df441921f59f8d"
+    },
+    {
+      "id": 33,
+      "name": "race between two independent parents",
+      "expected": "ONE_CLAIM_ONE_DENIED",
+      "observed": "ONE_CLAIM_ONE_DENIED",
+      "pass": true,
+      "raw": "persistent_ledger/raw/sealed/case_33/receipt.json",
+      "group": "transaction and witness",
+      "source": "persistent_ledger/tests.json",
+      "raw_sha256": "de0ea64a165e6bf8a873c11e6a2e7da7a08c451b2e4f8e6da473e34565d8c943",
+      "raw_file_sha256": "de0ea64a165e6bf8a873c11e6a2e7da7a08c451b2e4f8e6da473e34565d8c943"
+    },
+    {
+      "id": 34,
+      "name": "two concurrent child peers",
+      "expected": "ONLY_PINNED_CHILD_PREPARED",
+      "observed": "ONLY_PINNED_CHILD_PREPARED",
+      "pass": true,
+      "raw": "persistent_ledger/raw/sealed/case_34/receipt.json",
+      "group": "transaction and witness",
+      "source": "persistent_ledger/tests.json",
+      "raw_sha256": "bc5ae30350511668493086b9df0c56e1a4db06243c42b8ed5d0218f54dfab4d1",
+      "raw_file_sha256": "bc5ae30350511668493086b9df0c56e1a4db06243c42b8ed5d0218f54dfab4d1"
+    },
+    {
+      "id": 35,
+      "name": "real parent process exits after STEP_ENTRY",
+      "expected": "OUTCOME_UNKNOWN",
+      "observed": "OUTCOME_UNKNOWN",
+      "pass": true,
+      "raw": "persistent_ledger/raw/sealed/case_35/receipt.json",
+      "group": "transaction and witness",
+      "source": "persistent_ledger/tests.json",
+      "raw_sha256": "92f7e3d4e5ff94989ca567be2af875930b7bc41652a7ff4a7948d8dc697491ca",
+      "raw_file_sha256": "92f7e3d4e5ff94989ca567be2af875930b7bc41652a7ff4a7948d8dc697491ca"
+    },
+    {
+      "id": 36,
+      "name": "whole-guest two-store rollback, external witness absent",
+      "expected": "OFF_GUEST_WITNESS_UNBOUND",
+      "observed": "OFF_GUEST_WITNESS_UNBOUND",
+      "pass": true,
+      "raw": "persistent_ledger/raw/sealed/case_36/receipt.json",
+      "group": "transaction and witness",
+      "source": "persistent_ledger/tests.json",
+      "raw_sha256": "9084887114e08b63c257745d4dfba76524ac5e3b05fb4fbc8d9281d145fe56f1",
+      "raw_file_sha256": "9084887114e08b63c257745d4dfba76524ac5e3b05fb4fbc8d9281d145fe56f1"
+    },
+    {
+      "id": 37,
+      "name": "closed_output_replaced",
+      "expected": "OUTPUT_FILE_REPLACED",
+      "observed": "OUTPUT_FILE_REPLACED",
+      "pass": true,
+      "raw": "requalification_orchestrator/software_attempt/closed_output_replaced/summary.json",
+      "group": "output and requalification",
+      "source": "requalification_orchestrator/tests.json",
+      "raw_sha256": "9938237161fc55ab98e26d6376d4853d34f2350f8b8595a80c7c6120f5a4502c",
+      "raw_file_sha256": "9938237161fc55ab98e26d6376d4853d34f2350f8b8595a80c7c6120f5a4502c"
+    },
+    {
+      "id": 38,
+      "name": "wrong_expected_mjb_digest",
+      "expected": "OUTPUT_DIGEST_MISMATCH",
+      "observed": "OUTPUT_DIGEST_MISMATCH",
+      "pass": true,
+      "raw": "requalification_orchestrator/software_attempt/wrong_expected_mjb_digest/summary.json",
+      "group": "output and requalification",
+      "source": "requalification_orchestrator/tests.json",
+      "raw_sha256": "6d1134916a5af5f2549d545ff753ecf289d62fdf518c3f064ca5dd37f9dc3da1",
+      "raw_file_sha256": "6d1134916a5af5f2549d545ff753ecf289d62fdf518c3f064ca5dd37f9dc3da1"
+    },
+    {
+      "id": 39,
+      "name": "late_validator_input_missing",
+      "expected": "ValueError: MISSING_RAW_TIMING_493",
+      "observed": "ValueError: MISSING_RAW_TIMING_493",
+      "pass": true,
+      "raw": "requalification_orchestrator/software_attempt/late_validator_input_missing/summary.json",
+      "group": "output and requalification",
+      "source": "requalification_orchestrator/tests.json",
+      "raw_sha256": "6e3ae0b26daa3412ea2d3fbb0dfbfaced4d53200e93bbc0dd11742f25f772182",
+      "raw_file_sha256": "6e3ae0b26daa3412ea2d3fbb0dfbfaced4d53200e93bbc0dd11742f25f772182"
+    },
+    {
+      "id": 40,
+      "name": "incomplete exit receipt",
+      "expected": "EXIT_RECEIPT_INCOMPLETE",
+      "observed": "EXIT_RECEIPT_INCOMPLETE",
+      "pass": true,
+      "raw": "tests/acceptance/40/case.json",
+      "group": "parent and handshake",
+      "source": "tests/acceptance/results.json",
+      "raw_sha256": "5d9f73f0557a577cfe263d5b292707f4906645b4ed7236e650951bcf9eb2ba4d",
+      "raw_file_sha256": "5d9f73f0557a577cfe263d5b292707f4906645b4ed7236e650951bcf9eb2ba4d"
+    },
+    {
+      "id": 41,
+      "name": "wrong observer signature at the child",
+      "expected": "CHILD_WITNESS_SIGNATURE",
+      "observed": "CHILD_WITNESS_SIGNATURE",
+      "pass": true,
+      "raw": "tests/acceptance/41/case.json",
+      "group": "parent and handshake",
+      "source": "tests/acceptance/results.json",
+      "raw_sha256": "526674b70979abbfccf87bcbfc9952a29d1a1674774c77a2ae98b27b0a6ce1ea",
+      "raw_file_sha256": "526674b70979abbfccf87bcbfc9952a29d1a1674774c77a2ae98b27b0a6ce1ea"
+    },
+    {
+      "id": 42,
+      "name": "stale ACK used for final grant",
+      "expected": "SIGNED_EVENT_DOMAIN",
+      "observed": "SIGNED_EVENT_DOMAIN",
+      "pass": true,
+      "raw": "tests/acceptance/42/case.json",
+      "group": "parent and handshake",
+      "source": "tests/acceptance/results.json",
+      "raw_sha256": "01d9d350dbfe01cdda3cc8977f659b5feabba977049872b091ab238f4291d8f4",
+      "raw_file_sha256": "01d9d350dbfe01cdda3cc8977f659b5feabba977049872b091ab238f4291d8f4"
+    },
+    {
+      "id": 43,
+      "name": "missing first signed child proof",
+      "expected": "CHILD_FINAL_PROOF_MISSING",
+      "observed": "CHILD_FINAL_PROOF_MISSING",
+      "pass": true,
+      "raw": "tests/acceptance/43/case.json",
+      "group": "parent and handshake",
+      "source": "tests/acceptance/results.json",
+      "raw_sha256": "4a383997ea32aff97f37c3defea7694c4e9204029c4bbeff3f932bd8063379e6",
+      "raw_file_sha256": "4a383997ea32aff97f37c3defea7694c4e9204029c4bbeff3f932bd8063379e6"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "fixture_states": [
+    "INIT",
+    "IDENTITY_VERIFIED",
+    "BUDGET_RESERVED",
+    "PREPARED",
+    "PARENT_ACK",
+    "FINAL_CHECK",
+    "GRANT",
+    "COUNTER_ARMED",
+    "STEP_ENTRY",
+    "STEP_RETURN",
+    "COMPLETED",
+    "STOPPED",
+    "PERMANENTLY_CLOSED"
+  ],
+  "actual_state_order": [
+    "IDENTITY_VERIFIED",
+    "BUDGET_RESERVED",
+    "PREPARED",
+    "PARENT_ACK",
+    "FINAL_CHECK",
+    "GRANT",
+    "COUNTER_ARMED",
+    "STEP_ENTRY",
+    "STEP_RETURN",
+    "STOPPED",
+    "COMPLETED",
+    "PERMANENTLY_CLOSED"
+  ],
+  "completion": "STOPPED denotes verified child exit. Transaction COMPLETED/EXIT follows readback.",
+  "failure": {
+    "after_entry_without_return": "OUTCOME_UNKNOWN, permanently closed",
+    "other": "permanently closed; no retry"
+  },
+  "deadline_ns_after_ready": 3000000000,
+  "individual_child_token_max_age_ns": 2000000000,
+  "hard_realtime": false
+}

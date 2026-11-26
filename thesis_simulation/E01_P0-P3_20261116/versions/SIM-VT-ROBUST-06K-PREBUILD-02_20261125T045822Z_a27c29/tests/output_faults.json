@@ -1,0 +1,42 @@
+{
+  "cases": [
+    {
+      "id": "Q0",
+      "case": "independent byte readback",
+      "expected": "BYTE_CUSTODY_VERIFIED",
+      "observed": "BYTE_CUSTODY_VERIFIED",
+      "pass": true
+    },
+    {
+      "id": 13,
+      "case": "expected output digest differs",
+      "expected": "OUTPUT_DIGEST_MISMATCH",
+      "observed": "OUTPUT_DIGEST_MISMATCH",
+      "pass": true
+    },
+    {
+      "id": 14,
+      "case": "replace closed inode with identical payload",
+      "expected": "OUTPUT_FILE_REPLACED",
+      "observed": "OUTPUT_FILE_REPLACED",
+      "pass": true
+    },
+    {
+      "id": "Q1",
+      "case": "reuse reserved custody directory",
+      "expected": "ALREADY_ATTEMPTED",
+      "observed": "ALREADY_ATTEMPTED",
+      "pass": true
+    },
+    {
+      "id": 20,
+      "case": "schema-shaped fixture with no registered external public key",
+      "expected": "TRUST_SOURCE_UNBOUND",
+      "observed": "TRUST_SOURCE_UNBOUND",
+      "pass": true
+    }
+  ],
+  "scope": "opaque bytes and unsigned software fixture",
+  "new_model_files": 0,
+  "executions": 0
+}

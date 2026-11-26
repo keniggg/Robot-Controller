@@ -1,0 +1,230 @@
+{
+  "status": "FROZEN_BEFORE_RECOVERY_CANDIDATE_REPLAY_AND_SCORING",
+  "parameters": {
+    "radius_px": 21,
+    "seed_radius_px": 21,
+    "depth_min_m": 0.03,
+    "depth_max_m": 2.0,
+    "axial_floor_m": 0.008,
+    "axial_fraction": 0.02,
+    "plane_pixel_footprint": 1.0,
+    "normal_dot_min": 0.8660254037844386
+  },
+  "provenance": {
+    "radius": "one frozen Q1 annulus / LK window; local diagnostic bound",
+    "seed": "original mask cardinal-interior pixel with a valid 3D depth-normal stencil",
+    "axial_depth": "frozen tracker depth limits and V2 axial guard scale",
+    "normal_dot": "predeclared 30 degree same-face engineering screen; no result fitting",
+    "plane_bound": "min(axial V2 scale, one projected pixel footprint from frozen FB threshold), symmetric tangent residual",
+    "stencil": "one-pixel cardinal finite differences with inherited axial jump rejection",
+    "appearance": "exact frozen Q2 Lab target pixel vote from last legally delivered original detector mask",
+    "unknown": "bounded search outside original mask minus the joint support; pixels beyond search are untested",
+    "arms": {
+      "M0": "unchanged",
+      "M1": "appearance only",
+      "M2": "geometry only",
+      "M3": "intersection only",
+      "M4": "structural abstention; no candidate"
+    },
+    "mask_updates": "post-tracker wrapper. Each arm has independent Q1/Q2 causal state. Additions never mutate base tracker state",
+    "genuine_anchor": "pass-through detector mask; no recovery on reseed or invalid/stale track",
+    "reference_updates": "only a legally accepted archived detector anchor; no recovery self-training or halo projection",
+    "timebase": "archived source/delivery; independently sampled offline process times",
+    "truth": "all archived raw assets pinned; no supervision or contact outcomes in replay",
+    "protocol_scope": "seen simulation archives, conservative same-face extension; geometry and appearance are conditional evidence, not calibrated safety"
+  },
+  "source_files": {
+    "audit/visual_source_recovery.json": "45de3fdb8ee7bd55c4e2c71c83479d60f96ea028f995f31728d452c51b0a870c",
+    "configs/legacy_observation_contract.json": "205e48a08a4f009109269a689d958c7f74c54f8c054811a41b36d7c8ad67f286",
+    "configs/q2_region_support.json": "f69210bcf618f64cd36e2ff16a6598f1c3a4bc3677848d9ee17fb6a31c6bba9a",
+    "logs/transform_correctness.json": "8dd5b70d9d9257dce1203ecdf85963af3254a81f39959f5e3f64201551c3f07b",
+    "source/mask_propagation.py": "654e35e6e1e53bb09fcf91d16427db2cbcc72ae8d878c6f313173c6d50ed7f0f",
+    "source/prepare_causal_mask_prop.py": "e008db52c4832664b7d6cb9f0cc2803b8245ee998766f63f15e6571d2972dfc4",
+    "source/region_recovery.py": "d4d73896e2762b5ae2217246b345b6c91898a10ce2b37e62f99a789aca38e318",
+    "source/region_support_q2.py": "c41122c54401576235d832d7d3eb703eabcabd67d1b500e4aeaa86696b567503",
+    "source/regression_inputs.py": "c0220615412bddd6ccdf36aa5ae091ac48efceb738a992fb97a9f8a972ca368b",
+    "source/replay_causal_mask_prop.py": "cf1d15d3213dcb35cd2ebdefa2b58659e525f2398d5b2cdbe14d085005784ebd",
+    "source/replay_contact_baseline.py": "8beefdc52b14b4816e4012d62003756556c4c2b042928618063f04bf1e3e3bb4",
+    "source/replay_legacy_mask_prop.py": "12dab682cae566068d8e3cc3f737eb5242635aa4622f1b788f81430d546e6145",
+    "source/replay_region_recovery.py": "194685fc62deee4919ecae86fadef7835df3276fed72c806470c2baaca406e50",
+    "source/test_mask_propagation.py": "259b90108029bc0344e293bda9cf9f6765eff7b77cd4cf6f0108e2438b469696",
+    "source/test_region_recovery.py": "2f066dce156f8f006fea3a44ebaf8f62247a9f0787d124d3745bfef340123f5c",
+    "source_snapshot/frozen_visual/observation_pilot_vision.py": "364c634a79b2df4d181b933196babb5ca9f8b009a7d9e69bbf123fc9cca751fe",
+    "source_snapshot/frozen_visual/quality_gate.py": "bd01c95b45c6e5dbbcea9b13107f43e614e33f178cc9f70dc366f63956c6d433",
+    "source_snapshot/frozen_visual/quality_protocol.json": "6db34c40b6d1e652c37dd4a863ee57f04b028a17e43cc3933f14fcb5cd78b4a5",
+    "source_snapshot/frozen_visual/tracking_algorithms.py": "f57719e8f9b782c87c7e231afca55f5b72813ec9d6280cd4033471300decfed9",
+    "source_snapshot/frozen_visual/tracking_frozen.json": "ab72b880c00823fed7ff140cdac627da4620d8b8cf1c40ffe4bc41174feaecf0",
+    "source_snapshot/propagation_variant/tracker_raster_hook.patch": "58e58714fdb1dca8cc45274b2aa12756f0037b4d1a65927292708e258959cc90",
+    "source_snapshot/propagation_variant/tracking_with_raster_hook.py": "99e306cffa5579dc52a9ce199e3bc07f6523f95884b4ec4b56e825ee15f5bafe"
+  },
+  "parent_baseline_version": "SIM-VT-MASK-PROP-01_20261121T092955Z_b150a4",
+  "parent_checksum_sha256": "7e96b798252f6dc4596b6892aefced1e9c77098a40b3c6f76f5e2f2b61d3fd38",
+  "inputs": {
+    "CONTACT__nominal": {
+      "input": {
+        "path": "configs/candidate_inputs/CONTACT__nominal.json",
+        "sha256": "ddc2865cd0572c19501aa75bd8a3f7589364838441a54c401e4fa09bad9053ca",
+        "archive_schedule": {
+          "path": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508/raw/contact_attempt_001/vision/frames.jsonl",
+          "sha256": "85d736587e5d14272a722010fb8ade533109ac66ddb337d359a8ba3d56b47956"
+        },
+        "original_observation_manifest_sha256": "6dbb788343e640f5b07d37f94315a20113820effc7dd7f745470ecd44731578d",
+        "exposures": 1013
+      },
+      "baseline_path": "SIM-VT-MASK-PROP-01_20261121T092955Z_b150a4/predictions/causal/CONTACT__nominal/causal_rows.jsonl",
+      "baseline_sha": "315afca4fe6f635a863f3f6c100ad968d3d6580558ee3fd4fb5a2771ad268020",
+      "baseline_receipt_path": "SIM-VT-MASK-PROP-01_20261121T092955Z_b150a4/predictions/causal/CONTACT__nominal/causal_replay_receipt.json",
+      "baseline_receipt_sha": "629a3dd6f3503c7f445f312dbeaa9cebfce271d4ae7c3707c74efb4f7fb0318c",
+      "scope": "versions"
+    },
+    "N1__assumed_detector_delivery_gap": {
+      "input": {
+        "path": "configs/candidate_inputs/N1__assumed_detector_delivery_gap.json",
+        "sha256": "26a3ea00a0c736b5d2012ed7fa4a5454b36465d7e145884ccc74406c1c165d5f",
+        "archive_schedule": {
+          "path": "SIM-VT-QUALITY-TRAJ-01_20261121T044849Z_8ea49b/replays/N1/branches/assumed_detector_delivery_gap/delivery_rows.jsonl",
+          "sha256": "a5c2d4fda01962772800cf8ce12d471f7d76b61eadacf23755bf1286c2666e9a"
+        },
+        "original_observation_manifest_sha256": "de67871f460f684cb09854366cc1bbcadaf9083b2e969f110064770c5235cd87",
+        "exposures": 55
+      },
+      "baseline_path": "SIM-VT-MASK-PROP-01_20261121T092955Z_b150a4/predictions/causal/N1__assumed_detector_delivery_gap/causal_rows.jsonl",
+      "baseline_sha": "688285437a025f66469d54c70932b9cf4ab411503d57c0a729967d8a3880df82",
+      "baseline_receipt_path": "SIM-VT-MASK-PROP-01_20261121T092955Z_b150a4/predictions/causal/N1__assumed_detector_delivery_gap/causal_replay_receipt.json",
+      "baseline_receipt_sha": "dc2f3a3be2bed6939362605bcc2a95027f20c667acbdbf3885ef0418a1c059af",
+      "scope": "versions"
+    },
+    "N1__native": {
+      "input": {
+        "path": "configs/candidate_inputs/N1__native.json",
+        "sha256": "0c62beb71a209540c5c03779b1b885071fbf9ba9eaa381fe0f988c1a3b98bc74",
+        "archive_schedule": {
+          "path": "SIM-VT-QUALITY-TRAJ-01_20261121T044849Z_8ea49b/replays/N1/branches/native/delivery_rows.jsonl",
+          "sha256": "4b4cc122acbb1800df8e93559ffedfae6fa124936fed959e3728100d968266a1"
+        },
+        "original_observation_manifest_sha256": "1749f6e892a180696d4df5bc825c54459fcb500ea72a65a3a512950236222d3b",
+        "exposures": 55
+      },
+      "baseline_path": "SIM-VT-MASK-PROP-01_20261121T092955Z_b150a4/predictions/causal/N1__native/causal_rows.jsonl",
+      "baseline_sha": "9d7796ebd09105a7abb9bbd0670e25152081336f284fce6a03a308defea6f350",
+      "baseline_receipt_path": "SIM-VT-MASK-PROP-01_20261121T092955Z_b150a4/predictions/causal/N1__native/causal_replay_receipt.json",
+      "baseline_receipt_sha": "dd1a99c00e15a13642e5ddbabb01b24378610228ab33201d4f5175d4fb1cd24e",
+      "scope": "versions"
+    },
+    "N2__assumed_detector_delivery_gap": {
+      "input": {
+        "path": "configs/candidate_inputs/N2__assumed_detector_delivery_gap.json",
+        "sha256": "a0bef4822f3fb66b9d95bfc0582ab8d60171610839d843b457c007f63d5ffd85",
+        "archive_schedule": {
+          "path": "SIM-VT-QUALITY-TRAJ-01_20261121T044849Z_8ea49b/replays/N2/branches/assumed_detector_delivery_gap/delivery_rows.jsonl",
+          "sha256": "c522d0267a67613234aea1f4a16f99a472d911aff56ff3287bb7bfbcf6e3c982"
+        },
+        "original_observation_manifest_sha256": "40906f9f6c38707257aa5d77a52692dc3894fe7c27533432fae542e0d5d730b8",
+        "exposures": 277
+      },
+      "baseline_path": "SIM-VT-MASK-PROP-01_20261121T092955Z_b150a4/predictions/causal/N2__assumed_detector_delivery_gap/causal_rows.jsonl",
+      "baseline_sha": "2831d4ef33e839d909d721c2f96fbe2c4237e145f0ea62fc48397038d5e0238b",
+      "baseline_receipt_path": "SIM-VT-MASK-PROP-01_20261121T092955Z_b150a4/predictions/causal/N2__assumed_detector_delivery_gap/causal_replay_receipt.json",
+      "baseline_receipt_sha": "5fb8d1b537c733d3c7850798ce4b7c27e798f165a7e85b6a478e863b01502e70",
+      "scope": "versions"
+    },
+    "N2__native": {
+      "input": {
+        "path": "configs/candidate_inputs/N2__native.json",
+        "sha256": "0bbd9ebba60fbf7db551839df4f44b434dd97e0eb0762a30aa9c5d662349e348",
+        "archive_schedule": {
+          "path": "SIM-VT-QUALITY-TRAJ-01_20261121T044849Z_8ea49b/replays/N2/branches/native/delivery_rows.jsonl",
+          "sha256": "c80f6830dcc240bee0af332a3cf124de23b3f4f0351684ebd5353562ba5c4eee"
+        },
+        "original_observation_manifest_sha256": "ac286a8f5e632307fff977b0cebee0be7224fde4f0ff84353eebe6743f48ba90",
+        "exposures": 277
+      },
+      "baseline_path": "SIM-VT-MASK-PROP-01_20261121T092955Z_b150a4/predictions/causal/N2__native/causal_rows.jsonl",
+      "baseline_sha": "3e9176465d32161538965d9e23c387c81274dae7941c86c2113d51534bdb7a8d",
+      "baseline_receipt_path": "SIM-VT-MASK-PROP-01_20261121T092955Z_b150a4/predictions/causal/N2__native/causal_replay_receipt.json",
+      "baseline_receipt_sha": "4aaee335809b2ea51084b89b779222240b0872873a631b68072876a5b7277bdf",
+      "scope": "versions"
+    },
+    "N3__assumed_detector_delivery_gap": {
+      "input": {
+        "path": "configs/candidate_inputs/N3__assumed_detector_delivery_gap.json",
+        "sha256": "c7ea16e18142eddb42a6af9142d8305c9ed8d95d466420027d56a4292e2ba373",
+        "archive_schedule": {
+          "path": "SIM-VT-QUALITY-TRAJ-01_20261121T044849Z_8ea49b/replays/N3/branches/assumed_detector_delivery_gap/delivery_rows.jsonl",
+          "sha256": "f9830578be0984a0b220b53564ab209a855c49a2605186480855f42670ed0b37"
+        },
+        "original_observation_manifest_sha256": "420ddfa9afe70fe05e245afc960d453cefad6a740276310e468cfa45fe32f768",
+        "exposures": 143
+      },
+      "baseline_path": "SIM-VT-MASK-PROP-01_20261121T092955Z_b150a4/predictions/causal/N3__assumed_detector_delivery_gap/causal_rows.jsonl",
+      "baseline_sha": "e8e8e0180bfc8b93496b509c0986ca786bcfa77392c41571d42b0f0675f7787b",
+      "baseline_receipt_path": "SIM-VT-MASK-PROP-01_20261121T092955Z_b150a4/predictions/causal/N3__assumed_detector_delivery_gap/causal_replay_receipt.json",
+      "baseline_receipt_sha": "39c4b4cc107574dc8cd60d8adb4a52e41ee20235d780314b546fecbea886b5ad",
+      "scope": "versions"
+    },
+    "N3__native": {
+      "input": {
+        "path": "configs/candidate_inputs/N3__native.json",
+        "sha256": "04eadd50b693a3258f39db23bfbfbb10add6974925a4fd45a3595bf7beac3359",
+        "archive_schedule": {
+          "path": "SIM-VT-QUALITY-TRAJ-01_20261121T044849Z_8ea49b/replays/N3/branches/native/delivery_rows.jsonl",
+          "sha256": "a19d5b003b9a0dcf97f2868d7803937bd176bf27146aac1b356d5f3b4b54aa0e"
+        },
+        "original_observation_manifest_sha256": "3d318504a3a25c20fe2aa0ac5ce49069b8e21dba9ac7c8dd6e4d5ac0dee710c1",
+        "exposures": 143
+      },
+      "baseline_path": "SIM-VT-MASK-PROP-01_20261121T092955Z_b150a4/predictions/causal/N3__native/causal_rows.jsonl",
+      "baseline_sha": "15a36fcf2ea29594a0eac3266e60b1a26bc61970ca71174364d97322154bdecd",
+      "baseline_receipt_path": "SIM-VT-MASK-PROP-01_20261121T092955Z_b150a4/predictions/causal/N3__native/causal_replay_receipt.json",
+      "baseline_receipt_sha": "663b1e5f6c09247f013e824645f40ae8bef70d6c300d45a36dd425dd79882e18",
+      "scope": "versions"
+    },
+    "view_clip_01__nominal_archive": {
+      "input": {
+        "path": "configs/candidate_inputs/view_clip_01__nominal_archive.json",
+        "sha256": "dd86f6eac05f9baf5a7a9d07d3dc895a7e39046a966bc9d42b1165c132f70276",
+        "archive_schedule": {
+          "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/tracker_approved_index/view_clip_01.jsonl",
+          "sha256": "6c0e78a121175d2f9120560c405e9f3d700a69e26368526198270b170e63a4e3"
+        },
+        "original_observation_manifest_sha256": "4eaa1008549f62ee0fe58f2c57d6577c3adf0d31f869c3025f788b642b2dda54",
+        "exposures": 77
+      },
+      "baseline_path": "SIM-VT-MASK-PROP-01_20261121T092955Z_b150a4/predictions/causal/view_clip_01__nominal_archive/causal_rows.jsonl",
+      "baseline_sha": "7c9d0b336eb47e0f45d1f2ba3e6004b1b3562e8d07aefad7936d5006a93d99b0",
+      "baseline_receipt_path": "SIM-VT-MASK-PROP-01_20261121T092955Z_b150a4/predictions/causal/view_clip_01__nominal_archive/causal_replay_receipt.json",
+      "baseline_receipt_sha": "626035acb2e2fbb995ed4ba8775f4f6f7c92d945620755f36abe09305a2e119d",
+      "scope": "versions"
+    },
+    "view_contact_01__nominal_archive": {
+      "input": {
+        "path": "configs/candidate_inputs/view_contact_01__nominal_archive.json",
+        "sha256": "cdeaa66c6d5ea6afdada1e46513c0791e3abc82b143a9532f48cafa884d5bfeb",
+        "archive_schedule": {
+          "path": "SIM-VT-TRACK-01_20261119T072254Z_4f4936/datasets/derived/tracker_approved_index/view_contact_01.jsonl",
+          "sha256": "0cef8ec9ed50ad8908c234e18ebb6407b02abb296f0f631bf21485204cf1461a"
+        },
+        "original_observation_manifest_sha256": "52053e5ed396e0479e35bd9014310aae065c4b3a9b1bdfecb56e6e594f05f9a0",
+        "exposures": 176
+      },
+      "baseline_path": "SIM-VT-MASK-PROP-01_20261121T092955Z_b150a4/predictions/causal/view_contact_01__nominal_archive/causal_rows.jsonl",
+      "baseline_sha": "b0d27f5ef61032c84aaf26b1680bcf8170c137db29efd92c8bff5af8e9381edc",
+      "baseline_receipt_path": "SIM-VT-MASK-PROP-01_20261121T092955Z_b150a4/predictions/causal/view_contact_01__nominal_archive/causal_replay_receipt.json",
+      "baseline_receipt_sha": "fbde57062c380731b63131565b44d7758e366f14612e0052fcbd35865535c5dc",
+      "scope": "versions"
+    },
+    "CONTACT__nominal_prefix1007": {
+      "input": {
+        "path": "configs/candidate_inputs/CONTACT__nominal_prefix1007.json",
+        "sha256": "c6280cb1cb41ca8d523f5980cd292195914398e31a0d9c7153e4fcc4b48bc5bb",
+        "exposures": 1007
+      },
+      "baseline_path": "raw_references/CONTACT__nominal_prefix1007_baseline_rows.jsonl",
+      "baseline_sha": "ceda4b47f2b28fc15cef3405b4deab788a6bd24349b01b7ab5bf51959510077c",
+      "parent_baseline_sha": "315afca4fe6f635a863f3f6c100ad968d3d6580558ee3fd4fb5a2771ad268020",
+      "scope": "local_independently_truncated"
+    }
+  },
+  "iou_diagnostic_min": 0.5,
+  "fit_or_threshold_sweep": false
+}

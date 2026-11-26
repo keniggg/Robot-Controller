@@ -1,0 +1,38 @@
+{
+  "elf": "af5f7bed1a6768c5113953590e0ada5e2b15c7f27fedc77066597a7d7fd08173",
+  "source": "25f1906c91abd6e0436c54c31a55c21404e0303156d4402e3c02cf9ebb4fc1d9",
+  "observer": "14f4dfb86f216dd2d928df9d6931bc0a0c91b52a8b935bb267de5960941c01fe",
+  "edge": "70cb689eedc4750686d39379fb7bbb858d79794d479e1eeca5eed5205da31efc",
+  "compiler": "6cb2d84ccd9fd3485d4e47ba032e626be65692601c38fad46866a6b565f3100f",
+  "gdb": "1fe6386e83c2d637867ea1bf9413788a9225aa096f4559360ed1818f304366e4",
+  "sites": {
+    "begin": 4198939,
+    "end": 4198950,
+    "step_body": 4198844,
+    "step_end": 4198939,
+    "primary": 4210776,
+    "alloc_call": 4199015,
+    "alloc_return": 4199020,
+    "step_call": 4199063,
+    "step_return": 4199068,
+    "free_call": 4199107,
+    "free_return": 4199112
+  },
+  "needed": "\nDynamic section at offset 0x2e20 contains 24 entries:\n  Tag        Type                         Name/Value\n 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]\n 0x000000000000000c (INIT)               0x401000\n 0x000000000000000d (FINI)               0x4013a8\n 0x0000000000000019 (INIT_ARRAY)         0x403e10\n 0x000000000000001b (INIT_ARRAYSZ)       8 (bytes)\n 0x000000000000001a (FINI_ARRAY)         0x403e18\n 0x000000000000001c (FINI_ARRAYSZ)       8 (bytes)\n 0x000000006ffffef5 (GNU_HASH)           0x4003a0\n 0x0000000000000005 (STRTAB)             0x400438\n 0x0000000000000006 (SYMTAB)             0x4003c0\n 0x000000000000000a (STRSZ)              89 (bytes)\n 0x000000000000000b (SYMENT)             24 (bytes)\n 0x0000000000000015 (DEBUG)              0x0\n 0x0000000000000003 (PLTGOT)             0x404000\n 0x0000000000000002 (PLTRELSZ)           48 (bytes)\n 0x0000000000000014 (PLTREL)             RELA\n 0x0000000000000017 (JMPREL)             0x400500\n 0x0000000000000007 (RELA)               0x4004d0\n 0x0000000000000008 (RELASZ)             48 (bytes)\n 0x0000000000000009 (RELAENT)            24 (bytes)\n 0x000000006ffffffe (VERNEED)            0x4004a0\n 0x000000006fffffff (VERNEEDNUM)         1\n 0x000000006ffffff0 (VERSYM)             0x400492\n 0x0000000000000000 (NULL)               0x0\n",
+  "imports": "                 w __gmon_start__\n                 U __libc_start_main\n                 U __stack_chk_fail\n                 U _exit\n",
+  "argv": [
+    "/usr/bin/x86_64-linux-gnu-gcc-9",
+    "-std=c11",
+    "-g",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-no-pie",
+    "-fno-omit-frame-pointer",
+    "-fno-inline",
+    "-O0",
+    "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29/counter_link/live_probe/register_fixture.c",
+    "-o",
+    "/home/zhuyupei/ssd_data/\u5927\u8bba\u6587/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06K-PREBUILD-02_20261125T045822Z_a27c29/counter_link/live_probe/attempt01/register_fixture"
+  ]
+}

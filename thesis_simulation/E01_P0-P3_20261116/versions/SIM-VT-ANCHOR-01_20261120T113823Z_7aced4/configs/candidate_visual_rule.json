@@ -1,0 +1,12 @@
+{
+  "selection": "first historical-source candidate with passing native geometric checks and current-scene frozen qualified_anchor plus offline visible-carton match",
+  "max_candidates": 3,
+  "diagnostic_visible_mask_iou_min": 0.5,
+  "positive_rule_use": "offline candidate development score only",
+  "camera": "unknown_rgbd",
+  "rgb": "full calibrated bare wrist raster",
+  "detection": "frozen original YOLO and original prediction-domain depth acceptance",
+  "candidate_is_formal_run": false,
+  "physical_time_increment": 0,
+  "visible_mask_inputs_to_sensor_predictor": false
+}

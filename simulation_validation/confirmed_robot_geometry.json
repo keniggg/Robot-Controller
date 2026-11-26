@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "selected_geometry": "A",
+  "user_statement": "左侧 A（生产 URDF／v5.5）",
+  "source_mesh": "src/real-arm/alicia_d_descriptions/meshes/Grasp_base.STL",
+  "mesh_sha256": "ac32d9d5aada7ef2d49a76fefa06fc0c5262567488192020260bbce6475cff48",
+  "unknown_object_physics_ready": false,
+  "reason": "A optical-origin/CAD contract and 50 mm actuator mapping are not yet accepted. The historical B backend remains a labelled historical reference only."
+}

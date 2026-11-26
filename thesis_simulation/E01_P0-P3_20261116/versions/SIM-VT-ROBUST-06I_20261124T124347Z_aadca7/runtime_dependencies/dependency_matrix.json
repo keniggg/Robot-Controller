@@ -1,0 +1,707 @@
+[
+  {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/libmujoco.so.3.2.3",
+    "sha256": "78f5455cbcbc2b4c1452f09a096aaa1d79893d63bbeb0bad93f610ddde19d264",
+    "current_sha256": "78f5455cbcbc2b4c1452f09a096aaa1d79893d63bbeb0bad93f610ddde19d264",
+    "bytes": 4694688,
+    "archive_copy": "runtime_dependencies/frozen_bytes/78f5455cbcbc2b4c1452f09a096aaa1d79893d63bbeb0bad93f610ddde19d264/libmujoco.so.3.2.3",
+    "copy_sha256": "78f5455cbcbc2b4c1452f09a096aaa1d79893d63bbeb0bad93f610ddde19d264",
+    "source_mode": "0o664",
+    "windows_status": "BYTES_VERIFIED",
+    "windows_source": "D:\\成信研究生院\\论文写作辅助工具\\大论文写作\\ubuntu文件供codex使用\\交接包\\SIM-VT-ROBUST-06F_20261124T085611Z_3fe88f_WINDOWS_HANDOFF.zip!audit/originals/runtime/mujoco/libmujoco.so.3.2.3",
+    "role": "DSO",
+    "version": "MuJoCo 3.2.3",
+    "abi": "ELF64",
+    "machine": "Advanced Micro Devices X86-64",
+    "build_id": [],
+    "os_abi": "UNIX - System V",
+    "soname": [
+      "libmujoco.so.3.2.3"
+    ],
+    "signed_manifest": true,
+    "native_worker_mapping": null,
+    "python_import_in_witness": null,
+    "preinit_observations": {
+      "one_shot_build": {
+        "sha256": "78f5455cbcbc2b4c1452f09a096aaa1d79893d63bbeb0bad93f610ddde19d264",
+        "maps": true,
+        "dl_iterate_phdr": true,
+        "map_dev": "08:11",
+        "map_inode": 14288636,
+        "phdr_segments": 10
+      },
+      "zero_budget_build": {
+        "sha256": "78f5455cbcbc2b4c1452f09a096aaa1d79893d63bbeb0bad93f610ddde19d264",
+        "maps": true,
+        "dl_iterate_phdr": true,
+        "map_dev": "08:11",
+        "map_inode": 14288636,
+        "phdr_segments": 10
+      }
+    }
+  },
+  {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06G_20261124T103641Z_0bd430/authorization/ticket.py",
+    "sha256": "9e94155cc6a48fe39002e444a6a8e5f1aa518a25842e3127258abcdd3c53b549",
+    "current_sha256": "9e94155cc6a48fe39002e444a6a8e5f1aa518a25842e3127258abcdd3c53b549",
+    "bytes": 2898,
+    "archive_copy": "runtime_dependencies/frozen_bytes/9e94155cc6a48fe39002e444a6a8e5f1aa518a25842e3127258abcdd3c53b549/ticket.py",
+    "copy_sha256": "9e94155cc6a48fe39002e444a6a8e5f1aa518a25842e3127258abcdd3c53b549",
+    "source_mode": "0o664",
+    "windows_status": "BYTES_VERIFIED",
+    "windows_source": "inputs/06G_WINDOWS_HANDOFF.zip!authorization/ticket.py",
+    "role": "PYTHON_SOURCE",
+    "version": "06G SHA-pinned Python source",
+    "abi": "not an ELF",
+    "machine": null,
+    "build_id": [],
+    "os_abi": null,
+    "soname": [],
+    "signed_manifest": true,
+    "native_worker_mapping": null,
+    "python_import_in_witness": false
+  },
+  {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06G_20261124T103641Z_0bd430/crash_protection/ledger.py",
+    "sha256": "25561b82a75ff1364e8d431d544ad1dc1d5371dcfb48dc79bc264cb3165dc1c6",
+    "current_sha256": "25561b82a75ff1364e8d431d544ad1dc1d5371dcfb48dc79bc264cb3165dc1c6",
+    "bytes": 5351,
+    "archive_copy": "runtime_dependencies/frozen_bytes/25561b82a75ff1364e8d431d544ad1dc1d5371dcfb48dc79bc264cb3165dc1c6/ledger.py",
+    "copy_sha256": "25561b82a75ff1364e8d431d544ad1dc1d5371dcfb48dc79bc264cb3165dc1c6",
+    "source_mode": "0o664",
+    "windows_status": "BYTES_VERIFIED",
+    "windows_source": "inputs/06G_WINDOWS_HANDOFF.zip!crash_protection/ledger.py",
+    "role": "PYTHON_SOURCE",
+    "version": "06G SHA-pinned Python source",
+    "abi": "not an ELF",
+    "machine": null,
+    "build_id": [],
+    "os_abi": null,
+    "soname": [],
+    "signed_manifest": true,
+    "native_worker_mapping": null,
+    "python_import_in_witness": false
+  },
+  {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06G_20261124T103641Z_0bd430/one_shot_executor/substitute.py",
+    "sha256": "6ece4bf1a0cb6c4463f7e6e9239be223ec620955a5912c4d4573cdf26ba5dd5d",
+    "current_sha256": "6ece4bf1a0cb6c4463f7e6e9239be223ec620955a5912c4d4573cdf26ba5dd5d",
+    "bytes": 3835,
+    "archive_copy": "runtime_dependencies/frozen_bytes/6ece4bf1a0cb6c4463f7e6e9239be223ec620955a5912c4d4573cdf26ba5dd5d/substitute.py",
+    "copy_sha256": "6ece4bf1a0cb6c4463f7e6e9239be223ec620955a5912c4d4573cdf26ba5dd5d",
+    "source_mode": "0o664",
+    "windows_status": "BYTES_VERIFIED",
+    "windows_source": "inputs/06G_WINDOWS_HANDOFF.zip!one_shot_executor/substitute.py",
+    "role": "PYTHON_SOURCE",
+    "version": "06G SHA-pinned Python source",
+    "abi": "not an ELF",
+    "machine": null,
+    "build_id": [],
+    "os_abi": null,
+    "soname": [],
+    "signed_manifest": true,
+    "native_worker_mapping": null,
+    "python_import_in_witness": false
+  },
+  {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06G_20261124T103641Z_0bd430/one_shot_executor/transaction.py",
+    "sha256": "ccd2f37d01890373a56cd1d687d5667d28e7d0d8682f6739d160b88e6b74c51c",
+    "current_sha256": "ccd2f37d01890373a56cd1d687d5667d28e7d0d8682f6739d160b88e6b74c51c",
+    "bytes": 12153,
+    "archive_copy": "runtime_dependencies/frozen_bytes/ccd2f37d01890373a56cd1d687d5667d28e7d0d8682f6739d160b88e6b74c51c/transaction.py",
+    "copy_sha256": "ccd2f37d01890373a56cd1d687d5667d28e7d0d8682f6739d160b88e6b74c51c",
+    "source_mode": "0o664",
+    "windows_status": "BYTES_VERIFIED",
+    "windows_source": "inputs/06G_WINDOWS_HANDOFF.zip!one_shot_executor/transaction.py",
+    "role": "PYTHON_SOURCE",
+    "version": "06G SHA-pinned Python source",
+    "abi": "not an ELF",
+    "machine": null,
+    "build_id": [],
+    "os_abi": null,
+    "soname": [],
+    "signed_manifest": true,
+    "native_worker_mapping": null,
+    "python_import_in_witness": false
+  },
+  {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06G_20261124T103641Z_0bd430/post_step_audit/check.py",
+    "sha256": "0411746a94ef59f7321c0cb3e6fcd130bc47fa94d1fd285b699420051add5a3b",
+    "current_sha256": "0411746a94ef59f7321c0cb3e6fcd130bc47fa94d1fd285b699420051add5a3b",
+    "bytes": 23664,
+    "archive_copy": "runtime_dependencies/frozen_bytes/0411746a94ef59f7321c0cb3e6fcd130bc47fa94d1fd285b699420051add5a3b/check.py",
+    "copy_sha256": "0411746a94ef59f7321c0cb3e6fcd130bc47fa94d1fd285b699420051add5a3b",
+    "source_mode": "0o664",
+    "windows_status": "BYTES_VERIFIED",
+    "windows_source": "inputs/06G_WINDOWS_HANDOFF.zip!post_step_audit/check.py",
+    "role": "PYTHON_SOURCE",
+    "version": "06G SHA-pinned Python source",
+    "abi": "not an ELF",
+    "machine": null,
+    "build_id": [],
+    "os_abi": null,
+    "soname": [],
+    "signed_manifest": true,
+    "native_worker_mapping": null,
+    "python_import_in_witness": false
+  },
+  {
+    "path": "/opt/ros/noetic/lib/liboctomap.so.1.9.8",
+    "sha256": "c5e1d691ea97192f2e01210db1acd3c35651b3b9b71de2a8c681295c16691695",
+    "current_sha256": "c5e1d691ea97192f2e01210db1acd3c35651b3b9b71de2a8c681295c16691695",
+    "bytes": 295240,
+    "archive_copy": "runtime_dependencies/frozen_bytes/c5e1d691ea97192f2e01210db1acd3c35651b3b9b71de2a8c681295c16691695/liboctomap.so.1.9.8",
+    "copy_sha256": "c5e1d691ea97192f2e01210db1acd3c35651b3b9b71de2a8c681295c16691695",
+    "source_mode": "0o644",
+    "windows_status": "SEALED_DIGEST_ONLY",
+    "windows_source": "archived Linux build evidence",
+    "role": "DSO",
+    "version": "ros-noetic-octomap 1.9.8-1focal.20250426.005809",
+    "abi": "ELF64",
+    "machine": "Advanced Micro Devices X86-64",
+    "build_id": [
+      "c079c88821af35a704b37d7cb8848bfea86b5556"
+    ],
+    "os_abi": "UNIX - System V",
+    "soname": [
+      "liboctomap.so.1.9"
+    ],
+    "signed_manifest": true,
+    "native_worker_mapping": null,
+    "python_import_in_witness": null,
+    "preinit_observations": {
+      "one_shot_build": {
+        "sha256": "c5e1d691ea97192f2e01210db1acd3c35651b3b9b71de2a8c681295c16691695",
+        "maps": true,
+        "dl_iterate_phdr": true,
+        "map_dev": "08:05",
+        "map_inode": 1061122,
+        "phdr_segments": 11
+      },
+      "zero_budget_build": {
+        "sha256": "c5e1d691ea97192f2e01210db1acd3c35651b3b9b71de2a8c681295c16691695",
+        "maps": true,
+        "dl_iterate_phdr": true,
+        "map_dev": "08:05",
+        "map_inode": 1061122,
+        "phdr_segments": 11
+      }
+    }
+  },
+  {
+    "path": "/opt/ros/noetic/lib/liboctomath.so.1.9.8",
+    "sha256": "38293570a02e1d35afe850b9f7c54865fc1c2ff71c2cb37dd8ac551591ffd4e8",
+    "current_sha256": "38293570a02e1d35afe850b9f7c54865fc1c2ff71c2cb37dd8ac551591ffd4e8",
+    "bytes": 27168,
+    "archive_copy": "runtime_dependencies/frozen_bytes/38293570a02e1d35afe850b9f7c54865fc1c2ff71c2cb37dd8ac551591ffd4e8/liboctomath.so.1.9.8",
+    "copy_sha256": "38293570a02e1d35afe850b9f7c54865fc1c2ff71c2cb37dd8ac551591ffd4e8",
+    "source_mode": "0o644",
+    "windows_status": "SEALED_DIGEST_ONLY",
+    "windows_source": "archived Linux build evidence",
+    "role": "DSO",
+    "version": "ros-noetic-octomap 1.9.8-1focal.20250426.005809",
+    "abi": "ELF64",
+    "machine": "Advanced Micro Devices X86-64",
+    "build_id": [
+      "f273401b000f8736bc3d27b6e159729777602011"
+    ],
+    "os_abi": "UNIX - System V",
+    "soname": [
+      "liboctomath.so.1.9"
+    ],
+    "signed_manifest": true,
+    "native_worker_mapping": null,
+    "python_import_in_witness": null,
+    "preinit_observations": {
+      "one_shot_build": {
+        "sha256": "38293570a02e1d35afe850b9f7c54865fc1c2ff71c2cb37dd8ac551591ffd4e8",
+        "maps": true,
+        "dl_iterate_phdr": true,
+        "map_dev": "08:05",
+        "map_inode": 1061124,
+        "phdr_segments": 11
+      },
+      "zero_budget_build": {
+        "sha256": "38293570a02e1d35afe850b9f7c54865fc1c2ff71c2cb37dd8ac551591ffd4e8",
+        "maps": true,
+        "dl_iterate_phdr": true,
+        "map_dev": "08:05",
+        "map_inode": 1061124,
+        "phdr_segments": 11
+      }
+    }
+  },
+  {
+    "path": "/opt/ros/noetic/lib/x86_64-linux-gnu/libfcl.so.0.6.1",
+    "sha256": "ce4c14c8d51f7b69cfb93a262a3a0b6a20d4d2be62e0465f6968100ef8a43ebe",
+    "current_sha256": "ce4c14c8d51f7b69cfb93a262a3a0b6a20d4d2be62e0465f6968100ef8a43ebe",
+    "bytes": 8185008,
+    "archive_copy": "runtime_dependencies/frozen_bytes/ce4c14c8d51f7b69cfb93a262a3a0b6a20d4d2be62e0465f6968100ef8a43ebe/libfcl.so.0.6.1",
+    "copy_sha256": "ce4c14c8d51f7b69cfb93a262a3a0b6a20d4d2be62e0465f6968100ef8a43ebe",
+    "source_mode": "0o644",
+    "windows_status": "SEALED_DIGEST_ONLY",
+    "windows_source": "archived Linux build evidence",
+    "role": "DSO",
+    "version": "ros-noetic-fcl 0.6.1-3focal.20250426.060139",
+    "abi": "ELF64",
+    "machine": "Advanced Micro Devices X86-64",
+    "build_id": [
+      "5657005d185cf1ac39a5933efd749a2d6a1213cd"
+    ],
+    "os_abi": "UNIX - GNU",
+    "soname": [
+      "libfcl.so.0.6"
+    ],
+    "signed_manifest": true,
+    "native_worker_mapping": null,
+    "python_import_in_witness": null,
+    "preinit_observations": {
+      "one_shot_build": {
+        "sha256": "ce4c14c8d51f7b69cfb93a262a3a0b6a20d4d2be62e0465f6968100ef8a43ebe",
+        "maps": true,
+        "dl_iterate_phdr": true,
+        "map_dev": "08:05",
+        "map_inode": 1061487,
+        "phdr_segments": 11
+      },
+      "zero_budget_build": {
+        "sha256": "ce4c14c8d51f7b69cfb93a262a3a0b6a20d4d2be62e0465f6968100ef8a43ebe",
+        "maps": true,
+        "dl_iterate_phdr": true,
+        "map_dev": "08:05",
+        "map_inode": 1061487,
+        "phdr_segments": 11
+      }
+    }
+  },
+  {
+    "path": "/usr/lib/x86_64-linux-gnu/ld-2.31.so",
+    "sha256": "cfd44e4341767033532d1483c8250d200ad4cdf535d0abc19064ae34cdc51ca0",
+    "current_sha256": "cfd44e4341767033532d1483c8250d200ad4cdf535d0abc19064ae34cdc51ca0",
+    "bytes": 191504,
+    "archive_copy": "runtime_dependencies/frozen_bytes/cfd44e4341767033532d1483c8250d200ad4cdf535d0abc19064ae34cdc51ca0/ld-2.31.so",
+    "copy_sha256": "cfd44e4341767033532d1483c8250d200ad4cdf535d0abc19064ae34cdc51ca0",
+    "source_mode": "0o755",
+    "windows_status": "SEALED_DIGEST_ONLY",
+    "windows_source": "archived Linux build evidence",
+    "role": "DSO",
+    "version": "libc6:amd64 2.31-0ubuntu9.18",
+    "abi": "ELF64",
+    "machine": "Advanced Micro Devices X86-64",
+    "build_id": [
+      "db3ae442c4308e6250049fb6159c302cf4274fa2"
+    ],
+    "os_abi": "UNIX - System V",
+    "soname": [
+      "ld-linux-x86-64.so.2"
+    ],
+    "signed_manifest": true,
+    "native_worker_mapping": null,
+    "python_import_in_witness": null,
+    "preinit_observations": {
+      "one_shot_build": {
+        "sha256": "cfd44e4341767033532d1483c8250d200ad4cdf535d0abc19064ae34cdc51ca0",
+        "maps": true,
+        "dl_iterate_phdr": true,
+        "map_dev": "08:05",
+        "map_inode": 1181857,
+        "phdr_segments": 11
+      },
+      "zero_budget_build": {
+        "sha256": "cfd44e4341767033532d1483c8250d200ad4cdf535d0abc19064ae34cdc51ca0",
+        "maps": true,
+        "dl_iterate_phdr": true,
+        "map_dev": "08:05",
+        "map_inode": 1181857,
+        "phdr_segments": 11
+      }
+    }
+  },
+  {
+    "path": "/usr/lib/x86_64-linux-gnu/libc-2.31.so",
+    "sha256": "53b909551f8e581120ddc2d24cfb5df76c52e3c2e2a5dac0d202b25638b3e902",
+    "current_sha256": "53b909551f8e581120ddc2d24cfb5df76c52e3c2e2a5dac0d202b25638b3e902",
+    "bytes": 2029592,
+    "archive_copy": "runtime_dependencies/frozen_bytes/53b909551f8e581120ddc2d24cfb5df76c52e3c2e2a5dac0d202b25638b3e902/libc-2.31.so",
+    "copy_sha256": "53b909551f8e581120ddc2d24cfb5df76c52e3c2e2a5dac0d202b25638b3e902",
+    "source_mode": "0o755",
+    "windows_status": "SEALED_DIGEST_ONLY",
+    "windows_source": "archived Linux build evidence",
+    "role": "DSO",
+    "version": "libc6:amd64 2.31-0ubuntu9.18",
+    "abi": "ELF64",
+    "machine": "Advanced Micro Devices X86-64",
+    "build_id": [
+      "5792732f783158c66fb4f3756458ca24e46e827d"
+    ],
+    "os_abi": "UNIX - GNU",
+    "soname": [
+      "libc.so.6"
+    ],
+    "signed_manifest": true,
+    "native_worker_mapping": null,
+    "python_import_in_witness": null,
+    "preinit_observations": {
+      "one_shot_build": {
+        "sha256": "53b909551f8e581120ddc2d24cfb5df76c52e3c2e2a5dac0d202b25638b3e902",
+        "maps": true,
+        "dl_iterate_phdr": true,
+        "map_dev": "08:05",
+        "map_inode": 1181871,
+        "phdr_segments": 14
+      },
+      "zero_budget_build": {
+        "sha256": "53b909551f8e581120ddc2d24cfb5df76c52e3c2e2a5dac0d202b25638b3e902",
+        "maps": true,
+        "dl_iterate_phdr": true,
+        "map_dev": "08:05",
+        "map_inode": 1181871,
+        "phdr_segments": 14
+      }
+    }
+  },
+  {
+    "path": "/usr/lib/x86_64-linux-gnu/libccd.so.2.0",
+    "sha256": "97ebc187a68299826123900fd72ac818a3ba65b12036af38113bff3c4b6169e5",
+    "current_sha256": "97ebc187a68299826123900fd72ac818a3ba65b12036af38113bff3c4b6169e5",
+    "bytes": 43928,
+    "archive_copy": "runtime_dependencies/frozen_bytes/97ebc187a68299826123900fd72ac818a3ba65b12036af38113bff3c4b6169e5/libccd.so.2.0",
+    "copy_sha256": "97ebc187a68299826123900fd72ac818a3ba65b12036af38113bff3c4b6169e5",
+    "source_mode": "0o644",
+    "windows_status": "SEALED_DIGEST_ONLY",
+    "windows_source": "archived Linux build evidence",
+    "role": "DSO",
+    "version": "libccd2:amd64 2.1-1",
+    "abi": "ELF64",
+    "machine": "Advanced Micro Devices X86-64",
+    "build_id": [
+      "e01d7efa285fc2110b86600b936934f6bc6ab068"
+    ],
+    "os_abi": "UNIX - System V",
+    "soname": [
+      "libccd.so.2"
+    ],
+    "signed_manifest": true,
+    "native_worker_mapping": null,
+    "python_import_in_witness": null,
+    "preinit_observations": {
+      "one_shot_build": {
+        "sha256": "97ebc187a68299826123900fd72ac818a3ba65b12036af38113bff3c4b6169e5",
+        "maps": true,
+        "dl_iterate_phdr": true,
+        "map_dev": "08:05",
+        "map_inode": 1210339,
+        "phdr_segments": 9
+      },
+      "zero_budget_build": {
+        "sha256": "97ebc187a68299826123900fd72ac818a3ba65b12036af38113bff3c4b6169e5",
+        "maps": true,
+        "dl_iterate_phdr": true,
+        "map_dev": "08:05",
+        "map_inode": 1210339,
+        "phdr_segments": 9
+      }
+    }
+  },
+  {
+    "path": "/usr/lib/x86_64-linux-gnu/libcrypto.so.1.1",
+    "sha256": "bf99926de2ce739d3fdccc4a551d97d64aac6e968589aaad9dc4ac8d143b519a",
+    "current_sha256": "bf99926de2ce739d3fdccc4a551d97d64aac6e968589aaad9dc4ac8d143b519a",
+    "bytes": 2958176,
+    "archive_copy": "runtime_dependencies/frozen_bytes/bf99926de2ce739d3fdccc4a551d97d64aac6e968589aaad9dc4ac8d143b519a/libcrypto.so.1.1",
+    "copy_sha256": "bf99926de2ce739d3fdccc4a551d97d64aac6e968589aaad9dc4ac8d143b519a",
+    "source_mode": "0o644",
+    "windows_status": "SEALED_DIGEST_ONLY",
+    "windows_source": "archived Linux build evidence",
+    "role": "DSO",
+    "version": "libssl1.1:amd64 1.1.1f-1ubuntu2.24",
+    "abi": "ELF64",
+    "machine": "Advanced Micro Devices X86-64",
+    "build_id": [
+      "6ca0e5126699c71d4f42c7a41d61bd4b3d214a6d"
+    ],
+    "os_abi": "UNIX - System V",
+    "soname": [
+      "libcrypto.so.1.1"
+    ],
+    "signed_manifest": true,
+    "native_worker_mapping": null,
+    "python_import_in_witness": null,
+    "preinit_observations": {
+      "one_shot_build": {
+        "sha256": "bf99926de2ce739d3fdccc4a551d97d64aac6e968589aaad9dc4ac8d143b519a",
+        "maps": true,
+        "dl_iterate_phdr": true,
+        "map_dev": "08:05",
+        "map_inode": 1180175,
+        "phdr_segments": 9
+      },
+      "zero_budget_build": {
+        "sha256": "bf99926de2ce739d3fdccc4a551d97d64aac6e968589aaad9dc4ac8d143b519a",
+        "maps": true,
+        "dl_iterate_phdr": true,
+        "map_dev": "08:05",
+        "map_inode": 1180175,
+        "phdr_segments": 9
+      }
+    }
+  },
+  {
+    "path": "/usr/lib/x86_64-linux-gnu/libdl-2.31.so",
+    "sha256": "e0d0cace80b627e50ca3f7b621b64917677c27c74077080854d57cf4e548edc6",
+    "current_sha256": "e0d0cace80b627e50ca3f7b621b64917677c27c74077080854d57cf4e548edc6",
+    "bytes": 18848,
+    "archive_copy": "runtime_dependencies/frozen_bytes/e0d0cace80b627e50ca3f7b621b64917677c27c74077080854d57cf4e548edc6/libdl-2.31.so",
+    "copy_sha256": "e0d0cace80b627e50ca3f7b621b64917677c27c74077080854d57cf4e548edc6",
+    "source_mode": "0o644",
+    "windows_status": "SEALED_DIGEST_ONLY",
+    "windows_source": "archived Linux build evidence",
+    "role": "DSO",
+    "version": "libc6:amd64 2.31-0ubuntu9.18",
+    "abi": "ELF64",
+    "machine": "Advanced Micro Devices X86-64",
+    "build_id": [
+      "9c027be0ded30b025739f52dd6670772e0e56719"
+    ],
+    "os_abi": "UNIX - System V",
+    "soname": [
+      "libdl.so.2"
+    ],
+    "signed_manifest": true,
+    "native_worker_mapping": null,
+    "python_import_in_witness": null,
+    "preinit_observations": {
+      "one_shot_build": {
+        "sha256": "e0d0cace80b627e50ca3f7b621b64917677c27c74077080854d57cf4e548edc6",
+        "maps": true,
+        "dl_iterate_phdr": true,
+        "map_dev": "08:05",
+        "map_inode": 1181873,
+        "phdr_segments": 11
+      },
+      "zero_budget_build": {
+        "sha256": "e0d0cace80b627e50ca3f7b621b64917677c27c74077080854d57cf4e548edc6",
+        "maps": true,
+        "dl_iterate_phdr": true,
+        "map_dev": "08:05",
+        "map_inode": 1181873,
+        "phdr_segments": 11
+      }
+    }
+  },
+  {
+    "path": "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+    "sha256": "489803ded8a4d803e2c792763a2767c12185f5764b7bba080742d14ef2452b27",
+    "current_sha256": "489803ded8a4d803e2c792763a2767c12185f5764b7bba080742d14ef2452b27",
+    "bytes": 104984,
+    "archive_copy": "runtime_dependencies/frozen_bytes/489803ded8a4d803e2c792763a2767c12185f5764b7bba080742d14ef2452b27/libgcc_s.so.1",
+    "copy_sha256": "489803ded8a4d803e2c792763a2767c12185f5764b7bba080742d14ef2452b27",
+    "source_mode": "0o644",
+    "windows_status": "SEALED_DIGEST_ONLY",
+    "windows_source": "archived Linux build evidence",
+    "role": "DSO",
+    "version": "libgcc-s1:amd64 10.5.0-1ubuntu1~20.04",
+    "abi": "ELF64",
+    "machine": "Advanced Micro Devices X86-64",
+    "build_id": [
+      "8296a8ef14673927602c39ff755abfe97732dc6f"
+    ],
+    "os_abi": "UNIX - System V",
+    "soname": [
+      "libgcc_s.so.1"
+    ],
+    "signed_manifest": true,
+    "native_worker_mapping": null,
+    "python_import_in_witness": null,
+    "preinit_observations": {
+      "one_shot_build": {
+        "sha256": "489803ded8a4d803e2c792763a2767c12185f5764b7bba080742d14ef2452b27",
+        "maps": true,
+        "dl_iterate_phdr": true,
+        "map_dev": "08:05",
+        "map_inode": 1181835,
+        "phdr_segments": 11
+      },
+      "zero_budget_build": {
+        "sha256": "489803ded8a4d803e2c792763a2767c12185f5764b7bba080742d14ef2452b27",
+        "maps": true,
+        "dl_iterate_phdr": true,
+        "map_dev": "08:05",
+        "map_inode": 1181835,
+        "phdr_segments": 11
+      }
+    }
+  },
+  {
+    "path": "/usr/lib/x86_64-linux-gnu/libjson-c.so.4.0.0",
+    "sha256": "3768995f31e8e83e3bc8945d156677b3fd3d2e6d5444a57b62290f28b9b0e2aa",
+    "current_sha256": "3768995f31e8e83e3bc8945d156677b3fd3d2e6d5444a57b62290f28b9b0e2aa",
+    "bytes": 67912,
+    "archive_copy": "runtime_dependencies/frozen_bytes/3768995f31e8e83e3bc8945d156677b3fd3d2e6d5444a57b62290f28b9b0e2aa/libjson-c.so.4.0.0",
+    "copy_sha256": "3768995f31e8e83e3bc8945d156677b3fd3d2e6d5444a57b62290f28b9b0e2aa",
+    "source_mode": "0o644",
+    "windows_status": "SEALED_DIGEST_ONLY",
+    "windows_source": "archived Linux build evidence",
+    "role": "DSO",
+    "version": "libjson-c4:amd64 0.13.1+dfsg-7ubuntu0.3",
+    "abi": "ELF64",
+    "machine": "Advanced Micro Devices X86-64",
+    "build_id": [
+      "77b180874e310ed9b78e1b4cd9e90c5ff286d414"
+    ],
+    "os_abi": "UNIX - System V",
+    "soname": [
+      "libjson-c.so.4"
+    ],
+    "signed_manifest": true,
+    "native_worker_mapping": null,
+    "python_import_in_witness": null,
+    "preinit_observations": {
+      "one_shot_build": {
+        "sha256": "3768995f31e8e83e3bc8945d156677b3fd3d2e6d5444a57b62290f28b9b0e2aa",
+        "maps": true,
+        "dl_iterate_phdr": true,
+        "map_dev": "08:05",
+        "map_inode": 1187509,
+        "phdr_segments": 12
+      },
+      "zero_budget_build": {
+        "sha256": "3768995f31e8e83e3bc8945d156677b3fd3d2e6d5444a57b62290f28b9b0e2aa",
+        "maps": true,
+        "dl_iterate_phdr": true,
+        "map_dev": "08:05",
+        "map_inode": 1187509,
+        "phdr_segments": 12
+      }
+    }
+  },
+  {
+    "path": "/usr/lib/x86_64-linux-gnu/libm-2.31.so",
+    "sha256": "a0e70f48f02a399e8dd37f861a99e226c285a9daf50a25d19fff7ccf18b97f9c",
+    "current_sha256": "a0e70f48f02a399e8dd37f861a99e226c285a9daf50a25d19fff7ccf18b97f9c",
+    "bytes": 1369384,
+    "archive_copy": "runtime_dependencies/frozen_bytes/a0e70f48f02a399e8dd37f861a99e226c285a9daf50a25d19fff7ccf18b97f9c/libm-2.31.so",
+    "copy_sha256": "a0e70f48f02a399e8dd37f861a99e226c285a9daf50a25d19fff7ccf18b97f9c",
+    "source_mode": "0o644",
+    "windows_status": "BYTES_VERIFIED",
+    "windows_source": "D:\\成信研究生院\\论文写作辅助工具\\大论文写作\\ubuntu文件供codex使用\\交接包\\SIM-VT-ROBUST-06F_20261124T085611Z_3fe88f_WINDOWS_HANDOFF.zip!audit/originals/runtime/glibc/libm-2.31.so",
+    "role": "DSO",
+    "version": "libc6:amd64 2.31-0ubuntu9.18",
+    "abi": "ELF64",
+    "machine": "Advanced Micro Devices X86-64",
+    "build_id": [
+      "6608e39b1fb39ded19e6e080f424e4a84ff11178"
+    ],
+    "os_abi": "UNIX - GNU",
+    "soname": [
+      "libm.so.6"
+    ],
+    "signed_manifest": true,
+    "native_worker_mapping": null,
+    "python_import_in_witness": null,
+    "preinit_observations": {
+      "one_shot_build": {
+        "sha256": "a0e70f48f02a399e8dd37f861a99e226c285a9daf50a25d19fff7ccf18b97f9c",
+        "maps": true,
+        "dl_iterate_phdr": true,
+        "map_dev": "08:05",
+        "map_inode": 1181882,
+        "phdr_segments": 11
+      },
+      "zero_budget_build": {
+        "sha256": "a0e70f48f02a399e8dd37f861a99e226c285a9daf50a25d19fff7ccf18b97f9c",
+        "maps": true,
+        "dl_iterate_phdr": true,
+        "map_dev": "08:05",
+        "map_inode": 1181882,
+        "phdr_segments": 11
+      }
+    }
+  },
+  {
+    "path": "/usr/lib/x86_64-linux-gnu/libpthread-2.31.so",
+    "sha256": "af27ed906f6185e0143b9c0d0da287788efa7eb6b2639e44d48fb2939415fdc5",
+    "current_sha256": "af27ed906f6185e0143b9c0d0da287788efa7eb6b2639e44d48fb2939415fdc5",
+    "bytes": 157224,
+    "archive_copy": "runtime_dependencies/frozen_bytes/af27ed906f6185e0143b9c0d0da287788efa7eb6b2639e44d48fb2939415fdc5/libpthread-2.31.so",
+    "copy_sha256": "af27ed906f6185e0143b9c0d0da287788efa7eb6b2639e44d48fb2939415fdc5",
+    "source_mode": "0o755",
+    "windows_status": "SEALED_DIGEST_ONLY",
+    "windows_source": "archived Linux build evidence",
+    "role": "DSO",
+    "version": "libc6:amd64 2.31-0ubuntu9.18",
+    "abi": "ELF64",
+    "machine": "Advanced Micro Devices X86-64",
+    "build_id": [
+      "9753720502573b97dbac595b61fd72c2df18e078"
+    ],
+    "os_abi": "UNIX - System V",
+    "soname": [
+      "libpthread.so.0"
+    ],
+    "signed_manifest": true,
+    "native_worker_mapping": null,
+    "python_import_in_witness": null,
+    "preinit_observations": {
+      "one_shot_build": {
+        "sha256": "af27ed906f6185e0143b9c0d0da287788efa7eb6b2639e44d48fb2939415fdc5",
+        "maps": true,
+        "dl_iterate_phdr": true,
+        "map_dev": "08:05",
+        "map_inode": 1181924,
+        "phdr_segments": 13
+      },
+      "zero_budget_build": {
+        "sha256": "af27ed906f6185e0143b9c0d0da287788efa7eb6b2639e44d48fb2939415fdc5",
+        "maps": true,
+        "dl_iterate_phdr": true,
+        "map_dev": "08:05",
+        "map_inode": 1181924,
+        "phdr_segments": 13
+      }
+    }
+  },
+  {
+    "path": "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.28",
+    "sha256": "26916e7389a561537a0510661fc75538cea236139346f3dbe21bc64ba65605bf",
+    "current_sha256": "26916e7389a561537a0510661fc75538cea236139346f3dbe21bc64ba65605bf",
+    "bytes": 1956992,
+    "archive_copy": "runtime_dependencies/frozen_bytes/26916e7389a561537a0510661fc75538cea236139346f3dbe21bc64ba65605bf/libstdc++.so.6.0.28",
+    "copy_sha256": "26916e7389a561537a0510661fc75538cea236139346f3dbe21bc64ba65605bf",
+    "source_mode": "0o644",
+    "windows_status": "SEALED_DIGEST_ONLY",
+    "windows_source": "archived Linux build evidence",
+    "role": "DSO",
+    "version": "libstdc++6:amd64 10.5.0-1ubuntu1~20.04",
+    "abi": "ELF64",
+    "machine": "Advanced Micro Devices X86-64",
+    "build_id": [
+      "fcd5414020056f1d95855868e00f3a7d479630fd"
+    ],
+    "os_abi": "UNIX - GNU",
+    "soname": [
+      "libstdc++.so.6"
+    ],
+    "signed_manifest": true,
+    "native_worker_mapping": null,
+    "python_import_in_witness": null,
+    "preinit_observations": {
+      "one_shot_build": {
+        "sha256": "26916e7389a561537a0510661fc75538cea236139346f3dbe21bc64ba65605bf",
+        "maps": true,
+        "dl_iterate_phdr": true,
+        "map_dev": "08:05",
+        "map_inode": 1181852,
+        "phdr_segments": 12
+      },
+      "zero_budget_build": {
+        "sha256": "26916e7389a561537a0510661fc75538cea236139346f3dbe21bc64ba65605bf",
+        "maps": true,
+        "dl_iterate_phdr": true,
+        "map_dev": "08:05",
+        "map_inode": 1181852,
+        "phdr_segments": 12
+      }
+    }
+  }
+]

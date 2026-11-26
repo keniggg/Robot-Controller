@@ -1,0 +1,21 @@
+{
+  "schema": "06K/closed-output/v1",
+  "request_id": "06K-ba3d6e-build-01",
+  "source_recipe_sha256": "d28436891d0ddc58f9aacde6da8480ae21de3d621396bfc4f017a732bd11ca32",
+  "scope": "SYNTHETIC_BYTES_ONLY",
+  "name": "fixture.payload",
+  "build_id": "synthetic-postbuild-interface",
+  "directory_identity": {
+    "dev": 2065,
+    "ino": 24643341
+  },
+  "file_identity": {
+    "dev": 2065,
+    "ino": 24643342,
+    "size": 57,
+    "mtime_ns": 1795584547327288861,
+    "ctime_ns": 1795584547327288861,
+    "nlink": 1
+  },
+  "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+}

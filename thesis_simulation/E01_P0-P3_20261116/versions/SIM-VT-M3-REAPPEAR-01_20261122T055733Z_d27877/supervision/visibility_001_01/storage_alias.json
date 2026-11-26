@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "isolated_path": "/tmp/simulation_output",
+  "host_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877/supervision/visibility_001_01",
+  "physical_storage_binding": {
+    "backend": "ssd",
+    "experiment_root": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877",
+    "archive_root": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877/archive_placeholder",
+    "ros_log_root": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877/ros",
+    "config_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877/source/worktree/.runtime/experiment_storage.json",
+    "config_sha256": "e7e9a29c3046310cb5b4fef47cc6f3154067d1e60ac8f187bca07544d2b8ff70",
+    "mount_id": 187,
+    "device": "8:17",
+    "filesystem_uuid": "32eb02e3-31f1-42c4-9b1a-6af81f5751e3",
+    "filesystem_type": "ext4",
+    "mount_point": "/home/zhuyupei/ssd_data"
+  },
+  "device": 2065,
+  "inode": 14466893,
+  "same_physical_output": true,
+  "copy_or_fallback": false
+}

@@ -1,0 +1,9 @@
+{
+  "scope": "inert fixture, pre-dispatch artifact identity binding; no dynamic model load",
+  "input": {
+    "expected_elf": "ce53b1a6326d9886cd750e8b2fee37d83b8950b6f57379b6db817f72080fbd53",
+    "presented_elf": "fe00e86643adba934efe85ee8334d4be02e82ced2e50b42165cb4f1c82bdd7e2"
+  },
+  "reason": "FIXTURE_ELF_MISMATCH",
+  "permitted": false
+}

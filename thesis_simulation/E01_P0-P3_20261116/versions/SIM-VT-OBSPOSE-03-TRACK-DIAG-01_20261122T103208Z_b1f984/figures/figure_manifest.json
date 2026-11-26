@@ -1,0 +1,274 @@
+{
+  "figures": [
+    {
+      "figure": "F1_joint_errors",
+      "title": "Six-axis tracking error through the physical guard stop",
+      "script": {
+        "path": "source_snapshot/thesis_figures.py",
+        "sha256": "915b9aea56afa4412cc9266224d6424781458a51aeb9ea342bb330da192fbca0"
+      },
+      "numeric": {
+        "path": "figures/numerical_sources/F1_joint_errors.csv",
+        "sha256": "382c6d828f42ef8e4bf0dbc3cfafd9d1dad690b41dcdae72de6677e2b956a8a4"
+      },
+      "sources": [
+        {
+          "path": "tracking/joint_feedback.npz",
+          "sha256": "bc319194fcb1c0f88104234bdf13a2b15a2b4b7e013ee5516161f74ffb819c99"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "figures/thesis_png/F1_joint_errors.png",
+          "sha256": "d70b5f633c9aac305aee7b89603b88509766979e2905fddcf18e3ee6ae6faa2b"
+        },
+        {
+          "path": "figures/thesis_pdf/F1_joint_errors.pdf",
+          "sha256": "ab0a52a235aef0d11a99c974757d6f40bd65e76ecfc53513d5071c0e7ca1b7b3"
+        }
+      ],
+      "lineage_file": {
+        "path": "figures/numerical_sources/F1_joint_errors_lineage.json",
+        "bytes": 898,
+        "sha256": "1739ebf830be9c9fb13e52dce0b88802679e63ec9fe07ea225689217632e6e53"
+      }
+    },
+    {
+      "figure": "F2_feedback_reference",
+      "title": "Planned joint positions and actual feedback",
+      "script": {
+        "path": "source_snapshot/thesis_figures.py",
+        "sha256": "915b9aea56afa4412cc9266224d6424781458a51aeb9ea342bb330da192fbca0"
+      },
+      "numeric": {
+        "path": "figures/numerical_sources/F2_feedback_reference.csv",
+        "sha256": "227e0f6b8d4837287c6390feba7ba665b829c4a1ad4aa6c5eb314924327b9e96"
+      },
+      "sources": [
+        {
+          "path": "tracking/joint_feedback.npz",
+          "sha256": "bc319194fcb1c0f88104234bdf13a2b15a2b4b7e013ee5516161f74ffb819c99"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "figures/thesis_png/F2_feedback_reference.png",
+          "sha256": "ca2098a3eb7cb68aa8092c47d97ced2a8bfcac424294d4ab8d8e062c2d7a8ccd"
+        },
+        {
+          "path": "figures/thesis_pdf/F2_feedback_reference.pdf",
+          "sha256": "b2c7c7aa7d15e59a69a01cf9a8d4a92ba7b8661c6cb89ac28db8ff1afba2f94b"
+        }
+      ],
+      "lineage_file": {
+        "path": "figures/numerical_sources/F2_feedback_reference_lineage.json",
+        "bytes": 910,
+        "sha256": "0d9a9c9789e7e69fbd36637f139ee9313ee1ec131d48ce2e6c31eb9bf9150a25"
+      }
+    },
+    {
+      "figure": "F3_pair_distance",
+      "title": "Link8 approached the carton faster than its reference",
+      "script": {
+        "path": "source_snapshot/collision_figures.py",
+        "sha256": "59ea832a5bae4ee666e07174da073e7ac2732ef9817dc434342bc67e57fad22a"
+      },
+      "numeric": {
+        "path": "figures/numerical_sources/F3_pair_distance.csv",
+        "sha256": "5ee4b3a68d41b15d63446bd031d44d2b24e66b002cdaf415ac4f84ed47eb10bb"
+      },
+      "sources": [
+        {
+          "path": "collision_analysis/pair_distance_timeline.csv",
+          "sha256": "92168db8fdcf04b301565b62cbcca152f03ec741ca21fcca0ad3616765a62927"
+        },
+        {
+          "path": "collision_analysis/reference_native_minima.csv",
+          "sha256": "cbf126cd0ac85bfbf8bcdb6092db63b553f859e4359a2354fee8185acd0aa476"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "figures/thesis_png/F3_pair_distance.png",
+          "sha256": "e9943da78f213c006c7d00064920129ebe8ea399499da4cbf2435bae9f58641e"
+        },
+        {
+          "path": "figures/thesis_pdf/F3_pair_distance.pdf",
+          "sha256": "39f9ca3760bf05af3cfd90bc4808075c59ebaf348ea5be0411c815937c058b37"
+        }
+      ],
+      "lineage_file": {
+        "path": "figures/numerical_sources/F3_pair_distance_lineage.json",
+        "bytes": 1081,
+        "sha256": "791342cdfdf0994f39b48fff587675e52c781d3a4c2675e98ea83d2fffc0507c"
+      }
+    },
+    {
+      "figure": "F4_contact_geometry",
+      "title": "Measured and planned Link8 at the last two physical steps",
+      "script": {
+        "path": "source_snapshot/collision_figures.py",
+        "sha256": "59ea832a5bae4ee666e07174da073e7ac2732ef9817dc434342bc67e57fad22a"
+      },
+      "numeric": {
+        "path": "figures/numerical_sources/F4_contact_geometry.csv",
+        "sha256": "48481d248d313f41e32e3381bf4e15ac271c5278d35eac78a4b0b4e069fff279"
+      },
+      "sources": [
+        {
+          "path": "collision_analysis/terminal_geometry.npz",
+          "sha256": "d84bcdb9e5968c44217d79e68c4120b2735e1be588de003911878a01ff975804"
+        },
+        {
+          "path": "collision_analysis/pair_distance_timeline.csv",
+          "sha256": "92168db8fdcf04b301565b62cbcca152f03ec741ca21fcca0ad3616765a62927"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "figures/thesis_png/F4_contact_geometry.png",
+          "sha256": "0df92ab09a44cb1032fabd686c00617521df51d92be5875c0aca8263be810ec0"
+        },
+        {
+          "path": "figures/thesis_pdf/F4_contact_geometry.pdf",
+          "sha256": "fd7230e7fd2eed4590aff294a63486bdd3943088964416b174409c11e522e893"
+        }
+      ],
+      "lineage_file": {
+        "path": "figures/numerical_sources/F4_contact_geometry_lineage.json",
+        "bytes": 1091,
+        "sha256": "774ae47a87f2185ec44006d97858826df21c698a56ef12ddc3c542389ef60ae4"
+      }
+    },
+    {
+      "figure": "F5_joint_sensitivity",
+      "title": "Joint error and terminal clearance",
+      "script": {
+        "path": "source_snapshot/sensitivity_figure.py",
+        "sha256": "f383181d6eab882824533d440476de88231222e5608e81ac33467ced409d2448"
+      },
+      "numeric": {
+        "path": "figures/numerical_sources/F5_joint_sensitivity.csv",
+        "sha256": "19a0f4e3c0d49c36869949d1953db7a2a7384a7cb19b812560fcc6dc185881da"
+      },
+      "sources": [
+        {
+          "path": "sensitivity/final_joint_effects.csv",
+          "sha256": "a93ca91072aaca22ff905aaf70ccca37b8b6239b219188e1a479343578f107a1"
+        },
+        {
+          "path": "sensitivity/final_mixed_states.csv",
+          "sha256": "c48381212604f08b3501b85c448fef55f43c0fd45fb71c74529b3b90fad4e5b8"
+        },
+        {
+          "path": "sensitivity/joint_summary.json",
+          "sha256": "d44486ff001eee3c135debcba9dbfae82de921f5d9814548e6e1e8c81b09855b"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "figures/thesis_png/F5_joint_sensitivity.png",
+          "sha256": "218d31e6d1c217f62d323c0a32e8b9b4a00053155a4771c19e3510355155ba72"
+        },
+        {
+          "path": "figures/thesis_pdf/F5_joint_sensitivity.pdf",
+          "sha256": "64aca4ca89963ecc5a7230458deaea02afc0ffcf9a25f91e930ef382a41fdbe1"
+        }
+      ],
+      "lineage_file": {
+        "path": "figures/numerical_sources/F5_joint_sensitivity_lineage.json",
+        "bytes": 1201,
+        "sha256": "50454cbbdb12f6bbde4a41aecae2451dd6ae0fd87c9730cb7801fc47b6c686ef"
+      }
+    },
+    {
+      "figure": "F6_candidate_margins",
+      "title": "Candidate margins on four paths to the same observation poses",
+      "script": {
+        "path": "source_snapshot/candidate_figure.py",
+        "sha256": "e59e04e34c8cd76b1647a975f30156322d9de133b45579f920b0e0578fc54c15"
+      },
+      "numeric": {
+        "path": "figures/numerical_sources/F6_candidate_margins.csv",
+        "sha256": "aec3df1055b598245d77d8c2395beeb105d04ee0c8107b0d19299972705a95d3"
+      },
+      "sources": [
+        {
+          "path": "candidate_trajectories/nominal/all_nominal.json",
+          "sha256": "b1e860e7ee0889e6ccf332aebbc62c4900e65705435f0062283bcee828ec8c41"
+        },
+        {
+          "path": "candidate_trajectories/envelope/yaw_refinement.json",
+          "sha256": "1db6c5ca6631a77ca2180cffa52724f84bf716a2cd1f4675e9a438aa3391bd85"
+        },
+        {
+          "path": "candidate_trajectories/convex_all_route.json",
+          "sha256": "f5539e575baae7a39f1943a82568569f7aa8ff08e6f75616e4ab4444c4c9fc6a"
+        },
+        {
+          "path": "candidate_trajectories/error_bounds.json",
+          "sha256": "d8df95d975da6a217c7f9c3915439d171a81c85f43f1dd12e439293727a6078a"
+        },
+        {
+          "path": "candidate_trajectories/candidate_comparison.csv",
+          "sha256": "6937fb178b25284759dd35c45ab9d9e1b8333d9be33618577141b8c00015bba4"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "figures/thesis_png/F6_candidate_margins.png",
+          "sha256": "a43f6c1ff5c6c36a302e1defcbf5a7ffc5d5ad878f5e21d3a2c640e8ed17429c"
+        },
+        {
+          "path": "figures/thesis_pdf/F6_candidate_margins.pdf",
+          "sha256": "2d32b83fea6d750e5f41c559020fae9dfc8ef5baaf70e8d7578dd6da27f9ac8a"
+        }
+      ],
+      "lineage_file": {
+        "path": "figures/numerical_sources/F6_candidate_margins_lineage.json",
+        "bytes": 1584,
+        "sha256": "a288114f005bc18e7e493750406d83ddd4d7fb8a1b0d446d484aa5cc04acce4c"
+      }
+    },
+    {
+      "figure": "F7_servo_load",
+      "title": "Gravity and velocity terms at the stop pose",
+      "script": {
+        "path": "source_snapshot/thesis_figures.py",
+        "sha256": "915b9aea56afa4412cc9266224d6424781458a51aeb9ea342bb330da192fbca0"
+      },
+      "numeric": {
+        "path": "figures/numerical_sources/F7_servo_load.csv",
+        "sha256": "ace081b8fc6c75be8c4d28b178a9d53d5638cdfde95e2d6c441395ff6b9c0ceb"
+      },
+      "sources": [
+        {
+          "path": "tracking/model_force_balance.csv",
+          "sha256": "4968c7ca7f6278f0f829fb0d1c4b240389be1dd43c476f7b471bd7d8a761df81"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "figures/thesis_png/F7_servo_load.png",
+          "sha256": "3ecd93ff2dfa9616d7b276b4245f586214a6807708e515d060222e06f99c4ab3"
+        },
+        {
+          "path": "figures/thesis_pdf/F7_servo_load.pdf",
+          "sha256": "b2ab8c41c584f8f1572bcb94c3d676400330188848ffc15ab1017065139e1cb0"
+        }
+      ],
+      "lineage_file": {
+        "path": "figures/numerical_sources/F7_servo_load_lineage.json",
+        "bytes": 883,
+        "sha256": "2f0ec46da9b06964ff4fd4a1bb9bce73a5d227ce7d915ab50a349efc114c46a8"
+      }
+    }
+  ],
+  "source_groups": 1,
+  "rendered_new_camera_frames": 0,
+  "shared_plotting_code": {
+    "path": "source_snapshot/thesis_figures.py",
+    "bytes": 4756,
+    "sha256": "915b9aea56afa4412cc9266224d6424781458a51aeb9ea342bb330da192fbca0"
+  }
+}

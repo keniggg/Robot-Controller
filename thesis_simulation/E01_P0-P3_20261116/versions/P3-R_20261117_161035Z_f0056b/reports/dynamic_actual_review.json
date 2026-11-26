@@ -1,0 +1,769 @@
+{
+  "schema": 1,
+  "run_id": "P3R_dynamic_20261117T162413Z_bc4c25bf",
+  "reviewed_at_utc": "2026-11-17T16:30:40.178855+00:00",
+  "scope": "independent saved-output review; no physics/render/device started",
+  "checks": [
+    {
+      "name": "three_bounded_trials",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "input_bank_hash",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "actual_new_steps_nonzero_and_counted",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "all_global_manifest_file_hashes",
+      "passed": true,
+      "details": {
+        "files": 4608,
+        "failures": []
+      }
+    },
+    {
+      "name": "P3R_dynamic_20261117T162413Z_bc4c25bf_A_long_box:9824_actual_steps",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "P3R_dynamic_20261117T162413Z_bc4c25bf_A_long_box:strict_2ms_physics_time",
+      "passed": true,
+      "details": {
+        "maximum_error_s": 9.382006282976363e-11,
+        "duration_s": 19.648000000093816
+      }
+    },
+    {
+      "name": "P3R_dynamic_20261117T162413Z_bc4c25bf_A_long_box:commands_equal_frozen_source_then_fixed_hold",
+      "passed": true,
+      "details": {
+        "frozen_commands": 9324,
+        "fixed_hold_commands": 500,
+        "max_abs_difference": 0.0
+      }
+    },
+    {
+      "name": "P3R_dynamic_20261117T162413Z_bc4c25bf_A_long_box:original_command_limits",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "P3R_dynamic_20261117T162413Z_bc4c25bf_A_long_box:source_line_ids_and_tail_have_correct_origin",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "P3R_dynamic_20261117T162413Z_bc4c25bf_A_long_box:finite_states_no_solver_warnings_or_unexpected_contacts",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "P3R_dynamic_20261117T162413Z_bc4c25bf_A_long_box:one_initialization_no_state_prescription",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "P3R_dynamic_20261117T162413Z_bc4c25bf_A_long_box:contact_boolean_matches_actual_force_evidence",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "P3R_dynamic_20261117T162413Z_bc4c25bf_A_long_box:first_contact_stage_supported",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "P3R_dynamic_20261117T162413Z_bc4c25bf_A_long_box:S4_final_hold_independently_recomputed",
+      "passed": true,
+      "details": {
+        "final_streak_s": 1.0040000000000007,
+        "minimum_s": 0.5
+      }
+    },
+    {
+      "name": "P3R_dynamic_20261117T162413Z_bc4c25bf_A_long_box:frame_counts_ids_and_time_domains",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "P3R_dynamic_20261117T162413Z_bc4c25bf_A_long_box:GT_not_in_public_observations",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "P3R_dynamic_20261117T162413Z_bc4c25bf_A_long_box:all_saved_depth_and_independent_GT_metrics",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "P3R_dynamic_20261117T162413Z_bc4c25bf_A_long_box:continuous_scheduled_15Hz_cadence",
+      "passed": true,
+      "details": {
+        "regular_frames": 295,
+        "interval_min_s": 0.06600000000031514,
+        "interval_max_s": 0.06800000000032469
+      }
+    },
+    {
+      "name": "P3R_dynamic_20261117T162413Z_bc4c25bf_A_long_box:video_source_index_matches_regular_only",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "P3R_dynamic_20261117T162413Z_bc4c25bf_A_long_box:three_actual_videos_295frames_15fps",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "P3R_dynamic_20261117T162413Z_bc4c25bf_A_long_box:XML_only_allowed_analytic_target_differences",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "P3R_dynamic_20261117T162413Z_bc4c25bf_A_long_box:S0_screenshot_matches_observed",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "P3R_dynamic_20261117T162413Z_bc4c25bf_A_long_box:S1_screenshot_matches_observed",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "P3R_dynamic_20261117T162413Z_bc4c25bf_A_long_box:S2_screenshot_matches_observed",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "P3R_dynamic_20261117T162413Z_bc4c25bf_A_long_box:S3_screenshot_matches_observed",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "P3R_dynamic_20261117T162413Z_bc4c25bf_A_long_box:S4_screenshot_matches_observed",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "P3R_dynamic_20261117T162413Z_bc4c25bf_A_small_box:9824_actual_steps",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "P3R_dynamic_20261117T162413Z_bc4c25bf_A_small_box:strict_2ms_physics_time",
+      "passed": true,
+      "details": {
+        "maximum_error_s": 9.382006282976363e-11,
+        "duration_s": 19.648000000093816
+      }
+    },
+    {
+      "name": "P3R_dynamic_20261117T162413Z_bc4c25bf_A_small_box:commands_equal_frozen_source_then_fixed_hold",
+      "passed": true,
+      "details": {
+        "frozen_commands": 9324,
+        "fixed_hold_commands": 500,
+        "max_abs_difference": 0.0
+      }
+    },
+    {
+      "name": "P3R_dynamic_20261117T162413Z_bc4c25bf_A_small_box:original_command_limits",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "P3R_dynamic_20261117T162413Z_bc4c25bf_A_small_box:source_line_ids_and_tail_have_correct_origin",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "P3R_dynamic_20261117T162413Z_bc4c25bf_A_small_box:finite_states_no_solver_warnings_or_unexpected_contacts",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "P3R_dynamic_20261117T162413Z_bc4c25bf_A_small_box:one_initialization_no_state_prescription",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "P3R_dynamic_20261117T162413Z_bc4c25bf_A_small_box:contact_boolean_matches_actual_force_evidence",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "P3R_dynamic_20261117T162413Z_bc4c25bf_A_small_box:first_contact_stage_supported",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "P3R_dynamic_20261117T162413Z_bc4c25bf_A_small_box:S4_final_hold_independently_recomputed",
+      "passed": true,
+      "details": {
+        "final_streak_s": 0.0,
+        "minimum_s": 0.5
+      }
+    },
+    {
+      "name": "P3R_dynamic_20261117T162413Z_bc4c25bf_A_small_box:frame_counts_ids_and_time_domains",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "P3R_dynamic_20261117T162413Z_bc4c25bf_A_small_box:GT_not_in_public_observations",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "P3R_dynamic_20261117T162413Z_bc4c25bf_A_small_box:all_saved_depth_and_independent_GT_metrics",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "P3R_dynamic_20261117T162413Z_bc4c25bf_A_small_box:continuous_scheduled_15Hz_cadence",
+      "passed": true,
+      "details": {
+        "regular_frames": 295,
+        "interval_min_s": 0.06600000000031514,
+        "interval_max_s": 0.06800000000032469
+      }
+    },
+    {
+      "name": "P3R_dynamic_20261117T162413Z_bc4c25bf_A_small_box:video_source_index_matches_regular_only",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "P3R_dynamic_20261117T162413Z_bc4c25bf_A_small_box:three_actual_videos_295frames_15fps",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "P3R_dynamic_20261117T162413Z_bc4c25bf_A_small_box:XML_only_allowed_analytic_target_differences",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "P3R_dynamic_20261117T162413Z_bc4c25bf_A_small_box:S0_screenshot_matches_observed",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "P3R_dynamic_20261117T162413Z_bc4c25bf_A_small_box:S1_screenshot_matches_observed",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "P3R_dynamic_20261117T162413Z_bc4c25bf_A_small_box:S2_screenshot_matches_observed",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "P3R_dynamic_20261117T162413Z_bc4c25bf_A_small_box:S3_screenshot_matches_observed",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "P3R_dynamic_20261117T162413Z_bc4c25bf_A_small_box:S4_screenshot_matches_observed",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "P3R_dynamic_20261117T162413Z_bc4c25bf_A_cylinder:9824_actual_steps",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "P3R_dynamic_20261117T162413Z_bc4c25bf_A_cylinder:strict_2ms_physics_time",
+      "passed": true,
+      "details": {
+        "maximum_error_s": 9.382006282976363e-11,
+        "duration_s": 19.648000000093816
+      }
+    },
+    {
+      "name": "P3R_dynamic_20261117T162413Z_bc4c25bf_A_cylinder:commands_equal_frozen_source_then_fixed_hold",
+      "passed": true,
+      "details": {
+        "frozen_commands": 9324,
+        "fixed_hold_commands": 500,
+        "max_abs_difference": 0.0
+      }
+    },
+    {
+      "name": "P3R_dynamic_20261117T162413Z_bc4c25bf_A_cylinder:original_command_limits",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "P3R_dynamic_20261117T162413Z_bc4c25bf_A_cylinder:source_line_ids_and_tail_have_correct_origin",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "P3R_dynamic_20261117T162413Z_bc4c25bf_A_cylinder:finite_states_no_solver_warnings_or_unexpected_contacts",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "P3R_dynamic_20261117T162413Z_bc4c25bf_A_cylinder:one_initialization_no_state_prescription",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "P3R_dynamic_20261117T162413Z_bc4c25bf_A_cylinder:contact_boolean_matches_actual_force_evidence",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "P3R_dynamic_20261117T162413Z_bc4c25bf_A_cylinder:first_contact_stage_supported",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "P3R_dynamic_20261117T162413Z_bc4c25bf_A_cylinder:S4_final_hold_independently_recomputed",
+      "passed": true,
+      "details": {
+        "final_streak_s": 0.0,
+        "minimum_s": 0.5
+      }
+    },
+    {
+      "name": "P3R_dynamic_20261117T162413Z_bc4c25bf_A_cylinder:frame_counts_ids_and_time_domains",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "P3R_dynamic_20261117T162413Z_bc4c25bf_A_cylinder:GT_not_in_public_observations",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "P3R_dynamic_20261117T162413Z_bc4c25bf_A_cylinder:all_saved_depth_and_independent_GT_metrics",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "P3R_dynamic_20261117T162413Z_bc4c25bf_A_cylinder:continuous_scheduled_15Hz_cadence",
+      "passed": true,
+      "details": {
+        "regular_frames": 295,
+        "interval_min_s": 0.06600000000031514,
+        "interval_max_s": 0.06800000000032469
+      }
+    },
+    {
+      "name": "P3R_dynamic_20261117T162413Z_bc4c25bf_A_cylinder:video_source_index_matches_regular_only",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "P3R_dynamic_20261117T162413Z_bc4c25bf_A_cylinder:three_actual_videos_295frames_15fps",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "P3R_dynamic_20261117T162413Z_bc4c25bf_A_cylinder:XML_only_allowed_analytic_target_differences",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "P3R_dynamic_20261117T162413Z_bc4c25bf_A_cylinder:S0_screenshot_matches_observed",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "P3R_dynamic_20261117T162413Z_bc4c25bf_A_cylinder:S1_screenshot_matches_observed",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "P3R_dynamic_20261117T162413Z_bc4c25bf_A_cylinder:S2_screenshot_matches_observed",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "P3R_dynamic_20261117T162413Z_bc4c25bf_A_cylinder:S3_screenshot_matches_observed",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "P3R_dynamic_20261117T162413Z_bc4c25bf_A_cylinder:S4_screenshot_matches_observed",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "running_script_hash_matches_manifest_and_start",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "P3R_dynamic_20261117T162413Z_bc4c25bf_A_long_box:RGB_scene_size_time_and_feedback_fields",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "P3R_dynamic_20261117T162413Z_bc4c25bf_A_long_box:ideal_full_raster_support_explicit",
+      "passed": true,
+      "details": {
+        "meaning": "ideal full pinhole raster; not measured D405 support"
+      }
+    },
+    {
+      "name": "P3R_dynamic_20261117T162413Z_bc4c25bf_A_small_box:RGB_scene_size_time_and_feedback_fields",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "P3R_dynamic_20261117T162413Z_bc4c25bf_A_small_box:ideal_full_raster_support_explicit",
+      "passed": true,
+      "details": {
+        "meaning": "ideal full pinhole raster; not measured D405 support"
+      }
+    },
+    {
+      "name": "P3R_dynamic_20261117T162413Z_bc4c25bf_A_cylinder:RGB_scene_size_time_and_feedback_fields",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "P3R_dynamic_20261117T162413Z_bc4c25bf_A_cylinder:ideal_full_raster_support_explicit",
+      "passed": true,
+      "details": {
+        "meaning": "ideal full pinhole raster; not measured D405 support"
+      }
+    },
+    {
+      "name": "hash_shards_complete_no_omission",
+      "passed": true,
+      "details": null
+    }
+  ],
+  "all_checks_passed": true,
+  "manifest_file_count": 4608,
+  "resource_preflight": {
+    "cpu_affinity_count": 12,
+    "loadavg": [
+      0.69,
+      0.92,
+      0.65
+    ],
+    "memory": {
+      "MemTotal": "16336844 kB",
+      "MemAvailable": "10500736 kB"
+    },
+    "workers": 8,
+    "reason": "12 affinity CPUs, no physics active; eight independent streaming hash shards leave four CPUs for parallel offline prediction and parent work"
+  },
+  "hash_workers": [
+    {
+      "worker": 0,
+      "cases": 576,
+      "failures": []
+    },
+    {
+      "worker": 1,
+      "cases": 576,
+      "failures": []
+    },
+    {
+      "worker": 2,
+      "cases": 576,
+      "failures": []
+    },
+    {
+      "worker": 3,
+      "cases": 576,
+      "failures": []
+    },
+    {
+      "worker": 4,
+      "cases": 576,
+      "failures": []
+    },
+    {
+      "worker": 5,
+      "cases": 576,
+      "failures": []
+    },
+    {
+      "worker": 6,
+      "cases": 576,
+      "failures": []
+    },
+    {
+      "worker": 7,
+      "cases": 576,
+      "failures": []
+    }
+  ],
+  "trials": [
+    {
+      "trial_id": "P3R_dynamic_20261117T162413Z_bc4c25bf_A_long_box",
+      "object_id": "A_long_box",
+      "result": "DYNAMIC_S0_TO_S4_COMPLETED",
+      "new_physics_steps": 9824,
+      "elapsed_sim_s": 19.648000000093816,
+      "initial_source_time_s": 230.0000000003701,
+      "final_sim_time_s": 249.64800000046392,
+      "all_saved_frames": 301,
+      "regular_video_frames": 295,
+      "extra_event_frames": 6,
+      "observed_stages": {
+        "S0": {
+          "timestamp_sim": 230.0000000003701
+        },
+        "S1": {
+          "timestamp_sim": 230.00200000037012
+        },
+        "S2": {
+          "timestamp_sim": 248.3040000004575
+        },
+        "S3": {
+          "timestamp_sim": 248.30600000045752
+        },
+        "S4": {
+          "timestamp_sim": 248.64600000045914,
+          "kind": "bilateral_hold_candidate"
+        }
+      },
+      "stage_screenshot_present": {
+        "S0": true,
+        "S1": true,
+        "S2": true,
+        "S3": true,
+        "S4": true
+      },
+      "first_finger_contact_sim_time": 248.3040000004575,
+      "first_bilateral_sim_time": 248.3840000004579,
+      "final_bilateral_hold_streak_s": 1.0040000000000007,
+      "S4_pass": true,
+      "left_force_max_n": 0.26466844337071194,
+      "right_force_max_n": 0.2623253720646616,
+      "minimum_measured_opening_m": 0.026051475020055597,
+      "minimum_commanded_opening_m": 0.02385,
+      "visibility_state_counts": {
+        "fully_visible": 258,
+        "partial_occlusion": 43
+      },
+      "full_no_visible_target_samples": 0,
+      "fully_occluded_positive_projection_samples": 0,
+      "max_sampled_no_visible_target_interval_s": 0.0,
+      "loss_interval_semantics": "sample-based interval; not exact continuous-time boundary; FOV absence and geometric occlusion separate",
+      "depth_dtype": "float32",
+      "depth_unit": "m",
+      "depth_range_m": [
+        0.10849247872829437,
+        0.1512923687696457
+      ],
+      "videos": [
+        {
+          "width": 1306,
+          "height": 490,
+          "r_frame_rate": "15/1",
+          "avg_frame_rate": "15/1",
+          "duration": "19.666667",
+          "nb_frames": "295",
+          "path": "videos/P3R_dynamic_20261117T162413Z_bc4c25bf_A_long_box/rgbd.mp4"
+        },
+        {
+          "width": 640,
+          "height": 480,
+          "r_frame_rate": "15/1",
+          "avg_frame_rate": "15/1",
+          "duration": "19.666667",
+          "nb_frames": "295",
+          "path": "videos/P3R_dynamic_20261117T162413Z_bc4c25bf_A_long_box/scene.mp4"
+        },
+        {
+          "width": 654,
+          "height": 490,
+          "r_frame_rate": "15/1",
+          "avg_frame_rate": "15/1",
+          "duration": "19.666667",
+          "nb_frames": "295",
+          "path": "videos/P3R_dynamic_20261117T162413Z_bc4c25bf_A_long_box/wrist.mp4"
+        }
+      ],
+      "numerical_contact_not_skin_force": true
+    },
+    {
+      "trial_id": "P3R_dynamic_20261117T162413Z_bc4c25bf_A_small_box",
+      "object_id": "A_small_box",
+      "result": "RECORDED_FAILURE_OR_INCOMPLETE_STAGE_CHAIN",
+      "new_physics_steps": 9824,
+      "elapsed_sim_s": 19.648000000093816,
+      "initial_source_time_s": 230.0000000003701,
+      "final_sim_time_s": 249.64800000046392,
+      "all_saved_frames": 297,
+      "regular_video_frames": 295,
+      "extra_event_frames": 2,
+      "observed_stages": {
+        "S0": {
+          "timestamp_sim": 230.0000000003701
+        },
+        "S1": {
+          "timestamp_sim": 230.00200000037012
+        },
+        "S2": null,
+        "S3": null,
+        "S4": null
+      },
+      "stage_screenshot_present": {
+        "S0": true,
+        "S1": true,
+        "S2": false,
+        "S3": false,
+        "S4": false
+      },
+      "first_finger_contact_sim_time": null,
+      "first_bilateral_sim_time": null,
+      "final_bilateral_hold_streak_s": 0.0,
+      "S4_pass": false,
+      "left_force_max_n": 0.0,
+      "right_force_max_n": 0.0,
+      "minimum_measured_opening_m": 0.023849989326028196,
+      "minimum_commanded_opening_m": 0.02385,
+      "visibility_state_counts": {
+        "fully_visible": 203,
+        "partial_occlusion": 6,
+        "out_of_fov_or_no_projection": 88
+      },
+      "full_no_visible_target_samples": 88,
+      "fully_occluded_positive_projection_samples": 0,
+      "max_sampled_no_visible_target_interval_s": 5.780000000027599,
+      "loss_interval_semantics": "sample-based interval; not exact continuous-time boundary; FOV absence and geometric occlusion separate",
+      "depth_dtype": "float32",
+      "depth_unit": "m",
+      "depth_range_m": [
+        0.1118977814912796,
+        0.1512923687696457
+      ],
+      "videos": [
+        {
+          "width": 1306,
+          "height": 490,
+          "r_frame_rate": "15/1",
+          "avg_frame_rate": "15/1",
+          "duration": "19.666667",
+          "nb_frames": "295",
+          "path": "videos/P3R_dynamic_20261117T162413Z_bc4c25bf_A_small_box/rgbd.mp4"
+        },
+        {
+          "width": 640,
+          "height": 480,
+          "r_frame_rate": "15/1",
+          "avg_frame_rate": "15/1",
+          "duration": "19.666667",
+          "nb_frames": "295",
+          "path": "videos/P3R_dynamic_20261117T162413Z_bc4c25bf_A_small_box/scene.mp4"
+        },
+        {
+          "width": 654,
+          "height": 490,
+          "r_frame_rate": "15/1",
+          "avg_frame_rate": "15/1",
+          "duration": "19.666667",
+          "nb_frames": "295",
+          "path": "videos/P3R_dynamic_20261117T162413Z_bc4c25bf_A_small_box/wrist.mp4"
+        }
+      ],
+      "numerical_contact_not_skin_force": true
+    },
+    {
+      "trial_id": "P3R_dynamic_20261117T162413Z_bc4c25bf_A_cylinder",
+      "object_id": "A_cylinder",
+      "result": "RECORDED_FAILURE_OR_INCOMPLETE_STAGE_CHAIN",
+      "new_physics_steps": 9824,
+      "elapsed_sim_s": 19.648000000093816,
+      "initial_source_time_s": 230.0000000003701,
+      "final_sim_time_s": 249.64800000046392,
+      "all_saved_frames": 297,
+      "regular_video_frames": 295,
+      "extra_event_frames": 2,
+      "observed_stages": {
+        "S0": {
+          "timestamp_sim": 230.0000000003701
+        },
+        "S1": {
+          "timestamp_sim": 230.00200000037012
+        },
+        "S2": null,
+        "S3": null,
+        "S4": null
+      },
+      "stage_screenshot_present": {
+        "S0": true,
+        "S1": true,
+        "S2": false,
+        "S3": false,
+        "S4": false
+      },
+      "first_finger_contact_sim_time": null,
+      "first_bilateral_sim_time": null,
+      "final_bilateral_hold_streak_s": 0.0,
+      "S4_pass": false,
+      "left_force_max_n": 0.0,
+      "right_force_max_n": 0.0,
+      "minimum_measured_opening_m": 0.023849989326028196,
+      "minimum_commanded_opening_m": 0.02385,
+      "visibility_state_counts": {
+        "fully_visible": 207,
+        "partial_occlusion": 8,
+        "out_of_fov_or_no_projection": 82
+      },
+      "full_no_visible_target_samples": 82,
+      "fully_occluded_positive_projection_samples": 0,
+      "max_sampled_no_visible_target_interval_s": 5.380000000025689,
+      "loss_interval_semantics": "sample-based interval; not exact continuous-time boundary; FOV absence and geometric occlusion separate",
+      "depth_dtype": "float32",
+      "depth_unit": "m",
+      "depth_range_m": [
+        0.1118977814912796,
+        0.1512923687696457
+      ],
+      "videos": [
+        {
+          "width": 1306,
+          "height": 490,
+          "r_frame_rate": "15/1",
+          "avg_frame_rate": "15/1",
+          "duration": "19.666667",
+          "nb_frames": "295",
+          "path": "videos/P3R_dynamic_20261117T162413Z_bc4c25bf_A_cylinder/rgbd.mp4"
+        },
+        {
+          "width": 640,
+          "height": 480,
+          "r_frame_rate": "15/1",
+          "avg_frame_rate": "15/1",
+          "duration": "19.666667",
+          "nb_frames": "295",
+          "path": "videos/P3R_dynamic_20261117T162413Z_bc4c25bf_A_cylinder/scene.mp4"
+        },
+        {
+          "width": 654,
+          "height": 490,
+          "r_frame_rate": "15/1",
+          "avg_frame_rate": "15/1",
+          "duration": "19.666667",
+          "nb_frames": "295",
+          "path": "videos/P3R_dynamic_20261117T162413Z_bc4c25bf_A_cylinder/wrist.mp4"
+        }
+      ],
+      "numerical_contact_not_skin_force": true
+    }
+  ],
+  "total_new_physics_steps": 29472,
+  "wall_seconds": 6.464236861997051,
+  "verdict": "dynamic observation component validated with one successful stage chain and two retained no-contact failures; full P3 still needs predictor/degradation acceptance and uncovered geometric occlusion conditions",
+  "manifest_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/P3-R_20261117_161035Z_f0056b/experiment_manifest.json",
+  "manifest_sha256_at_supplementary_review": "9df9ec1eedb3af9e7e47e1f8c927f2d132730c469dbdebabf1175370c3506016"
+}

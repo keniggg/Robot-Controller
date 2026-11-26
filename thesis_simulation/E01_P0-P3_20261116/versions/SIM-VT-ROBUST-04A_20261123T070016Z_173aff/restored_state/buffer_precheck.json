@@ -1,0 +1,34 @@
+{
+  "checks": {
+    "dtype_float64": true,
+    "shape_146": true,
+    "C_CONTIGUOUS": true,
+    "WRITEABLE": true,
+    "OWNDATA": true,
+    "base_is_none": true,
+    "own_address_range": true,
+    "no_shared_memory_source": true,
+    "no_shared_memory_MjData": true,
+    "all_slots_bitwise_equal": true,
+    "source_file_unchanged": true,
+    "source_vector_hash_matches": true,
+    "initial_zero_clock": true
+  },
+  "passed": true,
+  "dtype": "float64",
+  "shape": [
+    146
+  ],
+  "stride_bytes": [
+    8
+  ],
+  "source_address": 137121600,
+  "copy_address": 137122784,
+  "bytes": 1168,
+  "source_file_sha256": "9a41309728636ac331cc28781bacffbf785561340e791b78a8ca6e52503d3db6",
+  "source_sha256": "83d826086a913604d19cd64fa38e487248c291d40656c9008d514283846281cb",
+  "copy_sha256": "83d826086a913604d19cd64fa38e487248c291d40656c9008d514283846281cb",
+  "source_step": 128,
+  "equal_slots": 146,
+  "pre_call": true
+}

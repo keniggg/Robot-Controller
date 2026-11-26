@@ -1,0 +1,22 @@
+--- before/test_arrival_input_capture.py
++++ proposal/test_arrival_input_capture.py
+@@ -209,6 +209,19 @@
+     request=Message(21,b'exact fixture request')
+     assert api.node._observation_measurement_request_cb(request) is request
+     api.capture.observe_publication('/fixture/measurement_ack',b'exact fixture ACK',dict(type='fixture/String'))
++    # The prelude is a separate callback group. Give its actual background
++    # writer a bounded host-time drain before testing one processing burst.
++    # This does not wait/retry inside an original algorithm call or enlarge
++    # the observer's eight-item queue. Its overflow remains incomplete
++    # evidence; this positive fixture starts the frame with a drained writer.
++    import time
++    deadline=m._WALL_NS()+2_000_000_000
++    while True:
++        with api.capture.lock:
++            drained=api.capture.pending==0 and api.capture.records==api.capture.written
++        if drained:break
++        if m._WALL_NS()>=deadline:pytest.fail('constructed prelude writer did not drain within host bound')
++        time.sleep(.001)
+     assert api.node._process_observation_measurement(api.source) is api.result
+     result=api.capture.close()
+     assert result['complete'] and result['array_reuses']>0

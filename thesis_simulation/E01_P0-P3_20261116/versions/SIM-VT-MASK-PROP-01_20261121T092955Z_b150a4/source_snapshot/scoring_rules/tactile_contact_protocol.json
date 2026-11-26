@@ -1,0 +1,51 @@
+{
+  "canonical_source_sha256": {
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-A_20261118T074737Z_40d724/SHA256SUMS": "2f433b12d617d9ca6584975edee6da99750aac22f06777ba9c798bfa8bc1a8d8",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-A_20261118T074737Z_40d724/scripts/build_observations.py": "11ad46a5399b967e99a5327525d000dcdc075fd0de40bf1ce984e1d79aeaa357",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-A_20261118T074737Z_40d724/configs/abstract_tactile_v1.json": "547f797cff095a0511cddf88dc7654a724e68b45e8d4275f06cfec07cbc8db01",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/SHA256SUMS": "a2d7bfa99d734f2807e22350fdb5077ec110cbde41af704d92f448f50224ed05",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/models/SIM_E02_B/carton_proxy/physics_config.json": "0d8d3768da66ec639590944e7bb7deb0d145dab432273ab91fb1722bf01dea53",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E02-B_20261118T082354Z_1ba6ab/scripts/physics_fov_checked.py": "d92af09721024c0592ee34699ddd6be35380dc25525dab76de357e9febd1fca7",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/SHA256SUMS": "945be8e18a01dfe344999da568c91b310b106e0d84c5b7eed69a988708d2d01c",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/scripts/train_replay.py": "f8a1c66b6605c79208409f01da2ecb8271bd2692297a88d6df031d69bd92aa16",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/scripts/prepare_e03a_data.py": "b58a935d434cc85ffbe9be33b8c286d2c6bbf5dbe3788c37d889cb3478ee2f21",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/configs/training_protocol.json": "f1117ce20c279e3f8ff74fc6bd887afd6811f01faa2e20590d850aa57e6af077",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/models/fold_0/R0.json": "52579711f2517a57b06da2161023a8422e8854217563b0283e81de666aa64560",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E03-A_20261118T094311Z_fcba0b/configs/split_manifest.json": "95acf17a427276e8e781b44d7c45586db6b883286d0752791ce571d90d4c5c23",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E04-A_20261118T101611Z_abd829/SHA256SUMS": "81be9f35e1c876684cc350dffd0b4e8ab1964a2e789c0f5a242394d727e96464",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E04-A_20261118T101611Z_abd829/scripts/shadow_controller.py": "08cb5f179048205c798689f794e8115e12d6743b673d30cecfb994533d53f681",
+    "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-E04-A_20261118T101611Z_abd829/configs/control_decision_protocol.json": "70cd93ac8fda64a61c71b46309be6d05d985b5c58f7470854a20b85f5f87e447"
+  },
+  "abstract_tactile_sensor_scope": "positive active solved admissible finger normal forces with frozen 1e-6N cutoff",
+  "e02a_response": "r=F/(F+0.3N)",
+  "sample_every_steps": 5,
+  "dt_s": 0.002,
+  "expiry_s": 0.04,
+  "r0_label": "fold_0/R0_quality/52579711f2517a57",
+  "r0_checkpoint_params": {
+    "threshold_left_right_relative": [
+      0.0,
+      0.0
+    ],
+    "release_to_entry_ratio": 0.5,
+    "audit_hold_ticks": 2,
+    "validation_macro_f1": 1.0
+  },
+  "unilateral_confirmation_independent_samples": 2,
+  "bilateral_stop_independent_samples": 1,
+  "nominal_delay_steps": 0,
+  "fault_injection": false,
+  "adapter_scope": "simulation-only first contact inspection stop supervisor",
+  "mapped_slides": {
+    "left": "Link7",
+    "right": "Link8",
+    "space": "actual opposed finger coordinates m and m/s"
+  },
+  "feedback_stop": {
+    "side_speed_bound_m_s": 0.0001,
+    "signed_joint_coordinate_opening_speed_bound_m_s": 0.0001,
+    "dwell_s": 0.05,
+    "post_confirmation_observation_target_s": 0.5,
+    "hard_request_to_end_cap_s": 1.0
+  }
+}

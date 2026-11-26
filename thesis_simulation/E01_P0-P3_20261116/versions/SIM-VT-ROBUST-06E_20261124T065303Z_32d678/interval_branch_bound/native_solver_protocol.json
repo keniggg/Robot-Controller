@@ -1,0 +1,11 @@
+{
+  "candidate": "A_R/32",
+  "node_budget": 255,
+  "time_budget_s": 90,
+  "memory_bytes": 1400000000,
+  "assumed_native_coefficient_error_mass": 1e-7,
+  "assumed_native_coefficient_error_free": 0.00001,
+  "model": "original finite Newton algebra indexed by 24-D physical admissible source, one bilateral equality; coefficient-transfer bounds CONDITIONAL; zero step",
+  "priority": "largest unresolved warm coordinate sensitivity to original first gradient; slight preference to cells straddling a zero-search branch",
+  "on_unresolved": "retain original physical no-permission and conditional bounds"
+}

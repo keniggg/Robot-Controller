@@ -1,0 +1,87 @@
+{
+  "figure": "F05_first_formal_yolo_anchor",
+  "scope": "Simulation-derived · online-in-loop MuJoCo study · abstract tactile · independent initialization · same carton instance",
+  "exposure": {
+    "frame_uid": "SIM-VT-M3-INDEP-01_20261122T042025Z_e2d526_formal:RUN:0",
+    "frame_id": 0,
+    "source_step": 128,
+    "source_time_s": 0.25600000000000017,
+    "detection_status": "qualified_anchor",
+    "capture_state_sha256": "eb55ef6361412da55874b8530899ecec4728498896ecabc9dec9ba28eb580bf8"
+  },
+  "raw_rgb": {
+    "path": "raw/contact_attempt_001/vision/raw_rgb/000000.png",
+    "sha256": "794f63875a996a3230a94a65cd6cd01b77f2142d633e5e109c34a791e6df165d"
+  },
+  "raw_depth": {
+    "path": "raw/contact_attempt_001/vision/raw_depth/000000.npy",
+    "sha256": "cba48f9de239446aa757e8bbbe1d08e46a9e1ca012085a459e0c5842f1ab7f48"
+  },
+  "detector_mask": {
+    "path": "raw/contact_attempt_001/vision/detection_masks/000000.npy",
+    "sha256": "cb46d07d66d04ad84e7b0feff671181e601ea1df82a21e52ec69cffc2ff1c7cf"
+  },
+  "detection": {
+    "scheduled": true,
+    "status": "qualified_anchor",
+    "frozen_accepted": true,
+    "accepted_detector_anchor": true,
+    "detector": {
+      "label": "carton",
+      "class_id": 0,
+      "confidence": 0.871391773223877,
+      "bbox": [
+        284.0,
+        194.0,
+        137.0,
+        90.0
+      ]
+    },
+    "prediction_depth": {
+      "mask_pixels": 6198,
+      "support_pixels_in_predicted_mask": 6198,
+      "valid_pixels_in_predicted_support": 6198,
+      "support_ratio_in_predicted_mask": 1.0,
+      "valid_depth_ratio": 1.0,
+      "missing_depth_ratio": 0.0,
+      "depth_median_m": 0.23761407285928726,
+      "depth_MAD_m": 0.00511864572763443,
+      "depth_outlier_ratio_MAD": 0.005162955792191029,
+      "visible_surface_centroid_camera_optical_m": [
+        0.015401346688329516,
+        -0.00839375420224091,
+        0.23795269550854792
+      ],
+      "scope": "observation only; prediction mask intersect support; metric range 0.03–2 m"
+    },
+    "model_output_counts": {
+      "boxes_after_threshold_and_nms": 1,
+      "masks_before_wrapper_acceptance": 1
+    },
+    "input_sha256": "794f63875a996a3230a94a65cd6cd01b77f2142d633e5e109c34a791e6df165d",
+    "error": null,
+    "exception_chain": null,
+    "inference_started_ns": 10094857489143,
+    "inference_complete_ns": 10095174902221,
+    "frame_id": 0,
+    "run_id": "SIM-VT-M3-INDEP-01_20261122T042025Z_e2d526_formal",
+    "source_step": 128,
+    "source_time_s": 0.25600000000000017,
+    "sequence_phase": "RUN",
+    "frame_uid": "SIM-VT-M3-INDEP-01_20261122T042025Z_e2d526_formal:RUN:0",
+    "status_available_ns": 10095174905989,
+    "mask": {
+      "path": "detection_masks/000000.npy",
+      "sha256": "cb46d07d66d04ad84e7b0feff671181e601ea1df82a21e52ec69cffc2ff1c7cf",
+      "area_px": 6198
+    }
+  },
+  "normalized_display_m": [
+    0.22708061933517457,
+    0.24935643151402473
+  ],
+  "whole_raw_prediction_seal": {
+    "path": "audit/online_trial_prediction_seal.json",
+    "sha256": "3f301be67657c17cd99439d177e222b24b17bffa3df7269c6723916f5b2d4459"
+  }
+}

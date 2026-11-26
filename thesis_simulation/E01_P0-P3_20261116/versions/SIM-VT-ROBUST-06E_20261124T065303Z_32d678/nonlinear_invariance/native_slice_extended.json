@@ -1,0 +1,22 @@
+{
+  "frozen_abi": "78f5455cbcbc2b4c1452f09a096aaa1d79893d63bbeb0bad93f610ddde19d264",
+  "code": "c28847e52f72a950ce483f30367e17ae27a260dfb9a3dedac3445c1f2fa5209e",
+  "source_files": {
+    "engine_forward.c": "3fd61739f1101588cdc8ffdd5a03e9776c31abe346c7298f81a9232cc01398a6",
+    "engine_core_constraint.c": "4b771eb665610cd7029f7c7a3f4b6dcdafd4b27d4d744c288b9e0615f9dbb4fb",
+    "engine_solver.c": "ab3470b34a341bc9749fe53442d5698560f3c72af1570000d4f8f9f12bc856d7",
+    "engine_support.c": "b7506c5cad3a3c3c5f25ee65d0bf022d488ea3291894f04b84b743e64ac8252a"
+  },
+  "fiber_rows": 150,
+  "positive_width_native_inclusions": 12,
+  "quantified_full_dimensional_input": false,
+  "native_point_forwards": 192,
+  "covered_axes": "all 8 warmstart coordinates only; 16 q/v coordinates singleton, frozen reference row",
+  "selector_counts": {
+    "smooth": 12,
+    "warm": 138,
+    "unresolved": 0
+  },
+  "strict_selector_counterexamples": 6,
+  "native_steps": 0
+}

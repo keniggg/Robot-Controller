@@ -1,0 +1,47 @@
+{
+  "status": "PASS_PINNED_KERNEL_HALF_ANGLE_ABSOLUTE_ERROR",
+  "kernel_offsets": {
+    "sin": 554336,
+    "cos": 556432
+  },
+  "sha256": "a0e70f48f02a399e8dd37f861a99e226c285a9daf50a25d19fff7ccf18b97f9c",
+  "half_angle_ranges_rad": [
+    [
+      -0.9129825046230768,
+      -0.9128296060423193
+    ],
+    [
+      0.16950334595959124,
+      0.16950640816313547
+    ],
+    [
+      -0.05675882066282868,
+      -0.05675575764070877
+    ],
+    [
+      -0.005369319003465125,
+      -0.005368546511734363
+    ],
+    [
+      -0.18561302036411284,
+      -0.18561033030421234
+    ],
+    [
+      -0.0030689513496818268,
+      -0.003066971801860738
+    ]
+  ],
+  "grid_count": 110,
+  "table_two_term_error_upper": 2.9790965352871635e-33,
+  "short_sin_approximation": 1.0605404261776292e-19,
+  "small_sin_approximation": 4.58412014427371e-21,
+  "small_one_minus_cos_approximation": 2.2923561277810523e-24,
+  "pi_split_error": 1.49738490485917e-33,
+  "absolute_sin_cos_error_upper": 1.1546425510144248e-14,
+  "assumptions": "pinned glibc IFUNC FMA in RNE mode, finite inputs listed, small & mid branches only; no blanket libm ULP contract",
+  "hash_binding": {
+    "model": "e6f754d8c6fecf624cc9017067e261710f6e2b2f70660e97ccd26c5387dcc741",
+    "shapes": "f31a50f45352eef2970a1bad3afa0f31fee349acd279c8632fd7637554ff9497",
+    "source": "1751f1c61530509ec73b395a0ee1203344f8ed3bea9d575bfabed2a24f5f1705"
+  }
+}

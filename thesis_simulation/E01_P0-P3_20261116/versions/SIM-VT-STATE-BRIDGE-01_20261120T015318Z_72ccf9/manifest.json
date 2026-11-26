@@ -1,0 +1,111 @@
+{
+  "version": "SIM-VT-STATE-BRIDGE-01_20261120T015318Z_72ccf9",
+  "status": "RESTORE_AND_MAPPING_PASS__NATIVE_START_BLOCKED",
+  "sealed_utc": "2026-11-20T01:59:52.603372+00:00",
+  "parent": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b",
+  "source_clock": 0.25600000000000017,
+  "source_step": 128,
+  "physically_integrated_steps_new": 0,
+  "settling_trials_new": 0,
+  "restored_state_successes": 1,
+  "new_motion": 0,
+  "hardware_connections": 0,
+  "new_native_query_count": 0,
+  "new_FCL_query_count": 0,
+  "new_static_plans": 0,
+  "new_nonzero_observation_plans": 0,
+  "M0_M6": "HOLD",
+  "T1_T6": "NOT_RUN",
+  "C0_C4": "NOT_RUN",
+  "key_evidence": [
+    {
+      "path": "runs/restore_v3/restore_identity.json",
+      "size_bytes": 32759,
+      "sha256": "f61a1752937fb71651da8b536e14f76636de6a586edf3c9315242c12716cdbfe"
+    },
+    {
+      "path": "evaluation/bilateral_mapping_receipt.json",
+      "size_bytes": 8275,
+      "sha256": "73ce24d36c9e2a35a40ce0af8bd7474f77d98456bfc82551cb2e82c085665108"
+    },
+    {
+      "path": "evaluation/native_admission.json",
+      "size_bytes": 3839,
+      "sha256": "7133ef1d2d9376f111738d987f6ced17670599561a0a962d0e66487bc4794288"
+    },
+    {
+      "path": "evaluation/fresh_restore_mapping_crosscheck.json",
+      "size_bytes": 1593,
+      "sha256": "7c8beb99c021ee8a609b94df2a90ad6f4d94c50eaf36690b282f64dbe1ffd42d"
+    },
+    {
+      "path": "evidence/parent/native_rejection.json",
+      "size_bytes": 5913,
+      "sha256": "97e319956fa5ecaac490626620a8435447727f5c54adbd0f48cf3bc9372e5595"
+    }
+  ],
+  "acceptance": {
+    "path": "evaluation/acceptance.json",
+    "size_bytes": 2558,
+    "sha256": "2ef43b3ad040424d672e5edef701f5f2cc52f9f55da9dce69bbc7b7a6aad2b31"
+  },
+  "reports": [
+    {
+      "path": "reports/P0_完整积分状态独立读回.md",
+      "size_bytes": 1740,
+      "sha256": "8540e20eb11548187ff16213983dd415fafe607b616b34bfd87374e7b61f2c17"
+    },
+    {
+      "path": "reports/P3_双指映射软件回归.md",
+      "size_bytes": 797,
+      "sha256": "fae8bfec8c1e1fdd5828fec9e0b0083cb4f53ee8368f0ba269e9f8874c85fb35"
+    },
+    {
+      "path": "reports/SIM-VT-STATE-BRIDGE-01_原生开口限制分析.md",
+      "size_bytes": 3380,
+      "sha256": "a3af00749512b7da56eec13aefc54d98478b3c4defdfaa571b7f9c72bccef0f8"
+    },
+    {
+      "path": "reports/SIM-VT-STATE-BRIDGE-01_原生规划预检.md",
+      "size_bytes": 904,
+      "sha256": "8b7a7cfa4ff50ec0fcf74070d718313402971074ca630b39732d27f46c8c8677"
+    },
+    {
+      "path": "reports/SIM-VT-STATE-BRIDGE-01_双指状态映射核查.md",
+      "size_bytes": 4411,
+      "sha256": "f0ea2f4391ea134a8fe386a93d8c349c97b7a3fdc3675b0fd6a336c97aca7e10"
+    },
+    {
+      "path": "reports/SIM-VT-STATE-BRIDGE-01_同状态FCL复核.md",
+      "size_bytes": 2058,
+      "sha256": "4fa5f009ece784f83760ecc8e007b30bbc055b3b0291b5218160cedad1aafcc9"
+    },
+    {
+      "path": "reports/SIM-VT-STATE-BRIDGE-01_后续动态试验准入.md",
+      "size_bytes": 1347,
+      "sha256": "9fc705497dbda28a92c5ac4a4372fa0378e92084ae351307ce0cd2b3d05b5532"
+    }
+  ],
+  "figure_manifest": {
+    "path": "figure_manifest.json",
+    "size_bytes": 2879,
+    "sha256": "aa3b02eb6068b17f2f2696aa82f4ccfd6717a0e35d8c611d10fd6aea4a391fe2"
+  },
+  "source_inventory": {
+    "path": "audit/windows_source_crosswalk.json",
+    "size_bytes": 17736,
+    "sha256": "9d8fcf4e3cc0983441a4e53f12679adb2db24b57b9a902ca41e217e63b4f8d42"
+  },
+  "lineage": {
+    "path": "data_lineage.csv",
+    "size_bytes": 3864,
+    "sha256": "5095a977d4a63b21ce714a55752b6c0fab4b7a5e0c226fdb328459484def5d46"
+  },
+  "windows_handoff": {
+    "folder": "handoff",
+    "zip": "Windows_手动交接_SIM-VT-STATE-BRIDGE-01_20261120T015318Z_72ccf9.zip",
+    "manifest": "文件清单.csv",
+    "verification": "ZIP校验.json"
+  },
+  "checksum_list": "SHA256SUMS"
+}

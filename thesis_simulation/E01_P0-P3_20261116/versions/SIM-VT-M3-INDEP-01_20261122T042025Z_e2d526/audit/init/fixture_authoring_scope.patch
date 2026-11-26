@@ -1,0 +1,109 @@
+--- frozen/assemble_fixture.py
++++ independent/rebind_fixture.py
+@@ -1,5 +1,7 @@
+ """Assemble the distinct synthetic base pedestal and finite working support."""
+ import argparse
++from datetime import datetime, timedelta, timezone
++import os
+ import hashlib
+ import json
+ import math
+@@ -8,7 +10,8 @@
+ import sys
+ import xml.etree.ElementTree as ET
+ 
+-GROUP = 'SIM-VT-FIXTURE-02_carton_fixed_scene_development_01'
++ROOT = Path(__file__).resolve().parents[2]
++GROUP = ROOT.name + '_physical_source_01'
+ 
+ 
+ def sha(path):
+@@ -37,7 +40,23 @@
+     for name in ('bind','support','destination','mujoco-runtime'):
+         parser.add_argument('--'+name,type=Path,required=True)
+     args=parser.parse_args()
+-    stage=Path(__file__).resolve().parents[1]; dest=args.destination
++    stage=Path(os.environ['SIMULATION_VALIDATION_OUTPUT']).resolve(strict=True)
++    dest=args.destination.resolve(strict=True)
++    if os.environ.get('INTEGRATED_SANDBOX')!='1' or stage!=dest or stage.parent!=ROOT/'audit/init':
++        raise ValueError('FRESH_FIXTURE_AUTHORING_REQUIRES_LOCAL_SIMULATION_ISOLATION')
++    fresh_init=ROOT/'configs/independent_init_scene.json'
++    init=json.loads(fresh_init.read_bytes())
++    reg=Path(init['source_geometry']['path'])
++    proof=json.loads(reg.read_bytes())
++    if sha(reg)!=init['source_geometry']['sha256'] or proof['status']!='PRE_REGISTERED_GEOMETRY_PASS':
++        raise ValueError('FIXTURE_NEW_RESET_GEOMETRY_UNBOUND')
++    if proof['new_mj_step_calls'] or proof['new_yolo_calls'] or init['source_group_id']!=GROUP:
++        raise ValueError('FIXTURE_NEW_RESET_AUTHORITY_SCOPE')
++    q=init['initial_arm_joint_positions_rad']
++    if q!=[proof['selected']['named_robot_reset'][f'Joint{i}'] for i in range(1,7)]:
++        raise ValueError('FIXTURE_DIFFERENT_SELECTED_INITIAL_Q')
++    (stage/'configs').mkdir()
++    
+     old=args.bind/'models/worker_preflight_03'
+     base=old/'scene/model.xml'
+     sealed=json.loads((old/'research_carton_model.json').read_text())
+@@ -87,7 +106,7 @@
+         size=vector([value/2 for value in pedestal['size']]),
+         pos=vector([pedestal['transform'][i] for i in (3,7,11)]),
+         contype='1',conaffinity='1',mass='0',friction='1.2 0.08 0.02',rgba='.35 .35 .37 1')
+-    model_dir=stage/'models/fixture_scene'; model_dir.mkdir(exist_ok=True)
++    model_dir=stage/'models/fixture_scene'; model_dir.mkdir(parents=True,exist_ok=True)
+     frozen_scene=base.parent
+     files={name:value for name,value in json.loads((frozen_scene/'manifest.json').read_text())['files'].items()
+            if name.startswith('assets/') or name=='source_rgb_texture.png'}
+@@ -98,6 +117,7 @@
+         shutil.copyfile(frozen_scene/name,model_dir/name)
+     model=model_dir/'model.xml'; model.write_text(ET.tostring(root,encoding='unicode'))
+     sys.path.insert(0,str(args.mujoco_runtime))
++    os.environ.setdefault('MUJOCO_GL', 'disable')
+     import mujoco as mj
+     import numpy as np
+     frozen=mj.MjModel.from_xml_path(str(base)); new=mj.MjModel.from_xml_path(str(model))
+@@ -124,11 +144,13 @@
+     initial=json.loads(old_pilot.read_text())
+     initial.update(source_group_id=GROUP,preflight_scope='same frozen joint and carton pose, requalify against distinct mount and worktop',
+                    old_initial_source=ref(old_pilot))
+-    save(stage/'configs/initial_scene.json',initial)
++    save(stage/'configs/initial_scene.json',init)
++    if sha(model)!=sha(ROOT/'models/frozen_scene/model.xml'):
++        raise ValueError('FRESH_FIXTURE_AUTHORING_CHANGED_FROZEN_MODEL')
+     research=json.loads((args.bind/'configs/research_scene.json').read_text())
+     research['source_group_id']=GROUP
+     save(stage/'configs/research_scene.json',research)
+-    save(stage/'configs/scene.json',dict(schema=1,source_group_id=GROUP,reference_initial_q=oldq['start'],
++    save(stage/'configs/scene.json',dict(schema=1,source_group_id=GROUP,reference_initial_q=q,
+           objects=[carton,pedestal,work], right_finger_position_m=.025,
+           dataset_scope='distinct synthetic fixed-mount and worktop condition'))
+     model_ref=ref(model,dest/'models/fixture_scene/model.xml')
+@@ -152,7 +174,12 @@
+           diagnostic_extra_obstacles='only during check, with nonreserved diagnostic_obstacle_ IDs, never exempt',
+           invalid_if=['model or scene digest differs','fixed base or any required scene geometry/pose differs',
+                       'fixed object missing, replaced or duplicated','contract absent for admission or expired'],
+-          real_installation_calibrated=False, expires_utc='2026-11-20T00:00:00Z',
++          real_installation_calibrated=False,
++          issued_utc=datetime.now(timezone.utc).isoformat(),
++          expires_utc=(datetime.now(timezone.utc)+timedelta(minutes=10)).isoformat(),
++          authorization_scope='single current guarded fixed-reference settling only; no formal trial or hardware authority',
++          selected_scene_proof=ref(reg),
++          previous_fixture=ref(ROOT/'evidence/historical_fixture_contract.json'),
+           unaffected_pairs='every other original allowed or protected pair; full robot-to-worktop and robot-to-carton collision')
+     save(stage/'configs/fixed_fixture_contract.json',contract)
+     save(stage/'models/fixture_scene/binding.json',dict(model=model_ref,parent=ref(base),assets=files,
+@@ -160,6 +187,16 @@
+          added='fixed base pedestal box', replaced='infinite target plane with finite same-height worktop',
+          world_separation_xy_m=mins[1]-hi[1], model_layout=[new.nq,new.nv,new.nu,new.nmocap],
+          stage_p1_only=True, mj_step_calls=0))
++    previous=json.loads((ROOT/'evidence/historical_fixture_contract.json').read_text())
++    for k in ('allowed_pair','scope','base_link','observed_support','carton_work_support',
++              'parent_model','native_robot_urdf','source_geometry','encoded_mount_overlap_m'):
++        if contract[k]!=previous[k]:
++            raise ValueError('FIXTURE_ALLOWED_GEOMETRY_OR_PAIR_CHANGED:'+k)
++    save(stage/'fresh_fixture_authoring_receipt.json',dict(status='PASS',model_sha256=sha(model),
++         fixture=ref(stage/'configs/fixed_fixture_contract.json'),scene=scene_ref,
++         parent_fixed_geometry_unchanged=True, permitted_preparation_uses=1,
++         original_authoring=ref(ROOT.parent/'SIM-VT-FIXTURE-02_20261119T095348Z_f41a80/source/assemble_fixture.py'),
++         new_yolo_calls=0, new_steps=0, formal_motion_permitted=False))
+     print(model_ref)
+ 
+ 

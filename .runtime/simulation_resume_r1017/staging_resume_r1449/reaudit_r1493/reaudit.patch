@@ -1,0 +1,205 @@
+--- /home/zhuyupei/ssd_data/实验记录/Robot-Controller/maintenance/simulation_supplement_completion_20261109T041430Z/runtime_review_r1485/reviewer.py
++++ /home/zhuyupei/alicia_wa_full/.worktrees/protocol-v3-upgrade/.runtime/simulation_resume_r1017/review_arrival_capture_reaudit_r1494.py
+@@ -40,6 +40,9 @@
+ CONTROL_SOURCE = C/'source_manifest_r1444.json'
+ FAILED_STORAGE_PLAN = C/'sensor_storage_plan_r1423/criteria.json'
+ CODEC_SUPPORT = Path(__file__).with_name('arrival_trial_support_r1480.py')
++CORRECTION_PLAN=C/'arrival_review_metadata_correction_r1493/criteria.json'
++CORRECTED_OUTPUT=C/'runtime_review_r1494'
++ORIGINAL_REVIEW=C/'runtime_review_r1485/results.json'
+ sys.path.insert(0,str(Path(__file__).parent))
+ from arrival_trial_support_r1480 import failed_storage_transition, codec_source_transition, source_transition as arrival_source_transition, actual_arrival_diagnostic, arrival_checks_evidence, prerequisite_records as codec_prerequisites, qualification_dependencies_current, actual_codec_evidence
+ COMPLETION_SOURCE = C/'source_manifest_r1341.json'
+@@ -118,7 +121,7 @@
+         raise ValueError('predeclared scene/factor description required')
+     LAUNCH_ROOT=Path(CASE['launch_root']);LINK=Path(CASE['link_root']);RENDER=Path(CASE['render_root'])
+     TASK=CASE['task_unit'];RENDER_UNIT=CASE['render_unit'];RUNTIME_PLAN=Path(CASE['runtime_plan'])
+-    REVIEW_OUTPUT=Path(CASE['review_output']);P=LINK/'experiments'/CASE['task_name']/'physics';G=P/'production_graph'
++    REVIEW_OUTPUT=CORRECTED_OUTPUT;P=LINK/'experiments'/CASE['task_name']/'physics';G=P/'production_graph'
+     return master
+ 
+ 
+@@ -222,35 +225,8 @@
+         hashlib.sha256(raw).hexdigest())
+ 
+ 
+-def close_exact(unit, module, session):
+-    row = dict(unit=unit, attempted=False, before=unit_info(unit))
+-    try:
+-        before = row['before']
+-        if before.get('ActiveState') not in ('active', 'activating', 'deactivating'):
+-            row['after'] = unit_info(unit)
+-            return row
+-        if module not in before.get('ExecStart', '') or str(session) not in before.get('ExecStart', ''):
+-            raise ValueError('ExecStart does not identify this owned activation')
+-        pid = int(before.get('MainPID', '0'))
+-        if pid <= 0:
+-            raise ValueError('active unit lacks a verifiable owner PID')
+-        bound = identity(pid)
+-        argv = bound[0]; index = argv.index('-m')
+-        if (argv[index+1:index+3] != [module, 'run']
+-                or argv[argv.index('--session')+1] != str(session)):
+-            raise ValueError('live module/session argv differs')
+-        if unit_info(unit).get('MainPID') != str(pid) or identity(pid) != bound:
+-            raise ValueError('owner changed before stop')
+-        row.update(attempted=True, owner=dict(pid=pid, start_ticks=bound[1], argv_sha256=bound[2]))
+-        stopped = subprocess.run(['systemctl', '--user', 'stop', unit],
+-            capture_output=True, text=True, timeout=20)
+-        row.update(returncode=stopped.returncode, stdout=stopped.stdout, stderr=stopped.stderr)
+-        if stopped.returncode:
+-            row['error'] = 'owned service stop returned nonzero'
+-    except (OSError, ValueError, IndexError, subprocess.SubprocessError) as exc:
+-        row['error'] = type(exc).__name__+': '+str(exc)
+-    row['after'] = unit_info(unit)
+-    return row
++def close_exact(*args,**kwargs):
++    raise RuntimeError('read-only re-audit forbids all service stop operations')
+ 
+ 
+ def positive_int(value):
+@@ -296,26 +272,7 @@
+ 
+ 
+ def close_render_reviewed():
+-    row = dict(unit=RENDER_UNIT, attempted=False, before=unit_info(RENDER_UNIT))
+-    try:
+-        if reference(STOP_HELPER)['sha256'] != STOP_SHA256:
+-            raise ValueError('reviewed render shutdown helper changed; no stop authorized')
+-        spec = importlib.util.spec_from_file_location('reviewed_render_stop_r1157', STOP_HELPER)
+-        helper = importlib.util.module_from_spec(spec); spec.loader.exec_module(helper)
+-        row['helper'] = reference(STOP_HELPER)
+-        if inactive(row['before']):
+-            summaries = helper._summaries(RENDER/'broker')
+-            if summaries is None: raise ValueError('stopped render lacks original shutdown summaries')
+-            row.update(already_stopped=True, summaries=summaries)
+-        else:
+-            stopped = helper.stop_render_owned(RENDER_UNIT, RENDER/'session.json', RENDER/'broker', timeout_sec=8.)
+-            row.update(attempted=stopped.get('signal_sent', False), owned_stop=stopped)
+-            if not stopped.get('complete'):
+-                raise ValueError('owned graceful render shutdown incomplete; no group-stop fallback')
+-    except Exception as exc:
+-        row['error'] = type(exc).__name__+': '+str(exc)
+-    row['after'] = unit_info(RENDER_UNIT)
+-    return row
++    raise RuntimeError('read-only re-audit forbids all render stop operations')
+ 
+ 
+ # Additional R1288 audit is independent of all retained physical predicates.
+@@ -2177,17 +2134,60 @@
+         historical_model_controls_reexecuted=False,original_production_success_claimed=False)
+ 
+ 
++def correction_binding():
++    plan=json.loads(checked_path(reference(CORRECTION_PLAN)).read_bytes())
++    old=json.loads(checked_path(plan['original_review']).read_bytes())
++    runtime=json.loads(checked_path(plan['runtime_plan']).read_bytes())
++    master=json.loads(checked_path(plan['master_plan']).read_bytes())
++    need=lambda condition,message: _require_review(condition,message)
++    need(plan.get('schema')==1 and plan.get('kind')=='read_only_review_metadata_count_correction'
++         and plan.get('new_output')==str(CORRECTED_OUTPUT) and plan.get('new_helper')==reference(__file__)
++         and plan.get('original_review')==reference(ORIGINAL_REVIEW)
++         and plan.get('master_plan')==reference(MASTER_PATH) and plan.get('runtime_plan')==reference(RUNTIME_PLAN)
++         and plan.get('source_manifest')==reference(MANIFEST), 'correction plan/source/output binding differs')
++    need(old.get('cleanup_complete') is True and old.get('review_error') is None
++         and old.get('simulation_phase_success') is False and old.get('diagnostic_dataset_accepted') is False,
++        'original failed1485 review must remain sealed and unchanged')
++    need(type(master.get('required_total_chain_checks')) is int and type(runtime.get('required_total_chain_checks')) is int
++         and master.get('required_total_chain_checks')==runtime.get('required_total_chain_checks')==31
++         and master.get('diagnostic_dataset_acceptance_separate_from_original30') is True
++         and runtime.get('diagnostic_dataset_acceptance_separate_from_original30') is True,
++        'original1480 metadata must declare exactly31=30physical+1diagnostic')
++    def predicates(raw):
++        return {n.args[0].value:ast.dump(n.args[1],include_attributes=False) for n in ast.walk(ast.parse(raw))
++            if isinstance(n,ast.Call) and isinstance(n.func,ast.Name) and n.func.id=='check' and len(n.args)>1
++            and isinstance(n.args[0],ast.Constant) and isinstance(n.args[0].value,str)}
++    before=predicates(checked_path(plan['original_reviewer']).read_bytes());after=predicates(Path(__file__).read_bytes())
++    diagnostic='actual_arrival_input_capture_dataset'
++    need(len(before)==len(after)==31 and before==after and len(set(after)-{diagnostic})==30
++         and diagnostic in after and set(old['checks'])==set(after), 'original31 check expressions or30+1 decomposition changed')
++    observed=json.loads(checked_path(plan['original_diagnostic']).read_bytes())
++    need(observed.get('complete') is False and observed.get('dropped_records')==48 and observed.get('durable_records')==70,
++        'real diagnostic overflow must not be repaired or relabelled')
++    return dict(plan=plan,original_review_document=old,protected_originals=plan['protected_originals'])
++
++def readonly_completion_state(correction,strict=True):
++    owned=[TASK,RENDER_UNIT,BROKER,DISPATCH,CASE['load_unit']]
++    states={unit:unit_info(unit) for unit in owned}
++    if strict:_require_review(correction['original_review_document'].get('cleanup_complete') is True
++        and all(inactive(info) for info in states.values()),
++        'read-only re-audit requires every owned task/render/CUDA/load unit already inactive')
++    return dict(owned_units=states,display=unit_info(DISPLAY))
++
++
+ def main():
+     parser = argparse.ArgumentParser(description=__doc__)
+     parser.add_argument('--case',required=True,choices=('A',))
+     parser.add_argument('--output', type=Path)
+     args = parser.parse_args()
+     configure_case(args.case)
++    correction=correction_binding()
+     out = args.output.absolute() if args.output else REVIEW_OUTPUT
+     if out!=REVIEW_OUTPUT:raise ValueError('review output must be this exact predeclared case output')
+     if out.parent != C or out.resolve() != out:
+         raise ValueError('new direct campaign child output required')
+-    task = unit_info(TASK)
++    readonly_before=readonly_completion_state(correction)
++    task = readonly_before['owned_units'][TASK]
+     if not inactive(task):
+         raise RuntimeError('task must be inactive with MainPID=0; no services stopped')
+     storage, binding = _storage(out, 'ssd'); out.mkdir(); (out/'snapshots').mkdir()
+@@ -2201,6 +2201,11 @@
+         hardware_acceptance=False, real_time_performance_accepted=False,
+         root_cause_confirmed=False, missing=[], parse_errors=[], evidence={}, checks={},
+         reasons=[], classification='incomplete_independent_phase_evidence', storage_binding=binding)
++    result['audit_correction']=dict(plan=reference(CORRECTION_PLAN),original_review=reference(ORIGINAL_REVIEW),
++        original_review_preserved=True,metadata_count_expected_before=30,metadata_count_expected_after=31,
++        original_physical_checks=30,diagnostic_checks=1,original_predicates_unchanged=True,
++        physical_source_or_worker_or_plan_modified=False,new_physics_or_regression_executed=False,
++        original_diagnostic_complete=False,original_diagnostic_dropped_records=48,original_diagnostic_durable_records=70)
+     documents = {}; raw_files = {}
+ 
+     def read(relative, *, json_data=True, required=False):
+@@ -3609,7 +3614,7 @@
+             if (policy_runtime.get('candidate_plan')!=reference(C/'gripper_clock_plan_r1247/criteria.json')
+                     or policy_runtime.get('candidate_checks')!=reference(C/'gripper_clock_checks_r1248/results.json')
+                     or policy_runtime.get('legacy_candidate_fields_describe_retained_gripper_clock') is not True
+-                    or policy_runtime.get('required_total_chain_checks')!=30
++                    or policy_runtime.get('required_total_chain_checks')!=31
+                     or policy_runtime.get('maximum_fresh_complete_task_entries')!=1):
+                 raise ValueError('retained runtime compatibility fields/new finite check scope differs')
+             if (policy_launch.get('runtime_plan')!=reference(RUNTIME_PLAN)
+@@ -3760,19 +3765,21 @@
+         result['classification'] = 'independent_phase_review_incomplete'
+         result['simulation_phase_success'] = result['full_task_passed'] = False
+     finally:
+-        task_at_cleanup = unit_info(TASK); result['task_at_cleanup'] = task_at_cleanup
+-        owned = [(RENDER_UNIT, 'simulation_validation.render_broker', RENDER/'session.json'),
+-                 (DISPATCH, 'simulation_validation.gpu_registration_dispatch', LINK/'session.json'),
+-                 (BROKER, 'simulation_validation.gpu_broker', LINK/'session.json')]
+-        cleanup = ([close_render_reviewed()]+[close_exact(unit, module, session) for unit, module, session in owned[1:]]
+-            if inactive(task_at_cleanup) else [dict(unit=unit, attempted=False,
+-                error='task is no longer inactive; owned data service left untouched', after=unit_info(unit))
+-                for unit, _, _ in owned])
+-        result['cleanup'] = cleanup
+-        result['cleanup_complete'] = all(not row.get('error') and inactive(row['after']) for row in cleanup)
+-        result.update(display_before=display_before, display_after=unit_info(DISPLAY),
+-            resident_display_untouched=True, load_unit_observation_only=dict(not_configured_in_review=True),
+-            missing_original_results_fabricated=False)
++        readonly_after=readonly_completion_state(correction,strict=False)
++        original=correction['original_review_document']
++        result['task_at_cleanup']=readonly_after['owned_units'][TASK]
++        result['cleanup']=[dict(unit=unit,attempted=False,read_only=True,after=info)
++            for unit,info in readonly_after['owned_units'].items()]
++        display_same=readonly_after['display']==readonly_before['display']==original['display_after']
++        protected_unchanged=all(reference(item['path'])==item for item in correction['protected_originals'])
++        diagnostic_unchanged=result.get('diagnostic_dataset_accepted') is False
++        result['cleanup_complete']=bool(original['cleanup_complete'] and display_same and protected_unchanged
++            and diagnostic_unchanged and all(inactive(row['after']) for row in result['cleanup']))
++        result.update(display_before=readonly_before['display'],display_after=readonly_after['display'],
++            resident_display_untouched=display_same,load_unit_observation_only=dict(not_configured_in_review=True),
++            cleanup_read_only=True,original_cleanup_not_repeated=True,protected_original_refs_unchanged=protected_unchanged,
++            original_trial_write_operations=False,
++            original_diagnostic_overflow_preserved=diagnostic_unchanged,missing_original_results_fabricated=False)
+         write_new(out/'results.json', result)
+         (out/'reviewer.py').write_bytes(Path(__file__).read_bytes())
+         storage.validate(out, expected=binding)

@@ -1,0 +1,29 @@
+{
+  "version": "06K",
+  "review_scope": "new-identity native executor binding prerequisites; no motion ticket",
+  "required_evidence": {
+    "model_structure": "New persisted MJB and field-level readback",
+    "initial_state": "New equilibrium, 108 slots including row-zero control, 864 bytes",
+    "fcl": "Same new state, actual 85 distances and matching state hashes",
+    "local_domain": "Continuous eight-axis domain, unresolved=0, strict lower bound",
+    "terminal_set": "A_R/32 with new dynamics and pinned floating environment",
+    "stop_branches": "247/493/986 new dynamics and finite hold",
+    "controller": "Reviewed controller bytes plus new model/reference addressing",
+    "reference_path": "All 247 eight-channel rows bound to new equilibrium and path",
+    "stop_owner": "Unique writer, immutable references on STOP",
+    "watchdog": "Pinned deadline, parent and child, post-step handling",
+    "scene": "Source scene and matched new compiled geometry",
+    "floating_environment": "Loaded MuJoCo/libm, CPU, FPU and solver identity"
+  },
+  "lifecycle": [
+    "new identity receipts",
+    "derive native headers with new MJB/state/distances and dependency pins",
+    "compile separate zero/one ELFs with original edge logic",
+    "independent import/relocation/callsite audits",
+    "zero-step preflight per ELF, separate from dynamic execution",
+    "new release seal and independent witness review"
+  ],
+  "expected_zero_step_call_sites": 0,
+  "expected_one_step_call_sites": 1,
+  "formal_authorization": false
+}

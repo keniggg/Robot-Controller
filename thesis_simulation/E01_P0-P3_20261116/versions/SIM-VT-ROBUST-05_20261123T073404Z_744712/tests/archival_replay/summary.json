@@ -1,0 +1,268 @@
+[
+  {
+    "source": "CONTACT_COOBS",
+    "kind": "formal_trajectory",
+    "group": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+    "trial": "SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508_formal",
+    "rows": 33736,
+    "unknown": 33736,
+    "decisions": {
+      "REJECT_STALE": 33736
+    },
+    "grants": 0,
+    "actuator_writes": 0,
+    "consumer_file": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-CONTACT-COOBS-01_20261121T065251Z_efc508/raw/contact_attempt_001/decisions/coobservation_candidate.jsonl",
+    "consumer_sha256": "95f1be14d00e9cb40092e18e0192513845b2dc66ee5fea79484db6071c9aef4f",
+    "npz_sha256": "d0a4a39e25476b47681b0c2a02c4592ed9982782fa8ef1cd8069dd46d2231ecc",
+    "known_visual_delivery": 33736,
+    "known_tactile_delivery": 33731,
+    "producer_wall_missing": 0
+  },
+  {
+    "source": "CONTROL_HANDOFF",
+    "kind": "formal_trajectory",
+    "group": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+    "trial": "SIM-VT-CONTROL-HANDOFF-01_20261120T042421Z_0b18bf_hold",
+    "rows": 100,
+    "unknown": 100,
+    "decisions": {
+      "REJECT_STALE": 100
+    },
+    "grants": 0,
+    "actuator_writes": 0,
+    "consumer_file": null,
+    "consumer_sha256": null,
+    "npz_sha256": "4b73eecd46f31e701f12e9707b7946bc690f5057a715ca455f3b1a53e76cbf55",
+    "known_visual_delivery": 0,
+    "known_tactile_delivery": 0,
+    "producer_wall_missing": 0
+  },
+  {
+    "source": "G0",
+    "kind": "shared_checkpoint_G0",
+    "group": "r27_shared_close_stage:5ec7cd2b38e0fbbe0b4d4980488113282ff5d3af228b5031afef6d1527a109e2",
+    "trial": "mujoco-19e28e4d3d6d45858add08d9f84c10ee",
+    "rows": 4000,
+    "unknown": 4000,
+    "decisions": {
+      "REJECT_STALE": 4000
+    },
+    "grants": 0,
+    "actuator_writes": 0,
+    "consumer_file": null,
+    "consumer_sha256": null,
+    "npz_sha256": "8e29db1753844b3fcdd9bfca4141629373f454382c996756f1cfe3cc017aa791",
+    "known_visual_delivery": 0,
+    "known_tactile_delivery": 0,
+    "producer_wall_missing": 0
+  },
+  {
+    "source": "G1",
+    "kind": "shared_checkpoint_G1",
+    "group": "r27_shared_close_stage:5ec7cd2b38e0fbbe0b4d4980488113282ff5d3af228b5031afef6d1527a109e2",
+    "trial": "mujoco-567fe8c8738c477eb8fcc7b2d65720bb",
+    "rows": 4000,
+    "unknown": 4000,
+    "decisions": {
+      "REJECT_STALE": 4000
+    },
+    "grants": 0,
+    "actuator_writes": 0,
+    "consumer_file": null,
+    "consumer_sha256": null,
+    "npz_sha256": "fdce11ebad1d701764c567a2a86f0ab012f71c077965c9fe197e763407f8aab2",
+    "known_visual_delivery": 0,
+    "known_tactile_delivery": 0,
+    "producer_wall_missing": 0
+  },
+  {
+    "source": "G2",
+    "kind": "shared_checkpoint_G2",
+    "group": "r27_shared_close_stage:5ec7cd2b38e0fbbe0b4d4980488113282ff5d3af228b5031afef6d1527a109e2",
+    "trial": "mujoco-d58aa3a71ecf4033a1e97e5007279591",
+    "rows": 4000,
+    "unknown": 4000,
+    "decisions": {
+      "REJECT_STALE": 4000
+    },
+    "grants": 0,
+    "actuator_writes": 0,
+    "consumer_file": null,
+    "consumer_sha256": null,
+    "npz_sha256": "9e1aa3c16513e27ae7c4ef0c74cdb95841ee6c1957e5756c1648eb5d969c934b",
+    "known_visual_delivery": 0,
+    "known_tactile_delivery": 0,
+    "producer_wall_missing": 0
+  },
+  {
+    "source": "G3",
+    "kind": "shared_checkpoint_G3",
+    "group": "r27_shared_close_stage:5ec7cd2b38e0fbbe0b4d4980488113282ff5d3af228b5031afef6d1527a109e2",
+    "trial": "mujoco-fa1b38c782864b70b6f26eeef518166f",
+    "rows": 4000,
+    "unknown": 4000,
+    "decisions": {
+      "REJECT_STALE": 4000
+    },
+    "grants": 0,
+    "actuator_writes": 0,
+    "consumer_file": null,
+    "consumer_sha256": null,
+    "npz_sha256": "f94a4458d7e5974942eafeb59cadb84ba21fb12dfb1a3c77e2242b48d9f1f847",
+    "known_visual_delivery": 0,
+    "known_tactile_delivery": 0,
+    "producer_wall_missing": 0
+  },
+  {
+    "source": "G4",
+    "kind": "shared_checkpoint_G4",
+    "group": "r27_shared_close_stage:5ec7cd2b38e0fbbe0b4d4980488113282ff5d3af228b5031afef6d1527a109e2",
+    "trial": "mujoco-98553fa395164b579977ce7b967f58f1",
+    "rows": 4000,
+    "unknown": 4000,
+    "decisions": {
+      "REJECT_STALE": 4000
+    },
+    "grants": 0,
+    "actuator_writes": 0,
+    "consumer_file": null,
+    "consumer_sha256": null,
+    "npz_sha256": "676c7b8e5d741f57bb27daed767e6b5e3b3a3a7ca3e72dcbe55e4482ff20c756",
+    "known_visual_delivery": 0,
+    "known_tactile_delivery": 0,
+    "producer_wall_missing": 0
+  },
+  {
+    "source": "M3_INDEP",
+    "kind": "formal_trajectory",
+    "group": "SIM-VT-M3-INDEP-01_20261122T042025Z_e2d526_physical_source_01",
+    "trial": "SIM-VT-M3-INDEP-01_20261122T042025Z_e2d526_formal",
+    "rows": 33709,
+    "unknown": 33709,
+    "decisions": {
+      "REJECT_STALE": 33709
+    },
+    "grants": 0,
+    "actuator_writes": 0,
+    "consumer_file": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-INDEP-01_20261122T042025Z_e2d526/raw/contact_attempt_001/decisions/coobservation_candidate.jsonl",
+    "consumer_sha256": "2b34af865e84227efedc9c090671ad06fea09294f7a3051cf5ce459cbbda2b99",
+    "npz_sha256": "05387865d3374405f99790ef900cf3c966b2d70fd54adce61db3417608532159",
+    "known_visual_delivery": 33709,
+    "known_tactile_delivery": 33704,
+    "producer_wall_missing": 0
+  },
+  {
+    "source": "M3_INDEP_SETTLE",
+    "kind": "preparatory_settle",
+    "group": "SIM-VT-M3-INDEP-01_20261122T042025Z_e2d526_physical_source_01",
+    "trial": "SIM-VT-M3-INDEP-01_20261122T042025Z_e2d526_independent_settled",
+    "rows": 128,
+    "unknown": 128,
+    "decisions": {
+      "REJECT_STALE": 128
+    },
+    "grants": 0,
+    "actuator_writes": 0,
+    "consumer_file": null,
+    "consumer_sha256": null,
+    "npz_sha256": "3b963d3af5df9c3bcc3769ba82a9a80efa2689f214f00499ea493b0dffe1d087",
+    "known_visual_delivery": 0,
+    "known_tactile_delivery": 0,
+    "producer_wall_missing": 0
+  },
+  {
+    "source": "M3_ONLINE",
+    "kind": "formal_trajectory",
+    "group": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+    "trial": "SIM-VT-M3-ONLINE-01_20261122T030453Z_7399a9_formal",
+    "rows": 33736,
+    "unknown": 33736,
+    "decisions": {
+      "REJECT_STALE": 33736
+    },
+    "grants": 0,
+    "actuator_writes": 0,
+    "consumer_file": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-ONLINE-01_20261122T030453Z_7399a9/raw/contact_attempt_001/decisions/coobservation_candidate.jsonl",
+    "consumer_sha256": "bc28cbe53b5862158cad1dc964d69f1b0d880ba5351678b3d6331881e157be1b",
+    "npz_sha256": "e75eb229a1df3922ce8f8e1b0138a73732f4cc0902873a7e33bf315dcae094af",
+    "known_visual_delivery": 33736,
+    "known_tactile_delivery": 33731,
+    "producer_wall_missing": 0
+  },
+  {
+    "source": "M3_REAPPEAR",
+    "kind": "formal_trajectory",
+    "group": "SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877_physical_source_01",
+    "trial": "SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877_formal",
+    "rows": 47451,
+    "unknown": 47451,
+    "decisions": {
+      "REJECT_STALE": 47451
+    },
+    "grants": 0,
+    "actuator_writes": 0,
+    "consumer_file": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877/raw/contact_attempt_001/decisions/coobservation_candidate.jsonl",
+    "consumer_sha256": "6d60a089805e20a2753bebfd08bdb0642317d0f4fd9b58363497d6b5c824cd3d",
+    "npz_sha256": "eac29bf27d46b2ea6b7449aff71d646726f84172c2a0cfd19bc7ab14c765d0f5",
+    "known_visual_delivery": 47451,
+    "known_tactile_delivery": 47446,
+    "producer_wall_missing": 0
+  },
+  {
+    "source": "M3_REAPPEAR_SETTLE",
+    "kind": "preparatory_settle",
+    "group": "SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877_physical_source_01",
+    "trial": "SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877_independent_settled",
+    "rows": 128,
+    "unknown": 128,
+    "decisions": {
+      "REJECT_STALE": 128
+    },
+    "grants": 0,
+    "actuator_writes": 0,
+    "consumer_file": null,
+    "consumer_sha256": null,
+    "npz_sha256": "8314be4c17ab1c9bf7f048f4998b2558a99916a202b3e048fc89cc57e39fa983",
+    "known_visual_delivery": 0,
+    "known_tactile_delivery": 0,
+    "producer_wall_missing": 0
+  },
+  {
+    "source": "OBSPOSE03",
+    "kind": "formal_trajectory",
+    "group": "SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228_physical_source_01",
+    "trial": "SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228_formal_001",
+    "rows": 22835,
+    "unknown": 22835,
+    "decisions": {
+      "REJECT_STALE": 22835
+    },
+    "grants": 0,
+    "actuator_writes": 0,
+    "consumer_file": null,
+    "consumer_sha256": null,
+    "npz_sha256": "3644dca18f372132eb541eb8f0725787ffb8053b972d78fc99ac4ede47a3e4b5",
+    "known_visual_delivery": 0,
+    "known_tactile_delivery": 0,
+    "producer_wall_missing": 0
+  },
+  {
+    "source": "OBSPOSE03_SETTLE",
+    "kind": "preparatory_settle",
+    "group": "SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228_physical_source_01",
+    "trial": "SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228_independent_settled",
+    "rows": 128,
+    "unknown": 128,
+    "decisions": {
+      "REJECT_STALE": 128
+    },
+    "grants": 0,
+    "actuator_writes": 0,
+    "consumer_file": null,
+    "consumer_sha256": null,
+    "npz_sha256": "60909956f268356c7782096b3723bbb0eb50672480d3dfcc27c1c0ad1402c7d3",
+    "known_visual_delivery": 0,
+    "known_tactile_delivery": 0,
+    "producer_wall_missing": 0
+  }
+]

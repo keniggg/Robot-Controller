@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "06K-PREBUILD-03 independently digest-pinned evidence chain request",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "build": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.-]{1,128}$"
+    },
+    "mode": {
+      "enum": [
+        "synthetic",
+        "new_model"
+      ]
+    },
+    "manifest": {
+      "type": "string"
+    },
+    "quarantine": {
+      "type": "string"
+    },
+    "claim": {
+      "type": "string"
+    },
+    "ledger": {
+      "type": "string"
+    },
+    "pin": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "claim_pin": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    }
+  },
+  "required": [
+    "build",
+    "mode",
+    "manifest",
+    "quarantine",
+    "claim",
+    "ledger",
+    "pin",
+    "claim_pin"
+  ],
+  "$comment": "CLI uses --claim-pin and --fixture for synthetic mode. Digests must arrive through independent custody. This request grants zero build, motion or integration budget.",
+  "x-prerequisites": {
+    "bundle_schema": "06K-PREBUILD/post-build/v1",
+    "quarantine_claim_schema": "06K/closed-output/v1",
+    "allowed_fixture_custody": "SYNTHETIC_BYTES_ONLY",
+    "allowed_new_model_custody": "POST_BUILD_CUSTODY_ONLY",
+    "local_certificate_method": "pair_distance_Lipschitz_on_full_joint_box/v1",
+    "stages": [
+      "input_identity",
+      "model_structure",
+      "state_108",
+      "geometry_136",
+      "fcl_85",
+      "local_continuous_geometry",
+      "terminal_set",
+      "leaves_32",
+      "prefix_247",
+      "timing_493",
+      "inflight_986"
+    ]
+  },
+  "x-result-statuses": [
+    "SOFTWARE_CHAIN_COMPLETE",
+    "PINNED_NEW_MODEL_EVIDENCE_CHAIN_COMPLETE",
+    "FAILED_CLOSED",
+    "ORCHESTRATOR_ALREADY_RESERVED"
+  ],
+  "x-reservation": {
+    "identity": [
+      "mode",
+      "build_id"
+    ],
+    "stage_identity": [
+      "ordinal",
+      "stage",
+      "manifest_sha256",
+      "custody_claim_sha256",
+      "previous_receipt_sha256"
+    ],
+    "per_stage_attempt_budget": 1,
+    "per_stage_execution_budget": 0,
+    "on_crash": "existing reservation remains closed; inspect last receipt and subprocess output"
+  }
+}

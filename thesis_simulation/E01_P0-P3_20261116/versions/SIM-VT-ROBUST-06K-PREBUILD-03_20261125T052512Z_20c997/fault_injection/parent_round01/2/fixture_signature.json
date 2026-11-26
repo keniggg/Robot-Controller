@@ -1,0 +1,27 @@
+{
+  "claim": {
+    "domain": "PREBUILD03/NO_MODEL_ONLY/1",
+    "identity": {
+      "xml": "c2e4f6d7c16eb34306a412a0b2a035a842cf6f5157fb15730e1181d07724007c",
+      "recipe": "d28436891d0ddc58f9aacde6da8480ae21de3d621396bfc4f017a732bd11ca32",
+      "sdk": "78f5455cbcbc2b4c1452f09a096aaa1d79893d63bbeb0bad93f610ddde19d264",
+      "toolchain": "cf69e14cf386f9bc74ee5d7b34eda40efff12b413bdcb6f2185cd37031da6b99",
+      "cpu": "be9a02759f87f1d065b41132a137936c718c8ae2c48e27fc0d3361e84ce10d48",
+      "float": {
+        "mantissa": 53,
+        "round_nearest": 1,
+        "ftz": 0,
+        "daz": 0
+      }
+    },
+    "request_id": "06K-ba3d6e-build-01",
+    "trial_id": "ad75f603-a908-4dc3-82ed-6b4ebd1759c4",
+    "nonce": "9b0d6f6502a44f9ba66cc2ec05a180dd",
+    "limits": {
+      "fixture_build": 1,
+      "fixture_edge": 1,
+      "production": 0
+    }
+  },
+  "signature": "433613334b0d88b011bfe1315f15364d1e023df01690af3ea46df369cfc884088ae3e7ee7cd3635cdc1b2e15fe124c464ef6581ae1cac9a6ff8e12e19a67bb02"
+}

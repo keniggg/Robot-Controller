@@ -1,0 +1,110 @@
+{
+  "model_sha256": "c2e4f6d7c16eb34306a412a0b2a035a842cf6f5157fb15730e1181d07724007c",
+  "path_sha256": "99fe4dd38fa36777366bf976fa217bf81d9b5b6076796a985817a89e7544a3e2",
+  "new_initial_state_sha256": "7a811f8a113bdc2e48ffb45d4c5c3efb1f4433ec09d5525347c81436190971ed",
+  "native_arithmetic": "IEEE RN ties-even, separate binary64 product and add. Continuous real threshold alone would miss the endpoint ulps.",
+  "prefix": 0,
+  "reference_row": 0,
+  "position": [
+    -1.8258121106653962,
+    0.3390097541227267,
+    -0.11351457830353745,
+    -0.010737865515199488,
+    -0.3712233506683252,
+    -0.006135923151542565,
+    -0.024989523904208225,
+    0.024990466630115338
+  ],
+  "source_sha256": "029b74142eed20a29e69867f2c65b7d851536720d39747fb477a4d78acbb2de1",
+  "one_extra_archived_endpoint_query": true,
+  "archived_last_state_sha256": "11efc0d3f386ca5894b3653013978cf6c2ad1947bde8255fdb8af1c3798b7436",
+  "archived_last_successor_sha256": "40e1d204478be2d62033cf9b13e941cb50d2d0934420398110711abbd3f351e0",
+  "last_successor": [
+    -1.8258121106653962,
+    0.3390097541227267,
+    -0.11351457830353745,
+    -0.010737865515199488,
+    -0.3712233506683252,
+    -0.006135923151542565,
+    -0.024989523904208225,
+    0.024990466630115338,
+    3.0978986191979414e-17,
+    -1.7557460688388267e-16,
+    -1.0719548642016264e-16,
+    -3.2739892844098815e-18,
+    2.5058789874957285e-17,
+    -2.709564742105824e-18,
+    1.257624063682506e-16,
+    7.260002937756313e-17,
+    -1.8255361895370237e-14,
+    -2.9526090103741064e-14,
+    2.804396336915737e-13,
+    -6.684254615109804e-14,
+    -9.423193266011527e-13,
+    3.485947720356262e-14,
+    6.6976076851202445e-16,
+    -5.8076417172137586e-15
+  ],
+  "last_successor_in_4097_enumerated_states": false,
+  "convex_hull_separating_witness": null,
+  "convex_hull_proved_invariant": false,
+  "fixed_quantization_cell_falsifier": {
+    "v_input": [
+      -5.551115123125782e-14,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "warmstart_input": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "next_velocity": [
+      -1.7205885307682687e-14,
+      -3.158511545184713e-17,
+      -7.683075439796143e-17,
+      6.710437371736747e-16,
+      1.8886669403413868e-16,
+      -2.5392068999378688e-15,
+      7.354790832479882e-17,
+      6.519221509403368e-17
+    ],
+    "next_q": [
+      -1.8258121106653962,
+      0.3390097541227267,
+      -0.11351457830353745,
+      -0.010737865515199486,
+      -0.3712233506683252,
+      -0.00613592315154257,
+      -0.024989523904208225,
+      0.024990466630115338
+    ],
+    "changed_axis_indices0": [
+      3,
+      5
+    ],
+    "q_change_ulps": [
+      1,
+      6
+    ],
+    "speeds_input_stay_in_quantization_cell": true
+  },
+  "analytic_cell": "For each of 8 coordinates, all binary64 successor velocities between the two inclusive limits preserve the stored q exactly; adjacent outside value provably changes it.",
+  "measured_4096_edges_use_worst_fraction": 0.1718505402640871,
+  "additional_independent_static_inputs": 1,
+  "additional_terminal_image_at_last_vertex": 1,
+  "steps_granted": 0,
+  "physical_steps": 0,
+  "external_dispatch": 0,
+  "residual_gap": "Need uniform bound on velocity and finite Newton warmstart successors in a correlated set contained strictly inside the rounding cell; or a replayed exact cycle. A finite retained-q orbit does not supply this bound."
+}

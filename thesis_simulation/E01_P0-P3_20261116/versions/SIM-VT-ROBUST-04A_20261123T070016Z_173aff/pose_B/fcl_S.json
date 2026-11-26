@@ -1,0 +1,79 @@
+{
+  "status": "PASS",
+  "request": {
+    "id": "B_S",
+    "pose": "B",
+    "condition": "S",
+    "q8": [
+      -1.8748377716001374,
+      -0.6682871643416028,
+      1.1179555910262458,
+      0.18328125005569168,
+      -1.2294125218572143,
+      0.9255590990958695,
+      -0.02499954624715729,
+      0.02500044422391421
+    ],
+    "q8_sha256_le": "c01d86fa64d53ca05877480c84b631f066e9d6e18281a71d4d8eabdfb4587c2e",
+    "six_axis_source_sha256": "cd6873963546a6f20a8bc1ab1658e129e1de216ec6e506404a0891d24428c1fe",
+    "finger_source": "current_full_restore_q8",
+    "finger_source_sha256": "4c67dd7d64cb125851ec59d0c3990b445711f3d886c48d34895499f184dc110d",
+    "elapsed_time_source": "planned offline path",
+    "native_elapsed_s": 73.9,
+    "index": 36950
+  },
+  "exact_q8_readback": true,
+  "readback": [
+    -1.8748377716001374,
+    -0.6682871643416028,
+    1.1179555910262458,
+    0.18328125005569168,
+    -1.2294125218572143,
+    0.9255590990958695,
+    -0.02499954624715729,
+    0.02500044422391421
+  ],
+  "bounds": true,
+  "collision": false,
+  "contacts": [],
+  "named_distance_m": {
+    "Link7_table": 0.025084908196670662,
+    "Link7_carton": 0.026653626436248377,
+    "Link7_mount": 0.21587817958155733,
+    "Link8_table": 0.0230374028745937,
+    "Link8_carton": 0.011522581404699708,
+    "Link8_mount": 0.26499016537034203
+  },
+  "minimum_world": {
+    "m": 0.011522581404699708,
+    "a": "Link8",
+    "b": "diagnostic_target"
+  },
+  "minimum_self": {
+    "m": 0.195394755490817,
+    "a": "Link5",
+    "b": "Link2"
+  },
+  "zero_new_fixture_contracts": true,
+  "native_metadata_sha256": "f1537c3b6bcaf77bfb4000b4c9d33ddc5c5a2c7bef58a1720732f1b8f8b28407",
+  "native_source": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-04A_20261123T070016Z_173aff/source_snapshot/fcl_native/native_measured",
+    "sha256": "8d9a5db991c18c440a493246f9a69066ff76fd50fad9813e6f7b01a8ff4825ed"
+  },
+  "restored_source": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-04A_20261123T070016Z_173aff/restored_state/restore_receipt.json",
+    "sha256": "4c67dd7d64cb125851ec59d0c3990b445711f3d886c48d34895499f184dc110d"
+  },
+  "pair_evidence_filename": "B_S_pairs.csv",
+  "pair_evidence_sha256": "188d3885b10e4476efff21c91fc5932d7f8d071a5e533227971208327f6f46d1",
+  "possible_pairs": 75,
+  "eligible_pairs": 45,
+  "individual_distances_returned": 45,
+  "explicit_fcl_pair_distance_calls": 45,
+  "primary_contact_depth_pairs": 0,
+  "unreported_nonpositive_pairs": [],
+  "global_consistency_error_m": {
+    "self": 8.326672684688674e-17,
+    "world": 0.0
+  }
+}

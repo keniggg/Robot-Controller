@@ -233,6 +233,14 @@ class GuiLayoutContractTest(unittest.TestCase):
         self.assertEqual(scroll.frameShape(), QtWidgets.QFrame.NoFrame)
         scroll.close()
 
+    def test_capture_startup_flag_opens_integrated_capture_page(self):
+        with mock.patch.object(
+                rospy, 'get_param',
+                side_effect=lambda name, default=None: True if name == '/gui/start_on_image_capture' else default):
+            window = MainWindow()
+        tabs = window.findChild(QtWidgets.QTabWidget)
+        self.assertIs(tabs.currentWidget(), window.image_capture)
+
     def test_minimum_window_contains_scrolls_tabs_and_compact_action_grid(self):
         window = MainWindow()
         window.resize(1120, 720)
@@ -249,15 +257,21 @@ class GuiLayoutContractTest(unittest.TestCase):
         )
         self.assertIsNotNone(overview_scroll)
         self.assertIsNotNone(perception_scroll)
+        tactile_scroll = window.findChild(QtWidgets.QScrollArea, 'TactileFeedbackScroll')
+        self.assertIsNotNone(tactile_scroll)
+        self.assertEqual(set(tactile_scroll.widget().arrays), {'left', 'right'})
+        self.assertFalse(window.tactile.arrays)
 
         tabs = window.findChild(QtWidgets.QTabWidget)
         self.assertIsNotNone(tabs)
-        self.assertEqual(tabs.count(), 9)
-        joint_controls = tabs.widget(1)
+        self.assertEqual(tabs.count(), 10)
+        self.assertIs(tabs.widget(1), window.image_capture)
+        joint_controls = tabs.widget(2)
         self.assertTrue(joint_controls.show_feedback_angles)
         self.assertEqual(len(joint_controls.feedback_labels), len(joint_controls.names))
         expected_tabs = (
             '总览监控',
+            '图像采集',
             '关节控制',
             '笛卡尔控制',
             'TCP标定',
@@ -285,7 +299,7 @@ class GuiLayoutContractTest(unittest.TestCase):
 
         handeye = window.findChild(HandeyeCalibrationWidget)
         self.assertIsNotNone(handeye)
-        tabs.setCurrentIndex(4)
+        tabs.setCurrentWidget(handeye)
         self.app.processEvents()
         image_panel = handeye.findChild(
             QtWidgets.QFrame,

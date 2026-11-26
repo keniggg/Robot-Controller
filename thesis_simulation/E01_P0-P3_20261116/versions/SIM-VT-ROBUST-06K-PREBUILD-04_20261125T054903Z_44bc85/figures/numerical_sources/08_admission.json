@@ -1,0 +1,139 @@
+{
+  "id": "08_admission",
+  "title": "新台架的最终构建资格",
+  "subtitle": "12 项分别记录软件、原生 SDK、正式审批和机外部署的证据范围。",
+  "kind": "matrix",
+  "footnote": "最终决策 BUILD_BLOCKED_NO_APPROVAL  ·  正式预算 0  ·  真实积分 0 步。",
+  "sources": [
+    {
+      "path": "admission/MATRIX.json",
+      "bytes": 3101,
+      "sha256": "373f2eb48e6f45112f8b088554e08baa319795ea3f1aca3708c8bc2f3d8edddc"
+    },
+    {
+      "path": "sdk_coverage/static_evidence.json",
+      "bytes": 20923,
+      "sha256": "cc332bbe97acb3be761a40639bfea3f62533d371e0bffc4b7157c0bf55b33b87"
+    },
+    {
+      "path": "sdk_coverage/INTEGRATOR_ENTRYPOINT_AUDIT.csv",
+      "bytes": 1736,
+      "sha256": "85fed96eace703855ca11116259faf4fad1fbe807c1f44922df7028cdbe5f330"
+    },
+    {
+      "path": "integration/accepted_timeline.csv",
+      "bytes": 6777,
+      "sha256": "a9e3bf79d8b1b38746ae09b98cc8ddabe5fec203d658403f77a02d2c5b7ddc8c"
+    },
+    {
+      "path": "integration/tests.json",
+      "bytes": 15629,
+      "sha256": "8abc9e99a58ae33b8e4b72c700fc15080c03b1017f0800aa37da9ad9ce9b7845"
+    },
+    {
+      "path": "trust_domains/current_binding_review.json",
+      "bytes": 731,
+      "sha256": "488b4db369108a37546b9cbbd2587fec10c79fca1d143a789f5420ff28bea4b8"
+    },
+    {
+      "path": "sdk_coverage/UNMONITORED_PATH_ANALYSIS.md",
+      "bytes": 1647,
+      "sha256": "94993b3f9a315fe4a93883491632ee0a46d5e16e760db5a4b151e7693863d4d9"
+    },
+    {
+      "path": "fault_injection/QUALIFICATION_RESULTS.json",
+      "bytes": 31853,
+      "sha256": "147cbfa1fbcbc6394a5d3a487fb02e0a7b85c680dde989ba2060014db685783f"
+    },
+    {
+      "path": "anti_rollback/DUAL_STORE_ROLLBACK_RESULTS.csv",
+      "bytes": 1262,
+      "sha256": "ad4fca5d35e10fd7904ae21275c483319798debdbce0caecadfcd46b8fc8f88a"
+    },
+    {
+      "path": "trust_domains/KEY_BINDING_AUDIT.csv",
+      "bytes": 1049,
+      "sha256": "31bb561e21623d6e0c5fed97cb74f0722936c11c407c6020aee98a9d87a8de7a"
+    },
+    {
+      "path": "admission/execution_lock.py",
+      "bytes": 463,
+      "sha256": "694ab73b501ace542caadea8a77551b7a70e0acf5b7b0a9fe0d936519f7caee3"
+    }
+  ],
+  "rows": [
+    {
+      "name": "临时 MjData 身份",
+      "original_check": "Temporary MjData identification",
+      "status": "PARTIAL",
+      "description": "无模型替身可按数据对象角色区分。正式编译过程的临时 MjData 尚未观测。"
+    },
+    {
+      "name": "SDK 入口计数",
+      "original_check": "SDK entry accounting",
+      "status": "PARTIAL",
+      "description": "冻结库的历史停点经静态复核。真实编译入口和返回的动态命中尚缺。"
+    },
+    {
+      "name": "真实 TryCompile 正常返回",
+      "original_check": "Real TryCompile normal return",
+      "status": "NOT_TESTED",
+      "description": "替身正常返回有回执。本轮真实 TryCompile 调用数为零。"
+    },
+    {
+      "name": "入口后崩溃处理",
+      "original_check": "Post-entry crash handling",
+      "status": "PASS",
+      "description": "软件替身在进入后崩溃，依据缺返回和一次性预算作保守处置。"
+    },
+    {
+      "name": "独立构建审批",
+      "original_check": "Independent build approval",
+      "status": "BLOCKED",
+      "description": "06K-ba3d6e-build-01 的独立审批回执 NOT_FOUND。"
+    },
+    {
+      "name": "父子双向握手",
+      "original_check": "Parent-child handshake (software)",
+      "status": "PASS",
+      "description": "无模型子进程与父端实测传递 ACK、FINAL_CHECK、GRANT 及计数器事件。"
+    },
+    {
+      "name": "积分入口端到端覆盖",
+      "original_check": "End-to-end integration coverage",
+      "status": "PARTIAL",
+      "description": "分步入口、积分核、插件及回调分派需在经独立授权的最终构建映像上另行核验。"
+    },
+    {
+      "name": "一次性预算事务",
+      "original_check": "One-time transaction",
+      "status": "PARTIAL",
+      "description": "局部提交与独立保留测试服务的联合事务已有故障记录。正式额度为零。"
+    },
+    {
+      "name": "本地独立观察进程",
+      "original_check": "Local observer (software)",
+      "status": "PASS",
+      "description": "本机独立进程记录并验证软件事件，失联或身份变化时闭锁。"
+    },
+    {
+      "name": "快照外防双库回滚",
+      "original_check": "Off-guest rollback protection",
+      "status": "UNBOUND",
+      "description": "双本地存储恢复由保留账本的同机测试服务拒绝；快照外部署、独立恢复和保管缺实测。"
+    },
+    {
+      "name": "生产信任源",
+      "original_check": "Production trust",
+      "status": "UNBOUND",
+      "description": "缺独立审批公钥登记、可信最新吊销状态及机外身份。"
+    },
+    {
+      "name": "最终构建准入",
+      "original_check": "Final build admission",
+      "status": "BLOCKED",
+      "description": "正式执行锁拒绝，无可消费预算。"
+    }
+  ],
+  "decision": "BUILD_BLOCKED_NO_APPROVAL"
+}

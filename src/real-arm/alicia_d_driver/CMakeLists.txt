@@ -25,9 +25,9 @@ find_package(catkin REQUIRED COMPONENTS
 )
 
 find_package(OpenSSL REQUIRED)
-add_message_files(FILES PhysicalReferenceCommand.msg PhysicalReferenceState.msg)
+add_message_files(FILES PhysicalReferenceCommand.msg PhysicalReferenceState.msg CommittedSdkReference.msg)
 add_service_files(FILES SetPhysicalReference.srv)
-generate_messages(DEPENDENCIES std_msgs control_msgs trajectory_msgs)
+generate_messages(DEPENDENCIES std_msgs sensor_msgs control_msgs trajectory_msgs)
 
 # REMOVED: The PkgConfig method for finding the system library LibSerial
 # find_package(PkgConfig REQUIRED)

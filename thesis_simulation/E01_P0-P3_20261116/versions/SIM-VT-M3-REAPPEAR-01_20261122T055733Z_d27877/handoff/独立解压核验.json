@@ -1,0 +1,32 @@
+{
+  "status": "INDEPENDENT_EXTRACTION_AND_READBACK_PASS",
+  "file": "Windows_手动交接_SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877.zip",
+  "bytes": 1144726283,
+  "sha256": "46d3c1d04a93550f64c81bb09bfc495af4e06a98e267f0460470b6639abfba63",
+  "payload_files": 18565,
+  "total_members": 18566,
+  "package_member_manifest_sha256": "fe1e6695806bed3ed0e5bea59ef4239516d7315c58d4218b7ddec0e49014e83f",
+  "readonly_recount": {
+    "status": "READBACK_PASS",
+    "mode": "full",
+    "trial_count": 1,
+    "science": {
+      "summary_status": "NO_QUALIFIED_COOBSERVATION",
+      "formal_exposures": 1424,
+      "method_rows": 2848,
+      "contact_method_rows": 26,
+      "candidate_pair_rows": 0,
+      "timestamp_recount": "integer monotonic intervals and aggregated medians",
+      "qualification_recount": "online decisions, QoS predicates, held intervals, mask counts and causal tactile samples",
+      "reappearance": {
+        "formal_exposures": 1424,
+        "proof_out": 110,
+        "wrong_available": 0,
+        "new_anchor": 411
+      }
+    },
+    "no_real_hardware": true,
+    "external_parent_data_required_to_execute_the_simulation_again": true
+  },
+  "frozen_parent_dependencies_required_to_run_simulation": true
+}

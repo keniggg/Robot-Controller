@@ -1,0 +1,1245 @@
+
+/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/libmujoco.so.3.2.3:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .fini:
+
+Disassembly of section .text:
+
+00000000001f48b0 <mj_integratePos>:
+  1f48b0:	8b 47 20             	mov    0x20(%rdi),%eax
+  1f48b3:	85 c0                	test   %eax,%eax
+  1f48b5:	0f 8e ef 00 00 00    	jle    1f49aa <mj_integratePos+0xfa>
+  1f48bb:	41 57                	push   %r15
+  1f48bd:	41 56                	push   %r14
+  1f48bf:	41 54                	push   %r12
+  1f48c1:	53                   	push   %rbx
+  1f48c2:	50                   	push   %rax
+  1f48c3:	48 89 d3             	mov    %rdx,%rbx
+  1f48c6:	49 89 f6             	mov    %rsi,%r14
+  1f48c9:	49 89 ff             	mov    %rdi,%r15
+  1f48cc:	45 31 e4             	xor    %r12d,%r12d
+  1f48cf:	c5 fb 11 04 24       	vmovsd %xmm0,(%rsp)
+  1f48d4:	eb 2a                	jmp    1f4900 <mj_integratePos+0x50>
+  1f48d6:	66 2e 0f 1f 84 00 00 	nopw   %cs:0x0(%rax,%rax,1)
+  1f48dd:	00 00 00 
+  1f48e0:	c5 fb 59 0c d3       	vmulsd (%rbx,%rdx,8),%xmm0,%xmm1
+  1f48e5:	c4 c1 73 58 0c ce    	vaddsd (%r14,%rcx,8),%xmm1,%xmm1
+  1f48eb:	c4 c1 7b 11 0c ce    	vmovsd %xmm1,(%r14,%rcx,8)
+  1f48f1:	49 ff c4             	inc    %r12
+  1f48f4:	48 63 c8             	movslq %eax,%rcx
+  1f48f7:	49 39 cc             	cmp    %rcx,%r12
+  1f48fa:	0f 8d 9f 00 00 00    	jge    1f499f <mj_integratePos+0xef>
+  1f4900:	49 8b bf 48 06 00 00 	mov    0x648(%r15),%rdi
+  1f4907:	49 8b 8f 50 06 00 00 	mov    0x650(%r15),%rcx
+  1f490e:	42 8b 34 a1          	mov    (%rcx,%r12,4),%esi
+  1f4912:	48 63 ce             	movslq %esi,%rcx
+  1f4915:	49 8b 97 58 06 00 00 	mov    0x658(%r15),%rdx
+  1f491c:	46 8b 04 a2          	mov    (%rdx,%r12,4),%r8d
+  1f4920:	49 63 d0             	movslq %r8d,%rdx
+  1f4923:	42 8b 3c a7          	mov    (%rdi,%r12,4),%edi
+  1f4927:	44 8d 4f fe          	lea    -0x2(%rdi),%r9d
+  1f492b:	41 83 f9 02          	cmp    $0x2,%r9d
+  1f492f:	72 af                	jb     1f48e0 <mj_integratePos+0x30>
+  1f4931:	83 ff 01             	cmp    $0x1,%edi
+  1f4934:	74 48                	je     1f497e <mj_integratePos+0xce>
+  1f4936:	85 ff                	test   %edi,%edi
+  1f4938:	75 b7                	jne    1f48f1 <mj_integratePos+0x41>
+  1f493a:	c5 fb 59 0c d3       	vmulsd (%rbx,%rdx,8),%xmm0,%xmm1
+  1f493f:	c4 c1 73 58 0c ce    	vaddsd (%r14,%rcx,8),%xmm1,%xmm1
+  1f4945:	c4 c1 7b 11 0c ce    	vmovsd %xmm1,(%r14,%rcx,8)
+  1f494b:	c5 fb 59 4c d3 08    	vmulsd 0x8(%rbx,%rdx,8),%xmm0,%xmm1
+  1f4951:	c4 c1 73 58 4c ce 08 	vaddsd 0x8(%r14,%rcx,8),%xmm1,%xmm1
+  1f4958:	c4 c1 7b 11 4c ce 08 	vmovsd %xmm1,0x8(%r14,%rcx,8)
+  1f495f:	c5 fb 59 4c d3 10    	vmulsd 0x10(%rbx,%rdx,8),%xmm0,%xmm1
+  1f4965:	c4 c1 73 58 4c ce 10 	vaddsd 0x10(%r14,%rcx,8),%xmm1,%xmm1
+  1f496c:	c4 c1 7b 11 4c ce 10 	vmovsd %xmm1,0x10(%r14,%rcx,8)
+  1f4973:	83 c1 03             	add    $0x3,%ecx
+  1f4976:	83 c2 03             	add    $0x3,%edx
+  1f4979:	89 ce                	mov    %ecx,%esi
+  1f497b:	41 89 d0             	mov    %edx,%r8d
+  1f497e:	48 63 c6             	movslq %esi,%rax
+  1f4981:	49 8d 3c c6          	lea    (%r14,%rax,8),%rdi
+  1f4985:	49 63 c0             	movslq %r8d,%rax
+  1f4988:	48 8d 34 c3          	lea    (%rbx,%rax,8),%rsi
+  1f498c:	e8 5f 79 20 00       	callq  3fc2f0 <mju_quatIntegrate@plt>
+  1f4991:	c5 fb 10 04 24       	vmovsd (%rsp),%xmm0
+  1f4996:	41 8b 47 20          	mov    0x20(%r15),%eax
+  1f499a:	e9 52 ff ff ff       	jmpq   1f48f1 <mj_integratePos+0x41>
+  1f499f:	48 83 c4 08          	add    $0x8,%rsp
+  1f49a3:	5b                   	pop    %rbx
+  1f49a4:	41 5c                	pop    %r12
+  1f49a6:	41 5e                	pop    %r14
+  1f49a8:	41 5f                	pop    %r15
+  1f49aa:	c3                   	retq   
+
+Disassembly of section .plt:
+
+
+/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/libmujoco.so.3.2.3:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .fini:
+
+Disassembly of section .text:
+
+00000000001f6380 <mju_addToScl>:
+  1f6380:	31 c0                	xor    %eax,%eax
+  1f6382:	83 fa 04             	cmp    $0x4,%edx
+  1f6385:	7c 6b                	jl     1f63f2 <mju_addToScl+0x72>
+  1f6387:	8d 42 fc             	lea    -0x4(%rdx),%eax
+  1f638a:	c5 fb 12 c8          	vmovddup %xmm0,%xmm1
+  1f638e:	c4 e3 75 18 c9 01    	vinsertf128 $0x1,%xmm1,%ymm1,%ymm1
+  1f6394:	89 c1                	mov    %eax,%ecx
+  1f6396:	c1 e9 02             	shr    $0x2,%ecx
+  1f6399:	ff c1                	inc    %ecx
+  1f639b:	83 f8 04             	cmp    $0x4,%eax
+  1f639e:	73 04                	jae    1f63a4 <mju_addToScl+0x24>
+  1f63a0:	31 c0                	xor    %eax,%eax
+  1f63a2:	eb 36                	jmp    1f63da <mju_addToScl+0x5a>
+  1f63a4:	41 89 c8             	mov    %ecx,%r8d
+  1f63a7:	41 d1 e8             	shr    %r8d
+  1f63aa:	49 c1 e0 03          	shl    $0x3,%r8
+  1f63ae:	31 c0                	xor    %eax,%eax
+  1f63b0:	c5 f5 59 14 c6       	vmulpd (%rsi,%rax,8),%ymm1,%ymm2
+  1f63b5:	c5 ed 58 14 c7       	vaddpd (%rdi,%rax,8),%ymm2,%ymm2
+  1f63ba:	c5 fd 11 14 c7       	vmovupd %ymm2,(%rdi,%rax,8)
+  1f63bf:	c5 f5 59 54 c6 20    	vmulpd 0x20(%rsi,%rax,8),%ymm1,%ymm2
+  1f63c5:	c5 ed 58 54 c7 20    	vaddpd 0x20(%rdi,%rax,8),%ymm2,%ymm2
+  1f63cb:	c5 fd 11 54 c7 20    	vmovupd %ymm2,0x20(%rdi,%rax,8)
+  1f63d1:	48 83 c0 08          	add    $0x8,%rax
+  1f63d5:	49 39 c0             	cmp    %rax,%r8
+  1f63d8:	75 d6                	jne    1f63b0 <mju_addToScl+0x30>
+  1f63da:	f6 c1 01             	test   $0x1,%cl
+  1f63dd:	74 13                	je     1f63f2 <mju_addToScl+0x72>
+  1f63df:	c5 f5 59 0c c6       	vmulpd (%rsi,%rax,8),%ymm1,%ymm1
+  1f63e4:	c5 f5 58 0c c7       	vaddpd (%rdi,%rax,8),%ymm1,%ymm1
+  1f63e9:	c5 fd 11 0c c7       	vmovupd %ymm1,(%rdi,%rax,8)
+  1f63ee:	48 83 c0 04          	add    $0x4,%rax
+  1f63f2:	29 c2                	sub    %eax,%edx
+  1f63f4:	83 fa 01             	cmp    $0x1,%edx
+  1f63f7:	74 43                	je     1f643c <mju_addToScl+0xbc>
+  1f63f9:	83 fa 02             	cmp    $0x2,%edx
+  1f63fc:	74 22                	je     1f6420 <mju_addToScl+0xa0>
+  1f63fe:	83 fa 03             	cmp    $0x3,%edx
+  1f6401:	75 4a                	jne    1f644d <mju_addToScl+0xcd>
+  1f6403:	89 c1                	mov    %eax,%ecx
+  1f6405:	c5 fb 59 0c ce       	vmulsd (%rsi,%rcx,8),%xmm0,%xmm1
+  1f640a:	c5 f3 58 0c cf       	vaddsd (%rdi,%rcx,8),%xmm1,%xmm1
+  1f640f:	c5 fb 11 0c cf       	vmovsd %xmm1,(%rdi,%rcx,8)
+  1f6414:	89 c2                	mov    %eax,%edx
+  1f6416:	83 ca 01             	or     $0x1,%edx
+  1f6419:	b9 02 00 00 00       	mov    $0x2,%ecx
+  1f641e:	eb 07                	jmp    1f6427 <mju_addToScl+0xa7>
+  1f6420:	b9 01 00 00 00       	mov    $0x1,%ecx
+  1f6425:	89 c2                	mov    %eax,%edx
+  1f6427:	89 d2                	mov    %edx,%edx
+  1f6429:	c5 fb 59 0c d6       	vmulsd (%rsi,%rdx,8),%xmm0,%xmm1
+  1f642e:	c5 f3 58 0c d7       	vaddsd (%rdi,%rdx,8),%xmm1,%xmm1
+  1f6433:	c5 fb 11 0c d7       	vmovsd %xmm1,(%rdi,%rdx,8)
+  1f6438:	09 c1                	or     %eax,%ecx
+  1f643a:	89 c8                	mov    %ecx,%eax
+  1f643c:	89 c0                	mov    %eax,%eax
+  1f643e:	c5 fb 59 04 c6       	vmulsd (%rsi,%rax,8),%xmm0,%xmm0
+  1f6443:	c5 fb 58 04 c7       	vaddsd (%rdi,%rax,8),%xmm0,%xmm0
+  1f6448:	c5 fb 11 04 c7       	vmovsd %xmm0,(%rdi,%rax,8)
+  1f644d:	c5 f8 77             	vzeroupper 
+  1f6450:	c3                   	retq   
+
+Disassembly of section .plt:
+
+
+/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/libmujoco.so.3.2.3:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .fini:
+
+Disassembly of section .text:
+
+00000000001f6460 <mju_addScl>:
+  1f6460:	31 c0                	xor    %eax,%eax
+  1f6462:	83 f9 04             	cmp    $0x4,%ecx
+  1f6465:	7c 7c                	jl     1f64e3 <mju_addScl+0x83>
+  1f6467:	8d 41 fc             	lea    -0x4(%rcx),%eax
+  1f646a:	c5 fb 12 c8          	vmovddup %xmm0,%xmm1
+  1f646e:	c4 e3 75 18 c9 01    	vinsertf128 $0x1,%xmm1,%ymm1,%ymm1
+  1f6474:	41 89 c0             	mov    %eax,%r8d
+  1f6477:	41 c1 e8 02          	shr    $0x2,%r8d
+  1f647b:	41 ff c0             	inc    %r8d
+  1f647e:	83 f8 04             	cmp    $0x4,%eax
+  1f6481:	73 04                	jae    1f6487 <mju_addScl+0x27>
+  1f6483:	31 c0                	xor    %eax,%eax
+  1f6485:	eb 43                	jmp    1f64ca <mju_addScl+0x6a>
+  1f6487:	45 89 c1             	mov    %r8d,%r9d
+  1f648a:	41 d1 e9             	shr    %r9d
+  1f648d:	49 c1 e1 03          	shl    $0x3,%r9
+  1f6491:	31 c0                	xor    %eax,%eax
+  1f6493:	66 66 66 66 2e 0f 1f 	data16 data16 data16 nopw %cs:0x0(%rax,%rax,1)
+  1f649a:	84 00 00 00 00 00 
+  1f64a0:	c5 f5 59 14 c2       	vmulpd (%rdx,%rax,8),%ymm1,%ymm2
+  1f64a5:	c5 ed 58 14 c6       	vaddpd (%rsi,%rax,8),%ymm2,%ymm2
+  1f64aa:	c5 fd 11 14 c7       	vmovupd %ymm2,(%rdi,%rax,8)
+  1f64af:	c5 f5 59 54 c2 20    	vmulpd 0x20(%rdx,%rax,8),%ymm1,%ymm2
+  1f64b5:	c5 ed 58 54 c6 20    	vaddpd 0x20(%rsi,%rax,8),%ymm2,%ymm2
+  1f64bb:	c5 fd 11 54 c7 20    	vmovupd %ymm2,0x20(%rdi,%rax,8)
+  1f64c1:	48 83 c0 08          	add    $0x8,%rax
+  1f64c5:	49 39 c1             	cmp    %rax,%r9
+  1f64c8:	75 d6                	jne    1f64a0 <mju_addScl+0x40>
+  1f64ca:	41 f6 c0 01          	test   $0x1,%r8b
+  1f64ce:	74 13                	je     1f64e3 <mju_addScl+0x83>
+  1f64d0:	c5 f5 59 0c c2       	vmulpd (%rdx,%rax,8),%ymm1,%ymm1
+  1f64d5:	c5 f5 58 0c c6       	vaddpd (%rsi,%rax,8),%ymm1,%ymm1
+  1f64da:	c5 fd 11 0c c7       	vmovupd %ymm1,(%rdi,%rax,8)
+  1f64df:	48 83 c0 04          	add    $0x4,%rax
+  1f64e3:	29 c1                	sub    %eax,%ecx
+  1f64e5:	83 f9 01             	cmp    $0x1,%ecx
+  1f64e8:	74 4a                	je     1f6534 <mju_addScl+0xd4>
+  1f64ea:	83 f9 02             	cmp    $0x2,%ecx
+  1f64ed:	74 24                	je     1f6513 <mju_addScl+0xb3>
+  1f64ef:	83 f9 03             	cmp    $0x3,%ecx
+  1f64f2:	75 51                	jne    1f6545 <mju_addScl+0xe5>
+  1f64f4:	89 c1                	mov    %eax,%ecx
+  1f64f6:	c5 fb 59 0c ca       	vmulsd (%rdx,%rcx,8),%xmm0,%xmm1
+  1f64fb:	c5 f3 58 0c ce       	vaddsd (%rsi,%rcx,8),%xmm1,%xmm1
+  1f6500:	c5 fb 11 0c cf       	vmovsd %xmm1,(%rdi,%rcx,8)
+  1f6505:	41 89 c0             	mov    %eax,%r8d
+  1f6508:	41 83 c8 01          	or     $0x1,%r8d
+  1f650c:	b9 02 00 00 00       	mov    $0x2,%ecx
+  1f6511:	eb 08                	jmp    1f651b <mju_addScl+0xbb>
+  1f6513:	b9 01 00 00 00       	mov    $0x1,%ecx
+  1f6518:	41 89 c0             	mov    %eax,%r8d
+  1f651b:	45 89 c0             	mov    %r8d,%r8d
+  1f651e:	c4 a1 7b 59 0c c2    	vmulsd (%rdx,%r8,8),%xmm0,%xmm1
+  1f6524:	c4 a1 73 58 0c c6    	vaddsd (%rsi,%r8,8),%xmm1,%xmm1
+  1f652a:	c4 a1 7b 11 0c c7    	vmovsd %xmm1,(%rdi,%r8,8)
+  1f6530:	09 c1                	or     %eax,%ecx
+  1f6532:	89 c8                	mov    %ecx,%eax
+  1f6534:	89 c0                	mov    %eax,%eax
+  1f6536:	c5 fb 59 04 c2       	vmulsd (%rdx,%rax,8),%xmm0,%xmm0
+  1f653b:	c5 fb 58 04 c6       	vaddsd (%rsi,%rax,8),%xmm0,%xmm0
+  1f6540:	c5 fb 11 04 c7       	vmovsd %xmm0,(%rdi,%rax,8)
+  1f6545:	c5 f8 77             	vzeroupper 
+  1f6548:	c3                   	retq   
+
+Disassembly of section .plt:
+
+
+/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/libmujoco.so.3.2.3:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .fini:
+
+Disassembly of section .text:
+
+00000000001843f0 <mj_implicitSkip>:
+  1843f0:	55                   	push   %rbp
+  1843f1:	41 57                	push   %r15
+  1843f3:	41 56                	push   %r14
+  1843f5:	41 55                	push   %r13
+  1843f7:	41 54                	push   %r12
+  1843f9:	53                   	push   %rbx
+  1843fa:	48 81 ec 38 04 00 00 	sub    $0x438,%rsp
+  184401:	89 54 24 14          	mov    %edx,0x14(%rsp)
+  184405:	48 89 f3             	mov    %rsi,%rbx
+  184408:	49 89 fe             	mov    %rdi,%r14
+  18440b:	64 48 8b 04 25 28 00 	mov    %fs:0x28,%rax
+  184412:	00 00 
+  184414:	48 89 84 24 30 04 00 	mov    %rax,0x430(%rsp)
+  18441b:	00 
+  18441c:	48 8b 05 0d 16 28 00 	mov    0x28160d(%rip),%rax        # 405a30 <mjcb_time@@Base-0x15ca0>
+  184423:	48 8b 00             	mov    (%rax),%rax
+  184426:	48 85 c0             	test   %rax,%rax
+  184429:	74 04                	je     18442f <mj_implicitSkip+0x3f>
+  18442b:	ff d0                	callq  *%rax
+  18442d:	eb 04                	jmp    184433 <mj_implicitSkip+0x43>
+  18442f:	c5 f9 57 c0          	vxorpd %xmm0,%xmm0,%xmm0
+  184433:	c5 fb 11 44 24 20    	vmovsd %xmm0,0x20(%rsp)
+  184439:	4d 63 6e 04          	movslq 0x4(%r14),%r13
+  18443d:	49 63 86 08 01 00 00 	movslq 0x108(%r14),%rax
+  184444:	48 89 44 24 28       	mov    %rax,0x28(%rsp)
+  184449:	45 8b be 14 01 00 00 	mov    0x114(%r14),%r15d
+  184450:	48 89 df             	mov    %rbx,%rdi
+  184453:	e8 08 72 27 00       	callq  3fb660 <mj_markStack@plt>
+  184458:	4d 85 ed             	test   %r13,%r13
+  18445b:	0f 88 db 05 00 00    	js     184a3c <mj_implicitSkip+0x64c>
+  184461:	4a 8d 2c ed 00 00 00 	lea    0x0(,%r13,8),%rbp
+  184468:	00 
+  184469:	ba 08 00 00 00       	mov    $0x8,%edx
+  18446e:	48 89 df             	mov    %rbx,%rdi
+  184471:	48 89 ee             	mov    %rbp,%rsi
+  184474:	e8 97 03 03 00       	callq  1b4810 <stackalloc.llvm.2643850723204300837>
+  184479:	49 89 c4             	mov    %rax,%r12
+  18447c:	ba 08 00 00 00       	mov    $0x8,%edx
+  184481:	48 89 df             	mov    %rbx,%rdi
+  184484:	48 89 ee             	mov    %rbp,%rsi
+  184487:	e8 84 03 03 00       	callq  1b4810 <stackalloc.llvm.2643850723204300837>
+  18448c:	48 89 44 24 18       	mov    %rax,0x18(%rsp)
+  184491:	48 8b 83 50 7a 02 00 	mov    0x27a50(%rbx),%rax
+  184498:	48 8b 8b 60 7a 02 00 	mov    0x27a60(%rbx),%rcx
+  18449f:	31 d2                	xor    %edx,%edx
+  1844a1:	41 83 fd 04          	cmp    $0x4,%r13d
+  1844a5:	0f 8c 9f 00 00 00    	jl     18454a <mj_implicitSkip+0x15a>
+  1844ab:	41 8d 55 fc          	lea    -0x4(%r13),%edx
+  1844af:	89 d7                	mov    %edx,%edi
+  1844b1:	c1 ef 02             	shr    $0x2,%edi
+  1844b4:	ff c7                	inc    %edi
+  1844b6:	89 fe                	mov    %edi,%esi
+  1844b8:	83 e6 03             	and    $0x3,%esi
+  1844bb:	83 fa 0c             	cmp    $0xc,%edx
+  1844be:	73 04                	jae    1844c4 <mj_implicitSkip+0xd4>
+  1844c0:	31 d2                	xor    %edx,%edx
+  1844c2:	eb 5e                	jmp    184522 <mj_implicitSkip+0x132>
+  1844c4:	c1 ef 02             	shr    $0x2,%edi
+  1844c7:	48 c1 e7 04          	shl    $0x4,%rdi
+  1844cb:	31 d2                	xor    %edx,%edx
+  1844cd:	0f 1f 00             	nopl   (%rax)
+  1844d0:	c5 fd 10 04 d0       	vmovupd (%rax,%rdx,8),%ymm0
+  1844d5:	c5 fd 58 04 d1       	vaddpd (%rcx,%rdx,8),%ymm0,%ymm0
+  1844da:	c4 c1 7d 11 04 d4    	vmovupd %ymm0,(%r12,%rdx,8)
+  1844e0:	c5 fd 10 44 d0 20    	vmovupd 0x20(%rax,%rdx,8),%ymm0
+  1844e6:	c5 fd 58 44 d1 20    	vaddpd 0x20(%rcx,%rdx,8),%ymm0,%ymm0
+  1844ec:	c4 c1 7d 11 44 d4 20 	vmovupd %ymm0,0x20(%r12,%rdx,8)
+  1844f3:	c5 fd 10 44 d0 40    	vmovupd 0x40(%rax,%rdx,8),%ymm0
+  1844f9:	c5 fd 58 44 d1 40    	vaddpd 0x40(%rcx,%rdx,8),%ymm0,%ymm0
+  1844ff:	c4 c1 7d 11 44 d4 40 	vmovupd %ymm0,0x40(%r12,%rdx,8)
+  184506:	c5 fd 10 44 d0 60    	vmovupd 0x60(%rax,%rdx,8),%ymm0
+  18450c:	c5 fd 58 44 d1 60    	vaddpd 0x60(%rcx,%rdx,8),%ymm0,%ymm0
+  184512:	c4 c1 7d 11 44 d4 60 	vmovupd %ymm0,0x60(%r12,%rdx,8)
+  184519:	48 83 c2 10          	add    $0x10,%rdx
+  18451d:	48 39 d7             	cmp    %rdx,%rdi
+  184520:	75 ae                	jne    1844d0 <mj_implicitSkip+0xe0>
+  184522:	48 85 f6             	test   %rsi,%rsi
+  184525:	74 23                	je     18454a <mj_implicitSkip+0x15a>
+  184527:	48 c1 e6 03          	shl    $0x3,%rsi
+  18452b:	0f 1f 44 00 00       	nopl   0x0(%rax,%rax,1)
+  184530:	c5 fd 10 04 d0       	vmovupd (%rax,%rdx,8),%ymm0
+  184535:	c5 fd 58 04 d1       	vaddpd (%rcx,%rdx,8),%ymm0,%ymm0
+  18453a:	c4 c1 7d 11 04 d4    	vmovupd %ymm0,(%r12,%rdx,8)
+  184540:	48 83 c2 04          	add    $0x4,%rdx
+  184544:	48 83 c6 f8          	add    $0xfffffffffffffff8,%rsi
+  184548:	75 e6                	jne    184530 <mj_implicitSkip+0x140>
+  18454a:	44 89 ee             	mov    %r13d,%esi
+  18454d:	29 d6                	sub    %edx,%esi
+  18454f:	83 fe 01             	cmp    $0x1,%esi
+  184552:	74 45                	je     184599 <mj_implicitSkip+0x1a9>
+  184554:	83 fe 02             	cmp    $0x2,%esi
+  184557:	74 23                	je     18457c <mj_implicitSkip+0x18c>
+  184559:	83 fe 03             	cmp    $0x3,%esi
+  18455c:	75 4d                	jne    1845ab <mj_implicitSkip+0x1bb>
+  18455e:	89 d6                	mov    %edx,%esi
+  184560:	c5 fb 10 04 f0       	vmovsd (%rax,%rsi,8),%xmm0
+  184565:	c5 fb 58 04 f1       	vaddsd (%rcx,%rsi,8),%xmm0,%xmm0
+  18456a:	c4 c1 7b 11 04 f4    	vmovsd %xmm0,(%r12,%rsi,8)
+  184570:	89 d7                	mov    %edx,%edi
+  184572:	83 cf 01             	or     $0x1,%edi
+  184575:	be 02 00 00 00       	mov    $0x2,%esi
+  18457a:	eb 07                	jmp    184583 <mj_implicitSkip+0x193>
+  18457c:	be 01 00 00 00       	mov    $0x1,%esi
+  184581:	89 d7                	mov    %edx,%edi
+  184583:	89 ff                	mov    %edi,%edi
+  184585:	c5 fb 10 04 f8       	vmovsd (%rax,%rdi,8),%xmm0
+  18458a:	c5 fb 58 04 f9       	vaddsd (%rcx,%rdi,8),%xmm0,%xmm0
+  18458f:	c4 c1 7b 11 04 fc    	vmovsd %xmm0,(%r12,%rdi,8)
+  184595:	09 d6                	or     %edx,%esi
+  184597:	89 f2                	mov    %esi,%edx
+  184599:	89 d2                	mov    %edx,%edx
+  18459b:	c5 fb 10 04 d0       	vmovsd (%rax,%rdx,8),%xmm0
+  1845a0:	c5 fb 58 04 d1       	vaddsd (%rcx,%rdx,8),%xmm0,%xmm0
+  1845a5:	c4 c1 7b 11 04 d4    	vmovsd %xmm0,(%r12,%rdx,8)
+  1845ab:	41 8b 86 40 02 00 00 	mov    0x240(%r14),%eax
+  1845b2:	83 f8 03             	cmp    $0x3,%eax
+  1845b5:	74 61                	je     184618 <mj_implicitSkip+0x228>
+  1845b7:	83 f8 02             	cmp    $0x2,%eax
+  1845ba:	0f 85 ca 00 00 00    	jne    18468a <mj_implicitSkip+0x29a>
+  1845c0:	83 7c 24 14 00       	cmpl   $0x0,0x14(%rsp)
+  1845c5:	48 8b 6c 24 18       	mov    0x18(%rsp),%rbp
+  1845ca:	0f 85 d6 03 00 00    	jne    1849a6 <mj_implicitSkip+0x5b6>
+  1845d0:	4c 89 f7             	mov    %r14,%rdi
+  1845d3:	48 89 de             	mov    %rbx,%rsi
+  1845d6:	ba 01 00 00 00       	mov    $0x1,%edx
+  1845db:	c5 f8 77             	vzeroupper 
+  1845de:	e8 7d 74 27 00       	callq  3fba60 <mjd_smooth_vel@plt>
+  1845e3:	45 85 ff             	test   %r15d,%r15d
+  1845e6:	0f 8e 15 01 00 00    	jle    184701 <mj_implicitSkip+0x311>
+  1845ec:	48 8b 8b 28 79 02 00 	mov    0x27928(%rbx),%rcx
+  1845f3:	48 8b b3 20 7a 02 00 	mov    0x27a20(%rbx),%rsi
+  1845fa:	48 8b 83 38 7a 02 00 	mov    0x27a38(%rbx),%rax
+  184601:	44 89 fa             	mov    %r15d,%edx
+  184604:	83 e2 03             	and    $0x3,%edx
+  184607:	41 83 ff 04          	cmp    $0x4,%r15d
+  18460b:	0f 83 fc 00 00 00    	jae    18470d <mj_implicitSkip+0x31d>
+  184611:	31 ff                	xor    %edi,%edi
+  184613:	e9 53 01 00 00       	jmpq   18476b <mj_implicitSkip+0x37b>
+  184618:	83 7c 24 14 00       	cmpl   $0x0,0x14(%rsp)
+  18461d:	0f 85 af 05 00 00    	jne    184bd2 <mj_implicitSkip+0x7e2>
+  184623:	4c 8b 7c 24 28       	mov    0x28(%rsp),%r15
+  184628:	45 89 fd             	mov    %r15d,%r13d
+  18462b:	4c 89 f7             	mov    %r14,%rdi
+  18462e:	48 89 de             	mov    %rbx,%rsi
+  184631:	31 d2                	xor    %edx,%edx
+  184633:	c5 f8 77             	vzeroupper 
+  184636:	e8 25 74 27 00       	callq  3fba60 <mjd_smooth_vel@plt>
+  18463b:	45 85 ed             	test   %r13d,%r13d
+  18463e:	0f 88 9d 04 00 00    	js     184ae1 <mj_implicitSkip+0x6f1>
+  184644:	4a 8d 34 fd 00 00 00 	lea    0x0(,%r15,8),%rsi
+  18464b:	00 
+  18464c:	ba 08 00 00 00       	mov    $0x8,%edx
+  184651:	48 89 df             	mov    %rbx,%rdi
+  184654:	e8 b7 01 03 00       	callq  1b4810 <stackalloc.llvm.2643850723204300837>
+  184659:	48 89 c2             	mov    %rax,%rdx
+  18465c:	4d 85 ed             	test   %r13,%r13
+  18465f:	0f 84 d5 04 00 00    	je     184b3a <mj_implicitSkip+0x74a>
+  184665:	48 8b b3 28 7a 02 00 	mov    0x27a28(%rbx),%rsi
+  18466c:	48 8b 83 30 7a 02 00 	mov    0x27a30(%rbx),%rax
+  184673:	44 89 e9             	mov    %r13d,%ecx
+  184676:	83 e1 03             	and    $0x3,%ecx
+  184679:	41 83 ff 04          	cmp    $0x4,%r15d
+  18467d:	0f 83 63 01 00 00    	jae    1847e6 <mj_implicitSkip+0x3f6>
+  184683:	31 ff                	xor    %edi,%edi
+  184685:	e9 b1 01 00 00       	jmpq   18483b <mj_implicitSkip+0x44b>
+  18468a:	48 8d 35 40 82 ee ff 	lea    -0x117dc0(%rip),%rsi        # 6c8d1 <.str.26.llvm.11170848020111099701+0x456>
+  184691:	48 8d 7c 24 30       	lea    0x30(%rsp),%rdi
+  184696:	ba 00 04 00 00       	mov    $0x400,%edx
+  18469b:	c5 f8 77             	vzeroupper 
+  18469e:	e8 8d 6f 27 00       	callq  3fb630 <strncpy@plt>
+  1846a3:	48 8d 7c 24 3f       	lea    0x3f(%rsp),%rdi
+  1846a8:	4c 8d 05 c4 bd eb ff 	lea    -0x14423c(%rip),%r8        # 40473 <.str.169.llvm.7930746803457815754+0x3b9>
+  1846af:	be f1 03 00 00       	mov    $0x3f1,%esi
+  1846b4:	b9 f1 03 00 00       	mov    $0x3f1,%ecx
+  1846b9:	ba 01 00 00 00       	mov    $0x1,%edx
+  1846be:	31 c0                	xor    %eax,%eax
+  1846c0:	e8 fb 6e 27 00       	callq  3fb5c0 <__snprintf_chk@plt>
+  1846c5:	48 8d 3d 0c 13 28 00 	lea    0x28130c(%rip),%rdi        # 4059d8 <_DYNAMIC+0x1f0>
+  1846cc:	e8 8f 84 27 00       	callq  3fcb60 <__tls_get_addr@plt>
+  1846d1:	48 8b 80 18 00 00 00 	mov    0x18(%rax),%rax
+  1846d8:	48 85 c0             	test   %rax,%rax
+  1846db:	48 8b 6c 24 18       	mov    0x18(%rsp),%rbp
+  1846e0:	75 13                	jne    1846f5 <mj_implicitSkip+0x305>
+  1846e2:	48 8b 05 97 13 28 00 	mov    0x281397(%rip),%rax        # 405a80 <mju_user_error@@Base-0x16c88>
+  1846e9:	48 8b 00             	mov    (%rax),%rax
+  1846ec:	48 85 c0             	test   %rax,%rax
+  1846ef:	0f 84 d9 05 00 00    	je     184cce <mj_implicitSkip+0x8de>
+  1846f5:	48 8d 7c 24 30       	lea    0x30(%rsp),%rdi
+  1846fa:	ff d0                	callq  *%rax
+  1846fc:	e9 05 05 00 00       	jmpq   184c06 <mj_implicitSkip+0x816>
+  184701:	48 8b 83 38 7a 02 00 	mov    0x27a38(%rbx),%rax
+  184708:	e9 8b 00 00 00       	jmpq   184798 <mj_implicitSkip+0x3a8>
+  18470d:	41 83 e7 fc          	and    $0xfffffffc,%r15d
+  184711:	31 ff                	xor    %edi,%edi
+  184713:	66 66 66 66 2e 0f 1f 	data16 data16 data16 nopw %cs:0x0(%rax,%rax,1)
+  18471a:	84 00 00 00 00 00 
+  184720:	4c 63 04 be          	movslq (%rsi,%rdi,4),%r8
+  184724:	c4 a1 7b 10 04 c1    	vmovsd (%rcx,%r8,8),%xmm0
+  18472a:	c5 fb 11 04 f8       	vmovsd %xmm0,(%rax,%rdi,8)
+  18472f:	4c 63 44 be 04       	movslq 0x4(%rsi,%rdi,4),%r8
+  184734:	c4 a1 7b 10 04 c1    	vmovsd (%rcx,%r8,8),%xmm0
+  18473a:	c5 fb 11 44 f8 08    	vmovsd %xmm0,0x8(%rax,%rdi,8)
+  184740:	4c 63 44 be 08       	movslq 0x8(%rsi,%rdi,4),%r8
+  184745:	c4 a1 7b 10 04 c1    	vmovsd (%rcx,%r8,8),%xmm0
+  18474b:	c5 fb 11 44 f8 10    	vmovsd %xmm0,0x10(%rax,%rdi,8)
+  184751:	4c 63 44 be 0c       	movslq 0xc(%rsi,%rdi,4),%r8
+  184756:	c4 a1 7b 10 04 c1    	vmovsd (%rcx,%r8,8),%xmm0
+  18475c:	c5 fb 11 44 f8 18    	vmovsd %xmm0,0x18(%rax,%rdi,8)
+  184762:	48 83 c7 04          	add    $0x4,%rdi
+  184766:	49 39 ff             	cmp    %rdi,%r15
+  184769:	75 b5                	jne    184720 <mj_implicitSkip+0x330>
+  18476b:	48 85 d2             	test   %rdx,%rdx
+  18476e:	74 28                	je     184798 <mj_implicitSkip+0x3a8>
+  184770:	4c 8d 04 f8          	lea    (%rax,%rdi,8),%r8
+  184774:	48 8d 34 be          	lea    (%rsi,%rdi,4),%rsi
+  184778:	31 ff                	xor    %edi,%edi
+  18477a:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+  184780:	4c 63 0c be          	movslq (%rsi,%rdi,4),%r9
+  184784:	c4 a1 7b 10 04 c9    	vmovsd (%rcx,%r9,8),%xmm0
+  18478a:	c4 c1 7b 11 04 f8    	vmovsd %xmm0,(%r8,%rdi,8)
+  184790:	48 ff c7             	inc    %rdi
+  184793:	48 39 fa             	cmp    %rdi,%rdx
+  184796:	75 e8                	jne    184780 <mj_implicitSkip+0x390>
+  184798:	c4 c1 7b 10 86 48 01 	vmovsd 0x148(%r14),%xmm0
+  18479f:	00 00 
+  1847a1:	c5 f9 57 05 c7 df ee 	vxorpd -0x112039(%rip),%xmm0,%xmm0        # 72770 <nPOS+0xc0>
+  1847a8:	ff 
+  1847a9:	48 8b 8b 30 7a 02 00 	mov    0x27a30(%rbx),%rcx
+  1847b0:	41 8b b6 14 01 00 00 	mov    0x114(%r14),%esi
+  1847b7:	31 d2                	xor    %edx,%edx
+  1847b9:	83 fe 04             	cmp    $0x4,%esi
+  1847bc:	0f 8c 41 01 00 00    	jl     184903 <mj_implicitSkip+0x513>
+  1847c2:	8d 56 fc             	lea    -0x4(%rsi),%edx
+  1847c5:	c5 fb 12 c8          	vmovddup %xmm0,%xmm1
+  1847c9:	c4 e3 75 18 c9 01    	vinsertf128 $0x1,%xmm1,%ymm1,%ymm1
+  1847cf:	89 d7                	mov    %edx,%edi
+  1847d1:	c1 ef 02             	shr    $0x2,%edi
+  1847d4:	ff c7                	inc    %edi
+  1847d6:	83 fa 04             	cmp    $0x4,%edx
+  1847d9:	0f 83 d4 00 00 00    	jae    1848b3 <mj_implicitSkip+0x4c3>
+  1847df:	31 d2                	xor    %edx,%edx
+  1847e1:	e9 04 01 00 00       	jmpq   1848ea <mj_implicitSkip+0x4fa>
+  1847e6:	45 89 e8             	mov    %r13d,%r8d
+  1847e9:	41 83 e0 fc          	and    $0xfffffffc,%r8d
+  1847ed:	31 ff                	xor    %edi,%edi
+  1847ef:	90                   	nop
+  1847f0:	4c 63 0c be          	movslq (%rsi,%rdi,4),%r9
+  1847f4:	c4 a1 7b 10 04 c8    	vmovsd (%rax,%r9,8),%xmm0
+  1847fa:	c5 fb 11 04 fa       	vmovsd %xmm0,(%rdx,%rdi,8)
+  1847ff:	4c 63 4c be 04       	movslq 0x4(%rsi,%rdi,4),%r9
+  184804:	c4 a1 7b 10 04 c8    	vmovsd (%rax,%r9,8),%xmm0
+  18480a:	c5 fb 11 44 fa 08    	vmovsd %xmm0,0x8(%rdx,%rdi,8)
+  184810:	4c 63 4c be 08       	movslq 0x8(%rsi,%rdi,4),%r9
+  184815:	c4 a1 7b 10 04 c8    	vmovsd (%rax,%r9,8),%xmm0
+  18481b:	c5 fb 11 44 fa 10    	vmovsd %xmm0,0x10(%rdx,%rdi,8)
+  184821:	4c 63 4c be 0c       	movslq 0xc(%rsi,%rdi,4),%r9
+  184826:	c4 a1 7b 10 04 c8    	vmovsd (%rax,%r9,8),%xmm0
+  18482c:	c5 fb 11 44 fa 18    	vmovsd %xmm0,0x18(%rdx,%rdi,8)
+  184832:	48 83 c7 04          	add    $0x4,%rdi
+  184836:	49 39 f8             	cmp    %rdi,%r8
+  184839:	75 b5                	jne    1847f0 <mj_implicitSkip+0x400>
+  18483b:	48 85 c9             	test   %rcx,%rcx
+  18483e:	74 28                	je     184868 <mj_implicitSkip+0x478>
+  184840:	4c 8d 04 fa          	lea    (%rdx,%rdi,8),%r8
+  184844:	48 8d 34 be          	lea    (%rsi,%rdi,4),%rsi
+  184848:	31 ff                	xor    %edi,%edi
+  18484a:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+  184850:	4c 63 0c be          	movslq (%rsi,%rdi,4),%r9
+  184854:	c4 a1 7b 10 04 c8    	vmovsd (%rax,%r9,8),%xmm0
+  18485a:	c4 c1 7b 11 04 f8    	vmovsd %xmm0,(%r8,%rdi,8)
+  184860:	48 ff c7             	inc    %rdi
+  184863:	48 39 f9             	cmp    %rdi,%rcx
+  184866:	75 e8                	jne    184850 <mj_implicitSkip+0x460>
+  184868:	48 8b 83 28 79 02 00 	mov    0x27928(%rbx),%rax
+  18486f:	c4 c1 7b 10 86 48 01 	vmovsd 0x148(%r14),%xmm0
+  184876:	00 00 
+  184878:	c5 f9 57 05 f0 de ee 	vxorpd -0x112110(%rip),%xmm0,%xmm0        # 72770 <nPOS+0xc0>
+  18487f:	ff 
+  184880:	31 c9                	xor    %ecx,%ecx
+  184882:	41 83 ff 04          	cmp    $0x4,%r15d
+  184886:	0f 8c c8 02 00 00    	jl     184b54 <mj_implicitSkip+0x764>
+  18488c:	41 83 c7 fc          	add    $0xfffffffc,%r15d
+  184890:	c5 fb 12 c8          	vmovddup %xmm0,%xmm1
+  184894:	c4 e3 75 18 c9 01    	vinsertf128 $0x1,%xmm1,%ymm1,%ymm1
+  18489a:	44 89 fe             	mov    %r15d,%esi
+  18489d:	c1 ee 02             	shr    $0x2,%esi
+  1848a0:	ff c6                	inc    %esi
+  1848a2:	41 83 ff 04          	cmp    $0x4,%r15d
+  1848a6:	0f 83 30 01 00 00    	jae    1849dc <mj_implicitSkip+0x5ec>
+  1848ac:	31 c9                	xor    %ecx,%ecx
+  1848ae:	e9 67 01 00 00       	jmpq   184a1a <mj_implicitSkip+0x62a>
+  1848b3:	41 89 f8             	mov    %edi,%r8d
+  1848b6:	41 d1 e8             	shr    %r8d
+  1848b9:	49 c1 e0 03          	shl    $0x3,%r8
+  1848bd:	31 d2                	xor    %edx,%edx
+  1848bf:	90                   	nop
+  1848c0:	c5 f5 59 14 d1       	vmulpd (%rcx,%rdx,8),%ymm1,%ymm2
+  1848c5:	c5 ed 58 14 d0       	vaddpd (%rax,%rdx,8),%ymm2,%ymm2
+  1848ca:	c5 fd 11 14 d0       	vmovupd %ymm2,(%rax,%rdx,8)
+  1848cf:	c5 f5 59 54 d1 20    	vmulpd 0x20(%rcx,%rdx,8),%ymm1,%ymm2
+  1848d5:	c5 ed 58 54 d0 20    	vaddpd 0x20(%rax,%rdx,8),%ymm2,%ymm2
+  1848db:	c5 fd 11 54 d0 20    	vmovupd %ymm2,0x20(%rax,%rdx,8)
+  1848e1:	48 83 c2 08          	add    $0x8,%rdx
+  1848e5:	49 39 d0             	cmp    %rdx,%r8
+  1848e8:	75 d6                	jne    1848c0 <mj_implicitSkip+0x4d0>
+  1848ea:	40 f6 c7 01          	test   $0x1,%dil
+  1848ee:	74 13                	je     184903 <mj_implicitSkip+0x513>
+  1848f0:	c5 f5 59 0c d1       	vmulpd (%rcx,%rdx,8),%ymm1,%ymm1
+  1848f5:	c5 f5 58 0c d0       	vaddpd (%rax,%rdx,8),%ymm1,%ymm1
+  1848fa:	c5 fd 11 0c d0       	vmovupd %ymm1,(%rax,%rdx,8)
+  1848ff:	48 83 c2 04          	add    $0x4,%rdx
+  184903:	29 d6                	sub    %edx,%esi
+  184905:	83 fe 01             	cmp    $0x1,%esi
+  184908:	74 43                	je     18494d <mj_implicitSkip+0x55d>
+  18490a:	83 fe 02             	cmp    $0x2,%esi
+  18490d:	74 22                	je     184931 <mj_implicitSkip+0x541>
+  18490f:	83 fe 03             	cmp    $0x3,%esi
+  184912:	75 4a                	jne    18495e <mj_implicitSkip+0x56e>
+  184914:	89 d6                	mov    %edx,%esi
+  184916:	c5 fb 59 0c f1       	vmulsd (%rcx,%rsi,8),%xmm0,%xmm1
+  18491b:	c5 f3 58 0c f0       	vaddsd (%rax,%rsi,8),%xmm1,%xmm1
+  184920:	c5 fb 11 0c f0       	vmovsd %xmm1,(%rax,%rsi,8)
+  184925:	89 d7                	mov    %edx,%edi
+  184927:	83 cf 01             	or     $0x1,%edi
+  18492a:	be 02 00 00 00       	mov    $0x2,%esi
+  18492f:	eb 07                	jmp    184938 <mj_implicitSkip+0x548>
+  184931:	be 01 00 00 00       	mov    $0x1,%esi
+  184936:	89 d7                	mov    %edx,%edi
+  184938:	89 ff                	mov    %edi,%edi
+  18493a:	c5 fb 59 0c f9       	vmulsd (%rcx,%rdi,8),%xmm0,%xmm1
+  18493f:	c5 f3 58 0c f8       	vaddsd (%rax,%rdi,8),%xmm1,%xmm1
+  184944:	c5 fb 11 0c f8       	vmovsd %xmm1,(%rax,%rdi,8)
+  184949:	09 d6                	or     %edx,%esi
+  18494b:	89 f2                	mov    %esi,%edx
+  18494d:	89 d2                	mov    %edx,%edx
+  18494f:	c5 fb 59 04 d1       	vmulsd (%rcx,%rdx,8),%xmm0,%xmm0
+  184954:	c5 fb 58 04 d0       	vaddsd (%rax,%rdx,8),%xmm0,%xmm0
+  184959:	c5 fb 11 04 d0       	vmovsd %xmm0,(%rax,%rdx,8)
+  18495e:	45 85 ed             	test   %r13d,%r13d
+  184961:	0f 88 17 03 00 00    	js     184c7e <mj_implicitSkip+0x88e>
+  184967:	4a 8d 34 ad 00 00 00 	lea    0x0(,%r13,4),%rsi
+  18496e:	00 
+  18496f:	ba 04 00 00 00       	mov    $0x4,%edx
+  184974:	48 89 df             	mov    %rbx,%rdi
+  184977:	c5 f8 77             	vzeroupper 
+  18497a:	e8 91 fe 02 00       	callq  1b4810 <stackalloc.llvm.2643850723204300837>
+  18497f:	48 8b bb 38 7a 02 00 	mov    0x27a38(%rbx),%rdi
+  184986:	48 8b 8b 08 7a 02 00 	mov    0x27a08(%rbx),%rcx
+  18498d:	4c 8b 83 10 7a 02 00 	mov    0x27a10(%rbx),%r8
+  184994:	4c 8b 8b 18 7a 02 00 	mov    0x27a18(%rbx),%r9
+  18499b:	44 89 ee             	mov    %r13d,%esi
+  18499e:	48 89 c2             	mov    %rax,%rdx
+  1849a1:	e8 6a c2 07 00       	callq  200c10 <mju_factorLUSparse>
+  1849a6:	48 8b b3 38 7a 02 00 	mov    0x27a38(%rbx),%rsi
+  1849ad:	4c 8b 83 08 7a 02 00 	mov    0x27a08(%rbx),%r8
+  1849b4:	4c 8b 8b 10 7a 02 00 	mov    0x27a10(%rbx),%r9
+  1849bb:	48 8b 83 18 7a 02 00 	mov    0x27a18(%rbx),%rax
+  1849c2:	48 89 04 24          	mov    %rax,(%rsp)
+  1849c6:	48 89 ef             	mov    %rbp,%rdi
+  1849c9:	4c 89 e2             	mov    %r12,%rdx
+  1849cc:	44 89 e9             	mov    %r13d,%ecx
+  1849cf:	c5 f8 77             	vzeroupper 
+  1849d2:	e8 e9 c6 07 00       	callq  2010c0 <mju_solveLUSparse>
+  1849d7:	e9 2a 02 00 00       	jmpq   184c06 <mj_implicitSkip+0x816>
+  1849dc:	89 f7                	mov    %esi,%edi
+  1849de:	d1 ef                	shr    %edi
+  1849e0:	48 c1 e7 03          	shl    $0x3,%rdi
+  1849e4:	31 c9                	xor    %ecx,%ecx
+  1849e6:	66 2e 0f 1f 84 00 00 	nopw   %cs:0x0(%rax,%rax,1)
+  1849ed:	00 00 00 
+  1849f0:	c5 f5 59 14 ca       	vmulpd (%rdx,%rcx,8),%ymm1,%ymm2
+  1849f5:	c5 ed 58 14 c8       	vaddpd (%rax,%rcx,8),%ymm2,%ymm2
+  1849fa:	c5 fd 11 14 ca       	vmovupd %ymm2,(%rdx,%rcx,8)
+  1849ff:	c5 f5 59 54 ca 20    	vmulpd 0x20(%rdx,%rcx,8),%ymm1,%ymm2
+  184a05:	c5 ed 58 54 c8 20    	vaddpd 0x20(%rax,%rcx,8),%ymm2,%ymm2
+  184a0b:	c5 fd 11 54 ca 20    	vmovupd %ymm2,0x20(%rdx,%rcx,8)
+  184a11:	48 83 c1 08          	add    $0x8,%rcx
+  184a15:	48 39 cf             	cmp    %rcx,%rdi
+  184a18:	75 d6                	jne    1849f0 <mj_implicitSkip+0x600>
+  184a1a:	40 f6 c6 01          	test   $0x1,%sil
+  184a1e:	0f 84 30 01 00 00    	je     184b54 <mj_implicitSkip+0x764>
+  184a24:	c5 f5 59 0c ca       	vmulpd (%rdx,%rcx,8),%ymm1,%ymm1
+  184a29:	c5 f5 58 0c c8       	vaddpd (%rax,%rcx,8),%ymm1,%ymm1
+  184a2e:	c5 fd 11 0c ca       	vmovupd %ymm1,(%rdx,%rcx,8)
+  184a33:	48 83 c1 04          	add    $0x4,%rcx
+  184a37:	e9 18 01 00 00       	jmpq   184b54 <mj_implicitSkip+0x764>
+  184a3c:	48 8d 35 c4 d5 ec ff 	lea    -0x132a3c(%rip),%rsi        # 52007 <__func__.mj_stackAllocNum.llvm.2643850723204300837>
+  184a43:	4c 8d 64 24 30       	lea    0x30(%rsp),%r12
+  184a48:	ba 00 04 00 00       	mov    $0x400,%edx
+  184a4d:	4c 89 e7             	mov    %r12,%rdi
+  184a50:	e8 db 6b 27 00       	callq  3fb630 <strncpy@plt>
+  184a55:	48 8d 7c 24 40       	lea    0x40(%rsp),%rdi
+  184a5a:	4c 8d 05 4d 68 ee ff 	lea    -0x1197b3(%rip),%r8        # 6b2ae <.str.970.llvm.2643850723204300837>
+  184a61:	be f0 03 00 00       	mov    $0x3f0,%esi
+  184a66:	b9 f0 03 00 00       	mov    $0x3f0,%ecx
+  184a6b:	ba 01 00 00 00       	mov    $0x1,%edx
+  184a70:	31 c0                	xor    %eax,%eax
+  184a72:	e8 49 6b 27 00       	callq  3fb5c0 <__snprintf_chk@plt>
+  184a77:	4c 89 e7             	mov    %r12,%rdi
+  184a7a:	e8 51 6b 27 00       	callq  3fb5d0 <mju_error_raw@plt>
+  184a7f:	4a 8d 2c ed 00 00 00 	lea    0x0(,%r13,8),%rbp
+  184a86:	00 
+  184a87:	ba 08 00 00 00       	mov    $0x8,%edx
+  184a8c:	48 89 df             	mov    %rbx,%rdi
+  184a8f:	48 89 ee             	mov    %rbp,%rsi
+  184a92:	e8 79 fd 02 00       	callq  1b4810 <stackalloc.llvm.2643850723204300837>
+  184a97:	49 89 c4             	mov    %rax,%r12
+  184a9a:	48 8d 7c 24 30       	lea    0x30(%rsp),%rdi
+  184a9f:	ba 00 04 00 00       	mov    $0x400,%edx
+  184aa4:	48 8d 35 5c d5 ec ff 	lea    -0x132aa4(%rip),%rsi        # 52007 <__func__.mj_stackAllocNum.llvm.2643850723204300837>
+  184aab:	e8 80 6b 27 00       	callq  3fb630 <strncpy@plt>
+  184ab0:	48 8d 7c 24 40       	lea    0x40(%rsp),%rdi
+  184ab5:	be f0 03 00 00       	mov    $0x3f0,%esi
+  184aba:	b9 f0 03 00 00       	mov    $0x3f0,%ecx
+  184abf:	ba 01 00 00 00       	mov    $0x1,%edx
+  184ac4:	4c 8d 05 e3 67 ee ff 	lea    -0x11981d(%rip),%r8        # 6b2ae <.str.970.llvm.2643850723204300837>
+  184acb:	31 c0                	xor    %eax,%eax
+  184acd:	e8 ee 6a 27 00       	callq  3fb5c0 <__snprintf_chk@plt>
+  184ad2:	48 8d 7c 24 30       	lea    0x30(%rsp),%rdi
+  184ad7:	e8 f4 6a 27 00       	callq  3fb5d0 <mju_error_raw@plt>
+  184adc:	e9 9b f9 ff ff       	jmpq   18447c <mj_implicitSkip+0x8c>
+  184ae1:	48 8d 35 1f d5 ec ff 	lea    -0x132ae1(%rip),%rsi        # 52007 <__func__.mj_stackAllocNum.llvm.2643850723204300837>
+  184ae8:	48 8d 7c 24 30       	lea    0x30(%rsp),%rdi
+  184aed:	ba 00 04 00 00       	mov    $0x400,%edx
+  184af2:	e8 39 6b 27 00       	callq  3fb630 <strncpy@plt>
+  184af7:	48 8d 7c 24 40       	lea    0x40(%rsp),%rdi
+  184afc:	4c 8d 05 ab 67 ee ff 	lea    -0x119855(%rip),%r8        # 6b2ae <.str.970.llvm.2643850723204300837>
+  184b03:	be f0 03 00 00       	mov    $0x3f0,%esi
+  184b08:	b9 f0 03 00 00       	mov    $0x3f0,%ecx
+  184b0d:	ba 01 00 00 00       	mov    $0x1,%edx
+  184b12:	31 c0                	xor    %eax,%eax
+  184b14:	e8 a7 6a 27 00       	callq  3fb5c0 <__snprintf_chk@plt>
+  184b19:	48 8d 7c 24 30       	lea    0x30(%rsp),%rdi
+  184b1e:	e8 ad 6a 27 00       	callq  3fb5d0 <mju_error_raw@plt>
+  184b23:	49 c1 e7 03          	shl    $0x3,%r15
+  184b27:	ba 08 00 00 00       	mov    $0x8,%edx
+  184b2c:	48 89 df             	mov    %rbx,%rdi
+  184b2f:	4c 89 fe             	mov    %r15,%rsi
+  184b32:	e8 d9 fc 02 00       	callq  1b4810 <stackalloc.llvm.2643850723204300837>
+  184b37:	48 89 c2             	mov    %rax,%rdx
+  184b3a:	48 8b 83 28 79 02 00 	mov    0x27928(%rbx),%rax
+  184b41:	c4 c1 7b 10 86 48 01 	vmovsd 0x148(%r14),%xmm0
+  184b48:	00 00 
+  184b4a:	c5 f9 57 05 1e dc ee 	vxorpd -0x1123e2(%rip),%xmm0,%xmm0        # 72770 <nPOS+0xc0>
+  184b51:	ff 
+  184b52:	31 c9                	xor    %ecx,%ecx
+  184b54:	41 29 cd             	sub    %ecx,%r13d
+  184b57:	41 83 fd 01          	cmp    $0x1,%r13d
+  184b5b:	74 45                	je     184ba2 <mj_implicitSkip+0x7b2>
+  184b5d:	41 83 fd 02          	cmp    $0x2,%r13d
+  184b61:	74 23                	je     184b86 <mj_implicitSkip+0x796>
+  184b63:	41 83 fd 03          	cmp    $0x3,%r13d
+  184b67:	75 4a                	jne    184bb3 <mj_implicitSkip+0x7c3>
+  184b69:	89 ce                	mov    %ecx,%esi
+  184b6b:	c5 fb 59 0c f2       	vmulsd (%rdx,%rsi,8),%xmm0,%xmm1
+  184b70:	c5 f3 58 0c f0       	vaddsd (%rax,%rsi,8),%xmm1,%xmm1
+  184b75:	c5 fb 11 0c f2       	vmovsd %xmm1,(%rdx,%rsi,8)
+  184b7a:	89 cf                	mov    %ecx,%edi
+  184b7c:	83 cf 01             	or     $0x1,%edi
+  184b7f:	be 02 00 00 00       	mov    $0x2,%esi
+  184b84:	eb 07                	jmp    184b8d <mj_implicitSkip+0x79d>
+  184b86:	be 01 00 00 00       	mov    $0x1,%esi
+  184b8b:	89 cf                	mov    %ecx,%edi
+  184b8d:	89 ff                	mov    %edi,%edi
+  184b8f:	c5 fb 59 0c fa       	vmulsd (%rdx,%rdi,8),%xmm0,%xmm1
+  184b94:	c5 f3 58 0c f8       	vaddsd (%rax,%rdi,8),%xmm1,%xmm1
+  184b99:	c5 fb 11 0c fa       	vmovsd %xmm1,(%rdx,%rdi,8)
+  184b9e:	09 ce                	or     %ecx,%esi
+  184ba0:	89 f1                	mov    %esi,%ecx
+  184ba2:	89 c9                	mov    %ecx,%ecx
+  184ba4:	c5 fb 59 04 ca       	vmulsd (%rdx,%rcx,8),%xmm0,%xmm0
+  184ba9:	c5 fb 58 04 c8       	vaddsd (%rax,%rcx,8),%xmm0,%xmm0
+  184bae:	c5 fb 11 04 ca       	vmovsd %xmm0,(%rdx,%rcx,8)
+  184bb3:	48 8b 8b c0 79 02 00 	mov    0x279c0(%rbx),%rcx
+  184bba:	4c 8b 83 c8 79 02 00 	mov    0x279c8(%rbx),%r8
+  184bc1:	4c 89 f7             	mov    %r14,%rdi
+  184bc4:	48 89 de             	mov    %rbx,%rsi
+  184bc7:	45 31 c9             	xor    %r9d,%r9d
+  184bca:	c5 f8 77             	vzeroupper 
+  184bcd:	e8 7e 6d 27 00       	callq  3fb950 <mj_factorI@plt>
+  184bd2:	48 8b 7c 24 18       	mov    0x18(%rsp),%rdi
+  184bd7:	4c 89 e6             	mov    %r12,%rsi
+  184bda:	48 89 ea             	mov    %rbp,%rdx
+  184bdd:	48 89 fd             	mov    %rdi,%rbp
+  184be0:	c5 f8 77             	vzeroupper 
+  184be3:	e8 48 72 27 00       	callq  3fbe30 <memcpy@plt>
+  184be8:	48 8b 8b c0 79 02 00 	mov    0x279c0(%rbx),%rcx
+  184bef:	4c 8b 83 c8 79 02 00 	mov    0x279c8(%rbx),%r8
+  184bf6:	4c 89 f7             	mov    %r14,%rdi
+  184bf9:	48 89 ee             	mov    %rbp,%rsi
+  184bfc:	ba 01 00 00 00       	mov    $0x1,%edx
+  184c01:	e8 5a 6d 27 00       	callq  3fb960 <mj_solveLD@plt>
+  184c06:	4c 8b 3d 23 0e 28 00 	mov    0x280e23(%rip),%r15        # 405a30 <mjcb_time@@Base-0x15ca0>
+  184c0d:	48 8b 93 d8 77 02 00 	mov    0x277d8(%rbx),%rdx
+  184c14:	4c 89 f7             	mov    %r14,%rdi
+  184c17:	48 89 de             	mov    %rbx,%rsi
+  184c1a:	48 89 e9             	mov    %rbp,%rcx
+  184c1d:	45 31 c0             	xor    %r8d,%r8d
+  184c20:	e8 cb d8 ff ff       	callq  1824f0 <mj_advance>
+  184c25:	48 89 df             	mov    %rbx,%rdi
+  184c28:	e8 53 6a 27 00       	callq  3fb680 <mj_freeStack@plt>
+  184c2d:	49 8b 07             	mov    (%r15),%rax
+  184c30:	48 85 c0             	test   %rax,%rax
+  184c33:	74 04                	je     184c39 <mj_implicitSkip+0x849>
+  184c35:	ff d0                	callq  *%rax
+  184c37:	eb 04                	jmp    184c3d <mj_implicitSkip+0x84d>
+  184c39:	c5 f9 57 c0          	vxorpd %xmm0,%xmm0,%xmm0
+  184c3d:	c5 fb 5c 44 24 20    	vsubsd 0x20(%rsp),%xmm0,%xmm0
+  184c43:	c5 fb 58 83 b0 76 02 	vaddsd 0x276b0(%rbx),%xmm0,%xmm0
+  184c4a:	00 
+  184c4b:	c5 fb 11 83 b0 76 02 	vmovsd %xmm0,0x276b0(%rbx)
+  184c52:	00 
+  184c53:	ff 83 b8 76 02 00    	incl   0x276b8(%rbx)
+  184c59:	64 48 8b 04 25 28 00 	mov    %fs:0x28,%rax
+  184c60:	00 00 
+  184c62:	48 3b 84 24 30 04 00 	cmp    0x430(%rsp),%rax
+  184c69:	00 
+  184c6a:	75 5d                	jne    184cc9 <mj_implicitSkip+0x8d9>
+  184c6c:	48 81 c4 38 04 00 00 	add    $0x438,%rsp
+  184c73:	5b                   	pop    %rbx
+  184c74:	41 5c                	pop    %r12
+  184c76:	41 5d                	pop    %r13
+  184c78:	41 5e                	pop    %r14
+  184c7a:	41 5f                	pop    %r15
+  184c7c:	5d                   	pop    %rbp
+  184c7d:	c3                   	retq   
+  184c7e:	48 8d 35 15 4e ee ff 	lea    -0x11b1eb(%rip),%rsi        # 69a9a <__func__.mj_stackAllocInt.llvm.2643850723204300837>
+  184c85:	4c 8d 7c 24 30       	lea    0x30(%rsp),%r15
+  184c8a:	ba 00 04 00 00       	mov    $0x400,%edx
+  184c8f:	4c 89 ff             	mov    %r15,%rdi
+  184c92:	c5 f8 77             	vzeroupper 
+  184c95:	e8 96 69 27 00       	callq  3fb630 <strncpy@plt>
+  184c9a:	48 8d 7c 24 40       	lea    0x40(%rsp),%rdi
+  184c9f:	4c 8d 05 08 66 ee ff 	lea    -0x1199f8(%rip),%r8        # 6b2ae <.str.970.llvm.2643850723204300837>
+  184ca6:	be f0 03 00 00       	mov    $0x3f0,%esi
+  184cab:	b9 f0 03 00 00       	mov    $0x3f0,%ecx
+  184cb0:	ba 01 00 00 00       	mov    $0x1,%edx
+  184cb5:	31 c0                	xor    %eax,%eax
+  184cb7:	e8 04 69 27 00       	callq  3fb5c0 <__snprintf_chk@plt>
+  184cbc:	4c 89 ff             	mov    %r15,%rdi
+  184cbf:	e8 0c 69 27 00       	callq  3fb5d0 <mju_error_raw@plt>
+  184cc4:	e9 9e fc ff ff       	jmpq   184967 <mj_implicitSkip+0x577>
+  184cc9:	e8 82 7e 27 00       	callq  3fcb50 <__stack_chk_fail@plt>
+  184cce:	48 8d 3d bf d5 ec ff 	lea    -0x132a41(%rip),%rdi        # 52294 <.str.3.llvm.8431873741822523593>
+  184cd5:	48 8d 5c 24 30       	lea    0x30(%rsp),%rbx
+  184cda:	48 89 de             	mov    %rbx,%rsi
+  184cdd:	e8 2e 76 27 00       	callq  3fc310 <mju_writeLog@plt>
+  184ce2:	48 8d 35 fb c7 ed ff 	lea    -0x123805(%rip),%rsi        # 614e4 <.str.4.llvm.8431873741822523593>
+  184ce9:	bf 01 00 00 00       	mov    $0x1,%edi
+  184cee:	48 89 da             	mov    %rbx,%rdx
+  184cf1:	31 c0                	xor    %eax,%eax
+  184cf3:	e8 58 76 27 00       	callq  3fc350 <__printf_chk@plt>
+  184cf8:	e8 63 76 27 00       	callq  3fc360 <getchar@plt>
+  184cfd:	bf 01 00 00 00       	mov    $0x1,%edi
+  184d02:	e8 69 76 27 00       	callq  3fc370 <exit@plt>
+
+Disassembly of section .plt:
+
+
+/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/libmujoco.so.3.2.3:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .fini:
+
+Disassembly of section .text:
+
+00000000001824f0 <mj_advance>:
+  1824f0:	55                   	push   %rbp
+  1824f1:	41 57                	push   %r15
+  1824f3:	41 56                	push   %r14
+  1824f5:	41 55                	push   %r13
+  1824f7:	41 54                	push   %r12
+  1824f9:	53                   	push   %rbx
+  1824fa:	48 81 ec 48 04 00 00 	sub    $0x448,%rsp
+  182501:	4c 89 44 24 10       	mov    %r8,0x10(%rsp)
+  182506:	48 89 4c 24 18       	mov    %rcx,0x18(%rsp)
+  18250b:	48 89 54 24 30       	mov    %rdx,0x30(%rsp)
+  182510:	49 89 fe             	mov    %rdi,%r14
+  182513:	64 48 8b 04 25 28 00 	mov    %fs:0x28,%rax
+  18251a:	00 00 
+  18251c:	48 89 84 24 40 04 00 	mov    %rax,0x440(%rsp)
+  182523:	00 
+  182524:	83 7f 0c 00          	cmpl   $0x0,0xc(%rdi)
+  182528:	48 89 34 24          	mov    %rsi,(%rsp)
+  18252c:	0f 84 94 01 00 00    	je     1826c6 <mj_advance+0x1d6>
+  182532:	41 f6 86 61 02 00 00 	testb  $0x4,0x261(%r14)
+  182539:	04 
+  18253a:	0f 85 86 01 00 00    	jne    1826c6 <mj_advance+0x1d6>
+  182540:	41 8b 46 08          	mov    0x8(%r14),%eax
+  182544:	48 89 44 24 20       	mov    %rax,0x20(%rsp)
+  182549:	85 c0                	test   %eax,%eax
+  18254b:	0f 8e 75 01 00 00    	jle    1826c6 <mj_advance+0x1d6>
+  182551:	31 ed                	xor    %ebp,%ebp
+  182553:	eb 19                	jmp    18256e <mj_advance+0x7e>
+  182555:	66 66 2e 0f 1f 84 00 	data16 nopw %cs:0x0(%rax,%rax,1)
+  18255c:	00 00 00 00 
+  182560:	48 ff c5             	inc    %rbp
+  182563:	48 3b 6c 24 20       	cmp    0x20(%rsp),%rbp
+  182568:	0f 84 58 01 00 00    	je     1826c6 <mj_advance+0x1d6>
+  18256e:	49 8b 86 98 0e 00 00 	mov    0xe98(%r14),%rax
+  182575:	4c 63 24 a8          	movslq (%rax,%rbp,4),%r12
+  182579:	4d 85 e4             	test   %r12,%r12
+  18257c:	7e e2                	jle    182560 <mj_advance+0x70>
+  18257e:	49 8b 86 90 0e 00 00 	mov    0xe90(%r14),%rax
+  182585:	4c 63 3c a8          	movslq (%rax,%rbp,4),%r15
+  182589:	4d 01 fc             	add    %r15,%r12
+  18258c:	8d 04 6d 00 00 00 00 	lea    0x0(,%rbp,2),%eax
+  182593:	8d 04 80             	lea    (%rax,%rax,4),%eax
+  182596:	48 89 44 24 28       	mov    %rax,0x28(%rsp)
+  18259b:	4c 8d 2c 6d 00 00 00 	lea    0x0(,%rbp,2),%r13
+  1825a2:	00 
+  1825a3:	48 63 dd             	movslq %ebp,%rbx
+  1825a6:	eb 1d                	jmp    1825c5 <mj_advance+0xd5>
+  1825a8:	0f 1f 84 00 00 00 00 	nopl   0x0(%rax,%rax,1)
+  1825af:	00 
+  1825b0:	48 8b 86 88 77 02 00 	mov    0x27788(%rsi),%rax
+  1825b7:	c4 a1 7b 11 04 f8    	vmovsd %xmm0,(%rax,%r15,8)
+  1825bd:	49 ff c7             	inc    %r15
+  1825c0:	4d 39 e7             	cmp    %r12,%r15
+  1825c3:	7d 9b                	jge    182560 <mj_advance+0x70>
+  1825c5:	49 8b 86 a0 0e 00 00 	mov    0xea0(%r14),%rax
+  1825cc:	8b 04 98             	mov    (%rax,%rbx,4),%eax
+  1825cf:	83 f8 1e             	cmp    $0x1e,%eax
+  1825d2:	77 10                	ja     1825e4 <mj_advance+0xf4>
+  1825d4:	41 8b 8e 68 02 00 00 	mov    0x268(%r14),%ecx
+  1825db:	c5 f9 57 c0          	vxorpd %xmm0,%xmm0,%xmm0
+  1825df:	0f a3 c1             	bt     %eax,%ecx
+  1825e2:	72 0b                	jb     1825ef <mj_advance+0xff>
+  1825e4:	48 8b 44 24 30       	mov    0x30(%rsp),%rax
+  1825e9:	c4 a1 7b 10 04 f8    	vmovsd (%rax,%r15,8),%xmm0
+  1825ef:	48 8b 86 88 77 02 00 	mov    0x27788(%rsi),%rax
+  1825f6:	c4 a1 7b 10 0c f8    	vmovsd (%rax,%r15,8),%xmm1
+  1825fc:	49 8b 86 70 0e 00 00 	mov    0xe70(%r14),%rax
+  182603:	83 3c a8 03          	cmpl   $0x3,(%rax,%rbp,4)
+  182607:	75 77                	jne    182680 <mj_advance+0x190>
+  182609:	49 8b 86 c0 0e 00 00 	mov    0xec0(%r14),%rax
+  182610:	c5 fb 11 4c 24 08    	vmovsd %xmm1,0x8(%rsp)
+  182616:	c5 fb 10 0d 1a 1e ef 	vmovsd -0x10e1e6(%rip),%xmm1        # 74438 <_ZTSNSt3__111__stdoutbufIwEE+0x73b>
+  18261d:	ff 
+  18261e:	48 8b 4c 24 28       	mov    0x28(%rsp),%rcx
+  182623:	c5 f3 5f 0c c8       	vmaxsd (%rax,%rcx,8),%xmm1,%xmm1
+  182628:	c5 fb 59 c1          	vmulsd %xmm1,%xmm0,%xmm0
+  18262c:	c5 fb 11 44 24 38    	vmovsd %xmm0,0x38(%rsp)
+  182632:	c4 c1 7b 10 86 48 01 	vmovsd 0x148(%r14),%xmm0
+  182639:	00 00 
+  18263b:	c5 f9 57 05 2d 01 ef 	vxorpd -0x10fed3(%rip),%xmm0,%xmm0        # 72770 <nPOS+0xc0>
+  182642:	ff 
+  182643:	c5 fb 5e c1          	vdivsd %xmm1,%xmm0,%xmm0
+  182647:	e8 34 96 27 00       	callq  3fbc80 <exp@plt>
+  18264c:	48 8b 34 24          	mov    (%rsp),%rsi
+  182650:	c5 fb 10 0d d8 19 ef 	vmovsd -0x10e628(%rip),%xmm1        # 74030 <_ZTSNSt3__111__stdoutbufIwEE+0x333>
+  182657:	ff 
+  182658:	c5 f3 5c c0          	vsubsd %xmm0,%xmm1,%xmm0
+  18265c:	c5 fb 59 44 24 38    	vmulsd 0x38(%rsp),%xmm0,%xmm0
+  182662:	c5 fb 58 44 24 08    	vaddsd 0x8(%rsp),%xmm0,%xmm0
+  182668:	49 8b 86 b8 0e 00 00 	mov    0xeb8(%r14),%rax
+  18266f:	80 3c 28 00          	cmpb   $0x0,(%rax,%rbp,1)
+  182673:	75 29                	jne    18269e <mj_advance+0x1ae>
+  182675:	e9 36 ff ff ff       	jmpq   1825b0 <mj_advance+0xc0>
+  18267a:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+  182680:	c4 c1 7b 59 86 48 01 	vmulsd 0x148(%r14),%xmm0,%xmm0
+  182687:	00 00 
+  182689:	c5 fb 58 c1          	vaddsd %xmm1,%xmm0,%xmm0
+  18268d:	49 8b 86 b8 0e 00 00 	mov    0xeb8(%r14),%rax
+  182694:	80 3c 28 00          	cmpb   $0x0,(%rax,%rbp,1)
+  182698:	0f 84 12 ff ff ff    	je     1825b0 <mj_advance+0xc0>
+  18269e:	49 8b 86 f0 0e 00 00 	mov    0xef0(%r14),%rax
+  1826a5:	c4 a1 7b 10 0c e8    	vmovsd (%rax,%r13,8),%xmm1
+  1826ab:	c4 a1 7b 10 54 e8 08 	vmovsd 0x8(%rax,%r13,8),%xmm2
+  1826b2:	c5 eb 5d d0          	vminsd %xmm0,%xmm2,%xmm2
+  1826b6:	c5 fb c2 c1 01       	vcmpltsd %xmm1,%xmm0,%xmm0
+  1826bb:	c4 e3 69 4b c1 00    	vblendvpd %xmm0,%xmm1,%xmm2,%xmm0
+  1826c1:	e9 ea fe ff ff       	jmpq   1825b0 <mj_advance+0xc0>
+  1826c6:	48 8b 86 80 77 02 00 	mov    0x27780(%rsi),%rax
+  1826cd:	c4 c1 7b 10 86 48 01 	vmovsd 0x148(%r14),%xmm0
+  1826d4:	00 00 
+  1826d6:	41 8b 56 04          	mov    0x4(%r14),%edx
+  1826da:	31 c9                	xor    %ecx,%ecx
+  1826dc:	83 fa 04             	cmp    $0x4,%edx
+  1826df:	4c 8b 4c 24 18       	mov    0x18(%rsp),%r9
+  1826e4:	0f 8c 7c 00 00 00    	jl     182766 <mj_advance+0x276>
+  1826ea:	8d 4a fc             	lea    -0x4(%rdx),%ecx
+  1826ed:	c5 fb 12 c8          	vmovddup %xmm0,%xmm1
+  1826f1:	c4 e3 75 18 c9 01    	vinsertf128 $0x1,%xmm1,%ymm1,%ymm1
+  1826f7:	41 89 c8             	mov    %ecx,%r8d
+  1826fa:	41 c1 e8 02          	shr    $0x2,%r8d
+  1826fe:	41 ff c0             	inc    %r8d
+  182701:	83 f9 04             	cmp    $0x4,%ecx
+  182704:	73 04                	jae    18270a <mj_advance+0x21a>
+  182706:	31 c9                	xor    %ecx,%ecx
+  182708:	eb 42                	jmp    18274c <mj_advance+0x25c>
+  18270a:	44 89 c7             	mov    %r8d,%edi
+  18270d:	d1 ef                	shr    %edi
+  18270f:	48 c1 e7 03          	shl    $0x3,%rdi
+  182713:	31 c9                	xor    %ecx,%ecx
+  182715:	66 66 2e 0f 1f 84 00 	data16 nopw %cs:0x0(%rax,%rax,1)
+  18271c:	00 00 00 00 
+  182720:	c4 c1 75 59 14 c9    	vmulpd (%r9,%rcx,8),%ymm1,%ymm2
+  182726:	c5 ed 58 14 c8       	vaddpd (%rax,%rcx,8),%ymm2,%ymm2
+  18272b:	c5 fd 11 14 c8       	vmovupd %ymm2,(%rax,%rcx,8)
+  182730:	c4 c1 75 59 54 c9 20 	vmulpd 0x20(%r9,%rcx,8),%ymm1,%ymm2
+  182737:	c5 ed 58 54 c8 20    	vaddpd 0x20(%rax,%rcx,8),%ymm2,%ymm2
+  18273d:	c5 fd 11 54 c8 20    	vmovupd %ymm2,0x20(%rax,%rcx,8)
+  182743:	48 83 c1 08          	add    $0x8,%rcx
+  182747:	48 39 cf             	cmp    %rcx,%rdi
+  18274a:	75 d4                	jne    182720 <mj_advance+0x230>
+  18274c:	41 f6 c0 01          	test   $0x1,%r8b
+  182750:	74 14                	je     182766 <mj_advance+0x276>
+  182752:	c4 c1 75 59 0c c9    	vmulpd (%r9,%rcx,8),%ymm1,%ymm1
+  182758:	c5 f5 58 0c c8       	vaddpd (%rax,%rcx,8),%ymm1,%ymm1
+  18275d:	c5 fd 11 0c c8       	vmovupd %ymm1,(%rax,%rcx,8)
+  182762:	48 83 c1 04          	add    $0x4,%rcx
+  182766:	29 ca                	sub    %ecx,%edx
+  182768:	83 fa 01             	cmp    $0x1,%edx
+  18276b:	74 59                	je     1827c6 <mj_advance+0x2d6>
+  18276d:	83 fa 02             	cmp    $0x2,%edx
+  182770:	48 8b 5c 24 10       	mov    0x10(%rsp),%rbx
+  182775:	74 46                	je     1827bd <mj_advance+0x2cd>
+  182777:	83 fa 03             	cmp    $0x3,%edx
+  18277a:	74 51                	je     1827cd <mj_advance+0x2dd>
+  18277c:	48 85 db             	test   %rbx,%rbx
+  18277f:	0f 84 95 00 00 00    	je     18281a <mj_advance+0x32a>
+  182785:	c4 c1 7b 10 86 48 01 	vmovsd 0x148(%r14),%xmm0
+  18278c:	00 00 
+  18278e:	41 8b 46 20          	mov    0x20(%r14),%eax
+  182792:	85 c0                	test   %eax,%eax
+  182794:	0f 8f 9c 00 00 00    	jg     182836 <mj_advance+0x346>
+  18279a:	c5 fb 58 86 50 77 02 	vaddsd 0x27750(%rsi),%xmm0,%xmm0
+  1827a1:	00 
+  1827a2:	c5 fb 11 86 50 77 02 	vmovsd %xmm0,0x27750(%rsi)
+  1827a9:	00 
+  1827aa:	41 83 be d4 00 00 00 	cmpl   $0x0,0xd4(%r14)
+  1827b1:	00 
+  1827b2:	0f 85 99 01 00 00    	jne    182951 <mj_advance+0x461>
+  1827b8:	e9 33 03 00 00       	jmpq   182af0 <mj_advance+0x600>
+  1827bd:	ba 01 00 00 00       	mov    $0x1,%edx
+  1827c2:	89 cf                	mov    %ecx,%edi
+  1827c4:	eb 23                	jmp    1827e9 <mj_advance+0x2f9>
+  1827c6:	48 8b 5c 24 10       	mov    0x10(%rsp),%rbx
+  1827cb:	eb 32                	jmp    1827ff <mj_advance+0x30f>
+  1827cd:	89 ca                	mov    %ecx,%edx
+  1827cf:	c4 c1 7b 59 0c d1    	vmulsd (%r9,%rdx,8),%xmm0,%xmm1
+  1827d5:	c5 f3 58 0c d0       	vaddsd (%rax,%rdx,8),%xmm1,%xmm1
+  1827da:	c5 fb 11 0c d0       	vmovsd %xmm1,(%rax,%rdx,8)
+  1827df:	89 cf                	mov    %ecx,%edi
+  1827e1:	83 cf 01             	or     $0x1,%edi
+  1827e4:	ba 02 00 00 00       	mov    $0x2,%edx
+  1827e9:	89 ff                	mov    %edi,%edi
+  1827eb:	c4 c1 7b 59 0c f9    	vmulsd (%r9,%rdi,8),%xmm0,%xmm1
+  1827f1:	c5 f3 58 0c f8       	vaddsd (%rax,%rdi,8),%xmm1,%xmm1
+  1827f6:	c5 fb 11 0c f8       	vmovsd %xmm1,(%rax,%rdi,8)
+  1827fb:	09 ca                	or     %ecx,%edx
+  1827fd:	89 d1                	mov    %edx,%ecx
+  1827ff:	89 c9                	mov    %ecx,%ecx
+  182801:	c4 c1 7b 59 04 c9    	vmulsd (%r9,%rcx,8),%xmm0,%xmm0
+  182807:	c5 fb 58 04 c8       	vaddsd (%rax,%rcx,8),%xmm0,%xmm0
+  18280c:	c5 fb 11 04 c8       	vmovsd %xmm0,(%rax,%rcx,8)
+  182811:	48 85 db             	test   %rbx,%rbx
+  182814:	0f 85 6b ff ff ff    	jne    182785 <mj_advance+0x295>
+  18281a:	48 8b 9e 80 77 02 00 	mov    0x27780(%rsi),%rbx
+  182821:	c4 c1 7b 10 86 48 01 	vmovsd 0x148(%r14),%xmm0
+  182828:	00 00 
+  18282a:	41 8b 46 20          	mov    0x20(%r14),%eax
+  18282e:	85 c0                	test   %eax,%eax
+  182830:	0f 8e 64 ff ff ff    	jle    18279a <mj_advance+0x2aa>
+  182836:	4c 8b be 78 77 02 00 	mov    0x27778(%rsi),%r15
+  18283d:	45 31 e4             	xor    %r12d,%r12d
+  182840:	c5 fb 11 44 24 08    	vmovsd %xmm0,0x8(%rsp)
+  182846:	eb 37                	jmp    18287f <mj_advance+0x38f>
+  182848:	0f 1f 84 00 00 00 00 	nopl   0x0(%rax,%rax,1)
+  18284f:	00 
+  182850:	48 63 c6             	movslq %esi,%rax
+  182853:	49 8d 3c c7          	lea    (%r15,%rax,8),%rdi
+  182857:	49 63 c0             	movslq %r8d,%rax
+  18285a:	48 8d 34 c3          	lea    (%rbx,%rax,8),%rsi
+  18285e:	c5 f8 77             	vzeroupper 
+  182861:	e8 8a 9a 27 00       	callq  3fc2f0 <mju_quatIntegrate@plt>
+  182866:	c5 fb 10 44 24 08    	vmovsd 0x8(%rsp),%xmm0
+  18286c:	41 8b 46 20          	mov    0x20(%r14),%eax
+  182870:	49 ff c4             	inc    %r12
+  182873:	48 63 c8             	movslq %eax,%rcx
+  182876:	49 39 cc             	cmp    %rcx,%r12
+  182879:	0f 8d a7 00 00 00    	jge    182926 <mj_advance+0x436>
+  18287f:	49 8b be 48 06 00 00 	mov    0x648(%r14),%rdi
+  182886:	49 8b 8e 50 06 00 00 	mov    0x650(%r14),%rcx
+  18288d:	42 8b 34 a1          	mov    (%rcx,%r12,4),%esi
+  182891:	48 63 ce             	movslq %esi,%rcx
+  182894:	49 8b 96 58 06 00 00 	mov    0x658(%r14),%rdx
+  18289b:	46 8b 04 a2          	mov    (%rdx,%r12,4),%r8d
+  18289f:	49 63 d0             	movslq %r8d,%rdx
+  1828a2:	42 8b 3c a7          	mov    (%rdi,%r12,4),%edi
+  1828a6:	44 8d 4f fe          	lea    -0x2(%rdi),%r9d
+  1828aa:	41 83 f9 02          	cmp    $0x2,%r9d
+  1828ae:	72 60                	jb     182910 <mj_advance+0x420>
+  1828b0:	83 ff 01             	cmp    $0x1,%edi
+  1828b3:	74 9b                	je     182850 <mj_advance+0x360>
+  1828b5:	85 ff                	test   %edi,%edi
+  1828b7:	75 b7                	jne    182870 <mj_advance+0x380>
+  1828b9:	c5 fb 59 0c d3       	vmulsd (%rbx,%rdx,8),%xmm0,%xmm1
+  1828be:	c4 c1 73 58 0c cf    	vaddsd (%r15,%rcx,8),%xmm1,%xmm1
+  1828c4:	c4 c1 7b 11 0c cf    	vmovsd %xmm1,(%r15,%rcx,8)
+  1828ca:	c5 fb 59 4c d3 08    	vmulsd 0x8(%rbx,%rdx,8),%xmm0,%xmm1
+  1828d0:	c4 c1 73 58 4c cf 08 	vaddsd 0x8(%r15,%rcx,8),%xmm1,%xmm1
+  1828d7:	c4 c1 7b 11 4c cf 08 	vmovsd %xmm1,0x8(%r15,%rcx,8)
+  1828de:	c5 fb 59 4c d3 10    	vmulsd 0x10(%rbx,%rdx,8),%xmm0,%xmm1
+  1828e4:	c4 c1 73 58 4c cf 10 	vaddsd 0x10(%r15,%rcx,8),%xmm1,%xmm1
+  1828eb:	c4 c1 7b 11 4c cf 10 	vmovsd %xmm1,0x10(%r15,%rcx,8)
+  1828f2:	83 c1 03             	add    $0x3,%ecx
+  1828f5:	83 c2 03             	add    $0x3,%edx
+  1828f8:	89 ce                	mov    %ecx,%esi
+  1828fa:	41 89 d0             	mov    %edx,%r8d
+  1828fd:	e9 4e ff ff ff       	jmpq   182850 <mj_advance+0x360>
+  182902:	66 66 66 66 66 2e 0f 	data16 data16 data16 data16 nopw %cs:0x0(%rax,%rax,1)
+  182909:	1f 84 00 00 00 00 00 
+  182910:	c5 fb 59 0c d3       	vmulsd (%rbx,%rdx,8),%xmm0,%xmm1
+  182915:	c4 c1 73 58 0c cf    	vaddsd (%r15,%rcx,8),%xmm1,%xmm1
+  18291b:	c4 c1 7b 11 0c cf    	vmovsd %xmm1,(%r15,%rcx,8)
+  182921:	e9 4a ff ff ff       	jmpq   182870 <mj_advance+0x380>
+  182926:	c4 c1 7b 10 86 48 01 	vmovsd 0x148(%r14),%xmm0
+  18292d:	00 00 
+  18292f:	48 8b 34 24          	mov    (%rsp),%rsi
+  182933:	c5 fb 58 86 50 77 02 	vaddsd 0x27750(%rsi),%xmm0,%xmm0
+  18293a:	00 
+  18293b:	c5 fb 11 86 50 77 02 	vmovsd %xmm0,0x27750(%rsi)
+  182942:	00 
+  182943:	41 83 be d4 00 00 00 	cmpl   $0x0,0xd4(%r14)
+  18294a:	00 
+  18294b:	0f 84 9f 01 00 00    	je     182af0 <mj_advance+0x600>
+  182951:	0f b6 05 a8 97 29 00 	movzbl 0x2997a8(%rip),%eax        # 41c100 <_ZGVZN6mujoco11GlobalTableI10mjpPlugin_E12GetSingletonEvE6global>
+  182958:	84 c0                	test   %al,%al
+  18295a:	0f 84 68 02 00 00    	je     182bc8 <mj_advance+0x6d8>
+  182960:	44 8b 2d 99 96 29 00 	mov    0x299699(%rip),%r13d        # 41c000 <_ZZN6mujoco11GlobalTableI10mjpPlugin_E12GetSingletonEvE6global+0x900>
+  182967:	41 83 be d4 00 00 00 	cmpl   $0x0,0xd4(%r14)
+  18296e:	00 
+  18296f:	0f 8e 7b 01 00 00    	jle    182af0 <mj_advance+0x600>
+  182975:	48 8d 5c 24 4a       	lea    0x4a(%rsp),%rbx
+  18297a:	45 31 e4             	xor    %r12d,%r12d
+  18297d:	48 8d 2d 7c 8d 29 00 	lea    0x298d7c(%rip),%rbp        # 41b700 <_ZZN6mujoco11GlobalTableI10mjpPlugin_E12GetSingletonEvE6global>
+  182984:	eb 1d                	jmp    1829a3 <mj_advance+0x4b3>
+  182986:	66 2e 0f 1f 84 00 00 	nopw   %cs:0x0(%rax,%rax,1)
+  18298d:	00 00 00 
+  182990:	49 ff c4             	inc    %r12
+  182993:	49 63 86 d4 00 00 00 	movslq 0xd4(%r14),%rax
+  18299a:	49 39 c4             	cmp    %rax,%r12
+  18299d:	0f 8d 4d 01 00 00    	jge    182af0 <mj_advance+0x600>
+  1829a3:	49 8b 86 98 0f 00 00 	mov    0xf98(%r14),%rax
+  1829aa:	46 8b 3c a0          	mov    (%rax,%r12,4),%r15d
+  1829ae:	0f b6 05 4b 97 29 00 	movzbl 0x29974b(%rip),%eax        # 41c100 <_ZGVZN6mujoco11GlobalTableI10mjpPlugin_E12GetSingletonEvE6global>
+  1829b5:	84 c0                	test   %al,%al
+  1829b7:	0f 84 da 00 00 00    	je     182a97 <mj_advance+0x5a7>
+  1829bd:	45 85 ff             	test   %r15d,%r15d
+  1829c0:	0f 88 56 01 00 00    	js     182b1c <mj_advance+0x62c>
+  1829c6:	45 39 ef             	cmp    %r13d,%r15d
+  1829c9:	0f 8d 4d 01 00 00    	jge    182b1c <mj_advance+0x62c>
+  1829cf:	48 89 e8             	mov    %rbp,%rax
+  1829d2:	44 89 f9             	mov    %r15d,%ecx
+  1829d5:	66 66 2e 0f 1f 84 00 	data16 nopw %cs:0x0(%rax,%rax,1)
+  1829dc:	00 00 00 00 
+  1829e0:	83 f9 0f             	cmp    $0xf,%ecx
+  1829e3:	7c 1b                	jl     182a00 <mj_advance+0x510>
+  1829e5:	83 c1 f1             	add    $0xfffffff1,%ecx
+  1829e8:	48 8b 80 e8 08 00 00 	mov    0x8e8(%rax),%rax
+  1829ef:	48 85 c0             	test   %rax,%rax
+  1829f2:	75 ec                	jne    1829e0 <mj_advance+0x4f0>
+  1829f4:	e9 23 01 00 00       	jmpq   182b1c <mj_advance+0x62c>
+  1829f9:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+  182a00:	48 85 c0             	test   %rax,%rax
+  182a03:	0f 84 13 01 00 00    	je     182b1c <mj_advance+0x62c>
+  182a09:	89 c9                	mov    %ecx,%ecx
+  182a0b:	48 69 c9 98 00 00 00 	imul   $0x98,%rcx,%rcx
+  182a12:	48 8b 3c 08          	mov    (%rax,%rcx,1),%rdi
+  182a16:	31 d2                	xor    %edx,%edx
+  182a18:	0f 1f 84 00 00 00 00 	nopl   0x0(%rax,%rax,1)
+  182a1f:	00 
+  182a20:	80 3c 17 00          	cmpb   $0x0,(%rdi,%rdx,1)
+  182a24:	74 3a                	je     182a60 <mj_advance+0x570>
+  182a26:	80 7c 17 01 00       	cmpb   $0x0,0x1(%rdi,%rdx,1)
+  182a2b:	74 23                	je     182a50 <mj_advance+0x560>
+  182a2d:	80 7c 17 02 00       	cmpb   $0x0,0x2(%rdi,%rdx,1)
+  182a32:	74 28                	je     182a5c <mj_advance+0x56c>
+  182a34:	80 7c 17 03 00       	cmpb   $0x0,0x3(%rdi,%rdx,1)
+  182a39:	74 4f                	je     182a8a <mj_advance+0x59a>
+  182a3b:	48 83 c2 04          	add    $0x4,%rdx
+  182a3f:	48 81 fa 00 04 00 00 	cmp    $0x400,%rdx
+  182a46:	75 d8                	jne    182a20 <mj_advance+0x530>
+  182a48:	eb 1e                	jmp    182a68 <mj_advance+0x578>
+  182a4a:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+  182a50:	48 ff c2             	inc    %rdx
+  182a53:	85 d2                	test   %edx,%edx
+  182a55:	75 11                	jne    182a68 <mj_advance+0x578>
+  182a57:	e9 c0 00 00 00       	jmpq   182b1c <mj_advance+0x62c>
+  182a5c:	48 83 c2 02          	add    $0x2,%rdx
+  182a60:	85 d2                	test   %edx,%edx
+  182a62:	0f 84 b4 00 00 00    	je     182b1c <mj_advance+0x62c>
+  182a68:	48 8b 44 08 58       	mov    0x58(%rax,%rcx,1),%rax
+  182a6d:	48 85 c0             	test   %rax,%rax
+  182a70:	0f 84 1a ff ff ff    	je     182990 <mj_advance+0x4a0>
+  182a76:	4c 89 f7             	mov    %r14,%rdi
+  182a79:	44 89 e2             	mov    %r12d,%edx
+  182a7c:	c5 f8 77             	vzeroupper 
+  182a7f:	ff d0                	callq  *%rax
+  182a81:	48 8b 34 24          	mov    (%rsp),%rsi
+  182a85:	e9 06 ff ff ff       	jmpq   182990 <mj_advance+0x4a0>
+  182a8a:	48 83 c2 03          	add    $0x3,%rdx
+  182a8e:	85 d2                	test   %edx,%edx
+  182a90:	75 d6                	jne    182a68 <mj_advance+0x578>
+  182a92:	e9 85 00 00 00       	jmpq   182b1c <mj_advance+0x62c>
+  182a97:	48 8d 3d 62 96 29 00 	lea    0x299662(%rip),%rdi        # 41c100 <_ZGVZN6mujoco11GlobalTableI10mjpPlugin_E12GetSingletonEvE6global>
+  182a9e:	c5 f8 77             	vzeroupper 
+  182aa1:	e8 af 5b f8 ff       	callq  108655 <__cxa_guard_acquire>
+  182aa6:	48 8b 34 24          	mov    (%rsp),%rsi
+  182aaa:	85 c0                	test   %eax,%eax
+  182aac:	0f 84 0b ff ff ff    	je     1829bd <mj_advance+0x4cd>
+  182ab2:	ba f0 08 00 00       	mov    $0x8f0,%edx
+  182ab7:	48 89 ef             	mov    %rbp,%rdi
+  182aba:	31 f6                	xor    %esi,%esi
+  182abc:	e8 ef 93 27 00       	callq  3fbeb0 <memset@plt>
+  182ac1:	c5 f9 57 c0          	vxorpd %xmm0,%xmm0,%xmm0
+  182ac5:	c5 fd 11 05 3b 95 29 	vmovupd %ymm0,0x29953b(%rip)        # 41c008 <_ZZN6mujoco11GlobalTableI10mjpPlugin_E12GetSingletonEvE6global+0x908>
+  182acc:	00 
+  182acd:	48 c7 05 50 95 29 00 	movq   $0x0,0x299550(%rip)        # 41c028 <_ZZN6mujoco11GlobalTableI10mjpPlugin_E12GetSingletonEvE6global+0x928>
+  182ad4:	00 00 00 00 
+  182ad8:	48 8d 3d 21 96 29 00 	lea    0x299621(%rip),%rdi        # 41c100 <_ZGVZN6mujoco11GlobalTableI10mjpPlugin_E12GetSingletonEvE6global>
+  182adf:	c5 f8 77             	vzeroupper 
+  182ae2:	e8 ae 5c f8 ff       	callq  108795 <__cxa_guard_release>
+  182ae7:	48 8b 34 24          	mov    (%rsp),%rsi
+  182aeb:	e9 cd fe ff ff       	jmpq   1829bd <mj_advance+0x4cd>
+  182af0:	64 48 8b 04 25 28 00 	mov    %fs:0x28,%rax
+  182af7:	00 00 
+  182af9:	48 3b 84 24 40 04 00 	cmp    0x440(%rsp),%rax
+  182b00:	00 
+  182b01:	0f 85 b9 00 00 00    	jne    182bc0 <mj_advance+0x6d0>
+  182b07:	48 81 c4 48 04 00 00 	add    $0x448,%rsp
+  182b0e:	5b                   	pop    %rbx
+  182b0f:	41 5c                	pop    %r12
+  182b11:	41 5d                	pop    %r13
+  182b13:	41 5e                	pop    %r14
+  182b15:	41 5f                	pop    %r15
+  182b17:	5d                   	pop    %rbp
+  182b18:	c5 f8 77             	vzeroupper 
+  182b1b:	c3                   	retq   
+  182b1c:	48 8d 35 cc 2f ec ff 	lea    -0x13d034(%rip),%rsi        # 45aef <.str.1.llvm.10085224805828301046+0x5f>
+  182b23:	48 8d 7c 24 40       	lea    0x40(%rsp),%rdi
+  182b28:	ba 00 04 00 00       	mov    $0x400,%edx
+  182b2d:	c5 f8 77             	vzeroupper 
+  182b30:	e8 fb 8a 27 00       	callq  3fb630 <strncpy@plt>
+  182b35:	4c 8d 05 d3 7f ec ff 	lea    -0x13802d(%rip),%r8        # 4ab0f <.str.237.llvm.7930746803457815754+0x1c9>
+  182b3c:	be f6 03 00 00       	mov    $0x3f6,%esi
+  182b41:	b9 f6 03 00 00       	mov    $0x3f6,%ecx
+  182b46:	48 89 df             	mov    %rbx,%rdi
+  182b49:	ba 01 00 00 00       	mov    $0x1,%edx
+  182b4e:	45 89 f9             	mov    %r15d,%r9d
+  182b51:	31 c0                	xor    %eax,%eax
+  182b53:	e8 68 8a 27 00       	callq  3fb5c0 <__snprintf_chk@plt>
+  182b58:	48 8d 3d 79 2e 28 00 	lea    0x282e79(%rip),%rdi        # 4059d8 <_DYNAMIC+0x1f0>
+  182b5f:	e8 fc 9f 27 00       	callq  3fcb60 <__tls_get_addr@plt>
+  182b64:	48 8b 80 18 00 00 00 	mov    0x18(%rax),%rax
+  182b6b:	48 85 c0             	test   %rax,%rax
+  182b6e:	0f 85 b1 00 00 00    	jne    182c25 <mj_advance+0x735>
+  182b74:	48 8b 05 05 2f 28 00 	mov    0x282f05(%rip),%rax        # 405a80 <mju_user_error@@Base-0x16c88>
+  182b7b:	48 8b 00             	mov    (%rax),%rax
+  182b7e:	48 85 c0             	test   %rax,%rax
+  182b81:	0f 85 9e 00 00 00    	jne    182c25 <mj_advance+0x735>
+  182b87:	48 8d 3d 06 f7 ec ff 	lea    -0x1308fa(%rip),%rdi        # 52294 <.str.3.llvm.8431873741822523593>
+  182b8e:	48 8d 5c 24 40       	lea    0x40(%rsp),%rbx
+  182b93:	48 89 de             	mov    %rbx,%rsi
+  182b96:	e8 75 97 27 00       	callq  3fc310 <mju_writeLog@plt>
+  182b9b:	48 8d 35 42 e9 ed ff 	lea    -0x1216be(%rip),%rsi        # 614e4 <.str.4.llvm.8431873741822523593>
+  182ba2:	bf 01 00 00 00       	mov    $0x1,%edi
+  182ba7:	48 89 da             	mov    %rbx,%rdx
+  182baa:	31 c0                	xor    %eax,%eax
+  182bac:	e8 9f 97 27 00       	callq  3fc350 <__printf_chk@plt>
+  182bb1:	e8 aa 97 27 00       	callq  3fc360 <getchar@plt>
+  182bb6:	bf 01 00 00 00       	mov    $0x1,%edi
+  182bbb:	e8 b0 97 27 00       	callq  3fc370 <exit@plt>
+  182bc0:	c5 f8 77             	vzeroupper 
+  182bc3:	e8 88 9f 27 00       	callq  3fcb50 <__stack_chk_fail@plt>
+  182bc8:	48 8d 3d 31 95 29 00 	lea    0x299531(%rip),%rdi        # 41c100 <_ZGVZN6mujoco11GlobalTableI10mjpPlugin_E12GetSingletonEvE6global>
+  182bcf:	c5 f8 77             	vzeroupper 
+  182bd2:	e8 7e 5a f8 ff       	callq  108655 <__cxa_guard_acquire>
+  182bd7:	48 8b 34 24          	mov    (%rsp),%rsi
+  182bdb:	85 c0                	test   %eax,%eax
+  182bdd:	0f 84 7d fd ff ff    	je     182960 <mj_advance+0x470>
+  182be3:	48 8d 3d 16 8b 29 00 	lea    0x298b16(%rip),%rdi        # 41b700 <_ZZN6mujoco11GlobalTableI10mjpPlugin_E12GetSingletonEvE6global>
+  182bea:	ba f0 08 00 00       	mov    $0x8f0,%edx
+  182bef:	31 f6                	xor    %esi,%esi
+  182bf1:	e8 ba 92 27 00       	callq  3fbeb0 <memset@plt>
+  182bf6:	c5 f9 57 c0          	vxorpd %xmm0,%xmm0,%xmm0
+  182bfa:	c5 fd 11 05 06 94 29 	vmovupd %ymm0,0x299406(%rip)        # 41c008 <_ZZN6mujoco11GlobalTableI10mjpPlugin_E12GetSingletonEvE6global+0x908>
+  182c01:	00 
+  182c02:	48 c7 05 1b 94 29 00 	movq   $0x0,0x29941b(%rip)        # 41c028 <_ZZN6mujoco11GlobalTableI10mjpPlugin_E12GetSingletonEvE6global+0x928>
+  182c09:	00 00 00 00 
+  182c0d:	48 8d 3d ec 94 29 00 	lea    0x2994ec(%rip),%rdi        # 41c100 <_ZGVZN6mujoco11GlobalTableI10mjpPlugin_E12GetSingletonEvE6global>
+  182c14:	c5 f8 77             	vzeroupper 
+  182c17:	e8 79 5b f8 ff       	callq  108795 <__cxa_guard_release>
+  182c1c:	48 8b 34 24          	mov    (%rsp),%rsi
+  182c20:	e9 3b fd ff ff       	jmpq   182960 <mj_advance+0x470>
+  182c25:	48 8d 7c 24 40       	lea    0x40(%rsp),%rdi
+  182c2a:	ff d0                	callq  *%rax
+
+Disassembly of section .plt:

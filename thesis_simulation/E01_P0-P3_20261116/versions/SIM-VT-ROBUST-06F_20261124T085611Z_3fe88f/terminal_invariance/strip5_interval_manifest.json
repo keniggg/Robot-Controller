@@ -1,0 +1,92 @@
+{
+  "zero_based": true,
+  "intervals": [
+    {
+      "strip_id": 0,
+      "previous_interval_m": [
+        -3.370930909012667e-06,
+        -2.528198181759499e-06
+      ],
+      "empty_exact": true,
+      "reason": "ellipsoid support disjoint",
+      "exact_center_is_member_of_strip": false
+    },
+    {
+      "strip_id": 1,
+      "previous_interval_m": [
+        -2.5281981817595e-06,
+        -1.685465454506333e-06
+      ],
+      "empty_exact": true,
+      "reason": "ellipsoid support disjoint",
+      "exact_center_is_member_of_strip": false
+    },
+    {
+      "strip_id": 2,
+      "previous_interval_m": [
+        -1.6854654545063335e-06,
+        -8.427327272531665e-07
+      ],
+      "empty_exact": true,
+      "reason": "ellipsoid support disjoint",
+      "exact_center_is_member_of_strip": false
+    },
+    {
+      "strip_id": 3,
+      "previous_interval_m": [
+        -8.427327272531667e-07,
+        5e-324
+      ],
+      "empty_exact": true,
+      "reason": "ellipsoid support disjoint",
+      "exact_center_is_member_of_strip": false
+    },
+    {
+      "strip_id": 4,
+      "previous_interval_m": [
+        -5e-324,
+        8.427327272531667e-07
+      ],
+      "empty_exact": true,
+      "reason": "ellipsoid support disjoint",
+      "exact_center_is_member_of_strip": false
+    },
+    {
+      "strip_id": 5,
+      "previous_interval_m": [
+        8.427327272531665e-07,
+        1.6854654545063335e-06
+      ],
+      "empty_exact": false,
+      "reason": "contains feasible center",
+      "exact_center_is_member_of_strip": true
+    },
+    {
+      "strip_id": 6,
+      "previous_interval_m": [
+        1.685465454506333e-06,
+        2.5281981817595e-06
+      ],
+      "empty_exact": true,
+      "reason": "ellipsoid support disjoint",
+      "exact_center_is_member_of_strip": false
+    },
+    {
+      "strip_id": 7,
+      "previous_interval_m": [
+        2.528198181759499e-06,
+        3.370930909012667e-06
+      ],
+      "empty_exact": true,
+      "reason": "ellipsoid support disjoint",
+      "exact_center_is_member_of_strip": false
+    }
+  ],
+  "projection_outer_m": [
+    9.144242651569249e-07,
+    9.710275490680784e-07
+  ],
+  "verified_using": "rational LDL solve P u = D e; (r^2)(D e)^T u; rational comparison of squared endpoint separations",
+  "exact_squared_halfwidth_m2": "601236994443837166650495917817967907102132983950335047949068956544832718865556246076561292461531495060823294893305470151498166915627692942874561778733593247264798248917700739950935124347626807902476647855185241404631582984638064511622802887478393352003759471917765135161685134428634586951840200892735988964321765457479495808640472513524296323615998236884196745765105174869465144589295226827905050285966602500719778002763719543167510225970641999006815864199699345237527794741713507191743884298930431868645455294687595990536021277600512525341634528396380729448849429952981737889634330602067301957346205832543648583/750623972602001742910539754302664457418521709588397869861077867628217876532707333982103033329621187433930321136826290307528798237658837336919533308110260796226996481103310515174861072598238495582762295849523507289189954546960793924019901278203509374818357918759339007366388700040258241632652199772688351787301611493806088670039377405287903132511572192094064541298230871070098237557024203939038938611385421223354397277652961769912797427264691907945090246152821614830319079391737857247755195829095046880562994913961543691547628157934873339236140983313596072843940726294855209462230704195326551686149519045811627514085809246437376",
+  "exact_center_m": "271722242815/288230376151711744"
+}

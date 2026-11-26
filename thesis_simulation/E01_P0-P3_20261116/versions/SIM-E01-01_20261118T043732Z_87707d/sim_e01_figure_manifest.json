@@ -1,0 +1,1371 @@
+{
+  "experiment": "SIM-E01-01",
+  "figures": [
+    {
+      "figure_id": "SIM-E01-01-F01",
+      "title": "仿真平台和腕部相机",
+      "trials": [
+        "nominal_01",
+        "nominal_02"
+      ],
+      "sources": [
+        {
+          "path": "configs/figure_config.json",
+          "sha256": "fe5a26bbaea592aa43045e5ba3be25be940ffd040183e1caa267bce1431995fd",
+          "roles": [
+            "display configuration"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E01/annotations/nominal_01/frames.jsonl",
+          "sha256": "70233af5204c6f247ddaaf7229ebd7f70bea1cfb80aaaf6e22d91691618b38b0",
+          "roles": [
+            "rendered frame index and physical state join"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E01/annotations/nominal_01/global_rgb/000000.png",
+          "sha256": "556aefebeaad0523a909619e30ee96cc9f3b9efe3bfd6b492397237ee8e9b0a0",
+          "roles": [
+            "scene_path"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E01/physics_truth/nominal_01/summary.json",
+          "sha256": "d00833822b0fa6318279802c30722597967e76e3e64d211870b30c292ff75121",
+          "roles": [
+            "source trial and dynamics manifest"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E01/physics_truth/nominal_02/summary.json",
+          "sha256": "a31b3432311531613366ac79da46a8bb2beb59b4d0b9ff0f040c6e1045e3f066",
+          "roles": [
+            "source trial and dynamics manifest"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E01/raw_rgb/nominal_01/000000.png",
+          "sha256": "222ddf423e89859fa4de47a6dd31dc0a8ee86987e7d32064be712cc24e382a12",
+          "roles": [
+            "rgb_path"
+          ]
+        },
+        {
+          "path": "models/SIM_E01/carton_nominal/physics_config.json",
+          "sha256": "0d8d3768da66ec639590944e7bb7deb0d145dab432273ab91fb1722bf01dea53",
+          "roles": [
+            "frozen model and acquisition parameters"
+          ]
+        },
+        {
+          "path": "results/SIM_E01/statistics/nominal_01_media.json",
+          "sha256": "d7c9c84c1877a02d4b28f9a3cdd53abef5a368fd5cf921f1a9f5a128a107c22d",
+          "roles": [
+            "stage selection and analysis"
+          ]
+        },
+        {
+          "path": "results/SIM_E01/statistics/nominal_01_phase_summary.csv",
+          "sha256": "c76cba14bcfeef2e530546a21efb1a21baf7ce6451b019028e78eafa0322739a",
+          "roles": [
+            "derived stage statistics"
+          ]
+        },
+        {
+          "path": "scripts/package_media.py",
+          "sha256": "6bea4b120b84c04f14141fe40db9c2ec07d3418e56e681c7e12822c10319a2ce",
+          "roles": [
+            "metrics and media processing"
+          ]
+        },
+        {
+          "path": "scripts/physics_fov_checked.py",
+          "sha256": "d92af09721024c0592ee34699ddd6be35380dc25525dab76de357e9febd1fca7",
+          "roles": [
+            "new physics workflow"
+          ]
+        },
+        {
+          "path": "scripts/rebuild_all_figures.py",
+          "sha256": "7d1263d546ace3d9996fe9dc28f65ef025b672e1b4991d45fda6dcd5cb77edbd",
+          "roles": [
+            "figure code"
+          ]
+        },
+        {
+          "path": "scripts/render_scene.py",
+          "sha256": "467c2e0cdba5257948e373ad99e70d69d8e8a0659168f38f03da9adeffe263e3",
+          "roles": [
+            "same-state measurement implementation"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "path": "figures/SIM_E01/thesis_png/figure_01.png",
+          "sha256": "bc8e3657767db7dc29d05db84be2088ccb0247b17c9f6262009309da1f2481c8"
+        },
+        {
+          "path": "figures/SIM_E01/thesis_pdf/figure_01.pdf",
+          "sha256": "58700d52d7e1915e123f14ad96936cccb1f98fa2bb2f130109dfd5610728e27f"
+        }
+      ]
+    },
+    {
+      "figure_id": "SIM-E01-01-F02",
+      "title": "初始观察至双侧保持",
+      "trials": [
+        "nominal_01",
+        "nominal_02"
+      ],
+      "sources": [
+        {
+          "path": "configs/figure_config.json",
+          "sha256": "fe5a26bbaea592aa43045e5ba3be25be940ffd040183e1caa267bce1431995fd",
+          "roles": [
+            "display configuration"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E01/annotations/nominal_01/frames.jsonl",
+          "sha256": "70233af5204c6f247ddaaf7229ebd7f70bea1cfb80aaaf6e22d91691618b38b0",
+          "roles": [
+            "rendered frame index and physical state join"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E01/annotations/nominal_01/global_rgb/000000.png",
+          "sha256": "556aefebeaad0523a909619e30ee96cc9f3b9efe3bfd6b492397237ee8e9b0a0",
+          "roles": [
+            "scene_path"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E01/annotations/nominal_01/global_rgb/000138.png",
+          "sha256": "a5a71a1936c166718ae1540a8e713023e56c0a212dc8c96dc9f4a31dee34ba1d",
+          "roles": [
+            "scene_path"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E01/annotations/nominal_01/global_rgb/000272.png",
+          "sha256": "ffb118bdb1f668a9cb7c49b9e989ae45a9fcd4b94fcf5859c9d6bb357246ae13",
+          "roles": [
+            "scene_path"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E01/annotations/nominal_01/global_rgb/000291.png",
+          "sha256": "7d6389cfd12d3f961de851b97b79d2a2731a419aff28d90b4df208ab55e8a075",
+          "roles": [
+            "scene_path"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E01/annotations/nominal_01/global_rgb/000316.png",
+          "sha256": "81be84ffe5f37be07452e0876e4eaa14727f0da6bcc653812d9953d12193de0a",
+          "roles": [
+            "scene_path"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E01/physics_truth/nominal_01/summary.json",
+          "sha256": "d00833822b0fa6318279802c30722597967e76e3e64d211870b30c292ff75121",
+          "roles": [
+            "source trial and dynamics manifest"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E01/physics_truth/nominal_02/summary.json",
+          "sha256": "a31b3432311531613366ac79da46a8bb2beb59b4d0b9ff0f040c6e1045e3f066",
+          "roles": [
+            "source trial and dynamics manifest"
+          ]
+        },
+        {
+          "path": "models/SIM_E01/carton_nominal/physics_config.json",
+          "sha256": "0d8d3768da66ec639590944e7bb7deb0d145dab432273ab91fb1722bf01dea53",
+          "roles": [
+            "frozen model and acquisition parameters"
+          ]
+        },
+        {
+          "path": "results/SIM_E01/statistics/nominal_01_media.json",
+          "sha256": "d7c9c84c1877a02d4b28f9a3cdd53abef5a368fd5cf921f1a9f5a128a107c22d",
+          "roles": [
+            "stage selection and analysis"
+          ]
+        },
+        {
+          "path": "results/SIM_E01/statistics/nominal_01_phase_summary.csv",
+          "sha256": "c76cba14bcfeef2e530546a21efb1a21baf7ce6451b019028e78eafa0322739a",
+          "roles": [
+            "derived stage statistics"
+          ]
+        },
+        {
+          "path": "scripts/package_media.py",
+          "sha256": "6bea4b120b84c04f14141fe40db9c2ec07d3418e56e681c7e12822c10319a2ce",
+          "roles": [
+            "metrics and media processing"
+          ]
+        },
+        {
+          "path": "scripts/physics_fov_checked.py",
+          "sha256": "d92af09721024c0592ee34699ddd6be35380dc25525dab76de357e9febd1fca7",
+          "roles": [
+            "new physics workflow"
+          ]
+        },
+        {
+          "path": "scripts/rebuild_all_figures.py",
+          "sha256": "7d1263d546ace3d9996fe9dc28f65ef025b672e1b4991d45fda6dcd5cb77edbd",
+          "roles": [
+            "figure code"
+          ]
+        },
+        {
+          "path": "scripts/render_scene.py",
+          "sha256": "467c2e0cdba5257948e373ad99e70d69d8e8a0659168f38f03da9adeffe263e3",
+          "roles": [
+            "same-state measurement implementation"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "path": "figures/SIM_E01/thesis_png/figure_02.png",
+          "sha256": "2c8150c32720fff32f5df7e5ef0647b024e2c8c1e4000adf3a5be884d937b4cb"
+        },
+        {
+          "path": "figures/SIM_E01/thesis_pdf/figure_02.pdf",
+          "sha256": "faabf4596f2c014ec05466f27cd1798532f774fd358326ac06402bcef43d2440"
+        }
+      ]
+    },
+    {
+      "figure_id": "SIM-E01-01-F03",
+      "title": "各阶段腕部 RGB-D",
+      "trials": [
+        "nominal_01",
+        "nominal_02"
+      ],
+      "sources": [
+        {
+          "path": "configs/figure_config.json",
+          "sha256": "fe5a26bbaea592aa43045e5ba3be25be940ffd040183e1caa267bce1431995fd",
+          "roles": [
+            "display configuration"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E01/annotations/nominal_01/frames.jsonl",
+          "sha256": "70233af5204c6f247ddaaf7229ebd7f70bea1cfb80aaaf6e22d91691618b38b0",
+          "roles": [
+            "rendered frame index and physical state join"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E01/physics_truth/nominal_01/summary.json",
+          "sha256": "d00833822b0fa6318279802c30722597967e76e3e64d211870b30c292ff75121",
+          "roles": [
+            "source trial and dynamics manifest"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E01/physics_truth/nominal_02/summary.json",
+          "sha256": "a31b3432311531613366ac79da46a8bb2beb59b4d0b9ff0f040c6e1045e3f066",
+          "roles": [
+            "source trial and dynamics manifest"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E01/raw_depth/nominal_01/000000.npy",
+          "sha256": "f52d4e3c8111519232d5516778ea8f4dc36308d34677406473ddf4adb6e79d03",
+          "roles": [
+            "ideal depth source"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E01/raw_depth/nominal_01/000138.npy",
+          "sha256": "3f738db6494f825eba175fa581b751c53dfa8b81748b28d52c217646594ee22a",
+          "roles": [
+            "ideal depth source"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E01/raw_depth/nominal_01/000272.npy",
+          "sha256": "ff4926f47fd995e34e767155e2db5355f6c22040fd243cfb3a83696f51a55363",
+          "roles": [
+            "ideal depth source"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E01/raw_depth/nominal_01/000291.npy",
+          "sha256": "360e2272a79070eb26e24627904d1f5003314689f5ad8cc82e0c92cc077ca23a",
+          "roles": [
+            "ideal depth source"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E01/raw_depth/nominal_01/000316.npy",
+          "sha256": "6a50326a820348c00a7a73555f3cc5cfc2c2cd0672f88857437a787e53c98878",
+          "roles": [
+            "ideal depth source"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E01/raw_rgb/nominal_01/000000.png",
+          "sha256": "222ddf423e89859fa4de47a6dd31dc0a8ee86987e7d32064be712cc24e382a12",
+          "roles": [
+            "rgb_path"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E01/raw_rgb/nominal_01/000138.png",
+          "sha256": "9f5bbfdbcbad937c15526c97aef7b09bbd65d121b0393e30bc02a3235758852b",
+          "roles": [
+            "rgb_path"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E01/raw_rgb/nominal_01/000272.png",
+          "sha256": "ef46d307898a7bac70fb52b8fe4ee66135f14dee738948eb97ac7e353997d598",
+          "roles": [
+            "rgb_path"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E01/raw_rgb/nominal_01/000291.png",
+          "sha256": "ef46d307898a7bac70fb52b8fe4ee66135f14dee738948eb97ac7e353997d598",
+          "roles": [
+            "rgb_path"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E01/raw_rgb/nominal_01/000316.png",
+          "sha256": "fefe53f1ef5951db701bd3dd4d435b6c21cad5bc00237c87ffac2cc5bc1e26db",
+          "roles": [
+            "rgb_path"
+          ]
+        },
+        {
+          "path": "models/SIM_E01/carton_nominal/physics_config.json",
+          "sha256": "0d8d3768da66ec639590944e7bb7deb0d145dab432273ab91fb1722bf01dea53",
+          "roles": [
+            "frozen model and acquisition parameters"
+          ]
+        },
+        {
+          "path": "results/SIM_E01/statistics/nominal_01_media.json",
+          "sha256": "d7c9c84c1877a02d4b28f9a3cdd53abef5a368fd5cf921f1a9f5a128a107c22d",
+          "roles": [
+            "stage selection and analysis"
+          ]
+        },
+        {
+          "path": "results/SIM_E01/statistics/nominal_01_phase_summary.csv",
+          "sha256": "c76cba14bcfeef2e530546a21efb1a21baf7ce6451b019028e78eafa0322739a",
+          "roles": [
+            "derived stage statistics"
+          ]
+        },
+        {
+          "path": "scripts/package_media.py",
+          "sha256": "6bea4b120b84c04f14141fe40db9c2ec07d3418e56e681c7e12822c10319a2ce",
+          "roles": [
+            "metrics and media processing"
+          ]
+        },
+        {
+          "path": "scripts/physics_fov_checked.py",
+          "sha256": "d92af09721024c0592ee34699ddd6be35380dc25525dab76de357e9febd1fca7",
+          "roles": [
+            "new physics workflow"
+          ]
+        },
+        {
+          "path": "scripts/rebuild_all_figures.py",
+          "sha256": "7d1263d546ace3d9996fe9dc28f65ef025b672e1b4991d45fda6dcd5cb77edbd",
+          "roles": [
+            "figure code"
+          ]
+        },
+        {
+          "path": "scripts/render_scene.py",
+          "sha256": "467c2e0cdba5257948e373ad99e70d69d8e8a0659168f38f03da9adeffe263e3",
+          "roles": [
+            "same-state measurement implementation"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "path": "figures/SIM_E01/thesis_png/figure_03.png",
+          "sha256": "67eab4030bf0d39adb81cc5c2f180b7039879fe6b42f48fad7df2a5277af2676"
+        },
+        {
+          "path": "figures/SIM_E01/thesis_pdf/figure_03.pdf",
+          "sha256": "5f444165c1f64f65b4617b8436f2611f80ad414f325023359971e7d4f3825e12"
+        }
+      ]
+    },
+    {
+      "figure_id": "SIM-E01-01-F04",
+      "title": "同状态无遮挡投影与实际可见域",
+      "trials": [
+        "nominal_01",
+        "nominal_02"
+      ],
+      "sources": [
+        {
+          "path": "configs/figure_config.json",
+          "sha256": "fe5a26bbaea592aa43045e5ba3be25be940ffd040183e1caa267bce1431995fd",
+          "roles": [
+            "display configuration"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E01/annotations/nominal_01/frames.jsonl",
+          "sha256": "70233af5204c6f247ddaaf7229ebd7f70bea1cfb80aaaf6e22d91691618b38b0",
+          "roles": [
+            "rendered frame index and physical state join"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E01/gt_projected_mask/nominal_01/000000.npy",
+          "sha256": "179c8850cf691263f7ad19e5fbf8e6145d971a116c61807c4e51cd2680cbba36",
+          "roles": [
+            "gt_projected_mask"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E01/gt_projected_mask/nominal_01/000138.npy",
+          "sha256": "d1b195818951d6b3b91ff4e8f2e6ec9bb690bc4534266d6b585b5f81c4c10672",
+          "roles": [
+            "gt_projected_mask"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E01/gt_projected_mask/nominal_01/000272.npy",
+          "sha256": "c5f66119e072d3bbc5d844f25a07d3210e0bc54fd1ab73f32e4af9150497fcd1",
+          "roles": [
+            "gt_projected_mask"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E01/gt_projected_mask/nominal_01/000291.npy",
+          "sha256": "c5f66119e072d3bbc5d844f25a07d3210e0bc54fd1ab73f32e4af9150497fcd1",
+          "roles": [
+            "gt_projected_mask"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E01/gt_projected_mask/nominal_01/000316.npy",
+          "sha256": "c998746438b59c53313e898ec7d9fa231272db574e29264a79350d7d49d4c3c3",
+          "roles": [
+            "gt_projected_mask"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E01/gt_visible_mask/nominal_01/000000.npy",
+          "sha256": "179c8850cf691263f7ad19e5fbf8e6145d971a116c61807c4e51cd2680cbba36",
+          "roles": [
+            "gt_visible_mask"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E01/gt_visible_mask/nominal_01/000138.npy",
+          "sha256": "6f00547715ce46640d92a910d0782755470ef9f81fe262c81560e6f889149630",
+          "roles": [
+            "gt_visible_mask"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E01/gt_visible_mask/nominal_01/000272.npy",
+          "sha256": "afb42a09ffa1ea716ebfb5d25c7a2b11c79d3786a09b2c56b019f9293d80d5c2",
+          "roles": [
+            "gt_visible_mask"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E01/gt_visible_mask/nominal_01/000291.npy",
+          "sha256": "afb42a09ffa1ea716ebfb5d25c7a2b11c79d3786a09b2c56b019f9293d80d5c2",
+          "roles": [
+            "gt_visible_mask"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E01/gt_visible_mask/nominal_01/000316.npy",
+          "sha256": "ae0e09ff7708011b5d1eea330962c3fca291ae0c22fb91118d0a380b866fe08a",
+          "roles": [
+            "gt_visible_mask"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E01/physics_truth/nominal_01/summary.json",
+          "sha256": "d00833822b0fa6318279802c30722597967e76e3e64d211870b30c292ff75121",
+          "roles": [
+            "source trial and dynamics manifest"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E01/physics_truth/nominal_02/summary.json",
+          "sha256": "a31b3432311531613366ac79da46a8bb2beb59b4d0b9ff0f040c6e1045e3f066",
+          "roles": [
+            "source trial and dynamics manifest"
+          ]
+        },
+        {
+          "path": "models/SIM_E01/carton_nominal/physics_config.json",
+          "sha256": "0d8d3768da66ec639590944e7bb7deb0d145dab432273ab91fb1722bf01dea53",
+          "roles": [
+            "frozen model and acquisition parameters"
+          ]
+        },
+        {
+          "path": "results/SIM_E01/statistics/nominal_01_media.json",
+          "sha256": "d7c9c84c1877a02d4b28f9a3cdd53abef5a368fd5cf921f1a9f5a128a107c22d",
+          "roles": [
+            "stage selection and analysis"
+          ]
+        },
+        {
+          "path": "results/SIM_E01/statistics/nominal_01_phase_summary.csv",
+          "sha256": "c76cba14bcfeef2e530546a21efb1a21baf7ce6451b019028e78eafa0322739a",
+          "roles": [
+            "derived stage statistics"
+          ]
+        },
+        {
+          "path": "scripts/package_media.py",
+          "sha256": "6bea4b120b84c04f14141fe40db9c2ec07d3418e56e681c7e12822c10319a2ce",
+          "roles": [
+            "metrics and media processing"
+          ]
+        },
+        {
+          "path": "scripts/physics_fov_checked.py",
+          "sha256": "d92af09721024c0592ee34699ddd6be35380dc25525dab76de357e9febd1fca7",
+          "roles": [
+            "new physics workflow"
+          ]
+        },
+        {
+          "path": "scripts/rebuild_all_figures.py",
+          "sha256": "7d1263d546ace3d9996fe9dc28f65ef025b672e1b4991d45fda6dcd5cb77edbd",
+          "roles": [
+            "figure code"
+          ]
+        },
+        {
+          "path": "scripts/render_scene.py",
+          "sha256": "467c2e0cdba5257948e373ad99e70d69d8e8a0659168f38f03da9adeffe263e3",
+          "roles": [
+            "same-state measurement implementation"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "path": "figures/SIM_E01/thesis_png/figure_04.png",
+          "sha256": "931190c5447713f614003029c15da3699593a51a7c5080d050efb548ef9f0941"
+        },
+        {
+          "path": "figures/SIM_E01/thesis_pdf/figure_04.pdf",
+          "sha256": "6194619d00dec843f11544989817764f3711b4bb960fad32614673a7084871de"
+        }
+      ]
+    },
+    {
+      "figure_id": "SIM-E01-01-F05",
+      "title": "目标可见性随抓取阶段变化",
+      "trials": [
+        "nominal_01",
+        "nominal_02"
+      ],
+      "sources": [
+        {
+          "path": "configs/figure_config.json",
+          "sha256": "fe5a26bbaea592aa43045e5ba3be25be940ffd040183e1caa267bce1431995fd",
+          "roles": [
+            "display configuration"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E01/annotations/nominal_01/frames.jsonl",
+          "sha256": "70233af5204c6f247ddaaf7229ebd7f70bea1cfb80aaaf6e22d91691618b38b0",
+          "roles": [
+            "rendered frame index and physical state join"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E01/annotations/nominal_02/frames.jsonl",
+          "sha256": "058aed66f35a5f97653ec118a6835010474cbf130fa629dca4e90425ab8a1814",
+          "roles": [
+            "rendered frame index and physical state join"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E01/physics_truth/nominal_01/summary.json",
+          "sha256": "d00833822b0fa6318279802c30722597967e76e3e64d211870b30c292ff75121",
+          "roles": [
+            "source trial and dynamics manifest"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E01/physics_truth/nominal_02/summary.json",
+          "sha256": "a31b3432311531613366ac79da46a8bb2beb59b4d0b9ff0f040c6e1045e3f066",
+          "roles": [
+            "source trial and dynamics manifest"
+          ]
+        },
+        {
+          "path": "models/SIM_E01/carton_nominal/physics_config.json",
+          "sha256": "0d8d3768da66ec639590944e7bb7deb0d145dab432273ab91fb1722bf01dea53",
+          "roles": [
+            "frozen model and acquisition parameters"
+          ]
+        },
+        {
+          "path": "scripts/package_media.py",
+          "sha256": "6bea4b120b84c04f14141fe40db9c2ec07d3418e56e681c7e12822c10319a2ce",
+          "roles": [
+            "metrics and media processing"
+          ]
+        },
+        {
+          "path": "scripts/physics_fov_checked.py",
+          "sha256": "d92af09721024c0592ee34699ddd6be35380dc25525dab76de357e9febd1fca7",
+          "roles": [
+            "new physics workflow"
+          ]
+        },
+        {
+          "path": "scripts/rebuild_all_figures.py",
+          "sha256": "7d1263d546ace3d9996fe9dc28f65ef025b672e1b4991d45fda6dcd5cb77edbd",
+          "roles": [
+            "figure code"
+          ]
+        },
+        {
+          "path": "scripts/render_scene.py",
+          "sha256": "467c2e0cdba5257948e373ad99e70d69d8e8a0659168f38f03da9adeffe263e3",
+          "roles": [
+            "same-state measurement implementation"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "path": "figures/SIM_E01/thesis_png/figure_05.png",
+          "sha256": "8229024b89400db63bc0a61eec50ce50ce5697f7970336f8bd781dc7705f916c"
+        },
+        {
+          "path": "figures/SIM_E01/thesis_pdf/figure_05.pdf",
+          "sha256": "f9bf1d87a528f4af36000a5e34a0d2e37303dba3766832394bdce9d591e1acab"
+        }
+      ]
+    },
+    {
+      "figure_id": "SIM-E01-01-F06",
+      "title": "几何遮挡比例与首遮挡来源",
+      "trials": [
+        "nominal_01",
+        "nominal_02"
+      ],
+      "sources": [
+        {
+          "path": "configs/figure_config.json",
+          "sha256": "fe5a26bbaea592aa43045e5ba3be25be940ffd040183e1caa267bce1431995fd",
+          "roles": [
+            "display configuration"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E01/annotations/nominal_01/frames.jsonl",
+          "sha256": "70233af5204c6f247ddaaf7229ebd7f70bea1cfb80aaaf6e22d91691618b38b0",
+          "roles": [
+            "rendered frame index and physical state join"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E01/physics_truth/nominal_01/summary.json",
+          "sha256": "d00833822b0fa6318279802c30722597967e76e3e64d211870b30c292ff75121",
+          "roles": [
+            "source trial and dynamics manifest"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E01/physics_truth/nominal_02/summary.json",
+          "sha256": "a31b3432311531613366ac79da46a8bb2beb59b4d0b9ff0f040c6e1045e3f066",
+          "roles": [
+            "source trial and dynamics manifest"
+          ]
+        },
+        {
+          "path": "models/SIM_E01/carton_nominal/physics_config.json",
+          "sha256": "0d8d3768da66ec639590944e7bb7deb0d145dab432273ab91fb1722bf01dea53",
+          "roles": [
+            "frozen model and acquisition parameters"
+          ]
+        },
+        {
+          "path": "scripts/package_media.py",
+          "sha256": "6bea4b120b84c04f14141fe40db9c2ec07d3418e56e681c7e12822c10319a2ce",
+          "roles": [
+            "metrics and media processing"
+          ]
+        },
+        {
+          "path": "scripts/physics_fov_checked.py",
+          "sha256": "d92af09721024c0592ee34699ddd6be35380dc25525dab76de357e9febd1fca7",
+          "roles": [
+            "new physics workflow"
+          ]
+        },
+        {
+          "path": "scripts/rebuild_all_figures.py",
+          "sha256": "7d1263d546ace3d9996fe9dc28f65ef025b672e1b4991d45fda6dcd5cb77edbd",
+          "roles": [
+            "figure code"
+          ]
+        },
+        {
+          "path": "scripts/render_scene.py",
+          "sha256": "467c2e0cdba5257948e373ad99e70d69d8e8a0659168f38f03da9adeffe263e3",
+          "roles": [
+            "same-state measurement implementation"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "path": "figures/SIM_E01/thesis_png/figure_06.png",
+          "sha256": "ab6d44d4956a75fc7a384e9acd947649ce049ba44b29d51be9c24dfe0160fe78"
+        },
+        {
+          "path": "figures/SIM_E01/thesis_pdf/figure_06.pdf",
+          "sha256": "be33ce21fda34e5f68bbc8ce3f55b184ee4621cc91f6b2c1c3cf4e360725dee3"
+        }
+      ]
+    },
+    {
+      "figure_id": "SIM-E01-01-F07",
+      "title": "距离与投影面积",
+      "trials": [
+        "nominal_01",
+        "nominal_02"
+      ],
+      "sources": [
+        {
+          "path": "configs/figure_config.json",
+          "sha256": "fe5a26bbaea592aa43045e5ba3be25be940ffd040183e1caa267bce1431995fd",
+          "roles": [
+            "display configuration"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E01/annotations/nominal_01/frames.jsonl",
+          "sha256": "70233af5204c6f247ddaaf7229ebd7f70bea1cfb80aaaf6e22d91691618b38b0",
+          "roles": [
+            "rendered frame index and physical state join"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E01/physics_truth/nominal_01/summary.json",
+          "sha256": "d00833822b0fa6318279802c30722597967e76e3e64d211870b30c292ff75121",
+          "roles": [
+            "source trial and dynamics manifest"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E01/physics_truth/nominal_02/summary.json",
+          "sha256": "a31b3432311531613366ac79da46a8bb2beb59b4d0b9ff0f040c6e1045e3f066",
+          "roles": [
+            "source trial and dynamics manifest"
+          ]
+        },
+        {
+          "path": "models/SIM_E01/carton_nominal/physics_config.json",
+          "sha256": "0d8d3768da66ec639590944e7bb7deb0d145dab432273ab91fb1722bf01dea53",
+          "roles": [
+            "frozen model and acquisition parameters"
+          ]
+        },
+        {
+          "path": "scripts/package_media.py",
+          "sha256": "6bea4b120b84c04f14141fe40db9c2ec07d3418e56e681c7e12822c10319a2ce",
+          "roles": [
+            "metrics and media processing"
+          ]
+        },
+        {
+          "path": "scripts/physics_fov_checked.py",
+          "sha256": "d92af09721024c0592ee34699ddd6be35380dc25525dab76de357e9febd1fca7",
+          "roles": [
+            "new physics workflow"
+          ]
+        },
+        {
+          "path": "scripts/rebuild_all_figures.py",
+          "sha256": "7d1263d546ace3d9996fe9dc28f65ef025b672e1b4991d45fda6dcd5cb77edbd",
+          "roles": [
+            "figure code"
+          ]
+        },
+        {
+          "path": "scripts/render_scene.py",
+          "sha256": "467c2e0cdba5257948e373ad99e70d69d8e8a0659168f38f03da9adeffe263e3",
+          "roles": [
+            "same-state measurement implementation"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "path": "figures/SIM_E01/thesis_png/figure_07.png",
+          "sha256": "fbe23cdd6eca35e94d534f2cf221f99b1393f7f9da26962f8efcca4df40a0ac4"
+        },
+        {
+          "path": "figures/SIM_E01/thesis_pdf/figure_07.pdf",
+          "sha256": "4b3d6301c8c03df34d84c6c12d110cd37cf8fad59b95f549629eaad9009528e8"
+        }
+      ]
+    },
+    {
+      "figure_id": "SIM-E01-01-F08",
+      "title": "理想深度支持与有效性",
+      "trials": [
+        "nominal_01",
+        "nominal_02"
+      ],
+      "sources": [
+        {
+          "path": "configs/figure_config.json",
+          "sha256": "fe5a26bbaea592aa43045e5ba3be25be940ffd040183e1caa267bce1431995fd",
+          "roles": [
+            "display configuration"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E01/annotations/nominal_01/frames.jsonl",
+          "sha256": "70233af5204c6f247ddaaf7229ebd7f70bea1cfb80aaaf6e22d91691618b38b0",
+          "roles": [
+            "rendered frame index and physical state join"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E01/physics_truth/nominal_01/summary.json",
+          "sha256": "d00833822b0fa6318279802c30722597967e76e3e64d211870b30c292ff75121",
+          "roles": [
+            "source trial and dynamics manifest"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E01/physics_truth/nominal_02/summary.json",
+          "sha256": "a31b3432311531613366ac79da46a8bb2beb59b4d0b9ff0f040c6e1045e3f066",
+          "roles": [
+            "source trial and dynamics manifest"
+          ]
+        },
+        {
+          "path": "models/SIM_E01/carton_nominal/physics_config.json",
+          "sha256": "0d8d3768da66ec639590944e7bb7deb0d145dab432273ab91fb1722bf01dea53",
+          "roles": [
+            "frozen model and acquisition parameters"
+          ]
+        },
+        {
+          "path": "scripts/package_media.py",
+          "sha256": "6bea4b120b84c04f14141fe40db9c2ec07d3418e56e681c7e12822c10319a2ce",
+          "roles": [
+            "metrics and media processing"
+          ]
+        },
+        {
+          "path": "scripts/physics_fov_checked.py",
+          "sha256": "d92af09721024c0592ee34699ddd6be35380dc25525dab76de357e9febd1fca7",
+          "roles": [
+            "new physics workflow"
+          ]
+        },
+        {
+          "path": "scripts/rebuild_all_figures.py",
+          "sha256": "7d1263d546ace3d9996fe9dc28f65ef025b672e1b4991d45fda6dcd5cb77edbd",
+          "roles": [
+            "figure code"
+          ]
+        },
+        {
+          "path": "scripts/render_scene.py",
+          "sha256": "467c2e0cdba5257948e373ad99e70d69d8e8a0659168f38f03da9adeffe263e3",
+          "roles": [
+            "same-state measurement implementation"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "path": "figures/SIM_E01/thesis_png/figure_08.png",
+          "sha256": "a5d09084edb6733d56c7dc4d70b8fe2cde732de1bb2ebcd6fa25c5930b4fdb11"
+        },
+        {
+          "path": "figures/SIM_E01/thesis_pdf/figure_08.pdf",
+          "sha256": "c164f894314ed37f74672167680d4f1b163bcf8f0d4882e96f7756c89df02f35"
+        }
+      ]
+    },
+    {
+      "figure_id": "SIM-E01-01-F09",
+      "title": "冻结 YOLO 的检测与分割",
+      "trials": [
+        "nominal_01",
+        "nominal_02"
+      ],
+      "sources": [
+        {
+          "path": "configs/figure_config.json",
+          "sha256": "fe5a26bbaea592aa43045e5ba3be25be940ffd040183e1caa267bce1431995fd",
+          "roles": [
+            "display configuration"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E01/annotations/nominal_01/frames.jsonl",
+          "sha256": "70233af5204c6f247ddaaf7229ebd7f70bea1cfb80aaaf6e22d91691618b38b0",
+          "roles": [
+            "rendered frame index and physical state join"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E01/gt_visible_mask/nominal_01/000000.npy",
+          "sha256": "179c8850cf691263f7ad19e5fbf8e6145d971a116c61807c4e51cd2680cbba36",
+          "roles": [
+            "gt_visible_mask"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E01/gt_visible_mask/nominal_01/000003.npy",
+          "sha256": "a8dcce3ae07262f5366dadc3c308b442417b6d3a9f3ef0ab5a6573bd6d3780ac",
+          "roles": [
+            "gt_visible_mask"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E01/gt_visible_mask/nominal_01/000007.npy",
+          "sha256": "06ae711088e88bed6a54cbdba7147a514b425606e8301592fab8a7f8b6449175",
+          "roles": [
+            "gt_visible_mask"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E01/physics_truth/nominal_01/summary.json",
+          "sha256": "d00833822b0fa6318279802c30722597967e76e3e64d211870b30c292ff75121",
+          "roles": [
+            "source trial and dynamics manifest"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E01/physics_truth/nominal_02/summary.json",
+          "sha256": "a31b3432311531613366ac79da46a8bb2beb59b4d0b9ff0f040c6e1045e3f066",
+          "roles": [
+            "source trial and dynamics manifest"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E01/raw_rgb/nominal_01/000000.png",
+          "sha256": "222ddf423e89859fa4de47a6dd31dc0a8ee86987e7d32064be712cc24e382a12",
+          "roles": [
+            "rgb_path"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E01/raw_rgb/nominal_01/000003.png",
+          "sha256": "d18efbc231a1b0e853722b80b26f5cb7e508df2faac920efb3fbe5cd6d0a12f2",
+          "roles": [
+            "rgb_path"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E01/raw_rgb/nominal_01/000007.png",
+          "sha256": "21940ecebd520a9bc7df54cf5817e05642f256726b699fb5a6bdc24b559b7916",
+          "roles": [
+            "rgb_path"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E01/yolo_predictions/nominal_01/predictions.jsonl",
+          "sha256": "61ceb7905fef8940a93caeb9a3d154911fc9807df29a562640d1543c0ebe8f29",
+          "roles": [
+            "frozen offline YOLO rows"
+          ]
+        },
+        {
+          "path": "models/SIM_E01/carton_nominal/physics_config.json",
+          "sha256": "0d8d3768da66ec639590944e7bb7deb0d145dab432273ab91fb1722bf01dea53",
+          "roles": [
+            "frozen model and acquisition parameters"
+          ]
+        },
+        {
+          "path": "scripts/package_media.py",
+          "sha256": "6bea4b120b84c04f14141fe40db9c2ec07d3418e56e681c7e12822c10319a2ce",
+          "roles": [
+            "metrics and media processing"
+          ]
+        },
+        {
+          "path": "scripts/physics_fov_checked.py",
+          "sha256": "d92af09721024c0592ee34699ddd6be35380dc25525dab76de357e9febd1fca7",
+          "roles": [
+            "new physics workflow"
+          ]
+        },
+        {
+          "path": "scripts/rebuild_all_figures.py",
+          "sha256": "7d1263d546ace3d9996fe9dc28f65ef025b672e1b4991d45fda6dcd5cb77edbd",
+          "roles": [
+            "figure code"
+          ]
+        },
+        {
+          "path": "scripts/render_scene.py",
+          "sha256": "467c2e0cdba5257948e373ad99e70d69d8e8a0659168f38f03da9adeffe263e3",
+          "roles": [
+            "same-state measurement implementation"
+          ]
+        },
+        {
+          "path": "scripts/run_perception.py",
+          "sha256": "182095bca62f63444c9b8066552936829c741c9639c0b4ec64a7fed6a2958ced",
+          "roles": [
+            "frozen detector and tracker processing"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "path": "figures/SIM_E01/thesis_png/figure_09.png",
+          "sha256": "37cd8600609a3c97fecb38be4c89257dd6acf2c14017f867d5dedf79f681c0c9"
+        },
+        {
+          "path": "figures/SIM_E01/thesis_pdf/figure_09.pdf",
+          "sha256": "d9558219d27826cf47a32b30a226e5ca7ca0f54c751b182f72eaada730c4e4bf"
+        }
+      ]
+    },
+    {
+      "figure_id": "SIM-E01-01-F10",
+      "title": "因果视觉跟踪状态与帧龄",
+      "trials": [
+        "nominal_01",
+        "nominal_02"
+      ],
+      "sources": [
+        {
+          "path": "configs/figure_config.json",
+          "sha256": "fe5a26bbaea592aa43045e5ba3be25be940ffd040183e1caa267bce1431995fd",
+          "roles": [
+            "display configuration"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E01/annotations/nominal_01/frames.jsonl",
+          "sha256": "70233af5204c6f247ddaaf7229ebd7f70bea1cfb80aaaf6e22d91691618b38b0",
+          "roles": [
+            "rendered frame index and physical state join"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E01/physics_truth/nominal_01/summary.json",
+          "sha256": "d00833822b0fa6318279802c30722597967e76e3e64d211870b30c292ff75121",
+          "roles": [
+            "source trial and dynamics manifest"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E01/physics_truth/nominal_02/summary.json",
+          "sha256": "a31b3432311531613366ac79da46a8bb2beb59b4d0b9ff0f040c6e1045e3f066",
+          "roles": [
+            "source trial and dynamics manifest"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E01/tracking/nominal_01/observations.jsonl",
+          "sha256": "a44edc7f39a36b1dde5b2e6a9d79966a12fa37909e65394e7bc66f8be51f7b38",
+          "roles": [
+            "causal observation availability and age"
+          ]
+        },
+        {
+          "path": "models/SIM_E01/carton_nominal/physics_config.json",
+          "sha256": "0d8d3768da66ec639590944e7bb7deb0d145dab432273ab91fb1722bf01dea53",
+          "roles": [
+            "frozen model and acquisition parameters"
+          ]
+        },
+        {
+          "path": "scripts/package_media.py",
+          "sha256": "6bea4b120b84c04f14141fe40db9c2ec07d3418e56e681c7e12822c10319a2ce",
+          "roles": [
+            "metrics and media processing"
+          ]
+        },
+        {
+          "path": "scripts/physics_fov_checked.py",
+          "sha256": "d92af09721024c0592ee34699ddd6be35380dc25525dab76de357e9febd1fca7",
+          "roles": [
+            "new physics workflow"
+          ]
+        },
+        {
+          "path": "scripts/rebuild_all_figures.py",
+          "sha256": "7d1263d546ace3d9996fe9dc28f65ef025b672e1b4991d45fda6dcd5cb77edbd",
+          "roles": [
+            "figure code"
+          ]
+        },
+        {
+          "path": "scripts/render_scene.py",
+          "sha256": "467c2e0cdba5257948e373ad99e70d69d8e8a0659168f38f03da9adeffe263e3",
+          "roles": [
+            "same-state measurement implementation"
+          ]
+        },
+        {
+          "path": "scripts/run_perception.py",
+          "sha256": "182095bca62f63444c9b8066552936829c741c9639c0b4ec64a7fed6a2958ced",
+          "roles": [
+            "frozen detector and tracker processing"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "path": "figures/SIM_E01/thesis_png/figure_10.png",
+          "sha256": "b341f2b0450f4a4efc60b837213df6845a813246866a91386ce9d27538f4468b"
+        },
+        {
+          "path": "figures/SIM_E01/thesis_pdf/figure_10.pdf",
+          "sha256": "d224d0c199586a3f596899cf7eb231636e6d68d4e50a585309a5a9bade023b3d"
+        }
+      ]
+    },
+    {
+      "figure_id": "SIM-E01-01-F11",
+      "title": "左右接触与视觉可见性",
+      "trials": [
+        "nominal_01",
+        "nominal_02"
+      ],
+      "sources": [
+        {
+          "path": "configs/figure_config.json",
+          "sha256": "fe5a26bbaea592aa43045e5ba3be25be940ffd040183e1caa267bce1431995fd",
+          "roles": [
+            "display configuration"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E01/annotations/nominal_01/frames.jsonl",
+          "sha256": "70233af5204c6f247ddaaf7229ebd7f70bea1cfb80aaaf6e22d91691618b38b0",
+          "roles": [
+            "rendered frame index and physical state join"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E01/physics_truth/nominal_01/steps.jsonl",
+          "sha256": "426dc35f698ac17e77346ec1d4d4554893c526f3a89427c1a8186b449805506f",
+          "roles": [
+            "dense physics truth"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E01/physics_truth/nominal_01/summary.json",
+          "sha256": "d00833822b0fa6318279802c30722597967e76e3e64d211870b30c292ff75121",
+          "roles": [
+            "source trial and dynamics manifest"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E01/physics_truth/nominal_02/summary.json",
+          "sha256": "a31b3432311531613366ac79da46a8bb2beb59b4d0b9ff0f040c6e1045e3f066",
+          "roles": [
+            "source trial and dynamics manifest"
+          ]
+        },
+        {
+          "path": "models/SIM_E01/carton_nominal/physics_config.json",
+          "sha256": "0d8d3768da66ec639590944e7bb7deb0d145dab432273ab91fb1722bf01dea53",
+          "roles": [
+            "frozen model and acquisition parameters"
+          ]
+        },
+        {
+          "path": "scripts/package_media.py",
+          "sha256": "6bea4b120b84c04f14141fe40db9c2ec07d3418e56e681c7e12822c10319a2ce",
+          "roles": [
+            "metrics and media processing"
+          ]
+        },
+        {
+          "path": "scripts/physics_fov_checked.py",
+          "sha256": "d92af09721024c0592ee34699ddd6be35380dc25525dab76de357e9febd1fca7",
+          "roles": [
+            "new physics workflow"
+          ]
+        },
+        {
+          "path": "scripts/rebuild_all_figures.py",
+          "sha256": "7d1263d546ace3d9996fe9dc28f65ef025b672e1b4991d45fda6dcd5cb77edbd",
+          "roles": [
+            "figure code"
+          ]
+        },
+        {
+          "path": "scripts/render_scene.py",
+          "sha256": "467c2e0cdba5257948e373ad99e70d69d8e8a0659168f38f03da9adeffe263e3",
+          "roles": [
+            "same-state measurement implementation"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "path": "figures/SIM_E01/thesis_png/figure_11.png",
+          "sha256": "36d063c341e19aa6b932f9b68e30b9f12dc8ef52d8d0ea2f81bae9edec3a5919"
+        },
+        {
+          "path": "figures/SIM_E01/thesis_pdf/figure_11.pdf",
+          "sha256": "6215f621e35416d86c69030da185f8a12b0acb6edc99a16c21a55723396bd19b"
+        }
+      ]
+    },
+    {
+      "figure_id": "SIM-E01-01-F12",
+      "title": "观测失效及裁切案例",
+      "trials": [
+        "nominal_01",
+        "nominal_02"
+      ],
+      "sources": [
+        {
+          "path": "configs/figure_config.json",
+          "sha256": "fe5a26bbaea592aa43045e5ba3be25be940ffd040183e1caa267bce1431995fd",
+          "roles": [
+            "display configuration"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E01/physics_truth/nominal_01/summary.json",
+          "sha256": "d00833822b0fa6318279802c30722597967e76e3e64d211870b30c292ff75121",
+          "roles": [
+            "source trial and dynamics manifest"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E01/physics_truth/nominal_02/summary.json",
+          "sha256": "a31b3432311531613366ac79da46a8bb2beb59b4d0b9ff0f040c6e1045e3f066",
+          "roles": [
+            "source trial and dynamics manifest"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E01/raw_rgb/nominal_01/000000.png",
+          "sha256": "222ddf423e89859fa4de47a6dd31dc0a8ee86987e7d32064be712cc24e382a12",
+          "roles": [
+            "rgb_path"
+          ]
+        },
+        {
+          "path": "datasets/SIM_E01/raw_rgb/nominal_01/000001.png",
+          "sha256": "0006801bba5cd3dcbb5cacc2a25b381000fb7d4854fc04ff608f9247df69371b",
+          "roles": [
+            "rgb_path"
+          ]
+        },
+        {
+          "path": "models/SIM_E01/carton_nominal/physics_config.json",
+          "sha256": "0d8d3768da66ec639590944e7bb7deb0d145dab432273ab91fb1722bf01dea53",
+          "roles": [
+            "frozen model and acquisition parameters"
+          ]
+        },
+        {
+          "path": "results/SIM_E01/failure_cases/nominal_01/observability_cases.json",
+          "sha256": "934503642eec62cd4c20f55a3cc19bab10cb9116a85e49be08cadadcdc67b850",
+          "roles": [
+            "actual failure cases"
+          ]
+        },
+        {
+          "path": "results/SIM_E01/statistics/nominal_01_media.json",
+          "sha256": "d7c9c84c1877a02d4b28f9a3cdd53abef5a368fd5cf921f1a9f5a128a107c22d",
+          "roles": [
+            "stage selection and analysis"
+          ]
+        },
+        {
+          "path": "results/SIM_E01/statistics/nominal_01_phase_summary.csv",
+          "sha256": "c76cba14bcfeef2e530546a21efb1a21baf7ce6451b019028e78eafa0322739a",
+          "roles": [
+            "derived stage statistics"
+          ]
+        },
+        {
+          "path": "scripts/package_media.py",
+          "sha256": "6bea4b120b84c04f14141fe40db9c2ec07d3418e56e681c7e12822c10319a2ce",
+          "roles": [
+            "metrics and media processing"
+          ]
+        },
+        {
+          "path": "scripts/physics_fov_checked.py",
+          "sha256": "d92af09721024c0592ee34699ddd6be35380dc25525dab76de357e9febd1fca7",
+          "roles": [
+            "new physics workflow"
+          ]
+        },
+        {
+          "path": "scripts/rebuild_all_figures.py",
+          "sha256": "7d1263d546ace3d9996fe9dc28f65ef025b672e1b4991d45fda6dcd5cb77edbd",
+          "roles": [
+            "figure code"
+          ]
+        },
+        {
+          "path": "scripts/render_scene.py",
+          "sha256": "467c2e0cdba5257948e373ad99e70d69d8e8a0659168f38f03da9adeffe263e3",
+          "roles": [
+            "same-state measurement implementation"
+          ]
+        },
+        {
+          "path": "scripts/run_perception.py",
+          "sha256": "182095bca62f63444c9b8066552936829c741c9639c0b4ec64a7fed6a2958ced",
+          "roles": [
+            "frozen detector and tracker processing"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "path": "figures/SIM_E01/thesis_png/figure_12.png",
+          "sha256": "4932109b3b2bc2f576632e7d3f9966147a66dc6d3cdaea7f7ef0308cfc4e5bec"
+        },
+        {
+          "path": "figures/SIM_E01/thesis_pdf/figure_12.pdf",
+          "sha256": "713a358085a45ea2e2b54d48899ff913c090cfc379a86cbb6b0eb65eb4d17636"
+        }
+      ]
+    }
+  ],
+  "PNG_count": 12,
+  "PDF_count": 12,
+  "figure_builder": "scripts/rebuild_all_figures.py",
+  "fixed_pdf_metadata_utc": "2000-01-01T00:00:00+00:00",
+  "source_only": true,
+  "no_sensitivity_figure": "no sensitivity trial in supplied trials"
+}

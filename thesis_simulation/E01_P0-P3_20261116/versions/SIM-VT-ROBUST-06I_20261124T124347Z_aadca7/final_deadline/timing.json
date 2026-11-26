@@ -1,0 +1,42 @@
+{
+  "status": "PARTIAL",
+  "clock_domain": "06H normal software fixture, single host boot CLOCK_MONOTONIC",
+  "ticket_clock": "CLOCK_REALTIME",
+  "historical_substitute": true,
+  "source": "fault_injection/handshake/qualification_v2/normal/observer/witness/events.jsonl",
+  "source_sha256": "74197392ca3011a608718ba39b51039ee264f917d9fa808a429ad38f44d8d3dc",
+  "normal_outcome_source": "fault_injection/handshake/qualification_v2/normal.json",
+  "normal_outcome_sha256": "d3a076a00e15c5ff46b3e25f9e8454a694ec9009422703b139ed9b9a10f98b0d",
+  "trial_id": "t_f2bdf8158a184f9388c59eb3a0dbcb63",
+  "times_ns": {
+    "prepared_ns": 5091045893370,
+    "parent_ack_ns": 5091050590384,
+    "final_gate_ns": 5091058782785,
+    "step_enter_ns": 5091058787370,
+    "ticket_verified_ns": 5091053293313,
+    "step_return_ns": 5091059760883,
+    "stop_latched_ns": 5091060515724
+  },
+  "deadline_mono_ns": 5091395893370,
+  "derived_ms": {
+    "prepared_to_parent_ack": 4.697014,
+    "prepared_to_fixture_entry": 12.894,
+    "fixture_final_gate_to_fixture_entry": 0.004585,
+    "remaining_at_fixture_entry": 337.106
+  },
+  "substitute_consumed_payload_mono_ns": 5091057361338,
+  "consumption_stamp_semantics": "written into the payload before its append+fsync; not an fsync completion clock",
+  "configured_ns": {
+    "response_budget_ns": 350000000,
+    "startup_budget_ns": 3000000000,
+    "exit_budget_ns": 1000000000,
+    "termination_grace_ns": 100000000
+  },
+  "actual_final_worker_times_ns": null,
+  "actual_final_worker_latency_ms": null,
+  "actual_final_worker_mjb_binding": false,
+  "physical_time_advanced_in_06i_s": 0,
+  "actual_native_step_calls_in_06i": 0,
+  "worst_case_scheduler_bound": null,
+  "restriction": "The native entry clock is sampled before compare_exchange_strong and edge.invoke. The scheduler can preempt between that last clock read and a real call. No Linux WCET is established."
+}

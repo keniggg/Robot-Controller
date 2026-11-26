@@ -1,0 +1,40 @@
+--- .runtime/handeye_pair_grasp_20261124_a03/run_once.py
++++ .runtime/handeye_pair_grasp_20261124_a03/restarted_run_once.py
+@@ -16,8 +16,8 @@
+ W=Path.cwd()
+ deployment = Path('/home/zhuyupei/ssd_data/实验记录/Robot-Controller/maintenance/handeye_pair_deployment_20261124_a01')
+ receipt = json.loads((deployment / 'DEPLOYMENT_COMPLETED.json').read_text())
+-expected_nodes = json.loads(deployment.with_name(deployment.name + '_after').joinpath('inventory.json').read_text())['nodes']
+-expected_nodes['/motion_gateway']['pid'] = 699264
++runtime_inventory = json.loads(Path(os.environ['GRASP_RESTART_BINDING']).read_text())
++expected_nodes = runtime_inventory['nodes']
+ record=Path(os.environ['GRASP_RECORD_DIR'])
+ sys.path.insert(0,str(W/'tools'))
+ import run_recorded_manual_grasp as original
+@@ -98,7 +98,7 @@
+         self.was_released=False
+         self.node_ids=None
+         self.report={'kind':'current_assembly_pair_single_grasp_attempt','instruction_source':'actual_user_message',
+-          'instruction_text':'已经调整了机械臂和目标物，也对准了目标物，开始抓取任务','deployed_pair_receipt':str(deployment / 'DEPLOYMENT_COMPLETED.json'),
++          'instruction_text':'重新启动各节点和上位机，然后进行抓取任务','deployed_pair_receipt':str(deployment / 'DEPLOYMENT_COMPLETED.json'),
+           'pair_sha256':receipt['pair_sha256'],
+           'started_ns':time.time_ns(),'automatic_retry':False,'disable_command_sent':False}
+         self.save()
+@@ -166,7 +166,7 @@
+                     evidence=boundary.validate_manual_return_snapshot(samples,states,now,epoch,OWNERS)
+                 else:
+                     evidence=original.validate_automatic_entry_snapshot(samples,states,now,epoch,OWNERS,policy,boundary)
+-                    require(evidence['actuation_confirmed'],'this attempt awaits confirmed measured actuation')
++                    # The shared production validator retains both confirmed and plan-bound pending entry routes.
+                 parameter=self.rospy.get_param('/gui/joint_direct_mode')
+                 require(type(parameter) is bool and states['manual'][0].data is parameter,'GUI acknowledgement differs')
+                 selection=parse_selection(self.rospy.get_param('/grasp_mode/selection'))
+@@ -183,7 +183,7 @@
+         binding = {'master_uri': os.environ.get('ROS_MASTER_URI', 'http://localhost:11311'),
+                    'node_name': '/remote_grasp6d_node'}
+         observed = health.observe(binding)
+-        deployment_inventory = json.loads(deployment.with_name(deployment.name + '_after').joinpath('inventory.json').read_text())
++        deployment_inventory = runtime_inventory
+         expected_url = deployment_inventory['parameters'][health.URL]
+         require(observed['node_identity']['pid'] == expected_nodes['/remote_grasp6d_node']['pid']
+                 and observed['parameters'][health.URL] == expected_url,

@@ -1,0 +1,14 @@
+{
+  "artifact": "evaluation/contact_truth.csv",
+  "sha256": "40cc1912473a0e5bff7e7fc5718afa64b5084f9305b1e8689e56a5030d6a3488",
+  "source_files_sha256": {
+    "runs/G0/physics/round_00/trajectory.jsonl": "4d642fc1e14d6a6d4436a8fe1b7965cc6dc65745ce8fc54cc6772f68e715ef28",
+    "runs/G1/physics/round_00/trajectory.jsonl": "dbe2ef48a285a5cbca8612623be8e88b5c4e9d7bb068977af445e69d03253695",
+    "runs/G2/physics/round_00/trajectory.jsonl": "36bf0df947a8a3bf297ef83cb5660d84a57e109ea849ff352bdc6fdfea798796",
+    "runs/G3/physics/round_00/trajectory.jsonl": "987e3e1a16ac590c1a6be6fe031bd35bbfd6a3032216091792703fac64e8ac08",
+    "runs/G4/physics/round_00/trajectory.jsonl": "33bf5c5a1cea5a7eb0b95c5b193d5c4566018a7969a852a52cdb15ae97a519f9"
+  },
+  "scope": "offline simulation-only diagnostics; never an R0/E04 input",
+  "cutoff_n": 1e-06,
+  "distance_at_most_m": 0
+}

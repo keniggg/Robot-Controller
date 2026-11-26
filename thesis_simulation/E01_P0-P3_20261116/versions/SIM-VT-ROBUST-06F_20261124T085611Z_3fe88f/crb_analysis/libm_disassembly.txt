@@ -1,0 +1,375 @@
+
+/lib/x86_64-linux-gnu/libm-2.31.so:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000087560 <f64xsubf128@@GLIBC_2.28+0x70c0>:
+   87560:	endbr64 
+   87564:	push   rbp
+   87565:	xor    ebp,ebp
+   87567:	push   rbx
+   87568:	sub    rsp,0x28
+   8756c:	mov    rax,QWORD PTR fs:0x28
+   87575:	mov    QWORD PTR [rsp+0x18],rax
+   8757a:	xor    eax,eax
+   8757c:	vstmxcsr DWORD PTR [rsp+0x8]
+   87582:	mov    ebx,DWORD PTR [rsp+0x8]
+   87586:	mov    eax,ebx
+   87588:	and    ah,0x9f
+   8758b:	mov    DWORD PTR [rsp+0x10],eax
+   8758f:	cmp    ebx,eax
+   87591:	jne    879f8 <f64xsubf128@@GLIBC_2.28+0x7558>
+   87597:	vmovq  rax,xmm0
+   8759c:	vmovq  rdx,xmm0
+   875a1:	sar    rax,0x20
+   875a5:	and    eax,0x7fffffff
+   875aa:	cmp    eax,0x3e4fffff
+   875af:	jg     87620 <f64xsubf128@@GLIBC_2.28+0x7180>
+   875b1:	vmovsd xmm2,QWORD PTR [rip+0x35a07]        # bcfc0 <f64xsubf128@@GLIBC_2.28+0x3cb20>
+   875b9:	vmovapd xmm1,xmm0
+   875bd:	vandpd xmm1,xmm1,XMMWORD PTR [rip+0x2cceb]        # b42b0 <f64xsubf128@@GLIBC_2.28+0x33e10>
+   875c5:	vcomisd xmm2,xmm1
+   875c9:	ja     875f0 <f64xsubf128@@GLIBC_2.28+0x7150>
+   875cb:	test   bpl,bpl
+   875ce:	jne    875f9 <f64xsubf128@@GLIBC_2.28+0x7159>
+   875d0:	mov    rax,QWORD PTR [rsp+0x18]
+   875d5:	xor    rax,QWORD PTR fs:0x28
+   875de:	jne    87d85 <f64xsubf128@@GLIBC_2.28+0x78e5>
+   875e4:	add    rsp,0x28
+   875e8:	pop    rbx
+   875e9:	pop    rbp
+   875ea:	ret    
+   875eb:	nop    DWORD PTR [rax+rax*1+0x0]
+   875f0:	vmulsd xmm1,xmm0,xmm0
+   875f4:	test   bpl,bpl
+   875f7:	je     875d0 <f64xsubf128@@GLIBC_2.28+0x7130>
+   875f9:	vstmxcsr DWORD PTR [rsp+0x4]
+   875ff:	mov    edx,DWORD PTR [rsp+0x4]
+   87603:	mov    eax,ebx
+   87605:	and    eax,0x6000
+   8760a:	and    dh,0x9f
+   8760d:	or     eax,edx
+   8760f:	mov    DWORD PTR [rsp+0x4],eax
+   87613:	vldmxcsr DWORD PTR [rsp+0x4]
+   87619:	jmp    875d0 <f64xsubf128@@GLIBC_2.28+0x7130>
+   8761b:	nop    DWORD PTR [rax+rax*1+0x0]
+   87620:	cmp    eax,0x3feb5fff
+   87625:	jg     87720 <f64xsubf128@@GLIBC_2.28+0x7280>
+   8762b:	vmovq  xmm4,QWORD PTR [rip+0x2cc7d]        # b42b0 <f64xsubf128@@GLIBC_2.28+0x33e10>
+   87633:	vmovsd xmm2,QWORD PTR [rip+0x4c665]        # d3ca0 <f64xsubf128@@GLIBC_2.28+0x53800>
+   8763b:	vmovapd xmm1,xmm0
+   8763f:	vandpd xmm1,xmm1,xmm4
+   87643:	vcomisd xmm2,xmm1
+   87647:	ja     879a8 <f64xsubf128@@GLIBC_2.28+0x7508>
+   8764d:	vxorpd xmm2,xmm2,xmm2
+   87651:	vmovsd xmm6,QWORD PTR [rip+0x2cc47]        # b42a0 <f64xsubf128@@GLIBC_2.28+0x33e00>
+   87659:	vmovsd xmm7,QWORD PTR [rip+0x4c677]        # d3cd8 <f64xsubf128@@GLIBC_2.28+0x53838>
+   87661:	lea    rdx,[rip+0x5fd78]        # e73e0 <f64xsubf128@@GLIBC_2.28+0x66f40>
+   87668:	vcmpnlesd xmm3,xmm0,xmm2
+   8766d:	vblendvpd xmm6,xmm6,xmm2,xmm3
+   87673:	vmovsd xmm3,QWORD PTR [rip+0x4c655]        # d3cd0 <f64xsubf128@@GLIBC_2.28+0x53830>
+   8767b:	vaddsd xmm2,xmm1,xmm3
+   8767f:	vsubsd xmm3,xmm2,xmm3
+   87683:	vmovq  rax,xmm2
+   87688:	shl    eax,0x2
+   8768b:	movsxd rcx,eax
+   8768e:	lea    esi,[rax+0x3]
+   87691:	vsubsd xmm1,xmm1,xmm3
+   87695:	vmovsd xmm2,QWORD PTR [rdx+rcx*8]
+   8769a:	lea    ecx,[rax+0x1]
+   8769d:	movsxd rsi,esi
+   876a0:	movsxd rcx,ecx
+   876a3:	add    eax,0x2
+   876a6:	cdqe   
+   876a8:	vmulsd xmm5,xmm1,xmm1
+   876ac:	vfmadd213sd xmm7,xmm5,QWORD PTR [rip+0x81a0b]        # 1090c0 <f64xsubf128@@GLIBC_2.28+0x88c20>
+   876b5:	vmulsd xmm3,xmm1,xmm5
+   876b9:	vfmadd132sd xmm3,xmm6,xmm7
+   876be:	vmovsd xmm7,QWORD PTR [rip+0x4c622]        # d3ce8 <f64xsubf128@@GLIBC_2.28+0x53848>
+   876c6:	vfmadd213sd xmm7,xmm5,QWORD PTR [rip+0x819f9]        # 1090c8 <f64xsubf128@@GLIBC_2.28+0x88c28>
+   876cf:	vfmadd213sd xmm7,xmm5,QWORD PTR [rip+0x2d3d8]        # b4ab0 <f64xsubf128@@GLIBC_2.28+0x34610>
+   876d8:	vaddsd xmm3,xmm1,xmm3
+   876dc:	vmulsd xmm5,xmm5,xmm7
+   876e0:	vmovapd xmm7,xmm0
+   876e4:	vandpd xmm7,xmm7,XMMWORD PTR [rip+0x2cbf4]        # b42e0 <f64xsubf128@@GLIBC_2.28+0x33e40>
+   876ec:	vfmadd132sd xmm1,xmm5,xmm6
+   876f1:	vmovsd xmm5,QWORD PTR [rdx+rsi*8]
+   876f6:	vfmadd213sd xmm5,xmm3,QWORD PTR [rdx+rcx*8]
+   876fc:	vfnmadd132sd xmm1,xmm5,xmm2
+   87701:	vfmadd231sd xmm1,xmm3,QWORD PTR [rdx+rax*8]
+   87707:	vaddsd xmm1,xmm2,xmm1
+   8770b:	vandpd xmm1,xmm1,xmm4
+   8770f:	vorpd  xmm1,xmm1,xmm7
+   87713:	vmovapd xmm0,xmm1
+   87717:	jmp    875cb <f64xsubf128@@GLIBC_2.28+0x712b>
+   8771c:	nop    DWORD PTR [rax+0x0]
+   87720:	cmp    eax,0x400368fc
+   87725:	jle    878b0 <f64xsubf128@@GLIBC_2.28+0x7410>
+   8772b:	cmp    eax,0x419921fa
+   87730:	jg     87a10 <f64xsubf128@@GLIBC_2.28+0x7570>
+   87736:	vmovsd xmm2,QWORD PTR [rip+0x412e2]        # c8a20 <f64xsubf128@@GLIBC_2.28+0x48580>
+   8773e:	vmovapd xmm1,xmm0
+   87742:	vfmadd132sd xmm1,xmm2,QWORD PTR [rip+0x40c5d]        # c83a8 <f64xsubf128@@GLIBC_2.28+0x47f08>
+   8774b:	vmovq  xmm4,QWORD PTR [rip+0x2cb5d]        # b42b0 <f64xsubf128@@GLIBC_2.28+0x33e10>
+   87753:	vsubsd xmm2,xmm1,xmm2
+   87757:	vmovq  rax,xmm1
+   8775c:	vmovsd xmm1,QWORD PTR [rip+0x4c5ac]        # d3d10 <f64xsubf128@@GLIBC_2.28+0x53870>
+   87764:	vfnmadd231sd xmm0,xmm2,QWORD PTR [rip+0x4c593]        # d3d00 <f64xsubf128@@GLIBC_2.28+0x53860>
+   8776d:	vfnmadd231sd xmm0,xmm2,QWORD PTR [rip+0x4c592]        # d3d08 <f64xsubf128@@GLIBC_2.28+0x53868>
+   87776:	vmovapd xmm3,xmm2
+   8777a:	vmovapd xmm5,xmm2
+   8777e:	vfnmadd132sd xmm3,xmm0,xmm1
+   87783:	vsubsd xmm0,xmm0,xmm3
+   87787:	vfnmadd231sd xmm0,xmm2,xmm1
+   8778c:	vmovsd xmm1,QWORD PTR [rip+0x4c584]        # d3d18 <f64xsubf128@@GLIBC_2.28+0x53878>
+   87794:	vfnmadd132sd xmm5,xmm3,xmm1
+   87799:	vsubsd xmm3,xmm3,xmm5
+   8779d:	vmovsd QWORD PTR [rsp+0x8],xmm5
+   877a3:	vfnmadd132sd xmm2,xmm3,xmm1
+   877a8:	vmovapd xmm3,xmm5
+   877ac:	vandpd xmm3,xmm3,xmm4
+   877b0:	vaddsd xmm2,xmm0,xmm2
+   877b4:	vmovsd QWORD PTR [rsp+0x10],xmm2
+   877ba:	test   al,0x1
+   877bc:	jne    87a30 <f64xsubf128@@GLIBC_2.28+0x7590>
+   877c2:	vmovsd xmm0,QWORD PTR [rip+0x4c4d6]        # d3ca0 <f64xsubf128@@GLIBC_2.28+0x53800>
+   877ca:	vcomisd xmm0,xmm3
+   877ce:	ja     87c00 <f64xsubf128@@GLIBC_2.28+0x7760>
+   877d4:	vxorpd xmm0,xmm0,xmm0
+   877d8:	vmovq  xmm1,QWORD PTR [rip+0x2cb00]        # b42e0 <f64xsubf128@@GLIBC_2.28+0x33e40>
+   877e0:	vcomisd xmm0,xmm5
+   877e4:	jb     877ea <f64xsubf128@@GLIBC_2.28+0x734a>
+   877e6:	vxorpd xmm2,xmm2,xmm1
+   877ea:	vmovsd xmm6,QWORD PTR [rip+0x4c4de]        # d3cd0 <f64xsubf128@@GLIBC_2.28+0x53830>
+   877f2:	vmovsd xmm8,QWORD PTR [rip+0x4c4de]        # d3cd8 <f64xsubf128@@GLIBC_2.28+0x53838>
+   877fa:	lea    rcx,[rip+0x5fbdf]        # e73e0 <f64xsubf128@@GLIBC_2.28+0x66f40>
+   87801:	vaddsd xmm0,xmm3,xmm6
+   87805:	vsubsd xmm6,xmm0,xmm6
+   87809:	vmovq  rdx,xmm0
+   8780e:	shl    edx,0x2
+   87811:	movsxd rsi,edx
+   87814:	lea    edi,[rdx+0x3]
+   87817:	vsubsd xmm3,xmm3,xmm6
+   8781b:	vmovsd xmm0,QWORD PTR [rcx+rsi*8]
+   87820:	lea    esi,[rdx+0x1]
+   87823:	movsxd rdi,edi
+   87826:	movsxd rsi,esi
+   87829:	add    edx,0x2
+   8782c:	movsxd rdx,edx
+   8782f:	vmulsd xmm7,xmm3,xmm3
+   87833:	vfmadd213sd xmm8,xmm7,QWORD PTR [rip+0x81884]        # 1090c0 <f64xsubf128@@GLIBC_2.28+0x88c20>
+   8783c:	vmulsd xmm6,xmm3,xmm7
+   87840:	vfmadd132sd xmm6,xmm2,xmm8
+   87845:	vmovsd xmm8,QWORD PTR [rip+0x4c49b]        # d3ce8 <f64xsubf128@@GLIBC_2.28+0x53848>
+   8784d:	vfmadd213sd xmm8,xmm7,QWORD PTR [rip+0x81872]        # 1090c8 <f64xsubf128@@GLIBC_2.28+0x88c28>
+   87856:	vfmadd213sd xmm8,xmm7,QWORD PTR [rip+0x2d251]        # b4ab0 <f64xsubf128@@GLIBC_2.28+0x34610>
+   8785f:	vaddsd xmm6,xmm3,xmm6
+   87863:	vmulsd xmm7,xmm7,xmm8
+   87868:	vfmadd132sd xmm2,xmm7,xmm3
+   8786d:	vmovsd xmm3,QWORD PTR [rcx+rdi*8]
+   87872:	vfmadd213sd xmm3,xmm6,QWORD PTR [rcx+rsi*8]
+   87878:	vfnmadd132sd xmm2,xmm3,xmm0
+   8787d:	vfmadd231sd xmm2,xmm6,QWORD PTR [rcx+rdx*8]
+   87883:	vmovapd xmm6,xmm5
+   87887:	vandpd xmm6,xmm6,xmm1
+   8788b:	vaddsd xmm0,xmm0,xmm2
+   8788f:	vandpd xmm0,xmm0,xmm4
+   87893:	vorpd  xmm0,xmm0,xmm6
+   87897:	test   al,0x2
+   87899:	je     875cb <f64xsubf128@@GLIBC_2.28+0x712b>
+   8789f:	vxorpd xmm0,xmm0,XMMWORD PTR [rip+0x2ca39]        # b42e0 <f64xsubf128@@GLIBC_2.28+0x33e40>
+   878a7:	jmp    875cb <f64xsubf128@@GLIBC_2.28+0x712b>
+   878ac:	nop    DWORD PTR [rax+0x0]
+   878b0:	vmovq  xmm4,QWORD PTR [rip+0x2c9f8]        # b42b0 <f64xsubf128@@GLIBC_2.28+0x33e10>
+   878b8:	vmovapd xmm1,xmm0
+   878bc:	vmovsd xmm2,QWORD PTR [rip+0x4c434]        # d3cf8 <f64xsubf128@@GLIBC_2.28+0x53858>
+   878c4:	lea    rdx,[rip+0x5fb15]        # e73e0 <f64xsubf128@@GLIBC_2.28+0x66f40>
+   878cb:	vmovsd xmm5,QWORD PTR [rip+0x4c3bd]        # d3c90 <f64xsubf128@@GLIBC_2.28+0x537f0>
+   878d3:	vmovsd xmm6,QWORD PTR [rip+0x4c3fd]        # d3cd8 <f64xsubf128@@GLIBC_2.28+0x53838>
+   878db:	vandpd xmm1,xmm1,xmm4
+   878df:	vsubsd xmm2,xmm2,xmm1
+   878e3:	vmovsd xmm1,QWORD PTR [rip+0x4c3ad]        # d3c98 <f64xsubf128@@GLIBC_2.28+0x537f8>
+   878eb:	vcmpnltsd xmm3,xmm2,QWORD PTR [rip+0x2c9dc]        # b42d0 <f64xsubf128@@GLIBC_2.28+0x33e30>
+   878f4:	vandpd xmm2,xmm2,xmm4
+   878f8:	vblendvpd xmm5,xmm1,xmm5,xmm3
+   878fe:	vmovsd xmm1,QWORD PTR [rip+0x4c3ca]        # d3cd0 <f64xsubf128@@GLIBC_2.28+0x53830>
+   87906:	vaddsd xmm3,xmm2,xmm1
+   8790a:	vsubsd xmm1,xmm3,xmm1
+   8790e:	vmovq  rax,xmm3
+   87913:	shl    eax,0x2
+   87916:	lea    ecx,[rax+0x2]
+   87919:	lea    esi,[rax+0x1]
+   8791c:	vsubsd xmm1,xmm2,xmm1
+   87920:	movsxd rcx,ecx
+   87923:	movsxd rsi,esi
+   87926:	vmovsd xmm3,QWORD PTR [rdx+rcx*8]
+   8792b:	lea    ecx,[rax+0x3]
+   8792e:	cdqe   
+   87930:	movsxd rcx,ecx
+   87933:	vaddsd xmm1,xmm1,xmm5
+   87937:	vmulsd xmm2,xmm1,xmm1
+   8793b:	vfmadd213sd xmm6,xmm2,QWORD PTR [rip+0x8177c]        # 1090c0 <f64xsubf128@@GLIBC_2.28+0x88c20>
+   87944:	vmulsd xmm5,xmm1,xmm2
+   87948:	vfmadd231sd xmm1,xmm5,xmm6
+   8794d:	vmovsd xmm5,QWORD PTR [rip+0x4c393]        # d3ce8 <f64xsubf128@@GLIBC_2.28+0x53848>
+   87955:	vmovapd xmm6,xmm0
+   87959:	vandpd xmm6,xmm6,XMMWORD PTR [rip+0x2c97f]        # b42e0 <f64xsubf128@@GLIBC_2.28+0x33e40>
+   87961:	vfmadd213sd xmm5,xmm2,QWORD PTR [rip+0x8175e]        # 1090c8 <f64xsubf128@@GLIBC_2.28+0x88c28>
+   8796a:	vfmadd213sd xmm5,xmm2,QWORD PTR [rip+0x2d13d]        # b4ab0 <f64xsubf128@@GLIBC_2.28+0x34610>
+   87973:	vmulsd xmm2,xmm2,xmm5
+   87977:	vmovsd xmm5,QWORD PTR [rdx+rsi*8]
+   8797c:	vfnmadd213sd xmm5,xmm1,QWORD PTR [rdx+rcx*8]
+   87982:	vfnmadd132sd xmm2,xmm5,xmm3
+   87987:	vfnmadd132sd xmm1,xmm2,QWORD PTR [rdx+rax*8]
+   8798d:	vaddsd xmm1,xmm3,xmm1
+   87991:	vandpd xmm1,xmm1,xmm4
+   87995:	vorpd  xmm1,xmm1,xmm6
+   87999:	vmovapd xmm0,xmm1
+   8799d:	jmp    875cb <f64xsubf128@@GLIBC_2.28+0x712b>
+   879a2:	nop    WORD PTR [rax+rax*1+0x0]
+   879a8:	vmulsd xmm2,xmm0,xmm0
+   879ac:	vmovsd xmm1,QWORD PTR [rip+0x4c2f4]        # d3ca8 <f64xsubf128@@GLIBC_2.28+0x53808>
+   879b4:	vfmadd213sd xmm1,xmm2,QWORD PTR [rip+0x4c2f3]        # d3cb0 <f64xsubf128@@GLIBC_2.28+0x53810>
+   879bd:	vfmadd213sd xmm1,xmm2,QWORD PTR [rip+0x816f2]        # 1090b8 <f64xsubf128@@GLIBC_2.28+0x88c18>
+   879c6:	vfmadd213sd xmm1,xmm2,QWORD PTR [rip+0x4c2f1]        # d3cc0 <f64xsubf128@@GLIBC_2.28+0x53820>
+   879cf:	vfmadd213sd xmm1,xmm2,QWORD PTR [rip+0x5e998]        # e6370 <f64xsubf128@@GLIBC_2.28+0x65ed0>
+   879d8:	vfmadd213sd xmm1,xmm0,QWORD PTR [rip+0x2c8bf]        # b42a0 <f64xsubf128@@GLIBC_2.28+0x33e00>
+   879e1:	vfmadd213sd xmm1,xmm2,QWORD PTR [rip+0x2c8e6]        # b42d0 <f64xsubf128@@GLIBC_2.28+0x33e30>
+   879ea:	vaddsd xmm0,xmm0,xmm1
+   879ee:	jmp    875cb <f64xsubf128@@GLIBC_2.28+0x712b>
+   879f3:	nop    DWORD PTR [rax+rax*1+0x0]
+
+/lib/x86_64-linux-gnu/libm-2.31.so:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000087d90 <f64xsubf128@@GLIBC_2.28+0x78f0>:
+   87d90:	endbr64 
+   87d94:	push   rbp
+   87d95:	push   rbx
+   87d96:	sub    rsp,0x28
+   87d9a:	mov    rax,QWORD PTR fs:0x28
+   87da3:	mov    QWORD PTR [rsp+0x18],rax
+   87da8:	xor    eax,eax
+   87daa:	vmovq  rax,xmm0
+   87daf:	vstmxcsr DWORD PTR [rsp+0x8]
+   87db5:	mov    ebx,DWORD PTR [rsp+0x8]
+   87db9:	sar    rax,0x20
+   87dbd:	and    eax,0x7fffffff
+   87dc2:	mov    edx,ebx
+   87dc4:	and    dh,0x9f
+   87dc7:	mov    DWORD PTR [rsp+0x10],edx
+   87dcb:	cmp    ebx,edx
+   87dcd:	jne    881c0 <f64xsubf128@@GLIBC_2.28+0x7d20>
+   87dd3:	vmovsd xmm1,QWORD PTR [rip+0x2c4e5]        # b42c0 <f64xsubf128@@GLIBC_2.28+0x33e20>
+   87ddb:	xor    ebp,ebp
+   87ddd:	cmp    eax,0x3e3fffff
+   87de2:	jle    87eb1 <f64xsubf128@@GLIBC_2.28+0x7a11>
+   87de8:	cmp    eax,0x3feb5fff
+   87ded:	jg     87ed0 <f64xsubf128@@GLIBC_2.28+0x7a30>
+   87df3:	vxorpd xmm1,xmm1,xmm1
+   87df7:	vmovsd xmm3,QWORD PTR [rip+0x2c4a1]        # b42a0 <f64xsubf128@@GLIBC_2.28+0x33e00>
+   87dff:	vmovsd xmm4,QWORD PTR [rip+0x4bed1]        # d3cd8 <f64xsubf128@@GLIBC_2.28+0x53838>
+   87e07:	lea    rdx,[rip+0x5f5d2]        # e73e0 <f64xsubf128@@GLIBC_2.28+0x66f40>
+   87e0e:	vcmpnltsd xmm2,xmm0,xmm1
+   87e13:	vandpd xmm0,xmm0,XMMWORD PTR [rip+0x2c495]        # b42b0 <f64xsubf128@@GLIBC_2.28+0x33e10>
+   87e1b:	vblendvpd xmm3,xmm3,xmm1,xmm2
+   87e21:	vmovsd xmm1,QWORD PTR [rip+0x4bea7]        # d3cd0 <f64xsubf128@@GLIBC_2.28+0x53830>
+   87e29:	vaddsd xmm2,xmm0,xmm1
+   87e2d:	vsubsd xmm1,xmm2,xmm1
+   87e31:	vmovq  rax,xmm2
+   87e36:	shl    eax,0x2
+   87e39:	lea    ecx,[rax+0x2]
+   87e3c:	lea    esi,[rax+0x1]
+   87e3f:	vsubsd xmm0,xmm0,xmm1
+   87e43:	movsxd rcx,ecx
+   87e46:	movsxd rsi,esi
+   87e49:	vmovsd xmm2,QWORD PTR [rdx+rsi*8]
+   87e4e:	vaddsd xmm0,xmm0,xmm3
+   87e52:	vmulsd xmm3,xmm0,xmm0
+   87e56:	vfmadd213sd xmm4,xmm3,QWORD PTR [rip+0x81261]        # 1090c0 <f64xsubf128@@GLIBC_2.28+0x88c20>
+   87e5f:	vmulsd xmm1,xmm0,xmm3
+   87e63:	vfmadd231sd xmm0,xmm1,xmm4
+   87e68:	vmovsd xmm1,QWORD PTR [rip+0x4be78]        # d3ce8 <f64xsubf128@@GLIBC_2.28+0x53848>
+   87e70:	vfmadd213sd xmm1,xmm3,QWORD PTR [rip+0x8124f]        # 1090c8 <f64xsubf128@@GLIBC_2.28+0x88c28>
+   87e79:	vfmadd213sd xmm1,xmm3,QWORD PTR [rip+0x2cc2e]        # b4ab0 <f64xsubf128@@GLIBC_2.28+0x34610>
+   87e82:	vmulsd xmm3,xmm3,xmm1
+   87e86:	vmovsd xmm1,QWORD PTR [rdx+rcx*8]
+   87e8b:	lea    ecx,[rax+0x3]
+   87e8e:	cdqe   
+   87e90:	movsxd rcx,ecx
+   87e93:	vfnmadd213sd xmm2,xmm0,QWORD PTR [rdx+rcx*8]
+   87e99:	vfnmadd132sd xmm3,xmm2,xmm1
+   87e9e:	vfnmadd132sd xmm0,xmm3,QWORD PTR [rdx+rax*8]
+   87ea4:	vaddsd xmm1,xmm1,xmm0
+   87ea8:	test   bpl,bpl
+   87eab:	jne    88198 <f64xsubf128@@GLIBC_2.28+0x7cf8>
+   87eb1:	mov    rax,QWORD PTR [rsp+0x18]
+   87eb6:	xor    rax,QWORD PTR fs:0x28
+   87ebf:	jne    885b8 <f64xsubf128@@GLIBC_2.28+0x8118>
+   87ec5:	add    rsp,0x28
+   87ec9:	vmovapd xmm0,xmm1
+   87ecd:	pop    rbx
+   87ece:	pop    rbp
+   87ecf:	ret    
+   87ed0:	cmp    eax,0x400368fc
+   87ed5:	jg     88000 <f64xsubf128@@GLIBC_2.28+0x7b60>
+   87edb:	vmovq  xmm5,QWORD PTR [rip+0x2c3cd]        # b42b0 <f64xsubf128@@GLIBC_2.28+0x33e10>
+   87ee3:	vmovsd xmm2,QWORD PTR [rip+0x4be0d]        # d3cf8 <f64xsubf128@@GLIBC_2.28+0x53858>
+   87eeb:	vmovsd xmm3,QWORD PTR [rip+0x4bdad]        # d3ca0 <f64xsubf128@@GLIBC_2.28+0x53800>
+   87ef3:	vandpd xmm0,xmm0,xmm5
+   87ef7:	vsubsd xmm0,xmm2,xmm0
+   87efb:	vmovsd xmm2,QWORD PTR [rip+0x4bd8d]        # d3c90 <f64xsubf128@@GLIBC_2.28+0x537f0>
+   87f03:	vaddsd xmm1,xmm0,xmm2
+   87f07:	vsubsd xmm0,xmm0,xmm1
+   87f0b:	vmovsd QWORD PTR [rsp+0x8],xmm1
+   87f11:	vaddsd xmm0,xmm0,xmm2
+   87f15:	vmovapd xmm2,xmm1
+   87f19:	vandpd xmm2,xmm2,xmm5
+   87f1d:	vcomisd xmm3,xmm2
+   87f21:	vmovsd QWORD PTR [rsp+0x10],xmm0
+   87f27:	ja     883c0 <f64xsubf128@@GLIBC_2.28+0x7f20>
+   87f2d:	vxorpd xmm3,xmm3,xmm3
+   87f31:	vmovq  xmm6,QWORD PTR [rip+0x2c3a7]        # b42e0 <f64xsubf128@@GLIBC_2.28+0x33e40>
+   87f39:	vcomisd xmm3,xmm1
+   87f3d:	jae    88200 <f64xsubf128@@GLIBC_2.28+0x7d60>
+   87f43:	vmovsd xmm4,QWORD PTR [rip+0x4bd85]        # d3cd0 <f64xsubf128@@GLIBC_2.28+0x53830>
+   87f4b:	vmovsd xmm8,QWORD PTR [rip+0x4bd85]        # d3cd8 <f64xsubf128@@GLIBC_2.28+0x53838>
+   87f53:	lea    rdx,[rip+0x5f486]        # e73e0 <f64xsubf128@@GLIBC_2.28+0x66f40>
+   87f5a:	vaddsd xmm3,xmm2,xmm4
+   87f5e:	vsubsd xmm4,xmm3,xmm4
+   87f62:	vmovq  rax,xmm3
+   87f67:	shl    eax,0x2
+   87f6a:	movsxd rcx,eax
+   87f6d:	lea    esi,[rax+0x3]
+   87f70:	vsubsd xmm2,xmm2,xmm4
+   87f74:	movsxd rsi,esi
+   87f77:	vmovsd xmm3,QWORD PTR [rdx+rsi*8]
+   87f7c:	vmulsd xmm7,xmm2,xmm2
+   87f80:	vfmadd213sd xmm8,xmm7,QWORD PTR [rip+0x81137]        # 1090c0 <f64xsubf128@@GLIBC_2.28+0x88c20>
+   87f89:	vmulsd xmm4,xmm2,xmm7
+   87f8d:	vfmadd132sd xmm4,xmm0,xmm8
+   87f92:	vmovsd xmm8,QWORD PTR [rip+0x4bd4e]        # d3ce8 <f64xsubf128@@GLIBC_2.28+0x53848>
+   87f9a:	vfmadd213sd xmm8,xmm7,QWORD PTR [rip+0x81125]        # 1090c8 <f64xsubf128@@GLIBC_2.28+0x88c28>
+   87fa3:	vfmadd213sd xmm8,xmm7,QWORD PTR [rip+0x2cb04]        # b4ab0 <f64xsubf128@@GLIBC_2.28+0x34610>
+   87fac:	vaddsd xmm4,xmm2,xmm4
+   87fb0:	vmulsd xmm7,xmm7,xmm8
+   87fb5:	vfmadd132sd xmm2,xmm7,xmm0
+   87fba:	vmovsd xmm0,QWORD PTR [rdx+rcx*8]
+   87fbf:	lea    ecx,[rax+0x1]
+   87fc2:	add    eax,0x2
+   87fc5:	movsxd rcx,ecx
+   87fc8:	cdqe   
+   87fca:	vmovapd xmm7,xmm1
+   87fce:	vfmadd213sd xmm3,xmm4,QWORD PTR [rdx+rcx*8]
+   87fd4:	vandpd xmm7,xmm7,xmm6
+   87fd8:	vfnmadd132sd xmm2,xmm3,xmm0
+   87fdd:	vfmadd231sd xmm2,xmm4,QWORD PTR [rdx+rax*8]
+   87fe3:	vaddsd xmm2,xmm0,xmm2
+   87fe7:	vandnpd xmm6,xmm6,xmm2
+   87feb:	vorpd  xmm6,xmm6,xmm7
+   87fef:	vmovapd xmm1,xmm6
+   87ff3:	jmp    87ea8 <f64xsubf128@@GLIBC_2.28+0x7a08>
+   87ff8:	nop    DWORD PTR [rax+rax*1+0x0]

@@ -1,0 +1,169 @@
+--- PILOT-02/research_observation_pilot.py
++++ APPEARANCE-01/research_observation_pilot.py
+@@ -23,6 +23,8 @@
+ PHASES = ('initial_observe', 'transition', 'motion', 'terminal_hold')
+ CAMERA = 'unknown_rgbd'
+ REFERENCE_SHA = 'a9ea47ddf345f25a30705c15283221d96a8434e398e85a6a27dc2e0324f3e99f'
++NATIVE_ADMISSION_SHA = 'dec302dd5d780239ab9057d6c965253cc42e0f3db2b0327da66d0b30a43deed2'
++APPEARANCE_REFERENCE = [0, 0, 0, 1]
+ PREFLIGHT_STATUSES = {'no_detection', 'qualified_anchor', 'accepted_mask_quality_failed'}
+ 
+ 
+@@ -129,6 +131,32 @@
+     return True
+ 
+ 
++def validate_appearance(row, config_sha, model_sha, renderer_sha, condition_id):
++    actual = row['appearance']
++    need(actual['config_sha256'] == config_sha and actual['condition_id'] == condition_id and
++         actual['physical_model_sha256'] == actual['visual_model_source_sha256'] == model_sha and
++         actual['renderer_sha256'] == renderer_sha and actual['scene_worktop_rgba'] == APPEARANCE_REFERENCE,
++         'APPEARANCE_FRAME_NOT_BOUND_TO_REFERENCE')
++
++
++def fresh_first_anchor(row, reset, run_id, camera_id):
++    need(row['run_id'] == run_id and row['sequence_phase'] == 'RUN' and
++         row['formal_run_exposure'] is True and row['frame_id'] == 0 and
++         row['frame_uid'] == f'{run_id}:RUN:0' and row['frame_uid'] != reset['preflight_frame_uid'] and
++         row['phase'] == 'initial_observe' and row['camera_id'] == CAMERA and
++         row['camera_numeric_id'] == camera_id and row['source_step'] == row['delivery_step'] == STEP and
++         row['source_time_s'] == row['delivery_time_s'] == START_TIME and row['consumer_completed'] is True and
++         row['detection_scheduled'] is True and row['frame_dropped'] is False,
++         'APPEARANCE_FORMAL_FIRST_FRAME_IDENTITY')
++    stamps = [reset['reset_monotonic_ns'], *(row[k] for k in (
++        'capture_started_ns','capture_complete_ns','enqueue_ns','inference_started_ns','inference_complete_ns',
++        'published_ns','received_ns','used_ns','processing_completed_ns'))]
++    need(all(type(n) is int and n > 0 for n in stamps) and stamps == sorted(stamps) and
++         stamps[0] < stamps[-1], 'APPEARANCE_FORMAL_FIRST_FRAME_CLOCK')
++    return (row['detection_status'] == 'qualified_anchor' and row['accepted_detector_anchor'] is True and
++            row['prediction_valid'] is True)
++
++
+ def run(argv, *, step_engine, write_reference, check_stop_deadline):
+     # Only owner invocation wrappers maintain these counters. Exceptions before
+     # opening the physical trace still receive a non-ambiguous execution receipt.
+@@ -180,7 +208,7 @@
+          p['continuation_of'] == PARENT_RUN and p['hardware_connected'] is False and
+          p['trial_count_max'] == 1 and p['target_continuation'] == SUPPORT and
+          p['camera_name']==CAMERA and not p['production_motion_authority'] and
+-         p['protocol']=='OBS_PILOT_02_SAME_PROCESS' and p['reference_trajectory']['sha256']==REFERENCE_SHA,
++         p['protocol']=='APPEARANCE_01_SAME_PROCESS' and p['reference_trajectory']['sha256']==REFERENCE_SHA,
+          'OBS_POLICY_SCOPE')
+     budget = p['budget']
+     need(budget['dt_s']==DT and budget['max_steps']==859 and
+@@ -226,6 +254,23 @@
+     admission = read(p['native_admission'])
+     vcfg = locked(p['vision_config'])
+     preview = locked(p['vision_preview_receipt'])
++    appearance_path = locked(p['appearance_config'])
++    appearance = json.loads(appearance_path.read_bytes())
++    appearance_sha = p['appearance_config']['sha256']
++    appearance_gate = read(p['appearance_admission'])
++    renderer_sha = json.loads(vcfg.read_bytes())['dependencies']['renderer']['sha256']
++    need(p['native_admission']['sha256'] == NATIVE_ADMISSION_SHA and
++         appearance['scope'] == 'renderer_only' and appearance['geom_name'] == 'carton_work_support_geom' and
++         appearance['model_sha256'] == COLLISION_MODEL and appearance['renderer_sha256'] == renderer_sha and
++         appearance['rgba'] == APPEARANCE_REFERENCE,
++         'APPEARANCE_REFERENCE_CONTRACT')
++    need(appearance_gate['status'] == 'APPEARANCE_STATIC_D0_REFERENCE_PASS' and
++         appearance_gate['state_id'] == 'D0' and appearance_gate['rgba'] == APPEARANCE_REFERENCE and
++         appearance_gate['qualified_anchor'] is True and appearance_gate['baseline_reproduced'] is True and
++         appearance_gate['matrix_complete'] is True and appearance_gate['source_sha256'] == PARENT_SNAPSHOT_SHA and
++         appearance_gate['model_sha256'] == COLLISION_MODEL and appearance_gate['reference_sha256'] == REFERENCE_SHA and
++         appearance_gate['appearance_config_sha256'] == appearance_sha,
++         'APPEARANCE_STATIC_D0_GATE_NOT_MET')
+     need(p['model']['sha256'] == COLLISION_MODEL and p['source_snapshot']['sha256'] == PARENT_SNAPSHOT_SHA and
+          p['historical_fixture']['sha256'] == HISTORICAL_FIXTURE and
+          fixture['scope'] == 'synthetic_simulation_only' and fixture['allowed_pair'] == ['base_link','observed_support'] and
+@@ -486,6 +531,8 @@
+         source_step=STEP,source_time_s=START_TIME,model_sha256=COLLISION_MODEL,policy=reference(cfg),
+         source_snapshot=p['source_snapshot'],native_admission=p['native_admission'],reference_trajectory=p['reference_trajectory'],
+         initial_actual_snapshot=reference(start_snapshot),recovered_full_state_bit_exact=True,
++        appearance_config=p['appearance_config'],static_d0_appearance_admission=p['appearance_admission'],
++        first_formal_anchor_gates_execution_only=True,
+         restore_verification=reference(out/'restore_verification.json'),actuator_command_owner='original a_physics_worker backend',
+         ref0_bit_exact=True,fixed_finger_ctrl_m=crop(source_ctrl[-2:]),visual_preview=reference(preview),
+         normal_trajectory_planner_invocations_inside_worker=0,hardware_connected=False,production_motion_authority=False)
+@@ -519,6 +566,7 @@
+     final_archive_started=None
+     vision_init_s=warmup_s=preflight_s=reset_s=close_s=0.
+     reset_receipt=None
++    runtime_anchor = None
+ 
+     def emit(log, payload):
+         nonlocal serialization_s
+@@ -541,10 +589,12 @@
+                  observed['consumer_completed'] is True, 'OBS_RUN_FRAME_ID_OR_CONSUMPTION')
+             visual_count += 1
+             need(observed['detection_status']!='inference_error','OBS_RUN_FROZEN_INFERENCE_ERROR')
++            validate_appearance(observed, appearance_sha, COLLISION_MODEL, renderer_sha, appearance['condition_id'])
+         finally:
+             waiting_s += time.monotonic()-began
+         need(b64_equal(np,state_before,integration_state()), 'OBS_ACQUISITION_ALTERED_WORKER_STATE')
+         stop_check()
++        return observed
+ 
+     def check_finite():
+         if _finite(data,np):
+@@ -564,7 +614,8 @@
+             began=time.monotonic()
+             try:
+                 # One resource instance. Cameras render private copied MjData only.
+-                vision=ObservationVision(out,run_id,model_path,vcfg,mj,preflight_dir=out/'vision_preflight')
++                vision=ObservationVision(out,run_id,model_path,vcfg,mj,preflight_dir=out/'vision_preflight',
++                                         appearance_config=appearance_path)
+             finally:
+                 vision_init_s=time.monotonic()-began
+             stop_check()
+@@ -586,6 +637,7 @@
+             try:
+                 first_delivery=vision.preflight_capture(preflight_source['state'],STEP,START_TIME)
+                 validate_preflight_frame(first_delivery,run_id,camera)
++                validate_appearance(first_delivery, appearance_sha, COLLISION_MODEL, renderer_sha, appearance['condition_id'])
+             finally:
+                 preflight_s=time.monotonic()-began
+             precheck_end=time.monotonic_ns()
+@@ -615,7 +667,21 @@
+                 warmup=warm,first_delivered_frame=first_delivery,sequence_reset=reset_receipt))
+             running_started=time.monotonic()
+             progress=running_started
+-            acquire()
++            formal_before_motion = acquire()
++            accepted = fresh_first_anchor(formal_before_motion, reset_receipt, run_id, camera)
++            need(cur_step == writes == 0 and not any(counters.values()) and
++                 b64_equal(np,initial_live,integration_state()), 'APPEARANCE_FIRST_FRAME_ALTERED_PHYSICS')
++            gate_path = out/'formal_first_anchor_gate.json'
++            write_new(gate_path, dict(
++                status='PASS' if accepted else 'BLOCKED_NO_QUALIFIED_FORMAL_FIRST_ANCHOR',
++                run_id=run_id, frame_id=formal_before_motion['frame_id'], frame_uid=formal_before_motion['frame_uid'],
++                detection_status=formal_before_motion['detection_status'],
++                source_step=STEP, source_time_s=START_TIME, source_snapshot_sha256=PARENT_SNAPSHOT_SHA,
++                model_sha256=COLLISION_MODEL, appearance=formal_before_motion['appearance'], pid=os.getpid(),
++                before_any_reference_or_step=True, launch_conditioned_on_fresh_seed=True,
++                reference_values_conditioned_on_detector=False, **counters))
++            need(accepted,'APPEARANCE_FORMAL_FIRST_FRAME_NO_QUALIFIED_ANCHOR')
++            runtime_anchor = formal_before_motion
+             while cur_step < budget['max_steps']:
+                 stop_check()
+                 need(time.monotonic()-progress <= budget['progress_watchdog_s'],'OBS_PHYSICAL_PROGRESS_WATCHDOG')
+@@ -729,6 +795,9 @@
+         elapsed_simulation_s=elapsed(),new_mj_steps=cur_step,real_mj_step_calls=counters['real_mj_step_calls'],
+         ctrl_write_calls=counters['ctrl_write_calls'],ctrl_values_changed=changes,first_command_matches_last_applied=first_matches,
+         same_process_preflight=reference(ready_receipt) if ready_receipt is not None and ready_receipt.is_file() else None,
++        runtime_anchor_gate=reference(out/'formal_first_anchor_gate.json') if (out/'formal_first_anchor_gate.json').is_file() else None,
++        fresh_runtime_anchor=runtime_anchor,actual_physical_trials=int(counters['real_mj_step_calls']>0),
++        zero_integration_attempt=counters['real_mj_step_calls']==0,
+         execution_pid=os.getpid(),terminal_execution_stage=acquisition_stage,
+         first_actual_reference_write=reference(out/'first_actual_reference_write.json') if (out/'first_actual_reference_write.json').is_file() else None,
+         runtime_exception=reference(out/'runtime_exception.json') if (out/'runtime_exception.json').is_file() else None,
+--- PILOT-02/bootstrap_observation_pilot.py
++++ APPEARANCE-01/bootstrap_observation_pilot.py
+@@ -63,7 +63,7 @@
+                            key == 'simulation_validation.a_physics_worker')
+         require(not preloaded, 'BOOTSTRAP_PROCESS_ALREADY_HAS_NUMERICAL_OR_WORKER_MODULES:' + str(preloaded))
+         policy = load(policy_path)
+-        require(policy['protocol'] == 'OBS_PILOT_02_SAME_PROCESS', 'BOOTSTRAP_WRONG_PROTOCOL')
++        require(policy['protocol'] == 'APPEARANCE_01_SAME_PROCESS', 'BOOTSTRAP_WRONG_PROTOCOL')
+         config_path = locked(root, policy['vision_config'])
+         cfg = load(config_path)
+         for name in ('weights', 'numpy_init', 'opencv_init', 'torch_init', 'ultralytics_init'):

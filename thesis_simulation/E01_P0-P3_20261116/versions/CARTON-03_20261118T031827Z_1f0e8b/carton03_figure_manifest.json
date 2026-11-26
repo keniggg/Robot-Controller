@@ -1,0 +1,80 @@
+{
+  "schema": "carton03_figure_pending_v1",
+  "figure_generation_started": false,
+  "status": "unavailable_pending_GT",
+  "outputs": [],
+  "figures": [
+    {
+      "figure_id": "CARTON-03-F01",
+      "title": "人工标注总览",
+      "file_count": 0,
+      "status": "unavailable_pending_GT"
+    },
+    {
+      "figure_id": "CARTON-03-F02",
+      "title": "GT 与 YOLO 叠加",
+      "file_count": 0,
+      "status": "unavailable_pending_GT"
+    },
+    {
+      "figure_id": "CARTON-03-F03",
+      "title": "逐帧 IoU",
+      "file_count": 0,
+      "status": "unavailable_pending_GT"
+    },
+    {
+      "figure_id": "CARTON-03-F04",
+      "title": "Precision、Recall、Dice",
+      "file_count": 0,
+      "status": "unavailable_pending_GT"
+    },
+    {
+      "figure_id": "CARTON-03-F05",
+      "title": "Boundary F-score",
+      "file_count": 0,
+      "status": "unavailable_pending_GT"
+    },
+    {
+      "figure_id": "CARTON-03-F06",
+      "title": "掩码中心误差",
+      "file_count": 0,
+      "status": "unavailable_pending_GT"
+    },
+    {
+      "figure_id": "CARTON-03-F07",
+      "title": "掩码面积相对误差",
+      "file_count": 0,
+      "status": "unavailable_pending_GT"
+    },
+    {
+      "figure_id": "CARTON-03-F08",
+      "title": "GT 区域深度质量",
+      "file_count": 0,
+      "status": "unavailable_pending_GT"
+    },
+    {
+      "figure_id": "CARTON-03-F09",
+      "title": "静态观测时间线",
+      "file_count": 0,
+      "status": "unavailable_pending_GT"
+    },
+    {
+      "figure_id": "CARTON-03-F10",
+      "title": "repeat 末帧案例",
+      "file_count": 0,
+      "status": "unavailable_pending_GT"
+    },
+    {
+      "figure_id": "CARTON-03-F11",
+      "title": "B 视点案例",
+      "file_count": 0,
+      "status": "unavailable_pending_GT"
+    },
+    {
+      "figure_id": "CARTON-03-F12",
+      "title": "人工复标重复性",
+      "file_count": 0,
+      "status": "unavailable_pending_GT"
+    }
+  ]
+}

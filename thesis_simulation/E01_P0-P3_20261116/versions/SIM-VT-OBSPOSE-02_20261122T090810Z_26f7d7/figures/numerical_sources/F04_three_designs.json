@@ -1,0 +1,36 @@
+{
+  "scope": "simulation-derived | original wrist mount | analytic projection / native planning | no observation exposure",
+  "sources": {
+    "results/schemes.csv": "7f04eaf094135e2925b6ebc5f3d67d0d611128ebbaee0596180e3069a926defc",
+    "results/decision.json": "42db7bd4fb51d4e868c3ee5aa4b39653277647b6435c85e94c4ef5019f499a4c"
+  },
+  "data": {
+    "cells": [
+      [
+        "1   Strict partial",
+        "21.95–22.00",
+        "28.43–28.48",
+        "0.99 / 0.99",
+        "0.986",
+        "PASS"
+      ],
+      [
+        "2   Strict 90%",
+        "21.95–22.00",
+        "≤57.85 (bound)",
+        "No B",
+        "—",
+        "Excluded\nby geometry"
+      ],
+      [
+        "3   Operational",
+        "21.95–22.00",
+        "92.43–92.50",
+        "11.65 / 9.78",
+        "0.833",
+        "PASS"
+      ]
+    ],
+    "units": "degree, fraction, percent; pose differences at terminal state"
+  }
+}

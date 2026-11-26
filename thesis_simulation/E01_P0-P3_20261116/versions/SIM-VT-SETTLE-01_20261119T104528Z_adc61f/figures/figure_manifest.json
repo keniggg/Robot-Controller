@@ -1,0 +1,96 @@
+{
+  "script": {
+    "path": "source/plot_settling.py",
+    "sha256": "b9d865c7014f5de9676824d8027f84fff288857c853b13dc53e2626798847e02"
+  },
+  "figures": [
+    {
+      "products": [
+        {
+          "path": "figures/thesis_png/SETTLE-01_settling_trace.png",
+          "sha256": "a14bc66fd725d9aa495ec0a7509ca130fe4af6d4bd031f81c5ba311e6546d0a0"
+        },
+        {
+          "path": "figures/thesis_pdf/SETTLE-01_settling_trace.pdf",
+          "sha256": "2d185f398301ae6369bb798f8abd445a3010e3e6c4d36791beac63776c647bab"
+        }
+      ],
+      "numeric_source": {
+        "path": "figures/numerical_sources/SETTLE-01_settling_trace.csv",
+        "sha256": "d20185d66c748cb1e42bfa8e12a970e3077acecf2bccc7cf475e0654ed57215f"
+      },
+      "raw_sources": [
+        {
+          "path": "settling/preparation/trajectory.jsonl",
+          "sha256": "2f21c544b8d15fb5560dcdbc779e9333e8d4bce100a3e1b7fa8313b76e1b6d7f"
+        },
+        {
+          "path": "settling/preparation/settling_result.json",
+          "sha256": "11c4d488312a03dccc6e4c35a8df81467dab47ecdfd4f997b957b89fcb4f4f0f"
+        },
+        {
+          "path": "configs/settling_policy.json",
+          "sha256": "565863c5b7c2a6d087a7e75c59f9ed442cc4382813805840e9b18b3e3872bf2a"
+        }
+      ],
+      "scope": "actual physical steps; no interpolation"
+    },
+    {
+      "products": [
+        {
+          "path": "figures/thesis_png/SETTLE-01_support_contact_geometry.png",
+          "sha256": "1f7e45511534e2afc7f573b3636a84d1addd23e8c108f7d8c890d9329e8c2803"
+        },
+        {
+          "path": "figures/thesis_pdf/SETTLE-01_support_contact_geometry.pdf",
+          "sha256": "6e5f61bc2df8614b3f461143111d61432afa6187c79e69bbde788d47dd71e363"
+        }
+      ],
+      "numeric_source": {
+        "path": "figures/numerical_sources/SETTLE-01_support_contact_geometry.csv",
+        "sha256": "b66026fd76195d73c9c4c5740081f520fe32c76c25babe6f60c8e55158629ea5"
+      },
+      "raw_sources": [
+        {
+          "path": "settling/preparation/trajectory.jsonl",
+          "sha256": "2f21c544b8d15fb5560dcdbc779e9333e8d4bce100a3e1b7fa8313b76e1b6d7f"
+        },
+        {
+          "path": "settling/preparation/settling_result.json",
+          "sha256": "11c4d488312a03dccc6e4c35a8df81467dab47ecdfd4f997b957b89fcb4f4f0f"
+        },
+        {
+          "path": "configs/settling_policy.json",
+          "sha256": "565863c5b7c2a6d087a7e75c59f9ed442cc4382813805840e9b18b3e3872bf2a"
+        }
+      ],
+      "scope": "first, last and where distinct last stable support contact geometry"
+    },
+    {
+      "products": [
+        {
+          "path": "figures/thesis_png/SETTLE-01_original_guard_reconstruction.png",
+          "sha256": "e42a26b1b984f0aab97efcaff3151f6f33aa20ec6fd5556830fa221c95683a55"
+        },
+        {
+          "path": "figures/thesis_pdf/SETTLE-01_original_guard_reconstruction.pdf",
+          "sha256": "6c0a8e98982069eb9052c31951ab2de6149c18b2970f75945375323e660a569a"
+        }
+      ],
+      "numeric_source": {
+        "path": "figures/numerical_sources/SETTLE-01_original_guard_reconstruction.csv",
+        "sha256": "29f7421c12eb19b3db8af9e06cc011ffc7150628334f6b42ae4f99e256e45336"
+      },
+      "raw_sources": [
+        {
+          "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-FIXTURE-02_20261119T095348Z_f41a80/models/worker_fixture_preflight/research_carton_initial.json",
+          "sha256": "12ee1ca6dc9880d5d4d0eef9b1c344ff73c187ca1dd2aaa70775614ce9b8f301"
+        }
+      ],
+      "scope": "independent zero-step original worker receipts"
+    }
+  ],
+  "figure_generation_mj_step_calls": 0,
+  "reconstruction_receipt_available": false,
+  "support_contact_geometry_plot_available": true
+}

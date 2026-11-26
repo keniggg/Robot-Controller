@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "figures": 10,
+  "png": 10,
+  "pdf": 10,
+  "numerical_figure_records": 10,
+  "primary_files": 57,
+  "sealed_predecessor_files": 50,
+  "current_version_files": 7,
+  "local_links_verified": 43,
+  "article_sections": 12,
+  "schema_fixtures": "PASS 1 valid fixture and 6 expected failures; training 0, hardware 0",
+  "phase2_status": "HOLD",
+  "new_training_or_physical_trials": 0
+}

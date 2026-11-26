@@ -1,0 +1,848 @@
+{
+  "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco/libmujoco.so.3.2.3": {
+    "class": "ELF64",
+    "machine": "Advanced Micro Devices X86-64",
+    "abi": "UNIX - System V",
+    "build_id": [],
+    "soname": [
+      "libmujoco.so.3.2.3"
+    ],
+    "needed": [
+      "libdl.so.2",
+      "libm.so.6",
+      "libc.so.6",
+      "ld-linux-x86-64.so.2",
+      "libpthread.so.0"
+    ],
+    "runpath": [],
+    "initfirst": false,
+    "textrel": false,
+    "ifunc_definitions": [],
+    "irelative": 0,
+    "engine_imports": [],
+    "version_symbols": [
+      "GLIBC_2.11",
+      "GLIBC_2.14",
+      "GLIBC_2.16",
+      "GLIBC_2.2.5",
+      "GLIBC_2.3",
+      "GLIBC_2.3.2",
+      "GLIBC_2.3.3",
+      "GLIBC_2.3.4",
+      "GLIBC_2.4",
+      "GLIBC_2.8"
+    ]
+  },
+  "/opt/ros/noetic/lib/liboctomap.so.1.9.8": {
+    "class": "ELF64",
+    "machine": "Advanced Micro Devices X86-64",
+    "abi": "UNIX - System V",
+    "build_id": [
+      "c079c88821af35a704b37d7cb8848bfea86b5556"
+    ],
+    "soname": [
+      "liboctomap.so.1.9"
+    ],
+    "needed": [
+      "liboctomath.so.1.9",
+      "libstdc++.so.6",
+      "libm.so.6",
+      "libgcc_s.so.1",
+      "libc.so.6"
+    ],
+    "runpath": [
+      "/opt/ros/noetic/lib"
+    ],
+    "initfirst": false,
+    "textrel": false,
+    "ifunc_definitions": [],
+    "irelative": 0,
+    "engine_imports": [],
+    "version_symbols": [
+      "CXXABI_1.3",
+      "CXXABI_1.3.9",
+      "GCC_3.0",
+      "GLIBCXX_3.4",
+      "GLIBCXX_3.4.10",
+      "GLIBCXX_3.4.11",
+      "GLIBCXX_3.4.15",
+      "GLIBCXX_3.4.20",
+      "GLIBCXX_3.4.21",
+      "GLIBCXX_3.4.9",
+      "GLIBC_2.14",
+      "GLIBC_2.2.5",
+      "GLIBC_2.29",
+      "GLIBC_2.3.4",
+      "GLIBC_2.4"
+    ]
+  },
+  "/opt/ros/noetic/lib/liboctomath.so.1.9.8": {
+    "class": "ELF64",
+    "machine": "Advanced Micro Devices X86-64",
+    "abi": "UNIX - System V",
+    "build_id": [
+      "f273401b000f8736bc3d27b6e159729777602011"
+    ],
+    "soname": [
+      "liboctomath.so.1.9"
+    ],
+    "needed": [
+      "libstdc++.so.6",
+      "libm.so.6",
+      "libgcc_s.so.1",
+      "libc.so.6"
+    ],
+    "runpath": [
+      "/opt/ros/noetic/lib"
+    ],
+    "initfirst": false,
+    "textrel": false,
+    "ifunc_definitions": [],
+    "irelative": 0,
+    "engine_imports": [],
+    "version_symbols": [
+      "CXXABI_1.3",
+      "GCC_3.0",
+      "GLIBCXX_3.4",
+      "GLIBCXX_3.4.9",
+      "GLIBC_2.14",
+      "GLIBC_2.2.5",
+      "GLIBC_2.4"
+    ]
+  },
+  "/opt/ros/noetic/lib/x86_64-linux-gnu/libfcl.so.0.6.1": {
+    "class": "ELF64",
+    "machine": "Advanced Micro Devices X86-64",
+    "abi": "UNIX - GNU",
+    "build_id": [
+      "5657005d185cf1ac39a5933efd749a2d6a1213cd"
+    ],
+    "soname": [
+      "libfcl.so.0.6"
+    ],
+    "needed": [
+      "libccd.so.2",
+      "liboctomap.so.1.9",
+      "liboctomath.so.1.9",
+      "libstdc++.so.6",
+      "libm.so.6",
+      "libgcc_s.so.1",
+      "libc.so.6"
+    ],
+    "runpath": [
+      "/opt/ros/noetic/lib/x86_64-linux-gnu:/opt/ros/noetic/lib"
+    ],
+    "initfirst": false,
+    "textrel": false,
+    "ifunc_definitions": [],
+    "irelative": 0,
+    "engine_imports": [],
+    "version_symbols": [
+      "CXXABI_1.3",
+      "CXXABI_1.3.8",
+      "GCC_3.0",
+      "GLIBCXX_3.4",
+      "GLIBCXX_3.4.10",
+      "GLIBCXX_3.4.11",
+      "GLIBCXX_3.4.14",
+      "GLIBCXX_3.4.15",
+      "GLIBCXX_3.4.18",
+      "GLIBCXX_3.4.19",
+      "GLIBCXX_3.4.20",
+      "GLIBCXX_3.4.21",
+      "GLIBCXX_3.4.26",
+      "GLIBCXX_3.4.9",
+      "GLIBC_2.14",
+      "GLIBC_2.2.5",
+      "GLIBC_2.29",
+      "GLIBC_2.3.4",
+      "GLIBC_2.4"
+    ]
+  },
+  "/usr/lib/x86_64-linux-gnu/ld-2.31.so": {
+    "class": "ELF64",
+    "machine": "Advanced Micro Devices X86-64",
+    "abi": "UNIX - System V",
+    "build_id": [
+      "db3ae442c4308e6250049fb6159c302cf4274fa2"
+    ],
+    "soname": [
+      "ld-linux-x86-64.so.2"
+    ],
+    "needed": [],
+    "runpath": [],
+    "initfirst": false,
+    "textrel": false,
+    "ifunc_definitions": [],
+    "irelative": 0,
+    "engine_imports": [],
+    "version_symbols": [
+      "GLIBC_2.2.5",
+      "GLIBC_2.3",
+      "GLIBC_2.4",
+      "GLIBC_PRIVATE",
+      "ld"
+    ]
+  },
+  "/usr/lib/x86_64-linux-gnu/libc-2.31.so": {
+    "class": "ELF64",
+    "machine": "Advanced Micro Devices X86-64",
+    "abi": "UNIX - GNU",
+    "build_id": [
+      "5792732f783158c66fb4f3756458ca24e46e827d"
+    ],
+    "soname": [
+      "libc.so.6"
+    ],
+    "needed": [
+      "ld-linux-x86-64.so.2"
+    ],
+    "runpath": [],
+    "initfirst": false,
+    "textrel": false,
+    "ifunc_definitions": [
+      "31: 00000000000d0f10   224 IFUNC   GLOBAL DEFAULT   15 __gettimeofday@@GLIBC_2.2.5",
+      "71: 00000000000bcdb0    92 IFUNC   WEAK   DEFAULT   15 wmemset@@GLIBC_2.2.5",
+      "98: 000000000009f1d0    89 IFUNC   GLOBAL DEFAULT   15 strcpy@@GLIBC_2.2.5",
+      "109: 00000000000a1c50    60 IFUNC   GLOBAL DEFAULT   15 __rawmemchr@@GLIBC_2.2.5",
+      "122: 00000000000bcd20   105 IFUNC   WEAK   DEFAULT   15 wmemcmp@@GLIBC_2.2.5",
+      "187: 000000000009f710    99 IFUNC   GLOBAL DEFAULT   15 strncmp@@GLIBC_2.2.5",
+      "235: 000000000009f7e0    60 IFUNC   GLOBAL DEFAULT   15 strrchr@@GLIBC_2.2.5",
+      "331: 00000000000a0750    89 IFUNC   WEAK   DEFAULT   15 stpncpy@@GLIBC_2.2.5",
+      "395: 000000000012dbf0   183 IFUNC   GLOBAL DEFAULT   15 __mempcpy_chk@@GLIBC_2.3.4",
+      "425: 000000000009f780    89 IFUNC   GLOBAL DEFAULT   15 strncpy@@GLIBC_2.2.5",
+      "467: 00000000000d0df0   224 IFUNC   GLOBAL DEFAULT   15 time@@GLIBC_2.2.5",
+      "562: 00000000000a03d0    60 IFUNC   GLOBAL DEFAULT   15 memchr@@GLIBC_2.2.5",
+      "564: 000000000009f820    34 IFUNC   GLOBAL DEFAULT   15 strpbrk@@GLIBC_2.2.5",
+      "566: 00000000000a8bb0    60 IFUNC   WEAK   DEFAULT   15 memrchr@@GLIBC_2.2.5",
+      "594: 000000000009fae0    34 IFUNC   GLOBAL DEFAULT   15 strspn@@GLIBC_2.2.5",
+      "659: 00000000000a0750    89 IFUNC   GLOBAL DEFAULT   15 __stpncpy@@GLIBC_2.2.5",
+      "730: 00000000000a1c90    60 IFUNC   WEAK   DEFAULT   15 strchrnul@@GLIBC_2.2.5",
+      "797: 00000000000a07b0    76 IFUNC   GLOBAL DEFAULT   15 __strcasecmp@@GLIBC_2.2.5",
+      "825: 000000000009f630    60 IFUNC   GLOBAL DEFAULT   15 strlen@@GLIBC_2.2.5",
+      "827: 000000000012f060    92 IFUNC   GLOBAL DEFAULT   15 __wmemset_chk@@GLIBC_2.4",
+      "829: 00000000000bc7e0    60 IFUNC   WEAK   DEFAULT   15 wcschr@@GLIBC_2.2.5",
+      "895: 00000000000a0540   155 IFUNC   GLOBAL DEFAULT   15 memset@@GLIBC_2.2.5",
+      "916: 00000000000a02f0    37 IFUNC   GLOBAL DEFAULT   15 strstr@@GLIBC_2.2.5",
+      "920: 00000000000bdf50    73 IFUNC   WEAK   DEFAULT   15 wcsnlen@@GLIBC_2.2.5",
+      "921: 000000000009f230    34 IFUNC   GLOBAL DEFAULT   15 strcspn@@GLIBC_2.2.5",
+      "945: 00000000000a0410   105 IFUNC   GLOBAL DEFAULT   15 memcmp@@GLIBC_2.2.5",
+      "992: 00000000000a05e0   183 IFUNC   WEAK   DEFAULT   15 mempcpy@@GLIBC_2.2.5",
+      "1065: 00000000000a08a0    76 IFUNC   GLOBAL DEFAULT   15 __strncasecmp_l@@GLIBC_2.2.5",
+      "1177: 000000000009f670    60 IFUNC   WEAK   DEFAULT   15 strnlen@@GLIBC_2.2.5",
+      "1197: 00000000000a0950   183 IFUNC   GLOBAL DEFAULT   15 memcpy@@GLIBC_2.14",
+      "1222: 000000000012db30   183 IFUNC   GLOBAL DEFAULT   15 __memmove_chk@@GLIBC_2.3.4",
+      "1223: 00000000000bc820    60 IFUNC   WEAK   DEFAULT   15 wcscmp@@GLIBC_2.2.5",
+      "1268: 000000000009f0a0    89 IFUNC   GLOBAL DEFAULT   15 strcat@@GLIBC_2.2.5",
+      "1276: 00000000000a07b0    76 IFUNC   WEAK   DEFAULT   15 strcasecmp@@GLIBC_2.2.5",
+      "1342: 00000000000a05e0   183 IFUNC   GLOBAL DEFAULT   15 __mempcpy@@GLIBC_2.2.5",
+      "1349: 000000000010d460    34 IFUNC   GLOBAL DEFAULT   15 __sched_cpucount@@GLIBC_2.6",
+      "1472: 00000000000bc860    34 IFUNC   WEAK   DEFAULT   15 wcscpy@@GLIBC_2.2.5",
+      "1479: 000000000012dcb0   155 IFUNC   GLOBAL DEFAULT   15 __memset_chk@@GLIBC_2.3.4",
+      "1548: 000000000009f100    76 IFUNC   WEAK   DEFAULT   15 index@@GLIBC_2.2.5",
+      "1574: 00000000000a0800    76 IFUNC   WEAK   DEFAULT   15 strncasecmp@@GLIBC_2.2.5",
+      "1601: 000000000009f6b0    89 IFUNC   GLOBAL DEFAULT   15 strncat@@GLIBC_2.2.5",
+      "1688: 00000000000d0f10   224 IFUNC   WEAK   DEFAULT   15 gettimeofday@@GLIBC_2.2.5",
+      "1734: 000000000012da70   183 IFUNC   GLOBAL DEFAULT   15 __memcpy_chk@@GLIBC_2.3.4",
+      "1818: 000000000009f100    76 IFUNC   GLOBAL DEFAULT   15 strchr@@GLIBC_2.2.5",
+      "1865: 000000000009f7e0    60 IFUNC   WEAK   DEFAULT   15 rindex@@GLIBC_2.2.5",
+      "1891: 00000000000a06f0    89 IFUNC   GLOBAL DEFAULT   15 __stpcpy@@GLIBC_2.2.5",
+      "1984: 00000000000a08a0    76 IFUNC   WEAK   DEFAULT   15 strncasecmp_l@@GLIBC_2.3",
+      "2044: 00000000000a0850    76 IFUNC   GLOBAL DEFAULT   15 __strcasecmp_l@@GLIBC_2.2.5",
+      "2113: 00000000000a0850    76 IFUNC   WEAK   DEFAULT   15 strcasecmp_l@@GLIBC_2.3",
+      "2114: 00000000000bcce0    60 IFUNC   WEAK   DEFAULT   15 wmemchr@@GLIBC_2.2.5",
+      "2115: 00000000000a0480   183 IFUNC   GLOBAL DEFAULT   15 memmove@@GLIBC_2.2.5",
+      "2191: 00000000000a1c50    60 IFUNC   WEAK   DEFAULT   15 rawmemchr@@GLIBC_2.2.5",
+      "2194: 00000000000a0410   105 IFUNC   WEAK   DEFAULT   15 bcmp@@GLIBC_2.2.5",
+      "2222: 000000000009f150    89 IFUNC   GLOBAL DEFAULT   15 strcmp@@GLIBC_2.2.5",
+      "2258: 00000000000a06f0    89 IFUNC   WEAK   DEFAULT   15 stpcpy@@GLIBC_2.2.5",
+      "2286: 00000000000bc930    60 IFUNC   WEAK   DEFAULT   15 wcslen@@GLIBC_2.2.5",
+      "2312: 00000000000bc9d0    60 IFUNC   GLOBAL DEFAULT   15 wcsncmp@@GLIBC_2.2.5",
+      "2362: 00000000000bcac0    60 IFUNC   GLOBAL DEFAULT   15 wcsrchr@@GLIBC_2.2.5"
+    ],
+    "irelative": 40,
+    "engine_imports": [],
+    "version_symbols": [
+      "GLIBC_2.10",
+      "GLIBC_2.11",
+      "GLIBC_2.12",
+      "GLIBC_2.13",
+      "GLIBC_2.14",
+      "GLIBC_2.15",
+      "GLIBC_2.16",
+      "GLIBC_2.17",
+      "GLIBC_2.18",
+      "GLIBC_2.2.5",
+      "GLIBC_2.2.6",
+      "GLIBC_2.22",
+      "GLIBC_2.23",
+      "GLIBC_2.24",
+      "GLIBC_2.25",
+      "GLIBC_2.26",
+      "GLIBC_2.27",
+      "GLIBC_2.28",
+      "GLIBC_2.29",
+      "GLIBC_2.3",
+      "GLIBC_2.3.2",
+      "GLIBC_2.3.3",
+      "GLIBC_2.3.4",
+      "GLIBC_2.30",
+      "GLIBC_2.4",
+      "GLIBC_2.5",
+      "GLIBC_2.6",
+      "GLIBC_2.7",
+      "GLIBC_2.8",
+      "GLIBC_2.9",
+      "GLIBC_PRIVATE",
+      "libc.so.6"
+    ]
+  },
+  "/usr/lib/x86_64-linux-gnu/libccd.so.2.0": {
+    "class": "ELF64",
+    "machine": "Advanced Micro Devices X86-64",
+    "abi": "UNIX - System V",
+    "build_id": [
+      "e01d7efa285fc2110b86600b936934f6bc6ab068"
+    ],
+    "soname": [
+      "libccd.so.2"
+    ],
+    "needed": [
+      "libm.so.6",
+      "libc.so.6"
+    ],
+    "runpath": [],
+    "initfirst": false,
+    "textrel": false,
+    "ifunc_definitions": [],
+    "irelative": 0,
+    "engine_imports": [],
+    "version_symbols": [
+      "GLIBC_2.2.5",
+      "GLIBC_2.3.4",
+      "GLIBC_2.4"
+    ]
+  },
+  "/usr/lib/x86_64-linux-gnu/libcrypto.so.1.1": {
+    "class": "ELF64",
+    "machine": "Advanced Micro Devices X86-64",
+    "abi": "UNIX - System V",
+    "build_id": [
+      "6ca0e5126699c71d4f42c7a41d61bd4b3d214a6d"
+    ],
+    "soname": [
+      "libcrypto.so.1.1"
+    ],
+    "needed": [
+      "libdl.so.2",
+      "libpthread.so.0",
+      "libc.so.6"
+    ],
+    "runpath": [],
+    "initfirst": false,
+    "textrel": false,
+    "ifunc_definitions": [],
+    "irelative": 0,
+    "engine_imports": [],
+    "version_symbols": [
+      "GLIBC_2.14",
+      "GLIBC_2.15",
+      "GLIBC_2.16",
+      "GLIBC_2.17",
+      "GLIBC_2.2.5",
+      "GLIBC_2.25",
+      "GLIBC_2.3",
+      "GLIBC_2.3.2",
+      "GLIBC_2.3.4",
+      "GLIBC_2.4",
+      "GLIBC_2.7",
+      "OPENSSL_1_1_0",
+      "OPENSSL_1_1_0a",
+      "OPENSSL_1_1_0c",
+      "OPENSSL_1_1_0d",
+      "OPENSSL_1_1_0f",
+      "OPENSSL_1_1_0g",
+      "OPENSSL_1_1_0h",
+      "OPENSSL_1_1_0i",
+      "OPENSSL_1_1_0j",
+      "OPENSSL_1_1_1",
+      "OPENSSL_1_1_1b",
+      "OPENSSL_1_1_1c",
+      "OPENSSL_1_1_1d",
+      "OPENSSL_1_1_1e",
+      "libcrypto.so.1.1"
+    ]
+  },
+  "/usr/lib/x86_64-linux-gnu/libdl-2.31.so": {
+    "class": "ELF64",
+    "machine": "Advanced Micro Devices X86-64",
+    "abi": "UNIX - System V",
+    "build_id": [
+      "9c027be0ded30b025739f52dd6670772e0e56719"
+    ],
+    "soname": [
+      "libdl.so.2"
+    ],
+    "needed": [
+      "libc.so.6",
+      "ld-linux-x86-64.so.2"
+    ],
+    "runpath": [],
+    "initfirst": false,
+    "textrel": false,
+    "ifunc_definitions": [],
+    "irelative": 0,
+    "engine_imports": [],
+    "version_symbols": [
+      "GLIBC_2.2.5",
+      "GLIBC_2.3.3",
+      "GLIBC_2.3.4",
+      "GLIBC_2.4",
+      "GLIBC_PRIVATE",
+      "libdl.so.2"
+    ]
+  },
+  "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": {
+    "class": "ELF64",
+    "machine": "Advanced Micro Devices X86-64",
+    "abi": "UNIX - System V",
+    "build_id": [
+      "8296a8ef14673927602c39ff755abfe97732dc6f"
+    ],
+    "soname": [
+      "libgcc_s.so.1"
+    ],
+    "needed": [
+      "libc.so.6"
+    ],
+    "runpath": [],
+    "initfirst": false,
+    "textrel": false,
+    "ifunc_definitions": [],
+    "irelative": 0,
+    "engine_imports": [],
+    "version_symbols": [
+      "GCC_3.0",
+      "GCC_3.3",
+      "GCC_3.3.1",
+      "GCC_3.4",
+      "GCC_3.4.2",
+      "GCC_3.4.4",
+      "GCC_4.0.0",
+      "GCC_4.2.0",
+      "GCC_4.3.0",
+      "GCC_4.7.0",
+      "GCC_4.8.0",
+      "GCC_7.0.0",
+      "GLIBC_2.14",
+      "GLIBC_2.2.5",
+      "libgcc_s.so.1"
+    ]
+  },
+  "/usr/lib/x86_64-linux-gnu/libjson-c.so.4.0.0": {
+    "class": "ELF64",
+    "machine": "Advanced Micro Devices X86-64",
+    "abi": "UNIX - System V",
+    "build_id": [
+      "77b180874e310ed9b78e1b4cd9e90c5ff286d414"
+    ],
+    "soname": [
+      "libjson-c.so.4"
+    ],
+    "needed": [
+      "libc.so.6",
+      "ld-linux-x86-64.so.2"
+    ],
+    "runpath": [],
+    "initfirst": false,
+    "textrel": false,
+    "ifunc_definitions": [],
+    "irelative": 0,
+    "engine_imports": [],
+    "version_symbols": [
+      "GLIBC_2.14",
+      "GLIBC_2.2.5",
+      "GLIBC_2.3",
+      "GLIBC_2.3.4",
+      "GLIBC_2.4",
+      "GLIBC_2.8"
+    ]
+  },
+  "/usr/lib/x86_64-linux-gnu/libm-2.31.so": {
+    "class": "ELF64",
+    "machine": "Advanced Micro Devices X86-64",
+    "abi": "UNIX - GNU",
+    "build_id": [
+      "6608e39b1fb39ded19e6e080f424e4a84ff11178"
+    ],
+    "soname": [
+      "libm.so.6"
+    ],
+    "needed": [
+      "libc.so.6",
+      "ld-linux-x86-64.so.2"
+    ],
+    "runpath": [],
+    "initfirst": false,
+    "textrel": false,
+    "ifunc_definitions": [
+      "22: 000000000004ea80    46 IFUNC   GLOBAL DEFAULT   16 __exp2f_finite@GLIBC_2.15",
+      "28: 0000000000038890    34 IFUNC   WEAK   DEFAULT   16 truncf32x@@GLIBC_2.27",
+      "70: 0000000000046710    46 IFUNC   WEAK   DEFAULT   16 cosf32@@GLIBC_2.27",
+      "89: 0000000000047500    34 IFUNC   WEAK   DEFAULT   16 floorf@@GLIBC_2.2.5",
+      "103: 000000000002c520    77 IFUNC   GLOBAL DEFAULT   16 __log_finite@GLIBC_2.15",
+      "109: 000000000003a3f0    57 IFUNC   WEAK   DEFAULT   16 fmaf64@@GLIBC_2.27",
+      "127: 0000000000045260    46 IFUNC   WEAK   DEFAULT   16 powf32@@GLIBC_2.27",
+      "132: 0000000000047c30    46 IFUNC   WEAK   DEFAULT   16 sinf32@@GLIBC_2.27",
+      "135: 000000000004ea80    46 IFUNC   WEAK   DEFAULT   16 exp2f32@@GLIBC_2.27",
+      "155: 00000000000466e0    34 IFUNC   WEAK   DEFAULT   16 ceilf@@GLIBC_2.2.5",
+      "157: 00000000000314e0    34 IFUNC   WEAK   DEFAULT   16 floor@@GLIBC_2.2.5",
+      "166: 0000000000038e70    34 IFUNC   WEAK   DEFAULT   16 nearbyintf32x@@GLIBC_2.27",
+      "167: 0000000000033140    77 IFUNC   WEAK   DEFAULT   16 cosf64@@GLIBC_2.27",
+      "170: 0000000000044d40    46 IFUNC   WEAK   DEFAULT   16 logf32@@GLIBC_2.27",
+      "184: 0000000000047f50    34 IFUNC   WEAK   DEFAULT   16 truncf32@@GLIBC_2.27",
+      "200: 00000000000249e0    65 IFUNC   GLOBAL DEFAULT   16 __acos_finite@GLIBC_2.15",
+      "223: 00000000000386a0    77 IFUNC   WEAK   DEFAULT   16 tanf64@@GLIBC_2.27",
+      "236: 00000000000466e0    34 IFUNC   WEAK   DEFAULT   16 ceilf32@@GLIBC_2.27",
+      "241: 00000000000330f0    77 IFUNC   WEAK   DEFAULT   16 sinf64@@GLIBC_2.27",
+      "262: 0000000000030320    77 IFUNC   WEAK   DEFAULT   16 atanf64@@GLIBC_2.27",
+      "294: 0000000000028b90    77 IFUNC   GLOBAL DEFAULT   16 __atan2_finite@GLIBC_2.15",
+      "313: 0000000000038890    34 IFUNC   WEAK   DEFAULT   16 truncf64@@GLIBC_2.27",
+      "322: 00000000000482a0    46 IFUNC   GLOBAL DEFAULT   16 log2f@@GLIBC_2.27",
+      "342: 0000000000048370    46 IFUNC   WEAK   DEFAULT   16 sincosf@@GLIBC_2.2.5",
+      "360: 00000000000304e0    34 IFUNC   WEAK   DEFAULT   16 ceilf64@@GLIBC_2.27",
+      "372: 0000000000047b00    34 IFUNC   WEAK   DEFAULT   16 rintf32@@GLIBC_2.27",
+      "401: 00000000000482a0    46 IFUNC   WEAK   DEFAULT   16 log2f32@@GLIBC_2.27",
+      "412: 0000000000030320    77 IFUNC   WEAK   DEFAULT   16 atan@@GLIBC_2.2.5",
+      "416: 0000000000031c40    34 IFUNC   WEAK   DEFAULT   16 rint@@GLIBC_2.2.5",
+      "434: 0000000000044d40    46 IFUNC   GLOBAL DEFAULT   16 __logf_finite@GLIBC_2.15",
+      "447: 00000000000421d0    46 IFUNC   GLOBAL DEFAULT   16 __expf_finite@GLIBC_2.15",
+      "475: 00000000000304e0    34 IFUNC   WEAK   DEFAULT   16 ceilf32x@@GLIBC_2.27",
+      "487: 0000000000031c40    34 IFUNC   WEAK   DEFAULT   16 rintf64@@GLIBC_2.27",
+      "503: 00000000000314e0    34 IFUNC   WEAK   DEFAULT   16 floorf32x@@GLIBC_2.27",
+      "506: 00000000000482a0    46 IFUNC   GLOBAL DEFAULT   16 __log2f_finite@GLIBC_2.15",
+      "513: 00000000000386a0    77 IFUNC   WEAK   DEFAULT   16 tanf32x@@GLIBC_2.27",
+      "515: 00000000000484e0    57 IFUNC   WEAK   DEFAULT   16 fmaf@@GLIBC_2.2.5",
+      "534: 0000000000033140    77 IFUNC   WEAK   DEFAULT   16 cosf32x@@GLIBC_2.27",
+      "558: 00000000000304e0    34 IFUNC   WEAK   DEFAULT   16 ceil@@GLIBC_2.2.5",
+      "565: 0000000000047c30    46 IFUNC   WEAK   DEFAULT   16 sinf@@GLIBC_2.2.5",
+      "594: 0000000000033140    77 IFUNC   WEAK   DEFAULT   16 cos@@GLIBC_2.2.5",
+      "598: 0000000000048370    46 IFUNC   WEAK   DEFAULT   16 sincosf32@@GLIBC_2.27",
+      "618: 0000000000047500    34 IFUNC   WEAK   DEFAULT   16 floorf32@@GLIBC_2.27",
+      "621: 00000000000421d0    46 IFUNC   WEAK   DEFAULT   16 expf32@@GLIBC_2.27",
+      "626: 000000000002cdd0    65 IFUNC   GLOBAL DEFAULT   16 __pow_finite@GLIBC_2.15",
+      "644: 0000000000048340    34 IFUNC   WEAK   DEFAULT   16 nearbyintf32@@GLIBC_2.27",
+      "724: 00000000000314e0    34 IFUNC   WEAK   DEFAULT   16 floorf64@@GLIBC_2.27",
+      "741: 0000000000038e70    34 IFUNC   WEAK   DEFAULT   16 nearbyintf64@@GLIBC_2.27",
+      "755: 00000000000386a0    77 IFUNC   WEAK   DEFAULT   16 tan@@GLIBC_2.2.5",
+      "763: 00000000000290d0    77 IFUNC   GLOBAL DEFAULT   16 __exp_finite@GLIBC_2.15",
+      "766: 0000000000047b00    34 IFUNC   WEAK   DEFAULT   16 rintf@@GLIBC_2.2.5",
+      "782: 0000000000038890    34 IFUNC   WEAK   DEFAULT   16 trunc@@GLIBC_2.2.5",
+      "788: 0000000000048340    34 IFUNC   WEAK   DEFAULT   16 nearbyintf@@GLIBC_2.2.5",
+      "812: 000000000003a3f0    57 IFUNC   WEAK   DEFAULT   16 fma@@GLIBC_2.2.5",
+      "827: 0000000000038e70    34 IFUNC   WEAK   DEFAULT   16 nearbyint@@GLIBC_2.2.5",
+      "844: 0000000000045260    46 IFUNC   GLOBAL DEFAULT   16 __powf_finite@GLIBC_2.15",
+      "852: 0000000000044d40    46 IFUNC   GLOBAL DEFAULT   16 logf@@GLIBC_2.27",
+      "872: 0000000000046710    46 IFUNC   WEAK   DEFAULT   16 cosf@@GLIBC_2.2.5",
+      "885: 000000000003a3f0    57 IFUNC   WEAK   DEFAULT   16 fmaf32x@@GLIBC_2.27",
+      "955: 00000000000421d0    46 IFUNC   GLOBAL DEFAULT   16 expf@@GLIBC_2.27",
+      "958: 00000000000330f0    77 IFUNC   WEAK   DEFAULT   16 sin@@GLIBC_2.2.5",
+      "993: 00000000000330f0    77 IFUNC   WEAK   DEFAULT   16 sinf32x@@GLIBC_2.27",
+      "1024: 0000000000024990    65 IFUNC   GLOBAL DEFAULT   16 __asin_finite@GLIBC_2.15",
+      "1028: 0000000000045260    46 IFUNC   GLOBAL DEFAULT   16 powf@@GLIBC_2.27",
+      "1051: 0000000000047f50    34 IFUNC   WEAK   DEFAULT   16 truncf@@GLIBC_2.2.5",
+      "1072: 0000000000030320    77 IFUNC   WEAK   DEFAULT   16 atanf32x@@GLIBC_2.27",
+      "1081: 000000000004ea80    46 IFUNC   GLOBAL DEFAULT   16 exp2f@@GLIBC_2.27",
+      "1096: 0000000000031c40    34 IFUNC   WEAK   DEFAULT   16 rintf32x@@GLIBC_2.27",
+      "1102: 00000000000484e0    57 IFUNC   WEAK   DEFAULT   16 fmaf32@@GLIBC_2.27"
+    ],
+    "irelative": 16,
+    "engine_imports": [],
+    "version_symbols": [
+      "GLIBC_2.15",
+      "GLIBC_2.18",
+      "GLIBC_2.2.5",
+      "GLIBC_2.23",
+      "GLIBC_2.24",
+      "GLIBC_2.25",
+      "GLIBC_2.26",
+      "GLIBC_2.27",
+      "GLIBC_2.28",
+      "GLIBC_2.29",
+      "GLIBC_2.31",
+      "GLIBC_2.4",
+      "GLIBC_PRIVATE",
+      "libm.so.6"
+    ]
+  },
+  "/usr/lib/x86_64-linux-gnu/libpthread-2.31.so": {
+    "class": "ELF64",
+    "machine": "Advanced Micro Devices X86-64",
+    "abi": "UNIX - System V",
+    "build_id": [
+      "9753720502573b97dbac595b61fd72c2df18e078"
+    ],
+    "soname": [
+      "libpthread.so.0"
+    ],
+    "needed": [
+      "libc.so.6",
+      "ld-linux-x86-64.so.2"
+    ],
+    "runpath": [],
+    "initfirst": true,
+    "textrel": false,
+    "ifunc_definitions": [],
+    "irelative": 0,
+    "engine_imports": [],
+    "version_symbols": [
+      "GLIBC_2.11",
+      "GLIBC_2.12",
+      "GLIBC_2.14",
+      "GLIBC_2.18",
+      "GLIBC_2.2.5",
+      "GLIBC_2.2.6",
+      "GLIBC_2.28",
+      "GLIBC_2.3.2",
+      "GLIBC_2.3.3",
+      "GLIBC_2.3.4",
+      "GLIBC_2.30",
+      "GLIBC_2.31",
+      "GLIBC_2.4",
+      "GLIBC_2.7",
+      "GLIBC_PRIVATE",
+      "libpthread.so.0"
+    ]
+  },
+  "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.28": {
+    "class": "ELF64",
+    "machine": "Advanced Micro Devices X86-64",
+    "abi": "UNIX - GNU",
+    "build_id": [
+      "fcd5414020056f1d95855868e00f3a7d479630fd"
+    ],
+    "soname": [
+      "libstdc++.so.6"
+    ],
+    "needed": [
+      "libm.so.6",
+      "libc.so.6",
+      "ld-linux-x86-64.so.2",
+      "libgcc_s.so.1"
+    ],
+    "runpath": [],
+    "initfirst": false,
+    "textrel": false,
+    "ifunc_definitions": [],
+    "irelative": 0,
+    "engine_imports": [],
+    "version_symbols": [
+      "CXXABI_1.3",
+      "CXXABI_1.3.1",
+      "CXXABI_1.3.10",
+      "CXXABI_1.3.11",
+      "CXXABI_1.3.12",
+      "CXXABI_1.3.2",
+      "CXXABI_1.3.3",
+      "CXXABI_1.3.4",
+      "CXXABI_1.3.5",
+      "CXXABI_1.3.6",
+      "CXXABI_1.3.7",
+      "CXXABI_1.3.8",
+      "CXXABI_1.3.9",
+      "CXXABI_FLOAT128",
+      "CXXABI_TM_1",
+      "GCC_3.0",
+      "GCC_3.3",
+      "GCC_3.4",
+      "GCC_4.2.0",
+      "GLIBCXX_3.4",
+      "GLIBCXX_3.4.1",
+      "GLIBCXX_3.4.10",
+      "GLIBCXX_3.4.11",
+      "GLIBCXX_3.4.12",
+      "GLIBCXX_3.4.13",
+      "GLIBCXX_3.4.14",
+      "GLIBCXX_3.4.15",
+      "GLIBCXX_3.4.16",
+      "GLIBCXX_3.4.17",
+      "GLIBCXX_3.4.18",
+      "GLIBCXX_3.4.19",
+      "GLIBCXX_3.4.2",
+      "GLIBCXX_3.4.20",
+      "GLIBCXX_3.4.21",
+      "GLIBCXX_3.4.22",
+      "GLIBCXX_3.4.23",
+      "GLIBCXX_3.4.24",
+      "GLIBCXX_3.4.25",
+      "GLIBCXX_3.4.26",
+      "GLIBCXX_3.4.27",
+      "GLIBCXX_3.4.28",
+      "GLIBCXX_3.4.3",
+      "GLIBCXX_3.4.4",
+      "GLIBCXX_3.4.5",
+      "GLIBCXX_3.4.6",
+      "GLIBCXX_3.4.7",
+      "GLIBCXX_3.4.8",
+      "GLIBCXX_3.4.9",
+      "GLIBC_2.14",
+      "GLIBC_2.16",
+      "GLIBC_2.17",
+      "GLIBC_2.18",
+      "GLIBC_2.2.5",
+      "GLIBC_2.3",
+      "GLIBC_2.3.2",
+      "GLIBC_2.3.4",
+      "GLIBC_2.4",
+      "GLIBC_2.6",
+      "libstdc"
+    ]
+  },
+  "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06H_20261124T113958Z_95ce06/one_shot_build/native_one.so": {
+    "class": "ELF64",
+    "machine": "Advanced Micro Devices X86-64",
+    "abi": "UNIX - System V",
+    "build_id": [
+      "ca79c3436c22a1508b102b1dc27e3c49c247f52c"
+    ],
+    "soname": [],
+    "needed": [
+      "libmujoco.so.3.2.3",
+      "libfcl.so.0.6",
+      "libcrypto.so.1.1",
+      "libjson-c.so.4",
+      "libdl.so.2",
+      "libstdc++.so.6",
+      "libm.so.6",
+      "libgcc_s.so.1",
+      "libc.so.6"
+    ],
+    "runpath": [
+      "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco:/opt/ros/noetic/lib/x86_64-linux-gnu:/opt/ros/noetic/lib"
+    ],
+    "initfirst": false,
+    "textrel": false,
+    "ifunc_definitions": [],
+    "irelative": 0,
+    "engine_imports": [
+      "3: 0000000000000000     0 OBJECT  GLOBAL DEFAULT  UND mjcb_act_dyn",
+      "25: 0000000000000000     0 OBJECT  GLOBAL DEFAULT  UND mjcb_contactfilter",
+      "36: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND mj_step",
+      "39: 0000000000000000     0 OBJECT  GLOBAL DEFAULT  UND mjcb_sensor",
+      "42: 0000000000000000     0 OBJECT  GLOBAL DEFAULT  UND mjcb_passive",
+      "46: 0000000000000000     0 OBJECT  GLOBAL DEFAULT  UND mjcb_time",
+      "49: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND mj_saveModel",
+      "72: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND mj_makeData",
+      "75: 0000000000000000     0 OBJECT  GLOBAL DEFAULT  UND mjcb_control",
+      "77: 0000000000000000     0 OBJECT  GLOBAL DEFAULT  UND mjcb_act_bias",
+      "81: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND mj_version",
+      "85: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND mj_getState",
+      "98: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND mj_deleteData",
+      "109: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND mj_deleteModel",
+      "119: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND mj_addBufferVFS",
+      "122: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND mj_name2id",
+      "133: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND mj_sizeModel",
+      "148: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND mj_stateSize",
+      "154: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND mj_id2name",
+      "164: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND mj_defaultVFS",
+      "168: 0000000000000000     0 OBJECT  GLOBAL DEFAULT  UND mjcb_act_gain",
+      "170: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND mj_kinematics",
+      "197: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND mj_loadModel",
+      "216: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND mj_deleteVFS",
+      "224: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND mj_setState"
+    ],
+    "version_symbols": [
+      "CXXABI_1.3",
+      "CXXABI_1.3.8",
+      "CXXABI_1.3.9",
+      "GCC_3.0",
+      "GLIBCXX_3.4",
+      "GLIBCXX_3.4.11",
+      "GLIBCXX_3.4.20",
+      "GLIBCXX_3.4.21",
+      "GLIBCXX_3.4.26",
+      "GLIBCXX_3.4.9",
+      "GLIBC_2.14",
+      "GLIBC_2.17",
+      "GLIBC_2.2.5",
+      "GLIBC_2.3.4",
+      "GLIBC_2.4",
+      "GLIBC_2.6",
+      "OPENSSL_1_1_0",
+      "OPENSSL_1_1_1"
+    ]
+  },
+  "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-ROBUST-06H_20261124T113958Z_95ce06/zero_budget_build/native_zero.so": {
+    "class": "ELF64",
+    "machine": "Advanced Micro Devices X86-64",
+    "abi": "UNIX - System V",
+    "build_id": [
+      "ac9abcb8b6dacfc5958ad9d4bbd4eb2398cc6106"
+    ],
+    "soname": [],
+    "needed": [
+      "libmujoco.so.3.2.3",
+      "libfcl.so.0.6",
+      "libcrypto.so.1.1",
+      "libjson-c.so.4",
+      "libdl.so.2",
+      "libstdc++.so.6",
+      "libm.so.6",
+      "libgcc_s.so.1",
+      "libc.so.6"
+    ],
+    "runpath": [
+      "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-REUSE-01_20261119T012026Z_3b8ebc/source_snapshot/.worktrees/protocol-v3-upgrade/.runtime/mujoco-3.2.3/mujoco:/opt/ros/noetic/lib/x86_64-linux-gnu:/opt/ros/noetic/lib"
+    ],
+    "initfirst": false,
+    "textrel": false,
+    "ifunc_definitions": [],
+    "irelative": 0,
+    "engine_imports": [
+      "3: 0000000000000000     0 OBJECT  GLOBAL DEFAULT  UND mjcb_act_dyn",
+      "25: 0000000000000000     0 OBJECT  GLOBAL DEFAULT  UND mjcb_contactfilter",
+      "38: 0000000000000000     0 OBJECT  GLOBAL DEFAULT  UND mjcb_sensor",
+      "41: 0000000000000000     0 OBJECT  GLOBAL DEFAULT  UND mjcb_passive",
+      "44: 0000000000000000     0 OBJECT  GLOBAL DEFAULT  UND mjcb_time",
+      "47: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND mj_saveModel",
+      "70: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND mj_makeData",
+      "72: 0000000000000000     0 OBJECT  GLOBAL DEFAULT  UND mjcb_control",
+      "74: 0000000000000000     0 OBJECT  GLOBAL DEFAULT  UND mjcb_act_bias",
+      "78: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND mj_version",
+      "82: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND mj_getState",
+      "95: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND mj_deleteData",
+      "106: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND mj_deleteModel",
+      "116: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND mj_addBufferVFS",
+      "119: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND mj_name2id",
+      "130: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND mj_sizeModel",
+      "143: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND mj_stateSize",
+      "148: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND mj_id2name",
+      "158: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND mj_defaultVFS",
+      "162: 0000000000000000     0 OBJECT  GLOBAL DEFAULT  UND mjcb_act_gain",
+      "164: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND mj_kinematics",
+      "190: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND mj_loadModel",
+      "207: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND mj_deleteVFS",
+      "214: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND mj_setState"
+    ],
+    "version_symbols": [
+      "CXXABI_1.3",
+      "CXXABI_1.3.8",
+      "CXXABI_1.3.9",
+      "GCC_3.0",
+      "GLIBCXX_3.4",
+      "GLIBCXX_3.4.11",
+      "GLIBCXX_3.4.20",
+      "GLIBCXX_3.4.21",
+      "GLIBCXX_3.4.26",
+      "GLIBCXX_3.4.9",
+      "GLIBC_2.14",
+      "GLIBC_2.17",
+      "GLIBC_2.2.5",
+      "GLIBC_2.3.4",
+      "GLIBC_2.4",
+      "GLIBC_2.6",
+      "OPENSSL_1_1_0",
+      "OPENSSL_1_1_1"
+    ]
+  }
+}

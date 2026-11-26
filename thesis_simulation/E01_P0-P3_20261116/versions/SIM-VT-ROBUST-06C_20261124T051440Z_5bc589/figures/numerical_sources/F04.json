@@ -1,0 +1,39 @@
+{
+  "title": "第一阶段三个物理来源的接触期共观测",
+  "note": "每组 13 个接触曝光，同一 carton 代理。REAPPEAR 的重新入画已成功，后续接触期合格共观测为零。",
+  "values": [
+    {
+      "version": "ONLINE",
+      "source_group": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+      "formal_exposures": "1013",
+      "contact_exposures": "13",
+      "usable_contact": "13",
+      "paired_tactile": "82",
+      "longest_sim_s": "0.803999999998",
+      "file_sha256": "fd95de16d34ed5a3b82d3d69d1f4de50b7c1ccd1c867108f5e7f1d632b1b8f6d"
+    },
+    {
+      "version": "INDEP",
+      "source_group": "SIM-VT-M3-INDEP-01_20261122T042025Z_e2d526_physical_source_01",
+      "formal_exposures": "1012",
+      "contact_exposures": "13",
+      "usable_contact": "13",
+      "paired_tactile": "82",
+      "longest_sim_s": "0.817999999998",
+      "file_sha256": "3d005b70274b82b1da17a1de4bc20d690d42179425fe62b4c9d879a1558a2cff"
+    },
+    {
+      "version": "REAPPEAR",
+      "source_group": "SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877_physical_source_01",
+      "formal_exposures": "1424",
+      "contact_exposures": "13",
+      "usable_contact": "0",
+      "paired_tactile": "0",
+      "longest_sim_s": "0.0",
+      "file_sha256": "e5fc8c704c3d213310de3245af757d639f8b21d7c8bedd269c21f758878c793f"
+    }
+  ],
+  "inputs": {
+    "thesis_summary/联合观测分母.csv": "8b463eb33ce249105690c5a955d1f108f23addc10be4b6febc6f1b20a21c7c60"
+  }
+}

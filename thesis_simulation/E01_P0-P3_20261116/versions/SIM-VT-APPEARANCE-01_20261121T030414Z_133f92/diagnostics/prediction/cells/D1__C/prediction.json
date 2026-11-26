@@ -1,0 +1,253 @@
+{
+  "cell_id": "D1__C",
+  "state_id": "D1",
+  "condition_id": "C",
+  "source_state": {
+    "path": "evidence/static_sources/D1/state.json",
+    "sha256": "b835a59d5a6b5e4266bff66ff16015fa489087a936bde98ca64a6a220a747b01"
+  },
+  "source_group_id": "SIM-VT-SETTLE-03_20261119T161332Z_970a5b_constant_ref",
+  "source_run_id": "ANCHOR-01_candidate_01_static_preview",
+  "source_step": 228,
+  "simulation_time_s": 0.45600000000000035,
+  "exposure_id": "APPEARANCE-01-static-D1__C",
+  "scope": "STATIC_DIAGNOSTIC_ZERO_STEP",
+  "formal_run_exposure": false,
+  "new_mj_steps": 0,
+  "ctrl_writes": 0,
+  "model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+  "visual_model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+  "renderer_sha256": "4ddd520cb54c097c882c2cacd463cafde7e2213b6068a9e098e28550172566f3",
+  "appearance_config_sha256": "27bc1939e596e08dd081749cd4d648282dda4c3d1780cb7abd232e3a8b3e1b85",
+  "appearance_config": {
+    "path": "configs/appearances/C.json",
+    "sha256": "27bc1939e596e08dd081749cd4d648282dda4c3d1780cb7abd232e3a8b3e1b85"
+  },
+  "rgba": [
+    0.6499999761581421,
+    0.6499999761581421,
+    0.6499999761581421,
+    1.0
+  ],
+  "effective_appearance": {
+    "config_sha256": "27bc1939e596e08dd081749cd4d648282dda4c3d1780cb7abd232e3a8b3e1b85",
+    "config_path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-APPEARANCE-01_20261121T030414Z_133f92/configs/appearances/C.json",
+    "condition_id": "C",
+    "scope": "renderer_only",
+    "physical_model_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+    "visual_model_source_sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57",
+    "renderer_sha256": "4ddd520cb54c097c882c2cacd463cafde7e2213b6068a9e098e28550172566f3",
+    "adapter_sha256": "b9ca3e4fef767abf2ceb6eac76e5596a931d80fdd88d61eda7c6e7e3c7f83076",
+    "requested_rgba": [
+      0.6499999761581421,
+      0.6499999761581421,
+      0.6499999761581421,
+      1.0
+    ],
+    "capture_init_model_worktop_rgba": [
+      0.6499999761581421,
+      0.6499999761581421,
+      0.6499999761581421,
+      0.3499999940395355
+    ],
+    "support_geom_name": "carton_work_support_geom",
+    "support_geom_id": 23,
+    "model_worktop_rgba": [
+      0.6499999761581421,
+      0.6499999761581421,
+      0.6499999761581421,
+      1.0
+    ],
+    "geom_matid": -1,
+    "geom_group": 0,
+    "geom_bodyid": 10,
+    "scene_worktop_rgba": [
+      0.6499999761581421,
+      0.6499999761581421,
+      0.6499999761581421,
+      1.0
+    ],
+    "scene_worktop_matid": -1,
+    "scene_worktop_texid": null,
+    "scene_worktop_category": 2,
+    "scene_worktop_transparent": false
+  },
+  "gl_renderer": "llvmpipe (LLVM 12.0.0, 256 bits)",
+  "camera_intrinsics": {
+    "fx": 395.7682863998875,
+    "fy": 395.6027697899764,
+    "cx": 324.99611179130596,
+    "cy": 250.83398266135788,
+    "width": 653,
+    "height": 489,
+    "near_m": 0.0193610992282629,
+    "far_m": 96.80549621582031,
+    "depth_unit": "m",
+    "pixel_convention": "integer coordinates at pixel centers, x right and y down",
+    "method": "actual MuJoCo GL perspective frustum",
+    "nominal_camera_intrinsics": {
+      "fx": 395.7682800292969,
+      "fy": 395.6027526855469,
+      "cx": 324.9961242675781,
+      "cy": 250.833984375,
+      "width": 653,
+      "height": 489
+    },
+    "nominal_minus_rendered_px": {
+      "fx": -6.370590597271075e-06,
+      "fy": -1.7104429502978746e-05,
+      "cx": 1.247627216116598e-05,
+      "cy": 1.7136421206487285e-06
+    }
+  },
+  "camera_pose": {
+    "position_m": [
+      -0.06507705550058,
+      -0.2412440172185452,
+      0.21693680718843972
+    ],
+    "R_world_from_optical": [
+      [
+        -0.9460812404141918,
+        0.2961488516668225,
+        -0.13124840643895988
+      ],
+      [
+        0.32204707933734056,
+        0.8163011058161851,
+        -0.47951869967036925
+      ],
+      [
+        -0.03487069294741273,
+        -0.4959318121472905,
+        -0.8676610354704605
+      ]
+    ],
+    "optical_axes": "x right y down z forward"
+  },
+  "camera_name": "unknown_rgbd",
+  "depth_unit": "m",
+  "rgb": {
+    "path": "diagnostics/prediction/cells/D1__C/rgb.png",
+    "sha256": "a8e0687f1a96820b89f74bb99a96e785fdf7bcad3530dcb84cb68b59e20bde5d"
+  },
+  "depth": {
+    "path": "diagnostics/prediction/cells/D1__C/depth.npy",
+    "sha256": "7c7cf14b4b524542a7dac7686c3a19a6d7cf570ad91a7130287814ab717f38c0"
+  },
+  "support": {
+    "path": "diagnostics/prediction/cells/D1__C/support.npy",
+    "sha256": "3699fa85eda8d825fe3d950de8c0e11a1fd29e67b80f5556242dd9a8d7b4bf6f"
+  },
+  "captured_state": {
+    "path": "diagnostics/prediction/cells/D1__C/state.npy",
+    "sha256": "3c33fcab714317a106f654c830bb94712486b39fb5abc7209672575f7d86b49c"
+  },
+  "capture_started_ns": 56399899729390,
+  "capture_complete_ns": 56400053144995,
+  "clock_domain": "CLOCK_MONOTONIC",
+  "rgb_decoder": {
+    "channel_order": "BGR",
+    "layout": "HWC",
+    "shape": [
+      489,
+      653,
+      3
+    ],
+    "dtype": "uint8",
+    "channel_min": [
+      0,
+      0,
+      0
+    ],
+    "channel_max": [
+      255,
+      255,
+      255
+    ],
+    "decoded_bytes_sha256": "4306a4ef74ede0ae031e72f8f519e1545c36d6205740405712eb4af37d7f74c9"
+  },
+  "actual_preprocess": {
+    "letterbox": [
+      {
+        "original_hw": [
+          489,
+          653
+        ],
+        "requested_hw": [
+          640,
+          640
+        ],
+        "ratio_wh": [
+          0.9800918836140888,
+          0.9800918836140888
+        ],
+        "resized_wh": [
+          640,
+          479
+        ],
+        "padding_ltrb_px": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "pad_value": 114,
+        "auto_minimum_rect": true,
+        "center": true,
+        "interpolation": 1,
+        "stride": 32
+      }
+    ],
+    "preprocess": [
+      {
+        "api": "BasePredictor.preprocess",
+        "decoded_layout": "BGR HWC",
+        "decode_shape": [
+          489,
+          653,
+          3
+        ],
+        "decode_u8_hash": "4306a4ef74ede0ae031e72f8f519e1545c36d6205740405712eb4af37d7f74c9",
+        "decode_dtype": "uint8",
+        "actual_tensor_bchw": [
+          1,
+          3,
+          480,
+          640
+        ],
+        "tensor_channel_order": "RGB",
+        "tensor_dtype": "torch.float32",
+        "device": "cpu",
+        "tensor_min": 0.0,
+        "tensor_max": 1.0,
+        "tensor_bytes_sha256": "44db984df2477942f2a00cbcba846ef96b9096928b285198b0d1f173216773c0"
+      }
+    ]
+  },
+  "preprocess_recorder_sha256": "f3640526279caa2b037e884eef24933227e86964e6be3fed2ab1fd7b0a1bee26",
+  "frozen_detector": {
+    "scheduled": true,
+    "status": "no_detection",
+    "frozen_accepted": false,
+    "accepted_detector_anchor": false,
+    "detector": null,
+    "prediction_depth": null,
+    "model_output_counts": {
+      "boxes_after_threshold_and_nms": 0,
+      "masks_before_wrapper_acceptance": 0
+    },
+    "input_sha256": "a8e0687f1a96820b89f74bb99a96e785fdf7bcad3530dcb84cb68b59e20bde5d",
+    "error": null,
+    "exception_chain": null,
+    "inference_started_ns": 56400237377859,
+    "inference_complete_ns": 56400524763520
+  },
+  "detection_status": "no_detection",
+  "detector": null,
+  "accepted_detector_anchor": false,
+  "prediction_depth": null,
+  "predicted_mask": null,
+  "baseline_readback": null,
+  "supervision_accessed": false
+}

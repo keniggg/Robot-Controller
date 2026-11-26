@@ -1,0 +1,11 @@
+{
+  "target_horizontal_displacement_max_m": 0.002,
+  "target_bottom_clearance_max_m": 1e-12,
+  "qualified_side_force_definition": "normal solved contact with frozen 1e-6 N sensor minimum",
+  "support_guard": "retain original characterization support active, footprint, vertical bounds, orientation and penetration",
+  "numerical_bottom_clearance_scope": "test of no lift with positive support retained; 1e-12 m arithmetic tolerance, no soft contact depth limit",
+  "horizontal_basis": "same sim single-finger object-motion cap declared in frozen contact-region validation",
+  "phase_use": "finite_closure and post_stop_observe only; before closure inherit settled-source drift checks",
+  "stop_feedback_target_duration_s": 0.5,
+  "maximum_post_request_hold_s": 1.0
+}

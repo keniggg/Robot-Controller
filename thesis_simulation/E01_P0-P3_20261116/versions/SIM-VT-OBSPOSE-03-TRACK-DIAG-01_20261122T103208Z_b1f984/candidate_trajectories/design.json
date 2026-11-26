@@ -1,0 +1,103 @@
+{
+  "original_A": [
+    -1.8620476160152943,
+    -0.7316968510956436,
+    1.149646004213198,
+    0.0052395520586876335,
+    -1.0805313516892976,
+    1.0112842983012489
+  ],
+  "original_B": [
+    -1.8748377716001374,
+    -0.6682871643416028,
+    1.1179555910262458,
+    0.18328125005569168,
+    -1.2294125218572143,
+    0.9255590990958695
+  ],
+  "initial_measured_arm": [
+    -1.825812095499217,
+    0.3349661807422812,
+    -0.11920352649293574,
+    -0.010730818460017506,
+    -0.37276890309543714,
+    -0.006152439222218725
+  ],
+  "source": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/audit/init/independent_camera_settled/observed_start.json",
+    "sha256": "e7793bc1944ade79ccf794d042c3d4a45ca386ce7d719cebb5747a10f98898cf"
+  },
+  "previous_design": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/configs/native_routes_frozen_AB.json",
+    "sha256": "137eb3594e05bce048a6d7100f28ac8abf11d8afa77011295e72799c0809d637"
+  },
+  "rules": "Only two fixed waypoints; 89% linear progression approaching old bottleneck. Pitch (+0.13 J2,+0.04 J3) and lateral yaw (+0.14 J1,+0.055 J2) are prespecified design offsets in radians. All endpoints identical. No gain or collision change.",
+  "via": {
+    "VIA_PITCH": [
+      -1.8580617087585258,
+      -0.48436391759347186,
+      1.0500725558355233,
+      0.003482811301630067,
+      -1.002677482343973,
+      0.8993662571736675
+    ],
+    "VIA_YAW": [
+      -1.7180617087585257,
+      -0.5593639175934718,
+      1.0100725558355232,
+      0.003482811301630067,
+      -1.002677482343973,
+      0.8993662571736675
+    ]
+  },
+  "slow_scale": 1.35,
+  "dt": 0.002,
+  "sample_stride": 8,
+  "primary_budget": "joint-radius displacement guarantee plus original FCL accepted positions and between-sample velocity bound",
+  "carton_evidence": "recorded position + quaternion drift versus fixed original source",
+  "rigid_radius_m_per_rad_or_m": [
+    0.7714102459445998,
+    0.7285402167866905,
+    0.5037321489510365,
+    0.4051093721700109,
+    0.28235928052035064,
+    0.22492901846279076,
+    1.0,
+    1.0
+  ],
+  "uncertainty": "historical absolute maxima only; no confidence interpretation",
+  "native_route": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/fcl_frozen_AB/route_summary.json",
+    "sha256": "e44f030b37f29dea41339c9fe5a5935c8b2a61f6957e029d8a323ad370bf7245"
+  },
+  "packet": {
+    "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/plans/native_formal_reference.npz",
+    "sha256": "c04048df5c6426073e9b57a9ccf46e90e73569a118245939fbd3536e37305038"
+  },
+  "inputs": [
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/raw/physics/formal_001/physics_trace.jsonl",
+      "sha256": "e96b3ba08ceb81408eb5e60ee60017b6730355559ddb9aa0d4d8ac742c574baa"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877/models/frozen_scene/model.xml",
+      "sha256": "f2dc05fafac156151564496982ebadad54f828720a2fc76e673458cd1a8fae57"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877/models/research/observed_state_measured_camera_collision.urdf",
+      "sha256": "9fd279d45fffdebc7314fa76a311290c0a7ffe29ff1abce3f020684389fa34ec"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-M3-REAPPEAR-01_20261122T055733Z_d27877/models/research/alicia_original.srdf",
+      "sha256": "ac14d9a4de083d30444b3c8e762bc166a61382ec334ac455a93ac792ae6a42c2"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-OBSPOSE-03_20261122T093211Z_dc1228/source_snapshot/native_build/native_measured",
+      "sha256": "0229eba576122569c000e753645a4e93e84273b709c3f773a5dd33f5345ff5a7"
+    },
+    {
+      "path": "/home/zhuyupei/ssd_data/大论文/E01_P0-P3_20261116/versions/SIM-VT-FIXTURE-02_20261119T095348Z_f41a80/plans/native_stationary/native/native_configuration.json",
+      "sha256": "2be22dd69bb8a75e097098f9e1e1bb94c15bf9ee2612bdd791e7189ffbb0ba3e"
+    }
+  ]
+}

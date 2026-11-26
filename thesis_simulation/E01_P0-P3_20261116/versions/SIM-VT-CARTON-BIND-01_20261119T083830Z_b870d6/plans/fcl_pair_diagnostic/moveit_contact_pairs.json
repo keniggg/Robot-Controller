@@ -1,0 +1,57 @@
+{
+    "schema": "1",
+    "ros_connections": "0",
+    "state_count": "1",
+    "scope": "actual MoveIt RobotModel\/PlanningScene\/FCL evaluation, no planning or execution",
+    "states": [
+        {
+            "collision": "true",
+            "bounds": "true",
+            "contacts": [
+                {
+                    "first": "base_link",
+                    "second": "observed_support",
+                    "depth_m": "1.4901160860780749e-10"
+                },
+                {
+                    "first": "base_link",
+                    "second": "observed_support",
+                    "depth_m": "1.4901160860780749e-10"
+                },
+                {
+                    "first": "base_link",
+                    "second": "observed_support",
+                    "depth_m": "1.4901160860780749e-10"
+                },
+                {
+                    "first": "base_link",
+                    "second": "observed_support",
+                    "depth_m": "1.4901160860780749e-10"
+                },
+                {
+                    "first": "base_link",
+                    "second": "observed_support",
+                    "depth_m": "1.4901160860780749e-10"
+                }
+            ],
+            "tool0_transform_row_major": [
+                "0.2818924001993714",
+                "0.95150928894368991",
+                "-0.12315335059880687",
+                "-0.063525423745086573",
+                "0.8410896864122569",
+                "-0.30683342514044687",
+                "-0.44544515782250294",
+                "-0.21857858196013691",
+                "-0.46163276976485285",
+                "0.021984591660003553",
+                "-0.88679866013023123",
+                "0.083548801215239638",
+                "0",
+                "0",
+                "0",
+                "1"
+            ]
+        }
+    ]
+}

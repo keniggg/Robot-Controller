@@ -1,0 +1,31 @@
+--- a/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/regional_stationary_depth.py
++++ b/src/alicia_flexible_grasp_supervisor/src/alicia_flexible_grasp/vision/regional_stationary_depth.py
+@@ -118,8 +118,9 @@
+     def _observe_nested_center_shadow(self, color, source, host):
+         """Observe a smaller fixed crop without affecting the five owners.
+ 
+-        This runs after production processing. Neither its result nor its
+-        private visual state is consulted by any production permission path.
++        Only an explicitly enabled, finite diagnostic wrapper may call this
++        after production processing. Normal process() never computes it.
++        Neither its result nor its private state supplies production permission.
+         """
+         report = self._nested_shadow_report('not_observed')
+         try:
+@@ -151,7 +152,7 @@
+             coordinate_domain='sdk_color_aligned_before_pair_rectification',
+             filtered_pixel_count=0, filtered_fraction=0., changed_pixel_count=0,
+             current_zero_pixels_preserved=True, regions=[],
+-            nested_center_shadow=self._nested_shadow_report('not_observed'))
++            nested_center_shadow=self._nested_shadow_report('diagnostic_disabled'))
+ 
+     def process(self, frame, color, source, host, encoder_active,
+                 aligned_to_color=False):
+@@ -249,7 +250,6 @@
+             report.update(active=bool(qualified_pixels), fully_active=qualified_pixels == current.size,
+                 filtered_pixel_count=qualified_pixels, filtered_fraction=qualified_pixels/float(current.size),
+                 changed_pixel_count=int(np.count_nonzero(output != current)))
+-            report['nested_center_shadow'] = self._observe_nested_center_shadow(color, source, host)
+             return output, report
+         except Exception:
+             self.reset()

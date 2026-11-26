@@ -1,0 +1,45 @@
+{
+  "status": "BLOCKED",
+  "effective_step_budget": 0,
+  "application_issued": false,
+  "M0_M6": "HOLD",
+  "expected_mjb_sha256": "d552981ff54d2c32d0db776b0d26658778e6f424652b55d996681e5da097f645",
+  "candidate_release_sha256": "564b5b76f98c0f69cb62e6c6862a69ecc10c5e13869f3592d4d5aea2c2f2ff7a",
+  "actual_this_round": {
+    "mj_step_calls": 0,
+    "integrations": 0,
+    "formal_trials": 0,
+    "actuator_dispatches": 0,
+    "hardware_connections": 0,
+    "rgbd_exposures": 0,
+    "yolo_forwards": 0,
+    "method_B_motion": 0,
+    "official_tickets_issued": 0,
+    "official_tickets_consumed": 0,
+    "xml_loads": 0,
+    "xml_compiles": 0,
+    "mjb_generated": 0,
+    "mjb_model_loads": 0,
+    "formal_native_workers": 0
+  },
+  "counter_scope": "06I operations. No worker or model API executed. Full-process counter experiment was ineligible; no measured before/after samples.",
+  "historical_06H": {
+    "all_contexts_steps_lower_bound": 2,
+    "exact_count": null,
+    "primary_steps": 0,
+    "formal_trials": 0
+  },
+  "formal_issuer": "UNBOUND",
+  "witness": "NOT_DEPLOYED_IN_REVIEWED_CONFIGURATION",
+  "final_worker_readbacks": 0,
+  "final_native_pair_queries": 0,
+  "collision_count_in_final_worker": null,
+  "certificate_counts": [
+    247,
+    493,
+    986
+  ],
+  "matrix_sha256": "54febc8f20827e1d745ffbeb3fee6804d60c00f9c5c803ddbc1b2bb4882206c3",
+  "disposition": "Stop. No permission for a 2 ms step.",
+  "next_external_input": "Original MJB bytes of the specified SHA-256 and their provenance. Production trust enrollment and off-guest witness are independent remaining conditions."
+}

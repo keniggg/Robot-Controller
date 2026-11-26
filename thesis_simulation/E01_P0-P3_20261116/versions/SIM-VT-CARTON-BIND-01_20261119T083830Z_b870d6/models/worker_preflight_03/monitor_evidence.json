@@ -1,0 +1,41 @@
+{
+  "observation_decision": {
+    "evidence_scope": "not_evaluated",
+    "grasp_success": null,
+    "label": "尚未判定是否需要补视",
+    "motion_authorized": false,
+    "reason": "本轮为物理阶段测试，尚未重新运行完整补视决策。",
+    "reevaluated_in_current_run": false,
+    "schema": 1,
+    "source": null,
+    "source_stamp_ns": null,
+    "state": "not_evaluated"
+  },
+  "physical_fidelity": {
+    "camera": "已按记录的实测手眼调整安装姿态；镜头及深度噪声仍为理想模型",
+    "camera_mount_from_recorded_measurement": true,
+    "contact": "原模型质量、惯量和接触数值；物体材料摩擦尚无实测证书",
+    "driver": "现有位置伺服参数；尚未对 A 型硬件做动态辨识",
+    "engine": "MuJoCo 3.2.3",
+    "fidelity_level": "CAD 与物理方程仿真；尚未完成实机一致性标定",
+    "full_real_world_equivalence_verified": false,
+    "gravity_m_s2": [
+      0.0,
+      0.0,
+      -9.81
+    ],
+    "hardware_calibrated": false,
+    "object_attachment": false,
+    "physics_source": "Ubuntu real mj_step",
+    "qpos_prescribed_during_stepping": false,
+    "schema": 1,
+    "support_moved": false,
+    "target_freejoint": true,
+    "timestep_sec": 0.002,
+    "uncalibrated": [
+      "驱动动态响应",
+      "目标及指垫接触材料",
+      "相机深度噪声及当前安装复验"
+    ]
+  }
+}

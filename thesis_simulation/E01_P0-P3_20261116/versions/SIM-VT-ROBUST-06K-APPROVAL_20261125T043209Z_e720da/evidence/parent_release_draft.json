@@ -1,0 +1,10 @@
+{
+  "schema": "06K/release-inputs/v1",
+  "build_id": null,
+  "bindings": {},
+  "release_id": null,
+  "zero_elf_sha256": null,
+  "one_elf_sha256": null,
+  "official_budget": 0,
+  "issued": false
+}

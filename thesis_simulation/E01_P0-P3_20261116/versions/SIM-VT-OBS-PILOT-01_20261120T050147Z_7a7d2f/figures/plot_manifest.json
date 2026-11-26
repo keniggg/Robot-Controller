@@ -1,0 +1,88 @@
+[
+  {
+    "figure_id": "OBS-PILOT-01_camera_plan_only",
+    "outputs": {
+      "png": {
+        "path": "figures/thesis_png/OBS-PILOT-01_camera_plan_only.png",
+        "sha256": "ef8d820c9096673faacb2703b93410e84f9d4cfe9913eaffed87bb4fa628106b"
+      },
+      "pdf": {
+        "path": "figures/thesis_pdf/OBS-PILOT-01_camera_plan_only.pdf",
+        "sha256": "415078bfe88d6cc8b454e0746a72b52a4f40ed840d9a76aece5a4aa0b1452926"
+      },
+      "csv": {
+        "path": "figures/numerical_sources/OBS-PILOT-01_camera_plan_only.csv",
+        "sha256": "d6fe8576340ebbc16c20199ab9dec889defefacbc052f7d1bc6e7288b52f71f8"
+      }
+    },
+    "source": [
+      {
+        "path": "raw/physical/trajectory.jsonl",
+        "sha256": "f6a5f5664965d6801e07f53f3f553e6a317db146ff8cacee397807def7d23f8f"
+      },
+      {
+        "path": "plans/reference_trajectory.json",
+        "sha256": "a9ea47ddf345f25a30705c15283221d96a8434e398e85a6a27dc2e0324f3e99f"
+      },
+      {
+        "path": "plans/reference_camera_fk.json",
+        "sha256": "8802afadb322dbb5199851e9459efcf6c2b41949251824b3a88b841df49efab5"
+      }
+    ],
+    "configs": [
+      {
+        "path": "configs/observation_pilot_policy.json",
+        "sha256": "cb77a0fa887fd60a52058cc71af2af6a43e6ed2ef126fd1e998002de13fe63e7"
+      }
+    ],
+    "generator": {
+      "path": "source/plot_observation_pilot.py",
+      "sha256": "c998b102c654679b7a6bdb8671c6043f665e2c48ca1154ff3e366752014aed4c"
+    },
+    "run_id": "SIM-VT-OBS-PILOT-01_20261120T050147Z_7a7d2f_physical",
+    "source_step_min": 228,
+    "source_step_max": 228,
+    "scope": "simulation-derived | development pilot | single continued source group"
+  },
+  {
+    "figure_id": "OBS-PILOT-01_reference_plan_only",
+    "outputs": {
+      "png": {
+        "path": "figures/thesis_png/OBS-PILOT-01_reference_plan_only.png",
+        "sha256": "3cbf69fb4b146d36dfab20775b5a7a2602fe44d34c521061de2a859c6a261236"
+      },
+      "pdf": {
+        "path": "figures/thesis_pdf/OBS-PILOT-01_reference_plan_only.pdf",
+        "sha256": "920ad9f004283d82c52f900c00c553aaaa4e1a1103c78a2032d2508c9be800f0"
+      },
+      "csv": {
+        "path": "figures/numerical_sources/OBS-PILOT-01_reference_plan_only.csv",
+        "sha256": "9282453f9bb2c8a78f3102457b768d888722d5f94723f765202efe7e8f467171"
+      }
+    },
+    "source": [
+      {
+        "path": "raw/physical/trajectory.jsonl",
+        "sha256": "f6a5f5664965d6801e07f53f3f553e6a317db146ff8cacee397807def7d23f8f"
+      },
+      {
+        "path": "plans/reference_trajectory.json",
+        "sha256": "a9ea47ddf345f25a30705c15283221d96a8434e398e85a6a27dc2e0324f3e99f"
+      }
+    ],
+    "configs": [
+      {
+        "path": "configs/observation_pilot_policy.json",
+        "sha256": "cb77a0fa887fd60a52058cc71af2af6a43e6ed2ef126fd1e998002de13fe63e7"
+      }
+    ],
+    "generator": {
+      "path": "source/plot_observation_pilot.py",
+      "sha256": "c998b102c654679b7a6bdb8671c6043f665e2c48ca1154ff3e366752014aed4c"
+    },
+    "run_id": "SIM-VT-OBS-PILOT-01_20261120T050147Z_7a7d2f_physical",
+    "source_step_min": 228,
+    "source_step_max": 228,
+    "scope": "simulation-derived | development pilot | single continued source group"
+  }
+]

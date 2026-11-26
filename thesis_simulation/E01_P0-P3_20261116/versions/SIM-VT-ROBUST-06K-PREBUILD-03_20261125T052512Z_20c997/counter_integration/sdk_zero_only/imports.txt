@@ -1,0 +1,3 @@
+                 w __gmon_start__
+                 U __libc_start_main
+                 U dlopen

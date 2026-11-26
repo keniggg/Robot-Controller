@@ -1,0 +1,171 @@
+{
+  "P6": "PARTIAL",
+  "archived_fixed_finger_path_binding": "PASS",
+  "small_finger_domain_transfer": "PASS_CONDITIONAL",
+  "independent_actual_method_B_full_dynamic_finger_evidence": "UNAVAILABLE",
+  "method_B_execution_permission": false,
+  "proof_recomputed_matches_archived_receipt_all_fields": true,
+  "certificate_scope": "stationary frozen world/carton, signed 6-arm angular error box, fixed finger reference, continuous path progress",
+  "physical_error_source_groups": 1,
+  "raw_trace_exceedances": [
+    {
+      "which": "left",
+      "old_formal_integrations": 22835,
+      "outside_source_box": 13824,
+      "inside": 9011,
+      "first_local_step": 1,
+      "first_source_step": 129
+    },
+    {
+      "which": "right",
+      "old_formal_integrations": 22835,
+      "outside_source_box": 13926,
+      "inside": 8909,
+      "first_local_step": 1,
+      "first_source_step": 129
+    },
+    {
+      "which": "either",
+      "old_formal_integrations": 22835,
+      "outside_source_box": 13929,
+      "inside": 8906,
+      "first_local_step": 1,
+      "first_source_step": 129
+    }
+  ],
+  "old_finger_measured_error_min_um": [
+    -1.8016591458447362,
+    -1.8026958187589148
+  ],
+  "old_finger_measured_error_max_um": [
+    0.4917028634983389,
+    0.48218731384108704
+  ],
+  "actual_finger_error_um_at_source128": [
+    0.45375284271273464,
+    0.4442239142088411
+  ],
+  "small_box_m": [
+    [
+      -4.537528427127347e-07,
+      4.537528427127347e-07
+    ],
+    [
+      -4.4422391420884116e-07,
+      4.4422391420884116e-07
+    ]
+  ],
+  "method_B_full_observed_finger_rows": 0,
+  "verified_archived_conditioned_rows": 108,
+  "fixed_finger_box_mm": {
+    "world": 2.7061693122033237,
+    "self": 76.67224412724799,
+    "Link7_table": 4.874635713956583,
+    "Link7_carton": 3.255355396588222,
+    "Link8_table": 2.7061693122033237,
+    "Link8_carton": 3.2473448096464375
+  },
+  "conditioned_box_mm": {
+    "world": 2.705715559360611,
+    "self": 76.67179037440528,
+    "Link7_table": 4.87418196111387,
+    "Link7_carton": 3.254901643745509,
+    "Link8_table": 2.705725088289115,
+    "Link8_carton": 3.2469005857322286
+  },
+  "historical_static_fcl_states": 780,
+  "historical_static_paired_states": 390,
+  "historical_sampled_forbidden": 0,
+  "historical_static_bound_excess": 0,
+  "mechanical_limit_only_world_bound_mm": -22.293830687796678,
+  "mechanical_limit_only_does_not_imply_observed_collision": true,
+  "space_time_partition": [
+    1.0,
+    1.0
+  ],
+  "box_tree_nodes": 45695,
+  "positive_unresolved_cells": 0,
+  "precision_unmet_cells": 19200,
+  "optional_target_mm": 3.245505,
+  "verified_reference_endpoints": [
+    {
+      "name": "source_reference",
+      "row": 0,
+      "t_s": 0.0,
+      "q8": [
+        -1.8258121106653962,
+        0.3390097541227267,
+        -0.11351457830353745,
+        -0.010737865515199488,
+        -0.3712233506683252,
+        -0.006135923151542565,
+        -0.025,
+        0.025
+      ]
+    },
+    {
+      "name": "A",
+      "row": 31681,
+      "t_s": 63.362,
+      "q8": [
+        -1.8678489631620538,
+        -0.7184910818629797,
+        1.1629687400341,
+        -0.0039191293003760065,
+        -1.0832037373917442,
+        1.021244328232758,
+        -0.025,
+        0.025
+      ]
+    },
+    {
+      "name": "W",
+      "row": 33764,
+      "t_s": 67.528,
+      "q8": [
+        -1.8809623137890863,
+        -0.5623303320122925,
+        1.1685326538333014,
+        0.04805467966212107,
+        -1.108858972894792,
+        1.0087877649736696,
+        -0.025,
+        0.025
+      ]
+    },
+    {
+      "name": "B",
+      "row": 36950,
+      "t_s": 73.9,
+      "q8": [
+        -1.8748377716001374,
+        -0.6682871643416028,
+        1.1179555910262458,
+        0.18328125005569168,
+        -1.2294125218572143,
+        0.9255590990958695,
+        -0.025,
+        0.025
+      ]
+    },
+    {
+      "name": "last_B",
+      "row": 37616,
+      "t_s": 75.232,
+      "q8": [
+        -1.8748377716001374,
+        -0.6682871643416028,
+        1.1179555910262458,
+        0.18328125005569168,
+        -1.2294125218572143,
+        0.9255590990958695,
+        -0.025,
+        0.025
+      ]
+    }
+  ],
+  "actual_fcl_calls": 0,
+  "actual_mujoco_calls": 0,
+  "physical_steps": 0,
+  "motion_permission": false
+}
